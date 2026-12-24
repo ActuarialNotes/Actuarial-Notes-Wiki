@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:495b0361c15a0b25e64351f64c33d0ccc8ce68e56bca9fa9dcbdc0347dfa7341
+  content_hash: sha256:d388fda2f0fc678afcd05f9017be486a0ebff6eecd5480a2d4a20400b376c5c4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ An **Annual Information Return** (AIR) is a yearly form in which a pension plan'
 
 - **Supervision.** The regulator follows changes in membership and contributions between valuations.
 - **Choosing the regulator.** The number of active members in each jurisdiction decides which regulator supervises the plan under the [[Agreement Respecting Multi-Jurisdictional Pension Plans]].
-- **Tax.** The [[Canada Revenue Agency]] also wants a yearly return, form T244, from a registered pension plan. Some regulators collect both on one form, called a **joint AIR**, so the administrator files once.
+- **Tax.** The [[Canada Revenue Agency]] also wants a yearly return from a registered pension plan. Where the plan is registered with a pension regulator, the two share a **joint AIR**. The administrator files once, with the regulator, which sends the Agency its part. Form T244 is for plans with no pension regulator, such as those in Prince Edward Island.
 
 ## What it isn't
 

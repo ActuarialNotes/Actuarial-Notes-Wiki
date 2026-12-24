@@ -12,12 +12,13 @@ wiki_link:
 answer: "A,B,D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:2c3d1af9bde8f76233fff7da64fed959be9e2a2c52bedd6379ca8a48d76afb52
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (April 1, 2026), paras. 1220.01, 3260.15 to 3260.17, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-174.md

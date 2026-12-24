@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:48b8a61f28e13f472bf2eaf5c539a0fe107e876a2f89e49e359c8c19704c9a84
-  sources: []
+  sources:
+    - "CIA, Calculation of Incremental Cost on a Hypothetical Wind-Up or Solvency Basis (April 2023), definition, method and disclosure, sha256:c10facb7aef29bb54752b9e49a2db8b8007184dffdfcc819b446de68833c4476 — https://www.cia-ica.ca/publications/223065e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-173.md

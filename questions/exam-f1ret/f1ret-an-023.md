@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
   - Concepts/Uniform+Accrual
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:50b381d471fbc28bce14f13f7bf17c3e3e1edc3e74b55cb31408baba8ffcdc10
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-023.md
 ---
 
 An Ontario defined benefit plan pays 1.6% of final average pay for each year of service, from a normal retirement age of 65. A member aged 58 has 25 years of service and final average pay of \$88,000. She wants to retire now. The plan reduces an early pension by 6% for each year before 65.
@@ -35,9 +45,9 @@ Test whether the plan's early pension meets the legal minimum. Show the figures.
 
 **Sample answer**
 
-- The accrued pension is ${}0.016 \times 25 \times 88{,}000 = \$35,200$ a year from 65.
-- The early pension must be worth at least as much as that pension. The minimum is ${}35,200 \times 0.66 \times 13.2/15.3 = \$20,043$ a year.
-- The plan pays ${}35,200 \times (1 - 7 \times 0.06) = \$20,416$ a year.
+- The accrued pension is ${}0.016 \times 25 \times 88{,}000 = \$35{,}200$ a year from 65.
+- The early pension must be worth at least as much as that pension. The minimum is ${}35{,}200 \times 0.66 \times 13.2/15.3 = \$20{,}043$ a year.
+- The plan pays ${}35{,}200 \times (1 - 7 \times 0.06) = \$20{,}416$ a year.
 - It is above the minimum, by \$373 a year, so it passes.
 
 ## Part c (2 points)
@@ -48,7 +58,7 @@ The employer considers a 7% reduction for each year. Would it pass for this memb
 
 **Sample answer**
 
-- The pension would be ${}35,200 \times 0.51 = \$17,952$ a year.
+- The pension would be ${}35{,}200 \times 0.51 = \$17{,}952$ a year.
 - That is below the minimum of \$20,043, so the plan would have to pay her the minimum. A flat yearly reduction must be tested at each age and on each new basis for commuted values.
 
 ## Part d (2 points)

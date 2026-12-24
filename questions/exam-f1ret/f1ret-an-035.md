@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Asset+Valuation+Method
   - Concepts/Surplus+Ownership
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ec2c7336d9068385bdd9a4b324df3829a16a5c58d5b6100c20fefc6184552781
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-035.md
 ---
 
 An Ontario single-employer defined benefit plan has these figures, in millions of dollars. The going-concern valuation smooths investment gains and losses over five years.

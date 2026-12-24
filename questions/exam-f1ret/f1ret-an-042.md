@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Commuted+Value
   - Concepts/Pension+Minimum+Standards
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0bd58cc9e2529eba9f24b89acc4789c70125c2fec0c698dff08c4f900df97a49
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-042.md
 ---
 
 An Ontario defined benefit (DB) plan is amended to provide defined contribution (DC) benefits. Members may choose to exchange the pension they have already earned for an amount in a DC account.
@@ -27,8 +37,8 @@ Calculate the amount that she can require the plan to pay to her outside the DC 
 
 ### Explanation
 
-- The most that can move is ${}12.90 \times 22{,}000 = \$283,800$.
-- The excess is ${}341{,}000 - 283,800 = \$57,200$. She can require the plan to pay it to her, and it is taxable income.
+- The most that can move is ${}12.90 \times 22{,}000 = \$283{,}800$.
+- The excess is ${}341{,}000 - 283{,}800 = \$57{,}200$. She can require the plan to pay it to her, and it is taxable income.
 
 ## Part b (2 points)
 

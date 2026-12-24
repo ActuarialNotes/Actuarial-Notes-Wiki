@@ -11,12 +11,13 @@ wiki_link:
 answer: "1-C, 2-B, 3-D, 4-A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:8431c357266422b3d85a29fef0df592d5a6e9f8d41190201edb3613cc16d77a3
-  sources: []
+  sources:
+    - "CIA, Rules of Professional Conduct (January 2024), Rules and annotations, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-159.md

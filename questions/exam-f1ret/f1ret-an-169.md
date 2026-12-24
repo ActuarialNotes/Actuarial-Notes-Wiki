@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:cfb1085b477d90855451ae1b1fd9d8545a4f31915a371d139cb0680e0112b4cb
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (April 1, 2026), paras. 3260.10 to 3260.13, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-169.md

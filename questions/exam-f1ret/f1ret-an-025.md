@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Retirement+Benefit+Formula
   - Concepts/Retirement+Age
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e1eb8f8dd441a7b2248f14c96cc4d48bc5814b90a1e17e9fbda9f398539183b2
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-025.md
 ---
 
 An Ontario defined benefit plan pays 2% of final average pay for each year of service from 65, less an offset for the Canada Pension Plan (CPP). The plan text sets the offset at 3% of the member's CPP pension for each year of service, up to 35 years, but not above the legal maximum.
@@ -27,10 +37,10 @@ Calculate his pension from the plan, in dollars a year.
 
 ### Explanation
 
-- The gross pension is ${}0.02 \times 28 \times 74{,}000 = \$41,440$.
-- The plan's offset would be ${}0.03 \times 28 \times 15{,}400 = \$12,936$.
-- Regulation 909 limits the offset to the CPP pension times years of service over 35: ${}15{,}400 \times 28/35 = \$12,320$.
-- The limit is lower, so it applies. The pension is ${}41,440 - 12,320 = \$29,120$.
+- The gross pension is ${}0.02 \times 28 \times 74{,}000 = \$41{,}440$.
+- The plan's offset would be ${}0.03 \times 28 \times 15{,}400 = \$12{,}936$.
+- Regulation 909 limits the offset to the CPP pension times years of service over 35: ${}15{,}400 \times 28/35 = \$12{,}320$.
+- The limit is lower, so it applies. The pension is ${}41{,}440 - 12{,}320 = \$29{,}120$.
 
 ## Part b (2 points)
 

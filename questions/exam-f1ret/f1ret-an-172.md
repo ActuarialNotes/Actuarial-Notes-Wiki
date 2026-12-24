@@ -12,12 +12,13 @@ wiki_link:
 answer: "8.05"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:260584e26a27d6427605bee9866ffe3d837073f871c3b967845b48c003dc1187
-  sources: []
+  sources:
+    - "CIA, Calculation of Incremental Cost on a Hypothetical Wind-Up or Solvency Basis (April 2023), definition and method, sha256:c10facb7aef29bb54752b9e49a2db8b8007184dffdfcc819b446de68833c4476 — https://www.cia-ica.ca/publications/223065e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-172.md

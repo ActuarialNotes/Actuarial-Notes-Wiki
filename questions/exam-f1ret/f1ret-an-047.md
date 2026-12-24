@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Annual+Information+Return
   - Concepts/Pension+Regulatory+Filings
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:61a6b52c11105d235dc0b0d9f8b61b0e440b997c8f4673f7de2939513bd4266c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-047.md
 ---
 
 An Ontario single-employer defined benefit plan has a June 30 year-end. The valuation at June 30, 2026 shows solvency assets of \$63 million and solvency liabilities of \$78 million.

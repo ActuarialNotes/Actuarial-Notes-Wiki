@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Retirement+Benefit+Formula
 answer: "10080"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:04fe0b86035c06192f9897c239ef5008515256c69337b8466ef396c9babac06d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-028.md
 ---
 
 A plan under a gradual and uniform accrual rule is being compared with a back-loaded formula. Both pay the same pension after 35 years.

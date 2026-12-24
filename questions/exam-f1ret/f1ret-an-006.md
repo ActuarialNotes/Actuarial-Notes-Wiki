@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 answer: "A, C, E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:575ebe4a22f9d330720f30f36bca9f0fe1721bdfdcc905e8535a6c87517f72a9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-006.md
 ---
 
 A plan has members in Ontario, Alberta and Nova Scotia, and Ontario's regulator is its major authority under the 2020 Agreement Respecting Multi-Jurisdictional Pension Plans. For which of these matters does **Ontario's** law apply to the whole plan, including its Alberta members? Select all that apply.

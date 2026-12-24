@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d35c9ff88d54880c92168725775d21ce822f11a54fe629243d1bdd5ebbf2fe73
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-008.md
 ---
 
 An Ontario plan admits part-time employees as late as the *Pension Benefits Act* allows. Mei has worked part-time for more than two years. The Year's Maximum Pensionable Earnings (YMPE) and her record are below, using illustrative YMPE figures.
@@ -32,8 +42,8 @@ Can the plan refuse to admit her at the start of year 3?
 
 The plan can ask for the **lesser** of two amounts in each of two consecutive calendar years: earnings of 35% of the YMPE, or 700 hours. Meeting either test is enough, and the test can differ between the years.
 
-- Year 1 needs earnings of ${}0.35 \times 70{,}000 = \$24,500$ or 700 hours. She has 720 hours.
-- Year 2 needs earnings of ${}0.35 \times 72{,}000 = \$25,200$ or 700 hours. She earned \$25,500.
+- Year 1 needs earnings of ${}0.35 \times 70{,}000 = \$24{,}500$ or 700 hours. She has 720 hours.
+- Year 2 needs earnings of ${}0.35 \times 72{,}000 = \$25{,}200$ or 700 hours. She earned \$25,500.
 
 She meets the condition in both years, so the plan must admit her. The answer is **D**.
 

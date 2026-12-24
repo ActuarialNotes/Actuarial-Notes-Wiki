@@ -12,12 +12,14 @@ wiki_link:
 answer: "87075"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f7842a7936b8bdea8ad0055947c300a3007b4974bab4a37458c3e42b058db17c
-  sources: []
+  sources:
+    - "SOA, Exam RET 301 curated past exam solutions, RETFRC Fall 2022 Q8, pp. 114-117 (equivalent early pension, optional form, level income option), sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
+    - "SOA, Exam RET 101 curated past exam solutions, p. 91 (early retirement subsidy compared with actuarial equivalence), sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-152.md

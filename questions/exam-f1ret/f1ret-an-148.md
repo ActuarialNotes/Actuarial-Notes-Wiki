@@ -14,12 +14,13 @@ wiki_link:
 answer: "1-B, 2-D, 3-C, 4-A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:4a727b8c79989311a182e49cc94b1165333c8b6e92e2484968ae9d1aa2a7c9b2
-  sources: []
+  sources:
+    - "SOA, Exam RET 201 curated past exam solutions, RETFRC Fall 2020 Q2 and Q8, pp. 3-9; Fall 2021 Q6, pp. 16-19; Spring 2023 Q5, pp. 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-148.md

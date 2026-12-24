@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Registered+Retirement+Income+Fund
   - Concepts/Locking-In
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2981fe0d5b5323f9c2c7a712fe5cf63b1901f4581b3652d800283ebc9235c855
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-015.md
 ---
 
 Marc turns 75 during the year. On January 1 he owns two funds, each worth \$240,000, and each earned \$9,000 last year.
@@ -30,7 +40,7 @@ Calculate the minimum withdrawal from each fund, in dollars.
 
 ### Explanation
 
-The factor uses his age on January 1, which is 74. The minimum is ${}0.0567 \times 240{,}000 = \$13,608$. A LIF is a kind of RRIF, so its minimum is the same.
+The factor uses his age on January 1, which is 74. The minimum is ${}0.0567 \times 240{,}000 = \$13{,}608$. A LIF is a kind of RRIF, so its minimum is the same.
 
 ## Part b (3 points)
 
@@ -47,7 +57,7 @@ The maximum is the greater of last year's investment earnings and $C/F$.
 - $F$ is the value of \$1 paid at the start of each year from this year to the year he turns 90. That is 16 payments.
 - The interest rate is the greater of 6% and 3.6%, so it is 6%.
 - $F = \ddot{a}_{\overline{16}|6\%} = 10.7122$.
-- $C/F = 240{,}000/10.7122 = \$22,404$.
+- $C/F = 240{,}000/10.7122 = \$22{,}404$.
 
 This is more than the \$9,000 of earnings, so it is the maximum.
 

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Capitalized+Value
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:970574dee3d99896909990a213c5d2fc23b0fa51a72fb42f96c3e4d851583001
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-021.md
 ---
 
 A member of an Ontario defined benefit plan has 18 years of credited service on the family law valuation date. The couple married 6 years after the member joined the plan. The preliminary value of the pension is \$270,000, and the pension hasn't started. What is the largest lump sum the plan can transfer to the spouse?

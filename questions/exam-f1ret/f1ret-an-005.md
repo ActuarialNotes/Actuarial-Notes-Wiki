@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Regulator
   - Concepts/Pension+Benefits+Guarantee+Fund
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d2b776961a52b23a73259243407d9bdc39ba95b7bc92ab981f81157d741aa20f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-005.md
 ---
 
 A food processor's defined benefit plan is under provincial law. Its latest information return shows these members:

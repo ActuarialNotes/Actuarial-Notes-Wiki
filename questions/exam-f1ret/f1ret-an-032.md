@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Stabilization+Provision
 answer: "92.4"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b5c4ec2b58637b740e75d737d038ba9c6b64576b701d78be588657b99811aaea
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-032.md
 ---
 
 A Québec defined benefit plan's investment policy sets a target of 55% in variable-yield investments. The duration of its assets is 50% of the duration of its liabilities. At that duration ratio, the regulation's scale gives a target level for the stabilization provision of 14% with half of the assets in variable-yield investments, and 17% with 60%.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Surplus+Ownership
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f0214ffb17be09d4ea0f0cffebc1098a2d96d9226b10ba2f3f1aa1cd1adf6796
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-040.md
 ---
 
 An Alberta plan has solvency liabilities of \$200 million. Its solvency assets are \$232 million, including \$9 million in a solvency reserve account. The plan text says that all surplus belongs to the members. With the Superintendent's consent, how much can the employer withdraw this year?

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Plan+Sponsor
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:d78afb817dbddeec41d8ada634078632b96052d560b9d224f74ac96daa1e2dfe
-  sources: []
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, s. 3.1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-156.md

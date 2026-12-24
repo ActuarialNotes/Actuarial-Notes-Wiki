@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Commuted+Value
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:c57a132adf51cc5b71d3fcad0368fbdaf6e6fd558e045910d30d8aa17a5281bc
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Standards of Practice (April 1, 2026), paras. 3530.06, 4520.04, 4520.06, 4520.11, 4520.14, 4520.21 and 4530.07, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-164.md
 ---

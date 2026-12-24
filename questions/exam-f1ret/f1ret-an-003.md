@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Canadian+Pension+Legislation
   - Concepts/Pension+Regulator
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ab5cbd73306e9e21e400897f1ec88bd1d20300794bfb5a4c53d483527b694657
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-003.md
 ---
 
 An Ontario employer starts a defined benefit pension plan for its Ontario staff on October 1, 2026. It has never sponsored a plan. The administrator wants to apply for tax registration in February 2027, once the first valuation is finished.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Spousal+Protection
 answer: "B, C, D"
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:27a25c96887d46cec1c0b3fe52c5907cc5cbc37519a2bea7c6b8d978a3b133a7
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-019.md
 ---
 
 In each case the person was a member of an Ontario defined benefit plan. In which cases does the plan owe a payment to the person named? Select all that apply.

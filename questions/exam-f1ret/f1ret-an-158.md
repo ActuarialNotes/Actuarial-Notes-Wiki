@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Defined+Benefit+Plan
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:c0991d0209e5bcf6faeb775d43a0142c47fd62db4773089cf6d3d1e79e63384f
-  sources: []
+  sources:
+    - "SOA, Exam RET 101 curated past exam solutions, RETDAU Fall 2022 Q10, pp. 25-27, sha256:065244d9931f92b2dc85abcee42ac152ea0a9bfda478be480e5ce8f6f4191511 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-158.md

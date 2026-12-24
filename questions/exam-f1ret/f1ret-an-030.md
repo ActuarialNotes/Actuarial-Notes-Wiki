@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Regulatory+Filings
 answer: "A, B, D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:260a70dc6ba9ee54efa725658034eec83dde81da59980afe8844fd0422cec52c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-030.md
 ---
 
 The administrator of an Ontario defined benefit plan changes the plan's statement of investment policies and procedures (SIPP) on March 1. The change raises the target for shares from 50% to 60%. Which statements are correct under Regulation 909? Select all that apply.

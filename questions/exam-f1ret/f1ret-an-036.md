@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Solvency+Reserve+Account
   - Concepts/Funding+Relief
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a92a879a15883e28629dd54413703a882fc822b712868b36783e44a9de10a218
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-036.md
 ---
 
 An Alberta employer sponsors a defined benefit plan with solvency liabilities of \$150 million and solvency assets of \$132 million. The solvency deficiency would normally be paid over five years. The employer believes that interest rates will rise and that much of the deficiency will disappear. The plan text says that any surplus belongs to the members.
@@ -37,8 +47,8 @@ This year's solvency payment is \$3.6 million. Compare the first-year cost of bo
 
 **Sample answer**
 
-- Borrowing costs ${}0.065 \times 3.6 = \$234{,}000$ of interest. The fund earns ${}0.045 \times 3.6 = \$162{,}000$ on the payment, so the net cost is \$72,000.
-- The letter of credit costs ${}0.015 \times 3.6 = \$54{,}000$.
+- Borrowing costs ${}0.065 \times 3{,}600{,}000 = \$234{,}000$ of interest. The fund earns ${}0.045 \times 3{,}600{,}000 = \$162{,}000$ on the payment, so the net cost is \$72,000.
+- The letter of credit costs ${}0.015 \times 3{,}600{,}000 = \$54{,}000$.
 - The letter is cheaper by \$18,000, but the deficiency hasn't been reduced.
 
 ## Part c (3 points)

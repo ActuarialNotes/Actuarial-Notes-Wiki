@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Vesting
   - Concepts/Retirement+Plan
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:498c08b9132fac6ddced33a7184c1e2d060c1cc842d33b918d4f2fb72998e0cb
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-009.md
 ---
 
 An Ontario employer with high turnover is designing a defined contribution pension plan. It will contribute 6% of pay at the end of each year for each member. Two options are on the table.
@@ -32,7 +42,7 @@ An employee hired at 30 earns \$60,000 a year in the first two years. The accoun
 
 The missed contributions are ${}0.06 \times 60{,}000 = \$3{,}600$ at ages 31 and 32. At 65 they would have grown to
 
-$$3{,}600\,(1.05^{34} + 1.05^{33}) = \$36,924$$
+$$3{,}600\,(1.05^{34} + 1.05^{33}) = \$36{,}924$$
 
 ## Part b (2 points)
 

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Integration+with+Social+Insurance
   - Concepts/Retirement+Benefit+Formula
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2880f6c2d49f13f815d756183a3914b73f383f46e5daffabc4557e7913013842
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-027.md
 ---
 
 An Ontario employer asks for a defined benefit formula for a new plan. It wants:
@@ -32,9 +42,9 @@ Design a formula that meets the targets. Show the calculation for both members.
 Use two accrual rates, one on pay up to the YMPE and one above it.
 
 - The first member earns less than the YMPE, so only the lower rate applies. It must be ${}35\%/30 = 1.167\%$. Use 1.17%.
-- That gives ${}30 \times 0.0117 \times 60{,}000 = \$21,060$, or 35.1% of pay.
-- The second member's target is ${}0.45 \times 120{,}000 = \$54{,}000$. The lower rate gives ${}30 \times 0.0117 \times 75{,}000 = \$26,325$.
-- The other \$27,675 comes from \$45,000 of pay above the YMPE, so the higher rate is ${}27,675/(30 \times 45{,}000) = 2.05\%$. Use 2.05% of pay above the YMPE.
+- That gives ${}30 \times 0.0117 \times 60{,}000 = \$21{,}060$, or 35.1% of pay.
+- The second member's target is ${}0.45 \times 120{,}000 = \$54{,}000$. The lower rate gives ${}30 \times 0.0117 \times 75{,}000 = \$26{,}325$.
+- The other \$27,675 comes from \$45,000 of pay above the YMPE, so the higher rate is ${}27{,}675/(30 \times 45{,}000) = 2.05\%$. Use 2.05% of pay above the YMPE.
 
 Another design earns credit if it meets the targets, such as one rate on all pay less an offset for the Canada Pension Plan.
 

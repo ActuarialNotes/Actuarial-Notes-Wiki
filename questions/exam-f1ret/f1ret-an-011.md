@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Employee+Contribution
   - Concepts/Pension+Indexation
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1a49e2a74c447406a28249a43f84f7be3409300fbe5956e80a7f8311d6bec7cb
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-011.md
 ---
 
 A bank's defined benefit plan is under the federal *Pension Benefits Standards Act, 1985*. A member leaves with required contributions, with interest, of \$62,000. Her deferred pension is \$14,000 a year, with a commuted value of \$98,000.
@@ -27,7 +37,7 @@ Calculate her deferred pension after the 50% rule is applied, in dollars a year 
 
 - The excess is ${}62{,}000 - 0.50 \times 98{,}000 = \$13{,}000$.
 - The price of \$1 a year of pension is ${}98{,}000 / 14{,}000 = 7.00$.
-- The federal rule uses the excess to increase the pension, by ${}13{,}000 / 7.00 = \$1,857$ a year.
+- The federal rule uses the excess to increase the pension, by ${}13{,}000 / 7.00 = \$1{,}857$ a year.
 - The increased pension is \$15,857 a year.
 
 ## Part b (2 points)

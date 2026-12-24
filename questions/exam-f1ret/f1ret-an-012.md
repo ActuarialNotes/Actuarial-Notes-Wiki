@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Employee+Contribution
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:48191580c59ae0e08e9aa58f4d3362d7cb0e911a9b88414de1cb6a5ac80387cd
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-012.md
 ---
 
 Four members leave contributory defined benefit plans on the same day. None made voluntary contributions, and all service was after the 50% rule began.

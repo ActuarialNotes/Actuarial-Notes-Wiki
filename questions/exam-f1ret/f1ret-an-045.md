@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Plan+Termination
 answer: "A, D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4aab7d215244373478034c78644e43d5ef41a4afd149bad5981888ed7536d1c6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-045.md
 ---
 
 A plan registered in Ontario is wound up on August 31, 2026 with a deficit, and its employer is insolvent. Which of these pension amounts could the Pension Benefits Guarantee Fund help to pay? Select all that apply.

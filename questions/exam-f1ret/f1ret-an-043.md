@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Contribution+Holiday
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9f0529c4e7a0bee1c1ac5d280f59be4b371ee05e4c2041df81e34ec814d3ea81
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-043.md
 ---
 
 An Ontario employer amends its plan so that all defined benefits become defined contribution (DC) benefits, with the members' agreement for past service. After the conversion the pension fund has a surplus of \$2.4 million. The employer's DC contributions are \$900,000 a year. What does Regulation 909 let the employer do with the surplus?

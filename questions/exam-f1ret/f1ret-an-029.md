@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Pension+Investment+Rules
   - Concepts/Pension+Minimum+Standards
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4fb1bafd599574463e6d5251fc4cb09e4bc038cc94318ddb25bbeea24ce3e407
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-029.md
 ---
 
 A federally regulated pension plan has assets with a market value of \$400 million. The investment manager proposes these transactions, each on its own.

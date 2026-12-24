@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Funding+Relief
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:91821b58f68a3e745df486f59af174b4280eebde48c5e9be8abc9598284b0db2
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-039.md
 ---
 
 A federally regulated employer used the 2006 relief regulations to ask for ten years to pay a solvency deficiency, relying on the consent route. The plan had 900 members and 300 other beneficiaries. By the deadline, 280 members and 110 other beneficiaries had objected. The rest didn't reply. Could the employer use the ten-year period by this route?

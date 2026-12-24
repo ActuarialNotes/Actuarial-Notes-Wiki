@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Death+Benefit
   - Concepts/Portability
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:63db21ed47d370c0285e424a60fbcc133f5a6b53c08df3033c4b1dbdbfd7a6a8
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-022.md
 ---
 
 Two members, Dana and Erik, each separate at 45 after a marriage that covered all of their pension service. Dana's plan is registered in Ontario. Erik works for an airline, so his plan is under the federal *Pension Benefits Standards Act, 1985*. He lives in Manitoba. Neither pension has started.

@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Termination+Benefit
   - Concepts/Vesting
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:78670896dc7c716f510f22f1067323dee66f7e8956957760e663045078c4abca
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-010.md
 ---
 
 Priya leaves an Ontario defined benefit plan at 36, after seven years of membership.
@@ -39,10 +49,10 @@ Calculate the total value she is entitled to on leaving, to the nearest dollar.
 
 ### Explanation
 
-- Her contributions with interest are ${}5{,}000 \times \dfrac{1.04^7 - 1}{0.04} = \$39,491$.
-- The commuted value is ${}8{,}400 \times 6.20 = \$52,080$, and half of it is \$26,040.
-- The excess contributions are ${}39,491 - 26,040 = \$13,451$.
-- The total is ${}52,080 + 13,451 = \$65,531$.
+- Her contributions with interest are ${}5{,}000 \times \dfrac{1.04^7 - 1}{0.04} = \$39{,}491$.
+- The commuted value is ${}8{,}400 \times 6.20 = \$52{,}080$, and half of it is \$26,040.
+- The excess contributions are ${}39{,}491 - 26{,}040 = \$13{,}451$.
+- The total is ${}52{,}080 + 13{,}451 = \$65{,}531$.
 
 ## Part c (2 points)
 

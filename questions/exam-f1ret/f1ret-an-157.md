@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Aggregate+Cost+Method
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:4fe02aedf0ffe922db97403379071232a7ba6d348d549a37176702117f93c6b4
-  sources: []
-  open_findings: 0
+  sources:
+    - "SOA, Exam RET 201 curated past exam solutions, RETFRC Fall 2020 Q2 and Q8, pp. 3-9; Fall 2021 Q6, pp. 16-19; Spring 2023 Q5, pp. 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Ontario Regulation 909 under the Pension Benefits Act, ss. 13(2.1) and 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-157.md
 ---

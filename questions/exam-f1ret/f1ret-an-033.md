@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Stabilization+Provision
   - Concepts/Funding+Relief
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4c899c67ae750e84109a989c26eac2feb2c410b6be93af43255ff7c22825ea1e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-033.md
 ---
 
 Two employers sponsor identical defined benefit plans, one registered in Québec and one in Ontario. Each has these figures, in millions of dollars.

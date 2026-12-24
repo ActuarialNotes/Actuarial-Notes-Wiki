@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Letter+of+Credit
 answer: "9.5"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:66ac11dd8e7b7275364203858b370d10e048802eacb3b88b39d952329ca8fc63
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-037.md
 ---
 
 A federally regulated defined benefit plan has solvency liabilities of \$240 million. Its employer, the only employer in the plan, has already provided letters of credit with a total face value of \$31.5 million. This year it owes:

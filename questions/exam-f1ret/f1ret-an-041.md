@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Plan+Conversion
   - Concepts/Plan+Termination
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9216a1ba1b44e7be07088c3799bd3cae53289e83c3b95c4094c11ecb1b38a508
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-041.md
 ---
 
 An Ontario employer wants to stop bearing the risk of its defined benefit (DB) plan. The plan has 500 active members and 400 retired members. Its going-concern funded ratio is 97%, and its transfer ratio is 81%. Three options are being discussed.

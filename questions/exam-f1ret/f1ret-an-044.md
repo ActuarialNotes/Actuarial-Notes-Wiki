@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Pension+Benefits+Guarantee+Fund
   - Concepts/Pension+Regulatory+Filings
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:feb42975d87b018c60d2f57679057a8062352886f9d7e61f6d3491af617759e3
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-044.md
 ---
 
 An Ontario defined benefit plan has a PBGF liability of \$80 million and assets of \$66 million on the same basis. All its members are in Ontario, and there were 350 Ontario members and other beneficiaries at the end of the previous plan year. No plant closure or permanent layoff benefits are left out of the liability.
@@ -36,7 +46,7 @@ Calculate the assessment, in dollars.
 - The shortfall is ${}80 - 66 = \$14$ million, or 17.5% of the liability.
 - The first \$8 million is charged at 0.75%, which gives \$60,000.
 - The other \$6 million is charged at 1.5%, which gives \$90,000.
-- The charge on the liability is ${}0.00015 \times 80{,}000{,}000 = \$12,000$.
+- The charge on the liability is ${}0.00015 \times 80{,}000{,}000 = \$12{,}000$.
 - The total is \$162,000. The limit is ${}600 \times 350 = \$210{,}000$, so it doesn't apply.
 
 ## Part b (2 points)

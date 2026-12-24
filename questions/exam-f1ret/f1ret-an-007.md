@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Agreement+Respecting+Multi-Jurisdictional+Pension+Plans
   - Concepts/Plan+Merger+and+Spin-Off
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0412faf9eaf51b800c6848720d2609bca2feef651e6e0ec9815b20aa0c2a0093
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-007.md
 ---
 
 A plan with defined benefits has members in Ontario and British Columbia, and both provinces are parties to the 2020 Agreement Respecting Multi-Jurisdictional Pension Plans. The British Columbia division is sold, and its members and a share of the assets move to the buyer's plan. The plan has assets of \$90 million. The amounts at each priority level, in millions of dollars, are below.

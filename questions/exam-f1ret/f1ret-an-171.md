@@ -12,13 +12,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f3fd1c859877b5554814ed809d5510c399e577187a5cb4b0097169ba9bf2a44e
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Assumptions for Hypothetical Wind-Up and Solvency Valuations with Effective Dates on or after June 30, 2026 (September 24, 2026), sections 2 and 3, sha256:a8dc20c371010427b2dad0cbd1a36b79b7008c8f2f5e55e3463c0cd4289efdce — https://www.cia-ica.ca/publications/226099e/"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-171.md
 ---

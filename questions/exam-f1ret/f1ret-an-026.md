@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Integration+with+Social+Insurance
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a2e02929d8ea5ac23416c1ac42e1c7d47655ee764c51c26750651487a5cd7d9d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-026.md
 ---
 
 Which of these benefit formulas is most open to challenge under the rule that an Ontario plan's benefits must accrue in a gradual and uniform manner?

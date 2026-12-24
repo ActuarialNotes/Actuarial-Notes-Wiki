@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Pension+Plan
   - Concepts/Funding
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2174d41c2fe38af1f9b52565d084c885b7d37122057ca2b9a759b3623de82f6f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-049.md
 ---
 
 A defined benefit pension fund holds \$60 million on January 1. During the year:
@@ -57,4 +67,4 @@ The employer replaces the plan with a defined contribution plan for future servi
 - (ii) The member, who must make the account last. Buying a life annuity passes this risk to an insurer.
 - The employer still bears both risks on the defined benefit pensions already earned.
 
-Source: [Actuarial Mathematics for Life Contingent Risks](https://www.cambridge.org/9781108478083) (Dickson, Hardy and Waters, 3rd ed.), chapter 11.
+Source: [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), section 55, for the duty to fund the plan; [Income Tax Act](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/), section 147.1(1), definitions of defined benefit and money purchase provisions.

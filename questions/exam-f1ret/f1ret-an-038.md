@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Funding+Relief
   - Concepts/Letter+of+Credit
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f227e3b9653c449a0a201a1de4b15129a819befac6827bfba388bb6a8271f5a7
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-038.md
 ---
 
 A plan has a solvency deficiency of \$45 million. The normal schedule pays it off over five years. Under temporary relief like the federal regulations of 2006, the employer may use ten years if it holds letters of credit for the difference between the two schedules. Payments are made at the end of each year at 5% interest.
@@ -24,9 +34,9 @@ Calculate the reduction in the yearly payment, in millions of dollars to two dec
 
 ### Explanation
 
-- Over five years, the payment is ${}45/a_{\overline{5}|5\%} = 45/4.3295 = 10.39$.
-- Over ten years, it is ${}45/a_{\overline{10}|5\%} = 45/7.7217 = 5.83$.
-- The reduction is ${}10.39 - 5.83 = 4.57$, or \$4.57 million a year.
+- Over five years, the payment is ${}45/a_{\overline{5}|5\%} = 45/4.3295 = 10.394$.
+- Over ten years, it is ${}45/a_{\overline{10}|5\%} = 45/7.7217 = 5.828$.
+- The reduction is ${}10.394 - 5.828 = 4.57$, or \$4.57 million a year.
 
 ## Part b (3 points)
 
@@ -36,8 +46,8 @@ Calculate what is still owed under each schedule after the third payment. Say wh
 
 **Sample answer**
 
-- Five-year schedule: ${}10.39 \times a_{\overline{2}|5\%} = \$19.3$ million.
-- Ten-year schedule: ${}5.83 \times a_{\overline{7}|5\%} = \$33.7$ million.
+- Five-year schedule: ${}10.394 \times a_{\overline{2}|5\%} = \$19.3$ million.
+- Ten-year schedule: ${}5.828 \times a_{\overline{7}|5\%} = \$33.7$ million.
 - Relief leaves \$14.4 million more unpaid. Without security, that is the added loss members could bear if the employer became insolvent after three years.
 
 ## Part c (2 points)

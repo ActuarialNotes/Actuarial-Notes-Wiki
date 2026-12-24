@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Stabilization+Provision
   - Concepts/Pension+Investment+Rules
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:cf08dd54da5d7b2b4fa64cdd9e49cd4608c480d3aad518617c0a67d52cd11e6d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-031.md
 ---
 
 A Québec defined benefit plan has liabilities of \$300 million on the funding basis and assets of \$330 million. The pension committee is choosing between two investment policies. Part of the scale for the target level of the stabilization provision, in percent of liabilities, is below.

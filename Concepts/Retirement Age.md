@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b3e1f3fcaec42c65fa72b9cbc70f85e984c7afce4ef35522e081dc4cf54a2e5c
+  content_hash: sha256:bd1d487cf4a62cf604dac9801dd2af454fb219900e05eedc1cba5df1609571d1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -37,7 +37,7 @@ A pension that starts early is paid for longer and has less time to earn interes
 > > [!answer]-
 > > - The smallest pension allowed is $24{,}000(0.75)(13.0)/14.6 = \$16{,}027$ a year.
 > > - The plan pays $24{,}000(1 - 0.25) = \$18{,}000$ a year.
-> > - The plan pays more than the minimum, so the member has a [[Subsidized Benefit|subsidized]] early pension worth $(18{,}000 - 16{,}027)(14.6) = \$28{,}800$.
+> > - The plan pays more than the minimum, so the member has a [[Subsidized Benefit|subsidized]] early pension worth $(18{,}000 - 16{,}027)(14.6) = \$28{,}806$.
 
 See [[Early Retirement]] for how plans set these reductions.
 

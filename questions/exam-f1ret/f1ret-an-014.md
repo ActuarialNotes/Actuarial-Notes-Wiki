@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Portability
 answer: "1-C, 2-D, 3-A, 4-B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3a3f29f40db993162a0aad9bbad06f59cc6b92bddb580338a6fd43e9dd747267
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-014.md
 ---
 
 Match each statement a member makes to the pension standard that explains it. All the plans are registered in Ontario.
@@ -32,9 +42,9 @@ Match each statement a member makes to the pension standard that explains it. Al
 
 ## Explanation
 
-- **1 – C.** Vesting makes the accrued pension the member's own. It is immediate in Ontario.
-- **2 – D.** Locking-in stops pension money from being taken as cash, wherever it is held.
-- **3 – A.** Portability is the right to move the value out of the plan. A transfer to another pension plan needs that plan to accept it.
-- **4 – B.** Eligibility decides when an employee can join. The Act gives a full-time employee the right to join, on application, after 24 months at the latest.
+- **Item 1 – C.** Vesting makes the accrued pension the member's own. It is immediate in Ontario.
+- **Item 2 – D.** Locking-in stops pension money from being taken as cash, wherever it is held.
+- **Item 3 – A.** Portability is the right to move the value out of the plan. A transfer to another pension plan needs that plan to accept it.
+- **Item 4 – B.** Eligibility decides when an employee can join. The Act gives a full-time employee the right to join, on application, after 24 months at the latest.
 
 Source: [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), sections 31, 37, 42, 63 and 67.

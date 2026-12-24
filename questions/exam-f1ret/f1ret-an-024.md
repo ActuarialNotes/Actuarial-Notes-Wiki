@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Spousal+Protection
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:59f23ad01400a69454cef0944703e0de0b3914466f2ca3c1519c42a44dec93c5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-024.md
 ---
 
 A plan registered in Ontario pays a bridging benefit from early retirement until the member can draw an unreduced pension from the Canada Pension Plan (CPP). The plan text gives no age at which the bridge ends. A member retires at 60 and starts a reduced CPP pension at 62. When can the plan stop paying the bridge?

@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Registered+Pension+Plan
 answer: "A, C, E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:59eba1669722885dd78d2457a4b2bb0abb95fccd63af0757eec94dbaf1359c6e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-001.md
 ---
 
 An Ontario manufacturer has five arrangements for its staff. Which of them fall outside the definition of a **pension plan** in Ontario's *Pension Benefits Act*, although they can all provide money in retirement? Select all that apply.

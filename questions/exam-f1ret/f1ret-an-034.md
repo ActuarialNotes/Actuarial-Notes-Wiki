@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Solvency+Valuation
   - Concepts/Plan+Termination
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:528c0cb05ec0f43a30897891b967f3a48847c81b8de234064a38db22d71b4b59
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-034.md
 ---
 
 A federally regulated defined benefit plan has solvency liabilities of \$250 million at December 31, 2026. Its solvency ratios, already adjusted as the regulations require, are:

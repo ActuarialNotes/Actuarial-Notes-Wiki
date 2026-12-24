@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Decumulation
   - Concepts/Spousal+Protection
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3f371b916396ddb2133c0d596adb848f97dba688cad2e8acf0df7a36ed305e0e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-017.md
 ---
 
 Helen is 65 and has just left her employer, with \$420,000 in a defined contribution pension account in Ontario. It is locked in. She also has \$160,000 in her own registered retirement savings plan. Her spouse is 58, has no pension and is in good health. Helen has a serious heart condition. She has asked how to turn the savings into income.
@@ -40,6 +50,7 @@ What protection does the law give Helen's spouse if Helen chooses a life annuity
 
 - An annuity bought with pension money must be a joint and survivor annuity that continues at least 60% to the spouse.
 - Helen can choose another form only if her spouse waives the right in writing, within the 12 months before payments start.
+- If she chooses a LIF instead, she needs her spouse's written consent to buy it, unless they are living separate and apart.
 
 ## Part c (4 points)
 

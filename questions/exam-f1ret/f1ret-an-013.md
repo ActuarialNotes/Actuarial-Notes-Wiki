@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Locking-In
   - Concepts/Vesting
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:714fb8eedbdeaacb7083ffa5102715e8b4ad78562400682ade16b24bd18cfd92
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-013.md
 ---
 
 Three members leave an Ontario defined benefit plan at the same time. The normal retirement age is 65, and the plan text says nothing about transfers for members who can already retire. The most recently determined transfer ratio is 0.82.

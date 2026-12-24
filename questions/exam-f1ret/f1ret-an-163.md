@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/CIA+Rules+of+Professional+Conduct
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:78d2945dd9b25bf3216f5290d9c6e8994677d8ae5c06c70160843de4557266d4
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Rules of Professional Conduct (January 2024), Rules 2 and 3, Annotation 2-1, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-163.md
 ---

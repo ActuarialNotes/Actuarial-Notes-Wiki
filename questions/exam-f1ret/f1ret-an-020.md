@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Spousal+Protection
   - Concepts/Pension+Minimum+Standards
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1b606dd53711ab116c33efade4d2e74d1c4a9e07d9ea3c5217b4a873e1d197fc
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-020.md
 ---
 
 Omar has been a member of an Ontario defined benefit plan for 24 years at the family law valuation date. He married Joan when he had 9 years of credited service, and they have now separated. The administrator calculates a preliminary value of \$512,000 for his pension. The pension hasn't started.

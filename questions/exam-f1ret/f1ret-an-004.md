@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Canadian+Pension+Legislation
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:17a370f904e45d01b72fb7103fab1692ca4acef1bbc7306799afa74680416251
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-004.md
 ---
 
 A company in Halifax runs a railway that crosses provincial borders. It has 400 employees in Nova Scotia, 900 in Ontario and 300 in Québec, all in the railway business and all in one pension plan. Which authority supervises the plan?

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Spousal+Protection
   - Concepts/Vesting
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b1a3dd674807a7fb948f86ee251ff56f14f8ee0163466d8d8e9caf423acb5948
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/f1ret-an-018.md
 ---
 
 Karim, 48, dies while working for an Ontario employer. He has been a member of its defined benefit plan for six years.

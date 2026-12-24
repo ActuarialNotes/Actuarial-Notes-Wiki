@@ -14,7 +14,7 @@ import {
  * an article's blocks.
  *
  * The choice is one for the whole app, like the figures' Hide
- * (`useFiguresCollapsed`): off by default, and Gentle until another strength
+ * (`useFiguresCollapsed`): off by default, and Strong until another strength
  * is picked. It is kept in the browser.
  */
 

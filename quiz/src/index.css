@@ -2966,17 +2966,17 @@ tr.fc-current { outline-offset: -2px; }
 }
 .spotlight > :not(section):not(h1, h2, h3, h4):not([data-spotlight]),
 .spotlight > section > :not(h1, h2, h3, h4):not([data-spotlight]) {
-  opacity: var(--spotlight-dim, 0.55);
+  opacity: var(--spotlight-dim, 0.16);
 }
 .spotlight > :not(section):not(h1, h2, h3, h4)[data-spotlight='near'],
 .spotlight > section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
-  opacity: min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3));
+  opacity: min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3));
 }
 .spotlight :is(h1, h2, h3, h4):not([data-spotlight]) {
-  color: hsl(var(--foreground) / var(--spotlight-dim, 0.55));
+  color: hsl(var(--foreground) / var(--spotlight-dim, 0.16));
 }
 .spotlight :is(h1, h2, h3, h4)[data-spotlight='near'] {
-  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3)));
+  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3)));
 }
 @media (prefers-reduced-motion: reduce) {
   .spotlight > *,

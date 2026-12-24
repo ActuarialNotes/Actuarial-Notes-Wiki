@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:b8bd9cea1e9f3179f5149c8db5ac7a3b7c4a4441520f724eee1255c09eed2818
+  content_hash: sha256:757760710fa3e7eb13b072ce2da260efe0aa4a14fbbffcae2c4ad3dd1b3214ed
   sources:
     - "CLHIA, Guideline G6: Illustrations, web page, sha256:cc89eebedc75ece555a1e60267c0930d38a9fbe9c6ddf9c38895615cd2e2c8c9 — https://www.clhia.ca/en-CA/Industry/clhia-guidelines/g06-illustrations"
     - "Investment Executive, The illustration standard we promised in 1996 — https://www.investmentexecutive.com/inside-track_/the-illustration-standard-we-promised-in-1996/"
@@ -48,6 +48,26 @@ A cash value with a level premium, a yearly charge and interest at rate $i$ grow
 > > - At 4%, it is $\$126{,}974$, or 10.8% less.
 > > - At the guaranteed 2%, it is $\$101{,}612$.
 > > - The customer should be told that $\$40{,}737$ of the first figure isn't guaranteed.
+
+## Sales concepts and policy loans
+
+A **supplementary illustration** takes values from a policy's illustration to show one use of the insurance, such as borrowing against the cash value to pay for retirement. G6 calls for it to:
+
+- come with the illustration that its values are taken from, and carry a prominent warning that it is incomplete without it
+- state which clients the concept suits, its assumptions and its risks
+- use comparable cash flows from the client, and a reasonable rate of return, in any comparison with another investment.
+
+If the concept uses a loan from a lender with the policy as security, the loan rate has to be reasonable beside the policy's rate. The presentation shows any extra security needed in every year. It also explains what happens if the loan rate is higher than assumed, if the lender calls the loan early, if the insured lives longer than expected, and if the loan passes the lender's limit.
+
+The guideline has rules for the document too. Every page of an illustration shows its number and the total number of pages. The document names the client, the insurer and the date, and at the point of sale the advisor. If the insurer's range of reasonable scenarios changes, new illustrations should use it within about 90 days.
+
+> [!example]- When does this loan need more security than the policy provides? {Example}
+> A client borrows $\$20{,}000$ at the start of each year, with interest added to the loan. The lender accepts a loan of up to 80% of the policy's cash value. After five years the cash value is $\$150{,}000$ in the primary scenario and $\$135{,}000$ in the less favourable one. The loan rate is 5% in the first and 7% in the second.
+>
+> > [!answer]-
+> > - Primary: the loan is $20{,}000 \times 1.05 \times \frac{1.05^5 - 1}{0.05} = \$116{,}038$, and the limit is $0.80 \times 150{,}000 = \$120{,}000$. The policy is enough.
+> > - Less favourable: the loan is $20{,}000 \times 1.07 \times \frac{1.07^5 - 1}{0.07} = \$123{,}066$, and the limit is $\$108{,}000$. The client has to find another $\$15{,}066$ of security.
+> > - The presentation should show both results, because the primary scenario alone hides the risk.
 
 ## The actuary's part
 

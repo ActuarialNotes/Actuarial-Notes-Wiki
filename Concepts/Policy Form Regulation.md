@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:080a76c4aa6b6f8e3a6bc495d99a2b49b57e46e9288f0007f3ff882ae27d18d4
+  content_hash: sha256:28a0ed7a7884e301b4834efb7545ce163058a685128499a76986bfa94d2d6a57
   sources:
     - "Ontario Insurance Act, ss. 110, 117, 174, 175, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
     - "IAIS Insurance Core Principles (December 2024), 19.5.1-19.5.5, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf"
@@ -128,15 +128,16 @@ An individual life policy has to state (section 175):
 - the conditions for reinstating the policy after it lapses
 - any options to surrender it for cash, take a loan, or convert it to paid-up or extended insurance.
 
-The policy, the application, any document attached at issue and any later amendment agreed in writing are the entire contract (section 174).
+The policy, the application, any document attached at issue and any later amendment agreed in writing are the entire contract (section 174). The Act applies despite any agreement to the contrary (section 172), so a policy's wording can't take away a right that the Act gives.
 
 **Rules that limit what the insurer can do**
 
 | Situation | Rule |
 | --- | --- |
 | A material fact wasn't disclosed (sections 183 and 184) | The insurer can void the contract. After two years in effect during the life insured's lifetime, it can do so only for fraud |
-| Age was misstated (section 186) | The insurance money becomes the amount that the same premium would have bought at the correct age |
-| The policy lapsed (section 189) | The insured can pay an overdue premium in the 30 days after the grace period. For two years, the insurer has to reinstate the policy if the insured applies, pays the overdue premiums with interest and proves insurability, unless the cash value was paid out |
+| Age was misstated (section 186) | The insurance money becomes the amount that the same premium would have bought at the correct age. If the contract has a maximum age and the person was over it when applying, the insurer can void the contract instead. It must act within 60 days of finding the error, in the first five years, while the person is alive |
+| A premium after the first is late (section 182) | The insured has 30 days to pay it, or longer if the contract says so. A death in that time is covered, and the insurer can deduct the premium |
+| The policy lapsed (section 189) | The insured can pay an overdue premium in the 30 days after the grace period. For two years, the insurer has to reinstate the policy if the insured applies, pays the overdue premiums with interest and proves insurability, unless the cash value was paid out or paid-up or extended insurance was taken |
 
 The two-year limit doesn't apply to disability benefits in a life policy.
 

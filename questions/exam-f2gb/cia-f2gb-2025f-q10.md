@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2gb
-  content_hash: sha256:dbb78184eed74e9a0d00289fcc4ce65a695956ab745761d2e75d94ce8b919a8d
+  content_hash: sha256:9df81ba22b4e5f339ac2a56d6c5930d4e43c8360f0317b29f4699e8131e781e8
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
     - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
@@ -125,7 +125,7 @@ With respect to the following balance sheet items, explain whether the item is d
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - In (ii), the answer gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). An amount held against future claims doesn't meet that test.
+> - In (ii), the answer gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). An amount held against future claims doesn't meet that test. It is deductible only as part of the policy reserve, to the extent that the liabilities in Income Tax Regulations 1404(3), for life, and 1400(3), for health, include it.
 
 ## Part c (2 points)
 
@@ -177,8 +177,9 @@ Calculate the potential deductible amount for tax purposes of the ERR reserve. P
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The limit used here, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1), which covers group life insurance only. For life it gives the least of a reasonable amount, 1,250 and 250, which is 250 ('000s).
-> - The rule doesn't support deducting the 400 for health. A health refund is deductible when it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1)), which the question doesn't say.
+> - The answer's limit, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1). It covers group life insurance only, so it can't support the 400 for health. For life it gives 250 ('000s), because 25% of the premium is 1,250.
+> - That limit is part of the base for the investment income tax (subsection 211.1(3) of the Act). It doesn't set the deduction from income. For taxation years beginning after 2022, the policy reserve that can be deducted is based on the IFRS 17 liabilities for remaining coverage and for incurred claims, under Regulation 1404(3) for life and 1400(3) for health. The refund reserve counts only to the extent that it is in those liabilities, which the question doesn't say.
+> - A refund that is paid, credited without condition or applied to premiums in the year or within 12 months after it is deductible in its own right (subsection 140(1), and subparagraph 138(3)(a)(v) for life).
 
 > [!quote]- Original answer (French)
 >

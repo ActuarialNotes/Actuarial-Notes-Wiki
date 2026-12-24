@@ -128,6 +128,8 @@ export interface TodaySessionInput {
 }
 
 export interface TodaySession {
+  /** Everything the session is built and drawn from has loaded. */
+  ready: boolean
   /** The reader's choice today. */
   choice: SessionChoice
   setMinutes: (minutes: SessionChoice, everyDay: boolean) => void
@@ -559,7 +561,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [missedToday, launching, launch])
 
   return {
-    choice, setMinutes, view, empty, options: shownOptions, launching, start,
+    choice, setMinutes, ready, view, empty, options: shownOptions, launching, start,
     intro: intro?.plan ?? null, introMinutes: intro?.minutes ?? 0, finishIntro,
     wrapUp, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
   }

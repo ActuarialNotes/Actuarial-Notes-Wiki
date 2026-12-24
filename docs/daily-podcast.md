@@ -36,6 +36,11 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
   falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
   lines and their words by length in characters, which can put a word a second or so off.
+- **The end**: once the last clip has run out, **Take today's quiz** is under the words, in the
+  popup and in focus mode (`components/podcast/TakeQuizButton.tsx`, the store's `ended`), and the
+  play button turns to an outline, so it is the one filled button. It ends the episode and starts
+  the exam's session on Today as Start does; a session already finished shows its finished card.
+  Playing or scrubbing back takes the button away.
 - **Gems** (`lib/podcastGems.ts`): hearing the day's episode to the end pays 20 gems, once a day
   per exam the reader has added (`claim_podcast_gems`,
   `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that

@@ -42,7 +42,7 @@ function fsa(code: string, number: string, variants?: readonly string[]): StoreE
  * PCPA where it is sat, after Exam 5; then the SOA's ASA exams and its
  * fellowship exams, in the order of the SOA's credential tracks
  * (`data/tracks.ts`). Read left to right, a body's strip of exam logos runs the
- * accent ramp from blue to red (`lib/examColors.ts`).
+ * accent ramp from blue to red, and the SOA's on round the wheel (`lib/examColors.ts`).
  */
 export const STORE_EXAMS: readonly StoreExam[] = [
   { key: 'P', name: 'Exam P', body: 'SOA', ladders: BOTH },

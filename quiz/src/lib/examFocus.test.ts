@@ -335,6 +335,17 @@ describe('switchDestination', () => {
     expect(switchDestination(at('/papers', '?topic=Exam+5'), null)).toEqual({ to: '/papers', replace: true })
   })
 
+  it('drops a page\'s Exam filter and what belonged to that exam, keeping its other filters', () => {
+    expect(switchDestination(at('/wiki/resources', '?exam=all'), null)).toEqual({ to: '/wiki/resources', replace: true })
+    expect(switchDestination(at('/wiki/resources', '?exam=Exam+7&exam=Exam+8&vintage=Fall+2025&year=2019&q=reserving'), null))
+      .toEqual({ to: '/wiki/resources?year=2019&q=reserving', replace: true })
+    // The exam in focus on an older sitting: the next exam opens on its newest.
+    expect(switchDestination(at('/wiki/resources', '?vintage=Fall+2025'), null)).toEqual({ to: '/wiki/resources', replace: true })
+    expect(switchDestination(at('/store', '?exam=CAS-6&region=6U&aisle=study'), null)).toEqual({ to: '/store?aisle=study', replace: true })
+    expect(switchDestination(at('/practice/history', '?exams=all&span=90'), null)).toEqual({ to: '/practice/history?span=90', replace: true })
+    expect(switchDestination(at('/wiki/resources', '?year=2019'), null)).toBeNull()
+  })
+
   it('is null wherever the page follows the focus by itself', () => {
     expect(switchDestination(at('/'), '/wiki/exam/Exam+FM-2+(SOA)')).toBeNull()
     expect(switchDestination(at('/dashboard'), '/wiki/exam/Exam+FM-2+(SOA)')).toBeNull()

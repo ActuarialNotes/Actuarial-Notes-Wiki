@@ -41,6 +41,21 @@ export function WikiLayout({ children }: { children: ReactNode }) {
   // own useEffect calls that populate pageTitle/pageTitleBadge/backLink on the
   // same initial mount — otherwise ordering between this effect and the page's
   // is unspecified and the page's values can get clobbered back to null.
+  // On a new page only: a change of query is the same page, which won't set them again
+  // (a filter ticked on Resources would lose the back arrow).
+  useLayoutEffect(() => {
+    setPageRefsState([])
+    setExamIdState(null)
+    setPageTitleState(null)
+    setPageIconState(null)
+    setPageTitleBadgeState(null)
+    setBackLinkState(null)
+    setHeaderBackState(null)
+    setIsInDevelopmentState(false)
+    setIsBetaState(false)
+    setGroundState(false)
+  }, [location.pathname])
+
   useLayoutEffect(() => {
     // Detect if this is a return to the same wiki page (e.g. coming back from another tab).
     // Read before saving so we can compare the previous location against the current one.
@@ -57,17 +72,6 @@ export function WikiLayout({ children }: { children: ReactNode }) {
         sessionStorage.setItem('wiki:last-path', location.pathname + location.search)
       } catch { /* ignore */ }
     }
-
-    setPageRefsState([])
-    setExamIdState(null)
-    setPageTitleState(null)
-    setPageIconState(null)
-    setPageTitleBadgeState(null)
-    setBackLinkState(null)
-    setHeaderBackState(null)
-    setIsInDevelopmentState(false)
-    setIsBetaState(false)
-    setGroundState(false)
 
     // Only close the popup when genuinely navigating to a different page within
     // the wiki. On a return visit (same pathname, component remounted) the popup

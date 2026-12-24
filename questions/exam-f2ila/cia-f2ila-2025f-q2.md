@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Mortality
 points: 6
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f2ila
+  last_checked_by: agent:validate-v1
   content_hash: sha256:22bb27e33ae258174e4d5c3af0a272d40d5e8df850c3a7c524116c8a2eaf348d
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q2, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"

@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f2ila
+  last_checked_by: agent:validate-v1
   content_hash: sha256:466d696d17656b1889e948e0e830ebbf6f937e776005c81e28e57e7d43f8c657
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q6, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"

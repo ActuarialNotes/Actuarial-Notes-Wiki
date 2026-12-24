@@ -1,6 +1,6 @@
 {
  "q1a": {
-  "source_sha256": "dd5caf148b848d252fd3d4d08e919f962b19ca1a05d3833bc09178b0147d31b5",
+  "source_sha256": "af8d52f237c7930275b446a5148d876327510f3dcd6814980b582e6719752ab1",
   "reviewed": false,
   "errors": [
    "The table's Sharpe (beta) column divides each return over the risk-free rate by the asset class's volatility, which gives the ordinary Sharpe ratio: 0.328, 0.428, 0.294, 0.376, 0.460, 0.468, 0.396 and 0.367 for A to H. Dividing by beta, as the column's heading suggests, gives 0.055, 0.022, 0.015, 0.031, 0.025, 0.033, 0.031 and 0.028."

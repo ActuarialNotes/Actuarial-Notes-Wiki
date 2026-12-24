@@ -78,3 +78,13 @@ created: 2026-12-24
 - checks_run: part b: 16 credibility factors, 16 ratios and 16 numbers of claims recomputed; one ratio in the note corrected by this checker, so the new note needs a check by someone else
 - sources_checked: CIA Exam F2ILA Fall 2025 paper, Q2, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf; CIA Exam F2ILA Fall 2025 sample solutions, Q2, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf; CIA Exam F2ILA Fall 2025 sample solutions workbook, Q2 tabs, sha256:fe8d47be4a752ab97abfeb4f7e7c441effd0dfe956fa7013845b43c08ed8787c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2ILA%20Sample%20solutions.xlsx
 - note: An independent second check by someone who did not write the notes: the noted parts were worked from the published paper and workbook before the notes were read, then every sentence and figure of each note was compared with that work.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:47Z/4d81
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Part (b): the 7,373 claims, 16 credibility factors, 16 weighted ratios and 16 numbers of claims worked from the paper's tables. All 48 figures in the note agree. Checked by an agent who wrote none of this question or its notes, and who worked the part before reading the note.
+- sources_checked: CIA Exam F2ILA Fall 2025 paper, Q2, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf; CIA Exam F2ILA Fall 2025 sample solutions, Q2, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf; CIA Exam F2ILA Fall 2025 sample solutions workbook, Q2 tabs, sha256:fe8d47be4a752ab97abfeb4f7e7c441effd0dfe956fa7013845b43c08ed8787c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2ILA%20Sample%20solutions.xlsx

@@ -13,10 +13,10 @@ wiki_link:
   - Concepts/Underwriting
 points: 8
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f2ila
+  last_checked_by: agent:validate-v1
   content_hash: sha256:eeeea24bfce3e27f6158de64a1673bda5c48fbcfd5ca70c10229ab53cd753723
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q3, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"

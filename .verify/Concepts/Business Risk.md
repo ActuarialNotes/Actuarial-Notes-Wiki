@@ -191,3 +191,21 @@ created: 2026-10-18
 - status_set: in_review
 - checks_run: The section on a life insurer was checked: all five causes are in the guidance, and the $28 million, $12.6 million and $5.4 million recomputed. That guaranteed premiums prevent repricing is the page's own reasoning, consistent with the guidance, which lists premium changes on policies in force only for adjustable products. The page's older text was not checked in this pass, so the page stays in review.
 - sources_checked: CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:47Z/4d81
+- date: 2026-12-24
+- resolves: F-007
+- status: resolved
+- note: The clause was removed. The sentence now opens with the strategic risk itself.
+
+## [C-006] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:47Z/4d81
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: The corrected first sentence of the section on a life insurer was read. The rest of that section was checked earlier today. The page's older text has not been checked since it last changed, so the page stays in review.
+- sources_checked: CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007

@@ -772,9 +772,10 @@ FILLED_ABOVE = {"cia-f3ila-april-2025-paper": {"Q1a"}, "cia-f1ila-june-2025-pape
                 "cia-f1ret-june-2025-paper": {"Q4e"}}
 
 
-def filled_above(answer_ws, solution_ws) -> dict:
+def filled_above(answer_ws, solution_ws, own_labels: bool = False) -> dict:
     """The question's table as the participant filled it in: the rows with a cell the blank
-    sheet leaves empty, labelled in the blank (English) sheet's words, and the rows heading them."""
+    sheet leaves empty, and the rows heading them, labelled in the blank (English) sheet's
+    words, or (`own_labels`) in the words of the sheet the participant used."""
     blank = _cells(answer_ws)
     filled, mark = sheet_split(solution_ws)
     new = {k: v for k, v in filled.items() if mark and k[0] < mark and k not in blank}
@@ -784,7 +785,8 @@ def filled_above(answer_ws, solution_ws) -> dict:
     top, last = min(rows), max(rows)
     while any((top - 1, c) in blank for c in range(1, 40)) and any(r == top - 1 and c > 2 for r, c in blank):
         top -= 1
-    return {k: v for k, v in blank.items() if top <= k[0] <= last} | new
+    labels = filled if own_labels else blank
+    return {k: v for k, v in labels.items() if top <= k[0] <= last} | new
 
 
 def _past_marker(cells: dict, above: dict, mark: int) -> dict:
@@ -873,7 +875,7 @@ def fill_tabs(text: str, solution_tabs: dict, answer_tabs: dict, warnings: list[
             return f"*The CIA's answer is on a worksheet tab, “{m.group(1)}”, that the workbook it published doesn't have.*"
         md = render_cells(added_cells(answer_tabs.get(key), sol))
         if key in above and key in answer_tabs:
-            md = f"{render_cells(filled_above(answer_tabs[key], sol))}\n\n{md}".strip()
+            md = f"{_table(filled_above(answer_tabs[key], sol, has_french(md)))}\n\n{md}".strip()
         return (money(md) if escape else md) or m.group(0)
 
     return SEE_TAB_RE.sub(swap, text)

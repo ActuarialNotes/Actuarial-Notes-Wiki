@@ -392,6 +392,7 @@ class FilledAboveTest(unittest.TestCase):
         blank, solution = sheet(False), sheet(True)
         self.assertEqual(ce.render_cells(ce.filled_above(blank, solution)),
                          "| Asset class | Beta |\n|---|---|\n| Bonds | 0.14 |")
+        self.assertIn("| Obligations | 0.14 |", ce.render_cells(ce.filled_above(blank, solution, own_labels=True)))
         self.assertEqual(ce.filled_above(blank, blank), {})
 
 

@@ -78,3 +78,13 @@ created: 2026-12-24
 - checks_run: part d: the answer compared with the dividend methods in Mechanics of Dividends; the note rewritten by this checker, so it needs a check by someone else
 - sources_checked: CIA Exam F2ILA Fall 2025 paper, Q6, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf; CIA Exam F2ILA Fall 2025 sample solutions, Q6, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf; Society of Actuaries, Mechanics of Dividends (2022), section 2.3.1, p. 9, and the experience premium formula, p. 13, sha256:09bedebb06253858d6bdc703c82e2b995229c328c467a535b486edb53a0550c0 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/mechanics-dividends.pdf
 - note: An independent second check by someone who did not write the notes: the noted parts were worked from the published paper and workbook before the notes were read, then every sentence and figure of each note was compared with that work.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:47Z/4d81
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Part (d): the two methods read in Mechanics of Dividends, sections on common dividend methods and the experience premium formula. The answer chooses no method and reverses the second term, as the note says. Its statement that only the investment factor is updated agrees with the paper, and the note no longer disputes it. Checked by an agent who wrote none of this question or its notes, and who worked the part before reading the note.
+- sources_checked: CIA Exam F2ILA Fall 2025 paper, Q6, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf; CIA Exam F2ILA Fall 2025 sample solutions, Q6, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf; Society of Actuaries, Mechanics of Dividends (2022), section 2.3.1, p. 9, and the experience premium formula, p. 13, sha256:09bedebb06253858d6bdc703c82e2b995229c328c467a535b486edb53a0550c0 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/mechanics-dividends.pdf

@@ -4,10 +4,10 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:714e1751f4738824c4aff44b332e65ad909dfbfcaa4b3cbe1908d6cff45c54d8
+  content_hash: sha256:4d43ef7c7507de98b815f18c70a2544d46e78be9b7c955119e8a88fa42798a76
   sources:
     - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
-  open_findings: 3
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Business Risk.md
 ---
@@ -45,7 +45,7 @@ Broadly, business risk is the total risk to the plan from every source in the [[
 
 ## Strategic risk at a life insurer
 
-A life insurer has no underwriting cycle to manage, and its strategic risk is mostly about how much it sells, what it sells and through whom. The CIA's guidance on [[FCT|financial condition testing]] names these causes:
+A life insurer's strategic risk is mostly about how much it sells, what it sells and through whom. The CIA's guidance on [[FCT|financial condition testing]] names these causes:
 
 | Cause | What it does |
 | --- | --- |

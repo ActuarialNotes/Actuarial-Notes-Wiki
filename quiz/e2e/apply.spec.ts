@@ -298,7 +298,7 @@ test.describe('apply', () => {
       localStorage.setItem('quiz.browserExams', JSON.stringify([{ exam_id: 'CAS-5', status: 'completed', target_date: null }]))
     })
     await page.goto('/apply/jobs')
-    // Set for you: Exam 5 points to property and casualty, so the map opens on it, saying why.
+    // Set for you: Exam 5 points to property and casualty, so the map opens on it; the Filter popup says why.
     await expect(page).toHaveURL(/area=pc/)
     await expect(page.getByTestId('jobs-filter')).toHaveText('Property and casualty')
     await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs in 2 cities · 3 new')

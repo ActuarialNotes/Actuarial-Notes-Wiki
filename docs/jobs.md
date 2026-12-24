@@ -252,8 +252,8 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   and no exams the list is Newest and there is no sort button.
 - **Set for you**: until the reader picks a filter themselves, the list opens on the one their
   exams suggest (`suggestedFilter`: the first of `readerLevels`, and the area when `readerAreas`
-  names one), letting go of the area, then the level, rather than leave the list empty. A line under
-  the chips and the Filter popup say so ("Set from your exams: 2 passed, studying MAS-I"); once the
+  names one), letting go of the area, then the level, rather than leave the list empty. The Filter
+  popup says so ("Set from your exams: 2 passed, studying MAS-I"), the list doesn't; once the
   reader changes it, their choice is kept (`actuarial_jobs_filter_v1`, an empty one included) and
   opens next time, the suggestion offered as *Use it*. A filter in the address always wins.
 - **Filter** picks one level and one practice area, each choice showing how many postings it would

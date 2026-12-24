@@ -1108,7 +1108,6 @@ export default function Jobs() {
                 </button>
               </div>
             )}
-            {auto && filtered && !hqTab && <p className="px-1 text-sm font-medium" data-testid="jobs-auto">{suggestionLine(exams)}</p>}
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
                 {(['all', 'saved', 'applied'] as const).map(tab => (

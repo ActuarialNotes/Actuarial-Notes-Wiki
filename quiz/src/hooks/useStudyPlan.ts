@@ -27,6 +27,7 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { useExamProgress } from '@/contexts/examProgress'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { sameVacation, vacationSignature } from '@/lib/studyVacation'
+import { useLearningPath } from '@/hooks/useLearningPath'
 import { askableSyllabus } from '@/lib/bankConcepts'
 import unaskable from 'virtual:unaskable-concepts'
 
@@ -78,6 +79,7 @@ export function useStudyPlan(
   const [config, setConfig] = useState<StudyPlanConfig>(() =>
     examId ? loadStudyPlanConfig(examId) : DEFAULT_CONFIG
   )
+  const learning = useLearningPath(syllabus?.examId ?? null, config.targetStrengthLevel === 'strong_path')
   const [plan, setPlan] = useState<StudyPlan | null>(null)
   const [loading, setLoading] = useState(true)
   const [tick, setTick] = useState(0)
@@ -189,6 +191,13 @@ export function useStudyPlan(
       return
     }
 
+    // The Recommended path is a chunk of its own: wait for it, and keep a
+    // regenerate() asked for meanwhile.
+    if (learning.loading) {
+      forceRegenRef.current = force
+      return
+    }
+
     // 3. Generate fresh using the latest mastery snapshot (via ref, not reactive
     //    dep) and persist to both localStorage and the server. The plan resolves
     //    each level-up against its own syllabus (by display name or page name),
@@ -198,14 +207,17 @@ export function useStudyPlan(
     // concept no question tests would stay New and hold its slot every day
     // (lib/bankConcepts.ts). An exam with no bank keeps every concept.
     const fresh = generateStudyPlan({
-      examId, syllabus: askableSyllabus(syllabus, unaskable), masteryRecords: masteryRef.current, config: lined, examDate, todaysLevelUps,
+      examId, syllabus: askableSyllabus(syllabus, unaskable), masteryRecords: masteryRef.current, config: lined, examDate, todaysLevelUps, path: learning.path,
     })
-    saveCachedStudyPlan(fresh)
-    updateStudyPlanCache(examId, fresh).catch(() => { /* best-effort */ })
+    // Without its path the plan is in syllabus order: shown, but not kept as today's.
+    if (!learning.failed) {
+      saveCachedStudyPlan(fresh)
+      updateStudyPlanCache(examId, fresh).catch(() => { /* best-effort */ })
+    }
     setPlan(fresh)
     setLoading(false)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examId, syllabus?.examId, masteryLoading, config, examDate, tick, serverPlanKey])
+  }, [examId, syllabus?.examId, masteryLoading, config, examDate, tick, serverPlanKey, learning.loading])
 
   const updateConfig = useCallback((next: Partial<StudyPlanConfig>) => {
     if (!examId) return

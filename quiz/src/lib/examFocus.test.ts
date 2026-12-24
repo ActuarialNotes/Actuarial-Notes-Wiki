@@ -4,7 +4,7 @@ import { TRACKS } from '../data/tracks'
 import {
   addExamBody, addExamSections, addressFocus, browserExamsToMerge, daysAwayLabel, daysLeftLabel, daysUntil,
   focusOnLoad, isUsableExamDate, nearestSittingExam, offeredSittings, parseBrowserExams, parseStoredFocus,
-  passedExams, readerExams, variantForBankLabel, groupRegionalExams, regionLabel, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
+  passedExams, readerExams, variantForBankLabel, groupRegionalExams, regionLabel, resolveFocus, seriesRuns, switchDestination, switcherRows, variantForPage, type ExamPage,
 } from './examFocus'
 
 const page = (examId: string, examLabel = `Exam ${examId}`, examTopic = 'Topic'): ExamPage =>
@@ -234,6 +234,19 @@ describe('Add an exam', () => {
     const fsa = sections.find(s => s.track === 'FSA')!
     expect(fsa.rows.map(r => r.examId)).toEqual(['GH-101'])
     expect(fsa.development.map(r => r.examId)).toEqual(['DMAC'])
+  })
+
+  it('names the series a fellowship exam belongs to, and none for an associateship\'s', () => {
+    const fsaPages = ['P-1', 'CP-311', 'CP-312', 'CFE-101', 'CFE-201', 'GH-101'].map(id => page(id))
+    const sections = addExamSections('SOA', TRACKS, fsaPages, {}, {}, name)
+    const runs = (track: string) => seriesRuns(sections.find(s => s.track === track)!.rows, r => r.series)
+      .map(run => [run.series, run.items.map(r => r.examId)])
+    expect(runs('ASA')).toEqual([[null, ['P-1']]])
+    expect(runs('FSA')).toEqual([
+      ['Cross Practice', ['CP-311', 'CP-312']],
+      ['Corporate Finance and ERM', ['CFE-101', 'CFE-201']],
+      ['Group and Health Insurance', ['GH-101']],
+    ])
   })
 
   it('lists an exam once per body, and a regional exam by page', () => {

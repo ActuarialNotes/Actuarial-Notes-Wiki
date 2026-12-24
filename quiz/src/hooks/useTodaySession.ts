@@ -27,6 +27,7 @@ import {
   DEFAULT_SESSION_LENGTH,
   PLAN_LENGTH,
   SESSION_CHOICES,
+  askableSession,
   buildSession,
   isSessionChoice,
   learnCandidates,
@@ -60,9 +61,10 @@ import { focusFirst } from '@/lib/analyticsInsights'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { readTodayConcepts, todaySessionKey } from '@/lib/todayConcepts'
 import type { SessionQuizPlan } from '@/lib/sessionIntro'
-import { drawSessionQuiz, movableConcepts, rightToday, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
+import { drawSessionQuiz, movableConcepts, questionsRightToday, rightToday, settledConcepts, type QuestionHistory } from '@/lib/sessionDraw'
 import { useTodayResults } from '@/hooks/useTodayAnsweredQuestions'
 import { creditedLinks, localAnsweredAt } from '@/lib/masteryCredit'
+import { hasCriticalFinding } from '@/lib/verification'
 
 export const SESSION_LENGTH_KEY = 'actuarial_session_length_v1'
 /** Outstanding misses read for Fix: everything waiting, bounded. */
@@ -197,8 +199,11 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [attempts, userId, todayAnsweredIds])
 
   const pace = paceForExam(examLabel)
+  // Only questions a quiz can serve: one withheld for an open critical finding
+  // is dropped when the quiz opens (`filterQuestions`), and a concept drawn on
+  // it would never be asked.
   const examQuestions = useMemo(
-    () => (examLabel ? questions.filter(q => q.exam === examLabel && !q.off_syllabus) : []),
+    () => (examLabel ? questions.filter(q => q.exam === examLabel && !q.off_syllabus && !hasCriticalFinding(q.verification)) : []),
     [questions, examLabel],
   )
   const secondsEach = useMemo(() => {
@@ -272,6 +277,8 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // question right always finishes what it covers.
   const todayResults = useTodayResults()
   const rightTodaySet = useMemo(() => rightToday(examQuestions, todayResults), [examQuestions, todayResults])
+  // A miss put right today is fixed whether or not the account has it yet.
+  const fixedToday = useMemo(() => questionsRightToday(todayResults), [todayResults])
 
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
@@ -413,8 +420,14 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
 
   useEffect(() => {
     if (!ready || empty) return
-    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) build(choice)
-  }, [ready, empty, stored, today, choice, build, planQuestions])
+    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) { build(choice); return }
+    if (!key || quizzable.size === 0) return
+    const kept = askableSession(stored, name => quizzable.has(name.toLowerCase()))
+    if (kept === stored) return
+    if (sessionIsEmpty(kept)) { build(choice); return }
+    setStored(kept)
+    try { localStorage.setItem(key, JSON.stringify(kept)) } catch { /* private window */ }
+  }, [ready, empty, stored, today, choice, build, planQuestions, key, quizzable])
 
   const setMinutes = useCallback((next: SessionChoice, everyDay: boolean) => {
     setEmpty(false)
@@ -426,13 +439,13 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) return null
     return readSession(stored, {
       // Until the misses have loaded nothing reads as fixed.
-      isOutstanding: id => mistakesLoading || mistakeById.has(id),
+      isOutstanding: id => !fixedToday.has(id) && (mistakesLoading || mistakeById.has(id)),
       answeredToday: id => todayAnsweredIds.has(id),
       conceptAttempted: name => attemptedToday.has(name.toLowerCase()),
       conceptAchieved: name => achievedToday.has(name.toLowerCase()) || settledToday.has(name.toLowerCase()) || rightTodaySet.has(name.toLowerCase()),
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
-  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday, rightTodaySet])
+  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday, rightTodaySet, fixedToday])
 
   /**
    * What Start would draw now from what is left of the session: the same
@@ -518,13 +531,26 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // Set before the draw's module is fetched: `launching` and `intro` are only
   // set once it arrives, so a second tap meanwhile would launch twice.
   const startingRef = useRef(false)
+  // Start pressed while the bank or the record is still loading waits for them:
+  // drawn without the bank, the quiz would hold the misses alone, and getting
+  // all of it right would leave Learn and Review open.
+  const [waiting, setWaiting] = useState(false)
+  useEffect(() => { setWaiting(false) }, [key])
   const start = useCallback(() => {
     if (!view || launching || intro || startingRef.current) return
+    if (!ready) { setWaiting(true); return }
     const { fixIds, concepts, askable, learnAskable, count, fill, input } = drawInput(view)
     if (fixIds.length === 0 && askable.length === 0) {
       // An exam with no question bank: the session is its reading.
       const first = concepts[0] ?? sessionWalk(view)[0]
       if (first) openConcept(first)
+      return
+    }
+    if (examQuestions.length === 0) {
+      // The bank didn't load here: the quiz screen loads it again and covers
+      // every concept named, so none is left out.
+      const learn = new Set(view.steps.filter(s => s.kind === 'learn').flatMap(s => s.items.map(i => i.key)))
+      launch(fixIds, concepts, concepts.filter(c => learn.has(c)), count)
       return
     }
     // The quiz is drawn here, so the intro can show the draw that is then asked.
@@ -538,7 +564,12 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       if (hasIntro(plan)) setIntro({ plan, minutes, go })
       else go()
     }, () => { startingRef.current = false; launch(fixIds, askable, learnAskable, count) })
-  }, [view, launching, intro, drawInput, launch, openConcept, secondsEach])
+  }, [view, launching, intro, drawInput, launch, openConcept, secondsEach, ready, examQuestions.length])
+  useEffect(() => {
+    if (!waiting || !ready) return
+    setWaiting(false)
+    start()
+  }, [waiting, ready, start])
   const finishIntro = useCallback(() => {
     if (!intro) return
     intro.go()
@@ -561,7 +592,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   }, [missedToday, launching, launch])
 
   return {
-    choice, setMinutes, ready, view, empty, options: shownOptions, launching, start,
+    choice, setMinutes, ready, view, empty, options: shownOptions, launching: launching || waiting, start,
     intro: intro?.plan ?? null, introMinutes: intro?.minutes ?? 0, finishIntro,
     wrapUp, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
   }

@@ -391,6 +391,19 @@ export function sessionIsEmpty(session: StoredSession): boolean {
   return session.fix.length + session.learn.length + session.review.length === 0
 }
 
+/**
+ * A kept session without the concepts no question can ask, or the session
+ * itself when there are none. Such a concept can never be got right, so it
+ * would hold the day open for good. It gets in when the session was built
+ * while the question bank couldn't be loaded.
+ */
+export function askableSession(session: StoredSession, askable: (name: string) => boolean): StoredSession {
+  const learn = session.learn.filter(askable)
+  const review = session.review.filter(askable)
+  if (learn.length === session.learn.length && review.length === session.review.length) return session
+  return { ...session, learn, review }
+}
+
 export function sessionFromStored(raw: unknown): StoredSession | null {
   if (!raw || typeof raw !== 'object') return null
   const v = raw as Partial<StoredSession>

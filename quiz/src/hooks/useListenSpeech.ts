@@ -72,7 +72,7 @@ function pickEnglishVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
 /**
  * Controller for the Listen view. Plays the given speech segments and reports
  * the token index currently being spoken. A concept with a recorded voice-over
- * (`recorded`) plays that, the highlight following the audio's clock; otherwise
+ * (`recorded`, which ListenView passes for a Pro reader alone) plays that, the highlight following the audio's clock; otherwise
  * Pro users get Google Cloud TTS (with SSML mark timepoints) and everyone else
  * (and any failure of either) uses the browser's Web Speech API with
  * word-boundary highlighting.

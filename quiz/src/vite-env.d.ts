@@ -114,6 +114,13 @@ declare module 'virtual:fact-check-coverage' {
   export default rows
 }
 
+declare module 'virtual:learning-paths' {
+  import type { LearningPaths } from '@/lib/learningPath'
+  /** What each exam's Recommended path is worked out from, by wiki exam id (lib/learningPath.ts). */
+  const paths: LearningPaths
+  export default paths
+}
+
 declare module 'virtual:unaskable-concepts' {
   import type { UnaskableConcepts } from '@/lib/bankConcepts'
   /** Each syllabus's concepts its bank can't ask, by wiki exam id — see lib/bankConcepts.ts. */

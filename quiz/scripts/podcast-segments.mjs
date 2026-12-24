@@ -81,10 +81,12 @@ const CLIP_KBPS = 48
 const CLIP_ENCODING = `${CLIP_KBPS}k`
 // The voice that reads a formula box, so an equation is heard as one
 // (docs/daily-podcast.md, "The voice"). Changing it re-records every clip.
-const FORMULA_VOICE = 'bf_emma'
+export const FORMULA_VOICE = 'bf_emma'
 // How far LAME's encoder delay moves the audio in a clip (measured: a click
 // at 1.000 s in the WAV plays at 1.026 s in the MP3). Added to every timing.
 const ENCODER_DELAY = 0.026
+
+// Exported pieces are shared with the Listen recorder (listen-recording.mjs sync).
 
 // ── The app's own code ──────────────────────────────────────────────────────
 
@@ -113,7 +115,7 @@ async function loadApp() {
   return import(pathToFileURL(outfile).href)
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const [command, ...rest] = argv
   const positional = []
   const flags = {}
@@ -127,7 +129,7 @@ function parseArgs(argv) {
   return { command, positional, flags }
 }
 
-async function conceptPages() {
+export async function conceptPages() {
   const dir = path.join(VAULT, 'Concepts')
   const pages = []
   for (const file of (await readdir(dir)).sort()) {
@@ -173,7 +175,7 @@ function isClipFile(file) {
 // The service-role credential, as Supabase wants it sent. A legacy key is a
 // JWT and goes in both headers; a new secret key (`sb_secret_…`) is not a JWT
 // and goes in `apikey` alone — the gateway turns it into the service role.
-function authHeaders(key) {
+export function authHeaders(key) {
   return key.startsWith('sb_') ? { apikey: key } : { Authorization: `Bearer ${key}`, apikey: key }
 }
 
@@ -329,7 +331,7 @@ function addDays(iso, days) {
 }
 
 /** Concepts on Pro readers' plans over the next week, soonest first: [names for briefs, names for refreshers]. */
-async function planConcepts(app) {
+export async function planConcepts(app) {
   const base = (process.env.SUPABASE_URL ?? '').replace(/\/+$/, '')
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!base || !key) throw new Error('--plans needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.')
@@ -361,7 +363,7 @@ async function planConcepts(app) {
 
 // ── Voices ──────────────────────────────────────────────────────────────────
 
-async function kokoroVoice() {
+export async function kokoroVoice() {
   const model = process.env.KOKORO_MODEL
   const voices = process.env.KOKORO_VOICES
   if (!model || !voices) throw new Error('Set KOKORO_MODEL and KOKORO_VOICES to the Kokoro model files.')

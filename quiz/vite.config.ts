@@ -40,6 +40,7 @@ import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
 import { buildTeamMedia } from './src/lib/teamMedia'
+import { buildLearningPaths } from './src/lib/learningPathBuild'
 import { attachQuestions, buildKnowledgeGraph, layoutGraph, type GraphPage, type GraphQuestion } from './src/lib/knowledgeGraph'
 import { buildCoverage, verificationStatusOf } from './src/lib/factCheckCoverage'
 
@@ -715,7 +716,7 @@ async function collectTeamMedia() {
 // resource page, the links between them, and the whole vault laid out once from
 // a fixed seed, so the map is the same on every visit. Read only by the graph's
 // lazy page.
-async function collectKnowledgeGraph() {
+async function collectVaultLinks() {
   const pages: GraphPage[] = []
   const conceptDir = path.join(REPO_ROOT, 'Concepts')
   for (const name of await readdir(conceptDir).catch(() => [] as string[])) {
@@ -731,7 +732,30 @@ async function collectKnowledgeGraph() {
       if (isResourcePage(repoPath, markdown)) pages.push({ path: repoPath, markdown })
     }
   }
-  const { paths, links, dir } = buildKnowledgeGraph(pages)
+  return buildKnowledgeGraph(pages)
+}
+
+// What the study plan needs of the map's Recommended path (lib/learningPath.ts):
+// each exam's concepts, their scores and the links between them.
+async function collectLearningPaths() {
+  return buildLearningPaths(await collectExamSyllabi(), await collectVaultLinks())
+}
+
+function learningPathsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:learning-paths'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'learning-paths',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectLearningPaths()))})`
+    },
+  }
+}
+
+async function collectKnowledgeGraph() {
+  const { paths, links, dir } = await collectVaultLinks()
   const { x, y } = layoutGraph(paths.length, links)
   // The practice questions join after the layout, each beside its concepts, so the
   // pages' map is the same with them or without. A question no quiz may serve
@@ -1340,7 +1364,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

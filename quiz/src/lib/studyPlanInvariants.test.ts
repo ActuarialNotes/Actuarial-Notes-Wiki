@@ -737,7 +737,7 @@ describe('study plan — every exam page in the vault', () => {
     setLocalTime('2026-06-01', 8)
     const today = todayISO()
     for (const days of [7, 45, 120]) {
-      for (const strategy of ['strong_all', 'strong_key'] as const) {
+      for (const strategy of ['strong_all', 'strong_key', 'strong_path'] as const) {
         const config: StudyPlanConfig = { targetReadyDate: addDays(today, days), targetStrengthLevel: strategy, planStartDate: today, restWeekdays: [0] }
         generateChecked({ syllabus, masteryRecords: [], config, examDate: addDays(today, days + 5) }, `${file} ${days}d ${strategy}`)
         const r = mulberry32(days)

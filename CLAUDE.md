@@ -235,7 +235,8 @@ before touching that area**:
 - `docs/study-plan-generation.md` — how daily study plans are scheduled/paced/cached,
   implemented in `quiz/src/lib/studyPlan.ts`. The *order* concepts are introduced in lives
   next door in `lib/studyPlanOrder.ts` — syllabus order, or heaviest topic first when the
-  strategy is *Heaviest topics first*. Never alphabetical: on a fresh account every concept is
+  strategy is *Heaviest topics first*, or the knowledge graph's
+  learning order when it is *Recommended path* (`lib/learningPath.ts`, `virtual:learning-paths`). Never alphabetical: on a fresh account every concept is
   New, so that tiebreak *is* the plan. Today's **Edit plan** opens *Your plan*
   (`components/today/PlanSheet.tsx`): the setup's steps as rows, **Refresh plan**, and **Study
   vacation**: weekdays and dates the plan books nothing on (`lib/studyVacation.ts`, read by
@@ -972,8 +973,9 @@ before touching that area**:
   `initialize`-handshake ones before it), and the mirrors kept in step with the app by tests. Read
   before touching anything under `quiz/api/_mcp/`, `quiz/api/mcp.js`, `lib/knowledgeBase.ts` or
   `quiz/skills/`.
-- `docs/listen-recordings.md` — **Listen recordings**: a pre-made ElevenLabs voice-over for a
-  concept page that the Listen view plays instead of the browser voice, with the same
+- `docs/listen-recordings.md` — **Listen recordings** (Pro): a whole concept page read in the daily
+  podcast's voices, recorded nightly (`listen-recording.mjs sync`, `.github/workflows/listen-recordings.yml`:
+  Pro plans' next 7 days first, up to a storage limit), which Listen plays instead of the browser voice, with the same
   word-by-word highlight (read off the audio clock from per-token start times). One script —
   `lib/listenTokens.ts` → `lib/mathSpeech.ts` (equations in spoken English) →
   `lib/listenNarration.ts` — feeds every voice; `scripts/listen-recording.mjs` makes
@@ -1927,7 +1929,7 @@ Other important `lib/` modules:
   review (`SessionSupply.more`). **A length in minutes is a quiz of N questions**: the quiz covers every concept first and then adds more questions on the same concepts up to the count. **Today's plan is not padded** (2026-12-07): its quiz stops once every concept is covered, the misses counting for the concepts they are on, and the card's minutes and the plan row's question count are that draw's (`StoredSession.questions`, `SessionOption.questions`); the length sheet prints each row's questions and what they are (`questionsLine`, `countsSummary`). A free reader's are the next New concepts in syllabus order
   and the concepts closest to stepping down (`learnCandidates`, `reviewCandidates`). The session
   is **built once a day and kept in the browser** (`StoredSession`, by `hooks/useTodaySession.ts`)
-  and read against the day (`readSession`): finished when everything has been tried. A concept is ticked when an answer today moved its level, or when its latest answer today, on a question crediting it, was right (`rightToday` in `lib/sessionDraw.ts`, over each answer's result kept per day by `appendTodayResults` in `lib/dailyProgressStore.ts`): a question answered again the same day moves no level, and without this a reader who got every question right was left with concepts open. Start hands
+  and read against the day (`readSession`): finished when everything has been got right, or tried and wrapped up. A concept is ticked when an answer today moved its level, or when its latest answer today, on a question crediting it, was right (`rightToday` in `lib/sessionDraw.ts`, over each answer's result kept per day by `appendTodayResults` in `lib/dailyProgressStore.ts`): a question answered again the same day moves no level, and without this a reader who got every question right was left with concepts open. **Everything answered right, or put right after a miss, always finishes the day** (`sessionCompletesVault.test.ts`, `e2e/today-completes.spec.ts`): Start pressed before the bank has loaded waits for it (without the bank the quiz held the misses alone), a miss in Fix mistakes is fixed when its latest answer today is right, without waiting for the account (`questionsRightToday`), a miss got right on the similar question queued after it counts as put right for today (`similarOf` in the quiz store, `withCorrections`), and a concept no question can ask is dropped from a kept session (`askableSession`). Start hands
   the misses and the concepts to the quiz builder (`storeSessionMistakes` with `concepts`), whose
   autostart launches one quiz. Also here: the week row (`weeksAround`: it scrolls a week at a time,
   from the first day studied to the exam date) and what the card shows for a day picked in it,
@@ -2015,7 +2017,7 @@ Other important `lib/` modules:
   `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
   `windowWeeks` in `lib/planSetup.ts`). With Pro the flow goes on to the plan's own questions —
   **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
-  and **How do you want to study?** (syllabus order or heaviest topics first) — saves them as the
+  and **How do you want to study?** (Recommended path, syllabus order or heaviest topics first) — saves them as the
   exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
   date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A free
   reader's flow ends at the date: there is no plan to pace. A **visitor's exams live in the browser**
@@ -2176,7 +2178,9 @@ Other important `lib/` modules:
   (`pacing`); a quiz's score **by difficulty** (`scoreByDifficulty`, `difficultyHeadline`), which
   no screen draws since the results were rebuilt (its one caller, `ConceptCoverageSection`, is
   unused; Today's Analytics screen reads only the module's `DIFFICULTY_LABEL`); and the
-  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **Biggest win**
+  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **one question** the
+  overlay leads with, above the figures (`focusQuestion`, `components/today/FocusQuestion.tsx`;
+  every Practice button in Analytics starts one question, never a set), the **Biggest win** it is drawn from
   (`biggestWin`: a section's marks lost shared among the concepts its misses were on; its misses
   also go first in Today's Fix mistakes, `winConcept` → `focusFirst` in `useTodaySession`), the
   questions *Missed more than once*, the slowest answers, and a section's **Learning Objectives**
@@ -2771,6 +2775,8 @@ modules that read directly from the repo root:
   config runs the Listen pipeline to make it, which is why `listenTokens.ts` and what it imports
   use relative imports and read no Vite env (`stripFrontmatter` / `BREADCRUMB_RE` live in
   `wikiParser.ts`, re-exported from `wikiMarkdown.ts`)
+- `virtual:learning-paths` — what each exam's Recommended path is worked out from (concepts, torque
+  ranks, links; `lib/learningPathBuild.ts`), for the study plan; fetched lazily
 - `virtual:reading-routes` — each exam page's current readings and the syllabus concepts tied to
   each reading's own divisions (`lib/readingRoutes.ts`), for Today's Read step; fetched lazily
 - `virtual:team-media` — the concept figures' file names, each resource page's first picture and

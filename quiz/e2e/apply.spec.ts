@@ -301,6 +301,7 @@ test.describe('apply', () => {
     // Set for you: Exam 5 points to property and casualty, so the map opens on it; the Filter popup says why.
     await expect(page).toHaveURL(/area=pc/)
     await expect(page.getByTestId('jobs-filter')).toHaveText('Property and casualty')
+    await expect(page.getByTestId('jobs-auto')).toHaveCount(0)
     await expect(page.getByTestId('jobs-count')).toHaveText('2 jobs in 2 cities · 3 new')
     await page.getByTestId('jobs-filter').click()
     const set = page.getByRole('dialog', { name: 'Filter' })

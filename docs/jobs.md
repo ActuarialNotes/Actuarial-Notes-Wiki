@@ -353,9 +353,13 @@ only in the Jobs chunk. Both are local copies in `public/`, never hotlinks.
   never hand-edit the JSON. The map's cities change with the postings, so the script covers the
   cities actuaries work in most plus, with `--feed <url>`, every city the feed names: re-run it now
   and then. A city with no photo shows none.
-- **Logos** (`public/job-logos/`): each employer's own site icon, keyed by the board it is read from
-  (`BOARD_LOGOS`, held to `SOURCES` by `jobMedia.test.ts`), and the recruiter's for a recruiter's
-  posting, which names no employer. A new board needs its logo, or it gets a monogram.
+- **Logos** (`public/job-logos/`): each employer's own site icon, and the recruiter's for a recruiter's
+  posting, which names no employer. Written by `scripts/job_logos.py` from its table of employers'
+  sites (`SITES`), keyed by the source's id or, for Greenhouse, Ashby and Lever, the board's;
+  `data/jobLogos.json` is the keys that have one and `scripts/job_logos.json` where each was read
+  (never hand-edit either). **A new source needs a line in `SITES`**: `jobMedia.test.ts` fails until it
+  has a logo or is listed there as having none, and its postings show the employer's initials. Look at
+  a new logo before committing it: Protective's site answers with the icon of the software it runs on.
 
 ## Rules
 

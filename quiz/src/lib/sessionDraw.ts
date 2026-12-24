@@ -376,3 +376,12 @@ export function rightToday(
   }
   return new Set([...latest].filter(([, correct]) => correct).map(([key]) => key))
 }
+
+/**
+ * The questions whose latest answer today was right: a miss among them is
+ * fixed for today's session as soon as the quiz ends, without waiting for the
+ * account's answers to be saved and read back.
+ */
+export function questionsRightToday(results: readonly (readonly [string, boolean])[]): Set<string> {
+  return new Set([...new Map(results)].filter(([, correct]) => correct).map(([id]) => id))
+}

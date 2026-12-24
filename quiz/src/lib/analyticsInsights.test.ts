@@ -10,6 +10,7 @@ import {
   biggestWin,
   conceptCosts,
   focusFirst,
+  focusQuestion,
   objectiveGroups,
   objectiveStandings,
   practiceFor,
@@ -28,7 +29,7 @@ const row = (question_id: string, is_correct: boolean, time_spent_seconds: numbe
 }
 
 const q = (id: string, links: string[], extra: Partial<Question> = {}): Question =>
-  ({ id, wiki_link: links.map(l => `Concepts/${l.replace(/ /g, '+')}`), points: 0, difficulty: 'medium', ...extra }) as Question
+  ({ id, wiki_link: links.map(l => `Concepts/${l.replace(/ /g, '+')}`), topic: links[0] ?? '', points: 0, difficulty: 'medium', ...extra }) as Question
 
 const syllabus = {
   topics: [
@@ -76,6 +77,32 @@ describe('biggestWin', () => {
   it('caps the practice at WIN_QUESTIONS', () => {
     const many = Array.from({ length: 10 }, (_, i) => q(`m${i}`, ['Loss Trend']))
     expect(practiceFor('Loss Trend', many, []).ids).toHaveLength(WIN_QUESTIONS)
+  })
+})
+
+describe('focusQuestion', () => {
+  it('picks the still-missed question on the costliest concept that covers the most marks', () => {
+    const more = [...bank, q('t9', ['Loss Trend', 'Credibility'])]
+    // t3 is the later miss, but t9 also covers Credibility, which is losing marks too.
+    const rows = [row('t9', false), row('t1', false), row('t3', false), row('c1', true)]
+    expect(focusQuestion(rows, more, syllabus)).toEqual({ questionId: 't9', concept: 'Loss Trend', tries: [false] })
+  })
+
+  it('takes the latest miss on a tie, and one not tried once every miss is fixed', () => {
+    expect(focusQuestion([row('t1', false), row('t3', false), row('c1', true)], bank, syllabus)?.questionId).toBe('t3')
+    const fixed = [row('t1', false), row('t3', false), row('t1', true), row('t3', true)]
+    expect(focusQuestion(fixed, bank, syllabus)).toEqual({ questionId: 't2', concept: 'Loss Trend', tries: [] })
+  })
+
+  it('falls back to the latest question still missed, never one the quiz cannot serve', () => {
+    expect(focusQuestion([row('c1', false), row('t5', false)], bank, syllabus))
+      .toEqual({ questionId: 'c1', concept: 'Credibility', tries: [false] })
+    expect(focusQuestion([row('c1', true)], bank, syllabus)).toBeNull()
+  })
+
+  it('answers for one section when given only that section', () => {
+    const rows = [row('t1', false), row('t3', false), row('r1', false)]
+    expect(focusQuestion(rows, bank, { topics: [syllabus.topics[1]] })?.questionId).toBe('r1')
   })
 })
 

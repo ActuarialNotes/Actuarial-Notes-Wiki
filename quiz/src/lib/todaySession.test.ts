@@ -3,6 +3,7 @@ import {
   DEFAULT_SECONDS_PER_QUESTION,
   DEFAULT_SESSION_LENGTH,
   PLAN_LENGTH,
+  askableSession,
   planBudget,
   sessionMinutes,
   buildSession,
@@ -508,5 +509,19 @@ describe('finishedSummary', () => {
   })
   it('falls back when nothing was got right', () => {
     expect(finishedSummary([step('fix', 0)])).toBe("You worked through today's plan.")
+  })
+})
+
+describe('askableSession', () => {
+  const session = buildSession('2026-11-23', 25, 25, 3, { mistakes: [], learn: ['Insurer', 'Trend'], review: ['Exposure Base'] })
+
+  it('drops the concepts no question can ask, which would hold the day open', () => {
+    const kept = askableSession(session, name => name !== 'Insurer')
+    expect([...kept.learn, ...kept.review]).not.toContain('Insurer')
+    expect(kept.review).toEqual(session.review)
+  })
+
+  it('is the session itself when every concept can be asked', () => {
+    expect(askableSession(session, () => true)).toBe(session)
   })
 })

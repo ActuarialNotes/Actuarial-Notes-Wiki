@@ -175,6 +175,34 @@ export function appendTodayResults(results: readonly TodayResult[]): void {
   } catch { /* quota exceeded */ }
 }
 
+/**
+ * A quiz's results as today's record keeps them. A question got wrong and then
+ * put right on the one **Try a similar one** queued after it (`similarOf`: the
+ * queued question's id to the missed one's) is right for today, straight after
+ * that answer: the app offered the second question as the way to correct the
+ * first. A chain of them corrects every miss in it. Only today's record says
+ * so: the miss itself stays on the mistakes list until it is answered right.
+ */
+export function withCorrections(
+  results: readonly TodayResult[],
+  similarOf: Readonly<Record<string, string>>,
+): TodayResult[] {
+  const right = new Map(results)
+  const out: TodayResult[] = []
+  for (const result of results) {
+    out.push(result)
+    if (!result[1]) continue
+    const walked = new Set([result[0]])
+    let missed = similarOf[result[0]]
+    while (missed !== undefined && !walked.has(missed)) {
+      walked.add(missed)
+      if (right.get(missed) === false) out.push([missed, true])
+      missed = similarOf[missed]
+    }
+  }
+  return out
+}
+
 export { ANSWERED_EVENT }
 
 export function appendTodayLevelUps(levelUps: DailyLevelUp[]): void {

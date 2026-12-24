@@ -681,7 +681,14 @@ building it:
   tick is labelled under it, "Plan 79%" (2026-12-09).
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
-  tried; "Fix the N you missed" is the questions missed today.
+  got right, or tried and wrapped up; "Fix the N you missed" is the questions missed today.
+- **Right, or put right, finishes the day** (2026-12-24). Start pressed before the
+  question bank has loaded waits for it; until then the quiz held the misses alone and left Learn
+  and Review open. Every item is read off its latest answer
+  today, kept in the browser as the quiz ends: a miss in Fix mistakes no longer waits for the
+  account to save the answer. A miss followed by **Try a similar one** got right is put right for
+  today, and stays on the mistakes list for another day. A concept no question can ask is
+  dropped from a kept session, since nothing could finish it.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date

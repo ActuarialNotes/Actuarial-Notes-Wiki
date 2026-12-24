@@ -107,6 +107,8 @@ export interface SavedSession<R = unknown, G = unknown, P = unknown, T = unknown
   sheets: Record<string, string>
   sheetOpen: boolean
   steps: S[] | null
+  /** Absent from a session saved before it was kept. */
+  similarOf?: Record<string, string>
 }
 
 interface SessionLike {
@@ -126,6 +128,7 @@ interface SessionLike {
   sheets: Record<string, string>
   sheetOpen: boolean
   steps: readonly unknown[] | null
+  similarOf?: Record<string, string>
 }
 
 /** The record to write for `state`, or null when there is no quiz in progress to keep. */
@@ -149,6 +152,7 @@ export function savedSession(state: SessionLike): SavedSession | null {
     sheets: state.sheets,
     sheetOpen: state.sheetOpen,
     steps: state.steps ? [...state.steps] : null,
+    similarOf: state.similarOf ?? {},
   }
 }
 
@@ -190,6 +194,7 @@ export function restoreSession<Q extends { id: string }>(
       ...s,
       sheets: isRecord(s.sheets) ? (s.sheets as Record<string, string>) : {},
       sheetOpen: s.sheetOpen === true,
+      similarOf: isRecord(s.similarOf) ? (s.similarOf as Record<string, string>) : {},
       conceptListDismissed: s.conceptListDismissed === true,
       timer: isRecord(s.timer) ? s.timer : null,
       pending: isRecord(s.pending) ? s.pending : null,

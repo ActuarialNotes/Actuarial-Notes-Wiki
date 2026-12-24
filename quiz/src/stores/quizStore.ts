@@ -7,7 +7,7 @@ import { applyAnswer, decayIfStale, emptyRecord, pointsOf, sanitizeMasteryState,
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { appendLocalHistory } from '@/lib/localHistory'
 import { slugForLink } from '@/lib/conceptMatch'
-import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds, appendTodayResults } from '@/lib/dailyProgressStore'
+import { appendTodayLevelUps, addDailyGems, addDailyQuizStats, appendTodayAnsweredIds, appendTodayResults, withCorrections } from '@/lib/dailyProgressStore'
 import { recordStreakActivity } from '@/lib/streakStore'
 import { todayISO } from '@/lib/studyPlan'
 import { dailyCompletionRows, levelEventRows, type LevelChange, type LevelEventRow } from '@/lib/levelEvents'
@@ -489,6 +489,11 @@ export interface QuizStore {
    * the progress bar can group them (lib/sessionSteps.ts). Null for any other quiz.
    */
   steps: StepKind[] | null
+  /**
+   * Each question **Try a similar one** queued, by id, with the missed question
+   * it was queued after: getting it right corrects that miss on Today.
+   */
+  similarOf: Record<string, string>
 
   // Actions
   startQuiz: (questions: Question[], mode: QuizMode, search?: string, steps?: StepKind[] | null) => void
@@ -983,6 +988,7 @@ const initialState = {
   sheets: {} as Record<string, string>,
   sheetOpen: false,
   steps: null as StepKind[] | null,
+  similarOf: {} as Record<string, string>,
 }
 
 // A quiz in progress survives a reload (lib/quizResume.ts, "Surviving a
@@ -1012,6 +1018,7 @@ function loadSavedSession(): Partial<typeof initialState> {
       sheets: s.sheets,
       sheetOpen: s.sheetOpen,
       steps: s.steps as StepKind[] | null,
+      similarOf: s.similarOf ?? {},
     }
   } catch {
     return {}
@@ -1043,7 +1050,9 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
       const steps = state.steps
         ? [...state.steps.slice(0, at), state.steps[state.currentIndex] ?? 'review', ...state.steps.slice(at)]
         : null
-      return { questions, steps }
+      const missed = state.questions[state.currentIndex]
+      const similarOf = missed ? { ...state.similarOf, [question.id]: missed.id } : state.similarOf
+      return { questions, steps, similarOf }
     })
   },
 
@@ -1108,7 +1117,7 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
   },
 
   async completeQuiz(userId, priorMasteryRecords = []) {
-    const { questions, responses, mode, startedAt, manualGrades, steps, search } = get()
+    const { questions, responses, mode, startedAt, manualGrades, steps, search, similarOf } = get()
     // The quiz in progress is cleared from the browser once the status is
     // complete, so that waits until the results are kept in its place: a
     // failure on the way leaves the quiz to finish again, never lost.
@@ -1145,8 +1154,12 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     const answered = questions.filter(q => responses[q.id]?.chosen !== undefined)
     // Today's draw reaches for the questions answered longest ago first.
     noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
-    // Today ticks a concept whose latest answer today earned it a full point (lib/sessionDraw.ts, `rightToday`).
-    appendTodayResults(answered.map(q => [q.id, earnsFullPoint(q, responses[q.id]!.chosen, manualGrades)] as const))
+    // Today ticks a concept whose latest answer today earned it a full point (lib/sessionDraw.ts, `rightToday`),
+    // and a miss got right on the similar question tried after it.
+    appendTodayResults(withCorrections(
+      answered.map(q => [q.id, earnsFullPoint(q, responses[q.id]!.chosen, manualGrades)] as const),
+      similarOf,
+    ))
 
     if (!userId) {
       // Unauthenticated: no DB to fetch from, so compute transitions from the

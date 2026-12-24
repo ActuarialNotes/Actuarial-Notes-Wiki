@@ -6,7 +6,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 // stores, so we stub those and mock the DB / side-effect imports the module
 // pulls in at load time.
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
-vi.mock('@/lib/dailyProgressStore', () => ({
+vi.mock('@/lib/dailyProgressStore', async importOriginal => ({
+  withCorrections: (await importOriginal<typeof import('@/lib/dailyProgressStore')>()).withCorrections,
   appendTodayLevelUps: vi.fn(),
   addDailyGems: vi.fn(),
   addDailyQuizStats: vi.fn(),
@@ -38,6 +39,7 @@ vi.mock('@/hooks/useFlashcards', () => ({
 import { useQuizStore, readLastSession, mistakeReviews, perfectScoreTransitions, perfectScoreOutcomes } from './quizStore'
 import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
+import { appendTodayResults } from '@/lib/dailyProgressStore'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { StepKind } from '@/lib/sessionProgress'
 
@@ -320,5 +322,35 @@ describe('completeQuiz signed in', () => {
     // Let the failed background save settle; the kept results stay pending.
     await new Promise(r => setTimeout(r, 0))
     expect(readLastSession()?.needsCloudSync).toBe(true)
+  })
+})
+
+// Today reads these to finish the day (lib/sessionDraw.ts, `rightToday`).
+describe('a miss corrected with Try a similar one', () => {
+  const [q1, q2, q3] = [question('q1', 'Duration'), question('q2', 'Duration'), question('q3', 'Duration')]
+
+  it('is right for today once a similar question is got right, through a second miss too', async () => {
+    useQuizStore.getState().startQuiz([q1], 'quiz')
+    useQuizStore.getState().answerQuestion('q1', 'B')
+    useQuizStore.getState().queueQuestion(q2)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q2', 'B')
+    useQuizStore.getState().queueQuestion(q3)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q3', 'A')
+    await useQuizStore.getState().completeQuiz(null, [])
+    expect(appendTodayResults).toHaveBeenLastCalledWith([['q1', false], ['q2', false], ['q3', true], ['q2', true], ['q1', true]])
+    // The score still counts both misses.
+    expect(readLastSession()?.correctCount).toBe(1)
+  })
+
+  it('stays a miss when the similar question is missed as well', async () => {
+    useQuizStore.getState().startQuiz([q1], 'quiz')
+    useQuizStore.getState().answerQuestion('q1', 'B')
+    useQuizStore.getState().queueQuestion(q2)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q2', 'B')
+    await useQuizStore.getState().completeQuiz(null, [])
+    expect(appendTodayResults).toHaveBeenLastCalledWith([['q1', false], ['q2', false]])
   })
 })

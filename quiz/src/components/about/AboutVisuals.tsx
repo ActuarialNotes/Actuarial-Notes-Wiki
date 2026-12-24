@@ -6,6 +6,7 @@
 
 import type { ReactElement, ReactNode } from 'react'
 import type { PlaceId } from '@/lib/places'
+import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
 import { PlaceIcon } from '@/components/nav/Places'
 import { ProfileRing } from '@/components/nav/ProfileButton'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -127,9 +128,9 @@ function HowItWorksVisual() {
       <Arrow d={down(4, 3, 26)} dashed />
       <Arrow d={down(3, 2, 26)} dashed />
       <Arrow d={down(2, 0, 50)} dashed />
-      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">30 days</text>
-      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">14 days</text>
-      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">7 days</text>
+      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL3} days</text>
+      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL2} days</text>
+      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL1} days</text>
     </Figure>
   )
 }
@@ -143,7 +144,7 @@ function HowItsMadeVisual() {
   const steps = ['Official PDFs', 'The notes on GitHub', 'The app']
   const sides: { y: number; label: string; to: number }[] = [
     { y: 104, label: 'Written with AI', to: 136 },
-    { y: 152, label: 'An agent reviews', to: 154 },
+    { y: 152, label: 'An agent checks', to: 154 },
     { y: 250, label: 'Tests run', to: 264 },
   ]
   const arrowLabel = { ...SMALL, textAnchor: 'start' as const }
@@ -196,8 +197,8 @@ function HowItsCheckedVisual() {
 /** One run of the fact-check agent, top to bottom, with the two checks beside it. */
 function FactCheckAgentVisual() {
   const steps: [string, LucideIcon][] = [
-    ['Pick the batch', Layers],
-    ['Read the page and record', BookOpen],
+    ['Pick the pages', Layers],
+    ['Read page and record', BookOpen],
     ['Check against the source', FileSearch],
     ['Fix, or record an issue', Wrench],
     ['Pull request', GitPullRequest],

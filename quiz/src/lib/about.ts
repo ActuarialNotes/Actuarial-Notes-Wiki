@@ -20,7 +20,7 @@ export const ABOUT_SECTIONS: readonly AboutSection[] = [
   { id: 'how-it-works', title: 'How it works' },
   { id: 'how-its-made', title: 'How it’s made' },
   { id: 'how-its-checked', title: 'How it’s checked' },
-  { id: 'fact-check-agent', title: 'How the fact-check agent works' },
+  { id: 'fact-check-agent', title: 'The fact-check agent' },
 ]
 
 /** One page's address, or the index's with none. */

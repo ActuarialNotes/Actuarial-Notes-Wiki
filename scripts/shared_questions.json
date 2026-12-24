@@ -4363,6 +4363,13 @@
      "Risk Limit"
     ]
    },
+   "f3pc-an-007": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Reporting",
+     "ORSA"
+    ]
+   },
    "f3pc-an-012": {
     "objective": "Risk measurement and assessment",
     "concepts": [

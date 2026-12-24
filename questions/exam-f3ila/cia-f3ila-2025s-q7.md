@@ -10,7 +10,6 @@ session: Spring
 wiki_link:
   - Concepts/Asset-Liability+Management
   - Concepts/Asset+Allocation
-  - Concepts/Liability-Driven+Investing
   - Concepts/Risk+Appetite
 points: 6
 verification:
@@ -18,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e0f1daba8b882d8fdeb3b17cb9072080e9ee3b72a65b8df047cd941a68124462
+  content_hash: sha256:628d6795040f1160b0f02db8c59740cf8c0a0860b0cb5c475da707e49181274f
   sources: []
   open_findings: 0
   open_critical: 0

@@ -1,16 +1,16 @@
 ---
 id: "cia-f3ila-2025s-q5"
 exam: "Exam F3ILA"
-topic: "Extreme-Value Theory"
+topic: "Extreme Value Theory"
 learning_objective: "Economic capital modelling and aggregation of risks"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Extreme-Value+Theory
+  - Concepts/Extreme+Value+Theory
   - Concepts/Economic+Capital
-  - Concepts/Tail+Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Parameter+Risk
 points: 8
 verification:
@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f12b763fdd3067e4bbe89c88ee25510bab2ae6f647b12c6f285ca335a503c8c9
+  content_hash: sha256:3c7051aa9f6b22ad9ebd62ac58251b8b7b30f030e12b5e49b0b00c8a9bacc6ea
   sources: []
   open_findings: 0
   open_critical: 0

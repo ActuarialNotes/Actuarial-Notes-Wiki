@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5ad9707109c8d76137938e30162f169ac1a57b9374632b1add4daa17963259e8
+  content_hash: sha256:a26b1daa4a817d9b8096997f11c9b02369f9a2adbfcfa29136eec1414825ad1b
   sources:
     - "CAS Exam 9 Content Outline, Fall 2026 (v01, 2026-03-18), PDF pp.3-7: Domains B, C and D tasks and readings; complete text references (Brehm et al.: D1-D6, Chapters 1, 2 excl. 2.6, 3 excl. 3.4, 4, 5.4; source SK), sha256:be1980d41470fed30dec1b9af9412f4e936d666e65d01237684acde11f3e7fc8 — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
     - "Directive 2009/138/EC (Solvency II), consolidated HTML, Art.13(30)-(34) definitions (underwriting, market, credit, operational, liquidity risk); Art.45(1) ORSA; Art.101(3) 99.5% one-year VaR; Art.104(1) risk modules; Art.105(2), (5), (6) non-life premium/reserve and catastrophe, market sub-modules, counterparty default (reinsurance, derivatives, receivables from intermediaries); Art.107(1), (3) operational risk capital requirement, sha256:ad77288b3961fb0425f2e8db221ecc9706975bf72c37d7d3adcf8f0df62f702e — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009L0138"
@@ -73,3 +73,17 @@ A catastrophe strikes many policies at once, so writing more policies in the sam
 ## Reserve risk
 
 Reserve risk applies the same analysis to liabilities already on the balance sheet, the distribution of unpaid claims ([[Unpaid Claim Distribution]], [[Stochastic Reserving]]). PACICC has identified inadequate pricing and deficient reserves as the leading causes of insolvency for P&C insurers in Canada. Quantified, each part of insurance risk gets a distribution and a [[Risk Measure|risk measure]], such as the coefficient of variation, VaR, TVaR or PML, and is combined with [[Financial Risk|financial risk]] in the [[Risk Modeling|internal risk model]].
+
+## Insurance risk at a life insurer
+
+A life insurer's insurance risk comes from benefits and expenses that differ from its best estimates. OSFI's [[LICAT]] guideline (2025) names five kinds:
+
+| Risk | What goes wrong |
+| --- | --- |
+| [[Mortality Risk|Mortality]] | Insured people die earlier or in greater numbers than assumed |
+| [[Longevity Risk|Longevity]] | Annuitants live longer than assumed |
+| [[Morbidity]] | More people claim for illness or disability, or they recover more slowly |
+| [[Lapse]] and policyholder behaviour | People give up or keep their policies in a way that costs the insurer |
+| [[Expense Risk|Expense]] | Policies cost more to service than assumed |
+
+Each can have a level, a trend, a volatility and a catastrophe component. The policies last for decades, so level and trend matter more than in business that is repriced every year.

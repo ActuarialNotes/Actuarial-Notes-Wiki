@@ -1,14 +1,14 @@
 ---
 id: "cia-f3ila-2025s-q1"
 exam: "Exam F3ILA"
-topic: "Value at Risk"
+topic: "Risk Measure"
 learning_objective: "Risk measurement and assessment"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Correlation
   - Concepts/Risk+Appetite
   - Concepts/Concentration+Risk
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e0a07bb4085469e27eebd5cc8456f0bceaa5444e0283a77f0458de4008f0689e
+  content_hash: sha256:4785146267d4919db5648b57702d4e3094491d4bdfc95729d1dde721081f9cd0
   sources: []
   open_findings: 0
   open_critical: 0

@@ -1,16 +1,15 @@
 ---
 id: "cia-f3ila-2025s-q4"
 exam: "Exam F3ILA"
-topic: "Tail Value at Risk"
+topic: "Risk Measure"
 learning_objective: "Risk measurement and assessment"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Tail+Value+at+Risk
-  - Concepts/Value+at+Risk
-  - Concepts/Capital+Allocation
+  - Concepts/Risk+Measure
+  - Concepts/Risk+Capital
   - Concepts/Economic+Capital
   - Concepts/Risk-Adjusted+Performance
 points: 7
@@ -19,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:27d83affef28365b343dbdd7415f95b52d78bf4df4136f49bae6d52bb3120482
+  content_hash: sha256:c885272b0915d847479ca972367bf8d82c8b7a712f09b879f7d48c769204d204
   sources: []
   open_findings: 0
   open_critical: 0

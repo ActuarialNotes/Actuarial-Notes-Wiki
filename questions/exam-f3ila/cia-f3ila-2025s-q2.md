@@ -11,7 +11,7 @@ wiki_link:
   - Concepts/Climate+Risk
   - Concepts/Physical+Risk
   - Concepts/Transition+Risk
-  - Concepts/Scenario+Testing
+  - Concepts/Scenario+Analysis
   - Concepts/Stress+Testing
 points: 11.5
 verification:
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:16d0fb21757e5777b436b9ae72465c545a46f2a1e9fba2927a9f83f2ad66c2d2
+  content_hash: sha256:e7dd12f0392869d1deaf95370df8accd4da98b08f4e22a48b02966eca3799c93
   sources: []
   open_findings: 0
   open_critical: 0

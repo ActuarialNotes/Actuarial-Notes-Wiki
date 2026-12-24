@@ -12,14 +12,14 @@ wiki_link:
   - Concepts/Counterparty+Risk
   - Concepts/Market+Risk
   - Concepts/Risk+Mitigation
-  - Concepts/Value+at+Risk
+  - Concepts/Risk+Measure
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c41e53513e4c1f74e05233c8c51add1745ec0bf78f06be094ea3ff362963b1d8
+  content_hash: sha256:d07a43776f0bb8507dd8f286100e2c8ab193013eae4855ea35edc71cba79aafe
   sources: []
   open_findings: 0
   open_critical: 0

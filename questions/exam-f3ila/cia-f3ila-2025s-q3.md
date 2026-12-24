@@ -1,14 +1,14 @@
 ---
 id: "cia-f3ila-2025s-q3"
 exam: "Exam F3ILA"
-topic: "Capital Allocation"
+topic: "Risk Capital"
 learning_objective: "Capital management"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Capital+Allocation
+  - Concepts/Risk+Capital
   - Concepts/Economic+Capital
   - Concepts/Risk-Adjusted+Performance
 points: 8
@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8c7c093d2401ee504a4f9f636dd4e2a589312dac50d0f0ed8fcbe4b6a9b617c4
+  content_hash: sha256:11826ae0f9ffd6bec8b72e1aa4b045201c57fcc92033d4a287591255bf78fb74
   sources: []
   open_findings: 0
   open_critical: 0

@@ -9,8 +9,7 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Copula
-  - Concepts/Value+at+Risk
-  - Concepts/Tail+Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Risk+Tolerance
 points: 8
 verification:
@@ -18,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:283ed9464ddd83b91038c0f9a069983178e6869b8dfb3029009e0ba6d9123fe0
+  content_hash: sha256:ce66bbb4088fafdf3e4146e4662d46784e5ac01a31c6a5daa8764aa8129093d4
   sources: []
   open_findings: 0
   open_critical: 0

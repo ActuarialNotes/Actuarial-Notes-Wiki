@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  focusReason,
   accuracyColumns, bucketTallies, marksBars, paceLine, paceReadout, scaleColumns, spanFromStored,
   tileColumns, totalMarksLost,
   chartDayLabel,
@@ -148,15 +147,5 @@ describe('chartDayLabel', () => {
   it('names today, and the weekday otherwise', () => {
     expect(chartDayLabel('2026-11-29', '2026-11-29')).toBe('Today')
     expect(chartDayLabel('2026-11-24', '2026-11-29')).toBe('Tue')
-  })
-})
-
-describe('focusReason', () => {
-  it('claims the most marks only for the costliest concept', () => {
-    expect(focusReason({ costliest: true, missed: true }))
-      .toBe('This topic is costing you the most marks right now. You missed this question last time.')
-    expect(focusReason({ costliest: true, missed: false }))
-      .toBe('This topic is costing you the most marks right now.')
-    expect(focusReason({ costliest: false, missed: true })).toBe('You missed this one last time.')
   })
 })

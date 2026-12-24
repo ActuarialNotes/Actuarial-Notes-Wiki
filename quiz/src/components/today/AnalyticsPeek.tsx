@@ -77,7 +77,7 @@ export function AnalyticsPanel({
     () => focusQuestion(rowsInSpan(rows, today, { span: PEEK_SPAN }).filter(r => examQuestions.has(r.question_id)), bank, syllabus),
     [rows, today, examQuestions, bank, syllabus],
   )
-  if (!focus) return <p className="text-[15px] leading-normal">No missed questions to fix from the past {PEEK_SPAN} days.</p>
+  if (!focus) return <p className="text-[15px] leading-normal">No misses to fix.</p>
   return (
     <div data-testid="today-priority">
       <FocusQuestionCard quiet focus={focus} question={examQuestions.get(focus.questionId)!} onConcept={onConcept} />

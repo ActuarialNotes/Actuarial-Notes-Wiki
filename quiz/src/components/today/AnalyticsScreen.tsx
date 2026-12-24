@@ -1,15 +1,16 @@
-// **Analytics** (docs/redesign-spec.md §4.5), an overlay on Today. It opens on
-// one question to do next (`focusQuestion`), and one row, **How you're doing**,
-// that opens the figures over 7, 30 or 90 days: the answers as a fraction, or
-// a percentage once there are `ENOUGH_ANSWERS`, and a dot each; the sections;
-// the pace against the exam's. Below the threshold one meter stands in for the
-// figures the answers can't support yet. With no question to name, it opens on
-// the figures. Every figure opens what is behind it: a section its learning
-// objectives, the pace its slowest questions (`AnalyticsViews.tsx`); repeat
-// misses and written answers are rows at the foot. Presentational: the rows
-// and trends come in from `useAccuracyTrend`, and every figure is one the libs
-// compute (`accuracyTrend.ts`, `performanceAnalytics.ts`,
-// `analyticsInsights.ts`, `todayAnalytics.ts`).
+// **Analytics** (docs/redesign-spec.md §4.5), an overlay on Today. One
+// question to do next leads (`focusQuestion`), then the figures over 7, 30 or
+// 90 days: the answers as a fraction, or a percentage once there are
+// `ENOUGH_ANSWERS`, and a dot each; the sections; the pace against the exam's.
+// Below the threshold one meter stands in for the figures the answers can't
+// support yet. Wherever it offers questions to do, it offers one. Every figure
+// opens what is behind it: a section its learning objectives, the pace its
+// slowest questions (`AnalyticsViews.tsx`); repeat misses and written answers
+// are rows at the foot. Marks over words: a caption the drawing already gives
+// is its accessible name instead. Presentational: the rows and trends come in
+// from `useAccuracyTrend`, and every figure is one the libs compute
+// (`accuracyTrend.ts`, `performanceAnalytics.ts`, `analyticsInsights.ts`,
+// `todayAnalytics.ts`).
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 import { ChevronRight } from 'lucide-react'
@@ -132,7 +133,6 @@ export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: Ana
 /** What Analytics shows in place of its main view. */
 type View =
   | { kind: 'main' }
-  | { kind: 'figures' }
   | { kind: 'section'; name: string }
   | { kind: 'slowest' }
   | { kind: 'written'; group: WrittenGroup }
@@ -184,7 +184,7 @@ function AnalyticsBody({
   const [span, setSpanState] = useState<AccuracySpan>(loadSpan)
   const setSpan = (s: AccuracySpan) => { setSpanState(s); saveSpan(s) }
   const [view, setView] = useState<View>({ kind: 'main' })
-  const back = () => setView({ kind: 'figures' })
+  const back = () => setView({ kind: 'main' })
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
   const showWritten = hasWrittenFeedback(examLabel) && writtenRows !== null
@@ -224,12 +224,11 @@ function AnalyticsBody({
   const change = spanChange(trend)
   const previousEnough = (trend.previous?.answered ?? 0) >= ENOUGH_ANSWERS
 
-  function practice(ids: readonly string[]) {
-    if (ids.length === 0) return
-    storeSelectedIds(ids)
+  function practice(id: string) {
+    storeSelectedIds([id])
     onClose()
     navigate(quizLaunchUrl(
-      { kind: 'plan', count: ids.length },
+      { kind: 'plan', count: 1 },
       { mode: 'quiz', reveal: quizSettings.reveal, links: quizSettings.conceptLinks ? '1' : '0', timed: quizSettings.timed },
     ))
   }
@@ -278,8 +277,8 @@ function AnalyticsBody({
           ))}
         </ul>
         <PopupFoot>
-          <Button size="main" className="w-full" onClick={() => practice(repeats.map(r => r.questionId))}>
-            Fix {repeats.length === 1 ? 'this one' : `these ${repeats.length}`}
+          <Button size="main" className="w-full" onClick={() => practice(repeats[0].questionId)}>
+            Fix {repeats.length === 1 ? 'this one' : 'the first one'}
           </Button>
         </PopupFoot>
       </div>
@@ -320,31 +319,9 @@ function AnalyticsBody({
           allowed={pace.allowed}
           per={pace.per}
           questionsById={examQuestions}
-          span={span}
           onBack={back}
           onPractice={practice}
         />
-      </div>
-    )
-  }
-
-  if (view.kind === 'main' && focus) {
-    return (
-      <div data-testid="analytics-overlay" className="flex flex-col gap-7">
-        <div className="flex items-center gap-3">
-          <ExamLogo examKey={examKey} size="sm" />
-          <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Your next question</h2>
-          <CloseButton onClose={onClose} />
-        </div>
-        <FocusQuestionCard
-          focus={focus}
-          question={examQuestions.get(focus.questionId)!}
-          onConcept={onConcept}
-          onStart={onClose}
-        />
-        <ul className="flex flex-col">
-          <FootRow label="How you're doing" onOpen={() => setView({ kind: 'figures' })} />
-        </ul>
       </div>
     )
   }
@@ -354,21 +331,19 @@ function AnalyticsBody({
   return (
       <div data-testid="analytics-overlay" className="flex flex-col gap-7">
         <div className="flex flex-col gap-4">
-          {focus ? (
-            <>
-              <h2 id={titleId} className="sr-only">Analytics</h2>
-              <BackHeader
-                title="How you're doing"
-                onBack={() => setView({ kind: 'main' })}
-                backLabel="Back to your next question"
-                trailing={<CloseButton onClose={onClose} />}
+          <div className="flex items-center gap-3">
+            <ExamLogo examKey={examKey} size="sm" />
+            <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
+            <CloseButton onClose={onClose} />
+          </div>
+          {focus && (
+            <div className="mb-3 rounded-[18px] border-[1.5px] border-foreground p-[18px]">
+              <FocusQuestionCard
+                focus={focus}
+                question={examQuestions.get(focus.questionId)!}
+                onConcept={onConcept}
+                onStart={onClose}
               />
-            </>
-          ) : (
-            <div className="flex items-center gap-3">
-              <ExamLogo examKey={examKey} size="sm" />
-              <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
-              <CloseButton onClose={onClose} />
             </div>
           )}
           <div role="group" aria-label="Days" className="grid grid-cols-3 rounded-full border-[1.5px] border-border p-[3px]">
@@ -390,7 +365,7 @@ function AnalyticsBody({
         </div>
 
         {answered === 0 || percent === null ? (
-          <p className="text-[17px] leading-normal">No answers in the past {span} days yet. Today's session is the quickest way to start.</p>
+          <p className="text-[17px]">No answers in these {span} days</p>
         ) : (
           <>
             <section aria-label="How you're doing" data-testid="analytics-headline" className="flex flex-col gap-3">
@@ -399,23 +374,23 @@ function AnalyticsBody({
                   {gate.enough ? `${percent}%` : `${right} of ${answered}`}
                 </span>
                 <span className="text-lg font-medium">right</span>
-              </div>
-              <p className="text-[15px] leading-normal">
-                {gate.enough ? `${right} of ${plural(answered, 'answer')}` : `In the past ${span} days`}
-                {gate.enough && previousEnough && change !== null && (
-                  change === 0
-                    ? ` · the same as the ${span} days before`
-                    : ` · ${change > 0 ? 'up' : 'down'} ${plural(Math.abs(change), 'point')} on the ${span} days before`
+                {gate.enough && previousEnough && change !== null && change !== 0 && (
+                  <span
+                    role="img"
+                    aria-label={`${change > 0 ? 'Up' : 'Down'} ${plural(Math.abs(change), 'point')} on the ${span} days before`}
+                    className={cn('text-lg font-bold tabular-nums', change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}
+                  >
+                    {change > 0 ? '▲' : '▼'}{Math.abs(change)}
+                  </span>
                 )}
-              </p>
+                {gate.enough && <span aria-hidden="true" className="ml-auto text-[15px] tabular-nums">{right}/{answered}</span>}
+              </div>
               <AnswerMarks marks={marks} label={`${right} of ${answered} right, oldest first`} />
             </section>
 
             {!gate.enough && (
-              <div data-testid="analytics-gate" className="flex flex-col gap-3 rounded-[16px] border-[1.5px] border-dashed border-border px-4 py-3.5">
-                <p className="text-[15px] leading-normal">
-                  Answer {gate.more} more to see how you're doing by section and whether you're on pace.
-                </p>
+              <div data-testid="analytics-gate" className="flex flex-col gap-2">
+                <p className="text-[15px]">{plural(gate.more, 'more answer')} for percentages and pace</p>
                 <span
                   role="progressbar"
                   aria-label="Answers towards the full view"
@@ -456,15 +431,16 @@ function AnalyticsBody({
                           <ChevronRight aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                         </span>
                         {sec.answered > 0 ? (
-                          <>
-                            <AnswerMarks marks={sec.marks} label={`${sec.correct} of ${sec.answered} right`} />
-                            <span className="flex w-full justify-between gap-2 text-[13px] tabular-nums">
-                              <span>{sec.correct} of {sec.answered} right</span>
-                              <span>{gate.enough && sec.judged ? `${accuracyPercent(sec)}%` : 'Too few to judge'}</span>
+                          <span className="flex w-full items-end gap-3">
+                            <span className="min-w-0 flex-1">
+                              <AnswerMarks marks={sec.marks} label={`${sec.correct} of ${sec.answered} right`} />
                             </span>
-                          </>
+                            <span aria-hidden={!(gate.enough && sec.judged)} className="shrink-0 text-[15px] font-bold leading-4 tabular-nums">
+                              {gate.enough && sec.judged ? `${accuracyPercent(sec)}%` : `${sec.correct}/${sec.answered}`}
+                            </span>
+                          </span>
                         ) : (
-                          <span className="text-[13px]">Not practiced in the past {span} days</span>
+                          <span role="img" aria-label="Not practiced" className="block h-4 w-4 rounded-full border-[1.5px] border-border" />
                         )}
                       </button>
                     </li>
@@ -479,14 +455,15 @@ function AnalyticsBody({
                   <h3 id="analytics-pace" className="min-w-0 flex-1 text-base font-semibold">Pace</h3>
                   <span className="text-[15px] font-semibold">{paceVerdict(pace.median, pace.allowed)}</span>
                 </div>
-                <p className="text-[15px] tabular-nums">
-                  {clock(pace.median)} a {pace.per}. The exam allows {clock(pace.allowed)}.
-                </p>
                 <span aria-hidden="true" className="relative block h-7">
                   <span className="absolute inset-x-0 top-3 h-1.5 rounded-full bg-border" />
                   <span className="absolute top-0.5 h-[26px] border-l-2 border-dashed border-foreground/50" style={{ left: `${pace.line.tick}%` }} />
                   <span className="absolute top-1.5 h-[18px] w-1 -translate-x-1/2 rounded-full bg-foreground" style={{ left: `${pace.line.dot}%` }} />
                 </span>
+                <p className="flex justify-between gap-3 text-[15px] tabular-nums">
+                  <span>You <b>{clock(pace.median)}</b></span>
+                  <span>Exam <b>{clock(pace.allowed)}</b> a {pace.per}</span>
+                </p>
                 {slowest.length > 0 && (
                   <button
                     type="button"

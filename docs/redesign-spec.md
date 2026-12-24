@@ -280,14 +280,16 @@ what to fix next, am I fast enough. It says nothing the span's answers can't sup
 threshold, `ENOUGH_ANSWERS` (20), gates the percentage, the change on the span before, the
 sections' percentages and Start here, and the pace.
 
-**It opens on one question (2026-12-24).** A wall of figures and "Practice 6" put readers off, so
-the overlay's first screen is **Your next question** (`focusQuestion` in
-`lib/analyticsInsights.ts`, `components/today/FocusQuestion.tsx`): the concept, "1 question · ~8
-min", the question's opening lines, why it was picked, **Start** (the one filled button) and Read
-it first. It is on the concept costing the most marks over the past 30 days: a question still
-missed first, the one covering the most lost marks. With no such concept yet it is the latest
-miss. One row, **How you're doing**, opens the figures below; with no question to name the overlay
-opens on them. Today's wide layout draws the same question, with an outlined button.
+**One question at a time (2026-12-24).** Wherever Analytics offers questions to do it offers
+**one**: "Practice 6" and "Practice the weakest 10" put readers off. The overlay leads with it,
+above the figures (`focusQuestion` in `lib/analyticsInsights.ts`,
+`components/today/FocusQuestion.tsx`): the concept, the reader's tries as dots, a clock with the
+time, what the question asks, **Start** and a book icon that opens the concept. It is on the
+concept costing the most marks over the past 30 days: a question still missed first, the one
+covering the most lost marks. With no such concept yet it is the latest miss. A section's foot, a
+day, the slowest, repeat misses and written answers each start one question too. Today's wide
+layout draws the same question, with an outlined button. Text gives way to marks: the change is an
+arrow, a section's figure sits at the end of its dots, and the pace is two figures on the line.
 
 - **7 days / 30 days / 90 days**, a full-width switch under the title.
 - **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
@@ -706,7 +708,7 @@ building it:
   under Start behind **This week** (remembered in the browser, unfolded by itself while today's
   tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
   tapped, then one objective at a time opens to its squares, with the key and the study guide
-  link; Analytics is **one question to do next** (§4.5) with Start and Read it first, the accuracy and
+  link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
   the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,
   drawn underlined (style guide §7.0a).
 - **The week row scrolls** (`weeksAround`), a week at a time, from the first day studied to the

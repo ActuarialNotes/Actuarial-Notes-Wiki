@@ -1,9 +1,10 @@
 // The one question Analytics asks the reader to do next (`focusQuestion` in
 // lib/analyticsInsights.ts), drawn the same on Today's wide layout and at the
-// top of the Analytics overlay: the question, how long the exam gives it, why
-// it was picked, and the button that starts it on its own.
+// top of the Analytics overlay. It says nothing about itself: the reader's
+// tries are dots, the time is a clock, and reading is a book.
 
 import { useNavigate } from 'react-router-dom'
+import { BookOpen, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MarkdownText } from '@/components/MarkdownText'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
@@ -14,7 +15,10 @@ import { askPreview } from '@/lib/questionPreview'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { formatEstimate } from '@/lib/quizSetup'
 import { timeAllowanceSeconds } from '@/lib/quizTiming'
-import { focusReason } from '@/lib/todayAnalytics'
+import { TryDots } from './AnalyticsViews'
+
+/** Most tries drawn as dots, the latest ones. */
+const TRIES_SHOWN = 5
 
 export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }: {
   focus: FocusQuestion
@@ -29,12 +33,6 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
   const navigate = useNavigate()
   const settings = useQuizBuilderSettings('quiz')
   const seconds = timeAllowanceSeconds([question])
-  const parts = question.parts?.length ?? 0
-  const facts = [
-    '1 question',
-    ...(parts > 1 ? [`${parts} parts`] : []),
-    ...(seconds !== null ? [formatEstimate(seconds)] : []),
-  ]
 
   function start() {
     storeSelectedIds([question.id])
@@ -47,21 +45,35 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
   }
 
   return (
-    <section aria-label="Your next question" data-testid="focus-question" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h3 className="text-[22px] font-bold leading-tight">{focus.concept}</h3>
-        <p className="text-[15px]">{facts.join(' · ')}</p>
+    <section aria-label="Your next question" data-testid="focus-question" className="flex flex-col gap-3.5">
+      <div className="flex items-center gap-3">
+        <h3 className="min-w-0 flex-1 text-[22px] font-bold leading-tight">{focus.concept}</h3>
+        {focus.tries.length > 0 && <TryDots tries={focus.tries.slice(-TRIES_SHOWN)} />}
+        {seconds !== null && (
+          <span className="flex shrink-0 items-center gap-1 text-[15px] tabular-nums">
+            <Clock aria-hidden="true" className="h-4 w-4" />
+            {formatEstimate(seconds)}
+          </span>
+        )}
       </div>
-      <MarkdownText inline className="line-clamp-4 text-[17px] leading-normal">
+      <MarkdownText inline className="line-clamp-3 text-[17px] leading-normal">
         {askPreview(question, 220) || question.id}
       </MarkdownText>
-      <p className="text-[15px] leading-normal">{focusReason(focus)}</p>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex items-center gap-2.5 pt-1">
         <Button variant={quiet ? 'edge' : undefined} size={quiet ? undefined : 'main'} className={quiet ? undefined : 'flex-1'} onClick={start}>
           Start
         </Button>
         {onConcept && (
-          <Button variant="edge" size={quiet ? undefined : 'main'} onClick={() => onConcept(focus.concept)}>Read it first</Button>
+          <Button
+            variant="edge"
+            size={quiet ? undefined : 'main'}
+            className="aspect-square shrink-0 px-0"
+            aria-label={`Read ${focus.concept}`}
+            title={`Read ${focus.concept}`}
+            onClick={() => onConcept(focus.concept)}
+          >
+            <BookOpen aria-hidden="true" className="h-5 w-5" />
+          </Button>
         )}
       </div>
     </section>

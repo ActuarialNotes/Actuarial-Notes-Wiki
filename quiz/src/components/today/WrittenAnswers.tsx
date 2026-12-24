@@ -173,8 +173,8 @@ function PartCard({ part }: { part: LostPart }) {
 export interface WrittenGroupViewProps extends Omit<WrittenAnswersProps, 'onOpen'> {
   group: WrittenGroup
   onBack: () => void
-  /** Starts a quiz on these questions. */
-  onPractice: (questionIds: string[]) => void
+  /** Starts a quiz on this question. */
+  onPractice: (questionId: string) => void
 }
 
 /** One group's lost parts, in place of Analytics' main view. */
@@ -203,8 +203,8 @@ export function WrittenGroupView({ rows, questions, today, span, group, onBack, 
       </ul>
       {ids.length > 0 && (
         <PopupFoot>
-          <Button size="main" className="w-full" onClick={() => onPractice(ids)}>
-            Practice {ids.length === 1 ? 'this question' : `these ${ids.length}`}
+          <Button size="main" className="w-full" onClick={() => onPractice(ids[0])}>
+            Practice {ids.length === 1 ? 'this question' : 'the first one'}
           </Button>
         </PopupFoot>
       )}

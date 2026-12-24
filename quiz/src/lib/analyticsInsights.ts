@@ -174,10 +174,8 @@ export interface FocusQuestion {
   questionId: string
   /** The concept it is for, as the syllabus writes it. */
   concept: string
-  /** The concept is the one costing the most marks; false when it is only the latest miss. */
-  costliest: boolean
-  /** The question's last answer in the rows was a miss. */
-  missed: boolean
+  /** Every try at it in the rows, oldest first: true for right. */
+  tries: boolean[]
 }
 
 /**
@@ -186,7 +184,7 @@ export interface FocusQuestion {
  * right; among those, the one whose concepts cost the most marks together,
  * each weighed by the points the question gives it (`conceptCredits`), then
  * the latest miss. With no Biggest win yet, the latest question still missed.
- * Null when there is neither.
+ * Null when there is neither. A syllabus of one section answers for that section.
  */
 export function focusQuestion(
   rows: readonly AnswerRow[],
@@ -196,6 +194,7 @@ export function focusQuestion(
   const costs = conceptCosts(rows, new Map(questions.map(q => [q.id, q])), syllabus)
   const last = new Map<string, AnswerRow>()
   for (const r of [...rows].sort(byTime)) last.set(r.question_id, r)
+  const triesOf = (id: string) => [...rows].sort(byTime).filter(r => r.question_id === id).map(r => r.is_correct)
   const missed = (q: Question) => last.get(q.id)?.is_correct === false
   const latestFirst = (a: Question, b: Question) => {
     const [x, y] = [last.get(a.id), last.get(b.id)]
@@ -213,14 +212,14 @@ export function focusQuestion(
     }
     const tier = (q: Question) => (missed(q) ? 0 : last.has(q.id) ? 2 : 1)
     const [best] = pool.sort((a, b) => tier(a) - tier(b) || worth.get(b.id)! - worth.get(a.id)! || latestFirst(a, b))
-    if (best) return { questionId: best.id, concept: win.name, costliest: true, missed: missed(best) }
+    if (best) return { questionId: best.id, concept: win.name, tries: triesOf(best.id) }
   }
 
   const names = new Map(syllabus.topics.flatMap(t => t.concepts.map(c => [c.name.toLowerCase(), c.name] as const)))
   for (const q of questions.filter(x => servable(x) && missed(x)).sort(latestFirst)) {
     const main = mainConceptLink(q)
     const concept = [main ? linkKey(main) : '', ...conceptKeys(q)].map(k => names.get(k)).find(Boolean)
-    if (concept) return { questionId: q.id, concept, costliest: false, missed: true }
+    if (concept) return { questionId: q.id, concept, tries: triesOf(q.id) }
   }
   return null
 }

@@ -78,7 +78,8 @@ function HowItWorks() {
         <P>
           Each concept has a level, and you move up by earning points: 1 for Level 1, 2 for Level 2
           and 3 for Level 3. Get a question about the concept right and you earn 1 point. A question
-          that only uses it is usually worth ½.
+          that only uses it is usually worth ½. A partly right answer earns its share, rounded to the
+          nearest half: 7 marks out of 8 earn 1 point, and 4 out of 8 earn ½.
         </P>
         <P>
           You can go up one level a day on each concept. If you earn enough points for the next level

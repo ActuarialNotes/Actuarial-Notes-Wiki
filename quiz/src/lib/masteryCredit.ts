@@ -9,8 +9,10 @@
 // MIN_MAIN_QUESTIONS questions in the same bank mainly test (more than half of
 // the tagged concepts are never a question's main one, and would otherwise
 // climb on half points alone), and to the concept the reader chose to practise
-// (`practisedConcepts`). Every other tagged concept gets half a point. A miss
-// counts only where a right answer would have given a full point.
+// (`practisedConcepts`). Every other tagged concept gets half a point. An
+// answer that earned part of its question's marks gives that share of the
+// points, to the nearest half (`pointsEarned`). A miss is an answer that earned
+// no points, and counts only where a right answer would have given a full point.
 //
 // When a question was last answered doesn't matter (2026-12-19): one level a
 // day and the points pace the ladder. The browser still keeps when each
@@ -171,6 +173,18 @@ export function conceptCredits(
     if (key && !seen.has(key)) { seen.add(key); out.push({ link, credit: FULL_CREDIT }) }
   }
   return out
+}
+
+/**
+ * What an answer gives a concept worth `credit`, when it earned `score` (0 to
+ * 1, `questionCredit`) of its question's marks: the same share of the credit,
+ * to the nearest half point. 7 of 8 marks give the main concept a whole point,
+ * 4 of 8 give it half, and 1 of 8 gives nothing.
+ */
+export function pointsEarned(credit: number, score: number): number {
+  const share = credit * Math.max(0, Math.min(1, score))
+  // The epsilon keeps a sum of part weights that lands a hair under a half (0.7499…) on it.
+  return Math.min(credit, Math.floor(share * 2 + 0.5 + 1e-9) / 2)
 }
 
 // ── When each question was last answered, as this browser saw it ───────────

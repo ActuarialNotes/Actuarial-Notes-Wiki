@@ -550,3 +550,20 @@ describe('points (half credit, carry-over, drops)', () => {
     expect(correct(dropped).state).toBe('level3')
   })
 })
+
+describe('a partly right answer', () => {
+  const at = new Date('2026-12-24T15:00:00Z')
+  const held: ConceptMasteryRecord = {
+    ...emptyRecord('u', 'CAS-5', 'x'), state: 'level2', points: 2, correct_count: 2, incorrect_streak: 1,
+    last_correct_at: '2026-12-21T15:00:00Z', level_up_at: '2026-12-21T15:00:00Z',
+  }
+
+  it('that earns points ends a run of misses and drops nothing', () => {
+    expect(applyAnswer(held, { isCorrect: false, isHard: false, at, score: 0.5 }))
+      .toMatchObject({ state: 'level2', points: 2.5, incorrect_streak: 0, last_correct_at: at.toISOString() })
+  })
+
+  it('that earns none is a miss', () => {
+    expect(applyAnswer(held, { isCorrect: false, isHard: false, at, score: 0.2 })).toMatchObject({ state: 'level1', points: 1 })
+  })
+})

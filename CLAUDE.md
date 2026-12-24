@@ -1989,7 +1989,7 @@ Other important `lib/` modules:
   mainly test (both worked out when the bank is parsed, `withCreditedLinks`, carried as
   `Question.credited`; nothing is written to a question file) and to the concept the reader chose
   to practise (`practise=` in the quiz's address, `practiseQuery` / `practisedConcepts`), and
-  **half a point** (`HALF_CREDIT`) to every other tag (`conceptCredits`). Every answer counts, one
+  **half a point** (`HALF_CREDIT`) to every other tag (`conceptCredits`). A partly right answer earns that share, to the nearest half (`pointsEarned`: 7 of 8 marks earn 1), and is a miss only when it earns none. Every answer counts, one
   answered again included (the waiting times of 2026-12-16 to 12-18 are gone); one level a day still
   holds, the points past it carried to the next day. A miss counts only at full credit; a second in
   a row drops Level 2 or 3 one level (`dropsOnMiss` in `mastery.ts`). A concept's level on screen is

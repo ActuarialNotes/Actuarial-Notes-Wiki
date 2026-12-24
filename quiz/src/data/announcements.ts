@@ -12,6 +12,17 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-partial-points',
+    date: '2026-12-24',
+    audience: 'existing',
+    title: 'You now earn points for partly right answers',
+    body: [
+      'Get part of a question right and its concepts now earn that share of their points, rounded to the nearest half. On a question about a concept, 7 marks out of 8 earn 1 point and 4 out of 8 earn ½. Before, you earned nothing without full marks.',
+      'A partly right answer that earns points doesn’t count as a miss either, so it won’t take you down a level.',
+    ],
+    link: { label: 'Read how levels work', to: LEVELS_HELP_PATH },
+  },
+  {
     id: '2026-12-level-points',
     date: '2026-12-19',
     audience: 'existing',

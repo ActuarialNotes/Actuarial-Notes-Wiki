@@ -605,7 +605,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   concepts (Exam 5, 7, 9, MAS-II, FAM, ALTAM, ASTAM, PA, ATPA, P): content items.
 
 - **L34: what partial credit does to levels (proposed 2026-12-07, from
-  `docs/study-plan-exam5-journey.md` §4.1).** A written question counts as right only with full
+  `docs/study-plan-exam5-journey.md` §4.1).** **✅ Built 2026-12-24, the maintainer's decision**: a
+  partly right answer earns its share of a concept's points, to the nearest half (`pointsEarned`,
+  `docs/concept-learning-progression.md`); the question stays in Fix mistakes until it has full
+  marks. The two notes at the end of this item are still open. As proposed: a written question counts as right only with full
   credit on every part (`effectiveIsCorrect`), so a part graded Partial writes a wrong answer to all
   ~5 tagged concepts and puts the question in Fix mistakes. A realistic Exam 5 learner got full
   credit on 28% of questions and ended at **29% readiness**; counting half credit as right took the

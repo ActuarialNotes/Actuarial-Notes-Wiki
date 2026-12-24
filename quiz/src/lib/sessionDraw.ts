@@ -351,7 +351,8 @@ export function settledConcepts(
 
 /**
  * Lower-cased names of the concepts whose latest answer today, on a question
- * crediting them, was right: done for today's session whether or not the
+ * crediting them, was right or near enough to earn a full point (`pointsEarned`
+ * in lib/masteryCredit.ts): done for today's session whether or not the
  * answer moved their level. `results` are today's answers in the order they
  * were given (lib/dailyProgressStore.ts).
  *

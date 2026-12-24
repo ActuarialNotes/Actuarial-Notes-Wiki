@@ -349,6 +349,8 @@ export interface AddExamRow {
   added: boolean
   /** Marked as passed. */
   passed: boolean
+  /** The fellowship practice area it belongs to ("Group and Health Insurance"); null for an exam in none. */
+  series: string | null
 }
 
 export interface AddExamSection {
@@ -418,6 +420,7 @@ export function addExamSections(
             status,
             added: mine && state === 'in_progress',
             passed: mine && state === 'completed',
+            series: part.elective ? part.label : null,
           }
           if (status === 'development') section.development.push(row)
           else section.rows.push(row)
@@ -427,6 +430,18 @@ export function addExamSections(
     if (section.rows.length > 0 || section.development.length > 0) sections.push(section)
   }
   return sections
+}
+
+/** A list cut where its series changes, order kept: each run is drawn as one group. */
+export function seriesRuns<T>(items: readonly T[], seriesOf: (item: T) => string | null): { series: string | null; items: T[] }[] {
+  const runs: { series: string | null; items: T[] }[] = []
+  for (const item of items) {
+    const series = seriesOf(item)
+    const last = runs[runs.length - 1]
+    if (last && last.series === series) last.items.push(item)
+    else runs.push({ series, items: [item] })
+  }
+  return runs
 }
 
 // ── A regional exam, as one row ──────────────────────────────────────────────

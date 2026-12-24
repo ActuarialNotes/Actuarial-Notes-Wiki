@@ -52,7 +52,7 @@ export interface ConceptStanding {
   to: MasteryState
   pointsBefore: number
   pointsAfter: number
-  /** A full-credit answer on it was missed. */
+  /** An answer that could have given it a full point gave it none. */
   missed: boolean
 }
 
@@ -118,7 +118,7 @@ export function levelWhy(s: ConceptStanding, { ahead = false }: { ahead?: boolea
     title: `${name} ${ahead ? 'will be' : 'is'} ${short}`,
     body: s.missed && s.pointsAfter <= s.pointsBefore
       ? 'You missed a question on it and didn’t earn any points this time.'
-      : `A question about ${name} is worth 1 point. A question that only uses it is usually worth ½.`,
+      : `A question about ${name} is worth 1 point. A question that only uses it is usually worth ½. A partly right answer earns part of that.`,
   }
 }
 

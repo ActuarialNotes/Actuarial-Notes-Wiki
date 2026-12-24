@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
-import { conceptCredits, noteLocalAnswered, practisedConcepts } from '@/lib/masteryCredit'
+import { conceptCredits, FULL_CREDIT, noteLocalAnswered, pointsEarned, practisedConcepts } from '@/lib/masteryCredit'
 import { applyAnswer, decayIfStale, emptyRecord, pointsOf, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { appendLocalHistory } from '@/lib/localHistory'
@@ -111,7 +111,7 @@ export interface ConceptOutcome {
   to: MasteryState
   pointsBefore: number
   pointsAfter: number
-  /** A full-credit answer on it was missed. */
+  /** An answer that could have given it a full point gave it none. */
   missed: boolean
 }
 
@@ -242,16 +242,16 @@ async function upsertMasteryFromResponses(
   // Group answer events by (exam_id, concept_slug). Within a single quiz a
   // concept may be touched multiple times — fold them in question order so
   // streak/state arithmetic is deterministic.
-  const events: Array<{ examId: string; conceptSlug: string; isCorrect: boolean; isHard: boolean; credit: number }> = []
+  const events: Array<{ examId: string; conceptSlug: string; score: number; isHard: boolean; credit: number }> = []
   for (const q of questions) {
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
     const chosen = responses[q.id]?.chosen
     if (chosen === undefined) continue
-    const isCorrect = effectiveIsCorrect(q, chosen, manualGrades)
+    const score = questionCredit(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
     for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
-      events.push({ examId, conceptSlug, isCorrect, isHard, credit })
+      events.push({ examId, conceptSlug, score, isHard, credit })
     }
   }
   if (events.length === 0) return { transitions: [], outcomes: [] }
@@ -320,8 +320,8 @@ async function upsertMasteryFromResponses(
   for (const ev of events) {
     const key = `${ev.examId}::${ev.conceptSlug}`
     const prev = byKey.get(key)!
-    const next = applyAnswer(prev, { isCorrect: ev.isCorrect, isHard: ev.isHard, at: now, credit: ev.credit })
-    if (!ev.isCorrect && ev.credit >= 1) missed.add(key)
+    const next = applyAnswer(prev, { isCorrect: ev.score >= 1, isHard: ev.isHard, at: now, credit: ev.credit, score: ev.score })
+    if (ev.credit >= FULL_CREDIT && pointsEarned(ev.credit, ev.score) === 0) missed.add(key)
     byKey.set(key, next)
     appendStep(paths, key, preStates.get(key)!, next.state)
   }
@@ -392,6 +392,11 @@ export interface MasteryTransition extends LevelChange {
 // individually overridden, including the written parts only a self-grade marks.
 function effectiveIsCorrect(q: Question, chosen: string, manualGrades: Record<string, SelfGrade>): boolean {
   return questionCredit(q, chosen, manualGrades) >= 1
+}
+
+/** Whether an answer earned enough of its marks to give a full point: right, or nearly (7 of 8). */
+function earnsFullPoint(q: Question, chosen: string, manualGrades: Record<string, SelfGrade>): boolean {
+  return pointsEarned(FULL_CREDIT, questionCredit(q, chosen, manualGrades)) >= FULL_CREDIT
 }
 
 type QuizStatus = QuizSessionStatus
@@ -522,7 +527,7 @@ function computeMastery(
 ): MasteryResult {
   return simulateMastery(questions, priorRecords, q => {
     const chosen = responses[q.id]?.chosen
-    return chosen === undefined ? null : effectiveIsCorrect(q, chosen, manualGrades)
+    return chosen === undefined ? null : questionCredit(q, chosen, manualGrades)
   }, keep, practised)
 }
 
@@ -537,7 +542,7 @@ export function perfectScoreTransitions(
   /** The concepts the quiz practises (`practisedConcepts`): a full point from every question. */
   practised: ReadonlySet<string> = new Set(),
 ): MasteryTransition[] {
-  return simulateMastery(questions, priorRecords, () => true, undefined, practised).transitions
+  return simulateMastery(questions, priorRecords, () => 1, undefined, practised).transitions
 }
 
 /**
@@ -550,14 +555,14 @@ export function perfectScoreOutcomes(
   priorRecords: ConceptMasteryRecord[],
   practised: ReadonlySet<string> = new Set(),
 ): ConceptOutcome[] {
-  return simulateMastery(questions, priorRecords, () => true, undefined, practised).outcomes
+  return simulateMastery(questions, priorRecords, () => 1, undefined, practised).outcomes
 }
 
 function simulateMastery(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
-  /** Whether a question was answered right; null when it wasn't answered. */
-  correctness: (q: Question) => boolean | null,
+  /** How much of a question's marks its answer earned, 0 to 1; null when it wasn't answered. */
+  scoreOf: (q: Question) => number | null,
   keep?: (records: ConceptMasteryRecord[]) => void,
   practised: ReadonlySet<string> = new Set(),
 ): MasteryResult {
@@ -574,8 +579,8 @@ function simulateMastery(
   const now = new Date()
 
   for (const q of questions) {
-    const isCorrect = correctness(q)
-    if (isCorrect === null) continue
+    const score = scoreOf(q)
+    if (score === null) continue
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
     const isHard = q.difficulty === 'hard'
@@ -583,8 +588,8 @@ function simulateMastery(
     for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
       const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
-      const next = applyAnswer(current, { isCorrect, isHard, at: now, credit })
-      if (!isCorrect && credit >= 1) missed.add(key)
+      const next = applyAnswer(current, { isCorrect: score >= 1, isHard, at: now, credit, score })
+      if (credit >= FULL_CREDIT && pointsEarned(credit, score) === 0) missed.add(key)
       simulated.set(key, next)
       const raw = bySlug.get(key)
       appendStep(paths, key, raw ? decayIfStale(raw, now).state : 'new', next.state)
@@ -1140,8 +1145,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     const answered = questions.filter(q => responses[q.id]?.chosen !== undefined)
     // Today's draw reaches for the questions answered longest ago first.
     noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
-    // Today ticks a concept whose latest answer today was right (lib/sessionDraw.ts, `rightToday`).
-    appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
+    // Today ticks a concept whose latest answer today earned it a full point (lib/sessionDraw.ts, `rightToday`).
+    appendTodayResults(answered.map(q => [q.id, earnsFullPoint(q, responses[q.id]!.chosen, manualGrades)] as const))
 
     if (!userId) {
       // Unauthenticated: no DB to fetch from, so compute transitions from the
@@ -1447,7 +1452,7 @@ export async function recordReviewAnswers(
   trackConceptRetention(retentionAnswers(answered, responses, manualGrades), priorMasteryRecords)
 
   noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
-  appendTodayResults(answered.map(q => [q.id, effectiveIsCorrect(q, responses[q.id]!.chosen, manualGrades)] as const))
+  appendTodayResults(answered.map(q => [q.id, earnsFullPoint(q, responses[q.id]!.chosen, manualGrades)] as const))
 
   let masteryTransitions: MasteryTransition[]
   if (userId) {

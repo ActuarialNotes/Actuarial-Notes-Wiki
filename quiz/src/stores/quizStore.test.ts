@@ -202,6 +202,39 @@ describe('what an answer counts for (lib/masteryCredit.ts, guest)', () => {
   })
 })
 
+describe('a partly right answer (lib/masteryCredit.ts, pointsEarned)', () => {
+  const part = (label: string, points: number) => ({ label, points, stem: '', answer: 'A', options: [], explanation: '', type: 'multiple-choice' })
+  // Eight marks in parts of 7 and 1 (or 4 and 4), tagged with a main concept and a side one.
+  const written = (a: number, b: number) => ({
+    ...question('w1', 'Annuity'), type: 'multi-part', points: a + b, answer: '',
+    wiki_link: ['Annuity', 'Perpetuity'], credited: ['Annuity'], parts: [part('a', a), part('b', b)],
+  }) as unknown as Question
+  const aRight = JSON.stringify({ a: 'A', b: 'B' })
+  const records = () => new Map(readLocalMastery(GUEST_MASTERY_ID).map(r => [r.concept_slug, r]))
+
+  it('gives 7 of 8 a full point, and the level', async () => {
+    await finish([[written(7, 1), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'level1', points: 1, incorrect_streak: 0 })
+    expect(records().get('Perpetuity')).toMatchObject({ state: 'new', points: 0.5 })
+    expect(readLastSession()?.conceptOutcomes?.map(o => [o.conceptSlug, o.pointsAfter, o.missed])).toEqual([
+      ['Annuity', 1, false], ['Perpetuity', 0.5, false],
+    ])
+    // The question itself is still short of full marks.
+    expect(readLastSession()?.correctCount).toBe(0)
+  })
+
+  it('gives 4 of 8 half a point', async () => {
+    await finish([[written(4, 4), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'new', points: 0.5 })
+  })
+
+  it('gives 1 of 8 nothing: a miss', async () => {
+    await finish([[written(1, 7), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'new', points: 0, incorrect_streak: 1 })
+    expect(readLastSession()?.conceptOutcomes?.find(o => o.conceptSlug === 'Annuity')?.missed).toBe(true)
+  })
+})
+
 describe('a quiz in progress is kept for a reload', () => {
   it('is written as it is answered and cleared when it is left', () => {
     const qs = [question('q1', 'Concepts/Annuity'), question('q2', 'Concepts/Annuity')]

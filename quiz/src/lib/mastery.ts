@@ -4,7 +4,8 @@
 // Level 2 and 3 reach Level 3. A right answer adds a point to the concept its
 // question mainly tests and to the concept the reader chose to practise, and
 // half a point to every other concept the question is tagged with
-// (lib/masteryCredit.ts). A concept still moves at most one level a day; points
+// (lib/masteryCredit.ts); a partly right answer adds its share, to the nearest
+// half. A concept still moves at most one level a day; points
 // past the day's level are kept and move it on the next day. Difficulty does not
 // gate promotion: `hard_correct_count` is a statistic. A miss counts only for a
 // concept the answer would have given a full point. Stale concepts and runs of
@@ -26,6 +27,7 @@
 //   fading to Level 1 leaves 1 point). Adjust DECAY_DAYS_* below to tune the
 //   intervals.
 
+import { pointsEarned } from '@/lib/masteryCredit'
 import { localDayKey } from '@/lib/streak'
 
 export type MasteryState = 'new' | 'level1' | 'level2' | 'level3' | 'forgotten'
@@ -136,6 +138,12 @@ interface AnswerInput {
    * (lib/masteryCredit.ts). A miss counts only at full credit. Default 1.
    */
   credit?: number
+  /**
+   * How much of its marks a partly right answer earned, 0 to 1. With one, the
+   * answer adds `pointsEarned(credit, score)`, and is a miss only when that is
+   * nothing. Default: 1 when `isCorrect`, else 0.
+   */
+  score?: number
 }
 
 /**
@@ -164,12 +172,13 @@ function movedUpOn(record: ConceptMasteryRecord, todayDate: string): boolean {
 
 export function applyAnswer(
   prev: ConceptMasteryRecord,
-  { isCorrect, isHard, at, credit = 1 }: AnswerInput,
+  { isCorrect, isHard, at, credit = 1, score = isCorrect ? 1 : 0 }: AnswerInput,
 ): ConceptMasteryRecord {
   // Decay first so a stale Strong record doesn't skip the Forgotten checkpoint
   // when the user finally gets back to it.
   const decayed = decayIfStale(prev, at)
   const full = credit >= 1
+  const earned = pointsEarned(credit, score)
 
   const atIso = at.toISOString()
   // "Today" is the learner's local calendar day, the day every other day key in
@@ -186,13 +195,13 @@ export function applyAnswer(
     last_attempted_at: atIso,
   }
 
-  if (isCorrect) {
+  if (earned > 0) {
     next.correct_count = decayed.correct_count + 1
     next.incorrect_streak = 0
     // Tracked as a statistic only — it no longer gates any promotion.
-    next.hard_correct_count = decayed.hard_correct_count + (isHard ? 1 : 0)
+    next.hard_correct_count = decayed.hard_correct_count + (isHard && isCorrect ? 1 : 0)
     next.last_correct_at = atIso
-    next.points = Math.min(MAX_POINTS, pointsOf(decayed) + Math.max(0, credit))
+    next.points = Math.min(MAX_POINTS, pointsOf(decayed) + earned)
     const level = levelNumber(decayed.state)
     // One level a day: New and Forgotten always reach Level 1 on their first
     // point; any other move waits for a day the concept hasn't moved on.

@@ -18,6 +18,7 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { Question } from '@/lib/parser'
+import type { DailyLevelUp } from '@/lib/dailyProgressStore'
 import { planConceptsToday } from '@/lib/planCompletion'
 import { linkedConcept, storeSessionMistakes } from '@/lib/quizBuilder'
 import { paceForExam, pointsForPace } from '@/lib/quizTiming'
@@ -28,6 +29,7 @@ import {
   PLAN_LENGTH,
   SESSION_CHOICES,
   askableSession,
+  buildCreditedSession,
   buildSession,
   isSessionChoice,
   learnCandidates,
@@ -38,7 +40,6 @@ import {
   reviewCandidates,
   secondsPerQuestion,
   sessionBudget,
-  sessionCounts,
   sessionMinutes,
   sessionFromStored,
   optionsWithKept,
@@ -49,6 +50,7 @@ import {
   withLength,
   type ConceptStanding,
   type SessionChoice,
+  type SessionCredit,
   type SessionOption,
   type SessionSupply,
   type SessionView,
@@ -118,6 +120,8 @@ export interface TodaySessionInput {
   plan: StudyPlan | null
   /** Plan concepts already done today (`planDoneConceptSlugs`). */
   planDone: ReadonlySet<string>
+  /** Today's level-ups on this exam: which concepts were New this morning. */
+  levelUps: readonly DailyLevelUp[]
   questions: readonly Question[]
   todayAnsweredIds: ReadonlySet<string>
   /** Mastery, the plan or the bank is still loading: don't build yet. */
@@ -156,6 +160,11 @@ export interface TodaySession {
   finishIntro: () => void
   /** Mark today done once everything has been tried, right or wrong. */
   wrapUp: () => void
+  /**
+   * Today's plan was finished with work done before it was built counted, all
+   * of it right: the day's plan is done though some of its concepts weren't asked.
+   */
+  planCredited: boolean
   /** Questions missed today and not yet answered right. */
   missedToday: string[]
   fixMissed: () => void
@@ -166,7 +175,7 @@ export interface TodaySession {
 }
 
 export function useTodaySession(input: TodaySessionInput): TodaySession {
-  const { userId, accountMinutes, syllabus, examKey, examLabel, examRecords, plan, planDone, questions, todayAnsweredIds, loading, focusConcept = null } = input
+  const { userId, accountMinutes, syllabus, examKey, examLabel, examRecords, plan, planDone, levelUps, questions, todayAnsweredIds, loading, focusConcept = null } = input
   const navigate = useNavigate()
   const openDashboard = useConceptPopup(s => s.openDashboard)
   const today = todayISO()
@@ -280,6 +289,30 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // A miss put right today is fixed whether or not the account has it yet.
   const fixedToday = useMemo(() => questionsRightToday(todayResults), [todayResults])
 
+  // What was got right on this exam before today's session was built. A session
+  // already built today keeps the credit it was built with: work done since is
+  // read against the session itself.
+  const key = examKey ? sessionKey(userId, examKey) : null
+  const [stored, setStored] = useState<StoredSession | null>(() => (key ? readStoredSession(key) : null))
+  const credit = useMemo<SessionCredit | null>(() => {
+    const kept = key ? readStoredSession(key) : null
+    if (kept?.day === today) return kept.credit ?? null
+    const wasNew = new Set(levelUps.filter(l => l.from === 'new').map(l => l.conceptSlug.toLowerCase()))
+    const learn: string[] = []
+    const review: string[] = []
+    for (const c of standings) {
+      const name = c.name.toLowerCase()
+      if (!achievedToday.has(name) && !rightTodaySet.has(name)) continue
+      const slug = lookupConceptRecord(lookup, c)?.concept_slug.toLowerCase()
+      const fresh = c.state === 'new' || wasNew.has(name) || (slug !== undefined && wasNew.has(slug))
+      ;(fresh ? learn : review).push(c.name)
+    }
+    if (learn.length + review.length === 0) return null
+    return { learn, review, questions: examQuestions.filter(q => fixedToday.has(q.id)).length }
+    // stored: a session built or changed here is read back from the browser.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, stored, today, levelUps, standings, achievedToday, rightTodaySet, lookup, examQuestions, fixedToday])
+
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
     // win's misses ahead of the rest.
@@ -367,6 +400,17 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     () => (planQuestions === null ? null : coveredSize(buildSession(today, PLAN_LENGTH, 1, planQuestions, supply))),
     [planQuestions, coveredSize, today, supply],
   )
+  /**
+   * Today's plan with the credit in it: the concepts of the plan already got
+   * right are part of its size, since the credit fills them. Null as above.
+   */
+  const planTotal = useMemo(() => {
+    if (!plan || !credit) return planQuestions
+    const done = new Set([...credit.learn, ...credit.review].map(n => n.toLowerCase()))
+    const waiting = new Set([...supply.learn, ...supply.review].map(n => n.toLowerCase()))
+    const inPlan = planConceptsToday(plan).filter(n => done.has(n.toLowerCase()) && !waiting.has(n.toLowerCase())).length
+    return (planQuestions ?? 0) + inPlan || null
+  }, [plan, credit, planQuestions, supply])
   const planMinutes = planAsked === null ? null : sessionMinutes(planAsked, secondsEach)
 
   /**
@@ -376,24 +420,32 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
    */
   const sized = useCallback((c: SessionChoice): { minutes: number; n: number; questions?: number } => {
     if (c === PLAN_LENGTH) {
+      if (credit && planTotal !== null) {
+        const built = buildCreditedSession(today, PLAN_LENGTH, 1, planTotal, supply, credit)
+        const done = new Set([...credit.learn, ...credit.review])
+        const open = (names: string[]) => names.filter(name => !done.has(name))
+        const asked = coveredSize({ fix: built.fix, learn: open(built.learn), review: open(built.review) })
+        const questions = asked + built.learn.length + built.review.length - open(built.learn).length - open(built.review).length
+        return { minutes: sessionMinutes(questions, secondsEach), n: planTotal, questions }
+      }
       if (planQuestions !== null && planMinutes !== null && planAsked !== null) {
         return { minutes: planMinutes, n: planQuestions, questions: planAsked }
       }
       return { minutes: DEFAULT_SESSION_LENGTH, n: sessionBudget(DEFAULT_SESSION_LENGTH, secondsEach) }
     }
     return { minutes: c, n: sessionBudget(c, secondsEach) }
-  }, [planQuestions, planMinutes, planAsked, secondsEach])
+  }, [planQuestions, planMinutes, planAsked, secondsEach, credit, planTotal, today, supply, coveredSize])
 
   const options = useMemo<SessionOption[]>(() => SESSION_CHOICES
-    .filter(c => c !== PLAN_LENGTH || planQuestions !== null)
+    .filter(c => c !== PLAN_LENGTH || planTotal !== null)
     .map(c => {
       const { minutes, n, questions } = sized(c)
-      return { choice: c, minutes, counts: sessionCounts(n, supply), ...(questions !== undefined ? { questions } : {}) }
-    }), [sized, planQuestions, supply])
+      const built = buildCreditedSession(today, c, minutes, n, supply, credit)
+      const counts = { fix: built.fix.length, learn: built.learn.length, review: built.review.length }
+      return { choice: c, minutes, counts, ...(questions !== undefined ? { questions } : {}) }
+    }), [sized, planTotal, supply, credit, today])
 
   // ── Today's session, frozen ───────────────────────────────────────────────
-  const key = examKey ? sessionKey(userId, examKey) : null
-  const [stored, setStored] = useState<StoredSession | null>(() => (key ? readStoredSession(key) : null))
   const [empty, setEmpty] = useState(false)
   useEffect(() => {
     setStored(key ? readStoredSession(key) : null)
@@ -404,9 +456,9 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   const build = useCallback((forChoice: SessionChoice) => {
     if (!key) return
     const { minutes, n, questions } = sized(forChoice)
-    const next = buildSession(today, forChoice, minutes, n, supply)
+    const next = buildCreditedSession(today, forChoice, minutes, n, supply, credit)
     if (questions !== undefined) next.questions = questions
-    if (forChoice === PLAN_LENGTH && planQuestions === null) next.unsized = true
+    if (forChoice === PLAN_LENGTH && planTotal === null) next.unsized = true
     if (sessionIsEmpty(next)) {
       setStored(null)
       setEmpty(true)
@@ -416,27 +468,29 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     setEmpty(false)
     setStored(next)
     try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* private window */ }
-  }, [key, today, sized, supply, planQuestions])
+  }, [key, today, sized, supply, credit, planTotal])
 
   useEffect(() => {
     if (!ready || empty) return
-    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) { build(choice); return }
+    if (!sessionIsCurrent(stored, today, choice, planTotal !== null)) { build(choice); return }
     if (!key || quizzable.size === 0) return
     const kept = askableSession(stored, name => quizzable.has(name.toLowerCase()))
     if (kept === stored) return
     if (sessionIsEmpty(kept)) { build(choice); return }
     setStored(kept)
     try { localStorage.setItem(key, JSON.stringify(kept)) } catch { /* private window */ }
-  }, [ready, empty, stored, today, choice, build, planQuestions, key, quizzable])
+  }, [ready, empty, stored, today, choice, build, planTotal, key, quizzable])
 
   const setMinutes = useCallback((next: SessionChoice, everyDay: boolean) => {
     setEmpty(false)
     saveLength(withLength(length, next, today, everyDay), everyDay)
   }, [length, today, saveLength])
 
+  const planCredited = !!plan && choice === PLAN_LENGTH && !!stored?.credit
+
   const mistakeById = useMemo(() => new Map(mistakes.map(m => [m.question.id, m])), [mistakes])
   const keptView = useMemo(() => {
-    if (!sessionIsCurrent(stored, today, choice, planQuestions !== null)) return null
+    if (!sessionIsCurrent(stored, today, choice, planTotal !== null)) return null
     return readSession(stored, {
       // Until the misses have loaded nothing reads as fixed.
       isOutstanding: id => !fixedToday.has(id) && (mistakesLoading || mistakeById.has(id)),
@@ -445,7 +499,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       conceptAchieved: name => achievedToday.has(name.toLowerCase()) || settledToday.has(name.toLowerCase()) || rightTodaySet.has(name.toLowerCase()),
       conceptOfMistake: id => mistakeById.get(id)?.problemConcepts[0]?.name ?? null,
     })
-  }, [stored, today, choice, planQuestions, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday, rightTodaySet, fixedToday])
+  }, [stored, today, choice, planTotal, mistakesLoading, mistakeById, todayAnsweredIds, attemptedToday, achievedToday, settledToday, rightTodaySet, fixedToday])
 
   /**
    * What Start would draw now from what is left of the session: the same
@@ -500,9 +554,9 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   )
 
   const shownOptions = useMemo(() => {
-    const kept = sessionIsCurrent(stored, today, choice, planQuestions !== null) ? stored : null
+    const kept = sessionIsCurrent(stored, today, choice, planTotal !== null) ? stored : null
     return optionsWithKept(options, kept && minutesLeft !== null ? { ...kept, minutes: minutesLeft } : kept)
-  }, [options, stored, today, choice, planQuestions, minutesLeft])
+  }, [options, stored, today, choice, planTotal, minutesLeft])
 
   // ── Launching ─────────────────────────────────────────────────────────────
   const [launching, setLaunching] = useState(false)
@@ -594,6 +648,6 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   return {
     choice, setMinutes, ready, view, empty, options: shownOptions, launching: launching || waiting, start,
     intro: intro?.plan ?? null, introMinutes: intro?.minutes ?? 0, finishIntro,
-    wrapUp, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
+    wrapUp, planCredited: planCredited && !!view?.finished && !view.wrapped, missedToday, fixMissed, openConcept, conceptRefs: allConceptRefs,
   }
 }

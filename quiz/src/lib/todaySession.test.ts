@@ -6,6 +6,7 @@ import {
   askableSession,
   planBudget,
   sessionMinutes,
+  buildCreditedSession,
   buildSession,
   countsSummary,
   questionsLine,
@@ -158,6 +159,45 @@ describe('a free session\'s concepts', () => {
 
   it('reviews what is closest to stepping down, a Forgotten concept first', () => {
     expect(reviewCandidates(concepts, now, '2026-11-23', dayOf)).toEqual(['D', 'B', 'E', 'C'])
+  })
+})
+
+describe('work done before the session was built', () => {
+  const day = '2026-11-23'
+  const supply = { mistakes: ['q1', 'q2'], learn: ['Insurer', 'Trend', 'Ratemaking'], review: ['Moment'] }
+  const all = (s: ReturnType<typeof buildCreditedSession>) => s.fix.length + s.learn.length + s.review.length
+
+  it('fills the session first, whatever the session would have asked', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(s.learn[0]).toBe('Credibility')
+    expect(all(s)).toBe(3)
+  })
+
+  it('finishes the session when it is as much as the session holds', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility', 'Loss Ratio'], review: ['Exposure Base', 'Moment'], questions: 4 })
+    expect(s).toMatchObject({ fix: [], learn: ['Credibility', 'Loss Ratio'], review: ['Exposure Base'] })
+  })
+
+  it('counts questions when several were on one concept', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 5 })
+    expect(s).toMatchObject({ fix: [], learn: ['Credibility'], review: [] })
+    const two = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 2 })
+    expect(all(two)).toBe(2)
+  })
+
+  it('takes the place of a paid plan too, and never lists a concept twice', () => {
+    const plan = { mistakes: [], learn: ['Insurer', 'Trend'], review: [], more: { learn: ['Credibility', 'Ratemaking'], review: [] } }
+    const s = buildCreditedSession(day, PLAN_LENGTH, 20, 2, plan, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(s.learn).toEqual(['Credibility', 'Insurer'])
+    const long = buildCreditedSession(day, 45, 45, 9, plan, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(long.learn).toEqual(['Credibility', 'Insurer', 'Trend', 'Ratemaking'])
+  })
+
+  it('changes nothing with no concept got right, and is kept with the session', () => {
+    expect(buildCreditedSession(day, 25, 25, 3, supply, null)).toEqual(buildSession(day, 25, 25, 3, supply))
+    expect(buildCreditedSession(day, 25, 25, 3, supply, { learn: [], review: [], questions: 4 })).toEqual(buildSession(day, 25, 25, 3, supply))
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(sessionFromStored(JSON.parse(JSON.stringify(s)))).toEqual(s)
   })
 })
 

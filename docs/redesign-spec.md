@@ -698,6 +698,13 @@ building it:
   account to save the answer. A miss followed by **Try a similar one** got right is put right for
   today, and stays on the mistakes list for another day. A concept no question can ask is
   dropped from a kept session, since nothing could finish it.
+- **Practice before the session counts** (2026-12-24). What was got right on the exam today before
+  its session was built (an exam practised and then added, or practice before opening Today) fills
+  the session first, as ticked concepts, whichever concepts it was on (`SessionCredit`,
+  `buildCreditedSession`): each concept is one place, or each question where several were on one.
+  Only what is left is drawn. A wrong answer earns none and goes to Fix mistakes. The credit is
+  fixed when the session is built and kept if the length is changed. A paid plan finished this way
+  pays its bonus.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date

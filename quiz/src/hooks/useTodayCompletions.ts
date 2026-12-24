@@ -13,7 +13,7 @@ import { mergeLevelUps } from '@/lib/planCompletion'
 import { todayISO } from '@/lib/studyPlan'
 
 export function useTodayCompletions(examProgressKey: string | null): DailyLevelUp[] {
-  const [local, setLocal] = useState<DailyLevelUp[]>([])
+  const [local, setLocal] = useState<DailyLevelUp[]>(() => readTodayLevelUps())
 
   useEffect(() => {
     setLocal(readTodayLevelUps())

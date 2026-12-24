@@ -86,6 +86,8 @@ Mastery is stored per exam (see "Which exams are tracked" below), so a concept o
 
 Where the line comes from: every level change a quiz makes — falls to Forgotten included, each step in the order the answers caused it, filed under the exam whose row changed — is appended to `concept_level_events` (`lib/levelEvents.ts`, written by `persistSessionToCloud`). Before that table existed only `daily_completions` was kept, which is the study plan's "done today" checkmark: climbs only, one row per exam, concept and day. History from then is read from it, and `fillLevelGaps` puts back the steps it skipped — wherever an event starts from a level the one before didn't end at (a relearn *from Forgotten* after Level 3), the fall is drawn where decay would have stepped down, or else just before that event. Decay itself is never written; it is always derived from the clock.
 
+Signed out, the same graph is drawn from the browser: levels from `lib/localMasteryStore.ts`, and answers and level changes from `lib/localHistory.ts` (the last 2,000 of each, written since 2026-12-23). A level reached before then shows with no answers under it. Signed in, a record this browser holds that is newer than the account's is read too (`preferNewer`), as the level button does, so the button and the graph agree.
+
 Drawing the ladders' events end to end instead reads as one ladder going down: a concept at Level 2 on Exam P, answered correctly on MAS-I for the first time, logs MAS-I's New → Level 1, and the line stepped from 2 to 1 on a correct answer.
 
 ## Concept Aliases

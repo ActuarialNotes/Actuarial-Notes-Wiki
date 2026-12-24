@@ -10,8 +10,12 @@ import type { MasteryState, ConceptMasteryRecord } from '@/lib/mastery'
 import { conceptLevelHistory, levelAtTime, mergeLoggedEvents } from '@/lib/learningHistory'
 import type { LevelEvent, MasteryTrack } from '@/lib/learningHistory'
 import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { GUEST_MASTERY_ID, preferNewer, readLocalMastery } from '@/lib/localMasteryStore'
+import { readLocalHistory } from '@/lib/localHistory'
 
 type LevelRow = { exam_id: string; concept_slug: string; from_state: string; to_state: string; at: string }
+
+type ResponseRow = { question_id: string; is_correct: boolean; answered_at: string }
 
 export type { LevelEvent } from '@/lib/learningHistory'
 
@@ -50,6 +54,12 @@ const EMPTY: ConceptLearningHistory = {
   error: null,
 }
 
+/**
+ * A concept's answers and levels over time. Signed in, they come from the
+ * account; a visitor's from this browser. Either way the levels include this
+ * browser's own records, the ones `useConceptMastery` draws the level button
+ * from, so the two can't disagree.
+ */
 export function useConceptLearningHistory(conceptName: string): ConceptLearningHistory {
   const { user } = useAuth()
   const userId = user?.id
@@ -91,7 +101,7 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
     // No concept means nothing to load — an always-mounted caller may hold this
     // hook with an empty name while it's closed, and querying for it costs a
     // question fetch plus two round-trips on every page load.
-    if (!userId || !conceptName) {
+    if (!conceptName) {
       setResult(EMPTY)
       return
     }
@@ -126,11 +136,15 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
         }
       }
       const slugs = [...slugSet]
+      const slugKeys = new Set(slugs.map(s => s.toLowerCase()))
+      const localRecords = readLocalMastery(userId ?? GUEST_MASTERY_ID)
+        .filter(r => slugKeys.has(r.concept_slug.toLowerCase()))
+      const local = userId ? null : readLocalHistory()
 
       // Fetch level events and current mastery records for those slugs in parallel.
       // The level log (concept_level_events) holds every change since it began;
       // daily_completions holds the climbs from before it, one per day.
-      const [levelResult, logResult, masteryResult] = await Promise.all([
+      const [levelResult, logResult, masteryResult] = userId ? await Promise.all([
         supabase
           .from('daily_completions')
           .select('exam_id, concept_slug, from_state, to_state, at')
@@ -149,7 +163,11 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
           .select('state, last_correct_at, last_attempted_at, incorrect_streak, correct_count, hard_correct_count, user_id, exam_id, concept_slug')
           .eq('user_id', userId)
           .in('concept_slug', slugs),
-      ])
+      ]) : [
+        { data: [], error: null },
+        { data: local!.levels.filter(l => slugKeys.has(l.concept_slug.toLowerCase())), error: null },
+        { data: [], error: null },
+      ]
 
       if (cancelled) return
 
@@ -189,12 +207,15 @@ export function useConceptLearningHistory(conceptName: string): ConceptLearningH
         const track = tracks.get(key)!
         track.events = mergeLoggedEvents(track.events, events)
       }
-      for (const r of (masteryResult.data ?? []) as ConceptMasteryRecord[]) {
+      for (const r of preferNewer((masteryResult.data ?? []) as ConceptMasteryRecord[], localRecords)) {
         trackFor(r.exam_id, r.concept_slug).record = { ...r, state: sanitizeMasteryState(r.state) }
       }
 
-      let responses: Array<{ question_id: string; is_correct: boolean; answered_at: string }> = []
-      if (questionIds.length > 0) {
+      let responses: ResponseRow[] = []
+      if (local) {
+        const ids = new Set(questionIds)
+        responses = local.answers.filter(a => ids.has(a.question_id))
+      } else if (questionIds.length > 0) {
         const { data: responseData, error: responseError } = await supabase
           .from('question_responses')
           .select('question_id, is_correct, answered_at')

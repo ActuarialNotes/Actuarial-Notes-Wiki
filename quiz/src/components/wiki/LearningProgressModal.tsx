@@ -165,16 +165,18 @@ export function LearningProgressPanelView({
             <>
               {/* Graph, with its legend */}
               <div className="rounded-[18px] border border-border px-2 pb-2 pt-3">
-                <div className="flex items-center gap-4 px-2 text-[15px]">
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-correct" />
-                    Right
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-incorrect" />
-                    Wrong
-                  </span>
-                </div>
+                {attemptDots.length > 0 && (
+                  <div className="flex items-center gap-4 px-2 text-[15px]">
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-correct" />
+                      Right
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-incorrect" />
+                      Wrong
+                    </span>
+                  </div>
+                )}
                 <ProgressGraph
                   levelEvents={levelEvents}
                   attemptDots={attemptDots}
@@ -260,10 +262,14 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
         eyebrow={syllabus?.examLabel}
         title={conceptName}
         onClose={onClose}
-        stats={level && attempts > 0 ? [
+        // A level can be known with no answers on file (reached before the
+        // browser kept a visitor's answers): it still leads.
+        stats={level ? [
           <Stat key="level" value={level.value} label={level.label} />,
-          <Stat key="attempts" value={attempts} label={attempts === 1 ? 'attempt' : 'attempts'} />,
-          <Stat key="right" value={`${Math.round((100 * right) / attempts)}%`} label="right" />,
+          ...(attempts > 0 ? [
+            <Stat key="attempts" value={attempts} label={attempts === 1 ? 'attempt' : 'attempts'} />,
+            <Stat key="right" value={`${Math.round((100 * right) / attempts)}%`} label="right" />,
+          ] : []),
         ] : undefined}
       />
       <LearningProgressPanelView

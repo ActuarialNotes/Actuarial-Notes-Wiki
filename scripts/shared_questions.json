@@ -4672,25 +4672,7 @@
      "No-Lapse Guarantee"
     ]
    },
-   "atpa-an-009": {
-    "objective": "Data",
-    "concepts": [
-     "Data Quality"
-    ]
-   },
-   "atpa-an-052": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Actuarial Communication"
-    ]
-   },
-   "cas6i-an-026": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Policy Form Regulation"
-    ]
-   },
-   "cas6i-an-027": {
+   "cas6i-an-002": {
     "objective": "Actuarial requirements of product implementation and monitoring",
     "concepts": [
      "Policy Form Regulation"
@@ -4703,12 +4685,6 @@
      "Reinsurance"
     ]
    },
-   "cfe101-erm-2022f-q6": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Risk-Adjusted Performance"
-    ]
-   },
    "cfe101-erm-2023f-q1": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
@@ -4716,11 +4692,10 @@
      "Embedded Value"
     ]
    },
-   "cp312-2025nov-q5": {
+   "cia-f3ila-2025s-q3": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
-     "Dynamic Policyholder Behavior",
-     "Crediting Methodology"
+     "Risk-Adjusted Performance"
     ]
    },
    "cp312-2026mar-q2": {
@@ -4757,16 +4732,46 @@
      "Dynamic Policyholder Behavior"
     ]
    },
-   "discda-an-022": {
+   "cp312-ilalam-2022s-q2": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "f1gb-an-006": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Policy Form Regulation"
+    ]
+   },
+   "f1ila-an-008": {
+    "objective": "Data",
+    "concepts": [
+     "Data Quality"
+    ]
+   },
+   "f1ila-an-025": {
     "objective": "Data",
     "concepts": [
      "Data Validation"
     ]
    },
-   "discda-an-025": {
+   "f1ila-an-026": {
     "objective": "Data",
     "concepts": [
      "Data Validation"
+    ]
+   },
+   "f1ila-an-027": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "f3ila-an-014": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Actuarial Communication"
     ]
    },
    "faml-1-02": {
@@ -5037,18 +5042,6 @@
      "Reinsurance"
     ]
    },
-   "masi-2018f-q26": {
-    "objective": "Relationship between the product features, risks, assumptions, and modelling",
-    "concepts": [
-     "Generalized Linear Model"
-    ]
-   },
-   "pcpa-an-011": {
-    "objective": "Actuarial requirements of product implementation and monitoring",
-    "concepts": [
-     "Actuarial Communication"
-    ]
-   },
    "srm-007": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
@@ -5056,6 +5049,12 @@
     ]
    },
    "srm-020": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-072": {
     "objective": "Relationship between the product features, risks, assumptions, and modelling",
     "concepts": [
      "Generalized Linear Model"

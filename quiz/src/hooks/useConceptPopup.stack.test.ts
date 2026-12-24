@@ -36,6 +36,22 @@ describe('useConceptPopup page stack', () => {
     expect(s.list).toHaveLength(1)
   })
 
+  it('opens a reading linked as a concept as the resource it is', () => {
+    const asop = 'ASOP 23 - Data Quality (ASB - 2016)'
+    useConceptPopup.getState().openAt([concept('Data Quality')], 0)
+    useConceptPopup.getState().pushPage(0, concept(asop))
+    expect(useConceptPopup.getState().pages).toEqual([concept('Data Quality'), book(asop)])
+  })
+
+  it('replaces a page found to be a reading, returning to it if it is already open', () => {
+    useConceptPopup.getState().openAt([book('ASOP 45')], 0)
+    useConceptPopup.getState().pushPage(0, concept('Data Quality'))
+    useConceptPopup.getState().pushPage(1, concept('ASOP 45'))
+    useConceptPopup.getState().replacePage(2, book('ASOP 45'))
+    expect(pageNames()).toEqual(['ASOP 45', 'Data Quality'])
+    expect(useConceptPopup.getState().pageIndex).toBe(0)
+  })
+
   it('a folded page reopens without disturbing the trail', () => {
     useConceptPopup.getState().openAt([book('ISL')], 0, '/wiki')
     useConceptPopup.getState().pushPage(0, concept('Cross-Validation'))

@@ -1,4 +1,5 @@
 import { test, expect } from './test'
+import { studying } from './fixtures/visitor'
 
 // The knowledge graph (docs/knowledge-graph.md): one exam's concepts drawn as a
 // map at /wiki/graph, reached from Study Guides' Knowledge graph row. The
@@ -219,42 +220,105 @@ test.describe('knowledge graph', () => {
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
   })
 
-  test('orders the learning objectives ticked, with a choice of what goes first', async ({ page }) => {
+  test('drags the learning order between its header, half the map and all of it on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 760 })
+    await page.goto('/wiki/graph?exams=P&analyze=torque')
+    const sheet = page.getByTestId('knowledge-graph-analysis')
+    await expect(page.getByTestId('knowledge-graph-ranking').locator('[data-result]')).toHaveCount(24)
+    await expect(sheet).toHaveAttribute('data-sheet', 'half')
+    // It lies on the foot of the screen, edge to edge, like the app's other sheets.
+    const half = (await sheet.boundingBox())!
+    expect(half.x).toBe(0)
+    expect(half.width).toBe(390)
+    expect(Math.round(half.y + half.height)).toBe(760)
+
+    const drag = async (to: number) => {
+      const grip = (await page.getByTestId('knowledge-graph-order-handle').boundingBox())!
+      await page.mouse.move(195, grip.y + 8)
+      await page.mouse.down()
+      await page.mouse.move(195, to, { steps: 8 })
+      await page.mouse.up()
+    }
+    // Down: collapsed to its header, the set and the measure still in reach.
+    await drag(740)
+    await expect(sheet).toHaveAttribute('data-sheet', 'peek')
+    await expect.poll(async () => (await sheet.boundingBox())!.height).toBeLessThan(150)
+    await expect(page.getByTestId('knowledge-graph-measure')).toBeInViewport({ ratio: 1 })
+    // The handle pressed brings it back; dragged up, it fills the map under the top row.
+    await page.getByTestId('knowledge-graph-order-handle').click()
+    await expect(sheet).toHaveAttribute('data-sheet', 'half')
+    await expect.poll(async () => Math.round((await sheet.boundingBox())!.height)).toBe(Math.round(half.height))
+    await drag(60)
+    await expect(sheet).toHaveAttribute('data-sheet', 'full')
+    await expect(page.getByTestId('knowledge-graph-more')).toBeInViewport()
+  })
+
+  for (const [name, size] of [['a phone', { width: 390, height: 760 }], ['a wide screen', { width: 1280, height: 800 }]] as const) {
+    test(`shows the whole route clear of the order's card on ${name}`, async ({ page }) => {
+      await studying(page)
+      await page.setViewportSize(size)
+      await page.goto('/wiki/graph')
+      await page.getByTestId('knowledge-graph-analyze').click()
+      await expect(page.getByTestId('knowledge-graph-ranking').locator('[data-result]')).toHaveCount(24)
+      // The route is the only thing on the map in the plan's tint: find where it is drawn.
+      const routeBox = () => page.getByTestId('knowledge-graph-canvas').evaluate((el: HTMLCanvasElement) => {
+        const tint = document.createElement('canvas').getContext('2d')!
+        tint.fillStyle = getComputedStyle(el).getPropertyValue('--tint').trim()
+        tint.fillRect(0, 0, 1, 1)
+        const [r, g, b] = tint.getImageData(0, 0, 1, 1).data
+        const { data, width, height } = el.getContext('2d')!.getImageData(0, 0, el.width, el.height)
+        const at = el.getBoundingClientRect(), scale = at.width / width
+        let left = Infinity, top = Infinity, right = -1, bottom = -1
+        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4
+          if (data[i + 3] < 250 || Math.abs(data[i] - r) + Math.abs(data[i + 1] - g) + Math.abs(data[i + 2] - b) > 12) continue
+          left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y)
+        }
+        return { grey: r === g && g === b, left: at.left + left * scale, top: at.top + top * scale, right: at.left + right * scale, bottom: at.top + bottom * scale, map: { left: at.left, top: at.top } }
+      })
+      const card = (await page.getByTestId('knowledge-graph-analysis').boundingBox())!
+      await expect.poll(async () => {
+        const box = await routeBox()
+        const inside = box.right > box.left && box.left > box.map.left + 4 && box.top > box.map.top + 4
+        // Above the card or left of it, and zoomed in until it fills most of that space one way.
+        const above = box.bottom < card.y, beside = box.right < card.x
+        const width = (size.width > 1000 ? card.x : size.width) - box.map.left
+        const height = (size.width > 1000 ? size.height : card.y) - box.map.top
+        const fills = (box.right - box.left) / width > 0.6 || (box.bottom - box.top) / height > 0.6
+        return !box.grey && inside && (above || beside) && fills
+      }).toBe(true)
+    })
+  }
+
+  test('orders the learning objective picked on the map, with a choice of what goes first', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P&analyze=torque')
     const summary = page.getByTestId('knowledge-graph-order-summary')
     await expect(summary).toContainText(/\d+ to learn/)
     const whole = Number((await summary.textContent())!.match(/(\d+) to learn/)![1])
+    // The card names what is ordered, filled, on one row with what goes first; it has no objectives menu.
+    const exam = page.getByTestId('knowledge-graph-set-exam')
+    await expect(exam).toHaveAttribute('aria-pressed', 'true')
+    const examBox = (await exam.boundingBox())!, measureBox = (await page.getByTestId('knowledge-graph-measure').boundingBox())!
+    expect(Math.abs(examBox.y + examBox.height / 2 - measureBox.y - measureBox.height / 2)).toBeLessThan(3)
 
-    // The objectives menu: one or several ticked. It is whole on screen, clipped by nothing.
-    const trigger = page.getByTestId('knowledge-graph-set-objectives')
-    await trigger.click()
-    const menu = page.getByTestId('knowledge-graph-objectives-menu')
-    const options = menu.getByRole('menuitemcheckbox')
-    await expect(options).toHaveCount(3)
-    const box = (await menu.boundingBox())!
-    const screen = page.viewportSize()!
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.y).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(screen.width)
-    expect(box.y + box.height).toBeLessThanOrEqual(screen.height)
-    for (const option of await options.all()) {
-      const at = (await option.boundingBox())!
-      const top = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('[role="menuitemcheckbox"]') !== null, [at.x + 12, at.y + at.height / 2])
-      expect(top).toBe(true)
-    }
-
-    await options.nth(1).click()
+    // An objective picked at the foot is what the card orders, and stays picked when it closes.
+    await page.getByRole('button', { name: 'Close learning order' }).click()
+    const chip = page.getByTestId('knowledge-graph-group-chips').getByRole('radio', { name: 'Univariate Random Variables' })
+    await chip.click()
+    await page.getByTestId('knowledge-graph-analyze').click()
     await expect(page).toHaveURL(/objectives=1/)
-    await expect(trigger).toContainText('Univariate Random Variables')
+    const objective = page.getByTestId('knowledge-graph-set-objective')
+    await expect(objective).toContainText('Univariate Random Variables')
+    await expect(objective).toHaveAttribute('aria-pressed', 'true')
+    await expect(exam).toHaveCount(0)
     await expect(summary).toContainText(/\d+ to learn/)
     expect(Number((await summary.textContent())!.match(/(\d+) to learn/)![1])).toBeLessThan(whole)
+    await page.getByRole('button', { name: 'Close learning order' }).click()
+    await expect(chip).toHaveAttribute('aria-checked', 'true')
+    await page.getByTestId('knowledge-graph-analyze').click()
+
     // The objective leaves out concepts it builds on, and offers them.
     await expect(page.getByTestId('knowledge-graph-missing')).toContainText('These build on')
-    await options.nth(2).click()
-    await expect(page).toHaveURL(/objectives=1(,|%2C)2/)
-    await expect(trigger).toContainText('2 learning objectives')
-    await page.keyboard.press('Escape')
-    await expect(menu).toHaveCount(0)
     await page.getByTestId('knowledge-graph-add-missing').click()
     await expect(page).toHaveURL(/add=1/)
     await expect(page.getByTestId('knowledge-graph-ranking')).toContainText('Added')
@@ -271,8 +335,8 @@ test.describe('knowledge graph', () => {
     await expect(measures).toHaveCount(0)
     await expect(page.getByTestId('knowledge-graph-measure')).toContainText('Foundations')
 
-    // Back to the whole exam.
-    await page.getByTestId('knowledge-graph-set-exam').click()
+    // The objective pressed again: back to the whole exam.
+    await objective.click()
     await expect(page).not.toHaveURL(/objectives=/)
     await expect(summary).toContainText(`${whole} to learn`)
   })

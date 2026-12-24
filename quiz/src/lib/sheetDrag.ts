@@ -153,13 +153,13 @@ const HALF_ROOM = 150
 
 /**
  * The heights a sheet rests at in a screen `frame` px tall: `peek` exactly as
- * tall as its head (so nothing is ever cut through), `half`, and `full` up to
+ * tall as its head (so nothing is ever cut through), `half` (`share` of the screen), and `full` up to
  * `gap` px from the top. A sheet with no head to show alone (`head` null, a
  * posting being read) has no `peek`.
  */
-export function sheetStops(frame: number, gap: number, head: number | null): SheetStops {
+export function sheetStops(frame: number, gap: number, head: number | null, share = 0.5): SheetStops {
   const full = Math.max(0, frame - gap)
-  const half = Math.min(full, Math.max(Math.round(frame * 0.5), (head ?? 0) + HALF_ROOM))
+  const half = Math.min(full, Math.max(Math.round(frame * share), (head ?? 0) + HALF_ROOM))
   return head === null ? { half, full } : { peek: Math.min(head, half), half, full }
 }
 

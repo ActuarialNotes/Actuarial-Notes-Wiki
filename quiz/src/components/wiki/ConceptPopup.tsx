@@ -69,7 +69,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   // page) is the one on screen: this one stands down.
   const covered = useConceptPopupMounts(s => !fallback && s.top !== null && s.top !== mountId)
   const raised = useConceptPopup(s => s.raised)
-  const { open: storeOpen, list, index, pages, pageIndex, occurrences, occurrenceIndex, objectives, walkKind, navigate, pushPage, focusPage, closePage, close, dashboardContext, setDashboardFilter } = useConceptPopup()
+  const { open: storeOpen, list, index, pages, pageIndex, occurrences, occurrenceIndex, objectives, walkKind, navigate, pushPage, replacePage, focusPage, closePage, close, dashboardContext, setDashboardFilter } = useConceptPopup()
   const open = storeOpen && !covered
   const current: WikiEntryRef | undefined = list[index]
   const activePage: StackPageRef | undefined = pages[pageIndex]
@@ -497,6 +497,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
                   entry={page}
                   focusMode={focusMode}
                   onOpenLink={openLinkFrom(i)}
+                  onResolved={ref => replacePage(i, ref)}
                   onOpenPdf={openPdfFrom(i)}
                   onClose={() => closePageAt(i)}
                   trailing={focusToggle}

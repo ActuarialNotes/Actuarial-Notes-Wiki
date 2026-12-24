@@ -7,9 +7,11 @@ import {
   focusPage as focusStackPage,
   openStack,
   pushPage as pushStackPage,
+  replacePage as replaceStackPage,
   type PageStack,
   type StackPageRef,
 } from '@/lib/pageStack'
+import { readerRef } from '@/lib/readerRef'
 
 // An ordered list of concept/resource refs plus the current index — drives
 // the popup's prev/next footer and keyboard arrows.
@@ -117,6 +119,8 @@ interface ConceptPopupState {
   // top of it. Anything opened from that page is dropped first — see pushPage.
   // A document the page offers is opened the same way, as a `PdfPageRef`.
   pushPage: (from: number, ref: StackPageRef) => void
+  // The page at `i` turned out to be `ref` (a reading linked as a concept).
+  replacePage: (i: number, ref: WikiEntryRef) => void
   // Open the stacked page at `i` (tapping its bar).
   focusPage: (i: number) => void
   // Close one stacked page; closing the last one closes the popup.
@@ -136,7 +140,7 @@ interface ConceptPopupState {
 // An empty list (nothing to show) yields an empty stack rather than a hole.
 function stackState(list: WikiEntryRef[], index: number): { pages: StackPageRef[]; pageIndex: number } {
   const ref = list[index]
-  const stack: PageStack = ref ? openStack(ref) : { pages: [], index: 0 }
+  const stack: PageStack = ref ? openStack(readerRef(ref)) : { pages: [], index: 0 }
   return { pages: stack.pages, pageIndex: stack.index }
 }
 
@@ -293,7 +297,12 @@ export const useConceptPopup = create<ConceptPopupState>((set, get) => ({
   pushPage: (from, ref) => {
     const { pages, pageIndex } = get()
     if (!pages.length) return
-    const next = pushStackPage({ pages, index: pageIndex }, from, ref)
+    const next = pushStackPage({ pages, index: pageIndex }, from, ref.kind === 'pdf' ? ref : readerRef(ref))
+    set({ pages: next.pages, pageIndex: next.index })
+  },
+  replacePage: (i, ref) => {
+    const { pages, pageIndex } = get()
+    const next = replaceStackPage({ pages, index: pageIndex }, i, ref)
     set({ pages: next.pages, pageIndex: next.index })
   },
   focusPage: i => {

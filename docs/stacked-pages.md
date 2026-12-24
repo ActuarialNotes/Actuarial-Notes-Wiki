@@ -52,6 +52,10 @@ Rules, all of them in `lib/pageStack.ts` and unit-tested there:
   were reached *through* it; taking another link from the same page starts a new branch
   rather than burying the old one. This is what makes a bar safe to tap: going back and
   reading on doesn't leave a pile of dead ends.
+- **A reading linked by its bare name opens as a resource page.** `[[ASOP 23 - Data Quality
+  (ASB - 2016)]]` parses as a concept; `readerRef` (`lib/readerRef.ts`) corrects it as the page
+  is opened, and a page that still isn't found is looked up in the wiki bundle before the
+  reader says it couldn't load.
 - **A page appears once.** A link back to a page already in the stack opens it instead of
   adding a second copy.
 - **The stack caps at `MAX_STACK_PAGES` (5).** Past that the oldest page drops off. Every

@@ -563,12 +563,17 @@
 .concept-popup-aside {
   animation: concept-popup-in 260ms var(--paper-ease);
 }
+/* The learning order's sheet over the knowledge graph rises the same way. */
+.kg-sheet-in {
+  animation: concept-popup-in 260ms var(--paper-ease);
+}
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concept-popup-aside {
+  .concept-popup-aside,
+  .kg-sheet-in {
     animation: concept-popup-fade-in 120ms ease-out;
   }
 }

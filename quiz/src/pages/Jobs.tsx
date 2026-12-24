@@ -30,8 +30,7 @@ import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem } from '@/components/ui/ink'
-import { CheckMark, CompletionCornerBadge } from '@/components/CheckMark'
-import { ExamLogo } from '@/components/ExamLogo'
+import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { SellerLogo } from '@/components/store/SellerLogo'
@@ -39,6 +38,7 @@ import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
 import { usePagedList } from '@/hooks/usePagedList'
 import { useStopSheet } from '@/hooks/useStopSheet'
+import { useWide } from '@/hooks/useWide'
 import { ShowMore } from '@/components/ShowMore'
 import type { SheetStop } from '@/lib/sheetDrag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -48,7 +48,6 @@ import { useCopyCountry } from '@/hooks/useCopyCountry'
 import { useSavedJobs, useSavedJobsSync } from '@/hooks/useSavedJobs'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { copyCountry, countryFlag } from '@/lib/copyPlaces'
-import { compareExams } from '@/lib/examColors'
 import { examPageIdFromFile } from '@/lib/examMenu'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -592,20 +591,6 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
   )
 }
 
-/** Wide enough for the list beside the globe (Tailwind's `lg`). */
-function useWide(): boolean {
-  const query = '(min-width: 1024px)'
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches)
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return
-    const m = window.matchMedia(query)
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return wide
-}
-
 type Kept = 'saved' | 'applied' | null
 
 /** One posting in the list: who it is from, its title, its tags and its fit; it opens the posting, and its bookmark saves it. */
@@ -794,27 +779,6 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           <ExternalLink className="h-4 w-4" aria-hidden />
         </a>
       </div>
-    </div>
-  )
-}
-
-/** Where the filter came from: the reader's exams as their logos, the passed ones ticked. */
-function SetFromExams({ exams }: { exams: ReaderExams }) {
-  // A posting's exam id is the progress key, less the CAS- of a numbered exam.
-  const keys = (ids: ReadonlySet<string>) => [...ids].map(id => (/^\d$/.test(id) ? `CAS-${id}` : id)).sort(compareExams)
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-1" data-testid="jobs-auto">
-      <span className="sr-only">{suggestionLine(exams)}</span>
-      <span className="text-sm font-medium" aria-hidden>Set from your exams</span>
-      <span className="flex flex-wrap items-center gap-x-3 gap-y-3" aria-hidden>
-        {keys(exams.passed).map(k => (
-          <span key={k} className="relative inline-flex" data-passed>
-            <ExamLogo examKey={k} size="sm" />
-            <CompletionCornerBadge size="sm" label="Passed" className="-right-2 -top-2.5" />
-          </span>
-        ))}
-        {keys(exams.studying).map(k => <ExamLogo key={k} examKey={k} size="sm" />)}
-      </span>
     </div>
   )
 }
@@ -1131,7 +1095,6 @@ export default function Jobs() {
                 </button>
               </div>
             )}
-            {auto && filtered && !hqTab && <SetFromExams exams={exams} />}
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
                 {(['all', 'saved', 'applied'] as const).map(tab => (

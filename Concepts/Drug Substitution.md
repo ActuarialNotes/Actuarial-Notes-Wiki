@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1b57e7f485bc86caaf656262ded7ea5b6f6f79ea526bdae90d969ebc286105a2
+  content_hash: sha256:32a3eb3ff0c3b934c2fa868c379c5cf79e50c41b313d1cf030c12b1921423c3f
   sources:
     - "Ontario, Drug Interchangeability and Dispensing Fee Act, R.S.O. 1990, c. P.23, ss. 4 and 7, sha256:a113a2b467aeb1bf3a22bd54af1e9415f47675de7cb4c8d7f3f1dd7fef81e899 — https://www.ontario.ca/laws/docs/90p23_e.doc"
   open_findings: 1
@@ -35,7 +35,7 @@ Provincial law decides what a pharmacist may do. In Ontario, the *Drug Interchan
 - A pharmacist may dispense an interchangeable product in place of the one prescribed, and must do so if the patient asks for it.
 - The pharmacist must tell the patient about the right to ask for it.
 - A prescriber's written direction of no substitution must be followed.
-- When an interchangeable product is supplied, its price is limited to that of the least expensive one in the pharmacy's stock.
+- When an interchangeable product is supplied, its price is limited to that of the least expensive one in the pharmacy's stock. The limit doesn't apply if the patient asks for a particular product, or if the prescription says there must be no substitution.
 
 The Act covers interchangeable products only, and does not authorize a pharmacist to make a therapeutic substitution.
 

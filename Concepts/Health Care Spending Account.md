@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d72131c7a20421d156d8dff6958f750fc981e152e8e17d3be9f8b665fb1cd0dc
+  content_hash: sha256:755602332d7b112ee5d16e0961ec760080a2005b50b09814f86c379932051dbf
   sources:
     - "Canada Revenue Agency, IT-529, Flexible Employee Benefit Programs, paragraphs 14 to 17 (archived) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it529/archived-flexible-employee-benefit-programs.html"
     - "CLHIA, Guideline G4, Coordination of Benefits, sha256:965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf"
@@ -14,7 +14,7 @@ verification:
   log: .verify/Concepts/Health Care Spending Account.md
 ---
 
-A **Health Care Spending Account** is a benefit under which an employer credits each plan member with a fixed amount a year, to be spent on health and dental expenses that the member chooses. It can replace a traditional plan or sit on top of one. The CLHIA's guideline on [[Coordination of Benefits|coordination of benefits]] has it pay last, after every other group plan.
+A **Health Care Spending Account** is a benefit under which an employer credits each plan member with a fixed amount a year, to be spent on health and dental expenses that the member chooses. It can replace a traditional plan or sit on top of one. The CLHIA's guideline on [[Coordination of Benefits|coordination of benefits]] has it pay last, after every other group plan, unless the account's own terms say otherwise.
 
 The account changes who bears the growth of costs. A traditional plan promises to pay for listed services, whatever they cost. An account promises a dollar amount, so the employer's cost is known in advance and members bear any increase in prices.
 

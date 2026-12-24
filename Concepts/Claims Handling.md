@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:5e23059e80d45d9608f5db2793ecad35a9688fed492490cd44b090269d190e8a
+  content_hash: sha256:1003f700ceda6da4b8a0dd3f86ddfbd833c8fea0135a1ae2478867eb9e74ebfa
   sources:
     - "Ontario Insurance Act, ss. 110, 117, 174, 175, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
     - "CCIR and CISRO, Conduct of Insurance Business and Fair Treatment of Customers (Sept 2018), section 6, sha256:c159de11ed745b075d549149c109df4c0402ca854a4eb30ec621019b4778c2ea — https://www.ccir-ccrra.org/Documents/View/3450"
@@ -106,6 +106,42 @@ The claims department's experience goes back into pricing. A faster or slower ap
 > > - The insurer should tell the beneficiary what it is investigating, and explain any denial in writing.
 > > - **Claim 2.** The notice came within 30 days, and the proof within 90 days. If the claim is approved, the first benefit is due within 30 days of May 10, which is by June 9.
 > > - The insurer can then ask for proof that the disability continues before each payment.
+
+## Group disability claims
+
+In a group plan the insurer or administrator decides each claim, using evidence from three people. The member describes the condition and the work, the employer confirms the job and earnings, and the physician reports the diagnosis, the treatment and what the member can't do. The adjudicator compares those limits with the plan's **definition of disability**. A diagnosis alone doesn't settle the claim, because two people with the same illness can have different limits and different jobs.
+
+Many long-term plans use two definitions in turn:
+
+| Period | Question for the adjudicator | Main evidence |
+| --- | --- | --- |
+| Own occupation, often the first two years | Can the member do the duties of their own job? | Medical limits against the duties of the job |
+| Any occupation, after that | Can the member do other work that suits their education, training and experience? | Medical limits, a review of other jobs, and what those jobs pay |
+
+A plan may add an earnings test to the second definition. British Columbia's [plan for its public service](https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf) asks whether the member could do a job that pays at least 75% of what their old job pays now. The insurer should tell the member about the change of definition well before it takes effect, and start collecting the evidence for it.
+
+While a claim is open, the adjudicator asks for new medical reports as the condition changes, supports a return to work, and reduces the benefit by income the plan offsets. If the claim is denied or ended, the member is told why and how to appeal.
+
+> [!example]- Does this member still qualify when the definition changes? {Example}
+> A plan covers a member's own occupation for 24 months. After that, a member is disabled only if they can't do any suitable job that pays at least 75% of the current pay of their old job. A warehouse worker with a permanent back injury has been paid for 24 months. The old job now pays $\$5{,}200$ a month. A vocational review finds two suitable jobs within the worker's limits, paying $\$3{,}700$ and $\$4{,}100$.
+>
+> > [!answer]-
+> > - The worker still can't do the old job, but that is no longer the question.
+> > - The test is $0.75 \times 5{,}200 = \$3{,}900$ a month.
+> > - The first job pays less than that, so it doesn't end the claim.
+> > - The second pays more. If the worker's education, training and experience fit it, the worker no longer meets the definition and benefits stop.
+> > - The insurer should explain the decision and the way to appeal it.
+
+### Claimants' privacy
+
+A disability file holds medical records, which [[Privacy Law|privacy law]] treats as sensitive. The [federal act](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/) and [Québec's private-sector act](https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1) both limit what may be collected to what the purpose needs. In Québec, consent to share sensitive information must be express, given for a specific purpose and requested separately from other information.
+
+- **Collection.** Ask for records about the condition claimed, and not the member's whole medical history.
+- **The employer.** Tell it whether the claim is approved, how long the absence may last, and what the member can and can't do. The diagnosis stays with the insurer unless the member agrees to share it.
+- **Self-insured plans.** The same limits apply, although the employer pays the claims.
+- **Keeping records.** Restrict access to the people who work on the claim, and destroy the file when it is no longer needed.
+
+In [one case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/), an administrator's rehabilitation officer sent the employer's health consultant quotations from a specialist's report. The member had signed a consent that didn't allow it. The Privacy Commissioner found the disclosure inappropriate, although it was made to arrange the member's return to work.
 
 > [!trap] Confusing public and independent adjusters
 > Independent adjusters and third-party administrators work for the insurer or self-insurer, while a public adjuster is hired by the insured. Confusing them reverses whose interest the adjuster represents.

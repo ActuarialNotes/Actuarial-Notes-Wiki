@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3a83c6166fd33372a2cacd4769e7fc332bea620cf6506ad9ab89864418df3a17
+  content_hash: sha256:7b44c3cb14e1f06efebda0de95cb3c6fe8e8e1c7aef15eb7819c8409044caf50
   sources:
     - "Justice Canada, Income Tax Act, ss. 6(1)(a), 6(1)(e.1), 6(1)(f), 6(4), 248(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, T4130, Employers' Guide: Taxable Benefits and Allowances, on group insurance, private health services plans and recreational facilities — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html"
@@ -37,7 +37,7 @@ The exemption for health and dental benefits applies to a **private health servi
 > > - The life and accidental death premiums are taxable: $20 + 5 = \$25$ a month, or $\$300$ a year.
 > > - The disability premium is not taxable, but the benefit would be.
 > > - The health and dental premium is not taxable under the federal rules, and neither are the benefits.
-> > - In Québec, the $\$150$ would be added to income for the provincial tax, making $\$175$ a month.
+> > - In Québec, the $\$150$ would be added to income for the provincial tax, making $\$175$ a month before tax on the premiums. Québec also counts the 9% tax on a premium as part of the benefit.
 
 ## Disability income
 

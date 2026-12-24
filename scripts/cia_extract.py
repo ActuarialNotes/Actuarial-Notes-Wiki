@@ -245,7 +245,7 @@ SEE_TAB_RE = re.compile(
     r"Please see the [“\"]([^”\"]+)[”\"] tab in the Excel answer sheet\.?"
     r"(?:\s*/\s*Veuillez consulter l[’']onglet «[^»]+»\s*dans la\s+feuille de\s+réponse Excel\.)?"
 )
-NONE_RE = re.compile(r"No solutions deemed sufficient were available\.\s*/\s*Aucune solution jugée suffisante n[’']était disponible\.")
+NONE_RE = re.compile(r"No solutions deemed sufficient were available\.\s*/\s*Aucune solution jugée suffisante n[’']était disponible\.?")
 NO_SOLUTION = "No solutions deemed sufficient were available."
 
 

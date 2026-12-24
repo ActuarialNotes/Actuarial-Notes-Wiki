@@ -293,12 +293,66 @@ def f1ila_2025_q4b(text: str) -> dict:
             "cte99": cte[99], "net99": net[99]}
 
 
+# ─── Solvers: F1GB May 2025 ───────────────────────────────────────────────────
+
+# Employment Insurance, 2025: yearly maximum insurable earnings (OSFI, Actuarial Report on the
+# EI premium rate) and the share of insurable earnings a registered plan must match (SOR/96-332, s. 63).
+EI_2025 = {"mie": 65_700, "rate": 0.55}
+
+
+def f1gb_2025_q3c(text: str) -> dict:
+    """The income at which the two limits of the proposal meet, and the limit for one patient below it."""
+    cap = _given(text, r"lesser of \\?\$([\d,]+)")
+    share = _given(text, r"or ([\d.]+)% of the prior year") / 100
+    income = 18_000  # an example patient's taxable income
+    return {"cap": cap, "even": cap / share, "income": income, "limit": min(cap, share * income)}
+
+
+def f1gb_2025_q9a(text: str) -> dict:
+    """Weeks without a benefit between the short-term and long-term plans, and the EI benefit test."""
+    rows = {r[0]: r for r in table_with(text, "Short-term disability", "Long-term disability")}
+
+    def weeks(cell: str) -> int:
+        return int(re.search(r"(\d+) weeks?", cell).group(1))
+
+    std, wait = weeks(rows["Maximum duration of benefits"][1]), weeks(rows["Elimination period"][2])
+    sick = weeks(rows["Elimination period"][1])
+    return {
+        "std": std, "wait": wait, "sick_end": sick + std,
+        "gap_acc": wait - std, "gap_sick": wait - std - sick,
+        "new_acc": wait, "new_sick": wait - sick,
+        "ei_max": EI_2025["rate"] * EI_2025["mie"] / 52,
+        "std_max": _given(rows["Benefit amount"][1], r"\$([\d,]+) per week"),
+    }
+
+
+# ─── Solvers: F2GB Fall 2025 ──────────────────────────────────────────────────
+
+def f2gb_2025_q10d(text: str) -> dict:
+    """The investment income tax on a refund block: 15% of the life line's income, none on health."""
+    rows = {r[0]: [number(c) for c in r[1:]] for r in table_with(text, "Life", "Health", "Total")}
+    life, health, total = rows["Investment income"]
+    shown = [-x for x in rows["Investment income tax (IIT)"]]
+    iit = 0.15 * life  # ITA 211.1(1)
+    balance = {r[0]: [number(c) for c in r[1:]] for t in md_tables(text) for r in t}
+    lines = ["| | Life | Health | Total |", "|:---|---:|---:|---:|",
+             f"| Investment income | {life:,.0f} | {health:,.0f} | {total:,.0f} |",
+             f"| Tax shown | {shown[0]:,.0f} | {shown[1]:,.0f} | {shown[2]:,.0f} |",
+             f"| Tax at 15%, life only | {iit:,.0f} | 0 | {iit:,.0f} |"]
+    return {"table": "\n".join(lines), "iit": iit, "life_income": life, "total_income": total,
+            "health_shown": shown[1], "total_shown": shown[2], "rate_shown": shown[2] / total,
+            "over": shown[2] - iit, "mtar": balance["Actuarial reserves"][2] + balance["ERR reserve"][2]}
+
+
 SOLVERS = {
+    "f1gb_2025_q3c": f1gb_2025_q3c,
+    "f1gb_2025_q9a": f1gb_2025_q9a,
     "f1pc_2025_q7a": f1pc_2025_q7a,
     "f1pc_2025_q7c": f1pc_2025_q7c,
     "f1pc_2025_q8b": f1pc_2025_q8b,
     "f1pc_2025_q8d": f1pc_2025_q8d,
     "f1ila_2025_q4b": f1ila_2025_q4b,
+    "f2gb_2025_q10d": f2gb_2025_q10d,
 }
 
 

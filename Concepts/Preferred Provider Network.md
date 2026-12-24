@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9996a0242e918d7afc12575e13db848e1720b1ab46eb007deeb010ee5479d110
+  content_hash: sha256:a1fea003bb9fb2f6e99328bd0dfb9e493303521c7ef1a25d33d7f037b804ed11
   sources:
     - "C.D. Howe Institute, Commentary 690, Friend or Foe? Preferred Pharmacy Networks and the Future of Drug Benefits in Canada (2025), sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
     - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, Part V (ss. 171-223) and Part VII (ss. 290-329), consolidation from 30 November 2026, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
@@ -44,6 +44,8 @@ Canadian provinces pay for doctors and hospitals, so preferred provider networks
 The arguments are about access. A closed network can force a patient to change pharmacies or drive further, and pharmacists say it breaks up a patient's care. Insurers answer that the discount keeps plans affordable.
 
 Ontario's *Insurance Act* was amended in 2025 to require an insurer that reimburses drugs under a group contract to offer the same terms to every pharmacy willing to accept them. In the consolidation of December 2026 the section was not yet in force. The insurer could still set a maximum dispensing fee and markup, and would have to disclose them on request.
+
+Québec already goes further. Section 42.2.1 of its *Act respecting prescription drug insurance* says that no group insurance contract or employee benefit plan may restrict a beneficiary's freedom to choose a pharmacist, so a plan can't send Québec members to a closed network.
 
 > [!example]- A plan ends its closed network and offers the same maximum markup to every pharmacy. What could change for the plan's cost? {Example}
 > - Pharmacies gave a discount in return for a promised volume. If any pharmacy can join, none is promised more patients, so the discount may shrink.

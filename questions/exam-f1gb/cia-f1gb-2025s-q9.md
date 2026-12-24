@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:632600fa11fe39d1691012e152f857f02b1fb4c3d45e57f2eeceb2d06309b95f
+  content_hash: sha256:d65dc9c20b5368dc3c65087c7bfa70e50111797c14f6d3b598b872f40eb19def
   sources:
     - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
     - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
@@ -48,7 +48,46 @@ Evaluate whether the current plan design can remain unchanged and identify modif
 
 ### Explanation
 
-No solutions deemed sufficient were available. / Aucune solution jugée suffisante n'était disponible
+No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The plan can stay registered with Employment Insurance (EI) as it is, but it leaves some disabled employees with no benefit for one or two weeks. One change to the short-term plan would close that gap.
+
+**Registration with EI**
+
+EI sickness benefits now last up to 26 weeks, where they used to last 15. The rules for a registered weekly benefit plan have not followed that change. The table compares the plan with them.
+
+| Rule | ABC's plan | Met? |
+|---|---|---|
+| Pays for at least 15 weeks | 15 weeks | Yes |
+| Starts within 8 days | Day 1 for an accident or hospital stay, after 1 week for other sickness | Yes |
+| New employees covered within 3 months | Covered immediately | Yes |
+| Pays at least what EI would | 75% of salary, up to \$1,200 a week. EI pays 55% of insurable earnings, up to about \$695 a week in 2025 | Yes |
+
+The question doesn't give the plan's terms on three other rules, so the contract should be checked. Employees must be covered day and night, whether or not they are at work. The full benefit must be available again within set times after a return to work. The plan can't reduce its benefit for EI. At least 5/12 of the premium reduction must also go to the employees.
+
+**The gap between the two plans**
+
+The long-term plan starts after 17 weeks of disability.
+
+| Cause of disability | Last week of short-term benefits | Weeks with no benefit |
+|---|---|---|
+| Accident, or sickness with a hospital stay from the start | 15 | 2 |
+| Other sickness | 16 | 1 |
+
+An employee could apply for EI sickness benefits for those weeks, but must have worked enough hours to qualify and might receive much less.
+
+**Changes**
+
+1. **Close the gap.** The change closest to the current design is to pay short-term benefits until the end of week 17. The maximum becomes 17 weeks for an accident or hospital stay, and 16 weeks for other sickness. The cost is small, because few claims last that long. The alternative is to shorten the long-term elimination period to match the short-term plan, but this brings forward every long-term claim.
+2. **Report the change.** ABC must tell the Canada Employment Insurance Commission about a change to a registered plan within 30 days.
+
+No change is needed to the definition of disability in the long-term plan. It is strict, because it uses any occupation from the first day, and an employee can lose benefits when moving from one plan to the other. ABC should explain this to employees, and could consider an own-occupation period later. That would raise the cost and move away from the current design.
+
+The owner can therefore keep almost all of the plan, and the director can recommend the longer short-term benefit as the only change.
+
+Sources: [Employment Insurance Regulations, SOR/96-332](https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/), ss. 61, 63, 68 and 70 (15 weeks of benefits, 55% of insurable earnings, 5/12 of the reduction, 30 days to report a change); [Employment Insurance Act, S.C. 1996, c. 23](https://laws-lois.justice.gc.ca/eng/acts/E-5.6/), s. 12(3)(c) (26 weeks of sickness benefits); [Employment and Social Development Canada, EI Premium Reduction Program](https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program.html), requirements for short-term disability plans; [OSFI, 2026 Actuarial Report on the Employment Insurance Premium Rate](https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/2026-actuarial-report-employment-insurance-premium-rate), maximum insurable earnings of \$65,700 for 2025.
 
 ## Part b (4.5 points)
 

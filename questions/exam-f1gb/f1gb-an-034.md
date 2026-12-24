@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Human+Rights+Legislation
 points: 7
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f34996ecbd7514078abfc6017b49a2b68b87d31a6a10e5126a3a7ab02378e792
+  content_hash: sha256:4645d54a5da89c25c2b4cf49ffc03edcd2ee1bdc53cf84d3847377dbfc58933e
   sources:
     - "Ontario Human Rights Commission, Human rights issues in insurance, case summaries: Brooks v. Canada Safeway Ltd., sha256:bc3c78307fab44f58335e5594ac5d3471b352f2967dc5de0c6414571d03c499e — https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries"
   open_findings: 1
@@ -60,4 +60,4 @@ The client is wrong. An exclusion is a normal part of insurance, and the case do
 
 The client should review each exclusion for its purpose and its effect on a protected group. It should also check that each one is set out clearly in the contract.
 
-Source: *Brooks v. Canada Safeway Ltd.*, [1989] 1 S.C.R. 1219, parts I, VII, VIII and X. Parts b and c are calculation and reasoning from the facts given.
+Source: Ontario Human Rights Commission, [Human rights issues in insurance: case summaries](https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries), summary of *Brooks v. Canada Safeway Ltd.* Parts b and c are calculation and reasoning from the facts given.

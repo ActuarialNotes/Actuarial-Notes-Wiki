@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7bd34547a72869293fb5b54e26c109b59d0551b2d4d384dd6f7150417d83b1cf
+  content_hash: sha256:bba94bd02240a58bb4123aaf7d867371097c9239d6170034b5fae8fd91ae043a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,6 +38,30 @@ Which stakeholders a company must satisfy depends on how it is organized. A stoc
 ## Stakeholders in a decision
 
 A decision is better when the stakeholders it affects are part of it. The SOA's [[Decision-Making#Decision-making in a team|Integrated Decision-Making Process]] starts by enlisting them, and ends its Make Decision stage with a shared decision that best meets the needs of all of them. An actuary also reports results to stakeholders outside the profession. Unpaid claim estimates, for example, go to internal management, investors and regulators, who each rely on them for different decisions. This is [[Stakeholder Reporting|stakeholder reporting]].
+
+## Stakeholders in health care systems
+
+The same stakeholders have different roles in each country's [[Health Care System|health care system]]. The table compares two systems in which private insurance covers a minority of people.
+
+| Stakeholder | United Kingdom | India |
+| :--- | :--- | :--- |
+| Government | Pays for most care from taxes through the National Health Service | Pays for hospital insurance for poorer households, and runs an insurance scheme for lower-paid workers in the organized sector |
+| Employer | Buys private medical insurance as an extra benefit, mainly for faster or more private treatment | Buys group insurance for employees who earn too much for the government scheme |
+| Insurer | Tops up the public system. It covers acute conditions, and usually excludes long-term ones | Sells the main cover to people outside the public schemes, and has high selling and administration costs |
+| [[Preferred Provider Network]] | A list of private hospitals that gave the insurer a discount | A list of hospitals that treat members at agreed prices, often without payment by the patient |
+| Actuary | Prices a large group from its own past claims, and small groups and individuals from their risks | Prices the claims, and allows for adverse selection when cover is voluntary and few people buy it |
+
+India's report on its **missing middle** describes people who are too well off for the public scheme but have no insurance. It suggests selling to groups such as unions and associations. A group costs less to reach, brings in healthy members as well as sick ones, and can bargain with the insurer.
+
+> [!example]- How does selling through a union change the premium? {Example}
+> An actuary expects claims of 6,000 rupees a family. Sold one family at a time, claims are 60% of the premium and the rest covers commission, administration and profit. Through a union, claims would be 75% of the premium.
+>
+> > [!answer]-
+> > - Sold singly, the premium is $6{,}000/0.60 = 10{,}000$ rupees.
+> > - Through the union it is $6{,}000/0.75 = 8{,}000$ rupees, which is 20% less.
+> > - The union finds the members and can bargain, and the insurer spends less on selling. If healthy families may stay out, the actuary must expect higher claims than 6,000.
+
+The facts come from the World Health Organization's [study of private medical insurance in the United Kingdom](https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content), which describes the market around 2003, and NITI Aayog's report [Health Insurance for India's Missing Middle](https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf) (2021).
 
 > [!trap] Treating every stakeholder as wanting the same thing
 > "The company should hold more capital" is true for debtholders and false for shareholders. Name the stakeholder before saying what is adequate or best.

@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Provincial+Drug+Plan
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bd07074b118f3a25c77bd0611a6422e460a85ce1658fca798ae10c659d62d0e6
+  content_hash: sha256:e7c92ab158d1e12ee77a7da297310ce1d3eab4c0510a4f45744659347f1050a1
   sources:
     - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
     - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
@@ -70,3 +70,23 @@ Explain how this proposal could be administered.
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The federal program would act as the last payer for drugs on its list. It has to know three things for each patient: the limit for the year, what the patient has paid so far, and what other plans have paid.
+
+1. **Set the rules.** An agency chosen by the federal government keeps the list of high-cost drugs, decides which patients qualify for each drug, and negotiates prices with the manufacturers. The rules say whether the limit applies to a person or a family, and what counts as an out-of-pocket cost.
+
+2. **Set each patient's limit.** The patient registers, and agrees that the Canada Revenue Agency may share the taxable income from last year's return. The two limits meet at an income of \$25,000. Patients with a higher income have a limit of \$500. A patient with \$18,000 has a limit of \$360. A patient who doesn't agree, or hasn't filed a return, gets \$500 until the income is known.
+
+3. **Deal with the timing of tax returns.** Last year's return isn't assessed until the spring. The program can use the limit from the year before for the first months, then correct it. It also needs a way to reassess patients whose income has dropped sharply, because the limit is based on past income.
+
+4. **Pay claims at the pharmacy.** The pharmacy sends the claim to the patient's provincial or private plan first, then to the federal program. The federal system keeps a running total of what the patient has paid. Once the total reaches the limit, the program pays the patient's share directly. Otherwise patients would have to pay for very expensive drugs and wait for a refund. Hospitals and specialty pharmacies need the same connection.
+
+5. **Coordinate with other plans.** The proposal should say how much private and provincial plans keep paying. If it doesn't, they could drop these drugs or cap them, and leave the cost to the federal program. One way is to require each plan to pay its normal share, and to have the federal program pay only what is left. Amounts paid by a manufacturer's support program shouldn't count toward the patient's limit.
+
+6. **Fund and control the program.** The federal government pays pharmacies through a claims administrator, or repays the provinces each quarter. It audits claims and income data, protects the health and tax information it collects, and reports each year on the number of patients, the cost of each drug and the trend. With few patients and very high costs, yearly spending will vary a great deal, so the budget needs a margin.
+
+British Columbia and Ontario already run income-based drug plans in a similar way. Both check income with the Canada Revenue Agency and can reassess when income falls.
+
+Sources: [Government of British Columbia, Fair PharmaCare plan](https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/fair-pharmacare-plan), registration, income verification and income review; [Government of Ontario, Get help with high prescription drug costs (Trillium Drug Program)](https://www.ontario.ca/page/get-help-high-prescription-drug-costs), deductible and income; [Canadian Institute of Actuaries, Pharmacare: Is There a Pill for That?](https://cia-ica.ca/publications/221021e/).

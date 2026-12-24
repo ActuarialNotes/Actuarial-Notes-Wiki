@@ -2,8 +2,10 @@ import { useId, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ExamLogo } from '@/components/ExamLogo'
+import { Button } from '@/components/ui/button'
 import { examProgressKeyFromFile } from '@/lib/examMenu'
 import type { SyllabusAssignment } from '@/lib/resourceMeta'
+import { readSyllabusReading } from '@/lib/syllabusReading'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 
 const ROW_CLASS = cn(
@@ -15,9 +17,9 @@ const ROW_CLASS = cn(
 /**
  * One exam a resource is a reading for, as a row of the resource page's
  * reference card (`ResourceReferenceCard`): the exam's logo and name. A row
- * with an assignment is a disclosure — open, it shows the chapters and
- * sections assigned, in the syllabus's words, and a button onto the exam's
- * study guide. A row with nothing to show opens the study guide directly.
+ * with an assignment is a disclosure — open, it lists the chapters and
+ * sections assigned, in the syllabus's words (`lib/syllabusReading.ts`), and a
+ * button onto the exam's study guide. A row with nothing to show opens the study guide directly.
  * `extractSyllabusAssignments` lifts the rows out of the page's
  * "On the syllabus" callout.
  */
@@ -76,22 +78,36 @@ export function SyllabusAssignmentRow({
           id={bodyId}
           className={cn('pb-3', compact ? 'pl-[58px] pr-3' : 'pl-[62px] pr-4')}
         >
-          <p className="text-base leading-relaxed text-foreground/80">{plainText(a.detail)}</p>
-          <button
-            type="button"
-            onClick={openExam}
-            className={cn(
-              'mt-3 inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm font-medium',
-              'transition-colors duration-150 hover:bg-accent/60',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            )}
-          >
+          <ReadingList detail={plainText(a.detail)} />
+          <Button variant="edge" size="sm" onClick={openExam} className="mt-3 gap-1">
             Open {a.label} study guide
             <ChevronRight className="h-4 w-4" aria-hidden />
-          </button>
+          </Button>
         </div>
       )}
     </>
+  )
+}
+
+/** What is assigned as a list: a chapter to a line with its sections beside it, then the syllabus's note. */
+function ReadingList({ detail }: { detail: string }) {
+  const { lines, note } = readSyllabusReading(detail)
+  return (
+    <div className="flex flex-col gap-2 text-[15px] leading-snug">
+      <ul className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 divide-y divide-border" data-testid="syllabus-reading">
+        {lines.map((line, i) => (
+          <li key={i} className="col-span-2 grid grid-cols-subgrid py-2">
+            {line.lead && <span className={line.text.length ? 'font-semibold' : 'col-span-2 font-semibold'}>{line.lead}</span>}
+            {line.text.length > 0 && (
+              <span className={line.lead ? undefined : 'col-span-2'}>
+                {line.text.map(t => <span key={t} className="block">{t}</span>)}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {note && <p className="border-t border-border pt-2">{note}</p>}
+    </div>
   )
 }
 

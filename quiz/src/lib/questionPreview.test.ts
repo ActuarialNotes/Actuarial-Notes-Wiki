@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { askPreview, questionPreview, stemPreview, stemSnippet, STEM_PREVIEW_CHARS } from './questionPreview'
+import { questionPreview, stemPreview, stemSnippet, STEM_PREVIEW_CHARS } from './questionPreview'
 
 describe('stemPreview', () => {
   it('returns a short stem whole', () => {
@@ -171,19 +171,5 @@ describe('a short preview', () => {
     const cut = stemSnippet(math, 'variance', 72)
     expect((cut.match(/(?<!\\)\$/g) ?? []).length % 2).toBe(0)
     expect(cut).toContain('variance')
-  })
-})
-
-describe('askPreview', () => {
-  const parts = [{ label: 'a', stem: 'Calculate the ultimate claims for accident year 2013.' }, { label: 'b', stem: 'Briefly explain.' }]
-
-  it('shows the first part when the stem only hands over data', () => {
-    expect(askPreview({ stem: 'Given the following information:\n\n| AY | Claims |\n|---|---|\n| 2013 | 100 |', parts }))
-      .toBe('Calculate the ultimate claims for accident year 2013.')
-  })
-
-  it('keeps a stem that says something, or has no parts', () => {
-    expect(askPreview({ stem: 'An insurer changes its case reserving.', parts })).toBe('An insurer changes its case reserving.')
-    expect(askPreview({ stem: 'Given the following information: x = 2. Calculate y.' })).toContain('Calculate y.')
   })
 })

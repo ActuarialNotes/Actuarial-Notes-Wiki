@@ -283,8 +283,9 @@ sections' percentages and Start here, and the pace.
 **One question at a time (2026-12-24).** Wherever Analytics offers questions to do it offers
 **one**: "Practice 6" and "Practice the weakest 10" put readers off. The overlay leads with it,
 above the figures (`focusQuestion` in `lib/analyticsInsights.ts`,
-`components/today/FocusQuestion.tsx`): the concept, the reader's tries as dots, a clock with the
-time, what the question asks, **Start** and a book icon that opens the concept. It is on the
+`components/today/FocusQuestion.tsx`): the concept, a clock with the
+time, why it is this concept (`focusReason`: the reader's answers on it and the marks they cost,
+in place of the question's own words), **Start** and a book icon that opens the concept. It is on the
 concept costing the most marks over the past 30 days: a question still missed first, the one
 covering the most lost marks. With no such concept yet it is the latest miss. A section's foot, a
 day, the slowest, repeat misses and written answers each start one question too. Today's wide

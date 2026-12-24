@@ -200,8 +200,10 @@ function AnalyticsBody({
   const leaks = useMemo(() => sectionLeaks(spanRows, examQuestions, syllabus), [spanRows, examQuestions, syllabus])
   // The question doesn't move with the figures' span: the past month, else all that was read.
   const focus = useMemo(() => {
-    const over = (s: AccuracySpan) =>
-      focusQuestion(rowsInSpan(rows, today, { span: s }).filter(r => examQuestions.has(r.question_id)), bank, syllabus)
+    const over = (days: AccuracySpan) => {
+      const found = focusQuestion(rowsInSpan(rows, today, { span: days }).filter(r => examQuestions.has(r.question_id)), bank, syllabus)
+      return found && { found, days }
+    }
     return over(30) ?? over(90)
   }, [rows, today, examQuestions, bank, syllabus])
   const repeats = useMemo(() => repeatMisses(spanRows, examQuestions), [spanRows, examQuestions])
@@ -339,8 +341,9 @@ function AnalyticsBody({
           {focus && (
             <div className="mb-3 rounded-[18px] border-[1.5px] border-foreground p-[18px]">
               <FocusQuestionCard
-                focus={focus}
-                question={examQuestions.get(focus.questionId)!}
+                focus={focus.found}
+                days={focus.days}
+                question={examQuestions.get(focus.found.questionId)!}
                 onConcept={onConcept}
                 onStart={onClose}
               />

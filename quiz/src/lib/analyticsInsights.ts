@@ -11,7 +11,7 @@
 //   syllabus's own weights: nothing beyond "at this rate". The same concept
 //   puts its misses first in Today's Fix mistakes (`focusFirst`).
 // - **The focus question** (`focusQuestion`): the one question to do next, off
-//   the Biggest win's concept.
+//   the Biggest win's concept, and why that concept (`focusReason`).
 // - **Missed more than once** (`repeatMisses`): questions missed at least twice
 //   and still missed on the last try.
 // - **Slowest** (`slowestAnswers`): the answers furthest over the exam's
@@ -29,6 +29,7 @@ import type { AnswerRow, Tally } from './accuracyTrend'
 import { MIN_TOPIC_ANSWERS } from './accuracyTrend'
 import { MAX_TIMING_SECONDS, linkConceptKey, rowsInSpan, sectionLeaks, type SectionLeak } from './performanceAnalytics'
 import { pointsForPace, type ExamPace } from './quizTiming'
+import { formatMarks } from './analyticsSummary'
 import { hasCriticalFinding } from './verification'
 import { conceptCredits, linkKey, mainConceptLink } from './masteryCredit'
 
@@ -174,8 +175,31 @@ export interface FocusQuestion {
   questionId: string
   /** The concept it is for, as the syllabus writes it. */
   concept: string
-  /** Every try at it in the rows, oldest first: true for right. */
-  tries: boolean[]
+  /** The answers in the rows on questions tagged with the concept. */
+  standing: Tally & {
+    /** How many different questions those answers were on. */
+    questions: number
+    /** Marks in a hundred the misses cost, at this rate; null while its section has too few answers. */
+    marks: number | null
+    /** Whether no other concept costs as many marks, as printed. */
+    costliest: boolean
+  }
+  /** `cost`: the concept is the Biggest win. `miss`: this is the latest question still missed. */
+  why: 'cost' | 'miss'
+}
+
+/**
+ * Why the card names this concept: the reader's answers on it over the past
+ * `days`, then what they cost, or that this very question was missed. Says so
+ * when every answer was on one question, since a retry counts again.
+ */
+export function focusReason({ standing: s, why }: Pick<FocusQuestion, 'standing' | 'why'>, days: number): string {
+  const oneQuestion = s.answered > 1 && s.questions === 1 ? ', all on one question' : ''
+  const record = `${s.correct} of ${s.answered} ${s.answered === 1 ? 'answer' : 'answers'} right in the past ${days} days${oneQuestion}.`
+  if (why === 'miss') return `${record} You missed this question last time.`
+  if (s.marks === null) return record
+  const marks = formatMarks(s.marks)
+  return `${record} At this rate it costs you ${marks} ${marks === '1' ? 'mark' : 'marks'} in 100${s.costliest ? ', more than any other concept' : ''}.`
 }
 
 /**
@@ -194,7 +218,15 @@ export function focusQuestion(
   const costs = conceptCosts(rows, new Map(questions.map(q => [q.id, q])), syllabus)
   const last = new Map<string, AnswerRow>()
   for (const r of [...rows].sort(byTime)) last.set(r.question_id, r)
-  const triesOf = (id: string) => [...rows].sort(byTime).filter(r => r.question_id === id).map(r => r.is_correct)
+  const byId = new Map(questions.map(q => [q.id, q]))
+  const standingOf = (name: string): FocusQuestion['standing'] => {
+    const { answered, correct, marks } = costs.find(c => c.name === name)!
+    const key = name.toLowerCase()
+    const on = new Set(rows.map(r => r.question_id).filter(id => byId.has(id) && conceptKeys(byId.get(id)!).has(key)))
+    const costliest = marks !== null
+      && costs.every(c => c.name === name || c.marks === null || (c.marks < marks && formatMarks(c.marks) !== formatMarks(marks)))
+    return { answered, correct, questions: on.size, marks, costliest }
+  }
   const missed = (q: Question) => last.get(q.id)?.is_correct === false
   const latestFirst = (a: Question, b: Question) => {
     const [x, y] = [last.get(a.id), last.get(b.id)]
@@ -212,14 +244,14 @@ export function focusQuestion(
     }
     const tier = (q: Question) => (missed(q) ? 0 : last.has(q.id) ? 2 : 1)
     const [best] = pool.sort((a, b) => tier(a) - tier(b) || worth.get(b.id)! - worth.get(a.id)! || latestFirst(a, b))
-    if (best) return { questionId: best.id, concept: win.name, tries: triesOf(best.id) }
+    if (best) return { questionId: best.id, concept: win.name, standing: standingOf(win.name), why: 'cost' }
   }
 
   const names = new Map(syllabus.topics.flatMap(t => t.concepts.map(c => [c.name.toLowerCase(), c.name] as const)))
   for (const q of questions.filter(x => servable(x) && missed(x)).sort(latestFirst)) {
     const main = mainConceptLink(q)
     const concept = [main ? linkKey(main) : '', ...conceptKeys(q)].map(k => names.get(k)).find(Boolean)
-    if (concept) return { questionId: q.id, concept, tries: triesOf(q.id) }
+    if (concept) return { questionId: q.id, concept, standing: standingOf(concept), why: 'miss' }
   }
   return null
 }

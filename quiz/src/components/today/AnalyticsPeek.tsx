@@ -80,7 +80,7 @@ export function AnalyticsPanel({
   if (!focus) return <p className="text-[15px] leading-normal">No misses to fix.</p>
   return (
     <div data-testid="today-priority">
-      <FocusQuestionCard quiet focus={focus} question={examQuestions.get(focus.questionId)!} onConcept={onConcept} />
+      <FocusQuestionCard quiet focus={focus} days={PEEK_SPAN} question={examQuestions.get(focus.questionId)!} onConcept={onConcept} />
     </div>
   )
 }

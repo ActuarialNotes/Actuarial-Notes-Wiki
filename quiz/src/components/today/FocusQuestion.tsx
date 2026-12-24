@@ -1,28 +1,24 @@
 // The one question Analytics asks the reader to do next (`focusQuestion` in
 // lib/analyticsInsights.ts), drawn the same on Today's wide layout and at the
-// top of the Analytics overlay. It says nothing about itself: the reader's
-// tries are dots, the time is a clock, and reading is a book.
+// top of the Analytics overlay: the concept, why it is the one (`focusReason`,
+// the reader's own answers on it), the time as a clock and reading as a book.
 
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { MarkdownText } from '@/components/MarkdownText'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
-import type { FocusQuestion } from '@/lib/analyticsInsights'
+import { focusReason, type FocusQuestion } from '@/lib/analyticsInsights'
 import { practiseQuery } from '@/lib/masteryCredit'
 import type { Question } from '@/lib/parser'
-import { askPreview } from '@/lib/questionPreview'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { formatEstimate } from '@/lib/quizSetup'
 import { timeAllowanceSeconds } from '@/lib/quizTiming'
-import { TryDots } from './AnalyticsViews'
 
-/** Most tries drawn as dots, the latest ones. */
-const TRIES_SHOWN = 5
-
-export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }: {
+export function FocusQuestionCard({ focus, question, days, onConcept, onStart, quiet }: {
   focus: FocusQuestion
   question: Question
+  /** The days of answers the question was picked from. */
+  days: number
   /** Opens a concept in the reader. */
   onConcept?: (name: string) => void
   /** Called as the question opens, before the page changes. */
@@ -48,7 +44,6 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
     <section aria-label="Your next question" data-testid="focus-question" className="flex flex-col gap-3.5">
       <div className="flex items-center gap-3">
         <h3 className="min-w-0 flex-1 text-[22px] font-bold leading-tight">{focus.concept}</h3>
-        {focus.tries.length > 0 && <TryDots tries={focus.tries.slice(-TRIES_SHOWN)} />}
         {seconds !== null && (
           <span className="flex shrink-0 items-center gap-1 text-[15px] tabular-nums">
             <Clock aria-hidden="true" className="h-4 w-4" />
@@ -56,9 +51,7 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
           </span>
         )}
       </div>
-      <MarkdownText inline className="line-clamp-3 text-[17px] leading-normal">
-        {askPreview(question, 220) || question.id}
-      </MarkdownText>
+      <p className="text-[17px] leading-normal">{focusReason(focus, days)}</p>
       <div className="flex items-center gap-2.5 pt-1">
         <Button variant={quiet ? 'edge' : undefined} size={quiet ? undefined : 'main'} className={quiet ? undefined : 'flex-1'} onClick={start}>
           Start

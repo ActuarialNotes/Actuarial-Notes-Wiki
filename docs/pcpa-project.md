@@ -354,7 +354,7 @@ differs is its views, which are a Community Project's less the team, and how it 
   **Deliver** (`FiguresDeliverView.tsx`) is the figures, the note and Deliver, once every figure
   reads as a number and the note says something. An attempt is always Practice (no window): the start
   sheet hides the Rehearsal choice.
-- **Opening a programme.** Projects are in Preview; `OPEN_PROGRAMMES` in `lib/projectsAccess.ts` is
+- **Opening a programme.** Exam P and FM have been open to everyone since 2026-12-24, tagged Preview (`PreviewTag`), with starting one Pro's; MAS-I and PCPA are still the approved accounts'. `OPEN_PROGRAMMES` in `lib/projectsAccess.ts` is
   the launch switch, one exam at a time (`docs/projects-launch-plan.md`).
 - **Tests.** `lib/examProjectSolve.test.ts` solves every Exam P and FM brief a second time from the
   CSV files alone, with the other methods the scope allows, and holds the prose to the draws and the

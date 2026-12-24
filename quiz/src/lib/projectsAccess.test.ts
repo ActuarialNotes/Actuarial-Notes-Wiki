@@ -27,9 +27,11 @@ describe('the launch switch', () => {
     expect(PROJECT_PROGRAMMES.map(p => p.id)).toEqual([...PROJECT_PROGRAMME_IDS])
   })
 
-  it('is off until the maintainer turns it on', () => {
-    expect(OPEN_PROGRAMMES).toEqual([])
-    expect(visibleProgrammes(reader)).toEqual([])
+  it('has Exam P and FM open to everyone, and nothing else', () => {
+    expect(OPEN_PROGRAMMES).toEqual(['exam-p', 'exam-fm'])
+    expect(visibleProgrammes(reader)).toEqual(['exam-p', 'exam-fm'])
+    expect(visibleProgrammes(visitor)).toEqual(['exam-p', 'exam-fm'])
+    expect(visibleProgrammes(reader, false, [])).toEqual([])
   })
 
   it('opens an exam to everyone, and only that exam', () => {

@@ -2,7 +2,7 @@ import { test, expect, type Page } from './test'
 import { signIn, PLACEHOLDER } from './fixtures/signedIn'
 import { PROJECT_PROGRAMMES } from '../src/data/projects'
 import { generateCase, type CaseId } from '../src/lib/pcpaData'
-import { formatFigure } from '../src/lib/figureGrade'
+import { formatFigure, gradeFigure } from '../src/lib/figureGrade'
 
 /**
  * The exam projects (docs/pcpa-project.md, "Exam P projects" and after): every
@@ -106,14 +106,21 @@ for (const { brief, examKey, title } of BRIEFS) {
     await signIn(page, { pro: true })
     await start(page, title)
     const { figures, issues } = await truths(page, brief.id)
-    const traps = Object.fromEntries(figuresOf(brief).map(q => [q.id, figures[q.id].traps[0]]))
-    await fill(page, brief, id => (brief.questions.find(q => q.id === id)!.figure!.unit === 'rate' ? `${100 * traps[id].value}%` : String(traps[id].value)))
+    // On some draws a missed problem leaves a figure right within rounding (one draw in eight of
+    // The Dental Fund's third): that figure is typed plainly wrong instead, and nothing is named.
+    const typed = Object.fromEntries(figuresOf(brief).map(q => {
+      const text = (value: number) => (q.figure!.unit === 'rate' ? `${100 * value}%` : String(value))
+      const trap = figures[q.id].traps.find(t => gradeFigure(text(t.value), figures[q.id], q.figure!).trap === t.issue)
+      return [q.id, trap ? { text: text(trap.value), issues: trap.issue.split('+') } : { text: text(figures[q.id].value / 2), issues: [] as string[] }]
+    }))
+    expect(Object.values(typed).some(t => t.issues.length > 0)).toBe(true)
+    await fill(page, brief, id => typed[id].text)
     await deliver(page)
     await expect(page.getByTestId('project-score')).toHaveText(/^0 of 3 right/)
     for (const [i, q] of figuresOf(brief).entries()) {
       const row = page.getByTestId('project-graded').nth(i)
       await expect(row).toHaveAttribute('data-mark', 'incorrect')
-      for (const issue of traps[q.id].issue.split('+')) await expect(row).toContainText(issues.find(x => x.id === issue)!.title)
+      for (const issue of typed[q.id].issues) await expect(row).toContainText(issues.find(x => x.id === issue)!.title)
     }
   })
 }

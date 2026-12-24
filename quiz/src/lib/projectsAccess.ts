@@ -60,13 +60,13 @@ export const PROJECT_PROGRAMME_IDS = ['exam-p', 'exam-fm', 'mas-i', 'pcpa'] as c
 export type ProjectProgrammeId = (typeof PROJECT_PROGRAMME_IDS)[number]
 
 /**
- * **The launch switch.** The programmes open to every reader. Empty while all
- * of Projects is in Preview; adding `'exam-p'` and `'exam-fm'` opens those two
- * and leaves MAS-I, PCPA and Community Projects as they are
+ * **The launch switch.** The programmes open to every reader: anyone reads their
+ * briefs, and Pro starts one. Exam P and FM opened 2026-12-24, tagged Preview
+ * on screen; MAS-I, PCPA and Community Projects stay with the approved accounts
  * (docs/projects-launch-plan.md, Phase 4). Taking one out closes it again, and
  * attempts already made stay saved.
  */
-export const OPEN_PROGRAMMES: readonly ProjectProgrammeId[] = []
+export const OPEN_PROGRAMMES: readonly ProjectProgrammeId[] = ['exam-p', 'exam-fm']
 
 /** The programmes this viewer sees: all of them in the Preview, else the ones open to everyone. */
 export function visibleProgrammes(

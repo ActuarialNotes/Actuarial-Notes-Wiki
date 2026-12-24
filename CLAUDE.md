@@ -13,7 +13,7 @@ button (`components/nav/Places.tsx`, `lib/places.ts` below; `docs/redesign-spec.
 F). There is no sidebar and no hamburger. What was **Cowork** — a second mode behind a
 Study / Cowork pill until 2026-11-14 — is part of Apply: **Workflows** (`/workflows`, one of
 its three cards) and **Data Sources** (`/data-sources`: one catalogue of
-values, tables and documents, the row at the foot of Tools). Workflows is open only to approved accounts, and so (since 2026-12-19) are Tools and Data Sources (`TOOLS_APPROVED_EMAILS` in `lib/toolsAccess.ts`; anyone else is sent to Apply) and Projects (`lib/projectsAccess.ts`)
+values, tables and documents, the row at the foot of Tools). Workflows is open only to approved accounts, and so (since 2026-12-19) are Tools and Data Sources (`TOOLS_APPROVED_EMAILS` in `lib/toolsAccess.ts`; anyone else is sent to Apply) and MAS-I, PCPA and Community Projects (`lib/projectsAccess.ts`; Exam P and FM projects are open to everyone since 2026-12-24)
 (`PREVIEW_APPROVED_EMAILS` in `lib/workflowsAccess.ts`) — see "Workflows and Data Sources" at the end of this file and
 `docs/cowork.md`. "Study Mode" below means the study product (guides, quizzes, flashcards).
 
@@ -1077,7 +1077,7 @@ before touching that area**:
   milestones, only the lead mentor recording a partner's review; the rules are triggers in
   `20261216_team_projects_edits.sql`, tested both ways in `supabase/tests/team_projects.sql`. Read
   before touching anything named `team*`.
-- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home; Preview since 2026-12-19, open only to `PROJECTS_APPROVED_EMAILS` in `lib/projectsAccess.ts` — anyone else sees only the Coming soon card (its popup without *See the PCPA project*), no PCPA Project row and no search result, and `/project…` redirects to Apply; the e2e build opens it with `VITE_PROJECTS_PREVIEW=on` — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
+- `docs/pcpa-project.md` — the **Projects tab** (`/project`, the first card of Apply's home; Exam P's and FM's are open to everyone since 2026-12-24, tagged Preview (`OPEN_PROGRAMMES`); MAS-I's and PCPA's only to `PROJECTS_APPROVED_EMAILS` in `lib/projectsAccess.ts` — on an exam with no open project a reader sees the Coming soon card (its popup without *See the PCPA project*), no PCPA Project row, and a closed brief's link goes to `/project`; the e2e build opens it with `VITE_PROJECTS_PREVIEW=on` — working a project is a **Pro** feature, while anyone can read a brief on its own page; an attempt opens on its overview, with
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`

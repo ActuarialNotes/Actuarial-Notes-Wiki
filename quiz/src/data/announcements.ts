@@ -12,6 +12,18 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-exam-projects',
+    date: '2026-12-24',
+    audience: 'existing',
+    title: 'You can now work projects for Exam P and Exam FM',
+    body: [
+      'You’ll find three projects for each exam under Apply. You get a brief and its data, work out three figures in R, Python or a spreadsheet, and deliver them with a short note. You’ll see which figures are right and, for a common mistake, what went wrong.',
+      'Anyone can read a brief. You need Pro to start one.',
+      'Projects are in Preview. If something in a brief or its results looks wrong, tell us with Send feedback.',
+    ],
+    link: { label: 'See the projects', to: '/project' },
+  },
+  {
     id: '2026-12-practice-counts',
     date: '2026-12-24',
     audience: 'existing',

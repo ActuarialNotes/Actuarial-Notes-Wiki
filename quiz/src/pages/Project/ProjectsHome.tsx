@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
-import { Chevron } from '@/components/apply/ApplyParts'
+import { Chevron, PreviewTag } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -64,7 +64,8 @@ function PageHeader({ children }: { children?: ReactNode }) {
       >
         <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
       </Link>
-      <h1 className="min-w-0 flex-1 text-[22px] font-bold">Projects</h1>
+      <h1 className="text-[22px] font-bold">Projects</h1>
+      <span className="flex min-w-0 flex-1 px-1.5"><PreviewTag /></span>
       {children}
     </header>
   )

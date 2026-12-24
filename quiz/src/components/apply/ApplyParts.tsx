@@ -22,6 +22,11 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
  * One entry of a place's home (Apply, Practice): a heading that is tapped
  * into, with a count, and under it what the reader last touched there.
  */
+/** Marks something open to readers while it is still being worked on. */
+export function PreviewTag() {
+  return <span className="shrink-0 rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px]" data-testid="preview-tag">Preview</span>
+}
+
 export function PlaceCard({
   to,
   onOpen,

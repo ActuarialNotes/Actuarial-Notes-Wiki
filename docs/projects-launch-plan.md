@@ -1,11 +1,12 @@
 # Launching the Exam P and Exam FM projects
 
-Decided and built 2026-12-24 (roadmap X19), up to the launch itself. How projects work is
+Decided, built and opened in Preview 2026-12-24 (roadmap X19). How projects work is
 `docs/pcpa-project.md`.
 
-**Where it stands.** Phases 0 to 3 are built. The switch is still off. What is left is the
-maintainer's: read the six briefs, try one on the live site with a real Pro account, then open the
-two exams (§4, Phase 4). §1 and §2 are the review as it was found; §6 is the record of each brief now.
+**Where it stands.** Phases 0 to 3 are built, and the maintainer opened the two exams in Preview on
+2026-12-24: anyone reads the briefs, Pro starts one, and the Projects card and page carry a Preview
+tag. Still the maintainer's: read the six briefs, and try one on the live site with a real Pro
+account. §1 and §2 are the review as it was found; §6 is the record of each brief now.
 
 The maintainer took the three defaults in §5, and added two things: the step is called **Deliver**,
 and an exam project has the same structure as a Community Project (CARE's), without the team.
@@ -115,11 +116,11 @@ Fraud Flag, Fund the Settlement, The Serial Bond Issue.
 5. Try it on the live site with a real Pro account: start on a laptop, finish on a phone.
 6. Open Exam P and FM, post the announcement, and update `docs/pcpa-project.md` and the roadmap.
 
-Steps 1 to 4 are built. Step 6 is one line, `OPEN_PROGRAMMES = ['exam-p', 'exam-fm']` in
-`lib/projectsAccess.ts`, and this entry in `data/announcements.ts`, dated the day it opens:
+Steps 1 to 4 and 6 are done. Step 6 was one line, `OPEN_PROGRAMMES = ['exam-p', 'exam-fm']` in
+`lib/projectsAccess.ts`, and this entry in `data/announcements.ts` (its words now live there):
 
-> **Projects for Exam P and Exam FM**
-> You can now work three projects for each exam, under Apply. You get a brief and its data, work out
+> **You can now work projects for Exam P and Exam FM**
+> You’ll find three projects for each exam under Apply. You get a brief and its data, work out
 > three figures in R, Python or a spreadsheet, and deliver them with a short note. You’ll see which
 > figures are right and, for a common mistake, what went wrong. Anyone can read a brief. You need Pro
 > to start one.

@@ -17,7 +17,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Briefcase, Calculator, FlaskConical, GraduationCap, Users, Workflow as WorkflowIcon } from 'lucide-react'
-import { ApplyRow, CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
+import { ApplyRow, CARD_LINK_FOCUS as FOCUS, PlaceCard, PreviewTag } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -194,7 +194,7 @@ function ProjectsCard({ examKey, team }: { examKey: string; team: HomeTeam | nul
   const brief = latest ? projectCase(latest.caseId) : undefined
 
   return (
-    <PlaceCard to="/project" icon={FlaskConical} title="Projects" count={projectsCount(open.length, briefs)} testId="apply-projects">
+    <PlaceCard to="/project" icon={FlaskConical} title="Projects" tag={<PreviewTag />} count={projectsCount(open.length, briefs)} testId="apply-projects">
       <ProjectsBody team={team} exams>
         {latest && brief && (
           <Link to={attemptRoute(latest.id)} className={cn('flex flex-col gap-2.5 rounded-lg', FOCUS)} data-testid="apply-attempt">

@@ -1,10 +1,9 @@
 // Which exam a tool belongs to, for its colour (docs/actuarial-tools.md §19).
 //
 // A tool takes the colour of the **earliest exam** whose syllabus teaches its
-// method — the first rung of the ladder where a candidate meets it. Earliest
-// is read off the exam hues themselves (`lib/examColors.ts` steps the hue
-// round the wheel up the ladder, blue at Exam P), so the order here can't
-// drift from the order the colours already say. A tool no exam teaches gets
+// method — the first rung of the ladder where a candidate meets it, or, for a
+// method no exam on the ladder teaches, the first exam off it. The order is
+// the exam colours' own (`compareExams` in `lib/examColors.ts`). A tool no exam teaches gets
 // none, and draws neutral, as a non-exam requirement does.
 //
 // A published figure's set takes the exam whose Source Material lists the
@@ -12,18 +11,12 @@
 //
 // Pure: the caller hands in the parsed exam pages (`useWikiSyllabus`).
 
-import { examHue } from './examColors'
+import { compareExams, examHue } from './examColors'
 import { wikiExamIdToProgressKey, type WikiExamSyllabus } from './wikiParser'
 
-/** The earliest of these exam keys on the ladder, or null when none has a place on it. */
+/** The earliest of these exam keys, the ladder's first, or null when none has a colour. */
 export function earliestExam(keys: Iterable<string>): string | null {
-  let best: { key: string; hue: number } | null = null
-  for (const key of keys) {
-    const hue = examHue(key)
-    if (hue === undefined) continue
-    if (!best || hue < best.hue || (hue === best.hue && key < best.key)) best = { key, hue }
-  }
-  return best?.key ?? null
+  return [...keys].filter(key => examHue(key) !== undefined).sort(compareExams)[0] ?? null
 }
 
 const norm = (s: string) => s.trim().toLowerCase()

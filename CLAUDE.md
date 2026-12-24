@@ -1325,10 +1325,11 @@ Other important `lib/` modules:
   element scopes the exam. The first three are translucent or mid-lightness so they wash over
   either theme; `--exam-accent-vivid` is the opaque fill for a shape carrying white text.
   Anything that needs an exam's feature colour should read it from there rather than growing
-  a second palette. Non-exam requirements (VEE, the DISCs, the professionalism courses)
-  get `undefined`, not a colour. PCPA is the one exception: it is sat at a fixed point of the
-  ACAS track, so it takes the hue halfway between Exam 5 and Exam 6 (`BETWEEN_RUNGS`, held
-  to `data/tracks.ts` by the test) — the colour the Projects tab paints its briefs in. See
+  a second palette. **Every ready or beta exam has one** (the test fails otherwise), so promoting
+  an exam to beta means giving it a hue: the DISCs and PCPA sit between two rungs
+  (`BETWEEN_RUNGS`), and ATPA, the FSA exams and the CIA's sit past red, on round to blue
+  (`PAST_LADDER`, drawn dark enough for white text). Requirements still in development get
+  `undefined`, not a colour. `compareExams` is "earliest exam": the ladder's first. See
   `docs/style-guide.md` §2.3.
 - `examLogo.ts` — the **exam logo**'s monogram: an exam key cut down to something that fits a
   square (`MAS-I` → `MAS` over `I`, `CAS-5` → `5`) and the type scale that says how big it may

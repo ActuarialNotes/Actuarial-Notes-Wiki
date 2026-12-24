@@ -272,5 +272,109 @@ class CellsTest(unittest.TestCase):
         self.assertEqual(ce.render_cells(cells), "| Year | Losses |\n|---|---|\n| 2024 | 100 |")
 
 
+def block(kind, md, marker="", x0=0, **kw):
+    import fsa_layout as L
+    return L.Block(kind, md, 0, x0, 0, marker=marker, **kw)
+
+
+class TestLayoutReader(unittest.TestCase):
+    def test_tab_names(self):
+        for name, key in {"F3GB Q1.b.i.": "Q1bi", "F3AIR 10.b": "Q10b", "F3PC Q5(a)(ii)": "Q5aii", "Q8 40.00": "Q8 40.00",
+                          "CQ1a": "Q1a", "LTQ1 Valuation 2": "Q1 valuation 2", "F2PC Q1-Q6 data": "Q1-Q6 data",
+                          "F2PC Q2 biii": "Q2biii", "Instructions": None}.items():
+            self.assertEqual(ce.tab_key(name), key, name)
+
+    def test_shared_tab_covers_its_run(self):
+        self.assertTrue(ce.key_covers("Q1-Q6 data", 4))
+        self.assertFalse(ce.key_covers("Q1-Q6 data", 7))
+        self.assertFalse(ce.key_covers("Q1a", 10))
+
+    def paper(self):
+        return [
+            block("text", "F3XX Question 1 (6 points)"),
+            block("text", "An insurer has a plan."),
+            block("text", "(2 points) The tab shows prices.", "(a)"),
+            block("text", "Calculate the volatility."),
+            block("text", "You now choose a hedge."),
+            block("text", "Perform the tasks:", "(b)"),
+            block("text", "(1 point) Describe it.", "(i)"),
+            block("text", "(3 points) Explain it.", "(ii)"),
+            block("text", "Question 2 (4 points)"),
+            block("text", "The stem of question 1 also applies to question 2."),
+            block("text", "(4 points) Explain. Please use the textbox.", "(a)"),
+        ]
+
+    def test_parts_points_and_the_next_parts_setup(self):
+        q1, q2 = ce.split_layout_paper(self.paper(), [])
+        self.assertEqual([(p.label, p.points) for p in q1.parts], [("a", 2.0), ("b", 4.0)])
+        # a part that has only set the scene keeps the ask after it; what follows sets up part b
+        self.assertEqual(q1.parts[0].prompt, "The tab shows prices.\n\nCalculate the volatility.")
+        self.assertTrue(q1.parts[1].prompt.startswith("You now choose a hedge."))
+        self.assertIn("**(ii)** (3 points)", q1.parts[1].prompt)
+        self.assertEqual(q2.stem, "An insurer has a plan.")
+
+    def test_one_line_for_a_question_nobody_answered(self):
+        paper = ce.split_layout_paper(self.paper(), [])
+        none = block("text", "No solutions deemed sufficient were available. / Aucune solution jugée suffisante n’était disponible.")
+        got = ce.split_layout_solutions([block("text", "Question 1"), none, block("text", "Question 2"),
+                                        block("text", "Because.", "(a)")], paper, [])
+        self.assertEqual(got[1], {"a": ce.NO_SOLUTION, "b": ce.NO_SOLUTION})
+        self.assertEqual(got[2], {"a": "Because."})
+
+    def test_letters_set_apart(self):
+        self.assertEqual([(b.marker, b.md) for b in ce._set_apart(block("line", "(ii)(0.5 points) Calculate."), None)],
+                         [("(ii)", "(0.5 points) Calculate.")])
+        table = "| (c) | (1 point) | Calculate it. |\n|---|---|---|\n| (d) | (1 point) | Suggest one. |"
+        self.assertEqual([(b.marker, b.md) for b in ce._set_apart(block("table", table), None)],
+                         [("(c)", "(1 point) Calculate it."), ("(d)", "(1 point) Suggest one.")])
+
+    def test_first_row_out_of_the_heading(self):
+        md = "| Month 1 | Price 57.2 |\n|---|---|\n| 2 | 44.9 |\n| 3 | 43.8 |"
+        self.assertEqual(ce._set_apart(block("table", md), None)[0].md,
+                         "| Month | Price |\n|---|---|\n| 1 | 57.2 |\n| 2 | 44.9 |\n| 3 | 43.8 |")
+        years = "| Year 1 | Year 2 |\n|---|---|\n| 100 | 200 |\n| 101 | 201 |"
+        self.assertEqual(ce._set_apart(block("table", years), None)[0].md, years)
+
+    def test_triangles_side_by_side_are_tables_of_their_own(self):
+        cells = {(r, c): str(r * c) for r in range(1, 5) for c in [*range(1, 9), *range(10, 18)]}
+        self.assertEqual(len(ce._components(cells)), 2)
+
+    def test_a_long_table_says_what_it_leaves_out(self):
+        md = "\n".join(["| a |", "|---|"] + [f"| {n} |" for n in range(1000)])
+        self.assertIn("The first 10 of the 1,000 rows", ce.cut_long(md))
+        self.assertLess(len(ce.cut_long(md).split("\n")), 20)
+
+
+class PartBoundaryTest(unittest.TestCase):
+    """The CIA sets a part's words in from the margin (72) and shared set-up at it."""
+
+    def test_setup_at_the_margin_goes_to_the_next_part(self):
+        part = [block("text", "(2 points) Provide one advantage of each plan.", "(c)", x0=88),
+                block("text", "The sponsors would like your advice on the SRA:", x0=72),
+                block("text", "The SRA is optional.", "i.", x0=108)]
+        own, rest = ce._own_and_rest(part, 72)
+        self.assertEqual([len(own), len(rest)], [1, 2])
+
+    def test_a_part_that_has_not_asked_yet_keeps_its_text(self):
+        part = [block("text", "(2 points) You are given a profile.", "(c)", x0=88),
+                block("text", "Using the profile below, predict the claims. Use the textbox to provide your answer.", x0=72),
+                block("text", "For the rest of the question, assume a new model.", x0=72)]
+        own, rest = ce._own_and_rest(part, 72)
+        self.assertEqual([len(own), len(rest)], [2, 1])
+
+    def test_a_letter_set_far_in_is_an_item_of_the_answer(self):
+        paper = [ce.Question(7, 10, "", [ce.Part("a", 5, ""), ce.Part("b", 5, "")])]
+        got = ce.split_layout_solutions(
+            [block("text", "Question 7"), block("text", "", "(a)", x0=101), block("text", "Taxes", "(a)", x0=180),
+             block("text", "Payroll", "(b)", x0=180), block("text", "Gaps", "(b)", x0=101)], paper, [])
+        self.assertIn("Payroll", got[7]["a"])
+        self.assertEqual(got[7]["b"], "Gaps")
+
+    def test_french_paragraph_in_an_english_answer_is_found(self):
+        mixed = "The bond is liquid and it is safe.\n\nLa caisse ne peut investir dans des entreprises"
+        self.assertTrue(ce.has_french(mixed))
+        self.assertFalse(ce.has_french("The bond is liquid and it is safe."))
+
+
 if __name__ == "__main__":
     unittest.main()

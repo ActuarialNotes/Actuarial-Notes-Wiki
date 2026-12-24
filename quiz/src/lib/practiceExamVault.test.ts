@@ -73,9 +73,10 @@ describe('a practice exam over the vault', () => {
     // whole bank, where the bank holds less than a paper (Exam 6U while only
     // its Spring 2017 paper is converted).
     if (blueprint.points !== null) {
-      const worth = (q: Question) => (q.points > 0 ? q.points : 1)
+      // A question that prints no points counts as the paper's average one, as the draw counts it.
+      const worth = (q: Question) => (q.points > 0 ? q.points : blueprint.unprintedPoints)
       const pts = draw.reduce((n, q) => n + worth(q), 0)
-      const biggest = Math.max(...eligible.map(q => q.points))
+      const biggest = Math.max(...eligible.map(worth))
       const target = Math.min(blueprint.points, eligible.reduce((n, q) => n + worth(q), 0))
       expect(Math.abs(pts - target), `${pts} points`).toBeLessThanOrEqual(biggest)
     } else {

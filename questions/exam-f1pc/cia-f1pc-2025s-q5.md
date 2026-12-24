@@ -15,16 +15,15 @@ wiki_link:
   - Concepts/Catastrophe+Loss
 points: 8
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-13
-  last_checked_by: agent:validate
-  content_hash: sha256:184d6eb07706e79eda9be6c759199421f0146d089280ce07a090290a5be3fdaa
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
+  content_hash: sha256:647dc5c3f3bd5c95369e60eb9bc48a4a09fc60a244b8829d087e82f3295fa93f
   sources:
-    - "CIA Exam F1PC Spring 2025 paper, Q5, pp. 9-11, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
-    - "CIA Exam F1PC Spring 2025 sample solutions, Q5, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
-    - "CIA Exam F1PC Spring 2025 answer workbook, Q5 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
-    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q5 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+    - "CIA Exam F1PC June 2025 paper, Q5, pp. 9-11, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions, Q5, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions workbook, Q5 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q5.md
@@ -164,8 +163,8 @@ Assuming they are incurred at the start of the policy
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The trend factor is wrong. 2.5% a quarter over 2.75 years (11 quarters, 1 July 2024 to 1 April 2027) is 1.025^11 = 1.3121, the 10.4% a year the answer states. Its trended losses of 64,358,559 put a factor of 2.617 on the 24,591,400 of ultimate loss and ALAE.
-> - With 1.3121, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 - 20% - 5% - 10% + 2%), the indicated rate change is about +16%, not +103.86%.
+> - The 2024 loss and LAE of 20,000,000 is counted twice. The trended losses of 64,358,559 are (24,591,400 + 20,000,000) × 1.3121 × 1.10, but the 24,591,400 of ultimate loss and ALAE already includes the 20,000,000. The trend factor itself, 1.025^11 = 1.3121 over the 2.75 years, is right.
+> - Without the double count, the trended ultimate loss and LAE is 24,591,400 × 1.3121 × 1.10 = 35,492,653, a ratio of 72.2% to the 49,182,800 of earned premium. With fixed expenses of 2,817,960 (5.7% of earned premium) and a permissible loss ratio of 67% (1 - 20% - 5% - 10% + 2%), the indicated rate change is about +16%, not +103.86%.
 
 ## Part d (3 points)
 
@@ -224,4 +223,4 @@ Assuming ULAE ratio of 10% is determined on losses including ALAE
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - The answer says the 10 million annual aggregate deductible is not reached, yet cedes 2,707,455. The losses in the layer above 3 million an occurrence add to 2,707,455, below the aggregate deductible, so the treaty recovers nothing for 2024 and no losses should be taken out as ceded.
-> - It carries the trend error from part (c). With a trend of 1.025^11 and no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400.
+> - It carries the double count from part (c): its 57,272,834 starts from 24,591,400 + 20,000,000. Counting the losses once, with no recovery, the pure premium is 35,492,653 ÷ 20,493 = 1,732 and the indicated rate (1,732 + 244 + 138) ÷ 0.67 = 3,154, a change of about +31% on the current rate of 2,400.

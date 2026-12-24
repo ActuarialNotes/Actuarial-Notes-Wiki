@@ -54,7 +54,7 @@ describe('EXAM_LABEL_TO_ID', () => {
       expect(labelsForExamId(id)).toContain(EXAM_ID_TO_LABEL[id])
     }
     // The one key two banks share: Exam 6's U.S. and Canadian variants.
-    expect(labelsForExamId('CAS-6')).toEqual(['Exam 6U', 'Exam 6C'])
+    expect(labelsForExamId('CAS-6')).toEqual(['Exam 6I', 'Exam 6U', 'Exam 6C'])
     expect(EXAM_ID_TO_LABEL['CAS-6']).toBe('Exam 6C')
   })
 
@@ -86,15 +86,16 @@ describe('questionExamLabel', () => {
     expect(examPages.length).toBeGreaterThan(0)
   })
 
-  // PCPA and Exam 6I have a syllabus page and no questions yet, so
+  // Exam 6T has a syllabus page and no questions, so
   // only the mapped ones can be checked against the bank.
   const bankedPages = examPages.filter(e => bankLabelFor(e.meta))
 
-  it('checks the Exam 6C and 6U pages, each against its own bank, and not 6I', () => {
+  it('checks the Exam 6C, 6U and 6I pages, each against its own bank, and not 6T', () => {
     const ids = bankedPages.map(e => e.meta.examId)
     expect(ids).toContain('6C')
     expect(ids).toContain('6U')
-    expect(ids).not.toContain('6I')
+    expect(ids).toContain('6I')
+    expect(ids).not.toContain('6T')
     expect(wikiExamIdToProgressKey('6U')).toBe(wikiExamIdToProgressKey('6C'))
   })
 
@@ -117,18 +118,19 @@ describe('questionExamLabel', () => {
     expect(questionExamLabel({ examId: 'FM-2', examTopic: 'Financial Mathematics' })).toBe('Financial Mathematics')
   })
 
-  it('binds Exams 6C and 6U, which share CAS-6, each to its own bank, and leaves 6I unbound', () => {
+  it('binds Exams 6C, 6U and 6I, which share CAS-6, each to its own bank, and leaves 6T unbound', () => {
     expect(questionExamLabel({ examId: '6C', examTopic: 'Regulation and Financial Reporting (Canada)' }))
       .toBe('Exam 6C')
     expect(questionExamLabel({ examId: '6U', examTopic: 'Regulation and Financial Reporting (United States)' }))
       .toBe('Exam 6U')
     expect(EXAM_ID_TO_LABEL['CAS-6']).toBe('Exam 6C')
     expect(EXAM_LABEL_TO_ID['Exam 6U']).toBe('CAS-6')
-    expect(bankLabelFor({ examId: '6I' })).toBeUndefined()
+    expect(bankLabelFor({ examId: '6I' })).toBe('Exam 6I')
+    expect(bankLabelFor({ examId: '6T' })).toBeUndefined()
   })
 
   it('falls back to the syllabus topic for an exam with no question bank', () => {
-    expect(questionExamLabel({ examId: '6I', examTopic: 'Regulation and Financial Reporting (International)' }))
+    expect(questionExamLabel({ examId: '6T', examTopic: 'Regulation and Financial Reporting (International)' }))
       .toBe('Regulation and Financial Reporting (International)')
   })
 })

@@ -5,9 +5,9 @@ syllabus:
   source_sha256: 3721debc55d50ac6297f07f9b9d906da5aa31f56b8a37a9ac4ff74bf257fcdf3
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:b271d80896a6754e330e40bfe0696d1568718b67535b7080dc7c5f09f0120b90
   sources:

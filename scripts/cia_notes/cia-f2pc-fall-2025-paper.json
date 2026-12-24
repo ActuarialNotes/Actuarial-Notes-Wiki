@@ -1,0 +1,77 @@
+{
+ "q2d": {
+  "source_sha256": "6315184a87319c71732b66764f783e29843f6dcddfc33a0339692a26247c5051",
+  "reviewed": false,
+  "errors": [
+   "The totals of the SELECTION column repeat the BF column's totals. The selected IBNR adds to 82,586,665 for liability, not 79,289,101, and to -1,497,594 for property, not -1,955,097."
+  ]
+ },
+ "q3c": {
+  "source_sha256": "9f4b48f793f0b02066989250337c69d8540ea6a827fbe2db5977f20dae479d0b",
+  "reviewed": false,
+  "errors": [
+   "Each large claim is 10,000 (part a). The 202302 row adds only 5,000, so its adjusted reported claims should be 33,235,178 and its ultimate 33,159,930.",
+   "The IBNR is taken from the reported claims before the adjustment. Taken from the adjusted reported claims, on the answer's own factors, it is -75,248 for 202302 (not -70,248) and -1,747,228 for 202402 (not -1,737,228)."
+  ]
+ },
+ "q5a": {
+  "source_sha256": "f9df6fbbc9c6b2dbd37104418f73f20541d6260fd3b02d23056aba73aee69c49",
+  "reviewed": false,
+  "errors": [
+   "First answer: every period but the latest uses the development factor of the period after it (202401 uses 2.342 rather than 1.7237), and the 202402 reported claims of 57,475,249 include the period label 202402. On the answer's own five-year factors, Assura's ultimate is 1,852,770,173 and its IBNR 245,715,537. Reliance's 40% share is 741,108,069 and 98,286,215.",
+   "Second answer: the cumulative factors multiply in the reported claims as well as the age-to-age factors, which is why the totals are so large. On the answer's own averages, Assura's ultimate is 1,842,812,216 and its IBNR 235,757,580. Reliance's 40% share is 737,124,887 and 94,303,032."
+  ]
+ },
+ "q6a": {
+  "source_sha256": "05bbb09a59d61327de6a829864accca0f8c8269ef849c487690cf0664527c877",
+  "reviewed": false,
+  "errors": [
+   "The case estimates of 98,229,068 are 40% of the direct outstanding claims, which are 245,572,669. The answer leaves reinsurance out of its ratio, so it should use the direct amount. With the same ratio and IBNR, the unpaid ULAE is 12.78% × (50% × 245,572,669 + 197,591,140) = 40,948,301, not 31,532,112.",
+   "The IBNR of 197,591,140 also includes assumed business, which the ratio leaves out. With the direct IBNR selected in question 2, 81,089,071 when its rows are added correctly, the unpaid ULAE is 26,057,860."
+  ]
+ },
+ "q6g": {
+  "source_sha256": "7795a3d1f3f917b7b98598be39700e6886c84b722c2499735439a0fe5e417e84",
+  "reviewed": false,
+  "errors": [
+   "Part (i) leaves out the board. Under OSFI Guideline E-15 the Appointed Actuary reports the matter in writing to the chief executive officer and the chief financial officer with a copy to the board, and to the Superintendent if suitable action isn't taken. The CIA's Standards of Practice also have the financial condition testing report go to the board.",
+   "Part (ii) asks for professional consequences, and both of those given are regulatory. Under Guideline E-15 it is the directors who may revoke the appointment; the Superintendent may disqualify or remove a senior officer found unsuitable. A professional consequence comes from the CIA: its disciplinary tribunal can reprimand, fine, suspend or expel a member who breaks the Standards of Practice or the Rules of Professional Conduct. Losing the fellowship, which the answer puts under part (iii), is one of these, but it isn't automatic."
+  ]
+ },
+ "q7d": {
+  "source_sha256": "61d3cc70776d22405983cc14a2323d99e2b89370521876a9d00e899adee8f3bd",
+  "reviewed": false,
+  "errors": [
+   "Part (iii): the risk adjustment should be 5.8% × 3,800,000 = 220,400, not 199,909. The liability is then 4,167,112 and the difference from the premium allocation approach -1,832,888. That is still under the 2,000,000 materiality from part (a), so the conclusion in part (iv) doesn't change. These figures are for premiums already received, not premiums still to come as the answer says."
+  ]
+ },
+ "q8a": {
+  "source_sha256": "026f9d030b09bed682d7018b970d91102207d2b0ee254f2be2677a8d2b70e1c2",
+  "reviewed": false,
+  "errors": [
+   "Capital is held on all the claims still unpaid. In year 1 that is 20% × 3,000,000 = 600,000, not 540,000, so the capital charges are 36,000 and 3,600. Discounted, they are 34,285.71 and 3,265.31. The risk adjustment is 37,551, or 1.25% of expected losses, not 34,122 and 1.14%."
+  ]
+ },
+ "q9c": {
+  "source_sha256": "b8146101f82bed6d23f92d725b33f52f2060a7df39c5c8f4165b7a6755fd8d49",
+  "reviewed": false,
+  "errors": [
+   "The answer covers only the liability line, and that figure is right. New Lights adds 3,506,596 and Refurbished 2,877,993, which makes the present value for all the business 14,340,516."
+  ]
+ },
+ "q10a": {
+  "source_sha256": "24c6ea65359029e717afc1425e693205c7c183a45dd6f462b1d828ba94a3e59d",
+  "reviewed": false,
+  "errors": [
+   "The answer has the link between inflation and interest rates the wrong way round. A central bank raises interest rates to bring inflation down."
+  ]
+ },
+ "q10d": {
+  "source_sha256": "6913ded8c17196347f994e573831585c5ac9d39c5f79daa9945d811aa82509c0",
+  "reviewed": false,
+  "errors": [
+   "Nothing is written under the second heading, unemployment and the risk of recession, so the part is half answered.",
+   "Standards of Practice 1630 calls for a provision for adverse deviations only to the extent the engagement, the law or a practice-specific standard requires one. Under IFRS 17 the allowance for uncertainty in the amount and timing of claims is the risk adjustment for non-financial risk."
+  ]
+ }
+}

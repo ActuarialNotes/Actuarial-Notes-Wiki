@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7aa814f21cb5d07cc24a4bff08ed35f8ec06d1659bed6ab09bf572d0ddc939f8
+  content_hash: sha256:5997a34dc6c4f591975debda67a4032e0695281f01ac62a55da59d7246f53b7a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -86,3 +86,18 @@ An [[Agent|agent]] binds the insurer within its express, implied or apparent aut
 
 > [!trap] Treating any misstatement as grounds to rescind
 > A false statement on the application lets the insurer rescind only if it was material. Saying any misstatement voids the policy, or that intent to deceive is always needed, misses the test most courts apply.
+
+## Insurance statutes in Asia
+
+An insurance statute also creates the authority that licenses and supervises insurers.
+
+| Market | Main statute | Authority |
+| --- | --- | --- |
+| China | Insurance Law, enacted in 1995 | National Financial Regulatory Administration, which replaced the China Banking and Insurance Regulatory Commission in 2023 |
+| Hong Kong | Insurance Ordinance | Insurance Authority, an independent statutory body |
+| Malaysia | Financial Services Act 2013 | Bank Negara Malaysia, the central bank |
+| Singapore | Insurance Act 1966 | Monetary Authority of Singapore, the central bank |
+
+In Malaysia the Minister of Finance grants an insurer's licence on the central bank's recommendation. In Hong Kong the Insurance Authority has also regulated intermediaries directly since September 2019.
+
+China's Insurance Law separates two classes of business. **Personal insurance** covers people, such as life insurance, and **property insurance** covers property and liability. One insurer may not carry on both. The exception is that a property insurer may, with approval, sell short-term health and accidental injury insurance.

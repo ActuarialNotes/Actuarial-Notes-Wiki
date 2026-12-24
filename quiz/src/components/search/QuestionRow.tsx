@@ -2,6 +2,7 @@
 // Practice button: drawn by the one search's page (pages/Search.tsx) and by
 // Practice's own search (components/practice/PracticeSearchPanel.tsx).
 
+import { sourceQuestionId } from '@/lib/sharedQuestions'
 import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react'
@@ -124,7 +125,7 @@ export function FullQuestion({ question }: { question: Question }) {
         </div>
       ))}
       <Link
-        to={`/wiki/question/${encodeURIComponent(question.id)}`}
+        to={`/wiki/question/${encodeURIComponent(sourceQuestionId(question.id))}`}
         className={cn('inline-flex h-10 items-center gap-1.5 self-start rounded-full border-[1.5px] border-foreground px-4 text-[14px] font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         Open question

@@ -4,14 +4,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3580eb2840cf733e6950601209f8b5065fbae93597913c26d2fc474889e385c0
+  content_hash: sha256:84ddbd83d026ed77faceb6baa8f443130b31a943445c0a48f45d904243c0f389
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Insurance Industry.md
 ---
 
-The **Insurance Industry** is the set of firms that accept the transfer of risk from households and businesses for a premium and pay claims when insured events occur. It includes [[Insurer|insurers]] and [[Reinsurance|reinsurers]], and the brokers, agents and adjusters around them.
+The **Insurance Industry** is the set of firms that accept the [[Risk Transfer|transfer of risk]] from households and businesses for a premium and pay claims when insured events occur. It includes [[Insurer|insurers]] and [[Reinsurance|reinsurers]], and the brokers, agents and adjusters around them.
 
 An insurer's underwriting result is its [[Earned Premium|earned premium]] less its losses and loss adjustment expenses (LAE) and its other expenses:
 
@@ -70,3 +70,24 @@ A [[Court Case|court decision]] can change the cost of policies already written.
 
 > [!trap] Treating a court decision as affecting only future policies
 > A decision that reinterprets a wording changes the cost of claims under policies already written. The reserves for past accident years must be re-estimated as well as the rates for new business.
+
+## Market failures and market problems
+
+Regulating the industry is justified where a **market failure** exists and the cost of the rule is less than its benefit. Klein names two main failures in insurance:
+
+- **Severe asymmetric information.** Customers cannot see the insurer's risk or judge its claims practice.
+- **Principal-agent conflicts.** Managers or owners gain from risks that policyholders bear.
+
+High premiums caused by high claim costs are a **market problem**. The market is working, and the price reports the risk. If a law holds the price below expected claim costs, insurers reduce their business, more customers move to a residual insurer run by the state, and the public carries more of the risk.
+
+## Governments as insurers
+
+Governments insure needs that private insurers do not meet, support compulsory cover and pursue social purposes. They take part at three levels:
+
+| Level | What the government does | U.S. example |
+| --- | --- | --- |
+| Exclusive insurer | Collects premiums and pays all the claims | Social Security |
+| Partner | Shares or reinsures part of private insurers' losses | Flood, terrorism and federal crop programs |
+| Competitor | Sells the same cover as private insurers | Workers compensation funds in some states |
+
+To judge a program, ask whether private insurers could achieve the same purpose, and whether it is insurance or social welfare. Welfare pays people according to need, and they do not contribute to it.

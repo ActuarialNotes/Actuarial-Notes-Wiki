@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ca6d4d89cb51cdacf287c359a82e88122348f95b35a5f36cc14f90b2178c2f67
+  content_hash: sha256:720a98ad438501e0ababed9cb21b3f08a3973e2ba54f2a1cece6a50cac8849e1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -13,7 +13,7 @@ verification:
 
 ![[Media/Figures/Commutations.svg|340]]
 
-A **Commutation** is the termination of an existing reinsurance contract by agreement, in which the reinsurer pays the cedant a lump sum and is released from all future obligations under the contract. The recoverable asset leaves the cedant's balance sheet, and the underlying liability returns to it in full.
+A **Commutation** is the termination of an existing [[Reinsurance|reinsurance]] contract by agreement, in which the reinsurer pays the cedant a lump sum and is released from all future obligations under the contract. The recoverable asset leaves the cedant's balance sheet, and the underlying liability returns to it in full.
 
 Each party values the contract by discounting the recoveries it expects, so the commutation price is approximately
 

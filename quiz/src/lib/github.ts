@@ -191,39 +191,20 @@ async function collectMdUrlsViaContents(dirPath: string): Promise<string[]> {
   return urls
 }
 
-// The question bank is bundled at build time (`virtual:questions-content`),
-// but as a chunk of its own, fetched the first time anything asks for a
-// question — not in the entry chunk, where it was most of the bytes every
-// reader downloaded before first paint, whether or not they opened a quiz.
-// A failed chunk load (a deploy replaced it mid-visit) is forgotten so the
-// next call tries again, and this call falls back to GitHub below.
-let bundledQuestions: Promise<string[]> | null = null
-function loadBundledQuestions(): Promise<string[]> {
-  bundledQuestions ??= import('virtual:questions-content').then(
-    mod => mod.default,
-    err => {
-      bundledQuestions = null
-      throw err
-    },
-  )
-  return bundledQuestions
-}
-
-export async function fetchAllQuestions(): Promise<string[]> {
-  try {
-    return await loadBundledQuestions()
-  } catch (err) {
-    console.warn('fetchAllQuestions: the bundled question bank failed to load, fetching from GitHub:', err)
-  }
-  const cached = readCache()
+// The question bank is bundled at build time, a chunk per exam
+// (`lib/questionBanks.ts`). This is what a failed chunk falls back to: the files
+// under one folder of `questions/`, or all of them, read from GitHub.
+export async function fetchQuestionFilesFromGithub(prefix = 'questions/'): Promise<string[]> {
+  const whole = prefix === 'questions/'
+  const cached = whole ? readCache() : null
   if (cached) return cached
 
   let urls: string[]
   try {
-    urls = await collectMdUrlsViaTree('questions/')
+    urls = await collectMdUrlsViaTree(prefix)
   } catch (treeErr) {
-    console.warn('fetchAllQuestions: trees API failed, falling back to contents API:', treeErr)
-    urls = await collectMdUrlsViaContents('questions/')
+    console.warn('fetchQuestionFilesFromGithub: trees API failed, falling back to contents API:', treeErr)
+    urls = await collectMdUrlsViaContents(prefix)
   }
   // Tolerate individual file failures so one transient 5xx doesn't blank the quiz.
   const settled = await Promise.allSettled(
@@ -238,8 +219,8 @@ export async function fetchAllQuestions(): Promise<string[]> {
     if (result.status === 'fulfilled') rawFiles.push(result.value)
     else failures++
   }
-  if (failures > 0) console.warn(`fetchAllQuestions: ${failures}/${urls.length} files failed to load`)
-  writeCache(rawFiles)
+  if (failures > 0) console.warn(`fetchQuestionFilesFromGithub: ${failures}/${urls.length} files failed to load`)
+  if (whole) writeCache(rawFiles)
   return rawFiles
 }
 

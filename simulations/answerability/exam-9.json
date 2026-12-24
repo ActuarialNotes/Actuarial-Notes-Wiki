@@ -4097,10 +4097,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Financial Risk",
-      "quote": "*liquidity risk* — being forced to sell assets at a loss to pay claims.",
-      "note": "Financial Risk (syllabus page) defines liquidity risk as not having cash for claims without forced sales; the catastrophe and downgrade triggers are the question's scenario",
-      "date": "2026-10-31",
-      "run": "g9-sort-brehm2"
+      "quote": "**Liquidity risk** is the inability to sell assets or raise cash when it is needed, so that assets must be sold at a loss to pay claims.",
+      "note": "Quoted again after both pages were rewritten. Financial Risk is on the Exam 9 syllabus; the catastrophe and downgrade triggers are the question's own scenario. ALM Risk also defines liquidity risk now, but Exam 9 does not reach it.",
+      "date": "2026-12-24",
+      "run": "chk-merge-2"
      }
     },
     {

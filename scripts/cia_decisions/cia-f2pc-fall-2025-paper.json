@@ -1,0 +1,22 @@
+{
+ "1": {"topic": "Data Diagnostic Analysis", "learning_objective": "Estimating unpaid claims – basic topics", "difficulty": "medium",
+       "wiki_link": ["Concepts/Data Diagnostic Analysis", "Concepts/Development Triangle", "Concepts/Long Tail Lines", "Concepts/Short Tail Insurance"]},
+ "2": {"topic": "Chain Ladder Method", "learning_objective": "Estimating unpaid claims – basic topics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Chain Ladder Method", "Concepts/Expected Loss Method", "Concepts/Bornhuetter-Ferguson Method", "Concepts/IBNR", "Concepts/Unpaid Claims"]},
+ "3": {"topic": "Large Loss", "learning_objective": "Estimating unpaid claims – basic topics", "difficulty": "medium",
+       "wiki_link": ["Concepts/Large Loss", "Concepts/Development Triangle", "Concepts/Chain Ladder Method", "Concepts/IBNR", "Concepts/Data Issues"]},
+ "4": {"topic": "Benktander Method", "learning_objective": "Estimating unpaid claims – basic topics", "difficulty": "medium",
+       "wiki_link": ["Concepts/Benktander Method", "Concepts/Stochastic Reserving", "Concepts/ODP Bootstrap Model", "Concepts/Credibility", "Concepts/Seasonality"]},
+ "5": {"topic": "Reinsurance Reserving", "learning_objective": "Estimation of unpaid claims – advanced topics", "difficulty": "medium",
+       "wiki_link": ["Concepts/Reinsurance Reserving", "Concepts/Quota Share", "Concepts/Chain Ladder Method", "Concepts/Bornhuetter-Ferguson Method", "Concepts/Frequency-Severity Method"]},
+ "6": {"topic": "Unallocated Loss Adjustment Expenses ULAE", "learning_objective": "Estimation of unpaid claims – advanced topics", "difficulty": "hard",
+       "wiki_link": ["Concepts/Unallocated Loss Adjustment Expenses ULAE", "Concepts/Appointed Actuary", "Concepts/Professional Responsibilities of the Actuary", "Concepts/Insurance Companies Act"]},
+ "7": {"topic": "Premium Allocation Approach", "learning_objective": "IFRS17 financial reporting", "difficulty": "hard",
+       "wiki_link": ["Concepts/Premium Allocation Approach", "Concepts/Liability for Remaining Coverage", "Concepts/General Measurement Model", "Concepts/Level of Aggregation", "Concepts/Contractual Service Margin"]},
+ "8": {"topic": "Risk Adjustment for Non-Financial Risk", "learning_objective": "IFRS17 financial reporting", "difficulty": "medium",
+       "wiki_link": ["Concepts/Risk Adjustment for Non-Financial Risk", "Concepts/Cost of Capital"]},
+ "9": {"topic": "IFRS 17 Discount Rates", "learning_objective": "IFRS17 financial reporting", "difficulty": "hard",
+       "wiki_link": ["Concepts/IFRS 17 Discount Rates", "Concepts/Liability for Incurred Claims", "Concepts/Fulfilment Cash Flows"]},
+ "10": {"topic": "External Environment", "learning_objective": "Estimating unpaid claims – basic topics", "difficulty": "medium",
+       "wiki_link": ["Concepts/External Environment", "Concepts/Inflation", "Concepts/Unpaid Claims"]}
+}

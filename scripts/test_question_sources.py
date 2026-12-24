@@ -64,7 +64,8 @@ class TestTheDoc(unittest.TestCase):
         for e in self.entries:
             self.assertTrue(e["url"].startswith("https://"), e["id"])
             self.assertTrue(e["page"].startswith("https://"), e["id"])
-            self.assertEqual(e["read"], "2026-11-28")
+            book = e["id"].endswith(("-workbook", "-case-study")) and e["appendix"] == "B §3.1"
+            self.assertEqual(e["read"], "2026-12-22" if book else "2026-11-28", e["id"])
 
     def test_exam_6u_is_fourteen_papers_the_addendum_and_the_outline(self):
         sittings = sorted(e["sitting"] for e in self.entries if e["exam"] == "6U" and e["id"].endswith("-paper"))
@@ -82,13 +83,15 @@ class TestTheDoc(unittest.TestCase):
         self.assertEqual(by_body["CIA"], 36)   # the CIA table's 36 exam files
         released = [e for e in self.entries if e["appendix"] == "B §3.1"]
         # 22 + 23 + 18 courses, an exam and a solution each.
-        self.assertEqual(len(released), 2 * (22 + 23 + 18))
+        papers = [e for e in released if e["id"].endswith(("-exam", "-solution"))]
+        self.assertEqual(len(papers), 2 * (22 + 23 + 18))
+        self.assertEqual(len(released) - len(papers), 129)  # their workbooks and case studies
         curated = {e["exam"] for e in self.entries if e["id"].endswith("-curated-questions")}
         self.assertEqual(len(curated), 23)
 
     def test_what_is_left_out_is_said(self):
         self.assertTrue(any("Fall 2011" in s for s in self.skipped))
-        self.assertTrue(any("inv.json" in s for s in self.skipped))
+        self.assertTrue(any("address not printed in full" in s for s in self.skipped))
 
     def test_the_committed_manifest_matches_the_appendices(self):
         committed = qs.load()["documents"]

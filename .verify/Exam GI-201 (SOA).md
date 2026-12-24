@@ -167,3 +167,14 @@ created: 2026-10-09
 - resolves: F-002
 - status: resolved
 - note: Both places now read 'pp. 4-11'.
+
+## [C-009] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T00:11Z/e206
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The March 2027 syllabus was downloaded again and has the same sha256. Every objective, weight, reading and page or section limit was matched to its text; outcome codes are unchanged since the last check. The one line added since then, the key concept Punitive Damages under outcome 9 (3i), is the vault's addition and is marked as one. It fits: the Geneva Association report assigned for 3h-i discusses punitive damages.
+- sources_checked: SOA, GI 201 syllabus, March 2027, PDF pp.1-9, sha256:fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab — https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf; Geneva Association, Social Inflation: Navigating the evolving claims environment, December 2020, PDF pp. 11, 17 and 29 (punitive damages), sha256:f975a794417da3b1b39de8321264231219cfd9ac8baa3e56f287df935f63572e — https://www.genevaassociation.org/sites/default/files/research-topics-document-type/pdf_public/social_inflation_web_171220.pdf
+- note: The SOA note on tort law, also assigned for 3i, comes out in January 2027 and could not be read. F-003 and F-004 stay open.

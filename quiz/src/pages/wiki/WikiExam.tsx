@@ -300,7 +300,7 @@ function WikiExamPage() {
 
   // The bank, for the open objective's Practice button: fetched once an
   // objective is opened, never for a reader who only looks.
-  const questions = useQuestionBank(openObjective !== null && !!bankLabel)
+  const questions = useQuestionBank(openObjective !== null && bankLabel ? { exam: bankLabel } : null)
 
   // The page's one filled button, held at its foot (StickyFoot): it opens the
   // practice overlay on the open objective's questions once the bank has

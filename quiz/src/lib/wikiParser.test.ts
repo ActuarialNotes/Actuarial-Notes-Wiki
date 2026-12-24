@@ -47,3 +47,11 @@ describe('parseExamSyllabus resources handling', () => {
     expect(fm.resources.length).toBeGreaterThanOrEqual(5)
   })
 })
+
+describe('parseExamSyllabus and heading links', () => {
+  it('counts a page once when one line links it and another links a heading of it', () => {
+    const md = '> [!example]- Topic {100%}\n> 1. Use [[Healthcare Data]]\n> 2. Combine [[Healthcare Data#Combining sources|sources]]\n> 3. Use [[Study Design]]'
+    const [topic] = parseExamSyllabus(md, 'X', 'Exam X', '').topics
+    expect(topic!.concepts.map(c => c.name)).toEqual(['Healthcare Data', 'Study Design'])
+  })
+})

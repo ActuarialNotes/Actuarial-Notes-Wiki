@@ -1,0 +1,119 @@
+{
+ "1": {
+  "topic": "Plan Settlement",
+  "learning_objective": "Accounting standards",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Plan Settlement",
+   "Concepts/Past Service Cost",
+   "Concepts/Plan Amendment",
+   "Concepts/Employment Termination Benefit",
+   "Concepts/Annuity Purchase"
+  ]
+ },
+ "2": {
+  "topic": "ESG",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/ESG",
+   "Concepts/Climate Risk",
+   "Concepts/Investment Policy Statement",
+   "Concepts/Fiduciary Duty",
+   "Concepts/Pension Investment Rules"
+  ]
+ },
+ "3": {
+  "topic": "Asset Allocation",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Asset Allocation",
+   "Concepts/Investment Strategy",
+   "Concepts/Defined Contribution Plan"
+  ]
+ },
+ "4": {
+  "topic": "Fiduciary Duty",
+  "learning_objective": "Pension governance and fiduciary duties",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Fiduciary Duty",
+   "Concepts/Pension Case Law",
+   "Concepts/Active Management",
+   "Concepts/Passive Management",
+   "Concepts/Stakeholder"
+  ]
+ },
+ "5": {
+  "topic": "Defined Benefit Obligation",
+  "learning_objective": "Accounting standards",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Defined Benefit Obligation",
+   "Concepts/Duration",
+   "Concepts/Convexity",
+   "Concepts/Mortgage-Backed Security",
+   "Concepts/Prepayment Risk"
+  ]
+ },
+ "6": {
+  "topic": "Standards of Practice",
+  "learning_objective": "Professionalism and standards of practice relative to plan accounting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Standards of Practice",
+   "Concepts/CIA Rules of Professional Conduct",
+   "Concepts/IAS 19",
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Defined Benefit Obligation"
+  ]
+ },
+ "7": {
+  "topic": "Audited Financial Statement",
+  "learning_objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Audited Financial Statement",
+   "Concepts/Audited Financial Report",
+   "Concepts/Pension Expense",
+   "Concepts/Other Comprehensive Income",
+   "Concepts/Plan Administrator"
+  ]
+ },
+ "8": {
+  "topic": "Decumulation",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Decumulation",
+   "Concepts/Investment Vehicle",
+   "Concepts/Life Annuity",
+   "Concepts/Longevity Risk"
+  ]
+ },
+ "9": {
+  "topic": "Pension Expense",
+  "learning_objective": "Accounting standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Pension Expense",
+   "Concepts/ASC 715",
+   "Concepts/Actuarial Gain and Loss",
+   "Concepts/Past Service Cost",
+   "Concepts/Actuarial Assumptions"
+  ]
+ },
+ "10": {
+  "topic": "IAS 19",
+  "learning_objective": "Accounting standards",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IAS 19",
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Educational Note",
+   "Concepts/Yield Curve",
+   "Concepts/Defined Benefit Obligation"
+  ]
+ }
+}

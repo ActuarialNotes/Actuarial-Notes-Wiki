@@ -13,14 +13,17 @@ wiki_link:
   - Concepts/Rating+Variable
 points: 6
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-13
-  last_checked_by: agent:validate
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:c6e85b67e3eec17711781bee5f41794657e071f99af4ad8226cf02ae52899552
   sources:
-    - "CIA Exam F1PC Spring 2025 paper, Q9, pp. 16, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
-    - "CIA Exam F1PC Spring 2025 sample solutions, Q9, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 paper, Q9, pp. 16, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions, Q9, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions workbook, Q9 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+    - "FSCO, Bulletin A-1/01, sha256:f288bb55556ff52bd354c558e679322fa0032beb4d8c842bc28bac640277f80a — https://www.fsrao.ca/media/6941/download"
+    - "Office of the Privacy Commissioner of Canada, PIPEDA fair information principles, sha256:ff5b8e128ac150661050eacc824f51e51dc8627eb2f6cfcf36dfd09874be163f — https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q9.md

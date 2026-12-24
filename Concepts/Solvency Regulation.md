@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3e3323c4b1d073146f3c721e677ee406b5ba03136477aeca581ac760fb948440
+  content_hash: sha256:742a00de144c0b550c2c2343bdf5bda65877988c20f0ac5ad8d4a562db198730
   sources: []
   open_findings: 0
   open_critical: 0
@@ -12,7 +12,7 @@ verification:
 ---
 ![[Media/Figures/Solvency_Regulation.svg|340]]
 
-**Solvency Regulation** is the supervision of an insurer's ability to pay claims as they come due, through capital requirements, valuation standards, reserve adequacy, and intervention when they are breached. In Canada it is [[OSFI]]'s federal mandate, and the province's for provincially chartered insurers. It is distinct from [[Market Conduct Regulation|market conduct]] and [[Rate Regulation|rate]] regulation.
+**Solvency Regulation** is the supervision of an insurer's [[Solvency|ability to pay claims as they come due]], through [[Capital Required|capital requirements]], valuation standards, reserve adequacy, and intervention when they are breached. In Canada it is [[OSFI]]'s federal mandate, and the province's for provincially chartered insurers. It is distinct from [[Market Conduct Regulation|market conduct]] and [[Rate Regulation|rate]] regulation.
 
 The condition a solvency regulator supervises is
 

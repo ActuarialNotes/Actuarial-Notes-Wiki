@@ -12,6 +12,7 @@ verification:
   content_hash: sha256:aae16f4084c90b3aeed3a99ede18a8573784dd9e91e202d2baeae9a0dff9ab56
   sources:
     - "SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf"
+    - "SOA, GI 302 exam page, links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-302/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam GI-302 (SOA).md

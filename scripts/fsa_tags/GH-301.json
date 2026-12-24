@@ -1,0 +1,747 @@
+{
+ "gh301-ghdpa-2020f-q2": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting",
+   "Utilization"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2020f-q4": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Provider Reimbursement",
+   "Utilization"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2020f-q6": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement",
+   "Utilization",
+   "Medicare"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2020f-q8": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Care Management Program"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "gh301-ghdpa-2021s-q2": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Diagnosis-Related Group",
+   "Provider Contracting"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2021s-q4ab": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
+ },
+ "gh301-ghdpa-2021s-q6": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2021f-q2bc": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh301-ghdpa-2021f-q4": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement",
+   "Utilization"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "gh301-ghdpa-2021f-q6": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Care Management Program",
+   "Provider Contracting"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghdp-2022s-q5": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh301-ghdp-2022s-q11": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement",
+   "Medicare",
+   "Care Management Program"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "gh301-ghdp-2022f-q3": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghdp-2022f-q7": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh301-ghdp-2022f-q11": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting",
+   "Medical Cost Trend"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "skip": "Parts (c) and (d) need case-study exhibits (Quantum Exhibits 10A and 10C, Year 5 costs and utilization) that are neither printed nor linked; parts (a), (b) and (e) stand on their own"
+ },
+ "gh301-ghspc-2022s-q3": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Medicare",
+   "Health Risk Adjustment"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023s-q2": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2023s-q4": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Provider Reimbursement"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023f-q4": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023f-q8": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024s-q4": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Medicare"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024s-q7": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2024f-q3": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2024f-q7": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Medicare"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-ghspc-2020f-q1": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Pharmacy Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2020f-q2": {
+  "topic": "Return on Investment",
+  "concepts": [
+   "Return on Investment",
+   "Care Management Program",
+   "Utilization"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021s-q1": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Study Design"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021f-q3": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Return on Investment",
+   "Utilization",
+   "Study Design"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021f-q6": {
+  "topic": "Return on Investment",
+  "concepts": [
+   "Return on Investment",
+   "Care Management Program",
+   "Utilization",
+   "Study Design"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2022s-q1": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design",
+   "Logistic Regression"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2022s-q4": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2022f-q1a": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "easy"
+ },
+ "gh301-ghspc-2022f-q3": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Return on Investment",
+   "Medical Cost Trend"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023s-q5": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Medical Cost Trend",
+   "Healthcare Data",
+   "Care Management Program"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023s-q7": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Study Design",
+   "Logistic Regression"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023f-q1": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2023f-q2": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Medical Cost Trend",
+   "Care Management Program"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2024s-q2": {
+  "topic": "Return on Investment",
+  "concepts": [
+   "Return on Investment",
+   "Care Management Program",
+   "Utilization"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024s-q6": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Study Design",
+   "Utilization"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024f-q2": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024f-q6": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024f-q8": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Pharmacy Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024f-q9": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Affordable Care Act",
+   "Data Quality"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghfv-2022f-q6": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2020f-q5": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Affordable Care Act"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-ghspc-2020f-q6cd": {
+  "topic": "Medicaid",
+  "concepts": [
+   "Medicaid",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021s-q3a": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "easy"
+ },
+ "gh301-ghspc-2021s-q5a": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Data Quality"
+  ],
+  "code": "3c",
+  "difficulty": "easy"
+ },
+ "gh301-ghspc-2021f-q2": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-ghspc-2022s-q5": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2022f-q2c": {
+  "topic": "Medicare",
+  "concepts": [
+   "Medicare",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "easy"
+ },
+ "gh301-ghspc-2022f-q5": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicare"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2023s-q1": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicare"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2023s-q6": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicare",
+   "Data Quality",
+   "Affordable Care Act"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2023f-q7": {
+  "topic": "Medicaid",
+  "concepts": [
+   "Medicaid",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-ghrm-2024s-q5ab": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Actuarial Communication"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gh301-ghrm-2024f-q5": {
+  "topic": "Affordable Care Act",
+  "concepts": [
+   "Affordable Care Act",
+   "Health Risk Adjustment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-ghspc-2021f-q4cd": {
+  "topic": "Actuarial Communication",
+  "concepts": [
+   "Actuarial Communication"
+  ],
+  "code": "3c",
+  "difficulty": "easy"
+ },
+ "gh301-2025nov-q1": {
+  "topic": "Social Determinants of Health",
+  "concepts": [
+   "Social Determinants of Health",
+   "Medicaid",
+   "Health Risk Adjustment",
+   "Predictive Analytics"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q2": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting",
+   "Provider Reimbursement",
+   "Care Management Program"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q3": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicare",
+   "Data Quality",
+   "Actuarial Communication"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-2025nov-q4": {
+  "topic": "Medical Coding",
+  "concepts": [
+   "Medical Coding",
+   "ICD-10",
+   "Current Procedural Terminology",
+   "Diagnosis-Related Group",
+   "Study Design"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q5": {
+  "topic": "Return on Investment",
+  "concepts": [
+   "Return on Investment",
+   "Care Management Program"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gh301-2025nov-q6": {
+  "topic": "Healthcare Data",
+  "concepts": [
+   "Healthcare Data",
+   "Predictive Analytics",
+   "Health Risk Adjustment",
+   "Accountable Care Organization"
+  ],
+  "code": "6d",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q1": {
+  "topic": "Predictive Analytics",
+  "concepts": [
+   "Predictive Analytics",
+   "Health Risk Adjustment",
+   "Healthcare Data",
+   "ICD-10"
+  ],
+  "code": "6c",
+  "difficulty": "medium"
+ },
+ "gh301-2026mar-q2": {
+  "topic": "Accountable Care Organization",
+  "concepts": [
+   "Accountable Care Organization",
+   "Medicare"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q3": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Medicare",
+   "Pharmacy Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-2026mar-q4": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid",
+   "Medical Cost Trend",
+   "Social Determinants of Health"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q5": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program",
+   "Actuarially Adjusted Historical Control Methodology",
+   "Medical Coding",
+   "ICD-10",
+   "Diagnosis-Related Group"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q6": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Current Procedural Terminology",
+   "Utilization",
+   "Medical Coding"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-2026mar-q7": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q1": {
+  "topic": "Actuarially Adjusted Historical Control Methodology",
+  "concepts": [
+   "Actuarially Adjusted Historical Control Methodology",
+   "Care Management Program",
+   "Medical Cost Trend",
+   "Utilization"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q2": {
+  "topic": "Provider Reimbursement",
+  "concepts": [
+   "Provider Reimbursement",
+   "Provider Contracting",
+   "Medicare"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q3": {
+  "topic": "Health Risk Adjustment",
+  "concepts": [
+   "Health Risk Adjustment",
+   "Medicaid"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q4": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design",
+   "Care Management Program"
+  ],
+  "code": "4g",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q5": {
+  "topic": "Provider Contracting",
+  "concepts": [
+   "Provider Contracting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "gh301-2026jul-q6": {
+  "topic": "Social Determinants of Health",
+  "concepts": [
+   "Social Determinants of Health"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "gh301-2026jul-q7": {
+  "topic": "Care Management Program",
+  "concepts": [
+   "Care Management Program"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gh301-ghspc-2021s-q4ab": {
+  "topic": "Study Design",
+  "concepts": [
+   "Study Design",
+   "Health Risk Adjustment"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ }
+}

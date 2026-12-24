@@ -67,6 +67,11 @@ export interface Question {
    */
   originally_exam?: string
   /**
+   * Set on a copy served to a second exam (lib/sharedQuestions.ts): the exam
+   * whose bank the question is in. A list across exams leaves copies out.
+   */
+  shared_from?: string
+  /**
    * Set on a question from a part of an old syllabus that no current exam
    * covers — the insurance-company valuation questions on the 2012–2019
    * Exam 7 papers. Kept for the record, not for study: `filterQuestions`
@@ -497,6 +502,8 @@ export function filterQuestions(questions: Question[], filters: QuestionFilter):
     // flagged questions.
     if (!filters.includeFlagged && hasCriticalFinding(q.verification)) return false
     if (filters.ids?.length) return filters.ids.includes(q.id)
+    // Across exams, a question shared with a second one would come up twice.
+    if (q.shared_from && !filters.exam) return false
     // A question kept only for the record: it belongs to its paper, so a
     // sitting filter still finds it, and so does a search — but a quiz drawn
     // from an exam, a topic or a concept never serves it.

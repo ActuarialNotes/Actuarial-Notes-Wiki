@@ -941,7 +941,7 @@ function CheckCard({
 function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: string | undefined; examRoute: string }) {
   // Back to the Today the class was opened from, not a new Today on top of it.
   const back = useBack({ to: '/dashboard', label: 'Today' }, { only: path => path.split(/[?#]/)[0] === '/dashboard' })
-  const bank = useQuestionBank(!!bankLabel)
+  const bank = useQuestionBank(bankLabel ? { exam: bankLabel } : null)
   const available = (bankLabel ? countQuestions(bank, { exam: bankLabel, concepts: plan.concepts }) : 0) ?? 0
   return (
     <div className="flex flex-col gap-5 py-4">

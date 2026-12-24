@@ -43,7 +43,7 @@ test.describe('wiki', () => {
     await page.getByTestId('study-guides-add-exam').click()
     await expect(page.getByTestId('add-exam').getByRole('heading', { name: 'Add an exam' })).toBeVisible()
     // An in-development requirement opens its study guide; reading it needs no adding.
-    await page.getByTestId('add-exam').getByRole('button', { name: /^In development/ }).click()
+    await page.getByTestId('add-exam').getByRole('button', { name: /^In development/ }).first().click()
     await page.getByTestId('add-exam').getByRole('link', { name: /PAF/ }).click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await expect(page.getByTestId('exam-page')).toBeVisible()

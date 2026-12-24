@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9346d01d7e7ad028ca745ec2f0210c6f5cbf183efe29f33b35fdaf64c8653b1d
+  content_hash: sha256:fda16b5550a3ae5d1bc5f74597b9b9d5e9f67b3d949c812268b746227cc49f53
   sources:
     - "IAA Risk Book: Asset Liability Management Techniques and Practices for Insurance Companies (International Actuarial Association, July 2025), PDF pp.7-8, 12-13, 19-22, 25-26, 31, 34-37 and 40-42 — https://actuaries.org/app/uploads/2025/08/IAARiskBook_AssetLiabilityMgmt_2025_07.pdf (sha256 9638b3c3854b534a186759180aaa6d4de7b94cf29766276d6b1a78a1ea6d0821)"
     - "SOA, CP 351 Curated Past Exam Solutions, November 2025, PDF pp.18, 23, 25, 29-31, 51-52, 54-58, 65 and 115-117 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf (sha256 9b75259780f5668a525a4feb4ab8f8f6761b26434f521077276f0b626341bb8d)"
@@ -21,6 +21,9 @@ verification:
     - "NAIC Life and Health Reinsurance Agreements Model Regulation (MO-791, October 2002), NAIC posting, definitions of reinvestment and disintermediation risk, pp.2-3 — https://content.naic.org/sites/default/files/model-law-791.pdf (sha256 8f72f1423a345f7d5a3a5e935ffedd7552d8c7fc1295809c935ee4bb5a5f2e56)"
     - "ASOP No. 7, Life or Health Cash Flow Analysis (ASB, December 2025), sections on external factors and policyholder options, and on interdependent interest and lapse rates — https://www.actuarialstandardsboard.org/wp-content/uploads/2026/01/asop007_219.pdf (sha256 762b399b8849da5f99c470573cee1ef00be4d2bd04df00cd1b566a3b86fb1d86)"
     - "SOA, CP 341 July 2026 solutions, PDF p.27 (market value adjustments and surrender charges) — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf (sha256 acdbe9910d0faae14bee1205faf280d06fa957dfd757676088e42d096bf14cbe)"
+    - "SOA, Course CP 321 Solutions, November 2025, pp. 17-18 (rebalancing compared with derivatives) — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp321-solutions.pdf (sha256 eecdd7cbf3d633052a719d22c530b3ccf8f0c6a86f2bd7e5f1a6e392a368c9b1)"
+    - "SOA, Course CP 321 solutions workbook, November 2025, tabs Q6 Solution b and c (duration of equity; asset duration and convexity bounds) — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp321-solutions.xlsx (sha256 4b8543b003ffb3446683c1527403261a1574f04199903b931aacdf414fca7663)"
+    - "SOA, Course CP 321 Solutions, March 2026, pp. 11-12 (disproportional allocation of assets to two blocks) — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp321-solution.pdf (sha256 1450c9b3dea325b95673c5b2cc1bb43eaa24bb3a7d359948f93530275af3ae6c)"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/ALM Risk.md
@@ -114,6 +117,37 @@ The tools are:
 - Risk transfer through reinsurance.
 
 The amount of risk taken should be consistent with the institution's [[Risk Appetite|risk appetite]]. An insurer's limits may cap the dollar duration gap, the key rate sensitivity at each point of the curve and the loss in the worst of a set of scenarios.
+
+## Setting an asset duration target
+
+The sensitivity of the surplus to interest rates can be stated as the duration of equity, which is
+
+> $$D_E = D_A + \frac{L}{E}\left(D_A - D_L\right)$$
+
+- $E = A - L$ is the equity, or surplus.
+- $D_A$ and $D_L$ are the [[Duration|durations]] of the assets and the liabilities.
+
+An insurer that sets a range for $D_E$ can solve for the asset duration that meets it, which is
+
+> $$D_A = \frac{E\,D_E + L\,D_L}{A}$$
+
+[[Convexity]] combines in the same way, with convexities in place of durations.
+
+> [!example]- What asset duration keeps this block's equity duration between 0 and 5? {Example}
+> The block has assets of $\$500$ million and liabilities of $\$460$ million with a duration of 9.
+>
+> > [!answer]-
+> > - For $D_E = 0$, $D_A = (40 \times 0 + 460 \times 9)/500 = 8.28$.
+> > - For $D_E = 5$, $D_A = (40 \times 5 + 460 \times 9)/500 = 8.68$.
+> > - The range is narrow because equity is only 8% of assets.
+
+## Ways to close the gap
+
+Selling shorter bonds to buy longer ones is easier to carry out and to explain. It can give up yield, long assets can be scarce, and selling many assets can have tax consequences.
+
+Interest rate swaps, forwards and bond futures add duration without selling assets, in a liquid market with low transaction costs. They need little cash at the start, so losses can be large next to the amount invested. They are also harder to explain. Some need a trading relationship with a dealer, and some add duration but little convexity.
+
+An insurer with several blocks can also allocate its assets unevenly. Giving the long-duration block more assets lowers its leverage and brings its equity duration back into range, at the cost of higher leverage in the other blocks.
 
 > [!trap] Matched DV01 taken as matched curve risk
 > Two portfolios with the same total DV01 can have very different key rate profiles. A zero surplus change under a parallel shock does not make the surplus immune, and a twist can still cost millions, as in the flattening above.

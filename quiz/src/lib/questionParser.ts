@@ -4,6 +4,7 @@
 // library: only the code that parses the bank (`lib/parsedQuestions.ts`, which
 // loads this module with the bank itself) and build-time code carry it.
 
+import { sharedCopies, type SharedList } from './sharedQuestions'
 import fm from 'front-matter'
 import { verificationFromAttributes } from './verification'
 import { blankKeys, matchKey, readMatches, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
@@ -164,7 +165,7 @@ function parsePartSections(content: string): {
 //   ### Examiner Report
 //   [text]
 function parseMultiPartBody(body: string): Part[] | null {
-  const PART_HEADING_RE = /^## Part ([A-Ha-h])(?:\s*\(([0-9.]+)\s*points?\))?[^\n]*/gm
+  const PART_HEADING_RE = /^## Part ([A-Za-z])(?:\s*\(([0-9.]+)\s*points?\))?[^\n]*/gm
   const matches = [...body.matchAll(PART_HEADING_RE)]
   if (matches.length === 0) return null
 
@@ -380,7 +381,9 @@ export function parseQuestion(raw: string): Question | null {
   }
 }
 
-export function parseAllQuestions(rawFiles: string[]): Question[] {
+/** The bank. With `shared`, the copies served to a second exam are added at the end (lib/sharedQuestions.ts). */
+/** Question files parsed, one question an id. No copies and no `credited` yet. */
+export function parseFiles(rawFiles: readonly string[]): Question[] {
   const seen = new Set<string>()
   const result: Question[] = []
   for (const raw of rawFiles) {
@@ -390,5 +393,10 @@ export function parseAllQuestions(rawFiles: string[]): Question[] {
     seen.add(q.id)
     result.push(q)
   }
-  return withCreditedLinks(result)
+  return result
+}
+
+export function parseAllQuestions(rawFiles: readonly string[], shared?: SharedList): Question[] {
+  const result = parseFiles(rawFiles)
+  return withCreditedLinks(shared ? [...result, ...sharedCopies(result, shared)] : result)
 }

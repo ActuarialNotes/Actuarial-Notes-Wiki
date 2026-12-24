@@ -1,6 +1,9 @@
 import { isFromAnotherExamsPaper, type Question } from './parser'
+import { normalizeSession, sessionRank } from './examSession'
 import { getPastExamSittings, type ExamSession, type PastExamSitting } from '@/data/pastExams'
 import { paceForExam } from './quizTiming'
+
+export { normalizeSession }
 
 // The read side of the past-exam shelf: merges the authored sitting catalogue
 // (`data/pastExams.ts`) with the sittings the question bank actually holds, and
@@ -28,14 +31,6 @@ export interface PastExamRow {
   available: boolean
 }
 
-/** Session strings in question frontmatter aren't consistent — `Sp`, `spring`, `Spring`. */
-export function normalizeSession(session?: string | null): ExamSession | undefined {
-  const s = session?.trim().toLowerCase()
-  if (s === 'spring' || s === 'sp') return 'Spring'
-  if (s === 'fall' || s === 'fa' || s === 'autumn') return 'Fall'
-  return undefined
-}
-
 /** `"Spring 2019"`, or the bare year for a sitting with no session. */
 export function sittingLabel(year: number, session?: string | null): string {
   const normalized = normalizeSession(session)
@@ -44,13 +39,6 @@ export function sittingLabel(year: number, session?: string | null): string {
 
 function rowKey(year: number, session?: ExamSession): string {
   return `${year}|${session ?? ''}`
-}
-
-/** Fall comes after Spring in the same year, so it sorts first newest-first. */
-function sessionRank(session?: ExamSession): number {
-  if (session === 'Fall') return 0
-  if (session === 'Spring') return 1
-  return 2
 }
 
 /**
@@ -223,19 +211,34 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
   'Exam 7': 25,
   'Exam 8': 22,
   'Exam 9': 25,
-  // The June 2025 F1PC paper: 10 questions (its question headings).
+  // The CIA's papers with sample solutions, one each: their question headings.
   'Exam F1PC': 10,
+  'Exam F2PC': 10,
+  'Exam F3PC': 11,
+  'Exam F1FIE': 12,
+  'Exam F2FIE': 11,
+  'Exam F1GB': 12,
+  'Exam F2GB': 10,
+  'Exam F3GB': 10,
+  'Exam F1ILA': 11,
+  'Exam F2ILA': 10,
+  'Exam F3ILA': 10,
+  'Exam F1RET': 10,
+  'Exam F2RET': 10,
+  'Exam F3RET': 10,
+  // The Capstone: four common questions and the two of the section the candidate registered for.
+  'Exam ACIA-CAPSTONE': 6,
 }
 
 /**
  * A practice exam's length on `exam` (a bank label): the paper's question
- * count where its pace is per question, else the table above, 30 where
- * nothing says. Read by the quiz builder's Practice Exam.
+ * count where its pace is per question, else the table above, else the count
+ * its pace names, 30 where nothing says. Read by the quiz builder's Practice Exam.
  */
 export function practiceExamQuestions(exam: string): number {
   const pace = paceForExam(exam)
   if (pace?.per === 'question') return pace.units
-  return PRACTICE_EXAM_QUESTIONS[exam] ?? 30
+  return PRACTICE_EXAM_QUESTIONS[exam] ?? pace?.questions ?? 30
 }
 
 export const PRACTICE_EXAM_LABEL = 'Practice Exam'

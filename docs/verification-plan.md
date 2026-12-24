@@ -297,6 +297,20 @@ wave, follows the same steps.
    and resolve them in the same session. Leave judgment calls open for the campaign's
    resolve run.
 
+### Check a paper as soon as it is converted
+
+A new paper or question set is converted, then checked, in the same run, and the next one isn't
+converted until this one's check is recorded (decided 2026-12-22).
+
+- **What it saves.** The source is already fetched, hashed, OCR'd and segmented; an error the checker
+  finds in how the converter read the PDF is fixed before the next paper repeats it; and no
+  question sits unchecked. The dearest part, working each question from its blind stem, costs the same
+  whenever it is done.
+- **The checker is still a different agent**, starting without the converter's context. The one that
+  read the answers while converting can't recompute them blind, and tends to repeat its own misreading.
+- Lint and `question_linebreaks.py` fixes go in **before** the check. An edit after it makes the
+  question stale and is paid for twice.
+
 ## 6. Sizing and cost
 
 Calibrated on the P, FM and MAS-I runs. These are planning numbers, not promises.

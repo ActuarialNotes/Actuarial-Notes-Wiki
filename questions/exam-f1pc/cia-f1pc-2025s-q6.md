@@ -15,16 +15,17 @@ wiki_link:
   - Concepts/Proxy+Discrimination
 points: 9
 verification:
-  status: in_review
-  confidence: null
-  last_checked: 2026-12-13
-  last_checked_by: agent:validate
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-pc-cia2
   content_hash: sha256:23138e90a725c597b217a626a6e9d4af2012e4bb0a95fc971ff3884b491098bd
   sources:
-    - "CIA Exam F1PC Spring 2025 paper, Q6, pp. 12, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
-    - "CIA Exam F1PC Spring 2025 sample solutions, Q6, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
-    - "CIA Exam F1PC Spring 2025 answer workbook, Q6 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
-    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q6 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+    - "CIA Exam F1PC June 2025 paper, Q6, pp. 12, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions, Q6, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions workbook, Q6 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+    - "FSCO, Bulletin A-1/01, sha256:f288bb55556ff52bd354c558e679322fa0032beb4d8c842bc28bac640277f80a — https://www.fsrao.ca/media/6941/download"
+    - "CIA, Bias and Fairness in Pricing and Underwriting of P&C Risks (2023), sha256:558193e3d8344daf933360215a5e1463758c5d833da639bd91b280febfbf8bb2 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36259&fid=17085"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q6.md

@@ -221,7 +221,7 @@ describe('Add an exam', () => {
   const name = (p: ExamPage) => p.examLabel
   const pages: ExamPage[] = [
     page('P-1'), page('FM-2'), page('FAM'), page('SRM'), page('PA'), page('MAS-I'), page('5'),
-    page('6C'), page('6U'), page('GH-101'), page('F1PC'),
+    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'),
   ]
 
   it('lists a body\'s studiable exams by credential and folds the ones in development', () => {
@@ -232,8 +232,8 @@ describe('Add an exam', () => {
     expect(asa.rows[1].passed).toBe(true)
     expect(asa.development).toEqual([])
     const fsa = sections.find(s => s.track === 'FSA')!
-    expect(fsa.rows).toEqual([])
-    expect(fsa.development.map(r => r.examId)).toEqual(['GH-101'])
+    expect(fsa.rows.map(r => r.examId)).toEqual(['GH-101'])
+    expect(fsa.development.map(r => r.examId)).toEqual(['DMAC'])
   })
 
   it('lists an exam once per body, and a regional exam by page', () => {

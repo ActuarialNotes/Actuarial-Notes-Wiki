@@ -1,0 +1,171 @@
+---
+id: "cia-f1ila-2025s-q4"
+exam: "Exam F1ILA"
+topic: "Reinsurance"
+learning_objective: "Principles of valuation – advanced topics"
+difficulty: medium
+type: multi-part
+year: 2025
+session: Spring
+wiki_link:
+  - Concepts/Reinsurance
+  - Concepts/Risk+Transfer
+  - Concepts/Net+of+Reinsurance
+  - Concepts/Regulatory+Capital
+  - Concepts/Layer+of+Insurance
+points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f46617e5320d43707dd4d269ce70189d504c48aeb78805115f66e147a0b69c4e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q4.md
+---
+
+GHI Life offers a range of life insurance policies in British Columbia. It has built a highly profitable business selling group life insurance to corporations over the past two years. The sales in this segment have surged significantly, raising concerns about potential mortality risk and the associated capital requirements. The senior management of GHI Life would like your team to create two proposals and give them the corresponding pros and cons so that they can make an informed decision.
+
+To mitigate this mortality risk and reduce the capital requirement, your manager has proposed two reinsurance proposals:
+
+Proposal #1: GHI Life enters into a coinsurance treaty with BCD Re, under which 50% of the mortality claims from this block of business would be shared with the reinsurer.
+
+Proposal #2: GHI Life enters into a stop-loss reinsurance treaty with TUV Re, structured with the following terms:
+
+| Reinsurer | TUV Re |
+|---|---|
+| Maximum retention | \$250,000 per life |
+| Attachment point | 100% of expected claims |
+| Limits | 50% of all covered claims in excess of the attachment point amount, up to a total maximum of \$75 million, with a maximum on any single life of \$125,000. |
+
+The modelling team used its internal simulation model to project mortality claims. The following figure presents the distribution of mortality claims, with the x-axis representing dollar amounts in millions and the y-axis indicating frequency.
+
+Distribution of mortality claims
+
+0.009
+
+0.008
+
+0.007
+
+0.006
+
+0.005
+
+0.004
+
+0.003
+
+0.002
+
+0.001
+
+![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1ila-2025s-q4-1.png)
+
+This table summarizes the conditional tail expectations (CTE) derived from this distribution.
+
+| CTE | Amount (in millions) |
+|---|---|
+| 0% | 50.0 |
+| 50% | 69.5 |
+| 90% | 101.7 |
+| 95% | 113.2 |
+| 99% | 134.9 |
+
+Additional information
+
+- The reinsurance costs quoted by BCD Re are eight times more than those of TUV Re.
+- GHI Life wants to manage all the assets and reserve of this block of business.
+- GHI Life would like to adopt one of the proposals to reduce its capital requirement.
+
+Please use the textboxes in Brightspace to provide your answers to the following:
+
+## Part a (3 points)
+
+Explain the impacts of the following two items to GHI Life under the two proposals.
+
+**(i)** Risk exposures
+
+**(ii)** Profitability
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+**(i)**
+
+Risk exposure:
+
+With coinsurance: The exposure to mortality risk is reduced by using coinsurance. As soon as there is a claim, the reinsurer will cover 50% of the mortality benefit.
+
+With stop-loss reinsurance: The exposure to mortality risk is also reduced by using this type of reinsurance. The mortality risk exposure that remains with this type of reinsurance is more than with coinsurance, since if mortality experience is as expected, the insurer will pay all the benefits. The same 50% is reinsured as under coinsurance, so coinsurance reduces the risk exposure more. In addition, there are maximums per insured under stop-loss reinsurance, which does not apply to coinsurance here.
+
+**(ii)**
+
+Profitability:
+
+Coinsurance: Costs much more, 8x more, so it reduces the profitability of the product.
+
+Stop-loss reinsurance: Much less expensive and still reduces mortality risk while protecting the surplus. The coverage is closely aligned with management's needs: protection of the surplus and of profits against claims fluctuations.
+
+> [!quote]- Original answer (French)
+>
+> **(i)**
+>
+> Exposition au risque :
+>
+> Avec coassurance : L'exposition au risque de mortalité est réduite en utilisant la coassurance. Dès qu'il y a une réclamation, le réassureur va couvrir 50% de la prestation de mortalité.
+>
+> Avec réassurance en excédent : L'exposition au risque de mortalité est également réduite en utili-sant ce type de réassurance. L'exposition au risque de mortalité restante avec ce type de réassu-rance est plus qu'avec la coassurance puisque si l'expérience de mortalité est comme prévu, l'assureur va payer toutes les prestations. C'est le même % de 50% réassuré que la coassurance donc la coassurance réduit plus l'exposition au risque. De plus, il y a des maximums par assuré en réassurance excédent ce qui ne s'applique pas à la coassurance ici.
+>
+> **(ii)**
+>
+> Rentabilité :
+>
+> Coassurance : Coûte beaucoup plus cher 8x plus cher donc diminue la rentabilité du produit.
+>
+> Réassurance en excédent : Beaucoup moins cher et réduit tout de même le risque de mortalité tout en protégeant le surplus. La couverture est étroitement alignée sur les besoins de gestion : protec-tion de l'excédent et des bénéfices contre les fluctuations des réclamations.
+
+## Part b (2 points)
+
+Describe how each proposal impacts the distribution of mortality claims in the figure.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+1) Coinsurance would reduce all claims by 50%. The graph would therefore have a similar shape but more concentrated on the left of the graph, since 50% of all claims would be ceded.
+
+2)
+
+> [!quote]- Original answer (French)
+>
+> 1) La coassurance diminuerait toutes les réclamations de 50%. De ce fait, le graphique aurait une shape similaire mais davantage concentrée à la gauche du graphique comme toutes les réclamations seraient cédées à 50%.
+>
+> 2)
+
+## Part c (1 point)
+
+Identify one concern in each proposal. Justify your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+Coinsurance: GHI wants to manage all the assets and reserves of this block of business. This condition is not met with coinsurance; GHI would have a reserve credit and its assets would be reduced.
+
+Stop-loss reinsurance: In general, it is difficult to buy sufficient Stop Loss coverage each year to ensure an adequate distribution of risks and to balance premiums against claims. Must be renegotiated each year. Specific to our situation: The capital requirements will be reduced less than with coinsurance, since only the excess is reinsured.
+
+> [!quote]- Original answer (French)
+>
+> Coassurance : GHI désire gérer tous les actifs et réserves de ce bloc d'affaires. Cette condition n'est pas rempli avec la coassurance, GHI aurait un crédit de réserve et ces actifs seraient diminuer.
+>
+> Réassurance en excédent : De façon générale, il est difficile de souscrire une couverture Stop Loss suf-fisante chaque année pour assurer une répartition adéquate des risques et équilibrer les primes par rapport aux réclamations. Doit être renégocier chaque année. Spécifiquement à notre situation : Les exigences de capital vont être moins diminuer qu'avec la coassurance puisque seulement réassurer en excédent.

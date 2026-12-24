@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Loader2, X } from 'lucide-react'
 import type { Question } from '@/lib/parser'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { questionConcepts, questionRoute } from '@/lib/seoQuestions'
 import { bankLabelFor } from '@/lib/examIds'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
@@ -22,11 +22,11 @@ export default function QuestionOverlay({ id, title, onClose }: { id: string; ti
 
   useEffect(() => {
     let cancelled = false
-    loadParsedQuestions()
+    loadQuestions({ ids: [id] })
       .then(all => { if (!cancelled) setQuestions(all) })
       .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
-  }, [])
+  }, [id])
 
   const question = useMemo(() => questions?.find(q => q.id === id), [questions, id])
   const concepts = useMemo(() => (question ? questionConcepts(question) : []), [question])

@@ -1,0 +1,363 @@
+{
+ "cp311-cfesdm-2024f-q1": {
+  "topic": "Value Creation",
+  "concepts": [
+   "Value Creation",
+   "Value Measure"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2024f-q2": {
+  "topic": "Value Measure",
+  "concepts": [
+   "Value Measure",
+   "Strategic Budgeting",
+   "Strategic Management Process"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2024f-q5": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Porter's Five Forces",
+   "Value Chain Analysis",
+   "Business-Level Strategy"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2024s-q1": {
+  "topic": "Value Measure",
+  "concepts": [
+   "Value Measure",
+   "Value Creation",
+   "Corporate-Level Strategy",
+   "Incentive Compensation"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2024s-q3": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Decision Analysis"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2023f-q1": {
+  "topic": "Strategic Budgeting",
+  "concepts": [
+   "Strategic Budgeting",
+   "Value Creation"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2023f-q2": {
+  "topic": "Value Measure",
+  "concepts": [
+   "Value Measure",
+   "Mergers and Acquisitions",
+   "Value Creation"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2023f-q5": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Management Science",
+   "Decision Analysis"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2023s-q1": {
+  "topic": "Strategic Budgeting",
+  "concepts": [
+   "Strategic Budgeting",
+   "Performance Evaluation"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2023s-q2": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Value Creation",
+   "Corporate-Level Strategy",
+   "Value Measure",
+   "Business Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2023s-q3": {
+  "topic": "Business-Level Strategy",
+  "concepts": [
+   "Business-Level Strategy",
+   "Competitive Dynamics",
+   "Value Measure"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2023s-q4": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Decision Analysis"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2022f-q1": {
+  "topic": "Change Management",
+  "concepts": [
+   "Change Management",
+   "Management Science",
+   "Linear Optimization"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2022f-q2": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Competitive Dynamics",
+   "Cognitive Bias",
+   "Value Measure",
+   "Performance Evaluation",
+   "Strategic Management Process"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "drop": [
+   "d"
+  ]
+ },
+ "cp311-cfesdm-2022s-q1": {
+  "topic": "Strategic Budgeting",
+  "concepts": [
+   "Strategic Budgeting",
+   "Change Management",
+   "Decision Analysis"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2022s-q2": {
+  "topic": "Performance Evaluation",
+  "concepts": [
+   "Performance Evaluation",
+   "Change Management"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2022s-q3": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Stakeholder",
+   "Decision Analysis"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp311-cfesdm-2021f-q2": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Business Strategy",
+   "External Environment"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021f-q3": {
+  "topic": "Cognitive Bias",
+  "concepts": [
+   "Cognitive Bias",
+   "Decision-Making"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021f-q4": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Cognitive Bias",
+   "Value Creation"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021s-q1": {
+  "topic": "Cognitive Bias",
+  "concepts": [
+   "Cognitive Bias",
+   "Decision-Making"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021s-q2": {
+  "topic": "Management Science",
+  "concepts": [
+   "Management Science",
+   "Linear Optimization"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021s-q3": {
+  "topic": "Cognitive Bias",
+  "concepts": [
+   "Cognitive Bias",
+   "Decision-Making"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2021s-q4": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Business Strategy"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp311-cfesdm-2020f-q6": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Decision-Making",
+   "Management Science"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp311-2025nov-q1": {
+  "topic": "Cognitive Bias",
+  "concepts": [
+   "Cognitive Bias",
+   "Decision-Making"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cp311-2025nov-q2": {
+  "topic": "Business Strategy",
+  "concepts": [
+   "Business Strategy",
+   "Mergers and Acquisitions",
+   "Business-Level Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2025nov-q3": {
+  "topic": "Value Creation",
+  "concepts": [
+   "Value Creation",
+   "Value Measure",
+   "Mergers and Acquisitions"
+  ],
+  "code": "2f",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cp311-2025nov-q4": {
+  "topic": "Simulation Modeling",
+  "concepts": [
+   "Simulation Modeling",
+   "Decision Analysis",
+   "Reinsurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp311-2025nov-q5": {
+  "topic": "Corporate-Level Strategy",
+  "concepts": [
+   "Corporate-Level Strategy",
+   "Mergers and Acquisitions",
+   "Porter's Five Forces"
+  ],
+  "code": "1a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q1": {
+  "topic": "Linear Optimization",
+  "concepts": [
+   "Linear Optimization",
+   "Management Science"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp311-2026mar-q2": {
+  "topic": "Value Measure",
+  "concepts": [
+   "Value Measure",
+   "Value Creation"
+  ],
+  "code": "2d",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cp311-2026mar-q3": {
+  "topic": "Strategic Budgeting",
+  "concepts": [
+   "Strategic Budgeting",
+   "Business Strategy"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q4": {
+  "topic": "Value Chain Analysis",
+  "concepts": [
+   "Value Chain Analysis",
+   "Business-Level Strategy",
+   "Strategic Management Process"
+  ],
+  "code": "1a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q5": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Change Management",
+   "Business Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cp311-2026mar-q6": {
+  "topic": "Decision-Making",
+  "concepts": [
+   "Decision-Making",
+   "Organizational Behavior"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ }
+}

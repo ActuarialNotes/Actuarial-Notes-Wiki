@@ -11,12 +11,13 @@ wiki_link:
 answer: "6.0"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7df97c5e0d38a73190a9af245528ba3a90f86e6cb2732aedee5ace775cc5ae36
-  sources: []
+  sources:
+    - "Few, Effectively Communicating Numbers (Perceptual Edge), bars encode values by length, so the scale must include zero; use points for a narrowed scale, sha256:4de4c11e00faec2ea5fb3f4f31e240908e8356808a0253938d268359144f3a4e — https://www.perceptualedge.com/articles/Whitepapers/Communicating_Numbers.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pa/pa-an-011.md

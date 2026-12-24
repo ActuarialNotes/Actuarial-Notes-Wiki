@@ -55,11 +55,47 @@ export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'CAS-RM': 'CAS',
   'CAS-IA': 'CAS',
   'CAS-5': 'CAS',
+  'CAS-PCPA': 'CAS',
   'CAS-6': 'CAS',
   'CAS-7': 'CAS',
   'CAS-8': 'CAS',
   'CAS-9': 'CAS',
   'CIA-F1PC': 'CIA',
+  'CIA-F2PC': 'CIA',
+  'CIA-F3PC': 'CIA',
+  'CIA-F1FIE': 'CIA',
+  'CIA-F2FIE': 'CIA',
+  'CIA-F1GB': 'CIA',
+  'CIA-F2GB': 'CIA',
+  'CIA-F3GB': 'CIA',
+  'CIA-F1ILA': 'CIA',
+  'CIA-F2ILA': 'CIA',
+  'CIA-F3ILA': 'CIA',
+  'CIA-F1RET': 'CIA',
+  'CIA-F2RET': 'CIA',
+  'CIA-F3RET': 'CIA',
+  'CIA-ACIA-CAPSTONE': 'CIA',
+  'FSA-CFE101': 'SOA',
+  'FSA-CFE201': 'SOA',
+  'FSA-CP311': 'SOA',
+  'FSA-CP312': 'SOA',
+  'FSA-CP321': 'SOA',
+  'FSA-CP341': 'SOA',
+  'FSA-CP351': 'SOA',
+  'FSA-GH101': 'SOA',
+  'FSA-GH201': 'SOA',
+  'FSA-GH301': 'SOA',
+  'FSA-GI101': 'SOA',
+  'FSA-GI201': 'SOA',
+  'FSA-GI301': 'SOA',
+  'FSA-GI302': 'SOA',
+  'FSA-ILA101': 'SOA',
+  'FSA-ILA201': 'SOA',
+  'FSA-INV101': 'SOA',
+  'FSA-INV201': 'SOA',
+  'FSA-RET101': 'SOA',
+  'FSA-RET201': 'SOA',
+  'FSA-RET301': 'SOA',
 }
 
 /**
@@ -88,6 +124,8 @@ export function questionPublisher(
 ): QuestionPublisher | null {
   if (isVaultQuestionId(q.id)) return 'Actuarial Notes'
   const paperExam = q.originally_exam?.trim() || q.exam
-  const examId = EXAM_LABEL_TO_ID[paperExam]
+  // An exam the SOA has retired (GIRR, ILA LAM) has no key of its own: its
+  // questions are in the bank of the course that replaced it, the same body's.
+  const examId = EXAM_LABEL_TO_ID[paperExam] ?? EXAM_LABEL_TO_ID[q.exam]
   return (examId && EXAM_BODIES[examId]) || null
 }

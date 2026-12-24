@@ -4,12 +4,12 @@
 // that starts a quiz on the picked ones or on so many drawn at random. The
 // list is Practice's search panel (PracticeSearchPanel).
 
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import PracticeSearchPanel from '@/components/practice/PracticeSearchPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { handleResultKeys } from '@/components/search/resultKeys'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useScopedQuestions } from '@/hooks/useAllQuestions'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { conceptLabel, type QuestionFacet } from '@/lib/questionFilters'
 import type { PracticeTarget } from '@/stores/practiceOverlay'
@@ -19,8 +19,24 @@ const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'sour
 const PAPER_FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'attempt']
 
 export default function PracticeOverlay({ target, onClose }: { target: PracticeTarget; onClose: () => void }) {
-  const { questions, error } = useAllQuestions()
-  const { questionIds } = target
+  const { questionIds, exam } = target
+  const starting = useMemo(() => new Set(target.concepts.map(conceptLabel)), [target.concepts])
+  // It opens on the banks the button was for: a paper's, an exam's, or those of
+  // the exams that test a concept. Every bank is several megabytes, so the rest
+  // come only once the reader's filters look past that.
+  const [widened, setWidened] = useState(false)
+  const near = useScopedQuestions(
+    questionIds ? { ids: questionIds } : exam ? { exam } : { concept: target.concepts[0] },
+  )
+  const whole = useScopedQuestions(widened ? 'all' : null)
+  const { questions, error } = whole.questions.length > 0 ? whole : near
+  const onFacets = useCallback((facets: Record<string, string[]>) => {
+    if (questionIds) return
+    const past = exam
+      ? facets.exam.length !== 1 || facets.exam[0] !== exam
+      : facets.concept.length === 0 || facets.concept.some(c => !starting.has(c))
+    if (past) setWidened(true)
+  }, [questionIds, exam, starting])
   const listed = useMemo(() => {
     if (!questionIds) return questions
     const byId = new Map(questions.map(q => [q.id, q]))
@@ -78,6 +94,7 @@ export default function PracticeOverlay({ target, onClose }: { target: PracticeT
             practise={target.practise}
             questions={listed}
             initialFacets={facets}
+            onFacets={onFacets}
             facetsShown={questionIds ? PAPER_FACETS : FACETS}
             onStart={() => {
               // Started from over a quiz, the address stays /quiz, so neither

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:357b28e92361d01e7789342b48efcedda33f7459906afbc0468a0f32136b3080
-  sources: []
+  sources:
+    - "CAS, Exam 6I Content Outline, Fall 2026, version v03, whole document, https://www.casact.org/sites/default/files/2026-03/Exam_6I_CO_2026_Fall.pdf (sha256:17bc5fbd0dad1c541fbc1476240fbd3aafb38116f44388bbeaf126ad8bd1827a)"
+    - "CAS, Exam 6-International page, the exam window, fee and link to the outline, https://www.casact.org/exam/exam-6-international"
+    - "CAS, Exam 6-Taipei syllabus, 2023, p.1, https://www.casact.org/sites/default/files/2021-11/Exam6T_Syllabus.pdf (sha256:3ccbb7162fd48ea929eda355cb8c60775b54d3b02711349e464d791a4798132e)"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam 6I (CAS).md

@@ -1,24 +1,90 @@
 // The question bank, parsed once. Every surface that lists or counts questions
-// (the one search, Practice's search, Learn's search bar) used to fetch the raw
-// files and parse all four thousand for itself, a quarter of a second of work
-// each time on a fast machine; they share this one list instead.
+// shares these lists rather than fetching the files and parsing them itself.
 //
-// The list is shared: read it, never change it.
+// **Ask for what you need.** `loadQuestions({ exam })`, `{ ids }` or
+// `{ concept }` downloads only the banks those are in; `loadParsedQuestions()`
+// is every exam's, several megabytes, for the surfaces that look across them
+// all (the one search). A scope gives whole banks: filter what it returns.
+//
+// The lists are shared: read them, never change them.
 
-import { fetchAllQuestions } from '@/lib/github'
+import { fetchQuestionFilesFromGithub } from '@/lib/github'
+import { withCreditedLinks } from '@/lib/masteryCredit'
 import type { Question } from '@/lib/parser'
+import { fetchAllBankFiles, fetchBankFiles, fetchBorrowedFiles, loadQuestionIndex } from '@/lib/questionBanks'
+import { banksFor, conceptQuestionCount, type QuestionScope } from '@/lib/questionIndex'
+import { sharedCopies } from '@/lib/sharedQuestions'
 
-let bank: Promise<Question[]> | null = null
+/** A bank's own questions, and its copies of the ones it borrows. */
+interface Bank {
+  own: Question[]
+  copies: Question[]
+}
 
+// The parser comes with the first bank: it carries the YAML reader, which
+// nothing before the first question needs.
+const loadParser = () => import('@/lib/questionParser')
+const loadShared = () => import('../../../scripts/shared_questions.json').then(m => m.default.exams)
+
+const banks = new Map<number, Promise<Bank>>()
+let all: Promise<Question[]> | null = null
+/** `all`, once it has arrived. */
+let everything: Question[] | null = null
+
+function loadBank(i: number): Promise<Bank> {
+  let bank = banks.get(i)
+  if (!bank) {
+    bank = Promise.all([loadQuestionIndex(), fetchBankFiles(i), fetchBorrowedFiles(i), loadShared(), loadParser()])
+      .then(([index, files, borrowed, shared, { parseFiles }]) => {
+        const { label } = index.banks[i]
+        const own = parseFiles(files)
+        const entries = (shared as Record<string, (typeof shared)[keyof typeof shared]>)[label]
+        const copies = entries ? sharedCopies(parseFiles(borrowed), { [label]: entries }) : []
+        // An exam's own bank decides what each of its questions gives a full
+        // point to, so a bank is worked out whole, with its copies.
+        const credited = withCreditedLinks([...own, ...copies])
+        return { own: credited.slice(0, own.length), copies: credited.slice(own.length) }
+      })
+    // A failed load is tried again by the next surface that asks.
+    bank.catch(() => banks.delete(i))
+    banks.set(i, bank)
+  }
+  return bank
+}
+
+/** Every exam's questions. */
 export function loadParsedQuestions(): Promise<Question[]> {
-  // The parser comes with the bank: it carries the YAML reader, which nothing
-  // before the first question needs.
-  bank ??= Promise.all([fetchAllQuestions(), import('@/lib/questionParser')])
-    .then(([files, { parseAllQuestions }]) => parseAllQuestions(files))
+  all ??= Promise.all([
+    fetchAllBankFiles().then(files => files.flat(), err => {
+      console.warn('loadParsedQuestions: the bundled banks failed to load, fetching from GitHub:', err)
+      return fetchQuestionFilesFromGithub()
+    }),
+    loadParser(),
+    loadShared(),
+  ])
+    .then(([files, { parseAllQuestions }, shared]) => (everything = parseAllQuestions(files, shared)))
     .catch(err => {
-      // A failed load is tried again by the next surface that asks.
-      bank = null
+      all = null
       throw err
     })
-  return bank
+  return all
+}
+
+/** The questions of the banks a scope needs. An exam with no bank gives none. */
+export async function loadQuestions(scope: QuestionScope): Promise<Question[]> {
+  // Already here: no bank needs downloading.
+  if (everything) return everything
+  let needed: number[]
+  try {
+    needed = banksFor(await loadQuestionIndex(), scope)
+  } catch {
+    return loadParsedQuestions()
+  }
+  const loaded = await Promise.all(needed.map(loadBank))
+  return [...loaded.flatMap(b => b.own), ...loaded.flatMap(b => b.copies)]
+}
+
+/** How many questions a quiz on a concept can draw, without downloading any. */
+export async function loadConceptQuestionCount(concept: string): Promise<number> {
+  return conceptQuestionCount(await loadQuestionIndex(), concept)
 }

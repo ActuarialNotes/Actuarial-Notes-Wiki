@@ -1,0 +1,167 @@
+---
+id: "cia-f1ret-2025s-q2"
+exam: "Exam F1RET"
+topic: "Actuarial Assumptions"
+learning_objective: "Professionalism and standards of practice relative to plan funding"
+difficulty: medium
+type: multi-part
+year: 2025
+session: Spring
+wiki_link:
+  - Concepts/Actuarial+Assumptions
+  - Concepts/Going-Concern+Valuation
+  - Concepts/Economic+Scenario+Generator
+  - Concepts/Real+Estate
+points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:07fd51a187fdd38b4e012c1289517e1fb5ed1ca3b5b80b65fb7bcaeec757e029
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q2.md
+---
+
+You are the pension consultant of an Ontario-based pension plan. The statement of investment policy and procedures (SIPP) of this plan stipulates the target asset mix and the long-term risk premium per asset class as follows:
+
+| Table 1: The target asset classes: Target allocation and annual risk premium Target asset mix in the SIPP | Asset allocation | Long-term annual risk premium over the long-term Canadian government bond |
+|---|---|---|
+| Cash equivalent | 4.00% | -0.75% |
+| Canadian bonds (Universe) | 17.00% | 0.25% |
+| Canadian bonds (long-term diversified) | 25.00% | 0.85% |
+| Canadian equities | 30.00% | 3.50% |
+| International equities | 12.00% | 3.50% |
+| Alternative assets | 12.00% | 4.60% |
+
+As the actuary for the plan sponsor of this plan, you have estimated the following investment-related items:
+
+| Table 2: Investment-related items | |
+|---|---|
+| The expected annual return of the long- term Canadian government bonds | 2.50% |
+| The estimated annual allowance for investment expenses | 0.25% |
+| The estimated annual diversification benefits due to the SIPP asset mix | 0.60% |
+
+## Part a (1.5 points)
+
+**(i)** (0.75 points) Given the available information, recommend a method for estimating the best-estimate discount rate assumption for the going concern valuation, and justify your answer. Please use the textbox in Brightspace to provide your answer.
+
+**(ii)** (0.75 points) Estimate the best-estimate discount rate assumption for the going concern valuation using the method recommended in (a) i). Please use the "F1RET Q2aii" tab in the Excel sheet to provide your answer.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+**(i)** The building block approach would be the most suitable method.
+
+Here is why:
+
+- The discount rate is the sum/the impact of the following components:
+
+Combine the expected return of each asset class
+
+Adjust to reflect the diversification/correlation of returns between asset classes Adjust to reflect the investment management expenses in these asset classes Adjust for any active adjustment of the portfolio among these asset classes
+
+The market-based approach cannot work. Here is why:
+
+- The example gives us no information on a fixed income portfolio - There is no information on a portfolio covering the obligations for the pension benefits
+
+- There is no information on a reference portfolio
+
+**(ii)**
+
+| Expected return | 0.02247 |
+|---|---|
+| + diversification | 0.60% |
+| -investment management expenses | -0.25% |
+| + expected return on LT bonds | 2.50% |
+
+Best estimate of the rate: 5.10%
+
+> [!quote]- Original answer (French)
+>
+> **(i)** L'approche modulaire serait la méthode la plus adaptée.
+>
+> Voici pourquoi :
+>
+> - Le taux d'actualisation est la somme/l'impact des composantes suivantes :
+>
+> Combiner le rendement attendu de chaque catégorie d'actifs
+>
+> Ajuster pour tenir compte de la diversification/corrélation des rendements entre catégories d'actifs Ajuster pour tenir compte des frais de gestion des placements dans ces catégories d'actifs Ajuster pour tout ajustement actif du portefeuille parmi ces catégories d'actifs
+>
+> L'approche axée sur le marché ne peut fonctionner. Voici pourquoi :
+>
+> - L'exemple ne nous donne pas d'informations sur un portefeuille à revenus fixes - Il n'y a pas d'informations sur un portefeuille couvrant les engagements liés aux prestations de retraite
+>
+> - Il n'y a pas d'informations sur un portefeuille de référence
+>
+> **(ii)**
+>
+> | Rendement attendu | 0.02247 |
+> |---|---|
+> | + diversification | 0.60% |
+> | -frais de gestion de placement | -0.25% |
+> | + rendement attendu de oblig LT | 2.50% |
+>
+> Meilleur estimation du taux: 5.10%
+
+## Part b (1 point)
+
+You plan to use an economic scenario generator (ESG) model to project the pension deficit for another Ontario-based client, which manages a risk-shared pension plan. This pension plan invests in corporate bonds, equity and some financial derivatives. The ESG vendor is now suggesting that there are two possible calibrations to the ESG depending on the valuation objective of the user, namely market calibration and the equilibrium calibration.
+
+Please use the textboxes in Brightspace to provide your answers to the following questions:
+
+Compare and contrast these two types of ESG calibration models.
+
+### Explanation
+
+No solutions deemed sufficient were available.
+
+## Part c (1.5 points)
+
+Recommend the ESG calibration model that is most appropriate for each of the valuations below and justify your answer.
+
+**(i)** (0.5 points) For funding purposes
+
+**(ii)** (0.5 points) For solvency purposes
+
+**(iii)** (0.5 points) For accounting purposes
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+**(i)** Funding purposes: The equilibrium ESG can be used for the going-concern valuation. The actuarial value of the liabilities is sought, rather than the market value (MV).
+
+**(ii)** Solvency purposes : The MV of these assets are available. The market calibration must be used to value the liabilities.
+
+**(iii)** Accounting purposes: The PV of future cash flows can be used in the accounting valuation of all assets. Therefore, the equilibrium ESG can also be used.
+
+## Part d (2 points)
+
+The sponsor has clarified that the DB pension plan has been closed to new entrants for the last 10 years. The plan sponsor is deciding whether to allocate a portion of the plan's asset holdings into direct property investment.
+
+**(i)** (1 point) Discuss two advantages and two disadvantages of direct property investment.
+
+**(ii)** (1 point) Explain how the fact that the plan is closed to new entrants may influence the plan sponsor's investment decision above.
+
+### Explanation
+
+*Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+**(i)** Advantages of investing into direct property:
+
+Direct property income has a lower correlation to the traditional asset mix of bonds and equity Direct property investment has a lower volatility of returns
+
+Disadvantages of investing into direct property:
+
+The direct property investment poses liquidity challenges
+
+The investment requires a larger fund size than otherwise
+
+**(ii)** The fact that the plan is closed to new entrant will impact the decision of the plan sponsor of investing into direct property because typically, the average age of closed plan is higher than open plan and since people are getting older, the plan will need to have sufficient liquidity to pay the benefits to members. IF the invest in direct property, they might have challenge with liquidity and not have sufficient liquid asset to pay the benefits promised.

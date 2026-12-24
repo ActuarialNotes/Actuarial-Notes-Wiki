@@ -95,20 +95,22 @@ describe('the exams', () => {
 
   it("groups one body's exams under its tracks, dropping a track with none", () => {
     const soa = quizTrackGroups('SOA')
-    expect(soa.map(g => g.key)).toEqual(['ASA'])
+    expect(soa.map(g => g.key)).toEqual(['ASA', 'FSA'])
+    expect(soa[1].exams).toHaveLength(23)
     expect(soa[0].exams.map(e => e.value)).toEqual(['Probability', 'Financial Mathematics', 'Exam FAM', 'Exam SRM', 'Exam PA', 'Exam ALTAM', 'Exam ASTAM', 'Exam ATPA'])
     const cas = quizTrackGroups('CAS')
     expect(cas.map(g => g.key)).toEqual(['ACAS', 'FCAS'])
     expect(cas[0].exams.map(e => e.value)).toContain('Probability')
     expect(cas[1].exams.map(e => e.value)).toEqual(['Exam 7', 'Exam 8', 'Exam 9'])
     const cia = quizTrackGroups('CIA')
-    expect(cia.map(g => g.key)).toEqual(['FCIA'])
-    expect(cia[0].exams.map(e => e.value)).toEqual(['Exam F1PC'])
+    expect(cia.map(g => g.key)).toEqual(['ACIA', 'FCIA'])
+    expect(cia[0].exams.map(e => e.value)).toEqual(['Exam ACIA-CAPSTONE'])
+    expect(cia[1].exams).toHaveLength(14)
   })
 
   it('finds an exam by its bank label', () => {
     expect(quizExamFor('Probability')?.label).toBe('Exam P-1')
-    expect(quizExamFor('Exam 6I')).toBeUndefined()
+    expect(quizExamFor('Exam 6T')).toBeUndefined()
     expect(quizExamFor('')).toBeUndefined()
   })
 
@@ -119,13 +121,14 @@ describe('the exams', () => {
 
   it('reads the exams being studied, on the variant picked', () => {
     const progress = { P: 'in_progress', 'CAS-5': 'passed', 'CAS-6': 'in_progress' }
-    // No variant picked yet: both Exam 6 banks are the reader's.
-    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C', 'Exam 6U'])
+    // No variant picked yet: every Exam 6 bank is the reader's.
+    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C', 'Exam 6U', 'Exam 6I'])
     expect(activeQuizExamValues(progress, { 'CAS-6': 'CA' })).toEqual(['Probability', 'Exam 6C'])
     // The U.S. variant is being studied: its own bank, not the Canadian one.
     expect(activeQuizExamValues(progress, { 'CAS-6': 'US' })).toEqual(['Probability', 'Exam 6U'])
-    // The international one has no bank.
-    expect(activeQuizExamValues(progress, { 'CAS-6': 'INT' })).toEqual(['Probability'])
+    // The international one has the CAS's samples, and the Taiwanese one no bank.
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'INT' })).toEqual(['Probability', 'Exam 6I'])
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'TW' })).toEqual(['Probability'])
   })
 
   it('counts each bank', () => {

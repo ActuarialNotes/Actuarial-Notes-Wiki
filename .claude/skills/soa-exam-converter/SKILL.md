@@ -125,6 +125,10 @@ All three must be clean. `verification:` is never hand-written
 (`docs/verification.md`): a new question is `unverified` until an auditor checks
 it against a citable source.
 
+**Then have it fact checked before converting the next paper or set**: a different agent
+(`validate`), on this one's packet (`docs/verification-plan.md` §5). Finish every edit first, since
+one made after the check is checked again.
+
 ## 6. Commit
 
 One commit per batch of ~25–50 questions:

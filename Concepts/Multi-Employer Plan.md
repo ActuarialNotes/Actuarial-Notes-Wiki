@@ -1,13 +1,12 @@
 ---
 aliases:
   - Multi-Employer
-  - Single Employer
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ebbf1eb0e7f538906cc19a3530dac23d36484800a7524c521fe574f853e4a7b1
+  content_hash: sha256:cdb16a3fa936c94e34a10ec6c32e210e05fca620224880f78807fb0430515945
   sources: []
   open_findings: 0
   open_critical: 0

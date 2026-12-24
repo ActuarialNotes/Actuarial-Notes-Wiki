@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e6529041ca4711a47620fc8351a7a235b764a2e38dcd129bfcd4f813edf92963
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, Climate-related risks, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "OSFI, Guideline B-15: Climate Risk Management, definitions of climate-related risks, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Climate Risk.md

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b27a1e35136ba215027e0db2b3d26f193f209e6626fe6e22366cc936fd0afd7f
+  content_hash: sha256:4e1ab9ec9f03b81b24c6f4e98951d6f0678363522e0c6e4238c3b103f12472ca
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q4, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), section 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
@@ -132,6 +132,28 @@ Describe how each proposal impacts the distribution of mortality claims in the f
 > 1) La coassurance diminuerait toutes les réclamations de 50%. De ce fait, le graphique aurait une shape similaire mais davantage concentrée à la gauche du graphique comme toutes les réclamations seraient cédées à 50%.
 >
 > 2)
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**2) Stop-loss.** The left side of the distribution stays as it is, and the right side is pulled in towards the attachment point.
+
+- **Up to \$50 million** (100% of expected claims), the reinsurer pays nothing. The curve doesn't change.
+- **Above \$50 million**, GHI Life pays 50% of each extra dollar of covered claims. Total claims of \$100 million become \$75 million. The tail is half as long, and the curve just above \$50 million is about twice as high, because the same outcomes fall in half the width.
+- **The limit** of \$75 million is reached when covered claims are \$200 million, which is beyond the right-hand end of the figure. Past that point GHI Life would again pay every extra dollar.
+
+The effect on the tail averages, in \$ millions, if every claim is covered in full:
+
+| CTE | Before reinsurance | After stop-loss | Paid by the reinsurer |
+|---:|---:|---:|---:|
+| 90% | 101.7 | 75.85 | 25.85 |
+| 95% | 113.2 | 81.60 | 31.60 |
+| 99% | 134.9 | 92.45 | 42.45 |
+
+The expected cost also falls, but by less than under coinsurance, because claims below the attachment point aren't shared.
+
+The real tail would be a little longer than this. The treaty covers at most \$250,000 of claims on one life, so the reinsurer pays no more than \$125,000 for a life. The part of a claim above \$250,000 stays with GHI Life.
+
+**The difference between the two proposals.** Coinsurance shrinks the whole distribution towards zero and keeps its shape. Stop-loss changes the shape: it cuts the bad outcomes and leaves the ordinary ones alone.
 
 ## Part c (1 point)
 

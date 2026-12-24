@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:fa2a4be9ce0f10e0d02de2cedca2588349fd8a9a2a8a3717f4c87a959af30a66
-  sources: []
+  sources:
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 44, 104(a)(iii), 104(b)(i) and 107(d) — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (SOA Actuarial Practice Forum, March 2009), section 2.2, pp. 5-6, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 1.2, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Key Financial Measures.md

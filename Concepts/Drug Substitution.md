@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1b57e7f485bc86caaf656262ded7ea5b6f6f79ea526bdae90d969ebc286105a2
-  sources: []
-  open_findings: 0
+  sources:
+    - "Ontario, Drug Interchangeability and Dispensing Fee Act, R.S.O. 1990, c. P.23, ss. 4 and 7, sha256:a113a2b467aeb1bf3a22bd54af1e9415f47675de7cb4c8d7f3f1dd7fef81e899 — https://www.ontario.ca/laws/docs/90p23_e.doc"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Drug Substitution.md
 ---

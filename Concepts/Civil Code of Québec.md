@@ -1,19 +1,21 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:57c75ef7f232417994eaffff963ad8b8b35e13f9a2527170c5eae2402367600a
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:69e40a875cbb170c62d24330cc61c59353d6bb8e795150aa33c9f9f865c049ae
+  sources:
+    - "Québec, Civil Code of Québec, articles 2389 to 2628, consolidated to 15 October 2026, sha256:3d1afcc100686b41fcab8b65de82099cad8e0235e5c6ce1283c89521b5a2a895 — https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991"
+    - "Québec, Regulation under the Insurers Act (CQLR, c. A-32.1, r. 1), sections 59 to 85, consolidated to 1 September 2026, sha256:260414b8993d7094cae878b78d68d8124f1db7d4a55ea4f2a671416a1be385d1 — https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201"
+  open_findings: 1
   open_critical: 0
   log: ".verify/Concepts/Civil Code of Québec.md"
 ---
 
 The **Civil Code of Québec** is the statute that sets out Québec's general private law, including the law of insurance contracts, in articles that apply directly to every contract of the kind they describe. Québec is the only province whose private law is a civil code. The others use common law with insurance statutes ([[Uniform Life Insurance Act]], [[Uniform Health Insurance Act]]).
 
-Articles 2389 to 2504 cover insurance. The rules on insurance of persons, which includes life, accident and sickness insurance, are largely mandatory: under article 2414, a clause that gives the policyholder, the insured, a participant or a beneficiary fewer rights than the chapter does is null.
+Articles 2389 to 2628 cover insurance. The rules on insurance of persons, which includes life, accident and sickness insurance, are largely mandatory: under article 2414, a clause that gives the policyholder, the insured, a participant or a beneficiary fewer rights than the chapter does is null.
 
 > [!example]- A disability policy never defines disability. What does a Québec participant have to show? {Example}
 > - Article 2416 requires the insurer to state the nature and extent of the disability covered, clearly and under a heading.

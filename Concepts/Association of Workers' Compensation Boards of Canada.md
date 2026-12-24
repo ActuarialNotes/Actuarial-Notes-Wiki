@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:653fe9642155334af5be7f90d1741ab55df471e3fd629984481bf7b1a9f68dff
-  sources: []
+  sources:
+    - "AWCBC, Maximum assessable/insurable earnings, 2026 — https://awcbc.org/data-and-statistics/assessments-and-premiums/maximum-assessable-insurable-earnings"
+    - "AWCBC, Who we are — https://awcbc.org/about-us/who-we-are"
+    - "AWCBC, Interjurisdictional Agreement — https://awcbc.org/knowledge-center/interjurisdictional-agreement"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Association of Workers' Compensation Boards of Canada.md"

@@ -9,10 +9,10 @@ verification:
   confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:71a4261ac2e63573a6240e973221e8c8a3033ca93e787eba65896b7dc7de1779
+  content_hash: sha256:2e1ec19c5bd4f5641aab3829542f0964479b4be1f9d8f77cd4bc32c57a659167
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, whole document, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam F1ILA (CIA).md
 ---
@@ -109,6 +109,7 @@ verification:
 >       - ii. Simulation-based.
 >    - d. Evaluate the issues, advantages, and disadvantages of each of the techniques, including sensitivity to assumptions. (C5)
 >    - e. Evaluate the approach to aggregating the results of stochastic estimates of [[Unpaid Claims|unpaid claims]] across multiple lines of business and discuss methods of [[Correlation|correlation]]. (C5)
+>    - *Key concepts:* [[Guaranteed Minimum Death Benefit]], [[Hedging]]
 > 5. Evaluate the results of [[Reserve|reserves]] for adequacy and reasonableness. (D5)
 > 6. Generate alternative estimates of [[Reserve|reserves]] and highlight some of the professional issues in resolving them. (D6)
 > 7. Describe the factors an actuary should consider and the typical diagnostics used in assessing the reasonableness of the results of estimates of [[Unpaid Claims|unpaid claims]]. (D2)

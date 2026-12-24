@@ -5,12 +5,14 @@ aliases:
   - Retirement Plan Investment
   - IPS
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6025e417f09f2080423b0673e903c74fe33f07ed1442086b9ac3e44d4ecc6ed9
-  sources: []
+  sources:
+    - "IAIS, Insurance Core Principles and ComFrame (December 2024), ICP 16.5 and 16.6 to 16.6.6, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf"
+    - "Insurance Companies Act, S.C. 1991, c. 47, section 165(2)(e.1) and (3.2), sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://laws-lois.justice.gc.ca/eng/acts/I-11.8/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Investment Policy Statement.md

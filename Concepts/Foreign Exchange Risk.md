@@ -3,13 +3,14 @@ aliases:
   - Foreign Currency Risk
   - Currency Risk
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-new3
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4e3d9b6637b2139425d0a95be695c8861259f7f8d11c5797cc1b3c3ba17b56d7
   sources:
     - "OSFI, Minimum Capital Test guideline (2026), section 5.2, sha256:c9e2f9936a1a923ae85542d3be934bef36fa8f2aa45e80d11f70893d45596093 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 5.6, 5.6.1, 5.6.2 and 5.6.6, sha256:cd285f2447a0334247b364bb2b17ef305fb4967535017ef63369f5988b7d691e — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-5-market-risk"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Foreign Exchange Risk.md

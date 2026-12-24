@@ -28,8 +28,9 @@ The solutions sidecar is `scripts/cia_solutions/<manifest id>.json`, keyed
     {"q7a": {"reviewed": false, "solver": "f1pc_2025_q7a",
              "md": "… {premium:,.2f} …", "sources": [{"title": …, "url": …, "locator": …}]}}
 
-`cia_extract.py` renders it under the CIA's "No solutions…" line. Run on its
-own, this prints each solution as it would render:
+`cia_extract.py` renders it under the CIA's "No solutions…" line. An entry with
+`"partial": true` finishes a published answer that stops part-way, so it goes
+after that answer and its note says so. Run on its own, this prints each solution as it would render:
 
     python3 scripts/cia_solve.py --source cia-f1pc-june-2025-paper --questions questions/exam-f1pc
 """
@@ -270,11 +271,76 @@ def f1pc_2025_q8d(text: str) -> dict:
     return out
 
 
+# ─── Solvers: F1ILA June 2025 ─────────────────────────────────────────────────
+
+def f1ila_2025_q2c(text: str) -> dict:
+    """The GMDB liability of (a) again, its guarantee growing by the better of the index's return and a floor."""
+    index = [number(r[1]) for r in table_with(text, "Year", "Equity index")[1:]]
+    premium = _given(text, r"single initial premium is ([\d.]+) million") * 1e6
+    q, w = (_given(text, p) / 100 for p in (r"constant at ([\d.]+)% and", r"constant at [\d.]+% and ([\d.]+)%"))
+    charge, offset = (_given(text, p) / 100 for p in
+                      (r"margin offset are ([\d.]+)% and", r"margin offset are [\d.]+% and ([\d.]+)%"))
+    r = _given(text, r"continuously compounded at ([\d.]+)%") / 100
+    floor = _given(text, r"annual accumulation rate at ([\d.]+)%") / 100
+    stay = (1 - q) * (1 - w)
+    n = len(index) - 1
+
+    def project(rolls: bool) -> dict:
+        fund = guarantee = premium
+        paid = income = 0.0
+        rows = []
+        for t in range(1, n + 1):
+            alive = stay ** (t - 1)
+            income += offset * fund * alive * math.exp(-r * (t - 1))
+            growth = index[t] / index[t - 1]
+            fund *= (1 - charge) * growth
+            if rolls:
+                guarantee *= max(growth, 1 + floor)
+            excess = max(guarantee - fund, 0.0)
+            expected = q * alive * excess
+            paid += expected * math.exp(-r * t)
+            rows.append((t, growth - 1, guarantee, fund, excess, q * alive, expected))
+        return {"rows": rows, "paid": paid, "income": income, "net": paid - income}
+
+    level, rolled = project(False), project(True)
+    lines = ["| Year | Index return | Guarantee | Fund | Guarantee less fund | Probability of death in the year | Expected payment |",
+             "|---:|---:|---:|---:|---:|---:|---:|"]
+    for t, g, big_g, f, x, d, e in rolled["rows"]:
+        lines.append(f"| {t} | {g * 100:.2f}% | {big_g:,.0f} | {f:,.0f} | {x:,.0f} | {d:.6f} | {e:,.0f} |")
+    return {"table": "\n".join(lines), "premium": premium, "q": q, "w": w, "stay": stay, "charge": charge,
+            "offset": offset, "r": r, "floor": floor, "n": n, "paid": rolled["paid"], "income": rolled["income"],
+            "net": rolled["net"], "net_m": rolled["net"] / 1e6, "paid_level": level["paid"], "net_level": level["net"],
+            "gain_level_m": -level["net"] / 1e6, "g_end_m": rolled["rows"][-1][2] / 1e6,
+            "f_end_m": rolled["rows"][-1][3] / 1e6}
+
+
+def f1ila_2025_q4b(text: str) -> dict:
+    """What a stop-loss treaty leaves of the claims: the tail averages the question prints, put through its terms."""
+    t = table_with(text, "CTE", "Amount")
+    cte = {int(percent(r[0]) * 100 + 0.5): number(r[1]) for r in t[1:]}
+    mean = cte[0]
+    share = _given(text, r"\| *([\d.]+)% of all covered claims in excess") / 100
+    attach = mean * _given(text, r"\| *([\d.]+)% of expected claims") / 100
+    cap = _given(text, r"total maximum of \\?\$([\d.]+) million")
+    lines = ["| CTE | Before reinsurance | After stop-loss | Paid by the reinsurer |", "|---:|---:|---:|---:|"]
+    net = {}
+    # Every claim in these tails is above the attachment point; the worst half needn't be, so it is left out.
+    for level in (90, 95, 99):
+        ceded = share * (cte[level] - attach)
+        net[level] = cte[level] - ceded
+        lines.append(f"| {level}% | {cte[level]:.1f} | {net[level]:.2f} | {ceded:.2f} |")
+    return {"table": "\n".join(lines), "attach": attach, "share": share, "cap": cap,
+            "exhaust": attach + cap / share, "example": 2 * attach, "example_net": attach + share * attach,
+            "cte99": cte[99], "net99": net[99]}
+
+
 SOLVERS = {
     "f1pc_2025_q7a": f1pc_2025_q7a,
     "f1pc_2025_q7c": f1pc_2025_q7c,
     "f1pc_2025_q8b": f1pc_2025_q8b,
     "f1pc_2025_q8d": f1pc_2025_q8d,
+    "f1ila_2025_q2c": f1ila_2025_q2c,
+    "f1ila_2025_q4b": f1ila_2025_q4b,
 }
 
 
@@ -296,10 +362,11 @@ def stray_figures(template: str, question: str) -> list[str]:
             if _norm(f) not in printed and not (f.isdigit() and int(f) <= 10)]
 
 
-def solution_note(reviewed: bool, computed: bool) -> str:
+def solution_note(reviewed: bool, computed: bool, partial: bool = False) -> str:
     who = "checked by a person" if reviewed else "not yet checked by a person"
     how = " Its figures are computed from the question's own data, not typed." if computed else ""
-    return f"*Solution by Actuarial Notes ({who}). The CIA published no answer to this part.{how}*"
+    missing = "The answer the CIA published stops before this point." if partial else "The CIA published no answer to this part."
+    return f"*Solution by Actuarial Notes ({who}). {missing}{how}*"
 
 
 def render(entry: dict, question: str, key: str, warnings: list[str]) -> str | None:
@@ -324,7 +391,7 @@ def render(entry: dict, question: str, key: str, warnings: list[str]) -> str | N
         cited = "; ".join(
             f"[{s['title']}]({s['url']})" + (f", {s['locator']}" if s.get("locator") else "") for s in sources)
         md = f"{md}\n\nSources: {cited}."
-    return f"{solution_note(bool(entry.get('reviewed')), bool(solver))}\n\n{md}"
+    return f"{solution_note(bool(entry.get('reviewed')), bool(solver), bool(entry.get('partial')))}\n\n{md}"
 
 
 def question_text(md: str) -> str:

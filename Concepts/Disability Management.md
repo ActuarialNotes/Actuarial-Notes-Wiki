@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:04f7e5ceaa0c02216e67459586d1f4572157a96dee8e0ce2667b902e132aa852
-  sources: []
+  sources:
+    - "Ontario, Workplace Safety and Insurance Act, 1997, ss. 40, 41, sha256:46db98f82ba75a06eaf77b55776463fe4742b894b6a41bd10c1d120ee93144d1 — https://www.ontario.ca/laws/docs/97w16_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Disability Management.md

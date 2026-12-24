@@ -1,12 +1,18 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3a83c6166fd33372a2cacd4769e7fc332bea620cf6506ad9ab89864418df3a17
-  sources: []
-  open_findings: 0
+  sources:
+    - "Justice Canada, Income Tax Act, ss. 6(1)(a), 6(1)(e.1), 6(1)(f), 6(4), 248(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, T4130, Employers' Guide: Taxable Benefits and Allowances, on group insurance, private health services plans and recreational facilities — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html"
+    - "Canada Revenue Agency, IT-428, Wage Loss Replacement Plans, paragraphs 16 to 21 (archived) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it428/archived-wage-loss-replacement-plans.html"
+    - "Ontario, Retail Sales Tax: Insurance and benefits plans — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
+    - "Québec, Act respecting the Québec sales tax (CQLR, c. T-0.1), ss. 507 to 524, consolidated to 15 October 2026, sha256:9c5b00e5f38c6c5a9fa897b84956b929c246fc7e10781597193f85d712f697f7 — https://www.legisquebec.gouv.qc.ca/en/document/cs/T-0.1"
+    - "Québec, Taxation Act (CQLR, c. I-3), ss. 37.0.1.1 to 37.0.1.6 and 38, consolidated to 15 October 2026, sha256:aad026b369c353715d24b5e052253a86a52c398d391934e138bbf292c399bf81 — https://www.legisquebec.gouv.qc.ca/en/document/cs/I-3"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Taxation of Group Benefits.md
 ---

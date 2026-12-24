@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:04c0d15756580faa02270efd002fe95f0313993dfb2a5ee8167c7d47b9cf1c59
-  sources: []
+  sources:
+    - "CLHIA, Guideline G3, Group Life and Group Health Insurance (2026), sections 2 to 9, sha256:b46dd5b40d8563d3714f1d67fc08ea058cae69056d8670a2e8d6eda440f1cd43 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/2026-G3-Guideline-EN-Public.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Waiver of Premium.md

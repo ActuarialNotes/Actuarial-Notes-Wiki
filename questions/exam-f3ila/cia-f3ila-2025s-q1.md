@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 10.5
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ila2
-  content_hash: sha256:de61b3469eb7b826180f4b24a702406fa9857936a796a1191d5c28c6a53cb43b
+  content_hash: sha256:ac2b1bfd890e1df4596e3866d13442d0f650e3b13a4d22df1068728836c92c10
   sources:
     - "CIA Exam F3ILA April 2025 paper, Q1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
     - "CIA April 2025 F3ILA sample solutions, Q1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
@@ -82,6 +82,18 @@ Update the above table and use the delta-normal method to calculate the diversif
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+
+|  | Asset class | Beta | Marginal VaR | Component VaR | Percentage contribution | Sharpe |  |
+|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  | (beta) |  |
+| A | Canadian government bonds | 0.144214 | 0.01465980936 | \$4.03 | 3.97% | 33% | (the Sharpe ratio seems very high) |
+| B | Canadian corporate bonds (investment-grade) | 1.100375 | 0.1118568431 | \$20.81 | 20.47% | 43% |  |
+| C | Canadian corporate bonds (high-yield) | 1.863672 | 0.1894484948 | \$29.74 | 29.26% | 29% |  |
+| D | US government bonds | 0.523936 | 0.05325987032 | \$5.59 | 5.50% | 38% |  |
+| E | US corporate bonds (investment-grade) | 1.147438 | 0.1166409348 | \$11.90 | 11.70% | 46% |  |
+| F | US corporate bonds (high-yield) | 1.322467 | 0.1344331952 | \$6.99 | 6.88% | 47% |  |
+| G | Canadian equity (large-cap) | 1.836033 | 0.1866389538 | \$11.94 | 11.75% | 40% |  |
+| H | US equity (large-cap) | 1.775401 | 0.1804754758 | \$10.65 | 10.47% | 37% |  |
 
 the 99% VaR is (including diversification): \$101.65
 
@@ -166,9 +178,21 @@ IF we want for 1 trading day (multiply by root 1/h)
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The participant also filled in the question's table on the CIA's worksheet, and that copy is not shown here. Its Sharpe (beta) column divides each return over the risk-free rate by the asset class's volatility, which gives the ordinary Sharpe ratio: 0.328, 0.428, 0.294, 0.376, 0.460, 0.468, 0.396 and 0.367 for A to H. Dividing by beta, as the column's heading suggests, gives 0.055, 0.022, 0.015, 0.031, 0.025, 0.033, 0.031 and 0.028.
+> - The table's Sharpe (beta) column divides each return over the risk-free rate by the asset class's volatility, which gives the ordinary Sharpe ratio: 0.328, 0.428, 0.294, 0.376, 0.460, 0.468, 0.396 and 0.367 for A to H. Dividing by beta, as the column's heading suggests, gives 0.055, 0.022, 0.015, 0.031, 0.025, 0.033, 0.031 and 0.028.
 
 > [!quote]- Original answer (French)
+>
+> |  | Asset class | Beta | Marginal VaR | Component VaR | Percentage contribution | Sharpe |  |
+> |---|---|---|---|---|---|---|---|
+> |  |  |  |  |  |  | (beta) |  |
+> | A | Canadian government bonds | 0.144214 | 0.01465980936 | \$4.03 | 3.97% | 33% | (es sharp ratio semble très élever) |
+> | B | Canadian corporate bonds (investment-grade) | 1.100375 | 0.1118568431 | \$20.81 | 20.47% | 43% |  |
+> | C | Canadian corporate bonds (high-yield) | 1.863672 | 0.1894484948 | \$29.74 | 29.26% | 29% |  |
+> | D | US government bonds | 0.523936 | 0.05325987032 | \$5.59 | 5.50% | 38% |  |
+> | E | US corporate bonds (investment-grade) | 1.147438 | 0.1166409348 | \$11.90 | 11.70% | 46% |  |
+> | F | US corporate bonds (high-yield) | 1.322467 | 0.1344331952 | \$6.99 | 6.88% | 47% |  |
+> | G | Canadian equity (large-cap) | 1.836033 | 0.1866389538 | \$11.94 | 11.75% | 40% |  |
+> | H | US equity (large-cap) | 1.775401 | 0.1804754758 | \$10.65 | 10.47% | 37% |  |
 >
 > la VaR 99% est de (incluant la diversification): \$101.65
 >

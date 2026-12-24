@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Risk-Adjusted+Performance
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ila2
-  content_hash: sha256:16ec0b142051741c96d6e0c9b6e664e0f3a34dab3b23d96eb9a80ecb05c48c39
+  content_hash: sha256:c7c0ec5fe69776490eb30864574ea73c79050c9eabccefc352625b6373317ad5
   sources:
     - "CIA Exam F3ILA April 2025 paper, Q4, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
     - "CIA April 2025 F3ILA sample solutions, Q4, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
@@ -65,8 +65,6 @@ For tomorrow's meeting, your manager is planning to propose two key changes: (1)
 | $\mathrm{RAROC}_{CTE(99.0\%)}$ | | | | |
 | $\mathrm{RAROC}_{CTE(99.5\%)}$ | | | | |
 
-F3ILA Question 4 (7 points)
-
 | Simulation | A | B | C | Total |
 |---|---|---|---|---|
 | 1 | 6 | 49 | 55 | 110 |
@@ -79,27 +77,8 @@ F3ILA Question 4 (7 points)
 | 8 | 31 | 15799 | 473 | 16303 |
 | 9 | 39 | 2712 | 306 | 3057 |
 | 10 | 50 | 8695 | 458 | 9203 |
-| 11 | 54 | 528 | 814 | 1396 |
-| 12 | 71 | 1013 | 112 | 1196 |
-| 13 | 75 | 31 | 6 | 112 |
-| 14 | 82 | 99 | 28 | 209 |
-| 15 | 87 | 104 | 36 | 227 |
-| 16 | 92 | 1 | 0 | 93 |
-| 17 | 96 | 5 | 0 | 101 |
-| 18 | 106 | 54795 | 9336 | 64237 |
-| 19 | 117 | 134326 | 127766 | 262209 |
-| 20 | 121 | 219 | 146 | 486 |
-| 21 | 124 | 6729 | 1369 | 8222 |
-| 22 | 128 | 199 | 33 | 360 |
-| 23 | 128 | 6523 | 1093 | 7744 |
-| 24 | 133 | 125 | 5 | 263 |
-| 25 | 133 | 267 | 4 | 404 |
-| 26 | 139 | 18713 | 4317 | 23169 |
-| 27 | 140 | 1682 | 246 | 2068 |
-| 28 | 145 | 18246 | 6577 | 24968 |
-| 29 | 149 | 11244 | 128 | 11521 |
-| 30 | 153 | 6697 | 1795 | 8645 |
-| 31 | 161 | 126 | 29 | 316 |
+
+*The first 10 of the 10,000 rows on the CIA's worksheet.*
 
 |  | Product A | Product B | Product C | Total |
 |---|---|---|---|---|

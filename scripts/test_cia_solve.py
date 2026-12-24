@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import sys
 import unittest
@@ -115,6 +116,38 @@ class SolutionsTest(unittest.TestCase):
     def test_the_bank_carries_them_under_the_cias_line(self) -> None:
         text = (BANK / "cia-f1pc-2025s-q8.md").read_text(encoding="utf-8")
         self.assertIn(f"{cia_extract.NO_SOLUTION}\n\n*Solution by Actuarial Notes", text)
+
+
+class F1ilaTest(unittest.TestCase):
+    """The F1ILA June 2025 solutions on that bank's question files; no calculator engine needed."""
+
+    BANK = HERE.parent / "questions" / "exam-f1ila"
+
+    def text(self, n: int) -> str:
+        return S.question_text((self.BANK / f"cia-f1ila-2025s-q{n}.md").read_text(encoding="utf-8"))
+
+    def test_q2c_follows_the_method_of_part_a(self) -> None:
+        r = S.f1ila_2025_q2c(self.text(2))
+        self.assertEqual((r["premium"], r["q"], r["w"], r["charge"], r["offset"], r["r"], r["floor"], r["n"]),
+                         (50e6, 0.04, 0.005, 0.02, 0.005, 0.03, 0.02, 10))
+        # With a level guarantee it is part (a), whose participant's yearly cash flows discount to about -1.90 million.
+        flows = [-250000, -301110.88, -376798.5601, 229081.0107, -128636.0449, -283323.0068, -319046.039,
+                 -285535.677, -258444.6902, -201454.2202, 0]
+        self.assertAlmostEqual(r["net_level"], sum(c * math.exp(-0.03 * t) for t, c in enumerate(flows)), places=0)
+        self.assertGreater(r["net"], 0)
+
+    def test_q4b_keeps_the_mean_and_halves_the_tail_above_it(self) -> None:
+        r = S.f1ila_2025_q4b(self.text(4))
+        self.assertEqual((r["attach"], r["share"], r["cap"], r["exhaust"]), (50, 0.5, 75, 200))
+        self.assertAlmostEqual(r["net99"] - 50, (r["cte99"] - 50) / 2)
+
+    def test_every_written_solution_renders(self) -> None:
+        sidecar = HERE / "cia_solutions" / "cia-f1ila-june-2025-paper.json"
+        for key, entry in json.loads(sidecar.read_text(encoding="utf-8")).items():
+            warnings: list[str] = []
+            out = S.render(entry, self.text(int(key[1:-1])), key, warnings)
+            self.assertEqual(warnings, [], key)
+            self.assertIn("stops before this point" if entry.get("partial") else "published no answer", out)
 
 
 if __name__ == "__main__":

@@ -1,11 +1,17 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:81c89218f03ddfb3d1e0666203fb54164e60b1f00e55b418a8b962436c526a48
-  sources: []
+  sources:
+    - "Justice Canada, Canadian Human Rights Act, R.S.C. 1985, c. H-6, ss. 2 to 25, sha256:db77d5fab7b90d824e8126ffb3edfe8765f3e10827bd43b4fe86fa7997ab93e4 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/H-6.xml"
+    - "Ontario, Human Rights Code, R.S.O. 1990, c. H.19, ss. 5, 10, 22, 25, sha256:01fcac0bc6651c6f6105b89d6613e440fa278c78e3f66675ddcece62982a4f9c — https://www.ontario.ca/laws/docs/90h19_e.doc"
+    - "Ontario, O. Reg. 286/01 (Benefit Plans), ss. 1, 5, 7, 8, sha256:2a590a9d8c3d7dc31597322dcdd29ad7ecf2b0ffbfb46aadaaf07d5b2fa2cde7 — https://www.ontario.ca/laws/docs/010286_e.doc"
+    - "Justice Canada, Canadian Human Rights Benefit Regulations, SOR/80-68, ss. 3 and 5 — https://laws-lois.justice.gc.ca/eng/regulations/SOR-80-68/FullText.html"
+    - "Ontario Human Rights Commission, Policy on ableism and discrimination based on disability, section 8, Duty to accommodate — https://www.ohrc.on.ca/en/policy-ableism-and-discrimination-based-disability/8-duty-accommodate"
+    - "Ontario Human Rights Commission, Human rights issues in insurance, case summaries: Brooks v. Canada Safeway Ltd., sha256:bc3c78307fab44f58335e5594ac5d3471b352f2967dc5de0c6414571d03c499e — https://www.ohrc.on.ca/en/discussion-paper-human-rights-issues-insurance/case-summaries"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Human Rights Legislation.md

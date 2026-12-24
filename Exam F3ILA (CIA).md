@@ -12,7 +12,7 @@ verification:
   content_hash: sha256:399d5ac52d8d33122275ffa3af6cd58128174b1434dac2601f62ed241182037f
   sources:
     - "CIA, FCIA syllabus, Exam F3ILA, PDF pp.13-16, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam F3ILA (CIA).md
 ---

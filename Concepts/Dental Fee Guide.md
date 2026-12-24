@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:11e679a7e0261966f261deb117cf80baaa2f9941eaa7abbe6657710f03016983
-  sources: []
+  sources:
+    - "Ontario Dental Association, Dental costs explained — https://www.oda.ca/visiting-the-dentist/dental-costs-explained/"
+    - "Government of Alberta, Dental fees — https://www.alberta.ca/dental-fees"
+    - "CLHIA, Guideline G4, Coordination of Benefits, sha256:965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Dental Fee Guide.md

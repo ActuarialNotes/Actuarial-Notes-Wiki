@@ -1,11 +1,17 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c2fa76d98f5de9d388e3ae9e3fe5eb0ded62727d1780fd7d58ec6f223fa87979
-  sources: []
+  sources:
+    - "Ontario, Ontario Drug Benefit Act, R.S.O. 1990, c. O.10, sha256:079edb1a9fbbc793d6ce5921a7ed0adfb76cef5c46cbd94716ddb09b1d77ba64 — https://www.ontario.ca/laws/docs/90o10_e.doc"
+    - "Ontario, Get coverage for prescription drugs — https://www.ontario.ca/page/get-coverage-prescription-drugs"
+    - "Ontario, Get help with high prescription drug costs — https://www.ontario.ca/page/get-help-high-prescription-drug-costs"
+    - "British Columbia, Fair PharmaCare — https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/fair-pharmacare-plan"
+    - "Manitoba, Pharmacare — https://www.gov.mb.ca/health/pharmacare/index.html"
+    - "Justice Canada, Canada Health Act, R.S.C. 1985, c. C-6, s. 2, sha256:aefbbb400c524d6452537268f6f030203e19fac5cbd3958c871d5cb45cbc7954 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-6.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Provincial Drug Plan.md

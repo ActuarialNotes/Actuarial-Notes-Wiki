@@ -1,11 +1,16 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:41834f6fb5c9edd534b9c284d268c2d68798f7a51b66f74f2177f00adc3236c9
-  sources: []
+  sources:
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, benefit amount — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/benefit-amount"
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, eligibility conditions — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/eligibility-conditions"
+    - "Gouvernement du Québec, Québec Parental Insurance Plan, choice of plan — https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/quebec-parental-insurance-plan/pregnancy-childbirth/choice-plan"
+    - "Québec, Act respecting parental insurance (CQLR, c. A-29.011), ss. 3 to 21, sha256:e0beddf536b1cf2595af67c5f08ac92af650355e36c61c3815f6a5b281421497 — https://www.legisquebec.gouv.qc.ca/en/document/cs/A-29.011"
+    - "Justice Canada, Employment Insurance Act, S.C. 1996, c. 23, ss. 6, 7, 14, 152.07, sha256:21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/E-5.6.xml"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Québec Parental Insurance Plan.md"

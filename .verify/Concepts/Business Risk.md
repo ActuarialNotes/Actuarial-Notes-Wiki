@@ -167,3 +167,27 @@ created: 2026-10-18
 - resolves: F-004
 - status: resolved
 - note: Fixed this run: 'three parts of the problem'.
+
+## [F-007] Life insurers said to have no underwriting cycle
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/d91e
+- date: 2026-12-24
+- severity: nit
+- status: open
+- locus: Strategic risk at a life insurer, first sentence
+- claim: A life insurer has no underwriting cycle to manage.
+- evidence: The CIA's guidance on financial condition testing, which the section names, doesn't say this. It does describe sales that swing when competitors enter, leave or change their rates.
+- source_rank: 1
+- proposed_action: Drop the clause and open with the strategic risk itself.
+- applied: false
+- fingerprint: b7e7c19e45f8
+
+## [C-005] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T03:45Z/d91e
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: The section on a life insurer was checked: all five causes are in the guidance, and the $28 million, $12.6 million and $5.4 million recomputed. That guaranteed premiums prevent repricing is the page's own reasoning, consistent with the guidance, which lists premium changes on policies in force only for adjustable products. The page's older text was not checked in this pass, so the page stays in review.
+- sources_checked: CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007

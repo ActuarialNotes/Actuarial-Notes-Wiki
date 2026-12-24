@@ -15,8 +15,8 @@ verification:
   status: in_review
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:db65f54cbe0c9d18353c3e3fb0a60dd0ed3a8c9bbf9a7191b95d8431d51a7dee
+  last_checked_by: agent:validate-chk2-f2ila
+  content_hash: sha256:22bb27e33ae258174e4d5c3af0a272d40d5e8df850c3a7c524116c8a2eaf348d
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q2, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
     - "CIA Exam F2ILA Fall 2025 sample solutions, Q2, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
@@ -195,7 +195,7 @@ Provide your answers in this yellow section:
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - Full credibility needs 7,373 claims, and no cell has more than 465, so none of the credibility factors is 100%. The factor is $\sqrt{\text{claims}/7{,}373}$. For products A, B, C and D it is 8.2%, 8.8%, 9.5% and 10.5% (preferred / non-smoker), 11.4%, 10.0%, 11.0% and 11.6% (preferred / smoker), 11.4%, 10.1%, 11.3% and 11.6% (standard / non-smoker), and 25.1%, 22.0%, 23.4% and 21.8% (standard / smoker).
-> - The weighted mortality ratios in (i) are therefore the company's own ratios. The right ones are 42.8%, 60.3%, 61.9% and 65.2% (preferred / non-smoker), 63.2%, 76.6%, 78.2% and 75.8% (preferred / smoker), 50.8%, 68.0%, 69.3% and 72.7% (standard / non-smoker), and 76.7%, 87.1%, 87.5% and 81.3% (standard / smoker).
+> - The weighted mortality ratios in (i) are therefore the company's own ratios. The right ones are 42.8%, 60.3%, 61.9% and 65.2% (preferred / non-smoker), 63.2%, 76.6%, 78.2% and 75.8% (preferred / smoker), 50.8%, 68.0%, 69.3% and 72.6% (standard / non-smoker), and 76.7%, 87.1%, 87.5% and 81.3% (standard / smoker).
 > - The numbers of claims in (ii) change too. They are 132, 122, 166 and 187 (preferred / non-smoker), 356, 282, 381 and 397 (preferred / smoker), 195, 171, 236 and 263 (standard / non-smoker), and 1,024, 1,029, 1,108 and 852 (standard / smoker).
 
 ## Part c (1 point)

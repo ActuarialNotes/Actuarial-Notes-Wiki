@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:33379484fcb9369321ace4a4d53d3710169aa8eb6188c45bbbe817260e1b362c
-  sources: []
+  sources:
+    - "Pharmacare Act, S.C. 2024, c. 24, royal assent text of Bill C-64 — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-64/royal-assent"
+    - "Health Canada, National pharmacare bilateral agreements, page dated 26 January 2026 — https://www.canada.ca/en/health-canada/corporate/transparency/health-agreements/national-pharmacare-bilateral-agreements.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/National Pharmacare.md

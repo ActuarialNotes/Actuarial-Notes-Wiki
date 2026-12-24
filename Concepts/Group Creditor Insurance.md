@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c1b8d06eaf52adb98a1dea9d73ca41a39ca1e770eeadcdef9748d02f13bfdfc1
-  sources: []
+  sources:
+    - "CLHIA, Guideline G7, Creditor's Group Insurance, sections 3 to 9, sha256:6a604058d42f8aaad34a28fb01f9a2385d9511004b9a21049e86681ad90c374c — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G7.pdf"
+    - "Québec, Regulation under the Insurers Act (CQLR, c. A-32.1, r. 1), sections 59 to 85, consolidated to 1 September 2026, sha256:260414b8993d7094cae878b78d68d8124f1db7d4a55ea4f2a671416a1be385d1 — https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Group Creditor Insurance.md

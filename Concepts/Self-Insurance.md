@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:55b53ef55db8a1ef50e6c089a50acaeaaf24d8e835facc7f94b4b6556ccc291c
-  sources: []
+  sources:
+    - "Justice Canada, Canada Labour Code, R.S.C. 1985, c. L-2, ss. 239.2 and 256, sha256:91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/L-2.xml"
+    - "Assuris, home page — https://assuris.ca/"
+    - "CLHIA, Guideline G4, Coordination of Benefits, sha256:965f5c51321ea5a79b1be2baab85f9844f1e5e68a74399f85145c28fb1ae6491 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Self-Insurance.md

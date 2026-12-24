@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:315dc30e50cde7feac355cf45cb671809b40b5c3f4cd759b7eb8d0394757a9f6
+  content_hash: sha256:d94be84423d8eec77c1cc917bdf36b8a13a7a6fc86c816b1f16e4327fcb9be5e
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q7, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, IFRS 17 Risk Adjustment for Non-Financial Risk for Life and Health Insurance Contracts (2024), sections 6.1, 6.3.2 and 6.4, sha256:ff7eca10050da6f740f7f06b29aa2e25513d41004ebd51d069c8d23b6ff98950 — https://www.cia-ica.ca/publications/224118e/"
@@ -75,6 +75,20 @@ Calculate the risk adjustment by using the cost of capital approach. Please use 
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
+
+| Year | Capital | rt | (1+dt)^t | RAt |
+|---|---|---|---|---|
+| 1 | 418 | 6% | 1.04 | 24.11538462 |
+| 2 | 473 | 6% | 1.0816 | 26.23890533 |
+| 3 | 512 | 6% | 1.124864 | 27.30996814 |
+| 4 | 417 | 6% | 1.16985856 | 21.38720086 |
+| 5 | 367 | 6% | 1.216652902 | 18.09883489 |
+| 6 | 288 | 6% | 1.265319018 | 13.656635 |
+| 7 | 239 | 6% | 1.315931779 | 10.89722144 |
+| 8 | 198 | 6% | 1.36856905 | 8.680599635 |
+| 9 | 165 | 6% | 1.423311812 | 6.955608682 |
+| 10 | 137 | 6% | 1.480244285 | 5.553137468 |
+|  |  |  |  | 162.8934961 |
 
 | WACC | 11% |
 |---|---|

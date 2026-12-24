@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Hedging
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:de4c6cdd1b02646590a174933e85aae811a69d4e3693e841357de6e6d174b853
+  content_hash: sha256:c932668f142437fca96de1fbe1a60a500ee719b233835ee39d73bee342d77673
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
@@ -159,6 +159,43 @@ Recalculate the present value of the GMDB liability using the guarantee as descr
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 *The CIA's answer is on a worksheet tab, "F1AIR Q2b", that the workbook it published doesn't have.*
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The present value of the liability is about **\$20.29 million**: expected payments of \$22,616,145 less margin offset of \$2,328,578.
+
+**Step 1: the fund.** It is the same as in (a). The charge of 2% comes off at the start of each year, and the rest grows with the index:
+
+> $$F_t = F_{t-1} \times (1 - 0.02) \times \frac{S_t}{S_{t-1}}$$
+
+**Step 2: the guarantee.** It starts at the premium of \$50,000,000 and grows each year by the index return or 2%, whichever is larger:
+
+> $$G_t = G_{t-1} \times \max\left(\frac{S_t}{S_{t-1}},\ 1 + 0.02\right)$$
+
+The floor of zero never matters, because the guarantee already grows by at least 2%.
+
+**Step 3: the expected payment.** Deaths and lapses happen at the end of the year, so the proportion still in force after $t-1$ years is $(0.9552)^{t-1}$, where $0.9552 = (1 - 0.04)(1 - 0.005)$. On death the insurer adds the amount by which the guarantee exceeds the fund.
+
+| Year | Index return | Guarantee | Fund | Guarantee less fund | Probability of death in the year | Expected payment |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 28.67% | 64,333,333 | 63,046,667 | 1,286,667 | 0.040000 | 51,467 |
+| 2 | 33.68% | 86,000,000 | 82,594,400 | 3,405,600 | 0.038208 | 130,121 |
+| 3 | -51.74% | 87,720,000 | 39,059,468 | 48,660,532 | 0.036496 | 1,775,928 |
+| 4 | 25.30% | 109,914,217 | 47,963,144 | 61,951,073 | 0.034861 | 2,159,692 |
+| 5 | 51.60% | 166,632,771 | 71,259,089 | 95,373,682 | 0.033299 | 3,175,893 |
+| 6 | 20.30% | 200,452,530 | 84,007,386 | 116,445,144 | 0.031808 | 3,703,846 |
+| 7 | -4.39% | 204,461,581 | 78,710,048 | 125,751,532 | 0.030383 | 3,820,667 |
+| 8 | -3.31% | 208,550,812 | 74,583,558 | 133,967,254 | 0.029022 | 3,887,934 |
+| 9 | -16.73% | 212,721,829 | 60,863,587 | 151,858,242 | 0.027721 | 4,209,717 |
+| 10 | 23.52% | 262,745,455 | 73,672,731 | 189,072,724 | 0.026479 | 5,006,540 |
+
+**Step 4: the present value.** Discount each payment at 3% compounded continuously. The insurer also receives the margin offset, 0.5% of the fund at the start of each year for the policies in force. It is worth \$2,328,578, the same as in (a), so the liability is
+
+\$22,616,145 - \$2,328,578 = **\$20,287,568**.
+
+**Compared with (a).** With the guarantee fixed at the premium, the same method gives expected payments of \$427,900 and a net value of -\$1.90 million, so the margin offset more than pays for it. Feature #3 changes that. The guarantee gets the full index return in good years, and the fund gets it less the 2% charge. The guarantee also never falls. It is therefore above the fund in every year, and by year 10 it is \$262.7 million against a fund of \$73.7 million.
+
+Assumptions: the guarantee is increased at the end of the year before that year's death benefits are paid, and nothing is paid on lapse or at maturity beyond the fund. This is one projection of the index. The value of the guarantee is the average over many.
 
 ## Part d (2 points)
 

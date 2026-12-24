@@ -373,6 +373,28 @@ class LongTableTest(unittest.TestCase):
         self.assertNotIn("| 22 |", block)
 
 
+class FilledAboveTest(unittest.TestCase):
+    def test_figures_in_the_questions_own_table_join_the_answer(self):
+        """F3ILA April 2025 Q1(a): the table above the marker, empty on the blank sheet."""
+        import openpyxl
+
+        def sheet(filled):
+            ws = openpyxl.Workbook().active
+            ws.title = "Q1a"
+            ws.cell(3, 3, "Classe" if filled else "Asset class")
+            ws.cell(3, 4, "Beta")
+            ws.cell(4, 3, "Obligations" if filled else "Bonds")
+            if filled:
+                ws.cell(4, 4, 0.14)
+            ws.cell(8, 2, "Provide your answer in this yellow section")
+            return ws
+
+        blank, solution = sheet(False), sheet(True)
+        self.assertEqual(ce.render_cells(ce.filled_above(blank, solution)),
+                         "| Asset class | Beta |\n|---|---|\n| Bonds | 0.14 |")
+        self.assertEqual(ce.filled_above(blank, blank), {})
+
+
 class PartBoundaryTest(unittest.TestCase):
     """The CIA sets a part's words in from the margin (72) and shared set-up at it."""
 

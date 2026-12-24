@@ -5,12 +5,13 @@ syllabus:
   source_sha256: bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634
   extracted_at: 2026-12-23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:daab97ab855370fe836250c1131c261b29a20e49cc7d85e909b82293ebf8ea14
-  sources: []
+  sources:
+    - "CIA, FCIA syllabus, group benefits track, pp. 2-7, sha256:bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F1GB (CIA).md

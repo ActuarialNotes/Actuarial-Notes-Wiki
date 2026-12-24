@@ -16,8 +16,8 @@ verification:
   status: in_review
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:c1b31a4e47b10419c42a3469e95d8368ad6d17bf44b0a0fcc1f0b6c4dafe9435
+  last_checked_by: agent:validate-chk2-f2ila
+  content_hash: sha256:eeeea24bfce3e27f6158de64a1673bda5c48fbcfd5ca70c10229ab53cd753723
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q3, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
     - "CIA Exam F2ILA Fall 2025 sample solutions, Q3, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
@@ -156,8 +156,8 @@ as explained above, we see that mortality is slightly lower with the amounts met
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The answer is right as far as it goes. It compares the two methods and leaves out the main result: actual mortality is well below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.
-> - It also leaves out the pattern by age. The ratio by number of lives rises from 72.0% at age 55 to 81.3% at age 65, while the ratio by amount falls after age 60, as the average benefit on death gets smaller.
+> - The answer compares the two methods and leaves out the main result: actual mortality is below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.
+> - The ratio by amount is only slightly lower at first. The gap is 1.4 percentage points at age 55 and 15.6 at age 65. By number of lives, the ratio rises from 72.0% to 81.3% between those ages. By amount, it is 70.6% at age 55, 72.2% at age 60 and 65.7% at age 65. The average benefit paid on death falls from \$1,225 to \$1,050, which holds the ratio by amount down.
 
 > [!quote]- Original answer (French)
 >

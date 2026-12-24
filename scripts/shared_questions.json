@@ -4093,6 +4093,12 @@
      "Corporate Governance"
     ]
    },
+   "cfe101-an-015": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Legal Risk"
+    ]
+   },
    "cfe101-erm-2021f-q2": {
     "objective": "Economic capital modelling and aggregation of risks",
     "concepts": [
@@ -4113,6 +4119,13 @@
     "concepts": [
      "Internal Control",
      "Risk Appetite"
+    ]
+   },
+   "cfe101-erm-2021f-q5": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Enterprise Risk Management",
+     "Risk Identification"
     ]
    },
    "cfe101-erm-2021s-q1": {
@@ -4176,11 +4189,23 @@
      "Risk Measure"
     ]
    },
+   "cfe101-erm-2024s-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Emerging Risk"
+    ]
+   },
    "cfe101-erm-2024s-q3": {
     "objective": "Economic capital modelling and aggregation of risks",
     "concepts": [
      "Copula",
      "Risk Diversification"
+    ]
+   },
+   "cp311-2025nov-q2": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Business Strategy"
     ]
    },
    "cp311-an-003": {
@@ -4223,6 +4248,12 @@
      "Stochastic Model"
     ]
    },
+   "cp321-ghdpc-2021f-q4ace": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Moral Hazard"
+    ]
+   },
    "cp341-an-005": {
     "objective": "Risk categories and risk identification",
     "concepts": [
@@ -4235,6 +4266,12 @@
     "concepts": [
      "Immunization",
      "Interest Rate Risk"
+    ]
+   },
+   "cp351-2025nov-q6": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
     ]
    },
    "cp351-2026jul-q6": {
@@ -4302,6 +4339,12 @@
     "objective": "Risk categories and risk identification",
     "concepts": [
      "Risk Taxonomies"
+    ]
+   },
+   "f1ila-an-029": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Correlation"
     ]
    },
    "f3pc-an-002": {
@@ -4538,6 +4581,12 @@
     "objective": "Asset/liability management",
     "concepts": [
      "Performance Measurement"
+    ]
+   },
+   "inv101-qfipm-2024s-q14": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Investment Policy Statement"
     ]
    },
    "inv201-an-216": {
@@ -5014,6 +5063,12 @@
    }
   },
   "Exam F1ILA": {
+   "altam-061": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Guaranteed Minimum Death Benefit"
+    ]
+   },
    "atpa-an-009": {
     "objective": "Data",
     "concepts": [
@@ -5232,6 +5287,13 @@
      "Reinsurance Contracts Held",
      "Net of Reinsurance",
      "Variable Fee Approach"
+    ]
+   },
+   "inv201-2026jul-q7": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Hedging",
+     "Guaranteed Minimum Death Benefit"
     ]
    },
    "masi-an-139": {

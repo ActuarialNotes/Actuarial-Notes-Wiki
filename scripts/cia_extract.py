@@ -766,6 +766,27 @@ WORKED_ABOVE = {("cia-f2ila-fall-2025-paper", k) for k in ("Q2bii", "Q3ai", "Q3a
 SCRATCH = {("cia-f2ila-fall-2025-paper", "Q4a"): {(8, 6), (8, 7), (8, 8)}}
 
 
+# Tabs where the participant filled in the question's own table, above the answer marker:
+# their figures in its empty cells are part of the answer.
+FILLED_ABOVE = {"cia-f3ila-april-2025-paper": {"Q1a"}, "cia-f1ila-june-2025-paper": {"Q7b"},
+                "cia-f1ret-june-2025-paper": {"Q4e"}}
+
+
+def filled_above(answer_ws, solution_ws) -> dict:
+    """The question's table as the participant filled it in: the rows with a cell the blank
+    sheet leaves empty, labelled in the blank (English) sheet's words, and the rows heading them."""
+    blank = _cells(answer_ws)
+    filled, mark = sheet_split(solution_ws)
+    new = {k: v for k, v in filled.items() if mark and k[0] < mark and k not in blank}
+    if not new:
+        return {}
+    rows = {r for r, _ in new}
+    top, last = min(rows), max(rows)
+    while any((top - 1, c) in blank for c in range(1, 40)) and any(r == top - 1 and c > 2 for r, c in blank):
+        top -= 1
+    return {k: v for k, v in blank.items() if top <= k[0] <= last} | new
+
+
 def _past_marker(cells: dict, above: dict, mark: int) -> dict:
     """The rest of a data table the answer marker sits beside: a thousand scenarios in
     their columns, with the marker in another column partway down. Only a table that goes on
@@ -839,8 +860,11 @@ CIA_NOTE = ("*Answers are provided as submitted by participants, unedited and in
             "(CIA, sample solutions)")
 
 
+MISSING_TAB_RE = re.compile(r"\*The CIA's answer is on a worksheet tab, “[^”]*”, that the workbook it published doesn't have\.\*")
+
+
 def fill_tabs(text: str, solution_tabs: dict, answer_tabs: dict, warnings: list[str],
-              escape: bool = False) -> str:
+              escape: bool = False, above: frozenset | set = frozenset()) -> str:
     def swap(m: re.Match[str]) -> str:
         key = tab_key(m.group(1))
         sol = solution_tabs.get(key)
@@ -848,6 +872,8 @@ def fill_tabs(text: str, solution_tabs: dict, answer_tabs: dict, warnings: list[
             warnings.append(f"no tab {m.group(1)!r} in the solutions workbook")
             return f"*The CIA's answer is on a worksheet tab, “{m.group(1)}”, that the workbook it published doesn't have.*"
         md = render_cells(added_cells(answer_tabs.get(key), sol))
+        if key in above and key in answer_tabs:
+            md = f"{render_cells(filled_above(answer_tabs[key], sol))}\n\n{md}".strip()
         return (money(md) if escape else md) or m.group(0)
 
     return SEE_TAB_RE.sub(swap, text)
@@ -1034,7 +1060,8 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         if answer is None:
             warnings.append(f"Q{q.num}({p.label}): no sample solution printed")
             answer = NO_SOLUTION
-        answer = fill_tabs(answer, solution_tabs, answer_tabs, warnings, args.reader == "layout")
+        answer = fill_tabs(answer, solution_tabs, answer_tabs, warnings, args.reader == "layout",
+                           FILLED_ABOVE.get(args.source, set()))
         key = f"q{q.num + offset}{p.label}"
         if has_french(answer) and untranslated is not None and key not in translations:
             untranslated[key] = {"source_sha256": text_hash(answer), "fr": answer.strip()}
@@ -1042,13 +1069,14 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             hashes[key] = text_hash(answer)
         note = errors_note(notes.get(key), answer, key, warnings)
         answer = dollars(with_translation(answer, translations.get(key), key, warnings, note))
-        if answer.strip() == NO_SOLUTION and key in written:
+        partial = bool(written.get(key, {}).get("partial"))
+        if key in written and (partial or answer.strip() == NO_SOLUTION or MISSING_TAB_RE.fullmatch(answer.strip())):
             # Our own, under the CIA's line: the solver reads the question as it is
             # written here, its tables included (scripts/cia_solve.py).
             import cia_solve
             own = cia_solve.render(written[key], "\n\n".join([stem, *(x.prompt for x in parts)]), key, warnings)
             if own:
-                answer = f"{NO_SOLUTION}\n\n{own}"
+                answer = f"{answer.strip()}\n\n{own}"
         lines += [
             f"## Part {p.label} ({points_label(p.points)})",
             "",

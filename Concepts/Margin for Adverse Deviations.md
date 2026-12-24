@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:fe8c55beb773d68470c6c70d35e02015a8a6b98ae8158a8c204c8fcd0b21a818
   sources:
     - "Ontario Regulation 909, section 11.2 and Table 1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
     - "CIA, Standards of Practice (April 2026), paragraph 3230.01, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
     - "CIA, Educational Note: Comparison of IFRS 17 to Current CIA Standards of Practice (June 2022), sections 7.1 and 9, pp. 20, 28-31, sha256:dad0c798ecf3320c7887ed8bdb2820811617951a5c94c1ede6b05da9706560db — https://www.casact.org/sites/default/files/2023-05/6C_CIA_Educatitional_Note_Comparision_of_IFRS_17_to_CurrentCIA.pdf"
     - "CAS Exam 6C Fall 2017 — exam and examiner's report, Q27, booklet PDF pp.33-34, sample answers and examiner's report PDF p.97, sha256:a566c39a4cb65e54fa26a5a9a40596ddad222203cad74cbb263acdc4a4844cf3 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6c_f17-6c.pdf"
-  open_findings: 1
+    - "CAS Exam 6C Fall 2018, exam and examiner's report, Q16, PDF pp. 21-22, 72-73, sha256:14cb76712ee6179b288091317af8a3472480c470d013da687f0fe45b474b39e8 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6c_f18-6c.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Margin for Adverse Deviations.md
 ---

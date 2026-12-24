@@ -1,9 +1,9 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3gb
+  last_checked_by: agent:validate-chk2-f3gb
   content_hash: sha256:620aab3a2fe09810ff92cfdf4b7a06f7338a38caeaa06a508e978059e1690570
   sources:
     - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance and benefits plans, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
@@ -12,7 +12,9 @@ verification:
     - "Manitoba, Retail Sales Tax Bulletin 061, Insurance, sha256:5ab5fd0c23c9a9808783cda6609e05943ab7a9647559deff464fe5d5813b4b1a — https://www.gov.mb.ca/finance/taxation/pubs/bulletins/061.pdf"
     - "Saskatchewan, news release, Exemption on insurance (February 26, 2018) — https://www.saskatchewan.ca/government/news-and-media/2018/february/26/exemption-on-insurance"
     - "Ontario, Corporations Tax Act, section 74.2 — https://www.ontario.ca/laws/statute/90c40"
-  open_findings: 2
+    - "Canada Revenue Agency, GST/HST policy statement P-136R, Administrative Services Only with Stop-Loss (revised April 2001) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-136r/administrative-services-only-stop-loss.html"
+    - "Justice Canada, Financial Services and Financial Institutions (GST/HST) Regulations, SOR/91-26, section 4, sha256:51694aaf75245381eab6b1c851891704680e5dfb5d77f8f2de760b6657bedee8 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-91-26.xml"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Premium Sales Tax.md
 ---

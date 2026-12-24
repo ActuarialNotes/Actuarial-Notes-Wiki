@@ -25,3 +25,22 @@ created: 2026-12-24
 - source_rank: 1
 - applied: false
 - fingerprint: 12e12558c86b
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: Closed as not an error. Insurer X provides both the ASO contract and the stop-loss, so it is a person at risk and all its administration services for the plan are exempt from GST/HST (CRA P-136R; SOR/91-26, section 4(3)(a)). With no HST on the fees, Ontario's 8% applies to them, as the published answer has it. The note text proposed here should not be added.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Worked from the paper and workbook before the note was read. c recomputed: 525,500 and 183,400; 10,510, 5,502, 42,040 and 16,506. P-136R's example is the same case: stop-loss on medical claims over $100,000, with all administration services for drugs, medical, dental and glasses exempt. The current regulation still excludes a person at risk from the taxable administrative services. The note on b agrees with both.
+- sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427; Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance and benefits plans, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans; Canada Revenue Agency, GST/HST policy statement P-136R, Administrative Services Only with Stop-Loss (revised April 2001) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-136r/administrative-services-only-stop-loss.html; Justice Canada, Financial Services and Financial Institutions (GST/HST) Regulations, SOR/91-26, section 4, sha256:51694aaf75245381eab6b1c851891704680e5dfb5d77f8f2de760b6657bedee8 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-91-26.xml

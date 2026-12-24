@@ -11,12 +11,14 @@ wiki_link:
 answer: "32500"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:c0896ab6430e304700200e36f77ad3c015ef6a59d9232b7820d5bf57ddfd3efd
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 146.2, 207.01, 207.02, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE (December 1, 2026), table of limits, sha256:54c470f7c3bacd648baea3c25dd51dbcea69f142daf94393934ca02014ae56c3 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-126.md

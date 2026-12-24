@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Tax+Treatment+of+Retirement+Plans
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:6f26adbb3ac1c12651930a937cde7791b23b880700525baf125a07507d26a1c8
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 146.2, 207.01, 207.02, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE (December 1, 2026), table of limits, sha256:54c470f7c3bacd648baea3c25dd51dbcea69f142daf94393934ca02014ae56c3 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-127.md

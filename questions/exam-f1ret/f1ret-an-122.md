@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Plan+Design
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:8fbc72aac78f43260b573f70a51a602054ef2cda9208a573e00023195b1559a9
-  sources: []
+  sources:
+    - "Canada Revenue Agency, Newsletter 96-3R1, Flexible Pension Plans, conditions 1 to 9, sha256:26047bca1b8c780d584d486dc37140497bde1a223b9dfc9b818f63032c5ffced — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/newsletters-technical-manual/no-96-3r1.html"
+    - "Justice Canada, Income Tax Regulations, 8503(4)(a), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-122.md

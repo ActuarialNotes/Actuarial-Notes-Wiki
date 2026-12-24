@@ -17,7 +17,7 @@ Most of the numbers are federal. Schedule III of the *Pension Benefits Standards
 
 | Rule | Limit in Schedule III |
 |:--|:--|
-| Concentration | At most 10% of the market value of the plan's assets lent to or invested in one person and its associates and affiliates |
+| Concentration | No loan or investment that would bring the total with one person and its associates and affiliates to 10% or more of the market value of the plan's assets |
 | Control | At most 30% of the votes that elect a corporation's directors, with exceptions such as real estate corporations |
 | Related parties | No loans to the employer or other related parties and no investment in their securities, with exceptions such as a pooled fund open to other investors |
 

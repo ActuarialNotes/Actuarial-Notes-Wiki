@@ -1,0 +1,36 @@
+---
+id: "f1ret-an-037"
+exam: "Exam F1RET"
+topic: "Letter of Credit"
+learning_objective: "Pension legislation"
+difficulty: medium
+type: free-entry
+bloom: apply
+wiki_link:
+  - Concepts/Letter+of+Credit
+answer: "9.5"
+points: 1
+---
+
+A federally regulated defined benefit plan has solvency liabilities of \$240 million. Its employer, the only employer in the plan, has already provided letters of credit with a total face value of \$31.5 million. This year it owes:
+
+- normal cost of \$5.0 million
+- going-concern special payments of \$2.0 million
+- solvency special payments of \$7.0 million.
+
+If the employer uses letters of credit as far as the law allows, how much must it pay in cash this year? Enter millions of dollars to one decimal place.
+
+## Explanation
+
+- All letters together can't exceed 15% of solvency liabilities, or ${}0.15 \times 240 = 36$.
+- There is room for ${}36 - 31.5 = 4.5$ more.
+- A letter can replace solvency special payments only. The cash part of those is ${}7.0 - 4.5 = 2.5$.
+- Normal cost and going-concern payments are paid in cash.
+- The total is ${}5.0 + 2.0 + 2.5 = $ **9.5** million dollars.
+
+**Likely wrong entries**
+
+- 7.0 replaces the whole solvency payment and ignores the 15% limit.
+- 2.5 leaves out the payments that no letter can replace.
+
+Source: [Pension Benefits Standards Regulations, 1985](https://laws-lois.justice.gc.ca/eng/regulations/SOR-87-19/), sections 9(4), 9(13.1) and 9(13.2).

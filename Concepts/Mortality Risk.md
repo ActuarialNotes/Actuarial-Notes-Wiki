@@ -1,15 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:a05224e523ea42a431f3c7853e6a892a71eded2ae2284eff7a01fe7f1b929d19
   sources:
     - "OSFI LICAT 2025, ch. 6, sections 6.1-6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk (sha256 af7d21da7ad0e7f016667d5c80c2a39a1f4eb93b8092bf0b614ab8d9f6fc8bb4)"
     - "Milliman, Diversification of longevity and mortality risk (2016), PDF pp. 20-21 and correlation table — https://media.milliman.com/v1/media/edge/images/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/importedfiles/uploadedFiles/insight/2016/Diversification-longevity-mortality-risk.pdf (sha256 af493ebcb8b4546bfc32f769e94d558a8900066e813ae74185f950ad229106ba)"
     - "SOA, Economic Capital for Life Insurance Companies (2016), p. 26 — https://www.soa.org/globalassets/assets/files/research/projects/research-2016-economic-capital-life-insurance-report.pdf (sha256 a017087358c5fdda6cb39344b052e28a4af2ad6ffeab9a8a4bcb8efda3e880a7)"
-  open_findings: 0
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, longevity and mortality, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "CIA, 2024 Canadian Pensioner Mortality Research Project (March 2026), sections 2.3.3 and 3.4.1 (higher pension amounts, lower mortality), sha256:3d220409930741316c65160d3304c45268281573c499b4bfa704e02e74950c60 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=812883&fid=812884"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Mortality Risk.md
 ---

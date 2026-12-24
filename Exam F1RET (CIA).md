@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4722c20bd778c6091aa85551fb3af6524a1baa29b2b0c7375c75e35320541f82
+  content_hash: sha256:62402924dcd863b5e5016aabd36059ab74e23e07cbde9b746f2eab7ed19c79a0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -131,7 +131,7 @@ verification:
 >    - j. [[Plan Registration Rule|Plan registration rules]];
 >    - k. [[Registered Plan Limits|Limits on registered defined benefit plan benefits]];
 >    - l. [[Permissible Distribution|Permissible distributions]] and transfers;
->    - m. Deductibility of contributions;
+>    - m. [[Income Tax Act#Employer contributions|Deductibility of contributions]];
 >    - n. [[Allowable Surplus|Allowable surplus]];
 >    - o. [[Phased Retirement|Phased retirement]];
 >    - p. [[Shared-Risk Pension Plan|Shared-risk plans]];
@@ -157,7 +157,7 @@ verification:
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)
 > 10. Describe and apply the techniques used in the development of going-concern [[Actuarial Assumptions|economic and demographic assumptions]]. (C5)
-> 11. Calculate and develop [[Incremental Cost|incremental cost]] on a [[Hypothetical Wind-Up Valuation|hypothetical wind-up]] or [[Solvency Valuation|solvency basis]], [[Sensitivity Analysis|sensitivity analysis]], and [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
+> 11. Calculate and develop [[Solvency Valuation#Incremental cost|incremental cost]] on a [[Hypothetical Wind-Up Valuation|hypothetical wind-up]] or [[Solvency Valuation|solvency basis]], [[Sensitivity Analysis|sensitivity analysis]], and [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
 > 12. Outline and apply CIA Guidance on [[Asset Valuation Method|Asset Valuation Methods]]. (C3)
 > 13. Interpret and apply [[Standards of Practice|CIA Consolidated Standards of Practice]], [[Educational Note|educational notes]], and guidance provided by relevant CIA committees. (C3)
 

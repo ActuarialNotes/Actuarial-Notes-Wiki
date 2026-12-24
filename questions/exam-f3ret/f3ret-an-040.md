@@ -11,12 +11,13 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:f8cabb42daff76a8d24d42a58664df672ad9da9f694c4f6b231ac4dc459d4bf1
-  sources: []
+  sources:
+    - "Gyourko, Real Estate Returns in Public and Private Markets (Wharton Zell/Lurie Real Estate Center), PDF pp. 4-7, sha256:a16b253807b239bd6485eee1aaad2cb23f2b071153c23706c6982851eb03bf2d — https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/470.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-040.md

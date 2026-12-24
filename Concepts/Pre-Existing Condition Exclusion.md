@@ -3,8 +3,8 @@ verification:
   status: stale
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:c10f210740fcd6f7cb4a5e2160603bba1ddd787ff2a15b1df0be80508f3ac43c
+  last_checked_by: agent:validate-chk2-f2gb
+  content_hash: sha256:8df20140de983d839516f90eae9e072f90e1089d21b072537d69626fa107ee7e
   sources:
     - "CUPE Local 399, group policy 813823, LTD limitations, item 5(a), sha256:43fe68978c6a7516717d5e228cfa127565c6ccd108c975df1a8dbde3e8006e78 — https://399.cupe.ca/wp-content/uploads/sites/45/2023/10/813823-Policy-1.pdf"
     - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, section 311, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
@@ -59,7 +59,7 @@ The rules are set by province. In Ontario:
 - Section 311 of the *Insurance Act* stops an insurer from relying on a general pre-existing condition clause for a loss or a disability that begins after the person's cover has been in force for two years, except for fraud. It can't rely on the clause either if the condition was disclosed in the application.
 - Section 25 of the *Human Rights Code* allows a reasonable and genuine distinction in an employee disability or life plan because of a pre-existing disability that substantially increases the risk.
 
-In Québec, article 2417 of the *Civil Code* prevents an insurer from excluding or reducing accident or sickness cover because of a condition disclosed in the application, unless a clause names the condition. If the condition wasn't disclosed, a general clause works only when the condition appears within the first two years of the insurance. Group members are often insured without an application about their health, so they usually disclose nothing. Neither limit protects a person who commits fraud.
+In Québec, article 2417 of the *Civil Code* prevents an insurer from excluding or reducing accident or sickness cover because of a condition disclosed in the application, unless a clause names the condition. If the condition wasn't disclosed, a general clause works only when the condition appears within the first two years of the insurance. A group plan can insure an employee up to a set amount without evidence of health. That employee has disclosed nothing, so the two-year rule is the one that applies. Neither limit protects a person who commits fraud.
 
 ## Other ways to limit the same risk
 

@@ -14,14 +14,14 @@ wiki_link:
   - Concepts/Risk+Measure
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:8be47525091924c5070552e032876e3b3547041f39db8096a0660d7217045804
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q7.md
 ---

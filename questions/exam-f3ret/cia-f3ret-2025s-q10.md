@@ -13,15 +13,15 @@ wiki_link:
   - Concepts/Risk+Appetite
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:68b517df73f1b890f8403f8c758e85b0083ddbf8b06f5cf94634fa7590dd9a28
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 4, p. 7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q10.md
 ---

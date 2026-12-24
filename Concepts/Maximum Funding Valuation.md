@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:42b56f29c8e38d47d136237783a1dc89a1032369551a8a6eebfa93df8f1083b5
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8515(5)-(8), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "Justice Canada, Income Tax Act, 147.2(2)(d), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Actuarial Bulletin No. 2, eligible employer contributions; Appendix 1, sha256:0ee84afb5b94e898c8779437d7b852e83dbad400e77872e78ae45e0df1227442 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/bulletins/actuarial-bulletin-2.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Maximum Funding Valuation.md

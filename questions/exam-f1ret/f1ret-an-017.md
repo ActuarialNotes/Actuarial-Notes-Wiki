@@ -1,0 +1,59 @@
+---
+id: "f1ret-an-017"
+exam: "Exam F1RET"
+topic: "Life Income Fund"
+learning_objective: "Pension legislation"
+difficulty: hard
+type: multi-part
+bloom: evaluate
+wiki_link:
+  - Concepts/Life+Income+Fund
+  - Concepts/Registered+Retirement+Income+Fund
+  - Concepts/Decumulation
+  - Concepts/Spousal+Protection
+points: 9
+---
+
+Helen is 65 and has just left her employer, with \$420,000 in a defined contribution pension account in Ontario. It is locked in. She also has \$160,000 in her own registered retirement savings plan. Her spouse is 58, has no pension and is in good health. Helen has a serious heart condition. She has asked how to turn the savings into income.
+
+## Part a (3 points)
+
+Compare a life annuity with a life income fund (LIF) for the locked-in \$420,000. Cover longevity, flexibility and the amount left at death.
+
+### Explanation
+
+**Sample answer**
+
+| | Life annuity | LIF |
+|:--|:--|:--|
+| Longevity | The insurer pays for life. | Helen bears the risk, although the yearly maximum slows the fund's decline. |
+| Flexibility | The payments are fixed at purchase and can't be changed. | She chooses an income each year between the minimum and the maximum, and chooses the investments. |
+| At death | It pays what the chosen form gives. A single life annuity pays nothing. | The balance goes to her spouse. |
+
+## Part b (2 points)
+
+What protection does the law give Helen's spouse if Helen chooses a life annuity?
+
+### Explanation
+
+**Sample answer**
+
+- An annuity bought with pension money must be a joint and survivor annuity that continues at least 60% to the spouse.
+- Helen can choose another form only if her spouse waives the right in writing, within the 12 months before payments start.
+
+## Part c (4 points)
+
+Recommend a plan for both accounts. Support it with the couple's circumstances, and name the main risk that remains.
+
+### Explanation
+
+**Sample answer**
+
+- Put the locked-in money in a LIF. Helen's health makes a level annuity on her life alone poor value, since the price assumes average mortality. The balance left at her death goes to a spouse who may live another 30 years or more.
+- Move the savings plan to a registered retirement income fund (RRIF) only when income is needed. It has no maximum, so it can pay irregular costs that the LIF's limit won't allow. She can elect to base the minimum on her spouse's age, which lowers the withdrawals she is forced to take.
+- Consider an annuity on the spouse's life later, after Helen's death, to cover basic expenses.
+- The main risk left is that poor returns or a long life for the spouse exhaust the funds. A cautious withdrawal rate and a yearly review reduce it.
+
+A joint and survivor annuity for part of the money also earns full credit if the answer explains that the survivor's income, and not Helen's, is what makes it worthwhile.
+
+Source: [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), sections 44 and 46; [Regulation 909](https://www.ontario.ca/laws/regulation/900909) (Ontario), section 22 and Schedule 1.1; [Income Tax Act](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/), section 146.3.

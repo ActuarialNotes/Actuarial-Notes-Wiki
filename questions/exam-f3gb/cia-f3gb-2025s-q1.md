@@ -15,14 +15,14 @@ wiki_link:
   - Concepts/Asset-Liability+Management
 points: 10
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3gb
+  last_checked_by: agent:validate-chk2-f3gb
   content_hash: sha256:ee67ec29bcc625e8f5da3db1dcad34fa9180f953aad58807e9aeeed29ef76a29
   sources:
     - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q1.md
 ---

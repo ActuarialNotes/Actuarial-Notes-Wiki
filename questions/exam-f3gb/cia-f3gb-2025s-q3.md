@@ -14,15 +14,15 @@ wiki_link:
   - Concepts/Retiree+Group+Benefits
 points: 10
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3gb
+  last_checked_by: agent:validate-chk2-f3gb
   content_hash: sha256:be67651331acc954af8e019f52d6b8b74866d272c3d2048c652a0271e7a560f8
   sources:
     - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
     - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance premiums, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q3.md
 ---

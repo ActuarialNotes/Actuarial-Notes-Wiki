@@ -11,12 +11,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:18e434d94c85c7e9e99d7b3be3c63020f6bfe5267b5f152d726d461998945944
-  sources: []
+  sources:
+    - "Huang & Lalani, Corporate Pension Risk Management and Corporate Finance (SOA, 2015), pp. 9, 14, sha256:a65dd876e022aa509512ea026b66de0f4423835b23a6056f346594ddbc32ddf7 — https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-041.md

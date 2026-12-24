@@ -25,3 +25,22 @@ created: 2026-12-24
 - source_rank: 1
 - applied: false
 - fingerprint: 692b9cf17aa4
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The note on part b says it.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Worked from the paper and workbook before the note was read. Workbook C34 is SUM, C33 and C35 SUMPRODUCT. Recomputed: level 989,481.51, volatility 1,394,041.74, catastrophe 139,404.17, total 2,390,476.12. LICAT 6.1 gives 5.3% for Canada, which lowers the total by 0.09%. LICAT 6.4.1 applies the level shock only above a 12-month guarantee.
+- sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6 and 6.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025; OSFI, LICAT 2025, chapter 6, sections 6.1 and 6.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk

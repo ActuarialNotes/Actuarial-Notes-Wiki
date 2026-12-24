@@ -119,3 +119,45 @@ created: 2026-12-24
 - proposed_action: Add: 'It can be deducted only as part of the policy reserve, to the extent that the liabilities in Regulations 1400(3) and 1404(3) include it.'
 - applied: false
 - fingerprint: 9ca229753752
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- resolves: F-004
+- status: resolved
+- note: The rewritten note on part c limits 1401(1)(c.1) to the investment income tax base and bases the deduction on Regulations 1404(3) and 1400(3). Read against the Act and the Regulations by an agent that proposed none of the wording.
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- resolves: F-005
+- status: resolved
+- note: The note on b(ii) now ends with the policy reserve.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Parts b(ii) and c worked from the paper, the Act and the Regulations before the notes were read, then each sentence of both notes judged. 1401(1) applies only for section 307 and subsection 211.1(3); (c.1) covers group life only; 25% of 5,000 is 1,250, so life gives 250. 1404(3) and 1400(3) start from the liabilities for remaining coverage and incurred claims, for taxation years that begin after 2022 (2022, c. 19, ss. 78 and 80). The definition in 138(12) leaves out amounts payable already deducted, so the reserve and subsection 140(1) don't count a refund twice. The published 650 is MIN(650, 0.25 x 13,000) in the workbook. Parts a and d unchanged since the last check.
+- sources_checked: CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf; CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf; CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx; Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf; Fall Economic Statement Implementation Act, 2022 (S.C. 2022, c. 19), sections 78 and 80, sha256:d690e14607d1639536f9eac63eda3d1c8424fb30a36753861044922309ab75d6 — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-32/royal-assent
+
+## [C-004] Sources this pass carried from the last one
+- entry_type: comment
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- note: The SOA GH 201-C solutions are listed because the note on part a rests on them. I opened the file and its hash matches, but I did not judge part a against it: that is the earlier checkers' work. My pass covers parts b(ii), c and d.
+
+## [C-005] Why the SOA solutions are listed
+- entry_type: correction
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- note: My last comment gave the wrong reason. The SOA GH 201-C solutions, p. 173, are the earlier checker's second source for the refund test in b(ii), not for part a. I have now read the page: a deduction for experience rating refunds that during the year or the 12 months after it were paid, credited or applied. It agrees with the note on b(ii).

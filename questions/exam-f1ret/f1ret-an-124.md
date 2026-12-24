@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Employee+Profit-Sharing+Plan
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:98c589f08aa617a3d64e01540f267a6d93c51111f0afd8b02d4d3b88e48a6cb1
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 144(3), (5)-(7), 207.8, 8(1)(o.2), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-124.md

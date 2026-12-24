@@ -5,12 +5,13 @@ verification:
   status: stale
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:14daddd519c82d8266e6008ba74654768a7d5182fc3543f14ef33b9726698e6a
+  last_checked_by: agent:validate-chk2-f2gb
+  content_hash: sha256:50ddc1d251463ed9c0ba0f7eb0afc518a572f6a1b4a61b88ca3d93ea04471945
   sources:
     - "OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
     - "OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+    - "OSFI, LICAT 2025, chapter 6, sections 6.2.2, 6.4.1, 6.4.3 and 6.6.1, read 2026-12-24, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/LICAT.md
@@ -95,7 +96,7 @@ Group contracts are measured with the same formula, and the shocks reflect short
 
 | Risk | What applies to group business |
 | :--- | :--- |
-| Mortality | Volatility and catastrophe of the coming year's deaths |
+| Mortality | Volatility and catastrophe of the coming year's deaths. If rates are guaranteed for more than 12 months, a permanent increase in deaths is added for the later years |
 | Morbidity, active lives | More claims than expected in the coming year: 25% more disability claims, 15% more medical and 20% more dental. If rates are guaranteed for more than 12 months, a permanent increase in claims is added |
 | Morbidity, disabled lives | Claims last longer: termination rates 25% lower for disability income and 30% lower for waiver of premium |
 | Expense | 20% higher in the first year and 10% after |

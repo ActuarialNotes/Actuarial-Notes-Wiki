@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Pension+Adjustment
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:6190eea637103d40305f6b68ada5e9c50a766534e24b7f19950755004e814a66
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 146(1), (5), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Guide T4130, Employers' Guide: Taxable Benefits and Allowances, registered retirement savings plans, sha256:883a537b5bef3aee5d7e52d4c2fd6fef21a6a519e0b004f340ae9a32a35e5faa — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-144.md

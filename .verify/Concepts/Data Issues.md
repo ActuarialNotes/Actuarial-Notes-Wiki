@@ -22,3 +22,27 @@ created: 2026-10-10
 - status_set: in_review
 - checks_run: The section on life insurance data was checked: the five steps are in the educational note, the proxies in B-15, the 2.7 factor in the LICAT, and $4.24, $11.4, $3.51 and $9.5 million and the 21% recomputed. The page's older text was not checked in this pass, so the page stays in review.
 - sources_checked: CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694; OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6.2.2.1, 6.2.4 and 6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk
+
+## [F-001] 'The actuary's usual checks' has no source
+- entry_type: finding
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Pension section, the numbered list
+- claim: The actuary's usual checks are: … a comparison of contributions and pensions paid with the fund's financial statements …
+- evidence: Rank 1: OSFI's guide for actuarial reports, section 2.5, asks for a reconciliation of membership by category from the previous report and for the tests done on the data's accuracy. That supports item 1 and the idea of tests; it doesn't list items 2 to 4.
+- source_rank: 1
+- proposed_action: Cite OSFI section 2.5 for item 1 and introduce the rest as examples: "Tests an actuary can run include".
+- applied: false
+- fingerprint: 25642426e81f
+
+## [C-003] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: New pension section read against Appendix A and OSFI's guide; example recomputed. Older text not fully sourced, so the page stays in review
+- sources_checked: CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694; OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management; OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6.2.2.1, 6.2.4 and 6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, operational risk, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101; OSFI, Preparation of Actuarial Reports for Defined Benefit Pension Plans, section 2.5 Membership Data, pp. 10-12, sha256:666119c19415cf15724f6cbd8a8ad85ffac2f582a5025f786ba5e8751e6192cc — https://www.osfi-bsif.gc.ca/en/print/pdf/node/1432

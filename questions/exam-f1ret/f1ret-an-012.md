@@ -1,0 +1,52 @@
+---
+id: "f1ret-an-012"
+exam: "Exam F1RET"
+topic: "Fifty Percent Rule"
+learning_objective: "Pension legislation"
+difficulty: medium
+type: multiple-choice
+bloom: analyze
+wiki_link:
+  - Concepts/Fifty+Percent+Rule
+  - Concepts/Pension+Indexation
+  - Concepts/Employee+Contribution
+answer: "B"
+points: 1
+---
+
+Four members leave contributory defined benefit plans on the same day. None made voluntary contributions, and all service was after the 50% rule began.
+
+| Member | Plan | Contributions with interest | Commuted value |
+|:--|:--|--:|--:|
+| I | Ontario | \$70,000 | \$150,000 |
+| II | Ontario | \$48,000 | \$80,000 |
+| III | Federal. Deferred pensions are indexed at 75% of the rise in CPI less 1%. | \$55,000 | \$90,000 |
+| IV | Federal. Deferred pensions aren't indexed. | \$52,000 | \$95,000 |
+
+For which members does the law require an excess to be paid out or added to the pension?
+
+- A) II only
+- B) II and IV only
+- C) II, III and IV only
+- D) III and IV only
+- E) I, II, III and IV
+
+## Explanation
+
+The excess is the contributions with interest above half of the commuted value.
+
+- **I.** Half is \$75,000, which is more than \$70,000. There is no excess.
+- **II.** Half is \$40,000, so the excess is \$8,000. Ontario pays it out.
+- **III.** Half is \$45,000 and the contributions are \$10,000 above it. But the federal act exempts a plan that indexes deferred pensions by at least 75% of the increase in the CPI less 1%, so nothing is owed.
+- **IV.** Half is \$47,500, so the excess is \$4,500. It increases the pension under the federal act.
+
+The answer is **B**.
+
+**Why not the others**
+
+- **A** forgets that the federal act has the rule too.
+- **C** misses the exemption for indexed deferred pensions.
+- **D** treats the rule as federal only, and misses the exemption.
+- **E** compares contributions with something other than half of the commuted value. Member I's contributions are under half.
+
+Source: [Pension Benefits Standards Act, 1985](https://laws-lois.justice.gc.ca/eng/acts/P-7.01/), section 21; [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), section 39.

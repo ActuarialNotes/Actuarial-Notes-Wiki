@@ -12,12 +12,14 @@ wiki_link:
 answer: "1-B, 2-C, 3-D, 4-A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:e6dc021ea465389ea0c4d9da66e86df2f6cf69e71454d2652ef0dab89ff7fe32
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 147.1(2)-(3), (11)-(13), 147.2(2), 172(3), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Guide T4099, Registered Pension Plans, responsibilities, registration, returns, sha256:c96ad418b1d47f7331b076dbf3c298a156524f6838425dedd219a173719fa1db — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4099/registered-pension-plan-guide.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-102.md

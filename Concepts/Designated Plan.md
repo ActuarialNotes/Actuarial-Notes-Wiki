@@ -1,12 +1,15 @@
 ---
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4814d49e96b05daa83504e4891a53c37e20e77f85f8e2d740918e82254e96105
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:1dff195a940852614bc02f0fd414c15be571ccb2524772d94b3f64073171caa5
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8515(1)-(4), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "Canada Revenue Agency, MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE (December 1, 2026), table of limits, sha256:54c470f7c3bacd648baea3c25dd51dbcea69f142daf94393934ca02014ae56c3 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
+    - "Canada Revenue Agency, Newsletter 21-1, Additional Conditions Applicable to Individual Pension Plans and Designated Plans, conditions 1 and 2, sha256:8ebfdbdeed518bfa010b339db20b7f7cf83df6900d71ef9f089a88ffee7cb807 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/newsletters-technical-manual/no-21-1.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Designated Plan.md
 ---
@@ -31,6 +34,7 @@ The credits are the defined benefit [[Pension Adjustment|pension credits]] for t
 
 - **The 60% allowance.** An existing plan that wasn't over 50% the year before becomes designated only if the share goes over 60%. A short-lived change in staff doesn't count.
 - **Carry-over.** A designated plan stays designated the next year, whatever the share, unless the Minister waives the rule.
+- **Deemed designation.** Since March 2021 the Canada Revenue Agency also counts money purchase credits for a plan that has given defined benefit past service to specified individuals. If the plan would be designated with defined benefit and money purchase credits counted together, the funding limits apply to it ([Newsletter 21-1](https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/newsletters-technical-manual/no-21-1.html)). This catches a plan that pays for past service with defined benefits and for current service with money purchase contributions.
 
 > [!example]- What is the plan's status in each year? {Example}
 > The share was 46% in 2023, 57% in 2024, 55% in 2025 and 44% in 2026. The plan began in 2015 and had never been designated.

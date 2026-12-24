@@ -27,3 +27,22 @@ created: 2026-12-24
 - proposed_action: Add a note that says what is missing: the capital market line holds efficient portfolios only, and the single stocks lie below it but can lie on the security market line.
 - applied: false
 - fingerprint: fed41babe8d4
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The note places both portfolios on the security market line from the published CAPM returns and says why the CML needs the standard deviations. Re-derived from the paper: expected 10% and 12.5% against 13% and 9%.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Worked each part from the paper before reading our note; arithmetic recomputed; answers compared with the paper and sample solutions
+- sources_checked: CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707

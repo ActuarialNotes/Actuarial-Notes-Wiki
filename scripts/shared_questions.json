@@ -5564,8 +5564,8 @@
     "objective": "Risk categories and risk identification",
     "concepts": [
      "Risk Taxonomies",
-     "ALM Risk",
-     "Regulatory Risk"
+     "Regulatory Risk",
+     "Risk Identification"
     ]
    },
    "cp351-qfiirm-2020f-q5": {
@@ -5582,12 +5582,6 @@
      "Political Risk",
      "Regulatory Risk",
      "Mortality Risk"
-    ]
-   },
-   "discda-an-235": {
-    "objective": "Mathematics of financial risks",
-    "concepts": [
-     "Predictive Analytics"
     ]
    },
    "discrm-an-001": {
@@ -5644,12 +5638,6 @@
      "Risk Taxonomies"
     ]
    },
-   "discrm-an-025": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Identification"
-    ]
-   },
    "discrm-an-026": {
     "objective": "Risk categories and risk identification",
     "concepts": [
@@ -5660,12 +5648,6 @@
     "objective": "ERM concept, framework, and process",
     "concepts": [
      "Risk Assessment"
-    ]
-   },
-   "discrm-an-262": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Business Strategy"
     ]
    },
    "f3ila-an-011": {
@@ -5765,13 +5747,6 @@
      "Cash Flow Matching"
     ]
    },
-   "inv101-2025nov-q7": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Rating Agency",
-     "Credit Risk"
-    ]
-   },
    "inv101-2026jul-q6": {
     "objective": "Investment risk management",
     "concepts": [
@@ -5810,14 +5785,6 @@
     "concepts": [
      "Investment Policy Statement",
      "Market Risk"
-    ]
-   },
-   "ret101-2026jul-q7": {
-    "objective": "Pension plan de-risking",
-    "concepts": [
-     "Plan Design",
-     "Longevity Risk",
-     "Mortality Risk"
     ]
    },
    "ret101-2026mar-q2": {
@@ -5864,15 +5831,15 @@
     "objective": "Risk categories and risk identification",
     "concepts": [
      "Demographic Risk",
-     "Plan Sponsor Risk"
+     "Plan Sponsor Risk",
+     "Plan Design"
     ]
    },
    "ret101-retda-2023f-q9": {
     "objective": "Pension plan de-risking",
     "concepts": [
      "Pension Indexation",
-     "Plan Sponsor Risk",
-     "ALM Risk"
+     "Plan Sponsor Risk"
     ]
    },
    "ret101-retda-2023s-q5": {
@@ -6543,12 +6510,261 @@
    }
   },
   "Exam F1RET": {
+   "f3ret-an-014": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Shared-Risk Pension Plan"
+    ]
+   },
+   "f3ret-an-015": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Shared-Risk Pension Plan",
+     "Ancillary Benefit"
+    ]
+   },
+   "f3ret-an-016": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Shared-Risk Pension Plan"
+    ]
+   },
+   "f3ret-an-023": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Margin for Adverse Deviations"
+    ]
+   },
+   "f3ret-an-024": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Margin for Adverse Deviations"
+    ]
+   },
+   "f3ret-an-026": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Plausible Adverse Scenario"
+    ]
+   },
+   "f3ret-an-027": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Plausible Adverse Scenario"
+    ]
+   },
+   "ret101-2025nov-q6": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Target Benefit Plan",
+     "Ancillary Benefit"
+    ]
+   },
+   "ret101-an-002": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Ancillary Benefit"
+    ]
+   },
+   "ret101-an-006": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Commuted Value",
+     "Portability"
+    ]
+   },
    "ret101-an-008": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
      "Tax Treatment of Retirement Plans",
      "Plan Design",
      "Registered Plan Limits"
+    ]
+   },
+   "ret101-retda-2020f-q11": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Target Benefit Plan"
+    ]
+   },
+   "ret101-retda-2022f-q10": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Target Benefit Plan",
+     "Defined Benefit Plan",
+     "Defined Contribution Plan"
+    ]
+   },
+   "ret101-retda-2022f-q4": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Hybrid Plan",
+     "Defined Benefit Plan"
+    ]
+   },
+   "ret101-retda-2022f-q7": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Multi-Employer Plan"
+    ]
+   },
+   "ret101-retda-2022f-q8": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Hybrid Plan",
+     "Defined Benefit Plan",
+     "Defined Contribution Plan"
+    ]
+   },
+   "ret101-retdac-2020f-q3": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Plan Sponsor"
+    ]
+   },
+   "ret101-retdac-2022f-q11": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Decumulation",
+     "Pension Disclosure Requirements"
+    ]
+   },
+   "ret201-2026mar-q6": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Entry Age Normal Cost Method",
+     "Traditional Unit Credit Method",
+     "Individual Level Premium Cost Method",
+     "Actuarial Cost Method",
+     "Normal Cost"
+    ]
+   },
+   "ret201-retfrc-2020f-q2": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Entry Age Normal Cost Method",
+     "Normal Cost",
+     "Actuarial Accrued Liability",
+     "Actuarial Gain and Loss"
+    ]
+   },
+   "ret201-retfrc-2020f-q8": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Traditional Unit Credit Method",
+     "Projected Unit Credit Method",
+     "Normal Cost",
+     "Actuarial Accrued Liability",
+     "Actuarial Cost Method"
+    ]
+   },
+   "ret201-retfrc-2021f-q6": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Attained Age Normal Cost Method",
+     "Normal Cost",
+     "Actuarial Accrued Liability",
+     "Actuarial Gain and Loss"
+    ]
+   },
+   "ret201-retfrc-2022s-q9": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Individual Level Premium Cost Method",
+     "Actuarial Gain and Loss",
+     "Normal Cost"
+    ]
+   },
+   "ret201-retfrc-2023s-q3": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Going-Concern Valuation",
+     "Actuarial Gain and Loss",
+     "Projected Unit Credit Method"
+    ]
+   },
+   "ret201-retfrc-2023s-q5": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Aggregate Cost Method",
+     "Normal Cost"
+    ]
+   },
+   "ret201-retfrc-2024f-q4": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Projected Unit Credit Method",
+     "Individual Level Premium Cost Method",
+     "Actuarial Cost Method"
+    ]
+   },
+   "ret301-2025nov-q2": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Funding",
+     "Solvency Valuation",
+     "Plan Amendment"
+    ]
+   },
+   "ret301-2025nov-q5": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Plan Merger and Spin-Off",
+     "Pension Disclosure Requirements"
+    ]
+   },
+   "ret301-2025nov-q6": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Contribution Holiday",
+     "Funding",
+     "Solvency Valuation"
+    ]
+   },
+   "ret301-2025nov-q7": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Hypothetical Wind-Up Valuation"
+    ]
+   },
+   "ret301-2026mar-q1": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Actuarial Assumptions"
+    ]
+   },
+   "ret301-2026mar-q5": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Solvency Valuation"
+    ]
+   },
+   "ret301-2026mar-q6": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Plan Amendment",
+     "Contribution Holiday",
+     "Pension Regulatory Filings"
+    ]
+   },
+   "ret301-an-002": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Standards of Practice"
+    ]
+   },
+   "ret301-an-003": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Standards of Practice"
+    ]
+   },
+   "ret301-an-004": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Standards of Practice",
+     "Actuarial Communication",
+     "Actuarial Assumptions"
     ]
    },
    "ret301-retdac-2020f-q10": {
@@ -6580,6 +6796,14 @@
      "Plan Design"
     ]
    },
+   "ret301-retfrc-2020f-q10": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Plan Member Rights",
+     "Termination Benefit",
+     "Solvency Valuation"
+    ]
+   },
    "ret301-retfrc-2020f-q11": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
@@ -6599,6 +6823,14 @@
      "Registered Plan Limits"
     ]
    },
+   "ret301-retfrc-2021f-q2": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Commuted Value",
+     "Plan Termination",
+     "Plan Member Rights"
+    ]
+   },
    "ret301-retfrc-2021f-q5": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
@@ -6613,6 +6845,12 @@
      "Pension Adjustment"
     ]
    },
+   "ret301-retfrc-2021s-q5": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Actuarial Valuation Report"
+    ]
+   },
    "ret301-retfrc-2021s-q6": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
@@ -6620,11 +6858,31 @@
      "Past Service Pension Adjustment"
     ]
    },
+   "ret301-retfrc-2021s-q8": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Commuted Value",
+     "Plan Member Rights"
+    ]
+   },
    "ret301-retfrc-2022f-q4": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
      "Pension Adjustment",
      "Pension Adjustment Reversal"
+    ]
+   },
+   "ret301-retfrc-2022f-q5": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Hypothetical Wind-Up Valuation",
+     "Actuarial Assumptions"
+    ]
+   },
+   "ret301-retfrc-2022f-q8": {
+    "objective": "Retirement benefits and pension mathematics",
+    "concepts": [
+     "Actuarial Equivalence"
     ]
    },
    "ret301-retfrc-2022s-q2": {
@@ -6635,12 +6893,47 @@
      "Registered Retirement Savings Plan"
     ]
    },
+   "ret301-retfrc-2022s-q6": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Actuarial Assumptions"
+    ]
+   },
+   "ret301-retfrc-2023f-q2": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Asset Valuation Method",
+     "Solvency Valuation",
+     "Funding"
+    ]
+   },
    "ret301-retfrc-2023s-q1": {
     "objective": "Income tax legislation and regulation",
     "concepts": [
      "Income Tax Act",
      "Permissible Benefit",
      "Registered Plan Limits"
+    ]
+   },
+   "ret301-retfrc-2024f-q2": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Plan Merger and Spin-Off",
+     "Pension Regulatory Filings"
+    ]
+   },
+   "ret301-retfrc-2024f-q5": {
+    "objective": "Pension legislation",
+    "concepts": [
+     "Plan Termination",
+     "Plan Member Rights"
+    ]
+   },
+   "ret301-retfrc-2024f-q7": {
+    "objective": "Professionalism and standards of practice relative to plan funding",
+    "concepts": [
+     "Actuarial Communication",
+     "CIA Rules of Professional Conduct"
     ]
    }
   }

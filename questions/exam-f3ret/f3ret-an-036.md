@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Risk+Capacity
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:28dd03fee324cd4c019f378b866db30fba5470ef33f7e51aa863efdd883c7e05
-  sources: []
+  sources:
+    - "CIA, Risk Appetite practice resource document (November 2021), section 5.1, liquidity requirements, sha256:6385094e6fb8cdc32c39ab9a712e53f46f180ed7abe1249423cf2924ee56119c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35931&fid=16289"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 7.5, liquidity risk of leverage; Appendix A, liquidity, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-036.md

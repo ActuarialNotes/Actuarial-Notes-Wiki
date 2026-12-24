@@ -6,7 +6,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Done on this branch
 
-- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA and F1GB.
+- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB and F3GB.
 - The question bank downloads one exam at a time (`quiz/src/lib/questionBanks.ts`, `questionIndex.ts`,
   `parsedQuestions.ts`).
 
@@ -19,8 +19,8 @@ item here when it is done, and delete the file when none is left.
 
 ## Next, in order
 
-1. **The other CIA papers**, at most four exams at once: F2GB, F3GB, F3RET and F1RET
-   (being written), then F2RET, F1FIE, F2FIE and the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
+1. **The other CIA papers**, at most four exams at once: F3RET, F1RET, F2RET and F1FIE
+   (being written or checked), then F2FIE and the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
    three questions a concept (borrow through `scripts/shared_questions.json`, then write), then a fact
    check by an agent that wrote none of it. `publication_readiness.py --beta <exam>` counts what is left.
 2. **Exam 6U**: fact check paused at 275 of 372. Open majors: `cas6u-2015s-q17`, `cas6u-2015s-q20`
@@ -31,8 +31,7 @@ item here when it is done, and delete the file when none is left.
 ## Checking the CIA papers: answers to doubt
 
 F1RET 4e, 6c, 7c, 7d(i), 9d. F2RET 1a, 1d(ii), 7c(i), 7d, 8c(ii). F3RET 1c, 4e(i), 6d(ii), 7a.
-F2GB 3c, 10d.
-F3GB 4c(ii). Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
+Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 
 ## For a person to read
 

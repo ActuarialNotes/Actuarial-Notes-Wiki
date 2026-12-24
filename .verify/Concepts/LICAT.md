@@ -36,3 +36,43 @@ created: 2026-12-24
 - proposed_action: Add: 'If rates are guaranteed for more than 12 months, a permanent shock is added.' Add 30% for waiver of premium.
 - applied: false
 - fingerprint: 3a00af5eb589
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The morbidity rows now have the permanent shock for guarantees over 12 months and 30% for waiver of premium.
+
+## [F-002] The mortality row has the same gap for longer guarantees
+- entry_type: finding
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Group insurance in LICAT, mortality row
+- claim: Group mortality has the volatility and catastrophe of the coming year's deaths.
+- evidence: Section 6.2.2 applies level risk to all individual and group life products, less the part for the first year. With a guarantee of a year or less nothing is left, but with a longer one a permanent shock applies from the second year. The morbidity row now says this for claims and the mortality row does not.
+- proposed_action: Add to the mortality row: "If rates are guaranteed for more than 12 months, a permanent increase in deaths is added for the later years".
+- applied: false
+- fingerprint: 57c53038132f
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Changed morbidity rows read in sections 6.4.1 and 6.4.3: first-year shocks of 25%, 15% and 20% for group disability, medical and dental; the level shock for active lives only where the guaranteed rate period exceeds 12 months; termination shocks of 25% for DI, LTD and STD and 30% for waiver of premium. Expense shock 20% then 10%. 120.0%, 5.1 and 122.3% recomputed. The rest has not changed.
+- sources_checked: OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements; OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025; OSFI, LICAT 2025, chapter 6, sections 6.2.2, 6.4.1, 6.4.3 and 6.6.1, read 2026-12-24, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk
+
+## [C-004] Sources this pass carried from the last one
+- entry_type: comment
+- author: agent:validate-chk2-f2gb
+- run_id: 2026-12-24T04:44Z/e5e5
+- date: 2026-12-24
+- note: I opened chapter 6. Its page now has a different hash from the one listed first, so both are listed. Chapter 1 and the third source were read in earlier passes, for passages that have not changed, and I did not reopen them.

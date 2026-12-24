@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:da8cc64c8d68ffcf45a53a383eb87328f36bae375977279e620c55d6400bd189
   sources:
     - "Ratliff-Crain, Van Oort, Bagrow, Koehler & Tivnan, Revisiting Cont's Stylized Facts for Modern Stock Markets (arXiv 2311.07738), list of the facts and results for each, sha256:b496e23411069a9643fcc75ed3ccbf680d6da48196486454e2d8489bf53200fb — https://arxiv.org/pdf/2311.07738"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Financial Time Series.md
 ---

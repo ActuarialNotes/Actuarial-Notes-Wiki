@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:3aceac06f7dc4eb52c251a2f7cc5a98c4f4c2c2b1e894990445f02bf26af29f1
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8502(g), (h), (i), (i.2), 8514, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Permissible Funding Arrangement.md

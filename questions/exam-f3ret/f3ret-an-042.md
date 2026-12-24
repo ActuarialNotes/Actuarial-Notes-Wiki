@@ -11,12 +11,14 @@ wiki_link:
 answer: "1B 2D 3A 4C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:15e41f3fbd469c445d60987d8a86c0ed203d6c721bbecec261a304ea99cc864c
-  sources: []
+  sources:
+    - "OSFI, LICAT 2025, chapter 6, level risk (misestimation) and volatility risk (random fluctuations) — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
+    - "IAA, Note on Enterprise Risk Management for Capital and Solvency Purposes, emerging risks and risk tolerance, PDF pp. 41-42, 59-60, sha256:df5d8adc95bf28ef134f5356304d72cf90a5822d1462b269e1d1722d63127e20 — https://actuaries.org/app/uploads/2025/04/Note_on_ERM.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-042.md

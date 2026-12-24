@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Executive+Retirement+Plan
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:d2ddc99211b9a28a996ccd7537aa82036efecb4a6fb6037124fa0a009084423a
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 207.5(1) \"excluded contribution\", \"refundable tax\", \"specified arrangement\", 207.71, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-142.md

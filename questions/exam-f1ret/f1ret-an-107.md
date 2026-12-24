@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Income+Tax+Act
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:fc2bee34cc92870acecda828b681ef24b987881c23e2f2c49d85322060d6755e
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8502(g), (h), (i), (i.2), 8514, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-107.md

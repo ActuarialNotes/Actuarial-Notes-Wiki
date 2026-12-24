@@ -3,10 +3,10 @@ aliases:
   - Taxable Income
   - US Company Tax Rule
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk2-f2gb
   content_hash: sha256:89c5b15463f34376aa022671e9548d0c24b067788ee759d9be16c2af1f6d130c
   sources:
     - "Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
@@ -16,7 +16,7 @@ verification:
     - "26 U.S.C. section 848(a) and (c), sha256:0dee3f59b99d57d067a71197c568a3aa94fb869c5aa23531429c58e0ec4efdba — https://www.law.cornell.edu/uscode/text/26/848"
     - "26 U.S.C. section 812, company share, sha256:bfdbcec2769903abf487404fb2d1285a9d31d85abcd14aee08e978d0bdb3a206 — https://www.law.cornell.edu/uscode/text/26/812"
     - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), sections 1, 2.2, 2.6 and 4 and appendix, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Life Insurance Company Taxation.md
 ---

@@ -26,3 +26,22 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Solved before the answer was read, and the key agrees. 85.9, 39.1, 175% and the 100.4 at a correlation of 0.75 recomputed. A minor finding on the $40 million in part b.
 - sources_checked: OSFI, Life Insurance Capital Adequacy Test (2025), chapters 1, 2 and 8, sha256:11597ebae21deddfa0742f81b1bd3cc50176b4417f446713b86da0f1a7f82773 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: Part b now says the capital above the formula is counted as the regulator counts it.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: 85.9, 39.1, 175% and 100.4 recomputed. Part b no longer mixes available economic capital with the regulator's available capital.
+- sources_checked: OSFI, Life Insurance Capital Adequacy Test (2025), chapters 1, 2 and 8, sha256:11597ebae21deddfa0742f81b1bd3cc50176b4417f446713b86da0f1a7f82773 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025

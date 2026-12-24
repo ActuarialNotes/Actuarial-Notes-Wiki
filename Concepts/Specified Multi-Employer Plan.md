@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:9599fb674c78d22d5b57c007a30e29a937e6cdeb8687016b33d18508d510dc00
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8510(2)-(7), 8301(5), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "Canada Revenue Agency, Guide T4099, Registered Pension Plans, specified multi-employer plans, sha256:c96ad418b1d47f7331b076dbf3c298a156524f6838425dedd219a173719fa1db — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4099/registered-pension-plan-guide.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Specified Multi-Employer Plan.md

@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f5a1fc36c855209e7e15b752afc31b9d30ac594a9bd6d6f73ef8e75ca8d03959
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 207.5(1)-(2), 207.6(2), 207.61, 207.7, 207.71, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Retirement Compensation Arrangements, overview; general information, sha256:188bc71cadd78954e20ed7849bb0108205842fb74e36657155e88eb5729de857 — https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Retirement Compensation Arrangement.md

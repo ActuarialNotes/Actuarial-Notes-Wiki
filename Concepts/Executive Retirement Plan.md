@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f7b307dcad4dac4d5ee60301c96d068d02fe8124cd731593d79373351910e35a
+  content_hash: sha256:cd5837c11fdb341c5f87b670e9f54ed52521ca8e0ac492493fe9a50c3edbc58a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,7 +47,7 @@ The sponsor's main design decision is the **funding alternative**, the choice be
 2. **Rabbi trust (U.S.).** A trust holds assets for the benefits but leaves them reachable by the employer's creditors in insolvency. The member is not taxed until paid, and the trust protects only against a change of heart or of control.
 3. **Secular trust (U.S.).** The trust protects the assets from creditors as well, but the member is taxed when the benefit vests, before it is paid.
 4. **Retirement compensation arrangement (Canada).** The employer's contributions are deductible when made, but 50% of every contribution and of the investment income is remitted as a refundable tax. The Canada Revenue Agency holds it without interest and refunds $\$1$ for every $\$2$ of benefits paid. The benefit is secured and the member is taxed only on receipt.
-5. **Letter of credit.** An RCA can hold a bank's letter of credit that pays the benefits if the employer defaults, instead of assets. The employer pays the bank's annual fee, and the refundable tax applies only to the amounts paid into the RCA for that fee, so security is bought for a small fraction of the cost of funding.
+5. **Letter of credit.** An RCA can hold a bank's letter of credit that pays the benefits if the employer defaults, instead of assets. The employer pays the bank's annual fee, so security is bought for a small fraction of the cost of funding. No refundable tax is due on a fee paid on or after March 28, 2023 if the plan's main purpose is to pay periodic pensions that supplement a registered pension plan; [[Retirement Compensation Arrangement|before that date]], it applied to the amounts paid into the RCA for the fee.
 6. **Other routes.** An individual pension plan (IPP) registers a DB plan for one owner-manager and can deduct more than an RRSP at older ages. Some employers fund through corporate-owned life insurance, or raise the registered plan's benefit to the tax maximum before topping up.
 
 The RET-301 readings judge each alternative from three sides. For the sponsor the questions are the cash cost, the timing of the tax deduction, the accounting and the governance. For shareholders they are the use of capital and the effect on the balance sheet. For the member they are the security of the promise and the timing of personal tax.

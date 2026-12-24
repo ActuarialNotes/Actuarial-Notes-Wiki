@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:20ef8092bb438134458a555184a4baf96751afe9d8333d778b2d1cad53dc499f
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 60(j.1), 248(1) \"retiring allowance\", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Payments of retiring allowances, steps 1 to 3, sha256:5b0830ef0526f23a0a0097c3d623b864dbf42896292eaabd9bb0173f97783b24 — https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/determining-tax-treatment/retiring-allowances.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Retiring Allowance.md

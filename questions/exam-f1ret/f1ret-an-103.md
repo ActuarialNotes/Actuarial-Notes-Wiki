@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Plan+Registration+Rule
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:4370837f0cbb9483ecb37f0f9412ed12a4a6e56325b690f9ac9076c558bea0f9
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, 147.1(2)-(3), (11)-(13), 147.2(2), 172(3), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Canada Revenue Agency, Guide T4099, Registered Pension Plans, responsibilities, registration, returns, sha256:c96ad418b1d47f7331b076dbf3c298a156524f6838425dedd219a173719fa1db — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4099/registered-pension-plan-guide.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-103.md

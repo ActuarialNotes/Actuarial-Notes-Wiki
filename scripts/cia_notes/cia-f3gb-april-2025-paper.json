@@ -29,8 +29,15 @@
   "reviewed": false,
   "errors": [
    "In part (i), each year's value is multiplied by that year's survival rate as well as the cumulative one, so survival is counted twice. Counted once, the value at age 65 is \\$40,109.81, as in the answer to part c.",
-   "Part (i) counts the whole benefit, although the employee has not yet given all the service that earns it. Part (ii) spreads the benefit over ten years of service, and nine of them are complete at December 31, 2024. On that basis the obligation is \\$32,091.72.",
+   "Part (i) counts the whole benefit, although the employee has not yet given all the service that earns it. Part (ii) spreads the benefit over ten years. The employee must still be employed at 65, so under IAS 19 (paragraphs 70 to 73) these are the ten years before age 65, and seven of them are complete at December 31, 2024. The obligation is \\$24,960.23. Counting from the hire date instead would give nine years and \\$32,091.72.",
    "Part (ii) uses the same value at age 65 and discounts it to the start of 2024. At December 31, 2024, one year of service is worth \\$3,565.75."
+  ]
+ },
+ "q5c": {
+  "source_sha256": "0d1e13a436ae2ef0007dde9aac2cbd2a471d66d469a0d3382a2ae43d4d21fb00",
+  "reviewed": false,
+  "errors": [
+   "In part (i), the gain is the whole present value. On the basis in the note on part b, nine of the ten years are complete at December 31, 2026, so the gain is 90% of \\$38,567.12, or \\$34,710.41."
   ]
  },
  "q7d": {

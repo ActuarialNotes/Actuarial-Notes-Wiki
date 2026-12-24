@@ -25,3 +25,22 @@ created: 2026-12-24
 - source_rank: 1
 - applied: false
 - fingerprint: 9d1bd558b7b7
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The note on part d says it.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk2-f3gb
+- run_id: 2026-12-24T04:47Z/d029
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Worked from the paper and workbook before the note was read. IFRS 17 B80, B81, B83(b) and B85 read: credit risk premiums are excluded from the reference portfolio's yield, no adjustment for liquidity is required, and the bottom-up curve starts from a liquid risk-free curve. Each sentence of the note stands.
+- sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427; Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs B81 to B85, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036

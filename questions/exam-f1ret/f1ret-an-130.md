@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Registered+Retirement+Savings+Plan
 points: 5
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2d9c2c3758d6fff14ac0b8f347c4c449c8d96e51a9c931c701c8c19516a795b2
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:9d92c5cbc2878be8ada0c3dd3b1bc7eed2bfc4625170917b383dcddd9fd92373
+  sources:
+    - "Justice Canada, Income Tax Regulations, 8303(2)-(3), (6), 8307(2)-(4), 8402(1), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "Canada Revenue Agency, Guide T4104, Past Service Pension Adjustment, certification formula, sha256:72383417c03712b402ae0ae156a7a1d00e6af1024b4caa31e8f4e1a426dfd92b — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4104/past-service-pension-adjustment-guide.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-130.md
 ---
@@ -68,6 +70,6 @@ Wei asks whether he could withdraw \$15,350 from his RRSP and contribute it inst
 
 **Sample answer**
 
-A qualifying withdrawal also allows certification, because it raises the limit by the same amount. But the withdrawal is taxed as income. He gets relief only to the extent the contribution he makes to the plan is deductible. The direct transfer has no tax effect, so it is simpler and usually better. After it he pays the remaining \$25,650 of the cost in cash.
+A qualifying withdrawal also allows certification, because it raises the limit by the same amount. But the withdrawal is taxed as income. The contribution he then makes to the plan is deductible, because it is for service after 1989, so the deduction offsets the income. The direct transfer has no tax effect at all, so it is simpler and usually better. After it he pays the remaining \$25,650 of the cost in cash.
 
 Source: [Income Tax Regulations](https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/), subsections 8303(3), 8303(6) and 8307(2); Canada Revenue Agency, [Guide T4104](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4104/past-service-pension-adjustment-guide.html), *Past Service Pension Adjustment*.

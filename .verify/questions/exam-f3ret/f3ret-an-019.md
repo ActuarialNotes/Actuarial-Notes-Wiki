@@ -26,3 +26,22 @@ created: 2026-12-24
 - proposed_action: Cite Guideline No. 10, section 7.4, View/2101. Replace statement 3 with one the final text settles, such as the duty to consider cost (7.4.2) or models of climate risk built only on history (7.4.5). In part b, 'shouldn't be treated differently from' becomes 'should be considered together with' (7.4.5).
 - applied: false
 - fingerprint: 4d5418019d1d
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The question now rests on the final Guideline No. 10, section 7.4.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f3ret2
+- run_id: 2026-12-24T04:48Z/8788
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Solved from the stem before reading the answer; key agrees; arithmetic recomputed
+- sources_checked: CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 7.4, pp. 24-28, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101

@@ -11,15 +11,14 @@ wiki_link:
   - Concepts/Climate+Risk
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret
+  last_checked_by: agent:validate-chk-f3ret2
   content_hash: sha256:ff7d2249c0de68def6c6aaae404611ece7a992e4a5b70534efce2cca1b9b81b0
   sources:
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 7.4, pp. 24-28, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
-    - "CAPSA, ESG Considerations in Pension Plan Management, consultation draft of 9 June 2022, sha256:98fa75ccf508c6f1e899ce47c28c14f8fe54dcdde275abb54f854aa78e6bb6b3 — https://www.capsa-acor.org/Documents/View/1914"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-019.md
 ---

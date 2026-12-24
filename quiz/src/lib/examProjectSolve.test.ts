@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { ProjectCase } from '@/data/pcpaProjects'
 import { EXAM_FM_CASES } from '@/data/examFMProjects'
@@ -262,5 +264,18 @@ describe('what the briefs say of their data', () => {
         }
       }
     }
+  })
+})
+
+describe('the syllabus', () => {
+  // The exam pages carry the SOA's own learning outcomes, held to its PDFs by
+  // their fact checks, so a concept a brief lists has to be linked from one.
+  it.each([
+    ['Exam P-1 (SOA).md', EXAM_P_CASES],
+    ['Exam FM-2 (SOA).md', EXAM_FM_CASES],
+  ] as [string, ProjectCase[]][])('every concept a brief lists is on %s', (page, briefs) => {
+    const text = readFileSync(resolve(__dirname, '../../..', page), 'utf8')
+    const missing = briefs.flatMap(b => b.concepts.filter(c => !text.includes(`[[${c}]]`) && !text.includes(`[[${c}|`)).map(c => `${b.id}: ${c}`))
+    expect(missing).toEqual([])
   })
 })

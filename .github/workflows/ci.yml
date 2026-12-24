@@ -96,3 +96,33 @@ jobs:
           name: playwright-report
           path: quiz/playwright-report/
           retention-days: 7
+
+  # The exam projects on their own, so a failure elsewhere can't hide one here
+  # (docs/projects-launch-plan.md): the data, the grader, the prose and a second
+  # solution to every brief, then each brief worked in the app.
+  projects:
+    name: projects
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: quiz
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quiz/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test the briefs, the data and the grader
+        run: npx vitest run examProject examPData examFMData masIData examPProjects examFMProjects masIProjects figure attempt pcpa projects
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Work every brief in the app
+        run: npx playwright test exam-projects pcpa-project team-projects --trace off

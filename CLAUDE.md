@@ -1081,7 +1081,7 @@ before touching that area**:
   its Brief / Workspace / Report / Submit views in its top bar's switcher — `lib/attemptViews.ts`;
   the PCPA study guide's **Project** button leads there too) and the **PCPA project simulator**
   behind it: every brief is a card grouped by the exam it is a project for (`data/projects.ts`
-  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts`, Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, MAS-I's three, `data/masIProjects.ts` over `lib/masIData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
+  — Exam P's three *figures* briefs, `data/examPProjects.ts` over `lib/examPData.ts`, graded figure by figure by `lib/figureGrade.ts` and worked through a Community Project's views without the team (Brief, Tasks, Data, Code, Deliver; `docs/projects-launch-plan.md`, opened per exam by `OPEN_PROGRAMMES`), Exam FM's three on the same framework, `data/examFMProjects.ts` over `lib/examFMData.ts`, MAS-I's three, `data/masIProjects.ts` over `lib/masIData.ts`, and PCPA's), the reader *chooses* a brief from the sheet the page's **+** opens
   (each exam's briefs in that exam's colour), and its second step asks only what
   changes the attempt — **Rehearsal** (the real 16-day window, feedback after submission) or
   **Practice** (no deadline, the report checked as it is written), the language, and for a

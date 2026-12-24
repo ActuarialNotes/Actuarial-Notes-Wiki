@@ -41,7 +41,7 @@ async function truths(page: Page, caseId: CaseId) {
     return list.find(a => a.caseId === id)!.seed
   }, caseId)
   const generated = generateCase(caseId, seed)
-  return { figures: generated.figures!, issues: generated.issues }
+  return { figures: generated.figures!, issues: generated.issues, tables: generated.tables }
 }
 
 async function fill(page: Page, brief: Brief, typed: (id: string) => string, note = 'What the figures mean.') {
@@ -215,4 +215,33 @@ test('a brief is read without Pro, and starting it leads to Upgrade', async ({ p
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Open in Code' })).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(page.getByTestId('brief-upgrade')).toHaveAttribute('href', '/upgrade?for=project')
+})
+
+test('a figure is worked in the spreadsheet, with R out of reach', async ({ page }) => {
+  // No outside site answers: R can't download, and the page says what to do.
+  await page.route(url => url.host.endsWith('r-wasm.org'), route => route.abort())
+  await signIn(page, { pro: true })
+  await start(page, 'Fund the Settlement')
+  await nav(page, 'Code').click()
+  await page.getByRole('button', { name: 'Source', exact: true }).click()
+  await expect(page.getByText(/Could not start R/)).toContainText('Check your connection and try again.')
+
+  await page.getByRole('navigation', { name: 'Project files' }).getByText('settlement_schedule.csv').click()
+  await page.getByRole('button', { name: 'Open in spreadsheet' }).click()
+  const grid = page.locator('.pcpa-sheet canvas')
+  await expect(grid).toBeVisible()
+  const { figures, tables } = await truths(page, 'fm-settlement')
+  const basis = tables.find(x => x.file === 'valuation_basis.csv')!
+  const rate = parseFloat(String(basis.rows.find(r => r[0] === 'rate')![1])) / 100
+  // E2, right of the four columns: the present value of the ten rows still due.
+  // The grid takes the pointer on a layer over its canvas, so the click goes by place.
+  const box = (await grid.boundingBox())!
+  await page.mouse.click(box.x + 46 + 4 * 74 + 30, box.y + 20 + 30)
+  await page.keyboard.type(`=NPV((1+${rate})^2-1,C3:C12)`)
+  await page.keyboard.press('Enter')
+  // Straight after typing: the export has the cell just entered.
+  await page.getByRole('button', { name: 'Export to output/' }).click()
+  await page.getByRole('navigation', { name: 'Project files' }).getByText('settlement_schedule.csv').last().click()
+  const pv = page.getByRole('main').getByText(new RegExp(`^${Math.floor(figures['liability-pv'].value)}\\.`))
+  await expect(pv).toBeVisible()
 })

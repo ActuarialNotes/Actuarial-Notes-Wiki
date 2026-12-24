@@ -462,11 +462,11 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **X19: Launch the Exam P and Exam FM projects (proposed 2026-12-24, nothing built).** The six
-  briefs work end to end and their figures are right (1,200 data sets solved again separately), but
-  nine findings block launch: sound methods marked wrong, false sentences, results that aren't saved,
-  and browser specs that have been failing since 2026-12-20. Tests first, then a content review,
-  grading, the tests in layers, and a switch per exam: `docs/projects-launch-plan.md`.
+- **X19: Launch the Exam P and Exam FM projects (built 2026-12-24, not opened).** The six briefs
+  are corrected after a blind solve, share a Community Project's views without the team (Brief,
+  Tasks, Data, Code, Deliver), keep their grade at delivery, and are worked in CI from start to
+  results, with real R and Python nightly. Left for the maintainer: read the six briefs, try one live on
+  a Pro account, then switch the two exams on. `docs/projects-launch-plan.md`.
 
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
@@ -1643,7 +1643,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/assessment-2026-08-31.md` | A one-off audit | — | **Historical.** Its recommendations are folded in here | 2026-10-05 |
 | `docs/analytics-audit-2026-10-19.md` | A one-off audit: GA4 | G3, G8, G9, L10 | Snapshot; its actions are those rows | 2026-10-19 |
 | `docs/validation-agent-first-run.md` | A first-run record | — | Historical; every item closed | — |
-| `docs/projects-launch-plan.md` | Plan: launching the Exam P and FM projects | X19 | Proposed, waiting on its three decisions | 2026-12-24 |
+| `docs/projects-launch-plan.md` | Plan: launching the Exam P and FM projects | X19 | Built, waiting on the maintainer's read and the switch | 2026-12-24 |
 | `docs/pcpa-project.md`, `quiz-battle.md`, `concept-craft.md`, `store.md`, `workflows.md`, `cowork.md`, `ai-connector.md`, `listen-recordings.md`, `simulated-learner.md`, `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`, `analytics-and-monitoring.md` | Feature design docs. Each has a short "next", "not yet" or "deferrals" list | X, A and G rows | Reference | various |
 | All other `docs/*.md` | How a module works | — | Reference; no open items | various |
 

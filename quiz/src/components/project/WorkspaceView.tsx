@@ -294,7 +294,7 @@ export function WorkspaceView({ attempt, onUpload }: {
           onRun={(language, code, mode) => void runCode(language, code, mode, active.path)}
           onChange={text => write(active.path, text)}
           onOpenInSheet={() => openInSheet(active.path)}
-          onExportSheet={() => exportSheet(active)}
+          onExportSheet={exportSheet}
         />
       ) : (
         <div className="flex flex-1 items-center justify-center p-8 text-center text-[15px]">
@@ -467,10 +467,16 @@ function FileEditor({
   onRun: (language: RuntimeLanguage, code: string, mode: 'source' | 'selection') => void
   onChange: (text: string) => void
   onOpenInSheet: () => void
-  onExportSheet: () => void
+  onExportSheet: (file: WorkspaceFile) => void
 }) {
   const kind = fileKind(file.path)
   const url = useFileUrl(file)
+  // The spreadsheet saves a moment after the last edit; a button that reads the file saves it first.
+  const flushSheet = useRef<(() => void) | null>(null)
+  const savedFile = () => {
+    flushSheet.current?.()
+    return usePcpaWorkspace.getState().files[file.path] ?? file
+  }
   const language: RuntimeLanguage | null = kind === 'r' ? 'r' : kind === 'python' ? 'python' : null
   const busy = language ? (language === 'r' ? rStatus : pyStatus) === 'busy' : false
   const text = kind === 'image' || kind === 'binary' ? '' : fileText(file)
@@ -515,16 +521,16 @@ function FileEditor({
         )}
         {kind === 'sheet' && (
           <>
-            <button type="button" className={toolbarButton} onClick={onExportSheet} title="Write each sheet's values to output/ as CSV, where it can be an appendix table">
+            <button type="button" className={toolbarButton} onClick={() => onExportSheet(savedFile())} title="Write each sheet's values to output/ as CSV, where it can be an appendix table">
               <Sheet className="h-3.5 w-3.5" /> Export to output/
             </button>
-            <button type="button" className={toolbarButton} onClick={() => downloadWorkbook(`${file.path.split('/').pop()!.replace(/\.sheet$/, '')}.xlsx`, toXlsxSheets(parseSheetFile(text)))}>
+            <button type="button" className={toolbarButton} onClick={() => downloadWorkbook(`${file.path.split('/').pop()!.replace(/\.sheet$/, '')}.xlsx`, toXlsxSheets(parseSheetFile(fileText(savedFile()))))}>
               <Download className="h-3.5 w-3.5" /> .xlsx
             </button>
           </>
         )}
         <span className="min-w-0 flex-1 truncate px-2 text-right font-mono text-[13px]">{file.path}{file.readOnly ? ' · read-only' : ''}</span>
-        <button type="button" aria-label="Download file" onClick={() => downloadWorkspaceFile(file)} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/5">
+        <button type="button" aria-label="Download file" onClick={() => downloadWorkspaceFile(savedFile())} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/5">
           <Download className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -533,7 +539,7 @@ function FileEditor({
           <DataGrid text={text} label={file.path} />
         ) : kind === 'sheet' ? (
           <Suspense fallback={<div className="flex items-center gap-2 p-6 text-[15px]"><Loader2 className="h-4 w-4 animate-spin" /> Loading the spreadsheet…</div>}>
-            <SpreadsheetEditor text={text} onChange={onChange} readOnly={file.readOnly} />
+            <SpreadsheetEditor text={text} onChange={onChange} readOnly={file.readOnly} flushRef={flushSheet} />
           </Suspense>
         ) : kind === 'image' ? (
           <div className="flex h-full items-center justify-center overflow-auto bg-white p-4">

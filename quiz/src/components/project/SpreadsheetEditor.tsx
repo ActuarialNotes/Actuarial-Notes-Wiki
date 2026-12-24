@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react'
 import { Workbook } from '@fortune-sheet/react'
 import '@fortune-sheet/react/dist/index.css'
 import { useSheetTouchScroll } from '@/hooks/useSheetTouchScroll'
@@ -24,10 +24,13 @@ export default function SpreadsheetEditor({
   text,
   onChange,
   readOnly = false,
+  flushRef,
 }: {
   text: string
   onChange: (text: string) => void
   readOnly?: boolean
+  /** Saves an edit still waiting on the debounce, for a button that reads the file at once. */
+  flushRef?: MutableRefObject<(() => void) | null>
 }) {
   // The workbook is seeded once per mount (`key={path}` on the caller); after
   // that Fortune-sheet owns the grid and reports changes back.
@@ -40,10 +43,18 @@ export default function SpreadsheetEditor({
   const gridRef = useRef<HTMLDivElement>(null)
   useSheetTouchScroll(gridRef)
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current)
-    if (latest.current) save.current(JSON.stringify(fromFortune(latest.current)))
-  }, [])
+  useEffect(() => {
+    const flush = () => {
+      if (timer.current) clearTimeout(timer.current)
+      if (latest.current) save.current(JSON.stringify(fromFortune(latest.current)))
+      latest.current = null
+    }
+    if (flushRef) flushRef.current = flush
+    return () => {
+      flush()
+      if (flushRef) flushRef.current = null
+    }
+  }, [flushRef])
 
   return (
     <div ref={gridRef} className="pcpa-sheet h-full min-h-0 w-full" data-math-magnify="none">

@@ -1,0 +1,43 @@
+name: Project runtimes
+
+# Works every Exam P and Exam FM project in the app with real R and Python code
+# (quiz/e2e/exam-projects-runtime.spec.ts). Nightly rather than on pull requests:
+# the runtimes come off outside sites, tens of megabytes each.
+on:
+  schedule:
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-runtime
+  cancel-in-progress: true
+
+jobs:
+  runtimes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: quiz
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quiz/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Work the briefs in R and Python
+        env:
+          PROJECT_RUNTIME: 'on'
+        run: npx playwright test exam-projects-runtime --trace off

@@ -1,19 +1,22 @@
 # Launching the Exam P and Exam FM projects
 
-Proposed 2026-12-24 (roadmap X19). Nothing here is built. How projects work today is
+Decided and built 2026-12-24 (roadmap X19), up to the launch itself. How projects work is
 `docs/pcpa-project.md`.
 
-**Where it stands.** The six briefs can be worked end to end, and their arithmetic is right. They
-are not ready to launch: one brief marks sound methods wrong, several sentences are false, and the
-browser tests that should guard them have been failing.
+**Where it stands.** Phases 0 to 3 are built. The switch is still off. What is left is the
+maintainer's: read the six briefs, try one on the live site with a real Pro account, then open the
+two exams (§4, Phase 4). §1 and §2 are the review as it was found; §6 is the record of each brief now.
+
+The maintainer took the three defaults in §5, and added two things: the step is called **Deliver**,
+and an exam project has the same structure as a Community Project (CARE's), without the team.
 
 ## 1. What was checked
 
 | Check | Result |
 |---|---|
 | Each brief solved again from its CSV files by a separate Python program, 200 draws each | All 18 figures agree with the app on all 1,200 data sets |
-| The Fraud Flag worked in the real app, in Python (Pyodide) | Ran in 11 s, handed back, 3 of 3 right |
-| The Serial Bond Issue worked in the real app, in R (webR) | Ran in 4 s, handed back, 3 of 3 right |
+| The Fraud Flag worked in the real app, in Python (Pyodide) | ran in 11 s, delivered, 3 of 3 right |
+| The Serial Bond Issue worked in the real app, in R (webR) | Ran in 4 s, delivered, 3 of 3 right |
 | Unit tests for the projects | 259 pass |
 | Browser tests for the projects | 13 PCPA tests pass; the Exam P, Exam FM and MAS-I specs fail |
 | The 31 concepts the briefs link | All have pages; 2 are not on the Exam P page |
@@ -21,7 +24,7 @@ browser tests that should guard them have been failing.
 Not checked yet: the other four briefs in the app, the spreadsheet route, a phone, two devices on
 one account, and what a reader sees when R or Python can't download.
 
-## 2. What was found
+## 2. What was found (all fixed)
 
 ### Blocks launch
 
@@ -32,9 +35,9 @@ one account, and what a reader sees when R or Python can't download.
 | 3 | The Deductible Menu | "Most bills never reach the deductible" is false: 79% to 84% of bills do | Rewrite: about one bill in five never reaches it |
 | 4 | The Deductible Menu | About 7% of bills are declined, and the scope doesn't say whether next year's average includes them. Including them moves a figure by 7 tolerances | Say the figures are for bills the plan accepts |
 | 5 | The Refinance | The Ortegas ask "is this worth it?". On all 200 draws the new 30-year loan costs $9,000 to $100,000 more in total payments than finishing the old one. The strong answer never says so | Add it to the strong answer and the results |
-| 6 | Hand back | 0.52 typed for 0.52% is read as 52%, with nothing on screen to show it. One Fraud Flag answer is about 0.5% | Show how each figure was read, under its field |
-| 7 | Results | The page opens part-way down, at the Hand back page's scroll position, so the score is off screen | Open at the top |
-| 8 | Results | A result is worked out again each time it is opened. Any later fix to a data generator would change past scores, and could leave a result that doesn't match the files | Save the grade at hand-back, and a data version on the attempt |
+| 6 | Deliver (then Hand back) | 0.52 typed for 0.52% is read as 52%, with nothing on screen to show it. One Fraud Flag answer is about 0.5% | Show how each figure was read, under its field |
+| 7 | Results | The page opens part-way down, at the Deliver page's scroll position, so the score is off screen | Open at the top |
+| 8 | Results | A result is worked out again each time it is opened. Any later fix to a data generator would change past scores, and could leave a result that doesn't match the files | Save the grade at delivery, and a data version on the attempt |
 | 9 | Tests | The three figures specs still press an "On the syllabus" button removed on 2026-12-20. Main's CI was already failing, so nobody was told | Fix the specs first |
 
 ### Fix in the content review
@@ -62,7 +65,7 @@ A brief launches when all six hold. The record is a table in this file, a row pe
 5. **Works.** The browser test passes from New project to Results.
 6. **Read.** The maintainer has read the brief and its results page (the README's rule on AI-written content).
 
-## 4. The work
+## 4. The work (Phases 0 to 3 built)
 
 ### Phase 0: Tests that can be trusted
 
@@ -85,7 +88,7 @@ Fraud Flag, Fund the Settlement, The Serial Bond Issue.
 
 - Each field shows how its figure was read ("Reads as 52.0%"), and won't accept a chance above 100% or a negative amount.
 - A figure can have more than one accepted answer, each with a name the results can print.
-- Hand back saves the grade, the data version and the code. The Projects list then shows "2 of 3 right".
+- Deliver saves the grade and the data version. The Projects list then shows "2 of 3 right".
 - Results open at the top.
 - The note gets a self-check: the strong answer's points as boxes to tick. It adds nothing to the score.
 
@@ -93,12 +96,12 @@ Fraud Flag, Fund the Settlement, The Serial Bond Issue.
 
 | Layer | What it proves | When it runs |
 |---|---|---|
-| Second solution, 200 draws a brief | The answers are right, read from the files a candidate gets | Every PR |
+| Second solution, 60 draws a brief | The answers are right, read from the files a candidate gets | Every PR |
 | Grader | Rounding as the scope asks is right; every accepted method is right; every named mistake is named; odd typing is read or refused | Every PR |
 | Prose | Numbers in the strong answers hold on every draw | Every PR |
-| Browser, all six briefs | Start, read, open the files, hand back right answers, get 3 of 3; then wrong ones, and see the mistake named | Every PR |
-| Browser, saving | Reload mid-way keeps the work; a second device picks it up; a handed-back attempt can't be changed | Every PR |
-| Browser, phone size | Brief, workspace, hand back and results at 390 px | Every PR |
+| Browser, all six briefs | Start, read, open the files, deliver right answers, get 3 of 3; then wrong ones, and see the mistake named | Every PR |
+| Browser, saving | Reload mid-way keeps the work; a second device picks it up; a delivered attempt can't be changed | Every PR |
+| Browser, phone size | Each view at 390 px | Every PR |
 | R, Python and spreadsheet for real | A worked solution to each brief runs in the workspace and scores 3 of 3; a failed download says what to do | Nightly, and before launch (they download from outside sites) |
 | Access | Exam P and FM are open; MAS-I, PCPA and Community Projects stay closed | Every PR |
 
@@ -112,6 +115,14 @@ Fraud Flag, Fund the Settlement, The Serial Bond Issue.
 5. Try it on the live site with a real Pro account: start on a laptop, finish on a phone.
 6. Open Exam P and FM, post the announcement, and update `docs/pcpa-project.md` and the roadmap.
 
+Steps 1 to 4 are built. Step 6 is one line, `OPEN_PROGRAMMES = ['exam-p', 'exam-fm']` in
+`lib/projectsAccess.ts`, and this entry in `data/announcements.ts`, dated the day it opens:
+
+> **Projects for Exam P and Exam FM**
+> Each exam now has three projects under Apply. You get a brief and its data, work out three figures
+> in R, Python or a spreadsheet, and deliver them with a short note. The results show which figures
+> are right and which problem in the data you missed. Anyone can read a brief. Starting one needs Pro.
+
 To undo the launch, turn the switch off. Attempts stay saved.
 
 ## 5. Decisions for the maintainer
@@ -124,3 +135,31 @@ To undo the launch, turn the switch off. Attempts stay saved.
 
 Out of scope: new briefs, MAS-I's and PCPA's content, and the unrelated failures in main's CI
 (`examFocus`, `tracks`, `conceptCraftVault`, `questionIndex`).
+
+## 6. The record
+
+| Brief | True | Agreed | Fair | Explained | Works | Read |
+|---|---|---|---|---|---|---|
+| The Fraud Flag | yes | yes | yes | yes | yes | |
+| The Deductible Menu | yes | yes | yes | yes | yes | |
+| Will the Pool Hold? | yes | yes | yes | yes | yes | |
+| The Refinance | yes | yes | yes | yes | yes | |
+| Fund the Settlement | yes | yes | yes | yes | yes | |
+| The Serial Bond Issue | yes | yes | yes | yes | yes | |
+
+- **Agreed.** Besides the second solution in CI, a reviewer (an AI agent that saw only the briefs and
+  the files, never the code) solved two draws of each brief: all 36 figures matched. The wording and
+  data it questioned were then changed, and the second solution was run again on the new files.
+- **What the blind solve changed.** The dental plan covers staff and their spouses, so couples making
+  up most of it is believable. The callable bond on the settlement's menu is priced to its call. The
+  serial bond's buyer wants at least the market's five-year yield. Each scope says to carry full
+  precision, and the fraud brief says not to use the vendor's 85%.
+- **Works.** Each brief scored 3 of 3 in the app in Python and in R. One figure was worked in the
+  spreadsheet, whose engine doesn't do array arithmetic inside a function
+  (`SUMPRODUCT(a, b^c)` gives `#VALUE!`); `NPV` and a column of row formulas do.
+- **The syllabus.** Every concept a brief lists is on its exam's page. Exam P's outcomes name
+  covariance and the moments of sums of *independent* variables, so the variance of a sum with
+  correlated couples goes one step past them, as does estimating a mean from data. The scope gives
+  the formula.
+- **Known limit.** The third refinance figure can be had by converting the offer's APR. That is a
+  sound method, and the other two figures still catch a missed prepayment.

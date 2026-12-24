@@ -304,22 +304,22 @@ rehearsal whose window closes unsubmitted can't be submitted, as on the real pro
 
 Built 2026-12-19, from a brainstorm of a hundred Exam P projects cut to three, one per part of
 the syllabus. They are **figures briefs** (`ProjectCase.kind = 'figures'`): the candidate
-works a few figures out of invented data and hands them back with a short note, in place of
+works a few figures out of invented data and delivers them with a short note, in place of
 PCPA's GLM and report. They reuse everything an attempt has (the record, the sync, the
 workspace with R, Python and the spreadsheet, the brief's page, Pro to start one); what
-differs is three views instead of four and how it is graded.
+differs is its views, which are a Community Project's less the team, and how it is graded.
 
 | Brief | Company | Syllabus | The figures | Planted in the data |
 |---|---|---|---|---|
 | The Fraud Flag | Northgate Auto Insurance | General probability | P(fraud \| flagged), P(fraud \| cleared), P(fraud \| flagged by the model and the checklist) | Fraud cases written back twice since September; open reviews (mostly flagged claims) with no outcome; an audit that is half fraud by design |
 | The Deductible Menu | Pawsure Pet Insurance | Univariate | Expected payment per bill at a $250 and a $1,000 deductible, and per payment at $250, a year on | Only bills over $250 recorded (truncation); declined bills at $0; 6% inflation |
-| Will the Pool Hold? | Riverbend School District | Multivariate | The 95% fund treating staff as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | Rehired staff listed twice; each couple listed from both sides; the one-sided 1.645 |
+| Will the Pool Hold? | Riverbend School District | Multivariate | The 95% fund treating everyone as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | People who rejoined the plan listed twice; each couple listed from both sides; the one-sided 1.645 |
 
 - **The material** is `data/examPProjects.ts` (`EXAM_P_CASES`): memo, colleagues' notes that
   point at the planted problems (and one that is simply wrong, like the board member who reads
   "catches 85%" as "85% of what it flags is fraud"), scope, dictionary, the questions (each
   figure with its `unit` and relative `tolerance`), what a strong answer does, and the concept
-  pages it puts to work, which the brief lists under **On the syllabus**.
+  pages it puts to work (`concepts`, on the brief and on each figure), which a figure's task lists.
 - **The data** is `lib/examPData.ts`, reached through `generateCase` like PCPA's. Each case is
   drawn per attempt from a known model, seeded, and returns `figures`: per question, the value
   the data give read the way the scope says (the truth), the model's population value (for the
@@ -328,19 +328,36 @@ differs is three views instead of four and how it is graded.
   rounded rows actually written. `examPData.test.ts` holds every planted problem to moving some
   figure by more than twice its tolerance on every seed it tries, so missing one can't still
   score.
-- **Grading** is `lib/figureGrade.ts`: a figure as typed (`$1,234.50`, `0.247`, `24.7%`, and a
-  probability typed as 24.7 read as a percentage) is right within its tolerance, close within
-  five times it, else wrong; a wrong figure within tolerance of a trap names that problem. The
-  results (`components/project/FiguresResultsView.tsx`) show each figure with what the data
-  give, the trap named in words, the note given back to read against what a strong answer does,
-  then the examiner's notes. There is no fresh assessment draw (`generateAssessment` throws for
-  these cases).
-- **The views** are Brief, Workspace and Submit (then Results): `attemptViews(phase, kind)`
-  drops the report, and the overview (`attemptOverview`, given the brief) has three steps and a
-  checklist of Brief read, Figures n / 3 and Note. Submit is
-  `components/project/FiguresSubmitView.tsx`: the figures, the note, and Hand back once every
-  figure reads as a number and the note says something. An Exam P attempt is always Practice
-  (no window): the start sheet hides the Rehearsal choice.
+- **Grading** is `lib/figureGrade.ts`: a figure as typed (`$1,234.50`, `0.247`, `24.7%`) is right
+  within its tolerance of the truth or of an `accepted` alternative (another sound method), close
+  within five times it, else wrong; a wrong figure within tolerance of a trap names that problem.
+  Under each field Deliver prints how the figure was read (`readAs`: "Reads as 52.0%"), and a
+  chance over 100% or a negative amount is refused. **The grade is worked out once, at delivery,
+  and kept on the attempt** (`attempt.grade`), so a later fix to a generator can't change a score.
+  `caseDataVersion` in `lib/pcpaAttempt.ts` is raised when a generator's files change: an open
+  attempt on an older one has its data drawn again and says so. The results
+  (`components/project/FiguresResultsView.tsx`) show each figure with what the data give and the
+  trap named in words, then the note beside a strong answer's points as boxes the reader ticks
+  (`noteChecks`; no score), then the examiner's notes. There is no fresh assessment draw
+  (`generateAssessment` throws for these cases).
+- **The views** are **Brief, Tasks, Data, Code and Deliver** (then Results): a Community Project's
+  (`docs/team-projects.md`) without Team, since these are worked alone. The two draw the same parts:
+  `components/project/ProjectViewNav.tsx` (the row of views), `ProjectParts.tsx` (the lead, the
+  standing rows) and `FoldedBrief.tsx` (the outline of chips over folded sections). `attemptViews(phase,
+  kind)` and `attemptRoute` are `lib/attemptViews.ts`. **Brief** (`FiguresBrief.tsx`) opens the
+  attempt: the question, what is next, then Ask, Background, Scope, Data and Deliverables. **Tasks**
+  (`FiguresTasks.tsx` over `lib/figuresTasks.ts`) is derived from the work, never ticked by hand.
+  **Data** (`FiguresData.tsx`) is each file with its columns. **Code** is the workspace.
+  **Deliver** (`FiguresDeliverView.tsx`) is the figures, the note and Deliver, once every figure
+  reads as a number and the note says something. An attempt is always Practice (no window): the start
+  sheet hides the Rehearsal choice.
+- **Opening a programme.** Projects are in Preview; `OPEN_PROGRAMMES` in `lib/projectsAccess.ts` is
+  the launch switch, one exam at a time (`docs/projects-launch-plan.md`).
+- **Tests.** `lib/examProjectSolve.test.ts` solves every Exam P and FM brief a second time from the
+  CSV files alone, with the other methods the scope allows, and holds the prose to the draws and the
+  concepts to the exam pages. `e2e/exam-projects.spec.ts` works all nine figures briefs in the app;
+  `e2e/exam-projects-runtime.spec.ts` does it with real R and Python, nightly
+  (`.github/workflows/project-runtime.yml`, `PROJECT_RUNTIME=on`).
 
 ## Exam FM projects
 
@@ -360,7 +377,7 @@ percent) and `years`.
 - **The material** is `data/examFMProjects.ts` (`EXAM_FM_CASES`), written the same way as
   Exam P's: a memo, colleagues' notes that point at the planted problems (and one that is
   simply wrong, like the broker reading the APR as the rate), scope, dictionary, questions,
-  a strong answer and the concept pages under **On the syllabus**.
+  a strong answer and the concept pages.
 - **The data** is `lib/examFMData.ts`: each case is drawn per attempt from a seed (loan
   terms and history, a settlement schedule and bond menu, a par curve and term sheet), with
   the interest-theory helpers it needs (annuities, a level payment, a rate by bisection, PV
@@ -374,7 +391,7 @@ percent) and `years`.
 
 Built 2026-12-19, on Exam P's figures briefs, from a brainstorm of a hundred MAS-I projects
 cut to three, one per section of the syllabus. Everything above about figures briefs holds:
-the same views, grader, submit and results screens, always Practice. What MAS-I adds is the
+the same views, grader, Deliver and results screens, always Practice. What MAS-I adds is the
 `number` unit (`FigureUnit`: a relativity, a count, an α, read and printed as a plain number)
 beside `probability`, `dollars`, `rate` and `years`.
 
@@ -417,7 +434,7 @@ beside `probability`, `dollars`, `rate` and `years`.
 | Runtimes, file store, sheet files | `quiz/src/lib/project/` |
 | Stores | `quiz/src/hooks/usePcpaAttempts.ts`, `usePcpaWorkspace.ts`, `useProjectRuntime.ts` |
 | UI | `quiz/src/components/project/`, `quiz/src/pages/Project/` |
-| E2E | `quiz/e2e/pcpa-project.spec.ts` (the lock signed out and without Pro; the rest signed in on Pro, `signIn(page, { pro: true })`; stops short of running code — the runtimes come from CDNs) |
+| E2E | `quiz/e2e/exam-projects.spec.ts`, `quiz/e2e/exam-projects-runtime.spec.ts` and `quiz/e2e/pcpa-project.spec.ts` (the lock signed out and without Pro; the rest signed in on Pro, `signIn(page, { pro: true })`; stops short of running code — the runtimes come from CDNs) |
 
 To add a case: its material to `PROJECT_CASES`, a generator and an assessment draw to
 `pcpaData.ts` (`CaseId`, `generateCase`, `generateAssessment`), and its checks to `CASE_CHECKS`

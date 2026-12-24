@@ -53,3 +53,69 @@ created: 2026-12-24
 - status_set: in_review
 - checks_run: Each part worked before the published answer was read. Question, tables, points and answers compared with the paper, the solutions and the workbook. The present note on a is right, the translations are right, and our solution to d is right: tax applies to life alone at 15%, 0.15 x 400 = 60, with its assumption stated. Parts a, b and c need notes.
 - sources_checked: CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf; CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf; CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx; Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The note on part c now says that the 25% limit covers group life only and doesn't support the 400 for health. F-004 raises a separate point about the same note.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- resolves: F-002
+- status: resolved
+- note: The second bullet of the note on part a agrees with paragraph 138(3)(c), which has no condition on province.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- resolves: F-003
+- status: resolved
+- note: The note on part b gives the test in subsection 140(1) and subparagraph 138(3)(a)(v). F-005 asks for one more sentence.
+
+## [C-002] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: Parts a, b(ii) and c worked from the paper, the Act and the Regulations before the notes were read. The note on a is right in both bullets. The note on b(ii) is right but incomplete. The note on c claims more for life than the Regulations support.
+- sources_checked: CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf; CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf; CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx; Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf
+
+## [F-004] Regulation 1401(1)(c.1) doesn't set the deduction from income
+- entry_type: finding
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- severity: major
+- status: open
+- locus: Part c, error note, both bullets
+- claim: For life it gives the least of a reasonable amount, 1,250 and 250, which is 250 ('000s).
+- evidence: Section 1401(1) opens 'For the purposes of applying section 307 and subsection 211.1(3) of the Act'. The life insurer's reserve deduction, 138(3)(a)(i), is set by section 1404(3): liability for remaining coverage plus liability for incurred claims, less 90% of the CSM and the reinsurance amounts. Section 1400(3) does the same for other business. Neither refers to 1401 or to a 25% limit. The definitions of the two liabilities in 138(12) don't exclude refunds. So the 250 is the right result of a rule that doesn't decide the answer, and health may also be deductible through the reserve, which the second bullet leaves out.
+- source_rank: 1
+- proposed_action: Replace the note with: '- The limit used here, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1). It covers group life insurance only, so it can't support the 400 for health. For life alone it gives 250 (1,250 is 25% of the premium). - That limit doesn't set the deduction from income today. For taxation years beginning after 2022, the policy reserve is based on the IFRS 17 liabilities for remaining coverage and incurred claims, under Regulation 1404(3) for life and 1400(3) for health. The refund reserve is deductible to the extent that it is part of those liabilities, which the question doesn't say. - Outside the reserve, a refund is deductible when it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1)).' Someone other than its author should check it.
+- applied: false
+- fingerprint: ee032a17af05
+
+## [F-005] The note on b(ii) stops before the policy reserve
+- entry_type: finding
+- author: agent:validate-chk-f2gb
+- run_id: 2026-12-24T04:40Z/7e42
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Part b, error note, last sentence
+- claim: An amount held against future claims doesn't meet that test.
+- evidence: True of subsection 140(1). The item asked about is a reserve, and since 2023 the policy reserve in Regulations 1400(3) and 1404(3) is based on the liabilities for remaining coverage and incurred claims. A reader would conclude that the reserve can't be deducted at all.
+- source_rank: 1
+- proposed_action: Add: 'It can be deducted only as part of the policy reserve, to the extent that the liabilities in Regulations 1400(3) and 1404(3) include it.'
+- applied: false
+- fingerprint: 9ca229753752

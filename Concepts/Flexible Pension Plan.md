@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d15870e775fd8df9c735da1e8d2bcc4093a1149a001bd08d8aef0997274525ec
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Flexible Pension Plan.md
+---
+
 A **Flexible Pension Plan** is a [[Defined Benefit Plan|defined benefit]] plan that lets members buy better [[Ancillary Benefit|ancillary benefits]] with extra contributions of their own. The employer normally pays for the basic lifetime pension, and the member chooses whether to add indexing, a bridge, a better survivor pension or an easier early retirement.
 
 It works because a [[Pension Adjustment|pension adjustment]] counts the lifetime pension only. The extra contributions are deductible, and they don't reduce the member's [[Registered Retirement Savings Plan|RRSP]] room.

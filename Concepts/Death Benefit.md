@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:5b76bcd7c1820e8f39425bec5564508996542cd7b5dc2a137ee027b84e973faf
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Death Benefit.md
+---
+
 A **Death Benefit** is an amount that a pension plan pays because a member has died. Canadian pension law sets a minimum for a death before the pension starts and another for a death afterwards.
 
 ## Death before the pension starts

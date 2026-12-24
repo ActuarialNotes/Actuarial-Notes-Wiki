@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:69a9cd08289cb978c899753e0dafc7012084dbfe3afb0e8cb759e307e89f3cf9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Past Service Pension Adjustment.md
+---
+
 A **Past Service Pension Adjustment** (PSPA) is the extra [[Pension Adjustment|pension adjustment]] a member would have had if past benefits just granted or improved had been in place all along. It covers only service after 1989, and it reduces the member's [[Registered Retirement Savings Plan|RRSP]] room.
 
 > $$PSPA = \sum_{t}\left(PC_t^{\text{new}} - PC_t^{\text{old}}\right) - QT$$

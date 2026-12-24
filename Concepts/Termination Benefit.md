@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ca0e148f925ecde324d062ffddc6f55a601eb13b025c0285bdb635628d9f6d15
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Termination Benefit.md
+---
+
 A **Termination Benefit** is what a pension plan owes a member who leaves the plan before retirement. In a Canadian [[Defined Benefit Plan|defined benefit plan]], it is a deferred pension that starts at the normal retirement date, which the member can usually exchange for its [[Commuted Value|commuted value]].
 
 A member who leaves a [[Defined Contribution Plan|defined contribution plan]] is entitled to the balance of the account.

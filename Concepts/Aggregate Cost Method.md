@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e528b6b7693d12d0fba8fab4a2e47151ce43269562bc4ecf004c3f57cd7cfe7e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Aggregate Cost Method.md
+---
+
 The **Aggregate Cost Method** is an [[Actuarial Cost Method|actuarial cost method]] that spreads all of a plan's unfunded future benefits over the future pay of its current members as one group. It has no separate accrued liability, so it never shows an unfunded liability. The [[Normal Cost|normal cost]] rate is
 
 > $$k = \frac{PVFB - F}{PVFS}$$

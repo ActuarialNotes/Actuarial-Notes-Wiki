@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:7d95a4bbbf40e57caf6996e63d0b0587248fe1b9107ac8fdba0c6810e749643c
+  content_hash: sha256:770d8f6eb28bcc7c5ce1faaaa821bcd683f7cac533b5ea0aa73c1f3b04a40dc0
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
     - "Huang & Lalani, Corporate Pension Risk Management and Corporate Finance (SOA, 2015), p. 8, sha256:a65dd876e022aa509512ea026b66de0f4423835b23a6056f346594ddbc32ddf7 — https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf"
@@ -74,6 +74,12 @@ All assumptions used in the previous valuation like discount rate, salary scale,
 Sponsor's contribution policy including both level and timing of future contributions Sponsor's accounting policy and the impact of asset allocation on corporate balance sheet Current asset allocation/strategy as well as rebalancing strategies and limitations on specific asset classes
 
 **(ii)** Fixed income (bonds), Equities, Commodities, Real Estate (last two for inflation)
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), equities, commodities and real estate don't suit a liability benchmark. The benchmark should rise and fall with the value of the pensions, which depends on long interest rates and, where pensions are indexed, on inflation. Four suitable instruments are long government bonds, long high-quality corporate bonds, inflation-linked bonds and interest rate swaps. The other three belong in the part of the fund that seeks extra return.
 
 ## Part b (1.25 points)
 

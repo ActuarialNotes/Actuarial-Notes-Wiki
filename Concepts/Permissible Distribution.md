@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a6b1c90ed06a07de76c44d45353f3a48ebe0c280036343d7a0f81cb984464c90
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Permissible Distribution.md
+---
+
 A **Permissible Distribution** is a payment that the Income Tax Regulations let a [[Registered Pension Plan|registered pension plan]] make out of its funds. Any other payment makes the plan's registration revocable.
 
 The main ones are:

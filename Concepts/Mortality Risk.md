@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:648c58fffe11feee7fb61c391d144c82c777ff3cb746f580f3169d992ff33309
+  content_hash: sha256:a05224e523ea42a431f3c7853e6a892a71eded2ae2284eff7a01fe7f1b929d19
   sources:
     - "OSFI LICAT 2025, ch. 6, sections 6.1-6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk (sha256 af7d21da7ad0e7f016667d5c80c2a39a1f4eb93b8092bf0b614ab8d9f6fc8bb4)"
     - "Milliman, Diversification of longevity and mortality risk (2016), PDF pp. 20-21 and correlation table — https://media.milliman.com/v1/media/edge/images/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/importedfiles/uploadedFiles/insight/2016/Diversification-longevity-mortality-risk.pdf (sha256 af493ebcb8b4546bfc32f769e94d558a8900066e813ae74185f950ad229106ba)"

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:dd6d96c657732bed762ef7d00c906bc4dc216bdfeb1859b63c1bf4c073606ad2
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Entry Age Normal Cost Method.md
+---
+
 The **Entry Age Normal Cost Method** (EAN) is an [[Actuarial Cost Method|actuarial cost method]] that funds each member's projected pension with a level cost from the age at which the member joined the plan to the age at which the pension starts. The level cost is either a fixed percentage of pay or a fixed dollar amount. As a percentage of pay, it is
 
 > $$k = \frac{PVFB_e}{PVFS_e}$$

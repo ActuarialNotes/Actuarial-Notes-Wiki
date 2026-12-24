@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Risk+Appetite
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:f42671250e6af159d32b6aeb6c51c0750e2f9d06d056fa83c0367be64f95efb2
+  content_hash: sha256:68b517df73f1b890f8403f8c758e85b0083ddbf8b06f5cf94634fa7590dd9a28
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 4, p. 7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
@@ -83,6 +83,12 @@ It is not a coherent risk measure
 **(iv)** The TVaR takes into account not only the point estimate given by the VaR, but also the tail.
 
 More complex to calculate and less well understood. Harder to explain to people who aren't in actuarial work
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (i), the left side of the equation should be Var(X+Y). As printed, it says that a sum equals itself plus twice the covariance. The conclusion is right: when the covariance is positive, Var(X+Y) is more than Var(X) + Var(Y), so the variance isn't subadditive.
 
 > [!quote]- Original answer (French)
 >

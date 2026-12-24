@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4814d49e96b05daa83504e4891a53c37e20e77f85f8e2d740918e82254e96105
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Designated Plan.md
+---
+
 A **Designated Plan** is a defined benefit [[Registered Pension Plan|registered pension plan]] that mainly benefits a company's owners or its highest-paid people. Its contributions are limited by a [[Maximum Funding Valuation|maximum funding valuation]].
 
 A plan is designated for a calendar year if it is not maintained under a collective agreement and

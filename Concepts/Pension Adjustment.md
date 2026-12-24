@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9ca9b87b21bc7be94f1ed0847dd2028f9c4289842db1da847546d034d62b0a72
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Adjustment.md
+---
+
 A **Pension Adjustment** (PA) is the measure of the retirement saving a member received in a year from an employer's registered plans. It is subtracted from the member's [[Registered Retirement Savings Plan|RRSP]] room for the next year.
 
 A PA is the sum of the member's **pension credits** for the year. A [[Defined Benefit Plan|defined benefit]] provision gives a credit of

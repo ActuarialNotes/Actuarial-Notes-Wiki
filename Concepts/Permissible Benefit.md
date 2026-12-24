@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3e82a8f0106348edf38c26c5058be36294d0774a0ffd3361ecce3eaee8e9fbcc
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Permissible Benefit.md
+---
+
 A **Permissible Benefit** is a benefit that a [[Registered Pension Plan|registered pension plan]] is allowed to provide under the Income Tax Regulations. A plan that provides anything else can lose its registration. A [[Defined Benefit Plan|defined benefit]] provision has a closed list of benefits, each with its own limits.
 
 | Benefit | Main limits |

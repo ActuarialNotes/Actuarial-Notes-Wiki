@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:764a190c147b0b3d97109f1035b5460c1cfe8e200199389dbb84b7a51a755558
+  content_hash: sha256:af53a8d8afaf7ae78b6fd73df39f51ada4f779626729f9077c4c80647b985c54
   sources:
     - "CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
     - "OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"

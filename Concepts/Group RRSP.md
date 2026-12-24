@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4a81bb9e9ecd205da73fe720e972abcc0c551fc52e682b7159fcce1b56980787
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Group RRSP.md
+---
+
 A **Group RRSP** is a set of individual [[Registered Retirement Savings Plan|registered retirement savings plans]] that an employer arranges for its employees with one provider. Members usually pay by payroll deduction, and the employer often adds a matching amount.
 
 Each account is the member's own RRSP, so the tax rules apply to the member and not to the plan. An employer contribution counts as pay:

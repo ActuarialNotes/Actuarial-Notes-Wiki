@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:8a275d8d624ab4c0e0a40da90eb8dd5a5e281753928460723dc4459739960ae6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Regulator.md
+---
+
 A **Pension Regulator** is the public authority that registers pension plans in a jurisdiction, reviews their filings and enforces the [[Canadian Pension Legislation|pension standards law]]. Every Canadian province except Prince Edward Island has a pension law and a regulator of its own, and the federal government has one for federally regulated work.
 
 | Jurisdiction | Regulator | Law |

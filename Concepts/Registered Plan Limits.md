@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4aef60280761b15f25ea7162dbef98c5f2eb23cc8509fef4dfe0f19c41d253a4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Registered Plan Limits.md
+---
+
 **Registered Plan Limits** are the most that can be contributed to, or earned in, tax-assisted retirement plans in Canada for a person in a year. They all come from one number, the **money purchase limit**, which rises with the average wage.
 
 | Limit | How it is set | 2025 | 2026 |

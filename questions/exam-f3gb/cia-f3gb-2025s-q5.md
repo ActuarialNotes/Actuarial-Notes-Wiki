@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:8452c0b38b631ccd27f35612d01f838299d99a6f01a50342041caa21b7929c64
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 68 to 73, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "CIA, Standards of Practice (April 1, 2026), 1610.08, 6210.22, 6410.16, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q5.md
 ---

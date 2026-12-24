@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:bfec0212342158ed4b8ef6f5e2a07c018b0ce5c0b8282c106eaab5e6fd52b2cd
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Deferred Profit-Sharing Plan.md
+---
+
 A **Deferred Profit-Sharing Plan** (DPSP) is a registered trust that an employer pays into out of its profits for its employees. The employer deducts the contributions, and employees pay no tax until they receive the money.
 
 Only the employer contributes. The [[Pension Adjustment|pension credit]] for a member is what the employer puts in, plus any forfeited amounts reallocated to the member. It can be at most

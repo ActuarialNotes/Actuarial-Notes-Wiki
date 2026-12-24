@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:6fc6bd78ee482af01779805e5d0486b2c2b94c71188d8c61903c49fd134a94ae
+  content_hash: sha256:984688de92371a7eb287cb1758b6bd74322d38310102366a393207a1e9eaec1e
   sources:
     - "CIA, Financial Condition Testing educational note (Aug 2025), Appendix B, p. 56, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b1900ba014bc5fee670ca2aae8c32cf8e7daf23acad862432ce549b287e457c9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Allowable Surplus.md
+---
+
 **Allowable Surplus** is the amount of surplus a [[Defined Benefit Plan|defined benefit]] provision can hold while the employer still makes deductible contributions. Above it, the employer must stop contributing until the excess is used up.
 
 The Income Tax Act lets the actuary leave part of the surplus out when recommending contributions. If $L$ is the actuarial liabilities and $A$ the assets, the part left out is at most

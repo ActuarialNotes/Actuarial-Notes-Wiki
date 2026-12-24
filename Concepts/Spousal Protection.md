@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:43a75a20791ec47c52680a0ca6bbfd0660b3739943b20996b97edb86ba08cc3b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Spousal Protection.md
+---
+
 **Spousal Protection** is the set of pension rules that give a member's spouse a right to part of the pension. The rules apply when the pension starts, when the member dies and when the couple separates. They exist because a member could otherwise choose a form of pension that leaves the spouse with nothing.
 
 ## When the pension starts

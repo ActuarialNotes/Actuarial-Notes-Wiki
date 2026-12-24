@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a95502c254d126e3bd49a04f1d034edb6bd4e7d5bfd2eab13db14bc5ec62428a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Tax-Free Savings Account.md
+---
+
 A **Tax-Free Savings Account** (TFSA) is a registered account for Canadian residents aged 18 or older in which investment income and withdrawals are not taxed. Contributions come from after-tax income and can't be deducted.
 
 Contribution room at the start of year $t$ is

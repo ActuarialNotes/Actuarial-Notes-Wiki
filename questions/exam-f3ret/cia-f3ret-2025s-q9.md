@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/ALM+Risk
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:1dc71be50ef9194757c1e22df8aeb3aae61ae2366ab4ec3960fe6516bec24adf
+  content_hash: sha256:893f1ded34e50f44edec0c94ff54e449d44a9832f2bf4cdf8424d77edd921d9a
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
   open_findings: 1
@@ -53,13 +53,15 @@ Recommend a proper risk reduction strategy that would help your client in managi
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 1. Longevity risk -- A longevity swap with an insurance company
 
 2. Inflation risk -- Investment alternatives that are correlated with inflation such as real estate, or pension plan design options that remove some of the tail risk on the liability such as conditional indexation (limits or subject to plan performance)
 
 3. Credit risk -- placing limits on current and potential exposures (by industry, by any individual organization, by credit rating, etc), or credit enhancement features for derivatives (collateral or marking to market)
 
-4. Actif liquide (Actions, obligations et cash)
+4. Liquid assets (stocks, bonds and cash)
 
 5. Interest rate risk -- implementing an LDI investment mandate
 
@@ -68,6 +70,24 @@ Recommend a proper risk reduction strategy that would help your client in managi
 7. ALM mismatch risk -- implementing an LDI investment mandate
 
 8. Follow a governance guideline/principle and establish a Statement of INvestment policies and procedures
+
+> [!quote]- Original answer (French)
+>
+> 1. Longevity risk -- A longevity swap with an insurance company
+>
+> 2. Inflation risk -- Investment alternatives that are correlated with inflation such as real estate, or pension plan design options that remove some of the tail risk on the liability such as conditional indexation (limits or subject to plan performance)
+>
+> 3. Credit risk -- placing limits on current and potential exposures (by industry, by any individual organization, by credit rating, etc), or credit enhancement features for derivatives (collateral or marking to market)
+>
+> 4. Actif liquide (Actions, obligations et cash)
+>
+> 5. Interest rate risk -- implementing an LDI investment mandate
+>
+> 6. Foreign exchange risk -- hedging with currency futures
+>
+> 7. ALM mismatch risk -- implementing an LDI investment mandate
+>
+> 8. Follow a governance guideline/principle and establish a Statement of INvestment policies and procedures
 
 ## Part b (1.5 points)
 

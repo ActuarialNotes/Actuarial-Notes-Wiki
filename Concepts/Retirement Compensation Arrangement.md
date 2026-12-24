@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f5a1fc36c855209e7e15b752afc31b9d30ac594a9bd6d6f73ef8e75ca8d03959
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Retirement Compensation Arrangement.md
+---
+
 A **Retirement Compensation Arrangement** (RCA) is a plan outside the registered pension rules in which an employer pays a custodian to fund benefits for employees after they retire or leave. It is the main way to fund a [[Executive Retirement Plan|supplemental executive retirement plan]] in Canada, and it has no limit on contributions or benefits.
 
 The price is a **refundable tax**. It is paid to the Canada Revenue Agency, earns no interest, and comes back as benefits are paid. The balance at the end of a year is

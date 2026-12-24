@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:c629434f96f1887534c8b0085f0e5244ef667ece059c718d463c604bc2bf2696
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Agreement Respecting Multi-Jurisdictional Pension Plans.md
+---
+
 The **Agreement Respecting Multi-Jurisdictional Pension Plans** is a contract among Canadian governments that sets which [[Pension Regulator|pension regulator]] supervises a pension plan with members in more than one jurisdiction, and which law applies to each part of the plan. The current version, the 2020 Agreement, took effect on July 1, 2020 for Alberta, British Columbia, New Brunswick, Nova Scotia, Ontario, Québec, Saskatchewan and the federal government. Manitoba and Newfoundland and Labrador joined on July 1, 2023.
 
 Without an agreement, a plan with members in five provinces would have to register, file reports and fund under five laws at once.

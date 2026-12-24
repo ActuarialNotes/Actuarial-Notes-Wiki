@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7a7dd63d2c391bf60c3ef6c18a6689859040814ce12307bd7231f5df442f3122
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Registered Retirement Income Fund.md
+---
+
 A **Registered Retirement Income Fund** (RRIF) is a tax-deferred account that pays income to its owner in retirement, with a minimum withdrawal every year. It is registered under section 146.3 of the [[Income Tax Act]]. Most RRIFs are opened with money from a [[Registered Retirement Savings Plan]], which must mature by the end of the year in which the owner turns 71.
 
 The minimum for a year is the balance at the start of the year times a prescribed factor, which is

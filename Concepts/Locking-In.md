@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:76bd57eff9212b41423a2759f900006d15c45b7940ce29b2f7fff068b165d39f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Locking-In.md
+---
+
 **Locking-In** is a rule of pension law that stops members from taking their pension money in cash. The money has to provide income for life, whether it stays in the plan or moves somewhere else. It is the price a member pays for [[Vesting|vesting]]: the benefit can't be taken away, and it can't be spent early.
 
 - Under the federal act, benefits are locked in once a person has been a member for two years (section 18).

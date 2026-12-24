@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:c3697af596eaf97e58e7fea9b209318e5ecd9a2abd3b1f98677e28ab9580455e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Canada Revenue Agency.md
+---
+
 The **Canada Revenue Agency** (CRA) is the federal body that administers the [[Income Tax Act]]. Its Registered Plans Directorate registers pension plans, approves employer contributions to defined benefit provisions, and checks that plans keep to the tax rules.
 
 The Directorate has no say in members' minimum rights, such as [[Vesting|vesting]] or solvency funding. Those belong to the [[Pension Regulator|pension regulator]] of the plan's jurisdiction. A plan normally answers to both.

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:49acea153716b32726dda5aa5e204a19293f91721ac9f116b9e2116f5c7efc88
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Portability.md
+---
+
 **Portability** is a member's right to move the value of an earned pension out of the plan when leaving it. The amount moved is the [[Commuted Value|commuted value]] in a [[Defined Benefit Plan|defined benefit plan]], and the account balance in a [[Defined Contribution Plan|defined contribution plan]].
 
 A member who leaves an Ontario or federally regulated plan can choose among these:

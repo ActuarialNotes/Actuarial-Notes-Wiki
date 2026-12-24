@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Stochastic+Model
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:403fba25af217d2959eff04a1575356e63145f76afac0e881f4fb51751af126c
+  content_hash: sha256:8f4a7d30411ca5a97e96a96043b009d45c1a53e23ac5525ddcb9e4d260156d3a
   sources:
     - "Siegrist, Random, Discrete-Time Markov Chains (n-step transition probabilities), sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 — https://www.randomservices.org/random/markov/Discrete.html"
   open_findings: 1
@@ -63,7 +63,7 @@ $$\frac{5}{6}(3^2) + \frac{1}{6}(8^2) = 18.17, \qquad \sqrt{18.17} = 4.26\%$$
 
 ## Part c (3 points)
 
-A trustee asks why the model doesn't use one standard deviation of 4.26% for every month, since the long-run figure is the same. Explain what the two-state process adds, and one thing that is harder because of it.
+A trustee asks why the model doesn't use the long-run standard deviation from part (b) for every month. Explain what the two-state process adds, and one thing that is harder because of it.
 
 ### Explanation
 

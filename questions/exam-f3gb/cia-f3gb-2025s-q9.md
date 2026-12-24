@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Critical+Illness+Insurance
 points: 7.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:8246e6257eadbdf38d695cacc7456757d896e8117a65ec80fa409c0b76d21db2
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6 and 6.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q9.md
 ---

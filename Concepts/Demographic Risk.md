@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ila
-  content_hash: sha256:b81dd6e8652ffa3efccf2e17e809f9b18b92388054cf203283deeb079555bbeb
+  content_hash: sha256:eb16b1fd58b0d47785ddbd72e04b7df694476bc565d695d67093f91fceb9e625
   sources:
     - "CIA, Financial Condition Testing (August 27, 2025), model parameters; Appendix A, sections 1, 2, 4, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"

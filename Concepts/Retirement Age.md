@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b3e1f3fcaec42c65fa72b9cbc70f85e984c7afce4ef35522e081dc4cf54a2e5c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Retirement Age.md
+---
+
 A **Retirement Age** is an age that a pension plan uses to decide when a pension can start and how much it pays. A plan has more than one. The normal retirement age is the age at which a full pension starts with no reduction. An earlier age allows a smaller pension, and a later one allows more to be earned.
 
 | Age | Ontario rule | Federal rule |

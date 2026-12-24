@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f1054c970ae8cd0d7738c0f1640b3d110b25455af8eec6a2f599f790fd25cd38
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Individual Level Premium Cost Method.md
+---
+
 The **Individual Level Premium Cost Method** is an [[Actuarial Cost Method|actuarial cost method]] that funds each member's projected pension with a level cost from the age at which the member first enters the valuation to the retirement age, the way an insurer charges a level premium. When the projected pension rises, the increase gets a level cost of its own, from the member's age at that time. For a level dollar cost, the [[Normal Cost|normal cost]] at age $x$ is
 
 > $$NC_x = NC_{x-1} + \frac{\Delta PVFB_x}{\ddot{a}_{x:\overline{r-x}|}}$$

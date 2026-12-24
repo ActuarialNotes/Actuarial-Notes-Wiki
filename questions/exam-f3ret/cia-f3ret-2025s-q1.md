@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Duration
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:0fbf3c290d7a5cc7c661f6b42684aacce2665e4270f0e6f2b3d66ae90043092a
+  content_hash: sha256:071ccfb27385f8581168b7fd3b2cfc1547998c01fe5f585686e4f1ea5988e198
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
   open_findings: 1
@@ -85,6 +85,12 @@ Discuss the meaning of the capital market line (CML) and plot the CML of the abo
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 The capital market line is a graphic representation that combine all portfolios that optimally combine risk-free assets with risky assets of the market portfolio.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer gives the meaning of the line but no plot, and it doesn't mention the two stocks. The line starts at the risk-free rate of 5% and passes through the market portfolio, which has an expected return of 10%. Its horizontal axis is total volatility, which the question doesn't give, so neither stock can be placed on it exactly. A single stock normally lies below the line, because part of its volatility can be diversified away. Beta places a stock on a different line, the security market line. There, the CAPM requires 10% for Stock X and 12.5% for Stock Y, against expected returns of 13% and 9%.
 
 ## Part d (2 points)
 

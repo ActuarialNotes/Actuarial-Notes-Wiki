@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7b9ff22aea971afdd9c3b72e255e5f4664d20eb10a14858e5f07a6347d94ecfe
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Actuarial Gain and Loss.md
+---
+
 An **Actuarial Gain and Loss** is the difference between a pension plan's expected and actual [[Actuarial Accrued Liability|unfunded liability]] at the end of a period, which arises because experience differed from the assumptions. It is a gain when the plan is better off than expected and a loss when it is worse off. For one year, the gain is
 
 > $$G = (UAL_0 + NC)(1+i) - C(1+i_C) - UAL_1$$

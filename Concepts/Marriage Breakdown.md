@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:903508fe1a90b9d116aae1d26e0028b886472e06d1b92c553efccd7fecdc9bb6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Marriage Breakdown.md
+---
+
 A **Marriage Breakdown** is the end of a marriage by separation, annulment or divorce, after which the pension earned during the marriage can be divided between the spouses. For many couples, a pension is one of the largest assets. Provincial family law decides who is owed what, and pension law decides how the plan can pay it.
 
 ## Ontario's method

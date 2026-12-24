@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3aceac06f7dc4eb52c251a2f7cc5a98c4f4c2c2b1e894990445f02bf26af29f1
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Permissible Funding Arrangement.md
+---
+
 A **Permissible Funding Arrangement** is a way of holding a [[Registered Pension Plan|registered pension plan's]] money that the Canada Revenue Agency accepts. All property held for the plan must be in one, apart from amounts still owed or on their way in.
 
 | Arrangement | Who holds the assets | Typical use |

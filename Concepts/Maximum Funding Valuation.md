@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:42b56f29c8e38d47d136237783a1dc89a1032369551a8a6eebfa93df8f1083b5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Maximum Funding Valuation.md
+---
+
 A **Maximum Funding Valuation** is an actuarial valuation on assumptions fixed by the Income Tax Regulations. It caps what an employer can contribute to a [[Designated Plan|designated plan]], so that an owner can't shelter more income by choosing cautious assumptions.
 
 The eligible contribution is the lesser of two answers:

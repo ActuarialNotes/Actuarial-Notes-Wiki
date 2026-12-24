@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:8487377b1997c56db2f44365d0452f84287144d37cbc9525d8d1030bc100ad7b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Attained Age Normal Cost Method.md
+---
+
 The **Attained Age Normal Cost Method** is an [[Actuarial Cost Method|actuarial cost method]] that values past service with the [[Projected Unit Credit Method|unit credit]] method, and spreads the cost of future service evenly over the pay that members will earn from their ages today. The past service liability is amortized separately. At the start of the plan, the [[Normal Cost|normal cost]] rate is
 
 > $$k = \frac{PVFB - AL^{UC}}{PVFS}$$

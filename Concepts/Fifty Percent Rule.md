@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3ecd5f401ed9d494ad546395ca7ef2e531ce95e180e0ee945697ca4d255f16ae
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Fifty Percent Rule.md
+---
+
 The **Fifty Percent Rule** is a pension standard that limits how much of a member's [[Defined Benefit Plan|defined benefit]] pension can be paid for by the member's own contributions. When a member leaves, dies or retires, the member's required contributions with interest can't pay for more than half of the value of the pension. The part above half is the excess, which is
 
 > $$X = \max(0,\; A - 0.50 \times CV)$$

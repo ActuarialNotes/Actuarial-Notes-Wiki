@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:1541075fd6666ff92a445dcce60a5f71d260df98e3438b471351b18b02cbbedb
+  content_hash: sha256:da8cc64c8d68ffcf45a53a383eb87328f36bae375977279e620c55d6400bd189
   sources:
     - "Ratliff-Crain, Van Oort, Bagrow, Koehler & Tivnan, Revisiting Cont's Stylized Facts for Modern Stock Markets (arXiv 2311.07738), list of the facts and results for each, sha256:b496e23411069a9643fcc75ed3ccbf680d6da48196486454e2d8489bf53200fb — https://arxiv.org/pdf/2311.07738"
   open_findings: 1
@@ -42,7 +42,7 @@ Returns on very different assets have much the same statistical features, often 
 | Leverage effect | Volatility tends to rise when prices fall | A fall and higher risk come together |
 | Aggregation | Longer-period returns look closer to normal | A model fitted to daily data can mislead at one year |
 
-Not all of these appear in every market. A [study of recent U.S. stock data](https://arxiv.org/abs/2311.07738) found support for most of them, but none for gain and loss asymmetry or for the leverage effect.
+Not all of these appear in every market. A [study of returns within the day on recent U.S. stock data](https://arxiv.org/abs/2311.07738) found support for most of them, but none for gain and loss asymmetry or for the leverage effect.
 
 ## No autocorrelation, but not independent
 

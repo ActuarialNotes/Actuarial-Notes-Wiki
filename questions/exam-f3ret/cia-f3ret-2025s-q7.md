@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Risk+Measure
 points: 9
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:d7f27f1bf1798eaff80aa61340f782a2179b627d1c9996073fdd33082b8893ff
+  content_hash: sha256:8be47525091924c5070552e032876e3b3547041f39db8096a0660d7217045804
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
   open_findings: 1
@@ -83,6 +83,12 @@ Find the allocation for asset A and the allocation for asset B such that the ass
 | Liabilities | 267.2703772 |  | Weight | Duration | Bond duration | 2.095361392 |
 |  |  | A | 95.23% | 2 |  |  |
 | Liab duration | 2.095361392 | B | 4.77% | 4 |  |  |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The weights use two measures of duration. The 2.095 for the liabilities is their modified duration, found by moving the interest rate by one point each way. The 2 and 4 for the assets are maturities, and asset A pays a coupon after one year, so its Macaulay duration is 1.943. With Macaulay durations throughout, the liabilities are at 2.220, A is at 1.943 and B is at 4. The weights are then 86.53% in A (236.1 of the 272.9) and 13.47% in B (36.8). Modified durations throughout give the same weights. With the published weights, the assets would be 1.00 less than the liabilities if rates fell to 4%, and 0.85 more if they rose to 8%.
 
 ## Part b (3 points)
 

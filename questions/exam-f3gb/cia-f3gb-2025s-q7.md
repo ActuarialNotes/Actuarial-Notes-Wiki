@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/IFRS+17+Discount+Rates
 points: 7.5
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:2b4ad87ed0c4dbe2a3b96a31f12e48e99a3a5f373538299bbc14e1abf6507f2b
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs B81 to B85, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q7.md
 ---

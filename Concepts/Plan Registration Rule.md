@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1ea7712b6d2e5a54c7079978922005cea3288264429c43fab98cfe157c5186e2
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Plan Registration Rule.md
+---
+
 A **Plan Registration Rule** is a condition a pension plan must meet to be accepted, and stay accepted, by the Minister of National Revenue as a [[Registered Pension Plan|registered pension plan]]. Registration is what gives a plan its tax treatment.
 
 The conditions fall into groups:

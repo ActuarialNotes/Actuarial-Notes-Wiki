@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:11c21e432c516cda29fded7c7efe20c9f84f9c459cd4d019f90bc570975e3059
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Phased Retirement.md
+---
+
 **Phased Retirement** is an arrangement in which a member of a [[Defined Benefit Plan|defined benefit]] plan draws part of the pension while still working for the employer and earning more pension. Without a special rule in the Income Tax Regulations, a member can't do both.
 
 Its limits are:

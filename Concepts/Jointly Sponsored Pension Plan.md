@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2c0a97bcc007c0234c1f0f00d8e604be0f443cffd2a9ed05d279301af188a779
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Jointly Sponsored Pension Plan.md
+---
+
 A **Jointly Sponsored Pension Plan** (JSPP) is a contributory [[Defined Benefit Plan|defined benefit plan]] in which the members and the employers share both the control of the plan and the cost of any shortfall. The name is a legal one in Ontario, where it is defined in the *Pension Benefits Act*, and most Canadian JSPPs are large public sector plans.
 
 To qualify under section 1(2) of the Ontario Act, a plan must meet these conditions:

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e5715f76d9923623958254d7e9ba782ebd77986af8e41c847a6a1a75561126fe
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Individual Pension Plan.md
+---
+
 An **Individual Pension Plan** (IPP) is a small [[Defined Benefit Plan|defined benefit]] plan that a company sets up for its owner or a few key people. In the Income Tax Regulations it is a plan with fewer than four members, at least one of them related to a participating employer. A larger plan also counts if members were added mainly to escape the definition.
 
 At older ages it lets a company shelter more than an [[Registered Retirement Savings Plan|RRSP]] does. The yearly cost of one more year of pension at the limit, for a member $k$ years from 65, is about
@@ -18,7 +31,7 @@ At older ages it lets a company shelter more than an [[Registered Retirement Sav
 
 ## Other advantages
 
-- **Past service.** The company can fund service with it from before the plan began, back to 1991. The member normally has to move RRSP savings into the plan first.
+- **Past service.** The company can fund service with it from before the plan began. The member normally has to move RRSP savings into the plan first. For a connected person, benefits for service before 1991 need the Minister's acceptance.
 - **Shortfalls.** If investments do badly, the company can make extra deductible contributions. An RRSP holder can't.
 - **Terminal funding.** Early retirement and full indexing can be funded when the member retires.
 - **Fees.** The company pays the plan's fees, so they don't come out of the member's savings.

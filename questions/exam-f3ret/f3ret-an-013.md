@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Stochastic+Processes
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:e0a885599f54b2964a4fa2e9cdf06d8993d2285c28f68494523ea234bb659b9b
+  content_hash: sha256:1c10bc7b6893d373ea2ca56497633281ebd2e64d4dc974bc8f682bb4ac34c22c
   sources:
     - "Wikipedia, Autoregressive model (AR(1) mean and variance), sha256:25b3f2dfd89e3bf6bdaeaa6704d3efac90de86b3ed690bdc6f8c7edcc256aaeb — https://en.wikipedia.org/wiki/Autoregressive_model"
   open_findings: 1
@@ -30,15 +30,15 @@ where each $\varepsilon$ is an independent standard normal variable.
 
 ## Part a (2 points)
 
-Calculate the expected yield three years from now, in percent to two decimal places.
+Calculate the expected yield three years from now, in percent to three decimal places.
 
 ### Answer
 
-3.33
+3.325
 
 ### Explanation
 
-The expected gap to 4.0 shrinks by a factor of 0.75 each year. It is $-1.6$ today, so after three years it is $-1.6 \times 0.75^3 = -0.675$. The expected yield is ${}4.0 - 0.675 = \mathbf{3.33}$ (3.325 before rounding).
+The expected gap to 4.0 shrinks by a factor of 0.75 each year. It is $-1.6$ today, so after three years it is $-1.6 \times 0.75^3 = -0.675$. The expected yield is ${}4.0 - 0.675 = \mathbf{3.325}$.
 
 ## Part b (2 points)
 

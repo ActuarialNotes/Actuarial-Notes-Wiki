@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Risk+Identification
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:aee5d265d8e6e564f30b56158c309b7837af98675aa3e64dfa7057489f442f1f
+  content_hash: sha256:5de442a8c633730fe00e079810fa9f7b377cb69b3c0652815cb05bc9cdbb3f15
   sources:
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 7.4.5, pp. 26-27, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 1
@@ -62,4 +62,4 @@ A structured workshop would suit. The group could take each part of the plan in 
 
 Past losses show only what has already happened. The plan has little or no loss history from these causes, and the future pattern is expected to differ from the past.
 
-Source: Actuarial Notes, *Climate Risk* and *Risk Identification*; Canadian Association of Pension Supervisory Authorities, *Environmental, Social and Governance Considerations in Pension Plan Management*, 2022, https://www.capsa-acor.org/Documents/View/1914
+Source: Actuarial Notes, *Climate Risk* and *Risk Identification*; Canadian Association of Pension Supervisory Authorities, *Guideline No. 10: Guideline for Risk Management for Plan Administrators*, 2024, section 7.4.5, https://www.capsa-acor.org/Documents/View/2101

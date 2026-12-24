@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:fdad8b9c0ff3b575f2d70dd4b004daabf645320db06b5f6bccc211c5770e14db
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Employee Profit-Sharing Plan.md
+---
+
 An **Employee Profit-Sharing Plan** (EPSP) is a trust through which an employer shares its profits with employees, who are taxed each year on what is allocated to them. The Income Tax Act calls it an *employees profit sharing plan*. It is a pay arrangement more than a retirement plan, since no tax is deferred.
 
 Every year the trustee must allocate all of the employer's contributions, the trust's income and its capital gains and losses to the employees. The trust itself pays no tax. The amount added to an employee's income for the year is

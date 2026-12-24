@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9599fb674c78d22d5b57c007a30e29a937e6cdeb8687016b33d18508d510dc00
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Specified Multi-Employer Plan.md
+---
+
 A **Specified Multi-Employer Plan** (SMEP) is a [[Multi-Employer Plan|multi-employer pension plan]] in which employers pay a negotiated amount and a board of trustees decides the benefits. The Income Tax Regulations measure its members' tax room by contributions, because no employer promises the benefits.
 
 To qualify, a plan must meet all of these conditions, unless the Minister designates it:

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3ab30d1ff6430fc9d5687e23b093e3c9d7dc0fe237cf59b497f9b1e1cc132a56
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Uniform Accrual.md
+---
+
 **Uniform Accrual** is a rule of pension law that a plan must let members earn their pensions gradually and evenly over their years of service. It stops a plan from giving most of the pension for the last few years, which would leave a member who quits early with very little.
 
 Section 14.1 of Ontario's *Pension Benefits Act* states it this way: a pension plan must provide for the accrual of benefits "in a gradual and uniform manner". The same section says that the employer can't change the benefit formula or its contribution formula at its own discretion. The regulator can still register a plan that breaks the rule if the plan's circumstances justify it.

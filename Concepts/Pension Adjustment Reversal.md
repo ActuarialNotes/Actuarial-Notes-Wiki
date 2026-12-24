@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:eacc073359975743338c8c23ed4bedaf4e87a14aa3401bc36bbaacd63a248bb8
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Adjustment Reversal.md
+---
+
 A **Pension Adjustment Reversal** (PAR) is an amount that restores [[Registered Retirement Savings Plan|RRSP]] room to a member who leaves a plan with less than the [[Pension Adjustment|pension adjustments]] reported while they were in it.
 
 For a member who leaves a [[Defined Benefit Plan|defined benefit]] provision,

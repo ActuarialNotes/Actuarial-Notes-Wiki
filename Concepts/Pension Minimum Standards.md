@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:5fe06da071cec7519af9cafb11b43a16e03c86abab9de37f035c71d217728d0f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Pension Minimum Standards.md
+---
+
 **Pension Minimum Standards** are the rules in pension law that a [[Registered Pension Plan|registered pension plan]] must meet or exceed in the rights it gives its members. A plan can always promise more. A term that gives members less than the standard has no effect, and the regulator can refuse to register it.
 
 Each Canadian jurisdiction sets its own standards, but they cover the same subjects. The table gives the Ontario and federal rules.

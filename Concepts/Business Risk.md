@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d43ef7c7507de98b815f18c70a2544d46e78be9b7c955119e8a88fa42798a76
+  content_hash: sha256:e44396322a7092dfed30461a0dccd82365d6ef58b7d29ca6a9f87b2502970873
   sources:
     - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 2

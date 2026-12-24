@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:20ef8092bb438134458a555184a4baf96751afe9d8333d778b2d1cad53dc499f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Retiring Allowance.md
+---
+
 A **Retiring Allowance** is an amount an employee receives on or after retirement in recognition of long service, or for the loss of a job. Severance and damages for wrongful dismissal are common examples. It is taxed as income, but part of it can move to a registered plan if the employee worked there before 1996.
 
 | Counts as a retiring allowance | Does not count |

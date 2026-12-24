@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:59b18a5ee5f0e1d2c3a19d1f6c78de60ad6090a4b7a95460daf9908387ad9e00
+  content_hash: sha256:5b43078364a732d8c9d763023ad0a04cfac51a3de1427eef8722882476c38d8f
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
   open_findings: 2
@@ -143,7 +143,7 @@ The EPV is different from the bond price since the EPV takes into account the pr
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71%, in part e) is above the 1% used for the EPV.
+> - In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71% in part e, where only the face amount is partly recovered, or 6.35% if the coupon is too, as in (i)) is above the 1% used for the EPV.
 
 ## Part e (1.25 points)
 

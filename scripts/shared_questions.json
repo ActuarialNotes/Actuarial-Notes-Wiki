@@ -6189,12 +6189,6 @@
      "Reserve"
     ]
    },
-   "f2ila-an-026": {
-    "objective": "Reserving and claim liabilities",
-    "concepts": [
-     "Standards of Practice"
-    ]
-   },
    "f3ila-an-029": {
     "objective": "Reserving and claim liabilities",
     "concepts": [
@@ -6545,6 +6539,108 @@
     "concepts": [
      "Claim Pooling",
      "Group Health Insurance"
+    ]
+   }
+  },
+  "Exam F1RET": {
+   "ret101-an-008": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Tax Treatment of Retirement Plans",
+     "Plan Design",
+     "Registered Plan Limits"
+    ]
+   },
+   "ret301-retdac-2020f-q10": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Retirement Compensation Arrangement",
+     "Executive Retirement Plan"
+    ]
+   },
+   "ret301-retdac-2021f-q6": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Retirement Compensation Arrangement",
+     "Executive Retirement Plan"
+    ]
+   },
+   "ret301-retdac-2021s-q7": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Tax-Free Savings Account",
+     "Registered Retirement Savings Plan"
+    ]
+   },
+   "ret301-retdac-2022f-q6": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Retirement Compensation Arrangement",
+     "Executive Retirement Plan",
+     "Plan Design"
+    ]
+   },
+   "ret301-retfrc-2020f-q11": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Pension Adjustment",
+     "Registered Plan Limits",
+     "Permissible Distribution",
+     "Registered Retirement Savings Plan",
+     "Group RRSP",
+     "Deferred Profit-Sharing Plan"
+    ]
+   },
+   "ret301-retfrc-2020f-q6": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Income Tax Act",
+     "Permissible Benefit",
+     "Registered Plan Limits"
+    ]
+   },
+   "ret301-retfrc-2021f-q5": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Permissible Benefit",
+     "Past Service Pension Adjustment",
+     "Plan Design"
+    ]
+   },
+   "ret301-retfrc-2021f-q9": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Pension Adjustment"
+    ]
+   },
+   "ret301-retfrc-2021s-q6": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Pension Adjustment",
+     "Past Service Pension Adjustment"
+    ]
+   },
+   "ret301-retfrc-2022f-q4": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Pension Adjustment",
+     "Pension Adjustment Reversal"
+    ]
+   },
+   "ret301-retfrc-2022s-q2": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Registered Plan Limits",
+     "Pension Adjustment",
+     "Registered Retirement Savings Plan"
+    ]
+   },
+   "ret301-retfrc-2023s-q1": {
+    "objective": "Income tax legislation and regulation",
+    "concepts": [
+     "Income Tax Act",
+     "Permissible Benefit",
+     "Registered Plan Limits"
     ]
    }
   }

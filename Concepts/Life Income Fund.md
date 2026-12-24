@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9bc1d18b1e663fece6fd39194095ef5dc3020b865906534a133542953911bbb5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Life Income Fund.md
+---
+
 A **Life Income Fund** (LIF) is a [[Registered Retirement Income Fund]] that holds [[Locking-In|locked-in]] pension money and limits how much its owner can withdraw each year. The minimum is the RRIF minimum. The maximum is meant to make the money last to about age 90. In Ontario, the maximum for a year is the greater of the previous year's investment earnings and
 
 > $$W = \frac{C}{F}$$

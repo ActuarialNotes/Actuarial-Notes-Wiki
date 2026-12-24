@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e4b910c5b17a5bda976b662bc0c1f460df51d4c255e6197954f8950c78c51a69
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Specified Individual.md
+---
+
 A **Specified Individual** is a member of a pension plan who, in a year, is either connected with a participating employer or paid more than 2.5 times the year's maximum pensionable earnings (YMPE). The label is used to test whether the plan is a [[Designated Plan|designated plan]].
 
 A person is **connected** with an employer who:

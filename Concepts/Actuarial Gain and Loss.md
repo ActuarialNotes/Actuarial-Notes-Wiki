@@ -61,7 +61,7 @@ The investment gain is the actual return less the expected return:
 
 ## What is not a gain or loss
 
-A change in the assumptions, a change in the cost method and a [[Plan Amendment|plan amendment]] also move the unfunded liability. They are decisions, not experience, so the actuary shows each one on its own line. Paragraph 3260.03 of the CIA's Standards of Practice asks the report to describe and quantify the gains and losses since the last valuation.
+A change in the assumptions, a change in the cost method and a [[Plan Amendment|plan amendment]] also move the unfunded liability. They are decisions, not experience, so each is measured on its own line. Reports use the words more broadly: paragraph 3260.23 of the CIA's Standards of Practice counts the effect of a change in method, assumptions or plan provisions among the gains and losses a report describes and quantifies.
 
 ## What happens to it
 

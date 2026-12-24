@@ -28,7 +28,7 @@ A member who leaves a [[Defined Contribution Plan|defined contribution plan]] is
 1. The benefit must be vested. In Ontario and under the federal act, [[Vesting|vesting]] is immediate.
 2. The pension is calculated on pay and service to the date of leaving. It doesn't grow with later raises, which is a large loss in a final average plan.
 3. The [[Fifty Percent Rule]] may add an excess.
-4. A member whose employment is ended by the employer in Ontario may also have [[Grow-In Benefit|grow-in rights]].
+4. A member whose employment is ended by the employer in Ontario may also have [[Plan Member Rights#Grow-in|grow-in rights]].
 5. Small pensions can be paid out in cash. In Ontario the plan may do this if the annual pension is at most 4% of the YMPE, or the commuted value is less than 20% of the YMPE.
 
 > [!example]- How much pension does a mid-career move cost? {Example}

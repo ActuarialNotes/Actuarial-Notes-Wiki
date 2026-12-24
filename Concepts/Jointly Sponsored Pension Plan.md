@@ -44,10 +44,10 @@ Many JSPPs also make part of the benefit depend on the plan's health. For exampl
 
 Ontario treats JSPPs differently from single-employer plans because members agree to share the cost and the sponsors are expected to last.
 
-- JSPPs listed in Regulation 909 don't have to fund on a [[Solvency Valuation|solvency]] basis. They still file solvency results.
+- For the ten JSPPs listed in section 1.3.1(3) of Regulation 909, the report may state a [[Solvency Valuation|solvency]] deficiency lower than the calculated one, down to zero, so they needn't fund it.
 - The [[Pension Benefits Guarantee Fund]] doesn't cover JSPPs, and they don't pay its assessment.
 - A JSPP can't use a [[Letter of Credit|letter of credit]] in place of solvency payments.
-- A JSPP may elect not to provide [[Grow-In Benefit|grow-in benefits]].
+- A JSPP may elect not to provide [[Plan Member Rights#Grow-in|grow-in benefits]].
 
 Because the plan depends on people who are still contributing, its main long-term risk is maturity. When pensioners outnumber contributors, each 1% loss on the assets needs a much larger increase in the contribution rate.
 

@@ -13,10 +13,10 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 8
 verification:
-  status: stale
+  status: in_review
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2gb
   content_hash: sha256:dbb78184eed74e9a0d00289fcc4ce65a695956ab745761d2e75d94ce8b919a8d
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
@@ -25,7 +25,7 @@ verification:
     - "Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
-  open_findings: 3
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q10.md
 ---

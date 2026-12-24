@@ -1,0 +1,37 @@
+A **Contribution Holiday** is a period in which a pension plan's employer, and sometimes its members, pay less than the [[Normal Cost|normal cost]] and let the plan's surplus cover the rest. No money leaves the plan, so the rules are looser than for withdrawing a surplus, but the law still asks for a cushion.
+
+## How much surplus can be used
+
+For most Ontario plans, section 7.0.2 of Regulation 909 defines the **available actuarial surplus** as the smaller of two amounts. It is zero if the plan owes special payments.
+
+> $$S = \min\left[A_G - L_G - PfAD - PYCB,\ \ A_S - 1.05\,L_S\right]$$
+
+- $A_G$ and $L_G$ are the going-concern assets and liabilities.
+- $PfAD$ is the provision for adverse deviations on those liabilities.
+- $PYCB$ is the prior year credit balance, which is contributions already paid in advance.
+- $A_S$ and $L_S$ are the assets and liabilities behind the transfer ratio.
+
+A single-employer plan that wants the holiday to continue in later years has its actuary file a cost certificate within the first 90 days of each year.
+
+> [!example]- Can this employer skip its contributions for the year? {Example}
+> An Ontario plan owes no special payments and has no credit balance. Its going-concern assets are $\$118$ million and liabilities $\$100$ million, with a provision of 9%. On the solvency basis, assets are $\$117$ million and liabilities $\$106$ million. The normal cost with its provision is $\$4.6$ million.
+>
+> > [!answer]-
+> > - On the going-concern side, $118 - 100 - 9 = \$9$ million.
+> > - On the solvency side, $117 - 1.05(106) = \$5.7$ million.
+> > - The available surplus is the smaller, $\$5.7$ million. It covers the whole $\$4.6$ million, so no contribution is needed this year.
+> > - About $\$1.1$ million is left, so next year's holiday depends on the next certificate.
+
+## Other rules
+
+- **Federal plans** have a similar test in section 9 of the *Pension Benefits Standards Regulations, 1985*. The reduction can't exceed the going-concern excess, or the solvency assets above 1.05 times the solvency liabilities.
+- **Québec plans** need assets above their liabilities plus the target [[Stabilization Provision|stabilization provision]] and 5 more percentage points.
+- **The plan's own text** can forbid a holiday or require contributions at a fixed rate. If it does, the law's permission doesn't help.
+- **Notice.** An Ontario administrator must tell members and others about the reduction (Regulation 909, section 8).
+
+## Required holidays
+
+Under the *Income Tax Act* a very large surplus makes a holiday compulsory, because employer contributions to the plan stop being deductible. See [[Allowable Surplus]].
+
+> [!trap] Paying the holiday from the going-concern surplus alone
+> A plan can look healthy on a going-concern basis and have a solvency ratio near 1. The smaller of the two measures sets the limit, and a small solvency excess can leave no room at all.

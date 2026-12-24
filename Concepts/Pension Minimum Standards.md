@@ -24,7 +24,7 @@ Each Canadian jurisdiction sets its own standards, but they cover the same subje
 | [[Retirement Age\|Early retirement]] | Within 10 years of the normal date | From 10 years before pensionable age |
 | [[Spousal Protection\|Survivor pension]] | At least 60% | At least 60% |
 | [[Death Benefit\|Death before retirement]] | [[Commuted Value\|Commuted value]] | Commuted value |
-| [[Grow-In Benefit\|Grow-in]] | Yes | No |
+| [[Plan Member Rights#Grow-in\|Grow-in]] | Yes | No |
 
 The YMPE is the Year's Maximum Pensionable Earnings under the Canada Pension Plan.
 

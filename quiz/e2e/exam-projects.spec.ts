@@ -47,7 +47,7 @@ async function truths(page: Page, caseId: CaseId) {
 async function fill(page: Page, brief: Brief, typed: (id: string) => string, note = 'What the figures mean.') {
   await nav(page, 'Deliver').click()
   for (const [i, q] of figuresOf(brief).entries()) await page.locator(`#figure-${q.id}`).fill(typed(q.id)).then(() => expect(page.getByTestId('figure-read').nth(i)).toBeVisible())
-  await page.getByLabel(/^Your note to/).fill(note)
+  await page.getByLabel(/^In a few sentences, tell/).fill(note)
 }
 
 async function deliver(page: Page) {
@@ -65,8 +65,9 @@ for (const { brief, examKey, title } of BRIEFS) {
     await expect(page).toHaveURL(/\/project\/pcpa\/p-[^?]+$/)
     expect(await page.getByTestId('project-view-nav').getByRole('button').allInnerTexts()).toEqual(['Brief', 'Tasks', 'Data', 'Code', 'Deliver'])
     await expect(page.getByTestId('project-lead')).toContainText(brief.question)
-    await expect(page.getByTestId('brief-email')).toContainText(brief.memo.heading ?? 'Internal memo')
-    await expect(page.getByTestId('project-row-figures')).toContainText('0 of 3 in')
+    await expect(page.getByTestId('brief-email')).toContainText(brief.memo.subject)
+    await expect(page.getByTestId('brief-attachment')).toHaveCount(brief.dictionary.length)
+    await expect(page.getByTestId('project-row-figures')).toContainText('0 of 3 entered')
     await page.getByTestId('project-brief-chip-background').click()
     await page.getByTestId('brief-slip').first().getByRole('button', { name: 'Relevant' }).click()
     await expect(page.getByTestId('brief-tally')).toHaveText(/^1 sorted/)
@@ -135,7 +136,7 @@ test('an attempt survives a reload, and is final once delivered', async ({ page 
   await page.reload()
   await expect(page).toHaveURL(/view=deliver/)
   await expect(page.locator('#figure-ppv-model')).toHaveValue('0.5')
-  await expect(page.getByLabel(/^Your note to/)).toHaveValue('Most flagged claims are honest.')
+  await expect(page.getByLabel(/^In a few sentences, tell/)).toHaveValue('Most flagged claims are honest.')
   await deliver(page)
 
   // The note is checked by the reader, and the ticks are kept without moving the score.
@@ -178,7 +179,7 @@ test('an attempt started on one device is worked and delivered on another', asyn
 
   const second = await device()
   await second.goto(`${path}?view=deliver`)
-  await expect(second.getByLabel(/^Your note to/)).toHaveValue('Begun on the train.')
+  await expect(second.getByLabel(/^In a few sentences, tell/)).toHaveValue('Begun on the train.')
   const { figures } = await truths(second, brief.id)
   await fill(second, brief, id => formatFigure(figures[id].value, brief.questions.find(q => q.id === id)!.figure!.unit))
   await deliver(second)

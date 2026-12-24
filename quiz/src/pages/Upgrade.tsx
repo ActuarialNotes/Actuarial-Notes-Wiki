@@ -108,8 +108,8 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null, pcpaOpen: boolean):
   if (benefit.id === 'project' && !(pcpaOpen && exam?.isPcpa)) {
     return {
       ...benefit,
-      title: 'Work a Project',
-      body: 'Pick a brief and work its data in R, Python or a spreadsheet in the browser. Deliver three figures and a short note, and see each figure checked, with the mistake behind a wrong one named where it is a common one.',
+      title: 'Work a Brief and Get Your Figures Checked',
+      body: 'Pick a brief and work its data in R, Python or a spreadsheet in the browser. Deliver three figures and a short note. You’ll see which figures are right and, for a common mistake, what went wrong.',
       Art: () => <FiguresProjectArt />,
     }
   }

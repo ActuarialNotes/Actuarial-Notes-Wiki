@@ -771,7 +771,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
     rows above it.
   - **Built 2026-12-19: Exam P's projects**, the first exam with real projects after PCPA:
     three *figures* briefs, one per part of the syllabus (The Fraud Flag, The Deductible Menu,
-    Will the Pool Hold?), each a few figures from invented data plus a short note, graded
+    The Dental Fund), each a few figures from invented data plus a short note, graded
     figure by figure against what the attempt's data give, a wrong figure named as the planted
     problem it missed (`docs/pcpa-project.md`, "Exam P projects"). Exam P's Projects card now
     shows its briefs instead of *Coming soon*.

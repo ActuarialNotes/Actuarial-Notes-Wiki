@@ -335,7 +335,7 @@ export function FiguresProjectArt() {
         </button>
       </div>
       <p className="text-[15px]" aria-live="polite">
-        {mark === 'correct' ? 'Right: 15 of 60 is 25.0%.' : mark ? 'Not right. The data give 0.250.' : read?.text ?? 'Type a figure.'}
+        {mark === 'correct' ? 'Right: 15 of 60 is 25.0%.' : mark ? 'Not right. 15 of 60 is 25.0%.' : read?.text ?? 'Type a figure.'}
       </p>
     </ArtFrame>
   )

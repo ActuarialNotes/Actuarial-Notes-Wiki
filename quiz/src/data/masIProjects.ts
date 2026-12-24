@@ -21,7 +21,7 @@
 
 import type { ProjectCase } from './pcpaProjects'
 
-const NOTE_PROMPT = (to: string) => `Your note to ${to}: what the figures mean for the decision, and what you did about the problems you found in the data. A few sentences.`
+const NOTE_PROMPT = (to: string) => `In a few sentences, tell ${to} what the figures mean for the decision, and what you did about the problems you found in the data.`
 
 export const MAS_I_CASES: ProjectCase[] = [
   {
@@ -54,7 +54,7 @@ export const MAS_I_CASES: ProjectCase[] = [
       'Collision claims only. Join them to the policies by policy_id.',
       'Frequency is claims per policy year: a policy\'s exposure is the part of a year it was in force.',
       'Give each relativity as a number, like 1.42, to three decimal places.',
-      'The figures are checked against what this data gives, within rounding.',
+      'Your figures are checked against the answers this data gives. Small rounding differences still count as right.',
     ],
     dictionary: [
       {
@@ -125,7 +125,7 @@ export const MAS_I_CASES: ProjectCase[] = [
       'The busiest month is the one with the highest rate per day. A week is seven days at that rate.',
       'The 95th percentile is the smallest whole number of claims with at least a 95% chance of not being exceeded.',
       'Adjusters needed is the 95th percentile divided by 25, rounded up.',
-      'The figures are checked against what this data gives, within rounding.',
+      'Your figures are checked against the answers this data gives. Small rounding differences still count as right.',
     ],
     dictionary: [
       {
@@ -184,7 +184,7 @@ export const MAS_I_CASES: ProjectCase[] = [
       'Account for how the losses were collected: each is seen only above its own deductible, and only up to its own limit.',
       'The layer pays the part of a loss between $1,000,000 and $2,000,000. Price it for a policy with a $2,000,000 limit.',
       'Give α and the chance to three decimal places, and the layer cost in dollars.',
-      'The figures are checked against what this data gives, within rounding.',
+      'Your figures are checked against the answers this data gives. Small rounding differences still count as right.',
     ],
     dictionary: [
       {

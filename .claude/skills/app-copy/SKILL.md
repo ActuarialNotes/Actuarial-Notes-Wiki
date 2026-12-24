@@ -92,6 +92,8 @@ One thing, one name. Use these exactly.
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
 | A project's four steps | **Brief**, **Workspace**, **Report**, **Submit**; the page that leads into them is the attempt's **overview** (never a fifth step) | Stages, Phases, Dashboard, Summary |
+| An Exam P, FM or MAS-I project's views | **Brief**, **Tasks**, **Data**, **Code**, **Deliver**, then **Results**: a Community Project's without Team | Hand back, Submit, Workspace, Team |
+| What a brief asks for | **figures** and a **note**; the number a reader's data leads to is **From the data** | answers, truths, "the data give" |
 | The overview's checklist | **Brief read**, **Code runs clean**, **Report**, **Appendices**, **Submission questions**; a row not done reads "Not yet", a failed run "Stopped with an error" | Pending, Incomplete, Failed, TODO |
 | The overview's button | **Continue in Workspace** (the step, by its name); **Read the brief** on a new attempt | Resume, Next step, Go to Workspace |
 | How an attempt is worked, as a tag | **Rehearsal**, **Practice**; **Window closed** once a rehearsal's deadline has passed | Timed, Untimed, Expired |
@@ -212,6 +214,13 @@ By screen: **Everywhere** 2026-12-22 (scan) · **Levels, before a quiz and resul
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-24 · Exam P, FM and MAS-I projects · The maintainer: "Deliver", not "Hand back"; no team;
+  the brief's email styling back; the copy held to the guidelines. *The rewrite is not yet reviewed
+  line by line.* "Will the Pool Hold?" became "The Dental Fund" (a rhetorical question, and the brief
+  says fund, never pool). Each email lists its three figures as a numbered list. "That is the figure
+  you get by missing this" became "Likely cause:". "Examiner's notes" became "About your data", since
+  these exams' projects have no examiner. → One sentence never asks for three things: list them. Data
+  is singular ("your data was drawn").
 - 2026-12-24 · About, all five pages · *Not yet reviewed.* Held to rules 14 to 17. Two lines were
   untrue: "In Development means a syllabus outline only, with no practice questions yet" (Exam 6U and
   the CIA's exams have questions) became "isn’t ready to study from… many of its pages and questions

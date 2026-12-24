@@ -12,7 +12,7 @@ const flat = (a: ProjectAttempt, sorted = 0) => figuresTasks(a, fraud, sorted).f
 
 describe('figuresTasks', () => {
   it('lists the work in order, a task a figure', () => {
-    expect(figuresTasks(attempt(), fraud, 0).map(g => g.title)).toEqual(['Understand the ask', 'Work out the figures', 'Deliver'])
+    expect(figuresTasks(attempt(), fraud, 0).map(g => g.title)).toEqual(['Understand the question', 'Work out the figures', 'Deliver'])
     expect(flat(attempt()).map(t => t.id)).toEqual(['brief', 'notes', 'ppv-model', 'fraud-cleared', 'ppv-both', 'note', 'deliver'])
     expect(taskTally(flat(attempt()))).toEqual({ done: 0, total: 7 })
   })
@@ -24,7 +24,7 @@ describe('figuresTasks', () => {
       brief: 'done', notes: 'in-progress', 'ppv-model': 'done', 'fraud-cleared': 'in-progress', 'ppv-both': 'not-started', note: 'not-started', deliver: 'not-started',
     })
     expect(tasks.find(t => t.id === 'notes')!.note).toBe('2 of 4 sorted')
-    expect(tasks.find(t => t.id === 'fraud-cleared')!.note).toMatch(/doesn’t read/)
+    expect(tasks.find(t => t.id === 'fraud-cleared')!.note).toMatch(/can’t be read/)
   })
 
   it('names what is next, and nothing once delivered', () => {

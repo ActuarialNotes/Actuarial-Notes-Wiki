@@ -123,9 +123,8 @@ email thread it had been that morning):
   (`lib/briefWeights.ts`, kept in the browser per attempt, or per brief when read before
   starting). An unsorted slip lies at a slight tilt; a sorted one lies straight and is stamped.
   They sit beside the papers from `lg`, and right under the memo on a phone.
-- **Scope** is the memo's second page. Under it, a figures brief's **What <sender> needs back**
-  lists its figures as a form still to be filled in; PCPA's brief has **What to submit** and
-  the **attestation** instead. A figures brief's syllabus concepts sit under the slips.
+- **Scope** is the memo's second page, with **What to submit** and the **attestation** under it.
+- This is PCPA's brief. A figures brief is an email inside a Community Project's layout (below).
 - Nothing folds and there is no outline: the whole brief is on the page.
 
 ## Sources
@@ -313,7 +312,7 @@ differs is its views, which are a Community Project's less the team, and how it 
 |---|---|---|---|---|
 | The Fraud Flag | Northgate Auto Insurance | General probability | P(fraud \| flagged), P(fraud \| cleared), P(fraud \| flagged by the model and the checklist) | Fraud cases written back twice since September; open reviews (mostly flagged claims) with no outcome; an audit that is half fraud by design |
 | The Deductible Menu | Pawsure Pet Insurance | Univariate | Expected payment per bill at a $250 and a $1,000 deductible, and per payment at $250, a year on | Only bills over $250 recorded (truncation); declined bills at $0; 6% inflation |
-| Will the Pool Hold? | Riverbend School District | Multivariate | The 95% fund treating everyone as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | People who rejoined the plan listed twice; each couple listed from both sides; the one-sided 1.645 |
+| The Dental Fund | Riverbend School District | Multivariate | The 95% fund treating everyone as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | People who rejoined the plan listed twice; each couple listed from both sides; the one-sided 1.645 |
 
 - **The material** is `data/examPProjects.ts` (`EXAM_P_CASES`): memo, colleagues' notes that
   point at the planted problems (and one that is simply wrong, like the board member who reads
@@ -338,14 +337,18 @@ differs is its views, which are a Community Project's less the team, and how it 
   attempt on an older one has its data drawn again and says so. The results
   (`components/project/FiguresResultsView.tsx`) show each figure with what the data give and the
   trap named in words, then the note beside a strong answer's points as boxes the reader ticks
-  (`noteChecks`; no score), then the examiner's notes. There is no fresh assessment draw
+  (`noteChecks`; no score), then **About your data** (what was planted, and the model's own figures). There is no fresh assessment draw
   (`generateAssessment` throws for these cases).
 - **The views** are **Brief, Tasks, Data, Code and Deliver** (then Results): a Community Project's
   (`docs/team-projects.md`) without Team, since these are worked alone. The two draw the same parts:
   `components/project/ProjectViewNav.tsx` (the row of views), `ProjectParts.tsx` (the lead, the
   standing rows) and `FoldedBrief.tsx` (the outline of chips over folded sections). `attemptViews(phase,
   kind)` and `attemptRoute` are `lib/attemptViews.ts`. **Brief** (`FiguresBrief.tsx`) opens the
-  attempt: the question, what is next, then Ask, Background, Scope, Data and Deliverables. **Tasks**
+  attempt: the question, what is next, then Ask, Background, Scope, Data and Deliverables. **Ask is an
+  email** (restored 2026-12-24): subject, sender with initials and role, when it came (the attempt's
+  start), the body signed with a first name, and the files as attachments, each opening its columns;
+  **Background** is the colleagues' notes as replies, sorted Relevant or Doubtful (`EmailMessage` and
+  `EmailReply` in `BriefPapers.tsx`). PCPA's brief keeps its letterhead memo and slips. **Tasks**
   (`FiguresTasks.tsx` over `lib/figuresTasks.ts`) is derived from the work, never ticked by hand.
   **Data** (`FiguresData.tsx`) is each file with its columns. **Code** is the workspace.
   **Deliver** (`FiguresDeliverView.tsx`) is the figures, the note and Deliver, once every figure
@@ -364,7 +367,7 @@ differs is its views, which are a Community Project's less the team, and how it 
 Built 2026-12-19, from a brainstorm of a hundred Exam FM projects cut to three. They are
 figures briefs on Exam P's framework, everything above applying unchanged, with two differences: the
 data are a client's own records rather than a sample, so a figure's `model` is its `value` and
-the results show **Along the way** (the facts) in place of the model behind the data; and two
+the results show **Other figures you can check** (the facts) in place of the model behind the data; and two
 more units, `rate` (typed as `5.812%`, `5.812` or `0.05812`, shown to three decimals of a
 percent) and `years`.
 

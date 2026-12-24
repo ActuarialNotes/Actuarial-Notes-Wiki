@@ -215,7 +215,7 @@ for (const language of ['Python', 'R'] as const) {
       }
       await nav(page, 'Deliver').click()
       for (const q of figures) await page.locator(`#figure-${q.id}`).fill(values[q.id])
-      await page.getByLabel(/^Your note to/).fill(`Worked in ${language}.`)
+      await page.getByLabel(/^In a few sentences, tell/).fill(`Worked in ${language}.`)
       await page.getByTestId('project-deliver').getByRole('button', { name: 'Deliver' }).click()
       await page.getByRole('dialog', { name: 'Deliver your figures?' }).getByRole('button', { name: 'Deliver' }).click()
       await expect(page.getByTestId('project-score')).toHaveText('3 of 3 right')

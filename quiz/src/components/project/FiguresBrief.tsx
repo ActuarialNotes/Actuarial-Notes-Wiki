@@ -1,7 +1,8 @@
 // A figures project's brief (an Exam P, FM or MAS-I project), laid out as a
 // Community Project's is (`FoldedBrief`): the question it asks, where the
 // attempt stands, then Ask, Background, Scope, Data and Deliverables as folded
-// cards. Ask is open the first time, since the memo is the brief. With no
+// cards. Ask is the email that asks for the work, with the files attached, and
+// Background is the colleagues' replies. Ask is open the first time. With no
 // attempt it is only being read (`/project/brief/<case id>`): no date, no
 // standing, no files to open.
 
@@ -19,8 +20,8 @@ import { figuresFilled, figuresTasks, nextFiguresTask } from '@/lib/figuresTasks
 import type { ProjectAttempt } from '@/lib/pcpaAttempt'
 import { projectFigure } from '@/lib/teamMedia'
 import { cn } from '@/lib/utils'
-import { Memo, Slip } from './BriefPapers'
-import { DataFiles } from './FiguresData'
+import { EmailMessage, EmailReply } from './BriefPapers'
+import { Attachments, DataFiles } from './FiguresData'
 import { FoldedBrief, type FoldSpec } from './FoldedBrief'
 import { LeadCard, StandingRow, UpNextRow } from './ProjectParts'
 import { useBriefWeights } from './useBriefWeights'
@@ -64,9 +65,9 @@ export function FiguresBrief({ projectCase, attempt = null, section = null, onOp
   const { first } = senderParts(memo.from)
 
   const sections: FoldSpec<Section>[] = [
-    { id: 'ask', title: 'Ask', summary: `${memo.heading ?? 'Memo'} from ${memo.from}` },
+    { id: 'ask', title: 'Ask', summary: `Email from ${memo.from}` },
     { id: 'background', title: 'Background', summary: `${plural(stakeholders.length, 'note')} from colleagues · ${weightTally(weights, stakeholders.length)}` },
-    { id: 'scope', title: 'Scope', summary: 'The rules the figures follow' },
+    { id: 'scope', title: 'Scope', summary: 'The rules for working out the figures' },
     { id: 'data', title: 'Data', summary: dictionary.map(d => d.file).join(' · ') },
     { id: 'deliverables', title: 'Deliverables', summary: `${plural(figures.length, 'figure')} and a note to ${first}` },
   ]
@@ -93,8 +94,8 @@ export function FiguresBrief({ projectCase, attempt = null, section = null, onOp
         <StandingRow
           icon={<IconTile icon="target" size="sm" />}
           title="Figures"
-          value={`${filled.done} of ${filled.total} in`}
-          body={waiting.length ? `Waiting on ${waiting.map(q => q.prompt).join('; ')}` : 'Every figure is in.'}
+          value={`${filled.done} of ${filled.total} entered`}
+          body={waiting.length ? `Still to enter: ${waiting.map(q => q.prompt).join('; ')}` : 'You’ve entered every figure.'}
           onClick={() => onOpen('submit')}
           testId="project-row-figures"
         />
@@ -105,17 +106,17 @@ export function FiguresBrief({ projectCase, attempt = null, section = null, onOp
   const body = (id: Section) => {
     switch (id) {
       case 'ask':
-        return <div data-testid="brief-email"><Memo projectCase={projectCase} date={attempt?.startedAt} /></div>
+        return <EmailMessage projectCase={projectCase} date={attempt?.startedAt} attachments={<Attachments projectCase={projectCase} onOpenFile={onOpenFile} />} />
       case 'background':
         return (
           <>
             <p>
-              Sort each note. Not everything a colleague expects is true.{' '}
+              Mark each note Relevant or Doubtful. Not everything your colleagues say is true.{' '}
               <b data-testid="brief-tally">{weightTally(weights, stakeholders.length)}</b>
             </p>
-            <ol className="flex flex-col gap-3">
+            <ol className="flex flex-col">
               {stakeholders.map((s, i) => (
-                <Slip key={i} straight index={i} from={s.from} role={s.role} note={s.note} weight={weights[i]} onWeigh={w => weigh(i, w)} />
+                <EmailReply key={i} from={s.from} role={s.role} note={s.note} weight={weights[i]} onWeigh={w => weigh(i, w)} />
               ))}
             </ol>
           </>
@@ -138,7 +139,7 @@ export function FiguresBrief({ projectCase, attempt = null, section = null, onOp
         return (
           <>
             <DataFiles projectCase={projectCase} onOpenFile={onOpenFile} />
-            {!attempt && <p>The company and its data are invented. Each attempt draws its own.</p>}
+            {!attempt && <p>The company and its data are made up.</p>}
             {onOpen && <Button variant="edge" size="sm" className="self-start" onClick={() => onOpen('data')}>Open Data</Button>}
           </>
         )
@@ -151,15 +152,14 @@ export function FiguresBrief({ projectCase, attempt = null, section = null, onOp
                   <IconTile icon={q.figure ? 'target' : 'report'} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="font-semibold leading-snug">{q.figure ? q.prompt : `A note to ${first}`}</span>
-                    <span className="text-[13px] leading-snug">{q.figure ? UNIT_WORDS[q.figure.unit] : 'A few sentences: what the figures mean, and what you did about the data'}</span>
+                    <span className="text-[13px] leading-snug">{q.figure ? UNIT_WORDS[q.figure.unit] : 'A few sentences on what the figures mean and what you did about the data'}</span>
                   </span>
                 </li>
               ))}
             </ul>
             <p>
-              Each figure is checked against what your data give, and one within rounding is right. A wrong one that
-              matches a common mistake is named as that mistake. The note isn't scored: you check it against a strong
-              answer's points.
+              You’ll see which figures are right and, for a common mistake, what went wrong. Small rounding differences
+              still count as right. Your note isn’t scored. You compare it with what a strong note does.
             </p>
             {onOpen && attempt?.submittedAt === null && (
               <Button variant="edge" size="sm" className="self-start" onClick={() => onOpen('submit')}>Open Deliver</Button>

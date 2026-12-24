@@ -56,14 +56,14 @@ export function figuresTasks(attempt: TaskAttempt, brief: TaskCase, sorted: numb
   const read: FiguresTask[] = [
     {
       id: 'brief', title: 'Read the brief', status: state(delivered || briefRead(attempt)),
-      body: `What ${first} is asking, the rules the figures follow, and what the files hold.`, view: 'brief', concepts: [],
+      body: `See what ${first} is asking for, the rules for working out the figures, and what is in each file.`, view: 'brief', concepts: [],
     },
   ]
   if (notes > 0) {
     read.push({
       id: 'notes', title: 'Sort the colleagues’ notes', status: state(sorted >= notes, sorted > 0),
       note: sorted > 0 && sorted < notes ? `${sorted} of ${notes} sorted` : undefined,
-      body: 'Mark each note Relevant or Doubtful. Not everything a colleague expects is true, and some of them say what is wrong in the data.',
+      body: 'Mark each note Relevant or Doubtful. Not everything your colleagues say is true, and some notes tell you what is wrong with the data.',
       view: 'brief', section: 'background', concepts: [],
     })
   }
@@ -72,17 +72,17 @@ export function figuresTasks(attempt: TaskAttempt, brief: TaskCase, sorted: numb
     const ok = parseFigure(typed, q.figure!.unit) !== null
     return {
       id: q.id, title: q.prompt, status: state(ok, typed !== ''),
-      note: typed && !ok ? 'What you typed doesn’t read as this figure' : undefined,
+      note: typed && !ok ? 'Check what you typed: it can’t be read as this figure' : undefined,
       body: 'Work it out in Code, then enter it in Deliver.', view: 'submit', concepts: q.concepts ?? [],
     }
   })
   return [
-    { id: 'read', title: 'Understand the ask', tasks: read },
+    { id: 'read', title: 'Understand the question', tasks: read },
     { id: 'figures', title: 'Work out the figures', tasks: figures },
     {
       id: 'deliver', title: 'Deliver', tasks: [
         { id: 'note', title: `Write your note to ${first}`, status: state(words !== ''), body: brief.questions.find(q => !q.figure)?.prompt ?? '', view: 'submit', concepts: [] },
-        { id: 'deliver', title: `Deliver to ${first}`, status: state(delivered), body: 'Your figures and note are final once delivered, and the results open.', view: 'submit', concepts: [] },
+        { id: 'deliver', title: `Deliver to ${first}`, status: state(delivered), body: 'You can’t change your figures or note after you deliver. Your results open straight away.', view: 'submit', concepts: [] },
       ],
     },
   ]

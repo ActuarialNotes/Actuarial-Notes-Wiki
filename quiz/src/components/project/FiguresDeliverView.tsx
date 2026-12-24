@@ -52,8 +52,8 @@ export function FiguresDeliverView({
   const ready = filled === figures.length && noteWords > 0
 
   const checklist = [
-    { label: 'Every figure filled in', ok: filled === figures.length, detail: `${filled} of ${figures.length}` },
-    { label: 'Note written', ok: noteWords > 0, detail: noteWords ? `${noteWords} word${noteWords === 1 ? '' : 's'}` : 'not yet' },
+    { label: 'Figures entered', ok: filled === figures.length, detail: `${filled} of ${figures.length}` },
+    { label: 'Note written', ok: noteWords > 0, detail: noteWords ? `${noteWords} word${noteWords === 1 ? '' : 's'}` : 'Not yet' },
   ]
 
   function deliver() {
@@ -146,8 +146,8 @@ export function FiguresDeliverView({
           </>}
         >
           <p className="text-[15px]">
-            Your figures and note are final once delivered. The results open next: each figure against what this
-            attempt's data give, and the problems planted in the data.
+            You can’t change your figures or note after you deliver. Next, you’ll see which figures are right and
+            which problems were in the data.
           </p>
         </ProjectDialog>
       )}

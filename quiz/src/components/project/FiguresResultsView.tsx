@@ -17,8 +17,8 @@ import { PROJECT_PAGE } from './ProjectParts'
  * The results of a figures brief (an Exam P, FM or MAS-I project): each figure against what
  * this attempt's data give, a wrong one that matches a missed problem named as
  * that problem; the note, which the reader checks against a strong answer's
- * points and no one scores; then the examiner's notes: what was planted in the
- * data and the model's own figures. It reads the grade kept at delivery.
+ * points and no one scores; then **About your data**: what was planted in it
+ * and the model's own figures. It reads the grade kept at delivery.
  */
 export function FiguresResultsView({
   attempt,
@@ -76,12 +76,12 @@ export function FiguresResultsView({
               <dl className="grid grid-cols-[7rem_1fr] gap-x-3 pl-5 tabular-nums">
                 <dt>You gave</dt>
                 <dd>{g.value === null ? 'Nothing' : formatFigure(g.value, unit)}</dd>
-                <dt>The data give</dt>
+                <dt>From the data</dt>
                 <dd className="font-semibold">{formatFigure(g.truth, unit)}</dd>
               </dl>
               {g.missed.length > 0 && (
                 <p className="pl-5">
-                  That is the figure you get by missing {g.missed.length > 1 ? 'these' : 'this'}: {g.missed.join('; ')}.
+                  <b>{g.missed.length > 1 ? 'Likely causes' : 'Likely cause'}:</b> {g.missed.join('; ')}.
                 </p>
               )}
             </div>
@@ -95,7 +95,7 @@ export function FiguresResultsView({
           <span className="text-[13px] font-semibold tabular-nums" data-testid="project-note-count">{ticked.length} of {points.length} ticked</span>
         </h2>
         {note && <p className={cn(OUTLINE_CARD, 'whitespace-pre-wrap p-4 text-[15px]')}>{note}</p>}
-        <p className="text-[15px]">Tick what your note does. These are the points of a strong answer, and they don't change your score.</p>
+        <p className="text-[15px]">A strong note does each of these. Tick the ones yours does. Ticks don’t change your score.</p>
         <ul className={cn(OUTLINE_CARD, 'divide-y divide-border overflow-hidden')}>
           {points.map(point => {
             const on = ticked.includes(point)
@@ -118,15 +118,15 @@ export function FiguresResultsView({
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-lg font-semibold tracking-tight">Examiner's notes</h2>
+        <h2 className="text-lg font-semibold tracking-tight">About your data</h2>
         <div className="space-y-2">
-          <h3 className="text-[15px] font-bold">What was in the data</h3>
+          <h3 className="text-[15px] font-bold">What you needed to notice</h3>
           <div className={cn(OUTLINE_CARD, 'divide-y divide-border overflow-hidden')}>
             {grade.issues.map(i => (
               <div key={i.id} className="space-y-1 p-3 text-[15px]">
                 <p className="flex items-baseline justify-between gap-2">
                   <span className="font-medium">{i.title}</span>
-                  <span className="shrink-0 text-[13px] tabular-nums">{i.count.toLocaleString('en-US')} · {i.file}</span>
+                  <span className="shrink-0 text-[13px] tabular-nums">{i.file}</span>
                 </p>
                 <p>{i.handling}</p>
               </div>
@@ -134,10 +134,10 @@ export function FiguresResultsView({
           </div>
         </div>
         <div className="space-y-2">
-          <h3 className="text-[15px] font-bold">{sampled ? 'The model behind the data' : 'Along the way'}</h3>
+          <h3 className="text-[15px] font-bold">{sampled ? 'The model behind the data' : 'Other figures you can check'}</h3>
           {sampled && (
             <p className="text-[15px]">
-              Your data are one draw from this model, so its figures differ from the ones your data give.
+              Your data was drawn at random from this model, so your figures won’t match these exactly.
             </p>
           )}
           <dl className="grid gap-x-4 gap-y-1 text-[15px] sm:grid-cols-[1fr_auto]">

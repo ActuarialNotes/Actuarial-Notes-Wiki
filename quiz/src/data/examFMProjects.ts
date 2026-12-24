@@ -22,7 +22,7 @@
 
 import type { ProjectCase } from './pcpaProjects'
 
-const NOTE_PROMPT = (to: string) => `Your note to ${to}: what the figures mean for the decision, and what you did about the problems you found in the files. A few sentences.`
+const NOTE_PROMPT = (to: string) => `In a few sentences, tell ${to} what the figures mean for the decision, and what you did about the problems you found in the files.`
 
 export const EXAM_FM_CASES: ProjectCase[] = [
   {
@@ -38,10 +38,14 @@ export const EXAM_FM_CASES: ProjectCase[] = [
       from: 'Dana Ortega, homeowner',
       to: 'Actuarial Analyst',
       subject: 'Is this refinance worth it?',
-      heading: 'Letter',
       body: [
         'A broker says refinancing our mortgage at today\'s rates will save us money every month. Before we sign I\'d like someone who knows the arithmetic to check it.',
-        'I need three things: what we still owe after our latest payment, what the new monthly payment would be, and the true yearly rate on the new loan once the points and closing costs are counted.',
+        'I need three figures from you:',
+        [
+          '1. What we still owe after our latest payment.',
+          '2. What the new monthly payment would be.',
+          '3. The true yearly rate on the new loan, once the points and closing costs are counted.',
+        ].join('\n'),
         'Our original loan terms, every payment we have made, and the broker\'s offer are attached.',
       ].join('\n\n'),
     },
@@ -118,7 +122,12 @@ export const EXAM_FM_CASES: ProjectCase[] = [
       subject: 'Assets for the Harlow settlement',
       body: [
         'We\'ve taken on the Harlow structured settlement: a payment each July for ten more years, rising each year. I want to buy assets now so that a small rate move either way leaves us able to pay.',
-        'Please give me what the payments still owed are worth at our valuation rate, their Macaulay duration, and the face amount of the shorter zero-coupon bond to buy if we immunize with the two zeros on the menu.',
+        'I need three figures from you:',
+        [
+          '1. What the payments we still owe are worth today, at our valuation rate.',
+          '2. Their Macaulay duration.',
+          '3. The face amount of the shorter zero-coupon bond to buy, if we immunize with the two zeros on the menu.',
+        ].join('\n'),
         'The payment schedule, our valuation basis and the bond menu are attached.',
       ].join('\n\n'),
     },
@@ -177,7 +186,7 @@ export const EXAM_FM_CASES: ProjectCase[] = [
     strongReport: [
       'Leaves out the payment made at signing and values the ten payments still due.',
       'Turns the rate per half-year into an annual effective rate before discounting yearly payments.',
-      'Solves for the two zeros\' amounts from equal value and equal duration, and shows the assets\' convexity is the larger.',
+      'Solves for the two zeros\' amounts by matching the payments\' value and duration, and shows the assets\' convexity is larger than the payments\'.',
       'Explains why the callable bond can\'t immunize: it will be called when rates fall, which is when the payments are worth most.',
     ],
     concepts: ['Geometric Increasing Annuity', 'Macaulay Duration', 'Convexity', 'Redington Immunization', 'Callable Bond'],
@@ -187,7 +196,7 @@ export const EXAM_FM_CASES: ProjectCase[] = [
     kind: 'figures',
     title: 'The Serial Bond Issue',
     line: 'Municipal Finance',
-    question: 'What does today\'s curve say about the city\'s five-year rate, and what will a buyer pay for its callable bonds?',
+    question: 'What are the five-year spot rate and the year 4 to 5 forward rate, and what will a buyer pay for the city\'s callable bonds?',
     target: 'Bond pricing',
     lineShort: 'City bonds',
     company: 'City of Riverton',
@@ -196,8 +205,13 @@ export const EXAM_FM_CASES: ProjectCase[] = [
       to: 'Actuarial Analyst',
       subject: 'Pricing the road bonds',
       body: [
-        'Council has approved a serial bond issue for the road program: the same face amount maturing in each of the next five years, all with the same annual coupon. The five-year bonds can be called.',
-        'Before we go to market I need the five-year spot rate and the one-year forward rate from year 4 to year 5 implied by today\'s curve, and the most a buyer who wants a set minimum yield would pay for one of the five-year bonds.',
+        'Council has approved a serial bond issue for the road programme: the same face amount maturing in each of the next five years, all with the same annual coupon. The five-year bonds can be called.',
+        'Before we go to market, I need three figures from you:',
+        [
+          '1. The five-year spot rate from today\'s curve.',
+          '2. The one-year forward rate from year 4 to year 5.',
+          '3. The most a buyer would pay for one of the five-year bonds, given the minimum yield they\'ve asked for.',
+        ].join('\n'),
         'Our advisor\'s curve, the term sheet and what the buyers asked for are attached.',
       ].join('\n\n'),
     },

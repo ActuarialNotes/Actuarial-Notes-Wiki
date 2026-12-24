@@ -1,9 +1,10 @@
 // A figures project's data: the files as rows, each opening its dictionary, as
 // a Community Project lists its sources. The Data view draws them under the
-// rule that holds for all of them; the brief's Data card draws the same rows.
+// rule that holds for all of them; the brief's Data card draws the same rows,
+// and its email carries them as attachments.
 
 import { useId, useState } from 'react'
-import { Download, FileSpreadsheet } from 'lucide-react'
+import { Download, FileSpreadsheet, Paperclip } from 'lucide-react'
 import { Chevron, CARD_LINK_FOCUS as FOCUS } from '@/components/apply/ApplyParts'
 import { SectionLabel } from '@/components/team/TeamParts'
 import { Button } from '@/components/ui/button'
@@ -59,6 +60,45 @@ export function DataFiles({ projectCase, onOpenFile, className }: {
   )
 }
 
+/** The files as the brief's email carries them: a tile each, opening the same popup. */
+export function Attachments({ projectCase, onOpenFile }: { projectCase: ProjectCase; onOpenFile?: (path: string) => void }) {
+  const [open, setOpen] = useState<DataFile | null>(null)
+  const { dictionary } = projectCase
+  return (
+    <>
+      <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold">
+        <Paperclip className="h-4 w-4" aria-hidden />
+        {dictionary.length === 1 ? '1 attachment' : `${dictionary.length} attachments`}
+      </p>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {dictionary.map(d => (
+          <li key={d.file} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => setOpen(d)}
+              className={cn('flex min-h-14 w-full items-center gap-2.5 rounded-[14px] border border-border px-3 py-2 text-left hover:border-foreground', FOCUS)}
+              data-testid="brief-attachment"
+            >
+              <span aria-hidden className="flex h-7 shrink-0 items-center rounded-[5px] bg-foreground px-1.5 text-[10px] font-extrabold text-ground">CSV</span>
+              <span className="flex min-w-0 flex-1 flex-col leading-snug">
+                <span className="break-all font-mono text-[13px] font-semibold">{d.file}</span>
+                <span className="text-[12px]">{d.rows} rows</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {open && (
+        <FilePopup
+          file={open}
+          onOpenFile={onOpenFile && (path => { setOpen(null); onOpenFile(path) })}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </>
+  )
+}
+
 /** One file, opened: what it holds, its columns, and the way into Code. */
 function FilePopup({ file, onOpenFile, onClose }: { file: DataFile; onOpenFile?: (path: string) => void; onClose: () => void }) {
   const titleId = useId()
@@ -94,8 +134,8 @@ export function FiguresDataView({ projectCase, onOpenFile }: { projectCase: Proj
   return (
     <div className={PROJECT_PAGE} data-testid="project-data">
       <RuleNote title="Invented data.">
-        The company and its data are made up, and drawn for this attempt alone. In Code the files are in{' '}
-        <span className="font-mono text-[14px]">data/</span> and are read-only. A missing value is a blank field.
+        The company and its data are made up. In Code, you’ll find the files in{' '}
+        <span className="font-mono text-[14px]">data/</span>. You can’t edit them. A missing value is left blank.
       </RuleNote>
       <section className="flex flex-col gap-2">
         <SectionLabel>{projectCase.dictionary.length === 1 ? '1 file' : `${projectCase.dictionary.length} files`}</SectionLabel>

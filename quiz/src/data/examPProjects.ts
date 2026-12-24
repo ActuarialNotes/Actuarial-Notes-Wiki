@@ -13,7 +13,7 @@
  * - **The deductible menu**: univariate distributions (the exponential, a
  *   deductible, coinsurance, a limit, inflation, the payment per loss and per
  *   payment).
- * - **Will the pool hold?**: multivariate distributions (sums, covariance, the
+ * - **The dental fund**: multivariate distributions (sums, covariance, the
  *   central limit theorem, the maximum of a sample).
  *
  * Every figure's `id` is a key of the case's `GeneratedCase.figures`, which is
@@ -22,7 +22,7 @@
 
 import type { ProjectCase } from './pcpaProjects'
 
-const NOTE_PROMPT = (to: string) => `Your note to ${to}: what the figures mean for the decision, and what you did about the problems you found in the data. A few sentences.`
+const NOTE_PROMPT = (to: string) => `In a few sentences, tell ${to} what the figures mean for the decision, and what you did about the problems you found in the data.`
 
 export const EXAM_P_CASES: ProjectCase[] = [
   {
@@ -40,7 +40,12 @@ export const EXAM_P_CASES: ProjectCase[] = [
       subject: 'Should every flagged claim go to an investigator?',
       body: [
         'Our vendor\'s fraud model went live in January 2025 and flags about one claim in ten. The vendor says it catches 85% of fraud. The board would like every flagged claim sent to my team.',
-        'Before I staff for that, I need three things: the share of flagged claims that are really fraud, the share of the claims it clears that are fraud anyway, and what happens if an adjuster\'s red-flag checklist is run on the flagged claims as a second screen.',
+        'Before I staff for that, I need three figures from you:',
+        [
+          '1. The share of flagged claims that are really fraud.',
+          '2. The share of claims the model clears that are fraud anyway.',
+          '3. The share that are fraud among claims flagged by both the model and our adjusters\' red-flag checklist, if we run the checklist as a second screen.',
+        ].join('\n'),
         'Each 2025 claim is reviewed after it closes, which tells us whether it was fraud. The claims file is attached, with the 2024 audit of the checklist.',
       ].join('\n\n'),
     },
@@ -112,7 +117,13 @@ export const EXAM_P_CASES: ProjectCase[] = [
       subject: 'Deductible choices for the 2027 accident and illness plan',
       body: [
         'Today every plan has a $250 deductible on each vet bill, and pays 80% of the part of the bill between the deductible and $5,000. Customers keep asking for a cheaper plan with a higher deductible.',
-        'Before I price a menu I need what we expect to pay per vet bill a pet has next year, large or small, with a $250 deductible and with a $1,000 one, and what we pay on average when we do pay, with the $250 deductible. Vet prices are rising about 6% a year.',
+        'Before I price a menu, I need three figures for next year:',
+        [
+          '1. What we expect to pay on a vet bill, large or small, with the $250 deductible.',
+          '2. The same with a $1,000 deductible.',
+          '3. What we pay on average when we do pay, with the $250 deductible.',
+        ].join('\n'),
+        'Vet prices are rising about 6% a year.',
         'Our 2026 bills are attached.',
       ].join('\n\n'),
     },
@@ -124,7 +135,7 @@ export const EXAM_P_CASES: ProjectCase[] = [
     ],
     scope: [
       'Model a vet bill as exponential. Fit its mean to the 2026 bills first, then raise that mean 6% for 2027.',
-      '"Per vet bill" means per bill a pet incurs, whether or not it reaches the deductible.',
+      '"Per vet bill" counts every bill a pet has, whether or not it reaches the deductible.',
       'The figures are for bills the plan accepts: take nothing off for bills it might decline.',
       'The plan pays 80% of the part of the bill between the deductible and $5,000.',
       'The deductible and the $5,000 limit are the same dollar amounts in 2027 as in 2026.',
@@ -162,7 +173,7 @@ export const EXAM_P_CASES: ProjectCase[] = [
   {
     id: 'p-dental-fund',
     kind: 'figures',
-    title: 'Will the Pool Hold?',
+    title: 'The Dental Fund',
     line: 'Self-Insured Dental',
     question: 'How big a fund covers next year\'s dental bills 19 years out of 20, and how much do couples on the plan change it?',
     target: 'Fund size',
@@ -174,7 +185,13 @@ export const EXAM_P_CASES: ProjectCase[] = [
       subject: 'Sizing the self-insured dental fund',
       body: [
         'We pay the dental bills of our staff and their spouses ourselves, out of a fund the board sets each year. The board wants a fund that is enough in 19 years out of 20.',
-        'Most people on the plan are on it with a spouse, and a couple\'s bills tend to move together. I need the fund ignoring that, how much more it must hold once it is allowed for, and the chance that at least one person\'s bills for the year come to more than $3,000, the level of the stop-loss cover we are thinking of buying.',
+        'Most people on the plan are on it with a spouse, and a couple\'s bills tend to be high or low together. I need three figures from you:',
+        [
+          '1. The size of the fund if you ignore that and treat everyone as independent.',
+          '2. How much more the fund must hold once you allow for the couples.',
+          '3. The chance that at least one person\'s bills for the year come to more than $3,000.',
+        ].join('\n'),
+        'We\'re thinking of buying stop-loss cover, which would pay the part of a person\'s bills above that $3,000.',
         'The enrolment list and this year\'s dental costs are attached.',
       ].join('\n\n'),
     },

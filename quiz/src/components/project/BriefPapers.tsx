@@ -1,12 +1,15 @@
-// The papers a project's brief is made of, shared by a model brief
-// (`BriefView`, papers on a desk) and a figures brief (`FiguresBrief`, folded
-// cards): the memo under its letterhead, a colleague's note to sort, and a
-// data set's dictionary.
+// What a project's brief is made of. A model brief (`BriefView`) is papers on a
+// desk: the memo under its letterhead and the colleagues' notes as slips. A
+// figures brief (`FiguresBrief`) is an email: the message, and the colleagues'
+// notes under it as replies. Both sort their notes with the same two buttons
+// and list a data set's columns in the same table.
 
+import type { ReactNode } from 'react'
 import { MarkdownText } from '@/components/MarkdownText'
 import type { DictionaryEntry, ProjectCase } from '@/data/pcpaProjects'
 import type { Weight } from '@/lib/briefWeights'
 import { senderParts } from '@/lib/briefWeights'
+import { initials } from '@/lib/teamProjects'
 import { escapeCurrency } from '@/lib/vaultMath'
 import { cn } from '@/lib/utils'
 
@@ -37,7 +40,7 @@ export function Memo({ projectCase, date }: { projectCase: ProjectCase; date?: n
         </span>
         <div className="min-w-0">
           <p className="text-[17px] font-extrabold">{company}</p>
-          <p className="text-[13px]">{memo.heading ?? 'Internal memo'}</p>
+          <p className="text-[13px]">Internal memo</p>
         </div>
       </div>
       <dl className="mt-4 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[15px] [&_dt]:font-bold">
@@ -51,6 +54,64 @@ export function Memo({ projectCase, date }: { projectCase: ProjectCase; date?: n
         <p className="mt-5 font-semibold">{senderParts(memo.from).name}</p>
       </div>
     </>
+  )
+}
+
+function formatSent(ms: number): string {
+  return new Date(ms).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+}
+
+/** An email's sender: initials, name and role, whom it is to and when it came. */
+function Sender({ name, role, sent }: { name: string; role: string; sent?: string }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground text-sm font-bold">
+        {initials(name)}
+      </span>
+      <div className="min-w-0 flex-1 leading-snug">
+        <p className="flex items-baseline justify-between gap-3">
+          <span className="font-bold">{name}</span>
+          {sent && <span className="shrink-0 text-[13px] tabular-nums">{sent}</span>}
+        </p>
+        <p className="text-[13px]">{role}</p>
+        <p className="text-[13px]">to you</p>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * The brief as an email: its subject, who sent it and when (the attempt's
+ * start; nothing while the brief is only being read), the body signed with the
+ * sender's first name, and its attachments. The body is prose, so a dollar
+ * amount is escaped rather than read as the start of math.
+ */
+export function EmailMessage({ projectCase, date, attachments }: { projectCase: ProjectCase; date?: number; attachments: ReactNode }) {
+  const { memo } = projectCase
+  const sender = senderParts(memo.from)
+  return (
+    <article aria-labelledby="brief-subject" className="flex flex-col gap-4" data-testid="brief-email">
+      <h3 id="brief-subject" className="text-[21px] font-bold leading-tight tracking-tight">{memo.subject}</h3>
+      <Sender name={sender.name} role={[sender.role, projectCase.company].join(' · ')} sent={date === undefined ? undefined : formatSent(date)} />
+      <div className="sm:pl-[3.25rem]">
+        <MarkdownText className="prose max-w-none text-[16px] leading-[1.65] text-foreground dark:prose-invert">{escapeCurrency(memo.body)}</MarkdownText>
+        <p className="mt-4">{sender.first}</p>
+      </div>
+      <div className="border-t border-border pt-4 sm:ml-[3.25rem]">{attachments}</div>
+    </article>
+  )
+}
+
+/** One colleague's note, as a reply to the email that the reader sorts. */
+export function EmailReply({ from, role, note, weight, onWeigh }: NoteProps) {
+  return (
+    <li className="flex flex-col gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0" data-testid="brief-slip">
+      <Sender name={from} role={role} />
+      <div className="flex flex-col gap-3 sm:pl-[3.25rem]">
+        <p>{note}</p>
+        <SortButtons weight={weight} onWeigh={onWeigh} />
+      </div>
+    </li>
   )
 }
 
@@ -78,17 +139,16 @@ export function DictionaryTable({ entries }: { entries: DictionaryEntry[] }) {
   )
 }
 
-/** One colleague's note, as a slip the reader sorts. */
-export function Slip({ index, straight = false, from, role, note, weight, onWeigh }: {
-  index: number
-  /** Lies straight from the start: a slip in a card, not on the desk. */
-  straight?: boolean
+interface NoteProps {
   from: string
   role: string
   note: string
   weight: Weight | undefined
   onWeigh: (weight: Weight) => void
-}) {
+}
+
+/** How a note is sorted. Pressing the choice it already has takes it off. */
+function SortButtons({ weight, onWeigh }: Pick<NoteProps, 'weight' | 'onWeigh'>) {
   const button = (w: Weight, label: string) => (
     <button
       type="button"
@@ -103,10 +163,20 @@ export function Slip({ index, straight = false, from, role, note, weight, onWeig
     </button>
   )
   return (
+    <div className="flex gap-2">
+      {button('relevant', 'Relevant')}
+      {button('doubtful', 'Doubtful')}
+    </div>
+  )
+}
+
+/** One colleague's note, as a slip the reader sorts. */
+export function Slip({ index, from, role, note, weight, onWeigh }: NoteProps & { index: number }) {
+  return (
     <li
       className={cn(
         'relative rounded-[3px] border border-border bg-ground p-4 shadow-[0_8px_18px_rgba(0,0,0,0.06)] transition-transform duration-200 motion-reduce:transition-none',
-        !weight && !straight && TILTS[index % TILTS.length],
+        !weight && TILTS[index % TILTS.length],
       )}
       data-testid="brief-slip"
     >
@@ -118,10 +188,7 @@ export function Slip({ index, straight = false, from, role, note, weight, onWeig
       <p className="pr-24 font-bold">{from}</p>
       <p className="mb-2 text-[13px]">{role}</p>
       <p className="mb-3 text-[15px]">{note}</p>
-      <div className="flex gap-2">
-        {button('relevant', 'Relevant')}
-        {button('doubtful', 'Doubtful')}
-      </div>
+      <SortButtons weight={weight} onWeigh={onWeigh} />
     </li>
   )
 }

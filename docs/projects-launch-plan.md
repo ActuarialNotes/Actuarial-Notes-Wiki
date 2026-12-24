@@ -30,8 +30,8 @@ one account, and what a reader sees when R or Python can't download.
 
 | # | Where | Finding | Fix |
 |---|---|---|---|
-| 1 | Will the Pool Hold?, what the couples add | The correlation depends on which spouse is listed first, and the brief doesn't say. Entering each couple both ways, a standard choice, misses the 1% tolerance on 96 of 200 draws. Using the couples' own covariance misses on 185 | Say in the scope how to enter a couple (lower `employee_id` first) and that Cov = ρσ² with everyone's σ. Accept the both-ways correlation too |
-| 2 | Will the Pool Hold?, the stop-loss chance | The scope says couples are correlated, but the answer treats all 400 people as independent. Allowing for the couples misses the tolerance on 113 of 200 draws | Tell the candidate to treat everyone as independent for this figure |
+| 1 | The Dental Fund, what the couples add | The correlation depends on which spouse is listed first, and the brief doesn't say. Entering each couple both ways, a standard choice, misses the 1% tolerance on 96 of 200 draws. Using the couples' own covariance misses on 185 | Say in the scope how to enter a couple (lower `employee_id` first) and that Cov = ρσ² with everyone's σ. Accept the both-ways correlation too |
+| 2 | The Dental Fund, the stop-loss chance | The scope says couples are correlated, but the answer treats all 400 people as independent. Allowing for the couples misses the tolerance on 113 of 200 draws | Tell the candidate to treat everyone as independent for this figure |
 | 3 | The Deductible Menu | "Most bills never reach the deductible" is false: 79% to 84% of bills do | Rewrite: about one bill in five never reaches it |
 | 4 | The Deductible Menu | About 7% of bills are declined, and the scope doesn't say whether next year's average includes them. Including them moves a figure by 7 tolerances | Say the figures are for bills the plan accepts |
 | 5 | The Refinance | The Ortegas ask "is this worth it?". On all 200 draws the new 30-year loan costs $9,000 to $100,000 more in total payments than finishing the old one. The strong answer never says so | Add it to the strong answer and the results |
@@ -47,7 +47,7 @@ one account, and what a reader sees when R or Python can't download.
 | 10 | The Fraud Flag, results | The page says the model's figures differ from the sample "by sampling noise". The fraud rate doesn't: it averages 2.4% in closed claims against 3.05% in the model, because the claims still open are mostly flagged ones |
 | 11 | The Fraud Flag, strong answer | "About thirty to one" is the model's ratio. The file gives about forty to one |
 | 12 | The Deductible Menu, strong answer | "The payment rises by more than 6%" holds per bill (6.4% to 7.2%) but not per payment (5.3% to 5.7%) |
-| 13 | Will the Pool Hold? | It needs the lognormal's parameters, which the Exam P page doesn't cover. Lognormal Distribution and Truncation still appear under "On the syllabus" |
+| 13 | The Dental Fund | It needs the lognormal's parameters, which the Exam P page doesn't cover. Lognormal Distribution and Truncation still appear under "On the syllabus" |
 | 14 | Fund the Settlement | Sam says bond C15 has the best yield. Every bond on the menu is priced at the same yield, and C15 returns only 1.5% to 3.8% if called |
 | 15 | The Refinance | 23 of 200 draws date payments in January or February 2027. A 6% to 7.2% mortgage is also high for 2019 |
 | 16 | The Serial Bond Issue | A comma is missing in the memo: "Our advisor's curve the term sheet" |
@@ -74,7 +74,7 @@ A brief launches when all six hold. The record is a table in this file, a row pe
 
 ### Phase 1: Content review
 
-One pass per brief, in this order: Will the Pool Hold?, The Deductible Menu, The Refinance, The
+One pass per brief, in this order: The Dental Fund, The Deductible Menu, The Refinance, The
 Fraud Flag, Fund the Settlement, The Serial Bond Issue.
 
 1. **Solve it blind.** A reviewer who hasn't seen the code gets only what a candidate gets. Every
@@ -119,9 +119,10 @@ Steps 1 to 4 are built. Step 6 is one line, `OPEN_PROGRAMMES = ['exam-p', 'exam-
 `lib/projectsAccess.ts`, and this entry in `data/announcements.ts`, dated the day it opens:
 
 > **Projects for Exam P and Exam FM**
-> Each exam now has three projects under Apply. You get a brief and its data, work out three figures
-> in R, Python or a spreadsheet, and deliver them with a short note. The results show which figures
-> are right and which problem in the data you missed. Anyone can read a brief. Starting one needs Pro.
+> You can now work three projects for each exam, under Apply. You get a brief and its data, work out
+> three figures in R, Python or a spreadsheet, and deliver them with a short note. You’ll see which
+> figures are right and, for a common mistake, what went wrong. Anyone can read a brief. You need Pro
+> to start one.
 
 To undo the launch, turn the switch off. Attempts stay saved.
 
@@ -131,7 +132,7 @@ To undo the launch, turn the switch off. Attempts stay saved.
 |---|---|---|
 | 1 | Who can start a project? | Pro only, and anyone can read a brief, as decided 2026-11-23 |
 | 2 | How is the note marked? | Self-check against the strong answer, no score |
-| 3 | What happens to the lognormal in Will the Pool Hold? | Keep it, give its two parameter formulas in the scope, and drop it from "On the syllabus" |
+| 3 | What happens to the lognormal in The Dental Fund | Keep it, give its two parameter formulas in the scope, and drop it from "On the syllabus" |
 
 Out of scope: new briefs, MAS-I's and PCPA's content, and the unrelated failures in main's CI
 (`examFocus`, `tracks`, `conceptCraftVault`, `questionIndex`).
@@ -142,7 +143,7 @@ Out of scope: new briefs, MAS-I's and PCPA's content, and the unrelated failures
 |---|---|---|---|---|---|---|
 | The Fraud Flag | yes | yes | yes | yes | yes | |
 | The Deductible Menu | yes | yes | yes | yes | yes | |
-| Will the Pool Hold? | yes | yes | yes | yes | yes | |
+| The Dental Fund | yes | yes | yes | yes | yes | |
 | The Refinance | yes | yes | yes | yes | yes | |
 | Fund the Settlement | yes | yes | yes | yes | yes | |
 | The Serial Bond Issue | yes | yes | yes | yes | yes | |

@@ -226,7 +226,7 @@ function refinanceCase(seed: number): GeneratedCase {
       id: 'apr',
       file: quote.file,
       title: `The offer prints an APR of ${percent(printedApr)} beside a note rate of ${percent(newNominal, 2)}`,
-      handling: 'The payment runs on the note rate. The APR is a disclosure that already counts the points and fees, as a nominal rate compounded monthly; it is not the effective cost.',
+      handling: 'Work the payment out from the note rate. The APR already counts the points and fees, but it is a nominal rate compounded monthly, so it isn\'t the effective cost.',
       count: 1,
     },
     {
@@ -345,7 +345,7 @@ function settlementCase(seed: number): GeneratedCase {
       id: 'callable',
       file: menu.file,
       title: 'Bond C15 can be called from year 5',
-      handling: 'If rates fall it is called, just when the insurer needs it most: its cash flows aren\'t fixed, so it can\'t be used to immunize.',
+      handling: 'The issuer can call it if rates fall, which is when the payments are worth most. Its cash flows aren\'t fixed, so you can\'t immunize with it.',
       count: 1,
     },
   ]

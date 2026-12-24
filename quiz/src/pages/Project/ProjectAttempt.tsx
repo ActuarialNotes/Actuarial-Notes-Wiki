@@ -200,7 +200,7 @@ export default function ProjectAttemptPage() {
       {dataMoved(attempt) && (
         <Notice
           className="mx-3 mt-2 shrink-0"
-          title="This brief's data have changed since you started. Check your figures against the new files."
+          title="We changed this brief’s data after you started. Check your figures against the new files."
           onDismiss={() => update(attempt.id, { dataVersion: caseDataVersion(attempt.caseId) })}
         />
       )}

@@ -189,14 +189,14 @@ function fraudCase(seed: number): GeneratedCase {
       id: 'duplicates',
       file: table.file,
       title: `${written.length} fraud cases closed from September on are in the file twice`,
-      handling: 'The investigators\' system wrote each one back to the claims file, so its claim_id repeats. Left in, they make fraud look more common than it is, among flagged and cleared claims alike. Each claim counts once.',
+      handling: 'The investigators\' system wrote each one back to the claims file, so its claim_id repeats. Left in, they make fraud look more common than it is, among flagged and cleared claims alike. Count each claim once.',
       count: written.length,
     },
     {
       id: 'open-reviews',
       file: table.file,
       title: `${claims.filter(c => c.status === 'Open').length} claims are still under review`,
-      handling: 'Their outcome is blank: not known yet, not "not fraud". Most are flagged claims, which get the long review, so counting them as honest makes the model look much worse than it is. They are left out of every rate.',
+      handling: 'Their outcome is blank: not known yet, not "not fraud". Most are flagged claims, which get the long review, so counting them as honest makes the model look much worse than it is. Leave them out of every rate.',
       count: claims.filter(c => c.status === 'Open').length,
     },
     {
@@ -216,9 +216,9 @@ function fraudCase(seed: number): GeneratedCase {
     effects: [],
     facts: [
       { label: 'Fraud rate in the closed claims', value: `${(100 * closedFraud).toFixed(2)}%` },
-      { label: 'Fraud rate in every claim (drawn with). The closed claims show less, since most claims still open were flagged', value: `${(100 * prev).toFixed(2)}%` },
-      { label: 'The model catches (drawn with)', value: `${(100 * sens).toFixed(1)}% of fraud, ${(100 * fpr).toFixed(1)}% of honest claims flagged` },
-      { label: 'The checklist catches (drawn with)', value: `${(100 * checkSens).toFixed(1)}% of fraud, ${(100 * checkFpr).toFixed(1)}% of honest claims flagged` },
+      { label: 'True fraud rate, open reviews included', value: `${(100 * prev).toFixed(2)}%` },
+      { label: 'True rates of the vendor\'s model', value: `${(100 * sens).toFixed(1)}% of fraud caught, ${(100 * fpr).toFixed(1)}% of honest claims flagged` },
+      { label: 'True rates of the checklist', value: `${(100 * checkSens).toFixed(1)}% of fraud caught, ${(100 * checkFpr).toFixed(1)}% of honest claims flagged` },
     ],
     figures: {
       'ppv-model': { value: truth.ppv, model: model.ppv, traps: traps('ppv') },
@@ -308,7 +308,7 @@ function petCase(seed: number): GeneratedCase {
         id: 'declined',
         file: table.file,
         title: `${declined} declined claims are entered as $0 bills`,
-        handling: 'A $0 is the claim system\'s way of saying "declined", not a bill of nothing. They come out before fitting.',
+        handling: 'The claim system enters a declined claim as $0, whatever the bill was. Take these rows out before you fit the mean.',
         count: declined,
       },
       {
@@ -328,8 +328,8 @@ function petCase(seed: number): GeneratedCase {
     ],
     effects: [],
     facts: [
-      { label: 'Mean bill the data was drawn with (2026)', value: `$${theta.toLocaleString('en-US')}` },
-      { label: 'Mean bill fitted from this data (2026)', value: `$${fitted.toFixed(2)}` },
+      { label: 'Mean bill in the model (2026)', value: `$${theta.toLocaleString('en-US')}` },
+      { label: 'Mean bill fitted from your data (2026)', value: `$${fitted.toFixed(2)}` },
       { label: 'Paid bills in the file', value: paid.length.toLocaleString('en-US') },
     ],
     figures: {
@@ -466,9 +466,9 @@ function poolCase(seed: number): GeneratedCase {
     effects: [],
     facts: [
       { label: 'Couples on the plan', value: String(couples) },
-      { label: 'Correlation within a couple (drawn with)', value: rho.toFixed(2) },
-      { label: 'Correlation within a couple (this data)', value: r.toFixed(3) },
-      { label: 'Mean and SD of one person\'s cost (this data)', value: `$${m.toFixed(2)}, $${s.toFixed(2)}` },
+      { label: 'Correlation within a couple, in the model', value: rho.toFixed(2) },
+      { label: 'Correlation within a couple, in your data', value: r.toFixed(3) },
+      { label: 'Mean and standard deviation of one person\'s cost, in your data', value: `$${m.toFixed(2)}, $${s.toFixed(2)}` },
     ],
     figures: {
       'fund-independent': {

@@ -12,12 +12,13 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:af73bce52388ba4823b2d77a2e0dfa16a72cfc7301c6a27a0075ff03b15bd3bc
-  sources: []
+  sources:
+    - "IAIS, Holistic Framework for Systemic Risk (November 2019), transmission channels, sha256:ba5872a8bde2a1f4462a489acb87a1033a37e7cd80a38548e35ac6d77851b058 — https://www.iais.org/uploads/2022/01/191114-Holistic-Framework-for-Systemic-Risk.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-045.md

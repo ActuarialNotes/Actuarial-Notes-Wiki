@@ -12,12 +12,13 @@ wiki_link:
 answer: "1.12"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:94bb2e7c64dc932634d1891e7c483d55cf3b9ad567969776b9553622a3997bc9
-  sources: []
+  sources:
+    - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), chapter 5, sections on excess and layer claim sizes, PDF pp. 154 and 161-162, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-031.md

@@ -11,12 +11,13 @@ wiki_link:
 answer: "2.04"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b21d36ae9ebcd1c03c229ad9840994e170ddae5983d656bbc5fa0be307448ad5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:59b6abc2980a120e6c6bf6bf9106873031b798f4297e78bdc97ebd9495a912a1
+  sources:
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, section 52, p.454, real rate of interest, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-023.md
@@ -34,4 +35,4 @@ $$\frac{1.052}{1.031} - 1 = 2.04\%$$
 
 An entry of **2.10** comes from subtracting the rates, which is an approximation. Before the change, the real return was ${}1.052/1.020 - 1 = 3.14\%$. The benefits now grow faster and the bonds' income doesn't, so the insurer loses.
 
-Source: figures calculated from the facts given.
+Source: figures calculated from the facts given. The formula for the real rate is in M. B. Finan, *A Basic Course in the Theory of Interest and Derivatives Markets*, section 52.

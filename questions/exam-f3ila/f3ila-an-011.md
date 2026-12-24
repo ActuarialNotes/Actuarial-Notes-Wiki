@@ -12,12 +12,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:45b0578cc3e9b36ac6bec50b1467182fab6a73cb1c52a593177fafbd9cde7856
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:6935090f18eaf7c56115be9e90e3599303ed298fcb84f3f9bcbf4cafc4235e8d
+  sources:
+    - "SOA, Actuarial Glossary (2022), Risk, sha256:9e6976838bc6d827be402fba326a3f977bc566bc5700470e9208ec59a93bf953 — https://www.soa.org/4a537f/globalassets/assets/files/edu/actuarial-glossary.pdf"
+    - "IAA, Note on ERM for Capital and Solvency Purposes (2009), section 2.11, sha256:df5d8adc95bf28ef134f5356304d72cf90a5822d1462b269e1d1722d63127e20 — https://actuaries.org/app/uploads/2025/04/Note_on_ERM.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-011.md
@@ -41,7 +43,7 @@ Is the possibility of more deaths than planned a risk to this insurer?
 
 More deaths would end annuity payments sooner and raise the profit above plan. Definition 1 counts only failure to meet the objective, so this outcome is not a risk under it. Definition 2 counts any effect of uncertainty, so it is. The answer is **C**.
 
-Source: SOA, *Actuarial Glossary*, entry "Risk" (definition 1). Definition 2 is given in the question.
+Source: SOA, *Actuarial Glossary*, entry "Risk" (definition 1); International Actuarial Association, *Note on Enterprise Risk Management for Capital and Solvency Purposes in the Insurance Industry* (2009), section 2.11 (upside risk, the idea behind definition 2). The wording of definition 2 is the question's own.
 
 **Why not the others**
 

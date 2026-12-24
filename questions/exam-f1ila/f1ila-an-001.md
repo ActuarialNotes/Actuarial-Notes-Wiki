@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Liability+for+Incurred+Claims
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d2de3210bdd763953772ac422332e1e88876e7f00127ca41efe819d40ae5f99d
-  sources: []
+  sources:
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), chapter 17, pp. 386-388, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 42(b), 103 and B65(f) — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-001.md

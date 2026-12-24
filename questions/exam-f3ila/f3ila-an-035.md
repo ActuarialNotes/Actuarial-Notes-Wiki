@@ -14,12 +14,13 @@ wiki_link:
 answer: "1B 2A 3E 4C 5D"
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:beb3a03229f6749e9cf8534d7954cde97393321c90f70f83edaa5e7d3312399c
-  sources: []
+  sources:
+    - "OSFI, Guideline B-15, Climate Risk Management, introduction, sha256:b8b3c9745eee22268f53a25cbe9b4f51d5ac198a1907ba21fca9868689bfcfaa — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-035.md

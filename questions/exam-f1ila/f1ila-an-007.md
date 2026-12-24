@@ -13,12 +13,13 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:83f40fc0314b29b9aa8c61230257e67602f54d4271b0e54ce25aee364877f759
-  sources: []
+  sources:
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 33, 44(c), 48 and B96(b) — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-007.md

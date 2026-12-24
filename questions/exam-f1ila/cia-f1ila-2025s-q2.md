@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Hedging
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:867f2f4b8c6f0d50029e82a9418de8d0ad33ff03924adab5a72a3fac682f2707
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:de4c6cdd1b02646590a174933e85aae811a69d4e3693e841357de6e6d174b853
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q2.md
 ---
@@ -97,6 +99,7 @@ Present value of the liability for the guarantee is the discounted value of the 
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting.
+> - The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03. Discounted at 3% compounded continuously, as the question says, the cash flows have a present value of about -1.90 million.
 
 > [!quote]- Original answer (French)
 >

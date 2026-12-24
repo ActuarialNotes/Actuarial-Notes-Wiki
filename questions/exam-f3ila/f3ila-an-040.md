@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:9f89da1d589242da2090a63005e196addff5d594d9b3f04848fd7312ed6bd71f
-  sources: []
+  sources:
+    - "CAS, Overview of Enterprise Risk Management (2003), definition of ERM and discussion, sha256:f433c8300785640b2f4fd168d3b38878d1bfbc9b9f8f74c08e43de8e98982efd — https://www.casact.org/pubs/forum/03sforum/03sf099.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-040.md

@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Risk+Measure
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:d07a43776f0bb8507dd8f286100e2c8ab193013eae4855ea35edc71cba79aafe
-  sources: []
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 9, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 9, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q9.md

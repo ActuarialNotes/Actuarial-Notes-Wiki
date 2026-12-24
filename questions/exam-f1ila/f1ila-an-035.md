@@ -13,12 +13,13 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b951c1e4f10d0f99636ee1b1193b02bb477f0246d98d928a983100b038a70d1c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:001be0c0d050d73c524263e60ac8fed3b02cc214980462587e21b8ebfe86850b
+  sources:
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (SOA Actuarial Practice Forum, March 2009), section 2.2, pp. 5-6, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-035.md
@@ -57,4 +58,4 @@ The answer is **B**.
 - **(D)** The comparison needs the full return on capital. It is ${}6\% + 3.5\% = 9.5\%$, which is below the 10% required.
 - **(E)** A discounted value of the expected cash flows at the required return can be found without a share price.
 
-Source: Frasca and LaSorella, *Embedded Value: Practice and Theory* (2009) ([SOA](https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf)), section 2.2, pp. 5–6. The figures are the solution\'s own.
+Source: Frasca and LaSorella, *Embedded Value: Practice and Theory* (2009) ([SOA](https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf)), section 2.2, pp. 5–6. The figures are the solution's own.

@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:12693c2a9b2ac02a73f5b0ad48e81d44212390199a5a0ecb060e43b797d2b6e9
-  sources: []
+  sources:
+    - "SOA, Actuarial Glossary (2022), Adverse Selection, sha256:9e6976838bc6d827be402fba326a3f977bc566bc5700470e9208ec59a93bf953 — https://www.soa.org/4a537f/globalassets/assets/files/edu/actuarial-glossary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-042.md

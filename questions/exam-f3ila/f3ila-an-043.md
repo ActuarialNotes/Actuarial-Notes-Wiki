@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Risk+Mitigation
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:80e97012eedebe332ee68b0162f083b4be2ed3f7e89b9177ecb3df172f91dcec
-  sources: []
+  sources:
+    - "OSFI, Corporate Governance Guideline (2018), compensation, sha256:ae12d81b9fbca0f8c1ce4e5f828935b11dfba046d5f1c66ab96a06ddf3ac7182 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/corporate-governance-guideline-2018"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-043.md

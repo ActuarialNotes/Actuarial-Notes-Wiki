@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/ESG
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:5f2dcd3cef59740dba2fbb1c44b06da0c569b84da132711a54b9907d0b1c0f23
-  sources: []
+  sources:
+    - "CSA Staff Notice 81-334 (Revised) (March 7, 2024), ESG strategies; greenwashing, sha256:6418d8ff8ec30431fcb84a26df92b3917ead0b23c05460bf7d55bad5767e136f — https://OSC.gov.on.ca/sites/default/files/2024-03/20240307_81-334_sn-related-investment-fund-disclosure.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-044.md

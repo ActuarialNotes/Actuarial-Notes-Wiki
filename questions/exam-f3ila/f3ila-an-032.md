@@ -11,12 +11,14 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:efbf64897d2465d86b179b94d0140444f1c646b020e4f6912aef645df14991ed
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:35f5d02a3a947160aa8ae97e5756d3cb59d2df98e1d4a74d804fff247cc22361
+  sources:
+    - "AM Best, Understanding BCAR for US Property/Casualty Insurers (June 2026), Exhibit B.8, sha256:afebcec925e92aa7fde31a7afe71637a5d517d663c4c5337d000346cf718133e — https://www3.ambest.com/ambv/ratingmethodology/OpenPDF.aspx?rc=197686"
+    - "AM Best, Life/Health Benchmarking (2024), p.6, the same scale for life and health insurers, sha256:d2acbf889dd6fac4c9651f745c3a6d72e3d86c96a1c813880314b65812bf80e9 — https://na-admin.eventscloud.com/file_uploads/bba6761bd1bb9b6c3f1baceb020aca31_2024-LifeHealthBenchmarking.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-032.md
@@ -51,7 +53,7 @@ What is its assessment?
 
 The score at 99.6% is 10 or less, and the score at 99.5% is above 0. The answer is **C**. The assessment is one factor in AM Best's view of balance sheet strength, and it isn't a rating by itself.
 
-Source: AM Best, *Understanding BCAR for US Property/Casualty Insurers* (June 2026), Exhibit B.8 and the BCAR formula.
+Source: AM Best, *Understanding BCAR for US Property/Casualty Insurers* (June 2026), Exhibit B.8 and the BCAR formula; AM Best, *Life/Health Benchmarking* (2024), page 6, which gives the same scale for life and health insurers.
 
 **Why not the others**
 

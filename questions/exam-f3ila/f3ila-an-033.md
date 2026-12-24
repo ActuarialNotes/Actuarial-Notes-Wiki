@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Physical+Risk
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:ba8e99f014c721affbf27e13f5da2ff43cedbc89c5bec3261195be5f2dc2e7ab
-  sources: []
+  sources:
+    - "OSFI, Guideline B-15, Climate Risk Management, introduction, chapter 1, sha256:b8b3c9745eee22268f53a25cbe9b4f51d5ac198a1907ba21fca9868689bfcfaa — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-033.md

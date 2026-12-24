@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2c178543555859adfd7687b04854c526e0e34a59036d5b088d45d0fed71e658c
-  sources: []
+  sources:
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 83 to 85, 105, B96(b), B96(c), B97(c) and B123 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-015.md

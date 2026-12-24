@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Lapse
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:fdfa1b9b9a3aa8903aa67d72fa5c9359830e2c2f521b06a45a0322d00a9cbb57
-  sources: []
+  sources:
+    - "CIA, Use of Models (January 2017), sections 2.1-2.5, 4, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-003.md

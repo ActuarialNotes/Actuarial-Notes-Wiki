@@ -12,12 +12,13 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:35ce4590d1b9126ed4252ee6cf4a3c5eb25585795888e08a6e5da7dfbf8cc6f6
-  sources: []
+  sources:
+    - "Howard, CIA2014 mortality tables (CIA, 2022), section 4.3, sha256:31208251761d2a9499fd7f4dc83795b61a9177febd6f1747f61757b36862d72a — https://www.cia-ica.ca/publications/rp222040e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-023.md

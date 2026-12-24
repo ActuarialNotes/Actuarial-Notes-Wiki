@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Risk+Monitoring
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:64aff7fba188ee8239a9b62c97c9a0a791f32ee5d4596bd65649b1bce98f5ec5
-  sources: []
+  sources:
+    - "IAA, Note on ERM for Capital and Solvency Purposes (2009), sections 5.1, 5.2, sha256:df5d8adc95bf28ef134f5356304d72cf90a5822d1462b269e1d1722d63127e20 — https://actuaries.org/app/uploads/2025/04/Note_on_ERM.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-017.md

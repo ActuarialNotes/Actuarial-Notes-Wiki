@@ -12,12 +12,14 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5bdf2548f0480cc765459eae92165b8c6812d2a7febf28eed1874f210ce41bff
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:7cd7d62e0ce3f2612662cc0181b2e93b9f3bc9e41a56defdc1cdc354436e5b9a
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 10, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 5.6, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-037.md
@@ -46,7 +48,7 @@ The insurer's net loss is C\$9.66 million. How does it split between basis risk,
 
 The answer is **B**. A closer match between index and fund would deal with the first part, and selling U.S. dollars forward with the second.
 
-Source: figures calculated from the facts given. The definitions of basis risk and foreign exchange risk follow the concept pages of those names.
+Source: figures calculated from the facts given. For basis risk: CIA, *Financial Condition Testing* educational note (August 2025), Appendix A, section 10. For foreign exchange risk: OSFI, *Life Insurance Capital Adequacy Test* guideline (2025), section 5.6.
 
 **Why not the others**
 

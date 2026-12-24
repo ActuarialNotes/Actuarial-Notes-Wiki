@@ -11,12 +11,13 @@ wiki_link:
 answer: "3.40"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:81cf198eedcdf27990b7e836766aa518cfd895e121d336e205c625e7514d4589
-  sources: []
+  sources:
+    - "Howard, CIA2014 mortality tables (CIA, 2022), p. 6, sha256:31208251761d2a9499fd7f4dc83795b61a9177febd6f1747f61757b36862d72a — https://www.cia-ica.ca/publications/rp222040e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-021.md

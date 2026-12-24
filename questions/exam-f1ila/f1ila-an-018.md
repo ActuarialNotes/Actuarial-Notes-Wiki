@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Data+Quality
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:61c11885f0e33c62cdee8fa8f1859d0cde1a13293b8e70c8983c9007fb64d299
-  sources: []
+  sources:
+    - "Hardy, Long-Term Actuarial Mathematics Study Note (SOA, ALTAM-21-23), section 3.3, sha256:995033045fafcbfbeb02cd375a7b8548ad9e87089bfee4e37af6bf3493b127e6 — https://www.soa.org/globalassets/assets/files/edu/2023/2023-07-altam-21-23.pdf"
+    - "CIA, Standards of Practice (April 1, 2026), subsection 1440, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-018.md

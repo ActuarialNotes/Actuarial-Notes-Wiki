@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 10.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4785146267d4919db5648b57702d4e3094491d4bdfc95729d1dde721081f9cd0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:5add6a14a26d5a780002922701ced4b326c92f291c8a022a3297a69bfda5d351
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q1.md
@@ -159,6 +161,12 @@ IF we want for 1 trading day (multiply by root 1/h)
 
 #VALUE!
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The question asks for a Sharpe (beta) figure for each asset class. The answer doesn't give that column.
+
 > [!quote]- Original answer (French)
 >
 > la VaR 99% est de (incluant la diversification): \$101.65
@@ -279,6 +287,13 @@ our 99 % VaR is 101.65, which is too high compared with the desired maximum VaR 
 we have one asset  (Canadian corporate bond) that makes up 29% of our VaR, which is too much
 
 Solution
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The expected return is 4.95%, as the answer's own table says, not 4.5%. It meets the target of 4.50%.
+> - The asset class behind 29% of the VaR is high-yield Canadian corporate bonds (29.26%). Investment-grade Canadian corporate bonds contribute 20.47%, which is under the 25% limit.
 
 > [!quote]- Original answer (French)
 >

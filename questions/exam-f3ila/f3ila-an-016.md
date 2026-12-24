@@ -11,12 +11,13 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:b39a4097bec138f4019e7d36db73b4197ece259184ced3dfae9e4e7529c27972
-  sources: []
+  sources:
+    - "IAIS, ICPs and ComFrame (November 2026), standard 8.1, sha256:3a1bfb840780f8b40b51e60190c360d6702e329ef94c08aaa3ba1a48898ec350 — https://www.iais.org/uploads/2026/11/IAIS-ICPs-and-ComFrame-November-2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-016.md

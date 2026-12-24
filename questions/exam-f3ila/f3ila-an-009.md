@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Regulatory+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:517dd39488049c3becdb17786dec18f4860d76ac564a8084bf1e6e6aabd40699
-  sources: []
+  sources:
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 1.1, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+    - "OSFI, Guideline A-4, Regulatory Capital and Internal Capital Targets, targets, sha256:649947849471b28b254424d557f829222f90233ae1634ffe60a3755e004a3120 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-capital-internal-capital-targets-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-009.md

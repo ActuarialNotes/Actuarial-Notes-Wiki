@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:10c1e7094ef92394547ef556a59f76aa22a1b6c96b7a105cf09dfed9538f1bb5
-  sources: []
+  sources:
+    - "CIA, Risk Appetite (November 2021), section 5.1, sha256:6385094e6fb8cdc32c39ab9a712e53f46f180ed7abe1249423cf2924ee56119c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35931&fid=16289"
+    - "OSFI, Guideline A-4, Regulatory Capital and Internal Capital Targets, targets, sha256:649947849471b28b254424d557f829222f90233ae1634ffe60a3755e004a3120 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-capital-internal-capital-targets-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-019.md

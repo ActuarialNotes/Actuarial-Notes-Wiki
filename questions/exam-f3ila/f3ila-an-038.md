@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Model+Selection
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ff56b8b746b8fc07417079430bd391fbd3761ecce15b9b0b3abfa86f5ddb0205
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:f82493f4d68894ec59d854b9a50603935626fb2117448914dd6592d580becbac
+  sources:
+    - "McNeil, Estimating the Tails of Loss Severity Distributions Using Extreme Value Theory, ASTIN Bulletin 27 (1997), quantile formula, PDF p.16, sha256:8ca94ad74c39c419443d988ce11b36b8a016ecae19e229bc11b7d13f4d00e3ed — https://www.casact.org/library/astin/vol27no1/117.pdf"
+    - "CIA, Use of Models (January 2017), sections 2.1, 2.5, 4.1-4.3, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-038.md
@@ -76,4 +78,4 @@ Any four:
 - **Alternative model:** compare with historical simulation or with a named stress.
 - **Code:** recalculate the results in part a independently.
 
-Source: figures calculated from the formula given; CIA, *Use of Models* educational note (January 2017), sections 2.1, 2.5 and 4.1 to 4.3 (validation of data, assumptions and results, and sensitivity tests).
+Source: figures calculated from the formula given, which is in A. J. McNeil, *ASTIN Bulletin* 27 (1997); CIA, *Use of Models* educational note (January 2017), sections 2.1, 2.5 and 4.1 to 4.3 (validation of data, assumptions and results, and sensitivity tests).

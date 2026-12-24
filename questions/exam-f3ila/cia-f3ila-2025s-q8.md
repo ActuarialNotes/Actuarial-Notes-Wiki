@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Lapse
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:6d60c619b287300fcaf37840c6279b4d3b704af677473b3f2beeb260887efb23
-  sources: []
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 8, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 8, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q8.md

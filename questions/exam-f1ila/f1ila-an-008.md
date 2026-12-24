@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Latent+Liability
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:24c758e740111706c2ca5207069fb813b568e139870e560be0ff8fbbbaa0316d
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Standards of Practice (April 1, 2026), subsection 1440, paragraphs .07 to .14, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, Appendix A, liability for incurred claims — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-008.md
 ---

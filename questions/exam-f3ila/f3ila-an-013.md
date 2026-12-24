@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Parameter+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:74a07f077837cc4344a516d5b43d8d51f044c6bc98e74e77913929c200e6d25a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:b90c8a630918ed1f997b364aea801b303218ebe69f79028c4ac22a6fe3adaea9
+  sources:
+    - "Frees et al., Loss Data Analytics, credibility chapter, decomposition of variance, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-013.md
@@ -63,4 +65,4 @@ Explain what the results say about the benefit of selling more policies.
 
 For the larger block, most of the remaining risk is that the mortality assumption is wrong. The insurer reduces it with better experience studies, by reinsuring, or by offsetting it with annuities.
 
-Source: figures calculated from the facts given. The split between level and volatility risk follows OSFI's *Life Insurance Capital Adequacy Test* guideline (2025), chapter 6.
+Source: figures calculated from the facts given. The split between level and volatility risk follows OSFI's *Life Insurance Capital Adequacy Test* guideline (2025), chapter 6. The split of the variance is in *Loss Data Analytics* (Open Actuarial Textbooks), chapter on credibility.

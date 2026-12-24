@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Liability+for+Incurred+Claims
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4beef05e70609ebc5d640cc01de740608abeb3ce589e9cb2420e3ccd4ad6e4ac
-  sources: []
+  sources:
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 37, 53 and 55 to 59 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-013.md

@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Business+Strategy
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:9f5bce700d6144243eb151c0baa5210050c873a8abedc0f2e67a3b417c9e4222
-  sources: []
+  sources:
+    - "CIA, Risk Appetite (November 2021), sections 4, 5, sha256:6385094e6fb8cdc32c39ab9a712e53f46f180ed7abe1249423cf2924ee56119c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35931&fid=16289"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-021.md

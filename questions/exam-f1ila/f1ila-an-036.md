@@ -13,12 +13,14 @@ wiki_link:
 answer: "D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:04c9986c977ad9667d6ffc2b1afe343e0854a634ea1afad68217e5e3d203108f
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (April 1, 2026), subsection 2520, paragraph .09, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 1.1.5 and the 90% minimum total ratio — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-036.md

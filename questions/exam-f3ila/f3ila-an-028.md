@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Lapse
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:949a07720506c4b97ca4b4655a324ae5c85a628944bfeaffeade6d5d2904bb19
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, sections 3, 8, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-028.md

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Valuation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6caf5385c1a4b77087d1557077bf3e5ef80684e8ecb798297055ccdc6a640500
-  sources: []
+  sources:
+    - "Howard, CIA2014 mortality tables (CIA, 2022), sections 4.3 and 6, sha256:31208251761d2a9499fd7f4dc83795b61a9177febd6f1747f61757b36862d72a — https://www.cia-ica.ca/publications/rp222040e/"
+    - "CIA, IFRS 17 Estimates of Future Cash Flows for Life and Health Insurance Contracts (2025), sections 3.2 and 3.4, sha256:7091b33be338277bc8df17aa51d76952fce60d685b41cfcb193ce748f5a145c9 — https://www.cia-ica.ca/publications/225052e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-022.md

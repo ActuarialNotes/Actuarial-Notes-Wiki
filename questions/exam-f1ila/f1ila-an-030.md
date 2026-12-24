@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Reinsurance+Contracts+Held
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6da61e78b8b8b4e120d1379458b5d0df6a871bee6a9264ff63affb5f6cdbd702
-  sources: []
+  sources:
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 63, 78, 82 and B66(b) — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+    - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), chapter 5, sections on excess and layer claim sizes, PDF pp. 154 and 161-162, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-030.md

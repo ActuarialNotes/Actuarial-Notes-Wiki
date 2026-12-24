@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Risk-Adjusted+Performance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c885272b0915d847479ca972367bf8d82c8b7a712f09b879f7d48c769204d204
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:16ec0b142051741c96d6e0c9b6e664e0f3a34dab3b23d96eb9a80ecb05c48c39
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 4, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 4, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q4.md
 ---
@@ -155,6 +157,13 @@ Suppose the weighted average cost of capital is 12%. Use your manager's proposal
 | EVA | -40,312 | 52,152 | -3,959 |
 
 Line B is the only one that generates positive economic value.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer allocates each product its stand-alone CTE. The three amounts add up to 5,307,621, more than the total of 4,792,016. The manager proposed the co-CTE method, which averages each product's loss over the 100 simulations with the largest total loss.
+> - The co-CTE amounts are 1,956,964 for A, 2,126,316 for B and 708,736 for C. The returns on them are 11.11%, 15.60% and 13.49%. With a cost of capital of 12%, the economic value is -17,424 for A, 76,604 for B and 10,573 for C, so B and C both add value.
 
 > [!quote]- Original answer (French)
 >

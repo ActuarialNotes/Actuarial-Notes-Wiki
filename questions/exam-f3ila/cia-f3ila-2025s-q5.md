@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Parameter+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3c7051aa9f6b22ad9ebd62ac58251b8b7b30f030e12b5e49b0b00c8a9bacc6ea
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:e87850f1c91c436d3189ef2c5ef782f4173002d6a009d32986e03d7241bd0264
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 5, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 5, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q5.md
@@ -61,6 +63,13 @@ Evaluate your associate's parameter setting. Please use the textbox in Brightspa
 The estimated scale parameter is -0.6. This means that the distribution is a generalized beta distribution that is bounded on the left and on the right. Since we are interested in the extreme risk posed by the annuities, a distribution bounded on the right does not seem the best choice. The parameter should be reviewed so that it is greater than 0.
 
 The parameter d, for its part, is the bound above which we can model the distribution with a generalized Pareto. Comparing the bound of 19 M\$ with the simulations carried out, it seems extreme enough for the Pareto distribution to be properly applied. Indeed, we have to go to simulation 996 of the 1000 to exceed the bound.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The -0.60 is the shape parameter, not the scale parameter.
+> - The answer accepts a threshold of 19 million. Only 5 of the 1,000 losses are above it, which is too few to estimate two parameters well.
 
 > [!quote]- Original answer (French)
 >

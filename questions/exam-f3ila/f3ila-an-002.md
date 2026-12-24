@@ -12,12 +12,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b81827acee866e139d28c7fa6e61fcde179f379f4c8002453cc1393f9e9edcb4
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:0d8dc0e4d315e4a81baddce4108f13e5ef287adb464c8b8451d9849f90eda8d5
+  sources:
+    - "CIA, IFRS 17 Expenses explanatory report (December 2024, document 224129), pp.44, 47-48, unit expenses per policy in force, sha256:81cbc2011bc3310b74c82f1df9d35f1373be6ba412e2a6ede4183f2408d5c522 — https://www.cia-ica.ca/publications/224129e/"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), section 6.6, sha256:55fb9c560cdc2013e3b61733db0203d2853bd97f8126362b175bfc7edcf9d837 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-002.md
@@ -43,7 +45,7 @@ $$\frac{9{,}200{,}000 - 1{,}500{,}000}{110{,}000} = \$70$$
 
 The answer is **A**. The uncorrected figure would overstate the cost of servicing a policy, and with it the capital held for expense risk.
 
-Source: figures calculated from the facts given. OSFI's *Life Insurance Capital Adequacy Test* guideline (2025), section 6.6, applies its expense shock to maintenance expenses.
+Source: figures calculated from the facts given. The method, a unit expense times the number of policies in force, is in CIA, *IFRS 17 Expenses* explanatory report (December 2024). OSFI's *Life Insurance Capital Adequacy Test* guideline (2025), section 6.6, applies its expense shock to maintenance expenses.
 
 **Why not the others**
 

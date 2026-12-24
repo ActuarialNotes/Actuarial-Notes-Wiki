@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Expense+Risk
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:bd876f2f9394776255afaaf490a60b3f0602fada9ff037da1dd196e7dcc66a50
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), integrated scenarios; Appendix A, sections 4, 5, 8, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-022.md

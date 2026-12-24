@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Best-Estimate+Reserve
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3fded6cb2a340c9f591c59ee98843c41af94684b9bdf29842639f243681f25db
-  sources: []
+  sources:
+    - "NAIC, Valuation Manual (2025 edition), VM-20 section 2.A and VM-01, sha256:d48f5ee7576b92c76d2e60f9dac51134d4240c32ff98653afbe6d8bb28191add — https://content.naic.org/sites/default/files/pbr-data-valuation-manual-2025-edition.pdf"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 32, 33, 37 and 38 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-033.md

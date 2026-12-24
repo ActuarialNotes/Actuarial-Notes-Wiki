@@ -4050,31 +4050,11 @@
      "Operational Risk"
     ]
    },
-   "cas7-2016-q21": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Enterprise Risk Management"
-    ]
-   },
-   "cas7-2017-q24": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Business Strategy",
-     "Scenario Analysis"
-    ]
-   },
    "cas9-2013-q12": {
     "objective": "Economic capital modelling and aggregation of risks",
     "concepts": [
      "Correlation",
      "Credit Risk"
-    ]
-   },
-   "cas9-an-010": {
-    "objective": "Economic capital modelling and aggregation of risks",
-    "concepts": [
-     "Correlation",
-     "Risk Diversification"
     ]
    },
    "cfe101-2025nov-q1": {
@@ -4111,12 +4091,6 @@
     "objective": "Capital management",
     "concepts": [
      "Corporate Governance"
-    ]
-   },
-   "cfe101-an-014": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Legal Risk"
     ]
    },
    "cfe101-erm-2021f-q2": {
@@ -4222,12 +4196,6 @@
      "Model Risk"
     ]
    },
-   "cp312-2025nov-q5": {
-    "objective": "Asset/liability management",
-    "concepts": [
-     "Dynamic Policyholder Behavior"
-    ]
-   },
    "cp312-2026mar-q2": {
     "objective": "Asset/liability management",
     "concepts": [
@@ -4255,12 +4223,6 @@
      "Stochastic Model"
     ]
    },
-   "cp321-ghdp-2024s-q8": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Moral Hazard"
-    ]
-   },
    "cp341-an-005": {
     "objective": "Risk categories and risk identification",
     "concepts": [
@@ -4280,12 +4242,6 @@
     "concepts": [
      "Copula",
      "Interest Rate Risk"
-    ]
-   },
-   "cp351-qfiirm-2022s-q2": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Identification"
     ]
    },
    "cp351-qfiirm-2023f-q4": {
@@ -4466,12 +4422,6 @@
      "Climate Liability Risk"
     ]
    },
-   "f3pc-an-102": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Emerging Risk"
-    ]
-   },
    "ila101-2025nov-q2": {
     "objective": "Risk categories and risk identification",
     "concepts": [
@@ -4567,12 +4517,6 @@
     ]
    },
    "inv101-ilalam-2023f-q4": {
-    "objective": "Asset/liability management",
-    "concepts": [
-     "Investment Policy Statement"
-    ]
-   },
-   "inv101-qfipm-2020f-q10-2": {
     "objective": "Asset/liability management",
     "concepts": [
      "Investment Policy Statement"

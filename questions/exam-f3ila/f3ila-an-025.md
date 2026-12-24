@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Business+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:18c690b1a7cd65898a4de32241b3f325a916c293ade1f9fab68524e93790a1aa
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-025.md

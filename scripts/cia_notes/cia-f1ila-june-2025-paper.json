@@ -3,7 +3,56 @@
   "source_sha256": "c59bc4bdccd56dcaa3fc69a38c912978f6e1a23f296972883c4543639e9c300c",
   "reviewed": false,
   "errors": [
-   "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting."
+   "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting.",
+   "The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03. Discounted at 3% compounded continuously, as the question says, the cash flows have a present value of about -1.90 million."
+  ]
+ },
+ "q5a": {
+  "source_sha256": "b312786fe5704aab9b374ae3f39d2c65af067d5025b2411212a240cf5158946d",
+  "reviewed": false,
+  "errors": [
+   "The answer swaps the two parts of the acquisition expenses. The question says that 62.5% of the 200,000 is not directly attributable, so the attributable part is 75,000 and not 125,000.",
+   "With 75,000, the contractual service margin is 1,132,004 and not 1,082,004. The margins and acquisition cash flows released in the question's own table agree with this figure."
+  ]
+ },
+ "q5b": {
+  "source_sha256": "3294b256bf1f88149e9747604718f98ee403bba7824555003951b84cc30f7ca4",
+  "reviewed": false,
+  "errors": [
+   "The other expense in year 1 uses the same swapped split. It should be -137,500, which is 125,000 of acquisition expenses and 12,500 of maintenance expenses that aren't directly attributable.",
+   "The profit in year 1 is therefore 143,815 and not 193,815. The other years are right."
+  ]
+ },
+ "q6c": {
+  "source_sha256": "f4560821bcd653cad3842662d639d65182b261e1a68563dc85abe8affee22778",
+  "reviewed": false,
+  "errors": [
+   "The table for option 2 uses the premiums of option 1. Under option 2 the reinsurance premium is 216, which is 33.73 less than 249.73. The direct premium falls by 60% of that saving, to 395.98.",
+   "With these premiums, the ceded contract has a best estimate liability, a risk adjustment and a contractual service margin of 0. The direct contract and the net position both have a margin of 9.76, and the net risk adjustment is 26.22. The answer shows a net margin of 30 and a negative net risk adjustment."
+  ]
+ },
+ "q6d": {
+  "source_sha256": "02df98cded3f27a1408e48364041d6448cb8c8693ef3357b567768ce7895c84e",
+  "reviewed": false,
+  "errors": [
+   "The answer compares the net margin of 30 under option 2 with 18, which is the ceded margin under option 1. The net margin under option 1 is 12.",
+   "With option 2 corrected in part (c), the net margins are 12 for option 1 and 9.76 for option 2, so the reason given for option 2 doesn't hold."
+  ]
+ },
+ "q7c": {
+  "source_sha256": "c375fdb2ed26ae7dc83ce29eb0632e90d633b3d697d7719fac6a1fbbc7f212ed",
+  "reviewed": false,
+  "errors": [
+   "162.901 is the conditional tail expectation of the cash flows themselves. The risk adjustment is the excess over their mean of 95.82, which is 67.08.",
+   "The result is therefore well below the 162.9 of the cost of capital approach in part (b), and not practically identical to it.",
+   "The last sentence names the quantile method twice. Its comparison is with the cost of capital approach."
+  ]
+ },
+ "q11b": {
+  "source_sha256": "1b52351cf66fd125540fff31f8ad555e38bed9bb7fe687841f9929eec99aaf8f",
+  "reviewed": false,
+  "errors": [
+   "The capital in this worksheet leaves out the other solvency buffers, which the question sets at 5.0% of the present value of future cash flows. With them included in the same way as the operational and market risk buffers, the contractual service margin is about 1,408 and not 1,043. The conclusion that the product isn't onerous doesn't change."
   ]
  }
 }

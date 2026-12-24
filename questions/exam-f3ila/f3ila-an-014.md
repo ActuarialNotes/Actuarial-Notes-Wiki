@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Risk+Reporting
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:9539f76f892666e53b6e1bf65c19597c7ca9a434f471ac28a4ba7aafa6eaa033
-  sources: []
+  sources:
+    - "OSFI, Corporate Governance Guideline (2018), Risk Committee; Chief Risk Officer, sha256:ae12d81b9fbca0f8c1ce4e5f828935b11dfba046d5f1c66ab96a06ddf3ac7182 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/corporate-governance-guideline-2018"
+    - "CIA, Risk Appetite (November 2021), section 6.3, sha256:6385094e6fb8cdc32c39ab9a712e53f46f180ed7abe1249423cf2924ee56119c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35931&fid=16289"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-014.md

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Climate+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:0d1594aa97808a8dfdf77f4116fd07a971e7099752b9205b7adbb4e31001e1bc
-  sources: []
+  sources:
+    - "OSFI, Guideline B-15, Climate Risk Management, introduction, liability risk, sha256:b8b3c9745eee22268f53a25cbe9b4f51d5ac198a1907ba21fca9868689bfcfaa — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "CSA Staff Notice 81-334 (Revised) (March 7, 2024), greenwashing, sha256:6418d8ff8ec30431fcb84a26df92b3917ead0b23c05460bf7d55bad5767e136f — https://OSC.gov.on.ca/sites/default/files/2024-03/20240307_81-334_sn-related-investment-fund-disclosure.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-034.md

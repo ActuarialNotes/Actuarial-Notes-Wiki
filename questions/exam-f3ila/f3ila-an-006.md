@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Regulatory+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:389642eb833fa28ed4af938e52d1c4aee2b8b6922b6ed5f26cc3fc0b2e15907e
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 9, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-006.md

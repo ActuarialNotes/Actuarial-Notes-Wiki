@@ -13,12 +13,14 @@ wiki_link:
 answer: "B, C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0b37252f16df8a7a4a17fe8689bea2ad9b171eb858ae6ae04c836b0d708e8123
-  sources: []
+  sources:
+    - "OSFI, Life Insurance Return (2026), detailed instructions for pages 20.012, 20.014 and 20.022 — https://www.osfi-bsif.gc.ca/en/data-forms/reporting-returns/filing-financial-returns/financial-reporting-instructions/life-insurance-return-2026"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 55 and 100 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-011.md

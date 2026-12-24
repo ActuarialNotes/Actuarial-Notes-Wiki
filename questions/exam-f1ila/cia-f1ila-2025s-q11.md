@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Cost+of+Capital
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d040665bf52795dbe36158a98f97653b209693c424405fb6d54512f6696d8c0a
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cee17fee5d94aba3a67f6447daae340c2b60a3f8f9654540c30ee15347d19efd
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q11, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q11.md
@@ -147,6 +149,12 @@ Cost of Insurance Risk Capital (net of Surplus Allowance)
 Part D
 
 From our calculation above, the CSM at issue is positive, hence the manager is wrong and the product is NOT onerous.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The capital in this worksheet leaves out the other solvency buffers, which the question sets at 5.0% of the present value of future cash flows. With them included in the same way as the operational and market risk buffers, the contractual service margin is about 1,408 and not 1,043. The conclusion that the product isn't onerous doesn't change.
 
 ## Part c (1 point)
 

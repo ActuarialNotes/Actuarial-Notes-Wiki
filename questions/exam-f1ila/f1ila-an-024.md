@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b1084170f2c9fb5a6ca12e583f0f89626c9370685083e5dc4b52991d16df82d6
-  sources: []
+  sources:
+    - "Insurance Companies Act, S.C. 1991, c. 47, sections 360, 363, 364, 367, 369 and 370 (Justice Canada consolidation to 2026-09-01), sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://laws-lois.justice.gc.ca/eng/acts/I-11.8/"
+    - "CIA, Standards of Practice (April 1, 2026), subsections 1330 and 2440, and paragraphs 2210.05, 2230.01 and 2230.02, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/f1ila-an-024.md

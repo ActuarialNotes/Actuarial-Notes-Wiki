@@ -13,13 +13,16 @@ wiki_link:
   - Concepts/IFRS+17
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:36d75a02549e82e4e967c9a7aba42bfe6a8b90eea70c9eab63c0615bb9508d18
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cdc8003c7aab3ed6e0177d7e4276a8f2aaeb46b5c0c707e61bea2e4bbda27fbd
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q7, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "CIA, IFRS 17 Risk Adjustment for Non-Financial Risk for Life and Health Insurance Contracts (2024), sections 6.1, 6.3.2 and 6.4, sha256:ff7eca10050da6f740f7f06b29aa2e25513d41004ebd51d069c8d23b6ff98950 — https://www.cia-ica.ca/publications/224118e/"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q7.md
 ---
@@ -148,6 +151,14 @@ EFG Life is currently preparing its IFRS 17 reports and disclosures for the fisc
 | RA | 162.901 |
 
 The RA obtained with the quantile method is practically identical to the one obtained by the quantile method
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - 162.901 is the conditional tail expectation of the cash flows themselves. The risk adjustment is the excess over their mean of 95.82, which is 67.08.
+> - The result is therefore well below the 162.9 of the cost of capital approach in part (b), and not practically identical to it.
+> - The last sentence names the quantile method twice. Its comparison is with the cost of capital approach.
 
 > [!quote]- Original answer (French)
 >

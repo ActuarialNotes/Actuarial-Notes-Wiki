@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/FCT
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:efbf542c98381092273dcbd63a186978e713e5142926e5b2dc240c181ab9f05b
-  sources: []
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), sections 2, 4, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "OSFI, Guideline E-15, Appointed Actuary (2023), section 2.2, sha256:3d0920008efa5657495f4d30ebce9bf4b42dd07d7de8bf787e22030dd8a61802 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/appointed-actuary-legal-requirements-qualifications-peer-review-guideline-2023"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-029.md

@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:673aa1ac924a331b81b6c64fbec85fd7d84c4a9cd6dbc211431a84becd715e27
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:8116630e00cb294187857ebe8676e5ca664ba60eacdf4acaedcc75b1bcc0340f
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 6, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 6, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q6.md
@@ -113,6 +115,12 @@ risk-adjusted change in surplus (RACS) · 18.42 · 31.91 · 39.81
 the company should choose portfolio B, since it offers the best RACS and so the surplus will on average grow faster with ptf B. This is mainly due to the fact that the
 
 correlation of ptf B with the liability is high.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The numerator is in millions of dollars, but the variance is of rates of return and leaves out the sizes of the assets (180) and the liability (150). With both in millions, the standard deviations of the surplus are 18.97, 25.50 and 13.64, and the ratios are 0.11, 0.19 and 0.22. Portfolio B is still the best of the three.
 
 > [!quote]- Original answer (French)
 >

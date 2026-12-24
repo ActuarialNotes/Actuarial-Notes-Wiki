@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:5ad87a00edd482eeaf2278555fbfdcc0c4fb2e4550e7b7f02f220e58e916cd4a
-  sources: []
+  sources:
+    - "SOA, Actuarial Glossary (2022), Risk; Uncertainty, sha256:9e6976838bc6d827be402fba326a3f977bc566bc5700470e9208ec59a93bf953 — https://www.soa.org/4a537f/globalassets/assets/files/edu/actuarial-glossary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-012.md

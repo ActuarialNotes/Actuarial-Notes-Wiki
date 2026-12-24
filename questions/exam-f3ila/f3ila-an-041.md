@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Insurance+Risk
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:02d506a25b47aaa392deb249b2b2aa7ea4cdcc86e84cd3b09f5b58f127de0ffb
-  sources: []
+  sources:
+    - "SOA, Actuarial Glossary (2022), Underwriting; Adverse Selection, sha256:9e6976838bc6d827be402fba326a3f977bc566bc5700470e9208ec59a93bf953 — https://www.soa.org/4a537f/globalassets/assets/files/edu/actuarial-glossary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-041.md

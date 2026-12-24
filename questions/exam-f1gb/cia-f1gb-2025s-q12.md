@@ -10,7 +10,7 @@ session: Spring
 wiki_link:
   - Concepts/Exclusion
   - Concepts/Disability+Income+Insurance
-  - Concepts/Canada-Québec+Pension+Plan
+  - Concepts/Canada+Pension+Plan
   - Concepts/Workers+Compensation+Insurance
 points: 7
 verification:
@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f07742b6c1f9a2d2f1ab120b9bf5a2b38a7acbce77a20ce92082c56262ead51a
+  content_hash: sha256:f6da89ca41d231a9df1ae601ab853c42dce2042a2bc55310d8dc8e373a7cdd9d
   sources: []
   open_findings: 0
   open_critical: 0

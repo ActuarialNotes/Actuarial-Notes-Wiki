@@ -1,0 +1,34 @@
+---
+id: "f1gb-an-011"
+exam: "Exam F1GB"
+topic: "Group Creditor Insurance"
+learning_objective: "Insurance company law and regulation"
+difficulty: medium
+type: multiple-choice
+bloom: apply
+wiki_link:
+  - Concepts/Group+Creditor+Insurance
+answer: "C"
+points: 1
+---
+
+A farmer has a line of credit with a limit of \$100,000, which is within the farm's reasonable credit needs. She owes \$62,000. The lender's insurer follows the CLHIA's Guideline G7 on creditor's group insurance.
+
+What is the most life insurance that the contract may provide on this debt?
+
+- A) \$38,000
+- B) \$62,000
+- C) \$100,000
+- D) Any amount that she asks for
+
+## Explanation
+
+Creditor's insurance normally can't be more than the debt. The guideline makes an exception for a small business, farm, fishery or ranch, where the insurance may equal all or part of the credit limit. The most is \$100,000, so the answer is **C**.
+
+**Why not the others**
+
+- **A** is the credit that has not been used.
+- **B** is the general rule. It would be right for a personal loan.
+- **D** describes individual life insurance. Creditor's insurance has to be tied to a specific debt.
+
+Source: CLHIA, Guideline G7, *Creditor's Group Insurance* ([CLHIA](https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G7.pdf)), section 5.

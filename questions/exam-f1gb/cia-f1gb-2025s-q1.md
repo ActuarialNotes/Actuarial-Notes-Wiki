@@ -10,15 +10,16 @@ session: Spring
 wiki_link:
   - Concepts/Health+Care+Insurance
   - Concepts/Group+Health+Insurance
+  - Concepts/Provincial+Health+Plan
   - Concepts/Workers+Compensation+Insurance
-  - Concepts/Case+Law
+  - Concepts/Court+Case
 points: 5
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f729ee277c2c9f656a687024b78a32289eb9f96e11eb8c348ee3de56f71d4a7e
+  content_hash: sha256:efa366bb3abe44e65e2e41140cc6661e9a52b8ebeeb5431d96a167560b8c32b8
   sources: []
   open_findings: 0
   open_critical: 0

@@ -1,0 +1,34 @@
+---
+id: "f1gb-an-035"
+exam: "Exam F1GB"
+topic: "Exclusion"
+learning_objective: "Product design"
+difficulty: easy
+type: multiple-choice
+bloom: analyze
+wiki_link:
+  - Concepts/Exclusion
+answer: "C"
+points: 1
+---
+
+A long-term disability plan doesn't pay for a disability that begins in the first 12 months of a member's cover, if it comes from a condition treated in the 3 months before cover began.
+
+What is the main reason for this exclusion?
+
+- A) To avoid paying for a loss that a public program already covers
+- B) To limit losses that affect many members at the same time
+- C) To limit the cost of people joining because they expect to claim
+- D) To stop members from claiming for minor conditions
+
+## Explanation
+
+A person with a known condition could take a job or enrol in a voluntary benefit because a claim is likely. The exclusion takes away that reason, and ends after a year. This controls adverse selection, so the answer is **C**.
+
+**Why not the others**
+
+- **A** is the reason for excluding work injuries that workers' compensation covers.
+- **B** is the reason for excluding war.
+- **D** is the purpose of the waiting period.
+
+Source: reasoning from the terms given.

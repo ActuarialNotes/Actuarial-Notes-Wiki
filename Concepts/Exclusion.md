@@ -8,7 +8,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c4903a242fe6fe6c91a4bcf03781d2a93d7a075eb20f2498947eecd028a25754
+  content_hash: sha256:32e759352b56c4778f2cfe05a568bbf76c3b6d8abed4d55c73b96080fc29a20c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,6 +45,20 @@ Their recommended scenario excludes households whose premium is more than 3.5% o
 > - The premium-to-income ratio is $2{,}400 / 60{,}000 = 4.0\%$.
 > - $4.0\%$ is above the $3.5\%$ threshold.
 > - The household is excluded from the market under this scenario.
+
+## Exclusions in group benefits
+
+A Canadian [[Group Insurance|group insurance]] plan excludes losses that another program pays for, that the insured controls, or that the plan was not priced to cover.
+
+| Exclusion | Reason |
+| :--- | :--- |
+| Services covered by the [[Provincial Health Plan\|provincial plan]], and injuries covered by [[Workers Compensation Insurance\|workers' compensation]] | A public program already pays |
+| Self-inflicted injury, and loss while committing a crime | The insured controls the event |
+| War and similar events | Many members could be hurt at once |
+| Cosmetic services | They are not medically necessary |
+| Disability from a condition treated shortly before cover began | It limits [[Adverse Selection\|adverse selection]] |
+
+The law limits what can be excluded. An exclusion has to be set out clearly under a heading in Québec, and a [[Human Rights Legislation|human rights statute]] overrides one that discriminates, such as an exclusion for pregnancy.
 
 > [!trap] Reading "flood" as one coverage
 > A home policy can cover sewer backup and still exclude overland flood, and an overland flood product can still exclude coastal flooding. Read each exclusion and each add-on's definition before saying a water loss is covered.

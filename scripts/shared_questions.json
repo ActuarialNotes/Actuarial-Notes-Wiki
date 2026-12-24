@@ -5311,6 +5311,344 @@
      "Correlation"
     ]
    }
+  },
+  "Exam F1GB": {
+   "cas6c-2013f-q16": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Employment Insurance"
+    ]
+   },
+   "cas6c-2015s-q1": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Insurance Legislation"
+    ]
+   },
+   "cas6c-2015s-q16": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Public Auto Insurance"
+    ]
+   },
+   "cas6c-2016f-q11": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Employment Insurance",
+     "Social Insurance"
+    ]
+   },
+   "cas6c-2016s-q1": {
+    "objective": "Insurance company law and regulation",
+    "concepts": [
+     "Insurance Legislation",
+     "Insurance Companies Act"
+    ]
+   },
+   "cas6c-2016s-q4": {
+    "objective": "Insurance company law and regulation",
+    "concepts": [
+     "OSFI"
+    ]
+   },
+   "cas6c-2017f-q11": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Health Care Insurance"
+    ]
+   },
+   "cas6c-2017s-q9": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Social Insurance",
+     "Canada Pension Plan"
+    ]
+   },
+   "cas6c-2018f-q1": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Insurance Legislation",
+     "Public Auto Insurance"
+    ]
+   },
+   "cas6c-2019f-q4": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Public Auto Insurance"
+    ]
+   },
+   "cp321-2025nov-q1": {
+    "objective": "Product design",
+    "concepts": [
+     "Critical Illness Insurance"
+    ]
+   },
+   "cp321-an-025": {
+    "objective": "Product design",
+    "concepts": [
+     "Critical Illness Insurance",
+     "Adverse Selection"
+    ]
+   },
+   "cp341-2026mar-q3": {
+    "objective": "Insurance company law and regulation",
+    "concepts": [
+     "OSFI"
+    ]
+   },
+   "discia-an-208": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Health Insurance Plans"
+    ]
+   },
+   "faml-1-04": {
+    "objective": "Product design",
+    "concepts": [
+     "Disability Income Insurance",
+     "Critical Illness Insurance",
+     "Long-Term Care Insurance"
+    ]
+   },
+   "gh101-an-008": {
+    "objective": "Product design",
+    "concepts": [
+     "Dental Benefit"
+    ]
+   },
+   "gh101-an-010": {
+    "objective": "Product design",
+    "concepts": [
+     "Dental Benefit",
+     "Adverse Selection"
+    ]
+   },
+   "gh101-ghdpc-2020f-q3": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Employee Benefit Plan",
+     "Health Insurance Plans"
+    ]
+   },
+   "gh101-ghrm-2024f-q4": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Employee Benefit Plan"
+    ]
+   },
+   "gh201c-2025nov-q3": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Human Rights Legislation",
+     "CLHIA Guidelines",
+     "Taxation of Group Benefits"
+    ]
+   },
+   "gh201c-2025nov-q5": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Provincial Drug Plan"
+    ]
+   },
+   "gh201c-2025nov-q6": {
+    "objective": "The U.S. healthcare model",
+    "concepts": [
+     "Health Care System"
+    ]
+   },
+   "gh201c-2026jul-q3": {
+    "objective": "Product design",
+    "concepts": [
+     "Coordination of Benefits",
+     "Taxation of Group Benefits"
+    ]
+   },
+   "gh201c-2026jul-q5": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Québec Public Prescription Drug Insurance Plan",
+     "Pharmacy Benefit"
+    ]
+   },
+   "gh201c-2026mar-q3": {
+    "objective": "Product design",
+    "concepts": [
+     "Coordination of Benefits"
+    ]
+   },
+   "gh201c-2026mar-q4": {
+    "objective": "Product design",
+    "concepts": [
+     "Drug Substitution"
+    ]
+   },
+   "gh201c-an-005": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Stakeholder"
+    ]
+   },
+   "gh201c-an-006": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Stakeholder"
+    ]
+   },
+   "gh201c-an-009": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Self-Insurance"
+    ]
+   },
+   "gh201c-ghfvc-2021f-q6": {
+    "objective": "Product design",
+    "concepts": [
+     "Drug Substitution"
+    ]
+   },
+   "gh201c-ghfvc-2021f-q7": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Health Care Spending Account",
+     "CLHIA Guidelines",
+     "Taxation of Group Benefits"
+    ]
+   },
+   "gh201c-ghfvc-2021s-q2": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Provincial Drug Plan"
+    ]
+   },
+   "gh201c-ghfvc-2021s-q4": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Provincial Health Plan"
+    ]
+   },
+   "gh201c-ghfvc-2022f-q10": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Uniform Life Insurance Act",
+     "Group Insurance",
+     "Group Life Insurance"
+    ]
+   },
+   "gh201c-ghfvc-2022f-q6": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Québec Public Prescription Drug Insurance Plan",
+     "Québec Parental Insurance Plan",
+     "Human Rights Legislation"
+    ]
+   },
+   "gh201c-ghfvc-2022f-q9": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Taxation of Group Benefits"
+    ]
+   },
+   "gh201c-ghfvc-2022s-q10": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "Health Care Spending Account",
+     "Privacy Law"
+    ]
+   },
+   "gh201c-ghfvc-2022s-q11": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "gh201c-ghvrc-2023f-q2": {
+    "objective": "Other healthcare models",
+    "concepts": [
+     "Health Care System"
+    ]
+   },
+   "gh201c-ghvrc-2023f-q4": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Canada Pension Plan",
+     "Waiver of Premium"
+    ]
+   },
+   "gh201c-ghvrc-2023f-q6": {
+    "objective": "Benefit law and regulation",
+    "concepts": [
+     "CLHIA Guidelines",
+     "Self-Insurance"
+    ]
+   },
+   "gh201c-ghvrc-2023s-q5": {
+    "objective": "Product design",
+    "concepts": [
+     "Adverse Selection",
+     "Pharmacy Benefit"
+    ]
+   },
+   "gh201c-ghvrc-2023s-q6": {
+    "objective": "Product design",
+    "concepts": [
+     "Coordination of Benefits",
+     "Group Life Insurance",
+     "Court Case"
+    ]
+   },
+   "gh201c-ghvrc-2024f-q2": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Social Insurance",
+     "Canada Pension Plan",
+     "Employment Insurance",
+     "Workers Compensation Insurance"
+    ]
+   },
+   "gh201c-ghvrc-2024f-q5": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Québec Public Prescription Drug Insurance Plan"
+    ]
+   },
+   "gh201c-ghvrc-2024s-q9": {
+    "objective": "Public and other benefit programs",
+    "concepts": [
+     "Provincial Health Plan"
+    ]
+   },
+   "gh201u-2025nov-q5": {
+    "objective": "The U.S. healthcare model",
+    "concepts": [
+     "Medicaid",
+     "Affordable Care Act"
+    ]
+   },
+   "gh201u-2026jul-q6": {
+    "objective": "The U.S. healthcare model",
+    "concepts": [
+     "Medicare"
+    ]
+   },
+   "gh201u-2026mar-q6": {
+    "objective": "The U.S. healthcare model",
+    "concepts": [
+     "Medicare"
+    ]
+   },
+   "gh201u-ghfvc-2021f-q7ab": {
+    "objective": "The U.S. healthcare model",
+    "concepts": [
+     "Medicaid",
+     "Affordable Care Act"
+    ]
+   },
+   "ila101-ilalpm-2022s-q4": {
+    "objective": "Insurance company law and regulation",
+    "concepts": [
+     "Life Insurance Distribution"
+    ]
+   }
   }
  }
 }

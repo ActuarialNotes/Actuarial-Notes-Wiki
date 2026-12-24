@@ -99,6 +99,13 @@ As part of the product development process, your manager needs to decide on the 
 
 Under the experience premium method, updating the dividend scale can also be simple as the only factor to update is the investment experience
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Part (ii) asks for a recommendation, and the answer doesn't choose a method.
+> - It says that investment experience is the only factor to update under the experience premium method. Its own part (i) also names the experience premium for mortality and expenses, which has to be updated when either of them changes.
+
 ## Part e (1 point)
 
 Your manager is preparing for the written report on policyholder dividend determination. It includes the advice on policyholder dividend determination and describes the framework of facts, assumptions and procedures upon which the advice was based.

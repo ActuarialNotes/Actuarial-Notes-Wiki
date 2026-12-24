@@ -4488,6 +4488,12 @@ HE
 
 0
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The last row (month 120) sets the hedge to zero. At maturity the insurer owes the guarantee less the fund, 549.54 - 487.95 = 61.58 for each unit, so the sum of the hedge is 61.58. The hedge before rebalancing is also 61.58, so the hedging error in month 120 is about 0, not -61.58. Months 0 to 119 are right.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** Ils semble avoir dequoi de weird avec la derniere période je vais revoir si j'ai le temps
@@ -8791,6 +8797,12 @@ There seems to be something weird with the last period, I will review it if I ha
 It seems very high, but on the other hand the stock's volatility also seems very large..
 
 Here it is in units. We have 1 Million units, so it is 194 Million
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The total includes the wrong hedging error of -61.58 in month 120. With an error of 0 in that month, the present value of the hedging errors is 235.55 for each unit, or about 235.5 million dollars, instead of 194.27.
 
 > [!quote]- Original answer (French)
 >

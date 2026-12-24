@@ -9,7 +9,6 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Disability+Income+Insurance
-  - Concepts/Plan+Design
   - Concepts/Disability+Management
 points: 8
 verification:
@@ -17,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2bb39b4366b39a5ea62c49b3db7f5000e9af6172dc1db3e97954d5231fa7672a
+  content_hash: sha256:e2c6a99408a5bddd75a678cc5d383061fa3910167b87992518fe52e4a562f147
   sources: []
   open_findings: 0
   open_critical: 0

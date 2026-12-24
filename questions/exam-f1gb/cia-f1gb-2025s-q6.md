@@ -9,7 +9,6 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Employee+Benefit+Plan
-  - Concepts/Plan+Design
   - Concepts/Drug+Substitution
   - Concepts/Pharmacy+Benefit
   - Concepts/Dental+Benefit
@@ -19,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d87f63f52032dc38ef166555c9091ca92e786a7e9f7f2117d46674dd2dee1d03
+  content_hash: sha256:c54c6813c6852801a94d0122940eb0e1efd4fdeb9dc6e00325a866a404932c1c
   sources: []
   open_findings: 0
   open_critical: 0

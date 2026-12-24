@@ -10,13 +10,14 @@ session: Spring
 wiki_link:
   - Concepts/Health+Care+System
   - Concepts/Group+Health+Insurance
+  - Concepts/Stop-Loss+Insurance
 points: 8
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:00ea42487866c6e74b56bd36c9e30446dee9e5dae63d824ac3f29c6dad798779
+  content_hash: sha256:e8382a1c15da5db9db711920663f94aae7ebc2c2d859c4c8738893bff85f55ba
   sources: []
   open_findings: 0
   open_critical: 0

@@ -142,6 +142,12 @@ Compared to last period for products A and B seems to have improved, all metrics
 
 It's the exact opposite for product C, this should be looked into as it is worrying
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Product C isn't lowest on every metric except MCEV. Its IRR of 11.65% is above product A's 11.52%.
+
 ## Part e (2 points)
 
 Following discussions with the marketing and modelling teams, your manager identifies the root cause of a product with decreasing profitability: mortality payments were higher than expected. To address this issue and restore the product's profitability, your manager recommends entering into a coinsurance reinsurance treaty as a potential solution.

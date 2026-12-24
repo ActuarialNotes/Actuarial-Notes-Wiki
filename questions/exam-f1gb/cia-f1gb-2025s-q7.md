@@ -11,15 +11,15 @@ wiki_link:
   - Concepts/Affordable+Care+Act
   - Concepts/Medicare
   - Concepts/Medicaid
-  - Concepts/Health+Maintenance+Organization
-  - Concepts/Canada+Health+Act
+  - Concepts/Health+Insurance+Plans
+  - Concepts/Health+Care+Insurance
 points: 9
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f044be6ca4a8afca400a2a571368f535db10f5005094e9ba9dce8ba2955adf18
+  content_hash: sha256:01ee0eef5a81fe7ab65077df05f91b065fff0872b772b470538e100248942959
   sources: []
   open_findings: 0
   open_critical: 0

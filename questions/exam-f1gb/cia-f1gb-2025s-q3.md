@@ -10,14 +10,13 @@ session: Spring
 wiki_link:
   - Concepts/National+Pharmacare
   - Concepts/Provincial+Drug+Plan
-  - Concepts/Health+Care+Policy
 points: 6
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:55c026a113cc8c03a56b0d15b715ac5ee88baab6feb586bad813c97f53c3a908
+  content_hash: sha256:bd07074b118f3a25c77bd0611a6422e460a85ce1658fca798ae10c659d62d0e6
   sources: []
   open_findings: 0
   open_critical: 0

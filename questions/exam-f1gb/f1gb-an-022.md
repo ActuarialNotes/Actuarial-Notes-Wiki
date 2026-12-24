@@ -1,0 +1,37 @@
+---
+id: "f1gb-an-022"
+exam: "Exam F1GB"
+topic: "Underwriting Risk Classification"
+learning_objective: "Product design"
+difficulty: medium
+type: multiple-choice
+bloom: analyze
+wiki_link:
+  - Concepts/Underwriting+Risk+Classification
+  - Concepts/Group+Insurance
+answer: "B"
+points: 1
+---
+
+An insurer underwrites a new group life and disability plan for an employer with 400 employees. The employer pays the whole premium, and every eligible employee is covered.
+
+Why can the insurer accept most members without health questions?
+
+- A) The law forbids health questions in group insurance.
+- B) Employees join because of their job, so few join because they are ill.
+- C) A group of 400 has claims that can be predicted exactly.
+- D) The insurer can void the whole contract if one member turns out to be seriously ill.
+- E) Group premiums never change, so the insurer recovers any loss later.
+
+## Explanation
+
+The employer covers everyone who is at work. With no choice to make, those who expect to claim are not more likely to be covered, and being at work is itself a sign of reasonable health. The insurer classifies the group by its size, industry, ages, salaries and past claims. The answer is **B**.
+
+**Why not the others**
+
+- **A**: questions are allowed and are used for late applicants and for amounts above a limit.
+- **C**: claims are easier to predict than for one person, but they still vary, above all for disability.
+- **D**: one member's health doesn't affect the contract or the others.
+- **E**: group premiums are reviewed at renewal. If they never changed, a loss could not be recovered.
+
+Source: reasoning from the terms given.

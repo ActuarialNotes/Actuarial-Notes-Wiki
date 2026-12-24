@@ -1,0 +1,51 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:81c89218f03ddfb3d1e0666203fb54164e60b1f00e55b418a8b962436c526a48
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Human Rights Legislation.md
+---
+
+**Human Rights Legislation** is the body of federal and provincial statutes that prohibit discrimination on listed grounds in employment, services and contracts. It overrides an [[Employee Benefit Plan|employee benefit plan]] or an insurance contract that conflicts with it.
+
+The *Canadian Human Rights Act* covers federally regulated employers, such as banks and airlines, and each province's code covers the rest. The federal act's prohibited grounds are race, national or ethnic origin, colour, religion, age, sex, sexual orientation, gender identity or expression, marital status, family status, genetic characteristics, disability, and a conviction for which a pardon or record suspension has been granted. Discrimination because of pregnancy is discrimination because of sex.
+
+> [!example]- Can a sickness plan refuse benefits to an employee who is ill during pregnancy? {Example}
+> - In *Brooks v. Canada Safeway Ltd.* (1989), an employer's plan paid weekly benefits for absence through accident or sickness, but excluded pregnant employees for 17 weeks around the birth, whatever the reason they could not work.
+> - The Supreme Court of Canada held that this discriminated on the basis of pregnancy, and that discrimination on that basis is sex discrimination.
+> - A plan that pays for health-related absence can't leave out absence whose cause is linked to pregnancy.
+
+## Employee benefit plans
+
+Insurance depends on classifying people by age, sex and health, which are prohibited grounds. The legislation therefore lists the distinctions a benefit plan may make. Ontario's are in section 25 of its *Human Rights Code* and Regulation 286/01 under the *Employment Standards Act, 2000*. The federal ones are in the *Canadian Human Rights Benefit Regulations*.
+
+| Distinction | When it is allowed |
+| :--- | :--- |
+| Ending long-term disability at 65 | Ontario defines "age" for benefit plans as 18 to under 65. The federal rules allow it at 65 or more |
+| Excluding a pre-existing condition | Ontario: when reasonable and bona fide, for a condition that substantially increases the risk. Federal: for at most one year after joining, for conditions treated in the year before |
+| Employer contributions that differ by age or sex | When the difference is actuarial and its purpose is to give equal benefits |
+| Evidence of health from members | In a voluntary plan paid for by employees, in a plan of fewer than 25 employees, and from late entrants under the federal rules |
+
+An Ontario employer that leaves out an employee because of a disability must pay the employee compensation equal to the contribution it makes for an employee without one.
+
+> [!example]- Which of these plan provisions are open to challenge in Ontario? {Example}
+> A plan ends long-term disability benefits at 65, pays life insurance for opposite-sex spouses only, and refuses drug coverage to an employee aged 45 because of diabetes. The employer has 300 employees and pays the premiums.
+>
+> > [!answer]-
+> > - Ending long-term disability at 65 is allowed, because "age" in the benefit rules stops at 65.
+> > - Leaving out same-sex spouses discriminates by sexual orientation, and no exception covers it.
+> > - Refusing drug coverage because of diabetes discriminates by disability. The exceptions are for disability and life benefits, employee-paid plans and small groups, and this is none of them.
+
+## Duty to accommodate
+
+An employer must adjust work or the workplace for an employee with a disability, up to the point of **undue hardship**. Ontario's Human Rights Commission describes the duty by three principles: respect for dignity, individualized treatment, and integration and full participation. The process matters as well as the result, so an employer that never looks at the options breaks the duty even if none would have worked.
+
+In a disability claim, this duty stands beside the plan. An employee who no longer qualifies for benefits may still be entitled to modified duties, a gradual return or another job.
+
+> [!trap] Reading a permitted distinction as a general rule
+> An exception covers the plan, the ground and the condition it names, and nothing more. The age-65 rule for long-term disability doesn't allow a dismissal at 65.

@@ -9,15 +9,15 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Self-Insurance
-  - Concepts/Canada+Health+Act
   - Concepts/Health+Care+Insurance
+  - Concepts/Stop-Loss+Insurance
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:57e22220ec29f73ba6915ef33a897f70d0e33d6c2e4befcc76c7810facae28c2
+  content_hash: sha256:e859e55c83b3a8ca49e599ce8c0735644df41e424c47534fd55bc18e2bda2cd2
   sources: []
   open_findings: 0
   open_critical: 0

@@ -187,6 +187,14 @@ Provide your answers in this yellow section:
 | Margin | 3% |
 | Full credibility: | 7373 |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Full credibility needs 7,373 claims, and no cell has more than 465, so none of the credibility factors is 100%. The factor is $\sqrt{\text{claims}/7{,}373}$. For products A, B, C and D it is 8.2%, 8.8%, 9.5% and 10.5% (preferred / non-smoker), 11.4%, 10.0%, 11.0% and 11.6% (preferred / smoker), 11.4%, 10.1%, 11.3% and 11.6% (standard / non-smoker), and 25.1%, 22.0%, 23.4% and 21.8% (standard / smoker).
+> - The weighted mortality ratios in (i) are therefore the company's own ratios. The right ones are 42.8%, 60.3%, 61.9% and 65.2% (preferred / non-smoker), 63.2%, 76.6%, 78.2% and 75.8% (preferred / smoker), 50.8%, 68.0%, 69.3% and 72.7% (standard / non-smoker), and 76.7%, 87.1%, 87.5% and 81.3% (standard / smoker).
+> - The numbers of claims in (ii) change too. They are 132, 122, 166 and 187 (preferred / non-smoker), 356, 282, 381 and 397 (preferred / smoker), 195, 171, 236 and 263 (standard / non-smoker), and 1,024, 1,029, 1,108 and 852 (standard / smoker).
+
 ## Part c (1 point)
 
 Evaluate your manager's statement. Please use the textbox in Brightspace to provide your answer.

@@ -149,6 +149,13 @@ Provide explanations of the actual-to-expected mortality experience of ILA Life.
 
 as explained above, we see that mortality is slightly lower with the amounts method.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer compares the two methods and leaves out the main result: actual mortality is well below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.
+> - It also leaves out the pattern by age. The ratio by number of lives rises from 72.0% at age 55 to 81.3% at age 65, while the ratio by amount falls after age 60, as the average benefit on death gets smaller.
+
 > [!quote]- Original answer (French)
 >
 > comme expliqué plus haut, on voit que la mortalité est légèrement plus faible avec la méthode des montants.

@@ -10,7 +10,7 @@
 // lit and its neighbours named, and one card at the foot names it with Read and
 // Practice. The view, the resources layer and the selected node ride the URL.
 
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Layers, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
@@ -20,6 +20,9 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { useAnalysisReveal } from '@/hooks/useAnalysisReveal'
+import { useStopSheet } from '@/hooks/useStopSheet'
+import { useWide } from '@/hooks/useWide'
+import type { SheetStop } from '@/lib/sheetDrag'
 import { openConceptOverlay, openPagesOverlay, useConceptPopup } from '@/hooks/useConceptPopup'
 import { HeaderBack, PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SwitchMark } from '@/components/you/rows'
@@ -72,7 +75,6 @@ import {
   readOrderMetric,
   readOrderSet,
   syllabusPositions,
-  toggleObjective,
   type OrderMetric,
   type OrderSet,
 } from '@/lib/learningOrder'
@@ -276,8 +278,8 @@ export default function KnowledgeGraph() {
   const planNodes = useMemo(() => pool.filter(i => today.has(i)), [pool, today])
   const syllabusPos = useMemo(() => syllabusPositions(groups, graph.paths.length), [groups])
   const pagesOut = useMemo(() => outLinks(graph.paths.length, graph.links, graph.dir), [])
-  // What is ordered: the whole map, today's plan (`?order=plan`) or the objectives ticked
-  // (`?objectives=0,2`; an objective picked at the foot before the card opened counts as ticked).
+  // What is ordered: the whole map, today's plan (`?order=plan`) or the objective picked at the
+  // foot before the card opened (`?objectives=1`; an address may name several, `0,2`).
   const objectiveList = params.get('objectives') ?? (focusGroup !== null ? String(focusGroup) : null)
   const objectives = useMemo(() => readObjectives(objectiveList, groups.length), [objectiveList, groups.length])
   const orderSet = readOrderSet(params.get('order'), objectives.length, planNodes.length > 0)
@@ -300,7 +302,6 @@ export default function KnowledgeGraph() {
       set: new Set(set),
       missing,
       added: new Set(adding ? missing : []),
-      learned: set.length - list.length,
       score: relativeScores(scores, list),
       inPool,
       concepts: pool.length,
@@ -323,16 +324,44 @@ export default function KnowledgeGraph() {
   const route = order && reveal.step === 'done' ? order.list.slice(0, ROUTE_TOP) : null
   const mapArea = useRef<HTMLDivElement>(null)
   const orderCard = useRef<HTMLElement>(null)
+  const topRow = useRef<HTMLDivElement>(null)
   const lastClear = useRef<{ width: number; height: number } | null>(null)
   const clear = useCallback(() => {
     const map = mapArea.current, card = orderCard.current
     if (!map || !card) return null
+    const box = map.getBoundingClientRect()
+    // A phone's sheet says how much of the map's foot it covers (never counted past its half stop).
+    const foot = parseFloat(map.style.getPropertyValue('--sheet-foot'))
+    if (Number.isFinite(foot)) return { width: box.width, height: Math.max(0, box.height - foot) }
     // Full screen, the card is measured as it was at the foot, where it goes back to.
-    if (!card.dataset.full) lastClear.current = clearPane(map.getBoundingClientRect(), card.getBoundingClientRect())
+    if (!card.dataset.full) lastClear.current = clearPane(box, card.getBoundingClientRect())
     return lastClear.current
   }, [])
+  // Where a phone's sheet rests: its head alone, half the map, or all of it. Collapsed, or
+  // back up from it, the map shows the whole route again in the room it now has.
+  const [orderStop, setOrderStop] = useState<SheetStop>('half')
+  const wide = useWide()
+  const orderOpen = selected === null && metric !== null && order !== null
+  // Held here, not in the card: opened by its address, the card is drawn before the map it is measured against.
+  useStopSheet({
+    enabled: !wide && orderOpen, frame: mapArea, panel: orderCard, behind: mapArea, top: topRow,
+    stop: orderStop, onStop: setOrderStop, content: orderSet, half: 0.56,
+  })
+  const stopWas = useRef(orderStop)
+  useEffect(() => {
+    const was = stopWas.current
+    stopWas.current = orderStop
+    if (was === orderStop || (was !== 'peek' && orderStop !== 'peek') || !orderCard.current) return
+    const timer = window.setTimeout(() => canvas.current?.fit(), 380)
+    return () => window.clearTimeout(timer)
+  }, [orderStop])
   const setMetric = (m: OrderMetric | null) => update(p => {
-    if (m === null) { for (const k of ['analyze', 'order', 'objectives', 'add']) p.delete(k); return }
+    if (m === null) {
+      // The objective that was ordered stays the one picked at the foot.
+      if (orderSet === 'objectives' && objectives.length === 1) p.set('group', String(objectives[0]))
+      for (const k of ['analyze', 'order', 'objectives', 'add']) p.delete(k)
+      return
+    }
     // An objective picked at the foot becomes the set the card opens on.
     if (!p.has('analyze') && p.has('group') && !p.has('objectives')) p.set('objectives', p.get('group')!)
     p.delete('group')
@@ -341,11 +370,6 @@ export default function KnowledgeGraph() {
   const pickSet = (set: Exclude<OrderSet, 'objectives'>) => update(p => {
     for (const k of ['objectives', 'add', 'group', 'node']) p.delete(k)
     if (set === 'plan') p.set('order', 'plan'); else p.delete('order')
-  })
-  const pickObjective = (k: number) => update(p => {
-    const next = toggleObjective(orderSet === 'objectives' ? objectives : [], k)
-    for (const key of ['order', 'add', 'group', 'node']) p.delete(key)
-    if (next.length > 0) p.set('objectives', next.join(',')); else p.delete('objectives')
   })
   const setAdding = (on: boolean) => update(p => { if (on) p.set('add', '1'); else p.delete('add') })
 
@@ -466,7 +490,7 @@ export default function KnowledgeGraph() {
   return (
     <div className="flex h-[100dvh] flex-col bg-ground" data-testid="knowledge-graph">
       <h1 className="sr-only">Knowledge graph</h1>
-      <div className="relative z-20 px-4 pb-2 pt-3 sm:px-6">
+      <div ref={topRow} className="relative z-20 px-4 pb-2 pt-3 sm:px-6">
         {finding ? (
           <div className="flex items-center gap-2">
             <div className="relative min-w-0 flex-1">
@@ -620,7 +644,7 @@ export default function KnowledgeGraph() {
         {showConcepts && !metric && nodes.length > 0 && (
           <button
             type="button"
-            onClick={() => setMetric(FIRST_ORDER_METRIC)}
+            onClick={() => { setOrderStop('half'); setMetric(FIRST_ORDER_METRIC) }}
             className={cn(
               'absolute left-4 h-[52px] items-center gap-2.5 rounded-full bg-pick pl-5 pr-6 text-base font-semibold text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
               showFoot ? 'bottom-4' : 'bottom-[max(1rem,env(safe-area-inset-bottom))]',
@@ -635,12 +659,14 @@ export default function KnowledgeGraph() {
         {selected === null && metric && order && (
           <OrderPanel
             cardRef={orderCard}
+            wide={wide}
+            stop={orderStop}
+            onStop={setOrderStop}
             metric={metric}
             order={order.list}
             added={order.added}
             missing={order.missing}
             adding={adding}
-            learned={order.learned}
             reveal={reveal}
             working={revealLine(reveal.step, CENTRALITY_LABEL[metric], order.concepts, order.links)}
             reasonOf={i => orderReason({
@@ -653,10 +679,8 @@ export default function KnowledgeGraph() {
             set={orderSet}
             scope={scopeName}
             hasPlan={planNodes.length > 0}
-            objectivesNoun={vault ? 'Exams' : 'Learning objectives'}
-            objectives={groups.map((g, k) => ({ name: g.name, count: g.nodes.length, picked: orderSet === 'objectives' && objectives.includes(k) }))}
+            objective={orderSet === 'objectives' ? objectivesLabel(objectives.map(k => groups[k].name), vault ? 'Exams' : 'Learning objectives') : null}
             onSet={pickSet}
-            onObjective={pickObjective}
             onAdding={setAdding}
             onMetric={setMetric}
             onPick={pick}
@@ -723,14 +747,20 @@ export default function KnowledgeGraph() {
 }
 
 /** The learning order, at the foot of the map (docs/knowledge-graph.md §2b): the concepts of a set
- *  still to learn, numbered in the order to learn them, each saying what it comes after. The chips
- *  choose the set; the header's button chooses which of the concepts free to go next is put first. */
+ *  still to learn, numbered in the order to learn them, each saying what it comes after. One
+ *  row names the set, filled, and holds the drop-down for which of the concepts free to go next is
+ *  put first. A learning objective is picked at the map's foot, before the card opens. */
 function OrderPanel({
-  cardRef, metric, order, added, missing, adding, learned, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
-  objectivesNoun, objectives, onSet, onObjective, onAdding, onMetric, onPick, reading, onRead, onClose,
+  cardRef, wide, stop, onStop, metric, order, added, missing, adding, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
+  objective, onSet, onAdding, onMetric, onPick, reading, onRead, onClose,
 }: {
   /** The card, measured for what it leaves of the map. */
   cardRef: RefObject<HTMLElement>
+  /** A card in the corner of a wide screen's map; else a sheet over its foot (the page moves it: `useStopSheet`). */
+  wide: boolean
+  /** Where the sheet rests. */
+  stop: SheetStop
+  onStop: (stop: SheetStop) => void
   metric: OrderMetric
   /** The set's concepts still to learn, in order. */
   order: readonly number[]
@@ -739,8 +769,6 @@ function OrderPanel({
   /** What the set builds on and leaves out. */
   missing: readonly number[]
   adding: boolean
-  /** How many of the set's concepts are learned, and so left out. */
-  learned: number
   /** How far the order has been worked out on screen (lib/analysisReveal.ts), and the line said meanwhile. */
   reveal: RevealFrame
   working: string
@@ -751,10 +779,9 @@ function OrderPanel({
   /** The map's own name: the exam, the exams, or the knowledge base. */
   scope: string
   hasPlan: boolean
-  objectivesNoun: string
-  objectives: readonly { name: string; count: number; picked: boolean }[]
+  /** The learning objective being ordered, by name; null when the set is the map or the plan. */
+  objective: string | null
   onSet: (set: Exclude<OrderSet, 'objectives'>) => void
-  onObjective: (k: number) => void
   onAdding: (on: boolean) => void
   onMetric: (m: OrderMetric) => void
   onPick: (node: number) => void
@@ -765,13 +792,16 @@ function OrderPanel({
   onClose: () => void
 }) {
   const [measures, setMeasures] = useState(false)
-  const [menu, setMenu] = useState(false)
   const [shown, setShown] = useState(ORDER_PAGE)
-  // The card at the foot of the map, or the whole screen (the handle or the expand button).
-  const [full, setFull] = useState(false)
-  const objectivesButton = useRef<HTMLButtonElement>(null)
+  // On a phone, a sheet like the Jobs list's: dragged by its head between its head alone, half
+  // the map and all of it. On a wide screen, a card in the corner that expands to the whole screen.
+  const [expanded, setFull] = useState(false)
+  const full = wide && expanded
   const measureButton = useRef<HTMLButtonElement>(null)
   const body = useRef<HTMLDivElement>(null)
+  // The chosen set is whole on screen where the row is too narrow for both.
+  const sets = useRef<HTMLDivElement>(null)
+  useEffect(() => { sets.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [set])
   useEffect(() => { setShown(ORDER_PAGE) }, [set, metric, adding])
   // The row being read is shown, and kept in view as the reader steps.
   const readingAt = reading === null ? -1 : order.indexOf(reading)
@@ -780,22 +810,9 @@ function OrderPanel({
     if (readingAt >= shown) { setShown(Math.ceil((readingAt + 1) / ORDER_PAGE) * ORDER_PAGE); return }
     body.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [readingAt, shown])
-  // Reading puts the card back at the foot, so the map can show where the concept is.
-  const read = (n: number) => { setFull(false); onRead(n) }
-  // The handle: dragged up it fills the screen, dragged down it goes back to a card and then
-  // closes; tapped, it switches between the two.
-  const drag = useRef<{ y: number; id: number } | null>(null)
-  const handleDown = (e: ReactPointerEvent) => { drag.current = { y: e.clientY, id: e.pointerId }; e.currentTarget.setPointerCapture(e.pointerId) }
-  const handleUp = (e: ReactPointerEvent) => {
-    const start = drag.current
-    drag.current = null
-    if (!start || start.id !== e.pointerId) return
-    const dy = e.clientY - start.y
-    if (Math.abs(dy) < 8) setFull(v => !v)
-    else if (dy < 0) setFull(true)
-    else if (full) setFull(false)
-    else onClose()
-  }
+  // Reading or picking a concept puts the card back at the foot, so the map can show where it is.
+  const lower = () => { setFull(false); if (stop === 'full') onStop('half') }
+  const read = (n: number) => { lower(); onRead(n) }
   const busy = reveal.step !== 'done'
   const Icon = ORDER_ICON[metric]
   const rows = busy ? order.slice(0, reveal.rows) : order.slice(0, shown)
@@ -808,38 +825,47 @@ function OrderPanel({
       aria-busy={busy}
       className={cn(
         'flex flex-col bg-ground',
-        full
-          ? 'fixed inset-0 z-30 pt-[env(safe-area-inset-top)] lg:left-[var(--sidebar-width,0px)]'
-          : 'absolute inset-x-2 bottom-2 max-h-[min(58%,34rem)] rounded-3xl border-[1.5px] border-foreground lg:inset-x-auto lg:bottom-4 lg:right-4 lg:max-h-[calc(100%-6rem)] lg:w-[420px]',
+        !wide
+          ? 'kg-sheet-in absolute inset-x-0 bottom-0 z-10 overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground'
+          : full
+            ? 'fixed inset-0 z-30 left-[var(--sidebar-width,0px)]'
+            : 'absolute bottom-4 right-4 max-h-[calc(100%-6rem)] w-[420px] rounded-3xl border-[1.5px] border-foreground',
       )}
       data-full={full || undefined}
+      data-sheet={wide ? undefined : stop}
+      data-no-swipe
       data-testid="knowledge-graph-analysis"
     >
-      <div className={cn('flex shrink-0 flex-col gap-2 border-b border-border pb-3 pl-[18px] pr-2', full ? 'pt-2 lg:mx-auto lg:w-full lg:max-w-2xl' : 'pt-0')}>
+      {!wide && (
         <button
           type="button"
-          aria-label={full ? 'Shrink learning order' : 'Expand learning order'}
-          onPointerDown={handleDown}
-          onPointerUp={handleUp}
-          onPointerCancel={() => { drag.current = null }}
-          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFull(v => !v) } }}
-          className="-ml-[18px] -mr-2 flex shrink-0 touch-none cursor-row-resize select-none justify-center pb-1 pt-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          onClick={() => onStop(stop === 'half' ? 'full' : 'half')}
+          data-sheet-handle
+          aria-label={stop === 'half' ? 'Expand learning order' : stop === 'full' ? 'Shrink learning order' : 'Open learning order'}
+          className="flex w-full shrink-0 touch-none select-none justify-center pb-1 pt-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           data-testid="knowledge-graph-order-handle"
         >
           <span className="h-1 w-10 rounded-full bg-foreground" aria-hidden />
         </button>
+      )}
+      <div data-sheet-head className={cn('relative flex shrink-0 flex-col border-b border-border pb-2.5 pl-[18px] pr-2', wide && 'pt-2', full && 'mx-auto w-full max-w-2xl')}>
         <div className="flex items-center gap-1">
-          <h2 className="min-w-0 flex-1 truncate whitespace-nowrap text-[17px] font-bold">Learning order</h2>
-          <button
-            type="button"
-            aria-label={full ? 'Exit full screen' : 'Full screen'}
-            aria-pressed={full}
-            onClick={() => setFull(v => !v)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            data-testid="knowledge-graph-order-full"
-          >
-            {full ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
-          </button>
+          <div className="flex min-w-0 flex-1 items-baseline gap-2">
+            <h2 className="shrink-0 whitespace-nowrap text-[17px] font-bold">Learning order</h2>
+            {!busy && <span className="truncate text-[14px] text-muted-foreground" data-testid="knowledge-graph-order-summary">{order.length} to learn</span>}
+          </div>
+          {wide && (
+            <button
+              type="button"
+              aria-label={full ? 'Exit full screen' : 'Full screen'}
+              aria-pressed={full}
+              onClick={() => setFull(v => !v)}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="knowledge-graph-order-full"
+            >
+              {full ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
+            </button>
+          )}
           <button type="button" aria-label="Close learning order" onClick={onClose} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06]">
             <X className="h-5 w-5" />
           </button>
@@ -847,45 +873,27 @@ function OrderPanel({
         {measures && (
           <MeasureMenu anchor={measureButton} metric={metric} onPick={m => { onMetric(m); setMeasures(false) }} onClose={() => setMeasures(false)} />
         )}
-        <div className="flex flex-wrap gap-2 pr-2.5" role="group" aria-label="What to put in order">
-          <button type="button" aria-pressed={set === 'exam'} className={cn(inkChip(set === 'exam'), 'max-w-full')} onClick={() => onSet('exam')} data-testid="knowledge-graph-set-exam">
-            <span className="truncate">{scope}</span>
-          </button>
-          {hasPlan && (
-            <button type="button" aria-pressed={set === 'plan'} className={inkChip(set === 'plan')} onClick={() => onSet('plan')} data-testid="knowledge-graph-set-plan">
-              Today&rsquo;s plan
-            </button>
-          )}
-          {objectives.length > 1 && (
-            <button
-              ref={objectivesButton}
-              type="button"
-              aria-pressed={set === 'objectives'}
-              aria-haspopup="menu"
-              aria-expanded={menu}
-              className={cn(inkChip(set === 'objectives'), 'max-w-full gap-1')}
-              onClick={() => setMenu(v => !v)}
-              data-testid="knowledge-graph-set-objectives"
-            >
-              <span className="truncate">{objectivesLabel(objectives.filter(o => o.picked).map(o => o.name), objectivesNoun)}</span>
-              <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', menu && 'rotate-180')} aria-hidden />
-            </button>
-          )}
-        </div>
-        {menu && (
-          <ObjectivesMenu anchor={objectivesButton} label={objectivesNoun} options={objectives} onToggle={onObjective} onClose={() => setMenu(false)} />
-        )}
-        <div className="flex min-h-5 items-center gap-2">
-          <p role="status" className="flex min-w-0 flex-1 items-center gap-2 text-[14px] text-muted-foreground" data-testid="knowledge-graph-order-summary">
-            {busy ? (
-              <>
-                <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
-                <span key={reveal.step} className="kg-working-line truncate" data-testid="knowledge-graph-working">{working}</span>
-              </>
+        <div className="flex items-center gap-2">
+          <div ref={sets} className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="What to put in order">
+            {objective !== null ? (
+              // Pressed again it lets go, as the objective's chip at the map's foot does.
+              <button type="button" aria-pressed aria-label={`${objective}. Order ${scope} instead`} className={cn(inkChip(true), 'min-w-0 gap-1')} onClick={() => onSet('exam')} data-testid="knowledge-graph-set-objective">
+                <span className="truncate">{objective}</span>
+                <X className="h-4 w-4 shrink-0" aria-hidden />
+              </button>
             ) : (
-              <span className="truncate">{order.length} to learn{learned > 0 && ` \u00b7 ${learned} already learned`}</span>
+              <>
+                <button type="button" aria-pressed={set === 'exam'} className={cn(inkChip(set === 'exam'), hasPlan ? 'shrink-0 whitespace-nowrap' : 'min-w-0')} onClick={() => onSet('exam')} data-testid="knowledge-graph-set-exam">
+                  <span className="truncate">{scope}</span>
+                </button>
+                {hasPlan && (
+                  <button type="button" aria-pressed={set === 'plan'} className={cn(inkChip(set === 'plan'), 'shrink-0 whitespace-nowrap')} onClick={() => onSet('plan')} data-testid="knowledge-graph-set-plan">
+                    Today&rsquo;s plan
+                  </button>
+                )}
+              </>
             )}
-          </p>
+          </div>
           <button
             ref={measureButton}
             type="button"
@@ -893,7 +901,7 @@ function OrderPanel({
             aria-expanded={measures}
             aria-label={`${ORDER_ABOUT[metric].label}. Change what goes first`}
             onClick={() => setMeasures(v => !v)}
-            className="-my-2 inline-flex h-10 min-w-0 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] font-semibold text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-10 min-w-0 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] font-semibold text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="knowledge-graph-measure"
           >
             <Icon className="h-4 w-4 shrink-0" aria-hidden />
@@ -901,11 +909,11 @@ function OrderPanel({
             <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', measures && 'rotate-180')} aria-hidden />
           </button>
         </div>
-        <span className={cn('-mt-1 mr-2.5 block h-[3px] overflow-hidden rounded-full bg-foreground/10', !busy && 'invisible')} aria-hidden>
+        <span className={cn('absolute inset-x-0 -bottom-px block h-[3px] overflow-hidden bg-foreground/10', !busy && 'invisible')} aria-hidden>
           <span className="block h-full origin-left bg-foreground" style={{ transform: `scaleX(${reveal.progress})` }} />
         </span>
       </div>
-      <div ref={body} className={cn('flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain', full && 'lg:mx-auto lg:w-full lg:max-w-2xl')} data-testid="knowledge-graph-analysis-body">
+      <div ref={body} className={cn('flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain', full && 'lg:mx-auto lg:w-full lg:max-w-2xl')} data-sheet-scroll data-testid="knowledge-graph-analysis-body">
         {missing.length > 0 && (
           <p className="mx-[18px] mt-3 flex items-center justify-between gap-3 rounded-2xl border border-dashed border-border px-3.5 py-2.5 text-[14px] leading-snug" data-testid="knowledge-graph-missing">
             <span className="min-w-0">
@@ -933,7 +941,7 @@ function OrderPanel({
                   type="button"
                   aria-current={reading === i ? 'true' : undefined}
                   className={cn(ROW, 'items-start px-[18px] py-3', reading === i && 'bg-foreground/[0.08]')}
-                  onClick={() => (reading !== null ? read(n) : onPick(i))}
+                  onClick={() => { if (reading !== null) read(n); else { lower(); onPick(i) } }}
                   data-result
                 >
                   <span className="mt-0.5 w-6 shrink-0 text-right text-[14px] tabular-nums text-muted-foreground">{n + 1}</span>
@@ -960,6 +968,15 @@ function OrderPanel({
             )}
           </ol>
         )}
+        {/* While the order is worked out, what it is doing, under the rows that have arrived. */}
+        <p role="status" className={cn('flex items-center gap-2 px-[18px] text-[14px] text-muted-foreground', busy && 'py-3.5')}>
+          {busy && (
+            <>
+              <span className="kg-working-dots" aria-hidden><span /><span /><span /></span>
+              <span key={reveal.step} className="kg-working-line truncate" data-testid="knowledge-graph-working">{working}</span>
+            </>
+          )}
+        </p>
       </div>
       {first && (
         <div className={cn('shrink-0 border-t border-border px-[18px] pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3', full && 'lg:mx-auto lg:w-full lg:max-w-2xl')}>
@@ -978,29 +995,6 @@ function OrderPanel({
 }
 
 const ORDER_TAG = 'rounded-full border border-foreground px-1.5 text-[11px] font-bold leading-[1.45]'
-
-/** The objectives menu: one or several ticked. */
-function ObjectivesMenu({ anchor, label, options, onToggle, onClose }: {
-  anchor: RefObject<HTMLButtonElement | null>
-  label: string
-  options: readonly { name: string; count: number; picked: boolean }[]
-  onToggle: (k: number) => void
-  onClose: () => void
-}) {
-  return (
-    <AnchoredMenu anchor={anchor} label={label} width={340} replaceOn={options} onClose={onClose} testId="knowledge-graph-objectives-menu">
-      {options.map((o, k) => (
-        <button key={o.name} type="button" role="menuitemcheckbox" aria-checked={o.picked} data-sound="tick" className={ROW} onClick={() => onToggle(k)}>
-          <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-foreground', o.picked && 'bg-pick text-pick-foreground')} aria-hidden>
-            {o.picked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-          </span>
-          <span className="min-w-0 flex-1">{o.name}</span>
-          <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">{o.count}</span>
-        </button>
-      ))}
-    </AnchoredMenu>
-  )
-}
 
 /** What goes first when several concepts are ready: a drop-down of the three measures, each with what it does. */
 function MeasureMenu({ anchor, metric, onPick, onClose }: {
@@ -1039,12 +1033,10 @@ function MeasureMenu({ anchor, metric, onPick, onClose }: {
 /** A menu hung off a button in the card. It is drawn on the body, fixed to the screen and placed
  *  by `placeMenu`, so neither the card nor the screen's edge can cut it off: it opens above its
  *  button where there is no room below, and scrolls where it is taller than the room it has. */
-function AnchoredMenu({ anchor, label, width: widest, replaceOn, onClose, testId, children }: {
+function AnchoredMenu({ anchor, label, width: widest, onClose, testId, children }: {
   anchor: RefObject<HTMLButtonElement | null>
   label: string
   width: number
-  /** Placed again when this changes (the button's label may change and its row wrap). */
-  replaceOn?: unknown
   onClose: () => void
   testId: string
   children: ReactNode
@@ -1062,7 +1054,7 @@ function AnchoredMenu({ anchor, label, width: widest, replaceOn, onClose, testId
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [anchor, widest, replaceOn])
+  }, [anchor, widest])
   useEffect(() => {
     const away = (e: PointerEvent) => {
       const at = e.target as Node

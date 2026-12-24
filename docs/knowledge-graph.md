@@ -103,10 +103,14 @@ that it comes after, else the linked earlier concepts the reader has learned, el
 needed first. A row picks its concept on the map, and closing the concept's card brings the list
 back. The list shows 24 rows at a time.
 
-**The card's size.** Its handle, at the top, is dragged up to fill the screen and down to go back to a
-card (and down again to close); a tap on it switches between the two, and so does the expand button
-beside the close button (`Maximize2` / `Minimize2`). Full screen it covers the map and the top row
-(`data-full`); reading puts it back at the foot, so the map can show where the concept is.
+**The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,
+2026-12-24): edge to edge at the foot of the map, dragged by its head or its list, and resting at
+three stops: collapsed to its header, 56% of the map (where it opens), or all of the map under the top
+row. A press of the handle switches between the last two and opens a collapsed one. Collapsed, and
+back up from it, the map fits the route again in the room it has. The close button closes it. On a
+wide screen it is a card in the corner with an expand button beside the close button (`Maximize2` /
+`Minimize2`), which fills the screen (`data-full`). Reading or picking a row puts a full one back at
+the foot, so the map can show where the concept is.
 
 **Reading down the order.** The filled button opens the reader on the **whole order**, at its first
 concept, so the reader's Previous and Next step through the concepts in the order to learn them (a
@@ -123,25 +127,26 @@ order). The order is built a concept at a time: of the concepts with nothing sti
 one scoring highest on the measure goes next (`learningOrder`). Syllabus position points one way, so
 the order never loops. A learned concept is left out and holds nothing back.
 
-**The set** is chosen by the chips under the title, and rides the address:
+**The set** is named under the title, filled, and rides the address (simplified 2026-12-24: the
+Learning objectives drop-down is gone, and the count moved beside the title):
 
-| Chip | Address | What is ordered |
+| Named | Address | What is ordered |
 |---|---|---|
 | The map's own name (Exam P, Exam P + FM, Knowledge base) | none | Every concept on the map |
-| **Today's plan** (only while today's plan has concepts on the map) | `?order=plan` | Those concepts |
-| **Learning objectives** (**Exams** on the whole knowledge base) | `?objectives=0,2` | The objectives ticked in its menu, one or several |
+| **Today's plan** (a second chip, only while today's plan has concepts on the map) | `?order=plan` | Those concepts |
+| The learning objective (an exam on the whole knowledge base), with a ✕ | `?objectives=1` | That objective's concepts |
 
-An objective picked at the foot (`?group=`) when the card opens becomes the one ticked. The menu is
-drawn on the body, fixed to the screen and placed by `placeMenu`, so neither the card nor the edge of
-the screen cuts it off (`ObjectivesMenu`; the e2e test checks every option is whole and on top).
+An objective is picked at the map's foot (`?group=`) before the card opens; the card then orders it.
+Its chip in the card, pressed, goes back to the whole map, and closing the card leaves the objective
+picked at the foot. An address naming several (`?objectives=0,2`) still works ("2 learning objectives").
 
 A set smaller than the map can leave out concepts its own build on: the earlier concepts their pages
 link to, followed back (`buildsOn`, `missingFirst`). One notice names them and offers **Add them**
 (`?add=1`); added rows are tagged **Added**.
 
-**What goes first** is a drop-down on the line under the chips ("72 to learn"), which names the
+**What goes first** is a drop-down on the same row as the set, which names the
 measure in use and opens a menu of three, each with its icon and one line on what it puts first
-(`MeasureMenu`, placed like the objectives menu) (`ORDER_METRICS`, `ORDER_ABOUT`; `?analyze=<measure>`, which is also what
+(`MeasureMenu`, drawn on the body and placed by `placeMenu`, so nothing cuts it off) (`ORDER_METRICS`, `ORDER_ABOUT`; `?analyze=<measure>`, which is also what
 opens the card):
 
 | Choice | Measure | Puts first |

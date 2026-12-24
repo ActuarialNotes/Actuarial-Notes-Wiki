@@ -38,6 +38,7 @@ import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
 import { usePagedList } from '@/hooks/usePagedList'
 import { useStopSheet } from '@/hooks/useStopSheet'
+import { useWide } from '@/hooks/useWide'
 import { ShowMore } from '@/components/ShowMore'
 import type { SheetStop } from '@/lib/sheetDrag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -588,20 +589,6 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
       )}
     </Popup>
   )
-}
-
-/** Wide enough for the list beside the globe (Tailwind's `lg`). */
-function useWide(): boolean {
-  const query = '(min-width: 1024px)'
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches)
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return
-    const m = window.matchMedia(query)
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return wide
 }
 
 type Kept = 'saved' | 'applied' | null

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:00b06e93d7196a9eab702ec4217afa911f981dbeba3d7480a7ddad8975680910
+  content_hash: sha256:f696f0e4999fde05f1f650679722e5a8d8a2ae7bcb3f9aca76b601a33fcef4fc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,10 +59,10 @@ verification:
 >    - f. [[Risk Mitigation|Risk mitigation]].
 >    - g. [[Risk Capacity|Risk capacity]].
 >    - h. [[Risk Tolerance|Risk tolerances]].
->    - i. [[Desired Risk Profile|Desired risk profile]].
+>    - i. [[Risk Profile|Desired risk profile]].
 >    - j. [[Risk Management Objectives|Risk objectives]].
 >    - k. [[Risk Reporting|Risk reporting]].
-> 6. Assess the implications of financial and other risks and opportunities for [[Strategic Planning|strategic planning]]. (C4)
+> 6. Assess the implications of financial and other risks and opportunities for [[Business Strategy|strategic planning]]. (C4)
 > 7. Describe the [[Risk Management Process|risk management control cycle]], including the relevance of external influences and [[Emerging Risk|emerging risks]]. (C2)
 > 8. Utilize methods to [[Risk Identification|identify risks]] and their causes and implications. (D4)
 
@@ -82,7 +82,7 @@ verification:
 >    - i. [[Regulatory Risk|Regulatory risk]].
 >    - j. [[Political Risk|Political risk]].
 >    - k. [[Demographic Risk|Demographic risk]].
->    - l. [[Strategic Risk|Strategic risk]].
+>    - l. [[Business Risk#Strategic risk|Strategic risk]].
 >    - m. [[ALM Risk|Asset/liability duration mismatch risk]].
 > 4. Analyze the relationship between [[Systemic Risk|systemic risk]] vs. non-systemic and [[Specific Risk|specific risk]] vs. [[Concentration Risk|concentration of risk]].
 
@@ -93,7 +93,7 @@ verification:
 > 3. Evaluate the interaction and relationship between plan investments and [[Actuarial Assumptions|valuation assumptions]]/methods. (C5)
 > 4. Evaluate how factors including cash-flow requirements, various [[Plan Design|plan designs]], and various economic environments affect setting [[Investment Strategy|investment strategy]]. (B5)
 > 5. Apply and evaluate strategies and techniques for [[Asset-Liability Management|asset/liability management]]. (D5)
-> 6. Provide advice and analysis to [[Plan Sponsor|plan sponsors]] regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (D6)
+> 6. Provide advice and analysis to [[Plan Sponsor|plan sponsors]] regarding the mitigation of [[Plan Sponsor Risk|pension plan risks]]. (D6)
 > 7. Given a context, interpret a [[Investment Policy Statement|statement of investment policy]] and evaluate if changes are required. (C5)
 > 8. Given a context, interpret a [[Funding Policy|statement of funding policy]] and evaluate if changes are required. (C5)
 
@@ -102,9 +102,10 @@ verification:
 > 1. Compare and analyze the interests of [[Plan Sponsor|plan sponsors]], employees, shareholders, taxpayers, and other [[Stakeholder|stakeholders]] related to the financial management of a [[Retirement Plan|retirement plan]]. (C4)
 > 2. Analyze how the retirement plan’s financial and design risks integrate with the sponsor’s [[Risk Management|risk management strategy]]. (C4)
 > 3. Analyze how the retirement plan integrates with the sponsor’s overall financial position. (C4)
+>    - *Key concepts:* [[Plan Sponsor Risk]] · [[Cost of Capital]]
 > 4. Understand and apply the principles of [[Financial Economics|financial economics]] with respect to pension plan investing. (C3)
 > 5. Provide advice and analysis to [[Stakeholder|stakeholders]] regarding the [[Actuarial Assumptions|economic assumptions]] used in the [[Valuation|valuation]] of their retirement plans. (B6)
-> 6. Provide advice and analysis to various [[Stakeholder|stakeholders]] regarding the mitigation of [[Pension Plan Risk|pension plan risks]]. (B6)
+> 6. Provide advice and analysis to various [[Stakeholder|stakeholders]] regarding the mitigation of [[Plan Sponsor Risk|pension plan risks]]. (B6)
 
 > [!example]- Mathematics of financial risks {10%}
 >
@@ -117,7 +118,7 @@ verification:
 
 > [!example]- Pension plan de-risking {25%}
 >
-> 1. Design and construct [[Liability Replicating Portfolio|replication portfolios]] using available assets or products to defray risk. (C6)
+> 1. Design and construct [[Cash Flow Matching|replication portfolios]] using available assets or products to defray risk. (C6)
 > 2. Apply [[Immunization|immunization strategies]] using [[Duration|duration]] and [[Convexity|convexity]]. (C3)
 > 3. Identify, evaluate, and manage [[Longevity Risk|longevity risk]]. (B5)
 > 4. Analyze, evaluate, and construct [[Glide Path|glide paths]] in order to de-risk a pension plan. (C6)
@@ -128,13 +129,13 @@ verification:
 >    - a. [[Annuity Buy-In|Annuities buy-ins]] versus [[Annuity Buyout|buyouts]].
 >    - b. Legal requirements.
 >    - c. Contribution requirements.
->    - d. [[Transfer in Kind|Transfers in kind]].
+>    - d. [[Annuity Purchase#Transfers in kind|Transfers in kind]].
 >    - e. Legal contract reviews.
 >    - f. Coordination among annuity providers.
 >    - g. Conversion from [[Annuity Buy-In|annuity buy-in]] to buyout.
->    - h. [[Statutory Discharge|Discharge of liabilities]] under applicable legislation.
+>    - h. [[Annuity Buyout#Discharge of the administrator|Discharge of liabilities]] under applicable legislation.
 > 9. Describe how [[Assuris]] protection can be optimized. (B2)
->    - a. Calculate and consider the impact of [[Ancillary Benefit|ancillary benefits]] (e.g., [[Indexation|indexation]], [[Survivor Benefit|survivor benefits]], etc.). (C4)
+>    - a. Calculate and consider the impact of [[Ancillary Benefit|ancillary benefits]] (e.g., [[Pension Indexation|indexation]], [[Ancillary Benefit#Death benefits|survivor benefits]], etc.). (C4)
 > 10. Apply legislative requirements to plan provisions allowing [[Annuity Purchase|annuity purchases]]. (C4)
 
 ## Source Material

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f6d166ae84eb13a0236c3e22db7f63fec334f2c431d9680abcaca54e12b88389
+  content_hash: sha256:de91df13e66210acd496cb1a9f2220c083d2b3efc5a4554630d43653a964e1fc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -249,7 +249,16 @@ Calculate the employer's normal cost as a percentage of pay and the accrued actu
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+|  | \$ million |  |
+|---|---|---|
+| Present value (PV) of benefits for pensioners | 1,800 | AL et PVB |
+| PV of past-service benefits for all in-service members, allowing for future salary increases | 3,900 | AL PUC |
+| PV of benefits accruing for all members in the year after the valuation date, allowing for future salary increases | 550 | NC PUC |
+| PV of future service benefits for members aged 30, allowing for future salary increases | 290 | PVBe |
+| PV of future contributions by all members | 2,735 | PVEEC |
+| PV of contributions by all members in the year after the valuation date | 200 | NC PUC ee |
+| PV of all future contributions by members aged 30 | 100 | PVEECe |
+| PV of all future-service benefits accruing for all members, allowing for future salary increases | 8,000 | PVBx |
 
 | PUC: |  |  |
 |---|---|---|
@@ -266,54 +275,21 @@ NCe = PVBe/PVFYe
 
 ALx = PVBx - PVFNCx = 500 000
 
-PVBx = B(r) * r-xPx * v^(r-x) * factor
+PVBx = B(r) * r-xPx * v^(r-x) * facteur
 
-| PVBe | 290 | Without retirees for NC |
+| PVBe | 290 | Sans retraité pour NC |
 |---|---|---|
 | PVFYe | 15 |  |
-| NCe | 19.33333333 | Constant so = NCx * salary increase from e to x |
-| Salary increase | 1.159274074 |  |
+| NCe | 19.33333333 | Constant donc = NCx * aug de sal de e à x |
+| Aug de salaire | 1.159274074 |  |
 | NC% | -0.04439684197 |  |
-| PVBx | 9,800 | including retirees |
+| PVBx | 9,800 | en incluant retraité |
 
-This information does not seem to be given, I assume that it is 15
+On en semble pas donner cette info je fait l'hypothèse que c'est 15
 
-I assume 3% and as if x were 5 years later than e
+Je fait une hypothèse de 3% et comme si x était 5 ans plus tard que e
 
-Not finished, apparently something does not work...
-
-> [!quote]- Original answer (French)
->
-> | PUC: |  |  |
-> |---|---|---|
-> | PUC ALx = B(x) * r-xPx v^(r-x) är |  | e= entry age |
-> | AL | 5,700 | x= actual age |
-> | Total NC | 550 |  |
-> | EE NC | 200 |  |
-> | ER NC | 350 |  |
-> | ER NC% | 8.75% |  |
->
-> EAN:
->
-> NCe = PVBe/PVFYe
->
-> ALx = PVBx - PVFNCx = 500 000
->
-> PVBx = B(r) * r-xPx * v^(r-x) * facteur
->
-> | PVBe | 290 | Sans retraité pour NC |
-> |---|---|---|
-> | PVFYe | 15 |  |
-> | NCe | 19.33333333 | Constant donc = NCx * aug de sal de e à x |
-> | Aug de salaire | 1.159274074 |  |
-> | NC% | -0.04439684197 |  |
-> | PVBx | 9,800 | en incluant retraité |
->
-> On en semble pas donner cette info je fait l'hypothèse que c'est 15
->
-> Je fait une hypothèse de 3% et comme si x était 5 ans plus tard que e
->
-> Pas terminé, vraisemblament qqc ne fonctionne pas...
+Pas terminé, vraisemblament qqc ne fonctionne pas...
 
 ## Part f (1 point)
 

@@ -2,11 +2,11 @@
 aliases:
   - Life Insurance Capital Adequacy Test
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c2829dbdc0cc82aa4cbf15ff8f398919ea16c3ed6caca2b0f589ceabaa80141f
+  content_hash: sha256:d32333e1f3bf9eecea77c69f7ccdafc5459b08acf621a4e4645d99cd8b159cd2
   sources:
     - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
   open_findings: 0
@@ -86,6 +86,33 @@ LICAT starts from the [[IFRS 17]] balance sheet. The [[Contractual Service Margi
 ## Reinsurance
 
 Business ceded to a [[Registered Reinsurance|registered]] reinsurer is measured net, so it lowers the insurance risk requirement and adds a charge for the reinsurer's credit risk. For [[Unregistered Reinsurance|unregistered]] reinsurance, the insurer deducts the ceded liabilities from Available Capital, unless the reinsurer has posted collateral or letters of credit. Either way the treaty must transfer risk.
+
+## Group insurance in LICAT
+
+Group contracts are measured with the same formula, and the shocks reflect short guarantees and the terms that pass risk to policyholders.
+
+| Risk | What applies to group business |
+| :--- | :--- |
+| Mortality | Volatility and catastrophe of the coming year's deaths |
+| Morbidity, active lives | More claims than expected: 25% more disability claims, 15% more medical and 20% more dental |
+| Morbidity, disabled lives | Claims last longer: termination rates 25% lower for disability income |
+| Expense | 20% higher in the first year and 10% after |
+
+Contracts under which the insurer bears no risk, such as administrative services only, are left out of the insurance risk requirement. Reinsurance and three kinds of policyholder arrangement lower it:
+
+- **Policyholder deposits**, such as a [[Claims Fluctuation Reserve|claims fluctuation reserve]]: up to the smaller of the deposit and the policy's marginal requirements (section 6.8.2).
+- **[[Hold-Harmless Agreement|Hold-harmless agreements]]**, deficit repayment by policyholders, and "guaranteed no risk": 85% of the marginal requirements, or 95% for a federal, provincial or territorial government (section 6.8.3).
+- **Stop-loss** cover bought from a reinsurer: a credit measured by the shocks it absorbs, with OSFI's prior approval (section 6.8.5).
+
+[[Claim Pooling|Pooling]] a policyholder's large claims doesn't lower the insurer's total requirement by itself. It moves the claims from the group's account to the insurer.
+
+> [!example]- How does a hold-harmless agreement change this insurer's Total Ratio? {Example}
+> In millions, the numerator of the ratio is $\$330$ and the Base Solvency Buffer is $\$275$. A group policy held by a private employer has marginal requirements of $\$6$ and adds a hold-harmless agreement with no limit. Assume the whole credit reduces the buffer.
+>
+> > [!answer]-
+> > - The ratio starts at $330/275 = 120.0\%$.
+> > - The credit is $0.85 \times 6 = \$5.1$ million.
+> > - The new ratio is $330/269.9 = 122.3\%$.
 
 > [!trap] Comparing the Core Ratio with 100%
 > The $100\%$ target belongs to the Total Ratio. A Core Ratio of $75\%$ is above its supervisory target of $70\%$.

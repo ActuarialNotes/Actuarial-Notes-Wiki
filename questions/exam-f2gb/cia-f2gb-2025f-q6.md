@@ -10,16 +10,16 @@ session: Fall
 wiki_link:
   - Concepts/Refund+Accounting
   - Concepts/Claims+Fluctuation+Reserve
-  - Concepts/Large+Amount+Pooling
+  - Concepts/Claim+Pooling
   - Concepts/Manual+Rate
   - Concepts/Group+Life+Insurance
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:72763185bb5bd5afc2eb1e50c61991e52bc856eb95c884e2e9a78ea2bab96c13
+  content_hash: sha256:cb8f134293d489ff8b0d205e1684c3639a8d60322eee8d39b0fa84c2055582c7
   sources:
     - "CIA, FCIA Exam 2-GB, Fall 2025, question paper, Question 6, p. 10, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034"
     - "CIA, FCIA Exam 2-GB, Fall 2025, sample solutions, Question 6, p. 12, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034"

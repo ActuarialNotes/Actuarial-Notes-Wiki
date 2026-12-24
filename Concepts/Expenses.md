@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:5941b3f4958a969e1499f155a2b15a5f90a1309848d64431bdb1b6d7901b826f
+  content_hash: sha256:880f57079ff1a5978a60612f3aee6936ae608f031bc63b2369d0f49f979d74e4
   sources:
     - "Chalke, Macro Pricing: A Comprehensive Product Development Process, marginal expense and overhead sections, sha256:53426cad8090294ecc7ba18b6f8c7d678340c4cc5b92bec9e12ea938329f5319 — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf"
     - "SOA ILA 201U curated past exam questions, Q3 (Spring 2023), pp. 60-61, table of expenses, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
@@ -129,3 +129,25 @@ This is the treatment in Shane Chalke's paper [*Macro Pricing: A Comprehensive P
 > > - The added profit is $10{,}000 \times (430 - 280) - 900{,}000 = \$600{,}000$, so the launch makes the insurer better off.
 > > - With the allocated cost, the result would be $10{,}000 \times (430 - 280 - 180) - 900{,}000 = -\$1{,}200{,}000$. Turning the product down for that reason would lose $\$600{,}000$ and save none of the head office cost.
 > > - The insurer still needs enough margin from all its products to pay the head office cost.
+
+## Expenses in group insurance
+
+A group insurer loads its claim cost so that each group pays the expenses it causes. The model has a term for each driver of cost:
+
+> $$P = \frac{C + a + b\,N + c\,K}{1 - v}$$
+
+- $C$ is expected claims.
+- $a$ is a fixed amount for each policy, such as underwriting and the renewal.
+- $b$ is the cost per employee a year on $N$ employees, such as enrolment and billing.
+- $c$ is the cost to settle a claim on $K$ claims.
+- $v$ is the share of premium for commissions, premium tax, risk and profit.
+
+> [!example]- What premium does each of these dental groups need? {Example}
+> Claims are $\$700$ an employee, and each employee makes 5 claims a year. Expenses are $\$2{,}000$ a policy, $\$30$ an employee and $\$3$ a claim. Commissions, premium tax and margin are 10% of premium.
+>
+> > [!answer]-
+> > - A group of 25 needs $(17{,}500 + 2{,}000 + 750 + 375)/0.90 = \$22{,}917$, or $\$917$ an employee.
+> > - A group of 1,000 needs $(700{,}000 + 2{,}000 + 30{,}000 + 15{,}000)/0.90 = \$830{,}000$, or $\$830$ an employee.
+> > - The policy charge is $\$80$ an employee for the small group and $\$2$ for the large one.
+
+The drivers differ by benefit. Dental and drug plans have many small claims, so the cost per claim matters. Long-term disability has few claims, but each needs years of case management and is charged per open claim. Life insurance has little of either, and its largest expenses are commissions and tax. Under [[Self-Insurance#Administrative services only|administrative services only]], the same expenses are charged as a fee.

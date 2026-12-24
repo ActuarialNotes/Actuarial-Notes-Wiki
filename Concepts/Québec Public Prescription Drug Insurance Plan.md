@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:da80462fabd5e18fc8a3991fa88b51a09dbe838bebb99a8c1dcdae1244c0d2ea
+  content_hash: sha256:b5d312c5d32dfc997c7b121882b41530af6a68e6f2d893069f9a94ffd073bd1b
   sources:
     - "Québec, Act respecting prescription drug insurance (CQLR, c. A-29.01), ss. 15 to 18, 34 to 43, consolidated to 15 October 2026, sha256:bd03498dee9e801d263d1bc5b64838ae7c2b37384d71414562fd5d0e87987ce0 — https://www.legisquebec.gouv.qc.ca/en/document/cs/A-29.01"
     - "Gouvernement du Québec, news release on the 2026-27 rates of the public prescription drug insurance plan — https://www.quebec.ca/nouvelles/actualites/details/ajustement-des-tarifs-pour-les-personnes-couvertes-par-le-regime-public-dassurance-medicaments-71515"
@@ -79,6 +79,23 @@ Groups of 6,000 or more are outside the compulsory scale.
 > > - The threshold for 40 to 74 certificates is $\$20{,}000$, so the pool takes $75{,}000 - 20{,}000 = \$55{,}000$.
 > > - The group's charge is $30 \times 614 + 20 \times 192 = \$22{,}260$.
 > > - Without the pool, that one claim would add $\$55{,}000$ to the experience used for the group's renewal, and it would return every year the drug was taken.
+
+## RAMQ data as an experience source
+
+RAMQ pays claims for the whole public plan, so its published drug statistics rest on a very large and stable population. That makes them useful for seeing which drugs are growing, how fast a new drug is taken up, and what a change in the list of covered drugs does to use.
+
+They fit a private group plan poorly as a source of claim costs:
+
+- **People.** Members of the public plan are those with no group plan, people receiving social assistance, and most residents aged 65 and over. A group plan covers workers and their families.
+- **Drugs covered.** The public list and its rules on authorization differ from a private formulary.
+- **Cost sharing.** The public deductible and monthly maximum differ from a private plan's.
+- **Region.** The data describe Québec only.
+- **Purpose.** They are collected to run and report on a public program, with no split by employer, occupation or plan design.
+
+> [!example]- Should an insurer use RAMQ's cost per person as its drug rate for a Québec employer? {Example}
+> - No. Most people aged 65 and over are in the public plan, so its cost per person is that of an older population.
+> - The rate should come from the employer's own claims and the insurer's Québec book.
+> - RAMQ's data can support the trend for one class of drugs, after comparing ages and what each plan covers.
 
 > [!trap] Letting an employee choose the public plan
 > A person with access to a group plan can't join the public plan because its premium is lower. The public plan is for those with no group plan.

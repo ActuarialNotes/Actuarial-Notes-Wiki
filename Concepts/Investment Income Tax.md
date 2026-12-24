@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:014a1cd631392f22ce9b09c51ea88965dcb4a4e9c57b3e9898aabb8fc0c15d46
+  content_hash: sha256:820bd9ecce8d4567264e384513725bba48330573096041ace7391a4976992064
   sources: []
   open_findings: 0
   open_critical: 0
@@ -69,6 +69,23 @@ CLII can be negative, for example in a year when the net interest rate is zero b
 ## Who bears the tax
 
 IIT is a cost of the insurer, but it is priced into the products that generate it. In effect the policyholders of exempt savings-heavy policies pay it through lower crediting rates or higher premiums, and it is one of the taxes in the profit projection of a universal life or whole life product. It is levied under Part XII.3 on its own base, separately from the Part I corporate tax on the insurer's profit described under [[Life Insurance Company Taxation|life insurance company taxation]].
+
+## Group insurance
+
+Part of a group life block is in the base, and group health is not.
+
+- **Health, dental and disability income** contracts aren't life insurance policies, so they bear no investment income tax.
+- **One-year group term life** has no more than an unearned premium reserve, which isn't among the reserves the net interest rate applies to.
+- **Refund reserves on group life** are in the base. Under Regulation 1401(1)(c.1), the amount counted for a policy is the least of a reasonable amount, 25% of the premium payable for the last 12 months, and the reserve the insurer reports for refunds.
+
+> [!example]- How much investment income tax does this refund reserve cause? {Example}
+> A group life policy with a yearly premium of $\$4{,}000{,}000$ has a refund reserve of $\$900{,}000$ at the start of the year and $\$1{,}200{,}000$ at the end. The net interest rate is an illustrative 2%. Treat the reported reserves as reasonable amounts, and ignore other adjustments.
+>
+> > [!answer]-
+> > - The limit is $0.25 \times 4{,}000{,}000 = \$1{,}000{,}000$, so the amounts counted are $\$900{,}000$ and $\$1{,}000{,}000$.
+> > - Their average is $\$950{,}000$, and the income is $0.02 \times 950{,}000 = \$19{,}000$.
+> > - The tax is $0.15 \times 19{,}000 = \$2{,}850$.
+> > - The same reserve on a dental contract would cause none.
 
 > [!trap] Applying the rate to the increase in the reserve
 > The net interest rate applies to the average of the opening and closing reserves, not to their change. In the first example, $0.024 \times 60$ less the \$1.5 million reported would give a CLII of $-\$0.06$ million instead of \$18.42 million.

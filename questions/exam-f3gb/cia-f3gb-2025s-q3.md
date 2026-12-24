@@ -10,7 +10,6 @@ session: Spring
 wiki_link:
   - Concepts/Taxation+of+Group+Benefits
   - Concepts/Plan+Design
-  - Concepts/Income+Tax
   - Concepts/Cost+Sharing
   - Concepts/Retiree+Group+Benefits
 points: 10
@@ -19,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a45a8c300633cf81a604aaa0b56ba05caad205479a402e223a6e8b05e2b704c0
+  content_hash: sha256:62ca3be11de5c617e18c6e733529a0fecf8c297acfdd65f3bb1cd9c30e7bb278
   sources: []
   open_findings: 0
   open_critical: 0

@@ -10,7 +10,6 @@ session: Spring
 wiki_link:
   - Concepts/Interest-Crediting+Rate
   - Concepts/Refund+Accounting
-  - Concepts/Interest+Rate+Guarantee
   - Concepts/IFRS+17+Discount+Rates
 points: 7.5
 verification:
@@ -18,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:69a17b602670d500e9fccb5d351660822208546d7114399552e4b6479b72916f
+  content_hash: sha256:2b4ad87ed0c4dbe2a3b96a31f12e48e99a3a5f373538299bbc14e1abf6507f2b
   sources: []
   open_findings: 0
   open_critical: 0

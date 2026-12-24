@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:15083bcdf0695bc74678bf542750e4ca6446c945ac5298d71c57fa151352f893
+  content_hash: sha256:13e5354ac1ab19610e46f9072ea5c342ac039794bb6a159815e23230b1c668bb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,6 +55,30 @@ The change was made because prescribed ranges made margins comparable but arbitr
 > > - $\$4$ million of the fall is the interest rate MfAD, gone because the IFRS 17 discount rate carries no prudence.
 > > - $\$3.6$ million is the risk adjustment ($\$26$M) being smaller than the claims development MfAD ($\$29.6$M), from the actuary's choice of the 70th percentile.
 > > - A reader of the old figures saw an "$8\%$ claims development MfAD" and could not tell what confidence it represented. A reader of the IFRS 17 figures sees "70th percentile" and can compare it with any other insurer.
+
+## Margins in a pension valuation
+
+A pension plan's [[Going-Concern Valuation|going concern valuation]] uses best estimate assumptions. The CIA's standards add margins only as far as the law or the terms of the engagement require. A margin can be **implicit**, built into an assumption such as a lower discount rate, or **explicit**, a separate amount that readers can see.
+
+Ontario requires an explicit provision. For most plans with defined benefits it is a percentage of the going concern liabilities and of the normal cost:
+
+> $$\text{PfAD} = A + B + \max\left[0,\ D \times (i - i_b)\right]$$
+
+- $A$ is 5% for a closed plan and 4% for any other plan.
+- $B$ is read from a table and rises with the share of assets that isn't fixed income. For an open plan it is 2% at a 40% share, 4% at 60% and 8% at 80%.
+- $D$ is the duration of the going concern liabilities.
+- $i$ is the valuation interest rate and $i_b$ is the benchmark rate set by the regulation, which depends on long Government of Canada yields and the asset mix.
+
+> [!example]- How much does moving from 60% to 40% in growth assets change this provision? {Example}
+> An open Ontario plan has going concern liabilities of $\$500$ million at 5.5%. The benchmark rate is 7.0% with 60% of the target mix outside fixed income, and 6.3% with 40%.
+>
+> > [!answer]-
+> > - The valuation rate is below both benchmarks, so the last term is zero.
+> > - At 60% the provision is $4\% + 4\% = 8\%$, or $\$40$ million.
+> > - At 40% it is $4\% + 2\% = 6\%$, or $\$30$ million.
+> > - The new mix may also lower the expected return. If the discount rate falls with it, the liabilities rise and take back some of the saving.
+
+A margin raises contributions now and gives the plan a cushion later. It de-risks the funding without changing the assets or the benefits, so the risk itself stays until one of those changes.
 
 > [!trap] Putting the reinsurance margin in the risk adjustment
 > The old reinsurance MfAD covered collectability. Under IFRS 17 that risk is non-performance risk, a credit adjustment to the reinsurance asset, and it is explicitly not part of the risk adjustment.

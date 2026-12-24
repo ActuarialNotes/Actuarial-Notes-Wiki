@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:73b5f8e2cd3c5ffc8b834a236fd5c470c2d85df8189fb7f0923845077a6225d3
+  content_hash: sha256:23a957d520cafcad4e4567d91e8d69663d1d632a21800f66de99f2c241e833f9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,20 +41,20 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define principal terms used in [[Group Insurance|group benefits]] and [[Health Insurance Pricing|health insurance pricing]]. (A1)
+> 1. Define principal terms used in [[Group Insurance|group benefits]] and [[Group Health Insurance#Funding and pricing|health insurance pricing]]. (A1)
 
 > [!example]- Experience studies and predictive modelling {20%}
 >
-> 1. Explain and apply the relevancy and limitations of actuarial [[Experience Study|experience studies]] available for group insurance (industry tables and information: [[Mortality|life mortality]], [[Waiver of Premium|waiver of premiums]], [[Disability Income Insurance|long-term disability]] [LTD] termination, rate comparisons, expense benchmarks, [[LIMRA|Life Insurance Market Research Association]], etc.). (C3)
+> 1. Explain and apply the relevancy and limitations of actuarial [[Experience Study|experience studies]] available for group insurance (industry tables and information: [[Mortality|life mortality]], [[Waiver of Premium|waiver of premiums]], [[Disability Income Insurance|long-term disability]] [LTD] termination, rate comparisons, expense benchmarks, [[Experience Study#Industry sources for group insurance in Canada|Life Insurance Market Research Association]], etc.). (C3)
 > 2. Relative to 1., explain reasons for selecting applicable tables and their sources and characteristics: (D2)
 >    - a. CIA, Krieger, GLTD, CPP, QPP.
 >    - b. [[Disability Incidence|LTD incidence rates]] (Have and Garand).
-> 3. Compare and contrast the differences between the [[CIA Predictive Analytics Model for Canadian Group Disability Termination Experience|CIA’s Predictive Analytics Model for Canadian Group Disability Termination Experience]] and the [[Group Long-Term Disability Termination Study|Group Long-term Disability Termination Study]]. (D5)
-> 4. Evaluate the relevancy and limitations of non-actuarial experience studies available for group insurance, such as [[Régie de l'assurance maladie du Québec|Régie de l’assurance maladie du Québec]] (RAMQ) data for [[Pharmacy Benefit|prescription drugs]]. (D5)
+> 3. Compare and contrast the differences between the [[Group Long-Term Disability Termination Study#The predictive model|CIA’s Predictive Analytics Model for Canadian Group Disability Termination Experience]] and the [[Group Long-Term Disability Termination Study|Group Long-term Disability Termination Study]]. (D5)
+> 4. Evaluate the relevancy and limitations of non-actuarial experience studies available for group insurance, such as [[Québec Public Prescription Drug Insurance Plan#RAMQ data as an experience source|Régie de l’assurance maladie du Québec]] (RAMQ) data for [[Pharmacy Benefit|prescription drugs]]. (D5)
 > 5. Analyze the sources, relevancy, and limitations of [[Trend|trends]] and forecasts studies available for group insurance (economic forecasts, [[Disability Incidence|disability incidence]], and health-trend data) for the following: (C4)
->    - a. [[Régie de l'assurance maladie du Québec|RAMQ]] data for prescription drugs.
+>    - a. [[Québec Public Prescription Drug Insurance Plan#RAMQ data as an experience source|RAMQ]] data for prescription drugs.
 >    - b. Economic trends published quarterly by chartered banks.
->    - c. Annual [[Drug Trend|drug-trend]] studies produced by [[Pharmacy Benefit Manager|pharmacy benefits managers]].
+>    - c. Annual [[Drug Trend|drug-trend]] studies produced by [[Pharmacy Benefit#Pharmacy benefit managers in Canada|pharmacy benefits managers]].
 >    - d. Annual [[Medical Cost Trend|health-care-cost-trend]] studies by major consulting firms.
 > 6. Perform calculations for claims models for various types of coverage: (C3)
 >    - a. Models for health and [[Dental Benefit|dental benefits]].
@@ -67,7 +67,7 @@ verification:
 > 1. Explain and outline the principles underlying the notion of [[Credibility|credibility]] in group insurance. (D2)
 > 2. Explain the variability of the notion of [[Credibility|credibility]] in the group insurance market. (C2)
 > 3. Analyze the factors affecting the [[Credibility|credibility]] of a particular group (statistical heterogeneity, etc.). (B4)
-> 4. Assess utilization of industry statistics and company experience. (C5)
+> 4. Assess utilization of [[Experience Study#Industry sources for group insurance in Canada|industry statistics]] and [[Experience Rating#Group insurance renewals|company experience]]. (C5)
 > 5. Develop and apply [[Credibility|credibility]] formulae to relevant calculations. (C4)
 > 6. Evaluate [[Credibility|credibility]] in the context of predictive models (C5).
 > 7. Compare traditional actuarial models with [[Predictive Analytics|predictive modelling]] techniques. (C4)
@@ -78,7 +78,7 @@ verification:
 >    - a. Identification of significant risk components.
 >    - b. Identification of specialized product LICAT requirements; and
 >    - c. Interpreting results from a regulatory perspective.
-> 2. Outline and calculate the capital impacts of [[Financial Arrangement|funding structures]] ([[Refund Accounting|refund accounting]] with [[Claims Fluctuation Reserve|claims fluctuation reserves]], [[Stop-Loss Insurance|stop-loss]], [[Large Amount Pooling|large amount pooling]], [[Hold-Harmless Agreement|hold-harmless agreements]], etc.). (C4)
+> 2. Outline and calculate the capital impacts of [[Financial Arrangement|funding structures]] ([[Refund Accounting|refund accounting]] with [[Claims Fluctuation Reserve|claims fluctuation reserves]], [[Stop-Loss Insurance|stop-loss]], [[Claim Pooling|large amount pooling]], [[Hold-Harmless Agreement|hold-harmless agreements]], etc.). (C4)
 
 > [!example]- Product pricing {25%}
 >
@@ -98,17 +98,17 @@ verification:
 > 1. Outline and calculate the following profitability measures: (C3)
 >    - a. [[Return on Capital|Return on capital]].
 >    - b. [[Return on Equity|Return on equity]].
->    - c. Percent of premium.
+>    - c. [[Return on Equity#Other measures of profitability|Percent of premium]].
 >    - d. Percent of assets.
 >    - e. Earnings per share.
 >    - f. Types of [[Embedded Value|embedded value]] (“traditional,” “European,” “market consistent”).
 > 2. Outline and explain the uses of [[Embedded Value|embedded value]]. (B5)
 > 3. Outline and explain the [[Sources of Earnings|sources of earnings]]. (B5)
-> 4. Perform benchmarking. (C5)
+> 4. Perform [[Return on Equity#Benchmarking|benchmarking]]. (C5)
 
 > [!example]- Financial arrangements in a group insurance plan {10%}
 >
-> 1. Compare and contrast the main features and benefits of [[Financial Arrangement|financial arrangements]] ([[Large Amount Pooling|pooling]], retention, [[Hold-Harmless Agreement|hold-harmless]], and [[Self-Insurance|self-insurance]]). (C4)
+> 1. Compare and contrast the main features and benefits of [[Financial Arrangement|financial arrangements]] ([[Claim Pooling|pooling]], retention, [[Hold-Harmless Agreement|hold-harmless]], and [[Self-Insurance|self-insurance]]). (C4)
 > 2. Identify and analyze issues associated with [[Self-Insurance|self-insurance]]. (B4)
 > 3. Perform calculations relative to 1. and 2. above. (C3)
 >    - *Key concepts:* [[Financial Arrangement]]
@@ -118,7 +118,7 @@ verification:
 > 1. Describe the following [[Life Insurance Company Taxation|insurance company taxation]] features: (B2)
 >    - a. [[Tax Reserve|Tax reserves]].
 >    - b. [[Investment Income Tax|Investment income tax]] (IIT).
->    - c. [[Income Tax|Income tax]].
+>    - c. [[Corporate Taxation|Income tax]].
 >    - d. [[Claims Fluctuation Reserve|Claims fluctuation reserve]] (CFR) allowable; and
 >    - e. [[Premium Tax|Premium taxes]].
 > 2. Perform calculations relative to 1. above. (C3)

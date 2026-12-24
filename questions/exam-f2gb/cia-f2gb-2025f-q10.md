@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:edc8c43d2c637bb0607f5440062e7b1792cffe74451d97a0b6ab657a6f8c1ff1
+  content_hash: sha256:67f4348bd3c091a73b68a56c8ef0e2620034d9e698f5e9d47f5708e79070b914
   sources: []
   open_findings: 0
   open_critical: 0
@@ -75,6 +75,12 @@ Claims paid (and not incurred) can be deducted from net income. Claims paid corr
 Refunds paid to policyholders are deductible from net income if they will be paid to policyholders in the following 12 months or will be used to reduce premiums. If they are not eligible, it might be possible to deduct an experience rating refund reserve.
 
 Policy acquisition expenses, expenses for interest paid to policyholders and prepaid expenses for reinsurance (so not necessarily total expenses) can be deducted from net income.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve.
 
 > [!quote]- Original answer (French)
 >
@@ -227,3 +233,24 @@ MTAR is aggregate Life Insurance Policies Reserves, excluding Unpaid Claims Rese
 Prescribed Yield = Average interest rate on Government of Canada bonds * 55%
 
 MTAR: 8,150
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**The tax shown isn't correct.**
+
+1. **Only the life business is taxed.** Part XII.3 applies to the income of life insurance policies in Canada. Phi's health business has none, yet the statement charges it 60.
+2. **The rate is 15%.** The statement charges 10% of investment income on both lines: 100 on 1,000.
+
+The tax, in '000s:
+
+| | Life | Health | Total |
+|:---|---:|---:|---:|
+| Investment income | 400 | 600 | 1,000 |
+| Tax shown | 40 | 60 | 100 |
+| Tax at 15%, life only | 60 | 0 | 60 |
+
+The tax falls from 100 to 60. The statement overstates it by 40, so net income before other taxes rises by the same amount.
+
+**What this assumes.** The Act doesn't tax the investment income the insurer earned. Its base is a prescribed interest rate times the average of the policy reserves at the start and end of the year, adjusted for refund reserves and less amounts reported to policyholders and losses carried forward. The question gives no prescribed rate and no opening reserves, so the 400 of life investment income stands in for that base. The refund adjustment is 0, as stated. The reserves of 8,150 that the published answer ends on add the health reserves to the life ones and count refund reserves, so they aren't the base either.
+
+Sources: [Income Tax Act (Canada), Part XII.3](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-211.1.html), sections 211 and 211.1 (15% tax on taxable Canadian life investment income).

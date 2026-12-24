@@ -10,16 +10,15 @@ session: Spring
 wiki_link:
   - Concepts/Premium+Tax
   - Concepts/Premium+Sales+Tax
-  - Concepts/Administrative+Services+Only
+  - Concepts/Self-Insurance
   - Concepts/Taxation+of+Group+Benefits
-  - Concepts/Income+Tax
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5467670d63ae202936d1a01a562610c57f45d7135d88da56746fe3799d0e96c5
+  content_hash: sha256:523e6e00cb0345b0afd80aafac2d7738be969a864ea51b2dfd106f1fe8df9051
   sources: []
   open_findings: 0
   open_critical: 0

@@ -344,6 +344,100 @@ def f2gb_2025_q10d(text: str) -> dict:
             "over": shown[2] - iit, "mtar": balance["Actuarial reserves"][2] + balance["ERR reserve"][2]}
 
 
+# ─── Solvers: F3RET April 2025 ────────────────────────────────────────────────
+
+def f3ret_2025_q4e(text: str) -> dict:
+    """The premium for bearing default risk in a one-year bond: expected return over the risk-free rate."""
+    row = {r[0]: r[1] for r in table_with(text, "The instrument", "One-year coupon bond")}
+    face, price, coupon = (number(row[f"{k} (\\$ million)"]) for k in ("Face value", "Price (per bond)", "Coupon amount"))
+    rf, recovery = percent(row["Risk-free rate"]), percent(row["Recovery rate"])
+    survival = number(row["Random walk survival probability"])
+    due = face + coupon
+    expected = due * (survival + (1 - survival) * recovery)
+    promised, mean = due / price - 1, expected / price - 1
+    neutral = (due - price * (1 + rf)) / (due * (1 - recovery))
+    return {"due": due, "expected": expected, "price": price, "promised": promised, "mean": mean, "rf": rf,
+            "premium": mean - rf, "spread": promised - rf, "loss": promised - mean,
+            "epv": expected / (1 + rf), "value_premium": expected / (1 + rf) - price,
+            "survival": survival, "recovery": recovery, "pd": 1 - survival, "mean100": 100 * mean,
+            "rf100": 100 * rf, "premium100": 100 * (mean - rf), "neutral100": 100 * neutral, "face_only": (due - price * (1 + rf)) / (due - recovery * face),
+            "pd100": 100 * (1 - survival), "pd_gap100": 100 * (neutral - (1 - survival))}
+
+
+def _pv_stats(flows: list[tuple[float, float]], y: float) -> dict:
+    """Present value, Macaulay duration and convexity P''/P of cash flows (time, amount) at an annual rate."""
+    pv = [(t, c / (1 + y) ** t) for t, c in flows]
+    total = sum(v for _, v in pv)
+    return {"pv": total, "duration": sum(t * v for t, v in pv) / total,
+            "convexity": sum(t * (t + 1) * v for t, v in pv) / total / (1 + y) ** 2}
+
+
+def f3ret_2025_q7b(text: str) -> dict:
+    """Convexity of two liabilities and of the two bonds that match their duration at the bonds' par rate."""
+    liab = [(number(r[2]), number(r[1])) for r in table_with(text, "Liability", "Amount", "Time")[1:]]
+    a, b = table_with(text, "Asset", "Maturity", "Annual coupon rate")[1:]
+    y = number(a[2]) / 100  # asset A trades at par, so its coupon rate is the yield
+    face = _given(text, r"face amount of asset A and asset B is \\?\$(\d+)")
+
+    def bond(maturity: int, rate: float) -> list[tuple[float, float]]:
+        return [(t, face * rate + (face if t == maturity else 0)) for t in range(1, maturity + 1)]
+
+    flows_a, flows_b = bond(int(number(a[1])), y), bond(int(number(b[1])), number(b[2]) / 100)
+    li, sa, sb = _pv_stats(liab, y), _pv_stats(flows_a, y), _pv_stats(flows_b, y)
+    w = (sb["duration"] - li["duration"]) / (sb["duration"] - sa["duration"])
+    # The weights of the answer to part a: the liabilities' duration from a 1-point move each way, the maturities as the assets' durations.
+    eff = (_pv_stats(liab, y - 0.01)["pv"] - _pv_stats(liab, y + 0.01)["pv"]) / (2 * 0.01 * li["pv"])
+    w_pub = (number(b[1]) - eff) / (number(b[1]) - number(a[1]))
+
+    def surplus(rate: float) -> float:
+        return li["pv"] * (w * _pv_stats(flows_a, rate)["pv"] / sa["pv"]
+                           + (1 - w) * _pv_stats(flows_b, rate)["pv"] / sb["pv"]) - _pv_stats(liab, rate)["pv"]
+
+    return {"y": y, "y100": 100 * y, "pv": li["pv"], "dl": li["duration"], "da": sa["duration"], "db": sb["duration"],
+            "w": w, "wb": 1 - w, "amt_a": w * li["pv"], "amt_b": (1 - w) * li["pv"],
+            "ca": sa["convexity"], "cb": sb["convexity"], "cl": li["convexity"],
+            "cp": w * sa["convexity"] + (1 - w) * sb["convexity"],
+            "w_pub": w_pub, "cp_pub": w_pub * sa["convexity"] + (1 - w_pub) * sb["convexity"],
+            "up": surplus(y + 0.02), "down": surplus(y - 0.02), "y_up": y + 0.02, "y_down": y - 0.02}
+
+
+def f3ret_2025_q8b(text: str) -> dict:
+    """Empirical VaR from the worst of n equally likely monthly returns."""
+    worst = [-percent(r[1]) for r in table_with(text, "Rank", "Portfolio monthly returns")[1:]]
+    n = int(_given(text, r"gathered (\d+) historical monthly returns"))
+    level = _given(text, r"use the (\d+)th percentage value at risk") / 100
+    value = _given(text, r"market value of this portfolio is \\?\$([\d.]+) million") * 1_000_000
+    tail = round((1 - level) * n)  # the observations beyond the VaR
+    return {"n": n, "tail": tail, "each": 1 / n, "rank": tail + 1, "loss": worst[tail], "ec": worst[tail] * value,
+            "loss_next": worst[tail - 1], "ec_next": worst[tail - 1] * value,
+            "tvar": sum(worst[:tail]) / tail, "ec_tvar": sum(worst[:tail]) / tail * value}
+
+
+def f3ret_2025_q8d(text: str) -> dict:
+    """VaR and TVaR of a discrete loss distribution."""
+    dist = sorted((number(r[0]), number(r[1])) for r in table_with(text, "Loss amount", "Probability")[1:])
+    steps, cum = [], 0.0
+    for x, p in dist:
+        cum = round(cum + p, 10)
+        steps.append((x, p, cum))
+
+    def var(level: float) -> float:
+        return next(x for x, _, c in steps if c >= level - 1e-9)
+
+    def tvar(level: float) -> float:
+        q = var(level)
+        above = sum(x * p for x, p, _ in steps if x > q)
+        upto = next(c for x, _, c in steps if x == q)
+        return (q * (upto - level) + above) / (1 - level)
+
+    upto = next(c for x, _, c in steps if x == var(0.93))
+    lines = ["| Loss (\\$ million) | Probability | Cumulative probability |", "|---:|---:|---:|"]
+    lines += [f"| {x:,.0f} | {p:.2f} | {c:.2f} |" for x, p, c in steps]
+    return {"table": "\n".join(lines), "var90": var(0.90), "var93": var(0.93), "tvar93": tvar(0.93),
+            "tail": 1 - 0.93, "part": upto - 0.93, "above": 1 - upto, "mean": sum(x * p for x, p, _ in steps),
+            "ec": tvar(0.93) - sum(x * p for x, p, _ in steps)}
+
+
 SOLVERS = {
     "f1gb_2025_q3c": f1gb_2025_q3c,
     "f1gb_2025_q9a": f1gb_2025_q9a,
@@ -353,6 +447,10 @@ SOLVERS = {
     "f1pc_2025_q8d": f1pc_2025_q8d,
     "f1ila_2025_q4b": f1ila_2025_q4b,
     "f2gb_2025_q10d": f2gb_2025_q10d,
+    "f3ret_2025_q4e": f3ret_2025_q4e,
+    "f3ret_2025_q7b": f3ret_2025_q7b,
+    "f3ret_2025_q8b": f3ret_2025_q8b,
+    "f3ret_2025_q8d": f3ret_2025_q8d,
 }
 
 

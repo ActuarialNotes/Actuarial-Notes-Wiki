@@ -5546,6 +5546,1066 @@
      "Affordable Care Act"
     ]
    }
+  },
+  "Exam F3RET": {
+   "cfe101-an-006": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Interest Rate Risk"
+    ]
+   },
+   "cfe101-an-009": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Credit Risk"
+    ]
+   },
+   "cfe201-an-001": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Cost of Capital"
+    ]
+   },
+   "cfe201-an-002": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Cost of Capital"
+    ]
+   },
+   "cp351-qfiirm-2024s-q9": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "ALM Risk",
+     "Interest Rate Risk"
+    ]
+   },
+   "discda-an-025": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Data Issues"
+    ]
+   },
+   "discrm-an-001": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
+    ]
+   },
+   "discrm-an-002": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives",
+     "Risk Management"
+    ]
+   },
+   "discrm-an-004": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Enterprise Risk Management"
+    ]
+   },
+   "discrm-an-005": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Risk Assessment",
+     "Risk Identification"
+    ]
+   },
+   "discrm-an-006": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Risk Management"
+    ]
+   },
+   "discrm-an-013": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Enterprise Risk Management",
+     "Risk Management"
+    ]
+   },
+   "discrm-an-023": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies"
+    ]
+   },
+   "discrm-an-024": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies"
+    ]
+   },
+   "discrm-an-025": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Identification"
+    ]
+   },
+   "discrm-an-028": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Assessment"
+    ]
+   },
+   "f3ila-an-002": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Data Issues"
+    ]
+   },
+   "f3ila-an-006": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Political Risk",
+     "Regulatory Risk"
+    ]
+   },
+   "f3ila-an-007": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Political Risk",
+     "Regulatory Risk"
+    ]
+   },
+   "f3ila-an-011": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk"
+    ]
+   },
+   "f3ila-an-012": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies",
+     "Risk"
+    ]
+   },
+   "f3ila-an-014": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Monitoring",
+     "Risk Reporting"
+    ]
+   },
+   "f3ila-an-015": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Reporting",
+     "Risk Tolerance"
+    ]
+   },
+   "f3ila-an-017": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Emerging Risk",
+     "Risk Monitoring"
+    ]
+   },
+   "f3ila-an-019": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Capacity"
+    ]
+   },
+   "f3ila-an-020": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Capacity",
+     "Liquidity Risk"
+    ]
+   },
+   "f3ila-an-021": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Profile",
+     "Risk Capacity",
+     "Business Strategy"
+    ]
+   },
+   "f3ila-an-024": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Demographic Risk",
+     "Longevity Risk",
+     "Mortality Risk"
+    ]
+   },
+   "f3ila-an-025": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Demographic Risk",
+     "Business Risk"
+    ]
+   },
+   "f3ila-an-031": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Rating Agency",
+     "Liquidity Risk",
+     "Business Risk"
+    ]
+   },
+   "f3ila-an-032": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Rating Agency"
+    ]
+   },
+   "f3ila-an-037": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3ila-an-040": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
+    ]
+   },
+   "f3ila-an-044": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "ESG"
+    ]
+   },
+   "f3ila-an-045": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Systemic Risk",
+     "Liquidity Risk"
+    ]
+   },
+   "f3pc-an-012": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "ESG"
+    ]
+   },
+   "f3pc-an-014": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3pc-an-026": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Specific Risk",
+     "Systemic Risk"
+    ]
+   },
+   "f3pc-an-027": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Specific Risk"
+    ]
+   },
+   "f3pc-an-040": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Climate Risk",
+     "Credit Risk"
+    ]
+   },
+   "fm-055": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Immunization"
+    ]
+   },
+   "fm-106": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Immunization",
+     "Duration",
+     "Convexity"
+    ]
+   },
+   "fm-147": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Cash Flow Matching",
+     "Immunization"
+    ]
+   },
+   "fm-157": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Cash Flow Matching"
+    ]
+   },
+   "ila201u-an-020": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality Risk"
+    ]
+   },
+   "inv101-2026jul-q6": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-2026mar-q7": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Credit Risk"
+    ]
+   },
+   "inv101-qfipm-2022f-q17": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "pa-an-002": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "ret101-2025nov-q6": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Target Benefit Plan",
+     "Plan Design"
+    ]
+   },
+   "ret101-2025nov-q7": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Longevity Risk",
+     "Plan Sponsor Risk"
+    ]
+   },
+   "ret101-2026jul-q2": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Investment Policy Statement",
+     "Market Risk"
+    ]
+   },
+   "ret101-2026jul-q7": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Plan Design",
+     "Longevity Risk"
+    ]
+   },
+   "ret101-2026mar-q5": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Pension Indexation",
+     "Plan Sponsor Risk"
+    ]
+   },
+   "ret101-an-002": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Ancillary Benefit"
+    ]
+   },
+   "ret101-an-003": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Pension Indexation",
+     "Ancillary Benefit"
+    ]
+   },
+   "ret101-retda-2020f-q11": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Target Benefit Plan"
+    ]
+   },
+   "ret101-retda-2022f-q10": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Target Benefit Plan"
+    ]
+   },
+   "ret101-retda-2023f-q9": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Pension Indexation",
+     "Plan Sponsor Risk"
+    ]
+   },
+   "ret101-retda-2023s-q5": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Stakeholder",
+     "Pension Indexation"
+    ]
+   },
+   "ret101-retda-2024f-q6": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Stakeholder",
+     "Plan Sponsor Risk"
+    ]
+   },
+   "ret101-retda-2024f-q8": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Plan Sponsor"
+    ]
+   },
+   "ret201-2025nov-q1": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Duration",
+     "Convexity"
+    ]
+   },
+   "ret201-2025nov-q6": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Glide Path",
+     "Investment Strategy",
+     "Asset-Liability Management"
+    ]
+   },
+   "ret201-2026jul-q1": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Funding Policy",
+     "Funding"
+    ]
+   },
+   "ret201-2026jul-q7": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Duration",
+     "Convexity"
+    ]
+   },
+   "ret201-2026mar-q1": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Funding Policy",
+     "Funding"
+    ]
+   },
+   "ret201-an-001": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Plan Sponsor",
+     "Stakeholder",
+     "Funding Policy",
+     "Retirement Plan"
+    ]
+   },
+   "ret201-retrpirm-2021s-q1": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Financial Economics",
+     "Investment Strategy"
+    ]
+   },
+   "ret201-retrpirm-2022f-q2": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Annuity Buy-In",
+     "Immunization",
+     "Glide Path"
+    ]
+   },
+   "ret201-retrpirm-2022f-q5": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Annuity Buyout",
+     "Annuity Purchase"
+    ]
+   },
+   "ret201-retrpirm-2022s-q3": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Funding Policy",
+     "Funding"
+    ]
+   },
+   "ret201-retrpirm-2023f-q2": {
+    "objective": "Risk management and financial economics",
+    "concepts": [
+     "Financial Economics",
+     "Cash Flow Matching"
+    ]
+   },
+   "ret201-retrpirm-2024s-q3": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Glide Path",
+     "Investment Strategy",
+     "Asset-Liability Management"
+    ]
+   },
+   "ret301-2025nov-q1": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Actuarial Assumptions",
+     "Valuation"
+    ]
+   },
+   "ret301-2025nov-q3": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Plausible Adverse Scenario",
+     "Longevity Risk",
+     "Interest Rate Risk"
+    ]
+   },
+   "ret301-2025nov-q7": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Annuity Purchase",
+     "Actuarial Assumptions",
+     "Valuation"
+    ]
+   },
+   "ret301-2026mar-q1": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Actuarial Assumptions",
+     "Valuation"
+    ]
+   },
+   "ret301-an-001": {
+    "objective": "Pension plan de-risking",
+    "concepts": [
+     "Margin for Adverse Deviations",
+     "Valuation",
+     "Retirement Plan"
+    ]
+   }
+  },
+  "Exam F3GB": {
+   "cia-f1ila-2025s-q4": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Reinsurance",
+     "Stop-Loss Insurance"
+    ]
+   },
+   "cia-f3ila-2025s-q6": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Asset Allocation",
+     "Asset-Liability Management"
+    ]
+   },
+   "cia-f3ila-2025s-q7": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Asset Allocation",
+     "Asset-Liability Management"
+    ]
+   },
+   "cp312-ilalam-2020f-q3": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Economic Scenario Generator"
+    ]
+   },
+   "cp312-ilalam-2022s-q1": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Economic Scenario Generator"
+    ]
+   },
+   "cp321-an-023": {
+    "objective": "Employee benefits accounting",
+    "concepts": [
+     "Post-Employment Benefit",
+     "Employee Future Benefit",
+     "Retiree Group Benefits"
+    ]
+   },
+   "f1gb-an-001": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Waiver of Premium"
+    ]
+   },
+   "f1gb-an-002": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Waiver of Premium",
+     "Disabled Life Reserve"
+    ]
+   },
+   "f1gb-an-022": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "f1gb-an-039": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "f1ila-an-008": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Data Quality",
+     "IBNR"
+    ]
+   },
+   "f1ila-an-009": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Canadian Regulatory Return"
+    ]
+   },
+   "f1ila-an-010": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Canadian Regulatory Return",
+     "Financial Statements"
+    ]
+   },
+   "f1ila-an-011": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Canadian Regulatory Return",
+     "Premium Allocation Approach"
+    ]
+   },
+   "f1ila-an-020": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Stochastic Reserving",
+     "Valuation"
+    ]
+   },
+   "f1ila-an-024": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Appointed Actuary",
+     "Financial Reporting"
+    ]
+   },
+   "f1ila-an-025": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Data Quality"
+    ]
+   },
+   "f1ila-an-026": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Data Quality",
+     "Reserve"
+    ]
+   },
+   "f1ila-an-032": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Reinsurance",
+     "Capital Management"
+    ]
+   },
+   "f1ila-an-034": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Margin for Adverse Deviations",
+     "Valuation"
+    ]
+   },
+   "f1ila-an-035": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Financial Economics"
+    ]
+   },
+   "f1ila-an-037": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Valuation",
+     "Financial Reporting",
+     "Reserve"
+    ]
+   },
+   "f2ila-an-026": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Standards of Practice"
+    ]
+   },
+   "f3ila-an-029": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Appointed Actuary"
+    ]
+   },
+   "f3ila-an-030": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Appointed Actuary",
+     "Peer Review"
+    ]
+   },
+   "gh201c-2025nov-q3": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Employee Life and Health Trust",
+     "Premium Sales Tax",
+     "Premium Tax"
+    ]
+   },
+   "gh201c-2025nov-q4": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Financial Arrangement",
+     "Refund Accounting",
+     "Stop-Loss Insurance"
+    ]
+   },
+   "gh201c-2026jul-q3": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Taxation of Group Benefits",
+     "Flexible Benefit Plan",
+     "Plan Design",
+     "Cost Sharing"
+    ]
+   },
+   "gh201c-2026jul-q4": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Financial Statements",
+     "Premium Allocation Approach",
+     "IFRS"
+    ]
+   },
+   "gh201c-2026mar-q1": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Claim Reserve",
+     "IBNR",
+     "Chain Ladder Method",
+     "Standards of Practice"
+    ]
+   },
+   "gh201c-2026mar-q6": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Disabled Life Reserve",
+     "Disability Income Insurance",
+     "Reserve",
+     "Margin for Adverse Deviations"
+    ]
+   },
+   "gh201c-an-001": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Claim Reserve",
+     "IBNR"
+    ]
+   },
+   "gh201c-an-002": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Reserve",
+     "IFRS 17",
+     "Margin for Adverse Deviations",
+     "Premium Allocation Approach"
+    ]
+   },
+   "gh201c-an-003": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Refund Accounting",
+     "Claim Reserve",
+     "Reserve"
+    ]
+   },
+   "gh201c-an-004": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Financial Statements",
+     "Financial Reporting"
+    ]
+   },
+   "gh201c-an-005": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Capital Management",
+     "Financial Statements"
+    ]
+   },
+   "gh201c-an-006": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Financial Statements",
+     "IFRS 17"
+    ]
+   },
+   "gh201c-an-007": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Premium Sales Tax",
+     "Self-Insurance"
+    ]
+   },
+   "gh201c-an-008": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Premium Sales Tax",
+     "Self-Insurance"
+    ]
+   },
+   "gh201c-an-009": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Self-Insurance",
+     "Disability Income Insurance"
+    ]
+   },
+   "gh201c-an-010": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Fair Value",
+     "IFRS"
+    ]
+   },
+   "gh201c-an-011": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Fair Value",
+     "IFRS"
+    ]
+   },
+   "gh201c-an-012": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Fair Value",
+     "Asset-Liability Management"
+    ]
+   },
+   "gh201c-ghfva-2021s-q2": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Claim Reserve",
+     "Disability Income Insurance",
+     "Refund Accounting"
+    ]
+   },
+   "gh201c-ghfvc-2020f-q2": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "IFRS",
+     "General Measurement Model",
+     "Canadian Asset Liability Method"
+    ]
+   },
+   "gh201c-ghfvc-2020f-q3": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Employee Life and Health Trust",
+     "Medical Cost Trend",
+     "Retiree Group Benefits"
+    ]
+   },
+   "gh201c-ghfvc-2021f-q2": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Life Insurance Company Taxation"
+    ]
+   },
+   "gh201c-ghfvc-2022f-q9": {
+    "objective": "Benefit taxation",
+    "concepts": [
+     "Taxation of Group Benefits",
+     "Premium Sales Tax",
+     "Premium Tax"
+    ]
+   },
+   "gh201c-ghvrc-2023s-q1": {
+    "objective": "Reserving and claim liabilities",
+    "concepts": [
+     "Claim Reserve",
+     "Reserve",
+     "Chain Ladder Method"
+    ]
+   },
+   "gh201c-ghvrc-2024f-q6": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "General Measurement Model",
+     "Financial Statements",
+     "Canadian Asset Liability Method"
+    ]
+   },
+   "ila101-an-007": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Asset Segmentation",
+     "Asset-Liability Management"
+    ]
+   },
+   "ila101-an-008": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Asset Segmentation"
+    ]
+   },
+   "ila101-an-009": {
+    "objective": "Asset and liability management",
+    "concepts": [
+     "Asset Segmentation",
+     "Cash Flow Matching"
+    ]
+   },
+   "ila201i-an-008": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Economic Capital"
+    ]
+   },
+   "ila201i-an-010": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Reinsurance",
+     "Capital Management"
+    ]
+   },
+   "ila201i-ilalfmc-2022f-q10": {
+    "objective": "Insurance company financial reporting",
+    "concepts": [
+     "Life Insurance Company Taxation",
+     "Premium Tax"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q1": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Economic Capital"
+    ]
+   },
+   "ila201i-ilalfmc-2024s-q9": {
+    "objective": "Financial and capital management",
+    "concepts": [
+     "Economic Capital"
+    ]
+   }
+  },
+  "Exam F2GB": {
+   "cia-f1ila-2025s-q3": {
+    "objective": "Profitability measures",
+    "concepts": [
+     "Embedded Value"
+    ]
+   },
+   "cp321-2025nov-q2": {
+    "objective": "Credibility",
+    "concepts": [
+     "Credibility",
+     "Manual Rate",
+     "Self-Insurance"
+    ]
+   },
+   "cp321-ghdp-2022s-q10": {
+    "objective": "Product pricing",
+    "concepts": [
+     "Rating Variable",
+     "Credibility",
+     "Manual Rate"
+    ]
+   },
+   "f1gb-an-002": {
+    "objective": "Experience studies and predictive modelling",
+    "concepts": [
+     "Waiver of Premium"
+    ]
+   },
+   "f2ila-an-030": {
+    "objective": "Insurance company taxation",
+    "concepts": [
+     "Premium Tax"
+    ]
+   },
+   "gh101-an-010": {
+    "objective": "Product pricing",
+    "concepts": [
+     "Dental Benefit"
+    ]
+   },
+   "gh201c-2025nov-q4": {
+    "objective": "Financial arrangements in a group insurance plan",
+    "concepts": [
+     "Financial Arrangement",
+     "Refund Accounting",
+     "Claims Fluctuation Reserve",
+     "Return on Equity"
+    ]
+   },
+   "gh201c-2026jul-q3": {
+    "objective": "Product pricing",
+    "concepts": [
+     "Flexible Benefit Plan",
+     "Dental Benefit"
+    ]
+   },
+   "gh201c-an-003": {
+    "objective": "Financial arrangements in a group insurance plan",
+    "concepts": [
+     "Refund Accounting",
+     "Hold-Harmless Agreement",
+     "Financial Arrangement"
+    ]
+   },
+   "gh201c-an-004": {
+    "objective": "Profitability measures",
+    "concepts": [
+     "Sources of Earnings",
+     "Experience Rating"
+    ]
+   },
+   "gh201c-ghfvc-2021f-q2": {
+    "objective": "Insurance company taxation",
+    "concepts": [
+     "Life Insurance Company Taxation",
+     "Investment Income Tax"
+    ]
+   },
+   "gh201c-ghfvc-2021f-q3": {
+    "objective": "Capital requirements",
+    "concepts": [
+     "LICAT",
+     "Regulatory Capital",
+     "Hold-Harmless Agreement",
+     "Claims Fluctuation Reserve"
+    ]
+   },
+   "gh201c-ghfvc-2022f-q9": {
+    "objective": "Insurance company taxation",
+    "concepts": [
+     "Premium Tax",
+     "Self-Insurance"
+    ]
+   },
+   "gh201c-ghvrc-2024f-q4": {
+    "objective": "Capital requirements",
+    "concepts": [
+     "LICAT",
+     "Regulatory Capital"
+    ]
+   },
+   "gh201c-ghvrc-2024s-q6": {
+    "objective": "Financial arrangements in a group insurance plan",
+    "concepts": [
+     "Claim Pooling",
+     "Group Health Insurance"
+    ]
+   }
   }
  }
 }

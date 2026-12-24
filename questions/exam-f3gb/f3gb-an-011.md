@@ -1,0 +1,36 @@
+---
+id: "f3gb-an-011"
+exam: "Exam F3GB"
+topic: "Seriatim Valuation"
+learning_objective: "Principal terms"
+difficulty: easy
+type: multiple-select
+bloom: understand
+wiki_link:
+  - Concepts/Seriatim+Valuation
+  - Concepts/Group+Insurance
+answer: "A, D"
+points: 1
+---
+
+A group insurer is deciding which coverages to value certificate by certificate instead of in aggregate. For which of these is a seriatim valuation most appropriate?
+
+Select every option that applies.
+
+- A) Paid-up life insurance held by 250 retirees, with no further premiums
+- B) Basic life insurance of one times salary, paid by the employer and repriced every year
+- C) Dental claims incurred in the last two months and not yet reported
+- D) Optional life insurance bought by employees at a level premium guaranteed for ten years
+- E) Optional life insurance with rates that step up each year of age with expected claims and can be changed at each renewal
+
+## Explanation
+
+The answer is **A and D**.
+
+- **A** applies. The insurer has promised a benefit to each retiree for life and will receive nothing more. The amount needed depends on each person's age.
+- **B** doesn't apply. The rate can be reset for the whole group within a year, and the members don't choose the cover.
+- **C** doesn't apply. The claimants aren't known yet, so there is no list to value. The liability is estimated for the block as a whole.
+- **D** applies. The premium is level while claims grow with age, and each employee decides whether to keep the cover. The group contract behaves like a set of individual policies.
+- **E** doesn't apply. Premiums keep pace with claims, so the value of each certificate stays near zero and an aggregate method gives much the same answer.
+
+Source: CIA, [*Valuation of Group Life and Health Policy Liabilities*](https://www.cia-ica.ca/publications/210034e/) (Document 210034, June 2010, since replaced), section 7.1. CIA, [*Valuation of Group Life and Health Policy Liabilities*](https://www.cia-ica.ca/publications/226088e/) (Document 226088, September 2026), sections 7.3 and 7.4.3.

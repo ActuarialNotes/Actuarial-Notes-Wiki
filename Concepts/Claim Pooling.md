@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1963c1e2ead1be0242ea85a32a983e7447cea4371d6e2f586483bb0b3e7a513f
+  content_hash: sha256:816e287290ee20f2d7f677f14044e01707f1d8872d4a4b12b5c75c93a913fda6
   sources:
     - "A Practical Approach to Assigning Credibility for Group Medical Insurance Pricing (Fuhrer, SOA, December 2015), pp. 10-11 — https://www.soa.org/globalassets/assets/files/research/research-2015-practical-approach-assigning-credibility-group-medical.pdf (sha256 b2c41c7aa7f14d066c0a81990dca632d7e87ed8e8895cffd6b56070303ca3e67)"
     - "Large Claim Pooling information sheet (Victor Group Benefits, 2021), p. 1 — https://www.victorinsurance.ca/content/dam/victor/canada/documents/english/highlight-sheets/group-benefits/Victor_InfoSheetLargeClaimPooling_E.pdf (sha256 2ff26ffedf0c6c6965efeeb04cdbdb4a8f78a9d9e3a914b90b4529b9e479fc04)"
@@ -56,6 +56,23 @@ In Quebec, private drug plans are pooled across insurers, and groups with fewer 
 ## Pooling and stop-loss insurance
 
 A [[Self-Insurance Funding|self-insured]] employer gets similar protection from specific stop-loss insurance, which reimburses the plan for one person's claims above a deductible. In a projection for a self-insured plan with stop-loss cover, the claims above the deductible are removed and the stop-loss premium is added, in the same way as a pooling charge.
+
+## Pooling group life and long-term disability
+
+Large claims in group life and long-term disability (LTD) come from the size of the benefit or the length of the claim, so the pool is defined differently from health.
+
+- **By amount.** Life insurance above a set volume on one person, or LTD benefit above a set monthly amount, is pooled. The pooled part is charged at manual rates.
+- **By duration.** The group's experience is charged with the first years of each LTD claim, such as two or five, and the pool pays from then on.
+- **By share.** The group keeps a fixed percentage of every LTD payment, and the pool takes the rest.
+- **In aggregate.** Total claims charged to the group for the year are capped at a percentage of premium.
+
+> [!example]- What is charged to this group's life experience? {Example}
+> A group has three death claims of $\$80{,}000$, $\$150{,}000$ and $\$600{,}000$. Amounts above $\$200{,}000$ on one life are pooled, for a charge of $\$22{,}000$. Total claims charged are also capped at 110% of the $\$400{,}000$ premium.
+>
+> > [!answer]-
+> > - After pooling by amount, the claims are $80{,}000 + 150{,}000 + 200{,}000 = \$430{,}000$.
+> > - The aggregate cap is $1.10 \times 400{,}000 = \$440{,}000$, so it doesn't apply.
+> > - The group is charged $430{,}000 + 22{,}000 = \$452{,}000$, against $\$830{,}000$ of claims.
 
 > [!trap] Assuming every large claim is pooled
 > Some arrangements pool only claims that are not expected to recur. A member on a costly drug taken every year may then stay in the group's experience, so the terms of the arrangement decide whether the group is protected.

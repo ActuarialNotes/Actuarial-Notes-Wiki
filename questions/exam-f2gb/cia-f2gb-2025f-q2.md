@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8eee097dabf6923f230b30ddd6bcc30b32d4b2a57d38dc9c6f0c321f99bc0fa1
+  content_hash: sha256:5221f9df1538bac7d7dfb2d91381719d306c2b6a52dc2616816cdf5eb3cf5279
   sources: []
   open_findings: 0
   open_critical: 0
@@ -105,6 +105,13 @@ Explain to the vice-president of capital management the adjustments that Gamma w
 
 Total  Ratio · 111% · 117%
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The 85% factor doesn't apply to a CFR. LICAT section 6.8.2 allows the smaller of the deposit and the marginal requirement, so the credit is \$3 million, as in part b. The factor belongs to hold-harmless agreements (section 6.8.3).
+> - The CFR is counted twice, as a smaller base solvency buffer and as an eligible deposit. A policyholder's deposit reduces only the buffer. The ratio is \$105 million / \$92 million = 114.1%, not 117%.
+
 ## Part d (2 points)
 
 During a recent team meeting, the vice-president of pricing says that he recently heard about the hold-harmless provision in an industry presentation and wonders if it's something Gamma should also consider including in E.T.'s agreement.
@@ -158,6 +165,12 @@ The total LICAT ratio is therefore:: 118.51%
 I assume that the effects of the claims fluctuation reserve must still be considered here.
 
 I also assume that E.T. is not a government policyholder, so the scalar factor that must be applied is 85 %.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The credits for the CFR (\$3 million) and for the hold-harmless provision (\$3.4 million) add to \$6.4 million, more than the \$4 million marginal requirement of the policy. Together they can't remove more than \$4 million, so the ratio is at most \$105 million / \$91 million = 115.4%.
 
 > [!quote]- Original answer (French)
 >

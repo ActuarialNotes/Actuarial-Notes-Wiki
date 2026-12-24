@@ -3,14 +3,14 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1gb
   content_hash: sha256:0fc837d92360c6107337d518e64e86ca7fd43b426020a409d9977a4099a8c6aa
   sources:
     - "British Columbia Public Service, Long Term Disability guide and application package, definition of total disability, sha256:df4594d904b77060feff144c6de6f0503248a4f5bf96f546de74c2b15cf76321 — https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf"
-    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293, sha256:6d6273f56f5216a20245d9b6b80aca80770a3ba7f93e463a1e23af9d9cb85531 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/"
-    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348, sha256:da065fd7af905008c03287e2728e435b353f03d14ed442640b3116c1bdd129f9 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/"
-    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383, sha256:189f63c0d13dc6305c4019cf5eb6266321c3812782086eb3f68783885abc1b4a — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/"
     - "Québec, 2021, chapter 25, section 102 and following, amending the private-sector privacy act, sha256:d334679d66bc7dc2bc85b0053adba4820410c7de7350ae53335684747518f2e9 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2021/2021C25A.PDF"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293, sha256:3cd2a30f8d71cabcbd06c3fd0d8d52509a272c866ef06ba94acd0350e197c0d6 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348, sha256:c7ed177dc303496a7af0900deb992147142bfb2a8d8b8f10b3053f6a1663ac56 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383, sha256:31bb32bfffa64b88f15ea258ad0ad847775e619b70622b928adda969d0cb04be — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Handling.md

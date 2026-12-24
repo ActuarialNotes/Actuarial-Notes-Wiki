@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6dfd0e9425b88dab6690eb5db7480cd70f6aad52f47b83ccf3eb63fc709dce58
+  content_hash: sha256:0dcbe59cb1d34e059e562fce61d1b914e507abddada876624711cd7cdd06a71e
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.15 Evaluation of Techniques, PDF pp.357-359 (printed 351-353): A/E purpose and expected-claims formula, quarterly/monthly interpolation, Bornhuetter-Ferguson quarterly distribution, Hugh White's three options, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -32,6 +32,30 @@ $\text{Ultimate} - \text{Reported}$ is the [[IBNR]] at the start, and $1 - p_{\t
 > > - The percentage unreported at 12 months is $1 - 0.880 = 0.120$.
 > > - The pattern reports $0.999 - 0.880 = 0.119$ of ultimate during 2008, which is $0.119/0.120 = 0.992$ of what is still unreported.
 > > - The expected emergence is $335 \times 0.992 = \$332$.
+
+## Group life and disability claims
+
+For a block of group insurance, the comparison is a ratio of actual to expected (A/E) claims:
+
+> $$\text{A/E} = \frac{\text{actual claims}}{\text{expected claims}}$$
+
+The expected claims are the exposure of each cell times the assumed rate. Three choices decide what the ratio means.
+
+- **Count or amount.** An A/E by number shows how often claims happen. One by amount also reflects who claims, and a few large claims can move it.
+- **What event.** For incidence and mortality, a ratio above 100% is bad for the insurer. For terminations of disability claims, a ratio above 100% is good, because claims end sooner.
+- **Which split.** The total can hide a pricing error. Split by size of group, industry, province, new and renewal, and duration of claim.
+
+A difference has to be larger than chance would produce. If claims are independent, the number expected, $E$, has a standard deviation of about $\sqrt{E}$, so
+
+> $$z = \frac{A - E}{\sqrt{E}}$$
+
+A value beyond about 2 in either direction is unlikely to be chance.
+
+> [!example]- Is this disability block's incidence worse than expected? {Example}
+> - A block had 130 new claims, and 110 were expected, so the A/E ratio is 118%.
+> - The test value is $(130 - 110)/\sqrt{110} = 1.9$, close to the limit.
+> - One year isn't proof. The insurer would split the result by industry and size, and look at the year before.
+> - The same ratio on 1,100 expected claims would give a value of 6.0, far beyond chance.
 
 ## Expected emergence when the ultimate comes from the development technique
 

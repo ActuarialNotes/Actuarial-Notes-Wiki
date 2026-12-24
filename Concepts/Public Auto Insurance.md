@@ -4,16 +4,11 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:20a6ca25afe7e2cd6352883a098af461836e35c55f3d08c098ffeb3a13488e00
+  content_hash: sha256:652dccaa071b2f02ccfe4169e2025fbfc1ee7ca8668957e1d10630091780b0ce
   sources:
     - "British Columbia, Insurance (Vehicle) Act, R.S.B.C. 1996, c. 231, section 122, current to 15 December 2026, sha256:53bb3c84778511a1858942cd307370f3e9c0cf863cf9a26f1e8b02190af2176d — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96231_01"
-    - "British Columbia, Enhanced Accident Benefits Regulation, B.C. Reg. 59/2021, sections 18 and 19, current to 15 December 2026, sha256:a0be06f90223eba7913f46ad72612006e5a92eb4db4bf93129ff60e4a9d4bc0c — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/59_2021"
     - "British Columbia, Income Replacement and Retirement Benefits Regulation, B.C. Reg. 60/2021, sections 2 and 3, current to 15 December 2026, sha256:1c0e45a62000e122a0696272365fd3f7b75454d8ef27c02d9e5df6c7280c02a8 — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/60_2021"
     - "ICBC, Your guide to Enhanced Accident Benefits (2026), Section 2, sha256:e059046a3f0e7cf6841305db7e7d193e4a291c8ebf8f400adc5cc913cfd3cc0b — https://www.icbc.com/assets/en/e8k4Hx5iP61FewKpuQJOW/your-guide-enhanced-accident-benefits.pdf"
-    - "Manitoba Public Insurance Corporation Act, C.C.S.M. c. P215, sections 111, 136 and 194, sha256:f4bb2e6aaec31f5cfda971ce74d5fdaba49b416784db384792a4e798064d233c — https://web2.gov.mb.ca/laws/statutes/ccsm/p215.php?lang=en"
-    - "Saskatchewan, Automobile Accident Insurance Act, sections 138 and 201, sha256:ce46af5e020f3cb4d321588f0dd22927c0db75e355873a1d6da07cda28b9850a — https://publications.saskatchewan.ca/api/v1/products/388/formats/417/download"
-    - "Ontario, O. Reg. 34/10, Statutory Accident Benefits Schedule, sections 4, 7 and 47, consolidation from 1 July 2026, sha256:ee40e233fe97336bedf0e8999a8cfd5af69cf0303501ce0c2ba5cd706859b2cf — https://www.ontario.ca/laws/regulation/100034"
-    - "Québec, Automobile Insurance Act, chapter A-25, sections 51, 83.2 and 83.58, as published by the SAAQ in 2020, sha256:4d81244603e612ff5924e8036cfc598c9b95b654b6ec1099ee19c89327b65b6c — https://saaq.gouv.qc.ca/blob/saaq/documents/publications/consultation/act-automobile-insurance-2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Public Auto Insurance.md
@@ -81,7 +76,7 @@ Someone injured in a car accident may have both auto benefits and a [[Group Insu
 | Saskatchewan (no-fault coverage), Manitoba, Québec | 90% of net income, up to a maximum | The act doesn't limit a claim under private insurance, and the auto benefit is not reduced for it |
 | Ontario, private insurers | 70% of gross income, up to a maximum, if the driver bought this optional benefit | The auto insurer deducts the group disability benefit |
 
-In British Columbia, the starting amount is 75% of average gross weekly earnings, up to $\$740$ a week, if that is more than 90% of net income. ICBC's [guide to its benefits](https://www.icbc.com/assets/en/e8k4Hx5iP61FewKpuQJOW/your-guide-enhanced-accident-benefits.pdf) takes the larger amount first, then subtracts the group benefit.
+British Columbia also has a second formula, in its [income replacement regulation](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/60_2021) (section 3). It takes 75% of gross weekly earnings, subtracts the group disability benefit, and limits the result to $\$740$ a week. The member is entitled to the larger of this amount and the 90% amount. The regulation can be read two ways on whether the group benefit comes off the 90% amount before or after the two are compared. ICBC's [guide to its benefits](https://www.icbc.com/assets/en/e8k4Hx5iP61FewKpuQJOW/your-guide-enhanced-accident-benefits.pdf) finds the larger amount first, then subtracts the group benefit. The example below follows the guide.
 
 So a group disability plan bears more of the cost in British Columbia and Ontario. In Saskatchewan, Manitoba and Québec the plan's own contract decides. Most disability plans subtract the public auto benefit or cap total income from all sources, which can leave little for the group plan to pay.
 

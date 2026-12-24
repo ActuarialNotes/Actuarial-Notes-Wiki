@@ -139,5 +139,40 @@ class F1ilaTest(unittest.TestCase):
             self.assertIn("stops before this point" if entry.get("partial") else "published no answer", out)
 
 
+class F3retTest(unittest.TestCase):
+    """The F3RET April 2025 solutions on that bank's question files; no calculator engine needed."""
+
+    BANK = HERE.parent / "questions" / "exam-f3ret"
+
+    def text(self, n: int) -> str:
+        return S.question_text((self.BANK / f"cia-f3ret-2025s-q{n}.md").read_text(encoding="utf-8"))
+
+    def test_q4e_premium_uses_the_published_expected_value(self) -> None:
+        r = S.f3ret_2025_q4e(self.text(4))
+        self.assertAlmostEqual(r["epv"], 101.6359223, places=6)  # the published answer to part d
+        self.assertAlmostEqual(r["premium"], 0.01685)
+
+    def test_q7b_assets_are_less_convex_than_the_liabilities(self) -> None:
+        r = S.f3ret_2025_q7b(self.text(7))
+        self.assertAlmostEqual(r["pv"], 272.89036, places=4)  # the published answer to part a
+        self.assertAlmostEqual(r["w_pub"], 0.9523, places=4)
+        self.assertLess(r["cp"], r["cl"])
+        self.assertLess(max(r["up"], r["down"]), 0)
+
+    def test_q8_value_at_risk(self) -> None:
+        self.assertAlmostEqual(S.f3ret_2025_q8b(self.text(8))["ec"], 215_000)
+        r = S.f3ret_2025_q8d(self.text(8))
+        self.assertEqual((r["var90"], r["var93"]), (0, 100))
+        self.assertAlmostEqual(r["tvar93"], 600)
+
+    def test_every_written_solution_renders(self) -> None:
+        sidecar = HERE / "cia_solutions" / "cia-f3ret-april-2025-paper.json"
+        for key, entry in json.loads(sidecar.read_text(encoding="utf-8")).items():
+            warnings: list[str] = []
+            out = S.render(entry, self.text(int(key[1:-1])), key, warnings)
+            self.assertEqual(warnings, [], key)
+            self.assertIn("stops before this point" if entry.get("partial") else "published no answer", out)
+
+
 if __name__ == "__main__":
     unittest.main()

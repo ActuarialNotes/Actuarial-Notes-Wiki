@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:df5f63d72650f2303c474c67d7ce758795c90f5b4b13553fc35d8169fe74f80d
+  content_hash: sha256:ea18c78970e16b32ee59a38d1f669b7c94cb9ab3aa38f99a73be390cf526adde
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,6 +88,28 @@ The insurer also pays:
 > > - Taxable income is $40.0 + 18.0 - 5.0 = 53.0$ million.
 > > - Part I tax is $0.265 \times 53.0 = 14.045$, about $\$14.0$ million, or 35% of book income before tax.
 > > - The rate is high because the deferred profit in the CSM is taxed now. When the CSM is released into income in later years, the release has already been taxed and is deducted.
+
+## Group insurance in Canada
+
+An insurer's group business has several items with their own rules under the *Income Tax Act*.
+
+| Item | Treatment |
+| :--- | :--- |
+| Premiums and investment income | Included in income |
+| Claims paid, and claims incurred but not yet paid | Deductible, the second through the [[Tax Reserve\|tax reserve]] |
+| Experience rating refunds | Deductible if paid, credited without condition or applied to premiums in the year or within 12 months after it (paragraph 138(3)(a) and subsection 140(1)) |
+| Premiums receivable | No reserve for doubtful debts on life insurance premiums (subsection 138(5)) |
+| Investment income tax | Deductible in computing Part I income (paragraph 138(3)(c)) |
+| [[Premium Tax\|Premium tax]] | A deductible expense, paid to the provinces on premiums |
+
+> [!example]- What is this group block's taxable income? {Example}
+> In thousands, a group block has premiums of $\$9{,}000$, investment income of $\$500$, claims paid of $\$7{,}000$, expenses including premium tax of $\$1{,}200$, and an increase in tax reserves of $\$300$. It credits refunds of $\$400$, of which $\$350$ is paid within 12 months of the year end and $\$50$ is held under conditions.
+>
+> > [!answer]-
+> > - Income is $9{,}000 + 500 = \$9{,}500$.
+> > - The $\$50$ held under conditions isn't deductible as a refund yet.
+> > - Deductions are $7{,}000 + 1{,}200 + 300 + 350 = \$8{,}850$.
+> > - Taxable income is $9{,}500 - 8{,}850 = \$650$.
 
 > [!trap] Applying the cap before the floor
 > The U.S. tax reserve takes the greater of the net surrender value and 92.81% of the tax reserve method reserve first, then caps the result at the statutory reserve. Applying the cap first lets the floor exceed the statutory amount, as it would for contract C above.

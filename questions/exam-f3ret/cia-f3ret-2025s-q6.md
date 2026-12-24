@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c664597f98bf8aa94aac2bcbd2fc275393d1203dcf00990189c8dcfa6954be5c
+  content_hash: sha256:38639c2e658af4dd00499b77f806f7b1c09ffcec0fb68b1daa17f969aaca3cdd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -78,6 +78,16 @@ Perform the following tasks:
 |  | 56 |
 | Value |  |
 | Beta | 0.67 |
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(i)** A pension deficit usually hurts the rating. The company owes the deficit to the plan, so rating agencies treat it as debt and add it to the company's borrowing. Leverage rises, and the contributions needed to fill the deficit use cash that could have paid lenders.
+
+A deficit also moves with markets, which makes the company's position less predictable. Some studies have found that a deficit affects the rating or the cost of borrowing more than ordinary long-term debt of the same size, although results differ between countries. A surplus isn't rewarded to the same extent, because the company can't easily take it out of the plan.
+
+The size of the plan matters as well. Here the pension assets of \$56 million are larger than the operating assets of \$44 million, so even a small fall in the funded ratio would be large for the company. There is no deficit today, so the rating suffers no such effect now, but the exposure remains.
+
+Sources: [Society of Actuaries, Corporate Pension Risk Management and Corporate Finance (2015)](https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf), pp. 9, 14 and 27 (pension deficits as debt, and their effect on ratings and spreads).
 
 ## Part b (0.5 points)
 

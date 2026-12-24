@@ -5,7 +5,7 @@ verification:
   status: in_review
   confidence: null
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1gb
   content_hash: sha256:1dbd521649f67c095d86e116f3dfd02450467cf8fd53ba2cf86b9ef26e115102
   sources:
     - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, sections 392.2 and 403, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/statute/90i08"

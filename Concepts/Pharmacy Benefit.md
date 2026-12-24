@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:df267a311ea672c5a6ec3a4de92548679648b429e09cd0a0a35521c0495f722f
+  content_hash: sha256:16a24741941fb55edd8e2ddf5b9a018075e13f9fafc3aafc246432d735f4d60c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,6 +88,23 @@ A 90-day mail-order script counts as one script with three times the days supply
 ## Moral hazard and risk
 
 Low copays encourage use. Members who expect to need costly drugs choose richer drug coverage, which is [[Adverse Selection|adverse selection]]. Plans also bear the contract risk of how the PBM is paid, either through a spread between what it charges the plan and what it pays the pharmacy, or by a transparent administrative fee with rebates passed through.
+
+## Pharmacy benefit managers in Canada
+
+In Canada, a **pharmacy benefit manager** (PBM) works mainly for private insurers and plan administrators. It adjudicates claims when the pharmacist submits them, designs formularies, and runs prior authorization, step therapy and other controls. A 2025 C.D. Howe Institute commentary reports that Express Scripts Canada and Telus Health process 80% of private plans' claims, and smaller PBMs owned by insurers process the rest.
+
+The Canadian market differs from the U.S. one:
+
+- The two largest PBMs aren't owned by the major insurers.
+- Some provincial drug plans contract claims processing to a PBM but run the plan themselves.
+- Preferred pharmacy networks are used by private plans outside Québec, which has banned them.
+
+Because a PBM sees every claim, it can publish a yearly [[Drug Trend|drug trend]] study. Its figures describe its own clients' plans.
+
+> [!example]- Which of these does the PBM decide? {Example}
+> - It decides within seconds whether a claim meets the plan's rules, and what the plan pays the pharmacy.
+> - It recommends a formulary, but the plan sponsor and insurer choose which one to buy.
+> - It doesn't bear the claims. The insurer does, or the employer under an [[Self-Insurance#Administrative services only|administrative services only]] plan.
 
 > [!trap] Taking the discount instead of the price
 > The ingredient cost is $(1 - d)$ times AWP. On a \$400 AWP with an 18% discount it is \$328, not \$72. Subtracting the dispensing fee rather than adding it also misprices every script.

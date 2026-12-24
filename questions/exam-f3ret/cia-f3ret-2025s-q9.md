@@ -1,14 +1,14 @@
 ---
 id: "cia-f3ret-2025s-q9"
 exam: "Exam F3RET"
-topic: "Pension Plan Risk"
+topic: "Plan Sponsor Risk"
 learning_objective: "Investment risk management"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Pension+Plan+Risk
+  - Concepts/Plan+Sponsor+Risk
   - Concepts/Risk+Mitigation
   - Concepts/Passive+Management
   - Concepts/Active+Management
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d89501ff0611010747df2396a9814bdabc24c3aaeb5f5cb13cf75e32a240ec53
+  content_hash: sha256:1dc71be50ef9194757c1e22df8aeb3aae61ae2366ab4ec3960fe6516bec24adf
   sources: []
   open_findings: 0
   open_critical: 0

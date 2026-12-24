@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:db4595ab31e9beb37b501f240188fc060403d463e851d4b3d5488a889f1477f0
+  content_hash: sha256:15fd4cf9a69e8c3e95c02849c9e0f986882b4d119f78b3b28d6d27dbb517f2a4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,6 +44,22 @@ Reliance on another actuary's work, such as a reserve estimate for a small subsi
 ## Practice-Specific Standards for P&C insurance
 
 The Practice-Specific Standards for P&C insurance address the valuation of [[Insurance Contract Liabilities|insurance contract liabilities]] under [[IFRS 17]]: the measurement of [[Fulfilment Cash Flows|fulfilment cash flows]], the [[Risk Adjustment for Non-Financial Risk|risk adjustment]], [[IFRS 17 Discount Rates|discount rates]], and the [[Appointed Actuary|appointed actuary]]'s reports and opinions.
+
+## Group life and health pricing
+
+The standards have no practice-specific section on setting rates for group life and health insurance. Section 2600, on ratemaking, covers property and casualty insurance. An actuary who prices a group plan therefore works under the General Standards in Part 1000. The parts that matter most are:
+
+- **1440 Data.** Reach a conclusion on whether the claims data are sufficient and reliable.
+- **1620 Assumptions.** Select a best estimate for each assumption, and take account of anti-selection.
+- **1640 Comparison of current and prior assumptions.**
+- **1700 Reporting.** Say who the work is for, its purpose, and its limits.
+
+Part 2000 applies when the insurer values the liabilities of its group contracts, and Part 6000 when an actuary values an employer's promise of health or life benefits after retirement.
+
+> [!example]- Does an actuary breach the standards by pricing a group below cost? {Example}
+> - An insurer may choose to sell below cost, and the standards don't set prices.
+> - The actuary's best estimate of claims still has to be unbiased. A lower trend must not be selected to reach the wanted price.
+> - The report shows the best-estimate rate and the discount separately, so the decision and its cost are clear.
 
 ## Deviation and enforcement
 

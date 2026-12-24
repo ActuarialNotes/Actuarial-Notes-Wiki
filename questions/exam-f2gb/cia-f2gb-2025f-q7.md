@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b121c236ca9d437a487412664bba6a679803e4efd7cd916fdb587793f9e9b105
+  content_hash: sha256:4a50a911c34c7b057e97c0a31229091d99934414bbf94e84aab4af6a7e626e42
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,6 +88,12 @@ Referencing death and recovery rates, please explain why the 1970 SOA (Krieger) 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 1970 SOA (Krieger) waiver liabilities are higher than the 2005 SOA waiver liabilities and the CIA 2009-2015 (ROC) liabilities because US experience is much different than Canada and mortality & recovery has improved over time. US experience displays much higher mortality (approx. 350% higher) than Canada while their recoveries are half that of Canada due to stricter US disability definitions and different claim adjudication practices. For example, a common elimination period is 4 months in Canada vs. 9 months in the US, which influences the recovery rates. And the Krieger table waiver liabilities are higher than the 2005 SOA waiver liabilities because the updated 2005 table includes modern workforce demographics (female exposure increased from 15% to 39%), and overall mortality and morbidity experience has improved over time.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The CIA's study puts U.S. mortality of disabled lives at about 350% *of* Canadian rates, which is 250% higher, not 350% higher.
 
 ## Part c (2 points)
 

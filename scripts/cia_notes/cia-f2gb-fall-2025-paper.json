@@ -1,0 +1,45 @@
+{
+ "q2c": {
+  "source_sha256": "527fc301e421c73635c18c732007ed861aece0fbef65d594eea9af0cb78c0e6f",
+  "reviewed": false,
+  "errors": [
+   "The 85% factor doesn't apply to a CFR. LICAT section 6.8.2 allows the smaller of the deposit and the marginal requirement, so the credit is \\$3 million, as in part b. The factor belongs to hold-harmless agreements (section 6.8.3).",
+   "The CFR is counted twice, as a smaller base solvency buffer and as an eligible deposit. A policyholder's deposit reduces only the buffer. The ratio is \\$105 million / \\$92 million = 114.1%, not 117%."
+  ]
+ },
+ "q2e": {
+  "source_sha256": "e9cb53fca6ef1a3c0e73083299bc2c91adb43557f6d08f9d976bc47e7cdc5960",
+  "reviewed": false,
+  "errors": [
+   "The credits for the CFR (\\$3 million) and for the hold-harmless provision (\\$3.4 million) add to \\$6.4 million, more than the \\$4 million marginal requirement of the policy. Together they can't remove more than \\$4 million, so the ratio is at most \\$105 million / \\$91 million = 115.4%."
+  ]
+ },
+ "q3c": {
+  "source_sha256": "1b0788a2b29d8b5374c5e986608a9811951df7c1727a583809e87207e3d054c9",
+  "reviewed": false,
+  "errors": [
+   "The answer headed \"Proposal C\" is for proposal B."
+  ]
+ },
+ "q3d": {
+  "source_sha256": "6dd9994e56b91c4a079fff054201d2e5a177496605d58ad2ec97945e936de4cb",
+  "reviewed": false,
+  "errors": [
+   "Proposal B costs \\$10,531,594 (part b), which is about 20% less than the projected 2026 cost of \\$13,157,845, not 14%. It is 8% less than the 2025 cost."
+  ]
+ },
+ "q7b": {
+  "source_sha256": "071595e35cbbb5b62c7f50939fff3e1beae52cd91f67035a45876e307b6a53ab",
+  "reviewed": false,
+  "errors": [
+   "The CIA's study puts U.S. mortality of disabled lives at about 350% *of* Canadian rates, which is 250% higher, not 350% higher."
+  ]
+ },
+ "q10a": {
+  "source_sha256": "33200228ff7f3d3e19a92c9dbdac90f7c6073da5d90a8902855ea2f0d605123b",
+  "reviewed": false,
+  "errors": [
+   "Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve."
+  ]
+ }
+}

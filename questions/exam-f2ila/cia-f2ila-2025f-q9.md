@@ -9,7 +9,7 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Expenses
-  - Concepts/Distribution+Channel
+  - Concepts/Life+Insurance+Distribution
   - Concepts/Premium+Persistency
   - Concepts/Pricing
 points: 7
@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3b0f36f312e2a78d6a13904ecdb8dae5baa4c7f714198191c0c2560f086dbaaf
+  content_hash: sha256:b6c3871e2c5a13a78f86f41c10ab2ad5432ca5020635cfa24eee7dece1e15f4e
   sources: []
   open_findings: 0
   open_critical: 0

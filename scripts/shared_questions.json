@@ -4005,6 +4005,1305 @@
      "Scenario Analysis"
     ]
    }
+  },
+  "Exam F3ILA": {
+   "cas6c-2014f-q26": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Stress Testing",
+     "Corporate Governance"
+    ]
+   },
+   "cas6c-2014f-q33": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Appointed Actuary"
+    ]
+   },
+   "cas6c-2015s-q4": {
+    "objective": "Capital management",
+    "concepts": [
+     "Risk Appetite",
+     "Corporate Governance"
+    ]
+   },
+   "cas6c-2016s-q24": {
+    "objective": "Capital management",
+    "concepts": [
+     "ORSA",
+     "FCT"
+    ]
+   },
+   "cas7-2014-q18": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies",
+     "Concentration Risk",
+     "Market Risk",
+     "Credit Risk"
+    ]
+   },
+   "cas7-2015-q28": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Business Risk",
+     "Operational Risk"
+    ]
+   },
+   "cas7-2016-q21": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Enterprise Risk Management"
+    ]
+   },
+   "cas7-2017-q24": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Business Strategy",
+     "Scenario Analysis"
+    ]
+   },
+   "cas9-2013-q12": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Correlation",
+     "Credit Risk"
+    ]
+   },
+   "cas9-an-010": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Correlation",
+     "Risk Diversification"
+    ]
+   },
+   "cfe101-2025nov-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Environmental Risk",
+     "Internal Control",
+     "Risk Appetite"
+    ]
+   },
+   "cfe101-2026mar-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Emerging Risk",
+     "Scenario Analysis"
+    ]
+   },
+   "cfe101-2026mar-q2": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Agency Theory",
+     "Risk Profile"
+    ]
+   },
+   "cfe101-2026mar-q3": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Agency Theory",
+     "Rating Agency",
+     "Lapse"
+    ]
+   },
+   "cfe101-an-001": {
+    "objective": "Capital management",
+    "concepts": [
+     "Corporate Governance"
+    ]
+   },
+   "cfe101-an-014": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Legal Risk"
+    ]
+   },
+   "cfe101-erm-2021f-q2": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Model Risk",
+     "Parameter Risk"
+    ]
+   },
+   "cfe101-erm-2021f-q3": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Economic Capital Model",
+     "Risk Diversification",
+     "Scenario Analysis"
+    ]
+   },
+   "cfe101-erm-2021f-q4": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Internal Control",
+     "Risk Appetite"
+    ]
+   },
+   "cfe101-erm-2021s-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Operational Risk",
+     "Internal Control"
+    ]
+   },
+   "cfe101-erm-2022f-q2": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Hedging",
+     "Mortality Risk",
+     "Operational Risk"
+    ]
+   },
+   "cfe101-erm-2022f-q4": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Economic Capital Model",
+     "Risk Diversification",
+     "Stress Testing",
+     "Scenario Analysis"
+    ]
+   },
+   "cfe101-erm-2022f-q5": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Concentration Risk",
+     "Liquidity Risk"
+    ]
+   },
+   "cfe101-erm-2022s-q1": {
+    "objective": "Capital management",
+    "concepts": [
+     "Risk Capital",
+     "Risk Diversification",
+     "Economic Capital Model"
+    ]
+   },
+   "cfe101-erm-2023f-q1": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value",
+     "Risk Limit"
+    ]
+   },
+   "cfe101-erm-2023f-q2": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Appetite",
+     "ESG",
+     "Reputational Risk"
+    ]
+   },
+   "cfe101-erm-2023s-q5": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Model Risk",
+     "Risk Measure"
+    ]
+   },
+   "cfe101-erm-2024s-q3": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Copula",
+     "Risk Diversification"
+    ]
+   },
+   "cp311-an-003": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Business Strategy"
+    ]
+   },
+   "cp312-2025nov-q1": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Model Validation",
+     "Model Risk"
+    ]
+   },
+   "cp312-2025nov-q5": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp312-2026mar-q2": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp312-ilalam-2021f-q1": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Model Validation",
+     "Stochastic Model"
+    ]
+   },
+   "cp312-ilalam-2022s-q2": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Dynamic Policyholder Behavior",
+     "Interest Rate Risk"
+    ]
+   },
+   "cp312-ilalam-2023s-q5": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality",
+     "Stochastic Model"
+    ]
+   },
+   "cp321-ghdp-2024s-q8": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Moral Hazard"
+    ]
+   },
+   "cp341-an-005": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Life Insurance",
+     "Mortality Risk"
+    ]
+   },
+   "cp351-2025nov-q1": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Immunization",
+     "Interest Rate Risk"
+    ]
+   },
+   "cp351-2026jul-q6": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Copula",
+     "Interest Rate Risk"
+    ]
+   },
+   "cp351-qfiirm-2022s-q2": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Identification"
+    ]
+   },
+   "cp351-qfiirm-2023f-q4": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Parameter Risk",
+     "Model Risk"
+    ]
+   },
+   "cp351-qfiirm-2024f-q5": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Model Selection",
+     "Market Risk"
+    ]
+   },
+   "discrm-an-003": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
+    ]
+   },
+   "discrm-an-004": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Enterprise Risk Management"
+    ]
+   },
+   "discrm-an-005": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process",
+     "Risk Assessment",
+     "Risk Identification"
+    ]
+   },
+   "discrm-an-006": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Process"
+    ]
+   },
+   "discrm-an-028": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Assessment"
+    ]
+   },
+   "discrm-an-034": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Limit",
+     "Enterprise Risk Management"
+    ]
+   },
+   "discrm-an-464": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies"
+    ]
+   },
+   "f3pc-an-002": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Tolerance",
+     "Risk Limit",
+     "Risk Appetite"
+    ]
+   },
+   "f3pc-an-004": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Monitoring",
+     "Risk Limit"
+    ]
+   },
+   "f3pc-an-012": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "ESG",
+     "Responsible Investment"
+    ]
+   },
+   "f3pc-an-014": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3pc-an-023": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Reputational Risk"
+    ]
+   },
+   "f3pc-an-025": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Systemic Risk",
+     "Specific Risk"
+    ]
+   },
+   "f3pc-an-026": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Specific Risk",
+     "Systemic Risk"
+    ]
+   },
+   "f3pc-an-027": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Specific Risk"
+    ]
+   },
+   "f3pc-an-032": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Extreme Value Theory"
+    ]
+   },
+   "f3pc-an-034": {
+    "objective": "Economic capital modelling and aggregation of risks",
+    "concepts": [
+     "Stochastic Model",
+     "Model Risk"
+    ]
+   },
+   "f3pc-an-036": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Probability of Ruin"
+    ]
+   },
+   "f3pc-an-037": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Probability of Ruin"
+    ]
+   },
+   "f3pc-an-038": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Probability of Ruin"
+    ]
+   },
+   "f3pc-an-039": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Responsible Investment"
+    ]
+   },
+   "f3pc-an-040": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Transition Risk",
+     "Credit Risk"
+    ]
+   },
+   "f3pc-an-042": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Transition Risk",
+     "Stress Testing"
+    ]
+   },
+   "f3pc-an-046": {
+    "objective": "Stress and scenario testing",
+    "concepts": [
+     "Climate Liability Risk"
+    ]
+   },
+   "f3pc-an-102": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Emerging Risk"
+    ]
+   },
+   "ila101-2025nov-q2": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Lapse",
+     "Annuity Contract"
+    ]
+   },
+   "ila101-2025nov-q3": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Annuity Contract",
+     "Hedging"
+    ]
+   },
+   "ila101-2026jul-q1": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Immunization",
+     "Asset-Liability Management",
+     "Interest Rate Risk"
+    ]
+   },
+   "ila101-2026jul-q3": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality"
+    ]
+   },
+   "ila101-ilalpm-2021f-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality"
+    ]
+   },
+   "ila101-ilalpm-2021s-q7": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Immunization",
+     "Annuity Contract"
+    ]
+   },
+   "ila101-ilalpm-2022f-q2": {
+    "objective": "Risk measurement and assessment",
+    "concepts": [
+     "Underwriting"
+    ]
+   },
+   "ila101-ilalpm-2022f-q9": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Life Insurance",
+     "Liquidity Risk"
+    ]
+   },
+   "ila201i-an-003": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Insurance Risk",
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-an-005": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "ORSA",
+     "Insurance Risk"
+    ]
+   },
+   "ila201i-an-007": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value"
+    ]
+   },
+   "ila201i-an-008": {
+    "objective": "Capital management",
+    "concepts": [
+     "Economic Value",
+     "Risk Diversification"
+    ]
+   },
+   "ila201u-an-020": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality Risk"
+    ]
+   },
+   "ila201u-an-021": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Mortality Risk",
+     "Risk Diversification"
+    ]
+   },
+   "inv101-ilalam-2023f-q4": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-qfipm-2020f-q10-2": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-qfipm-2020f-q15": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Performance Measurement"
+    ]
+   },
+   "inv101-qfipm-2022f-q17": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-qfipm-2022s-q6": {
+    "objective": "Asset/liability management",
+    "concepts": [
+     "Performance Measurement"
+    ]
+   },
+   "inv201-an-216": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Basis Risk",
+     "Hedging"
+    ]
+   },
+   "inv201-an-217": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Basis Risk",
+     "Hedging"
+    ]
+   },
+   "inv201-an-218": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Counterparty Risk"
+    ]
+   },
+   "inv201-an-219": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Counterparty Risk",
+     "Credit Risk"
+    ]
+   }
+  },
+  "Exam F2ILA": {
+   "altam-026": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Analysis of Surplus",
+     "Life Insurance"
+    ]
+   },
+   "altam-032": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Analysis of Surplus",
+     "Return of Premium"
+    ]
+   },
+   "altam-055": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Guaranteed Minimum Death Benefit",
+     "Guaranteed Minimum Maturity Benefit"
+    ]
+   },
+   "altam-061": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Guaranteed Minimum Death Benefit",
+     "Equity-Linked Insurance"
+    ]
+   },
+   "altam-2023f-q1": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Analysis of Surplus"
+    ]
+   },
+   "altam-2024f-q6": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Guaranteed Minimum Maturity Benefit",
+     "Embedded Option"
+    ]
+   },
+   "altam-2025f-q2": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "No-Lapse Guarantee"
+    ]
+   },
+   "altam-2026s-q5": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "No-Lapse Guarantee"
+    ]
+   },
+   "atpa-an-009": {
+    "objective": "Data",
+    "concepts": [
+     "Data Quality"
+    ]
+   },
+   "atpa-an-052": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "cas6i-an-026": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Policy Form Regulation"
+    ]
+   },
+   "cas6i-an-027": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Policy Form Regulation"
+    ]
+   },
+   "cas9-2014-q13": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Securitization"
+    ]
+   },
+   "cfe101-erm-2021f-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Securitization",
+     "Reinsurance"
+    ]
+   },
+   "cfe101-erm-2022f-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Risk-Adjusted Performance"
+    ]
+   },
+   "cfe101-erm-2023f-q1": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Risk-Adjusted Performance",
+     "Embedded Value"
+    ]
+   },
+   "cp312-2025nov-q5": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Dynamic Policyholder Behavior",
+     "Crediting Methodology"
+    ]
+   },
+   "cp312-2026mar-q2": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Dynamic Policyholder Behavior",
+     "Guaranteed Minimum Accumulation Benefit",
+     "Guaranteed Minimum Death Benefit"
+    ]
+   },
+   "cp312-2026mar-q5": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Multi-State Model"
+    ]
+   },
+   "cp312-an-004": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Multi-State Model"
+    ]
+   },
+   "cp312-an-005": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Multi-State Model"
+    ]
+   },
+   "cp312-ilalam-2020f-q4": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Guaranteed Minimum Accumulation Benefit",
+     "Equity-Linked Insurance",
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "discda-an-022": {
+    "objective": "Data",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "discda-an-025": {
+    "objective": "Data",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "faml-1-02": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Life Insurance"
+    ]
+   },
+   "faml-5-02": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Life Annuity"
+    ]
+   },
+   "faml-5-08": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Life Annuity"
+    ]
+   },
+   "faml-6-08": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Expenses"
+    ]
+   },
+   "faml-6-23": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Expenses"
+    ]
+   },
+   "fm-362": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Rate of Return"
+    ]
+   },
+   "fm-400": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Rate of Return"
+    ]
+   },
+   "fm-452": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Rate of Return"
+    ]
+   },
+   "gh301-2025nov-q5": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Return on Investment"
+    ]
+   },
+   "gh301-ghspc-2021f-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Return on Investment"
+    ]
+   },
+   "ila101-2025nov-q2": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Premium Persistency",
+     "Annuity Contract",
+     "Lapse"
+    ]
+   },
+   "ila101-2025nov-q3": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Annuity Contract",
+     "Hedging",
+     "Embedded Option"
+    ]
+   },
+   "ila101-2025nov-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Investment Strategy"
+    ]
+   },
+   "ila101-2026jul-q4": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Non-Guaranteed Element"
+    ]
+   },
+   "ila101-2026mar-q2": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "No-Lapse Guarantee",
+     "IFRS 17"
+    ]
+   },
+   "ila101-2026mar-q6": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Guaranteed Minimum Accumulation Benefit",
+     "Embedded Option",
+     "Hedging"
+    ]
+   },
+   "ila101-ilalpm-2020f-q10": {
+    "objective": "Data",
+    "concepts": [
+     "Lapse",
+     "Credibility"
+    ]
+   },
+   "ila101-ilalpm-2021f-q1": {
+    "objective": "Data",
+    "concepts": [
+     "Experience Study",
+     "Credibility",
+     "Life Insurance Distribution"
+    ]
+   },
+   "ila101-ilalpm-2021f-q4": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Lapse",
+     "Return of Premium"
+    ]
+   },
+   "ila101-ilalpm-2021s-q4": {
+    "objective": "Drivers of product design",
+    "concepts": [
+     "Fluid-Tested Underwriting",
+     "Internal Rate of Return"
+    ]
+   },
+   "ila101-ilalpm-2022f-q9": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Product Design",
+     "Life Insurance"
+    ]
+   },
+   "ila101-ilalpm-2022s-q10": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Crediting Methodology",
+     "Non-Guaranteed Element"
+    ]
+   },
+   "ila101-ilalpm-2022s-q3": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Rider",
+     "Lapse",
+     "Morbidity"
+    ]
+   },
+   "ila101-ilalpm-2022s-q4": {
+    "objective": "Drivers of product design",
+    "concepts": [
+     "Life Insurance Distribution",
+     "Insurance Marketing",
+     "Product Design"
+    ]
+   },
+   "ila101-ilalpm-2023f-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Internal Rate of Return",
+     "Embedded Value",
+     "Lapse"
+    ]
+   },
+   "ila101-ilalpm-2023s-q5": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Return on Equity",
+     "Embedded Value"
+    ]
+   },
+   "ila101-ilalpm-2024f-q1": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Policy Illustration",
+     "Non-Guaranteed Element"
+    ]
+   },
+   "ila101-ilalpm-2024f-q4": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Return on Equity"
+    ]
+   },
+   "ila101-ilalpm-2024s-q4": {
+    "objective": "Data",
+    "concepts": [
+     "Fluid-Tested Underwriting",
+     "Life Annuity"
+    ]
+   },
+   "ila201i-2025nov-q3": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-an-003": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Insurance Risk",
+     "Risk Diversification",
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-an-004": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Insurance Risk",
+     "Risk Diversification"
+    ]
+   },
+   "ila201i-an-011": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Return on Equity"
+    ]
+   },
+   "ila201i-ilalfmc-2020f-q10": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Insurance Risk",
+     "Risk Diversification"
+    ]
+   },
+   "ila201i-ilalfmc-2020f-q6": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "IFRS 17",
+     "Investment Strategy"
+    ]
+   },
+   "ila201i-ilalfmc-2022f-q10": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Life Insurance Company Taxation",
+     "Premium Tax"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q7": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "IFRS 17"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q9": {
+    "objective": "Design and purpose of various product types, benefits, and features",
+    "concepts": [
+     "Life Insurance Company Taxation",
+     "Policyholder Dividend"
+    ]
+   },
+   "ila201i-ilalfmc-2024s-q4": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Life Insurance Company Taxation"
+    ]
+   },
+   "ila201i-ilalfmc-2024s-q8": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Policyholder Dividend",
+     "Reinsurance"
+    ]
+   },
+   "masi-2018f-q26": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Generalized Linear Model"
+    ]
+   },
+   "pcpa-an-011": {
+    "objective": "Actuarial requirements of product implementation and monitoring",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "srm-007": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-020": {
+    "objective": "Relationship between the product features, risks, assumptions, and modelling",
+    "concepts": [
+     "Generalized Linear Model"
+    ]
+   }
+  },
+  "Exam F1ILA": {
+   "atpa-an-009": {
+    "objective": "Data",
+    "concepts": [
+     "Data Quality"
+    ]
+   },
+   "cas6c-2013f-q34": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Insurance Companies Act",
+     "OSFI"
+    ]
+   },
+   "cas6c-2015s-q32": {
+    "objective": "Regulations and applicable standards",
+    "concepts": [
+     "Insurance Companies Act"
+    ]
+   },
+   "cfe101-erm-2022s-q2": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   },
+   "cfe201-2026mar-q2": {
+    "objective": "Financial management",
+    "concepts": [
+     "Key Financial Measures",
+     "Financial Statements"
+    ]
+   },
+   "cfe201-cfefd-2024f-q6": {
+    "objective": "Financial management",
+    "concepts": [
+     "Key Financial Measures",
+     "Financial Statements"
+    ]
+   },
+   "cfe201-cfefd-2024s-q7": {
+    "objective": "Financial management",
+    "concepts": [
+     "Mergers and Acquisitions",
+     "Business Valuation"
+    ]
+   },
+   "cp341-2026mar-q3": {
+    "objective": "Financial management",
+    "concepts": [
+     "OSFI",
+     "Credit for Reinsurance"
+    ]
+   },
+   "discda-an-022": {
+    "objective": "Data",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "f2pc-an-001": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Best-Estimate Reserve"
+    ]
+   },
+   "gh201c-an-005": {
+    "objective": "Financial management",
+    "concepts": [
+     "Stakeholder",
+     "LICAT",
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-2025nov-q3": {
+    "objective": "Financial management",
+    "concepts": [
+     "Stakeholder",
+     "LICAT",
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-2025nov-q5": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Level of Aggregation",
+     "Annuity Contract",
+     "General Measurement Model"
+    ]
+   },
+   "ila201i-2025nov-q6": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Variable Fee Approach",
+     "Risk Adjustment for Non-Financial Risk",
+     "Universal Life Insurance",
+     "IFRS 17"
+    ]
+   },
+   "ila201i-2026mar-q4": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Variable Fee Approach",
+     "IFRS 17 Discount Rates"
+    ]
+   },
+   "ila201i-2026mar-q5": {
+    "objective": "Financial management",
+    "concepts": [
+     "LICAT",
+     "Annuity Contract"
+    ]
+   },
+   "ila201i-an-001": {
+    "objective": "Financial management",
+    "concepts": [
+     "LICAT",
+     "Regulatory Capital"
+    ]
+   },
+   "ila201i-an-007": {
+    "objective": "Financial management",
+    "concepts": [
+     "Cost of Capital",
+     "Embedded Value",
+     "Financial Economics"
+    ]
+   },
+   "ila201i-an-008": {
+    "objective": "Financial management",
+    "concepts": [
+     "Financial Economics"
+    ]
+   },
+   "ila201i-an-009": {
+    "objective": "Financial management",
+    "concepts": [
+     "Capital Management",
+     "LICAT"
+    ]
+   },
+   "ila201i-an-010": {
+    "objective": "Financial management",
+    "concepts": [
+     "Capital Management"
+    ]
+   },
+   "ila201i-an-011": {
+    "objective": "Financial management",
+    "concepts": [
+     "Capital Management"
+    ]
+   },
+   "ila201i-ilalfmc-2022f-q8": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Level of Aggregation",
+     "Contract Boundary",
+     "Onerous Contract",
+     "Loss Component",
+     "Term Life Insurance",
+     "Margin for Adverse Deviations"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q4": {
+    "objective": "Principles of valuation - basic topics",
+    "concepts": [
+     "Margin for Adverse Deviations"
+    ]
+   },
+   "ila201i-ilalfmc-2022s-q7": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Contract Boundary",
+     "Term Life Insurance",
+     "Insurance Contract",
+     "Whole Life Insurance"
+    ]
+   },
+   "ila201i-ilalfmc-2023f-q4": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Contract Boundary",
+     "Onerous Contract",
+     "Reinsurance Contracts Held",
+     "Loss Component",
+     "General Measurement Model",
+     "OSFI"
+    ]
+   },
+   "ila201i-ilalfmc-2023f-q8": {
+    "objective": "Financial management",
+    "concepts": [
+     "Credit for Reinsurance",
+     "LICAT"
+    ]
+   },
+   "ila201i-ilalfmc-2023s-q2": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Level of Aggregation",
+     "Loss Component",
+     "General Measurement Model"
+    ]
+   },
+   "ila201i-ilalfmc-2024s-q6": {
+    "objective": "Financial management",
+    "concepts": [
+     "Embedded Value",
+     "Business Valuation",
+     "Mergers and Acquisitions"
+    ]
+   },
+   "ila201i-ilalfmc-2024s-q7": {
+    "objective": "IFRS 17 financial reporting",
+    "concepts": [
+     "Reinsurance Contracts Held",
+     "Net of Reinsurance",
+     "Variable Fee Approach"
+    ]
+   },
+   "masi-an-139": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Correlation"
+    ]
+   },
+   "masi-an-140": {
+    "objective": "Principles of valuation – advanced topics",
+    "concepts": [
+     "Correlation"
+    ]
+   }
   }
  }
 }

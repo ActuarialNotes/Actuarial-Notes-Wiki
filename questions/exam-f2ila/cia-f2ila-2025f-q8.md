@@ -1,14 +1,14 @@
 ---
 id: "cia-f2ila-2025f-q8"
 exam: "Exam F2ILA"
-topic: "Distribution Channel"
+topic: "Life Insurance Distribution"
 learning_objective: "Drivers of product design"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Distribution+Channel
+  - Concepts/Life+Insurance+Distribution
   - Concepts/Insurance+Marketing
 points: 8
 verification:
@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:77872140f29255da1fe622ffcadf6a9682a251544fd9c56a6aaf2eea88eab330
+  content_hash: sha256:83276589ed7cba38d449ab91e0c9ff8be6e887592a8ac665b68c8a6040b9f181
   sources: []
   open_findings: 0
   open_critical: 0

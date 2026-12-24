@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:66067206f53358ea66e51f1dbf1ba39abb7967d245a97e5dd49e621e4f696b15
   sources:
     - "Justice Canada, Income Tax Regulations, 8300(1), 8304(10), 8515(5)-(8), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "Justice Canada, Income Tax Act, 147.3(3), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE (December 1, 2026), table of limits, sha256:54c470f7c3bacd648baea3c25dd51dbcea69f142daf94393934ca02014ae56c3 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
     - "Canada Revenue Agency, Newsletter 21-1, Additional Conditions Applicable to Individual Pension Plans and Designated Plans, conditions 1 and 2, sha256:8ebfdbdeed518bfa010b339db20b7f7cf83df6900d71ef9f089a88ffee7cb807 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/newsletters-technical-manual/no-21-1.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Individual Pension Plan.md
 ---

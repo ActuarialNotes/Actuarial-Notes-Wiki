@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:f3fd1c859877b5554814ed809d5510c399e577187a5cb4b0097169ba9bf2a44e
+  content_hash: sha256:8553911dd822ff553d63e80b74d4d689ac7294b917343b3dcd08009a2193e1a8
   sources:
     - "CIA, Assumptions for Hypothetical Wind-Up and Solvency Valuations with Effective Dates on or after June 30, 2026 (September 24, 2026), sections 2 and 3, sha256:a8dc20c371010427b2dad0cbd1a36b79b7008c8f2f5e55e3463c0cd4289efdce — https://www.cia-ica.ca/publications/226099e/"
   open_findings: 1
@@ -67,7 +67,7 @@ Assess how you would treat the mortality evidence, and respond to the sponsor's 
 
 **Sample answer**
 
-The note's spread is stated before any adjustment for sub- or super-standard mortality, and it recognizes that insurers look at occupation. Applying it with an adjusted table for this group is therefore within the note, and it lowers the liability. The study has to be large enough to be credible, and I have to believe that an insurer would price on it. I also have to avoid counting the effect twice, if the insurer's quote already allows for the group's health in its rate.
+The note's spread is stated before any adjustment for sub- or super-standard mortality, and it recognizes that insurers look at occupation. It says an adjustment would be expected where sub-standard mortality is demonstrated. So I would adjust the table for this group if the study demonstrates it, and that lowers the liability. The study has to be large enough to be credible, and I have to believe that an insurer would price on it. I also have to avoid counting the effect twice, if the insurer's quote already allows for the group's health in its rate.
 
 To the sponsor, I would say that each adjustment has to stand on its own evidence. I would make the same adjustments if they raised the liability. The number is my estimate of the cost of settling the benefits. "The highest rate you can defend" starts from the answer and works back.
 

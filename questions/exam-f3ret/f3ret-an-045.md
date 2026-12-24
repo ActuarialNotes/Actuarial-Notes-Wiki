@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Business+Strategy
 answer: "B"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:cec098cbccfcf2f544c7505e668261df4ee2fe326b73d4bc7cbda5aa9e5ce1f6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3ret/f3ret-an-045.md
 ---
 
 A Canadian life insurer wants to grow by taking over pension risk from company plans. It has the staff to enter only one of these four markets. It has enough capital for any of them, and capital that it doesn't use earns its 10% cost of capital elsewhere.

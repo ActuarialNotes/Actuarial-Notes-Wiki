@@ -935,6 +935,18 @@ def same_figures(original: str, translation: str) -> bool:
     return Counter(NUMBER_RE.findall(original)) == Counter(NUMBER_RE.findall(translation))
 
 
+def english_decimals(original: str, entry: dict) -> str:
+    """The original with the figures its entry lists under `decimals` in English form.
+
+    A French answer may write 0,48. Its English may say 0.48 only where the entry
+    says so (`"decimals": {"0,48": "0.48"}`), and only the mark may differ, so
+    `same_figures` still refuses every change nobody recorded.
+    """
+    pairs = {fr: en for fr, en in entry.get("decimals", {}).items()
+             if fr != en and fr.count(",") == 1 and fr.replace(",", ".") == en}
+    return NUMBER_RE.sub(lambda m: pairs.get(m[0], m[0]), original)
+
+
 def translated_note(reviewed: bool, partly: bool = False) -> str:
     who = "checked by a person" if reviewed else "not yet checked by a person"
     return (f"*English translation by Actuarial Notes ({who}). The participant wrote {'partly ' if partly else ''}in "
@@ -985,7 +997,7 @@ def with_translation(answer: str, entry: dict | None, key: str, warnings: list[s
         warnings.append(f"{key}: the translation is of different French; left out")
         return plain
     english = entry.get("en", "").strip()
-    if not english or not same_figures(answer, english):
+    if not english or not same_figures(english_decimals(answer, entry), english):
         warnings.append(f"{key}: the translation changes a figure; left out")
         return plain
     original = "\n".join(f"> {line}".rstrip() for line in answer.strip().split("\n"))

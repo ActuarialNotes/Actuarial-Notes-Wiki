@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Aggregate+Cost+Method
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:4fe02aedf0ffe922db97403379071232a7ba6d348d549a37176702117f93c6b4
+  content_hash: sha256:c93180f92cfdf8af4603d5fdc615b5439f9528b2bf862ece169403aac5c48743
   sources:
     - "SOA, Exam RET 201 curated past exam solutions, RETFRC Fall 2020 Q2 and Q8, pp. 3-9; Fall 2021 Q6, pp. 16-19; Spring 2023 Q5, pp. 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
     - "Ontario Regulation 909 under the Pension Benefits Act, ss. 13(2.1) and 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
@@ -57,4 +57,4 @@ Points to make:
 
 **Sample answer.** The method would hide the deficit from one page of the report and not remove it. Ontario's rules would have me report the liability on a unit credit basis beside it. A small closed plan is also a poor fit, because losses would be recovered over the short time its members have left to work. I would recommend projected unit credit, and explain the deficit plainly: how it arose, how it is being paid off, and how much a different investment mix would steady it. I wouldn't choose a method in order to keep a fact from the plan's members or the regulator.
 
-Source: Actuarial Notes, *Actuarial Cost Method* and *Entry Age Normal Cost Method*; Ontario [Regulation 909](https://www.ontario.ca/laws/regulation/900909), subsection 13(2.1).
+Source: Actuarial Notes, *Actuarial Cost Method* and *Entry Age Normal Cost Method*; Ontario [Regulation 909](https://www.ontario.ca/laws/regulation/900909), subsection 14(8.1).

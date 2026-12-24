@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Commuted+Value
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:c57a132adf51cc5b71d3fcad0368fbdaf6e6fd558e045910d30d8aa17a5281bc
+  content_hash: sha256:bf37e7b9a400ac42485b8587c79c641e34b1ba04f4a5cd3466ae910e2ed83a8b
   sources:
     - "CIA, Standards of Practice (April 1, 2026), paras. 3530.06, 4520.04, 4520.06, 4520.11, 4520.14, 4520.21 and 4530.07, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 1
@@ -85,4 +85,4 @@ I would report the range. Unless the parties agree on a retirement age or the co
 
 Giving only the highest figure would make the report an argument for one side. My duty is to give independent evidence, whoever pays my fee.
 
-Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), paragraphs 3530.06, 4520.04, 4520.06, 4520.11, 4520.14 and 4520.21; Actuarial Notes, *Capitalized Value*.
+Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), paragraphs 3530.06, 4520.04, 4520.06, 4520.11, 4520.14, 4520.21 and 4530.07; Actuarial Notes, *Capitalized Value*.

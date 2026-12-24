@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f2gb
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:8df20140de983d839516f90eae9e072f90e1089d21b072537d69626fa107ee7e
   sources:
     - "CUPE Local 399, group policy 813823, LTD limitations, item 5(a), sha256:43fe68978c6a7516717d5e228cfa127565c6ccd108c975df1a8dbde3e8006e78 — https://399.cupe.ca/wp-content/uploads/sites/45/2023/10/813823-Policy-1.pdf"
     - "Ontario, Insurance Act, R.S.O. 1990, c. I.8, section 311, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
     - "Ontario, Human Rights Code, R.S.O. 1990, c. H.19, section 25(3), sha256:01fcac0bc6651c6f6105b89d6613e440fa278c78e3f66675ddcece62982a4f9c — https://www.ontario.ca/laws/docs/90h19_e.doc"
     - "Civil Code of Québec, articles 2416 and 2417, sha256:d3a3c4b5e6bfdba7e2ffec3755de4631fd518255dce8d767e4ce869b4266d8e4 — https://ccq.lexum.com/w/ccq/en"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pre-Existing Condition Exclusion.md
 ---

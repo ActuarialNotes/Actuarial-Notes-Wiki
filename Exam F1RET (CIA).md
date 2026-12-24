@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:62402924dcd863b5e5016aabd36059ab74e23e07cbde9b746f2eab7ed19c79a0
+  content_hash: sha256:0af0bace159fe0c0a5d7f5827a70f47f91009bdda7865294d5c9661886129474
   sources: []
   open_findings: 0
   open_critical: 0
@@ -152,7 +152,7 @@ verification:
 > 3. Explain and apply relevant [[Qualification Standard|qualification standards]]. (B3)
 > 4. Demonstrate compliance with requirements regarding the actuary’s responsibilities to participants, [[Plan Sponsor|plan sponsors]], etc. (B2)
 > 5. Explain and apply all of the applicable [[Standards of Practice|standards of practice]] related to valuing pension benefits. (C3)
-> 6. Recognize situations and actions that violate or compromise standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B2)
+> 6. Recognize situations and actions that violate or compromise [[Standards of Practice#Deviation and enforcement|standards]] or professional conduct guidelines. (B2)
 > 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D6)
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)

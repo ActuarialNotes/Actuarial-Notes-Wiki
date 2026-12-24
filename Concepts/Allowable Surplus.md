@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:340c3a929872e072210f03cbf8049d3db7ba61f6f6aafb29a83e299c79c25d8b
   sources:
     - "Justice Canada, Income Tax Act, 147.2(2)(d), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, Registered pension plans, frequently asked questions, question 28, sha256:2b0ffd72d66f8e3389dfb8df618ccbaa245779543b76c6fe5d8977bc2fd98191 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/about-registered-pension-plans-rpps/registered-pension-plans-rpps.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Allowable Surplus.md
 ---

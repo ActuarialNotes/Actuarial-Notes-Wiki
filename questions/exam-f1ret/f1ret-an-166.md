@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Capitalized+Value
 points: 5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:07780c34b49eeeb3b606080334514031e4d785ad495d199b4891234a14187bf6
+  content_hash: sha256:f87502174d76fb6d2a7f739e899f15b2a9eb73f8f348e82cff511d1874c24a68
   sources:
     - "CIA, Standards of Practice (April 1, 2026), paras. 4510.02, 4520.05, 4520.23 and 4520.24, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 1
@@ -54,4 +54,4 @@ I would calculate the value as if the company meets its obligations and then rep
 
 I wouldn't quietly raise the discount rate. The court would see one low figure and wouldn't know that credit risk was already in it. With the risk described separately, the court could divide the payments as they are made instead of paying the spouse a lump sum today.
 
-Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), paragraphs 4520.05, 4520.23 and 4520.24; Actuarial Notes, *Capitalized Value*.
+Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), paragraphs 4510.02, 4520.05, 4520.23 and 4520.24; Actuarial Notes, *Capitalized Value*.

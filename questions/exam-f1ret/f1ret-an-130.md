@@ -11,15 +11,16 @@ wiki_link:
   - Concepts/Registered+Retirement+Savings+Plan
 points: 5
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:9d92c5cbc2878be8ada0c3dd3b1bc7eed2bfc4625170917b383dcddd9fd92373
   sources:
     - "Justice Canada, Income Tax Regulations, 8303(2)-(3), (6), 8307(2)-(4), 8402(1), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "Canada Revenue Agency, Guide T4104, Past Service Pension Adjustment, certification formula, sha256:72383417c03712b402ae0ae156a7a1d00e6af1024b4caa31e8f4e1a426dfd92b — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4104/past-service-pension-adjustment-guide.html"
-  open_findings: 1
+    - "Justice Canada, Income Tax Act, 147.2(4)(a), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-130.md
 ---

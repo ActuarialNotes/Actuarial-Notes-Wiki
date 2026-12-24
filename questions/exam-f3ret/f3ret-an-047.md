@@ -9,6 +9,16 @@ bloom: evaluate
 wiki_link:
   - Concepts/Rating+Agency
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:bad7b757a653bc0ce440341882e991adc3ee0371f6e99fd2e180de5f46480322
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3ret/f3ret-an-047.md
 ---
 
 A Canadian company values its pension plan for its financial statements with a discount rate based on Aa-rated corporate bonds. In this simplified example, the rate is the average yield of all the Aa-rated bonds with long terms.

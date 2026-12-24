@@ -202,6 +202,18 @@ class TranslationTest(unittest.TestCase):
             self.assertEqual(ce.with_translation(self.FR, entry, "q1a", warnings), self.FR)
             self.assertEqual(len(warnings), 1)
 
+    def test_a_recorded_decimal_comma_may_become_a_point(self):
+        en = self.EN.replace("0,03", "0.03")
+        warnings: list[str] = []
+        out = ce.with_translation(self.FR, self.entry(en=en, decimals={"0,03": "0.03"}), "q1a", warnings)
+        self.assertEqual(warnings, [])
+        self.assertIn(en, out)
+        self.assertIn(self.FR, out)
+        # Only the mark may differ: a changed figure is still refused.
+        for changed in ("0.3", "0.04"):
+            entry = self.entry(en=self.EN.replace("0,03", changed), decimals={"0,03": changed})
+            self.assertEqual(ce.with_translation(self.FR, entry, "q1a", []), self.FR)
+
     def test_english_is_left_alone(self):
         self.assertEqual(ce.with_translation(self.EN, None, "q1a", []), self.EN)
 

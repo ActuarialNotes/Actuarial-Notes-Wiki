@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:fedd0ce83d5beebf646b11f57bf118e2e501db790852224e1f0e8bed09d1f64c
   sources:
     - "Justice Canada, Income Tax Regulations, 8503(2)-(3), 8504, 8505(2)-(4), 8306(2), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "Canada Revenue Agency, Registered Plans Directorate technical manual, chapter 13 (section 8505), approval conditions, sha256:2aa18245276270fbc85c091c1dbaeb4f3ff097c6a1d99e1e6b981be50c2aae73 — https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/registered-plans-directorate-technical-manual-12.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Permissible Benefit.md
 ---

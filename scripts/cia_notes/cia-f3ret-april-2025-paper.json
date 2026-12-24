@@ -24,7 +24,7 @@
   "source_sha256": "a9c15d0151f5e4624515dc2dc9b0450b4f1b149e4f7f322b108ad691a2356614",
   "reviewed": false,
   "errors": [
-   "In 2, the direction is wrong for the value of the bond, which falls when interest rates rise. Rates that are lower than expected raise its price. They hurt the fund only through the lower rate at which it reinvests the coupons."
+   "In 2, the direction is wrong for the value of the bond, which falls when interest rates rise. Rates that are lower than expected raise its price. On the bond itself, the fund then loses only some of the interest it earns by reinvesting the coupons. Lower rates also raise the value of the pensions it owes, so they can hurt the plan while the bond gains."
   ]
  },
  "q2e": {

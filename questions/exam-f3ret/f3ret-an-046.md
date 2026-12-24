@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Predictive+Analytics
 answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a441a5a058402f0eb700bb6e1b5bafeff1006a81bd73b9f16e525a960b251938
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3ret/f3ret-an-046.md
 ---
 
 Members who leave a Canadian pension plan before retirement choose between a deferred pension and a transfer of its commuted value. The plan wants to forecast next year's transfers, so that it can hold enough cash. Its actuary fits four models to the members who left in 2020 to 2023 and tests each on the members who left in 2024.

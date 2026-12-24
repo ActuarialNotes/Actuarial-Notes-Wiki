@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e528b6b7693d12d0fba8fab4a2e47151ce43269562bc4ecf004c3f57cd7cfe7e
+  content_hash: sha256:9ba5f5a0df9d58545cbcc1088ac2dda5a399c0ef7d5d75e9acec4ddb079a4640
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,7 +44,7 @@ The rate still changes when the group changes. New members bring future pay with
 | Period over which a loss is recovered | The members' average remaining career | The amortization period | The amortization period |
 | Suits | A sponsor that wants one smooth contribution rate | A sponsor that wants a level rate and a visible liability | A sponsor that wants the cost to follow the benefits earned |
 
-Canadian minimum funding rules require special payments for a [[Going-Concern Valuation|going-concern]] unfunded liability, so a plan needs a method that shows one. Ontario's Regulation 909, section 13(2.1), makes a plan that sets its contributions another way report the normal cost and liability under a benefit allocation method, such as unit credit, as well.
+Canadian minimum funding rules require special payments for a [[Going-Concern Valuation|going-concern]] unfunded liability, so a plan needs a method that shows one. Ontario's Regulation 909, subsection 14(8.1), makes a plan that sets its contributions another way report the normal cost and liability under a benefit allocation method, such as unit credit, as well.
 
 > [!trap] Adding an amortization payment
 > The aggregate normal cost already pays for the whole shortfall. A special payment on top of it charges the members' past service twice.

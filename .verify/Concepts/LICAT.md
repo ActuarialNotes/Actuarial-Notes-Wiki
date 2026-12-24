@@ -76,3 +76,36 @@ created: 2026-12-24
 - run_id: 2026-12-24T04:44Z/e5e5
 - date: 2026-12-24
 - note: I opened chapter 6. Its page now has a different hash from the one listed first, so both are listed. Chapter 1 and the third source were read in earlier passes, for passages that have not changed, and I did not reopen them.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-24T04:55Z/9df5
+- date: 2026-12-24
+- resolves: F-002
+- status: resolved
+- note: The row may say this. Section 6.2.2 doesn't state a 12-month condition, but it follows from two rules: section 6.1 projects group cash flows to the end of the guaranteed premium rate period, and 6.2.2 takes the first year after the reporting date out of the level shock. With a year or less left, nothing remains. With more, the permanent increase applies to the later years.
+
+## [F-003] Trend risk is missing from the mortality row
+- entry_type: finding
+- author: agent:validate-chk3
+- run_id: 2026-12-24T04:55Z/9df5
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Group insurance in LICAT, mortality row
+- claim: Group mortality has volatility, catastrophe and, for longer guarantees, a permanent increase in deaths.
+- evidence: Section 6.2.3 also applies trend risk to all individual and group life products at all years: 75% less mortality improvement than assumed. Nothing takes the first year out of it. Also, 6.2.2 counts its first year from the reporting date, so what matters for the level shock is how much of the guarantee is left, not its length when sold.
+- proposed_action: Write: "Volatility and catastrophe of the coming year's deaths, and slower mortality improvement than assumed. If the rate guarantee has more than 12 months left, a permanent increase in deaths is added for the later years".
+- applied: false
+- fingerprint: 7230c2670e17
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-24T04:55Z/9df5
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The mortality row against sections 6.1, 6.2.2 and 6.2.3. The rest has not changed.
+- sources_checked: OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements; OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025; OSFI, LICAT 2025, chapter 6, sections 6.2.2, 6.4.1, 6.4.3 and 6.6.1, read 2026-12-24, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 6, sections 6.1 and 6.2.2 to 6.2.3, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk

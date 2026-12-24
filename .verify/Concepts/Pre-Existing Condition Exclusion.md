@@ -66,3 +66,22 @@ created: 2026-12-24
 - run_id: 2026-12-24T04:44Z/e5e5
 - date: 2026-12-24
 - note: I opened the group policy. Article 2417 and section 311 were read in copies another agent downloaded today from the addresses listed, with matching hashes, because the Civil Code sites would not serve me the text. Section 25 of the Human Rights Code was read in the earlier pass and I did not reopen it.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-24T04:55Z/9df5
+- date: 2026-12-24
+- resolves: F-002
+- status: resolved
+- note: "Often" and "usually" are gone. The new sentences say what a group plan can do, which policy 813823 shows: cover up to its no-evidence limit without evidence of insurability.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-24T04:55Z/9df5
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The changed sentences against group policy 813823 (no-evidence limit, effective date of insurance) and article 2417, second paragraph. The policy was opened; article 2417 was read in a copy another agent downloaded, with the listed hash, because the site did not serve me the text. The rest has not changed.
+- sources_checked: CUPE Local 399, group policy 813823, LTD limitations, item 5(a), sha256:43fe68978c6a7516717d5e228cfa127565c6ccd108c975df1a8dbde3e8006e78 — https://399.cupe.ca/wp-content/uploads/sites/45/2023/10/813823-Policy-1.pdf; Ontario, Insurance Act, R.S.O. 1990, c. I.8, section 311, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc; Ontario, Human Rights Code, R.S.O. 1990, c. H.19, section 25(3), sha256:01fcac0bc6651c6f6105b89d6613e440fa278c78e3f66675ddcece62982a4f9c — https://www.ontario.ca/laws/docs/90h19_e.doc; Civil Code of Québec, articles 2416 and 2417, sha256:d3a3c4b5e6bfdba7e2ffec3755de4631fd518255dce8d767e4ce869b4266d8e4 — https://ccq.lexum.com/w/ccq/en

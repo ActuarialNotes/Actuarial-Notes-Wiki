@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/CIA+Rules+of+Professional+Conduct
 points: 5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:78d2945dd9b25bf3216f5290d9c6e8994677d8ae5c06c70160843de4557266d4
+  content_hash: sha256:90226572412634ba1ea77abcdd0c34f4e132179b8a53dd60171b93cba8bed229
   sources:
     - "CIA, Rules of Professional Conduct (January 2024), Rules 2 and 3, Annotation 2-1, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
   open_findings: 1
@@ -51,6 +51,6 @@ Your partner says: "The formulas are the same in every province. Our people are 
 
 The present values are the same, but the law decides which benefits are valued and what must be paid. It sets minimum benefits, margins, amortization periods and what the report has to contain. A correct calculation of the wrong requirement is still wrong.
 
-A Fellow's designation shows that he passed the profession's exams. Rule 2 asks about the service being performed, and Annotation 2-1 ties the standards to the jurisdiction in which the service is rendered. The cost of a reviewer is also small beside the cost of refiling four reports.
+A Fellow's designation shows that he passed the profession's exams. Rule 2 asks whether he is qualified for the service being performed, and here that is a valuation under Québec's rules. The cost of a reviewer is also small beside the cost of refiling four reports.
 
 Source: Canadian Institute of Actuaries, [Rules of Professional Conduct](https://www.cia-ica.ca/publications/223164e/) (January 2024), Rules 2 and 3; Actuarial Notes, *Qualification Standard*.

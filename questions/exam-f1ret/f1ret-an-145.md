@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Normal+Cost
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:6125e032351767dc9135e6723d5378713738dbdb0b7eb085b8cf146eb2da3aeb
+  content_hash: sha256:cf4536069e0b08ac6b6a48976ce56eeb2a9692f9f0de72f2ceeb6b47c925b99c
   sources:
     - "SOA, Exam RET 201 curated past exam solutions, RETFRC Spring 2023 Q5, pp. 39-40 (aggregate), sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
     - "Ontario Regulation 909 under the Pension Benefits Act, ss. 13(2.1) and 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
@@ -76,4 +76,4 @@ The report has to give the contribution rate and the normal cost from the plan's
 
 The aggregate method never shows an accrued liability, so a reader can't tell from it how well the plan is funded today. The rules on special payments also start from a going-concern unfunded liability, and this method doesn't produce one.
 
-Source: Actuarial Notes, *Aggregate Cost Method*; Ontario [Regulation 909](https://www.ontario.ca/laws/regulation/900909), subsection 13(2.1).
+Source: Actuarial Notes, *Aggregate Cost Method*; Ontario [Regulation 909](https://www.ontario.ca/laws/regulation/900909), subsection 14(8.1).

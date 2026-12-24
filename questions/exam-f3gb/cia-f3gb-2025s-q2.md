@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:16f59de755e3ca99d3a75bd4ce283d6759d5f0bb8263bebae483a37e5b0dcffe
+  content_hash: sha256:7225c8e4fd500da8c11b01c79ce2cf8b118faf98396e9aeef5c144d28aeedeae
   sources: []
   open_findings: 0
   open_critical: 0
@@ -169,6 +169,46 @@ The reserve calculated in ii. is therefore the most appropriate. Its amount is 2
 > La réserve calculée en ii. s'appuie sur les données disponibles et tient compte des circonstances, par exemple la pandémie et la récente décroissance des ventes. Il faut toutefois être prudent avec la décroissance des ventes et déterminer si cette tendance est permanente. Si elle ne l'est pas, les résultats pourraient devoir être ajustés pour en tenir compte. Il serait également possible d'ajouter une provision défavorable.
 >
 > La réserve calculée en ii. est donc la plus appropriée. Son montant est de 282 774 \$, auquel nous pourrions ajouter une provision pour écart défavorable afin de tenir compte de l'incertitude.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(ii) Chain-ladder IBNR**
+
+**Step 1. The development factors.** Each one is a period's cumulative reported claims divided by its figure six months earlier.
+
+| Incurred | 6 to 12 | 12 to 18 | 18 to 24 |
+|:---|---:|---:|---:|
+| 2020-H1 | 1.1605 | 1.0782 | 1.0346 |
+| 2020-H2 | 1.3051 | 1.0933 | 1.0200 |
+| 2021-H1 | 1.3424 | 1.0576 | 1.0489 |
+| 2021-H2 | 1.2805 | 1.0860 | 1.0420 |
+| 2022-H1 | 1.2525 | 1.1389 | 1.0016 |
+| 2022-H2 | 1.2141 | 1.0868 | 1.0229 |
+| 2023-H1 | 1.1775 | 1.1024 | 1.0121 |
+| 2023-H2 | 1.1850 | 1.0673 |  |
+| 2024-H1 | 1.1973 |  |  |
+| **Selected** | **1.1866** | **1.0849** | **1.0121** |
+
+**Step 2. The selection.** I use the simple average of the periods incurred from 2023-H1 on.
+
+- Claims incurred in 2020-H2, 2021-H1 and 2021-H2 were submitted late, which pushed the first factor as high as 1.3424. The delays were over by the end of 2022, so periods incurred in 2023 and later are the first that are free of them from start to finish.
+- 2020-H1 is left out because its later claims were reported during the delays. The 2022 periods are left out because the delays were still ending.
+- A simple average gives each half-year the same say. The volumes are close, so weighting by claims would change little.
+- There is no development after 24 months, as the question states, so periods up to 2023-H1 need no IBNR.
+- No adjustment is made for falling sales. The method starts from the claims reported for each period, so a smaller block already shows up in them.
+
+**Step 3. The estimate.**
+
+| Incurred | Reported | Factor to 24 months | Expected total | IBNR |
+|:---|---:|---:|---:|---:|
+| 2023-H2 | 927,489 | 1.0121 | 938,755 | 11,266 |
+| 2024-H1 | 826,527 | 1.0980 | 907,559 | 81,032 |
+| 2024-H2 | 628,764 | 1.3029 | 819,240 | 190,476 |
+| **Total** | | | | **282,774** |
+
+The chain-ladder IBNR is **\$282,774**.
+
+**How firm it is.** The average of every factor in the triangle would give \$359,670. Leaving out only the three periods incurred during the delays would give \$321,338. The selected 18-to-24-month factor of 1.0121 rests on a single period, and 67% of the IBNR comes from 2024-H2, which has only six months of reports. Both should be watched as later claims are reported. The figure is a best estimate before discounting and before a risk adjustment.
 
 ## Part b (1 point)
 

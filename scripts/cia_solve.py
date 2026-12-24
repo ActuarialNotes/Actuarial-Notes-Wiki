@@ -344,6 +344,43 @@ def f2gb_2025_q10d(text: str) -> dict:
             "over": shown[2] - iit, "mtar": balance["Actuarial reserves"][2] + balance["ERR reserve"][2]}
 
 
+# ─── Solvers: F3GB April 2025 ─────────────────────────────────────────────────
+
+def f3gb_2025_q2a(text: str) -> dict:
+    """Chain-ladder IBNR from the half-year triangle, on the periods incurred after the pandemic's delays."""
+    rows = [(r[0], [number(c) for c in r[1:] if number(c) is not None])
+            for r in table_with(text, "Cumulative reported claims") if re.match(r"20\d\d-H[12]$", r[0])]
+    names = [n for n, _ in rows]
+    links = [{n: v[k + 1] / v[k] for n, v in rows if len(v) > k + 1} for k in range(3)]
+
+    def ibnr(keep: set[str]) -> tuple[list[float], list[float]]:
+        """The simple average of each column's factors over `keep`, and each open period's unreported claims."""
+        f = [sum(x for n, x in col.items() if n in keep) / sum(n in keep for n in col) for col in links]
+        out = []
+        for _, v in rows:
+            if len(v) < 4:
+                cdf = 1.0
+                for k in range(len(v) - 1, 3):
+                    cdf *= f[k]
+                out.append(v[-1] * (cdf - 1))
+        return f, out
+
+    recent = {n for n in names if n >= "2023"}
+    f, open_ = ibnr(recent)
+    lines = ["| Incurred | 6 to 12 | 12 to 18 | 18 to 24 |", "|:---|---:|---:|---:|"]
+    lines += ["| " + " | ".join([n] + [f"{c[n]:.4f}" if n in c else "" for c in links]) + " |" for n in names if n in links[0]]
+    lines.append("| **Selected** | " + " | ".join(f"**{x:.4f}**" for x in f) + " |")
+    cdf = [f[2], f[1] * f[2], f[0] * f[1] * f[2]]
+    est = ["| Incurred | Reported | Factor to 24 months | Expected total | IBNR |", "|:---|---:|---:|---:|---:|"]
+    for (n, v), c, u in zip([r for r in rows if len(r[1]) < 4], cdf, open_):
+        est.append(f"| {n} | {v[-1]:,.0f} | {c:.4f} | {v[-1] + u:,.0f} | {u:,.0f} |")
+    est.append(f"| **Total** | | | | **{sum(open_):,.0f}** |")
+    delayed = {"2020-H2", "2021-H1", "2021-H2"}
+    return {"factors": "\n".join(lines), "estimate": "\n".join(est), "ibnr": sum(open_), "f1": f[0], "f2": f[1], "f3": f[2],
+            "all": sum(ibnr(set(names))[1]), "undelayed": sum(ibnr(set(names) - delayed)[1]),
+            "peak": max(links[0].values()), "share": open_[-1] / sum(open_)}
+
+
 # ─── Solvers: F3RET April 2025 ────────────────────────────────────────────────
 
 def f3ret_2025_q4e(text: str) -> dict:
@@ -447,6 +484,7 @@ SOLVERS = {
     "f1pc_2025_q8d": f1pc_2025_q8d,
     "f1ila_2025_q4b": f1ila_2025_q4b,
     "f2gb_2025_q10d": f2gb_2025_q10d,
+    "f3gb_2025_q2a": f3gb_2025_q2a,
     "f3ret_2025_q4e": f3ret_2025_q4e,
     "f3ret_2025_q7b": f3ret_2025_q7b,
     "f3ret_2025_q8b": f3ret_2025_q8b,

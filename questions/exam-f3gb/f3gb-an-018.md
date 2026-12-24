@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Capital+Management
   - Concepts/Reinsurance
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d38dd27707beb775732552f13ac5cb9f415f9729749d1a57d55eb105d34f0f69
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-018.md
 ---
 
 A group insurer expects its profit to be \$8 million below the target it gave investors. It holds capital of \$210 million against an internal target of \$180 million. Management is considering four actions before the year end:

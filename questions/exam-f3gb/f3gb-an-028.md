@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Premium+Allocation+Approach
   - Concepts/IBNR
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2e5d6ea21788c935d1d5c6172cecb43e56865f3558450e7b4c3e3e74f25dbd8e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-028.md
 ---
 
 An insurer sells individual stop-loss to employers that pay their own health claims. For each member it pays the claims above \$20,000 in the calendar year. A block of contracts runs from January 1 to December 31. The yearly premium is \$1,200,000, received in equal monthly amounts. The insurer uses the premium allocation approach.

@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Waiver+of+Premium
 answer: "C"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:dc010ca338470834bc6388b3683521c360618792ed1418b127af1aa38f78349e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-014.md
 ---
 
 In 2027, an actuary needs recovery and mortality rates for a block of waiver of premium claims. The insurer has some experience of its own. Two educational notes of the Canadian Institute of Actuaries (CIA) are on file:

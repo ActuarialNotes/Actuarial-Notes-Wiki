@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Post-Employment+Benefit
   - Concepts/Employee+Future+Benefit
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4259421e26943cb10d6bccd317d2c547b27dd794091a9f6d5a96d9b956710ddf
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-025.md
 ---
 
 An employer pays long-term disability benefits from its own money. The benefits don't depend on service. The liability for employees now disabled is \$3.0 million. The employer reports under IAS 19.

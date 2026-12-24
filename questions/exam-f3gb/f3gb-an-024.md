@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Employee+Future+Benefit
   - Concepts/Medical+Cost+Trend
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:290f2f03d78e086dd06e8e9f022b0cd342690fc5ead05ddebe8ec1fd23cab5db
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-024.md
 ---
 
 A Canadian company reports under International Financial Reporting Standards. It continues to pay for the health claims of employees on long-term disability, whatever their service, for up to three years. It has no insurance for this. An employee becomes disabled on 31 December 2026.

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:62ca3be11de5c617e18c6e733529a0fecf8c297acfdd65f3bb1cd9c30e7bb278
+  content_hash: sha256:8b2b73e5e18985e5e81061827922e409485d1f3d0d80351f88cb0a5b37a94afe
   sources: []
   open_findings: 0
   open_critical: 0
@@ -200,3 +200,15 @@ Increase cost sharing with insureds (through deductibles or coinsurance). This r
 > Augmenter le partage des coûts avec les assurés (via des déductibles ou de la coassurance). Cela risque de créer des insatisfactions et des enjeux légaux si ce n'est pas bien fait, mais peut diminuer considérablement les coûts de l'employeur.
 >
 > **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii) Recommendation.** ACME should increase cost sharing, and set the employer's share as a fixed dollar amount that ACME chooses whether to raise each year.
+
+- **It deals with the main risk.** The employer now pays 80% of a cost that grows with health care prices, with use and with how long retirees live. A fixed dollar amount leaves the growth above that amount with the members. A higher deductible or coinsurance alone would lower the cost but leave ACME with a share of its growth.
+- **It works for everyone in the plan.** Tighter eligibility would normally apply to future retirees only. It does nothing about the cost of members who have already retired or have already met age 55 with 10 years of service, which is where much of the obligation is likely to be. That makes it the weaker choice for a risk-averse company.
+- **It can be measured.** The change can be put into the accounting valuation before the purchase closes, so the risk department can see the lower obligation and a smaller sensitivity to the health cost trend.
+
+Some risk stays with ACME. Retirees may challenge the change, so counsel should review the plan documents, employee communications and any collective agreement before it is announced. Members may also be unhappy. Advance notice and a gradual phase-in would help. ACME should ask for a lower purchase price for the obligation as it stands, in case the change can't be made in full.
+
+Tighter eligibility for new hires can be added later as a second step. It would limit the obligation that builds up from then on.

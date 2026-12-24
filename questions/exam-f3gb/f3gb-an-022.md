@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Plan+Design
   - Concepts/Cost+Sharing
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:4420df69936192715a7273fd139bb231394c09a4387a4effe796ada493c6f6c7
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-022.md
 ---
 
 An employer's flexible benefit plan has a high health option with a price tag of \$2,000 a year. Each employee gets \$1,700 of flex credits. The employer will raise the credits by 3% a year. The high option's price tag follows its health cost trend, which is made up of 4% from higher prices and 4.8% from more use of services, or 9.0% a year in total.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Educational+Note
   - Concepts/IBNR
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:0e9cdeb922ce1ba9fb80b0c3867564aeadc06f1f339f5edfc715f54e348a6b95
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-013.md
 ---
 
 A group life insurer is losing business. Its monthly premium fell from \$1.00 million in October to \$0.85 million in November and \$0.70 million in December. The valuation actuary sets the liability for incurred but not reported (IBNR) claims at 31 December as 150% of December's premium.

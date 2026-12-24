@@ -1,0 +1,27 @@
+{
+ "q2a": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f3gb_2025_q2a",
+  "md": "**(ii) Chain-ladder IBNR**\n\n**Step 1. The development factors.** Each one is a period's cumulative reported claims divided by its figure six months earlier.\n\n{factors}\n\n**Step 2. The selection.** I use the simple average of the periods incurred from 2023-H1 on.\n\n- Claims incurred in 2020-H2, 2021-H1 and 2021-H2 were submitted late, which pushed the first factor as high as {peak:.4f}. The delays were over by the end of 2022, so periods incurred in 2023 and later are the first that are free of them from start to finish.\n- 2020-H1 is left out because its later claims were reported during the delays. The 2022 periods are left out because the delays were still ending.\n- A simple average gives each half-year the same say. The volumes are close, so weighting by claims would change little.\n- There is no development after 24 months, as the question states, so periods up to 2023-H1 need no IBNR.\n- No adjustment is made for falling sales. The method starts from the claims reported for each period, so a smaller block already shows up in them.\n\n**Step 3. The estimate.**\n\n{estimate}\n\nThe chain-ladder IBNR is **\\${ibnr:,.0f}**.\n\n**How firm it is.** The average of every factor in the triangle would give \\${all:,.0f}. Leaving out only the three periods incurred during the delays would give \\${undelayed:,.0f}. The selected 18-to-24-month factor of {f3:.4f} rests on a single period, and {share:.0%} of the IBNR comes from 2024-H2, which has only six months of reports. Both should be watched as later claims are reported. The figure is a best estimate before discounting and before a risk adjustment.",
+  "sources": []
+ },
+ "q3c": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii) Recommendation.** ACME should increase cost sharing, and set the employer's share as a fixed dollar amount that ACME chooses whether to raise each year.\n\n- **It deals with the main risk.** The employer now pays 80% of a cost that grows with health care prices, with use and with how long retirees live. A fixed dollar amount leaves the growth above that amount with the members. A higher deductible or coinsurance alone would lower the cost but leave ACME with a share of its growth.\n- **It works for everyone in the plan.** Tighter eligibility would normally apply to future retirees only. It does nothing about the cost of members who have already retired or have already met age 55 with 10 years of service, which is where much of the obligation is likely to be. That makes it the weaker choice for a risk-averse company.\n- **It can be measured.** The change can be put into the accounting valuation before the purchase closes, so the risk department can see the lower obligation and a smaller sensitivity to the health cost trend.\n\nSome risk stays with ACME. Retirees may challenge the change, so counsel should review the plan documents, employee communications and any collective agreement before it is announced. Members may also be unhappy. Advance notice and a gradual phase-in would help. ACME should ask for a lower purchase price for the obligation as it stands, in case the change can't be made in full.\n\nTighter eligibility for new hires can be added later as a second step. It would limit the obligation that builds up from then on.",
+  "sources": []
+ },
+ "q10a": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii) Adjusting the DLR model**\n\n**1. Termination rates.** The disability model can run on one combined termination rate, because the benefit stops whether the member recovers or dies. Split it into two rates for each age, gender and duration of disability:\n\n- a recovery rate, at which the waiver ends and nothing is paid\n- a mortality rate for disabled lives, at which the death benefit is paid\n\nSet each from Aurelia Life's own waiver claims where they are credible, or from a suitable table adjusted for local experience. If the waiver has a stricter definition of disability than the disability plan, lower the recovery rates. The provision for risk also changes direction for deaths. Lower recovery rates raise both liabilities, but higher mortality raises the waiver liability and lowers the disability liability.\n\n**2. Cash flows.** Take out the monthly disability income, its offsets for government benefits and its cost-of-living increases. For each month, put in:\n\n- the chance that the member is still disabled at the start of the month, times the chance of death in the month, times the life insurance in force, allowing for any reduction by age\n- expenses of managing the waiver and of paying the death claim\n- the expected cost of conversion to an individual policy when coverage ends or reduces, if the contract offers it\n\nThen discount these cash flows. Run the projection to the age at which the waiver ends, which may differ from the age at which disability income stops. Discount rates should suit the timing of the new cash flows, because death benefits are usually paid later than disability income.\n\nTest the new model on a few single claims worked by hand, and check that raising mortality raises the liability.",
+  "sources": [
+   {
+    "title": "Canadian Institute of Actuaries, Valuation of Group Life and Health Policy Liabilities (educational note, Document 226088, September 2026)",
+    "url": "https://www.cia-ica.ca/publications/226088e/",
+    "locator": "section 7.1.3"
+   }
+  ]
+ }
+}

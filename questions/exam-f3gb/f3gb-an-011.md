@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Group+Insurance
 answer: "A, D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:52e7d5751eb53ad500d0e68d438886d5f66c583816c526e85aef5eb4b2fabcfe
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-011.md
 ---
 
 A group insurer is deciding which coverages to value certificate by certificate instead of in aggregate. For which of these is a seriatim valuation most appropriate?

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Contractual+Service+Margin
 answer: "21.93"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:257f73733b3e86c07d7bbd48f0f243261593c544acb50a1565d2d21a97b6b78f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-016.md
 ---
 
 A group savings contract is measured with the variable fee approach. Its contractual service margin (CSM) is \$24.0 million at the start of the year. During the year:

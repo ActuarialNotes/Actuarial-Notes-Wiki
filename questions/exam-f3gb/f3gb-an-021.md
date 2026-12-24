@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Capital+Management
 answer: "A"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ce67c51fcd84bd39bb2c2b0c906150f5325fe5b2b75875115f796536ec8f8d39
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-021.md
 ---
 
 An insurer can expand one of its group lines by 20%. Profit and capital would both grow by 20%, at the same risk. The figures are after tax, in \$ millions:

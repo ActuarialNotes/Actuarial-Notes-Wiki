@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Financial+Arrangement
   - Concepts/Premium+Allocation+Approach
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ff7a48bbe03c8d0e64c12e30dfdebbaeecf4c023daed71e0e5532dd6f58303d4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-017.md
 ---
 
 An insurer has a large disability contract with refund accounting. It renews every year. The refund agreement returns the group's experience surplus and credits interest on the reserves held for the group. The insurer declares the rate each December for the year just ended, "having regard to the performance of its general account".

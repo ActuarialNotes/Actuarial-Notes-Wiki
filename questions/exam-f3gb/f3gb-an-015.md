@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/IFRS+17
 answer: "E"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:be86e9439a2122b3377232b63b081939095b972d3d842dd171d76fe45b8d134a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-015.md
 ---
 
 A group insurer issues or holds the contracts below. Each has been judged to be within the scope of IFRS 17. Which one is measured with the variable fee approach?

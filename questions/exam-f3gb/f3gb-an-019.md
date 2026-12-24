@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Earnings+Quality
   - Concepts/Asset+Allocation
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e94544e54d00f4f9322a810e611f7923c0ae9cbb34161901d4ce1258a6b65867
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-019.md
 ---
 
 An insurer's group division reports a profit after tax of \$24 million. That includes \$7 million from a one-time change in a reserve assumption. The division uses \$160 million of capital, and shareholders require 10% a year for its risk.

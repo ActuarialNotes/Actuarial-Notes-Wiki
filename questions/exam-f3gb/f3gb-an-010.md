@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Canadian+Asset+Liability+Method
   - Concepts/Group+Insurance
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b5eb6a9c5aeb2a17aa716124cbc449b295b13114662af598563cc29dfd1359d4
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-010.md
 ---
 
 This question is set at 31 December 2021, when Canadian insurers valued their liabilities with the Canadian Asset Liability Method (CALM).

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/IBNR
 answer: "B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:8d28df0dcbe98407170e704d322f66e8cc7125e6ac1efc528a55de40028c72be
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-020.md
 ---
 
 Four group insurers each report profit \$5 million higher than last year. Which increase tells you least about next year's profit?

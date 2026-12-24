@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Interest-Crediting+Rate
   - Concepts/Asset-Liability+Management
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a26bb83a1f4269aa002fda10b5c1640dc6ff8535fd578a80bdba3dd48300db9c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-027.md
 ---
 
 A group insurer credits a \$10 million refund fund with the one-year market rate, but never less than 3%. The rate for the coming year is already known to be 3.4%. For the year after, an economic scenario generator gives five equally likely one-year rates:

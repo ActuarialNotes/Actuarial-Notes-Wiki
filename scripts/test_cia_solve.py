@@ -139,6 +139,29 @@ class F1ilaTest(unittest.TestCase):
             self.assertIn("stops before this point" if entry.get("partial") else "published no answer", out)
 
 
+class F3gbTest(unittest.TestCase):
+    """The F3GB April 2025 solutions on that bank's question files; no calculator engine needed."""
+
+    BANK = HERE.parent / "questions" / "exam-f3gb"
+
+    def text(self, n: int) -> str:
+        return S.question_text((self.BANK / f"cia-f3gb-2025s-q{n}.md").read_text(encoding="utf-8"))
+
+    def test_q2a_gives_the_ibnr_the_published_answer_goes_on_to_use(self) -> None:
+        r = S.f3gb_2025_q2a(self.text(2))
+        self.assertEqual(round(r["ibnr"]), 282_774)
+        self.assertGreater(r["all"], r["undelayed"])
+        self.assertGreater(r["undelayed"], r["ibnr"])
+
+    def test_every_written_solution_renders(self) -> None:
+        sidecar = HERE / "cia_solutions" / "cia-f3gb-april-2025-paper.json"
+        for key, entry in json.loads(sidecar.read_text(encoding="utf-8")).items():
+            warnings: list[str] = []
+            out = S.render(entry, self.text(int(key[1:-1])), key, warnings)
+            self.assertEqual(warnings, [], key)
+            self.assertIn("stops before this point" if entry.get("partial") else "published no answer", out)
+
+
 class F3retTest(unittest.TestCase):
     """The F3RET April 2025 solutions on that bank's question files; no calculator engine needed."""
 

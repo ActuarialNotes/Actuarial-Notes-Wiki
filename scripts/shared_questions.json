@@ -6106,12 +6106,6 @@
      "Asset-Liability Management"
     ]
    },
-   "cp312-ilalam-2020f-q3": {
-    "objective": "Asset and liability management",
-    "concepts": [
-     "Economic Scenario Generator"
-    ]
-   },
    "cp312-ilalam-2022s-q1": {
     "objective": "Asset and liability management",
     "concepts": [
@@ -6406,26 +6400,10 @@
      "Canadian Asset Liability Method"
     ]
    },
-   "gh201c-ghfvc-2020f-q3": {
-    "objective": "Benefit taxation",
-    "concepts": [
-     "Employee Life and Health Trust",
-     "Medical Cost Trend",
-     "Retiree Group Benefits"
-    ]
-   },
    "gh201c-ghfvc-2021f-q2": {
     "objective": "Insurance company financial reporting",
     "concepts": [
      "Life Insurance Company Taxation"
-    ]
-   },
-   "gh201c-ghfvc-2022f-q9": {
-    "objective": "Benefit taxation",
-    "concepts": [
-     "Taxation of Group Benefits",
-     "Premium Sales Tax",
-     "Premium Tax"
     ]
    },
    "gh201c-ghvrc-2023s-q1": {
@@ -6482,12 +6460,6 @@
     "concepts": [
      "Life Insurance Company Taxation",
      "Premium Tax"
-    ]
-   },
-   "ila201i-ilalfmc-2022s-q1": {
-    "objective": "Financial and capital management",
-    "concepts": [
-     "Economic Capital"
     ]
    },
    "ila201i-ilalfmc-2024s-q9": {

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Refund+Accounting
 answer: "1,480"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:109369e7436443b95cdda6987f8a5c41355bcbe7a21d0b5b1290678f0fb52f4e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-026.md
 ---
 
 A Canadian insurer is working out this year's taxable income from its group health business, in \$000:

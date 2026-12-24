@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Standards+of+Practice
 answer: "D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:811706de399f5d266409185c20ff0954acbc12c0962026d2603ff625b230f803
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-012.md
 ---
 
 A valuation actuary sets waiver of premium termination rates by a method that differs from the one described in a current educational note of the Canadian Institute of Actuaries (CIA). The block has unusual contract terms, and the actuary has recorded why the note's method doesn't fit. A peer reviewer writes: "The note must be followed. Change the method."

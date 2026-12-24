@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Taxation+of+Group+Benefits
 answer: "C, D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:89d0fc964afbc140e32e702f2e7177b38b10ebb1b63bff4638b0a4ecabbbd2ce
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f3gb/f3gb-an-023.md
 ---
 
 An employer outside Québec is reviewing how the Canada Revenue Agency would treat its flexible benefit plan. The plan offers group life insurance, dental insurance and cash. Which of these statements are right under Interpretation Bulletin IT-529?

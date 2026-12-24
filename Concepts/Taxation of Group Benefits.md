@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7b44c3cb14e1f06efebda0de95cb3c6fe8e8e1c7aef15eb7819c8409044caf50
+  content_hash: sha256:6f79eeba3370993a277c1a1c21bba3558347849f8b3ba59960e700d7cbc1b766
   sources:
     - "Justice Canada, Income Tax Act, ss. 6(1)(a), 6(1)(e.1), 6(1)(f), 6(4), 248(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, T4130, Employers' Guide: Taxable Benefits and Allowances, on group insurance, private health services plans and recreational facilities — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html"
@@ -37,7 +37,7 @@ The exemption for health and dental benefits applies to a **private health servi
 > > - The life and accidental death premiums are taxable: $20 + 5 = \$25$ a month, or $\$300$ a year.
 > > - The disability premium is not taxable, but the benefit would be.
 > > - The health and dental premium is not taxable under the federal rules, and neither are the benefits.
-> > - In Québec, the $\$150$ would be added to income for the provincial tax, making $\$175$ a month before tax on the premiums. Québec also counts the 9% tax on a premium as part of the benefit.
+> > - In Québec, the $\$150$ would be added to income for the provincial tax, making $\$175$ a month before tax on the premiums. Québec also counts its tax on the premium as part of the benefit.
 
 ## Disability income
 
@@ -62,7 +62,7 @@ Provinces tax the plan as well as the member.
 
 - [[Premium Tax|Premium tax]] is paid by insurers on insured premiums, and is passed on in the rate.
 - Ontario charges 8% retail sales tax on group insurance premiums, on contributions to funded plans, and on the benefits and certain payments of unfunded plans.
-- Québec charges a 9% tax on insurance premiums.
+- Québec taxes insurance premiums at 9% if they are paid up to December 31, 2026, and at 9.975% if they are paid after that date.
 
 An [[Self-Insurance#Administrative services only|ASO plan]] is therefore not free of sales tax in Ontario, although no premium is paid.
 

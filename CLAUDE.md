@@ -1254,7 +1254,7 @@ Other important `lib/` modules:
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
   each is promoted again once `--check` passes),
   `beta` (those twelve, Exams 6C, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
-  the CIA's F1PC, F2PC and F3PC,
+  the CIA's F1PC, F2PC, F3PC, F2ILA and F3ILA,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
   projects — and PCPA) or `development` (Exams 6U and 6T, the CIA's other requirements — and the **non-exam
@@ -2597,7 +2597,7 @@ compile — don't "clean up" the flagged code as dead.
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
   sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; a second agent's check verifies a question carrying them; F1PC, F2PC and F3PC are beta, each with the vault's own questions beside the paper's, `f1pc-an-<n>` …), the CIA's
   fourteen other solved 2025 papers (`exam-f1fie` … `exam-f3ret` and `exam-acia-capstone`, 136 questions, the same
-  converter and sidecars; all but F2PC and F3PC unverified and `development`) and `exam-7` /
+  converter and sidecars; F2PC, F3PC, F2ILA and F3ILA are fact checked and beta; the rest are `development`) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's

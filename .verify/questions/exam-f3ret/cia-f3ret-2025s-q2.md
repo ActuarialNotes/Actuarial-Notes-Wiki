@@ -75,3 +75,28 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Worked each part from the paper before reading our note; arithmetic recomputed; answers compared with the paper and sample solutions
 - sources_checked: CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707; CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix C, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: The English reads "0.48 billion", and the (i) label is there.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- date: 2026-12-24
+- resolves: F-003
+- status: resolved
+- note: The note limits the reinvestment loss to the bond and adds that lower rates raise the value of the pensions owed. Both are right.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The two changed sentences only (the 2d note and the translation of 2e); the comparison with the file last verified shows no other change. The four stress losses recomputed.
+- sources_checked: CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707; CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix C, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101

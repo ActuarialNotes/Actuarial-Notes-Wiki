@@ -13,12 +13,13 @@ wiki_link:
 answer: "1-C, 2-B, 3-D, 4-A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:cd52a6f6093251fd520672210f1c2b4634f59fd4851c1a4802c0526ca32fcee0
-  sources: []
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, ss. 4, 14, 18, 76 and 78, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-046.md

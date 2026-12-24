@@ -11,12 +11,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:cec098cbccfcf2f544c7505e668261df4ee2fe326b73d4bc7cbda5aa9e5ce1f6
-  sources: []
+  sources:
+    - "CAS Exam 9 Spring 2013, sample answers and examiner's report, Q15 (RAROC and EVA; the line with the higher EVA when only one can be chosen), sha256:8cad072030f7457e0220739fd8af1f74ce23873efd78efdd1d99021816131e75 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam9_13-9.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-045.md

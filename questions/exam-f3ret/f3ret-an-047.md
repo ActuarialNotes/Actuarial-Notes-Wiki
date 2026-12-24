@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Rating+Agency
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:bad7b757a653bc0ce440341882e991adc3ee0371f6e99fd2e180de5f46480322
-  sources: []
+  sources:
+    - "CIA, Second Revision to Educational Note: Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (December 2020), sections 2, 3 and 5, sha256:12b0446427564068f323022ae99bf37f14c86b40e35b3826b13e68ece8577cca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35779&fid=15959"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-047.md

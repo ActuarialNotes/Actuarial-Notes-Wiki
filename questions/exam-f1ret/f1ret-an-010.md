@@ -13,12 +13,13 @@ wiki_link:
   - Concepts/Vesting
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:78670896dc7c716f510f22f1067323dee66f7e8956957760e663045078c4abca
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 37 and 39, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/statute/90p08"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-010.md

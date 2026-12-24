@@ -27,3 +27,20 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Solved from the stem before the answer was read. Scope and each treatment read in the Standards.
 - sources_checked: CIA, Standards of Practice (April 1, 2026), paras. 4510.02, 4520.05, 4520.23 and 4520.24, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- date: 2026-12-24
+- resolves: F-001
+- status: resolved
+- note: Paragraph 4510.02 is listed. It names unregistered plans, retirement compensation arrangements and unfunded plans.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: The changed Source line only, against paragraph 4510.02.
+- sources_checked: CIA, Standards of Practice (April 1, 2026), paras. 4510.02, 4520.05, 4520.23 and 4520.24, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005

@@ -11,12 +11,13 @@ wiki_link:
 answer: "9.5"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:66ac11dd8e7b7275364203858b370d10e048802eacb3b88b39d952329ca8fc63
-  sources: []
+  sources:
+    - "Justice Canada, Pension Benefits Standards Regulations, 1985 (SOR/87-19), ss. 9(4), 9(13.1) and 9(13.2), sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-037.md

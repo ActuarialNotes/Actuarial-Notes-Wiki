@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Plan+Termination
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:528c0cb05ec0f43a30897891b967f3a48847c81b8de234064a38db22d71b4b59
-  sources: []
+  sources:
+    - "Justice Canada, Pension Benefits Standards Regulations, 1985 (SOR/87-19), ss. 2 and 9, sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-034.md

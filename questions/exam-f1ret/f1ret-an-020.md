@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:1b606dd53711ab116c33efade4d2e74d1c4a9e07d9ea3c5217b4a873e1d197fc
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 44, 67.2, 67.3 and 67.4, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/statute/90p08"
+    - "Ontario Regulation 287/11, Family Law Matters, valuation, application and transfer rules, sha256:aef34285b5175964bb7cbd9322b303d6439c1e36922c62a907fafde07b02c121 — https://www.ontario.ca/laws/regulation/110287"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-020.md

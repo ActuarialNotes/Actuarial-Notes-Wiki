@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:91821b58f68a3e745df486f59af174b4280eebde48c5e9be8abc9598284b0db2
-  sources: []
+  sources:
+    - "Justice Canada, Solvency Funding Relief Regulations (SOR/2006-275), ss. 6 to 8, sha256:a11f17db18788a5053c3da49e520f726f8511a79d0653a1037e6f3779eaaefab — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2006-275.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-039.md

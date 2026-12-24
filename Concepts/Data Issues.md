@@ -1,17 +1,23 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret2
-  content_hash: sha256:af53a8d8afaf7ae78b6fd73df39f51ada4f779626729f9077c4c80647b985c54
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:6cce84ba8257ec4941b39e3dfe1ef88de24063953ac63a5adfbd107fd55ec874
   sources:
     - "CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
     - "OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6.2.2.1, 6.2.4 and 6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, operational risk, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
     - "OSFI, Preparation of Actuarial Reports for Defined Benefit Pension Plans, section 2.5 Membership Data, pp. 10-12, sha256:666119c19415cf15724f6cbd8a8ad85ffac2f582a5025f786ba5e8751e6192cc — https://www.osfi-bsif.gc.ca/en/print/pdf/node/1432"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques, ch. 3, printed p. 37, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Shapland, Using the ODP Bootstrap Model, sections 4.1, 4.4, 4.5 and 4.8, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "ASOP No. 23, Data Quality, sections 3.4 and 4.1, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — http://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "R for Data Science (2e), ch. 10, sections 10.3.2 and 10.4, sha256:1edf5006ba82f2930a7b32b68561e4ae7b4461b8ad6de8164a196b340e90a3bd — https://r4ds.hadley.nz/EDA.html"
+    - "R for Data Science (2e), Missing values, sha256:0db025e8dc9fa9f2a9e38fc896f3336b1f055b1064e464c1fc957b477a535aa6 — https://r4ds.hadley.nz/missing-values.html"
+    - "R for Data Science (2e), Joins, sha256:dc4e0029ab4bc98d86d20fa803cd06efbef366d884b5c65175a951dcbea9c0ef — https://r4ds.hadley.nz/joins.html"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Data Issues.md
 ---
@@ -75,7 +81,7 @@ An [[Enterprise Risk Management|ERM]] model draws on policy, claim and asset fil
 Risk models bring further problems of their own:
 
 - **Few extreme events.** The capital depends on the tail, and the insurer's own data may hold no pandemic or mass lapse. Industry data, scenarios and judgment fill the gap.
-- **Data that doesn't line up.** Correlations between risks need data for the same dates and the same business, and departments often store them differently.
+- **Data that doesn't line up.** Correlations between risks need data for the same dates and the same business, and two departments may store them differently.
 - **New risks.** Little data exists on cyber or climate risk. OSFI's Guideline B-15 allows other sources or reasonable proxies where climate data has gaps.
 - **Old experience.** Lapses recorded while interest rates were steady say little about lapses after a sharp rise.
 
@@ -92,12 +98,16 @@ Risk models bring further problems of their own:
 
 A pension plan keeps records for each member over decades, often through several employers and computer systems. CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) lists inaccurate member data on service, salary, hours worked and beneficiaries among a plan's operational risks, with errors in calculating contributions and benefits.
 
-The actuary's usual checks are:
+[OSFI's guide](https://www.osfi-bsif.gc.ca/en/print/pdf/node/1432) for the actuarial reports of federal plans makes the actuary responsible for data that are sufficient and reliable. Section 2.5 asks the report for two things:
 
-1. a count of the members that starts from the last valuation, adds the new members and takes off those who left, retired or died
-2. a comparison of contributions and pensions paid with the fund's financial statements
-3. a search for impossible or unlikely values, such as a date of hire before a date of birth
-4. a comparison of each member's birth date, service and salary with the previous file.
+1. a reconciliation of the members, by category, with those of the last report
+2. the tests done on the accuracy of the data.
+
+It leaves the choice of tests to the actuary. Examples are:
+
+- comparing contributions and pensions paid with the fund's financial statements
+- searching for impossible or unlikely values, such as a date of hire before a date of birth
+- comparing each member's birth date, service and salary with the previous file.
 
 > [!example]- What does a default birth date do to this liability? {Example}
 > A plan with liabilities of $\$230$ million has 60 pensioners with no birth date. The system fills in 1 January 1900. Their pensions average $\$6{,}000$ a year, and an annuity of 1 for pensioners like them is worth 11.5.

@@ -11,13 +11,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:a441a5a058402f0eb700bb6e1b5bafeff1006a81bd73b9f16e525a960b251938
-  sources: []
-  open_findings: 0
+  sources:
+    - "Goldburd, Khare, Tevet and Guller, Generalized Linear Models for Insurance Rating, 2nd ed., section 4.3, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-046.md
 ---

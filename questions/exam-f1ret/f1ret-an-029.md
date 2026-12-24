@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:4fb1bafd599574463e6d5251fc4cb09e4bc038cc94318ddb25bbeea24ce3e407
-  sources: []
+  sources:
+    - "Justice Canada, Pension Benefits Standards Regulations, 1985 (SOR/87-19), ss. 6 and 7.1, Schedule III, ss. 9, 11 and 16, sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
+    - "Justice Canada, Pension Benefits Standards Act, 1985, s. 8, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-029.md

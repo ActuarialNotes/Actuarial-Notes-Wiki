@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Letter+of+Credit
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f227e3b9653c449a0a201a1de4b15129a819befac6827bfba388bb6a8271f5a7
-  sources: []
+  sources:
+    - "Justice Canada, Solvency Funding Relief Regulations (SOR/2006-275), ss. 6 to 8 and s. 19, sha256:a11f17db18788a5053c3da49e520f726f8511a79d0653a1037e6f3779eaaefab — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2006-275.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-038.md

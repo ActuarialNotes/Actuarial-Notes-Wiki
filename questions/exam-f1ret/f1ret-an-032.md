@@ -11,12 +11,13 @@ wiki_link:
 answer: "92.4"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:b5c4ec2b58637b740e75d737d038ba9c6b64576b701d78be588657b99811aaea
-  sources: []
+  sources:
+    - "Québec, Regulation respecting supplemental pension plans (chapter R-15.1, r. 6), s. 60.6 — https://www.legisquebec.gouv.qc.ca/en/document/cr/R-15.1,%20r.%206"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-032.md

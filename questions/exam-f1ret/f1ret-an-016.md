@@ -12,12 +12,13 @@ wiki_link:
 answer: "16500"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:24e08bc7842c27e9a8bde352677b8dfd241a31a842d3770f3a6fae9c393bee36
-  sources: []
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, Schedule 1.1, s. 6, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-016.md

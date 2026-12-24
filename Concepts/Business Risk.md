@@ -1,13 +1,21 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret2
-  content_hash: sha256:e44396322a7092dfed30461a0dccd82365d6ef58b7d29ca6a9f87b2502970873
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:f8ac174f0292adfdafeddba4df3a6dd8a2b3ba539baf2a64dc6abe41f64a95af
   sources:
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, plan sponsor and strategic risks, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
-  open_findings: 2
+    - "CAS Exam 7 Spring 2014 examiners' report, Q25, PDF pp. 95-96, sha256:2caeacb1b71970f0958ebaf5a56fb6a822eaa9d16d6d738888a310d19c1339ae — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam7_14-7.pdf"
+    - "CAS Exam 7 Spring 2015 examiners' report, Q28, PDF pp. 97-98, sha256:b3ff9352d93b7aeaa7ffe531de52bc928e635bd72fae89247fb310580c99a568 — https://www.casact.org/sites/default/files/2021-03/15-7.pdf"
+    - "CAS Exam 7 Spring 2016 examiner's report, Q22, Q27 and Q28, PDF pp. 90-105, sha256:e07f38dd81edc9715ef2528c1861e75c609c85b598b51b723d665cf63b745b84 — https://www.casact.org/sites/default/files/2021-03/16-7.pdf"
+    - "CAS Exam 7 Spring 2017 examiner's report, Q24 and Q25, PDF pp. 93-98, sha256:c32697af25fff52e2c5e1e49de12dacd66662b78644bbb28fba827da035c03c4 — https://www.casact.org/sites/default/files/2021-01/17-7.PDF"
+    - "Feldblum, Underwriting Cycles and Business Strategies, PCAS 2001, sha256:02e494fce1810157e17d5f634338c6f803d29536b990661173966bd38c90faa1 — https://www.casact.org/sites/default/files/database/proceed_proceed01_01175.pdf"
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "CAS Exam 7 Spring 2018 examiner's report, Q24, PDF pp. 106-107, sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
+    - "CAS Exam 7 Spring 2019 examiner's report, Q21, PDF pp. 93-94, sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Business Risk.md
 ---
@@ -41,7 +49,7 @@ The multiplier $A/E$ is **financial (leverage) risk**, which converts business r
 
 ## Strategic risk
 
-Broadly, business risk is the total risk to the plan from every source in the [[Risk Taxonomies|taxonomy]]. Narrowly, it is the *strategic* category: competition, shifts in demand, the underwriting cycle, regulatory and political change, reputation, technology, and simply choosing the wrong plan. Strategic risk is the risk of choosing the wrong strategy, whereas [[Operational Risk|operational risk]] is the risk of failing to carry out the chosen one. For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.
+Broadly, business risk is the total risk to the plan from every source in the [[Risk Taxonomies|taxonomy]]. Narrowly, it is the *strategic* category: competition, shifts in demand, the underwriting cycle, regulatory and political change, reputation, technology, and simply choosing the wrong plan. It includes industry risk, such as overcapacity, competitor risk, such as a rival's predatory pricing, stagnation and damage to the brand. Strategic risk is the risk of choosing the wrong strategy, whereas [[Operational Risk|operational risk]] is the risk of failing to carry out the chosen one. For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.
 
 ## Strategic risk at a life insurer
 
@@ -107,9 +115,9 @@ The asset mix can also be tilted against the cycle to smooth earnings. In a soft
 
 There are three approaches to modelling the cycle.
 
-**Soft approaches** rest on judgment. In **competitor analysis**, information from trade publications, rate filings, agents and financial statements is combined to see whether an unusually large number of competitors look financially distressed, or unusually profitable, which signals a turn in the cycle. **Scenario testing** writes out descriptions of possible future states of the insurance environment, to prepare management to think through its responses.
+**Soft approaches** rest on judgment. In the **Delphi method**, experts answer a questionnaire, see the combined answers, and revise their own or explain why they disagree, until they reach a consensus. In **competitor analysis**, information from trade publications, rate filings, agents and financial statements is combined to see whether an unusually large number of competitors look financially distressed, or unusually profitable, which signals a turn in the cycle. **Scenario testing** writes out descriptions of possible future states of the insurance environment, to prepare management to think through its responses.
 
-**Technical approaches** are time-series models of an industry measure such as the combined ratio. In the **general factor model**, a latent market factor $Z_t$ follows its own autoregression, which is
+**Technical approaches** are time-series models of an industry measure such as the combined ratio. An **autoregressive model** of order $n$ projects the ratio from its last $n$ values, usually two or three, plus a random disturbance. In the **general factor model**, a latent market factor $Z_t$ follows its own autoregression, which is
 
 > $$Z_t = a + b\,Z_{t-1} + \sigma\,\varepsilon_t$$
 
@@ -125,7 +133,7 @@ The observed combined ratio $X_t$ depends on its gap from the factor's previous 
 
 **Behavioral (econometric) approaches** are the middle ground. Individual components of the process, namely capital, the supply of insurance, the demand for it and profit flows, are built on economic and behavioral theory, and their interactions determine the equilibrium price and quantity. Like a soft approach, an econometric model builds in the structural and human factors behind the cycle and needs a large quantity and variety of data. Like a technical model, it uses mathematical formalism and can be tested for statistical validity.
 
-In the behavioral model, profits and capital infusions raise industry capital, and losses, shocks and exits lower it. More capital means more capacity, so the supply curve shifts out. Customers who value a lower probability of default also demand more from better-capitalized insurers, so demand shifts out too, usually by less. Varying the key inputs (capital, shock events, inflation, capital flows) and re-solving for where the curves cross traces out the price path and its turns. When both curves shift, the effect on one of price or quantity can typically be determined but not on both. After an industry-wide capital infusion moves both curves out, the equilibrium quantity rises, while the equilibrium price may rise or fall depending on the relative size of the two shifts.
+In the behavioral model, profits and capital infusions raise industry capital, and losses, shocks and exits lower it. More capital means more capacity, so the supply curve shifts out. Customers who value a lower probability of default also demand more from better-capitalized insurers, so demand shifts out too. Varying the key inputs (capital, shock events, inflation, capital flows) and re-solving for where the curves cross traces out the price path and its turns. When both curves shift, the effect on one of price or quantity can typically be determined but not on both. After an industry-wide capital infusion moves both curves out, the equilibrium quantity rises, while the equilibrium price may rise or fall depending on the relative size of the two shifts.
 
 ## Planning: the bridging model and scenario planning
 

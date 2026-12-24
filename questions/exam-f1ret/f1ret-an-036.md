@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Funding+Relief
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:a92a879a15883e28629dd54413703a882fc822b712868b36783e44a9de10a218
-  sources: []
+  sources:
+    - "Alberta Treasury Board and Finance, Interpretive Guideline 07, Solvency Reserve Account, withdrawals and plan terms, sha256:ae53fc0c95581c82ca2abb42078cc5198c5a7d9a1aecc4e63a596eb8734cd5a0 — https://open.alberta.ca/dataset/623fa691-3296-4bf4-ae01-ebd3cd657f99/resource/df63ea14-3bb8-4813-9bb2-68b54f7085ef/download/ig-07-solvency-reserve-account.pdf"
+    - "Justice Canada, Pension Benefits Standards Regulations, 1985 (SOR/87-19), ss. 9(13.1) and 9(13.2), sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-036.md

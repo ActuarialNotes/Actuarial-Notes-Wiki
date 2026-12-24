@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Pension+Regulatory+Filings
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:61a6b52c11105d235dc0b0d9f8b61b0e440b997c8f4673f7de2939513bd4266c
-  sources: []
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, ss. 14, 16.1 and 18, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-047.md

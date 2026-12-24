@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Pension+Investment+Rules
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:cf08dd54da5d7b2b4fa64cdd9e49cd4608c480d3aad518617c0a67d52cd11e6d
-  sources: []
+  sources:
+    - "Québec, Supplemental Pension Plans Act (chapter R-15.1), ss. 130 to 138 — https://www.legisquebec.gouv.qc.ca/en/document/cs/R-15.1"
+    - "Québec, Regulation respecting supplemental pension plans (chapter R-15.1, r. 6), s. 60.6 — https://www.legisquebec.gouv.qc.ca/en/document/cr/R-15.1,%20r.%206"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-031.md

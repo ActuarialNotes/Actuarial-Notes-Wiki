@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Funding+Relief
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:4c899c67ae750e84109a989c26eac2feb2c410b6be93af43255ff7c22825ea1e
-  sources: []
+  sources:
+    - "Québec, Supplemental Pension Plans Act (chapter R-15.1), ss. 119, 130 to 138 and 142 to 146 — https://www.legisquebec.gouv.qc.ca/en/document/cs/R-15.1"
+    - "Québec, Regulation respecting supplemental pension plans (chapter R-15.1, r. 6), s. 60.6 — https://www.legisquebec.gouv.qc.ca/en/document/cr/R-15.1,%20r.%206"
+    - "Ontario Regulation 909 under the Pension Benefits Act, ss. 1.3.2 and 5, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-033.md

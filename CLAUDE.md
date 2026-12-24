@@ -2177,7 +2177,9 @@ Other important `lib/` modules:
   (`pacing`); a quiz's score **by difficulty** (`scoreByDifficulty`, `difficultyHeadline`), which
   no screen draws since the results were rebuilt (its one caller, `ConceptCoverageSection`, is
   unused; Today's Analytics screen reads only the module's `DIFFICULTY_LABEL`); and the
-  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **Biggest win**
+  **what to do about it**, `lib/analyticsInsights.ts` (pure and tested): the **one question** the
+  overlay leads with, above the figures (`focusQuestion`, `components/today/FocusQuestion.tsx`;
+  every Practice button in Analytics starts one question, never a set), the **Biggest win** it is drawn from
   (`biggestWin`: a section's marks lost shared among the concepts its misses were on; its misses
   also go first in Today's Fix mistakes, `winConcept` → `focusFirst` in `useTodaySession`), the
   questions *Missed more than once*, the slowest answers, and a section's **Learning Objectives**

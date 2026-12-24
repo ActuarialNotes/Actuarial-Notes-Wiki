@@ -776,7 +776,7 @@ export default function Dashboard() {
                   ) : trends && answerRows && accuracyPct !== null && examLabel ? (
                     <div className="flex flex-col gap-3" data-testid="today-analytics-panel">
                       <div className="flex items-center justify-between gap-4">
-                        <h2 className="text-xl font-bold">Biggest win</h2>
+                        <h2 className="text-xl font-bold">Your next question</h2>
                         <button
                           type="button"
                           onClick={() => setOverlay('analytics')}

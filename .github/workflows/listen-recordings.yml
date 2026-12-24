@@ -1,0 +1,109 @@
+name: Listen Recordings
+
+# Records concept pages in the podcast's voices for the Listen view, which plays
+# them to Pro readers (docs/listen-recordings.md): `sync` in
+# quiz/scripts/listen-recording.mjs, with Kokoro-82M on the runner's CPU, into
+# the public `listen` bucket.
+#
+#   • Nightly: every concept on a Pro reader's plan over the next 7 days, soonest
+#     first, then the rest of the vault, until the time or the storage runs out.
+#   • By hand: Actions → Listen Recordings → Run workflow.
+#
+# The storage limit counts every bucket in the project. It is 950 MB, inside
+# Supabase's free 1 GB, unless the repository variable LISTEN_STORAGE_MB says
+# otherwise; the whole vault needs about 2.3 GB for its pages alone.
+on:
+  schedule:
+    - cron: '47 15 * * *'
+  workflow_dispatch:
+    inputs:
+      concepts:
+        description: 'Record only these concepts (comma-separated); blank = plans, then the whole vault'
+        required: false
+        default: ''
+      budget:
+        description: 'Minutes of recording before stopping'
+        required: false
+        default: '300'
+
+# One run at a time: two writing the list of recorded pages would drop each other's.
+concurrency:
+  group: listen-recordings
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  KOKORO_RELEASE: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  KOKORO_MODEL_SHA256: 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5
+  KOKORO_VOICES_SHA256: bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: quiz
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quiz/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kokoro
+        run: |
+          # onnx adds the duration output the word timings are read from (podcast_tts_kokoro.py).
+          python -m pip install --quiet kokoro-onnx==0.6.1 soundfile==0.14.0 onnx==1.23.2
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Cache the Kokoro model
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0-${{ env.KOKORO_MODEL_SHA256 }}
+
+      - name: Download the Kokoro model
+        run: |
+          mkdir -p ~/kokoro && cd ~/kokoro
+          [ -f kokoro-v1.0.onnx ] || curl -sSLf -o kokoro-v1.0.onnx "$KOKORO_RELEASE/kokoro-v1.0.onnx"
+          [ -f voices-v1.0.bin ] || curl -sSLf -o voices-v1.0.bin "$KOKORO_RELEASE/voices-v1.0.bin"
+          echo "$KOKORO_MODEL_SHA256  kokoro-v1.0.onnx" | sha256sum -c -
+          echo "$KOKORO_VOICES_SHA256  voices-v1.0.bin" | sha256sum -c -
+
+      - name: Record
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          # The project ref is what deploy-functions.yml already uses; with no
+          # SUPABASE_URL secret, the URL is built from it.
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PODCAST_PYTHON: python
+          CONCEPTS: ${{ inputs.concepts }}
+          BUDGET: ${{ inputs.budget || '300' }}
+          LIMIT_MB: ${{ vars.LISTEN_STORAGE_MB || '950' }}
+        run: |
+          export KOKORO_MODEL="$HOME/kokoro/kokoro-v1.0.onnx" KOKORO_VOICES="$HOME/kokoro/voices-v1.0.bin"
+          if [ -z "$SUPABASE_URL" ] && [ -n "$SUPABASE_PROJECT_REF" ]; then
+            export SUPABASE_URL="https://$SUPABASE_PROJECT_REF.supabase.co"
+          fi
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::error::Missing secrets: set SUPABASE_PROJECT_REF (or SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          if [ -n "$CONCEPTS" ]; then
+            node scripts/listen-recording.mjs sync --concepts "$CONCEPTS" --budget-minutes "$BUDGET" --limit-mb "$LIMIT_MB"
+          else
+            node scripts/listen-recording.mjs sync --plans --all --budget-minutes "$BUDGET" --limit-mb "$LIMIT_MB"
+          fi

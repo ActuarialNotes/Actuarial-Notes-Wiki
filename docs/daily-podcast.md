@@ -84,7 +84,10 @@ Once the voice can be generated per reader (ElevenLabs, below), a personal intro
 refresher from this index, and adds two things the recorder makes beside them: each concept's
 worked example (`example/<slug>`, `examplePieces`) and a class's seven fixed sentences
 (`CLASS_BRIDGES`, `bridge/class-…`). `sync --kinds brief,refresher,example` limits a run to those
-kinds; `script "<Concept>" --example` prints an example's script.
+kinds; `script "<Concept>" --example` prints an example's script. **The workflow leaves examples
+out** (2026-12-24): `parsePodcastIndex` skips `example/` keys, so the app never saw one and every
+run recorded the same ones again, about 190 MB pruned a day later. To give classes their examples,
+accept the key there, drop `--kinds` from the workflow, and have about 500 MB of storage free.
 
 ## How it is built
 

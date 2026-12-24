@@ -5,6 +5,7 @@ import { Block } from '@/components/wiki/ListenText'
 import { useMathHtml } from '@/hooks/useMathHtml'
 import { useListenSpeech } from '@/hooks/useListenSpeech'
 import { useListenRecording } from '@/hooks/useListenRecording'
+import { useSubscription } from '@/hooks/useSubscription'
 import { listenSlug } from '@/lib/listenNarration'
 import { listenRate, setListenRate, setListenReading } from '@/hooks/useListenCarry'
 import { unlockListen } from '@/lib/listenUnlock'
@@ -36,7 +37,9 @@ export function ListenView({ markdown, recordingFor, spotlight }: Props) {
   // The speed the last page was read at, so paging on keeps it.
   const [rate, setRate] = useState(listenRate)
   const [rateDraft, setRateDraft] = useState(listenRate)
-  const recording = useListenRecording(recordingFor ? listenSlug(recordingFor) : undefined, segments)
+  // The recorded voice (the podcast's) is part of Pro.
+  const { isPro, loading: planLoading } = useSubscription()
+  const recording = useListenRecording(recordingFor && isPro ? listenSlug(recordingFor) : undefined, segments)
   const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward, jumpTo } = useListenSpeech(
     segments,
     rate,
@@ -48,9 +51,9 @@ export function ListenView({ markdown, recordingFor, spotlight }: Props) {
   const mathHtml = useMathHtml(tokens)
 
   // Auto-play from the top whenever the concept (its segments) changes — once
-  // we know whether it has a recorded voice-over, so the live voice never
-  // starts only to be swapped out.
-  const checking = recording.status === 'checking'
+  // we know the reader's plan and whether the page has a recorded voice-over,
+  // so the live voice never starts only to be swapped out.
+  const checking = planLoading || recording.status === 'checking'
   useEffect(() => {
     if (checking) return
     play()

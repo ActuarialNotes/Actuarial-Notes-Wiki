@@ -158,6 +158,14 @@ an old `?analyze=betweenness` link opens on the recommended path.
 the plan's tint (the route), each ringed in it; the rest of the set is drawn as usual and everything
 outside the set is dimmed (`emphasis` on `KnowledgeGraphCanvas`).
 
+**The map moves to the route** (2026-12-24). Once the order is worked out, the map zooms and pans to
+show all of the route in what the card leaves clear: above it on a phone, left of it on a wide screen
+(`clearPane`; the `route` and `clear` props). It does so each time the order is worked out
+again (a new set or measure), wherever the map had been moved to, and not while a concept is open.
+Between times the map is the reader's to move; Fit to screen, or a second tap on the ground, goes back
+to the route. The route's names are placed before the
+objectives', so an objective's name is left out where it would cover one. Closing the order goes back to the whole view, unless the reader has moved the map.
+
 **The order is shown as it is worked out** (`lib/analysisReveal.ts`, `hooks/useAnalysisReveal.ts`):
 the card says what it is doing ("Reading 72 concepts and 164 links", "Measuring torque", "Putting
 them in order") over a progress line, the set's squares swell to their scores, then the route is

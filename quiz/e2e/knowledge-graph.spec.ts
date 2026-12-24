@@ -1,4 +1,5 @@
 import { test, expect } from './test'
+import { studying } from './fixtures/visitor'
 
 // The knowledge graph (docs/knowledge-graph.md): one exam's concepts drawn as a
 // map at /wiki/graph, reached from Study Guides' Knowledge graph row. The
@@ -218,6 +219,43 @@ test.describe('knowledge graph', () => {
     await expect(page).not.toHaveURL(/analyze=/)
     await expect(page.getByTestId('knowledge-graph-foot')).toBeVisible()
   })
+
+  for (const [name, size] of [['a phone', { width: 390, height: 760 }], ['a wide screen', { width: 1280, height: 800 }]] as const) {
+    test(`shows the whole route clear of the order's card on ${name}`, async ({ page }) => {
+      await studying(page)
+      await page.setViewportSize(size)
+      await page.goto('/wiki/graph')
+      await page.getByTestId('knowledge-graph-analyze').click()
+      await expect(page.getByTestId('knowledge-graph-ranking').locator('[data-result]')).toHaveCount(24)
+      // The route is the only thing on the map in the plan's tint: find where it is drawn.
+      const routeBox = () => page.getByTestId('knowledge-graph-canvas').evaluate((el: HTMLCanvasElement) => {
+        const tint = document.createElement('canvas').getContext('2d')!
+        tint.fillStyle = getComputedStyle(el).getPropertyValue('--tint').trim()
+        tint.fillRect(0, 0, 1, 1)
+        const [r, g, b] = tint.getImageData(0, 0, 1, 1).data
+        const { data, width, height } = el.getContext('2d')!.getImageData(0, 0, el.width, el.height)
+        const at = el.getBoundingClientRect(), scale = at.width / width
+        let left = Infinity, top = Infinity, right = -1, bottom = -1
+        for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4
+          if (data[i + 3] < 250 || Math.abs(data[i] - r) + Math.abs(data[i + 1] - g) + Math.abs(data[i + 2] - b) > 12) continue
+          left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y)
+        }
+        return { grey: r === g && g === b, left: at.left + left * scale, top: at.top + top * scale, right: at.left + right * scale, bottom: at.top + bottom * scale, map: { left: at.left, top: at.top } }
+      })
+      const card = (await page.getByTestId('knowledge-graph-analysis').boundingBox())!
+      await expect.poll(async () => {
+        const box = await routeBox()
+        const inside = box.right > box.left && box.left > box.map.left + 4 && box.top > box.map.top + 4
+        // Above the card or left of it, and zoomed in until it fills most of that space one way.
+        const above = box.bottom < card.y, beside = box.right < card.x
+        const width = (size.width > 1000 ? card.x : size.width) - box.map.left
+        const height = (size.width > 1000 ? size.height : card.y) - box.map.top
+        const fills = (box.right - box.left) / width > 0.6 || (box.bottom - box.top) / height > 0.6
+        return !box.grey && inside && (above || beside) && fills
+      }).toBe(true)
+    })
+  }
 
   test('orders the learning objectives ticked, with a choice of what goes first', async ({ page }) => {
     await page.goto('/wiki/graph?exams=P&analyze=torque')

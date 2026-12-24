@@ -36,6 +36,7 @@ import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { levelSquaresSummary } from '@/lib/levelSquare'
 import type { MasteryState } from '@/lib/mastery'
 import {
+  clearPane,
   adjacency,
   edgesInView,
   examGroups,
@@ -318,6 +319,18 @@ export default function KnowledgeGraph() {
     for (let i = 0; i < score.length; i++) score[i] = order.score[i] * swell
     return { score, top: order.list.slice(0, reveal.rows), set: order.set }
   }, [order, reveal.step, reveal.grow, reveal.rows, routeRows])
+  // Worked out: the map zooms and pans to the whole route, in what the order's card leaves showing.
+  const route = order && reveal.step === 'done' ? order.list.slice(0, ROUTE_TOP) : null
+  const mapArea = useRef<HTMLDivElement>(null)
+  const orderCard = useRef<HTMLElement>(null)
+  const lastClear = useRef<{ width: number; height: number } | null>(null)
+  const clear = useCallback(() => {
+    const map = mapArea.current, card = orderCard.current
+    if (!map || !card) return null
+    // Full screen, the card is measured as it was at the foot, where it goes back to.
+    if (!card.dataset.full) lastClear.current = clearPane(map.getBoundingClientRect(), card.getBoundingClientRect())
+    return lastClear.current
+  }, [])
   const setMetric = (m: OrderMetric | null) => update(p => {
     if (m === null) { for (const k of ['analyze', 'order', 'objectives', 'add']) p.delete(k); return }
     // An objective picked at the foot becomes the set the card opens on.
@@ -353,7 +366,6 @@ export default function KnowledgeGraph() {
     const i = indexByName.get(readerEntry.name.toLowerCase())
     return i !== undefined && shown.has(i) ? i : null
   }, [readerEntry, indexByName, shown])
-  const mapArea = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (reading === null) return
     // Measured a frame later: the reader sets its height as it opens.
@@ -592,6 +604,8 @@ export default function KnowledgeGraph() {
           clustered={clustered}
           focusGroup={focusGroup}
           emphasis={emphasis}
+          route={route}
+          clear={clear}
         />
         {nodes.length === 0 && (
           <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] text-muted-foreground">Nothing to show.</p>
@@ -620,6 +634,7 @@ export default function KnowledgeGraph() {
         )}
         {selected === null && metric && order && (
           <OrderPanel
+            cardRef={orderCard}
             metric={metric}
             order={order.list}
             added={order.added}
@@ -711,9 +726,11 @@ export default function KnowledgeGraph() {
  *  still to learn, numbered in the order to learn them, each saying what it comes after. The chips
  *  choose the set; the header's button chooses which of the concepts free to go next is put first. */
 function OrderPanel({
-  metric, order, added, missing, adding, learned, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
+  cardRef, metric, order, added, missing, adding, learned, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
   objectivesNoun, objectives, onSet, onObjective, onAdding, onMetric, onPick, reading, onRead, onClose,
 }: {
+  /** The card, measured for what it leaves of the map. */
+  cardRef: RefObject<HTMLElement>
   metric: OrderMetric
   /** The set's concepts still to learn, in order. */
   order: readonly number[]
@@ -786,6 +803,7 @@ function OrderPanel({
   const count = (n: number) => `${n} ${n === 1 ? 'concept' : 'concepts'}`
   return (
     <section
+      ref={cardRef}
       aria-label="Learning order"
       aria-busy={busy}
       className={cn(

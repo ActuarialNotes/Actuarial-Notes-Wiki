@@ -20,6 +20,7 @@ import {
   groupAnchors,
   groupIndex,
   edgesInView,
+  clearPane,
   fitBounds,
   layoutGraph,
   levelStrip,
@@ -163,6 +164,13 @@ describe('the camera', () => {
     const cam = fitBounds([-100, 100], [-50, 50], 440, 440, 20)
     expect(cam.k).toBeCloseTo(400 / 201, 2)
     expect(cam.tx).toBeCloseTo(220)
+  })
+
+  it('measures what a card leaves of the map: above a phone\'s, left of a wide screen\'s', () => {
+    const phone = { left: 0, top: 60, right: 390, bottom: 760 }
+    expect(clearPane(phone, { left: 8, top: 360, right: 382, bottom: 752 })).toEqual({ width: 390, height: 300 })
+    const wide = { left: 200, top: 60, right: 1400, bottom: 860 }
+    expect(clearPane(wide, { left: 964, top: 200, right: 1384, bottom: 844 })).toEqual({ width: 764, height: 800 })
   })
 
   it('zooms about a point, leaving that point where it was', () => {

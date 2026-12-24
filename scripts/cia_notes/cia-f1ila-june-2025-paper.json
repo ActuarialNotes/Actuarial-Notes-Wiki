@@ -7,6 +7,14 @@
    "The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03. Discounted at 3% compounded continuously, as the question says, the cash flows have a present value of about -1.90 million."
   ]
  },
+ "q2c": {
+  "source_sha256": "9c61ef6e9877284a09f2a64eed0e055912b6cbd54064111ed47769046ada1e35",
+  "reviewed": false,
+  "errors": [
+   "The present value of 203,527.95 is about a hundred times too small. The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03, as in part (a).",
+   "With 1.03, the worksheet gives 20,352,795, because it compounds the 3% once a year. The question says that the rate is compounded continuously. On that basis the cash flows in the table have a present value of 20,287,568, or about 20.29 million."
+  ]
+ },
  "q5a": {
   "source_sha256": "b312786fe5704aab9b374ae3f39d2c65af067d5025b2411212a240cf5158946d",
   "reviewed": false,

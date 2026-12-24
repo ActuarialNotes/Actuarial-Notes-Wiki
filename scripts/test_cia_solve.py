@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import math
 import shutil
 import sys
 import unittest
@@ -125,16 +124,6 @@ class F1ilaTest(unittest.TestCase):
 
     def text(self, n: int) -> str:
         return S.question_text((self.BANK / f"cia-f1ila-2025s-q{n}.md").read_text(encoding="utf-8"))
-
-    def test_q2c_follows_the_method_of_part_a(self) -> None:
-        r = S.f1ila_2025_q2c(self.text(2))
-        self.assertEqual((r["premium"], r["q"], r["w"], r["charge"], r["offset"], r["r"], r["floor"], r["n"]),
-                         (50e6, 0.04, 0.005, 0.02, 0.005, 0.03, 0.02, 10))
-        # With a level guarantee it is part (a), whose participant's yearly cash flows discount to about -1.90 million.
-        flows = [-250000, -301110.88, -376798.5601, 229081.0107, -128636.0449, -283323.0068, -319046.039,
-                 -285535.677, -258444.6902, -201454.2202, 0]
-        self.assertAlmostEqual(r["net_level"], sum(c * math.exp(-0.03 * t) for t, c in enumerate(flows)), places=0)
-        self.assertGreater(r["net"], 0)
 
     def test_q4b_keeps_the_mean_and_halves_the_tail_above_it(self) -> None:
         r = S.f1ila_2025_q4b(self.text(4))

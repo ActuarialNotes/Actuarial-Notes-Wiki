@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Credit+for+Reinsurance
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk2-f1ila
-  content_hash: sha256:634e232c33eb2936cc8928167f73a62ac7067d996d98dc4dfce8e7fc36bba6be
+  content_hash: sha256:d38979e66956a16a8516ad5fccae11d8226c3b8fb1ec8c7bb8ee09a1b478fe63
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q10, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
@@ -127,4 +127,4 @@ The total ratio of 97% is below OSFI's supervisory target of 100% and above the 
 
    For each, the advice should give the cost and the effect on both ratios. The Appointed Actuary should then recalculate the ratios more often than each quarter, and report to the directors until they are back above the internal targets.
 
-Sources: [OSFI, Life Insurance Capital Adequacy Test (2025)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025), s. 1.2 (supervisory targets of 100% total and 70% core, minimums of 90% and 55%); [OSFI, Regulatory Capital and Internal Capital Targets, Guideline A-4 (2025)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-capital-internal-capital-targets-2025), parts II and III; [Insurance Companies Act, S.C. 1991, c. 47](https://laws-lois.justice.gc.ca/eng/acts/I-11.8/), ss. 365 to 369; [CIA, Standards of Practice (April 1, 2026)](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005), subsections 1430, 2440 and 2520; [IFRS 17, as adopted in Commission Regulation (EU) 2021/2036](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036), paragraph 63.
+Sources: [OSFI, Life Insurance Capital Adequacy Test (2025)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025), s. 1.2 (supervisory targets of 100% total and 70% core, minimums of 90% and 55%); [OSFI, Regulatory Capital and Internal Capital Targets, Guideline A-4 (2025)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-capital-internal-capital-targets-2025), parts II and III; [Insurance Companies Act, S.C. 1991, c. 47](https://laws-lois.justice.gc.ca/eng/acts/I-11.8/), ss. 365 to 369; [CIA, Standards of Practice (April 1, 2026)](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005), subsections 1430, 2440, 2520 and 2540; [IFRS 17, as adopted in Commission Regulation (EU) 2021/2036](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036), paragraph 63.

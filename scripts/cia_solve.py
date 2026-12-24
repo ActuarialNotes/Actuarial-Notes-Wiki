@@ -273,47 +273,6 @@ def f1pc_2025_q8d(text: str) -> dict:
 
 # ─── Solvers: F1ILA June 2025 ─────────────────────────────────────────────────
 
-def f1ila_2025_q2c(text: str) -> dict:
-    """The GMDB liability of (a) again, its guarantee growing by the better of the index's return and a floor."""
-    index = [number(r[1]) for r in table_with(text, "Year", "Equity index")[1:]]
-    premium = _given(text, r"single initial premium is ([\d.]+) million") * 1e6
-    q, w = (_given(text, p) / 100 for p in (r"constant at ([\d.]+)% and", r"constant at [\d.]+% and ([\d.]+)%"))
-    charge, offset = (_given(text, p) / 100 for p in
-                      (r"margin offset are ([\d.]+)% and", r"margin offset are [\d.]+% and ([\d.]+)%"))
-    r = _given(text, r"continuously compounded at ([\d.]+)%") / 100
-    floor = _given(text, r"annual accumulation rate at ([\d.]+)%") / 100
-    stay = (1 - q) * (1 - w)
-    n = len(index) - 1
-
-    def project(rolls: bool) -> dict:
-        fund = guarantee = premium
-        paid = income = 0.0
-        rows = []
-        for t in range(1, n + 1):
-            alive = stay ** (t - 1)
-            income += offset * fund * alive * math.exp(-r * (t - 1))
-            growth = index[t] / index[t - 1]
-            fund *= (1 - charge) * growth
-            if rolls:
-                guarantee *= max(growth, 1 + floor)
-            excess = max(guarantee - fund, 0.0)
-            expected = q * alive * excess
-            paid += expected * math.exp(-r * t)
-            rows.append((t, growth - 1, guarantee, fund, excess, q * alive, expected))
-        return {"rows": rows, "paid": paid, "income": income, "net": paid - income}
-
-    level, rolled = project(False), project(True)
-    lines = ["| Year | Index return | Guarantee | Fund | Guarantee less fund | Probability of death in the year | Expected payment |",
-             "|---:|---:|---:|---:|---:|---:|---:|"]
-    for t, g, big_g, f, x, d, e in rolled["rows"]:
-        lines.append(f"| {t} | {g * 100:.2f}% | {big_g:,.0f} | {f:,.0f} | {x:,.0f} | {d:.6f} | {e:,.0f} |")
-    return {"table": "\n".join(lines), "premium": premium, "q": q, "w": w, "stay": stay, "charge": charge,
-            "offset": offset, "r": r, "floor": floor, "n": n, "paid": rolled["paid"], "income": rolled["income"],
-            "net": rolled["net"], "net_m": rolled["net"] / 1e6, "paid_level": level["paid"], "net_level": level["net"],
-            "gain_level_m": -level["net"] / 1e6, "g_end_m": rolled["rows"][-1][2] / 1e6,
-            "f_end_m": rolled["rows"][-1][3] / 1e6}
-
-
 def f1ila_2025_q4b(text: str) -> dict:
     """What a stop-loss treaty leaves of the claims: the tail averages the question prints, put through its terms."""
     t = table_with(text, "CTE", "Amount")
@@ -339,7 +298,6 @@ SOLVERS = {
     "f1pc_2025_q7c": f1pc_2025_q7c,
     "f1pc_2025_q8b": f1pc_2025_q8b,
     "f1pc_2025_q8d": f1pc_2025_q8d,
-    "f1ila_2025_q2c": f1ila_2025_q2c,
     "f1ila_2025_q4b": f1ila_2025_q4b,
 }
 

@@ -1,10 +1,4 @@
 {
- "q2c": {
-  "reviewed": false,
-  "solver": "f1ila_2025_q2c",
-  "md": "The present value of the liability is about **\\${net_m:.2f} million**: expected payments of \\${paid:,.0f} less margin offset of \\${income:,.0f}.\n\n**Step 1: the fund.** It is the same as in (a). The charge of {charge:.0%} comes off at the start of each year, and the rest grows with the index:\n\n> $$F_t = F_{{t-1}} \\times (1 - {charge:.2f}) \\times \\frac{{S_t}}{{S_{{t-1}}}}$$\n\n**Step 2: the guarantee.** It starts at the premium of \\${premium:,.0f} and grows each year by the index return or {floor:.0%}, whichever is larger:\n\n> $$G_t = G_{{t-1}} \\times \\max\\left(\\frac{{S_t}}{{S_{{t-1}}}},\\ 1 + {floor:.2f}\\right)$$\n\nThe floor of zero never matters, because the guarantee already grows by at least {floor:.0%}.\n\n**Step 3: the expected payment.** Deaths and lapses happen at the end of the year, so the proportion still in force after $t-1$ years is $({stay:.4f})^{{t-1}}$, where ${stay:.4f} = (1 - {q:.2f})(1 - {w:.3f})$. On death the insurer adds the amount by which the guarantee exceeds the fund.\n\n{table}\n\n**Step 4: the present value.** Discount each payment at {r:.0%} compounded continuously. The insurer also receives the margin offset, {offset:.1%} of the fund at the start of each year for the policies in force. It is worth \\${income:,.0f}, the same as in (a), so the liability is\n\n\\${paid:,.0f} − \\${income:,.0f} = **\\${net:,.0f}**.\n\n**Compared with (a).** With the guarantee fixed at the premium, the same method gives expected payments of \\${paid_level:,.0f} and a net value of −\\${gain_level_m:.2f} million, so the margin offset more than pays for it. Feature #3 changes that. The guarantee gets the full index return in good years, and the fund gets it less the {charge:.0%} charge. The guarantee also never falls. It is therefore above the fund in every year, and by year {n} it is \\${g_end_m:.1f} million against a fund of \\${f_end_m:.1f} million.\n\nAssumptions: the guarantee is increased at the end of the year before that year's death benefits are paid, and nothing is paid on lapse or at maturity beyond the fund. This is one projection of the index. The value of the guarantee is the average over many.",
-  "sources": []
- },
  "q4b": {
   "reviewed": false,
   "partial": true,
@@ -34,7 +28,7 @@
    {
     "title": "CIA, Standards of Practice (April 1, 2026)",
     "url": "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005",
-    "locator": "subsections 1430, 2440 and 2520"
+    "locator": "subsections 1430, 2440, 2520 and 2540"
    },
    {
     "title": "IFRS 17, as adopted in Commission Regulation (EU) 2021/2036",

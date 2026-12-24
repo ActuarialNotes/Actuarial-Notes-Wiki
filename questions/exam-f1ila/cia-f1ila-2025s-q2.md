@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Hedging
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk2-f1ila
-  content_hash: sha256:c932668f142437fca96de1fbe1a60a500ee719b233835ee39d73bee342d77673
+  content_hash: sha256:5e760a0e9a2c6ae6a3c42873e1a0de1152724a5a84a693d2462cb4c8699027f7
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
@@ -158,44 +158,70 @@ Recalculate the present value of the GMDB liability using the guarantee as descr
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-*The CIA's answer is on a worksheet tab, "F1AIR Q2b", that the workbook it published doesn't have.*
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+| Initial fund = | 50000000 | margin offset | 0% |
+|---|---|---|---|
+| S0 | 300 | other expense | 2% |
+|  |  | G | 50000000 |
+| Death | 4% |  |  |
+| Lapse | 0.50% |  |  |
+| End of the period |  |  |  |
+| Management charge at the beginning of the period |  |  |  |
 
-The present value of the liability is about **\$20.29 million**: expected payments of \$22,616,145 less margin offset of \$2,328,578.
+| T | tpx | t^1\|qx | Ft | St | Mt | Amount of the guarantee | Death guarantee | CFt |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 1 |  | 50000000 | 1 | 250000 |  |  | -250000 |
+| 1 | 0.9552 | 0.04 | 63046666.67 | 1.286666667 | 315233.3333 | 64,333,333.3 | 1,286,666.7 | -249644.2133 |
+| 2 | 0.91240704 | 0.038208 | 82594400 | 1.72 | 412972 | 86,000,000.0 | 3,405,600.0 | -246677.3953 |
+| 3 | 0.8715312046 | 0.0364962816 | 39059468 | 0.83 | 195297.34 | 87,720,000.0 | 48,660,532.0 | 1605720.753 |
+| 4 | 0.8324866066 | 0.03486124818 | 47963144.32 | 1.04 | 239815.7216 | 109,914,216.9 | 61,951,072.5 | 1960048.339 |
+| 5 | 0.7951912067 | 0.03329946427 | 71259089.48 | 1.576666667 | 356295.4474 | 166,632,771.1 | 95,373,681.6 | 2892569.496 |
+| 6 | 0.7595666406 | 0.03180764827 | 84007385.79 | 1.896666667 | 420036.9289 | 200,452,530.1 | 116,445,144.3 | 3384800.154 |
+| 7 | 0.7255380551 | 0.03038266562 | 78710048.35 | 1.813333333 | 393550.2417 | 204,461,580.7 | 125,751,532.4 | 3535131.083 |
+| 8 | 0.6930339502 | 0.0290215222 | 74583558.31 | 1.753333333 | 372917.7916 | 208,550,812.3 | 133,967,254.0 | 3629488.947 |
+| 9 | 0.6619860293 | 0.02772135801 | 60863586.64 | 1.46 | 304317.9332 | 212,721,828.6 | 151,858,241.9 | 4008262.472 |
+| 10 | 0.6323290552 | 0.02647944117 | 73672731.42 | 1.803333333 |  | 262,745,454.9 | 189,072,723.5 | 5006540.059 |
 
-**Step 1: the fund.** It is the same as in (a). The charge of 2% comes off at the start of each year, and the rest grows with the index:
+Present value of the liability for the guarantee is the discounted value of the CFs
 
-> $$F_t = F_{t-1} \times (1 - 0.02) \times \frac{S_t}{S_{t-1}}$$
+203527.9467
 
-**Step 2: the guarantee.** It starts at the premium of \$50,000,000 and grows each year by the index return or 2%, whichever is larger:
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The present value of 203,527.95 is about a hundred times too small. The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03, as in part (a).
+> - With 1.03, the worksheet gives 20,352,795, because it compounds the 3% once a year. The question says that the rate is compounded continuously. On that basis the cash flows in the table have a present value of 20,287,568, or about 20.29 million.
 
-> $$G_t = G_{t-1} \times \max\left(\frac{S_t}{S_{t-1}},\ 1 + 0.02\right)$$
-
-The floor of zero never matters, because the guarantee already grows by at least 2%.
-
-**Step 3: the expected payment.** Deaths and lapses happen at the end of the year, so the proportion still in force after $t-1$ years is $(0.9552)^{t-1}$, where $0.9552 = (1 - 0.04)(1 - 0.005)$. On death the insurer adds the amount by which the guarantee exceeds the fund.
-
-| Year | Index return | Guarantee | Fund | Guarantee less fund | Probability of death in the year | Expected payment |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 28.67% | 64,333,333 | 63,046,667 | 1,286,667 | 0.040000 | 51,467 |
-| 2 | 33.68% | 86,000,000 | 82,594,400 | 3,405,600 | 0.038208 | 130,121 |
-| 3 | -51.74% | 87,720,000 | 39,059,468 | 48,660,532 | 0.036496 | 1,775,928 |
-| 4 | 25.30% | 109,914,217 | 47,963,144 | 61,951,073 | 0.034861 | 2,159,692 |
-| 5 | 51.60% | 166,632,771 | 71,259,089 | 95,373,682 | 0.033299 | 3,175,893 |
-| 6 | 20.30% | 200,452,530 | 84,007,386 | 116,445,144 | 0.031808 | 3,703,846 |
-| 7 | -4.39% | 204,461,581 | 78,710,048 | 125,751,532 | 0.030383 | 3,820,667 |
-| 8 | -3.31% | 208,550,812 | 74,583,558 | 133,967,254 | 0.029022 | 3,887,934 |
-| 9 | -16.73% | 212,721,829 | 60,863,587 | 151,858,242 | 0.027721 | 4,209,717 |
-| 10 | 23.52% | 262,745,455 | 73,672,731 | 189,072,724 | 0.026479 | 5,006,540 |
-
-**Step 4: the present value.** Discount each payment at 3% compounded continuously. The insurer also receives the margin offset, 0.5% of the fund at the start of each year for the policies in force. It is worth \$2,328,578, the same as in (a), so the liability is
-
-\$22,616,145 - \$2,328,578 = **\$20,287,568**.
-
-**Compared with (a).** With the guarantee fixed at the premium, the same method gives expected payments of \$427,900 and a net value of -\$1.90 million, so the margin offset more than pays for it. Feature #3 changes that. The guarantee gets the full index return in good years, and the fund gets it less the 2% charge. The guarantee also never falls. It is therefore above the fund in every year, and by year 10 it is \$262.7 million against a fund of \$73.7 million.
-
-Assumptions: the guarantee is increased at the end of the year before that year's death benefits are paid, and nothing is paid on lapse or at maturity beyond the fund. This is one projection of the index. The value of the guarantee is the average over many.
+> [!quote]- Original answer (French)
+>
+> | Fonds de départ = | 50000000 | margin offset | 0% |
+> |---|---|---|---|
+> | S0 | 300 | autre dépense | 2% |
+> |  |  | G | 50000000 |
+> | Décès | 4% |  |  |
+> | Lapse | 0.50% |  |  |
+> | Fin de la période |  |  |  |
+> | Frais de gestion en début de période |  |  |  |
+>
+> | T | tpx | t^1\|qx | Ft | St | Mt | Montant de la garantie | Garantie au décès | CFt |
+> |---|---|---|---|---|---|---|---|---|
+> | 0 | 1 |  | 50000000 | 1 | 250000 |  |  | -250000 |
+> | 1 | 0.9552 | 0.04 | 63046666.67 | 1.286666667 | 315233.3333 | 64,333,333.3 | 1,286,666.7 | -249644.2133 |
+> | 2 | 0.91240704 | 0.038208 | 82594400 | 1.72 | 412972 | 86,000,000.0 | 3,405,600.0 | -246677.3953 |
+> | 3 | 0.8715312046 | 0.0364962816 | 39059468 | 0.83 | 195297.34 | 87,720,000.0 | 48,660,532.0 | 1605720.753 |
+> | 4 | 0.8324866066 | 0.03486124818 | 47963144.32 | 1.04 | 239815.7216 | 109,914,216.9 | 61,951,072.5 | 1960048.339 |
+> | 5 | 0.7951912067 | 0.03329946427 | 71259089.48 | 1.576666667 | 356295.4474 | 166,632,771.1 | 95,373,681.6 | 2892569.496 |
+> | 6 | 0.7595666406 | 0.03180764827 | 84007385.79 | 1.896666667 | 420036.9289 | 200,452,530.1 | 116,445,144.3 | 3384800.154 |
+> | 7 | 0.7255380551 | 0.03038266562 | 78710048.35 | 1.813333333 | 393550.2417 | 204,461,580.7 | 125,751,532.4 | 3535131.083 |
+> | 8 | 0.6930339502 | 0.0290215222 | 74583558.31 | 1.753333333 | 372917.7916 | 208,550,812.3 | 133,967,254.0 | 3629488.947 |
+> | 9 | 0.6619860293 | 0.02772135801 | 60863586.64 | 1.46 | 304317.9332 | 212,721,828.6 | 151,858,241.9 | 4008262.472 |
+> | 10 | 0.6323290552 | 0.02647944117 | 73672731.42 | 1.803333333 |  | 262,745,454.9 | 189,072,723.5 | 5006540.059 |
+>
+> Valeur présente du passif au titre est la valeur actualisée des CFs
+>
+> 203527.9467
 
 ## Part d (2 points)
 

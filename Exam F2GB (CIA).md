@@ -5,12 +5,13 @@ syllabus:
   source_sha256: bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634
   extracted_at: 2026-12-23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:23a957d520cafcad4e4567d91e8d69663d1d632a21800f66de99f2c241e833f9
-  sources: []
+  sources:
+    - "CIA, FCIA syllabus, Exam F2GB, pp. 8-10, sha256:bd811a7377eec93db261e916a3db6b0765be5917c843993b4acdf32f0c5a2634 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F2GB (CIA).md

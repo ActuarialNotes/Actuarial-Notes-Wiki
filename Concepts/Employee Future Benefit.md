@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:4cc908bc852c7e2bbac672873db938b0f61910d1d4d5430c7f5a792b76879623
-  sources: []
+  sources:
+    - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 8 to 157, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "CIA, Standards of Practice (April 1, 2026), Part 6000, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Employee Future Benefit.md

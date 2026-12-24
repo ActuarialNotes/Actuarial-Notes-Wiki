@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ccae324ce82b5fe9a3eea29fd8503f5f23ee63efafc712ad58c472344e79c570
-  sources: []
+  sources:
+    - "Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-040.md

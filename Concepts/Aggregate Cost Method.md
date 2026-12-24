@@ -1,0 +1,37 @@
+The **Aggregate Cost Method** is an [[Actuarial Cost Method|actuarial cost method]] that spreads all of a plan's unfunded future benefits over the future pay of its current members as one group. It has no separate accrued liability, so it never shows an unfunded liability. The [[Normal Cost|normal cost]] rate is
+
+> $$k = \frac{PVFB - F}{PVFS}$$
+
+- $PVFB$ is the present value of the projected benefits of all members, including pensions in payment.
+- $F$ is the plan's assets.
+- $PVFS$ is the present value of the future pay of the active members.
+
+The year's contribution is $k$ times the payroll. If the benefit doesn't depend on pay, divide by the present value of 1 a year of future service for each active member instead, and multiply by the number of active members.
+
+> [!example]- What does this plan contribute, and what happens after a year of poor returns? {Example}
+> A plan's projected benefits are worth $\$75$ million, its assets are $\$45$ million and its members' future pay is worth $\$300$ million. Payroll is $\$28$ million. Compare the case where assets are $\$39$ million.
+>
+> > [!answer]-
+> > - The rate is $(75 - 45)/300 = 10\%$, and the contribution is $0.10(28) = \$2.80$ million.
+> > - With assets of $\$39$ million, the rate is $(75 - 39)/300 = 12\%$ and the contribution is $\$3.36$ million.
+> > - The loss of $\$6$ million is spread over the members' remaining careers. No deficit is reported.
+
+## Gains and losses
+
+Every [[Actuarial Gain and Loss|gain or loss]] goes into the next year's rate. So does the cost of a plan improvement and any past service at the start of the plan. There is nothing to amortize separately, so the contribution moves smoothly.
+
+The rate still changes when the group changes. New members bring future pay with little unfunded benefit, and the rate falls. If the plan closes, the future pay shrinks each year and the rate climbs steeply.
+
+## Comparison with other methods
+
+| | Aggregate | [[Entry Age Normal Cost Method\|Entry age normal]] | [[Projected Unit Credit Method\|Projected unit credit]] |
+|:--|:--|:--|:--|
+| Costs are worked out for | The group | Each member | Each member |
+| Unfunded liability | Never shown | Shown and amortized | Shown and amortized |
+| Period over which a loss is recovered | The members' average remaining career | The amortization period | The amortization period |
+| Suits | A sponsor that wants one smooth contribution rate | A sponsor that wants a level rate and a visible liability | A sponsor that wants the cost to follow the benefits earned |
+
+Canadian minimum funding rules require special payments for a [[Going-Concern Valuation|going-concern]] unfunded liability, so a plan needs a method that shows one. Ontario's Regulation 909, section 13(2.1), makes a plan that sets its contributions another way report the normal cost and liability under a benefit allocation method, such as unit credit, as well.
+
+> [!trap] Adding an amortization payment
+> The aggregate normal cost already pays for the whole shortfall. A special payment on top of it charges the members' past service twice.

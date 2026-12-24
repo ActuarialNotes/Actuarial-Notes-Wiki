@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Annuity+Buyout
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:3f9f9e83213d969d92180c97b70bb53ca5c1fbf6ebf6d8625325d583550e7e36
-  sources: []
+  sources:
+    - "Assuris, Assuris Protection (benefit limits), sha256:17a9d1bab14fc13e196396e2ffec6621bedc43a0c842d90391d8a6102df2c1ab — https://assuris.ca/how-am-i-protected/assuris-protection/"
+    - "Assuris, Frequently Asked Questions (buy-in, buy-out and split annuities), sha256:3c25502c975db4c0e808ddc4117e8eb640999f25e7011673f26cae1d59055b66 — https://assuris.ca/i-am-a-financial-advisor/frequently-asked-questions/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-002.md

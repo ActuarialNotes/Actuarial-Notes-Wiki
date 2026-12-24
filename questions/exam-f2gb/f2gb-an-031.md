@@ -11,12 +11,13 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:04cc44f72b49f9626cc880b744c34f57537165a9fa633a37985fa12621e4bd0c
-  sources: []
+  sources:
+    - "CIA, Standards of Practice, sections 1440, 1620, 1700 and 2600, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-031.md

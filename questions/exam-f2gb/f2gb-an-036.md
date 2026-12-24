@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Medical+Cost+Trend
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d688f61d6eed5808bd09c1588f7d25e101231900dbd124f7019032cf1567bdca
-  sources: []
+  sources:
+    - "Milliman, Know the specifics of your stop-loss policy (January 2019), sha256:27bba22480529ff6d21378d09f04bf6867b3a7c89568222573a2c6c9dd5e8586 — https://media.milliman.com/v1/media/edge/images/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/importedfiles/uploadedFiles/insight/Periodicals/mer/know-specfics-stop-loss-policy.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-036.md

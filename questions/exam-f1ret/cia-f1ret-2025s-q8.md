@@ -150,6 +150,24 @@ Perform the following tasks, drawing from the Canadian experience and the illust
 >
 > **(ii)** No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** The four statements aren't enough. They tell members what they have earned and how the plan is invested, but they don't cover the times when a member has to make a choice or when the plan's promise is at risk. Ontario's rules suggest these additions.
+
+1. **A termination statement.** A member who leaves needs the amount of the deferred pension, its commuted value, the transfer options and the deadline for choosing. In Ontario it also gives the terms of any indexation, bridge and death benefits.
+
+2. **A retirement statement, given before the pension starts.** The member in part (a) can retire at 61 with a reduction of 6% for each year before 65. That choice, like the choice of a survivor's pension, can't usually be undone. Ontario requires the statement at least sixty days before the retirement date.
+
+3. **The plan's funded status, in plain words.** The full actuarial report is long and technical. Ontario's annual statement shows the transfer ratio and explains what it means for the member's benefits. This matters most where no guarantee fund would make up a shortfall.
+
+4. **A notice of amendments.** Members should hear about a change that reduces future benefits before it takes effect, so that they can object or plan for it.
+
+5. **The right to inspect documents.** Members should be able to read the plan text, the actuarial reports and the investment policy on request. The yearly statement then stays short, and anyone who wants the detail can have it.
+
+Each extra statement costs the administrator time and money. A developing country could start with the first three, because they are tied to decisions that can't be reversed.
+
+Sources: [Ontario, R.R.O. 1990, Regulation 909: General](https://www.ontario.ca/laws/regulation/900909), sections 40, 41 and 44; [Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8](https://www.ontario.ca/laws/statute/90p08), sections 26 to 29.
+
 ## Part d (2 points)
 
 The Department of Finance of this country is also enhancing the regulation of private pensions. You are now preparing a communication that the department would share with the various sponsors of private benefit plans in the nation. In this communication, you wish to introduce key regulatory provisions to various sponsors, such as rules for funding retirement benefits.

@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2D 3A 4B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:59ebebaf2a47aa14e0692e722aeb5832461e4b0128ddf65f592905c684ff78eb
-  sources: []
+  sources:
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), sections 1, 2.2, 2.6 and 4 and appendix, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-034.md

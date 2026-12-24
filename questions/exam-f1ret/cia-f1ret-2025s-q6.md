@@ -167,3 +167,9 @@ Calculate Participant 1's remaining account value at the end of 2027 given the e
 | 2028-01-01 | \$482,025.32 |  |  |  |
 
 At the end of 2027, the acocunt value is \$482,025.32
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer says that it assumes mid-period withdrawals, but its figures take each withdrawal on January 1, before the year's return is earned. On that basis \$482,025.32 is right. With withdrawals in the middle of each year, the balance at the end of 2027 would be about \$483,489.

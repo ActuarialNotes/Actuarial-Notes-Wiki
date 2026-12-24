@@ -13,12 +13,14 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:dc010ca338470834bc6388b3683521c360618792ed1418b127af1aa38f78349e
-  sources: []
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), section 7.1.3, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 210034, June 2010, archived September 2026), section 8.1.3, sha256:4edcf03acef786ead0fb3fdff69842f9e17b26ff31411a673196bec7c4ad075a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37443&fid=33156"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-014.md

@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Retiree+Group+Benefits
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:a59a366abe92fbfb6c4a487ef7f97fe9465480a88961bd246008d2da5d3aa285
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, section 144.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-031.md

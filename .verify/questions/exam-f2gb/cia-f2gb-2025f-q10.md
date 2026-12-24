@@ -1,0 +1,55 @@
+---
+target: questions/exam-f2gb/cia-f2gb-2025f-q10.md
+created: 2026-12-24
+---
+
+## [F-001] The 650 applies a rule for group life to health
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- severity: major
+- status: open
+- locus: Part c, answer
+- claim: The deductible amount is the least of a reasonable amount, 25% of all premiums and the reported reserve, 650.
+- evidence: Income Tax Regulation 1401(1)(c.1) opens "in respect of a group life insurance policy". Section 140(1) governs refunds on other business.
+- proposed_action: Add this note to part c: "The limit used here, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1), which covers group life insurance only. For life it gives the least of a reasonable amount, 1,250 and 250, which is 250 ('000s). The rule doesn't support deducting the 400 for health. A health refund is deductible when it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1))."
+- applied: false
+- fingerprint: 844b0d3f2db3
+
+## [F-002] No Québec exception to the deduction
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Part a, answer, second paragraph
+- claim: The investment income tax can be deducted unless Phi is in Québec.
+- evidence: Section 138(3) allows the deduction without a condition on province.
+- proposed_action: Add to the note on part a: "The federal *Income Tax Act* lets a life insurer deduct its investment income tax with no exception for Québec (paragraph 138(3)(c))."
+- applied: false
+- fingerprint: 09e31e2bed03
+
+## [F-003] The refund reserve answer omits the main test
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- severity: minor
+- status: open
+- locus: Part b, answer (ii)
+- claim: A deduction isn't permitted for amounts credited under participating life policies.
+- evidence: The answer doesn't say when a refund is deductible. Sections 138(3)(a)(v) and 140(1); SOA GH 201-C solutions, p. 173, list the same test.
+- proposed_action: Add this note to part b: "This gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). A reserve held against future claims doesn't meet that test."
+- applied: false
+- fingerprint: 99d7db38b5ac
+
+## [C-001] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- status_set: in_review
+- checks_run: Each part worked before the published answer was read. Question, tables, points and answers compared with the paper, the solutions and the workbook. The present note on a is right, the translations are right, and our solution to d is right: tax applies to life alone at 15%, 0.15 x 400 = 60, with its assumption stated. Parts a, b and c need notes.
+- sources_checked: CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf; CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf; CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx; Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf

@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:a20954e0a46097581733d427e4ecd12114619779838eb42d6c1bf6d0141e745a
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 210034, June 2010, archived September 2026), section 7.1, sha256:4edcf03acef786ead0fb3fdff69842f9e17b26ff31411a673196bec7c4ad075a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37443&fid=33156"
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 3.9, 7.1.2, 7.3.2 and 7.4.3, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Seriatim Valuation.md
 ---

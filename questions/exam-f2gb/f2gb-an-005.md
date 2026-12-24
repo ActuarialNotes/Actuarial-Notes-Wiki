@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:51049eb266593a1fdae6f45feb634bd4957140bde6108f27d65b38370a21294b
-  sources: []
+  sources:
+    - "CUPE Local 399, group policy 813823, LTD limitations, item 5(a), sha256:43fe68978c6a7516717d5e228cfa127565c6ccd108c975df1a8dbde3e8006e78 — https://399.cupe.ca/wp-content/uploads/sites/45/2023/10/813823-Policy-1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-005.md

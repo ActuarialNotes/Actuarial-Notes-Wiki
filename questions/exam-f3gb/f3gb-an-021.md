@@ -12,12 +12,13 @@ wiki_link:
 answer: "A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:ce67c51fcd84bd39bb2c2b0c906150f5325fe5b2b75875115f796536ec8f8d39
-  sources: []
+  sources:
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), pp. 5-6, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-021.md

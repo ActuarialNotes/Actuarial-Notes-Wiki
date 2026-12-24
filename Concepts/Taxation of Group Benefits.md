@@ -1,9 +1,9 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:6f79eeba3370993a277c1a1c21bba3558347849f8b3ba59960e700d7cbc1b766
   sources:
     - "Justice Canada, Income Tax Act, ss. 6(1)(a), 6(1)(e.1), 6(1)(f), 6(4), 248(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
@@ -12,6 +12,8 @@ verification:
     - "Ontario, Retail Sales Tax: Insurance and benefits plans — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
     - "Québec, Act respecting the Québec sales tax (CQLR, c. T-0.1), ss. 507 to 524, consolidated to 15 October 2026, sha256:9c5b00e5f38c6c5a9fa897b84956b929c246fc7e10781597193f85d712f697f7 — https://www.legisquebec.gouv.qc.ca/en/document/cs/T-0.1"
     - "Québec, Taxation Act (CQLR, c. I-3), ss. 37.0.1.1 to 37.0.1.6 and 38, consolidated to 15 October 2026, sha256:aad026b369c353715d24b5e052253a86a52c398d391934e138bbf292c399bf81 — https://www.legisquebec.gouv.qc.ca/en/document/cs/I-3"
+    - "Québec, Bill 99 (2025, chapter 27), section 178, sha256:5e4af60198827a6ed25a2d9ff57897ea33ddd3ad8c8bc9a17b80087cd13e66a8 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2025/2025C27A.PDF"
+    - "Québec, Budget 2025-2026, Renseignements additionnels, p. A.75, sha256:252f83ab02871f5648c0c9d37730db5e9e9f77b8315b878a8dd1fab857f5c7e4 — https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/budget/documents/Budget2526_RenseignementsAdd.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Taxation of Group Benefits.md

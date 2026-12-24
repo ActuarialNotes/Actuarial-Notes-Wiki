@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Retirement+Plan
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:71485f00f98444ed402734a0b5e78f46efe75519aaa03db1f4e949f4f7077af8
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (April 2026), paragraph 3230.01, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-024.md

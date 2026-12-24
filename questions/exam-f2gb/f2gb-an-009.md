@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Actual+vs+Expected+Analysis
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f5aa6907a47546d04d17659fe0318ef3146cbbcfb8056685b7ce38066de2a11f
-  sources: []
+  sources:
+    - "CIA, group life waiver of premium study, 2020 (220015e), sha256:781098283391cc8ab20707f8145a9a04ae5aa9da8bf6ecfda23396446908dcf7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35655&fid=15713"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-009.md

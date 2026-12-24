@@ -11,12 +11,14 @@ wiki_link:
 answer: "B, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:7e233e502e825e1dc2e14d6a8291febbfeabcc0107c93d1f5508647c6fe4f6fe
-  sources: []
+  sources:
+    - "Assuris, Frequently Asked Questions (buy-in, buy-out and split annuities), sha256:3c25502c975db4c0e808ddc4117e8eb640999f25e7011673f26cae1d59055b66 — https://assuris.ca/i-am-a-financial-advisor/frequently-asked-questions/"
+    - "Assuris, Assuris Protection (benefit limits), sha256:17a9d1bab14fc13e196396e2ffec6621bedc43a0c842d90391d8a6102df2c1ab — https://assuris.ca/how-am-i-protected/assuris-protection/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-003.md

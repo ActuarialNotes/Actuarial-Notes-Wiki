@@ -12,12 +12,14 @@ wiki_link:
 answer: "614000"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:dc3a23c2b6160c79c65df879ac473d96f1b04d737d524fa6f97efddb556aa327
-  sources: []
+  sources:
+    - "Victor Group Benefits, Large Claim Pooling information sheet (2021), sha256:2ff26ffedf0c6c6965efeeb04cdbdb4a8f78a9d9e3a914b90b4529b9e479fc04 — https://www.victorinsurance.ca/content/dam/victor/canada/documents/english/highlight-sheets/group-benefits/Victor_InfoSheetLargeClaimPooling_E.pdf"
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-042.md

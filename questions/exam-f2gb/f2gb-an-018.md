@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Québec+Public+Prescription+Drug+Insurance+Plan
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:cc7e0ba7d97f6785fd63d4b4e8b9fa69f02bb8ebd9c9aaa927faaf7610a531b3
-  sources: []
+  sources:
+    - "Express Scripts Canada, 2026 Drug Trend Report, traditional and specialty drug trend, sha256:5e6adda7547bcdf91d6732ecfe0e6d9e959c31866178485996875420eb52f2ed — https://express-scripts.ca/sites/default/files/2026-05/2026%20Express%20Scripts%20Canada%20Drug%20Trend%20Report-secured.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-018.md

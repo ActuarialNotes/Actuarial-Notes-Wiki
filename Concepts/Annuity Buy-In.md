@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:12cf07d0123c25f82a6dc5cb6cfb8b13f4c828abef6aa0e3d3d272e7d75f34a9
-  sources: []
+  sources:
+    - "OSFI, Instruction Guide on Buy-in Annuity Products (effective 27 March 2023), sections 1 to 3, sha256:587e236a6170d34bb07f8e92919b32e23a7b26a218a249347acbc0abdc95e47f — https://www.osfi-bsif.gc.ca/en/supervision/pensions/administering-pension-plans/guidance-topic/buy-annuity-products/instruction-guide-buy-annuity-products"
+    - "IAS 19 Employee Benefits as adopted by Commission Regulation (EU) 2023/1803, paragraph 115, sha256:b94625bf87e6f5408134c4ff5d39cfa91df14efb8297b52e607944d60025051c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "SOA, Pension Risk Transfer (June 2021), sha256:e414e083234a5d4af6211be0641dd8743d8300fe612c6f655ddfb0517e00d80f — https://www.soa.org/globalassets/assets/files/resources/research-report/2021/2021-pension-risk-transfer.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Annuity Buy-In.md

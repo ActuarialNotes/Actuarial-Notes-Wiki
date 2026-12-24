@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Stochastic+Processes
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:c674ebac260c2e9fa5a0775dbbd73b541a1017cb2173e32ac271a1989a272d5f
-  sources: []
-  open_findings: 0
+  sources:
+    - "NYU Stern V-Lab, GARCH Model Documentation (long-run variance, mean reversion, half-life), sha256:c99a03db1a70d063687a62c3809f4de92372518f6c49a8af762ea6fe340f5f40 — https://vlab.stern.nyu.edu/docs/volatility/GARCH"
+    - "Ratliff-Crain, Van Oort, Bagrow, Koehler & Tivnan, Revisiting Cont's Stylized Facts for Modern Stock Markets (arXiv 2311.07738), list of the facts and results for each, sha256:b496e23411069a9643fcc75ed3ccbf680d6da48196486454e2d8489bf53200fb — https://arxiv.org/pdf/2311.07738"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-010.md
 ---

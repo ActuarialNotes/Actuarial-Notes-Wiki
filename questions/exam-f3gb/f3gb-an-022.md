@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Cost+Sharing
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:4420df69936192715a7273fd139bb231394c09a4387a4effe796ada493c6f6c7
-  sources: []
+  sources:
+    - "CIA, Health Care Trend Rate (Document 212031, May 2012), section 3, sha256:e557a763e0ed2f0908d045517f2a7a7bfb4671cc5629cbd2e07068ff8bfbac14 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37527&fid=33343"
+    - "Canada Revenue Agency, IT-529, Flexible Employee Benefit Programs (archived), paragraphs 1 to 3 — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it529/archived-flexible-employee-benefit-programs.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-022.md

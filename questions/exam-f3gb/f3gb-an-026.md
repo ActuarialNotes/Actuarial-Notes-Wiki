@@ -12,12 +12,13 @@ wiki_link:
 answer: "1,480"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:109369e7436443b95cdda6987f8a5c41355bcbe7a21d0b5b1290678f0fb52f4e
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, subsection 140(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-026.md

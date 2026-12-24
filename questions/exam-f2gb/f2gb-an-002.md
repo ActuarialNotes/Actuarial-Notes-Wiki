@@ -12,12 +12,13 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2a6f370ab63fa347027ddf63e261387e3e1413f1c71b830f31deb6f1de7758de
-  sources: []
+  sources:
+    - "Baranoff, Brockett & Kahane, Risk Management for Enterprises and Individuals, section 20.2, group insurance and group underwriting, sha256:6813c8ff4b704d935f174007eee40dc7289383e0de503cd27618ca77717be3a1 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s24-02-nature-of-group-insurance.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-002.md

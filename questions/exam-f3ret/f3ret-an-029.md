@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Mortality+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:b46cab314ebe54a9dbf25e74bf8fb715d637cc87832511f93241596a6d48d006
-  sources: []
+  sources:
+    - "ASB, ASOP No. 56, Modeling, sections 2.4 (hold-out data) and 2.12 (overfitting), sha256:f3e159300fde3ff3f9db4198eb6b0a660f182875b2cc47a2da92c2567b7bd799 — http://www.actuarialstandardsboard.org/wp-content/uploads/2020/01/asop056_195.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-029.md

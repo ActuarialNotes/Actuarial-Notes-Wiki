@@ -15,13 +15,13 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: stale
+  status: in_review
   confidence: null
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:59b18a5ee5f0e1d2c3a19d1f6c78de60ad6090a4b7a95460daf9908387ad9e00
   sources:
-    - "CIA, FCIA Exam 3 Retirement benefits, April 2025 (one ZIP): exam p.7-8 (file sha256:c52bef22fb2b6f1a9230e5a73aa2f4a470973e158b7fef432dcaccd059739881), sample solutions pp.11-12 (file sha256:11eb5ce2cfd2372ef50462959729a2683543d0da2f57cc3b007c6d8165cab9a6), sample solutions workbook tabs Q4.d.i and Q4.e.i; ZIP sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
   open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q4.md

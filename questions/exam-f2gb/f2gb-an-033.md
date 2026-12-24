@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Experience+Rating
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:086b36f3275a77ead11788ef3ba429afd4458cb16a2a35d31337eac1b396907a
-  sources: []
+  sources:
+    - "CIA, Sources of Earnings Calculations: Group Life and Health (210069e), sha256:fe7c6b484c2521dfeb611e2bf655e0ffc13fcddcdd4f30e893c8e17c18024744 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37455&fid=33178"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-033.md

@@ -5548,22 +5548,10 @@
    }
   },
   "Exam F3RET": {
-   "cfe101-an-006": {
+   "cfe101-erm-2023s-q7": {
     "objective": "Risk categories and risk identification",
     "concepts": [
-     "Interest Rate Risk"
-    ]
-   },
-   "cfe101-an-009": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Credit Risk"
-    ]
-   },
-   "cfe201-an-001": {
-    "objective": "Risk management and financial economics",
-    "concepts": [
-     "Cost of Capital"
+     "Emerging Risk"
     ]
    },
    "cfe201-an-002": {
@@ -5572,17 +5560,34 @@
      "Cost of Capital"
     ]
    },
-   "cp351-qfiirm-2024s-q9": {
+   "cp351-2026jul-q1": {
     "objective": "Risk categories and risk identification",
     "concepts": [
+     "Risk Taxonomies",
      "ALM Risk",
-     "Interest Rate Risk"
+     "Regulatory Risk"
     ]
    },
-   "discda-an-025": {
-    "objective": "ERM concept, framework, and process",
+   "cp351-qfiirm-2020f-q5": {
+    "objective": "Risk categories and risk identification",
     "concepts": [
-     "Data Issues"
+     "Risk Taxonomies",
+     "Political Risk"
+    ]
+   },
+   "cp351-qfiirm-2021s-q1": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Risk Taxonomies",
+     "Political Risk",
+     "Regulatory Risk",
+     "Mortality Risk"
+    ]
+   },
+   "discda-an-235": {
+    "objective": "Mathematics of financial risks",
+    "concepts": [
+     "Predictive Analytics"
     ]
    },
    "discrm-an-001": {
@@ -5596,6 +5601,12 @@
     "concepts": [
      "Risk Management Objectives",
      "Risk Management"
+    ]
+   },
+   "discrm-an-003": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Management Objectives"
     ]
    },
    "discrm-an-004": {
@@ -5633,16 +5644,16 @@
      "Risk Taxonomies"
     ]
    },
-   "discrm-an-024": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Risk Taxonomies"
-    ]
-   },
    "discrm-an-025": {
     "objective": "ERM concept, framework, and process",
     "concepts": [
      "Risk Identification"
+    ]
+   },
+   "discrm-an-026": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Credit Risk"
     ]
    },
    "discrm-an-028": {
@@ -5651,24 +5662,10 @@
      "Risk Assessment"
     ]
    },
-   "f3ila-an-002": {
+   "discrm-an-262": {
     "objective": "ERM concept, framework, and process",
     "concepts": [
-     "Data Issues"
-    ]
-   },
-   "f3ila-an-006": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Political Risk",
-     "Regulatory Risk"
-    ]
-   },
-   "f3ila-an-007": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Political Risk",
-     "Regulatory Risk"
+     "Business Strategy"
     ]
    },
    "f3ila-an-011": {
@@ -5677,94 +5674,11 @@
      "Risk"
     ]
    },
-   "f3ila-an-012": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Risk Taxonomies",
-     "Risk"
-    ]
-   },
-   "f3ila-an-014": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Monitoring",
-     "Risk Reporting"
-    ]
-   },
    "f3ila-an-015": {
     "objective": "ERM concept, framework, and process",
     "concepts": [
      "Risk Reporting",
      "Risk Tolerance"
-    ]
-   },
-   "f3ila-an-017": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Emerging Risk",
-     "Risk Monitoring"
-    ]
-   },
-   "f3ila-an-019": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Capacity"
-    ]
-   },
-   "f3ila-an-020": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Capacity",
-     "Liquidity Risk"
-    ]
-   },
-   "f3ila-an-021": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Profile",
-     "Risk Capacity",
-     "Business Strategy"
-    ]
-   },
-   "f3ila-an-024": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Demographic Risk",
-     "Longevity Risk",
-     "Mortality Risk"
-    ]
-   },
-   "f3ila-an-025": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Demographic Risk",
-     "Business Risk"
-    ]
-   },
-   "f3ila-an-031": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Rating Agency",
-     "Liquidity Risk",
-     "Business Risk"
-    ]
-   },
-   "f3ila-an-032": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Rating Agency"
-    ]
-   },
-   "f3ila-an-037": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Foreign Exchange Risk"
-    ]
-   },
-   "f3ila-an-040": {
-    "objective": "ERM concept, framework, and process",
-    "concepts": [
-     "Risk Management Objectives"
     ]
    },
    "f3ila-an-044": {
@@ -5780,13 +5694,25 @@
      "Liquidity Risk"
     ]
    },
+   "f3pc-an-005": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Monitoring"
+    ]
+   },
+   "f3pc-an-006": {
+    "objective": "ERM concept, framework, and process",
+    "concepts": [
+     "Risk Reporting"
+    ]
+   },
    "f3pc-an-012": {
     "objective": "Risk categories and risk identification",
     "concepts": [
      "ESG"
     ]
    },
-   "f3pc-an-014": {
+   "f3pc-an-016": {
     "objective": "Risk categories and risk identification",
     "concepts": [
      "Foreign Exchange Risk"
@@ -5839,10 +5765,11 @@
      "Cash Flow Matching"
     ]
    },
-   "ila201u-an-020": {
+   "inv101-2025nov-q7": {
     "objective": "Risk categories and risk identification",
     "concepts": [
-     "Mortality Risk"
+     "Rating Agency",
+     "Credit Risk"
     ]
    },
    "inv101-2026jul-q6": {
@@ -5851,22 +5778,17 @@
      "Investment Policy Statement"
     ]
    },
-   "inv101-2026mar-q7": {
-    "objective": "Risk categories and risk identification",
-    "concepts": [
-     "Credit Risk"
-    ]
-   },
    "inv101-qfipm-2022f-q17": {
     "objective": "Investment risk management",
     "concepts": [
      "Investment Policy Statement"
     ]
    },
-   "pa-an-002": {
-    "objective": "Mathematics of financial risks",
+   "ret101-2025nov-q5": {
+    "objective": "Risk categories and risk identification",
     "concepts": [
-     "Predictive Analytics"
+     "Liquidity Risk",
+     "Interest Rate Risk"
     ]
    },
    "ret101-2025nov-q6": {
@@ -5894,7 +5816,15 @@
     "objective": "Pension plan de-risking",
     "concepts": [
      "Plan Design",
-     "Longevity Risk"
+     "Longevity Risk",
+     "Mortality Risk"
+    ]
+   },
+   "ret101-2026mar-q2": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "Interest Rate Risk",
+     "Duration"
     ]
    },
    "ret101-2026mar-q5": {
@@ -5926,14 +5856,23 @@
    "ret101-retda-2022f-q10": {
     "objective": "Pension plan de-risking",
     "concepts": [
-     "Target Benefit Plan"
+     "Target Benefit Plan",
+     "Mortality Risk"
+    ]
+   },
+   "ret101-retda-2023f-q6": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Demographic Risk",
+     "Plan Sponsor Risk"
     ]
    },
    "ret101-retda-2023f-q9": {
     "objective": "Pension plan de-risking",
     "concepts": [
      "Pension Indexation",
-     "Plan Sponsor Risk"
+     "Plan Sponsor Risk",
+     "ALM Risk"
     ]
    },
    "ret101-retda-2023s-q5": {
@@ -5976,6 +5915,20 @@
     "concepts": [
      "Funding Policy",
      "Funding"
+    ]
+   },
+   "ret201-2026jul-q3": {
+    "objective": "Investment risk management",
+    "concepts": [
+     "ALM Risk",
+     "Investment Strategy"
+    ]
+   },
+   "ret201-2026jul-q6": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Demographic Risk",
+     "Actuarial Assumptions"
     ]
    },
    "ret201-2026jul-q7": {
@@ -6035,6 +5988,15 @@
     "concepts": [
      "Financial Economics",
      "Cash Flow Matching"
+    ]
+   },
+   "ret201-retrpirm-2024f-q4": {
+    "objective": "Risk categories and risk identification",
+    "concepts": [
+     "Interest Rate Risk",
+     "Credit Risk",
+     "Liquidity Risk",
+     "Foreign Exchange Risk"
     ]
    },
    "ret201-retrpirm-2024s-q3": {
@@ -6470,6 +6432,14 @@
    }
   },
   "Exam F2GB": {
+   "cia-f1gb-2025s-q4": {
+    "objective": "Financial arrangements in a group insurance plan",
+    "concepts": [
+     "Financial Arrangement",
+     "Refund Accounting",
+     "Self-Insurance"
+    ]
+   },
    "cia-f1ila-2025s-q3": {
     "objective": "Profitability measures",
     "concepts": [
@@ -6496,6 +6466,12 @@
     "objective": "Experience studies and predictive modelling",
     "concepts": [
      "Waiver of Premium"
+    ]
+   },
+   "f2ila-an-018": {
+    "objective": "Insurance company taxation",
+    "concepts": [
+     "Premium Tax"
     ]
    },
    "f2ila-an-030": {
@@ -6555,13 +6531,6 @@
      "Regulatory Capital",
      "Hold-Harmless Agreement",
      "Claims Fluctuation Reserve"
-    ]
-   },
-   "gh201c-ghfvc-2022f-q9": {
-    "objective": "Insurance company taxation",
-    "concepts": [
-     "Premium Tax",
-     "Self-Insurance"
     ]
    },
    "gh201c-ghvrc-2024f-q4": {

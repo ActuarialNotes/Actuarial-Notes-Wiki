@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:54f0419229aafc087c9c62355463d0c07dcbfe73c89d94c2753ba982eae9bc5a
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 210034, June 2010, archived September 2026), sections 6 and 7, sha256:4edcf03acef786ead0fb3fdff69842f9e17b26ff31411a673196bec7c4ad075a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37443&fid=33156"
+    - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 32 to 38 and B74, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Canadian Asset Liability Method.md
 ---

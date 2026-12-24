@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Ancillary+Benefit
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:5c171b4979ba23375460d320b7b91df1c850ea8dc626e2ab3ee8c709aace739e
-  sources: []
+  sources:
+    - "New Brunswick Regulation 2012-75, Shared Risk Plans Regulation, sha256:417ecd0734d04421209eebd204ee455bde64c9469543fda675190550dac47c2e — https://laws.gnb.ca/en/document/cr/2012-75"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-015.md

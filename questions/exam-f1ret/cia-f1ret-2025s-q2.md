@@ -122,6 +122,25 @@ Compare and contrast these two types of ESG calibration models.
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+An ESG has a set of parameters, and calibrating it means choosing them to meet a target. The two calibrations use different targets, so they answer different questions. The SOA's guide calls them *market-consistent* and *real-world*. A real-world calibration built around long-term steady-state levels is what the vendor calls the equilibrium calibration.
+
+| | Market calibration | Equilibrium calibration |
+|---|---|---|
+| Target | Prices seen in the market on the calibration date, such as the yield curve and traded derivatives | Long-term steady-state levels, volatilities and correlations, set from history and judgment |
+| Question it answers | What is this cash flow or guarantee worth today? | How might the economy and the plan's deficit develop over the coming years? |
+| Expected returns | Risk-neutral, so there is no reward for risk | Include risk premiums, such as the extra return expected on equity |
+| Judgment | Less: the model is checked by how well it reproduces market prices | More: someone must choose the long-term levels and how fast the variables return to them |
+| Changes over time | Changes with the date and with the instruments chosen | More stable from one valuation to the next |
+| Weakness | Its scenarios don't give realistic probabilities, and prices may be scarce or distorted | It may not reproduce today's prices, and it can rest on a wrong long-term view |
+
+**What they share.** Both use the same types of model for interest rates, credit spreads, equity and inflation. Both need the variables to move together in a sensible way, and both must be validated against their own targets.
+
+**For this client.** Projecting the pension deficit is a real-world question, so the equilibrium calibration fits it. The derivatives need a market calibration to be valued. If the projection has to revalue them in future years, the ESG must be able to do both.
+
+Sources: [Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016)](https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf), section 1.1 (p. 19) and section 5.1 (pp. 55-56).
+
 ## Part c (1.5 points)
 
 Recommend the ESG calibration model that is most appropriate for each of the valuations below and justify your answer.

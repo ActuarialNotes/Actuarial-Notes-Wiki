@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7600e5116cb7bb835d95cf8926e692baeb34cbb9ae8499404fa1525ec31aa0c5
-  sources: []
+  sources:
+    - "Express Scripts Canada, 2026 Drug Trend Report, traditional and specialty drug trend, sha256:5e6adda7547bcdf91d6732ecfe0e6d9e959c31866178485996875420eb52f2ed — https://express-scripts.ca/sites/default/files/2026-05/2026%20Express%20Scripts%20Canada%20Drug%20Trend%20Report-secured.pdf"
+    - "Medavie Blue Cross, 2026 Drug Trends Report, per-capita drug spending, sha256:36f6a99d1efb28b1543c284d257f4766fcfafd61d03194ee6bf0ca2065e5fe0f — https://mail.medaviebc.ca/hubfs/2026%20drug%20trend%20report_jul15%20final.pdf"
+    - "C.D. Howe Institute, Commentary 690, pharmacy benefit managers, sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Drug Trend.md

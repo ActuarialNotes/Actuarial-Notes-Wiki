@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Predictive+Analytics
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:467f08482f0d219db302debb8a3ba7d29285c82a3003e8affde168035013a3e4
-  sources: []
+  sources:
+    - "Goldburd, Khare, Tevet and Guller, Generalized Linear Models for Insurance Rating, confusion matrix, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-023.md

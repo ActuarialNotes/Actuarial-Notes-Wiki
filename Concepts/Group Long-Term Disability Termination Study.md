@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:eb2e1b99e0a1791238d8a546be21d23229f62b5cd7f954c01a7dc7207f32b0f3
-  sources: []
+  sources:
+    - "CIA, Group Long-term Disability Termination Study (Document 219012, January 2019), pp. 11-12 and 45-48, sha256:e273f3a86b3f0dd14059d0af138eb02451c4d11543516c8840db8f5dfcd2e0f0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35487&fid=15359"
+    - "CIA, Predictive Analytic Models for Canadian Group Disability Termination Experience (Document 219060, May 2019), Tables 6 to 8, pp. 14-24, sha256:f8463b029a5b910b200f196746fd57a1834303d015966c2e0750b5c3d075089d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35541&fid=15489"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Group Long-Term Disability Termination Study.md

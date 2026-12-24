@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Margin+for+Adverse+Deviations
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:183738e0a4e2ded8b6559e14dcf4efc200bf7b97500d098416a371af3c3643ad
-  sources: []
+  sources:
+    - "Ontario Regulation 909, section 11.2 and Table 1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-023.md

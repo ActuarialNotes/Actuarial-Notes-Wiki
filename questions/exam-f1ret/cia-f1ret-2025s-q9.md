@@ -151,6 +151,12 @@ I chose option B, considering it is 2 out of 100 members, the level of materiali
 
 We should use averages for those two members and disclose this in our report. This will not be materially different than having the two members and as long as we disclose the fact we are using estimated data, we are compliant with ASOP.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - An actuary working in Canada complies with the CIA Standards of Practice. The Actuarial Standards of Practice (ASOPs) are the U.S. standards. Subsection 1440 covers data that can't be made sufficient and reliable, and paragraph 3260.18 asks the actuary to describe any assumptions used for insufficient membership data.
+
 ## Part e (1.25 points)
 
 A colleague remarks that your prospective analysis relies heavily on best-estimate assumptions without any provision for adverse deviation (PfAD).

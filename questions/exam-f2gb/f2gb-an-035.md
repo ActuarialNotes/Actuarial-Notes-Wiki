@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Flexible+Benefit+Plan
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2f877c42caf3bf0a2d790f55bd0a824fc24fd372077e7712fbb9e16e18ee7c91
-  sources: []
+  sources:
+    - "Canada Revenue Agency, archived bulletin IT-529, Flexible Employee Benefit Programs, paragraphs 5 to 24 — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it529/archived-flexible-employee-benefit-programs.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-035.md

@@ -475,6 +475,54 @@ def f3ret_2025_q8d(text: str) -> dict:
             "ec": tvar(0.93) - sum(x * p for x, p, _ in steps)}
 
 
+# ─── Solvers: F1RET June 2025 ─────────────────────────────────────────────────
+
+def f1ret_2025_q4e(text: str) -> dict:
+    """Entry age normal cost and liability from a plan's present values; the members' contributions give the value of pay."""
+
+    def pv(label: str) -> float:
+        return _given(text, re.escape(label) + r"[^|\n]*\| ([\d,]+)")
+
+    rate = _given(text, r"contribution rate \| (\d+)% of pay") / 100
+    pens, past = pv("Present value (PV) of benefits for pensioners"), pv("PV of past-service benefits")
+    future, fsb_entry = pv("PV of all future-service benefits"), pv("PV of future service benefits for members")
+    ee_all, ee_year, ee_entry = (pv(f"PV of {x}contributions by {y}members") for x, y in
+                                 (("future ", "all "), ("", "all "), ("all future ", "")))
+    accrual = pv("PV of benefits accruing for all members in the")
+    pay_entry, pay_all, pvb = ee_entry / rate, ee_all / rate, pens + past + future
+    nc = fsb_entry / pay_entry
+    return {"entry": _given(text, r"service benefits for members \| [\d,]+ \|\s*\| aged (\d+)"), "rate": rate, "rate100": 100 * rate, "pens": pens, "past": past,
+            "future": future, "fsb_entry": fsb_entry, "ee_all": ee_all, "ee_entry": ee_entry, "pay_entry": pay_entry,
+            "pay_all": pay_all, "pvb": pvb, "nc100": 100 * nc, "er100": 100 * (nc - rate), "pvnc": nc * pay_all,
+            "al": pvb - nc * pay_all, "al_puc": pens + past, "er_puc100": 100 * (accrual - ee_year) / (ee_year / rate)}
+
+
+def f1ret_2025_q5b(text: str) -> dict:
+    """One-year survival probabilities from annuities-due at successive ages, and a joint and survivor pension's value."""
+    i = _given(text, r"Interest rate \| i \| ([\d.]+)%") / 100
+    life = r"payable to the life aged \({}\)"
+    ax = _given(text, r"Individual life annuity due \| \| ([\d.]+)")
+    ax1, ay, ay1 = (_given(text, r"annuity due ([\d.]+) " + life.format(k)) for k in (r"x\+1", "y", r"y\+1"))
+    axy = _given(text, r"annuity due payable ([\d.]+) to the life aged")
+    pension = _given(text, r"\$([\d,]+) per year paid at the beginning")
+    share = _given(text, r"with (\d+)% continuing") / 100
+    g = 1 + i
+    px, py = (ax - 1) * g / ax1, (ay - 1) * g / ay1
+    axy1 = (axy - 1) * g / (px * py)
+    return {"i100": 100 * i, "g": g, "ax": ax, "ax1": ax1, "ay": ay, "ay1": ay1, "axy": axy, "pension": pension,
+            "pension_tex": f"{pension:,.0f}".replace(",", "{,}"), "share": share, "share100": 100 * share,
+            "px": px, "py": py, "axy1": axy1, "pvfb0": pension * (ax + share * (ay - axy))}
+
+
+def f1ret_2025_q5c(text: str) -> dict:
+    """The mortality gain or loss on that pension when both lives survive the year."""
+    r = f1ret_2025_q5b(text)
+    pvfb1 = r["pension"] * (r["ax1"] + r["share"] * (r["ay1"] - r["axy1"]))
+    expected = (r["pvfb0"] - r["pension"]) * r["g"]
+    out = {**r, "pvfb1": pvfb1, "expected": expected, "loss": pvfb1 - expected}
+    return {**out, **{f"{k}_t": f"{out[k]:,.0f}".replace(",", "{,}") for k in ("pvfb0", "pvfb1", "expected", "loss")}}
+
+
 SOLVERS = {
     "f1gb_2025_q3c": f1gb_2025_q3c,
     "f1gb_2025_q9a": f1gb_2025_q9a,
@@ -489,6 +537,9 @@ SOLVERS = {
     "f3ret_2025_q7b": f3ret_2025_q7b,
     "f3ret_2025_q8b": f3ret_2025_q8b,
     "f3ret_2025_q8d": f3ret_2025_q8d,
+    "f1ret_2025_q4e": f1ret_2025_q4e,
+    "f1ret_2025_q5b": f1ret_2025_q5b,
+    "f1ret_2025_q5c": f1ret_2025_q5c,
 }
 
 

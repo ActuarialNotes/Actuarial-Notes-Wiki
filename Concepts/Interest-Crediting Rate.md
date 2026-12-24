@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:ef00f9c89fbeae0e603b2fce94f1e6eacf72b59f60472a9f32055176fea0b8da
-  sources: []
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 7.5.1, 7.5.2.4, 8.6 and 8.7, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 33 to 36 and B74 to B81, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Interest-Crediting Rate.md

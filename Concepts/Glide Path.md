@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:5647195771c4f8d5ff2a432fdd5b170de72cd3ebf3bd2a11f858dc6f11821a04
-  sources: []
+  sources:
+    - "Bank of America, Demystifying De-risking Glidepaths for pension plans, sha256:864f3004374c64d931c84d46dde61917ff7b8fac271ab5c22681592a4e49e5fe — https://business.bofa.com/content/dam/flagship/workplace-benefits/demystifying-glide-paths/glidepaths-for-pension-plans.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Glide Path.md

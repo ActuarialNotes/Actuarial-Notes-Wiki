@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Private+Equity
 points: 9
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:38639c2e658af4dd00499b77f806f7b1c09ffcec0fb68b1daa17f969aaca3cdd
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "Huang & Lalani, Corporate Pension Risk Management and Corporate Finance (SOA, 2015), pp. 9, 14, 20-21 and 27, sha256:a65dd876e022aa509512ea026b66de0f4423835b23a6056f346594ddbc32ddf7 — https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q6.md
 ---

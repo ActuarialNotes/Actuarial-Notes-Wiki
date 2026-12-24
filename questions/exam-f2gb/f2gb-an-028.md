@@ -12,12 +12,13 @@ wiki_link:
 answer: "3.1"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9cc5dcd0ff2eebe249f98a495e35966aaba7443f49446f2167c4e54463853be9
-  sources: []
+  sources:
+    - "Smith, pricing in a return-on-equity environment, SOA monograph (1999), pp. 82-88, sha256:41440ace2fac8d5cd2dfbce729ed92a70de189d59a479f4fcb3fe521e7cae87a — https://www.soa.org/globalassets/assets/library/monographs/50th-anniversary/product-development-section/1999/january/m-as99-3-04.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-028.md

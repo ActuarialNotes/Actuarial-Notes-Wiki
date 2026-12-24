@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:0a6e9e1db64955c216d2b9a1e1209351af6b35774d9fd3f95db8768bee867776
-  sources: []
+  sources:
+    - "Canada Revenue Agency, IT-529, Flexible Employee Benefit Programs (archived), paragraphs 5 to 9, 16 and 20 — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/it529/archived-flexible-employee-benefit-programs.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Flexible Benefit Plan.md

@@ -48,6 +48,23 @@ Verify and discuss the accuracy of each of the above statements. Please use the 
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**A. Accurate.** Under paragraph 8515(7)(a) of the Income Tax Regulations, a maximum funding valuation uses the projected accrued benefit method for both the actuarial liabilities and the current service costs.
+
+**B. Not accurate.** The maximum funding valuation takes assets at fair market value on the valuation date (paragraph 8515(7)(h)). A going concern valuation may use market value or a smoothed value. If it uses market value, the two are the same, so "never" is wrong.
+
+**C. Not accurate.** For a restricted-funding member, the mortality rate at each age is 80% of the average of the male and female rates in the 1983 Group Annuity Mortality Table (subparagraph 8515(7)(f)(i)). It isn't 100% of the table. For any other member, it is 80% of the rate for the member's own sex. The rules set no separate mortality rate for a spouse. They assume that the member will be married, when the pension starts, to a person of the same age (subparagraph 8515(7)(e)(iv)).
+
+**D. Not accurate.** The two conditions are right, but they are joined by "or" (subsection 8515(4)). Meeting either one is enough:
+
+- the individual was connected with a participating employer at any time in the year, or
+- the individual's remuneration for the year from participating employers, and from employers that don't deal at arm's length with them, was more than 2.5 times the YMPE.
+
+An owner with a small salary is therefore a specified individual, and so is a highly paid employee who owns no shares.
+
+Sources: [Income Tax Regulations, C.R.C., c. 945](https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml), subsections 8515(4) and 8515(7).
+
 ## Part b (4 points)
 
 You have gathered the following financial information from the end-of-the-year balance sheet of a designated pension plan:

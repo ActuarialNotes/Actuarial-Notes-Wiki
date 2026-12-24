@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Risk+Identification
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:aee5d265d8e6e564f30b56158c309b7837af98675aa3e64dfa7057489f442f1f
-  sources: []
-  open_findings: 0
+  sources:
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), section 7.4.5, pp. 26-27, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-020.md
 ---

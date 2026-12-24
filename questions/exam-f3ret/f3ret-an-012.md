@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Stochastic+Model
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:403fba25af217d2959eff04a1575356e63145f76afac0e881f4fb51751af126c
-  sources: []
-  open_findings: 0
+  sources:
+    - "Siegrist, Random, Discrete-Time Markov Chains (n-step transition probabilities), sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 — https://www.randomservices.org/random/markov/Discrete.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-012.md
 ---

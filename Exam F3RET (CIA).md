@@ -5,12 +5,13 @@ syllabus:
   source_sha256: 346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:f696f0e4999fde05f1f650679722e5a8d8a2ae7bcb3f9aca76b601a33fcef4fc
-  sources: []
+  sources:
+    - "CIA, FCIA Exam 3-RET syllabus, pp. 12-14, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F3RET (CIA).md

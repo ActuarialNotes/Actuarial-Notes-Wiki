@@ -9,7 +9,7 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Plan+Amendment
-  - Concepts/Indexation
+  - Concepts/Pension+Indexation
   - Concepts/Ancillary+Benefit
   - Concepts/Actuarial+Gain+and+Loss
 points: 7
@@ -129,6 +129,22 @@ Complete the table below by calculating values i., ii., iii. and iv. Please use 
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+Each annuity-due pays 1 now and then the same annuity a year later if the life survives, for example
+
+$$\ddot{a}_x = 1 + v\,p_x\,\ddot{a}_{x+1}$$
+
+Solve each of these for the missing term, with a growth factor of 1.055.
+
+- **i.** $p_x = (6.96 - 1)(1.055) / 6.85$, or **0.91793**
+- **ii.** $p_y = (8.85 - 1)(1.055) / 8.65$, or **0.95743**
+- **iii.** With independent lives, the joint annuity needs both to survive: $\ddot{a}_{x+1:y+1} = (6.25 - 1)(1.055) / (0.91793 \times 0.95743)$, or **6.3023**
+
+The pension pays 10,000 while the retiree is alive. After the retiree's death it pays 50% of that while the spouse is alive, which is the spouse's annuity less the joint annuity.
+
+- **iv.** $\mathrm{PVFB}_0 = 10{,}000\,[6.96 + 0.50(8.85 - 6.25)]$, or **\$82,600**
+
 ## Part c (1 point)
 
 Assume that both lives, retiree (x) and their spouse (y), are still alive after a year (t=1).
@@ -146,6 +162,22 @@ Calculate the PVFB and the mortality gain or loss at time t=1. Please use the "F
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+**PVFB at time 1.** Both lives have survived, so use the annuities one year on from part (b).
+
+$$\mathrm{PVFB}_1 = 10{,}000\,[6.85 + 0.50(8.65 - 6.3023)] = \$80{,}239$$
+
+**Expected value at time 1.** The plan pays 10,000 at time 0, and the rest earns 5.5%.
+
+$$(82{,}600 - 10{,}000)(1.055) = \$76{,}593$$
+
+**Mortality loss.** The actual liability is larger than the expected one, because the expected one allowed for one or both lives to die during the year.
+
+$$80{,}239 - 76{,}593 = \$3{,}646$$
+
+There is a **mortality loss of about \$3,646**. It assumes that interest is earned as expected, so mortality is the only source of the difference.
+
 ## Part d (2 points)
 
 The participants of a defined contribution pension plan approached the sponsors to request that the plan introduce a minimum benefit on early withdrawal that is equal to the return of the contributions (both participant and employer contributions) adjusted for the cost of inflation. The sponsors have approached you to request your advice.
@@ -155,3 +187,38 @@ Explain how the above guarantee functions and how you would value the cost of th
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**How the guarantee works.** A member who leaves early receives the larger of two amounts:
+
+- the account, which is the contributions with the investment returns they earned
+- the floor, which is the contributions indexed to inflation from the date each was paid.
+
+The plan pays the shortfall, so its cost on withdrawal is
+
+$$\max(\text{floor} - \text{account},\ 0)$$
+
+This is a put option on the account whose strike price rises with inflation. The member keeps the investment gains and the sponsor covers the losses in real terms. The cost is zero when returns beat inflation and can be large after a fall in the market.
+
+**How I would value it.** The payoff isn't linear, so one set of average assumptions would miss most of the cost. An average return above inflation gives a cost of zero. I would use a stochastic model.
+
+1. Simulate inflation, bond returns and equity returns together, with an economic scenario generator calibrated to market prices, because a guarantee is being valued.
+2. In each scenario, project each member's contributions, account and floor to each possible date of withdrawal.
+3. Multiply the shortfall at each date by the probability of leaving then.
+4. Discount at the scenario's risk-free rate, and average over the scenarios.
+
+I would run the model again with a real-world calibration, to show the sponsor how often the guarantee pays and how large the payments are in a bad year.
+
+**Assumptions**
+
+- Withdrawal rates by age and service, and whether more members leave when the guarantee is worth something
+- Retirement and death, if the guarantee also applies then
+- Salary growth and the contribution rates of the member and the employer
+- The members' investment choices, since a riskier fund makes the guarantee dearer
+- Inflation, its volatility and its correlation with the returns
+- Expenses, and a margin for the risk that can't be hedged
+
+**Advice.** The guarantee puts investment and inflation risk back on the sponsor of a defined contribution plan, and it rewards members who take more risk. It also turns the plan into a hybrid. The sponsor could limit the cost with a cap on the indexation, a minimum period of membership, a limit on the investment choices, or a guarantee of the contributions without inflation.
+
+Sources: [Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016)](https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf), section 5.1 (p. 56), on market-consistent scenarios for valuing an investment guarantee.

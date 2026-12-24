@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Premium+Allocation+Approach
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:ff7a48bbe03c8d0e64c12e30dfdebbaeecf4c023daed71e0e5532dd6f58303d4
-  sources: []
+  sources:
+    - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 53, 59(b), B101, B106, B107 and B109, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 5.3 and 6.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-017.md

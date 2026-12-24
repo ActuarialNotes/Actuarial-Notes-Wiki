@@ -13,12 +13,13 @@ wiki_link:
 answer: "130.8"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:92cd4de920fb0a594620ec3405389500bddfbf9f989c4f2c1bae2dd9f04efa55
-  sources: []
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 4.3, 7.5.2.4 and 8.6, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-002.md

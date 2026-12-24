@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:5f90b9268f6c0317cee4c616129baf846ea1c14cf9b534c38c1d6b94bee99ab1
-  sources: []
+  sources:
+    - "CIA, Sources of Earnings Calculations: Group Life and Health (210069e), sha256:fe7c6b484c2521dfeb611e2bf655e0ffc13fcddcdd4f30e893c8e17c18024744 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37455&fid=33178"
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 4, 7.5.2.7, 8.5 to 8.7 and glossary, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), sections 1, 2.2, 2.6 and 4 and appendix, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Sources of Earnings.md

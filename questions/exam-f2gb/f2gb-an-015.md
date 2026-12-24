@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6e802ef5e47e081c63940cd8b36852f2b7970f1f20b1cf9f5186005014e388e4
-  sources: []
+  sources:
+    - "Human Resources Director, report on the RBC Insurance Group LTD Forecast, 16 January 2017, sha256:ee3e64d0d72fcf4b6df866af5fc98387886e8614198a75434ccc0f0bae5c7890 — https://www.hcamag.com/ca/news/general/long-term-disability-linked-to-gdp/155035"
+    - "CIA, Standards of Practice, sections 1440, 1620, 1700 and 2600, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-015.md

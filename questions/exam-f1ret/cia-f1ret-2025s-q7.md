@@ -240,6 +240,13 @@ Annuity payable from the MGP: \$37,857.33
 |---|---|
 | Monthly offset | \$320.45 |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The accumulation stops a year early. \$559,024.98 is the account at age 64, before the last contribution of about \$23,390 and the return for year 30, when the index goes from 224.52 to 231.48. With mid-year contributions, the account at 65 is about \$599,745.
+> - At \$599,745 the account buys about \$44,740 a year, or \$3,728 a month. That is \$574 a month more than the minimum guaranteed plan pays, not \$320.45.
+
 > [!quote]- Original answer (French)
 >
 > On suppose que les cotisations surviennent en milieu d'exercice.
@@ -368,6 +375,12 @@ Company B: DB plan because a predetermined amount is provided for each participa
 1. cannot take risk and hope for a better return
 
 2. complex to administer
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Company B's plan is a cash balance plan, a type of hybrid plan. The employer carries the investment risk, as in a defined benefit plan, but the benefit is defined as an account balance, as in a defined contribution plan. What is fixed is the return credited to the account. The amount at retirement still depends on the contributions made.
 
 > [!quote]- Original answer (French)
 >

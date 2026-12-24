@@ -12,13 +12,14 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:9c7ecc1a628507b58d032f820414f9105765ac76baee98c12b8ac2e1ac09af69
-  sources: []
-  open_findings: 0
+  sources:
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapters 1, 2 and 8, sha256:11597ebae21deddfa0742f81b1bd3cc50176b4417f446713b86da0f1a7f82773 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-029.md
 ---

@@ -12,12 +12,14 @@ wiki_link:
 answer: "1E 2A 3D 4C 5B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b944adb3891bebbcf2cd0f0528932723778beb31f2c3ac738f1633a6c0930ac1
-  sources: []
+  sources:
+    - "Baranoff, Brockett & Kahane, Risk Management for Enterprises and Individuals, section 20.2, group insurance and group underwriting, sha256:6813c8ff4b704d935f174007eee40dc7289383e0de503cd27618ca77717be3a1 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s24-02-nature-of-group-insurance.html"
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/f2gb-an-001.md

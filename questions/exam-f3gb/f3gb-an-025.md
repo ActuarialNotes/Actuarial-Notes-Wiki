@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Employee+Future+Benefit
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:4259421e26943cb10d6bccd317d2c547b27dd794091a9f6d5a96d9b956710ddf
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, section 144.1(4), (5) and (7), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 8 and 26 to 30, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-025.md

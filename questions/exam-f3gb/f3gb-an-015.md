@@ -12,12 +12,13 @@ wiki_link:
 answer: "E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:be86e9439a2122b3377232b63b081939095b972d3d842dd171d76fe45b8d134a
-  sources: []
+  sources:
+    - "Commission Regulation (EU) 2021/2036, IFRS 17 Insurance Contracts, paragraphs 53, 59(b), B101, B106, B107 and B109, sha256:995b5958e0229e3609fe5e2e0841d54f46dc17deed81af2cc8ce2f207b4ad78a — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-015.md

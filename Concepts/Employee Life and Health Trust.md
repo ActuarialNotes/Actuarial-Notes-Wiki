@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:9572fadb050a914078e0affa73f5b6bd036aba76c50816a9e19ef5209e63310a
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, sections 104(6), 111(7.3) to (7.5) and 144.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, qualifying trusts, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Employee Life and Health Trust.md

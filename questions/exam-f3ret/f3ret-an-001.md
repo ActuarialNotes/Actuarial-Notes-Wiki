@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Annuity+Purchase
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:9a1122dc2d907a0c9141204bf959c46afe1bae5713c74a9edfe4dd0bbc95fd66
-  sources: []
+  sources:
+    - "Assuris, Assuris Protection (benefit limits), sha256:17a9d1bab14fc13e196396e2ffec6621bedc43a0c842d90391d8a6102df2c1ab — https://assuris.ca/how-am-i-protected/assuris-protection/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-001.md

@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:a5f2bb4f311d98f6eda9e051a38d4a14bd7ff816899d7c6ff7f0ce08899a1739
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), sections 4.3, 7.5, 7.5.2.1 and 8, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "Justice Canada, Income Tax Act, paragraph 6(1)(f), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Cross-Experience Rating.md
 ---

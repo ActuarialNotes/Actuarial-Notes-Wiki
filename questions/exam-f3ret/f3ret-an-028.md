@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Data+Issues
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:f788f560453547f5bd7feb4059e1ea4f986fd6c656954f380f9b5e788227a592
-  sources: []
+  sources:
+    - "ASB, ASOP No. 23, Data Quality, section 3, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — http://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "ASB, ASOP No. 56, Modeling, sections 2.4 (hold-out data) and 2.12 (overfitting), sha256:f3e159300fde3ff3f9db4198eb6b0a660f182875b2cc47a2da92c2567b7bd799 — http://www.actuarialstandardsboard.org/wp-content/uploads/2020/01/asop056_195.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-028.md

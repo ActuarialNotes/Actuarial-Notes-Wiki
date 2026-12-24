@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:e94544e54d00f4f9322a810e611f7923c0ae9cbb34161901d4ce1258a6b65867
-  sources: []
+  sources:
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), pp. 5-6, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-019.md

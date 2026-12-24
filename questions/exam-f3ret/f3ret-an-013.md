@@ -10,13 +10,14 @@ wiki_link:
   - Concepts/Stochastic+Processes
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret
   content_hash: sha256:e0a885599f54b2964a4fa2e9cdf06d8993d2285c28f68494523ea234bb659b9b
-  sources: []
-  open_findings: 0
+  sources:
+    - "Wikipedia, Autoregressive model (AR(1) mean and variance), sha256:25b3f2dfd89e3bf6bdaeaa6704d3efac90de86b3ed690bdc6f8c7edcc256aaeb — https://en.wikipedia.org/wiki/Autoregressive_model"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f3ret/f3ret-an-013.md
 ---

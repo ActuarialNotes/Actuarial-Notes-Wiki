@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Medical+Cost+Trend
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
   content_hash: sha256:290f2f03d78e086dd06e8e9f022b0cd342690fc5ead05ddebe8ec1fd23cab5db
-  sources: []
+  sources:
+    - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 120, 122 and 153 to 157, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/f3gb-an-024.md

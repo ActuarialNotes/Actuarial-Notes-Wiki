@@ -17,6 +17,7 @@ import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
+import { SeriesList } from '@/components/switcher/SeriesList'
 import { StrategyPicture } from '@/components/switcher/StrategyPicture'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
@@ -667,8 +668,8 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSect
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={listId} className="flex flex-col">
-          {section.development.map(row => (
+        <SeriesList id={listId} items={section.development} seriesOf={row => row.series}>
+          {row => (
             <li key={row.examId} className="border-b border-border">
               <Link
                 to={wikiRoute({ kind: 'exam', name: row.fileName })}
@@ -683,8 +684,8 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSect
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </Link>
             </li>
-          ))}
-        </ul>
+          )}
+        </SeriesList>
       )}
     </>
   )
@@ -895,8 +896,8 @@ export function AddExamList({
             <section key={section.track} aria-label={section.track} className="flex flex-col">
               {!alone && <h3 className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
               {!alone && (
-                <ul className="flex flex-col">
-                  {section.items.map(item => item.kind === 'regional' ? (
+                <SeriesList items={section.items} seriesOf={item => item.kind === 'exam' ? item.row.series : null}>
+                  {item => item.kind === 'regional' ? (
                     <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
                   ) : (
                     <ExamListRow
@@ -904,8 +905,8 @@ export function AddExamList({
                       row={item.row}
                       onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
                     />
-                  ))}
-                </ul>
+                  )}
+                </SeriesList>
               )}
               {section.development.length > 0 && <DevelopmentFold section={section} alone={alone} onLeave={onLeave} />}
             </section>

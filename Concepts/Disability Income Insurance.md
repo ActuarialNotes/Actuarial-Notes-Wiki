@@ -2,11 +2,11 @@
 aliases:
   - Disability Income
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:52473d435e58497e110a4db40a22185e78c17268ab708eb9c12c56b88e564bec
+  content_hash: sha256:88e523855edabdaca58e151b177776286a18c842a5f49d5da18062d3b1dad767
   sources:
     - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
     - "SOA and LIMRA, Group Long-Term Disability Incidence Study, 2015-2022, section 2.1, sha256:ebc42260ca0870e99da7261a5bdf6e558d0ced2165a7bd0a87634219e519c7f9 — https://www.limra.com/siteassets/research/dashboards/2015-2022-group-long-term-disability-incidence-study-report.pdf"
@@ -59,7 +59,7 @@ Disability income is priced and reserved with a [[Multiple State Model|healthy-d
 - ${}_tp^{\,d}_{[x]}$ is the probability that a claim beginning at age $x$ is still open $t$ periods later.
 - $n$ is the number of payments in the benefit period.
 
-Incidence rises with age and varies by occupation, sex, salary and the economy, and claims rise when unemployment rises. Termination by recovery or death is fastest in the first months of a claim and slows with duration, so a claim that has lasted two years is expected to last much longer than a new one.
+Incidence rises with age and varies by occupation, sex and salary. Claims also change with the economy, but studies disagree on the direction ([[Disability Incidence#What moves incidence|what moves incidence]]). Termination by recovery or death is fastest in the first months of a claim and slows with duration, so a claim that has lasted two years is expected to last much longer than a new one.
 
 > [!example]- What is the expected claim cost per life per year of this LTD benefit? {Example}
 > An LTD benefit of $\$36{,}000$ a year is paid at the start of each year while the claimant is disabled, for at most four payments after the elimination period. The probabilities that a new claim is still open after one, two and three years are 0.65, 0.55 and 0.50. The incidence rate is 0.004 a year, and $i = 4\%$.

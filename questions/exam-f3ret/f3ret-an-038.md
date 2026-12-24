@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:747bd417254b2d4e43ab882a65f8eb7bf22296411e697130bd0088e76a589815
+  content_hash: sha256:9bbec69e83742f8076fbae2ad11dbc9d9309b405e4548568aeda287fc351a21b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ Which one is best classified as a strategic risk to the plan?
 
 - A) An employee entered the wrong service for 40 members, and their pensions were overstated
 - B) A bond issuer missed an interest payment, and the plan's bonds fell in value
-- C) The employer brought a merged company's 900 older members into the plan without studying the effect on its costs
+- C) The employer brought a merged company's 900 older members into the plan without costing it
 - D) A pensioner sued after a letter gave the wrong date for choosing a survivor's pension
 
 ## Explanation

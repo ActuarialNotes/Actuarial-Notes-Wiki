@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f3ret
-  content_hash: sha256:4b571700ea5cdf9918e6aca8bc40ef20d1493b59579dde7be0c9842d8ab3ff82
+  content_hash: sha256:4ecd74e3851b1cae528df0acb5b1b808c22e33ee8aaa411d2070923d50a3097e
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix C, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
@@ -267,7 +267,7 @@ The loss is greater with this stress scenario than the VaR99%, so it is more pru
 
 **(ii)**
 
-The most conservative approach is the one with the -20 % shock to U.S. stocks and a -15 % shock for Japanese stocks. This approach is the most conservative, because it calls for the highest capital requirement, that is 0.48 billion. I recommend this capital and this scenario. In addition, this scenario is fairly likely, especially lately with the economic shocks since 2025.
+The most conservative approach is the one with the -20 % shock to U.S. stocks and a -15 % shock for Japanese stocks. This approach is the most conservative, because it calls for the highest capital requirement, that is 0,48 billion. I recommend this capital and this scenario. In addition, this scenario is fairly likely, especially lately with the economic shocks since 2025.
 
 > [!warning] Errors in this answer
 >

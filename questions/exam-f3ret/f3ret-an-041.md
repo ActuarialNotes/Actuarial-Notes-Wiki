@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e202948f12c7be40f1dcabd8eb85c90907551c1a0c68cf2640b109b191e2d9bd
+  content_hash: sha256:18e434d94c85c7e9e99d7b3be3c63020f6bfe5267b5f152d726d461998945944
   sources: []
   open_findings: 0
   open_critical: 0
@@ -27,7 +27,7 @@ A company's pension plan is 100% funded, so the company has no pension deficit. 
 Which reason best explains the agency's concern?
 
 - A) The agency treats the whole pension liability as debt and gives no credit for the plan's assets
-- B) A fall in shares could create a deficit, which the agency would count as debt and which is large beside the company
+- B) A fall in shares could create a deficit that is large beside the company
 - C) The agency must lower the rating of any company whose plan has more shares than bonds
 - D) A rating agency repeats the pension regulator's view, and the regulator requires more than 100%
 

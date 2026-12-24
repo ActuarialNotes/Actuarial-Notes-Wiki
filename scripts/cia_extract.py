@@ -930,13 +930,9 @@ def text_hash(text: str) -> str:
 
 
 def same_figures(original: str, translation: str) -> bool:
-    """Every figure of the original, as many times, and no other (0,48 in French is 0.48)."""
+    """Every figure of the original, as many times, and no other."""
     from collections import Counter
-
-    def figures(text: str) -> Counter:
-        return Counter(re.sub(r"^0,(\d+)$", r"0.\1", n) for n in NUMBER_RE.findall(text))
-
-    return figures(original) == figures(translation)
+    return Counter(NUMBER_RE.findall(original)) == Counter(NUMBER_RE.findall(translation))
 
 
 def translated_note(reviewed: bool, partly: bool = False) -> str:

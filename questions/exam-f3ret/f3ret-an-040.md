@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b91a7bc4ce6d877dab082b500878a3eebb8179e0ada12a9e2f6d62c697777aca
+  content_hash: sha256:f8cabb42daff76a8d24d42a58664df672ad9da9f694c4f6b231ac4dc459d4bf1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ A pension fund's risk model needs the volatility of private real estate. The fun
 
 Which choice is best for the model?
 
-- A) An estimate between the two, after correcting the appraisals for smoothing and the listed companies for their debt
+- A) A figure between them, correcting one for smoothing and the other for debt
 - B) The 4%, because it comes from the buildings that the fund actually owns
 - C) The 17%, because prices set in a market contain no errors
 - D) The average of 4% and 17%, because it uses both sources and favours neither

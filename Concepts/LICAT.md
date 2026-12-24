@@ -2,11 +2,11 @@
 aliases:
   - Life Insurance Capital Adequacy Test
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d32333e1f3bf9eecea77c69f7ccdafc5459b08acf621a4e4645d99cd8b159cd2
+  content_hash: sha256:14daddd519c82d8266e6008ba74654768a7d5182fc3543f14ef33b9726698e6a
   sources:
     - "OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
     - "OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements"
@@ -96,8 +96,8 @@ Group contracts are measured with the same formula, and the shocks reflect short
 | Risk | What applies to group business |
 | :--- | :--- |
 | Mortality | Volatility and catastrophe of the coming year's deaths |
-| Morbidity, active lives | More claims than expected: 25% more disability claims, 15% more medical and 20% more dental |
-| Morbidity, disabled lives | Claims last longer: termination rates 25% lower for disability income |
+| Morbidity, active lives | More claims than expected in the coming year: 25% more disability claims, 15% more medical and 20% more dental. If rates are guaranteed for more than 12 months, a permanent increase in claims is added |
+| Morbidity, disabled lives | Claims last longer: termination rates 25% lower for disability income and 30% lower for waiver of premium |
 | Expense | 20% higher in the first year and 10% after |
 
 Contracts under which the insurer bears no risk, such as administrative services only, are left out of the insurance risk requirement. Reinsurance and three kinds of policyholder arrangement lower it:

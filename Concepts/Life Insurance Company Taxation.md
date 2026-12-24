@@ -3,11 +3,11 @@ aliases:
   - Taxable Income
   - US Company Tax Rule
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ea18c78970e16b32ee59a38d1f669b7c94cb9ab3aa38f99a73be390cf526adde
+  content_hash: sha256:89c5b15463f34376aa022671e9548d0c24b067788ee759d9be16c2af1f6d130c
   sources:
     - "Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
@@ -75,7 +75,7 @@ Section 848 makes the insurer capitalise a fixed share of its net premiums as sp
 
 ## Canadian taxation
 
-A Canadian life insurer is taxed on its income from carrying on an insurance business in Canada. The computation starts from net income in its [[IFRS 17]] statements, adds back amounts that are not deductible and deducts amounts the statements don't. The result is taxed under Part I at the combined federal and provincial rate, roughly 26% to 27% depending on the province.
+A Canadian life insurer is taxed on its income from carrying on an insurance business in Canada. The computation starts from net income in its [[IFRS 17]] statements, adds back amounts that are not deductible and deducts amounts the statements don't. The result is taxed under Part I at the combined federal and provincial rate, which in 2026 runs from 23% in Alberta to 30% in Newfoundland and Labrador and in Prince Edward Island. It is 26.5% in Ontario and Québec.
 
 The Income Tax Regulations allow a deduction for policy reserves that is based on the IFRS 17 insurance contract liabilities, with prescribed adjustments. The contractual service margin is not deductible, except for 10% of the CSM on life insurance contracts other than segregated funds and the CSM on segregated funds. Profit that the accounts defer in the CSM is therefore mostly taxed when the contract is written.
 

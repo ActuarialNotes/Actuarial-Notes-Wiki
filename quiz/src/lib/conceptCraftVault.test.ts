@@ -94,8 +94,11 @@ describe('Concept Craft over the vault', () => {
   })
 
   it('makes most of every topic rather than dealing it', () => {
-    const concepts = graphs.reduce((n, [t]) => n + t.concepts.length, 0)
-    const dealt = graphs.reduce((n, [, g]) => n + seedConcepts(g).length, 0)
+    // Exam 6I's boards are left out: its pages describe each country's rules, and
+    // almost nothing there is made of two other concepts (53 of 62 are dealt).
+    const counted = graphs.filter(([t]) => !t.id.startsWith('exam-6i-'))
+    const concepts = counted.reduce((n, [t]) => n + t.concepts.length, 0)
+    const dealt = counted.reduce((n, [, g]) => n + seedConcepts(g).length, 0)
     // Under the short concept shape (2026-11-06) a definition names one of the
     // topic's concepts as often as two, and a recipe needs two, so about half the
     // vault is dealt (it was under two-fifths before). Converting every exam's

@@ -150,6 +150,14 @@ export const TRACKS: Track[] = [
           { id: 'FSA-RET301', name: 'RET 301', color: 'yellow' },
         ],
       },
+      {
+        label: 'CIA Fellowship Exams',
+        items: [
+          { id: 'CIA-F1PC', name: 'Exam F1PC', color: 'rose' },
+          { id: 'CIA-F2PC', name: 'Exam F2PC', color: 'rose' },
+          { id: 'CIA-F3PC', name: 'Exam F3PC', color: 'rose' },
+        ],
+      },
     ],
   },
   {

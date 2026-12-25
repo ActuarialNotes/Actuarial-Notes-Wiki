@@ -12,12 +12,15 @@ wiki_link:
 answer: "1B 2D 3A 4C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an1
   content_hash: sha256:6a1e92e75d3f9da40fd47d60341a93552a02afb4440abf70f4e8501815fce7b5
-  sources: []
+  sources:
+    - "CAS Exam 6U Content Outline, Spring 2027, task A3, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
+    - "Vaughan, The Economic Crisis and Lessons from (and for) U.S. Insurance Regulation (2009), p.11, sha256:eced6aa259b927d5de688a4b6b9f280c017b7e8f5710f3d7e5aee6b9050b29a5 — https://content.naic.org/sites/default/files/inline-files/cipr_jir_vaughan.pdf"
+    - "NAIC, The U.S. National State-Based System of Insurance Financial Regulation and the Solvency Modernization Initiative, introduction para. 9, PDF p.5; Section 5 paras. 6 and 47, PDF pp.55 and 63, sha256:77020d3a75a8043a1c773a26bb3b750c65274d68e764757c018e9e0099621e77 — https://www.casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-002.md

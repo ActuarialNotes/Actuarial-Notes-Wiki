@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Solvency+Monitoring
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an1
   content_hash: sha256:d88c42fe1bbf5215ee0d82216f0e5ed9db655ed628a1ed6a53aac3e7f946455e
-  sources: []
-  open_findings: 0
+  sources:
+    - "CAS Exam 6U Content Outline, Spring 2027, task A3, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
+    - "Vaughan, The Economic Crisis and Lessons from (and for) U.S. Insurance Regulation (2009), pp.6, 9-11, 14 and 15, sha256:eced6aa259b927d5de688a4b6b9f280c017b7e8f5710f3d7e5aee6b9050b29a5 — https://content.naic.org/sites/default/files/inline-files/cipr_jir_vaughan.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-003.md
 ---

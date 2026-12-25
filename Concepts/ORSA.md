@@ -1,11 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-6u-an
+  last_checked_by: agent:validate-chk-6u-orsa
   content_hash: sha256:9afbb562e827d83c7fc92efb4886b11ff11c49d42990dac9620e8e2d1f6b3704
-  sources: []
+  sources:
+    - "OSFI, Guideline E-19, Own Risk and Solvency Assessment (effective 2018), Parts I to V and Appendix, sha256:c4f175c23ddf1c7de821432b8b5693150a2f23964419726950864d4c1a74c2fe — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/own-risk-solvency-assessment"
+    - "NAIC Model #505, Risk Management and Own Risk and Solvency Assessment Model Act (2012), Sections 2 to 8, sha256:d5df715f08b8061178f58fbf5d6aefd4b5993d845584455f0fa7eef492108798 — https://content.naic.org/sites/default/files/model-law-505.pdf"
+    - "OSFI, Minimum Capital Test Guideline (2026), sections 4.1, 6.1 and 8.1, sha256:54961bf4bbd642853b759bbea2374d0ae56d34464a7c9563fb345391866649bb — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026"
+    - "PACICC, Why Insurers Fail: Mapping the road to ruin (2022), pp. 6 and 9, sha256:04f869322b7cdbf796390f54655b7fd571d949ec528655ac4fa10933290e6f9f — https://www.pacicc.ca/wp-content/uploads/Why-Insurers-Fail-Mapping-the-road-to-ruin-2022.pdf"
   open_findings: 3
   open_critical: 0
   log: .verify/Concepts/ORSA.md

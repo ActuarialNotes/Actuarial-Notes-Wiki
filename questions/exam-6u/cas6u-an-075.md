@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Reinsurance+Credit+Risk
 points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:8e165319b69daa65caa70168e76bbb21ebabd48d7bffa6b108d33a3118ed4dfa
-  sources: []
+  sources:
+    - "Cedar and Thompson, Reinsurance Accounting and Strategy for the Actuary (CAS, 2020), sections 1 to 4, and note on the RBC credit risk charge, sha256:97c981bafe132e26ee5647f37d6a2e3a10ee95251c4deaa17dbe26abbe63f88f — https://www.casact.org/sites/default/files/2021-03/6U_Cedar.pdf"
+    - "Odomirok et al., Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2020), provision for reinsurance, PDF pp. 110 and 305, sha256:d35e87ed0e674d7e0d52b225dcc1683f6553073e1c89f106f05f5cb80cea8aa7 — https://www.casact.org/sites/default/files/2021-03/6C_CAS_Financial_Reporting.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-075.md

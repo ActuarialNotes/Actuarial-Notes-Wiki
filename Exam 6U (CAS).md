@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9accae0996e5aaf984a0ca6b527e25b07174b67a640d7171f7146bca98a5c5a9
+  content_hash: sha256:8876b2e5eabf83067e147e6d9f443fa1ccd7fab28344e2c3d7343bf48c7342b9
   sources:
     - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
     - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
@@ -47,7 +47,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >    - *Key concepts:* [[Credit-Based Insurance Scoring]]
 > 6. Discuss trends in [[Tort Litigation|tort litigation]] (e.g., [[Tort Reform|tort reform]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
 >    - *Key concepts:* [[Nuclear Verdicts]]
-> 7. Describe ways in which [[Latent Liability|latent liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos|asbestos]]) can affect [[Insurance Industry|P/C insurance companies]].
+> 7. Describe ways in which [[Latent Liability|latent liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos|asbestos]]) can affect [[Insurer|P/C insurance companies]].
 >
 > **Readings:** AAA Retained Risk · CASTF Predictive Models · CAS Financial Reporting · Cole and Marzen · Emmanuel · Feldblum (Rating Agencies) · FIO Report · Kucera · McCarty · NAIC APPM, Preamble · NAIC IRIS · NAIC Price · NAIC RRG · NAIC Solvency Regulatory Framework · Porter 1 · Porter 2 · Vaughn
 
@@ -82,7 +82,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > 3. Describe and perform calculations related to [[Risk-Based Capital|Risk Based Capital (RBC)]] and use them to evaluate the financial health of an insurance entity.
 > 4. Describe and perform calculations related to [[IRIS Ratios|Insurance Regulatory Information System (IRIS) ratios]] and use them to evaluate the financial health of an insurance entity.
 > 5. Describe and quantify the differences between various [[Accounting Standards|accounting reporting principles and standards]] (e.g., [[Statutory Accounting Principles|SAP]], [[GAAP]], [[IFRS]], [[Solvency II]]).
-> 6. Explain the [[Professional Responsibilities of the Actuary|responsibilities of an actuary]] as defined by the [[Actuarial Standards of Practice|standards of practice]], [[Insurance Regulator|regulators]], and [[Insurance Legislation|insurance laws]] for [[Financial Reporting|financial reporting]].
+> 6. Explain the [[Professional Responsibilities of the Actuary|responsibilities of an actuary]] as defined by the [[Actuarial Standards of Practice|standards of practice]], [[Insurance Regulator|regulators]], and [[State and Federal Insurance Regulation|insurance laws]] for [[Financial Reporting|financial reporting]].
 > 7. Explain the [[Appointed Actuary Responsibilities|responsibilities of the appointed actuary]] regarding the SAO, [[Actuarial Opinion Summary|actuarial opinion summary (AOS)]], and [[Actuarial Report|actuarial report]].
 > 8. Construct and discuss the [[SAO Language|content of the SAO]] and [[Actuarial Opinion Summary|AOS]] (e.g., the opinion of the actuary on [[Reserve Adequacy|reserve adequacy]], required disclosures, company-specific risk factors, intended users).
 > 9. Discuss and calculate specific elements of [[Insurance Income Tax|income tax]] and evaluate their implications for a property/casualty insurer related to [[Loss Reserve Discounting|discounting]].

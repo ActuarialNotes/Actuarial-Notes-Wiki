@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Risk+Transfer
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an1
   content_hash: sha256:c9c7444bb1976c22bde860eba95187c376ca88768c2bb704236c3716dcfbcd0c
-  sources: []
+  sources:
+    - "CAS Exam 6U Content Outline, Spring 2027, section B, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
+    - "Florida Hurricane Catastrophe Fund 2024 Annual Report, pp.7 and 10, sha256:039bd59307d498d3c91d88774a95225523245c9d961e6e62411123c4c6917936 — https://fhcf.sbafla.com/media/kfuhfqjv/2024-sba-catf-annual-report-final.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-007.md

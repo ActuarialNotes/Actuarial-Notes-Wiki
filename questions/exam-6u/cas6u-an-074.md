@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/IRIS+Ratios
 points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:23525d773c7348b977146c96d47cd21f4aafdbfaa678dcebdf1b2ce2647189ef
-  sources: []
-  open_findings: 0
+  sources:
+    - "Cedar and Thompson, Reinsurance Accounting and Strategy for the Actuary (CAS, 2020), sections 3 and 5, sha256:97c981bafe132e26ee5647f37d6a2e3a10ee95251c4deaa17dbe26abbe63f88f — https://www.casact.org/sites/default/files/2021-03/6U_Cedar.pdf"
+    - "NAIC, IRIS Ratios Manual, 2025 Edition, Ratio 4, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf"
+    - "Odomirok et al., Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2020), surplus aid, PDF pp. 141 and 435; ceding commission, PDF p. 317; ceded DAC under GAAP, PDF p. 318, sha256:d35e87ed0e674d7e0d52b225dcc1683f6553073e1c89f106f05f5cb80cea8aa7 — https://www.casact.org/sites/default/files/2021-03/6C_CAS_Financial_Reporting.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-074.md
 ---

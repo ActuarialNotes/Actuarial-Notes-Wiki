@@ -9517,13 +9517,6 @@
      "Capital Budgeting"
     ]
    },
-   "cfe201-cfefd-2021s-q1": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Cost of Capital",
-     "Capital Structure"
-    ]
-   },
    "cfe201-cfefd-2024s-q2": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -9574,26 +9567,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Scenario Analysis"
-    ]
-   },
-   "cp311-cfesdm-2021s-q4": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Simulation Modeling"
-    ]
-   },
-   "cp311-cfesdm-2023s-q4": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Decision Analysis",
-     "Simulation Modeling"
-    ]
-   },
-   "cp311-cfesdm-2024s-q3": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Decision Analysis",
-     "Simulation Modeling"
     ]
    },
    "cp321-an-004": {
@@ -9726,12 +9699,6 @@
      "Median"
     ]
    },
-   "f1fie-an-212": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Volatility"
-    ]
-   },
    "f1ila-an-021": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9755,18 +9722,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Elasticity"
-    ]
-   },
-   "f1ret-an-034": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Asset Valuation Method"
-    ]
-   },
-   "f1ret-an-035": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Asset Valuation Method"
     ]
    },
    "f1ret-an-049": {
@@ -9797,12 +9752,6 @@
     ]
    },
    "f1ret-an-167": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Sensitivity Analysis"
-    ]
-   },
-   "f1ret-an-168": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Sensitivity Analysis"
@@ -9898,12 +9847,6 @@
     "concepts": [
      "Model Selection",
      "Data Issues"
-    ]
-   },
-   "f3ila-an-010": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Agency Theory"
     ]
    },
    "f3ila-an-043": {
@@ -11080,12 +11023,6 @@
      "Policyholder Dividend"
     ]
    },
-   "inv101-2026jul-q3": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Mean-Variance Optimization"
-    ]
-   },
    "inv101-2026jul-q6": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -11117,12 +11054,6 @@
      "Portfolio Management Process"
     ]
    },
-   "inv101-qfipm-2020f-q5": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Behavioral Finance"
-    ]
-   },
    "inv101-qfipm-2021f-q12": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -11137,29 +11068,10 @@
      "Private Equity"
     ]
    },
-   "inv101-qfipm-2022f-q11": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Private Equity",
-     "Initial Public Offering"
-    ]
-   },
    "inv101-qfipm-2023f-q1": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Private Equity"
-    ]
-   },
-   "inv101-qfipm-2023s-q11": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Mean-Variance Optimization"
-    ]
-   },
-   "inv101-qfipm-2023s-q7": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Behavioral Finance"
     ]
    },
    "inv201-2026jul-q1": {
@@ -11201,12 +11113,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Futures Contract",
-     "Daily Settlement"
-    ]
-   },
-   "inv201-an-007": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
      "Daily Settlement"
     ]
    },
@@ -11339,14 +11245,6 @@
      "Black-Scholes Model",
      "Call Option",
      "Put Option"
-    ]
-   },
-   "inv201-qfiqf-2023f-q7": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Volatility",
-     "Delta Hedging",
-     "Black-Scholes Model"
     ]
    },
    "inv201-qfiqf-2024s-q1": {

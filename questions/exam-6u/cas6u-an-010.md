@@ -13,12 +13,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an1
   content_hash: sha256:2c484827a0ad7067e50da530da0b4beee82ce7a039ce75a51da3213671d65eff
-  sources: []
+  sources:
+    - "CAS Exam 6U Content Outline, Spring 2027, task A5, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf"
+    - "NAIC CASTF, Regulatory Review of Predictive Models (2020), Section VII, practices 1b, 1d and 4a, p.6, sha256:6ab0626a07f0adcdd9cb38d9ac31601bfeb3d2e289cb07e95695bafb481ca359 — https://content.naic.org/sites/default/files/inline-files/9-15%20CASTF%20-%20Predictive%20Model%20White%20Paper%209-09-2020_1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-010.md

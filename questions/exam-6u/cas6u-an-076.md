@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Guaranty+Funds
 points: 4.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:8f55b3314cd4edaa0a9c53784e324572b0643419a1f2865c196e6994e8fd0c89
-  sources: []
-  open_findings: 0
+  sources:
+    - "NAIC, Insurer Receivership Model Act (#555), Sections 403C, 611 and 801, sha256:692adcb4c2ccc22fca440cf8b018f49c0ac75a718717061679fbbd6fdc06c774 — https://content.naic.org/sites/default/files/model-law-555.pdf"
+    - "NAIC, Property and Casualty Insurance Guaranty Association Model Act (#540), Section 5, Insolvent insurer, sha256:dc6da2405ba511c4310b26d120684d045df8ce5aea850696b0bd2d42e4365a2f — https://content.naic.org/sites/default/files/model-law-540.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-076.md
 ---

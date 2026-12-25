@@ -1,32 +1,47 @@
-// An example's keys as steps, and the calculator they are pressed on. The keys
+// An example's or a solution's keys as steps, and the calculator they are pressed on. The keys
 // pressed are the state (lib/calculator/replay.ts); everything on screen is
 // read off them.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { CalculatorDock } from '@/components/calculator/CalculatorDock'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { MarkdownText } from '@/components/MarkdownText'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { BA_READY, BA_RESET } from '@/lib/calculator/ba2plus'
 import {
   MODEL_NAMES, countKeys, keyCaps, screenMatches, screenValue, settingProblem, usesTvm,
-  type CalculatorModel, type ExampleKeys, type KeyStep,
+  type CalculatorModel, type KeyStep, type ModelKeys,
 } from '@/lib/calculator/keySequence'
+import { choiceOnScreen, isChoice } from '@/lib/calculator/questionKeys'
 import { replay, sequenceOf, type Replay } from '@/lib/calculator/replay'
 import { cn } from '@/lib/utils'
 import { motionAllowed } from '@/lib/viewTransition'
 import { useCalculator, type CalculatorShelf } from '@/stores/calculator'
 
-const PLAY_MS = 240
+/** A key's pace when they are played: a steady one, quicker for a long sequence so it ends in about 8 seconds. */
+const playPace = (keys: number) => Math.max(90, Math.min(240, 8000 / keys))
+
+export type SessionKeys = Record<CalculatorModel, ModelKeys>
+
+/** One of a question's answer choices. */
+export interface SessionChoice {
+  key: string
+  text: string
+}
+
+const NO_CHOICES: readonly SessionChoice[] = []
 
 interface CalculatorSessionProps {
-  keys: ExampleKeys
+  keys: SessionKeys
   shelf: CalculatorShelf
+  source: 'example' | 'solution'
+  choices?: readonly SessionChoice[]
   onClose: () => void
 }
 
-export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionProps) {
+export function CalculatorSession({ keys, shelf, source, choices = NO_CHOICES, onClose }: CalculatorSessionProps) {
   const model = useCalculator(s => s.models[shelf])
   const settings = useCalculator(s => s.settings)
   const { setModel, setSettings } = useCalculator.getState()
@@ -57,12 +72,13 @@ export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionPro
   }, [])
 
   const { next } = run
+  const pace = useMemo(() => playPace(countKeys(model, steps)), [model, steps])
   useEffect(() => {
     if (!playing) return
     if (next === null) { setPlaying(false); return }
-    const timer = window.setTimeout(() => setPressed(p => [...p, next]), PLAY_MS)
+    const timer = window.setTimeout(() => setPressed(p => [...p, next]), pace)
     return () => window.clearTimeout(timer)
-  }, [playing, next, pressed])
+  }, [playing, next, pressed, pace])
 
   function play() {
     if (playing) { setPlaying(false); return }
@@ -83,10 +99,15 @@ export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionPro
   }, [run.step, run.finished, following, showStep])
   const onDockResize = useCallback(() => showStep(stepNow.current), [showStep])
 
+  // In a popup the calculator is drawn in the popup's own layer, over its panel.
+  const section = useRef<HTMLElement>(null)
+  const [layer, setLayer] = useState<Element | null>(null)
+  useLayoutEffect(() => setLayer(section.current?.closest('.paper-scrim') ?? document.body), [])
+
   const problem = model === 'ba' ? settingProblem(start, steps) : null
 
   return (
-    <section aria-label="Calculator keys" className="text-base text-foreground">
+    <section ref={section} aria-label="Calculator keys" className="text-base text-foreground">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-[17px] font-semibold">On your calculator</h3>
         <button type="button" onClick={onClose} aria-label="Close the calculator" className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), '-mr-2 h-11 w-11 text-foreground')}>
@@ -116,9 +137,9 @@ export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionPro
             ))}
           </ol>
           {run.strayed && (
-            <Notice text="That isn’t the next key in this example." action="Take it back" onAction={() => setPressed(p => p.slice(0, onSequence(p, model, steps)))} />
+            <Notice text="That isn’t the next key." action="Take it back" onAction={() => setPressed(p => p.slice(0, onSequence(p, model, steps)))} />
           )}
-          {run.finished && <Result steps={steps} run={run} model={model} />}
+          {run.finished && <Result steps={steps} run={run} model={model} source={source} choices={choices} />}
           <div className="mt-4 flex flex-wrap gap-2.5">
             <button type="button" onClick={play} disabled={next === null} className={buttonVariants({ variant: 'edge' })}>
               {playing ? 'Pause' : 'Play the keys'}
@@ -140,7 +161,7 @@ export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionPro
       )}
       <p className="mt-4 text-sm">Not made or endorsed by Texas Instruments.</p>
 
-      {createPortal(
+      {layer && createPortal(
         <CalculatorDock
           calculator={calculator}
           wanted={next}
@@ -151,7 +172,7 @@ export function CalculatorSession({ keys, shelf, onClose }: CalculatorSessionPro
           onClose={onClose}
           onResize={onDockResize}
         />,
-        document.body,
+        layer,
       )}
     </section>
   )
@@ -212,17 +233,30 @@ function Step({ model, step, index, run, startsAt }: { model: CalculatorModel; s
   )
 }
 
-/** Whether the screens reached the example's figures, said once every key is pressed. */
-function Result({ steps, run, model }: { steps: readonly KeyStep[]; run: Replay; model: CalculatorModel }) {
+/** Whether the screens reached the printed figures, said once every key is pressed. */
+function Result({ steps, run, model, source, choices }: {
+  steps: readonly KeyStep[]
+  run: Replay
+  model: CalculatorModel
+  source: 'example' | 'solution'
+  choices: readonly SessionChoice[]
+}) {
   const checked = steps.flatMap((s, i) => (s.expect ? [{ expect: s.expect, screen: run.screens[i] ?? '' }] : []))
   const last = checked[checked.length - 1]
-  const matches = checked.every(c => screenMatches(c.screen, c.expect))
+  const texts = choices.map(c => c.text)
+  const matches = checked.every(({ expect, screen }) => (
+    isChoice(expect) ? choices[choiceOnScreen(screen, texts) ?? -1]?.key === expect : screenMatches(screen, expect)
+  ))
   const negative = model === 'ba' && checked.some(c => screenValue(c.screen) < 0)
+  const choice = isChoice(last.expect) ? choices.find(c => c.key === last.expect) : undefined
+  const answer = choice
+    ? <strong className="[&_p]:inline">{choice.key}) <MarkdownText inline>{choice.text}</MarkdownText></strong>
+    : <strong>{last.expect}</strong>
   return (
     <p role="status" className="mt-4 rounded-xl border-[1.5px] border-foreground px-4 py-3" data-testid="calculator-result">
       {matches
-        ? <><strong>{last.expect}</strong>, as in the example.{negative && ' The minus sign shows which way the money goes.'}</>
-        : <>The screen reads {last.screen}. The example’s answer is {last.expect}, so check the settings.</>}
+        ? <>{answer}, as in the {source}.{negative && ' The minus sign shows which way the money goes.'}</>
+        : <>The screen reads {last.screen}. The {source}’s answer is {answer}, so check the settings.</>}
     </p>
   )
 }

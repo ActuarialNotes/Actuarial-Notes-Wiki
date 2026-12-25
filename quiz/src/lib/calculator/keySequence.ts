@@ -127,7 +127,7 @@ export function screenMatches(text: string, printed: string): boolean {
 
 // ── The files ──
 
-const STEP_RE = /^- (.+?): `([^`]+)`(?: = ([\d,.]+%?))?(?: \((.+)\))?$/
+const STEP_RE = /^- (.+?): `([^`]+)`(?: = ([\d,.]+%?|[A-E]))?(?: \((.+)\))?$/
 
 /** A `Keystrokes/` file as its examples. Throws, naming the line, on anything it can't read. */
 export function parseKeystrokes(markdown: string): ExampleKeys[] {

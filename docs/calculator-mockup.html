@@ -55,8 +55,8 @@ output{align-self:center;text-align:right;font:600 15px ui-monospace,Menlo,Conso
 <header class="top"><h1>Calculator keys</h1><div class="seg" role="group" aria-label="Screen"><button id="v-concept" data-v="concept">Concept page</button><button id="v-quiz" data-v="quiz">Quiz question</button></div></header>
 <main class="app"><div>
 <section id="concept"><div id="ex" role="group" aria-label="Worked example"></div><h2 id="cname"></h2><div class="card"><button id="fold" aria-expanded="false"><span><span class="pill">Example</span><h3 id="q"></h3></span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="body"><ul id="sol"></ul><button class="edge" id="open">On your calculator</button></div></div></section>
-<section id="quiz" hidden><h3>A mortgage for 125,000 has level payments at the end of each month and an annual nominal interest rate compounded monthly. The balances owed immediately after the first and second payments were 124,750 and 124,498, respectively.</h3><p style="margin-top:12px">Calculate the number of payments needed to pay off the mortgage.</p><div id="opts"></div><button class="main" id="check" style="width:100%">Check</button>
-<div id="after" hidden><p>The principal repaid is 250 in month 1 and 252 in month 2. The interest falls by 250<em>i</em> = 2, so <em>i</em> = 0.008 and the payment is 1,250.</p><div class="under"><span>Exam FM sample question 187</span><button id="again">Answer it again</button></div></div></section>
+<section id="quiz" hidden><button class="edge" id="blank" style="margin-bottom:18px"></button><h3>A mortgage for 125,000 has level payments at the end of each month and an annual nominal interest rate compounded monthly. The balances owed immediately after the first and second payments were 124,750 and 124,498, respectively.</h3><p style="margin-top:12px">Calculate the number of payments needed to pay off the mortgage.</p><div id="opts"></div><button class="main" id="check" style="width:100%">Check</button>
+<div id="after" hidden><p>The principal repaid is 250 in month 1 and 252 in month 2. The interest falls by 250<em>i</em> = 2, so <em>i</em> = 0.008 and the payment is 1,250.</p><button class="edge" id="open2">On your calculator</button><div class="under"><span>Exam FM sample question 187</span><button id="again">Answer it again</button></div></div></section>
 <section class="card" id="keys" aria-label="Calculator keys"><h3 style="margin-bottom:12px">On your calculator</h3><div class="seg two" role="group" aria-label="Calculator"><button data-m="ba">BA II Plus<small id="n-ba"></small></button><button data-m="xs">TI-30XS<small id="n-xs"></small></button></div>
 <div class="notice" id="set" hidden><p id="setmsg"></p><button id="fix">Set it up</button></div>
 <ol id="steps"></ol>
@@ -72,7 +72,8 @@ output{align-self:center;text-align:right;font:600 15px ui-monospace,Menlo,Conso
 <div><dt>Which calculator first</dt><dd>The BA II Plus for Exam FM and the TI-30XS for everything else. A reader’s own choice is remembered.</dd></div>
 <div><dt>Checked by a test</dt><dd>Every sequence is run on the simulator, and its figures have to be the ones the example prints.</dd></div>
 <div><dt>Free</dt><dd>The keys and the calculator are open to every reader.</dd></div>
-<div><dt>Next</dt><dd>The quiz, shown here as a design, then Exam P, MAS-I and MAS-II.</dd></div>
+<div><dt>In a quiz</dt><dd>A blank calculator opens from the More menu while you answer. Once the answer is checked, 240 of Exam FM’s 460 practice questions have their keys under the solution.</dd></div>
+<div><dt>Next</dt><dd>Exam P, MAS-I and MAS-II.</dd></div>
 </dl><p style="margin-top:24px;font-size:14px">Examples and answers are from the Actuarial Notes concept pages. Not made or endorsed by Texas Instruments.</p></section>
 </div><script>{
 /* Two calculators as state machines: press(key) changes the state, screen() reads it. */
@@ -313,7 +314,7 @@ const OPT=['198','199','200','201','202']
 const $=i=>document.getElementById(i),KEYS={ba:BA_KEYS,xs:XS_KEYS},NAME={ba:'BA II Plus',xs:'TI-30XS'}
 const XT={DN:'▾',UP:'▴',RT:'▸',LT:'◂'}
 let S={view:'concept',ex:'bond',m:'ba',pos:0,pick:null,checked:false,pad:false},eng={ba:new BA({py:1,cy:1,dec:9}),xs:new XS()},off='',timer=null,flat=[]
-const item=()=>S.view==='quiz'?QZ:EX.find(e=>e.id===S.ex),steps=()=>item()[S.m],show=()=>S.view==='concept'?S.ex_open&&S.calc:S.checked
+const item=()=>S.view==='quiz'?QZ:EX.find(e=>e.id===S.ex),steps=()=>item()[S.m],show=()=>S.view==='concept'?S.ex_open&&S.calc:S.checked&&S.qcalc
 const label=(m,t,two)=>{const k=KEYS[m].find(k=>k[0]===t);return k?(two&&k[2]?k[2]:k[1]):XT[t]||t}
 const tokens=(m,str)=>{let two=false;return str.split(' ').map(t=>{const num=!two&&/^[\d.]+$/.test(t),o={t,num,l:num?t:label(m,t,two),p:num?[...t]:[t]};two=t==='2nd'&&!two;return o})}
 const plan=(m,st)=>{const f=[];st.forEach((s,i)=>tokens(m,s[1]).forEach((k,j)=>k.p.forEach((p,n)=>f.push({p,i,j,last:n===k.p.length-1}))));return f}
@@ -335,7 +336,7 @@ function draw(){
   for(const v of['concept','quiz']){$('v-'+v).setAttribute('aria-pressed',S.view===v);$(v).hidden=S.view!==v}
   if(S.view==='concept'){$('ex').innerHTML=EX.map(e=>`<button data-ex="${e.id}" aria-pressed="${e.id===S.ex}">${e.c}</button>`).join('');$('cname').textContent=it.c;$('q').textContent=it.q;$('sol').innerHTML=it.sol.map(s=>`<li>${s}</li>`).join('')}
   else{$('opts').innerHTML=OPT.map((o,i)=>`<button data-o="${i}" class="${S.checked?(i===4?'good':i===S.pick?'bad':''):''}" aria-pressed="${S.pick===i}" ${S.checked?'disabled':''}><b>${'ABCDE'[i]}</b>${o}</button>`).join('');$('check').hidden=S.checked;$('check').disabled=S.pick===null;$('after').hidden=!S.checked}
-  $('keys').hidden=!show();document.querySelector('.side').hidden=S.view==='concept'&&!show();$('fold').setAttribute('aria-expanded',!!S.ex_open);$('body').hidden=!S.ex_open;$('open').hidden=!!S.calc
+  $('keys').hidden=!show();document.querySelector('.side').hidden=!show()&&!(S.view==='quiz'&&S.blank);$('blank').textContent=S.blank?'Close the calculator':'Open the calculator';$('blank').hidden=!!show();$('open2').hidden=!!S.qcalc;$('fold').setAttribute('aria-expanded',!!S.ex_open);$('body').hidden=!S.ex_open;$('open').hidden=!!S.calc
   for(const m of['ba','xs']){for(const b of document.querySelectorAll(`[data-m="${m}"]`))b.setAttribute('aria-pressed',S.m===m);$('n-'+m).textContent=count(m)+' keys'}
   const wrong=S.m==='ba'&&(c.py!==1||c.cy!==1||c.bgn||c.aos)
   $('set').hidden=!(wrong&&show());$('setmsg').textContent=c.py!==1?`P/Y is ${c.py}, as it is after a reset. These keys need 1.`:c.cy!==1?`C/Y is ${c.cy}. These keys need 1.`:c.bgn?'The calculator is in BGN. These keys need END.':'The calculator is in AOS. These keys are written for Chn.'
@@ -347,7 +348,7 @@ function draw(){
       return`<li class="${on?'on':''}"><p>${s[0]}</p><div class="row">${h}</div><output class="${past?'':'wait'}">${past?say(r.text()):''}</output>${s[2]?`<small>${s[2]}</small>`:''}</li>`}).join('')
     $('off').hidden=!off;$('offmsg').textContent=off
     $('play').textContent=timer?'Pause':done?'Play again':'Play the keys';$('next').disabled=done;$('start').disabled=S.pos===0&&!off
-    $('res').hidden=!done;if(done){const ok=right();$('res').className=ok?'ok':'no';$('res').innerHTML=ok?`<b>Matches the example</b><span>${it.ans}</span>`:`<b>Not ${it.ans}</b><span>${S.m==='ba'&&c.py!==1?`P/Y is ${c.py}, so the calculator divided the rate by ${c.py}.`:'Check the settings, then start over.'}</span>`}
+    $('res').hidden=!done;if(done){const ok=right();$('res').className=ok?'ok':'no';$('res').innerHTML=ok?S.view==='quiz'?'<b>E) 202, as in the solution</b>':`<b>Matches the example</b><span>${it.ans}</span>`:`<b>Not ${it.ans}</b><span>${S.m==='ba'&&c.py!==1?`P/Y is ${c.py}, so the calculator divided the rate by ${c.py}.`:'Check the settings, then start over.'}</span>`}
   }
   const s=c.screen();$('calc').className=S.m+(S.pad?' open':'');$('model').textContent=NAME[S.m]
   $('lcd').innerHTML=`<div class="fl">${s.flags.join(' ')||'&nbsp;'}</div>`+s.lines.map(l=>l.t?`<div class="tb">${l.t.map(z=>`<span>${z}</span>`).join('')}</div>`:l.r!==undefined?`<div class="r">${say(l.r)}</div>`:`<div>${l.l}</div>`).join('')
@@ -360,11 +361,11 @@ function draw(){
 }
 const follow=()=>{const e=document.querySelector('#steps .on');if(e&&innerWidth<700)e.scrollIntoView({block:'nearest',behavior:'instant'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
-  if(d.k)press(d.k);else if(d.ex){S.ex=d.ex;S.ex_open=S.calc=false;load()}else if(b.id==='fold'){S.ex_open=!S.ex_open;S.calc=false;load()}else if(b.id==='open'){S.calc=true;load()}else if(d.m){S.m=d.m;load()}else if(d.go){stop();goto(+d.go)}else if(d.o){S.pick=+d.o;draw()}
+  if(d.k)press(d.k);else if(d.ex){S.ex=d.ex;S.ex_open=S.calc=false;load()}else if(b.id==='fold'){S.ex_open=!S.ex_open;S.calc=false;load()}else if(b.id==='open'){S.calc=true;load()}else if(b.id==='open2'){S.qcalc=true;S.blank=false;load()}else if(b.id==='blank'){S.blank=!S.blank;S.pad=true;draw()}else if(d.m){S.m=d.m;load()}else if(d.go){stop();goto(+d.go)}else if(d.o){S.pick=+d.o;draw()}
   else if(d.v){S.view=d.v;load()}else if(b.id==='play')play();else if(b.id==='next'){stop();next()}else if(b.id==='start'){stop();goto(0)}else if(b.id==='back')goto(S.pos)
   else if(b.id==='fix'){stop();const c=eng.ba=new BA();run(c,'2nd IY 1 ENTER 2nd CPT 2nd . 9 ENTER 2nd CPT');goto(0)}
   else if(b.id==='reset'){stop();eng.ba=new BA();S.pos=0;off='';draw()}
-  else if(b.id==='padbtn'){S.pad=!S.pad;draw()}else if(b.id==='check'){S.checked=true;load()}else if(b.id==='again'){S.checked=false;S.pick=null;load()}
+  else if(b.id==='padbtn'){S.pad=!S.pad;draw()}else if(b.id==='check'){S.checked=true;load()}else if(b.id==='again'){S.checked=S.qcalc=false;S.pick=null;load()}
   follow();const id=b.id||Object.entries(d).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`)[0];if(!b.isConnected)(b.id?$(id):document.querySelector((d.m?'.seg ':'')+id))?.focus({preventScroll:true})})
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=S.m==='ba';let t=/^[\d.()+*/-]$/.test(k)?k:null
   if(k==='Enter'&&document.activeElement===document.body)t=b?(eng.ba.ws?'ENTER':'='):'enter';if(k==='Backspace')t=b?'BS':'del';if(k==='^')t=b?'yx':'^'

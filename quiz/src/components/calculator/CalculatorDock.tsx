@@ -35,23 +35,25 @@ interface CalculatorDockProps {
   onReset?: () => void
   onClose: () => void
   /** It changed height: a phone's keypad was shown or hidden. */
-  onResize: () => void
+  onResize?: () => void
+  /** With no steps beside it: it opens with its keypad out, ready to type on, and changes model itself. */
+  alone?: boolean
+  onSwitch?: (model: CalculatorModel) => void
 }
 
-export function CalculatorDock({ calculator, wanted, lastKey, presses, onPress, onReset, onClose, onResize }: CalculatorDockProps) {
+export function CalculatorDock({ calculator, wanted, lastKey, presses, onPress, onReset, onClose, onResize, alone = false, onSwitch }: CalculatorDockProps) {
   const { model } = calculator
   const dock = useRef<HTMLDivElement>(null)
-  const [keypad, setKeypad] = useState(false)
+  const [keypad, setKeypad] = useState(alone)
 
   // The page and the reader keep clear of it (`.calculator-host`, calculator.css).
   useLayoutEffect(() => {
     const el = dock.current
     const root = document.documentElement
     if (!el) return
-    root.dataset.calculator = ''
     const observer = new ResizeObserver(() => {
       root.style.setProperty('--calculator-height', `${el.offsetHeight}px`)
-      onResize()
+      onResize?.()
     })
     observer.observe(el)
     return () => {
@@ -60,6 +62,8 @@ export function CalculatorDock({ calculator, wanted, lastKey, presses, onPress, 
       root.style.removeProperty('--calculator-height')
     }
   }, [onResize])
+  useLayoutEffect(() => { document.documentElement.dataset.calculator = keypad ? 'open' : 'folded' }, [keypad])
+  useEffect(() => { if (alone) dock.current?.focus({ preventScroll: true }) }, [alone, model])
 
   // A key pressed for the reader is seen going down.
   const [hit, setHit] = useState<string | null>(null)
@@ -85,6 +89,7 @@ export function CalculatorDock({ calculator, wanted, lastKey, presses, onPress, 
 
   const keyProps = { wanted, hit, onPress }
   const keys = model === 'ba' ? BA_KEYS : XS_KEYS
+  const other = model === 'ba' ? 'xs' : 'ba'
   const { flags, lines } = calculator.screen()
 
   return (
@@ -129,7 +134,12 @@ export function CalculatorDock({ calculator, wanted, lastKey, presses, onPress, 
         ))}
       </div>
       {calculator.note && <p className="calculator-note" role="status">{calculator.note}</p>}
-      {onReset && <button type="button" className="calculator-reset" onClick={onReset}>Reset, as at the exam door</button>}
+      {(onReset || onSwitch) && (
+        <div className="calculator-foot">
+          {onReset && <button type="button" onClick={onReset}>Reset, as at the exam door</button>}
+          {onSwitch && <button type="button" onClick={() => onSwitch(other)}>Use the {MODEL_NAMES[other]}</button>}
+        </div>
+      )}
     </div>
   )
 }

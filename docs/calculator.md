@@ -1,7 +1,7 @@
 # Calculator keys and the calculator simulator
 
-**Status:** Phase 1 (Exam FM's worked examples, on the concept page and in the reader) is built,
-2026-12-25. The quiz and the other exams are not. Roadmap L38; decisions D56 to D60, all taken
+**Status:** Phases 1 and 2 (Exam FM's worked examples, the calculator in the quiz, and the keys in the
+solutions of FM's practice questions) are built, 2026-12-25. The other exams are not. Roadmap L38; decisions D56 to D60, all taken
 2026-12-25 (§6).
 **Mock-up:** `docs/calculator-mockup.html`, one file that opens in a browser. Its calculators
 run; they are not pictures.
@@ -33,10 +33,16 @@ narrow one it is a sheet at the foot: its screen always shows, **Show keypad** o
 the step being pressed is kept in view above it. It is a whole calculator: a reader can ignore the
 steps and use it, with the computer's own number keys too. One is open at a time.
 
-**In a quiz (Phase 2, not built).** **Calculator** is a row of the question screen's More menu, beside *Open in
-spreadsheet*, and docks in the same place (one of the two is open at a time). It opens blank.
-A question's keys are part of its solution: they show only after the answer is checked, and not
-while answers are held to the end.
+**In a quiz.** **Open the calculator** is a row of the question screen's More menu, for every exam
+but the DISCs. It opens blank, ready to type on, and keeps its memory and its screen from question to
+question. It and the spreadsheet are open one at a time. On a phone, Check and Next ride above its
+screen.
+
+**In a solution.** A question that has keys ends its solution with the same **On your calculator**
+button. **A question's keys are part of its solution**: the button is drawn only where the solution is,
+so never before the answer is checked, and not while answers are held to the end; the results' question
+review has it then. So does the question's own page. The last screen is compared with the answer choice
+it lands on ("E) 202, as in the solution.").
 
 **The exam-door reset.** The SOA requires a candidate to show that the calculator's memory has
 been cleared (`CALCULATOR_POLICIES` in `data/storeCatalog.ts`). On a BA II Plus a reset also puts
@@ -85,7 +91,9 @@ This is the rule the design rests on, and it is the tools' rule (`docs/actuarial
    set-up state and requires each figure a step names to be on the screen, rounded as the example
    rounds it, and to be printed in the example. It also fails a sequence that leaves a setting
    changed (BGN put back to END) or uses a key the simulator doesn't model.
-3. **An edited example loses its keys, loudly.** A sequence names its example by the question's own
+3. **A question's keys land on its answer.** `questionKeys.test.ts` requires the last screen to be
+   nearest the keyed choice, and within 1% of it, so a changed answer key fails the build too.
+4. **An edited example loses its keys, loudly.** A sequence names its example by the question's own
    words. If the page's question changes, the test fails and names the file.
 
 A key the simulator doesn't model says so. It never does something approximate.
@@ -112,7 +120,8 @@ the two guidebooks were read from other sites' copies. Fetch both from TI and ch
 | `shared.ts` | ten digits, counting, one-variable statistics, the shape of a screen |
 | `keySequence.ts` | a sequence's keys and labels, the `Keystrokes/` file, which example a section belongs to, whether a screen matches a printed figure |
 | `replay.ts` | the keys pressed so far, run from the starting settings: the next key, the step, the screens |
-| `calculator.test.ts`, `calculatorKeys.test.ts` | the published fixtures; every file's keys |
+| `questionKeys.ts` | a question's file, and which answer choice a screen lands on |
+| `calculator.test.ts`, `calculatorKeys.test.ts`, `questionKeys.test.ts` | the published fixtures; every example's keys; every question's (`KEYS=fm-187` runs a few) |
 
 Behaviour that has to be right, because an answer depends on it: chain or AOS on the BA II Plus;
 the sign of money in and out; P/Y and C/Y; that `AMORT` rounds the payment to the decimals shown
@@ -145,14 +154,20 @@ ask the same words take their sections in turn. A step is `` - Label: `keys` = f
 figure and the note optional. The figure is one the example prints, with its `%` when it is a
 percentage. A model with no way to do it has a sentence in place of steps, or before them.
 
+A practice question's keys are `Keystrokes/questions/<bank>/<id>.md`: `question: "fm-187"` in the
+frontmatter, then the two lists with no `##` heading. Its last step ends on the letter of the choice it
+lands on (`= E`), or on a figure the solution prints when the choice isn't one number.
+
 They are not in the concept page because an edit there makes its fact check stale (`verification.md`
-P4) and can move a quote the answerability check relies on. A question's keys go in the same folder
-under its id. The build parses them into `virtual:calculator-keys`, in the same chunk as the engine.
+P4) and can move a quote the answerability check relies on. The build parses the examples' into
+`virtual:calculator-keys`, and the questions' into a chunk per bank behind
+`virtual:calculator-question-keys`, which lists the questions that have any.
 
 **The screens.** `WikiArticle` gives a concept's examples a foot (`ExampleFootContext` in
 `components/exampleFoot.ts`), which `MarkdownCallout` draws only while the example is unfolded. It is
 `components/calculator/ExampleCalculator.tsx` (lazy: the button, and nothing for an example without
-keys), over `CalculatorSession.tsx` (the steps) and `CalculatorDock.tsx` (the drawing, and where it
+keys). A solution's is `QuestionCalculator.tsx`, through `components/SolutionCalculator.tsx`, and the
+blank one `QuizCalculator.tsx`. The first two are `KeysOpener.tsx`, over `CalculatorSession.tsx` (the steps) and `CalculatorDock.tsx` (the drawing, and where it
 sits; `calculator.css`). `stores/calculator.ts` holds which example has it open, the calculator chosen
 and the BA II Plus's settings, the last two kept in the browser. The dock carries `data-own-keys` and
 keeps its key presses to itself, so Escape closes the calculator and not the reader behind it. The flow
@@ -163,7 +178,9 @@ is `e2e/calculator.spec.ts`.
 1. **Exam FM. Built 2026-12-25.** Both engines with their fixtures, the keys on the concept page and
    in the reader, and the keys for 179 of FM's 276 worked examples, on 75 of its 91 concept pages. All
    276 were read; the others are plain arithmetic, continuous interest or words.
-2. **The quiz.** The calculator in More, and keys in the solutions of FM's sample questions.
+2. **The quiz. Built 2026-12-25.** The calculator in More, and keys in the solutions of 240 of FM's 460
+   practice questions. All were read; the others are words or symbols, force of interest, algebra or
+   plain arithmetic.
 3. **Exam P, MAS-I and MAS-II.** Counting, data and probability tables, regression. The CAS puts a
    TI-30XS MultiView on screen in its exams, so there the simulator is practice for the real one.
 4. **Later, if asked for.** The TI-30X II and TI-30Xa, which the bodies also allow, and a

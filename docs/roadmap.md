@@ -469,12 +469,13 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **L38: Calculator keys and simulator (proposed 2026-12-25; Phase 1 built the same day).** The BA II
+- **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the
   reader, behind a button that shows only while the example is unfolded. Keys are shown only when the
-  simulator, run on them in CI, ends on the answer the example prints. Free. Next: the calculator and
-  keys in the quiz (Phase 2), then Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
+  simulator, run on them in CI, ends on the answer the example prints. Phase 2 put a blank calculator in
+  the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
+  the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
@@ -1332,7 +1333,7 @@ Shipped:
 | L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |
 | L35 | Quiz history | ✅ 2026-12-09 | Built, Pro | §3.4; `quiz-history.md`. Every finished quiz in a table (`/practice/history`) with its score, time and the figures for the rows shown, and its results screen opened again (`/practice/history/<id>`, `Review.tsx` in its past mode). Needs migration `20261209_quiz_history.sql` applied. |
 | L37 | The CAS's new question formats | 🟡 Phases 0–3 built 2026-12-13 | Approved | §3.4; `question-formats.md`. Multiple Selection, Fill in the Blank with several blanks, Matching, Point and Click; D43–D46. |
-| L38 | Calculator keys and simulator | 🟡 Phase 1 (Exam FM) built 2026-12-25 | Proposed | §3.4; `calculator.md`. D56–D60. |
+| L38 | Calculator keys and simulator | 🟡 Phases 1 and 2 (Exam FM, the quiz) built 2026-12-25 | Proposed | §3.4; `calculator.md`. D56–D60. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |
@@ -1642,7 +1643,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
-| `docs/calculator.md` | calculator keys beside worked examples, and the simulator (mock-up in `calculator-mockup.html`) | L38 (§3.4), D56–D60 | Phase 1 built | 2026-12-25 |
+| `docs/calculator.md` | calculator keys beside worked examples, and the simulator (mock-up in `calculator-mockup.html`) | L38 (§3.4), D56–D60 | Phases 1 and 2 built | 2026-12-25 |
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |

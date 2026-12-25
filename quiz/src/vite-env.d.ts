@@ -73,6 +73,13 @@ declare module 'virtual:calculator-keys' {
   export default keys
 }
 
+declare module 'virtual:calculator-question-keys' {
+  import type { ModelKeys, CalculatorModel } from '@/lib/calculator/keySequence'
+  /** The questions with keys, a bank at a time, and each bank's own chunk. */
+  const banks: { ids: string[]; load: () => Promise<{ default: Record<string, Record<CalculatorModel, ModelKeys>> }> }[]
+  export default banks
+}
+
 declare module 'virtual:exam-pages' {
   /** Every root `Exam *.md` syllabus page, keyed by file name. */
   const examPages: Record<string, string>

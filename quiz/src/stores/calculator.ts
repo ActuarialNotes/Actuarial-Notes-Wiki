@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { BA_READY, type BaSettings } from '@/lib/calculator/ba2plus'
 import type { CalculatorModel } from '@/lib/calculator/keySequence'
 
-// The calculator beside a worked example (docs/calculator.md): which example
+// The calculator (docs/calculator.md): which worked example, solution or quiz
 // has it open (one at a time), which calculator the reader uses, and how their
 // BA II Plus is set, which a real one keeps between problems. The last two are
 // kept in this browser.
@@ -12,6 +12,14 @@ const STORAGE_KEY = 'actuarial_calculator'
 /** Exam FM opens on the BA II Plus and everything else on the TI-30XS; each remembers its own change. */
 export type CalculatorShelf = 'fm' | 'other'
 
+/** The shelf an exam (by its progress key) opens on. */
+export function calculatorShelf(examKey: string | null | undefined): CalculatorShelf {
+  return examKey === 'FM' ? 'fm' : 'other'
+}
+
+/** `openFor` when it is the blank one opened from a quiz's More menu. */
+export const QUIZ_CALCULATOR = 'quiz'
+
 interface Kept {
   models: Record<CalculatorShelf, CalculatorModel>
   settings: BaSettings
@@ -20,7 +28,7 @@ interface Kept {
 interface CalculatorState extends Kept {
   openFor: string | null
   open: (id: string) => void
-  /** Closes it, if this example is the one that has it. */
+  /** Closes it, if this is the one that has it. */
   close: (id: string) => void
   setModel: (shelf: CalculatorShelf, model: CalculatorModel) => void
   setSettings: (settings: BaSettings) => void

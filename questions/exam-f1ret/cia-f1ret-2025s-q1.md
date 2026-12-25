@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Funding
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:33ee7b216b2395d1ab3d585e83eef7701a81733630a6855bcbccc548eab05068
+  content_hash: sha256:0ff68a952f9eeffa18ef71699d7a17cb9fffe90621c999b26bb3bcb7b6d31b86
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q1, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q1a and Q1b, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -53,13 +53,25 @@ Calculate the ratio of the total accrued pension of Plan 2 to that of Plan 1. Pl
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-Régime 1: \$22,507.50
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
 
-Régime 2: \$44,820.00
+Plan 1: \$22,507.50
+
+Plan 2: \$44,820.00
 
 | Ratio | 1.991336221 |
 |---|---|
 | edit links |  |
+
+> [!quote]- Original answer (French)
+>
+> Régime 1: \$22,507.50
+>
+> Régime 2: \$44,820.00
+>
+> | Ratio | 1.991336221 |
+> |---|---|
+> | edit links |  |
 
 ## Part b (3 points)
 
@@ -83,11 +95,13 @@ Perform the following tasks. Please use the "F1RET Q1b" tab in the Excel sheet t
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-| années |  | i ) | Régime 1 | \$27,453.18 |
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
+| years |  | i ) | Plan 1 | \$27,453.18 |
 |---|---|---|---|---|
-| 1 | \$30,000 | ii) | Régime 2 | \$44,393.02 |
+| 1 | \$30,000 | ii) | Plan 2 | \$44,393.02 |
 | 2 | \$31,350.00 |  |  |  |
-| 3 | \$32,760.75 | iii) | taux d'accum | 0.93% |
+| 3 | \$32,760.75 | iii) | accrual rate | 0.93% |
 | 4 | \$34,234.98 |  |  |  |
 | 5 | \$35,775.56 |  |  |  |
 | 6 | \$37,385.46 |  |  |  |
@@ -115,6 +129,41 @@ Perform the following tasks. Please use the "F1RET Q1b" tab in the Excel sheet t
 | 28 | \$98,460.29 |  |  |  |
 | 29 | \$102,891.00 |  |  |  |
 | 30 | \$107,521.09 |  |  |  |
+
+> [!quote]- Original answer (French)
+>
+> | années |  | i ) | Régime 1 | \$27,453.18 |
+> |---|---|---|---|---|
+> | 1 | \$30,000 | ii) | Régime 2 | \$44,393.02 |
+> | 2 | \$31,350.00 |  |  |  |
+> | 3 | \$32,760.75 | iii) | taux d'accum | 0.93% |
+> | 4 | \$34,234.98 |  |  |  |
+> | 5 | \$35,775.56 |  |  |  |
+> | 6 | \$37,385.46 |  |  |  |
+> | 7 | \$39,067.80 |  |  |  |
+> | 8 | \$40,825.85 |  |  |  |
+> | 9 | \$42,663.02 |  |  |  |
+> | 10 | \$44,582.85 |  |  |  |
+> | 11 | \$46,589.08 |  |  |  |
+> | 12 | \$48,685.59 |  |  |  |
+> | 13 | \$50,876.44 |  |  |  |
+> | 14 | \$53,165.88 |  |  |  |
+> | 15 | \$55,558.35 |  |  |  |
+> | 16 | \$58,058.47 |  |  |  |
+> | 17 | \$60,671.10 |  |  |  |
+> | 18 | \$63,401.30 |  |  |  |
+> | 19 | \$66,254.36 |  |  |  |
+> | 20 | \$69,235.81 |  |  |  |
+> | 21 | \$72,351.42 |  |  |  |
+> | 22 | \$75,607.23 |  |  |  |
+> | 23 | \$79,009.56 |  |  |  |
+> | 24 | \$82,564.99 |  |  |  |
+> | 25 | \$86,280.42 |  |  |  |
+> | 26 | \$90,163.03 |  |  |  |
+> | 27 | \$94,220.37 |  |  |  |
+> | 28 | \$98,460.29 |  |  |  |
+> | 29 | \$102,891.00 |  |  |  |
+> | 30 | \$107,521.09 |  |  |  |
 
 ## Part c (2 points)
 
@@ -199,6 +248,13 @@ CAE:
 Advantage: Costs less
 
 Disadvantage: simpler for employees to understand
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Being simpler for employees to understand is an advantage. The answer lists it as a disadvantage.
+> - The question also asks for a recommendation, and the answer doesn't give one.
 
 > [!quote]- Original answer (French)
 >

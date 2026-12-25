@@ -78,5 +78,30 @@
   "source_sha256": "d0519d2cb090a94192250885fdd2ed6fc8a100dd7824d90e504a8f5a472f1067",
   "reviewed": false,
   "en": "**(i)**\n\nPUC gives lower contributions in the early years because of the effect of interest. At first the member is far from retirement, so discounting gives a small liability. However, as the years go by, the contributions increase. EAN gives level contributions over the length of the career (in the absence of g/l), and so they are lower at the end of the career.\n\n**(ii)**\n\n- The EAN is recommended: It results in more tax advantages and benefit security compared to PUC due to more advance funding.\n- In comparison, the PUC has less tax advantages from tax deductible contributions compared to the EAN.\n- The PUC also has less benefit security compared to the EAN.\n\n**(iii)**\n\n- The EAN is recommended: During the early years, the normal costs of the entry-age normal method are larger than those under the PUC/UC and are therefore more stable.\n- In comparison, under the PUC, normal cost could increase more quickly than payroll, leading to budget challenges. This is also a problem with the UC method."
+ },
+ "q1a": {
+  "source_sha256": "107fb8dda574d6cc236ecd4e822e67b3d515dc3e11b5e365796d41cd30d67a7e",
+  "reviewed": false,
+  "en": "Plan 1: \\$22,507.50\n\nPlan 2: \\$44,820.00\n\n| Ratio | 1.991336221 |\n|---|---|\n| edit links |  |"
+ },
+ "q1b": {
+  "source_sha256": "1ee949b3167cfd4c48de36bd953b5c2b027dafbf2c9d8ccba5aff05b36e7870f",
+  "reviewed": false,
+  "en": "| years |  | i ) | Plan 1 | \\$27,453.18 |\n|---|---|---|---|---|\n| 1 | \\$30,000 | ii) | Plan 2 | \\$44,393.02 |\n| 2 | \\$31,350.00 |  |  |  |\n| 3 | \\$32,760.75 | iii) | accrual rate | 0.93% |\n| 4 | \\$34,234.98 |  |  |  |\n| 5 | \\$35,775.56 |  |  |  |\n| 6 | \\$37,385.46 |  |  |  |\n| 7 | \\$39,067.80 |  |  |  |\n| 8 | \\$40,825.85 |  |  |  |\n| 9 | \\$42,663.02 |  |  |  |\n| 10 | \\$44,582.85 |  |  |  |\n| 11 | \\$46,589.08 |  |  |  |\n| 12 | \\$48,685.59 |  |  |  |\n| 13 | \\$50,876.44 |  |  |  |\n| 14 | \\$53,165.88 |  |  |  |\n| 15 | \\$55,558.35 |  |  |  |\n| 16 | \\$58,058.47 |  |  |  |\n| 17 | \\$60,671.10 |  |  |  |\n| 18 | \\$63,401.30 |  |  |  |\n| 19 | \\$66,254.36 |  |  |  |\n| 20 | \\$69,235.81 |  |  |  |\n| 21 | \\$72,351.42 |  |  |  |\n| 22 | \\$75,607.23 |  |  |  |\n| 23 | \\$79,009.56 |  |  |  |\n| 24 | \\$82,564.99 |  |  |  |\n| 25 | \\$86,280.42 |  |  |  |\n| 26 | \\$90,163.03 |  |  |  |\n| 27 | \\$94,220.37 |  |  |  |\n| 28 | \\$98,460.29 |  |  |  |\n| 29 | \\$102,891.00 |  |  |  |\n| 30 | \\$107,521.09 |  |  |  |"
+ },
+ "q7b": {
+  "source_sha256": "ccb0363dab383ba3db774b43aacaa1db81a3177334a3345f03b9b18f2cd894b7",
+  "reviewed": false,
+  "en": "|  |  | 1 | 75000 |\n|---|---|---|---|\n| s 30 4% | 56.08493775 | 2 | 78000.00 |\n| Sum of career salaries | \\$4,206,370 | 3 | 81120.00 |\n| B (65) | \\$37,857 | 4 | 84364.80 |\n|  |  | 5 | 87739.39 |\n| Monthly pension | \\$3,155 | 6 | 91248.97 |\n|  |  | 7 | 94898.93 |\n|  |  | 8 | 98694.88 |\n|  |  | 9 | 102642.68 |\n|  |  | 10 | 106748.39 |\n|  |  | 11 | 111018.32 |\n|  |  | 12 | 115459.05 |\n|  |  | 13 | 120077.42 |\n|  |  | 14 | 124880.51 |\n|  |  | 15 | 129875.73 |\n|  |  | 16 | 135070.76 |\n|  |  | 17 | 140473.59 |\n|  |  | 18 | 146092.54 |\n|  |  | 19 | 151936.24 |\n|  |  | 20 | 158013.69 |\n|  |  | 21 | 164334.24 |\n|  |  | 22 | 170907.61 |\n|  |  | 23 | 177743.91 |\n|  |  | 24 | 184853.67 |\n|  |  | 25 | 192247.81 |\n|  |  | 26 | 199937.72 |\n|  |  | 27 | 207935.23 |\n|  |  | 28 | 216252.64 |\n|  |  | 29 | 224902.75 |\n|  |  | 30 | 233898.86 |"
+ },
+ "q8a": {
+  "source_sha256": "ea25e40070564f2e0a73d359eb8e54a5843e7e75d7ad1f9c2f8056e1aa874179",
+  "reviewed": false,
+  "en": "|  | Age x= 61 | Age(k) | B(x)k | Comm. Age (r) | Red.(k) | Actuarially equivalent reduction | k-xPx | qk(r) | qk(w) | v^(r-x) | ä12r | AL(r)/year |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| I assume decrements at the start of the year |  | 61 | 6,720 | 61 | 0.76 | 0.6978 | 1 | 0.5 | 0 | 1 | 10.5 | 26,813 |\n|  |  | 62 | 6,720 | 62 | 0.82 | 0.7690 | 0.5 | 0.4 | 0 | 0.9433962264 | 10.1 | 10,501 |\n|  |  | 63 | 6,720 | 63 | 0.88 | 0.8400 | 0.3 | 0.3 | 0 | 0.88999644 | 9.8 | 4,642 |\n|  |  | 64 | 6,720 | 64 | 0.94 | 0.9090 | 0.21 | 0.2 | 0 | 0.839619283 | 9.6 | 2,138 |\n|  |  | 65 | 6,720 | 65 | 1 | 1.0000 | 0.168 | 1 | 0 | 0.7920936632 | 9.2 | 8,272 |\n\nAL 2024-12-31 =: 52,366"
+ },
+ "q8b": {
+  "source_sha256": "7b8fe10aab5e14f6ab6fcbaaf231a73b43a1f53ef9fd86f5b7b2cc332d0f5771",
+  "reviewed": false,
+  "en": "|  |  |  |  |  |  |  |  |  |  |  |  |  | Old | New |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Age(k) | Svc(k) | B(k) - Old | Salary | B(k) - New | k-xPx | qk(w) | qk(r) | Red.(k) | Actuarial red. | Age payments start (r) | v^(r-x) | ä12r | PVFB(r)/year | PVFB(r)/year |\n| 61 | 16 | 6720 | 60000 | 9600 | 1 |  | 0.5 | 0.76 | 0.6977967986 | 61 | 1 | 10.5 | 26,812.80 | \\$38,304.00 |\n| 62 | 17 | 7140 | 61500 | 10455 | 0.5 |  | 0.4 | 0.82 | 0.7689582543 | 62 | 0.9433962264 | 10.1 | 11,157.26 | \\$16,337.42 |\n| 63 | 18 | 7560 | 63037.5 | 11346.75 | 0.3 |  | 0.3 | 0.88 | 0.8400476602 | 63 | 0.88999644 | 9.8 | 5,222.29 | \\$7,838.10 |\n| 64 | 19 | 7980 | 64613.4375 | 12276.55312 | 0.21 |  | 0.2 | 0.94 | 0.9090015723 | 64 | 0.839619283 | 9.6 | 2,539.41 | \\$3,906.67 |\n| 65 | 20 | 8400 | 66228.77344 | 13245.75469 | 0.168 |  | 1.0 | 1 | 1 | 65 | 0.7920936632 | 9.2 | 10,339.67 | \\$16,304.38 |\n\nPVFB Old plan=\n\n56,071.44\n\nPVFB New plan=\n\n\\$82,690.57\n\nRatio=\n\n147%"
  }
 }

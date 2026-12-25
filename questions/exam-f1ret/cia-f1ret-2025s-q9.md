@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:7ff8b2f6663a2e2838797ffad0615a9747b8e39e67140653a1539ded6c5b30e5
+  content_hash: sha256:5f83526008c9b2afbd74ecfc26d78bf34d7cf93e722d719165d7749792b7c92a
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q9, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (written), Q9, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
@@ -34,8 +34,11 @@ The risk management committee of a defined benefit (DB) pension plan has hired y
 
 Your work, your reports and any communications you address to the risk committee must comply with the CIA standards of practice. To start the work, you have requested the relevant information concerning the most recent pension valuation and received the following:
 
-| Table 1: Plan information Valuation date Types of valuation performed Auditor's report on the most recent valuation | December 31, 2024 Going concern and solvency Available |
+| Table 1: Plan information | |
 |---|---|
+| Valuation date | December 31, 2024 |
+| Types of valuation performed | Going concern and solvency |
+| Auditor's report on the most recent valuation | Available |
 | Number of participants in the most recent valuation | 100 |
 | Retirement age | 65 |
 | Joint retirement benefit | Yes |

@@ -35,5 +35,20 @@
   "errors": [
    "An actuary working in Canada complies with the CIA Standards of Practice. The Actuarial Standards of Practice (ASOPs) are the U.S. standards. Subsection 1440 covers data that can't be made sufficient and reliable, and paragraph 3260.18 asks the actuary to describe any assumptions used for insufficient membership data."
   ]
+ },
+ "q1e": {
+  "source_sha256": "bf7b3dd7907c5a2d92de0c87d30f798adea20968a32a681e0b9f244f8043e323",
+  "reviewed": false,
+  "errors": [
+   "Being simpler for employees to understand is an advantage. The answer lists it as a disadvantage.",
+   "The question also asks for a recommendation, and the answer doesn't give one."
+  ]
+ },
+ "q2c": {
+  "source_sha256": "d956daf4dc7f9165b03a1368008e71fb58166cf37a5e1d16a6febcc65bf68c23",
+  "reviewed": false,
+  "errors": [
+   "In (iii), the market calibration fits an accounting valuation better than the equilibrium one. Accounting standards generally set the discount rate from the market yields of high-quality corporate bonds on the measurement date ([CIA Educational Note 220174](https://www.cia-ica.ca/publications/220174e/), section 2), so the liability follows the market on that date."
+  ]
  }
 }

@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Pension+Adjustment
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:03734844d39646a0f1954231242d3d1d106823b212f7b087dc24fc696fbbbc7f
+  content_hash: sha256:8f02670201d81862cc0575c0f35922ae99e37b16e92168ff9d07b5fad283f172
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q8, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q8a and Q8b, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -73,15 +73,29 @@ Calculate the unit credit actuarial liability for an active plan member at age 6
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-|  | Age x= 61 | Age(k) | B(x)k | Comm. Age (r) | Red.(k) | Red equiv actuariell | k-xPx | qk(r) | qk(w) | v^(r-x) | ä12r | AL(r)/year |
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
+|  | Age x= 61 | Age(k) | B(x)k | Comm. Age (r) | Red.(k) | Actuarially equivalent reduction | k-xPx | qk(r) | qk(w) | v^(r-x) | ä12r | AL(r)/year |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| J'assume des décrément de début d'année |  | 61 | 6,720 | 61 | 0.76 | 0.6978 | 1 | 0.5 | 0 | 1 | 10.5 | 26,813 |
+| I assume decrements at the start of the year |  | 61 | 6,720 | 61 | 0.76 | 0.6978 | 1 | 0.5 | 0 | 1 | 10.5 | 26,813 |
 |  |  | 62 | 6,720 | 62 | 0.82 | 0.7690 | 0.5 | 0.4 | 0 | 0.9433962264 | 10.1 | 10,501 |
 |  |  | 63 | 6,720 | 63 | 0.88 | 0.8400 | 0.3 | 0.3 | 0 | 0.88999644 | 9.8 | 4,642 |
 |  |  | 64 | 6,720 | 64 | 0.94 | 0.9090 | 0.21 | 0.2 | 0 | 0.839619283 | 9.6 | 2,138 |
 |  |  | 65 | 6,720 | 65 | 1 | 1.0000 | 0.168 | 1 | 0 | 0.7920936632 | 9.2 | 8,272 |
 
 AL 2024-12-31 =: 52,366
+
+> [!quote]- Original answer (French)
+>
+> |  | Age x= 61 | Age(k) | B(x)k | Comm. Age (r) | Red.(k) | Red equiv actuariell | k-xPx | qk(r) | qk(w) | v^(r-x) | ä12r | AL(r)/year |
+> |---|---|---|---|---|---|---|---|---|---|---|---|---|
+> | J'assume des décrément de début d'année |  | 61 | 6,720 | 61 | 0.76 | 0.6978 | 1 | 0.5 | 0 | 1 | 10.5 | 26,813 |
+> |  |  | 62 | 6,720 | 62 | 0.82 | 0.7690 | 0.5 | 0.4 | 0 | 0.9433962264 | 10.1 | 10,501 |
+> |  |  | 63 | 6,720 | 63 | 0.88 | 0.8400 | 0.3 | 0.3 | 0 | 0.88999644 | 9.8 | 4,642 |
+> |  |  | 64 | 6,720 | 64 | 0.94 | 0.9090 | 0.21 | 0.2 | 0 | 0.839619283 | 9.6 | 2,138 |
+> |  |  | 65 | 6,720 | 65 | 1 | 1.0000 | 0.168 | 1 | 0 | 0.7920936632 | 9.2 | 8,272 |
+>
+> AL 2024-12-31 =: 52,366
 
 ## Part b (1 point)
 
@@ -100,9 +114,11 @@ Calculate the ratio of the actuarial present value of benefits for this plan to 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 |  |  |  |  |  |  |  |  |  |  |  |  |  | Old | New |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Age(k) | Svc(k) | B(k) - Old | Salaire | B(k) - New | k-xPx | qk(w) | qk(r) | Red.(k) | Red actu. | Age début pmt (r) | v^(r-x) | ä12r | PVFB(r)/year | PVFB(r)/year |
+| Age(k) | Svc(k) | B(k) - Old | Salary | B(k) - New | k-xPx | qk(w) | qk(r) | Red.(k) | Actuarial red. | Age payments start (r) | v^(r-x) | ä12r | PVFB(r)/year | PVFB(r)/year |
 | 61 | 16 | 6720 | 60000 | 9600 | 1 |  | 0.5 | 0.76 | 0.6977967986 | 61 | 1 | 10.5 | 26,812.80 | \$38,304.00 |
 | 62 | 17 | 7140 | 61500 | 10455 | 0.5 |  | 0.4 | 0.82 | 0.7689582543 | 62 | 0.9433962264 | 10.1 | 11,157.26 | \$16,337.42 |
 | 63 | 18 | 7560 | 63037.5 | 11346.75 | 0.3 |  | 0.3 | 0.88 | 0.8400476602 | 63 | 0.88999644 | 9.8 | 5,222.29 | \$7,838.10 |
@@ -120,6 +136,29 @@ PVFB New plan=
 Ratio=
 
 147%
+
+> [!quote]- Original answer (French)
+>
+> |  |  |  |  |  |  |  |  |  |  |  |  |  | Old | New |
+> |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+> | Age(k) | Svc(k) | B(k) - Old | Salaire | B(k) - New | k-xPx | qk(w) | qk(r) | Red.(k) | Red actu. | Age début pmt (r) | v^(r-x) | ä12r | PVFB(r)/year | PVFB(r)/year |
+> | 61 | 16 | 6720 | 60000 | 9600 | 1 |  | 0.5 | 0.76 | 0.6977967986 | 61 | 1 | 10.5 | 26,812.80 | \$38,304.00 |
+> | 62 | 17 | 7140 | 61500 | 10455 | 0.5 |  | 0.4 | 0.82 | 0.7689582543 | 62 | 0.9433962264 | 10.1 | 11,157.26 | \$16,337.42 |
+> | 63 | 18 | 7560 | 63037.5 | 11346.75 | 0.3 |  | 0.3 | 0.88 | 0.8400476602 | 63 | 0.88999644 | 9.8 | 5,222.29 | \$7,838.10 |
+> | 64 | 19 | 7980 | 64613.4375 | 12276.55312 | 0.21 |  | 0.2 | 0.94 | 0.9090015723 | 64 | 0.839619283 | 9.6 | 2,539.41 | \$3,906.67 |
+> | 65 | 20 | 8400 | 66228.77344 | 13245.75469 | 0.168 |  | 1.0 | 1 | 1 | 65 | 0.7920936632 | 9.2 | 10,339.67 | \$16,304.38 |
+>
+> PVFB Old plan=
+>
+> 56,071.44
+>
+> PVFB New plan=
+>
+> \$82,690.57
+>
+> Ratio=
+>
+> 147%
 
 ## Part c (2 points)
 

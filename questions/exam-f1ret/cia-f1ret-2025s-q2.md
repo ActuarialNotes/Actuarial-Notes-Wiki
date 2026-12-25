@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Real+Estate
 points: 6
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:690bf8573196e3422058caf29bce3198a04a136daed8ef5f5f18f1df6fe87777
+  content_hash: sha256:a596197923bf47f40e8f61fca4db813c3d33259ef6e27b6e2a129a8d71da996b
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q2, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q2aii, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -165,6 +165,12 @@ Recommend the ESG calibration model that is most appropriate for each of the val
 **(ii)** Solvency purposes : The MV of these assets are available. The market calibration must be used to value the liabilities.
 
 **(iii)** Accounting purposes: The PV of future cash flows can be used in the accounting valuation of all assets. Therefore, the equilibrium ESG can also be used.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (iii), the market calibration fits an accounting valuation better than the equilibrium one. Accounting standards generally set the discount rate from the market yields of high-quality corporate bonds on the measurement date ([CIA Educational Note 220174](https://www.cia-ica.ca/publications/220174e/), section 2), so the liability follows the market on that date.
 
 ## Part d (2 points)
 

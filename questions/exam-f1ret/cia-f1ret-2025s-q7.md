@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Retirement+Benefit+Formula
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:eae6540d03c441b0e6ca5386f137134ed0049468fee9cd443e053a4102cd0c7b
+  content_hash: sha256:74d3acdb786274faf5d392fdbb1134615aeebc2cfa4e850391335345e509ed59
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q7, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q7b and Q7c, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -80,13 +80,15 @@ Calculate the monthly pension at retirement under the MGP plan. Please use the "
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 |  |  | 1 | 75000 |
 |---|---|---|---|
 | s 30 4% | 56.08493775 | 2 | 78000.00 |
-| Sommes des salaires carrières | \$4,206,370 | 3 | 81120.00 |
+| Sum of career salaries | \$4,206,370 | 3 | 81120.00 |
 | B (65) | \$37,857 | 4 | 84364.80 |
 |  |  | 5 | 87739.39 |
-| Rente mensuelle | \$3,155 | 6 | 91248.97 |
+| Monthly pension | \$3,155 | 6 | 91248.97 |
 |  |  | 7 | 94898.93 |
 |  |  | 8 | 98694.88 |
 |  |  | 9 | 102642.68 |
@@ -111,6 +113,40 @@ Calculate the monthly pension at retirement under the MGP plan. Please use the "
 |  |  | 28 | 216252.64 |
 |  |  | 29 | 224902.75 |
 |  |  | 30 | 233898.86 |
+
+> [!quote]- Original answer (French)
+>
+> |  |  | 1 | 75000 |
+> |---|---|---|---|
+> | s 30 4% | 56.08493775 | 2 | 78000.00 |
+> | Sommes des salaires carrières | \$4,206,370 | 3 | 81120.00 |
+> | B (65) | \$37,857 | 4 | 84364.80 |
+> |  |  | 5 | 87739.39 |
+> | Rente mensuelle | \$3,155 | 6 | 91248.97 |
+> |  |  | 7 | 94898.93 |
+> |  |  | 8 | 98694.88 |
+> |  |  | 9 | 102642.68 |
+> |  |  | 10 | 106748.39 |
+> |  |  | 11 | 111018.32 |
+> |  |  | 12 | 115459.05 |
+> |  |  | 13 | 120077.42 |
+> |  |  | 14 | 124880.51 |
+> |  |  | 15 | 129875.73 |
+> |  |  | 16 | 135070.76 |
+> |  |  | 17 | 140473.59 |
+> |  |  | 18 | 146092.54 |
+> |  |  | 19 | 151936.24 |
+> |  |  | 20 | 158013.69 |
+> |  |  | 21 | 164334.24 |
+> |  |  | 22 | 170907.61 |
+> |  |  | 23 | 177743.91 |
+> |  |  | 24 | 184853.67 |
+> |  |  | 25 | 192247.81 |
+> |  |  | 26 | 199937.72 |
+> |  |  | 27 | 207935.23 |
+> |  |  | 28 | 216252.64 |
+> |  |  | 29 | 224902.75 |
+> |  |  | 30 | 233898.86 |
 
 ## Part c (3 points)
 

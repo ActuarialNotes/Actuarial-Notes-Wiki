@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Actuarial+Gain+and+Loss
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:6f17c224d08bf5a48d56c861d57c15a9248425e00f68b201d72d2f48b0dc3f49
+  content_hash: sha256:08e3b5eaadd283337453f1de7693eaa18978043588a71a0ff82e34d8f611f687
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q5, pp. 10-12, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q5a, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -101,17 +101,11 @@ You have gathered the relevant actuarial quantities to perform the valuation of 
 | Interest rate | i | 5.50% |
 | Age of the retiree | x | x |
 | Age of the spouse | y | y |
-| Individual life annuity due | | 6.96 |
-
-payable to the life aged (x)
-
-Individual life annuity due 6.85 payable to the life aged (x+1)
-
-Individual life annuity due 8.85 payable to the life aged (y)
-
-Individual life annuity due 8.65 payable to the life aged (y+1)
-
-Joint life annuity due payable 6.25 to the life aged (x) and (y)
+| Individual life annuity due payable to the life aged (x) | | 6.96 |
+| Individual life annuity due payable to the life aged (x+1) | | 6.85 |
+| Individual life annuity due payable to the life aged (y) | | 8.85 |
+| Individual life annuity due payable to the life aged (y+1) | | 8.65 |
+| Joint life annuity due payable to the life aged (x) and (y) | | 6.25 |
 
 The benefit provided by the plan is described below:
 
@@ -153,13 +147,6 @@ The pension pays 10,000 while the retiree is alive. After the retiree's death it
 Assume that both lives, retiree (x) and their spouse (y), are still alive after a year (t=1).
 
 Calculate the PVFB and the mortality gain or loss at time t=1. Please use the "F1RET Q5c" tab in the Excel sheet to provide your answer.
-
-| Actuarial quantity | Actuarial notation | Values |
-|---|---|---|
-|  |  | i. |
-|  |  | ii. |
-|  |  | iii. |
-|  | PVFB0 | iv. |
 
 ### Explanation
 

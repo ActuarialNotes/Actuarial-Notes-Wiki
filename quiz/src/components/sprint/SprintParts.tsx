@@ -1,6 +1,9 @@
 import { CheckMark } from '@/components/CheckMark'
+import { MarkdownText } from '@/components/MarkdownText'
+import type { Calculation } from '@/data/sprintSkills'
 import { AUTOMATIC_SECONDS, isAutomatic, skillSeconds } from '@/lib/sprint'
 import type { SkillTimes } from '@/lib/sprintStore'
+import { cn } from '@/lib/utils'
 
 // The pieces the Sprints screens share (docs/sprints.md).
 
@@ -15,6 +18,25 @@ export function MathLabel({ children }: { children: string }) {
 /** The same label as a screen reader says it. */
 export function plainLabel(label: string): string {
   return label.replace(/\*/g, '')
+}
+
+/**
+ * A calculation's formula, with what its letters are. It doesn't magnify on a
+ * tap (lib/mathFocus.ts): a dialog over the sprint would stop the clock.
+ */
+export function Formula({ calculation, className }: {
+  calculation: Pick<Calculation, 'formula' | 'where'>
+  className?: string
+}) {
+  return (
+    <div className={cn('flex flex-col gap-1.5', className)} data-math-magnify="none">
+      <div className="overflow-x-auto overflow-y-hidden py-1 text-base sm:text-lg">
+        {/* The braces keep KaTeX from breaking a long formula in two: it scrolls instead. */}
+        <MarkdownText inline>{`$\\displaystyle {${calculation.formula}}$`}</MarkdownText>
+      </div>
+      {calculation.where && <p className="text-[15px]"><MathLabel>{calculation.where}</MathLabel></p>}
+    </div>
+  )
 }
 
 export function secondsText(seconds: number): string {

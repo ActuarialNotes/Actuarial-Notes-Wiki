@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { ChevronRight, Delete, X } from 'lucide-react'
+import { Check, ChevronRight, Delete, X } from 'lucide-react'
 import { HeaderBack } from '@/components/nav/Places'
 import { AnswerRow } from '@/components/session/AnswerFeedback'
 import { MarksBar } from '@/components/sprint/MarksBar'
-import { MathLabel, plainLabel, SkillRow } from '@/components/sprint/SprintParts'
+import { Formula, MathLabel, plainLabel, SkillRow } from '@/components/sprint/SprintParts'
 import { StreakCompleteOverlay } from '@/components/StreakCompleteOverlay'
 import { Button } from '@/components/ui/button'
 import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -32,7 +32,7 @@ import { cn } from '@/lib/utils'
 
 // One sprint and its results (docs/sprints.md), `/sprint`: a session screen,
 // with no navigation of its own but the cross. The clock counts answering
-// time only: it stands still from a miss until Next.
+// time only: it stands still while an answer is marked, right or wrong.
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫']
 const KEY_NAME: Record<string, string> = { '⌫': 'Delete', '.': 'Point' }
@@ -45,6 +45,9 @@ const MAX_FRAME_SECONDS = 0.25
  * the time runs out would press Enter straight through it.
  */
 const STREAK_POPUP_DELAY_MS = 900
+
+/** How long a right answer's popup stands before the next calculation, unless its formula is opened. */
+const RIGHT_POPUP_MS = 1500
 
 const ROW_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -68,7 +71,7 @@ export default function Sprint() {
   return <Session key={exam.progressKey} exam={exam.progressKey} chosen={pool} />
 }
 
-type Phase = 'answering' | 'missed' | 'finished'
+type Phase = 'answering' | 'right' | 'missed' | 'finished'
 
 function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   const { user } = useAuth()
@@ -81,6 +84,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   const [phase, setPhase] = useState<Phase>('answering')
   const [typed, setTyped] = useState('')
   const [streakDue, setStreakDue] = useState(false)
+  const [formulaOpen, setFormulaOpen] = useState(false)
 
   // The clock moves every frame, so it is kept and drawn outside React.
   const left = useRef(SPRINT_SECONDS)
@@ -106,6 +110,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
     setSprint(startSprint(pool, record.clock, record.times, Math.random))
     setTyped('')
     setStreakDue(false)
+    setFormulaOpen(false)
     setPhase('answering')
     resetSoundCombo('correct')
     window.scrollTo(0, 0)
@@ -136,6 +141,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
     if (untimedDone(from)) return finish(from, kept)
     spent.current = 0
     setTyped('')
+    setFormulaOpen(false)
     setSprint(nextCalculation(from, kept.times, Math.random))
     setPhase('answering')
   }
@@ -147,22 +153,19 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
     const { skill, right } = marked.log[marked.log.length - 1]!
     const kept = { ...record, times: { ...record.times, [skill]: withAnswer(record.times[skill], right, spent.current) } }
     playSound('check')
-    if (right) {
-      playSound('correct')
-      if (!untimedDone(marked)) keep(kept)
-      advance(marked, kept)
-    } else {
-      resetSoundCombo('correct')
-      keep(kept)
-      setSprint(marked)
-      setPhase('missed')
-    }
+    if (right) playSound('correct')
+    else resetSoundCombo('correct')
+    keep(kept)
+    setSprint(marked)
+    setFormulaOpen(false)
+    setPhase(right ? 'right' : 'missed')
   }
 
   // The clock and the keys outlive a render, and act on the latest one.
-  const latest = useRef({ timeUp: () => {}, key: (_: KeyboardEvent) => {} })
+  const latest = useRef({ timeUp: () => {}, next: () => {}, key: (_: KeyboardEvent) => {} })
   latest.current = {
     timeUp: () => finish(sprint, record),
+    next: () => advance(sprint, record),
     key: e => {
       if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e)) return
       // The concept reader, or a dialog, has the keyboard while it is open.
@@ -173,8 +176,8 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
         if (phase === 'finished') return
         e.preventDefault()
         if (e.repeat) return
-        if (phase === 'missed') advance(sprint, record)
-        else check()
+        if (phase === 'answering') check()
+        else advance(sprint, record)
       } else if (phase === 'answering') {
         const key = e.key === 'Backspace' ? '⌫' : e.key === ',' ? '.' : e.key
         if (!KEYS.includes(key)) return
@@ -209,6 +212,12 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
     return () => cancelAnimationFrame(frame)
   }, [phase, sprint, drawClock])
 
+  useEffect(() => {
+    if (phase !== 'right' || formulaOpen) return
+    const id = window.setTimeout(() => latest.current.next(), RIGHT_POPUP_MS)
+    return () => window.clearTimeout(id)
+  }, [phase, formulaOpen])
+
   if (phase === 'finished') {
     return (
       <Results
@@ -225,6 +234,10 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   const { calculation } = sprint
   const last = sprint.log[sprint.log.length - 1]
   const missed = phase === 'missed'
+  const right = phase === 'right'
+  const answering = phase === 'answering'
+  // Waiting on the reader. A right answer moves on by itself, so its clock only stands still.
+  const paused = missed || (right && formulaOpen)
   const spoken = `${calculation.givens.map(([l, v]) => `${plainLabel(l)} ${v}`).join(', ')}. ${plainLabel(calculation.ask)}?`
 
   return (
@@ -239,7 +252,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
               style={sprint.clock ? undefined : { width: `${(sprint.log.length / UNTIMED_COUNT) * 100}%` }}
             />
           </span>
-          {missed ? (
+          {paused ? (
             <span className="shrink-0 text-base font-semibold">Paused</span>
           ) : (
             <span
@@ -248,13 +261,13 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
               className="min-w-[44px] shrink-0 text-right text-base font-semibold tabular-nums"
               data-testid="sprint-clock"
             >
-              {sprint.clock ? null : `${sprint.log.length + 1} of ${UNTIMED_COUNT}`}
+              {sprint.clock ? null : `${sprint.log.length + (right ? 0 : 1)} of ${UNTIMED_COUNT}`}
             </span>
           )}
         </div>
 
         <p className="sr-only" role="status">
-          {missed ? `Not right. ${last!.worked}` : `${last?.right ? 'Right. ' : ''}${spoken}`}
+          {missed ? `Not right. ${last!.worked}` : right ? `Correct. ${formatAnswer(calculation)}` : spoken}
         </p>
 
         <div className={cn('flex flex-1 flex-col gap-5 pt-6', !missed && 'justify-center')}>
@@ -271,7 +284,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
             {!missed && (
               <span className="flex items-baseline text-[32px] leading-none tabular-nums" data-testid="sprint-typed">
                 {typed}
-                <span aria-hidden="true" className="mx-0.5 h-8 w-[2px] self-center bg-foreground" />
+                {answering && <span aria-hidden="true" className="mx-0.5 h-8 w-[2px] self-center bg-foreground" />}
                 {calculation.unit}
               </span>
             )}
@@ -280,16 +293,9 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
             <div className="flex flex-col gap-2.5" data-testid="sprint-miss">
               <AnswerRow state="incorrect" solid={false} yours>{typed}{calculation.unit}</AnswerRow>
               <AnswerRow state="correct" solid>{formatAnswer(calculation)}</AnswerRow>
-              <p className="py-2 text-[17px] tabular-nums">{last!.worked}</p>
-              <button
-                type="button"
-                data-own-enter
-                onClick={() => openConceptOverlay([sprint.skill.concept])}
-                className={cn(OUTLINE_TILE, ROW_FOCUS, 'flex min-h-[54px] w-full items-center gap-3 px-4 text-left text-base font-medium hover:border-foreground')}
-              >
-                <span className="min-w-0 flex-1">{sprint.skill.concept}</span>
-                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              </button>
+              <p className="pt-2 text-[17px] tabular-nums">{last!.worked}</p>
+              <Formula calculation={calculation} className="pb-2" />
+              <ConceptRow concept={sprint.skill.concept} className={cn(OUTLINE_TILE, 'hover:border-foreground')} />
             </div>
           )}
         </div>
@@ -300,27 +306,105 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
           <Button size="main" className="w-full" autoFocus onClick={() => advance(sprint, record)}>Next</Button>
         ) : (
           <>
-            <div className="grid grid-cols-3 gap-2" role="group" aria-label="Keypad">
-              {KEYS.map(k => (
-                <button
-                  key={k}
-                  type="button"
-                  aria-label={KEY_NAME[k] ?? k}
-                  data-sound="keypadKey"
-                  onClick={() => setTyped(t => typeKey(t, k))}
-                  className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-[22px] font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
+            {/* One cell for the keypad and what covers it, so nothing on screen moves as it comes and goes. */}
+            <div className="grid [&>*]:col-start-1 [&>*]:row-start-1">
+              <div
+                className={cn('grid content-end grid-cols-3 gap-2', (right || formulaOpen) && 'invisible')}
+                role="group"
+                aria-label="Keypad"
+              >
+                {KEYS.map(k => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-label={KEY_NAME[k] ?? k}
+                    data-sound="keypadKey"
+                    onClick={() => setTyped(t => typeKey(t, k))}
+                    className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-[22px] font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
+                  >
+                    {k === '⌫' ? <Delete className="h-6 w-6" aria-hidden /> : k}
+                  </button>
+                ))}
+              </div>
+              {answering && formulaOpen && (
+                <div className="flex flex-col justify-center rounded-[22px] border-[1.5px] border-foreground px-5 py-4" data-testid="sprint-formula">
+                  <Formula calculation={calculation} />
+                </div>
+              )}
+              {right && (
+                <div
+                  className="sprint-right-in flex flex-col justify-center gap-3 rounded-[22px] bg-answer-correct px-5 py-4 text-ground"
+                  data-testid="sprint-right"
                 >
-                  {k === '⌫' ? <Delete className="h-6 w-6" aria-hidden /> : k}
-                </button>
-              ))}
+                  <p className="flex items-center gap-2 text-lg font-bold">
+                    <Check className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" />
+                    Correct
+                  </p>
+                  {formulaOpen ? (
+                    <>
+                      <p className="text-[17px] font-semibold tabular-nums">{last!.worked}</p>
+                      <Formula calculation={calculation} />
+                      <ConceptRow concept={sprint.skill.concept} className="rounded-2xl border-[1.5px] border-ground" />
+                    </>
+                  ) : (
+                    <p className="text-[44px] font-bold leading-none tabular-nums">{formatAnswer(calculation)}</p>
+                  )}
+                </div>
+              )}
             </div>
-            <Button size="main" className="w-full touch-manipulation" data-sound="none" disabled={typedAnswer(typed) === null} onClick={check}>
-              Check
-            </Button>
+            <div className="flex gap-2.5">
+              {!(right && formulaOpen) && (
+                <Button
+                  variant="edge"
+                  size="main"
+                  className="flex-1 touch-manipulation px-4"
+                  data-own-enter
+                  aria-expanded={formulaOpen}
+                  onClick={e => {
+                    setFormulaOpen(open => !open)
+                    // Pressed rather than reached by Tab: Enter goes back to being Check.
+                    if (e.detail > 0) e.currentTarget.blur()
+                  }}
+                >
+                  {formulaOpen ? 'Keypad' : 'Formula'}
+                </Button>
+              )}
+              {right ? (
+                <Button key="next" size="main" className="flex-1 touch-manipulation px-4" onClick={() => advance(sprint, record)}>
+                  Next
+                </Button>
+              ) : (
+                <Button
+                  key="check"
+                  size="main"
+                  className="flex-1 touch-manipulation px-4"
+                  data-sound="none"
+                  disabled={typedAnswer(typed) === null}
+                  onClick={check}
+                >
+                  Check
+                </Button>
+              )}
+            </div>
           </>
         )}
       </StickyFoot>
     </div>
+  )
+}
+
+/** The skill's concept, named once the answer is in; a tap opens its page over the sprint. */
+function ConceptRow({ concept, className }: { concept: string; className: string }) {
+  return (
+    <button
+      type="button"
+      data-own-enter
+      onClick={() => openConceptOverlay([concept])}
+      className={cn(ROW_FOCUS, 'flex min-h-[54px] w-full items-center gap-3 px-4 text-left text-base font-medium', className)}
+    >
+      <span className="min-w-0 flex-1">{concept}</span>
+      <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+    </button>
   )
 }
 

@@ -37,9 +37,17 @@ async function answerOf(page: Page): Promise<number> {
   return Number((a! * b! / (interest ? 100 : 1)).toFixed(6))
 }
 
-async function answer(page: Page, value?: number) {
-  await page.keyboard.type(String(value ?? await answerOf(page)))
+async function answer(page: Page, value: number) {
+  await page.keyboard.type(String(value))
   await page.keyboard.press('Enter')
+}
+
+/** Answered right, and on past the popup. */
+async function answerRight(page: Page) {
+  await answer(page, await answerOf(page))
+  await expect(page.getByTestId('sprint-right')).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('sprint-right')).toHaveCount(0)
 }
 
 const stored = (page: Page) => page.evaluate(k => JSON.parse(localStorage.getItem(k)!).FM, KEY)
@@ -56,7 +64,7 @@ test.describe('Sprints', () => {
 
     await expect(page.getByTestId('sprint')).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Places' })).toHaveCount(0)
-    for (let i = 0; i < 5; i++) await answer(page)
+    for (let i = 0; i < 5; i++) await answerRight(page)
 
     // A miss shows the working and holds the clock.
     const right = await answerOf(page)
@@ -72,7 +80,7 @@ test.describe('Sprints', () => {
     await page.keyboard.press('Escape')
     await expect(page.locator('html[data-concept-split-open]')).toHaveCount(0)
     await page.getByRole('button', { name: 'Next', exact: true }).click()
-    await answer(page)
+    await answerRight(page)
 
     await page.clock.runFor(95_000)
     const results = page.getByTestId('sprint-results')
@@ -91,12 +99,52 @@ test.describe('Sprints', () => {
     await expect(page.getByTestId('practice-last-sprint')).toContainText('6 right')
   })
 
+  test('a right answer’s popup, and the formula from it and while answering', async ({ page }) => {
+    await ownClock(page)
+    await twoSkills(page)
+    await page.goto('/practice/sprints')
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+
+    // While answering, the formula takes the keypad's place, the concept isn't named and the clock runs.
+    const right = await answerOf(page)
+    const clock = page.getByTestId('sprint-clock')
+    const seconds = async () => Number((await clock.innerText()).split(':').reduce((m, s) => String(Number(m) * 60 + Number(s))))
+    await page.getByRole('button', { name: 'Formula' }).click()
+    await expect(page.getByTestId('sprint-formula').locator('.katex')).toBeVisible()
+    await expect(page.getByTestId('sprint')).not.toContainText(/Amortization Schedule|1st-Order/)
+    const from = await seconds()
+    await page.clock.runFor(5_000)
+    expect(await seconds()).toBeLessThanOrEqual(from - 4)
+
+    // Typed with the formula still open; the popup says the answer and moves on by itself.
+    await answer(page, right)
+    const popup = page.getByTestId('sprint-right')
+    await expect(popup).toContainText('Correct')
+    await expect(popup).toContainText(right.toLocaleString('en-US'))
+    await page.clock.runFor(2_000)
+    await expect(popup).toHaveCount(0)
+
+    // Its formula holds the sprint until Next.
+    await answer(page, await answerOf(page))
+    await page.getByRole('button', { name: 'Formula' }).click()
+    await expect(popup.locator('.katex')).toBeVisible()
+    await page.clock.runFor(200_000)
+    await expect(page.getByText('Paused')).toBeVisible()
+    await popup.getByRole('button').click()
+    await expect(page.locator('html[data-concept-split-open]')).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('html[data-concept-split-open]')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(page.getByRole('group', { name: 'Keypad' })).toBeVisible()
+    await expect(clock).toBeVisible()
+  })
+
   test('fewer than five right keeps no streak, and what was on screen isn’t counted', async ({ page }) => {
     await ownClock(page)
     await twoSkills(page)
     await page.goto('/practice/sprints')
     await page.getByRole('button', { name: 'Start sprint' }).click()
-    await answer(page)
+    await answerRight(page)
     await page.keyboard.type('12')
     await page.clock.runFor(95_000)
     await expect(page.getByTestId('sprint-results').getByRole('heading', { level: 1 })).toHaveText('1 right')
@@ -106,7 +154,7 @@ test.describe('Sprints', () => {
 
     // Go again starts a new one; the cross leaves it unrecorded.
     await page.getByRole('button', { name: 'Go again' }).click()
-    await answer(page)
+    await answerRight(page)
     await page.getByRole('link', { name: 'Stop the sprint' }).click()
     await expect(page.getByTestId('sprints')).toBeVisible()
     expect((await stored(page)).runs).toHaveLength(1)
@@ -118,7 +166,7 @@ test.describe('Sprints', () => {
     await page.getByRole('switch', { name: '90-second clock' }).click()
     await page.getByRole('button', { name: 'Start sprint' }).click()
     await expect(page.getByTestId('sprint-clock')).toHaveText('1 of 15')
-    for (let i = 0; i < 15; i++) await answer(page)
+    for (let i = 0; i < 15; i++) await answerRight(page)
     await expect(page.getByTestId('sprint-results').getByRole('heading', { level: 1 })).toHaveText('15 right')
     await expect(page.getByTestId('sprint-best')).toHaveCount(0)
     expect((await stored(page)).best).toBe(3)

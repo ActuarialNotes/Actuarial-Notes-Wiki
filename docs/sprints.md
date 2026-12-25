@@ -35,9 +35,17 @@ Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
   never changed or reused: a reader's times are kept by it.
 - **Skills on.** Until the reader chooses, those whose concept is at Level 1 or above; with fewer
   than two, all of them. A sprint never runs on fewer than two.
-- **The clock counts answering time.** It stops at a miss and starts again on Next. The
+- **A right answer** shows a green popup over the keypad, **Correct** and the answer, for 1.5
+  seconds (`RIGHT_POPUP_MS`). Next, or Enter, moves on sooner.
+- **The formula** can be opened at any time. While answering, **Formula** puts it in the keypad's
+  place, with the givens still on screen and the clock running, so looking it up costs the time it
+  takes. From the green popup it adds the working and the concept's page, and the sprint waits for
+  Next. A miss always shows it. A formula's right side is printed on its concept page
+  (`sprintSkills.test.ts`); `where` says what its letters are.
+- **The clock counts answering time.** It stops at every answer, and starts again with the next
+  calculation. The
   calculation on screen when time runs out isn't counted. **No clock** is 15 calculations.
-- **While answering, the skill isn't named**, since the name gives the formula away.
+- **While answering, the skill isn't named**, since the name gives the formula away; a reader who wants it opens Formula.
 - **The draw.** Never one skill twice running. A skill that isn't automatic is three times as
   likely as one that is. A missed skill is back by the third calculation after the miss, with new
   figures.

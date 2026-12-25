@@ -19,6 +19,10 @@ export interface Calculation {
   unit?: string
   /** The one line that gives the answer, without it. */
   working: string
+  /** The formula in LaTeX, as the concept page prints it. */
+  formula: string
+  /** What its letters are, where what is given doesn't already say. */
+  where?: string
 }
 
 export interface SprintSkill {
@@ -50,7 +54,13 @@ const EXAM_FM: readonly SprintSkill[] = [
     concept: 'Discount Factor',
     draw: rng => {
       const d = from(rng, 1.5, 20, 0.5)
-      return { givens: [['*d*', `${f(d)}%`]], ask: '*v*', answer: (100 - d) / 100, working: `1 − ${f(d / 100)}` }
+      return {
+        givens: [['*d*', `${f(d)}%`]],
+        ask: '*v*',
+        answer: (100 - d) / 100,
+        working: `1 − ${f(d / 100)}`,
+        formula: String.raw`v = 1 - d`,
+      }
     },
   },
   {
@@ -65,6 +75,8 @@ const EXAM_FM: readonly SprintSkill[] = [
         ask: 'Present value',
         answer: value,
         working: `${f(pays)} ÷ ${f(i / 100)}`,
+        formula: String.raw`a_{\overline{\infty}|} = \frac{1}{i}`,
+        where: 'for payments of 1 a year',
       }
     },
   },
@@ -80,6 +92,8 @@ const EXAM_FM: readonly SprintSkill[] = [
         answer: rate,
         unit: '%',
         working: `${f(rate * m)}% ÷ ${m}`,
+        formula: String.raw`j = \frac{i^{(m)}}{m}`,
+        where: '*j* is the rate per period, *m* the periods in a year',
       }
     },
   },
@@ -94,6 +108,8 @@ const EXAM_FM: readonly SprintSkill[] = [
         ask: 'Each coupon',
         answer: face * r / 200,
         working: `${f(face)} × ${f(r / 200)}`,
+        formula: String.raw`\text{Coupon} = Fr`,
+        where: '*F* is the face value, *r* the coupon rate per half-year',
       }
     },
   },
@@ -109,6 +125,7 @@ const EXAM_FM: readonly SprintSkill[] = [
         ask: '*a* for *n* years',
         answer: a,
         working: `(1 − ${f(v)}) ÷ ${f(i / 100)}`,
+        formula: String.raw`a_{\overline{n}|i} = \frac{1 - v^n}{i}`,
       }
     },
   },
@@ -123,6 +140,8 @@ const EXAM_FM: readonly SprintSkill[] = [
         ask: 'Interest due',
         answer: balance * i / 100,
         working: `${f(balance)} × ${f(i / 100)}`,
+        formula: String.raw`I_t = i\,\text{OB}_{t-1}`,
+        where: 'OB is the balance before the payment',
       }
     },
   },
@@ -138,6 +157,7 @@ const EXAM_FM: readonly SprintSkill[] = [
         ask: 'Modified duration',
         answer: modified,
         working: `${f(macaulay)} ÷ ${f(1 + i / 100)}`,
+        formula: String.raw`D_{\text{mod}} = \frac{D_{\text{mac}}}{1+i}`,
       }
     },
   },
@@ -153,6 +173,8 @@ const EXAM_FM: readonly SprintSkill[] = [
         answer: duration * rise,
         unit: '%',
         working: `${f(duration)} × ${f(rise)}%`,
+        formula: String.raw`\frac{P(i) - P(i_0)}{P(i_0)} \approx -(i - i_0)\,D_{\text{mod}}(i_0)`,
+        where: '*i* − *i*₀ is the rise in the rate',
       }
     },
   },
@@ -171,6 +193,7 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: '*P*(*E* ∪ *F*)',
         answer: (a + b - both) / 100,
         working: `${f(a / 100)} + ${f(b / 100)} − ${f(both / 100)}`,
+        formula: String.raw`P(E \cup F) = P(E) + P(F) - P(E \cap F)`,
       }
     },
   },
@@ -185,6 +208,7 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: '*P*(*E* | *F*)',
         answer: given / 10,
         working: `${f(given * b / 100)} ÷ ${f(b / 10)}`,
+        formula: String.raw`P(E \mid F) = \frac{P(E \cap F)}{P(F)}`,
       }
     },
   },
@@ -199,6 +223,7 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: '*P*(*E* ∩ *F*)',
         answer: a * b / 100,
         working: `${f(a / 10)} × ${f(b / 10)}`,
+        formula: String.raw`P(E \cap F) = P(E)\,P(F)`,
       }
     },
   },
@@ -214,6 +239,7 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: 'Var(*X*)',
         answer: variance,
         working: `${f(second)} − ${f(mean)}²`,
+        formula: String.raw`\text{Var}(X) = E[X^2] - (E[X])^2`,
       }
     },
   },
@@ -228,6 +254,7 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: 'Var(*X*)',
         answer: Number((n * p * (1 - p)).toFixed(6)),
         working: `${f(n)} × ${f(p)} × ${f(1 - p)}`,
+        formula: String.raw`\text{Var}(X) = np(1-p)`,
       }
     },
   },
@@ -242,6 +269,8 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: second ? '*E*[*X*²]' : 'Var(*X*)',
         answer: (second ? 2 : 1) * mean * mean,
         working: `${second ? '2 × ' : ''}${f(mean)}²`,
+        formula: second ? String.raw`E[X^2] = 2\theta^2` : String.raw`\text{Var}(X) = \theta^2`,
+        where: '*θ* is the mean',
       }
     },
   },
@@ -256,6 +285,8 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: 'Var(*X*)',
         answer: width * width / 12,
         working: `(${f(a + width)} − ${f(a)})² ÷ 12`,
+        formula: String.raw`\text{Var}(X) = \frac{(b - a)^2}{12}`,
+        where: '*X* is uniform from *a* to *b*',
       }
     },
   },
@@ -271,6 +302,8 @@ const EXAM_P: readonly SprintSkill[] = [
         ask: '*z*',
         answer: z,
         working: `(${f(mean + z * sd)} − ${f(mean)}) ÷ ${f(sd)}`,
+        formula: String.raw`z = \frac{x - \mu}{\sigma}`,
+        where: '*μ* is the mean, *σ* the standard deviation',
       }
     },
   },

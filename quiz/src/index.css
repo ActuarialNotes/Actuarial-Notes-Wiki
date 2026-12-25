@@ -267,6 +267,10 @@
 .sticker-toast { animation: sticker-toast-in 260ms var(--paper-ease, ease) both; }
 .sticker-slap { display: inline-flex; animation: sticker-slap 420ms 120ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
 @media (prefers-reduced-motion: reduce) { .sticker-toast, .sticker-slap { animation: none; } }
+/* A sprint's right answer (pages/Sprint.tsx): the green popup rises over the keypad. */
+@keyframes sprint-right-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sprint-right-in { animation: sprint-right-in 180ms var(--paper-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .sprint-right-in { animation: none; } }
 /* A report waiting for review (FactCheckPanel's Your reports): the bar grows in
    to the time gone by, then a faint sheen runs along it every few seconds. */
 @keyframes report-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

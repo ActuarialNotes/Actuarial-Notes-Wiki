@@ -64,6 +64,19 @@ describe('the sprint skills', () => {
     }
   })
 
+  it.each(all)('$id: shows the formula its concept page prints', ({ concept, draw }) => {
+    const bare = (tex: string) => tex.replace(/\\,|\s/g, '')
+    const page = bare(readFileSync(path.join(VAULT, 'Concepts', `${concept}.md`), 'utf8'))
+    const rng = createRng(5)
+    const formulas = new Set(Array.from({ length: 50 }, () => draw(rng).formula))
+    for (const formula of formulas) {
+      // The left side may be named for the question (z, Coupon); the rest is the page's.
+      const rest = bare(formula).split(/=|\\approx/).slice(1).join('=')
+      expect(rest.length, formula).toBeGreaterThan(0)
+      expect(page, formula).toContain(rest)
+    }
+  })
+
   it.each(all)('$id: right, clean and varied', ({ id, draw }) => {
     const rng = createRng(11)
     const sets = new Set<string>()

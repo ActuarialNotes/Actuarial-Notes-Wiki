@@ -246,6 +246,13 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    (a different few tests each run, each click stuck at "performing click action", not reproduced
    locally even at 6× CPU throttling, `E2E_CPU_THROTTLE`). CI now writes the HTML report, so the
    next hang's first-retry trace is uploaded to be read.
+   2026-12-25: red again since 2026-12-18 on CI, Verify Check and Content Validation. One real bug:
+   a link in a table (`[[Page\|text]]`, 32 concept pages) opened a page that doesn't exist, in the app
+   and in the link check; both now read the escaped pipe. The rest were checks behind the content
+   and the UI: F1PC, F2PC and F3PC missing from the DEFAULT track, `fsa_write.py` not loading on
+   CI's Python 3.11, five false leaks in the learner's isolation test, seven e2e specs, and
+   Concept Craft's dealt share at its limit (raised from 0.60 to 0.62: Exam 6I's and 7's new
+   concepts). Left: D14, and the CI-only click hang (13 tests passed only on a retry on 12-24).
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.

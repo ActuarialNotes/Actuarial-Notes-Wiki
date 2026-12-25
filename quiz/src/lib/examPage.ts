@@ -70,7 +70,7 @@ export interface ExamPage {
 }
 
 const CALLOUT_RE = /^>\s*\[!(\w+)\][-+]?[ \t]*(.*)$/
-const LINK_RE = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+const LINK_RE = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g
 const KEY_CONCEPTS_RE = /^\s*[-*]\s+\*Key concepts:\*/i
 const ITEM_RE = /^(\s*)(\d+[.)]|[a-z][.)]|[-*+])\s+(.*)$/i
 const HEADING_RE = /^#{1,6}\s+(.*)$/

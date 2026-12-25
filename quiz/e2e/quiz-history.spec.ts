@@ -111,16 +111,16 @@ test('Today has a Quiz history card', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(overlay).toHaveCount(0)
 
-  // A wide screen: the last quizzes, each opening its results again.
+  // A wide screen: the same tile under Where you stand, opening the history over Today.
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/dashboard')
-  const panel = page.getByTestId('today-quiz-history-panel')
-  await expect(panel.getByTestId('today-quiz-history-entry')).toHaveCount(2, { timeout: 30_000 })
-  await expect(panel).toContainText('1 of 3')
-  await panel.scrollIntoViewIfNeeded()
+  await expect(page.getByRole('region', { name: 'Where you stand' }).getByTestId('today-quiz-history'))
+    .toHaveAttribute('aria-label', 'Quiz history: 2 quizzes in 30 days, 70% of points kept', { timeout: 30_000 })
+  await tile.scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/today-quiz-history-wide.png' })
-  await panel.getByTestId('today-quiz-history-entry').first().click()
-  await expect(page.getByTestId('quiz-history-overlay').getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
+  await tile.click()
+  await overlay.getByTestId('quiz-history-table').getByTestId('quiz-history-entry').first().getByRole('button').first().click({ timeout: 30_000 })
+  await expect(overlay.getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/today-quiz-history-wide-result.png' })
 })

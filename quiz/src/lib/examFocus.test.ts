@@ -221,7 +221,7 @@ describe('Add an exam', () => {
   const name = (p: ExamPage) => p.examLabel
   const pages: ExamPage[] = [
     page('P-1'), page('FM-2'), page('FAM'), page('SRM'), page('PA'), page('MAS-I'), page('5'),
-    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'),
+    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'), page('F1ILA'),
   ]
 
   it('lists a body\'s studiable exams by credential and folds the ones in development', () => {
@@ -288,8 +288,8 @@ describe('Add an exam', () => {
 
   it('shows the CIA\'s own requirements under the CIA', () => {
     const sections = addExamSections('CIA', TRACKS, pages, {}, {}, name)
-    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F1PC'])
-    expect(sections.flatMap(s => s.rows)).toEqual([])
+    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F1ILA'])
+    expect(sections.flatMap(s => s.rows).map(r => r.examId)).toEqual(['F1PC'])
   })
 
   it('opens on the stored body, else the reader\'s track\'s', () => {

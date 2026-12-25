@@ -44,7 +44,7 @@ REPO_ROOT = V.REPO_ROOT
 DEFAULT_MAX_CONCEPTS = 6
 DEFAULT_MAX_SIBLINGS = 6
 
-LINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
+LINK_RE = re.compile(r"\[\[([^\]|]+?)(?:\\?\|[^\]]+)?\]\]")
 
 
 @dataclass

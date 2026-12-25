@@ -77,7 +77,7 @@ export interface ConceptPageInput {
   sources: readonly string[]
 }
 
-const LINK_RE = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g
+const LINK_RE = /\[\[([^\]|#]+?)(?:#[^\]|]*?)?(?:\\?\|[^\]]*)?\]\]/g
 
 /** Every wiki-link target in a piece of markdown, as a bare page name, in order. */
 export function linkedNames(md: string): string[] {

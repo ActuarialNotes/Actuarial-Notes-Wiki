@@ -269,7 +269,9 @@ def _link_case_study(stem: str, uri: str | None) -> str:
 
     def one(m):
         found.append(m.group(1))
-        return f"[The SOA's case study for this sitting]({re.sub(r'[*]|[ \n]', '', m.group(1))})"
+        # Out of the f-string: CI's Python 3.11 allows no backslash inside one.
+        url = re.sub(r"[* \n]", "", m.group(1))
+        return f"[The SOA's case study for this sitting]({url})"
     stem = CASE_URL.sub(one, stem)
     stem = re.sub(r"The case study for this question is at (\[.*?\)) ?\*{0,2} ?", r"\1\n\n", stem)
     if not found and uri:

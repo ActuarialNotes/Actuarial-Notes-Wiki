@@ -232,6 +232,7 @@ export function placeLabel(path: string): string {
     }
   }
   if (pathname.startsWith('/wiki/question/')) return 'Question'
+  if (pathname.startsWith('/wiki/formulas/')) return 'Formula sheet'
   if (pathname.startsWith('/project/')) return 'Project'
   if (pathname.startsWith('/craft/')) return 'Concept Craft'
   if (pathname.startsWith('/workflows/')) return 'Workflow'

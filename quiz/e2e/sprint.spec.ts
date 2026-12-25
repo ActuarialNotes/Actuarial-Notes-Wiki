@@ -1,0 +1,158 @@
+import { test, expect, type Page } from './test'
+import { studying } from './fixtures/visitor'
+
+// Sprints (docs/sprints.md): 90 seconds of one-step calculations. The clock is
+// the test's own, so a sprint runs out when the test says so.
+
+const KEY = 'actuarial_sprints_v1'
+
+/** Exam FM with two skills on, both a product, so the page alone says the answer. */
+async function twoSkills(page: Page, record: Record<string, unknown> = {}) {
+  await studying(page, [{ exam_id: 'FM' }])
+  await page.addInitScript(([key, extra]) => {
+    if (localStorage.getItem(key as string)) return
+    localStorage.setItem(key as string, JSON.stringify({
+      FM: { skills: ['fm-interest-due', 'fm-price-change'], clock: true, best: null, runs: [], times: {}, ...(extra as object) },
+    }))
+  }, [KEY, record] as const)
+}
+
+/**
+ * The test's own clock, with a frame every 240 ms: a sprint counts at most
+ * 250 ms a frame, and 90 seconds of 60 a second is slow to simulate.
+ */
+async function ownClock(page: Page) {
+  await page.clock.install()
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = cb => window.setTimeout(() => cb(performance.now()), 240)
+    window.cancelAnimationFrame = id => window.clearTimeout(id)
+  })
+}
+
+/** What is on screen, answered. */
+async function answerOf(page: Page): Promise<number> {
+  await expect(page.getByTestId('sprint-ask')).toBeVisible()
+  const [a, b] = (await page.getByTestId('sprint').locator('dd').allInnerTexts()).map(t => parseFloat(t.replace(/,/g, '')))
+  const interest = (await page.getByTestId('sprint-ask').innerText()).includes('Interest')
+  return Number((a! * b! / (interest ? 100 : 1)).toFixed(6))
+}
+
+async function answer(page: Page, value?: number) {
+  await page.keyboard.type(String(value ?? await answerOf(page)))
+  await page.keyboard.press('Enter')
+}
+
+const stored = (page: Page) => page.evaluate(k => JSON.parse(localStorage.getItem(k)!).FM, KEY)
+
+test.describe('Sprints', () => {
+  test('from Practice, through a miss, to the results and the day’s streak', async ({ page }) => {
+    await ownClock(page)
+    await twoSkills(page, { best: 3 })
+    await page.goto('/')
+    await expect(page.getByTestId('practice-sprints-count')).toHaveText('90 seconds')
+    await page.getByTestId('practice-sprints-open').click()
+    await expect(page.getByTestId('sprints-automatic')).toHaveText('0 of 2 automatic')
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+
+    await expect(page.getByTestId('sprint')).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Places' })).toHaveCount(0)
+    for (let i = 0; i < 5; i++) await answer(page)
+
+    // A miss shows the working and holds the clock.
+    const right = await answerOf(page)
+    await answer(page, 7777777)
+    const miss = page.getByTestId('sprint-miss')
+    await expect(miss).toContainText('7777777')
+    await expect(miss).toContainText(right.toLocaleString('en-US'))
+    await page.clock.runFor(200_000)
+    await expect(miss).toBeVisible()
+    // The concept opens over the sprint, and Enter is not Next while it is read.
+    await miss.getByRole('button').click()
+    await expect(page.locator('html[data-concept-split-open]')).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('html[data-concept-split-open]')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await answer(page)
+
+    await page.clock.runFor(95_000)
+    const results = page.getByTestId('sprint-results')
+    await expect(results.getByRole('heading', { level: 1 })).toHaveText('6 right')
+    await expect(page.getByTestId('sprint-best')).toHaveText('Your best yet. It was 3.')
+    await expect(results.getByRole('heading', { name: 'To fix' })).toBeVisible()
+    await page.clock.runFor(2_000)
+    await page.getByRole('dialog', { name: '1 day streak' }).getByRole('button', { name: 'Continue' }).click()
+
+    const record = await stored(page)
+    expect(record.best).toBe(6)
+    expect(record.runs[0].marks).toEqual([true, true, true, true, true, false, true])
+
+    await page.goto('/')
+    await expect(page.getByTestId('practice-last-sprint')).toContainText('Last sprint · Today')
+    await expect(page.getByTestId('practice-last-sprint')).toContainText('6 right')
+  })
+
+  test('fewer than five right keeps no streak, and what was on screen isn’t counted', async ({ page }) => {
+    await ownClock(page)
+    await twoSkills(page)
+    await page.goto('/practice/sprints')
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+    await answer(page)
+    await page.keyboard.type('12')
+    await page.clock.runFor(95_000)
+    await expect(page.getByTestId('sprint-results').getByRole('heading', { level: 1 })).toHaveText('1 right')
+    await page.clock.runFor(3_000)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect((await stored(page)).runs[0].marks).toEqual([true])
+
+    // Go again starts a new one; the cross leaves it unrecorded.
+    await page.getByRole('button', { name: 'Go again' }).click()
+    await answer(page)
+    await page.getByRole('link', { name: 'Stop the sprint' }).click()
+    await expect(page.getByTestId('sprints')).toBeVisible()
+    expect((await stored(page)).runs).toHaveLength(1)
+  })
+
+  test('no clock is fifteen calculations, and leaves the best alone', async ({ page }) => {
+    await twoSkills(page, { best: 3 })
+    await page.goto('/practice/sprints')
+    await page.getByRole('switch', { name: '90-second clock' }).click()
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+    await expect(page.getByTestId('sprint-clock')).toHaveText('1 of 15')
+    for (let i = 0; i < 15; i++) await answer(page)
+    await expect(page.getByTestId('sprint-results').getByRole('heading', { level: 1 })).toHaveText('15 right')
+    await expect(page.getByTestId('sprint-best')).toHaveCount(0)
+    expect((await stored(page)).best).toBe(3)
+  })
+
+  test('on a phone: the keypad types, and the skills are chosen and kept', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    await studying(page, [{ exam_id: 'P' }])
+    await page.goto('/practice/sprints')
+    // Nothing learned yet: every skill is on.
+    await page.getByRole('button', { name: '8 skills' }).click()
+    const popup = page.getByRole('dialog', { name: 'Skills' })
+    await popup.getByRole('checkbox', { name: 'Variance' }).click()
+    await popup.getByRole('button', { name: 'Done' }).click()
+    await page.reload()
+    await expect(page.getByRole('button', { name: '7 skills' })).toBeVisible()
+
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+    const check = page.getByRole('button', { name: 'Check' })
+    await expect(check).toBeDisabled()
+    const pad = page.getByRole('group', { name: 'Keypad' })
+    for (const k of ['Point', '4', '2', 'Delete']) await pad.getByRole('button', { name: k, exact: true }).click()
+    await expect(page.getByTestId('sprint-typed')).toHaveText('.4')
+    await expect(check).toBeInViewport()
+    await expect(page.getByTestId('sprint').locator('dt').first()).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  })
+
+  test('an exam with no skills has no card, and says so by its address', async ({ page }) => {
+    await studying(page, [{ exam_id: 'CAS-5' }])
+    await page.goto('/')
+    await expect(page.getByTestId('practice-quiz')).toBeVisible()
+    await expect(page.getByTestId('practice-sprints')).toHaveCount(0)
+    await page.goto('/practice/sprints')
+    await expect(page.getByText('Sprints cover Exams P and FM so far.')).toBeVisible()
+  })
+})

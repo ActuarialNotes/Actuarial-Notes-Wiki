@@ -41,6 +41,8 @@ const STATIC_TITLES: Record<string, string> = {
   '/review': `Review | ${SITE_NAME}`,
   '/dashboard': `Dashboard | ${SITE_NAME}`,
   '/search': `Search | ${SITE_NAME}`,
+  '/practice/sprints': `Sprints | ${SITE_NAME}`,
+  '/sprint': `Sprint | ${SITE_NAME}`,
   '/flashcards': `Flashcards | ${SITE_NAME}`,
   '/apply': `Apply | ${SITE_NAME}`,
   '/project': `Projects | ${SITE_NAME}`,

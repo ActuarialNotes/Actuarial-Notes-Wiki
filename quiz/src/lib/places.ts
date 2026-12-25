@@ -30,7 +30,7 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/sprint', '/games', '/battle', '/craft']
 const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
 
 /**
@@ -53,7 +53,8 @@ export function placeOf(pathname: string): PlaceId | null {
  */
 export function isSessionRoute(pathname: string): boolean {
   // A class (docs/classes.md §6) is a session too: its own top row, its own foot.
-  return pathname === '/quiz' || pathname === '/review' || pathname.startsWith('/class/')
+  // A sprint (docs/sprints.md) too: its keypad owns the foot of the screen.
+  return pathname === '/quiz' || pathname === '/review' || pathname === '/sprint' || pathname.startsWith('/class/')
 }
 
 /**

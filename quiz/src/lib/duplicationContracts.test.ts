@@ -28,6 +28,7 @@ import {
   MAX_EMAIL_CONCEPTS,
   MAX_QUIZ_LINK_CONCEPTS,
   deriveTodaysConcepts,
+  emailConceptLists,
   isVacationDay,
   planQuizPath,
   localDateHour,
@@ -78,13 +79,14 @@ const EDGE = readFileSync(resolve(REPO, 'supabase/functions/daily-plan-email/ind
 
 interface EmailMirror {
   deriveTodaysConcepts: typeof deriveTodaysConcepts
+  emailConceptLists: typeof emailConceptLists
   isVacationDay: typeof isVacationDay
   localDateHour: typeof localDateHour
   MAX_EMAIL_CONCEPTS: number
 }
 
 function loadEmailMirror(): EmailMirror {
-  const names = ['deriveTodaysConcepts', 'isVacationDay', 'localDateHour'] as const
+  const names = ['deriveTodaysConcepts', 'emailConceptLists', 'isVacationDay', 'localDateHour'] as const
   const max = readFileSync(resolve(REPO, 'supabase/functions/daily-plan-email/email.ts'), 'utf8').match(/const MAX_EMAIL_CONCEPTS = (\d+)/)
   if (!max) throw new Error('MAX_EMAIL_CONCEPTS not found in the daily email')
   const body = names.map(n => functionSource(EDGE, n)).join('\n\n')
@@ -122,6 +124,31 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     for (const [p, today, expected] of derivations) {
       expect(deriveTodaysConcepts(p, today)).toEqual(expected)
       expect(mirror.deriveTodaysConcepts(p, today)).toEqual(expected)
+    }
+  })
+
+  it('emailConceptLists: what is New to learn, the rest to review, as Today divides them', () => {
+    const day = '2026-12-25'
+    const at = (conceptName: string, initialState: string, scheduledDate = day) => ({ conceptName, initialState, scheduledDate })
+    const today: EmailPlanSnapshot = {
+      generatedDate: day,
+      status: 'on_track',
+      todaysConcepts: ['Report Year', 'Frequency', 'Severity', 'Ratemaking'],
+      assignments: [at('Severity', 'level1', '2026-12-26'), at('Report Year', 'level1'), at('Frequency', 'forgotten'), at('Severity', 'new'), at('Ratemaking', 'level3')],
+      reviewConcepts: ['Line of Business'],
+    }
+    const vectors: Array<[EmailPlanSnapshot, string, { learn: string[]; review: string[] }]> = [
+      [today, day, { learn: ['Severity'], review: ['Report Year', 'Frequency'] }],
+      // An earlier day's plan: the sessions since, its own day's left out.
+      [{ ...today, generatedDate: '2026-12-24', assignments: [at('Old', 'new', '2026-12-24'), at('Severity', 'new'), at('Loss Ratio', 'level1')] }, day, { learn: ['Severity'], review: ['Loss Ratio'] }],
+      // Nothing Today would ask for: the plan's review suggestions.
+      [{ ...today, todaysConcepts: ['Ratemaking'] }, day, { learn: [], review: ['Line of Business'] }],
+      [{ generatedDate: day, status: 'review_mode', todaysConcepts: ['A', 'B'], reviewConcepts: ['b', 'C'] }, day, { learn: ['A', 'B'], review: ['C'] }],
+      [{}, day, { learn: [], review: [] }],
+    ]
+    for (const [p, on, expected] of vectors) {
+      expect(emailConceptLists(p, on)).toEqual(expected)
+      expect(mirror.emailConceptLists(p, on)).toEqual(expected)
     }
   })
 

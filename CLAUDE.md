@@ -343,9 +343,10 @@ before touching that area**:
 - `docs/research-ai-disabled.md` — what the two Research feature flags hide and the exact
   re-enable checklist (read before touching anything under `Research`/`research`).
 - `docs/research-corpus-plan.md` — the plan for the Canadian P&C `Resources/` markdown corpus.
-- `docs/daily-plan-email.md` — the opt-in daily study-plan email: how the sender derives
-  "today's concepts" from the (usually day-old) `study_plan_cache`, the hourly pg_cron →
-  edge-function send loop, and the one-time Resend/vault setup checklist.
+- `docs/daily-plan-email.md` — the opt-in daily study-plan email: the sender builds the day's plan
+  with the app's own planner and caches it, so Today opens on the plan that was mailed (**after any
+  change to the study plan's logic, run `npm run plan:bundle`**; `lib/planForDay.ts`), the hourly
+  pg_cron → edge-function send loop, and the one-time Resend/vault setup checklist.
 - `docs/daily-podcast.md` — the **daily podcast** (Pro): Today's Study Plan read aloud, from the
   plan card's *Listen to today's plan* (`components/podcast/PodcastButton.tsx`, lazy, the card's outlined
   secondary button under Start) and the daily email's Listen button (`/dashboard?episode=<exam key>`). Every
@@ -2160,8 +2161,9 @@ Other important `lib/` modules:
   row (the tier and rank, or Join) and the league's own screen, `/you/league`
   (`pages/League.tsx`: the week's table with its Promoted and Relegated lines, the exam switched
   in place, joining and leaving). `hooks/useLeague.ts` is `useLeague(exam)`. Gated by `LEAGUES_ENABLED`.
-- `dailyEmail.ts` — pure core of the opt-in daily study-plan email: derives "today's
-  concepts" from a cached (possibly stale) study plan and the local send-time math. The
+- `dailyEmail.ts` — pure core of the opt-in daily study-plan email: the day's concepts as Today
+  divides them (`emailConceptLists`), the fallback list off an earlier day's plan and the local
+  send-time math. The
   actual sending happens server-side in the `daily-plan-email` edge function, which
   mirrors these helpers verbatim (it can't import from `quiz/src` — same duplication
   contract as the league SQL; `duplicationContracts.test.ts` runs both copies against

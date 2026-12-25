@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Defined+Contribution+Plan
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:56d38d4a3ac96f2e48b32e30422f6332857defc678c740cc254f137891c57e7e
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, section 52, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-219.md

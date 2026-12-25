@@ -1,0 +1,28 @@
+{
+ "q2e": {
+  "reviewed": false,
+  "partial": true,
+  "why": "The memo the CIA published under (ii) answers another question.",
+  "solver": "capstone_2025_q2e",
+  "md": "**(ii)**\n\nTo: Chief Actuary\n\nFrom: Actuarial Analyst\n\nSubject: XYZ call option if volatility is higher\n\n**Price.** If annualized volatility is {v1:.0f}% instead of {v0:.1f}%, the call is worth about \\${c1:.2f} instead of \\${c0:.2f}. The buyer's loss is limited to the premium, so a wider range of stock prices only adds to the expected payoff. If we sell at the old price, we charge too little.\n\n**Hedging cost.** I expect the total to rise. After selling the call, we buy shares when the price goes up and sell when it goes down, so every rebalancing loses a little. Larger monthly moves make each loss larger. Before fees, the expected cost of the hedge is close to the option's price, which is higher.\n\nThe \\$5 fees are less certain. Prices move more, but at a higher volatility delta changes less for the same move, so the number of shares traded may change little. The actual cost depends on the path the price takes.\n\n**Recommendation.** We should agree on the volatility assumption before we sell, and consider buying options to offset some of the gamma, since delta hedging doesn't protect us against a change in volatility."
+ },
+ "q4a": {
+  "reviewed": false,
+  "partial": true,
+  "why": "The CIA published no answer to (ii).",
+  "solver": "capstone_2025_q4a",
+  "md": "**(ii)**\n\nTo: Amanda\n\nDrivers with higher credit scores have smaller claims, with the other predictors held constant. Each extra point lowers the expected claim by about {one:.2f}%, and {many} points by about {hundred:.0f}%. The effect is highly significant (p-value below 0.001).\n\n*Where the figures come from: the model is for the log of the claim, so a coefficient b multiplies the claim by e^b for each point. The output in (i) gives b = {b} for Credit.score.*"
+ },
+ "q5a": {
+  "reviewed": false,
+  "solver": "capstone_2025_q5a",
+  "md": "The setup gives independent rates, $q_x'^{{(j)}}$, which are for each decrement acting alone. A service table needs the probabilities when the decrements act together, $q_x^{{(j)}}$.\n\n1. The probability of leaving for any reason during the year:\n\n$$q_x^{{(\\tau)}} = 1 - (1 - q_x'^{{(d)}})(1 - q_x'^{{(w)}})(1 - q_x'^{{(r)}})$$\n\n2. With uniform distribution of decrements in the multiple-decrement table, each cause's share of it:\n\n$$q_x^{{(j)}} = q_x^{{(\\tau)}} \\times \\frac{{\\ln(1 - q_x'^{{(j)}})}}{{\\ln(1 - q_x^{{(\\tau)}})}}$$\n\n3. The exits are $d_x^{{(j)}} = l_x \\, q_x^{{(j)}}$, and those who stay carry on to the next row.\n\n**First row.** $1 - q_x^{{(\\tau)}}$ = (1 - {d:.3f}%)(1 - {w:.0f}%) = {stay:.6f}, so $q_x^{{(\\tau)}}$ = {all:.4f}%. Of this, {qd:.4f}% is death and {qw:.4f}% is withdrawal.\n\nAt exact ages 60 and 65 nobody dies or withdraws, so the retirement rate is used as given.\n\n{table}\n\nThe setup also gives death rates after age 60, and this table uses them. If the question's words \"deaths and withdrawals before age 60\" are read strictly, the rows after 60 have retirements only, at the rates given."
+ },
+ "q8a": {
+  "reviewed": false,
+  "partial": true,
+  "why": "The CIA published no answer to (ii).",
+  "solver": "capstone_2025_q8a",
+  "md": "**(ii)**\n\nTo: Leo\n\nSubject: Why the VaR didn't rise by 20%\n\nHello Leo,\n\nYou are right about the average. With 20% more claims expected, average annual claims go up by {growth:.0f}%, from about {m0:,.0f} to {m1:,.0f}.\n\nThe VaR has a second piece: a cushion on top of the average, for a bad year. The cushion doesn't grow as fast. In a larger group, some people's high claims are offset by other people's low claims, so total claims are steadier compared with their size.\n\n| | Last year | This year | Change |\n|---|---|---|---|\n| Average claims | {m0:,.0f} | {m1:,.0f} | +{growth:.0f}% |\n| Cushion | {gap0:,.0f} | {gap1:,.0f} | +{gapgrowth:.0f}% |\n| VaR | {var0:,} | {var1:,} | +{vargrowth:.0f}% |\n\nMultiplying last year's VaR by 1.2 gives about {naive:,.0f}, which assumes the cushion also grows by 20%. We would hold more than the 95% level needs.\n\nIt also works the other way: if the group shrinks, the reserve won't fall as fast as the number of members.\n\nPlease call me if you would like to go through this together."
+ }
+}

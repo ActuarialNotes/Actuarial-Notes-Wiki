@@ -30,7 +30,8 @@ The solutions sidecar is `scripts/cia_solutions/<manifest id>.json`, keyed
 
 `cia_extract.py` renders it under the CIA's "No solutions…" line. An entry with
 `"partial": true` finishes a published answer that stops part-way, so it goes
-after that answer and its note says so. Run on its own, this prints each solution as it would render:
+after that answer and its note says so; `"why"` replaces that sentence where the
+published answer is wrong for another reason. Run on its own, this prints each solution as it would render:
 
     python3 scripts/cia_solve.py --source cia-f1pc-june-2025-paper --questions questions/exam-f1pc
 """
@@ -675,7 +676,117 @@ def f2ret_2025_q9b(text: str) -> dict:
             "act": actual * assets, "gain": (actual - er) * assets, "corr": corridor * max(pbo, assets)}
 
 
+def f2fie_2025_q3c(text: str) -> dict:
+    """How far selection moves a fund's return, from the share of variance the style benchmark leaves unexplained."""
+    fit, sel = _given(text, r"Style fit \(R-squared\) \| ([\d.]+)%"), _given(text, r"Selection component \| ([\d.]+)%")
+    assert abs(fit + sel - 100) < 1e-9
+    active, risk = (_given(text, p) for p in (r"vs\. S&P/TSX Composite \| -([\d.]+)%", r"tracking risk \| ([\d.]+)%"))
+    return {"fit": fit, "sel": sel, "ratio": 100 * (sel / 100) ** 0.5, "ir": -active / risk}
+
+
+def f2fie_2025_q3d(text: str) -> dict:
+    """The rolling style weights: growth, value and what is left for the small-cap indices."""
+    rows = [(r[0], percent(r[1]), percent(r[2])) for r in table_with(text, "Growth weight", "Value weight")[1:]]
+    out = ["| | Growth | Value | Everything else |", "|---|---|---|---|"]
+    out += [f"| {q} | {g:.0%} | {v:.0%} | {1 - g - v:.0%} |" for q, g, v in rows]
+    g, v = [100 * r[1] for r in rows], [100 * r[2] for r in rows]
+    low = min(range(4), key=lambda i: g[i])
+    return {"table": "\n".join(out), "g0": g[0], "g1": g[low], "drop": g[0] - g[low], "v0": v[0], "vmax": max(v), "gn": g[-1],
+            "vn": v[-1], "rest0": 100 - g[0] - v[0], "restn": 100 - g[-1] - v[-1], "short": 80 - g[0]}
+
+
+def f2fie_2025_q11b(text: str) -> dict:
+    """LICAT ratios for six quarters, and how much of the last two quarters' fall each item explains."""
+    def row(name: str) -> list[float]:
+        m = re.search(r"^\| " + re.escape(name) + r" \|((?: \(?[\d,]+\)? \|){6})", text, re.M)
+        return [(-1 if "(" in c else 1) * float(re.sub(r"[(),\s]", "", c)) for c in m.group(1).strip(" |").split("|")]
+    t1, t2, sa, ed = (row(n) for n in ("Total Tier 1 capital", "Total Tier 2 capital", "Surplus allowance", "Eligible deposits"))
+    parts = [row(n) for n in ("Credit risk", "Market risk", "Insurance risk", "Less: credits for adjustable products",
+                              "products, net of par credits", "Less: diversification and other credits", "Segregated fund risk", "Operational risk")]
+    buffer = [sum(c) for c in zip(*parts)]
+    total = [100 * (a + b + c + d) / e for a, b, c, d, e in zip(t1, t2, sa, ed, buffer)]
+    core = [100 * (a + 0.7 * (c + d)) / e for a, c, d, e in zip(t1, sa, ed, buffer)]
+    names = ["2025 Q2", "2025 Q1", "2024 Q4", "2024 Q3", "2024 Q2", "2024 Q1"]
+    order = range(5, -1, -1)
+    table = ["| | " + " | ".join(names[i] for i in order) + " |", "|---" * 7 + "|",
+             "| Total Ratio | " + " | ".join(f"{total[i]:.1f}%" for i in order) + " |",
+             "| Core Ratio | " + " | ".join(f"{core[i]:.1f}%" for i in order) + " |"]
+    return {"table": "\n".join(table), "tot": total[0], "core": core[0], "tot4": total[2], "core4": core[2],
+            "dtot": total[2] - total[0], "dcore": core[2] - core[0], "cushion": total[0] - 100, "over_min": core[0] - 55,
+            "gap": 0.7 * buffer[0] - core[0] * buffer[0] / 100, "tot_lo": min(total[2:]), "tot_hi": max(total[2:]),
+            "core_lo": min(core[2:]), "core_hi": max(core[2:])}
+
+
+def capstone_2025_q2e(text: str) -> dict:
+    """A call's Black-Scholes price at the historical volatility and at the suggested one."""
+    prices = [float(x) for x in re.findall(r"^\| 20\d\d-\d\d-\d\d \| ([\d.]+) \|$", text, re.M)]
+    logs = [math.log(b / a) for a, b in zip(prices, prices[1:])]
+    mean = sum(logs) / len(logs)
+    old = (12 * sum((x - mean) ** 2 for x in logs) / (len(logs) - 1)) ** 0.5
+    s, k = _given(text, r"Current price[^\n]*?\\\$([\d.]+)"), _given(text, r"Strike price[^\n]*?\\\$([\d.]+)")
+    r, t = _given(text, r"interest rate: ([\d.]+)%") / 100, _given(text, r"maturity of the option is (\d+) months") / 12
+    new = _given(text, r"volatility will change to (0\.\d+)")
+
+    def call(v: float) -> float:
+        d1 = (math.log(s / k) + (r + v * v / 2) * t) / (v * t ** 0.5)
+        return s * NormalDist().cdf(d1) - k * math.exp(-r * t) * NormalDist().cdf(d1 - v * t ** 0.5)
+    return {"v0": 100 * old, "v1": 100 * new, "c0": call(old), "c1": call(new)}
+
+
+def capstone_2025_q4a(text: str) -> dict:
+    """What a log-linear coefficient says about the response. The data file isn't published, so the
+    coefficient is the one on the R output the CIA printed as the answer to (a)(i)."""
+    b = -0.0029323
+    return {"b": b, "one": 100 * (1 - math.exp(b)), "many": 100, "hundred": 100 * (1 - math.exp(100 * b))}
+
+
+def capstone_2025_q5a(text: str) -> dict:
+    """A service table with three decrements, from independent rates, under UDD in the multiple-decrement table."""
+    rows = [r for r in table_with(text, "Independent decrement rates") if re.fullmatch(r"\d\d(\.5)?", r[0])]
+    lives, out, first = 100_000.0, [], {}
+    for age, *cells in rows:
+        d, w, r = (0.0 if c == "n/a" else float(c.strip("%")) / 100 for c in cells)
+        if "." in age:   # a year's exits compete; at exact ages 60 and 65 retirement is alone
+            stay = (1 - d) * (1 - w) * (1 - r)
+            q = [(1 - stay) * math.log(1 - x) / math.log(stay) if x else 0.0 for x in (d, w, r)]
+            first = first or {"d": 100 * d, "w": 100 * w, "stay": stay, "all": 100 * (1 - stay), "qd": 100 * q[0], "qw": 100 * q[1]}
+        else:
+            q = [d, w, r]
+        exits = [lives * x for x in q]
+        out.append(f"| {age} | " + " | ".join(f"{100 * x:.3f}%" for x in q) + f" | {lives:,.0f} | " + " | ".join(f"{x:,.0f}" for x in exits) + " |")
+        lives -= sum(exits)
+    head = "| Age (x) | $q_x^{(d)}$ | $q_x^{(w)}$ | $q_x^{(r)}$ | $l_x$ | $d_x^{(d)}$ | $d_x^{(w)}$ | $d_x^{(r)}$ |\n" + "|---" * 8 + "|\n"
+    return {**first, "table": head + "\n".join(out)}
+
+
+def capstone_2025_q8a(text: str) -> dict:
+    """The 95% VaR of the compound Poisson at both means. The paper sets the severity as a picture:
+    a Pareto with alpha 3 and theta 50, rounded to the nearest whole number."""
+    surv = [(50 / (k + 0.5 + 50)) ** 3 for k in range(2500)]
+    pmf = [1 - surv[0]] + [a - b for a, b in zip(surv, surv[1:])]
+    mean = sum((50 / (k - 0.5 + 50)) ** 3 for k in range(1, 1_000_000))
+    out = {}
+    for tag, pattern in (("0", r"Poisson distribution with mean (\d+); and"), ("1", r"follows a Poisson distribution with mean (\d+)\. All")):
+        lam = _given(text, pattern)
+        g = [math.exp(-lam * (1 - pmf[0]))]
+        total = g[0]
+        while total < 0.95:
+            n = len(g)
+            g.append(lam / n * sum(j * pmf[j] * g[n - j] for j in range(1, n + 1)))
+            total += g[-1]
+        out |= {f"var{tag}": len(g) - 1, f"m{tag}": lam * mean, f"gap{tag}": len(g) - 1 - lam * mean}
+    return {**out, "growth": 100 * (out["m1"] / out["m0"] - 1), "gapgrowth": 100 * (out["gap1"] / out["gap0"] - 1),
+            "vargrowth": 100 * (out["var1"] / out["var0"] - 1), "naive": out["var0"] * out["m1"] / out["m0"]}
+
+
 SOLVERS = {
+    "capstone_2025_q2e": capstone_2025_q2e,
+    "capstone_2025_q4a": capstone_2025_q4a,
+    "capstone_2025_q5a": capstone_2025_q5a,
+    "capstone_2025_q8a": capstone_2025_q8a,
+    "f2fie_2025_q3c": f2fie_2025_q3c,
+    "f2fie_2025_q3d": f2fie_2025_q3d,
+    "f2fie_2025_q11b": f2fie_2025_q11b,
     "f2ret_2025_q1d": f2ret_2025_q1d,
     "f2ret_2025_q2b": f2ret_2025_q2b,
     "f2ret_2025_q3d": f2ret_2025_q3d,
@@ -722,11 +833,11 @@ def stray_figures(template: str, question: str) -> list[str]:
             if _norm(f) not in printed and not (f.isdigit() and int(f) <= 10)]
 
 
-def solution_note(reviewed: bool, computed: bool, partial: bool = False) -> str:
+def solution_note(reviewed: bool, computed: bool, partial: bool = False, why: str = "") -> str:
     who = "checked by a person" if reviewed else "not yet checked by a person"
     how = " Its figures are computed from the question's own data, not typed." if computed else ""
     missing = "The answer the CIA published stops before this point." if partial else "The CIA published no answer to this part."
-    return f"*Solution by Actuarial Notes ({who}). {missing}{how}*"
+    return f"*Solution by Actuarial Notes ({who}). {why or missing}{how}*"
 
 
 def render(entry: dict, question: str, key: str, warnings: list[str]) -> str | None:
@@ -751,7 +862,7 @@ def render(entry: dict, question: str, key: str, warnings: list[str]) -> str | N
         cited = "; ".join(
             f"[{s['title']}]({s['url']})" + (f", {s['locator']}" if s.get("locator") else "") for s in sources)
         md = f"{md}\n\nSources: {cited}."
-    return f"{solution_note(bool(entry.get('reviewed')), bool(solver), bool(entry.get('partial')))}\n\n{md}"
+    return f"{solution_note(bool(entry.get('reviewed')), bool(solver), bool(entry.get('partial')), entry.get('why', ''))}\n\n{md}"
 
 
 def question_text(md: str) -> str:

@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:106c3d476f5905874d5eeae1ea28c9f504ec06246137143ba605454152981430
+  content_hash: sha256:20ee8929faae2012db25b15d4588094022f742d61e35040bd54cb1b8f86e0f7c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -133,3 +133,23 @@ Option D: S&P 500 (US) Index
 This is the most suitable index for this option since the fund is US-based and the majority of the investment is to US companies.
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** Each index is of liquid, public securities, so each needs an adjustment for what the fund does differently.
+
+| Option | Index | Adjustment |
+|---|---|---|
+| A | S&P/TSX Venture Composite | **Use only the sectors the fund buys**, by reweighting the index to its technology and clean technology companies. The index is a broad one, and companies in other sectors, such as mining, have little to do with start-ups in artificial intelligence. |
+| B | S&P/TSX Composite | **Add leverage and a size premium.** A buyout fund borrows to buy companies much smaller than the index's. Scale the index's return over the cost of borrowing to the fund's debt level, or measure against the index's smaller companies. |
+| C | S&P Canada All Bond | **Add a credit spread.** The index covers the whole fixed-income market, but the fund's debt is subordinated. Add a spread for its lower ranking and for illiquidity, and match the index's duration to the fund's. |
+| D | S&P 500 | **Blend by country and sector.** Use 60% of the S&P 500 health-care sector and 40% of the S&P/TSX health-care sector, in Canadian dollars, with a premium for illiquidity. |
+
+Two more changes apply to all four:
+
+- **A lag.** Private assets are valued late, usually quarterly, so the index should be lagged by a quarter to cover the same period.
+- **The same measure of return.** The options quote an IRR, which depends on when cash is called and paid back. An index return doesn't. Investing the fund's own cash flows in the index gives a figure that can be compared.
+
+As an example, CalPERS measures its private equity against a public equity index plus a fixed premium, with a one-quarter lag. The size of each premium is a judgment. It should be set before the investment is made.
+
+Sources: [CalPERS, Total Fund Investment Policy](https://www.calpers.ca.gov/documents/total-fund-investment-policy/download), policy benchmarks for private equity and private debt.

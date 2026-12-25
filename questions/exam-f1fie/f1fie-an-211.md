@@ -14,12 +14,12 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:3b076f10440881f9bf576c60976242d2ddff6a7506f4fbc64db501a196f9ca2c
+  last_checked_by: agent:validate-chk-f1fie-b
+  content_hash: sha256:c92b3493bb679a3b38bb4f83ebea051f8b8d51a06ad8c330a2198d13fb37e6f8
   sources:
     - "Bennett Jones, BCE, Bondholders and the Oppression Remedy (2008), whole article, sha256:0916c0a26318852c5de42d7b06200813c854614da455785580ab41b2f0781219 — https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en"
     - "Sallée and Tournier, Canadian Bar Review, passage on the BCE plan and the appeals, sha256:9ace653c461e26036503a24aacb1c002f5f2659a214f94892f84bed929142147 — https://cbr.cba.org/index.php/cbr/article/download/4127/4120/4127"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-211.md
 ---
@@ -32,7 +32,7 @@ Explain why the debentures lost value, and why shareholders gained from the same
 
 ### Explanation
 
-A debenture's holder has a fixed claim, so its value can't rise with the company's fortunes but falls when the chance of being paid falls. The guarantee added $\$30$ billion of claims on Bell Canada's cash flow without adding assets to support them. The new debt was subordinate to the debentures, but its size alone made a default more likely. The market discounted the same coupons and principal at a wider spread.
+A debenture's holder has a fixed claim. The payments can't rise with the company's fortunes, but the value falls when the chance of being paid falls. The guarantee added $\$30$ billion of claims on Bell Canada's cash flow without adding assets to support them. Most of the new debt was subordinate to the debentures, but its size alone made a default more likely. The market discounted the same coupons and principal at a wider spread.
 
 The shareholders were paid the premium by a buyer who expected to profit, in part by using more debt. The debentureholders were given nothing for the extra risk, so part of the shareholders' gain can be seen as value taken from them.
 

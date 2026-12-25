@@ -12,12 +12,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:a7d6db0743e8315e24001344d5cdea511570fd0d14c35bef2a11de05a6281a7c
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, section 55(4), sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-222.md

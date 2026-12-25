@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Defined+Benefit+Plan
 points: 10
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:df60e72134d302f8b6e8aaf280374765faa1b3e2f6b79b661770943b37d6370a
-  sources: []
-  open_findings: 0
+  sources:
+    - "Ontario, Employment Standards Act, 2000, sections 57 to 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc"
+    - "Ontario, O. Reg. 288/01, section 3, sha256:c579ad78be8c61e4e47819dbc2ec2a2fed20566270cf3ba37a57efdcf355ca91 — https://www.ontario.ca/laws/docs/010288_e.doc"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-216.md
 ---

@@ -1,9 +1,9 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:682d464d4045b32be5c099c6f9ab204aac34a30642b634967e1d6c9026b61f30
   sources:
     - "GSIA, Global Sustainable Investment Review 2024, pp. 15, 23-24, sha256:fb6337fa195bb32334b8a2a2c379e89066f52c0b24585aff3bc8425b0f032307 — https://www.gsi-alliance.org/wp-content/uploads/2025/11/GSIR-2024-Main-Report.pdf"
@@ -11,6 +11,8 @@ verification:
     - "CSA Staff Notice 81-334 (Revised), March 7 2024, pp. 3, 5, 14, sha256:6418d8ff8ec30431fcb84a26df92b3917ead0b23c05460bf7d55bad5767e136f — https://OSC.gov.on.ca/sites/default/files/2024-03/20240307_81-334_sn-related-investment-fund-disclosure.pdf"
     - "IAIS, Insurance Core Principles and ComFrame (December 2024), ICP 16.6.6, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf"
     - "OSFI, Guideline B-15: Climate Risk Management, Annex 2-2, Scope 3 and financed emissions, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.4.2, 7.4.6 and 7.4.7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "Ontario, Regulation 909, section 78(3), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Responsible Investment.md

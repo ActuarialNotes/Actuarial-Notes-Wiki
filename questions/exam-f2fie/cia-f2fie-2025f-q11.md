@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2e213ae7d7c9c3e4e70bd24f5bfa0614b32094898119952f5b95629e40c18e7b
+  content_hash: sha256:5a86fbde96cd7599271605afc09dd6b6d7f17c2f96d96a6e37a39d8d66dafe7f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -153,3 +153,37 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(i)** No solutions deemed sufficient were available.
 
 **(ii)** The biggest source of change was the large drop in tier 1 capital that we see from 2025Q1 to 2025Q2, which was the driving force behind a steep decline in both our LICAT total ratio and LICAT core ratio in 2025Q2. The base solvency buffer stayed relatively stable, while the as did the eligible deposits (though the surplus allowance tended to fluctuate a little bit). Tier 2 available capital remained relatively stable
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The surplus allowance did more than fluctuate a little. It fell from \$8,197 million to \$5,875 million in two quarters, which is the second-largest cause of the fall in both ratios after Tier 1 capital.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(i)**
+
+| | 2024 Q1 | 2024 Q2 | 2024 Q3 | 2024 Q4 | 2025 Q1 | 2025 Q2 |
+|---|---|---|---|---|---|---|
+| Total Ratio | 126.6% | 123.2% | 123.8% | 124.4% | 116.2% | 101.1% |
+| Core Ratio | 91.9% | 89.2% | 89.5% | 89.7% | 82.5% | 68.7% |
+
+**Level in 2025 Q2**
+
+- **Total Ratio: 101.1%.** This is above the 100% supervisory target by only 1.1 points, and above the 90% minimum.
+- **Core Ratio: 68.7%.** This is **below the 70% supervisory target**, though 13.7 points above the 55% minimum. TUV Life would need about \$406 million more Tier 1 capital to reach the target.
+
+**Trend**
+
+- In 2024 both ratios were strong and steady. The Total Ratio was between 123% and 127%, and the Core Ratio between 89% and 92%.
+- In two quarters the Total Ratio fell by 23.3 points and the Core Ratio by 21.0, and the fall was faster in the second quarter than in the first.
+- The Core Ratio is the weaker of the two. The Total Ratio counts all of Tier 2 capital, which has hardly changed, and so it hides some of the loss of Tier 1.
+
+**What it means**
+
+- The Total Ratio measures protection for policyholders and creditors, and the Core Ratio measures financial strength. TUV Life still covers its obligations, but its ability to absorb further losses has weakened.
+- Falling below a supervisory target invites early intervention by OSFI. TUV Life has probably also gone through its own internal targets, which should be set above OSFI's.
+- Another quarter like the last would put the Total Ratio below 100%. Management should tell OSFI and the board, and prepare a plan: issue common shares, cut dividends and share buybacks, reinsure, or take less market risk. Issuing Tier 2 debt wouldn't help the Core Ratio.
+
+Sources: [OSFI, Life Insurance Capital Adequacy Test guideline](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements), sections 1.1 and 1.2.

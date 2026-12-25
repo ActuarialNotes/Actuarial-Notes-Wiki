@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:029e351cad8424b46d3a7641cf8f97385b5a33ce58b0755144bbd56dc6c0127b
+  content_hash: sha256:a125f4c7a5b4565affc09e6d5fa460273127cdb1e563a6362b6dbb3d27e2fa58
   sources:
     - "IFRIC 14, paragraphs 7 to 24, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 1
@@ -58,7 +58,7 @@ Contributions required to fix a past shortfall normally add no liability, becaus
 > $$L = \max\left(0,\ C - (B_1 - B_0)\right)$$
 
 - $C$ is the present value of the required contributions for past service.
-- $B_0$ is the asset the employer could recognize before paying them.
+- $B_0$ is the net balance before paying them. It is the asset the employer could recognize or, for a plan in deficit, the deficit as a negative number.
 - $B_1$ is the asset it could recognize after paying them.
 
 > [!example]- What does this employer record if only half of any surplus can be refunded? {Example}
@@ -69,6 +69,15 @@ Contributions required to fix a past shortfall normally add no liability, becaus
 > > - After it, the surplus is $18$ and the ceiling is $0.5 \times 18 = 9$.
 > > - The extra liability is $8 - (9 - 5) = 4$.
 > > - The net asset is $5 - 4 = 1$. Paying 8 then takes it to 9, with no gain or loss on the payment.
+
+> [!example]- What does this employer record if the plan starts in deficit? {Example}
+> Amounts are in $\$$ millions. Under IAS 19 the plan has a deficit of 100. The law requires contributions worth 300 today for past service. The employer has an unconditional right to 60% of any surplus, and it can't reduce future contributions.
+>
+> > [!answer]-
+> > - Before the payment, $B_0 = -100$.
+> > - After it, the surplus is $300 - 100 = 200$ and the ceiling is $B_1 = 0.6 \times 200 = 120$.
+> > - The extra liability is $300 - (120 + 100) = 80$.
+> > - The net liability is $100 + 80 = 180$. Paying 300 then takes it to an asset of 120, with no gain or loss on the payment.
 
 > [!trap] Comparing the funding deficit with the accounting surplus
 > A plan can be in deficit for [[Funding|funding]] and in surplus under IAS 19, because the two use different assumptions. IFRIC 14 applies in exactly that case. A funding deficit doesn't mean the asset is zero, and an accounting surplus doesn't mean it can all be recorded.

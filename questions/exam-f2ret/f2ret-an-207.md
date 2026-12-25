@@ -13,12 +13,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:7aac249614294a27121a542b57604c690d23628a31c3a3011b3fc390b4e4de51
-  sources: []
+  sources:
+    - "Bauslaugh, C.D. Howe Institute E-Brief 335 (2022), sha256:5e438b983405f2d83b25c81fa64edbdfc9a4c0af95f85ec20d012ef7d6be6f06 — https://cdhowe.org/wp-content/uploads/2024/12/E-Brief_335.pdf"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), section 7.4.2, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-207.md

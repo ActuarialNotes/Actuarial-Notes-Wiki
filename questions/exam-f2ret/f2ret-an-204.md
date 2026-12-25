@@ -13,12 +13,14 @@ wiki_link:
 answer: "B, C, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:643a0605f9ec93d866ae5b70ecc834ef1cd75ea332544bd1aaaf766fae8510ed
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, section 149(1)(o), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, sections 14 and 55, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-204.md

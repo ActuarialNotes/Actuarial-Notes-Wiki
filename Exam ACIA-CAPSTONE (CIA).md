@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:84a1bb6b2f3a1d9457dd2bcf7582ef064341b67943f5a438f655bb742286593c
+  content_hash: sha256:e5749f0d5d28f87731cc49c94b49645d29f951ec25865d82d951972a17fd9e91
   sources: []
   open_findings: 0
   open_critical: 0
@@ -134,14 +134,14 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A2.5 General cash flows and portfolios**
 >
-> 1. Define the following terms: [[Yield Rate|yield rate]]/[[Rate of Return|rate of return]]; [[Dollar-Weighted Rate of Return|dollar-weighted rate of return]]/[[Time-Weighted Rate of Return|time-weighted rate of return]]; [[Current Value|current value]]; [[Duration|duration]] ([[Macaulay Duration|Macaulay]], [[Modified Duration|modified]]); [[Convexity|convexity]] (Macaulay, modified); [[Portfolio|portfolio]]; [[Spot Rate|spot rate]]; [[Forward Rate|forward rate]]; [[Yield Curve|yield curve]]; and stock price, stock dividend.
-> 2. Calculate the [[Yield Rate|portfolio yield rate]], the [[Dollar-Weighted Rate of Return|dollar-weighted]] and [[Time-Weighted Rate of Return|time-weighted rate of return]], the [[Duration|duration]] and [[Convexity|convexity]] of a set of [[Cash Flow|cash flows]], and the [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified durations]].
+> 1. Define the following terms: [[Yield Rate|yield rate]]/[[Rate of Return|rate of return]]; [[Rate of Return#Dollar-weighted and time-weighted rates of return|dollar-weighted rate of return]]/[[Rate of Return#Dollar-weighted and time-weighted rates of return|time-weighted rate of return]]; [[Current Value|current value]]; [[Duration|duration]] ([[Macaulay Duration|Macaulay]], [[Modified Duration|modified]]); [[Convexity|convexity]] (Macaulay, modified); [[Portfolio|portfolio]]; [[Spot Rate|spot rate]]; [[Forward Rate|forward rate]]; [[Yield Curve|yield curve]]; and stock price, stock dividend.
+> 2. Calculate the [[Yield Rate|portfolio yield rate]], the [[Rate of Return#Dollar-weighted and time-weighted rates of return|dollar-weighted]] and [[Rate of Return#Dollar-weighted and time-weighted rates of return|time-weighted rate of return]], the [[Duration|duration]] and [[Convexity|convexity]] of a set of [[Cash Flow|cash flows]], and the [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified durations]].
 > 3. Use [[Duration|duration]] and [[Convexity|convexity]] to approximate the change in [[Present Value|present value]] due to a change in [[Interest Rate|interest rate]] using [[1st-Order Linear Approximation|first-order linear approximation]] based on [[Macaulay Duration|Macaulay]] or [[Modified Duration|modified duration]].
 > 4. Calculate the price of a stock using the [[Dividend Discount Model|dividend discount model]].
 > 5. Explain how market data can be used to construct a [[Yield Curve|yield curve]].
 > 6. Apply the [[Yield Curve|term structure of interest rates]] to modelling various [[Cash Flow|cash flows]], including calculating the sensitivity of the value to changes in the [[Yield Curve|term structure]].
 > 7. Describe the characteristics of the [[Asset Class|main investment assets]] and of the markets in such assets and explain the principal economic influences on investment market price levels and [[Total Return|total returns]].
-> 8. Explain the principal economic influences on investment market price levels and [[Total Return|total returns]], and describe and explain the theoretical and historical relationships between the [[Total Return|total returns]] and the components of [[Total Return|total returns]] on the main [[Asset Class|asset classes]] and key economic variables.
+> 8. Explain the principal economic influences on investment market price levels and [[Total Return|total returns]], and describe and explain the theoretical and historical relationships between the [[Total Return|total returns]] and the components of [[Total Return|total returns]] on the main [[Total Return#Returns on the main asset classes|asset classes]] and key economic variables.
 >
 > **A2.6 Immunization**
 >
@@ -152,19 +152,19 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 5. Explain how market data can be used to construct a [[Yield Curve|yield curve]].
 > 6. Apply the [[Yield Curve|term structure of interest rates]] to modelling various [[Cash Flow|cash flows]], including calculating the sensitivity of the value to changes in the [[Yield Curve|term structure]].
 > 7. Describe the characteristics of the [[Asset Class|main investment assets]] and of the markets in such assets and explain the principal economic influences on investment market price levels and [[Total Return|total returns]].
-> 8. Explain the principal economic influences on investment market price levels and [[Total Return|total returns]]; describe and explain the theoretical and historical relationships between the [[Total Return|total returns]] and the components of [[Total Return|total returns]] on the main [[Asset Class|asset classes]] and key economic variables.
+> 8. Explain the principal economic influences on investment market price levels and [[Total Return|total returns]]; describe and explain the theoretical and historical relationships between the [[Total Return|total returns]] and the components of [[Total Return|total returns]] on the main [[Total Return#Returns on the main asset classes|asset classes]] and key economic variables.
 >
 > **A2.7 Interest rate swaps**
 >
-> 1. Recognize and define the following terms: [[Swap Rate|swap rate]], [[Swap Tenor|swap term]], or [[Swap Tenor|swap tenor]]; [[Notional Amount|notional amount]]; [[Market Value|market value]] of a [[Swap|swap]]; settlement dates; settlement period; counterparties; [[Deferred Swap|deferred swap]]; [[Amortizing Swap|amortizing swap]]; [[Accreting Swap|accreting swap]]; and [[Interest Rate Swap|interest rate swap]] net payments.
-> 2. Calculate the [[Swap Rate|swap rate]] and the [[Market Value|market value]] of an [[Interest Rate Swap|interest rate swap]], [[Deferred Swap|deferred]] or otherwise, and with either constant or varying [[Notional Amount|notional amount]].
+> 1. Recognize and define the following terms: [[Swap#Swap rate|swap rate]], [[Interest Rate Swap|swap term]], or [[Interest Rate Swap|swap tenor]]; [[Interest Rate Swap|notional amount]]; [[Interest Rate Swap#Market value of a swap|market value of a swap]]; settlement dates; settlement period; counterparties; [[Interest Rate Swap#Deferred swap|deferred swap]]; [[Interest Rate Swap#Amortizing and accreting swaps|amortizing swap]]; [[Interest Rate Swap#Amortizing and accreting swaps|accreting swap]]; and [[Interest Rate Swap|interest rate swap]] net payments.
+> 2. Calculate the [[Swap#Swap rate|swap rate]] and the [[Market Value|market value]] of an [[Interest Rate Swap|interest rate swap]], [[Interest Rate Swap#Deferred swap|deferred]] or otherwise, and with either constant or varying [[Interest Rate Swap|notional amount]].
 > 3. Explain how [[Asset-Liability Management|asset/liability modelling]] can be used to develop an appropriate [[Asset Allocation|investment strategy]]; explain methods of quantifying the risk of investing in different classes and subclasses of investment.
 >
 > **A2.8 Determinants of interest rates**
 >
-> 1. Define and recognize the components of [[Interest Rate|interest rates]] including the following: [[Real Rate of Interest|real risk-free rate]], [[Inflation|inflation rate]], [[Default Risk Premium|default risk premium]], [[Liquidity Premium|liquidity premium]], and [[Maturity Risk Premium|maturity risk premium]].
+> 1. Define and recognize the components of [[Interest Rate|interest rates]] including the following: [[Real Rate of Interest|real risk-free rate]], [[Inflation|inflation rate]], [[Interest Rate Component#Default risk premium|default risk premium]], [[Interest Rate Component#Liquidity premium|liquidity premium]], and [[Interest Rate Component#Maturity risk premium|maturity risk premium]].
 > 2. Explain how the components of [[Interest Rate|interest rates]] apply in various contexts, such as commercial loans, [[Mortgage Loan|mortgages]], credit cards, [[Bonds|bonds]], and government securities.
-> 3. Explain the theories of why interest rates differ by term, including [[Liquidity Preference Theory|liquidity preference]] (opportunity cost), [[Expectations Theory|expectations]], [[Preferred Habitat Theory|preferred habitat]], and [[Market Segmentation Theory|market segmentation]].
+> 3. Explain the theories of why interest rates differ by term, including [[Term Structure Theory#Liquidity preference theory|liquidity preference]] (opportunity cost), [[Term Structure Theory#Expectations theory|expectations]], [[Term Structure Theory#Preferred habitat theory|preferred habitat]], and [[Term Structure Theory#Market segmentation theory|market segmentation]].
 > 4. Explain how [[Interest Rate|interest rates]] differ from one country to another (e.g., U.S. vs. Canada).
 
 > [!example]- A3. Business, economics, and finance
@@ -183,7 +183,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 10. Explain the characteristics of various forms of [[Equity Capital|equity capital]] from the point of view of the issuer and the investor.
 > 11. Explain the characteristics of various forms of [[Long-Term Debt|long-term debt capital]] from the point of view of the issuer and the investor.
 > 12. Explain the characteristics of various forms of [[Short-Term Financing|short- and medium-term financing]] from the point of view of the issuer and the investor.
-> 13. Calculate [[Weighted Average Cost of Capital|weighted-average cost of capital]].
+> 13. Calculate [[Cost of Capital|weighted-average cost of capital]].
 > 14. Explain the main methods of [[Capital Budgeting|capital budgeting]].
 > 15. Calculate a project's [[Internal Rate of Return|investment return]].
 >
@@ -212,25 +212,25 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A3.4 Mean-variance portfolio theory**
 >
-> 1. Estimate the [[Volatility|risk]] and [[Expected Return|return]] of an asset, given appropriate inputs.
-> 2. Calculate the [[Volatility|risk]] and [[Expected Return|expected return]] of a [[Portfolio|portfolio]] of many risky assets, given the [[Expected Return|expected return]], [[Volatility|volatility]], and [[Correlation|correlation]] of returns of the individual assets.
-> 3. Explain the assumptions of [[Mean-Variance Portfolio Theory|mean-variance theory]] and understand the importance of the mean/standard-deviation diagram and the resulting [[Efficient Frontier|efficient market frontier]].
-> 4. Calculate the [[Optimal Portfolio|optimal portfolio]], locate the [[Capital Market Line|capital market line]], and describe the limitations of this approach.
+> 1. Estimate the [[Volatility|risk]] and [[Total Return#Expected return and risk|return]] of an asset, given appropriate inputs.
+> 2. Calculate the [[Volatility|risk]] and [[Efficient Frontier#Risk and return of a portfolio|expected return]] of a [[Portfolio|portfolio]] of many risky assets, given the expected return, [[Volatility|volatility]], and [[Correlation|correlation]] of returns of the individual assets.
+> 3. Explain the assumptions of [[Mean-Variance Optimization|mean-variance theory]] and understand the importance of the mean/standard-deviation diagram and the resulting [[Efficient Frontier|efficient market frontier]].
+> 4. Calculate the [[Mean-Variance Optimization#The tangency portfolio|optimal portfolio]], locate the [[Efficient Frontier#The capital market line|capital market line]], and describe the limitations of this approach.
 > 5. Describe how portfolio risk can be reduced through [[Risk Diversification|diversification]] across multiple securities or across multiple asset classes.
 >
 > **A3.5 Asset pricing models**
 >
 > 1. Explain the assumptions and properties of the [[Capital Asset Pricing Model|capital asset pricing model]] (CAPM).
-> 2. Calculate the [[Required Return|required return]] on a particular asset, a [[Portfolio|portfolio]], or a project using the [[Capital Asset Pricing Model|CAPM]].
+> 2. Calculate the [[Capital Asset Pricing Model#The security market line|required return]] on a particular asset, a [[Portfolio|portfolio]], or a project using the [[Capital Asset Pricing Model|CAPM]].
 > 3. Explain the assumptions of a [[Factor Model|factor model]] for security returns.
-> 4. Identify the [[Expected Return|expected return]], factors, factor betas, and firm-specific components of a security from its [[Factor Model|factor equation]].
-> 5. Calculate the [[Required Return|required return]] on a particular asset, a [[Portfolio|portfolio]], or a project using a [[Factor Model|single-factor and a multi-factor model]].
+> 4. Identify the expected return, factors, factor betas, and firm-specific components of a security from its [[Factor Model|factor equation]].
+> 5. Calculate the [[Factor Model#Required return|required return]] on a particular asset, a [[Portfolio|portfolio]], or a project using a [[Factor Model|single-factor and a multi-factor model]].
 >
 > **A3.6 Market efficiency and behavioural finance**
 >
 > 1. Understand the definition of [[Efficient Market Hypothesis|efficient markets]] and distinguish between the strong, semi-strong, and weak versions of the [[Efficient Market Hypothesis|efficient-market hypothesis]] (EMH).
 > 2. Identify empirical evidence for or against each form of the [[Efficient Market Hypothesis|EMH]].
-> 3. Identify empirical examples of [[Market Anomaly|market anomalies]] that show results contrary to the [[Efficient Market Hypothesis|EMH]].
+> 3. Identify empirical examples of [[Efficient Market Hypothesis#Market anomalies|market anomalies]] that show results contrary to the [[Efficient Market Hypothesis|EMH]].
 > 4. Use [[Behavioral Finance|behavioural finance]] to demonstrate why asset prices, especially in times of uncertainty and high volatility, may deviate from their fundamental values.
 >
 > **A3.7 Investment risk and project analysis**
@@ -238,47 +238,47 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Define the following [[Risk Measure|measures of investment risk]]: [[Variance|variance]], [[Risk Measure|semi-variance]], [[Risk Measure|value at risk]] (VaR) and [[Risk Measure|tail value at risk]] (TVaR).
 > 2. Explain the advantages and disadvantages of the [[Risk Measure|risk measures]] listed above.
 > 3. Calculate the [[Risk Measure|risk measures]] listed above to compare investment opportunities.
-> 4. Understand the following methods to conduct risk analysis: [[Sensitivity Analysis|sensitivity analysis]], [[Break-Even Analysis|break-even analysis]], [[Scenario Analysis|scenario analysis]], and [[Monte Carlo Simulation|Monte Carlo simulation]].
-> 5. Use a [[Decision Analysis|decision tree]] to model future outcomes and analyze [[Real Option|real options]] embedded in a project.
+> 4. Understand the following methods to conduct risk analysis: [[Sensitivity Analysis|sensitivity analysis]], [[Break-Even Analysis|break-even analysis]], [[Scenario Analysis|scenario analysis]], and [[Simulation Modeling|Monte Carlo simulation]].
+> 5. Use a [[Decision Analysis|decision tree]] to model future outcomes and analyze [[Capital Budgeting#Real options|real options]] embedded in a project.
 >
 > **A3.8 Capital structure**
 >
 > 1. Understand the two main forms of financing: [[Equity Capital|equity issues]] and [[Long-Term Debt|debt issues]].
-> 2. Describe the process by which a company raises capital, including [[Venture Capital|venture capital]], [[Initial Public Offering|IPOs]], additional issues, and [[Private Placement|private placement]].
-> 3. Calculate the effect from changes in [[Capital Structure|capital structure]] on a company’s overall value, equity beta, cost of debt, cost of equity, and [[Weighted Average Cost of Capital|weighted-average cost of capital]], assuming the two [[Modigliani-Miller Theorem|Modigliani–Miller propositions]] hold.
+> 2. Describe the process by which a company raises capital, including [[Private Equity#Venture capital, growth equity and buyouts|venture capital]], [[Initial Public Offering|IPOs]], additional issues, and [[Initial Public Offering#Private placements|private placement]].
+> 3. Calculate the effect from changes in [[Capital Structure|capital structure]] on a company’s overall value, equity beta, cost of debt, cost of equity, and [[Cost of Capital|weighted-average cost of capital]], assuming the two [[Modigliani-Miller Theorem|Modigliani–Miller propositions]] hold.
 > 4. Describe the effect of [[Corporate Taxation|corporate tax]] and costs of [[Financial Distress|financial distress]], including the threat of bankruptcy, on the [[Capital Structure|capital structure]] of a company.
-> 5. Explain the role of [[Agency Cost|agency costs]] and [[Asymmetric Information|asymmetric information]] in affecting a company’s [[Pecking Order Theory|pecking order]] of financing choices.
+> 5. Explain the role of [[Agency Theory|agency costs]] and [[Agency Theory#Hidden action and hidden information|asymmetric information]] in affecting a company’s [[Pecking Order Theory|pecking order]] of financing choices.
 > 6. Describe different possible structures for a [[Business Entity|business entity]] and their advantages and disadvantages.
 > 7. Explain the principles and objectives of [[Portfolio Management Process|investment management]] and analyze the investment needs of an institutional or individual investor.
 > 8. Describe [[Asset Valuation Method|methods for the valuation of asset portfolios]] and explain their appropriateness in different situations.
 >
 > **A3.9 Introductory derivatives – forwards and futures**
 >
-> 1. Distinguish between [[Long and Short Positions|long and short positions]] for both assets (including [[Short Selling|short selling]] of stocks) and [[Derivative Instrument|derivatives]] on assets.
-> 2. Recognize the [[Transaction Cost|transaction costs]] affecting profit calculations for both assets and derivatives on assets (including commissions and [[Bid-Ask Spread|bid-ask spread]]).
-> 3. Recognize the definitions of the following terms relating to both [[Forward Contract|forward contracts]] and [[Prepaid Forward Contract|prepaid forward contracts]]: [[Forward Contract|forward contract]], [[Prepaid Forward Contract|prepaid forward contracts]], outright purchase, fully leveraged purchase, [[Payoff|payoff]] of long and short forward, net profit of long and short forward.
-> 4. Determine [[Payoff|payoffs]] and profits for both [[Long and Short Positions|long and short positions]] on [[Forward Contract|forward contracts]].
-> 5. Calculate prices for both [[Forward Contract|forward contracts]] and [[Prepaid Forward Contract|prepaid forward contracts]] on stocks with no dividends, continuous dividends, and discrete dividends.
-> 6. Construct a [[Replicating Portfolio|synthetic forward]] from the underlying stock and a risk-free asset, and identify [[Arbitrage|arbitrage opportunities]] when the synthetic forward price is different from the market forward price.
+> 1. Distinguish between [[Short Selling#Long and short positions|long and short positions]] for both assets (including [[Short Selling|short selling]] of stocks) and [[Derivative Instrument|derivatives]] on assets.
+> 2. Recognize the [[Security (Finance)#Terms of trading|transaction costs]] affecting profit calculations for both assets and derivatives on assets (including commissions and [[Security (Finance)#Terms of trading|bid-ask spread]]).
+> 3. Recognize the definitions of the following terms relating to both [[Forward Contract|forward contracts]] and [[Forward Contract#Ways to buy a stock|prepaid forward contracts]]: [[Forward Contract|forward contract]], [[Forward Contract#Ways to buy a stock|prepaid forward contracts]], outright purchase, fully leveraged purchase, [[Payoff|payoff]] of long and short forward, net profit of long and short forward.
+> 4. Determine [[Payoff|payoffs]] and profits for both [[Short Selling#Long and short positions|long and short positions]] on [[Forward Contract|forward contracts]].
+> 5. Calculate prices for both [[Forward Contract|forward contracts]] and [[Forward Contract#Ways to buy a stock|prepaid forward contracts]] on stocks with no dividends, continuous dividends, and discrete dividends.
+> 6. Construct a [[Replicating Portfolio|synthetic forward]] from the underlying stock and a risk-free asset, and identify [[No-Arbitrage Condition|arbitrage opportunities]] when the synthetic forward price is different from the market forward price.
 > 7. Recognize the definitions of the following terms: [[Daily Settlement|marking to market, margin balance, maintenance margin, and margin call]].
 > 8. Evaluate an investor’s [[Daily Settlement|margin balance]] based on changes in asset values.
 >
 > **A3.10 General properties of options**
 >
-> 1. Define and recognize the following terms: [[Call Option|call]] and [[Put Option|put options]], expiration date, [[Strike Price|strike price]], [[Moneyness|moneyness]], and option style.
-> 2. Calculate the [[Payoff|payoff]] and profit on both [[Long and Short Positions|long and short positions]] with respect to both [[Call Option|call]] and [[Put Option|put options]].
+> 1. Define and recognize the following terms: [[Call Option|call]] and [[Put Option|put options]], expiration date, [[Call Option|strike price]], [[Call Option#Moneyness|moneyness]], and option style.
+> 2. Calculate the [[Payoff|payoff]] and profit on both long and short positions with respect to both [[Call Option|call]] and [[Put Option|put options]].
 > 3. Explain the cash-flow characteristics of [[Exotic Option|exotic options]]: Asian (arithmetic and geometric), barrier, compound, gap, exchange, and lookback.
 > 4. Calculate the [[Payoff|payoffs]] on [[Exotic Option|exotic options]]: lookback, chooser, shout, rainbow, and forward start.
 > 5. Recognize that a [[Put Option|long put]] can be used as an [[Option Trading Strategy|insurance strategy]] for a long stock position and a [[Call Option|short call]] can be used as an [[Option Trading Strategy|insurance strategy]] for a short stock position.
 > 6. Explain how the following [[Option Trading Strategy|option strategies]] can be used as tools to manage [[Financial Risk|financial risk]] or speculate on price or [[Volatility|volatility]]: [[Option Trading Strategy|option spreads (bull, bear, ratio), collar, straddle, strangle, and butterfly spread]].
 > 7. Evaluate the [[Payoff|payoff]] and profit of the [[Option Trading Strategy|option strategies]] described above.
 > 8. Apply [[Put-Call Parity|put-call parity]] to [[European Option|European options]] on stocks with no dividends, continuous dividends, and discrete dividends.
-> 9. Compare options with respect to term-to-maturity and [[Strike Price|strike price]].
+> 9. Compare options with respect to term-to-maturity and [[Option Price Bounds#Options with different strikes|strike price]].
 > 10. Identify factors affecting the early exercise of [[American Option|American options]] and the situations where the values of [[European Option|European]] and [[American Option|American options]] are the same.
 >
 > **A3.11 Binomial pricing models**
 >
-> 1. Explain the concept of [[Arbitrage|no arbitrage]] when comparing actual and [[Replicating Portfolio|synthetic calls]] or when comparing actual and [[Replicating Portfolio|synthetic puts]].
+> 1. Explain the concept of [[No-Arbitrage Condition|no arbitrage]] when comparing actual and [[Replicating Portfolio|synthetic calls]] or when comparing actual and [[Replicating Portfolio|synthetic puts]].
 > 2. Explain the concepts underlying the [[Risk-Neutral Valuation|risk-neutral approach]] to valuing [[Derivative Instrument|derivatives securities]] in the context of the [[Binomial Option Pricing Model|binomial option pricing model]].
 > 3. Price options under a [[Binomial Option Pricing Model|one-period binomial model]] on a stock with no dividends.
 > 4. Extend the [[Binomial Option Pricing Model|binomial model]] to multi-period settings for pricing [[European Option|European]] and [[American Option|American]] [[Call Option|call]] and [[Put Option|put options]] as well as the following option types: Asian, barrier, and gap.
@@ -288,7 +288,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > 1. Calculate [[Lognormal Distribution|log-normal-based probabilities]] and [[Percentile|percentiles]] for stock prices.
 > 2. Calculate [[Lognormal Distribution|log-normal-based means]] and [[Variance|variances]] of stock prices.
-> 3. Calculate log-normal-based [[Conditional Expectation|conditional expectations]] of stock prices given that options expire [[Moneyness|in the money]].
+> 3. Calculate log-normal-based [[Expected Value#The expected value given an event|conditional expectations]] of stock prices given that options expire in the money.
 > 4. Recognize the assumptions underlying the [[Black-Scholes Model|Black–Scholes model]].
 > 5. Use the [[Black-Scholes Model|Black–Scholes formula]] to value [[European Option|European calls and puts]] on stocks with no dividends, stock indices with continuous dividends, stocks with discrete dividends, currencies, and [[Futures Contract|futures contracts]].
 > 6. Generalize the [[Black-Scholes Model|Black–Scholes formula]] to value [[Exotic Option|gap calls, gap puts, and exchange options, chooser options, and forward-start options]].
@@ -297,10 +297,10 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > **A3.13 Option Greeks and risk management**
 >
 > 1. Compute and interpret [[Option Greeks|option Greeks]], including Delta, Gamma, Theta, Vega, Rho, and Psi.
-> 2. Compute the [[Option Elasticity|elasticity]], [[Sharpe Ratio|Sharpe ratio]], and [[Risk Premium|risk premium]] for both an individual option (call or put) and a portfolio consisting of both options of multiple types and the underlying stock.
+> 2. Compute the [[Option Elasticity|elasticity]], [[Option Elasticity#Risk premium and Sharpe ratio of an option|Sharpe ratio]], and [[Option Elasticity#Risk premium and Sharpe ratio of an option|risk premium]] for both an individual option (call or put) and a portfolio consisting of both options of multiple types and the underlying stock.
 > 3. Approximate option prices using [[Option Greeks|Delta, Gamma, and Theta]].
 > 4. Perform [[Delta Hedging|delta hedging]] by calculating the quantities of option units, stock shares, and cash to hold, and whether those positions should be long or short.
-> 5. Perform [[Gamma Hedging|gamma hedging]] by calculating the quantities of option units (of various types) and stock shares to hold, and whether those positions should be long or short.
+> 5. Perform [[Option Greeks#Greeks of a portfolio|gamma hedging]] by calculating the quantities of option units (of various types) and stock shares to hold, and whether those positions should be long or short.
 > 6. Explain how life insurers use [[Derivative Instrument|derivatives]] to [[Hedging|hedge]] long-term risks from the asset portfolio.
 > 7. Explain how P&C insurers use [[Derivative Instrument|derivatives]] to [[Hedging|hedge]] short-term risks from the liability portfolio.
 > 8. Explain how investment guarantees can be formed from [[Equity-Linked Insurance|equity-linked insurance]] and [[Annuity Contract|annuities]].
@@ -317,48 +317,48 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > **A4.2 Survival models and their estimation**
 >
 > 1. Explain and interpret [[Survival Model|survival models]] and transition between states.
-> 2. Calculate and interpret standard functions including survival and [[Mortality|mortality probabilities]], [[Hazard Rate|force of mortality]], and [[Expectation of Life|complete and curtate expectation of life]].
-> 3. Calculate non-parametric estimates of [[Survival Model|survival models]] using the [[Kaplan-Meier Estimator|Kaplan–Meier]], [[Nelson-Aalen Estimator|Nelson–Aalen]], [[Cox Proportional Hazards Model|Cox proportional-hazards]], and [[Kernel Density Estimation|Kernel density estimators]]' formulas for seriatim data and adaptations for [[Grouped Data|grouped data]].
+> 2. Calculate and interpret standard functions including survival and [[Mortality|mortality probabilities]], [[Hazard Rate|force of mortality]], and [[Future Lifetime Random Variable#Complete expectation of life|complete and curtate expectation of life]].
+> 3. Calculate non-parametric estimates of [[Survival Model|survival models]] using the [[Kaplan-Meier Estimator|Kaplan–Meier]], [[Kaplan-Meier Estimator#Nelson-Aalen estimator|Nelson–Aalen]], [[Cox Proportional Hazards Model|Cox proportional-hazards]], and [[Kernel Density Estimation|Kernel density estimators]]' formulas for seriatim data and adaptations for [[Grouped Data|grouped data]].
 > 4. Calculate, using both seriatim and [[Grouped Data|grouped data]], [[Maximum Likelihood Estimation|maximum likelihood estimates]] of [[Multiple State Model|transition probabilities]] assuming [[Transition Intensity|constant transition intensity]] during fixed age intervals.
 > 5. Calculate the [[Variance|variances]] of and construct [[Confidence Interval|confidence intervals]] for the [[Estimator|estimators]] in parts c) and d).
 > 6. Calculate [[Transition Intensity|transition intensities]] exactly or estimate [[Transition Intensity|transition intensities]] using large sample approximations.
-> 7. Describe and apply [[Mortality Improvement|simple longevity models]].
+> 7. Describe and apply [[Mortality#Mortality improvement|simple longevity models]].
 > 8. For models dealing with [[Joint Life|multiple lives]] and/or [[Multiple State Model|multiple states]], explain the random variables associated with the model and calculate and interpret marginal and conditional probabilities.
 > 9. Construct and interpret [[Select and Ultimate Mortality|select and ultimate survival models]], including computer applications.
 > 10. Describe the behavior of [[Markov Chain|Markov chain]] models, identify possible transitions between states, and calculate and interpret the probability of being in a particular state and transitioning between states.
-> 11. Apply to calculations involving these models' appropriate approximation methods for [[Fractional Age Assumption|fractional ages]] based on [[Uniform Distribution of Deaths|uniform distribution of deaths]] or [[Constant Force of Mortality|constant force]].
+> 11. Apply to calculations involving these models' appropriate approximation methods for [[Fractional Age Assumption|fractional ages]] based on [[Fractional Age Assumption#Uniform distribution of deaths|uniform distribution of deaths]] or [[Fractional Age Assumption#Constant force of mortality|constant force]].
 >
 > **A4.3 Present value random variables**
 >
 > 1. Calculate and interpret probabilities, means, [[Percentile|percentiles]], and [[Moment|higher moments]].
 >    - *Key concepts:* [[Life Insurance]] · [[Life Annuity]] · [[Future Lifetime Random Variable]]
 > 2. Calculate and interpret the effect of changes in underlying assumptions such as [[Mortality|mortality]] and [[Interest Rate|interest]].
-> 3. Apply to calculations involving these random variables appropriate approximation methods such as [[Uniform Distribution of Deaths|uniform distribution of deaths]], [[Constant Force of Mortality|constant force]], [[Woolhouse's Formula|Woolhouse]], and [[Euler's Method|Euler]].
+> 3. Apply to calculations involving these random variables appropriate approximation methods such as [[Fractional Age Assumption#Uniform distribution of deaths|uniform distribution of deaths]], [[Fractional Age Assumption#Constant force of mortality|constant force]], [[Woolhouse's Formula|Woolhouse]], and [[Kolmogorov's Forward Equation#Euler's method|Euler]].
 >
 > **A4.4 Long-term insurance premium calculation**
 >
 > 1. Calculate and interpret probabilities, means, [[Percentile|percentiles]], and [[Moment|higher moments]] of random variables associated with these [[Insurance Premium|premiums]], including [[Future Loss Random Variable|loss-at-issue random variables]].
 >    - *Key concepts:* [[Equivalence Principle]]
 > 2. Using any of the models in learning objective A4.3 c), calculate and interpret the effect of changes in policy design and underlying assumptions such as changes in [[Mortality|mortality]], benefits, [[Expenses|expenses]], [[Interest Rate|interest]], and [[Policyholder Dividend|dividends]].
-> 3. Perform the calculations in a) and b) for contracts associated with specified contingent cash flows, including [[Life Annuity|annuities]], [[Universal Life Insurance|universal life]], and [[Participating Insurance|participating insurance]].
-> 4. Apply to calculations involving these premiums appropriate approximation methods such as [[Uniform Distribution of Deaths|uniform distribution of deaths]], [[Constant Force of Mortality|constant force]], [[Woolhouse's Formula|Woolhouse]], and [[Euler's Method|Euler]].
+> 3. Perform the calculations in a) and b) for contracts associated with specified contingent cash flows, including [[Life Annuity|annuities]], [[Universal Life Insurance|universal life]], and [[Policyholder Dividend|participating insurance]].
+> 4. Apply to calculations involving these premiums appropriate approximation methods such as uniform distribution of deaths, constant force, [[Woolhouse's Formula|Woolhouse]], and [[Thiele's Differential Equation#Solving the equation by Euler's method|Euler]].
 >
 > **A4.5 Long-term insurance reserves**
 >
-> 1. Calculate and interpret the following reserve types: [[Net Premium Policy Value|net premium]], [[Modified Net Premium Policy Value|modified]], [[Gross Premium Policy Value|gross premium]], [[Expense Policy Value|expense]].
-> 2. Calculate and interpret probabilities, means, [[Variance|variances]], and [[Percentile|percentiles]] of random variables associated with these [[Policy Value|reserves]], including [[Future Loss Random Variable|future-loss random variables]].
+> 1. Calculate and interpret the following reserve types: [[Policy Value#Gross and net premium policy values|net premium]], [[Modified Net Premium Policy Value|modified]], [[Policy Value#Gross and net premium policy values|gross premium]], [[Policy Value#Expense policy value|expense]].
+> 2. Calculate and interpret probabilities, means, [[Variance|variances]], and [[Percentile|percentiles]] of random variables associated with these reserves, including [[Future Loss Random Variable|future-loss random variables]].
 > 3. Calculate and interpret common [[Profit Testing|profit measures]] such as [[Profit Vector|expected profit]], [[Analysis of Surplus|actual profit, gain, gain by source and period]], [[Internal Rate of Return|internal rate of return]], [[Profit Margin|profit margin]], and [[Discounted Payback Period|break-even year]].
-> 4. Apply appropriate approximation methods such as [[Uniform Distribution of Deaths|uniform distribution of deaths]], [[Constant Force of Mortality|constant force]], [[Woolhouse's Formula|Woolhouse]], and [[Euler's Method|Euler]].
+> 4. Apply appropriate approximation methods such as uniform distribution of deaths, constant force, [[Woolhouse's Formula|Woolhouse]], and [[Thiele's Differential Equation#Solving the equation by Euler's method|Euler]].
 >
 > **A4.6 Pension plans and retirement benefits**
 >
-> 1. Describe and compare [[Defined Benefit Plan|defined benefit]] and [[Defined Contribution Plan|defined contribution pension plans]], including [[Final Salary Plan|final salary]] and [[Career Average Earnings Plan|career average earning plans]].
+> 1. Describe and compare [[Defined Benefit Plan|defined benefit]] and [[Defined Contribution Plan|defined contribution pension plans]], including [[Defined Benefit Plan|final salary]] and [[Defined Benefit Plan#Career average earnings|career average earning plans]].
 > 2. Describe [[Retiree Group Benefits|retiree health-care plans]].
 > 3. Identify and interpret the common states and [[Multiple Decrement Model|decrements]] for [[Pension Plan|pension plans]] and the parametric and [[Service Table|tabular models]], including [[Markov Chain|Markov chain]] models, associated with these decrements.
 > 4. Given particular participant data, plan provisions, and valuation assumptions, apply the models mentioned in c) to [[Defined Benefit Plan|defined benefit pension plans]] and calculate and interpret [[Replacement Ratio|replacement ratios]], [[Accrued Benefit|accrued benefits]], gain or loss, and their expected values with adjustments such as the [[Early Retirement|early-retirement reduction factor]].
 > 5. Given particular participant data, plan provisions, and valuation assumptions, calculate and interpret the [[Actuarial Accrued Liability|actuarial accrued liability]] and the [[Normal Cost|normal cost]] for [[Defined Benefit Plan|defined benefit plans]] under [[Projected Unit Credit Method|projected unit credit]] (PUC) and [[Traditional Unit Credit Method|traditional unit credit]] (TUC) [[Actuarial Cost Method|cost methods]].
 > 6. Calculate and interpret the effect of changes in underlying valuation assumptions such as [[Mortality|mortality]], [[Salary Scale|discrete salary increases]], other decrements, and [[Interest Rate|interest]] on the quantities mentioned in d) and e).
-> 7. Apply to calculations involving these plans and benefits appropriate approximation methods, such as [[Uniform Distribution of Deaths|uniform distribution of deaths]], [[Constant Force of Mortality|constant force]], [[Woolhouse's Formula|Woolhouse]], and [[Euler's Method|Euler]].
+> 7. Apply to calculations involving these plans and benefits appropriate approximation methods, such as uniform distribution of deaths, constant force, [[Woolhouse's Formula|Woolhouse]], and Euler.
 >
 > **A4.7 Severity models**
 >
@@ -377,7 +377,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 2. Calculate [[Moment|moments]] and [[Probability Generating Function|generating functions]].
 > 3. Identify the applications for which each [[Frequency Distribution|distribution]] is used and reasons why.
 > 4. Apply the [[Frequency Distribution|distribution]] to an application given the parameters.
-> 5. Apply the [[Zero-Modified Distribution|zero-truncated or zero-modified distribution]] to an application given the parameters.
+> 5. Apply the [[Frequency Distribution#The (a,b,1) class|zero-truncated or zero-modified distribution]] to an application given the parameters.
 > 6. Recognize [[Frequency Distribution|classes of distributions]] and their relationships.
 >
 > **A4.9 Aggregate models**

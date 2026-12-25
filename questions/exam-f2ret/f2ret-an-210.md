@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:489857a3b6e27cccc4b78909a5162ec44427313468a5103617bba0f5775f571d
-  sources: []
+  sources:
+    - "Osgoode Hall Law School, Buschau v Rogers Communication, sha256:8be1de210076cc4b000ddde28087f0aaddacd99025a298734192088c5bed0549 — https://yorku.ca/osgoode/thecourt/2007/01/15/buschau-v-rogers-communication"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-210.md

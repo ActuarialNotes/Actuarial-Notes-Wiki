@@ -15,19 +15,19 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:27e155aa4d6571cd17e1e9774c237b66780da3e62f1a2231fe0ed745d6f630f1
+  last_checked_by: agent:validate-chk-f1fie-b
+  content_hash: sha256:826353f848bcff1b439259a7c052dea5b96aac82d2b107a03301de116df6aba3
   sources:
     - "Milliman, How effective is variable annuity guarantee hedging? (2016), p. 8, basis risk and gap risk, sha256:c150f51ce833e0e0c1410d184e53caa93b99101c1a0c485fd621d9651c1191fc — https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/importedfiles/uploadedFiles/insight/2016/variable-annuity-guarantee-hedging.pdf"
     - "Society of Actuaries, survey of variable annuity hedging programs (2007), valuation and attribution; rebalancing, sha256:aab666f6b40b7ff7365d789b9f43cd6e4ff4af182e1a02b8541ae46b040f639c — https://www.soa.org/globalassets/assets/files/research/projects/va-hedging-final-07.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-220.md
 ---
 
 An insurer has 10,000 identical segregated fund contracts. Each guarantees a payment of at least $\$1{,}000$ in three years to a policyholder who is alive and still holds the contract. The fund is worth $\$900$ a contract and follows an equity index exactly.
 
-The insurer hedges the guarantee's delta daily with index futures. For one contract that is certain to stay to maturity, its option model gives a guarantee value of $\$152.28$ and a delta of $-0.5133$ per $\$1$ of fund. The death benefit is valued separately. The insurer assumes that 1% of policyholders die each year and that 6% of the survivors lapse at the end of each year, independently of the market.
+The insurer hedges the guarantee's delta daily with index futures. For one contract that is certain to stay to maturity, its option model gives a guarantee value of $\$152.28$ and a delta of $-0.5133$ per $\$1$ of fund. The death benefit is valued separately. The insurer assumes that 1% of policyholders die each year and that 6% of the survivors lapse at the end of each year, independently of the market. The last lapses come at the end of year 3, just before the guarantee is paid.
 
 ## Part a (3 points)
 

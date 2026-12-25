@@ -1,4 +1,57 @@
 {
+ "q1e": {
+  "source_sha256": "f7312c836e884d35fd7f38fc02735f0a169f9d40ad097c89cfbbf97957638bd0",
+  "reviewed": false,
+  "errors": [
+   "The gross premium at 3% inflation is \\$1,498.69, as calculated in (d), not \\$1,468.69.",
+   "The question asks how much of the premium increase comes from each source. The 79% and 30% are how fast each piece grew. The gross premium rises by \\$1,118.77: \\$1,078.82 of it (96.4%) comes from the death benefit, through the net premium, and \\$39.96 (3.6%) from the expense loading."
+  ]
+ },
+ "q2a": {
+  "source_sha256": "98c8b1d1e7585003e7f5eebbf9cd0fe1f77caa4865861ee5fa646c250f41f30b",
+  "reviewed": false,
+  "errors": [
+   "The drift is wrong. The monthly log returns average -0.00048 and their standard deviation is 0.0130, so under geometric Brownian motion the annual drift is 12 × (-0.00048) + 0.0449²/2 = -0.0047, or about -0.5% a year. A drift of 3.93 would be growth of 393% a year.",
+   "The sample standard deviation gives an annual volatility of 0.0449. The answer's 0.0448 is a small difference that barely changes the option price."
+  ]
+ },
+ "q2c": {
+  "source_sha256": "ce779de2156dc6eaa444370f6b9cc22f84145b35e6abfead70c80ce4156b3dc0",
+  "reviewed": false,
+  "errors": [
+   "The row for June 30, 2024 is missing. At expiry the option is in the money (55 against a strike of 52), so its delta is 1 and its gamma is 0."
+  ]
+ },
+ "q2d": {
+  "source_sha256": "55f0e9736d39ade16d4966e5cee8fe1226897351761f56b1c76023a798d4c886",
+  "reviewed": false,
+  "errors": [
+   "The signs are reversed. ABC sold the call, so it holds delta shares to hedge it. When delta rises from 0.227 to 0.865 in January, it buys 0.638 shares; it doesn't sell them.",
+   "With the right signs, the rebalancing costs from January to May are \\$33.83, -\\$25.63, -\\$17.26, \\$31.23 and \\$18.10, a net cost of \\$40.27. The transaction costs, \\$5 for each share traded, add \\$12.18.",
+   "The total the question asks for is missing. It is \\$52.45 for each call sold, or \\$55.28 if the hedge is also topped up to one share at expiry (\\$2.60 and a fee of \\$0.24)."
+  ]
+ },
+ "q2e": {
+  "source_sha256": "394f18908948c006e44836c6bbe0fa0a030dd1e2956f8b9c2290af8ed6757521",
+  "reviewed": false,
+  "errors": [
+   "The memo in (ii) is about the inflation assumption of Question 1. It doesn't discuss the option price or the cost of delta hedging."
+  ]
+ },
+ "q3a": {
+  "source_sha256": "fae7675e7275474094e9df4d0b0c8168015ac4d4ca4b8d43ec2ba07ef8e3e7cb",
+  "reviewed": false,
+  "errors": [
+   "The average, 0.0225, rounds to 0.02, not 0.2."
+  ]
+ },
+ "q3b": {
+  "source_sha256": "e3b7ebf3b7d9f587bfbc24a451dbea098dbea520a5a94034f8c8f1b92f4fbce4",
+  "reviewed": false,
+  "errors": [
+   "Averaging doesn't offset bias. Each bootstrapped tree has the same expected prediction, so their average has the same bias as one tree. Adding trees lowers the variance only."
+  ]
+ },
  "q3d": {
   "source_sha256": "6db86ea08d1d16c331fa0ca4e1a9517b4212c281cc0d0710241bcf8093381a24",
   "reviewed": false,
@@ -11,6 +64,42 @@
   "reviewed": false,
   "errors": [
    "A 10-point higher credit score lowers expected claims by about 4.1% (1 - exp(-0.04181)). The 0.42% in the answer is the effect of one point."
+  ]
+ },
+ "q4b": {
+  "source_sha256": "f05f7ad9d3864115ba6fba7f9c4f38cdf11e6fe9d9dea82d196ba4a130ac9fe8",
+  "reviewed": false,
+  "errors": [
+   "The memo's estimate and standard error (-0,0152 and 0,0038) aren't the ones in the output, which are -0.0224 and 0.0068. The p-value of 0.0341 is right.",
+   "The null hypothesis is that the coefficient is -0.01 or more. It isn't that the variable has no effect. Rejecting it is evidence that the coefficient is below -0.01."
+  ]
+ },
+ "q5b": {
+  "source_sha256": "695683690adf626293f12f19ba425aac3c373c3148acc8eb47e19960c6a3f9b1",
+  "reviewed": false,
+  "errors": [
+   "The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \\$107,006 and \\$292,277, for a total of \\$399,282: an increase of \\$18,257 (4.79%), not \\$18,378 (4.82%)."
+  ]
+ },
+ "q5c": {
+  "source_sha256": "ffa4483e9711896d144e0278eba4da4d295f2367dc00230d6cc9d8d164191d6d",
+  "reviewed": false,
+  "errors": [
+   "With the adjustment for uniform distribution of decrements that (a) asks for, the liability rises by 4.79%, not 4.82%."
+  ]
+ },
+ "q7d": {
+  "source_sha256": "e98eab832afeb1846df4fae22883c2118724558440d0545b4904928606277827",
+  "reviewed": false,
+  "errors": [
+   "The first-year premium is \\$385,000, as calculated in (b), not \\$385,500."
+  ]
+ },
+ "q8b": {
+  "source_sha256": "816e1a2e55480d5ead143028724bcd848a921cb2063613c49b0c7c66aa683056",
+  "reviewed": false,
+  "errors": [
+   "In (iii), a reserve set at the VaR isn't lost when a larger loss occurs. It still covers the loss up to the VaR. What the VaR doesn't show is how much larger the loss could be."
   ]
  }
 }

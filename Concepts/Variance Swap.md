@@ -2,14 +2,14 @@
 aliases:
   - Volatility Swap
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:6780f836bc74aa499142a94b1344b2e750a0ab36f8393b78c52200efe7664632
+  last_checked_by: agent:validate-chk-f1fie-b
+  content_hash: sha256:177da8d7ea6893c1593d56b8d43092ae9e6cb8c24ac2e15b5128a4dfd3c280de
   sources:
     - "Demeterfi, Derman, Kamal and Zou, More Than You Ever Wanted to Know About Volatility Swaps (1999), definitions; section on the effect of jumps, equations 35 to 42; capped swaps, sha256:ad289770b42f89cd0046f1e20ae42e4ecc2f15c419e1cd2705576739f762223e — https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Variance Swap.md
 ---
@@ -89,7 +89,7 @@ Each option is weighted by $1/K^2$. Low-strike puts are expensive when there is 
 
 ## Where the hedge fails
 
-A price jump makes the options portfolio pay a little more or less than the realized variance. The leading term of the error grows with the cube of the jump. A dealer who has sold the swap and holds the portfolio gains from a large fall and loses from a large rise. Strikes far from the forward may not trade, so the portfolio misses variance realized out there. Some contracts cap the realized variance to limit the seller's loss.
+A price jump makes the options portfolio pay a little more or less than the realized variance. The leading term of the error grows with the cube of the jump. When realized variance is measured with log returns, a dealer who has sold the swap and holds the portfolio loses from a large fall and gains from a large rise. With simple returns the signs are reversed. Strikes far from the forward may not trade, so the portfolio misses variance realized out there. Some contracts cap the realized variance to limit the seller's loss.
 
 > [!trap] Taking the square root of the payoff
 > The payoff is on the difference of squares. At a strike of 20% and a realized volatility of 26%, it is $26^2 - 20^2 = 276$ points squared, not $6^2 = 36$.

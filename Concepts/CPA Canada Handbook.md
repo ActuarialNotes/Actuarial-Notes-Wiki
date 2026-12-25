@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1c140986244df4b6cebc8f8a264ad390dda62fa02ce54ae979124244e8ec81f0
+  content_hash: sha256:f79ad1d2fa2576713507a035b1baba9910e3471eb08a9582d47d70c33f15c5f3
   sources:
     - "IFRS Foundation, Canada jurisdiction profile, sha256:577a8bdb87e3822a5e020ade818ea53c487dee158f852dc1a545e83a901e8f8a — https://www.ifrs.org/content/dam/ifrs/publications/jurisdictions/pdf-profiles/canada-ifrs-profile.pdf"
     - "CPA Canada, Financial Reporting Alert: 2022 Amendments to Pension Plans, Section 4600 (February 2023), sha256:ac56dd228685824c21142cbe0a6030b7d1dd2922129ff91f28e472e3f6fa9180 — https://www.doanegrantthornton.ca/globalassets/1.-member-firms/canada/insights/pdfs/04050-rg_financial-reporting-alert---pension-plan_en_final.pdf"
@@ -27,7 +27,7 @@ The accounting volume is divided into parts by the kind of entity that is report
 | II: accounting standards for private enterprises | Private enterprises that don't choose IFRS | Its own section on employee future benefits |
 | IV: pension plans | The pension plan itself | Section 4600, *Pension Plans* |
 
-A **publicly accountable enterprise** is an entity, other than a not-for-profit organization, that has debt or shares traded in a public market or is about to. They have used IFRS since January 1, 2011. Securities regulators let companies registered with the U.S. Securities and Exchange Commission use U.S. GAAP instead, where pensions follow [[ASC 715]].
+A **publicly accountable enterprise** is an entity, other than a not-for-profit organization, that meets one of two tests. It has debt or shares traded in a public market or is about to, or one of its main businesses is holding assets in a fiduciary capacity for a broad group of outsiders. These entities have used IFRS since January 1, 2011. Securities regulators let companies registered with the U.S. Securities and Exchange Commission use U.S. GAAP instead, where pensions follow [[ASC 715]].
 
 > [!example]- Which standard applies to each of these reports? {Example}
 > 1. A bank listed in Toronto reports on its employees' pensions.

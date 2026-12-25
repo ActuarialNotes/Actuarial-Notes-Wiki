@@ -12,13 +12,15 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:16eef7371b3bd75dc4b68d227e87520aacb971636385403b0024f74ee083ce39
-  sources: []
-  open_findings: 0
+  sources:
+    - "Justice Canada, Companies' Creditors Arrangement Act, sections 3, 6, 11.02 and 11.2, sha256:196572613194923275cb146ebd1f05db98bfdaf053fbb3593ce69120a98e2d10 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-36.xml"
+    - "Sun Indalex Finance, LLC v. United Steelworkers, 2013 SCC 6, judgment as reproduced in a court book of authorities, sha256:3ca6a37e38a34634142dde0338b55d5d91c189cda493f6435d06a7748d2486b3 — https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-213.md
 ---

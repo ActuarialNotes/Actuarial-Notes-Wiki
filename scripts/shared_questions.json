@@ -6951,12 +6951,6 @@
      "Benefit Attribution"
     ]
    },
-   "f1gb-an-022": {
-    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
-    "concepts": [
-     "Group Insurance"
-    ]
-   },
    "f1gb-an-034": {
     "objective": "Pension governance and fiduciary duties",
     "concepts": [
@@ -7080,12 +7074,6 @@
      "Multi-Employer Plan"
     ]
    },
-   "f1ret-an-156": {
-    "objective": "Professionalism and standards of practice relative to plan accounting",
-    "concepts": [
-     "Plan Sponsor"
-    ]
-   },
    "f1ret-an-157": {
     "objective": "Professionalism and standards of practice relative to plan accounting",
     "concepts": [
@@ -7148,18 +7136,6 @@
      "Standards of Practice"
     ]
    },
-   "f2gb-an-001": {
-    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
-    "concepts": [
-     "Group Insurance"
-    ]
-   },
-   "f2gb-an-002": {
-    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
-    "concepts": [
-     "Group Insurance"
-    ]
-   },
    "f3gb-an-024": {
     "objective": "Accounting standards",
     "concepts": [
@@ -7171,18 +7147,6 @@
     "concepts": [
      "Responsible Investment",
      "ESG"
-    ]
-   },
-   "f3ret-an-001": {
-    "objective": "Accounting standards",
-    "concepts": [
-     "Annuity Purchase"
-    ]
-   },
-   "f3ret-an-015": {
-    "objective": "Accounting standards",
-    "concepts": [
-     "Shared-Risk Pension Plan"
     ]
    },
    "f3ret-an-016": {
@@ -7285,12 +7249,6 @@
      "IAS 19"
     ]
    },
-   "ret201-retda-2024f-q9": {
-    "objective": "Accounting standards",
-    "concepts": [
-     "Plan Amendment"
-    ]
-   },
    "ret201-retdac-2020f-q9": {
     "objective": "Accounting standards",
     "concepts": [
@@ -7360,12 +7318,6 @@
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
      "Guaranteed Minimum Death Benefit"
-    ]
-   },
-   "cp312-2025nov-q5": {
-    "objective": "Guaranteed investment products and annuities",
-    "concepts": [
-     "Dynamic Policyholder Behavior"
     ]
    },
    "cp312-2026mar-q2": {
@@ -7628,12 +7580,6 @@
     "objective": "Fixed-income securities",
     "concepts": [
      "Mortgage-Backed Security"
-    ]
-   },
-   "inv101-2026mar-q2": {
-    "objective": "Fixed-income securities",
-    "concepts": [
-     "Corporate Bond"
     ]
    },
    "inv101-2026mar-q5": {
@@ -8051,6 +7997,420 @@
     "concepts": [
      "ARCH Model",
      "Financial Time Series"
+    ]
+   }
+  },
+  "Exam F2FIE": {
+   "cas6c-an-011": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Liability for Remaining Coverage"
+    ]
+   },
+   "cas6c-an-016": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Liability for Incurred Claims"
+    ]
+   },
+   "cfe101-2026mar-q3": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Agency Theory"
+    ]
+   },
+   "cfe101-an-009": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Credit Risk"
+    ]
+   },
+   "cfe101-erm-2022s-q5": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset-Liability Management"
+    ]
+   },
+   "cia-f1ila-2025s-q10": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "LICAT"
+    ]
+   },
+   "cia-f1ila-2025s-q5": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "General Measurement Model",
+     "Liability for Remaining Coverage"
+    ]
+   },
+   "cia-f2gb-2025f-q2": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "LICAT"
+    ]
+   },
+   "cia-f3gb-2025s-q1": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Premium Allocation Approach"
+    ]
+   },
+   "cia-f3ila-2025s-q7": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset-Liability Management"
+    ]
+   },
+   "cia-f3ila-2025s-q9": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Credit Risk"
+    ]
+   },
+   "cia-f3ret-2025s-q3": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset-Liability Management"
+    ]
+   },
+   "cp311-an-005": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Stakeholder"
+    ]
+   },
+   "cp311-an-016": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Corporate Governance"
+    ]
+   },
+   "f1ila-an-012": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Premium Allocation Approach"
+    ]
+   },
+   "f1ila-an-013": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Liability for Remaining Coverage",
+     "Liability for Incurred Claims",
+     "Premium Allocation Approach"
+    ]
+   },
+   "f1ila-an-033": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "General Measurement Model"
+    ]
+   },
+   "f1ila-an-037": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Financial Reporting",
+     "Stakeholder"
+    ]
+   },
+   "f2ret-an-020": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Corporate Governance"
+    ]
+   },
+   "f2ret-an-206": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Fiduciary Duty"
+    ]
+   },
+   "f2ret-an-207": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Fiduciary Duty",
+     "Responsible Investment"
+    ]
+   },
+   "f2ret-an-214": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Fiduciary Duty"
+    ]
+   },
+   "f3gb-an-015": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Variable Fee Approach",
+     "IFRS 17"
+    ]
+   },
+   "f3gb-an-016": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Variable Fee Approach"
+    ]
+   },
+   "f3gb-an-017": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Variable Fee Approach",
+     "Liability for Incurred Claims"
+    ]
+   },
+   "f3ila-an-008": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3ila-an-031": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Liquidity Risk"
+    ]
+   },
+   "f3ila-an-037": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3ila-an-043": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Agency Theory"
+    ]
+   },
+   "f3ila-an-044": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Responsible Investment",
+     "ESG"
+    ]
+   },
+   "f3pc-an-009": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Liquidity Risk"
+    ]
+   },
+   "f3pc-an-010": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Liquidity Risk"
+    ]
+   },
+   "f3pc-an-011": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "ESG"
+    ]
+   },
+   "f3pc-an-013": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Responsible Investment",
+     "ESG"
+    ]
+   },
+   "f3pc-an-014": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Foreign Exchange Risk"
+    ]
+   },
+   "f3pc-an-039": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Responsible Investment"
+    ]
+   },
+   "f3ret-an-019": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "ESG"
+    ]
+   },
+   "gh201c-an-010": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Fair Value"
+    ]
+   },
+   "gh201c-an-011": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Fair Value"
+    ]
+   },
+   "gh201c-an-012": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Fair Value",
+     "IFRS 17"
+    ]
+   },
+   "gi302-an-024": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Statutory Accounting Principles"
+    ]
+   },
+   "gi302-an-025": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Statutory Accounting Principles"
+    ]
+   },
+   "ila201i-2026jul-q4": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "General Measurement Model",
+     "IFRS 17"
+    ]
+   },
+   "ila201u-2025nov-q4": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Risk-Based Capital"
+    ]
+   },
+   "ila201u-2026jul-q3": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Deferred Acquisition Cost",
+     "GAAP"
+    ]
+   },
+   "ila201u-an-005": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Risk-Based Capital"
+    ]
+   },
+   "ila201u-an-007": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Risk-Based Capital"
+    ]
+   },
+   "ila201u-ilalfmu-2020f-q10": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Deferred Acquisition Cost",
+     "GAAP"
+    ]
+   },
+   "ila201u-ilalfmu-2020f-q8": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Statutory Accounting Principles"
+    ]
+   },
+   "ila201u-ilalfmu-2021f-q4": {
+    "objective": "Financial reporting",
+    "concepts": [
+     "Deferred Acquisition Cost",
+     "GAAP"
+    ]
+   },
+   "inv101-2025nov-q5": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Passive Management",
+     "Active Management"
+    ]
+   },
+   "inv101-2026jul-q3": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Mean-Variance Optimization",
+     "Asset Allocation",
+     "Portfolio Rebalancing"
+    ]
+   },
+   "inv101-2026jul-q5": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Risk Diversification"
+    ]
+   },
+   "inv101-2026mar-q3": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset Allocation"
+    ]
+   },
+   "inv101-2026mar-q4": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Passive Management",
+     "Active Management"
+    ]
+   },
+   "inv101-an-001": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-an-002": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-an-003": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-ilalam-2023f-q4": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Investment Policy Statement",
+     "Asset Allocation",
+     "Portfolio Rebalancing"
+    ]
+   },
+   "inv101-qfipm-2020f-q16": {
+    "objective": "Asset allocation",
+    "concepts": [
+     "Mean-Variance Optimization",
+     "Investment Policy Statement"
+    ]
+   },
+   "inv101-qfipm-2021f-q8": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Active Management"
+    ]
+   },
+   "inv101-qfipm-2022f-q10": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Credit Risk"
+    ]
+   },
+   "inv101-qfipm-2022f-q4": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Alternative Investment"
+    ]
+   },
+   "inv101-qfipm-2023f-q3": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Alternative Investment"
+    ]
+   },
+   "inv101-qfipm-2024f-q5": {
+    "objective": "Investment policy and governance",
+    "concepts": [
+     "Active Management",
+     "Passive Management"
     ]
    }
   }

@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:def8aab5fddbf91390dc66181ca6061d2981fcaa3d2179ad2eba1cce21456b9b
+  content_hash: sha256:98d7d3238f5319185a8bfcb89f16c479bbab50015a525e388d8ed2b7b1b86361
   sources: []
   open_findings: 0
   open_critical: 0
@@ -100,3 +100,9 @@ Determine whether PQR should choose this tangency portfolio based on the investm
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 Yes, I think PQR should choose the tangency portfolio as their new portfolio and here are the reasons. It has the highest Sarpe ratio out of all the suggested portfolios, which means better performance (excess return per unit of risk) and it is above the Sharpe ratio of 0.55 stated in return objective. It allows to maintain the purchasing power because return after fees (expenses of 1.5%) is 9.5% and it is above the required 7.74% (computed above). Also, its volatility of 9.25% is in fact below 9.50%, ensuring controlled exposure to market fluctuations. To add to that, it has a diversified asset allocation with no asset classes weight above 35% and all above 15%.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The required return isn't 7.74%. Part (a) found 8.29% before fees. After fees the portfolio has to earn (1.046)(1.02) - 1 = 6.69%, and that is the figure to compare with 9.5%. The conclusion is still right.

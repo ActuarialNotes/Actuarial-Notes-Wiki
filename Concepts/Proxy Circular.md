@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:241a07a802efc1320c7583cb33e931778a39a08f5cc00b6bfa478d2258129a52
+  content_hash: sha256:14f153d62ebf5168c631562aa680ff989f41528b8260b1f27debca1b8765a9fe
   sources:
     - "Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 1.2, 1.3(6), 3.1, 5.1 and 6.1, sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf"
     - "National Instrument 51-102, consolidation effective September 22, 2026, sections 9.1 and 9.3.1, sha256:5bfbd04f49bd9125aa09c998ff12749ad231fe096bf07e6c657e3f81341fa53d — https://asc.ca/-/media/ASC-Documents-part-1/Regulatory-Instruments/2026/09/6302928--51-102-NI-Consolidation-Eff-September-22-2026.pdf"
@@ -26,7 +26,7 @@ Form 51-102F6, the Canadian securities regulators' form, covers the **named exec
 2. The three most highly paid other executive officers at year-end who earned more than $\$150{,}000$. Pension value and severance are left out of that test.
 3. Anyone who would have been in the second group but had left by year-end.
 
-The rules on this page were read in the regulators' consolidation to June 30, 2015. Later amendments are possible.
+The rules on this page were read in the regulators' consolidation to June 30, 2015. The Alberta Securities Commission still listed it as the current version on December 25, 2026.
 
 > [!example]- Who are the named executive officers at this company? {Example}
 > The company has a chief executive, a chief financial officer who was replaced in June, and five other executive officers at year-end. Their total pay, without pension value or severance, was $\$420{,}000$, $\$390{,}000$, $\$310{,}000$, $\$145{,}000$ and $\$140{,}000$. A sixth officer earned $\$350{,}000$ and left in November.

@@ -15,12 +15,17 @@ wiki_link:
   - Concepts/Annuity+Purchase
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:b964fdcee7ae64b8e716834f886e66ddbf657b87db3deff82e756e6d471a1cab
-  sources: []
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 2-4, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 5, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "FASB, Statement No. 87, sha256:35bde2a2b7adcf57dce79808360293746155e03c0a748bacfe360a901b56dc1d — https://storage.fasb.org/fas87.pdf"
+    - "FASB, Statement No. 88, sha256:b20b1398533b0dd9954f162d6bc7de4b6e3d164656920ad0afe74f1fc21ee003 — https://storage.fasb.org/fas88.pdf"
+    - "IAS 19 as adopted in Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q1.md

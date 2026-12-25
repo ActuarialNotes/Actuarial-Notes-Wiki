@@ -12,12 +12,15 @@ wiki_link:
 answer: "1-D, 2-A, 3-B, 4-C, 5-E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:d20cc1617b337c2e9b6d19bb59c84f730956d4f838e81b116a306603fdf4d43c
-  sources: []
+  sources:
+    - "SOA, Pension Risk Transfer in Canada and the U.S. (February 2022), buy-out and buy-in annuities, sha256:eb3287ac38d053d5ad487f75e2d0fef3f275a97a23a15c8f4c09a2fe96a29b97 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/pension-risk-transfer.pdf"
+    - "CAPSA, Guideline No. 3, Guideline for Capital Accumulation Plans (2024), on automatic transfers in lifecycle funds, sha256:d500b957b6d72fe0f642830f47845e58e50694e3b8907fcc0a7f863e622fee3b — https://www.capsa-acor.org/Documents/View/2099"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), on pooled funds, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-202.md

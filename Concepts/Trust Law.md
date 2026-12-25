@@ -1,11 +1,15 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:4b1b76264b0dc24eed623dadc16e52b98d09024197627283cfe5e0594d7475fa
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, section 57, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
+    - "Osgoode Hall Law School, Buschau v Rogers Communication, sha256:8be1de210076cc4b000ddde28087f0aaddacd99025a298734192088c5bed0549 — https://yorku.ca/osgoode/thecourt/2007/01/15/buschau-v-rogers-communication"
+    - "Sun Indalex Finance, LLC v. United Steelworkers, 2013 SCC 6, judgment as reproduced in a court book of authorities, sha256:3ca6a37e38a34634142dde0338b55d5d91c189cda493f6435d06a7748d2486b3 — https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf"
+    - "Retraite Québec, Administering a Pension Plan Well, sha256:156adff5a3b69f46c9f2a8e2b39211bacda6a4bf5677cfa0e44ea0190b43d713 — https://www.retraitequebec.gouv.qc.ca/en/publications/our-programs/supplemental-pension-plans/administering-pension-plan-well"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Trust Law.md

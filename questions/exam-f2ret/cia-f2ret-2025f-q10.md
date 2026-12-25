@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Defined+Benefit+Obligation
 points: 10
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:8769dcd24d02e116b4e210f6320e07763ad2bfed054f9e56dcc4268853676714
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 18-19, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 16, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "CIA, Setting the Accounting Discount Rate Assumption (second revision, December 2020), sha256:12b0446427564068f323022ae99bf37f14c86b40e35b3826b13e68ece8577cca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35779&fid=15959"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q10.md
 ---

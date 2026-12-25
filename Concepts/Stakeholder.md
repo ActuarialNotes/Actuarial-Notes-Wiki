@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
+  status: in_review
   confidence: null
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:bad1ae60762a9e598cde60ac8d12882be177bcfe2579199a31386ac6c18bc46d
   sources:
     - "World Health Organization, Private Medical Insurance in the United Kingdom, corporate market, experience rating and hospital networks, sha256:f47242b682a8f1c3fef426e9dd9afde7f313b74a27de656b5f30e0ce92c570a5 — https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content"
     - "NITI Aayog, Health Insurance for India's Missing Middle (2021), pages 27 to 34, sha256:e9aa3407fe96bb60402cf08623b664aed08daa482c485543f23cce86cb276dc1 — https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf"
+    - "Justice Canada, Income Tax Act, sections 56(1)(a), 147.2(1) and 149(1)(o), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Stakeholder.md

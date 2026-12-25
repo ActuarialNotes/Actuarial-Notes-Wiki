@@ -13,11 +13,11 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:8d5d0f4a2edaa3f44ceea8e31bb4490f50ac08ddc951cf500920c31886b5a938
+  last_checked_by: agent:validate-chk-f1fie-b
+  content_hash: sha256:a6c0107fe6e0ac3759a044f17482db171786223d2cdd2f58d0731eff0b804933
   sources:
     - "Demeterfi, Derman, Kamal and Zou, More Than You Ever Wanted to Know About Volatility Swaps (1999), volatility and variance swap definitions; section VI, sha256:ad289770b42f89cd0046f1e20ae42e4ecc2f15c419e1cd2705576739f762223e — https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-214.md
 ---
@@ -26,7 +26,7 @@ A Canadian insurer has sold guarantees on equity segregated funds and hedges the
 
 ## Part a (2 points)
 
-A short test contract runs for five trading days. The daily returns are 1.2%, -2.0%, 0.4%, -3.1% and 1.5%. Calculate the annualized realized volatility under the usual terms of a variance swap, with 252 days in a year and a mean of zero.
+A short test contract runs for five trading days. The daily log returns are 1.2%, -2.0%, 0.4%, -3.1% and 1.5%. Calculate the annualized realized volatility under the usual terms of a variance swap, with 252 days in a year and a mean of zero.
 
 ### Answer
 

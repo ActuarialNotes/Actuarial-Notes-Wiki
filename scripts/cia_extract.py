@@ -1024,6 +1024,11 @@ def money(text: str) -> str:
     return UNESCAPED_DOLLAR_RE.sub(r"\\$", text)
 
 
+# Text the paper prints after a lettered line and that part needs, not the next one, up to the
+# words the next part starts with. The rule (what follows a part sets up the next) reads it wrong.
+BELONGS_ABOVE = {"cia-acia-capstone-may-2025": {"q3b": "RF models typically", "q4d": "Amanda has requested"}}
+
+
 def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
                     sols: dict[str, str], paper_text: str, warnings: list[str],
                     translations: dict | None = None, untranslated: dict | None = None,
@@ -1036,6 +1041,11 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
     qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{q.num + offset}"
     stem = q.stem
     parts = [Part(p.label, p.points, p.prompt) for p in q.parts]
+    for above, p in zip(parts, parts[1:]):
+        start = BELONGS_ABOVE.get(args.source, {}).get(f"q{q.num + offset}{p.label}")
+        if start:
+            at = p.prompt.index(start)
+            above.prompt, p.prompt = f"{above.prompt.rstrip()}\n\n{p.prompt[:at].strip()}", p.prompt[at:]
     # The layout reader escapes the dollar signs it reads and sets its own `$…$`
     # round a sub- or superscript; the first reader's text carries no LaTeX.
     dollars = (lambda t: t) if args.reader == "layout" else money

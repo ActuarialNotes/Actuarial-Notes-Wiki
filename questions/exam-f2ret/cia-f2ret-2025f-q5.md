@@ -15,13 +15,15 @@ wiki_link:
   - Concepts/Prepayment+Risk
 points: 9
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:7ca1847835a2a790727052ad5daaf9ca6e7a8a19e50d6ebfdf2de9d4939b7a5c
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 10-11, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 9-10, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q5.md
 ---

@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Audited+Financial+Statement
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:108e4d0c7a193d03f417b730b99c15371f8a7f31b846d5a1a4566239c195d493
+  content_hash: sha256:f469ddd9d91de4075df63c584e11426fdcd6f6154ddf93257c5212d580b2b1ff
   sources:
     - "Ontario Regulation 909 under the Pension Benefits Act, section 76(5) and (10), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
     - "IAS 1, paragraphs 27 and 28, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
@@ -68,4 +68,4 @@ An assistant suggests adding the member who left in October back to the liabilit
 
 It would be wrong if the lump sum is also a payable. The same \$1.1 million would then be counted twice, once as a reduction in assets and once as a liability. Either treatment works alone. The report should say which one was used.
 
-Source: Actuarial Notes, *Accrual Accounting* and *Audited Financial Statement*.
+Source: [Ontario Regulation 909](https://www.ontario.ca/laws/regulation/900909) under the Pension Benefits Act, section 76; Actuarial Notes, *Accrual Accounting* and *Audited Financial Statement*.

@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Plan+Sponsor+Risk
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:22278d773f2c9c2fd70218aab09013a3bcd8bde3b43e577dab7400c37872baf0
-  sources: []
+  sources:
+    - "Justice Canada, Income Tax Act, sections 147.2(1) and 149(1)(o), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-203.md

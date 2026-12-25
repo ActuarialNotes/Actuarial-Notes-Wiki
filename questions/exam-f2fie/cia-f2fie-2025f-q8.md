@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e2112e830f2f4f990c88a34d487f05c729100a3ff574d5ca72e034c7f7e46709
+  content_hash: sha256:73245f97c5bfb93989fa59e04ad4e7d0fe5680262f3643825cf1825d86bd533f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -111,6 +111,13 @@ Calculate the risk-neutral probability of negative rates at time 0 under the G2+
 | t | fM(0,0.5) | 1-(e^-at) | 1-(e^-bt) | (n^2)/(2b^2) | p*σ*n/(ab) | σ^2/(2a^2) | (1-(e^-at))^2 | (1-(e^-bt))^2 | mu | σ^2/2a | n^2/2b | 2*p*σ*n/(a+b) | 1-(e^-2at) | 1-(e^-2bt) | 1-(e^-(a+b)t) | variance | standard deviation | probability of negative rates |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 0.0000 | 0.02955446645 | 0.0148880604 | 355.5555556 | -0.4192 | 0.08 | 0.0008734664872 | 0.0002216543424 | 0.07869585853 | 0.0024 | 5.333333333 | -0.008384 | 0.05823546642 | 0.02955446645 | 0.04400251817 | 0.1573946691 | 0.39672997 | 0.4213812108 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The parameters are entered one column to the left: *a* is 0.08, but the first table shows 0.03 (the value of *b*) under *a*, 0.0150 under *b*, and so on. The forward rate is then taken as zero. The method is right.
+> - With the parameters in their own columns and *t* = 1, the mean of the short rate is 3.94%, its standard deviation is 1.45%, and the probability of a negative rate is N(-2.711) = 0.34%, not 42.14%.
 
 ## Part e (2 points)
 

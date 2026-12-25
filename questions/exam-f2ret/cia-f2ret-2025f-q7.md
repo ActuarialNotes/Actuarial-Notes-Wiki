@@ -14,13 +14,17 @@ wiki_link:
   - Concepts/Plan+Administrator
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:e163d2aec9fd3ba38a083c82d9da304c6021f565b7d9fb255f630077f2e5eca5
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 14-15, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 12-13, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "IAS 19 as adopted in Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "CIA, Rules of Professional Conduct, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37849&fid=34009"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q7.md
 ---

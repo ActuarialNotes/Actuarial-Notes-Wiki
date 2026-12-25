@@ -3,16 +3,16 @@ aliases:
   - Provincial Bond
 verification:
   status: verified
-  confidence: medium
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:04bd0179cd109134c001a0139e20040aaadf5bc5b8db2ea9aa6d7ef9c793b144
+  last_checked_by: agent:validate-chk-f1fie-b
+  content_hash: sha256:9b29ee3e0cb79fbc021de5814bdfd99bb5f38049874fa7dd2833149302b81a45
   sources:
     - "Bank of Canada Staff Analytical Note 2018-30, introduction and the section on Alberta, sha256:b6830562f0f297b4b2d5c6f9dbc9ad8c08ad222f8bbc20b5465cdce3164b988b — https://www.bankofcanada.ca/2018/09/staff-analytical-note-2018-30/"
     - "Municipal Act, 2001 (Ontario), s. 408(2.1), (3), (4), (7), (8) and s. 409, sha256:bc57899f75b772b2c20be4bd4369b93cc85b3dec17219f875bdc40bff155d3a9 — https://www.ontario.ca/laws/docs/01m25_e.doc"
     - "Union of BC Municipalities, Fact Sheet 13, sections on borrowing and the Debt Reserve Fund, sha256:730ead85dedf13cd3ea1de1ac0f404b4541c36e825730b9152cd446e92a15899 — https://www.ubcm.ca/sites/default/files/2026-03/13%20MFA%20-%202024%20update.pdf"
     - "Province of British Columbia, Local government long-term capital borrowing, joint and several liability, sha256:e7f2d659c3e06cf9a01460460c57fbce825d80f18afba4bccf753eeabf42cff7 — https://www2.gov.bc.ca/gov/content/governments/local-governments/finance/borrowing-liabilities/local-government-long-term-capital-borrowing"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Municipal Bond.md
 ---
@@ -55,4 +55,4 @@ The market often moves first. A spread can widen before the downgrade that expla
 > > - The loss is $2.0\%$ of the bond's value, though no payment has been missed.
 
 > [!trap] Using U.S. features for a Canadian bond
-> U.S. municipal bonds are often exempt from federal income tax, so they can yield less than Treasuries. Interest on Canadian provincial and municipal bonds is taxed, and their yields are above those of Government of Canada bonds.
+> U.S. municipal bonds are often exempt from federal income tax, so they can yield less than Treasuries. That exemption belongs to U.S. tax law. In Canada, provincial and municipal bonds yield more than Government of Canada bonds.

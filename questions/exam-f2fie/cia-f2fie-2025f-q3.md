@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:86ad65c95f4babb76ef556c728f813ae9e2d234da55a75a9a089281fdb9e2728
+  content_hash: sha256:eccaf53734a6f251a8b5bd4e8a991a7b860800eb0b52951dfcb9923c096ce244
   sources: []
   open_findings: 0
   open_critical: 0
@@ -137,6 +137,21 @@ Explain why the selection component of 12.7% in Table B is significant in evalua
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+**What it measures.** Style analysis splits the variance of KLM's returns in two. The style benchmark, the mix of four indices in Table A, explains 87.3%. The other 12.7% is **selection**: what KLM did apart from holding that mix, such as choosing its own stocks or moving between styles during the period.
+
+**Why it matters.** The part explained by style can be had at low cost from index funds. An active fee is paid for selection, so this is the only part in which KLM can show skill.
+
+- The share is of variance. As a standard deviation, selection risk is $\sqrt{12.7\%} = 35.6\%$ of the volatility of KLM's returns. KLM isn't simply tracking a mix of indices.
+- It shows how much active risk KLM takes, and doesn't show whether the risk paid off. A manager who chooses badly has a selection component just as large as one who chooses well.
+
+**Did it add value?** That depends on the average **selection return**, KLM's return less the return of its style benchmark, and on whether it is reliably above zero over the 36 months. Table B doesn't give it. The active returns it does give are both negative, and the information ratio against the Composite is -0.14, so nothing here shows that KLM has added value.
+
+**Limits.** Because KLM's style drifted (Table C), some of the selection component comes from the change in style and not from choosing stocks. The benchmark also leaves out any asset outside the four indices. The associate should compute the selection return against the style benchmark, net of fees, before judging KLM's skill.
+
+Sources: [Sharpe, Asset Allocation: Management Style and Performance Measurement](https://web.stanford.edu/~wfsharpe/art/sa/sa.htm), Journal of Portfolio Management, Winter 1992, sections on mutual fund styles and performance measurement.
+
 ## Part d (2 points)
 
 Analyze the results of the rolling-style analysis in Table C in terms of observations and trends.
@@ -144,3 +159,35 @@ Analyze the results of the rolling-style analysis in Table C in terms of observa
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+| | Growth | Value | Everything else |
+|---|---|---|---|
+| Q1 2023 | 68% | 25% | 7% |
+| Q2 2023 | 62% | 31% | 7% |
+| Q3 2023 | 55% | 35% | 10% |
+| Q4 2023 | 51% | 34% | 15% |
+| Q1 2024 | 53% | 31% | 16% |
+| Q2 2024 | 52% | 31% | 17% |
+| Q3 2024 | 52% | 31% | 17% |
+| Q4 2024 | 52% | 31% | 17% |
+
+The last column is what is left after large-cap growth and value, which is the weight on the two small-cap indices.
+
+**Observations**
+
+- **Growth fell through 2023**, from 68% to 51%, a drop of 17 points in three quarters. It then settled at about 52%.
+- **Value rose** from 25% to a peak of 35% in Q3 2023, and has stayed at 31% since Q1 2024.
+- **The rest rose** from 7% to 17%, so the growth weight that was given up went to small caps as well as to value.
+- **KLM was outside the growth range in every quarter.** Even at the start, its 68% was 12 points under the 80% floor. Value was above its 10% limit throughout.
+
+**What the trend means**
+
+- The change was a move to a new position that has lasted a year, and not a short-term bet that was reversed. This is style drift, and the current mix is closer to the whole market than to growth.
+- Each figure rests on the last 12 months of returns, so the window averages old and new holdings. The change in the holdings probably happened faster, and earlier, than the table shows.
+- With 12 monthly returns and four indices, each estimate is uncertain. A move of one or two points, as in 2024, means nothing.
+
+FIE Life should ask KLM what changed in 2023, compare the answer with KLM's actual holdings, and then either have the portfolio brought back to its mandate or change the mandate and its benchmark.
+
+Sources: [Sharpe, Asset Allocation: Management Style and Performance Measurement](https://web.stanford.edu/~wfsharpe/art/sa/sa.htm), Journal of Portfolio Management, Winter 1992, section on mutual fund styles (style analyses over a moving window).

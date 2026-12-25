@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:20571b00089f8e1a9b28a9c9afdda0a90e1d41876673bdc85853ddf368b84435
+  content_hash: sha256:3df60ec7723fe100e75f100cb355b28f00070aef5af543d4afe7252e7d6dcdd3
   sources:
     - "IFRS 3, paragraphs 26, 32 and 45 to 49, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
     - "Borden Ladner Gervais, The impact of pension deficits, sections Purchase options and Conclusion, sha256:ed92555178d3dbe38bc9aceb508e3359b1fd47ec1d4eb17dd0fa93a26d380b5f — https://www.mondaq.com/canada/employee-benefits-compensation/217562/the-impact-of-pension-deficits"
@@ -21,7 +21,7 @@ A **Purchase Price Adjustment** is a change to the price of a business to reflec
 > $$P' = P - (1 - \tau)(L - A)$$
 
 - $P$ is the price for a business with no pension deficit.
-- $\tau$ is the buyer's tax rate, because contributions to a registered plan are deductible.
+- $\tau$ is the tax rate of the employer that will make the contributions, which it can deduct. That is normally the acquired company in a share sale and the buyer in an asset sale.
 - $L$ and $A$ are the pension liabilities and assets the buyer takes on.
 
 > [!example]- How much lower should the price be for this pension deficit on each basis? {Example}

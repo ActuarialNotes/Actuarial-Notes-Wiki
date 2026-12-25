@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6cf645c4008b3f3c3382aada7952cdaab9c298b4bed5019a09cccd0c3b09034e
+  content_hash: sha256:473bf6ba7b832a1c3eb44795d04fea673f00687b20b0006445b1f6eca38fb972
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,3 +88,29 @@ Suggest two quantitative metrics KLM can use to evaluate model fit for its morta
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+The model predicts a probability of death for each life and year, and actual deaths are rare. The metrics below suit that. Accuracy, the share of correct predictions, doesn't: a model that predicts that nobody dies would score almost perfectly.
+
+**1. Poisson deviance**
+
+With $y_i$ the deaths in cell $i$ (0 or 1 for a single life) and $\hat{{y}}_i$ the number the model expects,
+
+$$D = \frac{{2}}{{n}}\sum_i \left[y_i \ln\frac{{y_i}}{{\hat{{y}}_i}} - (y_i - \hat{{y}}_i)\right]$$
+
+where the first term is zero when $y_i = 0$. Lower is better.
+
+- **Strengths.** It tests the size of the predicted rates, which is what the liability depends on. It fits counts of rare events, and works for single lives and for grouped data with exposure. Actuaries already use it to compare mortality models, so KLM can set the neural network against its current table.
+- **Limitations.** The number means little by itself and is only useful for comparing models on the same data. It is one average, so it can hide a poor fit at some ages. It takes deaths as independent, which a pandemic year isn't.
+
+**2. AUC, the area under the ROC curve**
+
+This is the probability that the model gives a higher risk to a randomly chosen life who died than to one who survived. A value of one half is no better than chance, and 1 is perfect.
+
+- **Strengths.** It measures how well the model ranks lives by risk, which is what risk segmentation and pricing need. It needs no cut-off, and it isn't distorted by the small number of deaths.
+- **Limitations.** It looks only at the order. If every predicted rate were doubled the AUC wouldn't change, but the liability would be badly wrong. It also gives equal weight to all lives, whatever their amount of insurance.
+
+**How KLM should use them.** The two cover each other's gaps: deviance tests the level of the rates and AUC the ranking. Measure both on the test set, and compare them with the training set to detect overfitting. Since the main aim is better liability estimates, deviance should decide between models. KLM should also check the ratio of actual to expected deaths, by lives and by amount, for each age group, sex and smoking status.
+
+Sources: [scikit-learn User Guide, Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html), sections on mean Poisson deviance and on the receiver operating characteristic (ROC).

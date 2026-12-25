@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Pension+Benefits+Guarantee+Fund
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:b98bd6236f29b1c652b684c4ad42bf8f8572d495ef5a554632034c9ab5274f77
-  sources: []
+  sources:
+    - "Justice Canada, Bankruptcy and Insolvency Act, sections 81.3 and 81.5, sha256:4dabd032b1bfda6cd942834ce46732d7a7cbb74845d9058377bb93c2cb58dcc8 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/B-3.xml"
+    - "Parliament of Canada, Pension Protection Act, S.C. 2023, c. 6 (Bill C-228), section 7, sha256:0bf995d9474f1ea3ad98c60a47bfecbe1f9782887114b76e029f169c0b1bb118 — https://www.parl.ca/Content/Bills/441/Private/C-228/C-228_4/C-228_4.PDF"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-212.md

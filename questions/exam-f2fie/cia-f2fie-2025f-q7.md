@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:779b8bf7bf623e8666df7be04b0b9b4f9ab076dc987c5efe101aa423916f73ac
+  content_hash: sha256:9b8d466c4a00e519312fdd91b929eea1f584a77c11a502905522fe5b87e51534
   sources: []
   open_findings: 0
   open_critical: 0
@@ -104,6 +104,21 @@ Critique your associate's statement, incorporating an explanation of what time-h
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**What time-homogeneous means.** In a time-homogeneous short-rate model the drift and volatility depend on the rate itself and on constant parameters, and not on the calendar date. The chance of moving from one rate to another over a period depends only on the length of the period. In the Vasicek model, for example, $k$, $\theta$ and $\sigma$ are the same today and in 30 years. The statement is right that all three models are of this kind.
+
+**Where the statement goes too far.** The models can produce bond prices, but that doesn't make them fit for pricing at ABC.
+
+- **They don't reproduce today's yield curve.** With a few constants to choose, the model's curve comes out of the parameters and has only certain shapes. Fitting it to the Government of Canada curve leaves an error at most maturities. ABC would misprice the bonds it holds, and every product valued from the same curve would carry the error. This fails ABC's third criterion.
+- **They fit option prices poorly.** One constant volatility can't match the market prices of caps and swaptions at many maturities. The GMDB and GMWB guarantees and the universal life minimum rate are options, so they would be mispriced too.
+- **All rates move together.** Each model has one random factor, so changes in short and long rates are perfectly correlated. Products that depend on the shape of the curve need more.
+- **The three aren't equally usable.** Vasicek allows negative rates. Dothan has no practical formula for bond prices or bond options. CIR keeps rates positive and has formulas for both.
+
+**What they are good for.** They are simple, quick and stable. ABC can use them to teach, to test other models and to study how rates might behave over a long period.
+
+**Recommendation.** For valuation and pricing, use a time-inhomogeneous model, which adds a function of time chosen to match today's curve exactly. Adding a deterministic shift to CIR gives CIR++, and letting Vasicek's mean level vary with time gives the Hull-White model.
 
 ## Part c (2 points)
 

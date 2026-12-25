@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Climate+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
   content_hash: sha256:5f6b14feaafe3d7582041c33e92b7e9112014f20512e1978ff0a2f60002bb4bf
-  sources: []
+  sources:
+    - "Ontario, Regulation 909, section 78(3), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.4.6 and 7.4.7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-208.md

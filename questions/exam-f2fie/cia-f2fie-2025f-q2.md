@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9d52e0bf87fe8f989340a806ef9666b0a61c2c0706639cf52a75828003a39728
+  content_hash: sha256:264020b515db487c9abe94a1beeeef744a1b7eb21bb7670532f9873451d1c264
   sources: []
   open_findings: 0
   open_critical: 0
@@ -101,6 +101,12 @@ Evaluate your associate's comment. Please use the textbox in Brightspace to prov
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 The associates comments are incorrect. It was the price-weighted return that earned 8.55%. The equal weighted return earned 3.3%. The two stocks that drove these returns were not stocks 3 and 4, but were rather stocks 3 and 5 (as these were the only stocks that contributed more than 1%/less than -1% towards the equal weighted return of the index).
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The equal-weighted index earned 4.14%, not 3.3%. The contributions in part (b) add up to 4.14%.
 
 ## Part d (2 points)
 

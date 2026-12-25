@@ -13,11 +13,11 @@ wiki_link:
 answer: "A,B,D"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0dc55416ac9e1dbdae1cf10074228c60568c485701a2bf320dc85415d741b4e1
+  content_hash: sha256:d0cbb03ebf2791b3b1d1f09468e5905abe09f01f78196dde4d5bf5668d7ac861
   sources:
     - "FASB, Statement No. 158, paragraphs 4 and 7, sha256:4c9a0827c9de6b51c4079f5e35dfe9026dc42aa4f2712928567bd3ee5a62ccfe — https://storage.fasb.org/fas158.pdf"
     - "IAS 19, paragraphs 103, 122, 140 and 145, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
@@ -47,4 +47,4 @@ The answer is **A, B and D**.
 - **C** appears in both notes.
 - **E** is the reverse. IAS 19 requires it for each significant assumption.
 
-Source: FASB, [Statement No. 158](https://storage.fasb.org/fas158.pdf), paragraphs 7; IAS 19, paragraphs 103, 122, 140 and 145, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *ASC 715* and *IAS 19*.
+Source: FASB, [Statement No. 158](https://storage.fasb.org/fas158.pdf), paragraph 7; IAS 19, paragraphs 103, 122, 140 and 145, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *ASC 715* and *IAS 19*.

@@ -1,16 +1,22 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-us2
   content_hash: sha256:829830aa8f72cc4e1cf5b6a8d5c8135ef605e1dc2a06ffbdf2fdd65858caa962
   sources:
+    - "Ontario, Automobile Insurance Rate Stabilization Act, 2003, section 3(1), (5) and (6), sha256:f9c40ed26298a8101f08dee4a270520a13036904d364aebb6b76f5f0730dcc01 — https://www.ontario.ca/laws/docs/03a09_e.doc"
+    - "Ontario, Insurance Act, sections 410 and 417, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
+    - "Ontario, Regulation 664, section 16, sha256:06f8f98ff55c7fb6822f882b13473c1c764246b881a741db56f2097efb764c22 — https://www.ontario.ca/laws/docs/900664_e.doc"
+    - "FSCO, Private Passenger Automobile Filing Guidelines - Major, October 2016, pp.13-17, sha256:c2069298d69234c392d1fdb56795b12ad5d2a75331f3c8183045213e63b4c06e — https://www.casact.org/sites/default/files/2023-08/6C_FSRA_Private_Passenger_Auto_Filing_Major.PDF"
+    - "FSCO, Technical Notes, October 2016, pp.3-7, sha256:b2ca7a6cdf4e19924f8f4dcb0e2890d723ba9ee3bcd31c31277e72a298f6d2a0 — https://www.casact.org/sites/default/files/2022-05/6C_FSCOTechNotes_102016.pdf"
+    - "Alberta, Report on Fundamental Reform of the Alberta Automobile Insurance Compensation System, 2020, pp.30 and 195, sha256:2fb0e97ad65126b5f2bcd44abf9f1215a21f2240dc2be147e9df66f86e8a163e — https://www.casact.org/sites/default/files/2021-05/6C_Alberta_Auto_Reform.pdf"
     - "NAIC, Property and Casualty Model Rating Law (Prior Approval Version), GL-1780, sections 1 and 4, sha256:2ae77bc038564784874e25044d6b9b88d2dd4db1176ecb84269799bae5415bac — https://content.naic.org/sites/default/files/GL1780.pdf"
     - "NAIC, Rate Filing Methods chart PA-10, state rows and definitions, p.26, sha256:d479b50c6d65a7a81d2df71eb1e98e72cf2e12af706ec8355e5403b2aa1dad1f — https://content.naic.org/sites/default/files/model-law-chart-pa-10-rate-filing-methods-for-property-casualty-insurance-workers-comp-title.pdf"
     - "15 U.S.C. § 1012, (a)-(b), sha256:535ac29a8bf43a413de01cd9bf4496970aff48d88a47c87cfbf296696012ef32 — https://www.law.cornell.edu/uscode/text/15/1012"
     - "FSRA, Automobile Insurance Rating and Underwriting Guidance, the grounds for refusing a rate, sha256:560426bb7ee1593fbdf1391c4ed305561f3184554fee2b9074d6adfd52d70125 — https://www.fsrao.ca/industry/auto-insurance/regulatory-framework/guidance-auto-insurance/automobile-insurance-rating-and-underwriting-guidance"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Rate Regulation.md
 ---

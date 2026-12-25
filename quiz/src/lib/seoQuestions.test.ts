@@ -104,7 +104,7 @@ describe('question pages', () => {
     expect(paths.size).toBe(pages.length)
     // Withheld questions have no page, as they have no quiz.
     for (const q of questions.filter(q => hasCriticalFinding(q.verification))) expect(hasQuestionPage(q)).toBe(false)
-  })
+  }, 30_000) // it reads the whole bank, which outgrew the default 5 seconds
 
   it('opens every paper and set in an exam\'s bank, newest paper first', () => {
     const qs = [

@@ -20,8 +20,7 @@ item here when it is done, and delete the file when none is left.
 ## Next, in order
 
 1. **Exam 6U**: all 14 papers are fact checked, notes stand beside the rules that have changed, and every
-   concept has three questions (25 Dec). What is left is the exam page's own check, after the U.S. sections
-   added to 14 concept pages.
+   concept has three questions. **In beta** (25 Dec), with U.S. sections added to 14 concept pages.
 2. **The CIA papers with solutions are all in beta.** F3FIE and F3BNK have no published solutions.
 
 ## Checking the CIA papers: answers to doubt

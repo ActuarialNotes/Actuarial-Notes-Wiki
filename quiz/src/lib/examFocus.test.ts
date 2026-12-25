@@ -256,9 +256,9 @@ describe('Add an exam', () => {
     const acas = sections.find(s => s.track === 'ACAS')!
     expect(acas.rows.map(r => r.examId)).toEqual(expect.arrayContaining(['P-1', 'FM-2', 'MAS-I', '5', '6C']))
     expect(acas.rows.find(r => r.examId === '6C')!.added).toBe(true)
-    const us = acas.development.find(r => r.examId === '6U')!
+    const us = acas.rows.find(r => r.examId === '6U')!
     expect(us.added).toBe(false)
-    expect(us.status).toBe('development')
+    expect(us.status).toBe('beta')
   })
 
   it('draws a regional exam as one row holding every region, where its first studiable region stood', () => {

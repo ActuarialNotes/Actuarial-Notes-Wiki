@@ -1,15 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-us2
-  content_hash: sha256:a720e2892eb33bbdaa1d3a35d3e6ca77ad02207558fa49451da59816a39d9453
+  content_hash: sha256:179481049d6e68a5ca2855dab7a2e04f14b87452901cfe7cb7bc4664af369d8b
   sources:
-    - "Feldblum, Rating Agencies, CAS, October 3, 2011, pp.1-7 and 18, sha256:e204140e711073078e51af372c5dc0d749deebf8dd52a9470983fd83efbf424d — https://www.casact.org/sites/default/files/2021-03/6C_Feldblum.pdf"
+    - "Feldblum, Rating Agencies, CAS, October 3, 2011, pp.1-7, 11-16, 18, 20 and 21, sha256:e204140e711073078e51af372c5dc0d749deebf8dd52a9470983fd83efbf424d — https://www.casact.org/sites/default/files/2021-03/6C_Feldblum.pdf"
+    - "OSFI, Minimum Capital Test guideline, 2024, minimum and supervisory target ratios, sha256:671be765493de4f40950623d4412e37b6cab390726a3eec701510ce3d89a747d — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
     - "Public Law 111-203 (Dodd-Frank Act), sec. 939A, sha256:8460069ded90a39c98fffe52d169d021b91335cf0540138f30f9778084271466 — https://www.govinfo.gov/content/pkg/PLAW-111publ203/pdf/PLAW-111publ203.pdf"
     - "15 U.S.C. § 78o-7, (a)(1), sha256:6bba5066be2cbb3ddd769fa2b92930aa2f47b3239332ff96a2cd5290385e3b8b — https://www.law.cornell.edu/uscode/text/15/78o-7"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Rating Agency.md
 ---
@@ -25,7 +26,7 @@ An agency looks at:
 4. Competitive advantages.
 5. Enterprise risk management.
 
-The first two are measured from financial data. The others are judgments. An insurer need not be rated, but few are unrated, and agents and reinsurance buyers may avoid one that is.
+The first two are measured from financial data. The others are judgments. An insurer need not be rated. In 2011 few U.S. insurers were unrated, and agents and reinsurance buyers may avoid one that is.
 
 ## Ratings and regulatory assessment
 
@@ -98,7 +99,7 @@ State insurance regulation uses them too. Risk-based capital charges on bonds de
 
 ## Sources
 
-The page is from Feldblum, [*Rating Agencies*](https://www.casact.org/sites/default/files/2021-03/6C_Feldblum.pdf) (Casualty Actuarial Society, 2011), pp. 1 to 7, 11 to 15, 18, 20 and 21. Two points come from elsewhere:
+The page is from Feldblum, [*Rating Agencies*](https://www.casact.org/sites/default/files/2021-03/6C_Feldblum.pdf) (Casualty Actuarial Society, 2011), pp. 1 to 7, 11 to 16, 18, 20 and 21. Two points come from elsewhere:
 
 - The $100\%$ minimum and $150\%$ supervisory target are from the Office of the Superintendent of Financial Institutions, [*Minimum Capital Test*](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024).
 - The change to federal rules is from the [Dodd-Frank Act](https://www.govinfo.gov/content/pkg/PLAW-111publ203/pdf/PLAW-111publ203.pdf), section 939A.

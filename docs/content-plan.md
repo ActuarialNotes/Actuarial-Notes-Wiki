@@ -845,7 +845,7 @@ there from what is published.
 | Step | Exams | What is left | |
 |---|---|---|---|
 | 0 | The bar itself | The check, its CI gate, and GI-101's three catch-alls as its first test | ✅ 22 Dec |
-| 1 | **6U** | No missing page. 244 of 372 served questions to fact check (nine papers), 29 of 79 concepts short of three questions after borrowing 41 (69 to write), the page transcribed again from the Spring 2027 outline first, since that decides which concepts it needs | Now: the nine papers |
+| 1 | **6U** → beta (25 Dec) | All 14 papers (376 questions) fact checked, with notes where a rule has changed since; 29 of the vault's own questions and 53 borrowed, so every concept has three; the page transcribed again from the Spring 2027 outline; U.S. sections on 14 concept pages that mostly covered Canada; `--check-beta 6U` passes | ✅ 25 Dec |
 | 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. All 73 fact checked; `--check-beta PCPA` passes | ✅ 23 Dec |
 | 2 | **GI-101, GI-201, GI-301, GI-302** (in beta) | All four pass the bar: banks (144, 93, 139 and 147 questions) and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
 | 3 | **CP-311, CP-312, CP-321, CP-341, CP-351, CFE-101, CFE-201, GH-101, GH-201C, GH-201U, GH-301, ILA-101, ILA-201I, ILA-201U, INV-101, RET-101, RET-201, RET-301, INV-201** (in beta) | All nineteen pass the bar: banks and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-us2
-  content_hash: sha256:f44c61bdfc8a224552db66241531e6c6234df672645905e7a5e5d920b905f789
+  content_hash: sha256:bb07199d809a17e25e35c62981c5de582c2f2461ec93727b2c94073b5feaa0b4
   sources:
+    - "IBC, The State of the Flood Insurance Market in Canada, July 2026, pp.3, 6-9 and 12-14, sha256:062134a9c208eadf2e851f3de58e66c142c75f42991228ef9a0583eb3030c184 — https://a.storyblok.com/f/339220/x/f5b2130423/the-state-of-the-flood-insurance-market-in-canada-july-2026.pdf"
+    - "Task Force on Flood Insurance and Relocation, Adapting to Rising Flood Risk, 2022, pp.15, 26, 35, 56 and 62-67, sha256:d09fe1c8c934c8d821b412cdf382b87fb003f0dde2e8687eb5ffb3ee869ebb42 — https://www.casact.org/sites/default/files/2023-05/6C_Insurance_Bureau_of_Canada_Adapting_to_Rising_Flood_Risks.pdf"
+    - "American Academy of Actuaries, Uses of Catastrophe Model Output, 2018, printed pp.1-3, 11-12, 26 and 30-32, sha256:66a8390a3fa24c93d203b0dec3227811a8dcd15c3cf9c8a49459bf9265260bd6 — https://www.actuary.org/sites/default/files/files/publications/Catastrophe_Modeling_Monograph_07.25.2018.pdf"
     - "42 U.S.C. § 4001, (a), sha256:6d208e52ed4d37aef864f00ba5d3c9ca58b26bb3e831eb217893c8ad763508ce — https://www.law.cornell.edu/uscode/text/42/4001"
     - "42 U.S.C. § 4012a, (b)(1), sha256:da8fca173dc2d1a029dd64f2c6ecf752eaf5f7128c00d7d8257a6961bca6a404 — https://www.law.cornell.edu/uscode/text/42/4012a"
     - "42 U.S.C. § 4013, (b)(2)-(3), sha256:d6152f2ae411c137243b2e73de82a66db648689f3ba922f86f8496bddab99cfd — https://www.law.cornell.edu/uscode/text/42/4013"
@@ -15,9 +18,8 @@ verification:
     - "FEMA, Work with the National Flood Insurance Program, Write-Your-Own Program, sha256:811ce721cf9684de4999ddd4a07907d189caaa501ea5ccc94ab508c004d6e5a7 — https://www.fema.gov/flood-insurance/work-with-nfip"
     - "FEMA, NFIP's Pricing Approach, Phases I to III and statutory limits, sha256:57ba6f0ee663d35b75ec44b4449c85d5cd304e1b9ee7b5076d52193160e9fd64 — https://www.fema.gov/flood-insurance/risk-rating"
     - "Germani et al., Government Insurers Study Note, CAS, April 2017, p.5, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
-    - "IBC, The State of the Flood Insurance Market in Canada, July 2026, pp.3, 6-8, sha256:062134a9c208eadf2e851f3de58e66c142c75f42991228ef9a0583eb3030c184 — https://a.storyblok.com/f/339220/x/f5b2130423/the-state-of-the-flood-insurance-market-in-canada-july-2026.pdf"
     - "Task Force on Flood Insurance and Relocation, Adapting to Rising Flood Risk, 2022, chapter 6, Tables 3-6, sha256:69d3b4e1aee9e627d536ab3740c213db155bd497eeec12c810f7e5732ba8c5b1 — https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/dptng-rsng-fld-rsk-2022/index-en.aspx"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Flood Insurance.md
 ---
@@ -46,11 +48,10 @@ By IBC's survey, about 94% of residential properties were eligible for it in 202
 
 ## Why flood was hard to insure
 
-Three features made overland flood hard to insure privately:
+The reason IBC gives is data. Flood maps were limited and there was too little loss data, so it was difficult to assess and price a property's risk. Two features of flood add to the difficulty:
 
-1. **Data.** Flood maps were limited and there was too little loss data, so insurers could not assess or price a single property.
-2. **Correlation.** One event can damage many nearby homes in a [[Floodplain|floodplain]] at once.
-3. **[[Adverse Selection|Adverse selection]].** At one average price, the homes most at risk are the likeliest to buy.
+1. **Correlation.** One event can damage many nearby homes in a [[Floodplain|floodplain]] at once.
+2. **[[Adverse Selection|Adverse selection]].** At one average price, the homes most at risk are the likeliest to buy.
 
 The 2013 floods in Alberta and Toronto sped up insurers' investment in flood mapping and catastrophe modelling. As property-level information improved, many homes once considered uninsurable became eligible, usually through an endorsement to the home policy.
 
@@ -135,7 +136,7 @@ The CAS study note on government insurers, written in 2017, names two weaknesses
 
 The Canadian sections are from:
 
-- Insurance Bureau of Canada, [*The State of the Flood Insurance Market in Canada*](https://a.storyblok.com/f/339220/x/f5b2130423/the-state-of-the-flood-insurance-market-in-canada-july-2026.pdf) (2026), pp. 3 to 9.
+- Insurance Bureau of Canada, [*The State of the Flood Insurance Market in Canada*](https://a.storyblok.com/f/339220/x/f5b2130423/the-state-of-the-flood-insurance-market-in-canada-july-2026.pdf) (2026), pp. 3 to 9 and 12 to 14.
 - Task Force on Flood Insurance and Relocation, [*Adapting to Rising Flood Risk*](https://www.casact.org/sites/default/files/2023-05/6C_Insurance_Bureau_of_Canada_Adapting_to_Rising_Flood_Risks.pdf) (Public Safety Canada, 2022), pp. 15, 26, 35 and 56, and its costing of the four models.
 - American Academy of Actuaries, [*Uses of Catastrophe Model Output*](https://www.actuary.org/sites/default/files/files/publications/Catastrophe_Modeling_Monograph_07.25.2018.pdf) (2018), printed pp. 1 to 3, 23, 26 and 31 (catastrophe models, past claims and reinsurance).
 

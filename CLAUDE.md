@@ -1265,11 +1265,11 @@ Other important `lib/` modules:
   Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
   each is promoted again once `--check` passes),
-  `beta` (those twelve, Exams 6C, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
+  `beta` (those twelve, Exams 6C, 6U, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
   the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the ACIA Capstone,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
-  projects — and PCPA) or `development` (Exams 6U and 6T, the CIA's other requirements — and the **non-exam
+  projects — and PCPA) or `development` (Exam 6T, the CIA's other requirements — and the **non-exam
   requirements**: the three VEEs (`VEE-MS`, `VEE-ECON`, `VEE-AF`), the SOA's e-learning modules
   PAF, ASF, FAP and DMAC (`FSA-DMAC`), its APC and FAC (`FSA-FAC`), and the CAS's Course on
   Professionalism, page id `COP`, still keyed `CAS-APC` because readers' progress is stored
@@ -2601,8 +2601,8 @@ compile — don't "clean up" the flagged code as dead.
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
   fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
-  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
-  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted and
+  fact checked — `docs/question-sources.md`, Step 1; beta), `exam-6i` (the CAS's own 6I sample
   workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
   6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
   fact checked, with the vault's own `cas6i-an-<n>`), the 23 FSA courses' banks

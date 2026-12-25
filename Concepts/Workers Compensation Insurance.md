@@ -1,13 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-us2
-  content_hash: sha256:6d64ffc3e3d8d63f87c18e5a1660ffe32eedf8a09ff666db304b6713c74c6155
+  content_hash: sha256:8bea8fae816ed470fc70eb39417ba15d3dc43dcfaf1bb9bc6c576b666e2a352c
   sources:
+    - "Ontario, Workplace Safety and Insurance Act, 1997, sections 26-30, 43, 49, 51, 81, 83 and 96, sha256:46db98f82ba75a06eaf77b55776463fe4742b894b6a41bd10c1d120ee93144d1 — https://www.ontario.ca/laws/docs/97w16_e.doc"
+    - "AWCBC, Workers' Compensation Essentials, principles, boards, premiums and benefits, sha256:c611c1e11fa626991b6b338188982405e75b2e70993a8c8cb570ae10bff47b46 — https://awcbc.org/about-us/our-members/workers-compensation-essentials"
+    - "AWCBC, History, Meredith principles, sha256:296b069440453ba289c3de3960aaf91bebcabb42f4bfadf471aadb3c5ace1618 — https://awcbc.org/about-us/history"
+    - "Werner & Modlin, Basic Ratemaking, PDF pp.113-114, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Germani et al., Government Insurers Study Note, CAS, April 2017, pp.7-13, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Workers Compensation Insurance.md
 ---
@@ -55,11 +59,11 @@ Ontario's law requires the insurance fund to be sufficient for current and futur
 
 ## Statutory benefits in ratemaking
 
-Statutes set the benefit structure: the compensation rate as a percentage of pre-injury wage, and minimum and maximum weekly benefits as percentages of the state average weekly wage. Werner & Modlin price a benefit change by its direct effect on total benefits across the wage distribution and a judgmental indirect effect on claimant behaviour. The calculation is on [[Policy Provision Changes]].
+In the United States, statutes set the benefit structure: the compensation rate as a percentage of pre-injury wage, and minimum and maximum weekly benefits as percentages of the state average weekly wage. Werner & Modlin price a benefit change by its direct effect on total benefits across the wage distribution and a judgmental indirect effect on claimant behaviour. The calculation is on [[Policy Provision Changes]].
 
 ## Injuries caused by someone else
 
-In Ontario, benefits replace the worker's right to sue the employer. If someone the worker may still sue caused the injury, such as another driver, the worker chooses within three months between claiming benefits and suing. If the worker takes the benefits, the board takes over the claim against that person by [[Salvage and Subrogation|subrogation]], and pays the worker any amount left after its costs.
+In Ontario, benefits replace the worker's right to sue the employer. If someone the worker may still sue caused the injury, such as another driver, the worker chooses within three months between claiming benefits and suing. If the worker takes the benefits, the board, or an employer that pays its own workers' claims, takes over the claim against that person by [[Salvage and Subrogation|subrogation]]. It pays the worker any amount left after the costs of the action and the benefits.
 
 > [!trap] Assuming private insurers write it in Canada
 > In the United States private insurers write workers compensation in most states. In Canada the board of each province or territory has exclusive jurisdiction, so an employer can't buy the cover from a private insurer instead.
@@ -94,5 +98,7 @@ The Canadian sections are from:
 
 - Association of Workers' Compensation Boards of Canada, [*History*](https://awcbc.org/about-us/history) and [*Workers' Compensation Essentials*](https://awcbc.org/about-us/our-members/workers-compensation-essentials).
 - Ontario, [*Workplace Safety and Insurance Act, 1997*](https://www.ontario.ca/laws/statute/97w16), sections 26 to 30 (the right to sue), 43 and 49 (benefits), 81 and 83 (premiums), and 96 (funding).
+
+The section on ratemaking is from Werner and Modlin, [*Basic Ratemaking*](https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf) (Casualty Actuarial Society, 2016), chapter 6.
 
 The section on the United States is from Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), pp. 7 to 13. Page 7 is also the source for what an injured worker faced before.

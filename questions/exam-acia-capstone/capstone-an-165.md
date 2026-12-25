@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:4dde943fc519b7bc21a5ac8fd2455a4b291875ce1c9f8f6e58e37fa80649413c
-  sources: []
+  sources:
+    - "Society of Actuaries Research Institute, Mechanics of Dividends (2022), pp. 8, 11 and 12, sha256:09bedebb06253858d6bdc703c82e2b995229c328c467a535b486edb53a0550c0 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/mechanics-dividends.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-165.md

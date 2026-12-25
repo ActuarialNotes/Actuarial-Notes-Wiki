@@ -11,14 +11,14 @@ wiki_link:
   - Concepts/Schedule+P
 points: 3
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-6u-an
+  last_checked_by: agent:validate-chk-6u-2012fb
   content_hash: sha256:b90e5126aec6cf1a9c009d18184f33ed501220f46e167d127cd1dc65cb792ce6
   sources:
     - "NAIC SSAP No. 55 paras 3 to 6, reproduced in American Academy of Actuaries, COPLFR Practice Note 2025, Appendix IV, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-073.md
 ---

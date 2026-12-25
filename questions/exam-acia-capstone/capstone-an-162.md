@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Projected+Unit+Credit+Method
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:dd5634c9030d8e1715a47abd2cf4c1715797798dc1ee50b1f2d3ec809d8a6132
-  sources: []
+  sources:
+    - "Smart and Kennedy, GHVR-650, Supplemental Calculation Note for IAS 19 (SOA study note, 2023), sha256:526245e0f3e6563a39c5fe6606ebfdd1de80d8d8757ff37a8adee5c3fe1e7b0d — https://www.soa.org/globalassets/assets/files/edu/2024/spring/study-note/ghvr-650-f23revised.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-162.md

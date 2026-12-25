@@ -3,14 +3,16 @@ aliases:
   - ISO Homeowner
   - HO
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:0e1fe686ec337de28b4c48d73cb3e82b734db7eb874e9c9d1a55bf38fd13d54b
   sources:
+    - "Insurance Services Office, Homeowners 3 – Special Form, HO 00 03 05 11 (copy on Munich Re's site), sha256:327bfafeb851d314170233bed729ffddc9a4dec97a8cfe089bf73f2611bf2685 — https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+    - "National Association of Insurance Commissioners, Homeowners Insurance Report: Data for 2023 (2026), printed pp. 3 and 4, sha256:b157866e6656e17041416665557867f4effe77b7b124656a747d2833ea9f4739 — https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf"
     - "Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Homeowners Policy.md
 ---

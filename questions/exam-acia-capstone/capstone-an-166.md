@@ -11,12 +11,13 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:852983e830b536b03555094162be63c745117ec05bdb49c27dc3717f16dffc28
-  sources: []
+  sources:
+    - "FINRA, Asset Allocation and Diversification, sha256:4c46612f7794a9e01b8102d0ea7d28e174c21d010f33cd1117bedf8c0e590107 — https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-166.md

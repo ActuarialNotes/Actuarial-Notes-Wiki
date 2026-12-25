@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Normal+Cost
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:ec5049dcaf7e6043ac3992a9e9f83a5a650583a3d93521c17676a7a209e5656c
-  sources: []
+  sources:
+    - "SOA, ALTAM Sample Solutions (January 2026), questions 40 and 44, sha256:3e52f41d261382185358d31d5ce2eed38ef94578f2c04dce17a3d38b50385e90 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-163.md

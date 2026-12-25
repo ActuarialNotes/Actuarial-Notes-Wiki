@@ -11,12 +11,13 @@ wiki_link:
 answer: "B, D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:3e9c4590ec2629357f89f7f2390854114b3b4179049291206d7292a885aebc85
-  sources: []
+  sources:
+    - "Smart and Kennedy, GHVR-650, Supplemental Calculation Note for IAS 19 (SOA study note, 2023), sha256:526245e0f3e6563a39c5fe6606ebfdd1de80d8d8757ff37a8adee5c3fe1e7b0d — https://www.soa.org/globalassets/assets/files/edu/2024/spring/study-note/ghvr-650-f23revised.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-161.md

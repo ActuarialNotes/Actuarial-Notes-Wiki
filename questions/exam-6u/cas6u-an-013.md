@@ -12,12 +12,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-page
   content_hash: sha256:8550ffba21ba88271b3a5faa182c0f0af138c15e1dd876542f3da3a9a720666a
-  sources: []
+  sources:
+    - "SOA, Study Note: Captive Insurance (May 2025), section 5, sha256:bd24dc208d0d0005d9875453ed88aa7359cec785ee7a157b6e9006fe0c3e551c — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-captive-ins.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-013.md

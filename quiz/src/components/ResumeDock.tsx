@@ -33,7 +33,8 @@ export function ResumeDock() {
 
   if (!quiz && !battle && !podcast) return null
   // A class owns the screen and its own player (docs/classes.md §6).
-  if (pathname.startsWith('/class/')) return null
+  // So does a sprint: the keypad and the calculation fill the screen (docs/sprints.md).
+  if (pathname.startsWith('/class/') || pathname === '/sprint') return null
 
   return (
     <div

@@ -82,6 +82,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/practice', tab: 2, depth: 1 },
   // Quiz history, and a quiz's results read back over it.
   { prefix: '/practice/history', tab: 2, depth: 1, below: 2 },
+  // A sprint is laid over the Sprints screen.
+  { prefix: '/sprint', tab: 2, depth: 2 },
   { prefix: '/papers', tab: 2, depth: 1 },
   { prefix: '/flashcards', tab: 2, depth: 1 },
   { prefix: '/search', tab: 2, depth: 1 },

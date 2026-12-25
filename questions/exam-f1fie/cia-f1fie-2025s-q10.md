@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b9fc13dabe1aea6fa35b95a44d6a478858baa5c2f8a4247fe82926d77c0627dc
+  content_hash: sha256:7a2d05f6010386e2d7bffaa64c5240d9bfe371bd63d719be18b4038ca943768d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -100,6 +100,18 @@ Determine which bond Small Bank should use. Explain your answer. Please use the 
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+Match the bond's sensitivity to the short rate, the factor that moves every price in the Vasicek model. A zero-coupon bond $Z = e^{A - Br}$ has a spot rate duration of $B(0,T)$. The duration of a coupon bond is the average of the $B(0,T)$ values, weighted by the present value of each cash flow:
+
+$$D = \frac{\sum CF_T\,Z(0,T)\,B(0,T)}{\sum CF_T\,Z(0,T)}$$
+
+With the recalculated values of part a and the bond value of 101.16 million from part b, $D = 1.90$.
+
+**Small Bank should short Bond B**, whose duration is 1.90. The value to short is 101.16 × 1.9013 / 1.90 = 101.22 million, about the value of the bond it holds. If the short rate rises by one basis point, the bond loses about 0.0192 million and the short position gains the same amount.
+
+The hedge works for small moves in the short rate. It has to be rebalanced as time passes and rates change, and it doesn't cover changes in the shape of the curve that the one-factor model leaves out. The Macaulay duration is not the right measure here, because it assumes that all yields move by the same amount, while mean reversion makes long yields move less.
 
 ## Part d (1 point)
 

@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:6ff5d1f5addd063b29d6d540439925d8748f363dd0a4fdf13d68a88f204b105f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/IAS 19.md
+---
+
 **IAS 19** is the international accounting standard on employee benefits, *Employee Benefits*. It sets how an employer measures, records and discloses pensions, retiree health plans and every other benefit it gives for service. For a [[Defined Benefit Plan|defined benefit plan]], the amount on the employer's balance sheet is
 
 > $$\text{Net Liability} = \text{DBO} - A + E$$
@@ -14,7 +27,7 @@ The net liability moves during the year for four reasons, and only two of them r
 
 | Change | Where it is reported |
 | :--- | :--- |
-| Service cost: [[Current Service Cost\|current]], [[Past Service Cost\|past]], and gains or losses on settlement | Profit or loss |
+| Service cost: current, [[Past Service Cost\|past]], and gains or losses on settlement | Profit or loss |
 | Net interest: the discount rate times the net liability | Profit or loss |
 | Remeasurements: [[Actuarial Gain and Loss\|actuarial gains and losses]], the asset return above or below net interest, and changes in the asset ceiling's effect | Other comprehensive income (OCI), never moved to profit later |
 | Contributions paid by the employer | Cash. They don't affect profit |

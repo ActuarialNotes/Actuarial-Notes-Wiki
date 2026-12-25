@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:81c89218f03ddfb3d1e0666203fb54164e60b1f00e55b418a8b962436c526a48
+  content_hash: sha256:e5577147a53c6f12255d33773dbe120895b98001f59789bfce9a670cfeec2aed
   sources:
     - "Justice Canada, Canadian Human Rights Act, R.S.C. 1985, c. H-6, ss. 2 to 25, sha256:db77d5fab7b90d824e8126ffb3edfe8765f3e10827bd43b4fe86fa7997ab93e4 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/H-6.xml"
     - "Ontario, Human Rights Code, R.S.O. 1990, c. H.19, ss. 5, 10, 22, 25, sha256:01fcac0bc6651c6f6105b89d6613e440fa278c78e3f66675ddcece62982a4f9c — https://www.ontario.ca/laws/docs/90h19_e.doc"
@@ -46,6 +46,23 @@ An Ontario employer that leaves out an employee because of a disability must pay
 > > - Ending long-term disability at 65 is allowed, because "age" in the benefit rules stops at 65.
 > > - Leaving out same-sex spouses discriminates by sexual orientation, and no exception covers it.
 > > - Refusing drug coverage because of diabetes discriminates by disability. The exceptions are for disability and life benefits, employee-paid plans and small groups, and this is none of them.
+
+## Pension plans
+
+A pension plan needs its own exceptions, because age sets the retirement date and the sexes have different life expectancies. In Ontario, section 52 of the *Pension Benefits Act* deals with sex. The pension, the commuted value and the members' own contributions can't depend on it. To get there, the plan may
+
+- use annuity factors that are the same for men and women
+- have the employer pay different contributions for them.
+
+Regulation 286/01 allows a normal retirement date and an early retirement age, as long as they meet the *Pension Benefits Act*. It also allows an actuarial difference by age in an employer's contributions to a defined benefit plan.
+
+> [!example]- Which of these pension plan rules can stay? {Example}
+> An Ontario defined benefit plan (i) pays a full pension from 65, (ii) uses a women's mortality table to give women a smaller commuted value or pension than men for the same service, and (iii) covers opposite-sex spouses only for survivor pensions.
+>
+> > [!answer]-
+> > - Rule (i) can stay. A normal retirement date is allowed.
+> > - Rule (ii) can't. The amount of the benefit would depend on sex. The plan can use one set of factors for everyone.
+> > - Rule (iii) can't. It discriminates by sexual orientation, and no exception covers it.
 
 ## Duty to accommodate
 

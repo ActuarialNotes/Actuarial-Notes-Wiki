@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e3cf0f505263616d6e7cfc8cb7c7dc992490e927c62ae7e6c04b3b6b55680562
+  content_hash: sha256:0556f65b4a0b4c2f6d4d5dcf047e1809fb428cbcc65747916a04c9753f7417ff
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,13 +57,10 @@ This is the Hull-White model, where $a$ is the speed of mean reversion of the sh
 > Take $\sigma = 0.012$ and $a = 0.20$. Find both for forward rates one, five and ten years ahead.
 >
 > > [!answer]-
-> > | $T - t$ | Volatility | Drift, basis points a year |
-> > | ---: | ---: | ---: |
-> > | 1 | 0.98% | 1.07 |
-> > | 5 | 0.44% | 1.67 |
-> > | 10 | 0.16% | 0.84 |
-> >
-> > The volatility always falls with maturity. The drift rises and then falls, because it is the product of a volatility that shrinks and an integral that grows.
+> > - One year ahead the volatility is $0.012e^{-0.2} = 0.98\%$, and the drift is $0.00072\,e^{-0.2}(1 - e^{-0.2}) = 1.07$ basis points a year.
+> > - Five years ahead they are $0.44\%$ and $1.67$ basis points.
+> > - Ten years ahead they are $0.16\%$ and $0.84$ basis points.
+> > - The volatility always falls with maturity. The drift rises and then falls, because it is the product of a volatility that shrinks and an integral that grows.
 
 ## Strengths and difficulties
 

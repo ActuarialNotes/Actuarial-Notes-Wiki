@@ -1,0 +1,68 @@
+---
+id: "f2ret-an-032"
+exam: "Exam F2RET"
+topic: "Audited Financial Statement"
+learning_objective: "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes"
+difficulty: medium
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Audited+Financial+Statement
+  - Concepts/Actuarial+Data
+points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:3cc3bc96d91f3296bbe5a6429c24df891febacb683021e0a93eff19534890d7a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2ret/f2ret-an-032.md
+---
+
+You are valuing an Ontario pension plan at December 31. Two documents are on your desk. Amounts are in \$ millions.
+
+| | Custodian's report | Audited statements |
+| :--- | ---: | ---: |
+| Investments held by the custodian | 118.6 | 118.6 |
+| Units in a real estate fund held elsewhere | | 21.3 |
+| Contributions receivable | | 1.2 |
+| Benefits payable | | -2.7 |
+| **Total** | **118.6** | **138.4** |
+
+## Part a (2 points)
+
+State which total you would use for the valuation, and why.
+
+### Explanation
+
+Use \$138.4 million. The audited figure covers all of the plan's assets, wherever they are held, and it is on the accrual basis. The custodian's report lists only what that custodian holds.
+
+The benefits payable must not be in the liabilities as well.
+
+## Part b (3 points)
+
+Your firm's checklist says "asset data: audited, no further work needed". Explain what else you should do.
+
+### Explanation
+
+**Sample answer**
+
+The actuary is responsible for judging whether the asset data are sufficient and reliable. An audit opinion says that the statements follow the accounting framework in all material respects. It doesn't say that they are right for a valuation. I would:
+
+- Reconcile the two documents, as in the table, and explain each difference.
+- Reconcile the assets with last year's, using contributions, benefits, expenses and investment return.
+- Check that the contributions agree with the last valuation's requirements.
+- Ask how the real estate units were valued and on what date, since they have no quoted price.
+
+## Part c (2 points)
+
+The plan's sponsor also sends its glossy annual report, which includes a page about the pension plan's results. Explain how you would treat a figure from that page that isn't in the audited statements.
+
+### Explanation
+
+The annual report is a wider document. The auditor's opinion covers the financial statements in it, including the notes, and not the other pages. The figure may be useful for reasonableness, but it needs support from the statements or from the plan's records before it is used as data.
+
+Source: [Regulation 909](https://www.ontario.ca/laws/regulation/900909), section 76; IAS 1, paragraphs 13, 14, 49 and 50, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), subsections 1440 and 1520; Actuarial Notes, *Audited Financial Statement*.

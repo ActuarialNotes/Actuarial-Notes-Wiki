@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1aa5038460d80b797269779a735dab29c390c4ffbfeb9c4a8b50de1842ea25d3
+  content_hash: sha256:bad1ae60762a9e598cde60ac8d12882be177bcfe2579199a31386ac6c18bc46d
   sources:
     - "World Health Organization, Private Medical Insurance in the United Kingdom, corporate market, experience rating and hospital networks, sha256:f47242b682a8f1c3fef426e9dd9afde7f313b74a27de656b5f30e0ce92c570a5 — https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content"
     - "NITI Aayog, Health Insurance for India's Missing Middle (2021), pages 27 to 34, sha256:e9aa3407fe96bb60402cf08623b664aed08daa482c485543f23cce86cb276dc1 — https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf"
@@ -64,6 +64,30 @@ India's report on its **missing middle** describes people who are too well off f
 > > - The union finds the members and can bargain, and the insurer spends less on selling. If healthy families may stay out, the actuary must expect higher claims than 6,000.
 
 The facts come from the World Health Organization's [study of private medical insurance in the United Kingdom](https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content), which describes the market around 2003, and NITI Aayog's report [Health Insurance for India's Missing Middle](https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf) (2021).
+
+## Stakeholders in a pension plan
+
+An investment policy moves cost and risk between the people who depend on a [[Defined Benefit Plan|defined benefit plan]]. More equity raises the expected return and the chance of a deficit, and each group feels that differently.
+
+| Stakeholder | Interest in the investment policy |
+| :--- | :--- |
+| Employer | A higher return lowers its expected contributions. A loss raises them, often when its own business is weak |
+| Working members | Benefits that can still be improved, and an employer that can keep the plan open |
+| Retired members | Security of the pension, since they gain little from a surplus and lose if the employer fails with a deficit |
+| [[Pension Regulator]] | Enough assets to pay the benefits |
+| Government | Tax that is put off while money stays in the plan |
+
+In Canada the employer deducts its contributions, the fund pays no income tax on what it earns, and the pensioner pays tax when the pension is received. Tax therefore doesn't usually favour one asset over another inside the fund, as it can for a taxable investor.
+
+In a [[Defined Contribution Plan|defined contribution plan]] the members bear the investment result, and the employer's cost is fixed.
+
+> [!example]- Who gains and who loses if this plan moves from 40% to 70% equities? {Example}
+> A closed defined benefit plan has assets equal to its liabilities. Its employer is in a declining industry.
+>
+> > [!answer]-
+> > - The employer gains if equities do well, through lower contributions. If they do badly, it owes special payments that it may not be able to afford.
+> > - Pensioners gain almost nothing if equities do well, because their pensions are fixed. They can lose if equities fall and the employer fails.
+> > - The administrator must weigh this in the members' interest, and here a policy closer to the liabilities is easier to defend.
 
 > [!trap] Treating every stakeholder as wanting the same thing
 > "The company should hold more capital" is true for debtholders and false for shareholders. Name the stakeholder before saying what is adequate or best.

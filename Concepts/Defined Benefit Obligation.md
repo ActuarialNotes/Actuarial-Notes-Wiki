@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d96a0e5d41b2e0c16f74ef38b4c4912f1b30eb9a3d8b6f418c86c321ab6fc7af
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Defined Benefit Obligation.md
+---
+
 A **Defined Benefit Obligation** (DBO) is the present value, before deducting any plan assets, of the future payments needed to settle the benefits employees have earned to date. It is the liability side of [[Pension Accounting|pension accounting]] under [[IAS 19]]. For one member of a final salary plan it is
 
 > $$\text{DBO} = \alpha\, s\, \hat{S}\; p\; v^{\,n}\; \ddot{a}_r$$
@@ -35,7 +48,7 @@ Over a year the DBO changes by
 
 > $$\text{DBO}_1 = \text{DBO}_0 + SC + I - B + PSC + L$$
 
-- $SC$ is the [[Current Service Cost|current service cost]].
+- $SC$ is the current service cost.
 - $I$ is interest on the obligation.
 - $B$ is benefits paid.
 - $PSC$ is [[Past Service Cost|past service cost]] from an amendment or curtailment.

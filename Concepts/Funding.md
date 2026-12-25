@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c8d8b00a7b3c01d7b2359a3b8b034a0bd361b539b80332fc09ebe27d0aca0fe8
+  content_hash: sha256:56d96d24f44fbd0af8d9b617978088e657bcd3bb59050c470ad7acc5d0711de7
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,6 +49,27 @@ The funded ratio is $A/AAL$. Canadian plans fund on both a going-concern and a [
 > > - Lengthening the period lowers this year's cost and raises total contributions later, which is the trade between stability and security a funding policy has to defend.
 
 A funding policy (RET-201; CAPSA Guideline No. 7) sets the sponsor's objectives, which are benefit security, contribution stability and intergenerational equity, and the margins, methods and amortization rules that serve them.
+
+## Who pays for a pension deficit
+
+The plan's type and documents decide who must make up a deficit.
+
+| Plan | Who bears a deficit |
+| :--- | :--- |
+| Single-employer [[Defined Benefit Plan\|defined benefit plan]] | The employer, through [[Funding Rule#Special payments\|special payments]] |
+| [[Jointly Sponsored Pension Plan]] | The employer and the members, who share the contributions |
+| [[Multi-Employer Plan]] with negotiated contributions | Usually the members, because contributions are fixed and benefits can be reduced |
+| [[Defined Contribution Plan]] | Nobody owes a deficit, because the benefit is whatever the account holds |
+
+If the employer of an Ontario single-employer plan ends it, the employer still owes the payments due and the amount needed to pay the benefits covered by the act. When the employer is insolvent, the members rely on what is recovered under [[Insolvency Legislation|insolvency law]] and on the [[Pension Benefits Guarantee Fund]].
+
+> [!example]- Who pays for this $\$30$ million deficit in each kind of plan? {Example}
+> Consider a deficit of $\$30$ million in (i) a single-employer defined benefit plan, (ii) a jointly sponsored plan whose text splits contributions equally, and (iii) a multi-employer plan with contributions fixed in a collective agreement.
+>
+> > [!answer]-
+> > - (i) The employer pays the whole $\$30$ million over time.
+> > - (ii) The employer and the members pay $\$15$ million each, through higher contributions. They could also agree to lower future benefits.
+> > - (iii) The employers owe only the agreed rate. The trustees can ask the parties to negotiate more, or reduce benefits as the plan and the law allow.
 
 ## Group insurance funding arrangements
 

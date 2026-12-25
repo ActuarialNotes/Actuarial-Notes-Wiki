@@ -15,13 +15,18 @@ wiki_link:
   - Concepts/Pension+Adjustment
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:03734844d39646a0f1954231242d3d1d106823b212f7b087dc24fc696fbbbc7f
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q8, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q8a and Q8b, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q8c to Q8e, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
+    - "Ontario, R.R.O. 1990, Regulation 909, sections 40, 41 and 44, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, sections 26 to 29 — https://www.ontario.ca/laws/statute/90p08"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q8.md
 ---

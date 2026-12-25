@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:398fa6bbbc4ef0440ccb61ee5bb599a84d75c31b2fa81a834c20d8e9d8bf746d
+  content_hash: sha256:56b67e65e87c7e5d4fefca7c2e4588537c2d2837eb42dd8b6e890dc47dc0fc5e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -19,7 +19,7 @@ verification:
 | *Monsanto v. Ontario* (2004) | Must surplus be distributed on a partial wind-up? | Yes, under Ontario's act |
 | *Buschau v. Rogers* (2006) | Can members end the trust themselves? | No, termination follows the plan and the pension statute |
 | *Nolan v. Kerry* (2009) | Can the fund pay plan expenses and support contribution holidays? | Yes, where the plan's documents allow it |
-| *Burke v. Hudson's Bay* (2010) | Does a sold division's staff get a share of surplus? | No, unless the documents give them a right to it |
+| *Burke v. Hudson's Bay* (2010) | Does a sold division's staff get a share of surplus? | No, the original plan could keep it |
 | *Sun Indalex v. United Steelworkers* (2013) | How do pension claims rank in a restructuring? | Behind the court-ordered loan |
 
 The Supreme Court of Canada decided all six.

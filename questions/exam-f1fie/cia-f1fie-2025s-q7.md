@@ -1,15 +1,15 @@
 ---
 id: "cia-f1fie-2025s-q7"
 exam: "Exam F1FIE"
-topic: "Bond Option"
+topic: "Interest Rate Model"
 learning_objective: "Fixed-income securities"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Bond+Option
   - Concepts/Interest+Rate+Model
+  - Concepts/Interest+Rate+Derivative
   - Concepts/Model+Calibration
   - Concepts/Interest+Rate+Risk
 points: 7
@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6a8455d2744f5445662c1685a96ad54d0f2f97cddf1d2093581a515e2b33be00
+  content_hash: sha256:50e162f77b45e83b58cbdd1bf3a0721e1e8b3f66e63e3c947ed68a21aca6bc81
   sources: []
   open_findings: 0
   open_critical: 0

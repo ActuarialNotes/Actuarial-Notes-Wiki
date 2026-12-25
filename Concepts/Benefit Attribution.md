@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:cbfc4f33b5fcfb23c3a15af02fa7ff334c1165140d1b2b78fa323927f3d1eb6e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Benefit Attribution.md
+---
+
 **Benefit Attribution** is the assignment of a member's total benefit to the years of service that earn it. It decides how much of the benefit is already in the [[Defined Benefit Obligation|defined benefit obligation]] and how much is still to be charged as service cost. If the plan's formula is used, the share earned by the end of year $s$ is
 
 > $$\text{Attributed Share} = \frac{B(s)}{B(S)}$$
@@ -29,7 +42,7 @@ Raises in pay don't trigger the exception. They are already in the projected ben
 > An employee joins at 35. The plan pays retiree health costs from age 60 to anyone who has at least 15 years of service on reaching 60. Extra service beyond 15 years adds nothing.
 >
 > > [!answer]-
-> > - Service before 45 doesn't affect the benefit, because leaving at 45 and leaving at 50 both give nothing, and 15 years after 45 is enough.
+> > - The 15 years from age 45 to 60 are enough on their own. Service from 35 to 45 changes neither the amount nor when it is paid, so age 45 is when service first leads to the benefit.
 > > - The benefit is attributed to the 15 years from 45 to 60, so each year bears $1/15$.
 > > - At 50 the obligation includes $5/15$ of the expected value of the benefit.
 > > - At 40 it includes nothing.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:aa64a5c025206f3a8567fcb94e395141e57fa5c5e9d7eda86d38bcf3d262099d
+  content_hash: sha256:6d9972d152ed8c320adeff4fe969a8ba8d8b58e984aa052bc446af3dde172069
   sources: []
   open_findings: 0
   open_critical: 0
@@ -29,7 +29,7 @@ Assets already in the pension fund belong to the plan and aren't shared among cr
 
 The *Pension Protection Act* (2023) added these amounts to the priority:
 
-- [[Special Payments|special payments]] that are due and unpaid
+- [[Funding Rule#Special payments|special payments]] that are due and unpaid
 - whatever is needed to eliminate the plan's unfunded liability or solvency deficiency.
 
 They now rank ahead of most secured lenders. A few claims stay in front, including certain unpaid wages. A court can't approve a CCAA plan or a sale of the assets unless these pension amounts will be paid, or another agreement has been reached for them.

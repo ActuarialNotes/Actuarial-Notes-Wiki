@@ -12,16 +12,16 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 points: 7
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:cbeaea126a7fb30caece4ffd9071fe7325368facc75e8e135ff776218da764c5
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 14, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/statute/90p08"
     - "Ontario Regulation 909 under the Pension Benefits Act, s. 21.1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
     - "Justice Canada, Income Tax Regulations, s. 8517(1), table, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-042.md
 ---

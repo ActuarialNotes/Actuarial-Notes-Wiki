@@ -1,0 +1,65 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1c140986244df4b6cebc8f8a264ad390dda62fa02ce54ae979124244e8ec81f0
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/CPA Canada Handbook.md
+---
+
+The **CPA Canada Handbook** is the collection of accounting and auditing standards for use in Canada, published by the Chartered Professional Accountants of Canada. Its accounting volume contains Canadian generally accepted accounting principles. Pension law refers to it: Ontario requires a pension plan's financial statements and auditor's report to follow it.
+
+## Which part applies
+
+The accounting volume is divided into parts by the kind of entity that is reporting:
+
+| Part | Used by | Standard for pensions |
+| :--- | :--- | :--- |
+| I: IFRS | Publicly accountable enterprises. Private enterprises may choose it | [[IAS 19]] and [[IFRIC 14]] |
+| II: accounting standards for private enterprises | Private enterprises that don't choose IFRS | Its own section on employee future benefits |
+| IV: pension plans | The pension plan itself | Section 4600, *Pension Plans* |
+
+A **publicly accountable enterprise** is an entity, other than a not-for-profit organization, that has debt or shares traded in a public market or is about to. They have used IFRS since January 1, 2011. Securities regulators let companies registered with the U.S. Securities and Exchange Commission use U.S. GAAP instead, where pensions follow [[ASC 715]].
+
+> [!example]- Which standard applies to each of these reports? {Example}
+> 1. A bank listed in Toronto reports on its employees' pensions.
+> 2. A family-owned manufacturer reports on its employees' pensions.
+> 3. The pension plan of the same manufacturer files its yearly financial statements.
+> 4. A railway listed in Toronto and registered with the U.S. regulator reports on its pensions.
+>
+> > [!answer]-
+> > - The bank is publicly accountable, so it uses Part I and IAS 19.
+> > - The manufacturer can use Part II or choose Part I.
+> > - The plan is a separate reporting entity, so its statements follow Part IV, whichever part the employer uses.
+> > - The railway may use IAS 19 or, because it is registered in the U.S., ASC 715.
+
+## Employer's accounts and plan's accounts
+
+The same pension appears in two sets of statements. The employer reports a net liability and an expense. The plan reports the investments it holds and what it owes its members.
+
+Under Section 4600, the plan's investments are at [[Fair Value|fair value]]. The pension obligation of a defined benefit plan is measured with best estimate assumptions and the projected benefit method prorated on services. A plan reports how the obligation changed in the year, but a defined contribution plan doesn't, because it promises no set benefit.
+
+Amendments to Section 4600 took effect for years that begin on or after January 1, 2024. Two matter most to actuaries:
+
+- **[[Annuity Buy-In|Annuity buy-in]].** The contract is measured at the same amount as the obligation it covers, less any amount the insurer may not pay. Before, the two were measured on different bases, and the plan could look better or worse funded just because it bought annuities.
+- **Mergers and splits of plans.** The plan waits for the regulator's approval before it records a transfer of assets and obligations.
+
+> [!example]- How does a buy-in appear in this plan's statements? {Example}
+> A plan has assets of $\$60$ million and obligations of $\$60$ million. It pays $\$21$ million for a buy-in that matches pensions carried at $\$20$ million. There is no doubt about the insurer's ability to pay.
+>
+> > [!answer]-
+> > - The annuity contract is recorded at $\$20$ million, the obligation it covers.
+> > - The $\$1$ million difference is a loss in the statement of changes in net assets, in the year of purchase.
+> > - Assets are $60 - 21 + 20 = \$59$ million against obligations of $\$60$ million.
+> > - The obligation stays on the plan's statements, because the plan still owes the pensions.
+
+## Auditing standards
+
+The Handbook's assurance volume contains the Canadian Auditing Standards. The auditor follows them when using an actuary's figures, along with the [[Actuary and Auditor Relationship|Joint Policy Statement]] agreed with the actuarial profession.
+
+> [!trap] Using the employer's standard for the plan
+> A pension plan sponsored by a public company doesn't report under IAS 19. That standard is for employers. The plan's own statements follow Part IV.

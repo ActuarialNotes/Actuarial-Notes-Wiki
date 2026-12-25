@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:875c7cbab7298031e6f848fb415fa73aa579e13cdefa3522042caeede535bbc3
+  content_hash: sha256:cf336f443a8424b1eccdfb4ec37ede10d0bea0db2de8eb0309c3d0f5a5fef796
   sources: []
   open_findings: 0
   open_critical: 0
@@ -20,7 +20,7 @@ An **expected credit loss** is the average amount a lender or investor will lose
 - $LGD$ is the loss given default, the fraction of the exposure that is not recovered.
 - $EAD$ is the exposure at default, the amount owed when default happens.
 
-The formula assumes the three are independent of each other. The expected loss is a cost of lending, covered by the [[Credit Spread|spread]] charged and by provisions. Capital covers the unexpected loss above it, for which see [[Credit Risk Modeling]].
+The formula multiplies averages, so it assumes that the three do not move together. The expected loss is a cost of lending, covered by the [[Credit Spread|spread]] charged and by provisions. Capital covers the unexpected loss above it, which a [[Credit Risk Modeling|credit risk model]] estimates.
 
 > [!example]- What is the expected loss on a partly drawn loan? {Example}
 > A borrower has drawn $\$12$ million of a $\$20$ million credit line. The lender expects half of the undrawn amount to be drawn before a default. The one-year probability of default is 2%, and the recovery rate is 55%.

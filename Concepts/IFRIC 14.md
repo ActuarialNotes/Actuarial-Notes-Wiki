@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:029e351cad8424b46d3a7641cf8f97385b5a33ce58b0755144bbd56dc6c0127b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/IFRIC 14.md
+---
+
 **IFRIC 14** is the interpretation of [[IAS 19]] that says how much of a pension surplus an employer may show as an asset, and when a legal funding requirement creates an extra liability. IAS 19 limits the asset to
 
 > $$\text{Net Asset} = \min(\text{Surplus},\ \text{Asset Ceiling})$$

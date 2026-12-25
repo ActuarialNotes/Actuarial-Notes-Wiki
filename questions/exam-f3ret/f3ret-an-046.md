@@ -11,11 +11,11 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:a441a5a058402f0eb700bb6e1b5bafeff1006a81bd73b9f16e525a960b251938
+  content_hash: sha256:b17e9a2abeb6dce84533eb56557a971fc5f36c02bd7996659b197f7758a7ecb0
   sources:
     - "Goldburd, Khare, Tevet and Guller, Generalized Linear Models for Insurance Rating, 2nd ed., section 4.3, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 1
@@ -41,7 +41,7 @@ Which model should the plan use?
 
 ## Explanation
 
-The answer is **C**. A forecast is made before the members choose, so the test that matters is the error on members the model hasn't seen, using only what is known by then. Model 3 is wrong for 21% of the 2024 members, less than Models 1 and 2.
+The answer is **C**. A forecast is made before the members choose, so the test that matters is the error on members the model hasn't seen, using only what is known by then. Model 3 is wrong for 21% of the 2024 members, less than Models 1 and 2. The plan can estimate each member's commuted value and salary in advance.
 
 **Why not the others**
 

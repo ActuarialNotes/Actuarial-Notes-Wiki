@@ -44,6 +44,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -523,7 +524,86 @@ def f1ret_2025_q5c(text: str) -> dict:
     return {**out, **{f"{k}_t": f"{out[k]:,.0f}".replace(",", "{,}") for k in ("pvfb0", "pvfb1", "expected", "loss")}}
 
 
+# ─── Solvers: F1FIE Spring 2025 ───────────────────────────────────────────────
+
+def f1fie_2025_q1b(text: str) -> dict:
+    """EAD, PD, LGD and EL of one-year zero-coupon bonds in the Merton asset value model."""
+    assets = table_with(text, "Issuer A", "Issuer E")
+    faces = next(t for t in md_tables(text) if t[1][0].lower().startswith("the face value"))
+    r = _given(text, r"current risk-free rate is ([\d.]+)%") / 100
+    cdf = NormalDist().cdf
+    names, rows = assets[0][1:], []
+    for a, s, f in zip(assets[1][1:], assets[2][1:], faces[1][1:]):
+        v, sigma, k = number(a), percent(s), number(f)
+        d1 = (math.log(v / k) + r + sigma ** 2 / 2) / sigma  # one year
+        d2 = d1 - sigma
+        pd = cdf(-d2)
+        el = k * pd - v * math.exp(r) * cdf(-d1)  # the put's payoff expected at the year's end
+        rows.append({"d1": d1, "d2": d2, "pd": pd, "ead": k, "lgd": el / (k * pd), "el": el, "v": v, "sigma": sigma})
+    line = lambda label, cells: f"| {label} | " + " | ".join(cells) + " |"
+    table = "\n".join([line("", names), "|" + "---|" * (len(names) + 1),
+                       line("$d_1$", [f"{x['d1']:.4f}" for x in rows]), line("$d_2$", [f"{x['d2']:.4f}" for x in rows]),
+                       line("EAD (CAD millions)", [f"{x['ead']:g}" for x in rows]), line("PD", [f"{x['pd']:.2%}" for x in rows]),
+                       line("LGD", [f"{x['lgd']:.2%}" for x in rows]), line("EL (CAD millions)", [f"{x['el']:.3f}" for x in rows])])
+    a = rows[0]
+    return {"table": table, "total": sum(x["el"] for x in rows), "a_v": a["v"], "a_k": a["ead"], "a_d1": a["d1"], "a_d2": a["d2"],
+            "a_pd": a["pd"], "a_lgd": a["lgd"], "a_el": a["el"], "a_rec": 1 - a["lgd"], "a_n1": cdf(-a["d1"]),
+            "a_pv": a["el"] * math.exp(-r), "a_rec_amt": a["ead"] * (1 - a["lgd"]), "big": max(x["pd"] for x in rows)}
+
+
+def f1fie_2025_q2d(text: str) -> dict:
+    """The cross-section proxy spread: the global factor times rating, industry, region and seniority."""
+    factor = {r[0]: r[1] for t in md_tables(text) for r in t}
+    g = percent(factor["Global"])
+    parts = [number(factor[k]) for k in ("BB", "Materials", "North America", "Senior")]
+    bond = _given(text, r"current bond spread of Issuer A is ([\d.]+)%")
+    proxy = 100 * g * math.prod(parts)
+    old = proxy / number(factor["BB"]) * number(factor["BBB"])
+    return {"g": 100 * g, "bb": parts[0], "mat": parts[1], "na": parts[2], "sen": parts[3], "proxy": proxy, "bond": bond,
+            "gap": proxy - bond, "gap_bp": 100 * (proxy - bond), "old": old, "jump": number(factor["BB"]) / number(factor["BBB"])}
+
+
+def f1fie_2025_q10c(text: str) -> dict:
+    """Spot rate duration of the part b bond under the Vasicek parameters the answer to part a uses."""
+    r0 = _given(text, r"current rate is flat at ([\d.]+)% for all maturities") / 100
+    # The question prints its three parameters as a picture: gamma* = 0.4, r-bar* = 5%, sigma = 6%.
+    k, mean, sigma = 0.4, 0.05, 0.06
+    face = _given(text, r"face value of \\?\$(\d+) million")
+    years = {"four": 4}[re.search(r"value of a (\w+)-year [\d.]+% coupon", text).group(1)]
+    coupon = face * _given(text, r"-year ([\d.]+)% coupon payment bond") / 200
+    price = weighted = 0.0
+    for i in range(1, 2 * years + 1):
+        t = i / 2
+        b = (1 - math.exp(-k * t)) / k
+        a = (b - t) * (mean - sigma ** 2 / (2 * k ** 2)) - sigma ** 2 * b ** 2 / (4 * k)
+        value = (coupon + (face if i == 2 * years else 0)) * math.exp(a - b * r0)
+        price, weighted = price + value, weighted + b * value
+    d = weighted / price
+    bonds = {r[0]: number(r[1]) for r in table_with(text, "", "Duration")[1:] if len(r) == 2 and r[0].startswith("Bond")}
+    pick = min(bonds, key=lambda n: abs(bonds[n] - d))
+    return {"price": price, "d": d, "pick": pick, "pick_d": bonds[pick], "move": price * d / 10000, "short": price * d / bonds[pick]}
+
+
+def f1fie_2025_q11d(text: str) -> dict:
+    """The yield of the TIPS' nominal cash flows, bought at par."""
+    real = _given(text, r"Annual coupon \(real\) = ([\d.]+)%") / 100
+    infl = _given(text, r"Annual inflation rate = ([\d.]+)%") / 100
+    face = _given(text, r"Principal \(original face amount\) = \\?\$([\d,]+)")
+    n = int(_given(text, r"market data for the (\d+)-year TIPS"))
+    flows = [face * (1 + infl) ** t * (real + (t == n)) for t in range(1, n + 1)]
+    lo, hi = 0.0, 1.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if sum(c / (1 + mid) ** t for t, c in enumerate(flows, 1)) > face else (lo, mid)
+    return {"y": 100 * lo, "simple": 100 * (real + infl), "cross": 100 * real * infl, "face": face, "n": n,
+            "real": 1 + real, "infl": 1 + infl, "check": (1 + real) * (1 + infl), "total": sum(flows), "last": flows[-1]}
+
+
 SOLVERS = {
+    "f1fie_2025_q1b": f1fie_2025_q1b,
+    "f1fie_2025_q2d": f1fie_2025_q2d,
+    "f1fie_2025_q10c": f1fie_2025_q10c,
+    "f1fie_2025_q11d": f1fie_2025_q11d,
     "f1gb_2025_q3c": f1gb_2025_q3c,
     "f1gb_2025_q9a": f1gb_2025_q9a,
     "f1pc_2025_q7a": f1pc_2025_q7a,

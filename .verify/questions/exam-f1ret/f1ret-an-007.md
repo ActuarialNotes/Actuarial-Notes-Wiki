@@ -27,3 +27,22 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Solved from the stem before the answer was read. The allocation recomputed level by level; part c read against the Agreement, see the finding.
 - sources_checked: 2020 Agreement Respecting Multi-Jurisdictional Pension Plans (Ontario Gazette, vol. 153, issue 24), ss. 3, 5, 8, 10, 11, 13 and 16, sha256:4396347be889ed09c5f392581ac7243f8c7bec565961159d6d5239b1b92c8daf — https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-other
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T00:30Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Part c gives section 5's three tests as the Agreement states them, and sections 5 and 16 are in the Source line.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T00:30Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Part c and the Source line only. Section 5(1): third consecutive fiscal year with fewer, less than 75%, or none. Funding transition read in the transitional rules: the old funding legislation applies until a new valuation report is due. Pro rata rule read in section 16. The answer leaves out the date on which the status is lost, which the question does not ask for. Part a and the ratios in part b recomputed.
+- sources_checked: 2020 Agreement Respecting Multi-Jurisdictional Pension Plans (Ontario Gazette, vol. 153, issue 24), ss. 3, 5, 8, 10, 11, 13 and 16, sha256:4396347be889ed09c5f392581ac7243f8c7bec565961159d6d5239b1b92c8daf — https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-other

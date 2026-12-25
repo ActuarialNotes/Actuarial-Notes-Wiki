@@ -1,14 +1,14 @@
 ---
 id: "cia-f2ret-2025f-q9"
 exam: "Exam F2RET"
-topic: "Pension Expense"
+topic: "Pension Accounting"
 learning_objective: "Accounting standards"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Pension+Expense
+  - Concepts/Pension+Accounting
   - Concepts/ASC+715
   - Concepts/Actuarial+Gain+and+Loss
   - Concepts/Past+Service+Cost
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:baedee6c1745975b488a0c930f60b65c51fa7d51219c6cb38fbae06bee5bbb85
+  content_hash: sha256:3ce2f891eee4ff67c8ba16c5548ba04124f59d12af33e419be4cd949b73c9539
   sources: []
   open_findings: 0
   open_critical: 0

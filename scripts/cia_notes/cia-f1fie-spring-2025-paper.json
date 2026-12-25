@@ -1,0 +1,24 @@
+{
+ "q2a": {
+  "source_sha256": "3651eb252be9b88112ec85981709d70e485a9eebc16c3e5df75082eaba4a9d14",
+  "reviewed": false,
+  "errors": [
+   "A credit default swap can be written on a company as well as a sovereign. The bond here is a corporate one, so the swap would name Issuer A.",
+   "HIJ Life would not be free of credit risk. It would depend on the seller of the swap being able to pay, which is counterparty risk, and it would still bear any loss the swap doesn't cover."
+  ]
+ },
+ "q3c": {
+  "source_sha256": "ee0e65d09d5f215113c43eada31301e7755c3d6f675d0e3049d3e38b73499b17",
+  "reviewed": false,
+  "errors": [
+   "Dynamic hedging also rebalances a finite number of times in practice. What makes a hedge static is that it is set up at the start and then left in place, with little or no rebalancing."
+  ]
+ },
+ "q11c": {
+  "source_sha256": "228fdb4df89cd8762fa11898512c2fa318f09a56fc36b0f068c90ecf90190d9d",
+  "reviewed": false,
+  "errors": [
+   "The annual yield of 6.0092% is not the yield of these cash flows. It takes the tenth root of the total received, as if no coupon were reinvested. The rate that discounts the ten cash flows back to the \\$1,000 paid is 6.60% (part d)."
+  ]
+ }
+}

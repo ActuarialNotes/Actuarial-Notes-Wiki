@@ -1,15 +1,15 @@
 ---
 id: "cia-f1fie-2025s-q12"
 exam: "Exam F1FIE"
-topic: "Model Calibration"
+topic: "Interest Rate Model"
 learning_objective: "Introduction to option pricing theory"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Model+Calibration
   - Concepts/Interest+Rate+Model
+  - Concepts/Model+Calibration
   - Concepts/Bond+Price
 points: 7
 verification:
@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b548292bce7cdf9663d92eaaf542342b113b137343ad2fe66d215751b2f58b3e
+  content_hash: sha256:da4f1cb7495c0344c4252d3368256408f4394a63d7b9966160ea83dadb4e07db
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,6 +39,17 @@ Besides the information listed in your associate's statement, compare one simila
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**A similarity.** Both are one-factor models with a closed formula for the price of a zero-coupon bond, of the form $Z(0,T) = e^{A(0,T) - B(0,T)\,r_0}$. Prices of coupon bonds, and the estimates of the parameters, can therefore be calculated without simulation. In both, the drift pulls the rate back to its long-term mean.
+
+**A difference.** The volatility term. In the Vasicek model it is the constant $\sigma$, whatever the level of the rate. In the CIR model it is $\sqrt{\alpha r_t}$, which shrinks as the rate falls. As a result:
+
+- The Vasicek rate is normally distributed and can become negative.
+- The CIR rate can't become negative, and it stays strictly positive when $2\gamma\bar{r} \ge \alpha$.
+
+Sources: [Privault, Short Rates and Bond Pricing (lecture notes)](https://personal.ntu.edu.sg/nprivault/MA5182/short-rates-bond-pricing.pdf), section 17.1, the Vasicek and Cox-Ingersoll-Ross models.
 
 ## Part b (2 points)
 

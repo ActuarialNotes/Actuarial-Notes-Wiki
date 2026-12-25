@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:664a7b11fb21eb36afd617b58ae5ea9ebddc677699afbae212cfa66db60f4256
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Past Service Cost.md
+---
+
 A **Past Service Cost** is the change in an employer's [[Defined Benefit Obligation|defined benefit obligation]] for service already given, caused by a [[Plan Amendment|plan amendment]] or, under [[IAS 19]], a [[Plan Curtailment|curtailment]]. It is
 
 > $$\text{PSC} = \text{DBO}_{\text{after}} - \text{DBO}_{\text{before}}$$
@@ -36,7 +49,7 @@ Under ASC 715, a straight line over the average remaining service is an accepted
 
 - A pay rise larger than assumed. It is an [[Actuarial Gain and Loss|actuarial loss]], because the obligation already allows for raises.
 - A change in the discount rate or the mortality table. The benefits haven't changed.
-- An improvement for future service only. It raises future [[Current Service Cost|current service cost]].
+- An improvement for future service only. It raises future current service cost.
 
 ## Funding
 

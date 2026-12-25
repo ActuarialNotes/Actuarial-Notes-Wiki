@@ -1,0 +1,68 @@
+---
+id: "f1fie-an-211"
+exam: "Exam F1FIE"
+topic: "Corporate Bond"
+learning_objective: "Fixed-income securities"
+difficulty: hard
+type: multi-part
+bloom: evaluate
+wiki_link:
+  - Concepts/Corporate+Bond
+  - Concepts/Event+Risk
+points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d7456f60b318d3894462bbfcd43ac9923438c82998828178c5f1cf10282f2421
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-211.md
+---
+
+In 2007 BCE agreed to be bought by a group led by the Ontario Teachers' Pension Plan. Its subsidiary Bell Canada was to guarantee about $\$30$ billion of new debt. The shareholders were offered a premium of about 40%. The market value of Bell Canada's debentures fell by about 18%, and they lost their investment-grade rating. No payment on them was missed.
+
+## Part a (2 points)
+
+Explain why the debentures lost value, and why shareholders gained from the same transaction.
+
+### Explanation
+
+A debenture's holder has a fixed claim, so its value can't rise with the company's fortunes but falls when the chance of being paid falls. The guarantee placed $\$30$ billion of further claims on Bell Canada's cash flow without adding assets to support them. The chance of default rose and the likely recovery fell. The market discounted the same coupons and principal at a wider spread.
+
+The shareholders were paid the premium by a buyer who expected to profit, in part by using more debt. The debentureholders were given nothing for the extra risk, so part of the shareholders' gain can be seen as value taken from them.
+
+## Part b (2 points)
+
+The debentureholders argued in court that the plan was unfair to them. The Superior Court of Quebec approved it, holding that they had the rights their trust indentures gave them. State what an insurer should learn from that decision when it buys corporate bonds, and name two terms it should look for in an indenture.
+
+### Explanation
+
+The insurer should rely on what the indenture says, because an expectation that the company will keep its debt low isn't a right. The time to negotiate or to be paid for the risk is before buying.
+
+Any two of these terms would have helped:
+
+- A right to sell the bond back at a fixed price after a change of control or a downgrade.
+- A limit on the debt or guarantees that the issuer may add.
+- A coupon that rises when the rating falls.
+- A promise not to pledge assets to other lenders without giving the bondholders equal security.
+
+## Part c (2 points)
+
+The insurer's credit committee proposes to control this risk by buying only bonds rated A or higher. Assess the proposal and recommend an improvement.
+
+### Explanation
+
+The proposal is weak on its own. A rating describes the issuer as it is now. A company with little debt and steady cash flow can have a high rating and also be an attractive target for a buyout, because it has room to borrow. The Bell Canada debentures were investment grade until the deal.
+
+Better controls act on the event itself:
+
+- Limit the amount held in any one issuer and industry, so that a single event is small for the portfolio.
+- Review holdings for covenants, and require extra spread where there are none.
+- Prefer shorter terms for likely targets, since a given widening costs less.
+
+A sound answer reaches the same view: keep the rating rule as a first filter and add at least one control aimed at events.
+
+Source: Bennett Jones, [BCE: Bondholders and the Oppression Remedy](https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en) (2008), for the facts of the transaction and the decision at that date. The decision was appealed further, and this question concerns the first judgment only.

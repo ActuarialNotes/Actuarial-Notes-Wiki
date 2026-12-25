@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Surplus+Ownership
 points: 9.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:cfec43d4e76ddc860f0a5812ee3fe358a2c0443761a991614c898ab22f70d9cd
-  sources: []
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q10, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q10b and Q10c, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q10d, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
+    - "Income Tax Regulations, C.R.C., c. 945, subsections 8301(6) and (7), 8515(4) and (7), and 8516(2) and (3), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q10.md

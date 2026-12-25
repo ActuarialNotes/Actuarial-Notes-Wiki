@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2e254a8a02efb29480b66042283b8409033a92beb040ce662e3c876853fc0d0f
+  content_hash: sha256:98d04430f18ef8ef3f500f5ea664e19446395798d0d083aff34381c8f6b4fb5c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -43,25 +43,25 @@ verification:
 
 > [!example]- Principal terms {0%}
 >
-> 1. Define principal terms used in [[Financial Product|financial products]] and [[Security (Finance)|securities]]. (A1)
+> 1. Define principal terms used in [[Security (Finance)#Financial products|financial products]] and [[Security (Finance)|securities]]. (A1)
 
 > [!example]- Mathematics, statistics and stochastic calculus {15%}
 >
-> 1. Understand and apply concepts of [[Probability|probability]] and [[Statistics|statistics]] important in [[Mathematical Finance|mathematical finance]]. (C3)
+> 1. Understand and apply concepts of [[Probability|probability]] and [[Statistics|statistics]] important in mathematical finance. (C3)
 > 2. Understand the importance of the [[No-Arbitrage Condition|no-arbitrage condition]] in asset pricing. (B2)
 > 3. Apply the concept of [[Martingale|martingale]] in asset pricing. (C3)
 > 4. Understand and apply [[Itō Calculus|Itô’s integral]] and [[Stochastic Differential Equation|stochastic differential equations]]. (B3)
-> 5. Understand and apply [[Itō Calculus|Itô’s lemma]]. (C3)
+> 5. Understand and apply [[Itō's Lemma|Itô’s lemma]]. (C3)
 > 6. Understand and apply [[Jensen's Inequality|Jensen’s inequality]]. (C3)
 > 7. Assess mathematical considerations for analyzing [[Financial Time Series|financial time series]]. (C5)
-> 8. Understand the importance of the [[Feynman-Kac Theorem|Feynman-Kac theorem]] to [[Diffusion Process|diffusion processes]]. (C3)
+> 8. Understand the importance of the [[Feynman-Kac Theorem|Feynman-Kac theorem]] to [[Stochastic Differential Equation|diffusion processes]]. (C3)
 
 > [!example]- Introduction to option pricing theory {20%}
 >
-> 1. Understand and apply various techniques for analyzing conditional heteroscedastic models, including [[ARCH Model|ARCH]] (autoregressive conditionally heteroscedastic) and [[GARCH Model|GARCH]] (generalized autoregressive conditionally heteroscedastic). (C3)
+> 1. Understand and apply various techniques for analyzing conditional heteroscedastic models, including [[ARCH Model|ARCH]] (autoregressive conditionally heteroscedastic) and [[ARCH Model#The GARCH model|GARCH]] (generalized autoregressive conditionally heteroscedastic). (C3)
 > 2. Perform calculations and evaluate results of [[Risk-Neutral Valuation|option-pricing]] techniques and theory for equity and [[Interest Rate Derivative|interest rate derivatives]]. (C6)
-> 3. Apply the basic concepts of [[Foreign Exchange Market|currency markets]] ([[Purchasing Power Parity|purchase-price parity]], [[Law of One Price|law of one price]], etc.). (B3)
-> 4. Identify differences and implications of [[Risk-Neutral Measure|real-world versus risk-neutral probability measures]]. (B4)
+> 3. Apply the basic concepts of [[Foreign Exchange Market|currency markets]] ([[Foreign Exchange Market#Purchasing power parity|purchase-price parity]], [[Foreign Exchange Market#Law of one price|law of one price]], etc.). (B3)
+> 4. Identify differences and implications of [[Girsanov's Theorem#Real-world and risk-neutral scenario generators|real-world versus risk-neutral probability measures]]. (B4)
 > 5. Understand and apply [[Girsanov's Theorem|Girsanov’s theorem]] in changing measures. (C3)
 > 6. Understand and apply the [[Black-Scholes-Merton PDE]] (partial differential equation). (C3)
 > 7. Identify limitations of the [[Black-Scholes Model|Black-Scholes pricing formula]].
@@ -73,19 +73,19 @@ verification:
 
 > [!example]- Introduction to credit and liquidity risk {20%}
 >
-> 1. Understand events and causes of the [[Global Financial Crisis|2008 global credit crisis]] relating to [[Mortgage-Backed Security|mortgage-backed securities]] (MBS) and [[Credit-Default Swap|credit-default swaps]] (CDS). (B2)
-> 2. Understand the basic concepts of [[Credit Risk Modeling|credit risk modelling]] such as [[Probability of Default|probability of default]], [[Loss Given Default|loss given default]], [[Exposure at Default|exposure at default]], and [[Expected Credit Loss|expected loss]]. (B3)
+> 1. Understand events and causes of the [[Global Financial Crisis|2008 global credit crisis]] relating to [[Mortgage-Backed Security|mortgage-backed securities]] (MBS) and [[Credit Derivative#Credit default swap|credit-default swaps]] (CDS). (B2)
+> 2. Understand the basic concepts of [[Credit Risk Modeling|credit risk modelling]] such as [[Expected Credit Loss#Probability of default|probability of default]], [[Expected Credit Loss#Loss given default|loss given default]], [[Expected Credit Loss#Exposure at default|exposure at default]], and [[Expected Credit Loss|expected loss]]. (B3)
 > 3. Apply and assess [[Credit Risk Modeling|credit-valuation models]]. (B6)
-> 4. Apply and assess the [[Merton Model|Merton asset-value models]] in the context of [[Credit Risk|credit risk]]. (B6)
-> 5. Understand and apply [[Credit-Default Swap|credit-default swaps]]. (C3)
+> 4. Apply and assess the [[Credit Risk Modeling#Structural models|Merton asset-value models]] in the context of [[Credit Risk|credit risk]]. (B6)
+> 5. Understand and apply [[Credit Derivative#Credit default swap|credit-default swaps]]. (C3)
 > 6. Apply and assess mortgage-default models in the valuation of [[Mortgage-Backed Security|mortgage-backed securities]] (B6)
 > 7. Measure and perform marking-to-market [[Counterparty Risk|counterparty credit risk]] in [[Credit Derivative|credit derivatives]]. (C5)
 > 8. Understand the rationale, markets, and risks of [[Structured Finance|structured finance]]. (B4)
 > 9. Compare the use of [[Credit Spread|credit-spread]] measures in [[Portfolio Construction|portfolio construction]]. (C2)
-> 10. Describe risk considerations in [[Investment Grade|investment-grade]] versus [[High-Yield Bond|high-yield bond]] portfolios. (C2)
-> 11. Understand the concept of [[Liquidity Risk|liquidity risk]] and the threat it represents to [[Financial Intermediary|financial intermediaries]] and markets. (B2)
+> 10. Describe risk considerations in [[Corporate Bond#Investment grade and high yield|investment-grade]] versus [[Corporate Bond#Investment grade and high yield|high-yield bond]] portfolios. (C2)
+> 11. Understand the concept of [[Liquidity Risk|liquidity risk]] and the threat it represents to financial intermediaries and markets. (B2)
 > 12. Measure and monitor [[Liquidity Risk|liquidity risk]], using various [[Liquidity Metric|liquidity-measurement tools and ratios]]. (C5)
-> 13. Understand [[Liability-Termination Provision|liability-termination provisions]] such as [[Book-Value Surrender|book-value surrender]] and the impact on a company’s overall liquidity risk. (B3)
+> 13. Understand [[Liability-Termination Provision|liability-termination provisions]] such as [[Liability-Termination Provision#Book-value surrender|book-value surrender]] and the impact on a company’s overall liquidity risk. (B3)
 > 14. Apply [[Liquidity Risk|liquidity risk]] models, including modelling cash flow of various types of assets under various [[Scenario Analysis|scenario analysis]] and time horizons. (D6)
 > 15. Create [[Liquidity Risk Management|liquidity risk management plans]] and procedures, including addressing appropriate product design, investment guidelines, and reporting given a desired liquidity risk level. (C6)
 > 16. Be familiar with [[Rating Agency|rating agency]] expectations for liquidity and the implications for company ratings. (D4)

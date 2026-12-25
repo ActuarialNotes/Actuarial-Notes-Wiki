@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d627a6e4d78e7f608c17ec1c948145590ebb20516fb139bc22f1911b8d2b0ace
+  content_hash: sha256:270d0903a96b5ed637c4fc6c656290af0f10f435782fe7a1acc2268092cd79ac
   sources: []
   open_findings: 0
   open_critical: 0
@@ -88,3 +88,9 @@ Dynamic hedging often requires estimating future values of parameters that are d
 3. Protection (Dynamic hedging offers far more protection than static hedging, given we are rebalancing as frequently as possible).
 
 4. Modeling requirement (Dynamic hedging is hard to maintain and requires a frequent observation on the dynamically hedge's portfolio performance. Static hedging does not require frequent observations on its performance and the market movements).
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Dynamic hedging also rebalances a finite number of times in practice. What makes a hedge static is that it is set up at the start and then left in place, with little or no rebalancing.

@@ -6930,6 +6930,748 @@
      "CIA Rules of Professional Conduct"
     ]
    }
+  },
+  "Exam F2RET": {
+   "cas6c-2014f-q31": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Actuary and Auditor Relationship"
+    ]
+   },
+   "cas6c-2015s-q31": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Accounting Standards"
+    ]
+   },
+   "cp321-an-023": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Retiree Group Benefits",
+     "Benefit Attribution"
+    ]
+   },
+   "f1gb-an-022": {
+    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "f1gb-an-034": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Human Rights Legislation"
+    ]
+   },
+   "f1ret-an-001": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Pension Plan"
+    ]
+   },
+   "f1ret-an-002": {
+    "objective": "Principal terms",
+    "concepts": [
+     "Pension Plan"
+    ]
+   },
+   "f1ret-an-003": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Pension Regulator"
+    ]
+   },
+   "f1ret-an-004": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Pension Regulator"
+    ]
+   },
+   "f1ret-an-005": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Pension Regulator"
+    ]
+   },
+   "f1ret-an-010": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Plan Member Rights",
+     "Vesting"
+    ]
+   },
+   "f1ret-an-013": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Plan Member Rights",
+     "Vesting"
+    ]
+   },
+   "f1ret-an-020": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Marriage Breakdown"
+    ]
+   },
+   "f1ret-an-021": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Marriage Breakdown"
+    ]
+   },
+   "f1ret-an-022": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Marriage Breakdown"
+    ]
+   },
+   "f1ret-an-023": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Plan Member Rights"
+    ]
+   },
+   "f1ret-an-029": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Pension Investment Rules"
+    ]
+   },
+   "f1ret-an-030": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Pension Investment Rules",
+     "Investment Policy Statement"
+    ]
+   },
+   "f1ret-an-035": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Surplus Ownership"
+    ]
+   },
+   "f1ret-an-040": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Surplus Ownership"
+    ]
+   },
+   "f1ret-an-049": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Funding"
+    ]
+   },
+   "f1ret-an-117": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Multi-Employer Plan"
+    ]
+   },
+   "f1ret-an-148": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Actuarial Cost Method"
+    ]
+   },
+   "f1ret-an-155": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Multi-Employer Plan"
+    ]
+   },
+   "f1ret-an-156": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Plan Sponsor"
+    ]
+   },
+   "f1ret-an-157": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Plan Sponsor",
+     "Actuarial Cost Method"
+    ]
+   },
+   "f1ret-an-158": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Plan Sponsor"
+    ]
+   },
+   "f1ret-an-159": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "CIA Rules of Professional Conduct"
+    ]
+   },
+   "f1ret-an-160": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "CIA Rules of Professional Conduct"
+    ]
+   },
+   "f1ret-an-161": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Qualification Standard"
+    ]
+   },
+   "f1ret-an-162": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Qualification Standard"
+    ]
+   },
+   "f1ret-an-163": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Qualification Standard"
+    ]
+   },
+   "f1ret-an-169": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "f1ret-an-173": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
+   "f1ret-an-174": {
+    "objective": "Professionalism and standards of practice relative to plan accounting",
+    "concepts": [
+     "Actuarial Communication",
+     "Standards of Practice"
+    ]
+   },
+   "f2gb-an-001": {
+    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "f2gb-an-002": {
+    "objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
+    "concepts": [
+     "Group Insurance"
+    ]
+   },
+   "f3gb-an-024": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Retiree Group Benefits"
+    ]
+   },
+   "f3pc-an-039": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Responsible Investment",
+     "ESG"
+    ]
+   },
+   "f3ret-an-001": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Annuity Purchase"
+    ]
+   },
+   "f3ret-an-015": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Shared-Risk Pension Plan"
+    ]
+   },
+   "f3ret-an-016": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Shared-Risk Pension Plan"
+    ]
+   },
+   "f3ret-an-019": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "ESG",
+     "Climate Risk"
+    ]
+   },
+   "f3ret-an-020": {
+    "objective": "Pension governance and fiduciary duties",
+    "concepts": [
+     "Climate Risk"
+    ]
+   },
+   "inv101-2026jul-q6": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Investment Policy Statement",
+     "Portfolio Management Process"
+    ]
+   },
+   "inv101-an-005": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Portfolio Management Process"
+    ]
+   },
+   "inv101-an-006": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Portfolio Management Process"
+    ]
+   },
+   "inv101-qfipm-2020f-q10": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Performance Measurement"
+    ]
+   },
+   "inv101-qfipm-2022f-q3": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Performance Measurement"
+    ]
+   },
+   "inv101-qfipm-2023s-q5": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Performance Measurement"
+    ]
+   },
+   "ret101-2026jul-q2": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Investment Policy Statement"
+    ]
+   },
+   "ret101-retda-2023s-q7": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Multi-Employer Plan"
+    ]
+   },
+   "ret201-2025nov-q4": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Accounting Standards",
+     "Annuity Purchase",
+     "IAS 19"
+    ]
+   },
+   "ret201-2025nov-q5": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Plan Amendment",
+     "Past Service Cost",
+     "ASC 715"
+    ]
+   },
+   "ret201-2026mar-q3": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "ASC 715",
+     "Pension Accounting",
+     "Actuarial Gain and Loss"
+    ]
+   },
+   "ret201-retda-2023f-q10": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Accounting Standards",
+     "Plan Curtailment",
+     "IAS 19"
+    ]
+   },
+   "ret201-retda-2024f-q9": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Plan Amendment"
+    ]
+   },
+   "ret201-retdac-2020f-q9": {
+    "objective": "Accounting standards",
+    "concepts": [
+     "Plan Curtailment"
+    ]
+   },
+   "ret201-retrpirm-2022f-q2": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Investment Strategy"
+    ]
+   },
+   "ret201-retrpirm-2024s-q3": {
+    "objective": "Investments and asset allocation",
+    "concepts": [
+     "Investment Strategy"
+    ]
+   }
+  },
+  "Exam F1FIE": {
+   "altam-055": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Guaranteed Minimum Death Benefit"
+    ]
+   },
+   "altam-061": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Death Benefit",
+     "Equity-Linked Insurance"
+    ]
+   },
+   "altam-2023s-q6": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Income Benefit"
+    ]
+   },
+   "altam-2025s-q6": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Income Benefit",
+     "Guaranteed Minimum Withdrawal Benefit"
+    ]
+   },
+   "altam-2026s-q6": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Income Benefit"
+    ]
+   },
+   "cia-f1ila-2025s-q2": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Death Benefit"
+    ]
+   },
+   "cp312-2025nov-q5": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp312-2026mar-q2": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp312-ilalam-2020f-q4": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Dynamic Policyholder Behavior"
+    ]
+   },
+   "cp351-2025nov-q5": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Risk",
+     "Convexity"
+    ]
+   },
+   "cp351-2026mar-q4": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Risk",
+     "Modified Duration",
+     "Convexity"
+    ]
+   },
+   "cp351-ilalam-2020f-q2": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Risk",
+     "Callable Bond"
+    ]
+   },
+   "cp351-ilalam-2023f-q3c": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Embedded Option"
+    ]
+   },
+   "f1ila-an-018": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Accumulation Benefit"
+    ]
+   },
+   "f1ila-an-019": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Accumulation Benefit"
+    ]
+   },
+   "f1ila-an-020": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Accumulation Benefit"
+    ]
+   },
+   "f3ila-an-037": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Basis Risk"
+    ]
+   },
+   "fm-028": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Spot Rate"
+    ]
+   },
+   "fm-102": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Modified Duration"
+    ]
+   },
+   "fm-106": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Immunization",
+     "Convexity"
+    ]
+   },
+   "fm-147": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Immunization"
+    ]
+   },
+   "fm-222": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Forward Rate",
+     "Spot Rate"
+    ]
+   },
+   "fm-331": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Forward Rate",
+     "Spot Rate"
+    ]
+   },
+   "fm-371": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Yield Curve",
+     "Spot Rate"
+    ]
+   },
+   "fm-390": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Convexity"
+    ]
+   },
+   "fm-435": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Callable Bond"
+    ]
+   },
+   "ila101-ilalpm-2022s-q8": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Guaranteed Minimum Withdrawal Benefit",
+     "Embedded Option"
+    ]
+   },
+   "inv101-2026jul-q4": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Fixed Income Portfolio"
+    ]
+   },
+   "inv101-2026mar-q2": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Corporate Bond"
+    ]
+   },
+   "inv101-2026mar-q5": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Fixed Income Portfolio",
+     "Modified Duration"
+    ]
+   },
+   "inv101-qfipm-2021s-q5": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Callable Bond"
+    ]
+   },
+   "inv101-qfipm-2023f-q7": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Fixed Income Portfolio"
+    ]
+   },
+   "inv201-2025nov-q1": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-2025nov-q5": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Dynamic Hedging",
+     "Equity Risk",
+     "Futures Contract",
+     "Forward Contract"
+    ]
+   },
+   "inv201-2026jul-q6": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Delta Hedging",
+     "Volatility",
+     "Hedging"
+    ]
+   },
+   "inv201-2026jul-q7": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Dynamic Hedging",
+     "Option Greeks"
+    ]
+   },
+   "inv201-2026mar-q6": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Delta Hedging",
+     "Volatility",
+     "Option Greeks"
+    ]
+   },
+   "inv201-an-001": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Swaption"
+    ]
+   },
+   "inv201-an-002": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Swaption"
+    ]
+   },
+   "inv201-an-101": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Futures Contract",
+     "Hedging"
+    ]
+   },
+   "inv201-an-102": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Forward Contract",
+     "Futures Contract",
+     "Hedging"
+    ]
+   },
+   "inv201-an-103": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-an-104": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Cap"
+    ]
+   },
+   "inv201-an-105": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Cap",
+     "Interest Rate Floor",
+     "Swap"
+    ]
+   },
+   "inv201-an-106": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Floor",
+     "Embedded Option"
+    ]
+   },
+   "inv201-an-107": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Interest Rate Floor",
+     "Interest Rate Cap"
+    ]
+   },
+   "inv201-an-108": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Forward Contract"
+    ]
+   },
+   "inv201-an-215": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Equity Risk",
+     "Dynamic Hedging",
+     "Futures Contract"
+    ]
+   },
+   "inv201-an-216": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Basis Risk"
+    ]
+   },
+   "inv201-an-217": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Basis Risk"
+    ]
+   },
+   "inv201-qfiqf-2021f-q11": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Delta Hedging",
+     "Option Greeks"
+    ]
+   },
+   "inv201-qfiqf-2021f-q12": {
+    "objective": "Guaranteed investment products and annuities",
+    "concepts": [
+     "Static Hedging",
+     "Equity Risk",
+     "Option Greeks"
+    ]
+   },
+   "inv201-qfiqf-2023f-q7": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Volatility",
+     "Delta Hedging",
+     "Hedging"
+    ]
+   },
+   "inv201-qfiqf-2023s-q11": {
+    "objective": "Derivatives and hedging",
+    "concepts": [
+     "Volatility Forecasting",
+     "Equity-Linked Insurance"
+    ]
+   }
   }
  }
 }

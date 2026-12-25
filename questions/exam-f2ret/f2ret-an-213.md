@@ -1,0 +1,45 @@
+---
+id: "f2ret-an-213"
+exam: "Exam F2RET"
+topic: "Insolvency Legislation"
+learning_objective: "Pension governance and fiduciary duties"
+difficulty: medium
+type: multiple-select
+bloom: understand
+wiki_link:
+  - Concepts/Insolvency+Legislation
+  - Concepts/Trust+Law
+answer: "A, C, D"
+points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:16eef7371b3bd75dc4b68d227e87520aacb971636385403b0024f74ee083ce39
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2ret/f2ret-an-213.md
+---
+
+An insolvent manufacturer owes \$80 million and administers an underfunded Ontario pension plan. It obtains a court order under the *Companies' Creditors Arrangement Act* (CCAA). Which statements are correct? Select all that apply.
+
+- A) The order can stop creditors from collecting while the company prepares a plan.
+- B) The creditors of the company can claim the assets already held in the pension trust.
+- C) The court may let a new lender rank ahead of existing secured creditors.
+- D) A plan of arrangement needs a majority in number of each class of creditors, holding two thirds of the value of its claims.
+- E) The *Pension Benefits Act* prevails over the CCAA when the two conflict, because pensions are a provincial matter.
+
+## Explanation
+
+- **A** is correct. The stay gives the company time to restructure.
+- **C** is correct. This is interim, or debtor-in-possession, financing. The court can give the lender's charge priority.
+- **D** is correct. Both tests are counted among the creditors in the class who vote.
+
+**Why not the others**
+
+- **B** is wrong. Assets in the pension trust belong to the plan. The employer's creditors have no claim to them.
+- **E** is wrong. Where a federal insolvency statute and a provincial statute conflict, the federal one prevails. In *Indalex* the Supreme Court of Canada put the court-ordered loan ahead of Ontario's deemed trust.
+
+Source: [Companies' Creditors Arrangement Act](https://laws-lois.justice.gc.ca/eng/acts/C-36/), sections 6, 11.02 and 11.2; Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([docket 34308](https://www.scc-csc.ca/cases-dossiers/search-recherche/34308)).

@@ -9,9 +9,8 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Audited+Financial+Statement
-  - Concepts/Audited+Financial+Report
-  - Concepts/Pension+Expense
-  - Concepts/Other+Comprehensive+Income
+  - Concepts/Pension+Accounting
+  - Concepts/Comprehensive+Income
   - Concepts/Plan+Administrator
 points: 8
 verification:
@@ -19,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:08885484a1ce7d76d4f0aedf94634a7696ea0d1e11acac837ec23cb9d956507c
+  content_hash: sha256:eead2b9a5efd234397a3aa778374932a95f47d5d601af5f13c7fcf5ce539692c
   sources: []
   open_findings: 0
   open_critical: 0

@@ -1,14 +1,14 @@
 ---
 id: "cia-f2ret-2025f-q1"
 exam: "Exam F2RET"
-topic: "Plan Settlement"
+topic: "Plan Curtailment"
 learning_objective: "Accounting standards"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Plan+Settlement
+  - Concepts/Plan+Curtailment
   - Concepts/Past+Service+Cost
   - Concepts/Plan+Amendment
   - Concepts/Employment+Termination+Benefit
@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7038a4c5f23da562267002251d35591de0a19df303ab6308eaf70aa4f3ec9925
+  content_hash: sha256:666f182b926d3f101e7c2e2a60bf23d43221dce414ab21db897d52a74c07ca10
   sources: []
   open_findings: 0
   open_critical: 0

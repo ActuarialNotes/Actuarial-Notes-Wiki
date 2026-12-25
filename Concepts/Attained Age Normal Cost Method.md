@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:8487377b1997c56db2f44365d0452f84287144d37cbc9525d8d1030bc100ad7b
+  content_hash: sha256:870dcfdb8707c4d4070ffe3b9e4da9b97aefe368a8bbdaaaaf4eceafc34c20c6
   sources:
     - "Winklevoss, Pension Mathematics with Numerical Illustrations, 2nd ed. (Pension Research Council), ch. 10, pp. 142-147, sha256:74fba6d0b52a402134af346bf0d254c1ecdecbb8cbe20a8f29ee77e7f7e6c10e — https://pensionresearchcouncil.wharton.upenn.edu/wp-content/uploads/2015/09/0-8122-3196-1-10.pdf"
   open_findings: 1
@@ -39,7 +39,7 @@ In later years, the method spreads whatever is not yet covered by the assets and
 - $F$ is the plan's assets.
 - $U$ is the balance still to be paid on the past service liability, from its original schedule.
 
-A [[Actuarial Gain and Loss|gain or loss]] changes $F$ and so changes $k$. It doesn't change $U$, which is why the liability is called frozen.
+A [[Actuarial Gain and Loss|gain or loss]] changes $F$ and so changes $k$. It doesn't change $U$, which is why the liability is called frozen. Some texts, such as Winklevoss's *Pension Mathematics*, use the name attained age method for a calculation done member by member, and call this group version the **frozen attained age method**.
 
 ## Comparison of the frozen and aggregate methods
 

@@ -2,11 +2,11 @@
 aliases:
   - Portability Option
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:e1eee065394faff58954058aa137b00c109a1456fee4b3714c2b055f57b20d25
+  content_hash: sha256:9301b9f06e291ec469fb79af65d771b5c9f9484494b2a8d336977b0f93b4068b
   sources:
     - "CIA, Standards of Practice (revised April 1, 2026), 3530 and 3540, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
     - "Ontario, R.R.O. 1990, Regulation 909, s. 19, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
@@ -36,7 +36,9 @@ Section 3500 of the [[Canadian Institute of Actuaries (CIA)|CIA's]] Standards of
 
 > $$v_{\text{CV}}^{(n)} = (1+i_1)^{-\min(n,\,10)}\,(1+i_2)^{-\max(n-10,\,0)}$$
 
-The first rate applies only to the first 10 years from the calculation date, so the annuity at $r$ is valued at the ultimate rate. Mortality is a prescribed Canadian pensioner table projected with a prescribed improvement scale, and an indexed pension is valued at rates reduced for the expected indexing.
+The first rate applies only to the first 10 years after the valuation date. When the pension starts 10 or more years away, the annuity at $r$ is valued entirely at the second rate. When it starts sooner, the payments in the rest of the 10 years are valued at the first rate. Mortality is a prescribed Canadian pensioner table projected with a prescribed improvement scale, and an indexed pension is valued at rates reduced for the expected indexing.
+
+The pension is normally valued from the normal [[Retirement Age|retirement age]]. The exception is a member who can choose an earlier start on terms worth more than the actuarial equivalent. The standards then assume a 50% chance of retiring at the age that gives the highest commuted value, and a 50% chance of retiring at the earliest age with an unreduced pension (paragraph 3530.06).
 
 The commuted value is not the solvency liability. A solvency or wind-up valuation may value retirees at annuity purchase rates, so a question that gives both bases expects them kept apart.
 
@@ -64,7 +66,7 @@ The Income Tax Act caps the amount that moves tax-free to a locked-in [[Register
 
 > $$T_{\text{now}} = TR \times CV_x$$
 
-- $TR$ is the plan's transfer ratio, its solvency assets over its solvency liabilities, capped at 1.
+- $TR$ is the plan's transfer ratio, its solvency assets over its solvency liabilities, with adjustments set by the regulation, capped at 1.
 
 > [!example]- How much of this commuted value can be locked in tax-free, and how much can the plan pay at once? {Example}
 > A member aged 48 terminates from an Ontario plan with a pension of $\$40{,}000$ a year from 65. The illustrative prescribed rates are 2.5% for 10 years and 3.0% thereafter, and the annuity factor at 65 is 16.44. The plan's transfer ratio is 0.90, and the prescribed transfer factor for a member under 50 is 9.0.

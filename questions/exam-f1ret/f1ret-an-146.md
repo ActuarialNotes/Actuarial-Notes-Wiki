@@ -14,12 +14,12 @@ points: 1
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:2e720d5b60a029a00d329ed322b3ddfb3fd2c9a26fa8c4dc2c9a8cff2d6d5ee4
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:cb002a3579304b1e2036e04121e27801863990994216c560b28770257fd48229
   sources:
     - "SOA, Exam RET 201 curated past exam solutions, RETFRC Spring 2023 Q5, pp. 39-40 (aggregate), sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/f1ret-an-146.md
 ---
@@ -41,6 +41,6 @@ The answer is **C**. The rate $k$ solves: benefits = assets + $k$ × future pay,
 - **B** counts the growth in the assets and forgets that the value of the benefits also grows with interest.
 - **D** treats a deficit as a separate item. The rate already includes it.
 
-Closing the plan matters when experience is *not* as assumed. A loss is then spread over a shrinking amount of future pay, so the same loss moves the rate by more each year. Open plans also get relief from new members, whose own cost is often below the group's rate.
+Closing the plan matters when experience is *not* as assumed. As the members near retirement, a loss is spread over a shrinking amount of future pay, so the same loss moves the rate by more each year. Open plans also get relief from new members, whose own cost is often below the group's rate.
 
 Source: Actuarial Notes, *Aggregate Cost Method*.

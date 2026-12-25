@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:0c01203ff80e34e285b955e306c013af6489f3fc954cf937340258a47da645d9
+  content_hash: sha256:4a61a5db85ad00312a3bef2a91a649e97ee811491746f4917a2fb6d8cd29ae91
   sources:
     - "Ontario, R.R.O. 1990, Regulation 909, ss. 7.0.2, 7.0.3 and 8, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
     - "Pension Benefits Standards Regulations, 1985 (Canada), s. 9(5), sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
@@ -41,7 +41,7 @@ A single-employer plan that wants the holiday to continue in later years has its
 ## Other rules
 
 - **Federal plans** have a similar test in section 9 of the *Pension Benefits Standards Regulations, 1985*. The reduction can't exceed the going-concern excess, or the solvency assets above 1.05 times the solvency liabilities.
-- **Québec plans** need assets above their liabilities plus the target [[Stabilization Provision|stabilization provision]] and 5 more percentage points.
+- **Québec plans** must pass two tests. On a funding basis, assets must be at least the liabilities plus the target [[Stabilization Provision|stabilization provision]] and 5 more percentage points. On a solvency basis, assets must be at least 105% of the liabilities.
 - **The plan's own text** can forbid a holiday or require contributions at a fixed rate. If it does, the law's permission doesn't help.
 - **Notice.** An Ontario administrator must tell members and others about the reduction (Regulation 909, section 8).
 

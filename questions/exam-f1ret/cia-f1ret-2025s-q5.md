@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Actuarial+Gain+and+Loss
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:08e3b5eaadd283337453f1de7693eaa18978043588a71a0ff82e34d8f611f687
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q5, pp. 10-12, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"

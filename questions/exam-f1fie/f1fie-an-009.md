@@ -1,0 +1,43 @@
+---
+id: "f1fie-an-009"
+exam: "Exam F1FIE"
+topic: "Foreign Exchange Market"
+learning_objective: "Introduction to option pricing theory"
+difficulty: easy
+type: free-entry
+bloom: apply
+wiki_link:
+  - Concepts/Foreign+Exchange+Market
+answer: "1.33"
+points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e52982fac7b316980be021050a75563ba55ecc0a43d13acaa44a615bd2274d40
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-009.md
+---
+
+The exchange rate is 1.4000 Canadian dollars per euro. Inflation is expected to be 1.8% a year in Canada and 3.2% a year in the euro area.
+
+Calculate the exchange rate in 4 years under relative purchasing power parity, in Canadian dollars per euro. Give the answer to 2 decimal places (for example, 1.23).
+
+## Explanation
+
+The rate moves with the ratio of the two price levels, with the domestic inflation rate in the numerator:
+
+$$S_4 = 1.4000\left(\frac{1.018}{1.032}\right)^4 = \mathbf{1.33}$$
+
+Prices rise faster in the euro area, so the euro loses value against the Canadian dollar.
+
+**Common wrong entries**
+
+- **1.48** has the ratio upside down, which makes the currency with the higher inflation stronger.
+- **1.38** is the rate after one year.
+- **1.50** uses Canadian inflation alone.
+
+Source: worked from the definition of relative purchasing power parity. The figures are illustrative.

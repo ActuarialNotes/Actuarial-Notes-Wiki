@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Real+Estate
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:a596197923bf47f40e8f61fca4db813c3d33259ef6e27b6e2a129a8d71da996b
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q2, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
@@ -25,7 +25,7 @@ verification:
     - "CIA, F1RET June 2025 sample solutions (written), Q2, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
     - "Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016), pp. 19, 55-56 and 83-85, sha256:48299317cc405120ddcde6f3823eb2d290dd29ae94974b5e721b80581e4f95dd — https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf"
     - "CIA, Educational Note 220174, Setting the Accounting Discount Rate Assumption (December 2020), section 2, sha256:12b0446427564068f323022ae99bf37f14c86b40e35b3826b13e68ece8577cca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35779&fid=15959"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q2.md
 ---

@@ -2,11 +2,11 @@
 aliases:
   - Retirement Funding Alternative
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:cd5837c11fdb341c5f87b670e9f54ed52521ca8e0ac492493fe9a50c3edbc58a
+  content_hash: sha256:960102a33d7326810e02a7fc6fea63e58355735a28d2753df282abb7365227f4
   sources:
     - "Justice Canada, Income Tax Act, 20(1)(r), 56(1)(x), 207.5(1), 207.7, 207.71 and 248(1) \"retirement compensation arrangement\", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, Retirement Compensation Arrangements guide, refundable tax and distributions, sha256:188bc71cadd78954e20ed7849bb0108205842fb74e36657155e88eb5729de857 — https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html"
@@ -31,7 +31,7 @@ and the executive plan pays the rest:
 
 > $$B^{\text{SERP}} = B^{\text{total}} - B^{\text{reg}}$$
 
-A registered or qualified plan earns its tax deferral within limits, so a career-pay formula applied to an executive's salary soon exceeds the cap. Without a top-up, the executive's replacement ratio would be far below the rest of the workforce's. Executive plans are also used to attract mid-career hires with extra service credits, to reward retention through stricter vesting, and to tie retirement pay to bonuses.
+A registered or qualified plan earns its tax deferral within limits, so a formula based on pay, applied to an executive's salary, soon exceeds the cap. Without a top-up, the executive's replacement ratio would be far below the rest of the workforce's. Executive plans are also used to attract mid-career hires with extra service credits, to reward retention through stricter vesting, and to tie retirement pay to bonuses.
 
 > [!example]- What are the total pension, the registered plan's part and the SERP benefit for this executive? {Example}
 > An executive retires with 25 years of service and final average earnings of $\$400{,}000$. The company's pension formula is 2% of final average earnings per year of service, and the registered plan may pay at most an illustrative $\$3{,}800$ a year per year of service.
@@ -47,14 +47,14 @@ A registered or qualified plan earns its tax deferral within limits, so a career
 
 The sponsor's main design decision is the **funding alternative**, the choice between paying benefits as they fall due and setting money aside, and how securely. The alternatives are:
 
-1. **Pay as you go (book reserve).** The employer promises the benefit and pays it from operating cash when due. The company keeps the money, gets its tax deduction only when benefits are paid, and books an accounting liability. The member is an unsecured creditor and loses the benefit if the employer fails or a new owner refuses to pay.
+1. **Pay as you go (book reserve).** The employer promises the benefit and pays it from operating cash when due. The company keeps the money, gets its tax deduction only when benefits are paid, and books an accounting liability. The member is an unsecured creditor and can lose the benefit if the employer fails or a new owner refuses to pay.
 2. **Rabbi trust (U.S.).** A trust holds assets for the benefits but leaves them reachable by the employer's creditors in insolvency. The member is not taxed until paid, and the trust protects only against a change of heart or of control.
 3. **Secular trust (U.S.).** The trust protects the assets from creditors as well, but the member is taxed when the benefit vests, before it is paid.
 4. **Retirement compensation arrangement (Canada).** The employer's contributions are deductible when made, but 50% of every contribution and of the investment income is remitted as a refundable tax. The Canada Revenue Agency holds it without interest and refunds $\$1$ for every $\$2$ of benefits paid. The benefit is secured and the member is taxed only on receipt.
-5. **Letter of credit.** An RCA can hold a bank's letter of credit that pays the benefits if the employer defaults, instead of assets. The employer pays the bank's annual fee, so security is bought for a small fraction of the cost of funding. No refundable tax is due on a fee paid on or after March 28, 2023 if the plan's main purpose is to pay periodic pensions that supplement a registered pension plan; [[Retirement Compensation Arrangement|before that date]], it applied to the amounts paid into the RCA for the fee.
-6. **Other routes.** An individual pension plan (IPP) registers a DB plan for one owner-manager and can deduct more than an RRSP at older ages. Some employers fund through corporate-owned life insurance, or raise the registered plan's benefit to the tax maximum before topping up.
+5. **Letter of credit.** An RCA can hold a bank's letter of credit that pays the benefits if the employer defaults, instead of assets. The employer pays the bank's annual fee, so it buys security without setting the money aside. No refundable tax is due on a fee paid on or after March 28, 2023 if the plan's main purpose is to pay periodic pensions that supplement a registered pension plan; [[Retirement Compensation Arrangement|before that date]], it applied to the amounts paid into the RCA for the fee.
+6. **Other routes.** An individual pension plan (IPP) registers a small DB plan, usually for an owner-manager or a few key people, and can deduct more than an RRSP at older ages. Some employers fund through corporate-owned life insurance, or raise the registered plan's benefit to the tax maximum before topping up.
 
-The RET-301 readings judge each alternative from three sides. For the sponsor the questions are the cash cost, the timing of the tax deduction, the accounting and the governance. For shareholders they are the use of capital and the effect on the balance sheet. For the member they are the security of the promise and the timing of personal tax.
+The RET 301 syllabus asks for the alternatives to be judged for the plan sponsor, shareholders and participants. For the sponsor the questions are the cash cost, the timing of the tax deduction, the accounting and the governance. For shareholders they are the use of capital and the effect on the balance sheet. For the member they are the security of the promise and the timing of personal tax.
 
 ## Tax drag in a retirement compensation arrangement
 
@@ -76,7 +76,7 @@ The refundable tax comes back as benefits are paid, so the cost of an RCA is the
 > > - In the RCA the total grows at 3%, so the contribution needed is $1{,}000{,}000 / 1.03^{10} = \$744{,}094$.
 > > - The contribution is deductible, so its after-tax cost is $744{,}094 \times 0.73 = \$543{,}189$.
 > > - Funding through the RCA costs about $\$67{,}700$ more, or 14%, because the RCA's money is effectively taxed at 50% on its returns while the company's own money is taxed at 27%.
-> > - At retirement the RCA holds $\$500{,}000$ of investments and $\$500{,}000$ of refundable tax. The extra cost buys the executive security, and a letter of credit buys similar security for less.
+> > - At retirement the RCA holds $\$500{,}000$ of investments and $\$500{,}000$ of refundable tax. The extra cost buys the executive security. A letter of credit can cost less, depending on the bank's fee.
 
 > [!trap] Rabbi trust versus secular trust
 > A rabbi trust keeps the member's tax deferral but not protection from the employer's creditors. A secular trust gives the protection but triggers tax early. An answer that gives a rabbi trust both has the two confused.

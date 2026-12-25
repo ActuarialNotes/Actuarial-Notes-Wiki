@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:a9cb591babbaca801ca200a67d068e673e8137d4934fe208fb0630c2495dd5b4
+  content_hash: sha256:e54bb10e96c68c8a7313f0b5a7c6bf504b6558826dc23e7b33fdb8b1b69b37d2
   sources:
     - "CIA, Frequently Asked CPD Questions, questions 1 to 31, sha256:418b1426ddf03de37f1a4cbbaba6b025f44b2ede10eda732e13300ac9409535b — https://www.cia-ica.ca/being-a-member/professional-development-for-actuaries/frequently-asked-cpd-questions/"
     - "CIA, Rules of Professional Conduct (January 2024, document 223164), Rule 2, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
@@ -42,7 +42,7 @@ As its website stated in December 2026, the CIA asks all members for:
 - a professionalism module every two years
 - a compliance statement every year
 
-Members who are full-time students or are still writing exams can be deemed compliant, but they still take the module. Exemptions on application include retirement and special circumstances such as a long family leave. Around 3% of filers are audited each year.
+Members who are full-time students or are still writing exams can be deemed compliant, but they still take the module. Exemptions on application include retirement and special circumstances such as a long family leave. A member must be able to support the activities they recorded if asked to in a CPD audit.
 
 > [!example]- Does this member comply? {Example}
 > A member recorded 34 hours in 2025, of which 9 were guided, and 50 hours in 2026, of which 18 were guided. She took the professionalism module in 2025.

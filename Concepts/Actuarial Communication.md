@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:ad3efaf5a9bd078d2b38a6287a159dfb56956ca4583c97e1d9c8542b18a30850
+  content_hash: sha256:c6849321758898432db21646e3c228b08e10c63770e3e2dc61d75d17eb4ac3be
   sources:
     - "ASOP No. 41, Actuarial Communications (December 2010), 2.1, 2.2, 3.2 to 3.4, sha256:7b3cb1144736290c1a53075f869c8b6514af8c5c24008798e1449a6d9dce1999 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop041_120.pdf"
     - "CIA, Standards of Practice (revised April 1, 2026), 1700, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
@@ -42,6 +42,22 @@ For model work, [[ASOP 56 - Modeling (ASB - 2019)|ASOP No. 56]] adds its own req
 > > - Excluding the variable was marketing's choice, not the actuary's, and that should be disclosed.
 > > - The information date (30 June 2025) and the uncertainty (how stable the lift is and what the model cannot see) are missing.
 > > - For the business audience, it also needs the consequence: which customers' premiums rise or fall, by how much, and the expected change in loss ratio.
+
+## Reports in Canada
+
+Section 1700 of the CIA's [[Part 1000 of the CIA Standards of Practice - General (CIA - 2026)|Standards of Practice]] covers reports in Canada. An *external user* is anyone who uses the work other than the actuary's client or employer. A report to an external user should (paragraph 1710.01):
+
+- describe the work, its purpose and its users, and say that it may not suit another purpose
+- say whether the work follows accepted actuarial practice in Canada, and disclose any deviation
+- describe the methods and each material assumption, with the reason for the assumption and any margin in it
+- explain any change in assumptions or methods since the last periodic report
+- disclose the model's limitations, any subsequent event left out and any reservation
+- give an opinion on the assumptions and methods, and on the results
+- name the actuary, and be signed and dated.
+
+A report to an internal user can be shorter, or even oral. It must at least disclose new or changed assumptions and methods with the reason, any reservation, any deviation from accepted practice, and who the actuary is (paragraph 1720.04).
+
+Section 3260 of the [[Standards of Practice - Pensions (CIA - 2026)|pension standards]] adds to this for a pension plan's funding report. The report describes the data, the tests of the data, the assets and the plan's terms, and gives the funded status and the date of the next valuation. For most registered plans, it also shows the effect of a discount rate that is 1.0% lower. It ends with four statements of opinion in a set order: the membership data, the assumptions, the methods, and conformity with accepted actuarial practice in Canada (paragraph 3260.15).
 
 ## Communicating to a technical audience
 

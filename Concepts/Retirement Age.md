@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:bd1d487cf4a62cf604dac9801dd2af454fb219900e05eedc1cba5df1609571d1
+  content_hash: sha256:694122b54fe5259b50a0f83543877dd0790f487f481d2008472de7cac0e7652b
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 35 and 41, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
     - "Pension Benefits Standards Act, 1985 (Canada), s. 16, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
@@ -40,7 +40,7 @@ A pension that starts early is paid for longer and has less time to earn interes
 > > [!answer]-
 > > - The smallest pension allowed is $24{,}000(0.75)(13.0)/14.6 = \$16{,}027$ a year.
 > > - The plan pays $24{,}000(1 - 0.25) = \$18{,}000$ a year.
-> > - The plan pays more than the minimum, so the member has a [[Subsidized Benefit|subsidized]] early pension worth $(18{,}000 - 16{,}027)(14.6) = \$28{,}806$.
+> > - The plan pays more than the minimum, so the member has a [[Subsidized Benefit|subsidized]] early pension. The subsidy is worth $18{,}000(14.6) - 24{,}000(0.75)(13.0) = \$28{,}800$.
 
 See [[Early Retirement]] for how plans set these reductions.
 

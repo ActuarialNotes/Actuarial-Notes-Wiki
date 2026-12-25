@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Pension+Adjustment
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:8f02670201d81862cc0575c0f35922ae99e37b16e92168ff9d07b5fad283f172
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:55ed63d42e998b225f2097078313a3d19bb458f5a789ddaa917ee8c36b50ffb3
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q8, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q8a and Q8b, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -61,13 +61,6 @@ An employer in a developing nation is offering a defined benefit (DB) pension to
 ## Part a (2 points)
 
 Calculate the unit credit actuarial liability for an active plan member at age 61 with 16 years of service as of the valuation date of December 31, 2024. Please use the "F1RET Q8a" tab in the Excel sheet to provide your answer.
-
-| Table 1: Plan provisions |  |
-|---|---|
-| Normal retirement age (NRA) | 65 |
-| Retirement benefit at NRA | \$35 dollars per month for each year of service |
-| Early retirement age | 61 |
-| Early retirement benefit |  |
 
 ### Explanation
 

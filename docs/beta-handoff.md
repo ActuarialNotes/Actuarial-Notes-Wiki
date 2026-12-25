@@ -6,7 +6,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Done on this branch
 
-- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB and F3RET.
+- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET and F3RET.
 - The question bank downloads one exam at a time (`quiz/src/lib/questionBanks.ts`, `questionIndex.ts`,
   `parsedQuestions.ts`).
 
@@ -19,8 +19,8 @@ item here when it is done, and delete the file when none is left.
 
 ## Next, in order
 
-1. **The other CIA papers**, at most four exams at once: F1RET, F2RET and F1FIE
-   (being written or checked), then F2FIE and the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
+1. **The other CIA papers**, at most four exams at once: F2RET, F1FIE and F2FIE
+   (being written or checked), then the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
    three questions a concept (borrow through `scripts/shared_questions.json`, then write), then a fact
    check by an agent that wrote none of it. `publication_readiness.py --beta <exam>` counts what is left.
 2. **Exam 6U**: fact check paused at 275 of 372. Open majors: `cas6u-2015s-q17`, `cas6u-2015s-q20`
@@ -30,7 +30,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Checking the CIA papers: answers to doubt
 
-F1RET 4e, 6c, 7c, 7d(i), 9d. F2RET 1a, 1d(ii), 7c(i), 7d, 8c(ii). F3RET 1c, 4e(i), 6d(ii), 7a.
+F2RET 1a, 1d(ii), 7c(i), 7d, 8c(ii).
 Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 
 ## For a person to read
@@ -54,7 +54,7 @@ Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 - F1PC Q8(c): the participant's ULAE column, typed beside the question's table, is not shown
   (`FILLED_ABOVE` in `cia_extract.py`). F1PC is read by the older reader and is verified, so fixing it
   means checking Q8 again.
-- F2GB Q6, F3RET Q4(d), and F1RET Q5 and Q9 (tables whose rows ran together, 25 Dec) were laid out by hand after conversion: don't apply a fresh
+- F2GB Q6, F3RET Q4(d), and F1RET Q5, Q8 and Q9 (tables the converter broke or repeated, 25 Dec) were laid out by hand after conversion: don't apply a fresh
   regeneration to those files, which would undo it. The converter splits a bulleted list and a table's
   last row on F2GB Q6, and drops labels beside the table (survival 99%, EPV 101.64) on F3RET Q4(d).
 - Errors in participants' answers with no note yet: F1PC Q4, Q7, Q10; F2PC Q2, Q3. F3PC Q8 prints the

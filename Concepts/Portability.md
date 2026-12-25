@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:49acea153716b32726dda5aa5e204a19293f91721ac9f116b9e2116f5c7efc88
+  content_hash: sha256:de4ae4e0339ab5a795fe5ecceb25ca599a0645bb3de86513b7e33dcba2653366
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 42, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
     - "Ontario, R.R.O. 1990, Regulation 909, s. 19, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
@@ -49,7 +49,7 @@ The plan must pay the rest, with interest, within five years. It can pay sooner 
 > > [!answer]-
 > > - The first payment is $220{,}000(0.88) = \$193{,}600$.
 > > - The balance of $\$26{,}400$ is paid within five years, with interest.
-> > - The departure has left the funded position of the remaining members unchanged, because the member took 88% of the liability and 88% of the assets behind it.
+> > - The plan has paid 88% of the value and still owes the other 12%, so the member leaves with no more today than the transfer ratio allows.
 
 ## The tax limit
 

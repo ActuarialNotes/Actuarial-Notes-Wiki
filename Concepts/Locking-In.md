@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:76bd57eff9212b41423a2759f900006d15c45b7940ce29b2f7fff068b165d39f
+  content_hash: sha256:2dd231f3279b11c7d31abf4bb4916c9b018df69480f0d1d37fcc4567b46e96c1
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 37, 49, 50 and 67, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
     - "Ontario, R.R.O. 1990, Regulation 909, unlocking schedules, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
@@ -44,7 +44,7 @@ Ontario allows money out of a locked-in account in these cases:
 - The amount is small. From age 55, an owner whose locked-in accounts add up to less than 40% of the YMPE can withdraw everything.
 - An illness or disability is likely to shorten the owner's life to less than two years.
 - The owner has been a non-resident for at least two years.
-- The owner faces hardship, such as medical costs or eviction. Withdrawals are limited to half of the YMPE in each case.
+- The owner faces hardship, such as medical costs or eviction. For medical costs or eviction, the limit is half of the YMPE, or the costs if they are lower. The limit is 5% of the YMPE for first and last months' rent, and half of the YMPE less 75% of expected income for an owner on a low income.
 - Up to half of the money transferred into a newer LIF can be withdrawn once.
 
 > [!example]- Can this owner cash out his account? {Example}

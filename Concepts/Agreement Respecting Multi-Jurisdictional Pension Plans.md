@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:c629434f96f1887534c8b0085f0e5244ef667ece059c718d463c604bc2bf2696
+  content_hash: sha256:06c48b3285189f2d993b7be1bf74d003d7800b1d63ac09597b57dd1782d14192
   sources:
     - "2020 Agreement Respecting Multi-Jurisdictional Pension Plans (Ontario Gazette, vol. 153, issue 24), ss. 3, 5, 6, 8, 9, 10, 13, 19 and Schedule B, sha256:4396347be889ed09c5f392581ac7243f8c7bec565961159d6d5239b1b92c8daf — https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-o"
   open_findings: 1
@@ -60,7 +60,7 @@ A plan that provides only defined contribution benefits doesn't need this step, 
 
 ## When the major authority changes
 
-If another jurisdiction comes to have the most active members, supervision can move to its regulator. The plan keeps the old funding rules until its next valuation report is due, and has five years to bring investments into line with the new law (section 8). The [[Pension Benefits Guarantee Fund]] still covers only Ontario benefits, whichever regulator is in charge (section 9).
+The regulator can change as members move. The major authority loses its role when its jurisdiction has fewer active members than another for the third fiscal year in a row, has less than 75% of another's number, or has none left while another has some (section 5). The regulator where the most active members work then takes over, if it is subject to the agreement. The plan keeps the old funding rules until its next valuation report is due, and has five years to bring investments into line with the new law (section 8). The [[Pension Benefits Guarantee Fund]] still covers only Ontario benefits, whichever regulator is in charge (section 9).
 
 > [!trap] Applying the major authority's law to everything
 > The major authority's law governs the plan's funding and administration. A member's benefit entitlements still follow the law of the member's own jurisdiction.

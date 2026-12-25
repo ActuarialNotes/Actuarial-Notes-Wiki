@@ -1,0 +1,45 @@
+---
+id: "f1fie-an-018"
+exam: "Exam F1FIE"
+topic: "Liability-Termination Provision"
+learning_objective: "Introduction to credit and liquidity risk"
+difficulty: medium
+type: free-entry
+bloom: apply
+wiki_link:
+  - Concepts/Liability-Termination+Provision
+answer: "5.11"
+points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f2bebd1d39cbca8b697ad17a3fcf7621d0d96ad63f80a8ce91fb7283b5f6330c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-018.md
+---
+
+An annuity contract is credited 3.5% a year for the next 4 years. A client who leaves now receives the account value less a surrender charge of 6%. The charge will be zero in 4 years.
+
+Calculate the lowest yearly rate that a competitor must pay for 4 years for the client to be no worse off by leaving now. Give the answer as a percentage, to 2 decimal places (for example, 1.23).
+
+## Explanation
+
+For each dollar of account value the client can stay and have ${}1.035^4$ in 4 years, or leave with 0.94 and earn $j$. The two are equal when
+
+$$0.94(1+j)^4 = 1.035^4$$
+
+$$j = \frac{1.035}{0.94^{1/4}} - 1 = \mathbf{5.11\%}$$
+
+So a rise of about 1.6 points in market rates makes the charge too small to hold the client. As the charge falls and the term shortens, the rise needed changes, and it is zero once the charge has gone.
+
+**Common wrong entries**
+
+- **5.00** adds a quarter of the charge to the credited rate, which ignores compounding.
+- **9.50** adds the whole charge to one year's rate.
+- **10.11** spreads the charge over a single year.
+
+Source: worked from the contract terms given. The figures are illustrative.

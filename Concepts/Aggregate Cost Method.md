@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:412187fca6495e1c42241ef0f40493a222ca272ec78eeb369a8db5b42c1ccac1
+  content_hash: sha256:61aa11e19dd0016bd212325798f8456eca7c49b280e7c0cb69298ae15022247a
   sources:
     - "SOA, Exam RET 201 curated past exam solutions, aggregate cost method, pp. 9-10 and 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
     - "Ontario Regulation 909 under the Pension Benefits Act, subsection 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
@@ -35,7 +35,7 @@ The year's contribution is $k$ times the payroll. If the benefit doesn't depend 
 
 Every [[Actuarial Gain and Loss|gain or loss]] goes into the next year's rate. So does the cost of a plan improvement and any past service at the start of the plan. There is nothing to amortize separately, so the contribution moves smoothly.
 
-The rate still changes when the group changes. A new member whose own cost is below the group's rate, as is usual for a young member, brings the rate down. Closing the plan doesn't change the rate by itself. Each later loss is spread over less future pay, so the same loss raises the rate by more each year.
+The rate still changes when the group changes. A new member whose own cost is below the group's rate, as is usual for a young member, brings the rate down. Closing the plan doesn't change the rate by itself. As the members near retirement, each later loss is spread over less future pay, so the same loss raises the rate by more each year.
 
 ## Comparison with other methods
 

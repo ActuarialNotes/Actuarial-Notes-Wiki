@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:643d52d6246f7052ca80457b8b7f907933ecce8d495ad1f37fc595be5b5e4003
+  content_hash: sha256:4e3c389cabad19458b35152c8aedf4306f921b94376a5a713354b9e4a0badac8
   sources:
     - "CIA, Standards of Practice (revised April 1, 2026), 4220, 4230 and 4500, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
   open_findings: 1
@@ -51,7 +51,7 @@ The member is valued as if single. A survivor pension already vested in the spou
 
 - If the plan is so weak that benefits may not be paid in full, the actuary says so. The values assume that the plan meets its obligations (paragraph 4520.05).
 - Where the law is unclear, the actuary asks the lawyer. Failing that, the report shows the effect of each reading (paragraph 4520.14).
-- The actuary is independent, even when one spouse pays the bill, and can't be paid a fee that depends on the result.
+- The actuary is independent, even when one spouse pays the bill, and can't be paid a fee that depends on the result (paragraphs 4220.01 and 4230.01).
 
 Many provinces now have their own rule for registered plans. Ontario's Family Law Act sets the value at [[Marriage Breakdown|marriage breakdown]], and the plan's administrator calculates it. Section 4500 then matters most for unregistered pensions and for plans outside those rules.
 

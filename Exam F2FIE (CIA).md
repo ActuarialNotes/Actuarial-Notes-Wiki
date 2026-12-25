@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:308d7d5c7708953d2e82c4fdc93657ee4cd18c8ba210d36588e764cbe7120831
+  content_hash: sha256:90afe1bee70c81dcef4e0133f8a70b4554353ceb53db000ed695dc082bd91a5e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,16 +47,16 @@ verification:
 > 8. Demonstrate an understanding of the concept of [[Investment Belief|investment beliefs]], including their application, in the following areas: (D5)
 > 9. Establishment of an [[Investment Policy Statement|investment policy]].
 > 10. [[Risk Diversification|Diversification]] and [[Portfolio Rebalancing|rebalancing]].
-> 11. [[Strategic Asset Allocation|Strategic]] vs. [[Tactical Asset Allocation|tactical allocation]].
+> 11. [[Asset Allocation#Strategic and tactical asset allocation|Strategic]] vs. [[Asset Allocation#Strategic and tactical asset allocation|tactical allocation]].
 > 12. Geographic and sector [[Asset Allocation|allocation]].
 > 13. [[Foreign Exchange Risk|Currency management]].
 > 14. [[Liquidity Risk|Liquidity management]].
-> 15. Credit policy.
+> 15. [[Credit Risk#Managing credit risk|Credit policy]].
 > 16. [[Active Management|Active]] vs. [[Passive Management|passive management]].
 > 17. [[Alternative Investment|Alternatives]] and derivatives limits.
 > 18. Demonstrate understanding of regulators’ guidance and context for different approaches to [[Responsible Investment|responsible investment]] and specifically, the integration of [[ESG|environmental, social, and governance (ESG) factors]] in the investment process. (C3)
 > 19. Demonstrate an understanding of and analyze the underlying issues that constitute factors within each of the [[ESG]] areas. (C4)
-> 20. Demonstrate an understanding of and evaluate the [[ESG Market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C5)
+> 20. Demonstrate an understanding of and evaluate the [[Responsible Investment#The ESG market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C5)
 
 > [!example]- Asset allocation {15%}
 >

@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator keys design</title>
+<meta name="claude:search" content="A working design mock-up of a calculator simulator beside worked actuarial exam examples. A reader picks an example, plays or steps through the BA II Plus or TI-30XS keys, and watches the calculator's screen reach the example's answer. Black-and-white app page with a drawn calculator docked at the side, and a list of design decisions below. Also known as a keystroke trainer or virtual exam calculator.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--line:light-dark(#c7c7c7,#424242);--good:light-dark(#127d40,#3ddc84);--bad:light-dark(#c61f16,#ff5247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}button:disabled{cursor:default}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.15;letter-spacing:-.01em}h3{font-size:19px;line-height:1.3}
+.wrap{max-width:1120px;margin:auto;padding:24px max(16px,3vw)}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px}.seg button{min-height:40px;padding:0 18px;border-radius:999px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:32px;align-items:start}
+#ex{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 14px;margin:-3px}#ex button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px}#ex [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.card{border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:14px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;margin-bottom:8px}
+#sol{margin:12px 0 0;padding-left:20px}#sol li{margin:6px 0}em{font-family:Georgia,serif}
+.models{display:grid;grid-template-columns:1fr 1fr}.models .seg{grid-column:1/-1}.seg.two button{flex:1;padding:6px 10px;line-height:1.25}.seg.two small{display:block;font-size:13px;font-weight:400}
+#steps{list-style:none;margin:10px 0 0;padding:0}#steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px;border-top:1px solid var(--line);margin:0 -8px;scroll-margin:16px 0 calc(var(--dock,0px) + 16px)}#steps li:first-child{border-top:0}
+#steps li.on{outline:2px solid var(--ink);outline-offset:-1px;border-radius:14px}
+#steps p{grid-column:1/-1;font-weight:600}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cap,.num{min-height:36px;font-size:15px;font-weight:600;white-space:nowrap}.cap{min-width:38px;padding:0 9px;border:1.5px solid var(--ink);border-radius:8px}.num{padding:0 3px;font-size:18px}.num span{border-bottom:2px solid transparent}
+.now.cap{background:var(--ink);color:var(--bg)}.now.num span{border-color:var(--ink)}.cap:not(.done):not(.now){border-color:var(--line)}
+output{align-self:center;text-align:right;font:600 15px ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}.wait{min-width:0}
+#steps small{grid-column:1/-1;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.main,.edge{min-height:48px;padding:0 20px;border-radius:999px;font-weight:600}.main{background:var(--ink);color:var(--bg);flex:1 1 170px}.main:disabled{opacity:.35}.edge{border:1.5px solid var(--ink)}.edge:disabled{border-color:var(--line);opacity:.45}
+.notice{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:14px}.notice p{flex:1 1 200px}.notice button{text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:32px}
+#res{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;border-radius:14px;padding:12px 16px;margin-top:14px}.ok{background:var(--good);color:var(--bg)}.no{border:2px solid var(--bad)}
+#opts{display:grid;gap:8px;margin:16px 0}#opts button{text-align:left;min-height:50px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px}#opts b{display:inline-block;width:30px}#opts [aria-pressed=true]{background:var(--ink);color:var(--bg)}#opts .good{background:var(--good);color:var(--bg);border-color:var(--good)}#opts .bad{background:none;color:inherit;border:2px solid var(--bad)}
+/* the calculator */
+.side{position:sticky;top:16px}
+#calc{border-radius:26px 26px 34px 34px;padding:14px 14px 18px;color:#fff;user-select:none;-webkit-user-select:none}
+#calc.ba{--body:#1b1b1d;--key:#3b3b3f;--num:#c4c5c8;--numt:#000;--two:#f0ca62;--lcd:#c8cebb}#calc.xs{--body:#35566d;--key:#1f3a4d;--num:#f3f5f6;--numt:#10222e;--two:#d3f08c;--lcd:#cdd3c4}
+#calc{background:var(--body);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -5px 0 #00000045}
+.hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;padding:0 4px 8px}#padbtn{display:none}
+#lcd{background:var(--lcd);color:#15180f;border-radius:8px;padding:5px 10px 7px;height:104px;overflow:hidden;font:600 16px/1.28 ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 3px 5px #0004}
+#lcd .fl{font-size:11px;line-height:14px}#lcd div{white-space:nowrap;overflow:hidden}#lcd .r{text-align:right}.ba #lcd{height:74px}.ba #lcd .r{font-size:25px;letter-spacing:-.03em;line-height:42px}
+#lcd sup{font-size:.72em;line-height:0}#lcd i{display:inline-block;width:8px;height:1em;background:#15180f;vertical-align:-2px}#lcd b{background:#15180f;color:var(--lcd);font-weight:600}.tb{display:grid;grid-template-columns:repeat(3,1fr)}
+.xs #lcd div:not(.fl):not(.r):not(.tb){direction:ltr}
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 7px;margin-top:8px}.k{display:flex;flex-direction:column}.k span{font-size:10.5px;line-height:14px;height:14px;text-align:center;color:var(--two);white-space:nowrap;font-weight:600}
+.k button,.dp button{min-height:34px;flex:1;width:100%;background:var(--key);color:#fff;border-radius:8px;font-size:14px;font-weight:600;line-height:1.05;box-shadow:0 2px 0 #0007}.tall{grid-row:span 2}
+.k .d{background:var(--num);color:var(--numt);font-size:17px}.k .t{background:#fff;color:#000}.k .s{background:var(--two);color:#000}.xs .k [data-k=var],[data-k=ON]{font-size:11px!important}.ba .k [data-k=ENTER]{font-size:12.5px}.xs .k [data-k=clear],.xs .k [data-k=enter]{font-size:12.5px}
+.dp{grid-column:span 2;grid-row:span 2;position:relative;margin:14px 4px 0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:2px}.dp button{min-height:28px}.dp [data-k=UP]{grid-area:1/2}.dp [data-k=LT]{grid-area:2/1}.dp [data-k=RT]{grid-area:2/3}.dp [data-k=DN]{grid-area:3/2}
+#pad .want{box-shadow:0 0 0 2px var(--body),0 0 0 5px #fff}#pad .hit{transform:translateY(2px);filter:invert(1)}#pad button:focus-visible{outline-color:#fff}
+#note{font-size:13px;min-height:20px;padding:8px 4px 0}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 4px 0;font-size:14px}.under button{text-decoration:underline;text-underline-offset:3px;min-height:32px;font-weight:600}
+.dec{border-top:1px solid var(--line);margin-top:36px;padding-top:28px}.dec dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px;margin:18px 0 0}.dec dt{font-weight:700;margin-bottom:4px}.dec dd{margin:0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr) 284px;gap:20px}#pad{gap:3px 5px}}
+@media(max-width:699px){body{padding-bottom:var(--dock,0)}.app{display:block}.side{position:static}.under{padding:14px 0 0}
+#calc{position:fixed;inset:auto 0 0;z-index:9;border-radius:22px 22px 0 0;padding:10px 12px 12px}#padbtn{display:block;border:1.5px solid #fff;border-radius:999px;padding:0 14px;min-height:36px;font-size:14px}
+#calc:not(.open) #pad,#calc:not(.open) #note{display:none}.xs:not(.open) #lcd{height:84px}#note{min-height:0;padding-top:4px}#steps output{grid-column:1/-1;text-align:left}.k button{min-height:36px}}
+@media(prefers-reduced-motion:no-preference){.k button{transition:transform .08s}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>Calculator keys</h1><div class="seg" role="group" aria-label="Screen"><button id="v-concept" data-v="concept">Concept page</button><button id="v-quiz" data-v="quiz">Quiz question</button></div></header>
+<main class="app"><div>
+<section id="concept"><div id="ex" role="group" aria-label="Worked example"></div><h2 id="cname"></h2><div class="card"><span class="pill">Example</span><h3 id="q"></h3><ul id="sol"></ul></div></section>
+<section id="quiz" hidden><h3>A mortgage for 125,000 has level payments at the end of each month and an annual nominal interest rate compounded monthly. The balances owed immediately after the first and second payments were 124,750 and 124,498, respectively.</h3><p style="margin-top:12px">Calculate the number of payments needed to pay off the mortgage.</p><div id="opts"></div><button class="main" id="check" style="width:100%">Check</button>
+<div id="after" hidden><p>The principal repaid is 250 in month 1 and 252 in month 2. The interest falls by 250<em>i</em> = 2, so <em>i</em> = 0.008 and the payment is 1,250.</p><div class="under"><span>Exam FM sample question 187</span><button id="again">Answer it again</button></div></div></section>
+<section class="card" id="keys" aria-label="Calculator keys"><h3 style="margin-bottom:12px">On your calculator</h3><div class="seg two" role="group" aria-label="Calculator"><button data-m="ba">BA II Plus<small id="n-ba"></small></button><button data-m="xs">TI-30XS<small id="n-xs"></small></button></div>
+<div class="notice" id="set" hidden><p id="setmsg"></p><button id="fix">Set it up</button></div>
+<ol id="steps"></ol>
+<div class="notice" id="off" hidden><p id="offmsg"></p><button id="back">Undo that key</button></div>
+<div id="res" role="status" hidden></div>
+<div class="acts"><button class="main" id="play">Play the keys</button><button class="edge" id="next">Next key</button><button class="edge" id="start">Start over</button></div></section>
+</div>
+<aside class="side" aria-label="Calculator"><div id="calc"><div class="hd"><span id="model"></span><button id="padbtn"></button></div><div id="lcd" role="status"></div><div id="pad"></div><div id="note"></div></div>
+<div class="under"><button id="reset">Reset, as at the exam door</button><button data-m="ba" class="sw">Use the BA II Plus</button><button data-m="xs" class="sw">Use the TI-30XS</button></div></aside></main>
+<section class="dec"><h2>Decisions for you</h2><dl>
+<div><dt>Free or Pro</dt><dd>Proposed: free, unlike the spreadsheet. Both calculators are on the SOA’s and the CAS’s approved lists, so every candidate can bring one.</dd></div>
+<div><dt>Where the keys are kept</dt><dd>Proposed: a file of their own per concept, so adding keys leaves the concept page and its fact check unchanged.</dd></div>
+<div><dt>What an example needs</dt><dd>Proposed: keys appear only when the simulator, run on them in the tests, ends on the answer printed in the example.</dd></div>
+<div><dt>What counts as a shortcut</dt><dd>Proposed: a worksheet, menu or memory key that replaces part of the formula. Plain arithmetic gets no keys. An example with a shortcut on one calculator shows both.</dd></div>
+<div><dt>How it is drawn</dt><dd>Proposed: our own drawing with the real key positions and names, no Texas Instruments logo, and a line saying it isn’t theirs.</dd></div>
+<div><dt>Which exams first</dt><dd>Proposed: Exam FM, then Exam P, then MAS-I and MAS-II, where the TI-30XS is on screen in the exam itself.</dd></div>
+</dl><p style="margin-top:24px;font-size:14px">Examples and answers are from the Actuarial Notes concept pages. Not made or endorsed by Texas Instruments.</p></section>
+</div><script>{
+/* Two calculators as state machines: press(key) changes the state, screen() reads it. */
+const commas=s=>{const m=/^(-?)(\d+)(.*)$/.exec(s);return m?m[1]+m[2].replace(/\B(?=(\d{3})+$)/g,',')+m[3]:s}
+const ten=(v,sep)=>{ // ten significant digits, trailing zeros dropped
+  if(!isFinite(v))return'Error';if(v===0)return'0'
+  const a=Math.abs(v);if(a>=1e10||a<1e-9)return v.toExponential(5).replace(/\.?0+e/,'e').replace('e+','ᴇ').replace('e','ᴇ')
+  const d=Math.max(0,Math.min(9,9-Math.max(0,Math.floor(Math.log10(a)))))
+  let s=v.toFixed(d);if(s.includes('.'))s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return sep?commas(s):s}
+const fact=n=>{if(n<0||n>69||n%1)throw 0;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+const npr=(n,r)=>{let p=1;for(let i=0;i<r;i++)p*=n-i;return p}
+const ncr=(n,r)=>Math.round(npr(n,r)/fact(r))
+const OPS={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>{if(b===0)throw 0;return a/b},yx:(a,b)=>a**b,nCr:ncr,nPr:npr}
+const PREC={'+':1,'-':1,'*':2,'/':2,nCr:3,nPr:3,yx:4}
+
+/* ---------- BA II Plus ---------- */
+const BA_KEYS=[
+ ['CPT','CPT','QUIT'],['ENTER','ENTER','SET'],['UP','↑','DEL'],['DN','↓','INS'],['ON','ON|OFF',''],
+ ['2nd','2ND',''],['CF','CF',''],['NPV','NPV',''],['IRR','IRR',''],['BS','→',''],
+ ['N','N','xP/Y'],['IY','I/Y','P/Y'],['PV','PV','AMORT'],['PMT','PMT','BGN'],['FV','FV','CLR TVM'],
+ ['pct','%','K'],['sqrt','√x',''],['sq','x²',''],['recip','1/x',''],['/','÷','RAND'],
+ ['INV','INV','HYP'],['(','(','SIN'],[')',')','COS'],['yx','yˣ','TAN'],['*','×','x!'],
+ ['LN','LN','eˣ'],['7','7','DATA'],['8','8','STAT'],['9','9','BOND'],['-','−','nPr'],
+ ['STO','STO','ROUND'],['4','4','DEPR'],['5','5','Δ%'],['6','6','BRKEVN'],['+','+','nCr'],
+ ['RCL','RCL',''],['1','1','DATE'],['2','2','ICONV'],['3','3','PROFIT'],['=','=','ANS'],
+ ['C','CE|C','CLR WORK'],['0','0','MEM'],['.','.','FORMAT'],['+/-','+|−','RESET']]
+class BA{
+  constructor(set){Object.assign(this,{second:false,entry:null,val:0,ops:[],ws:null,i:0,label:'',cpt:false,err:false,mem:Array(10).fill(0),mode:null,note:'',ans:0,
+    t:{N:0,IY:0,PV:0,PMT:0,FV:0},py:12,cy:12,bgn:false,dec:2,aos:false,cf:[0],npvI:0,am:[1,1],ic:{NOM:0,EFF:0,CY:1},x:[],y:[],meth:0,out:null},set||{})}
+  settings(){const{py,cy,bgn,dec,aos}=this;return{py,cy,bgn,dec,aos}}
+  cur(){return this.entry!==null?parseFloat(this.entry)||0:this.val}
+  put(v,label=''){if(!isFinite(v))throw 0;this.val=v;this.entry=null;this.label=label}
+  fmt(v){if(this.dec===9)return ten(v,true);const s=v.toFixed(this.dec);return s.replace(/[^\d]/g,'').length>10?ten(v,true):commas(s)}
+  rnd(v){return this.dec===9?v:Number(v.toFixed(this.dec))}
+  ip(){return(1+this.t.IY/100/this.cy)**(this.cy/this.py)-1}
+  tvm(k){const{N,PV,PMT,FV}=this.t,b=this.bgn?1:0
+    const f=(n,i)=>i===0?PV+PMT*n+FV:PV+PMT*(1+i*b)*(1-(1+i)**-n)/i+FV*(1+i)**-n
+    const i=this.ip(),a=i===0?N:(1+i*b)*(1-(1+i)**-N)/i,v=(1+i)**-N
+    if(k==='PV')return-(PMT*a+FV*v);if(k==='FV')return-(PV+PMT*a)/v;if(k==='PMT')return-(PV+FV*v)/a
+    if(k==='N'){if(i===0)return-(PV+FV)/PMT;const q=PMT*(1+i*b)/i;return Math.log((q-FV)/(q+PV))/Math.log(1+i)}
+    let lo=-.99,hi=10,g=r=>f(N,r),A=NaN,prev=null
+    const grid=[];for(let x=-.9;x<=10;x+=x<1?.001:.05)grid.push(Math.abs(x)<1e-9?0:x)
+    for(const x of grid){const y=g(x);if(prev&&prev[1]*y<=0){lo=prev[0];hi=x;A=prev[1];break}prev=[x,y]}
+    if(isNaN(A))throw 0
+    for(let j=0;j<200;j++){const m=(lo+hi)/2,y=g(m);if(A*y<=0)hi=m;else{lo=m;A=y}}
+    return((1+(lo+hi)/2)**(this.py/this.cy)-1)*100*this.cy}
+  amort(){const p=this.rnd(this.t.PMT),i=this.ip();let b=this.rnd(this.t.PV),b1=b;for(let m=1;m<=this.am[1];m++){if(m===this.am[0])b1=b;b=b+this.rnd(b*i)+p}
+    const prn=b-b1;return{BAL:b,PRN:prn,INT:p*(this.am[1]-this.am[0]+1)-prn}}
+  stat(){const d=[];this.x.forEach((x,i)=>{for(let j=0;j<(this.y[i]??1);j++)d.push(x)});if(!d.length)throw 0
+    const n=d.length,S=d.reduce((a,b)=>a+b,0),Q=d.reduce((a,b)=>a+b*b,0),m=S/n,ss=d.reduce((a,b)=>a+(b-m)**2,0)
+    return{n,'x̄':m,Sx:Math.sqrt(ss/(n-1)),'σx':Math.sqrt(ss/n),'Σx':S,'Σx²':Q}}
+  sheet(){const s=this,p2=n=>String(n).padStart(2,'0')
+    const v=(l,g,set,cpt)=>({l,g,set,cpt})
+    switch(s.ws){
+      case'PY':return[v('P/Y',()=>s.py,x=>{s.py=s.cy=x}),v('C/Y',()=>s.cy,x=>s.cy=x)]
+      case'BGN':return[{w:()=>s.bgn?'BGN':'END',tog:()=>s.bgn=!s.bgn}]
+      case'FORMAT':return[v('DEC',()=>s.dec,x=>s.dec=Math.max(0,Math.min(9,Math.round(x)))),{w:()=>s.aos?'AOS':'Chn',tog:()=>s.aos=!s.aos}]
+      case'AMORT':return[v('P1',()=>s.am[0],x=>s.am[0]=x),v('P2',()=>s.am[1],x=>s.am[1]=x),...['BAL','PRN','INT'].map(k=>v(k,()=>s.amort()[k]))]
+      case'ICONV':return[v('NOM',()=>s.ic.NOM,x=>s.ic.NOM=x,()=>s.ic.NOM=(((1+s.ic.EFF/100)**(1/s.ic.CY))-1)*100*s.ic.CY),
+        v('EFF',()=>s.ic.EFF,x=>s.ic.EFF=x,()=>s.ic.EFF=((1+s.ic.NOM/100/s.ic.CY)**s.ic.CY-1)*100),v('C/Y',()=>s.ic.CY,x=>s.ic.CY=x)]
+      case'CF':{const r=[v('CFo',()=>s.cf[0],x=>s.cf[0]=x)],n=(s.cf.length-1)/2
+        for(let j=0;j<Math.min(24,Math.floor(n)+1);j++){const a=1+2*j;r.push(v('C'+p2(j+1),()=>s.cf[a]??0,x=>{s.cf[a]=x;s.cf[a+1]??=1}),v('F'+p2(j+1),()=>s.cf[a+1]??0,x=>{s.cf[a]??=0;s.cf[a+1]=x}))}return r}
+      case'NPV':return[v('I',()=>s.npvI,x=>s.npvI=x),v('NPV',()=>s.out??0,null,()=>s.out=s.npv(s.npvI/100))]
+      case'IRR':return[v('IRR',()=>s.out??0,null,()=>{let lo=-.9,hi=5;const g=r=>s.npv(r),A=g(lo);if(A*g(hi)>0)throw 0;for(let j=0;j<200;j++){const m=(lo+hi)/2;if(g(m)*A>0)lo=m;else hi=m}return s.out=lo*100})]
+      case'DATA':{const r=[];for(let j=0;j<Math.min(50,s.x.length+1);j++)r.push(v('X'+p2(j+1),()=>s.x[j]??0,x=>{s.x[j]=x;s.y[j]??=1}),v('Y'+p2(j+1),()=>s.y[j]??0,x=>{s.y[j]=x}));return r}
+      case'STAT':return[{w:()=>['LIN','Ln','EXP','PWR','1-V'][s.meth],tog:()=>s.meth=(s.meth+1)%5},...(s.meth===4?['n','x̄','Sx','σx','Σx','Σx²'].map(k=>v(k,()=>s.stat()[k])):[])]
+    }return[]}
+  npv(i){let t=0,r=this.cf[0];for(let a=1;a<this.cf.length;a+=2)for(let j=0;j<(this.cf[a+1]??1);j++)r+=this.cf[a]*(1+i)**-++t;return r}
+  open(ws){this.ws=ws;this.i=0;this.ops=[];this.out=null;this.show()}
+  show(){const c=this.sheet()[this.i];this.word=c.w?c.w():null;this.put(c.g?c.g():0,c.w?'':c.l)}
+  reduce(p){while(this.ops.length&&this.ops.at(-1).op!=='('&&(!this.aos||PREC[this.ops.at(-1).op]>=p)){const o=this.ops.pop();this.put(OPS[o.op](o.v,this.cur()))}}
+  press(k){this.note='';try{this.go(k)}catch(e){if(e!==0)throw e;this.err=true;this.second=false;this.cpt=false}return this}
+  go(k){
+    if(this.err){if(k==='C')Object.assign(this,{err:false,entry:null,val:0,label:'',ops:[],ws:null});return}
+    if(k==='2nd'){this.second=!this.second;return}
+    if(this.mode==='RST'){this.mode=null;this.word=null;if(k==='ENTER')Object.assign(this,new BA());else this.put(0);return}
+    if(this.second){this.second=false;return this.sec(k)}
+    if(/^[\d.]$/.test(k)){
+      if(this.mode==='STO'){this.mem[+k]=this.cur();this.mode=null;return}
+      if(this.mode==='RCL'){this.mode=null;return this.put(this.mem[+k])}
+      this.word=null;if(this.entry===null)this.entry='';if(k==='.'&&this.entry.includes('.'))return
+      if(this.entry.replace(/\D/g,'').length<10)this.entry=(this.entry==='0'&&k!=='.'?'':this.entry)+k;return}
+    if(k==='+/-'){if(this.entry!==null)this.entry=this.entry[0]==='-'?this.entry.slice(1):'-'+this.entry;else this.val=-this.val;return}
+    if(k==='BS'){if(this.entry)this.entry=this.entry.slice(0,-1)||'0';return}
+    if(k==='STO'||k==='RCL'){this.mode=k;return}
+    if(['N','IY','PV','PMT','FV'].includes(k)){const L=k==='IY'?'I/Y':k
+      if(this.mode==='RCL'){this.mode=null;return this.put(this.t[k],L)}
+      this.ws=null;this.word=null;if(this.cpt){this.cpt=false;this.t[k]=this.tvm(k)}else this.t[k]=this.cur();this.ops=[];this.ans=this.t[k];return this.put(this.t[k],L)}
+    if(k==='CPT'){if(this.ws){const c=this.sheet()[this.i];if(c.cpt){this.put(c.cpt(),c.l);this.ans=this.val}}else this.cpt=true;return}
+    if(k==='ENTER'){const c=this.ws&&this.sheet()[this.i];if(c&&c.set){c.set(this.cur());this.show()}return}
+    if(k==='DN'||k==='UP'){if(!this.ws)return;const n=this.sheet().length;this.i=(this.i+(k==='DN'?1:n-1))%n;this.show();return}
+    if(['CF','NPV','IRR'].includes(k))return this.open(k)
+    if(k==='C'){if(this.entry===null||this.entry==='0')this.ops=[];this.cpt=false;this.word=null;this.entry=null;if(this.ws)this.show();else this.put(0);return}
+    this.word=null
+    if(k==='sq')return this.put(this.cur()**2);if(k==='sqrt'){if(this.cur()<0)throw 0;return this.put(Math.sqrt(this.cur()))}
+    if(k==='recip')return this.put(1/this.cur());if(k==='LN'){if(this.cur()<=0)throw 0;return this.put(Math.log(this.cur()))}
+    if(k==='pct'){const o=this.ops.at(-1);return this.put(this.cur()/100*(o&&(o.op==='+'||o.op==='-')?o.v:1))}
+    if(k==='('){this.ops.push({op:'('});return this.put(0)}
+    if(k===')'){this.reduce(0);if(this.ops.at(-1)?.op==='(')this.ops.pop();return this.put(this.cur())}
+    if(k==='='){while(this.ops.length){this.reduce(0);if(this.ops.at(-1)?.op==='(')this.ops.pop()}this.put(this.cur());this.ans=this.val;return}
+    if(OPS[k])return this.bin(k)
+    this.note='That key isn’t drawn in this demo yet.'}
+  bin(op){this.word=null;this.reduce(PREC[op]);this.ops.push({v:this.cur(),op});this.put(this.cur())}
+  sec(k){const s=this
+    switch(k){
+      case'CPT':s.ws=null;s.ops=[];s.word=null;s.cpt=false;return s.put(0)
+      case'ENTER':{const c=s.ws&&s.sheet()[s.i];if(c&&c.tog){c.tog();s.show()}return}
+      case'N':return s.put(s.cur()*s.py)
+      case'IY':return s.open('PY');case'PV':return s.open('AMORT');case'PMT':return s.open('BGN')
+      case'FV':s.t={N:0,IY:0,PV:0,PMT:0,FV:0};return s.ws?undefined:s.put(0)
+      case'*':return s.put(fact(s.cur()));case'+':return s.bin('nCr');case'-':return s.bin('nPr')
+      case'LN':return s.put(Math.exp(s.cur()));case'STO':return s.put(s.dec===9?s.cur():Number(s.cur().toFixed(s.dec)));case'=':return s.put(s.ans)
+      case'7':return s.open('DATA');case'8':return s.open('STAT');case'2':return s.open('ICONV');case'.':return s.open('FORMAT')
+      case'+/-':s.mode='RST';s.word='RST ?';s.entry=null;return
+      case'C':if(s.ws==='CF'||s.ws==='NPV')s.cf=[0];if(s.ws==='DATA'){s.x=[];s.y=[]}if(s.ws==='STAT'){s.meth=0;s.x=[];s.y=[]}if(s.ws==='AMORT')s.am=[1,1];if(s.ws==='ICONV')s.ic={NOM:0,EFF:0,CY:1};if(s.ws==='PY')s.py=s.cy=12;if(s.ws){s.i=0;s.show()}return}
+    s.note='That worksheet isn’t drawn in this demo yet.'}
+  text(){if(this.err)return'Error';if(this.word)return this.word;const n=this.entry!==null?commas(this.entry===''||this.entry==='-'?this.entry+'0':this.entry):this.fmt(this.val);return(this.entry===null&&this.label?this.label+'= ':'')+n}
+  screen(){return{flags:[this.second&&'2nd',this.cpt&&'COMPUTE',this.bgn&&'BGN',this.mode==='STO'&&'STO',this.mode==='RCL'&&'RCL'].filter(Boolean),lines:[{r:this.text()}]}}
+}
+
+/* ---------- TI-30XS MultiView ---------- */
+const XS_KEYS=[
+ ['2nd','2nd',''],['mode','mode','quit'],['del','delete','insert'],['PAD','',''],
+ ['log','log','10ˣ'],['prb','prb','angle'],['data','data','stat'],
+ ['ln','ln','eˣ'],['frac','n/d','U n/d'],['E','×10ⁿ',''],['table','table','f◂▸d'],['clear','clear',''],
+ ['pi','π','hyp'],['sin','sin','sin⁻¹'],['cos','cos','cos⁻¹'],['tan','tan','tan⁻¹'],['/','÷','K'],
+ ['^','^','ˣ√'],['recip','x⁻¹',''],['(','(',''],[')',')',''],['*','×',''],
+ ['sq','x²','√'],['7','7',''],['8','8',''],['9','9',''],['-','−',''],
+ ['var','x yzt abc','clear var'],['4','4',''],['5','5',''],['6','6',''],['+','+',''],
+ ['sto','sto▸','recall'],['1','1',''],['2','2',''],['3','3',''],['tog','◂▸',''],
+ ['on','on','off'],['0','0','reset'],['.','.',','],['neg','(−)','ans'],['enter','enter','']]
+const SV=['n','x̄','Sx','σx','Σx','Σx²']
+class XS{
+  constructor(){Object.assign(this,{second:false,line:[],hist:[],ans:0,m:null,sel:0,L:[[],[],[]],col:0,row:0,ent:'',st:null,setup:0,err:null,note:'',tab:0})}
+  settings(){return{}}
+  press(k){this.note='';this.go(k);return this}
+  depth(){return this.line.reduce((d,t)=>d+(t.k==='^('?1:t.k==='^)'?-1:0),0)}
+  add(...t){if(!this.line.length&&t[0].post)this.line.push({k:'val',v:this.ans,s:'ans'});this.line.push(...t)}
+  menu(){return this.m==='prb'?['nPr','nCr','!']:this.m==='stat'?['1-Var Stats','2-Var Stats',...(this.st?['StatVars']:[])]:this.m==='clr'?['Clear L1','Clear L2','Clear L3','Clear ALL']:SV.map(k=>k+' = '+ten(this.st[k]))}
+  pick(n){const m=this.m
+    if(m==='prb'){this.m=null;this.add(n===2?{k:'fact',s:'!',post:1}:{k:'op',o:n?'nCr':'nPr',s:n?' nCr ':' nPr ',post:1})}
+    else if(m==='stat'){if(n===0){this.m='setup';this.setup=0}else if(n===2){this.m='vars';this.sel=0}else{this.m=null;this.note='2-Var Stats isn’t drawn in this demo yet.'}}
+    else if(m==='clr'){if(n===3)this.L=[[],[],[]];else this.L[n]=[];this.m='data';this.col=this.row=0;this.ent=''}
+    else if(m==='vars'){this.m=null;this.line=[{k:'val',v:this.st[SV[n]],s:SV[n]}]}}
+  saveCell(){if(this.ent&&this.ent!=='-')this.L[this.col][this.row]=parseFloat(this.ent);this.ent=''}
+  go(k){
+    if(k==='2nd'){this.second=!this.second;return}
+    const two=this.second;this.second=false
+    if(this.err){this.err=null;if(k==='clear')this.line=[];return}
+    if(two&&k==='mode'){this.m=null;return}
+    if(two&&k==='0'){Object.assign(this,new XS());this.note='Reset.';return}
+    if(two&&k==='data'){if(this.m==='data')this.saveCell();this.m='stat';this.sel=0;return}
+    if(this.m==='data'){
+      if(/^[\d.]$/.test(k)){this.ent+=k;return}if(k==='neg'){this.ent='-'+this.ent;return}
+      if(k==='DN'||k==='enter'){this.saveCell();if(this.row<this.L[this.col].length)this.row++;return}
+      if(k==='UP'){this.saveCell();this.row=Math.max(0,this.row-1);return}
+      if(k==='RT'||k==='LT'){this.saveCell();this.col=Math.max(0,Math.min(2,this.col+(k==='RT'?1:-1)));this.row=0;return}
+      if(k==='data'){this.saveCell();this.m='clr';this.sel=0;return}if(k==='clear'){this.m=null}return}
+    if(this.m==='setup'){if(k==='DN')this.setup=Math.min(2,this.setup+1);else if(k==='UP')this.setup=Math.max(0,this.setup-1)
+      else if(k==='enter'){if(this.setup<2)this.setup++;else{const b=new BA();b.x=this.L[0];b.y=[];try{this.st=b.stat();this.m='vars';this.sel=0}catch(e){this.m=null;this.err='STAT'}}}else if(k==='clear')this.m=null;return}
+    if(this.m){const M=this.menu();if(/^[1-9]$/.test(k)&&+k<=M.length)return this.pick(+k-1)
+      if(k==='DN')this.sel=(this.sel+1)%M.length;else if(k==='UP')this.sel=(this.sel+M.length-1)%M.length;else if(k==='enter')this.pick(this.sel);else if(k==='clear')this.m=null;return}
+    if(two){
+      if(k==='ln')return this.add({k:'val',v:Math.E,s:'e'},{k:'^(',s:''});if(k==='log')return this.add({k:'val',v:10,s:'10'},{k:'^(',s:''})
+      if(k==='sq')return this.add({k:'fn',f:Math.sqrt,s:'√('});if(k==='neg')return this.add({k:'val',v:this.ans,s:'ans'})
+      this.note='That function isn’t drawn in this demo yet.';return}
+    if(/^[\d.]$/.test(k))return this.add({k:'d',s:k})
+    const deg=f=>x=>f(x*Math.PI/180)
+    switch(k){
+      case'+':case'-':case'*':case'/':return this.add({k:'op',o:k,s:{'+':'+','-':'−','*':'×','/':'÷'}[k],post:1})
+      case'neg':return this.add({k:'neg',s:'-'});case'(':return this.add({k:'(',s:'('});case')':return this.add({k:')',s:')'})
+      case'^':return this.add({k:'^(',s:'',post:1});case'sq':return this.add({k:'pw',p:2,s:'²',post:1});case'recip':return this.add({k:'pw',p:-1,s:'⁻¹',post:1})
+      case'E':return this.add({k:'E',s:'ᴇ'});case'pi':return this.add({k:'val',v:Math.PI,s:'π'})
+      case'ln':return this.add({k:'fn',f:Math.log,s:'ln('});case'log':return this.add({k:'fn',f:Math.log10,s:'log('})
+      case'sin':case'cos':case'tan':return this.add({k:'fn',f:deg(Math[k]),s:k+'('})
+      case'RT':if(this.depth()>0)this.line.push({k:'^)',s:''});return
+      case'LT':case'UP':case'DN':return
+      case'del':this.line.pop();return;case'clear':if(this.line.length)this.line=[];else this.hist=[];return
+      case'prb':this.m='prb';this.sel=0;return
+      case'data':this.m='data';this.col=0;this.row=this.L[0].length;this.ent='';return
+      case'enter':{if(!this.line.length)return;try{const v=this.eval(this.line);if(!isFinite(v))throw'DOMAIN';this.hist.push({e:this.line,v});this.ans=v;this.line=[]}catch(e){if(e instanceof TypeError)throw e;this.err=typeof e==='string'?e:'DOMAIN'}return}}
+    this.note='That key isn’t drawn in this demo yet.'}
+  eval(T){let p=0;const pk=()=>T[p]?.k,op=(...o)=>T[p]?.k==='op'&&o.includes(T[p].o)
+    const starts=()=>['d','val','(','fn'].includes(pk())
+    const add=()=>{let v=mul();while(op('+','-')){const o=T[p++].o;v=OPS[o](v,mul())}return v}
+    const mul=()=>{let v=comb();for(;;){if(op('*','/')){const o=T[p++].o,b=comb();if(o==='/'&&b===0)throw'DIVIDE BY 0';v=OPS[o](v,b)}else if(starts())v*=comb();else return v}}
+    const comb=()=>{let v=neg();while(op('nCr','nPr')){const o=T[p++].o;v=OPS[o](v,neg())}return v}
+    const neg=()=>pk()==='neg'?(p++,-neg()):pow()
+    const pow=()=>{const v=post();if(pk()==='^('){p++;const e=add();if(pk()==='^)')p++;else if(p<T.length)throw'SYNTAX';let r=v**e;while(pk()==='pw')r=r**T[p++].p;return r}return v}
+    const post=()=>{let v=prim();for(;;){if(pk()==='pw')v=v**T[p++].p;else if(pk()==='fact'){p++;v=fact(v)}else return v}}
+    const prim=()=>{const t=T[p];if(!t)throw'SYNTAX'
+      if(t.k==='d'){let s='';while(pk()==='d')s+=T[p++].s;if(s.split('.').length>2||s==='.')throw'SYNTAX';let v=parseFloat(s);if(pk()==='E'){p++;const n=pk()==='neg'?(p++,-1):1;let e='';while(pk()==='d')e+=T[p++].s;v*=10**(n*e)}return v}
+      if(t.k==='val'){p++;return t.v}
+      if(t.k==='('||t.k==='fn'){p++;const v=add();if(pk()===')')p++;else if(p<T.length&&pk()!=='^)')throw'SYNTAX';return t.f?t.f(v):v}
+      throw'SYNTAX'}
+    const v=add();if(p<T.length)throw'SYNTAX';return v}
+  html(T,caret){let o='',d=0;for(const t of T){if(t.k==='^('){o+='<sup>';d++}else if(t.k==='^)'){o+='</sup>';d--}else o+=t.s}if(caret)o+='<i></i>';while(d-->0)o+='</sup>';return o}
+  text(){return this.m==='vars'?this.menu()[this.sel]:this.line.length||!this.hist.length?'':ten(this.hist.at(-1).v)}
+  screen(){const flags=[this.second&&'2nd','DEG'].filter(Boolean);let lines=[]
+    if(this.err)lines=[{l:this.err+' Error'},{l:'Press clear'}]
+    else if(this.m==='data'){const f=(c,r)=>c===this.col&&r===this.row?`<b>${this.ent||(this.L[c][r]!==undefined?ten(this.L[c][r]):'&nbsp;&nbsp;')}</b>`:this.L[c][r]!==undefined?ten(this.L[c][r]):'–',s=Math.max(0,this.row-1)
+      lines=[{t:['L1','L2','L3']},...[s,s+1].map(r=>({t:[0,1,2].map(c=>f(c,r))})),{l:`L${this.col+1}(${this.row+1})=${this.ent}`}]}
+    else if(this.m==='setup')lines=[{l:'1-Var Stats'},...['DATA: L1','FRQ: ONE','CALC'].map((x,i)=>({l:i===this.setup?`<b>${x}</b>`:x}))]
+    else if(this.m){const M=this.menu(),s=Math.max(0,Math.min(this.sel-1,M.length-3));lines=[{l:{prb:'PRB',stat:'STATS',clr:'CLEAR',vars:'1-Var: L1, 1'}[this.m]},...M.slice(s,s+3).map((x,i)=>({l:i+s===this.sel?`<b>${i+s+1}:</b>${x}`:`${i+s+1}:${x}`}))]}
+    else{for(const h of this.hist.slice(-2))lines.push({l:this.html(h.e)},{r:ten(h.v)});if(this.line.length||!lines.length)lines.push({l:this.html(this.line,true)});lines=lines.slice(-4)}
+    return{flags,lines}}
+}
+const run=(c,str)=>{let prev='';for(const t of str.trim().split(/\s+/)){if(prev!=='2nd'&&/^[\d.]+$/.test(t))for(const d of t)c.press(d);else c.press(t);prev=t}return c}
+
+const EX=[
+ {id:'bond',c:'Bond Price',q:'What is the price of a $1,000 10-year bond paying 8% coupons semiannually, at a yield of 6% convertible semiannually?',
+  sol:['The coupon is <em>Fr</em> = 1,000 × 0.04 = 40 per half-year.','The yield per half-year is <em>i</em> = 0.03, and there are <em>n</em> = 20 half-years.','The annuity factor is 14.877475, and <em>v</em><sup>20</sup> = (1.03)<sup>−20</sup> = 0.553676.','The price is 40 × 14.877475 + 1,000 × 0.553676 = 1,148.77.'],ans:'1,148.77',
+  ba:[['Clear the last problem','2nd FV'],['20 half-years','20 N'],['3% a half-year','3 IY'],['Coupon of 40','40 PMT'],['Redeemed at 1,000','1000 FV'],['Compute the price','CPT PV','Negative: the price is money you pay.']],
+  xs:[['Coupons: 40 times the annuity factor','40 ( 1 - 1.03 ^ neg 20 RT ) / .03','▸ leaves the exponent.'],['Redemption value, discounted','+ 1000 * 1.03 ^ neg 20'],['Work it out','enter']]},
+ {id:'balance',c:'Outstanding Balance',q:'A $20,000 loan is repaid by 6 level annual payments at i = 8%. What is the outstanding balance just after the 3rd payment?',
+  sol:['The payment is <em>K</em> = 20,000 / 4.622880 = 4,326.3077, kept unrounded.','After the 3rd payment, 6 − 3 = 3 payments remain.','The outstanding balance is 4,326.3077 × 2.577097 = 11,149.31.'],ans:'11,149.31',
+  ba:[['Clear the last problem','2nd FV'],['6 payments at 8%','6 N 8 IY'],['Loan of 20,000','20000 PV'],['Compute the payment','CPT PMT'],['3 payments left','3 N'],['Compute the balance','CPT PV','The other four values are still in memory, so only N changes.']],
+  xs:[['The payment','20000 * .08 / ( 1 - 1.08 ^ neg 6 RT ) enter'],['Times the factor for 3 payments','* ( 1 - 1.08 ^ neg 3 RT ) / .08 enter','Starting with × carries the last answer in, unrounded.']]},
+ {id:'npv',c:'Net Present Value',q:'A project costs $10,000 today and returns $4,000 at the end of each of the next 3 years. What is its net present value at 6%?',
+  sol:['The returns are an annuity-immediate of 4,000 for 3 years, with factor 2.673012.','Their present value is 4,000 × 2.673012 = 10,692.05.','The net present value is 10,692.05 − 10,000 = 692.05.'],ans:'692.05',
+  ba:[['Open cash flows and clear them','CF 2nd C'],['10,000 paid out today','10000 +/- ENTER'],['4,000 a year','DN 4000 ENTER'],['3 times','DN 3 ENTER'],['At 6%','NPV 6 ENTER'],['Compute','DN CPT']],
+  xs:[['The cost','neg 10000','(−) is the negative sign; − subtracts.'],['The returns','+ 4000 ( 1 - 1.06 ^ neg 3 RT ) / .06'],['Work it out','enter']]},
+ {id:'rate',c:'Nominal Interest Rate',q:'What annual effective rate is equivalent to 6% convertible monthly?',
+  sol:['The rate per month is 0.5%.','The annual effective rate is 1.005<sup>12</sup> − 1 = 6.168%.'],ans:'6.168%',
+  ba:[['Open rate conversion and clear it','2nd 2 2nd C'],['Nominal rate of 6%','6 ENTER'],['12 times a year','DN DN 12 ENTER'],['Compute the effective rate','DN DN CPT']],
+  xs:[['Compound the monthly rate','( 1 + .06 / 12 ) ^ 12 RT'],['Less 1','- 1 enter','A decimal: 0.0617 is 6.17%.']]},
+ {id:'choose',c:'Combination',q:'A club of 8 people chooses a committee of 3. How many different committees are there?',
+  sol:['A committee has no order, so each committee is a combination of 3 people from 8.','8! / (3! 5!) = (8 × 7 × 6) / (3 × 2 × 1) = 56.'],ans:'56',
+  ba:[['8 choose 3','8 2nd + 3 =']],xs:[['8, then nCr from the menu','8 prb 2'],['Choose 3','3 enter']]},
+ {id:'variance',c:'Sample Variance',q:'Five claim amounts, in thousands, are 4, 6, 9, 11 and 20. What is the sample variance?',
+  sol:['The sample mean is 50 / 5 = 10.','The sum of squares is 16 + 36 + 81 + 121 + 400 = 654.','The sample variance is (654 − 5 × 10<sup>2</sup>) / 4 = 154 / 4 = 38.5.'],ans:'38.5',
+  ba:[['Open data and clear it','2nd 7 2nd C'],['The five amounts','4 ENTER DN DN 6 ENTER DN DN 9 ENTER DN DN 11 ENTER DN DN 20 ENTER','The second ↓ skips Y, how many times the amount occurs.'],['One-variable statistics','2nd 8 2nd ENTER 2nd ENTER 2nd ENTER 2nd ENTER','Press 2ND SET until the screen reads 1-V.'],['Sample standard deviation','DN DN DN'],['Square it','sq']],
+  xs:[['Open data and clear every list','data data 4'],['The five amounts','4 DN 6 DN 9 DN 11 DN 20 enter'],['One-variable statistics','2nd data 1 DN DN enter'],['Sx, squared','3 sq enter','Sx divides by n − 1. σx divides by n.']]}]
+const QZ={id:'quiz',c:'Term of Loan',ans:'201.98',
+  ba:[['Clear the last problem','2nd FV'],['Loan of 125,000','125000 PV'],['Payments of 1,250','1250 +/- PMT','Opposite sign to the loan.'],['0.8% a month','.8 IY'],['Compute the number of payments','CPT N','The 202nd payment is the last.']],
+  xs:[['ln 5 over ln 1.008','ln 5 ) / ln 1.008 )','Since 1.008 to the power −n is 0.2.'],['Work it out','enter']]}
+const OPT=['198','199','200','201','202']
+const $=i=>document.getElementById(i),KEYS={ba:BA_KEYS,xs:XS_KEYS},NAME={ba:'BA II Plus',xs:'TI-30XS'}
+const XT={DN:'▾',UP:'▴',RT:'▸',LT:'◂'}
+let S={view:'concept',ex:'bond',m:'ba',pos:0,pick:null,checked:false,pad:false},eng={ba:new BA({py:1,cy:1,dec:9}),xs:new XS()},off='',timer=null,flat=[]
+const item=()=>S.view==='quiz'?QZ:EX.find(e=>e.id===S.ex),steps=()=>item()[S.m],show=()=>S.view==='concept'||S.checked
+const label=(m,t,two)=>{const k=KEYS[m].find(k=>k[0]===t);return k?(two&&k[2]?k[2]:k[1]):XT[t]||t}
+const tokens=(m,str)=>{let two=false;return str.split(' ').map(t=>{const num=!two&&/^[\d.]+$/.test(t),o={t,num,l:num?t:label(m,t,two),p:num?[...t]:[t]};two=t==='2nd'&&!two;return o})}
+const plan=(m,st)=>{const f=[];st.forEach((s,i)=>tokens(m,s[1]).forEach((k,j)=>k.p.forEach((p,n)=>f.push({p,i,j,last:n===k.p.length-1}))));return f}
+const fresh=()=>S.m==='ba'?new BA(eng.ba.settings()):new XS()
+const goto=n=>{const c=fresh();flat.slice(0,n).forEach(x=>c.press(x.p));eng[S.m]=c;S.pos=n;off='';draw()}
+const load=(keep)=>{stop();flat=show()?plan(S.m,steps()):[];goto(keep?Math.min(S.pos,flat.length):0)}
+const stop=()=>{clearInterval(timer);timer=null}
+const next=()=>{if(off)return goto(S.pos);const x=flat[S.pos];if(!x)return;eng[S.m].press(x.p);S.pos++;flash(x.p);draw()}
+const play=()=>{if(timer){stop();return draw()}if(S.pos>=flat.length||off)goto(off?S.pos:0);timer=setInterval(()=>{if(S.pos>=flat.length)stop(),draw();else next()},420);draw()}
+const flash=p=>{const b=document.querySelector(`[data-k="${CSS.escape(p)}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),170)}}
+const press=k=>{stop();const x=flat[S.pos],c=eng[S.m];if(x&&!off&&x.p===k)return next()
+  c.press(k);flash(k);if(x&&S.pos>0&&!off&&k!=='2nd')off=`That was ${label(S.m,k)}. The next key is ${label(S.m,x.p)}.`;draw()}
+const say=(t)=>String(t).replace(/-/g,'−')
+const right=()=>{const g=parseFloat(eng[S.m].text().replace(/.*= |,/g,'')),a=parseFloat(item().ans.replace(/[,%]/g,'')),d=(item().ans.replace('%','').split('.')[1]||'').length
+  return[Math.abs(g),Math.abs(g)*100].some((v,i)=>(i===0||item().ans.endsWith('%'))&&v.toFixed(d)===a.toFixed(d))}
+const count=m=>plan(m,item()[m]).length
+function draw(){
+  const c=eng[S.m],it=item(),st=steps(),x=flat[S.pos],done=flat.length>0&&S.pos>=flat.length&&!off
+  for(const v of['concept','quiz']){$('v-'+v).setAttribute('aria-pressed',S.view===v);$(v).hidden=S.view!==v}
+  if(S.view==='concept'){$('ex').innerHTML=EX.map(e=>`<button data-ex="${e.id}" aria-pressed="${e.id===S.ex}">${e.c}</button>`).join('');$('cname').textContent=it.c;$('q').textContent=it.q;$('sol').innerHTML=it.sol.map(s=>`<li>${s}</li>`).join('')}
+  else{$('opts').innerHTML=OPT.map((o,i)=>`<button data-o="${i}" class="${S.checked?(i===4?'good':i===S.pick?'bad':''):''}" aria-pressed="${S.pick===i}" ${S.checked?'disabled':''}><b>${'ABCDE'[i]}</b>${o}</button>`).join('');$('check').hidden=S.checked;$('check').disabled=S.pick===null;$('after').hidden=!S.checked}
+  $('keys').hidden=!show()
+  for(const m of['ba','xs']){for(const b of document.querySelectorAll(`[data-m="${m}"]`))b.setAttribute('aria-pressed',S.m===m);$('n-'+m).textContent=count(m)+' keys'}
+  const wrong=S.m==='ba'&&(c.py!==1||c.cy!==1||c.bgn||c.aos)
+  $('set').hidden=!(wrong&&show());$('setmsg').textContent=c.py!==1?`P/Y is ${c.py}, as it is after a reset. These keys need 1.`:c.cy!==1?`C/Y is ${c.cy}. These keys need 1.`:c.bgn?'The calculator is in BGN. These keys need END.':'The calculator is in AOS. These keys are written for Chn.'
+  if(show()){
+    const r=fresh();let n=0
+    $('steps').innerHTML=st.map((s,i)=>{const T=tokens(S.m,s[1]);let h='',end=n
+      T.forEach((k,j)=>{const a=end;end+=k.p.length;k.p.forEach(p=>r.press(p));const cl=S.pos>=end?'done':S.pos>=a&&!off?'now':'';h+=`<button data-go="${end}" class="${k.num?'num':'cap'} ${cl}">${k.num?`<span>${k.l}</span>`:k.l}</button>`})
+      const on=x&&x.i===i,past=S.pos>=end;n=end
+      return`<li class="${on?'on':''}"><p>${s[0]}</p><div class="row">${h}</div><output class="${past?'':'wait'}">${past?say(r.text()):''}</output>${s[2]?`<small>${s[2]}</small>`:''}</li>`}).join('')
+    $('off').hidden=!off;$('offmsg').textContent=off
+    $('play').textContent=timer?'Pause':done?'Play again':'Play the keys';$('next').disabled=done;$('start').disabled=S.pos===0&&!off
+    $('res').hidden=!done;if(done){const ok=right();$('res').className=ok?'ok':'no';$('res').innerHTML=ok?`<b>Matches the example</b><span>${it.ans}</span>`:`<b>Not ${it.ans}</b><span>${S.m==='ba'&&c.py!==1?`P/Y is ${c.py}, so the calculator divided the rate by ${c.py}.`:'Check the settings, then start over.'}</span>`}
+  }
+  const s=c.screen();$('calc').className=S.m+(S.pad?' open':'');$('model').textContent=NAME[S.m]
+  $('lcd').innerHTML=`<div class="fl">${s.flags.join(' ')||'&nbsp;'}</div>`+s.lines.map(l=>l.t?`<div class="tb">${l.t.map(z=>`<span>${z}</span>`).join('')}</div>`:l.r!==undefined?`<div class="r">${say(l.r)}</div>`:`<div>${l.l}</div>`).join('')
+  $('note').textContent=c.note||''
+  const want=x&&!off?x.p:null
+  $('pad').innerHTML=KEYS[S.m].map(([id,a,b])=>id==='PAD'?`<div class="dp">${['UP','LT','RT','DN'].map(d=>`<button data-k="${d}" class="${want===d?'want':''}" aria-label="${{UP:'Up',DN:'Down',LT:'Left',RT:'Right'}[d]}">${XT[d]}</button>`).join('')}</div>`
+    :`<div class="k ${id==='='?'tall':''}"><span>${b}</span><button data-k="${id}" class="${/^[\d.]$|^\+\/-$|^neg$/.test(id)&&!(S.m==='ba'&&id==='C')?'d':''} ${['N','IY','PV','PMT','FV'].includes(id)?'t':''} ${id==='2nd'?'s':''} ${want===id?'want':''}">${a}</button></div>`).join('')
+  $('padbtn').textContent=S.pad?'Hide keypad':'Show keypad';$('reset').hidden=S.m!=='ba';for(const b of document.querySelectorAll('.sw'))b.hidden=b.dataset.m===S.m
+  document.body.style.setProperty('--dock',$('calc').offsetHeight+'px')
+}
+const follow=()=>{const e=document.querySelector('#steps .on');if(e&&innerWidth<700)e.scrollIntoView({block:'nearest',behavior:'instant'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
+  if(d.k)press(d.k);else if(d.ex){S.ex=d.ex;load()}else if(d.m){S.m=d.m;load()}else if(d.go){stop();goto(+d.go)}else if(d.o){S.pick=+d.o;draw()}
+  else if(d.v){S.view=d.v;load()}else if(b.id==='play')play();else if(b.id==='next'){stop();next()}else if(b.id==='start'){stop();goto(0)}else if(b.id==='back')goto(S.pos)
+  else if(b.id==='fix'){stop();const c=eng.ba=new BA();run(c,'2nd IY 1 ENTER 2nd CPT 2nd . 9 ENTER 2nd CPT');goto(0)}
+  else if(b.id==='reset'){stop();eng.ba=new BA();S.pos=0;off='';draw()}
+  else if(b.id==='padbtn'){S.pad=!S.pad;draw()}else if(b.id==='check'){S.checked=true;load()}else if(b.id==='again'){S.checked=false;S.pick=null;load()}
+  follow();const id=b.id||Object.entries(d).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`)[0];if(!b.isConnected)(b.id?$(id):document.querySelector((d.m?'.seg ':'')+id))?.focus({preventScroll:true})})
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=S.m==='ba';let t=/^[\d.()+*/-]$/.test(k)?k:null
+  if(k==='Enter'&&document.activeElement===document.body)t=b?(eng.ba.ws?'ENTER':'='):'enter';if(k==='Backspace')t=b?'BS':'del';if(k==='^')t=b?'yx':'^'
+  if(t){e.preventDefault();press(t)}})
+addEventListener('resize',()=>document.body.style.setProperty('--dock',$('calc').offsetHeight+'px'))
+const boot=d=>{if(d&&d.view){S=Object.assign(S,d);load(true)}else{load();goto(7)}}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data)
+
+}</script></body></html>

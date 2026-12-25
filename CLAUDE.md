@@ -428,6 +428,10 @@ before touching that area**:
   `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's
   voice, the browser's voice until recorded (`lib/guideVoice.ts`). Read before adding or changing a
   sound.
+- `docs/calculator.md` — **Calculator keys and the simulator** (roadmap L38; designed 2026-12-25,
+  nothing built): the BA II Plus and TI-30XS keys beside a worked example, pressed by a working
+  calculator. Its rule: keys are shown only when the simulator, run on them in CI, ends on the
+  answer the example prints. Mock-up: `docs/calculator-mockup.html`.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at
   Prometric — `data/examSpreadsheets.ts`, by progress key, one profile per test driver) gets an

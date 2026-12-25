@@ -116,7 +116,7 @@ An item is ✅ only when all of the following are true:
 | **Actuaria Online** (game layer) | Candidates | 🗑 removed 2026-11-11, from the app and the database (`20261111_drop_actuaria.sql`) | — | — |
 | **Tutor** (a guided walk through the exam; purely algorithmic) | Exam 5 candidates | 🟡 Phase 1 built, Preview: one approved account | `TUTOR_ENABLED` + `TUTOR_STAGE` / `TUTOR_APPROVED_EMAILS` | `tutor.md` |
 | **Community** (events, groups and posts) | Candidates and practitioners | 🟡 built, Preview: one approved account | `COMMUNITY_ENABLED` + `COMMUNITY_APPROVED_EMAILS` | §4.7 X9; `community.md` |
-| **Listen recordings** | Candidates | 🟡 2 recordings built locally, none uploaded | — | `listen-recordings.md` |
+| **Listen recordings** | Candidates (Pro) | 🟡 nightly recorder built 2026-12-24, first run pending | — | `listen-recordings.md` |
 | **Simulated learner** | Us, for content QA | 🟡 first live run (MAS-II, 2026-10-25); the answerability check beside it | — | `simulated-learner.md` |
 | **Research tab** (Canadian P&C corpus + AI Ask) | Upper-exam candidates | 🅿️ parked | `RESEARCH_TAB_ENABLED` / `RESEARCH_AI_ENABLED` = false | `research-ai-disabled.md`, `research-corpus-plan.md` |
 | **Actuarial Agent** (an in-app agent) | Practitioners | 🅿️ Phase A shipped *as the connector*; the in-app part waits on decision D2 | — | `actuarial-agent-product-plan.md` |
@@ -198,7 +198,7 @@ not because anything regressed.
 - **The daily study-plan email may not be sending.** It was found undeployed on 2026-09-28
   and then wired into `deploy-functions.yml`, but no record shows the Resend setup or a
   successful smoke test.
-- **Listen recordings play nowhere.** Two have been built; none has been uploaded.
+- **Listen recordings play nowhere yet.** The nightly recorder is built (2026-12-24); its first run is pending.
 - **Errors aren't collected.** `VITE_ERROR_ENDPOINT` is unset, so production errors reach
   only GA4 `exception` events.
 
@@ -247,6 +247,13 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    (a different few tests each run, each click stuck at "performing click action", not reproduced
    locally even at 6× CPU throttling, `E2E_CPU_THROTTLE`). CI now writes the HTML report, so the
    next hang's first-retry trace is uploaded to be read.
+   2026-12-25: red again since 2026-12-18 on CI, Verify Check and Content Validation. One real bug:
+   a link in a table (`[[Page\|text]]`, 32 concept pages) opened a page that doesn't exist, in the app
+   and in the link check; both now read the escaped pipe. The rest were checks behind the content
+   and the UI: F1PC, F2PC and F3PC missing from the DEFAULT track, `fsa_write.py` not loading on
+   CI's Python 3.11, five false leaks in the learner's isolation test, seven e2e specs, and
+   Concept Craft's dealt share at its limit (raised from 0.60 to 0.62: Exam 6I's and 7's new
+   concepts). Left: D14, and the CI-only click hang (13 tests passed only on a retry on 12-24).
 2. ~~**E3: move the question bank out of the entry chunk, and add a size budget to CI.**~~
    ✅ 2026-10-17: `fetchAllQuestions` dynamic-imports the bank; the entry is 730 kB gzip
    (from 3,667), and `npm run size` holds first paint to 900 kB in CI. E12 is unblocked.
@@ -606,7 +613,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   concepts (Exam 5, 7, 9, MAS-II, FAM, ALTAM, ASTAM, PA, ATPA, P): content items.
 
 - **L34: what partial credit does to levels (proposed 2026-12-07, from
-  `docs/study-plan-exam5-journey.md` §4.1).** A written question counts as right only with full
+  `docs/study-plan-exam5-journey.md` §4.1).** **✅ Built 2026-12-24, the maintainer's decision**: a
+  partly right answer earns its share of a concept's points, to the nearest half (`pointsEarned`,
+  `docs/concept-learning-progression.md`); the question stays in Fix mistakes until it has full
+  marks. The two notes at the end of this item are still open. As proposed: a written question counts as right only with full
   credit on every part (`effectiveIsCorrect`), so a part graded Partial writes a wrong answer to all
   ~5 tagged concepts and puts the question in Fix mistakes. A realistic Exam 5 learner got full
   credit on 28% of questions and ended at **29% readiness**; counting half credit as right took the
@@ -1301,7 +1311,7 @@ Shipped:
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
 | L14 | Checklist self-marking for written parts | ✅ 2026-11-08 | Built | `answer-checking.md` layer 2; `learning-review.md` §3.4. |
-| L15 | Pacing report, triage, fluency sets | ⬜ | Proposed | `learning-review.md` §3.5. The data is already in `quiz_sessions`. |
+| L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
@@ -1437,7 +1447,7 @@ Subplans: `daily-plan-email.md`, `daily-podcast.md`, `leagues.md`, `seo.md`,
 | X1 | Quiz Battle | ✅ | — | `quiz-battle.md` "Next": its ideas (more players, written papers, a rating) are deliberately out. |
 | X2 | Concept Craft: review the relation labels | ⬜ | Next | 5,598 AI-written labels in `data/craftRelations.json`. The doc's "two analytics events" should say three. Server-synced saves are Later. |
 | X3 | Actuaria Online | 🗑 | — | Removed 2026-11-11, from the app and the database (`20261111_drop_actuaria.sql`), along with Quiz Battle's Monte Carlo Station skin and its abilities. |
-| X4 | Listen recordings at scale | 🟡 | Later | Upload the first two; split long scripts; fix the numbers stall; choose the voice and the access tier (D12). |
+| X4 | Listen recordings at scale | 🟡 built 2026-12-24 | Now | Whole pages in the podcast's voices, for Pro, recorded nightly (`listen-recordings.yml`), upcoming plan concepts first, up to a storage limit. Next: storage for the whole vault (about 2.3 GB). |
 | X5 | Simulated learner: a first live run | ✅ 2026-10-25, MAS-II | Later | 86% over 21 questions, against 90% for the control learner with no pages: the model knew the material, so studying added nothing measurable. Its real finding came from comparing solutions with pages, which C20 now does for every question. Next: run it only on questions the control learner misses, as a before-and-after for a fixed page. |
 | X6 | Projects: more briefs and exams | ✅ 3 PCPA briefs | Later | Another exam's project is one entry in `data/projects.ts`. |
 | X7 | Store: Amazon prices | 🟢 | Later | Needs the `AMAZON_CREATORS_*` environment variables, or stays `price: null`. |
@@ -1495,7 +1505,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D9 | The **46 orphan concepts** | content plan §6 | V5 | Leave them unverified |
 | D10 | Exam 7 leftovers: questions on dropped readings (Patrik, Brehm/Goldfarb, England & Verrall); 2012 q20 filed under Exam 9 | content plan Appendix A.3 | — | ✅ settled 2026-10-25: `off_syllabus` where most of a question's points rest on a dropped reading (2012 Q9 only); the rest served; 2012 q20 stays. Re-applied 2026-10-31 by the maintainer: 2017 Q15 off-syllabus, the other ten served, the Patrik facts they use taught from Patrik and labelled as the earlier reading |
 | D11 | **Delete** the retired comprehension checks (the folder, the parser, the skill), or keep them parked | `flashcard-collection.md` | R2 | Keep them parked |
-| D12 | Listen: the voice; whether it is Pro-only | `listen-recordings.md` | X4 | The test voice; free |
+| D12 | Listen: the voice; whether it is Pro-only. **Decided 2026-12-24: the podcast's voices, Pro** | `listen-recordings.md` | X4 | Done |
 | D13 | **The free / Pro boundary** (Cowork after Preview, Tools saved runs, practice packs) | old P4.3, `cowork.md` | G4, A4 | No change. Decided 2026-11-28 for one feature: Open in Spreadsheet is Pro. Decided 2026-11-29 (A14): the plans will be Study, Workflows and Workflows for Teams; Tools and Data Sources stay free; no price set |
 | D14 | **Make CI a required check on `main`** | the 2026-08-31 assessment | E2 | — (a repo setting) |
 | D15 | The 9 ambiguous concept-gap targets, and the 21 stubs | CONCEPT_GAPS §13 | C11 | Link the existing pages, as proposed |
@@ -1620,6 +1630,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
+| `docs/sprints.md` | Build spec: sprints | L15 | Step 1 built (P, FM) | 2026-12-25 |
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |

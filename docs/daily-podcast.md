@@ -36,6 +36,11 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
   falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
   lines and their words by length in characters, which can put a word a second or so off.
+- **The end**: once the last clip has run out, **Take today's quiz** is under the words, in the
+  popup and in focus mode (`components/podcast/TakeQuizButton.tsx`, the store's `ended`), and the
+  play button turns to an outline, so it is the one filled button. It ends the episode and starts
+  the exam's session on Today as Start does; a session already finished shows its finished card.
+  Playing or scrubbing back takes the button away.
 - **Gems** (`lib/podcastGems.ts`): hearing the day's episode to the end pays 20 gems, once a day
   per exam the reader has added (`claim_podcast_gems`,
   `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that
@@ -84,7 +89,10 @@ Once the voice can be generated per reader (ElevenLabs, below), a personal intro
 refresher from this index, and adds two things the recorder makes beside them: each concept's
 worked example (`example/<slug>`, `examplePieces`) and a class's seven fixed sentences
 (`CLASS_BRIDGES`, `bridge/class-…`). `sync --kinds brief,refresher,example` limits a run to those
-kinds; `script "<Concept>" --example` prints an example's script.
+kinds; `script "<Concept>" --example` prints an example's script. **The workflow leaves examples
+out** (2026-12-24): `parsePodcastIndex` skips `example/` keys, so the app never saw one and every
+run recorded the same ones again, about 190 MB pruned a day later. To give classes their examples,
+accept the key there, drop `--kinds` from the workflow, and have about 500 MB of storage free.
 
 ## How it is built
 

@@ -8,34 +8,17 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import type { ConceptMasteryRecord, MasteryState } from '@/lib/mastery'
 import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3, decayIfStale } from '@/lib/mastery'
 import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/lib/conceptMatch'
+import type { LearningPath } from '@/lib/learningPath'
 import { orderConceptsForPlan } from '@/lib/studyPlanOrder'
 import { localDayKey } from '@/lib/streak'
 import { sameVacation, vacationSignature, vacationTester } from '@/lib/studyVacation'
+import { PLAN_CACHE_VERSION } from '@/lib/planData'
 
-// Bump when the generation logic changes in a way that should invalidate
-// already-cached plans (local + server), forcing one clean regeneration even
-// within the same calendar day. v2: fixed plans generated from empty mastery
-// records / aliased-concept lookups that left mastered concepts looking 'new'.
-// v3: concept names now use the canonical page name instead of the syllabus
-// display alias (e.g. "Callable Bond" not "Callable").
-// v4: even daily-load distribution; proactive scheduling for level3 concepts
-// approaching the decay threshold.
-// v5: a concept linked from more than one syllabus topic is scheduled once
-// instead of once per topic (which produced out-of-order level targets).
-// v6: concepts are introduced in teaching order instead of alphabetically
-// (see lib/studyPlanOrder.ts).
-// v7: 'strong_key' orders by topic weight alone, heaviest first.
-// v8: new concepts are paced evenly over the runway; no session is booked past
-// the last study day or after its concept would decay; last_correct_at is read
-// as a local day.
-// v9: study vacation days (lib/studyVacation.ts) are kept free of every session.
-// v10: only concepts the exam's bank can ask are booked (lib/bankConcepts.ts),
-// and Behind also means progress 15+ points under the plan's line.
-export const PLAN_CACHE_VERSION = 10
+export { PLAN_CACHE_VERSION }
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-export type TargetStrengthLevel = 'strong_all' | 'strong_key'
+export type TargetStrengthLevel = 'strong_all' | 'strong_key' | 'strong_path'
 
 export type QuickSetPreset = '1d' | '1w' | '2w' | '1m' | '2m' | '3m' | '6m' | '8m'
 
@@ -284,15 +267,18 @@ interface GenerateInput {
   masteryRecords: ConceptMasteryRecord[]
   config: StudyPlanConfig
   examDate: string | null
+  /** The exam's Recommended path, for the `strong_path` strategy (lib/learningPath.ts). */
+  path?: LearningPath | null
   /** Concept slugs levelled up today — used to keep today's plan grounded in actual quiz progress
    *  even when the plan regenerates mid-day (e.g. after a config change). */
   todaysLevelUps?: string[]
+  /** The moment to plan from; now, unless the daily email is planning in a reader's own time zone (lib/planForDay.ts). */
+  now?: Date
 }
 
 export function generateStudyPlan(input: GenerateInput): StudyPlan {
-  const { examId, syllabus, masteryRecords, config, examDate, todaysLevelUps } = input
-  const today = todayISO()
-  const now = new Date()
+  const { examId, syllabus, masteryRecords, config, examDate, todaysLevelUps, now = new Date() } = input
+  const today = localDayKey(now)
 
   // Build mastery lookup (normalised to lowercase). Stored slugs use the
   // concept's file/base name, so resolveConceptState tries display name then
@@ -446,12 +432,16 @@ export function generateStudyPlan(input: GenerateInput): StudyPlan {
   const stateOrder: Record<string, number> = { forgotten: 0, level1: 1, level2: 2, new: 3 }
 
   // Within a state, concepts are introduced in teaching order — syllabus order,
-  // or heaviest topic first when the strategy asks for it (lib/studyPlanOrder.ts).
+  // heaviest topic first, or the knowledge graph's path (lib/studyPlanOrder.ts).
   // Never alphabetical: on a fresh account every concept is New, so the tiebreak
   // *is* the plan, and "A" is not a reason to learn something first.
+  const stateByName = new Map(allConcepts.map(c => [c.name.toLowerCase(), getState(c)]))
   const teachingRank = new Map<ConceptEntry, number>()
   orderConceptsForPlan(allConcepts, {
     strategy: config.targetStrengthLevel,
+    path: input.path,
+    // A concept the plan doesn't hold (no question asks it) is still on the map, unlearned.
+    toLearn: name => (stateByName.get(name.toLowerCase()) ?? 'new') === 'new' || stateByName.get(name.toLowerCase()) === 'forgotten',
   }).forEach((c, i) => teachingRank.set(c, i))
 
   const sortedUnmastered = [...unmastered].sort((a, b) => {

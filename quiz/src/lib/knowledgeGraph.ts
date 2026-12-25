@@ -79,7 +79,7 @@ export interface GraphPage {
   markdown: string
 }
 
-const LINK_RE = /(!?)\[\[([^\]|#\n]+)(?:#[^\]|\n]*)?(?:\|[^\]\n]*)?\]\]/g
+const LINK_RE = /(!?)\[\[([^\]|#\n]+?)(?:#[^\]|\n]*?)?(?:\\?\|[^\]\n]*)?\]\]/g
 
 /** A link's target as the name it points to: the last path segment, `+` read as a space, no `.md`. */
 export function linkTarget(raw: string): string {
@@ -491,6 +491,21 @@ export function fitBounds(xs: readonly number[], ys: readonly number[], width: n
   const x0 = at(sx, 0.02), x1 = at(sx, 0.98), y0 = at(sy, 0.02), y1 = at(sy, 0.98)
   const k = Math.min(Math.max(1, width - 2 * pad) / (x1 - x0 + 1), Math.max(1, height - 2 * pad) / (y1 - y0 + 1), 4)
   return { k, tx: width / 2 - k * (x0 + x1) / 2, ty: height / 2 - k * (y0 + y1) / 2 }
+}
+
+/** A box on screen, as `getBoundingClientRect` gives it. */
+interface ScreenBox { left: number; top: number; right: number; bottom: number }
+
+/**
+ * What a card over the map leaves showing, measured from the map's top left
+ * corner: the part above it (a phone's card, across the foot) or the part to
+ * its left (a wide screen's, in the corner), whichever is larger.
+ */
+export function clearPane(map: ScreenBox, card: ScreenBox): { width: number; height: number } {
+  const width = map.right - map.left, height = map.bottom - map.top
+  const left = Math.min(width, Math.max(0, card.left - map.left))
+  const above = Math.min(height, Math.max(0, card.top - map.top))
+  return left * height > width * above ? { width: left, height } : { width, height: above }
 }
 
 /** The camera zoomed by `factor` about a point on screen, within `GRAPH_ZOOM`. */

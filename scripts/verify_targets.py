@@ -96,7 +96,7 @@ class Target:
 
 CALLOUT_RE = re.compile(r"^>\s*\[!example\]-?\s*([^{}\n]*?)\s*\{([^}]+)\}\s*$")
 WEIGHT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:[-–—]\s*(\d+(?:\.\d+)?))?\s*%")
-LINK_RE = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
+LINK_RE = re.compile(r"\[\[([^\]|]+?)(?:\\?\|[^\]]+)?\]\]")
 
 
 def _weight_value(text: str) -> float:

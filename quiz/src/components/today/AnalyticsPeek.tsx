@@ -1,24 +1,19 @@
 // Analytics as Today shows it before the screen is opened: the tile's small
-// chart on a phone, and on desktop the one thing to do about it, the
-// biggest win (docs/redesign-spec.md §4.1). Lazy, with the Analytics screen:
+// chart on a phone, and on desktop the one question to do next (docs/redesign-spec.md §4.1). Lazy, with the Analytics screen:
 // it reads the answer history, which Today's first paint doesn't wait for.
 
 import { useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
-import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
-import { biggestWin, conceptCosts, practiceFor } from '@/lib/analyticsInsights'
-import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { focusQuestion } from '@/lib/analyticsInsights'
 import { cn } from '@/lib/utils'
 import type { AccuracyTrends } from '@/hooks/useAccuracyTrend'
 import type { AnswerRow } from '@/lib/accuracyTrend'
 import type { Question } from '@/lib/parser'
-import { formatMarks } from '@/lib/analyticsSummary'
-import { rowsInSpan, sectionLeaks } from '@/lib/performanceAnalytics'
+import { rowsInSpan } from '@/lib/performanceAnalytics'
 import { todayISO } from '@/lib/studyPlan'
-import { answerMarks, winHeadline } from '@/lib/todayAnalytics'
+import { answerMarks } from '@/lib/todayAnalytics'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { AnswerMarks } from './AnalyticsScreen'
+import { FocusQuestionCard } from './FocusQuestion'
 import { DEBRIEF_SPAN, debriefOf } from '@/lib/todayDebrief'
 
 /** The span Today's tile and summary cover. */
@@ -62,9 +57,8 @@ export function AnalyticsTilePeek({
 
 /**
  * Analytics on Today's wide layout (docs/redesign-spec.md §4.1), folded to
- * what to do about it: the concept costing the most marks, in one sentence,
- * with Practice and Read it. The figures behind it (accuracy, pace, marks
- * lost by section) are the overlay's, one tap away.
+ * what to do about it: the one question to do next. The figures behind it are
+ * the overlay's, one tap away.
  */
 export function AnalyticsPanel({
   rows, examLabel, syllabus, questions, onConcept,
@@ -76,64 +70,17 @@ export function AnalyticsPanel({
   /** Opens a concept in the reader. */
   onConcept?: (name: string) => void
 }) {
-  const navigate = useNavigate()
-  const quizSettings = useQuizBuilderSettings('quiz')
   const today = todayISO()
   const bank = useMemo(() => questions.filter(q => q.exam === examLabel), [questions, examLabel])
   const examQuestions = useMemo(() => new Map(bank.map(q => [q.id, q])), [bank])
-  const spanRows = useMemo(
-    () => rowsInSpan(rows, today, { span: PEEK_SPAN }).filter(r => examQuestions.has(r.question_id)),
-    [rows, today, examQuestions],
+  const focus = useMemo(
+    () => focusQuestion(rowsInSpan(rows, today, { span: PEEK_SPAN }).filter(r => examQuestions.has(r.question_id)), bank, syllabus),
+    [rows, today, examQuestions, bank, syllabus],
   )
-  const leaks = useMemo(() => sectionLeaks(spanRows, examQuestions, syllabus), [spanRows, examQuestions, syllabus])
-  const costs = useMemo(() => conceptCosts(spanRows, examQuestions, syllabus, leaks), [spanRows, examQuestions, syllabus, leaks])
-  const win = useMemo(() => biggestWin(spanRows, bank, syllabus, costs), [spanRows, bank, syllabus, costs])
-  // With no concept to name yet, the section losing the most marks leads.
-  const topSection = leaks.find(l => l.marksLost !== null && l.marksLost > 0) ?? null
-  const sectionPractice = useMemo(
-    () => (topSection ? practiceFor(topSection.concepts, bank, spanRows).ids : []),
-    [topSection, bank, spanRows],
-  )
-
-  function practice(ids: readonly string[]) {
-    if (ids.length === 0) return
-    storeSelectedIds(ids)
-    navigate(quizLaunchUrl(
-      { kind: 'plan', count: ids.length },
-      { mode: 'quiz', reveal: quizSettings.reveal, links: quizSettings.conceptLinks ? '1' : '0', timed: quizSettings.timed },
-    ))
-  }
-
-  const practiceIds = win ? win.practice : sectionPractice
-
+  if (!focus) return <p className="text-[15px] leading-normal">No misses to fix.</p>
   return (
-    <section aria-label="Priority study area" data-testid="today-priority" className="flex flex-col gap-2">
-      {win ? (
-        <>
-          <p className="text-lg font-bold leading-snug">{winHeadline(win.name, win.marks)}</p>
-          <p className="text-[15px] leading-normal">
-            You missed {win.answered - win.correct} of {win.answered} on it, in {win.section}. It goes first in Fix mistakes.
-          </p>
-        </>
-      ) : topSection ? (
-        <p className="text-lg font-bold leading-snug">
-          {topSection.name} is losing you the most marks: about {formatMarks(topSection.marksLost ?? 0)} out of 100.
-        </p>
-      ) : (
-        <p className="text-[15px] leading-normal">
-          Answer a few more questions in each section to see where you are losing the most marks.
-        </p>
-      )}
-      {practiceIds.length > 0 && (
-        <div className="flex items-center gap-2.5 pt-2">
-          <Button variant="edge" onClick={() => practice(practiceIds)}>
-            Practice {practiceIds.length}
-          </Button>
-          {win && onConcept && (
-            <Button variant="edge" onClick={() => onConcept(win.name)}>Read it</Button>
-          )}
-        </div>
-      )}
-    </section>
+    <div data-testid="today-priority">
+      <FocusQuestionCard quiet focus={focus} question={examQuestions.get(focus.questionId)!} onConcept={onConcept} />
+    </div>
   )
 }

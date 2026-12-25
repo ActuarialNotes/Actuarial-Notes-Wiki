@@ -40,7 +40,7 @@ export const SPOTLIGHT_DIM: Record<SpotlightStrength, number> = {
   strong: 0.16,
 }
 
-export const DEFAULT_STRENGTH: SpotlightStrength = 'gentle'
+export const DEFAULT_STRENGTH: SpotlightStrength = 'strong'
 
 /** How far (px) a block's top may slide under the edge and keep the focus. */
 export const TOP_GRACE = 12

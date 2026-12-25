@@ -88,6 +88,11 @@ export interface AnalyticsEventMap {
   exam_date_asked: { exam: string; surface: string }
   exam_date_set: { exam: string; surface: string; choice: string; days_away: number }
   exam_date_skipped: { exam: string; surface: string }
+  /**
+   * A sprint played to its end (docs/sprints.md): right of answered, how many
+   * skills it drew from and how many of those are automatic after it.
+   */
+  sprint_finished: { exam: string; clock: boolean; right: number; answered: number; skills: number; automatic: number }
   flashcard_reviewed: { concept: string; kind: string }
   streak_extended: { length: number; longest: number }
   xp_earned: { amount: number; total: number }

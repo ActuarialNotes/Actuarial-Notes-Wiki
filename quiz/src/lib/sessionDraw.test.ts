@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { drawSessionQuiz, movableConcepts, rightToday, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
+import { drawSessionQuiz, movableConcepts, questionsRightToday, rightToday, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
 
 function q(id: string, concepts: string[]): Question {
   return {
@@ -261,5 +261,12 @@ describe('rightToday', () => {
   it('reads only the concepts a question credits', () => {
     const side = [{ ...q('q4', ['Main', 'Side']), credited: ['Concepts/Main'] }]
     expect(rightToday(side, [['q4', true]])).toEqual(new Set(['main']))
+  })
+})
+
+describe('questionsRightToday', () => {
+  it('is the questions whose latest answer today was right', () => {
+    expect(questionsRightToday([['q1', false], ['q2', true], ['q1', true]])).toEqual(new Set(['q1', 'q2']))
+    expect(questionsRightToday([['q1', true], ['q1', false]])).toEqual(new Set())
   })
 })

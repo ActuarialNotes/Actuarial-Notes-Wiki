@@ -10,6 +10,7 @@ import {
   HALF_CREDIT,
   MIN_MAIN_QUESTIONS,
   laterAnswer,
+  pointsEarned,
   linkKey,
   localAnsweredAt,
   mainConceptLink,
@@ -102,6 +103,18 @@ describe('conceptCredits', () => {
   it('gives a full point to a practised concept', () => {
     const credits = conceptCredits(question, practisedConcepts('?practise=Conditional%20Probability'))
     expect(credits.every(c => c.credit === FULL_CREDIT)).toBe(true)
+  })
+})
+
+describe('pointsEarned', () => {
+  it('gives the share of the credit the answer earned, to the nearest half', () => {
+    const at = (credit: number) => [1, 7 / 8, 0.75, 0.5, 0.25, 0.24, 0].map(score => pointsEarned(credit, score))
+    expect(at(1)).toEqual([1, 1, 1, 0.5, 0.5, 0, 0])
+    expect(at(0.5)).toEqual([0.5, 0.5, 0.5, 0.5, 0, 0, 0])
+  })
+
+  it('keeps a sum of parts a hair under a half on it', () => {
+    expect(pointsEarned(1, 0.75 - 1e-12)).toBe(1)
   })
 })
 

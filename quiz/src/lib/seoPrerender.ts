@@ -60,7 +60,7 @@ export function staticMarkdown(markdown: string, resolve: LinkResolver): string 
         .trim()
       return `${quote}**${title || capitalize(type)}**`
     })
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_m, target: string, display?: string) => {
+    .replace(/\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_m, target: string, display?: string) => {
       const t = target.trim()
       const label = (display ?? '').trim() || (t.includes('/') ? t.split('/').pop()! : t)
       const ref = hrefToEntryRef(t) ?? { kind: 'concept' as const, name: t }

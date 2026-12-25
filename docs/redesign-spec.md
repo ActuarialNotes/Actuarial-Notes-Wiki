@@ -280,13 +280,23 @@ what to fix next, am I fast enough. It says nothing the span's answers can't sup
 threshold, `ENOUGH_ANSWERS` (20), gates the percentage, the change on the span before, the
 sections' percentages and Start here, and the pace.
 
+**One question at a time (2026-12-24).** Wherever Analytics offers questions to do it offers
+**one**: "Practice 6" and "Practice the weakest 10" put readers off. The overlay leads with it,
+above the figures (`focusQuestion` in `lib/analyticsInsights.ts`,
+`components/today/FocusQuestion.tsx`): the concept, a clock with the
+time, why it is this concept (`focusReason`: one sentence with one figure, "You missed 4 of your last 5 answers.",
+in place of the question's own words), **Start** and a book icon that opens the concept. It is on the
+concept costing the most marks over the past 30 days: a question still missed first, the one
+covering the most lost marks. With no such concept yet it is the latest miss. A section's foot, a
+day, the slowest, repeat misses and written answers each start one question too. Today's wide
+layout draws the same question, with an outlined button. Text gives way to marks: the change is an
+arrow, a section's figure sits at the end of its dots, and the pace is two figures on the line.
+
 - **7 days / 30 days / 90 days**, a full-width switch under the title.
 - **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
   as a green or red dot, oldest first (one bar past `DOT_LIMIT`, 40).
 - **The meter**, below the threshold: "Answer 16 more to see how you're doing by section and
   whether you're on pace." One meter replaces each section's own "N more answers".
-- **Fix next:** the Biggest win's concept (`biggestWin`), "You missed 3 of 4 on it", Practice N
-  (the one filled button) and Read it.
 - **By section**, in syllabus order: the exam's weight as the syllabus prints it, the section's
   answers as dots, "7 of 12 right", the percentage at 8 answers of its own, and **Start here**
   on the weaker section once every section is judged. A row opens its learning objectives.
@@ -681,7 +691,21 @@ building it:
   tick is labelled under it, "Plan 79%" (2026-12-09).
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
-  tried; "Fix the N you missed" is the questions missed today.
+  got right, or tried and wrapped up; "Fix the N you missed" is the questions missed today.
+- **Right, or put right, finishes the day** (2026-12-24). Start pressed before the
+  question bank has loaded waits for it; until then the quiz held the misses alone and left Learn
+  and Review open. Every item is read off its latest answer
+  today, kept in the browser as the quiz ends: a miss in Fix mistakes no longer waits for the
+  account to save the answer. A miss followed by **Try a similar one** got right is put right for
+  today, and stays on the mistakes list for another day. A concept no question can ask is
+  dropped from a kept session, since nothing could finish it.
+- **Practice before the session counts** (2026-12-24). What was got right on the exam today before
+  its session was built (an exam practised and then added, or practice before opening Today) fills
+  the session first, as ticked concepts, whichever concepts it was on (`SessionCredit`,
+  `buildCreditedSession`): each concept is one place, or each question where several were on one.
+  Only what is left is drawn. A wrong answer earns none and goes to Fix mistakes. The credit is
+  fixed when the session is built and kept if the length is changed. A paid plan finished this way
+  pays its bonus.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date
@@ -699,7 +723,7 @@ building it:
   under Start behind **This week** (remembered in the browser, unfolded by itself while today's
   tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
   tapped, then one objective at a time opens to its squares, with the key and the study guide
-  link; Analytics is **Biggest win**, one sentence with Practice and Read it, the accuracy and
+  link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
   the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,
   drawn underlined (style guide §7.0a).
 - **The week row scrolls** (`weeksAround`), a week at a time, from the first day studied to the

@@ -351,7 +351,8 @@ export function settledConcepts(
 
 /**
  * Lower-cased names of the concepts whose latest answer today, on a question
- * crediting them, was right: done for today's session whether or not the
+ * crediting them, was right or near enough to earn a full point (`pointsEarned`
+ * in lib/masteryCredit.ts): done for today's session whether or not the
  * answer moved their level. `results` are today's answers in the order they
  * were given (lib/dailyProgressStore.ts).
  *
@@ -374,4 +375,13 @@ export function rightToday(
     for (const link of creditedLinks(q)) latest.set(linkedConcept(link), correct)
   }
   return new Set([...latest].filter(([, correct]) => correct).map(([key]) => key))
+}
+
+/**
+ * The questions whose latest answer today was right: a miss among them is
+ * fixed for today's session as soon as the quiz ends, without waiting for the
+ * account's answers to be saved and read back.
+ */
+export function questionsRightToday(results: readonly (readonly [string, boolean])[]): Set<string> {
+  return new Set([...new Map(results)].filter(([, correct]) => correct).map(([id]) => id))
 }

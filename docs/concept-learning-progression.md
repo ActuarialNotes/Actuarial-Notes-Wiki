@@ -25,6 +25,17 @@ A right answer adds a point, or half of one, to each concept its question is tag
 
 **Every answer counts**, a question answered again included. From 2026-12-16 to 2026-12-18 only a *fresh* answer did (a waiting time per level, `FRESH_AFTER_DAYS`), and only the main concept moved. Together they left readers practising a concept, fixing a miss and seeing nothing move: the waiting times were invisible, and Practice on a concept served questions that credited it only as a side tag. Half a point keeps the side tag from moving as fast as the concept being tested, and one level a day still keeps a single sitting from climbing the ladder.
 
+**A partly right answer earns its share** (2026-12-24, roadmap L34; `pointsEarned`): the points above times the share of the question's marks earned (`questionCredit`: a multi-part question's parts by their points, a self-graded Partial as half), to the nearest half point.
+
+| Marks earned | Main or practised concept | Other tagged concepts |
+|---|---|---|
+| 75% or more (7 of 8) | 1 | ½ |
+| 50% to 74% (4 of 8) | ½ | ½ |
+| 25% to 49% | ½ | 0 |
+| Under 25% | 0, a miss | 0 |
+
+An answer that earns points is treated as a right answer by the ladder: it ends a run of misses and restarts the decay clock. A full point also ticks the concept on Today (`rightToday`). Everything that asks whether the *question* was right still asks for full marks: the correct count, Fix mistakes, the green and red dots, accuracy, XP and the streak. Until then a 7 of 8 counted as a miss for every concept on the question.
+
 A miss counts only at full credit: a missed side tag changes nothing.
 
 ## Advancing Through the Levels

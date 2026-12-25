@@ -26,7 +26,7 @@ test('an Exam P brief is started, handed back and graded', async ({ page }) => {
 
   await page.getByTestId('overview-continue').click()
   await expect(page).toHaveURL(/view=brief/)
-  await page.getByRole('button', { name: /On the syllabus/ }).click()
+  await page.getByRole('heading', { name: 'On the syllabus' }).scrollIntoViewIfNeeded()
   await expect(page.getByRole('link', { name: 'Bayes Theorem' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Candidate attestation/ })).toHaveCount(0)
 

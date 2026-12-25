@@ -267,6 +267,10 @@
 .sticker-toast { animation: sticker-toast-in 260ms var(--paper-ease, ease) both; }
 .sticker-slap { display: inline-flex; animation: sticker-slap 420ms 120ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
 @media (prefers-reduced-motion: reduce) { .sticker-toast, .sticker-slap { animation: none; } }
+/* A sprint's right answer (pages/Sprint.tsx): the green popup rises over the keypad. */
+@keyframes sprint-right-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sprint-right-in { animation: sprint-right-in 180ms var(--paper-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .sprint-right-in { animation: none; } }
 /* A report waiting for review (FactCheckPanel's Your reports): the bar grows in
    to the time gone by, then a faint sheen runs along it every few seconds. */
 @keyframes report-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -563,12 +567,17 @@
 .concept-popup-aside {
   animation: concept-popup-in 260ms var(--paper-ease);
 }
+/* The learning order's sheet over the knowledge graph rises the same way. */
+.kg-sheet-in {
+  animation: concept-popup-in 260ms var(--paper-ease);
+}
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concept-popup-aside {
+  .concept-popup-aside,
+  .kg-sheet-in {
     animation: concept-popup-fade-in 120ms ease-out;
   }
 }
@@ -2959,28 +2968,29 @@ tr.fc-current { outline-offset: -2px; }
    The block being read at full contrast, the rest at --spotlight-dim, the
    section heading and a picture above it halfway between. A heading is dimmed
    by its colour, not its opacity: a pinned heading has a background, and an
-   opacity would let the text under it show through. Scrolling never lifts it. */
+   opacity would let the text under it show through. Scrolling never lifts it.
+   Only `.article-section` wraps blocks: a trap or idea card is a <section> too. */
 .spotlight > *,
-.spotlight > section > * {
+.spotlight > .article-section > * {
   transition: opacity 220ms var(--paper-ease), color 220ms var(--paper-ease);
 }
-.spotlight > :not(section):not(h1, h2, h3, h4):not([data-spotlight]),
-.spotlight > section > :not(h1, h2, h3, h4):not([data-spotlight]) {
-  opacity: var(--spotlight-dim, 0.55);
+.spotlight > :not(.article-section):not(h1, h2, h3, h4):not([data-spotlight]),
+.spotlight > .article-section > :not(h1, h2, h3, h4):not([data-spotlight]) {
+  opacity: var(--spotlight-dim, 0.16);
 }
-.spotlight > :not(section):not(h1, h2, h3, h4)[data-spotlight='near'],
-.spotlight > section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
-  opacity: min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3));
+.spotlight > :not(.article-section):not(h1, h2, h3, h4)[data-spotlight='near'],
+.spotlight > .article-section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
+  opacity: min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3));
 }
 .spotlight :is(h1, h2, h3, h4):not([data-spotlight]) {
-  color: hsl(var(--foreground) / var(--spotlight-dim, 0.55));
+  color: hsl(var(--foreground) / var(--spotlight-dim, 0.16));
 }
 .spotlight :is(h1, h2, h3, h4)[data-spotlight='near'] {
-  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.55) + 0.3)));
+  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3)));
 }
 @media (prefers-reduced-motion: reduce) {
   .spotlight > *,
-  .spotlight > section > * {
+  .spotlight > .article-section > * {
     transition: none;
   }
 }

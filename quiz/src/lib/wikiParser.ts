@@ -105,7 +105,7 @@ export function cleanWikiLinks(text: string): string {
 // aliased links like [[Callable Bond|Callable]] produce name="Callable Bond",
 // not the syllabus shorthand "Callable". Deduplicates by lowercased name.
 function extractWikiLinks(text: string): WikiConcept[] {
-  const regex = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+  const regex = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g
   const seen = new Set<string>()
   const concepts: WikiConcept[] = []
   let match: RegExpExecArray | null

@@ -97,6 +97,10 @@ interface Props {
    *  and joined by the route), every concept in the set ordered (`set`: the rest are dimmed), and,
    *  while the order is being worked out, how far each square swells (`score`, 0 to 1). */
   emphasis?: { score: Float32Array | null; top: readonly number[]; set: ReadonlySet<number> } | null
+  /** The learning order's route once it is worked out, null until then: the map zooms and pans to show all of it. */
+  route?: readonly number[] | null
+  /** The part of the pane the order's card leaves showing, from its top left corner. */
+  clear?: () => { width: number; height: number } | null
 }
 
 interface Palette {
@@ -127,7 +131,7 @@ function readPalette(el: Element): Palette {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(function KnowledgeGraphCanvas(
-  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup, emphasis = null },
+  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup, emphasis = null, route = null, clear },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -149,6 +153,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     frames: 0,
     hubs: [] as number[],
     camTo: null as GraphCamera | null,
+    /** The route the map is fitted to: the last one worked out, until the order is closed. */
+    route: null as readonly number[] | null,
     follow: -1,
     lastGroundTap: 0,
     dirty: true,
@@ -158,9 +164,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     viewSig: null as string | null,
     /** The first fit after a restore is skipped: the camera is the one the reader left. */
     skipGroupFit: false,
-    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis },
+    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear },
   })
-  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis }
+  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear }
   live.current.follow = follow ?? -1
   live.current.dirty = true
   // Each node's links to pages, questions not counted: a concept is sized as a page, however many questions it has.
@@ -189,6 +195,16 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   const fit = useCallback(() => {
     const L = live.current, s = L.sim!
     const { nodes: V, groups: G, focusGroup: g, faded: F } = L.props
+    // A learning order open: fit to its route, in what its card leaves showing, eased there.
+    const path = L.follow < 0 && L.route ? L.route.filter(i => V.includes(i)) : []
+    if (path.length > 0 && L.width > 0) {
+      const pane = L.props.clear?.() ?? { width: L.width, height: L.height }
+      const to = fitBounds(path.map(i => s.x[i]), path.map(i => s.y[i]), pane.width, pane.height, 36)
+      if (reduceMotion()) L.cam = to
+      else L.camTo = to
+      L.dirty = true
+      return
+    }
     // A group picked: fit to it. The whole vault round one exam: fit to the exam, the rest faded round it.
     const on = g !== null && G[g] ? V.filter(i => L.props.groupOf[i] === g) : F.size > 0 ? V.filter(i => !F.has(i)) : V
     const W = on.length > 0 ? on : V
@@ -234,6 +250,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       return
     }
     L.viewSig = sig
+    L.route = L.props.route
     L.pinned.fill(0)
     // Every view starts from the build's layout; a small one then settles,
     // drawing its own nodes together. Reduced motion keeps the layout as it is.
@@ -275,6 +292,22 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     L.camTo = null
     fit()
   }, [focusGroup, fit])
+
+  // The learning order worked out: show its whole route, wherever the map was moved
+  // to, unless a concept is open. While the next one is worked out the map stays
+  // put; the order closed, it goes back to the whole view if the reader hasn't moved it.
+  const routeKey = route?.join(',') ?? null
+  const ordering = emphasis !== null
+  const routeWas = useRef<string | null>(null)
+  useEffect(() => {
+    const L = live.current
+    const fresh = routeKey !== null && routeWas.current === null
+    routeWas.current = routeKey
+    if (routeKey === null && (ordering || L.route === null)) return
+    L.route = routeKey === null ? null : L.props.route
+    if (fresh && L.props.selected === null) L.moved = false
+    if (!L.moved) { L.camTo = null; fit() }
+  }, [routeKey, ordering, fit])
 
   // Leaving the page: keep the map as it is for the way back.
   useEffect(() => () => {
@@ -483,8 +516,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         ? G[FG].nodes.filter(i => shownSet.has(i)).sort((a, b) => adj[b].length - adj[a].length)
         : L.hubs
     const boxes: [number, number, number, number][] = []
-    // Each region's name over its top edge, first, so the concepts' names keep clear of it.
-    for (const { k: gk, top, cx } of regions) {
+    // Each region's name over its top edge, first, so the concepts' names keep clear of it;
+    // with a learning order's route drawn, after the route's names, and only where there is room.
+    const nameRegions = () => { for (const { k: gk, top, cx } of regions) {
       const picked = gk === FG
       // A group picked: its name alone.
       if (FG !== null && !picked) continue
@@ -505,7 +539,9 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       x.globalAlpha = focus >= 0 ? 0.5 : 1
       x.lineWidth = 5; x.strokeStyle = P.ground; x.strokeText(text, lx, ly)
       x.fillStyle = P.ink; x.fillText(text, lx, ly)
-    }
+    } }
+    const routeFirst = routeAt.size > 0 && focus < 0
+    if (!routeFirst) nameRegions()
     let drawn = 0
     for (const i of wanted) {
       if (drawn >= (focus >= 0 || FG !== null || EM ? 16 : 8)) break
@@ -534,6 +570,7 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       x.lineWidth = 5; x.strokeStyle = P.ground; x.strokeText(text, lx, ly)
       x.fillStyle = P.ink; x.fillText(text, lx, ly)
     }
+    if (routeFirst) nameRegions()
     x.globalAlpha = 1
   }
 

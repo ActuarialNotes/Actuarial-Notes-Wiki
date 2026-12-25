@@ -96,9 +96,9 @@ describe('spokenBlock', () => {
 })
 
 describe('parseStrength', () => {
-  it('reads a stored strength, Gentle by default', () => {
+  it('reads a stored strength, Strong by default', () => {
     expect(parseStrength('strong')).toBe('strong')
-    expect(parseStrength(null)).toBe('gentle')
-    expect(parseStrength('loud')).toBe('gentle')
+    expect(parseStrength(null)).toBe('strong')
+    expect(parseStrength('loud')).toBe('strong')
   })
 })

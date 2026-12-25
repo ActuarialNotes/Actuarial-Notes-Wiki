@@ -9,19 +9,19 @@
 // edge function — the same duplication contract as the league math mirrored
 // into SQL (docs/leagues.md). If you change anything here, update the mirror.
 //
-// The core problem: the plan is generated client-side and cached to
-// exam_progress.study_plan_cache when the user opens the app — but the email
-// goes out *before* they open the app, so the cache is usually from an earlier
-// day. `deriveTodaysConcepts` reconstructs today's list from that stale cache
-// using the plan's forward schedule (`assignments` carries every upcoming
-// session with its scheduledDate — see docs/study-plan-generation.md).
+// The email goes out before the reader opens the app, so the plan cached on
+// their account is usually an earlier day's. The function therefore builds
+// today's plan first, as Today would, and caches it, so the app opens on the
+// plan that was mailed (lib/planForDay.ts). `deriveTodaysConcepts` still reads
+// a list off an earlier day's forward schedule, for the times the plan can't be
+// built; that list doesn't know what was studied since the plan was made.
 
 /** Structural subset of the StudyPlan JSONB cached in exam_progress.
  * Fields are optional because the cache may predate newer plan versions. */
 export interface EmailPlanSnapshot {
   generatedDate?: string
   todaysConcepts?: string[]
-  assignments?: Array<{ conceptName?: string; scheduledDate?: string }>
+  assignments?: Array<{ conceptName?: string; scheduledDate?: string; initialState?: string }>
   reviewConcepts?: string[]
   status?: string
   dayNumber?: number
@@ -60,6 +60,39 @@ export function deriveTodaysConcepts(plan: EmailPlanSnapshot, today: string): st
     out.push(name)
   }
   return out
+}
+
+/**
+ * The day's concepts as Today's card divides them: what is New under *Learn*,
+ * the rest under *Review* (hooks/useTodaySession.ts). A Level 3 refresher is
+ * already at its target, so Today doesn't ask for it and it isn't listed. On a
+ * day with nothing else, the plan's review suggestions are listed instead. In
+ * review mode the day's list is all review and stays whole, under `learn`: the
+ * email heads it *You'll review*.
+ */
+export function emailConceptLists(plan: EmailPlanSnapshot, today: string): { learn: string[]; review: string[] } {
+  const concepts = deriveTodaysConcepts(plan, today)
+  const suggestions = (plan.reviewConcepts ?? []).filter(c => typeof c === 'string')
+  if (plan.status === 'review_mode') {
+    const listed = new Set(concepts.map(c => c.toLowerCase()))
+    return { learn: concepts, review: suggestions.filter(c => !listed.has(c.toLowerCase())) }
+  }
+  const stateOf = new Map<string, string | undefined>()
+  const from = plan.generatedDate ?? today
+  for (const a of plan.assignments ?? []) {
+    if (!a?.conceptName || !a.scheduledDate || a.scheduledDate > today) continue
+    if (from === today ? a.scheduledDate !== today : a.scheduledDate <= from) continue
+    const key = a.conceptName.toLowerCase()
+    if (!stateOf.has(key)) stateOf.set(key, a.initialState)
+  }
+  const learn: string[] = []
+  const review: string[] = []
+  for (const c of concepts) {
+    const state = stateOf.get(c.toLowerCase())
+    if (state === 'level3') continue
+    ;(state === 'new' ? learn : review).push(c)
+  }
+  return learn.length + review.length > 0 ? { learn, review } : { learn: [], review: suggestions }
 }
 
 /**

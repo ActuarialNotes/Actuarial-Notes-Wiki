@@ -59,11 +59,11 @@ function isCalloutHeader(line: string): boolean {
   return CALLOUT_HEADER_RE.test(line)
 }
 
-const LINK_RE = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/
+const LINK_RE = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/
 
 /** `[[Target|Shown]]` → `Shown`, `[[Folder/Target]]` → `Target`. */
 function flattenWikiLinks(text: string): string {
-  return text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_full, target: string, shown?: string) =>
+  return text.replace(/\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_full, target: string, shown?: string) =>
     (shown ?? target.split('/').pop() ?? target).trim(),
   )
 }

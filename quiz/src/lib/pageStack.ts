@@ -111,6 +111,16 @@ export function pushPage(stack: PageStack, from: number, ref: StackPageRef): Pag
   return { pages: trimmed, index: trimmed.length - 1 }
 }
 
+/**
+ * Put `ref` in place of the page at `i`: the link that opened it named the right
+ * page under the wrong kind. A page already behind it is returned to instead.
+ */
+export function replacePage(stack: PageStack, i: number, ref: StackPageRef): PageStack {
+  if (i < 0 || i >= stack.pages.length) return stack
+  if (i === 0) return { pages: [ref, ...stack.pages.slice(1)], index: stack.index }
+  return pushPage(stack, i - 1, ref)
+}
+
 /** Open the page at `i` (tapping its bar). Out-of-range indices are clamped. */
 export function focusPage(stack: PageStack, i: number): PageStack {
   if (!stack.pages.length) return stack

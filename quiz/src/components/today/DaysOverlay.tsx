@@ -88,12 +88,11 @@ function DaysBody({
   const cells = useMemo(() => practiceCells(trend, today), [trend, today])
   const letters = useMemo(() => (span === 7 ? debriefDays(trend, today).map(d => d.letter) : null), [span, trend, today])
 
-  function practice(ids: readonly string[]) {
-    if (ids.length === 0) return
-    storeSelectedIds(ids)
+  function practice(id: string) {
+    storeSelectedIds([id])
     onClose()
     navigate(quizLaunchUrl(
-      { kind: 'plan', count: ids.length },
+      { kind: 'plan', count: 1 },
       { mode: 'quiz', reveal: quizSettings.reveal, links: quizSettings.conceptLinks ? '1' : '0', timed: quizSettings.timed },
     ))
   }

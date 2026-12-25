@@ -117,7 +117,7 @@ export function inlineMarkdownToText(md: string): string {
     .replace(/\s*\(\s*\[[^\]]+\]\([^)\s]*\)\s*\)/g, '')
     .replace(/!\[\[[^\]]*\]\]/g, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_m, target: string, label?: string) =>
+    .replace(/\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_m, target: string, label?: string) =>
       label?.trim() || (target.includes('/') ? target.split('/').pop()! : target).trim())
     .replace(/\[([^\]]+)\]\((?:[^()\s]|\([^)]*\))*(?:\s+"[^"]*")?\)/g, '$1')
     .replace(/<[^>]+>/g, '')

@@ -38,6 +38,7 @@ import { JOB_PLACES } from '@/data/jobPlaces'
 import { useBack } from '@/hooks/useBack'
 import { usePagedList } from '@/hooks/usePagedList'
 import { useStopSheet } from '@/hooks/useStopSheet'
+import { useWide } from '@/hooks/useWide'
 import { ShowMore } from '@/components/ShowMore'
 import type { SheetStop } from '@/lib/sheetDrag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -590,20 +591,6 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
   )
 }
 
-/** Wide enough for the list beside the globe (Tailwind's `lg`). */
-function useWide(): boolean {
-  const query = '(min-width: 1024px)'
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches)
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return
-    const m = window.matchMedia(query)
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return wide
-}
-
 type Kept = 'saved' | 'applied' | null
 
 /** One posting in the list: who it is from, its title, its tags and its fit; it opens the posting, and its bookmark saves it. */
@@ -1108,7 +1095,6 @@ export default function Jobs() {
                 </button>
               </div>
             )}
-            {auto && filtered && !hqTab && <p className="px-1 text-sm font-medium" data-testid="jobs-auto">{suggestionLine(exams)}</p>}
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
                 {(['all', 'saved', 'applied'] as const).map(tab => (

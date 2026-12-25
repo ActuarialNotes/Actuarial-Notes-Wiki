@@ -6,7 +6,8 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 // stores, so we stub those and mock the DB / side-effect imports the module
 // pulls in at load time.
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
-vi.mock('@/lib/dailyProgressStore', () => ({
+vi.mock('@/lib/dailyProgressStore', async importOriginal => ({
+  withCorrections: (await importOriginal<typeof import('@/lib/dailyProgressStore')>()).withCorrections,
   appendTodayLevelUps: vi.fn(),
   addDailyGems: vi.fn(),
   addDailyQuizStats: vi.fn(),
@@ -38,6 +39,7 @@ vi.mock('@/hooks/useFlashcards', () => ({
 import { useQuizStore, readLastSession, mistakeReviews, perfectScoreTransitions, perfectScoreOutcomes } from './quizStore'
 import { GUEST_MASTERY_ID, readLocalMastery } from '@/lib/localMasteryStore'
 import type { Question } from '@/lib/parser'
+import { appendTodayResults } from '@/lib/dailyProgressStore'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { StepKind } from '@/lib/sessionProgress'
 
@@ -202,6 +204,39 @@ describe('what an answer counts for (lib/masteryCredit.ts, guest)', () => {
   })
 })
 
+describe('a partly right answer (lib/masteryCredit.ts, pointsEarned)', () => {
+  const part = (label: string, points: number) => ({ label, points, stem: '', answer: 'A', options: [], explanation: '', type: 'multiple-choice' })
+  // Eight marks in parts of 7 and 1 (or 4 and 4), tagged with a main concept and a side one.
+  const written = (a: number, b: number) => ({
+    ...question('w1', 'Annuity'), type: 'multi-part', points: a + b, answer: '',
+    wiki_link: ['Annuity', 'Perpetuity'], credited: ['Annuity'], parts: [part('a', a), part('b', b)],
+  }) as unknown as Question
+  const aRight = JSON.stringify({ a: 'A', b: 'B' })
+  const records = () => new Map(readLocalMastery(GUEST_MASTERY_ID).map(r => [r.concept_slug, r]))
+
+  it('gives 7 of 8 a full point, and the level', async () => {
+    await finish([[written(7, 1), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'level1', points: 1, incorrect_streak: 0 })
+    expect(records().get('Perpetuity')).toMatchObject({ state: 'new', points: 0.5 })
+    expect(readLastSession()?.conceptOutcomes?.map(o => [o.conceptSlug, o.pointsAfter, o.missed])).toEqual([
+      ['Annuity', 1, false], ['Perpetuity', 0.5, false],
+    ])
+    // The question itself is still short of full marks.
+    expect(readLastSession()?.correctCount).toBe(0)
+  })
+
+  it('gives 4 of 8 half a point', async () => {
+    await finish([[written(4, 4), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'new', points: 0.5 })
+  })
+
+  it('gives 1 of 8 nothing: a miss', async () => {
+    await finish([[written(1, 7), aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'new', points: 0, incorrect_streak: 1 })
+    expect(readLastSession()?.conceptOutcomes?.find(o => o.conceptSlug === 'Annuity')?.missed).toBe(true)
+  })
+})
+
 describe('a quiz in progress is kept for a reload', () => {
   it('is written as it is answered and cleared when it is left', () => {
     const qs = [question('q1', 'Concepts/Annuity'), question('q2', 'Concepts/Annuity')]
@@ -287,5 +322,35 @@ describe('completeQuiz signed in', () => {
     // Let the failed background save settle; the kept results stay pending.
     await new Promise(r => setTimeout(r, 0))
     expect(readLastSession()?.needsCloudSync).toBe(true)
+  })
+})
+
+// Today reads these to finish the day (lib/sessionDraw.ts, `rightToday`).
+describe('a miss corrected with Try a similar one', () => {
+  const [q1, q2, q3] = [question('q1', 'Duration'), question('q2', 'Duration'), question('q3', 'Duration')]
+
+  it('is right for today once a similar question is got right, through a second miss too', async () => {
+    useQuizStore.getState().startQuiz([q1], 'quiz')
+    useQuizStore.getState().answerQuestion('q1', 'B')
+    useQuizStore.getState().queueQuestion(q2)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q2', 'B')
+    useQuizStore.getState().queueQuestion(q3)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q3', 'A')
+    await useQuizStore.getState().completeQuiz(null, [])
+    expect(appendTodayResults).toHaveBeenLastCalledWith([['q1', false], ['q2', false], ['q3', true], ['q2', true], ['q1', true]])
+    // The score still counts both misses.
+    expect(readLastSession()?.correctCount).toBe(1)
+  })
+
+  it('stays a miss when the similar question is missed as well', async () => {
+    useQuizStore.getState().startQuiz([q1], 'quiz')
+    useQuizStore.getState().answerQuestion('q1', 'B')
+    useQuizStore.getState().queueQuestion(q2)
+    useQuizStore.getState().nextQuestion()
+    useQuizStore.getState().answerQuestion('q2', 'B')
+    await useQuizStore.getState().completeQuiz(null, [])
+    expect(appendTodayResults).toHaveBeenLastCalledWith([['q1', false], ['q2', false]])
   })
 })

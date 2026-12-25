@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "mcp:local": "node scripts/mcp-local.mjs",
     "tools:bundle": "node scripts/tools-bundle.mjs",
+    "plan:bundle": "node scripts/plan-bundle.mjs",
     "size": "node scripts/bundle-budget.mjs",
     "lint": "eslint src",
     "test": "vitest run",

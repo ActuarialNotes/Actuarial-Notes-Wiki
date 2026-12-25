@@ -439,6 +439,27 @@ test.describe('learn', () => {
     await expect(page.locator('[data-pill][aria-current="true"]')).toBeInViewport()
   })
 
+  test('Spotlight lights the card that is tapped, a trap card included', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('spotlight', '1'))
+    await page.goto('/wiki/exam/Exam+5+(CAS)?concept=Ultimate+Loss')
+    const reader = page.getByRole('complementary', { name: 'Concept: Ultimate Loss' })
+    const lit = reader.locator('.spotlight [data-spotlight="on"]')
+    const section = reader.locator('.article-section').last()
+    const trap = section.locator(':scope > section')
+    const example = section.locator(':scope > div').last()
+
+    // The whole card is the block, at full contrast, not a piece inside it.
+    await trap.locator('p').last().click()
+    await expect(trap).toHaveAttribute('data-spotlight', 'on')
+    await expect(lit).toHaveCount(1)
+    await expect(trap).toHaveCSS('opacity', '1')
+
+    // The next block tapped takes the light, and the card is dimmed.
+    await example.click()
+    await expect(example).toHaveAttribute('data-spotlight', 'on')
+    await expect.poll(() => trap.evaluate(el => Number(getComputedStyle(el).opacity))).toBeLessThan(0.6)
+  })
+
   test('Spotlight follows the voice while Listen reads the page', async ({ page }) => {
     // A headless browser has no voice and would be done at once: hold it on its word.
     await page.addInitScript(() => {
@@ -516,4 +537,17 @@ test.describe('learn', () => {
     await reader.getByRole('button', { name: 'Next' }).click()
     await expect(page.getByRole('complementary', { name: /^Concept: (?!Conditional Probability)/ })).toBeVisible()
   })
+})
+
+// A reading is linked by its bare name (`[[ASOP 23 - Data Quality (ASB - 2016)]]`),
+// which parses as a concept; the reader has to open it as the resource it is.
+test('a reading linked on a concept opens in the reader', async ({ page }) => {
+  await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({ status: 404, body: '' }))
+  await page.goto(`/wiki/exam/${encodeURIComponent('Exam PCPA (CAS)')}?concept=${encodeURIComponent('Data Quality')}`)
+  const reader = page.locator('.concept-popup-aside')
+  await reader.getByRole('link', { name: 'ASOP No. 23' }).first().click()
+  const open = reader.locator('[data-page-open="true"]')
+  await expect(open).toHaveAttribute('aria-label', 'ASOP 23 - Data Quality (ASB - 2016)')
+  await expect(open).toContainText('Actuarial Standards Board')
+  await expect(open).not.toContainText("Couldn't load")
 })

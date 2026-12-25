@@ -24,6 +24,8 @@ export interface StopSheetOptions {
   onStop: (stop: SheetStop) => void
   /** Changes with what the sheet holds, so its head is measured again. */
   content: string
+  /** How much of the screen the half stop takes (0.5 unless a sheet with a held foot needs more). */
+  half?: number
 }
 
 /**
@@ -41,7 +43,7 @@ export interface StopSheetOptions {
  * behind reads the same number (`SheetFoot`), so nothing re-renders while a
  * finger is down and the two can't come apart.
  */
-export function useStopSheet({ enabled, frame, panel, behind, top, stop, onStop, content }: StopSheetOptions): MutableRefObject<SheetFoot> {
+export function useStopSheet({ enabled, frame, panel, behind, top, stop, onStop, content, half }: StopSheetOptions): MutableRefObject<SheetFoot> {
   const foot = useRef<SheetFoot>({ px: 0, covered: false })
   const told = useRef(onStop)
   told.current = onStop
@@ -66,7 +68,7 @@ export function useStopSheet({ enabled, frame, panel, behind, top, stop, onStop,
       const head = el.querySelector<HTMLElement>('[data-sheet-head]')
       const from = box.getBoundingClientRect().top
       const gap = top.current ? top.current.getBoundingClientRect().bottom - from : 56
-      stops = sheetStops(box.clientHeight, gap, head ? head.getBoundingClientRect().bottom - el.getBoundingClientRect().top : null)
+      stops = sheetStops(box.clientHeight, gap, head ? head.getBoundingClientRect().bottom - el.getBoundingClientRect().top : null, half)
     }
     const put = (px: number) => {
       height = px
@@ -255,7 +257,7 @@ export function useStopSheet({ enabled, frame, panel, behind, top, stop, onStop,
       go.current = null
       remeasure.current = null
     }
-  }, [enabled, frame, panel, behind, top])
+  }, [enabled, frame, panel, behind, top, half])
 
   // What the sheet holds, or the stop the page asked for, changed.
   useLayoutEffect(() => {

@@ -138,6 +138,9 @@ const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pag
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
 const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
 const { Component: PastPapers, preload: loadPastPapers } = lazyRoute(() => import('@/pages/PastPapers'))
+// Sprints (docs/sprints.md): the skills and their times, and one sprint with its results.
+const { Component: Sprints, preload: loadSprintsScreen } = lazyRoute(() => import('@/pages/Sprints'))
+const { Component: Sprint, preload: loadSprint } = lazyRoute(() => import('@/pages/Sprint'))
 // Quiz history (Pro, docs/quiz-history.md): the list, and one quiz's results read back.
 const { Component: QuizHistory, preload: loadQuizHistory } = lazyRoute(() => import('@/pages/QuizHistory'))
 const { Component: QuizHistoryResult } = lazyRoute(() => import('@/pages/QuizHistoryResult'))
@@ -201,6 +204,8 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
   if (route === '/practice/history') return loadQuizHistory()
+  if (route === '/practice/sprints') return loadSprintsScreen()
+  if (route === '/sprint') return loadSprint()
   if (route === '/flashcards') return loadFlashcards()
   if (route === '/games') return loadGames()
   if (COMMUNITY_ENABLED && (route === '/community' || route.startsWith('/community/'))) return loadCommunity()
@@ -661,6 +666,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
                 <Route path="/practice/history" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistory /></Suspense></ErrorBoundary>} />
                 <Route path="/practice/history/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistoryResult /></Suspense></ErrorBoundary>} />
+                <Route path="/practice/sprints" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprints /></Suspense></ErrorBoundary>} />
+                <Route path="/sprint" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprint /></Suspense></ErrorBoundary>} />
                 <Route path="/papers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><PastPapers /></Suspense></ErrorBoundary>} />
                 <Route path="/flashcards" element={<ErrorBoundary><Flashcards /></ErrorBoundary>} />
                 <Route path="/browse" element={<Navigate to="/search" replace />} />

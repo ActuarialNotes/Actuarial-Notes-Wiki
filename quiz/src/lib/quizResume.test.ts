@@ -122,6 +122,7 @@ describe('surviving a reload', () => {
     sheets: {},
     sheetOpen: false,
     steps: null,
+    similarOf: { q2: 'q1' },
   }
 
   it('writes nothing for a quiz that is not underway', () => {
@@ -144,6 +145,7 @@ describe('surviving a reload', () => {
       startedAt: 1_000_000,
       questionStartedAt: 1_040_000,
       conceptListDismissed: true,
+      similarOf: { q2: 'q1' },
     })
     expect(resumesQuiz({ status: back!.session.status, questions: back!.questions, search: back!.session.search }, live.search)).toBe(true)
   })

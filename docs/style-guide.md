@@ -92,12 +92,21 @@ One exception to "neutral by default": every exam has a **hue of its own**, and 
 carries information. `lib/examColors.ts` steps chromatically around the wheel from **blue at
 Exam P** to **red at Exam 9** — two exams next to each other on the ladder are next to each
 other on the wheel, and how far round the wheel a surface is says how far along the course of
-study it is. Only exams get one: VEE credits, the DISC courses and the professionalism
-courses are requirements rather than rungs, so they take the neutral treatment. **PCPA** is the
-one requirement with a hue: it is sat — an exam and a project — at a fixed point of the ACAS
-track, after Exam 5 and before Exam 6, so it takes the hue halfway between those two rungs
-(`BETWEEN_RUNGS`) without moving the ladder. That is the colour the Projects tab paints its
-briefs in — the tile on a brief's card (`components/project/BriefTile.tsx`), the exam's group
+study it is.
+
+**Every exam that is ready or in beta has a hue** (`examColors.test.ts` fails on one without).
+Off the ladder there are two ways to get one, and neither moves the ladder's own:
+
+- **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
+  between Exam 5 and Exam 6.
+- **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
+  green and teal, back round to blue: ATPA, the SOA's fellowship exams by practice area, then the
+  CIA's. The hues are spaced to look equally far apart, and the yellows and greens are drawn
+  darker so white text reads on them.
+
+What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
+unfinished exams) takes the neutral treatment until it is promoted. PCPA's is the colour the
+Projects tab paints its briefs in — the tile on a brief's card (`components/project/BriefTile.tsx`), the exam's group
 in the new-project sheet, and the brief's section icons and outline marker.
 
 Nothing in that module paints anything. `examAccentStyle(examKey)` returns three custom
@@ -123,8 +132,8 @@ surface is under it and works in both modes without a per-exam light and dark va
 *subject* rather than a highlight: mid-lightness is too pale to fill a shape that has to carry
 white text, so the vivid variant turns the saturation up and the lightness down. Add any of
 them wherever an exam needs a feature colour rather than deriving a second palette.
-**`examAccentStyle` returns `undefined` for a non-exam** — spread it unconditionally and
-branch on it, so a requirement with no rung keeps the neutral treatment instead of inheriting
+**`examAccentStyle` returns `undefined` for a requirement with no hue** — spread it unconditionally and
+branch on it, so a requirement with no hue keeps the neutral treatment instead of inheriting
 the wrong colour from an ancestor.
 
 #### The exam logo
@@ -145,7 +154,7 @@ it wherever exams are listed, at one of its three sizes, rather than drawing a s
 
 `muted` holds the colour back to `--exam-accent-soft` rather than draining it: an exam whose
 material is still in development keeps its place on the ladder, it just stops looking like
-something to study from. A non-exam key has no accent and falls back to a neutral tile: an
+something to study from. A key with no hue has no accent and falls back to a neutral tile: an
 outline in the line colour, its monogram in the text colour, never a grey fill.
 
 The tile's **shape** — the three edge lengths and the radius that tracks them — is
@@ -593,6 +602,11 @@ text.
 The exam lists on the Quiz and Study Guides tabs are the main use — `components/ExamRow.tsx`
 is **the** exam row, shared by both. The exam's colour is on its logo and nowhere else on the
 row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
+
+**A series is joined.** On Add an exam and Browse all exams, a fellowship's practice area (GH 101,
+201, 301) has its name over it and a 2px line in the text colour from each logo to the next
+(`components/switcher/SeriesList.tsx`); the hairlines between its rows start under the text, clear
+of the line. The line says the exams belong together, not that one must be passed before the next.
 
 ### 7.2b Note cards — the Examiner's report shape
 

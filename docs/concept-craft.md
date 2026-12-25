@@ -117,7 +117,7 @@ Money* — and the concept pages its lines link to, in the order it names them
 (`objectiveBlocks` reads the page the way `parseExamSyllabus` does, so a topic holds
 what the study guide lists under that objective). `craftTopics` makes one of every
 objective with at least `MIN_TOPIC_CONCEPTS` (6) concept pages, on every exam that can
-be studied (`examStatus` — the DISCs and 6U, still outlines, have none), in ladder
+be studied (`examStatus`) and is on the ladder (`isLadderExam`: the DISCs, ATPA and the fellowship exams past the ladder have none), in ladder
 order. Its id is the exam and the objective without its letter
 (`exam-5-ratemaking`); its title is the objective without its letter; its weight is
 the page's (`45–55%`). Nothing about a topic is authored: a new objective on an exam

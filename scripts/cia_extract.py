@@ -571,6 +571,7 @@ def key_covers(key: str, num: int) -> bool:
 def excel_display(value, fmt: str = "General") -> str:
     """A cell's value as Excel shows it, near enough: its number format, or General."""
     import datetime
+    from decimal import ROUND_HALF_UP, Context, Decimal
 
     if value is None:
         return ""
@@ -582,12 +583,19 @@ def excel_display(value, fmt: str = "General") -> str:
         return value.isoformat()
     if isinstance(value, (int, float)):
         fmt = fmt or "General"
-        section = fmt.split(";")[0]
+        # `_$` is a blank as wide as a dollar sign: the character after `_` is never shown.
+        section = re.sub(r"_.", "", fmt.split(";")[0])
         decimals = len(re.search(r"\.(0+)", section).group(1)) if re.search(r"\.(0+)", section) else 0
+        # Excel rounds a half away from zero (7,731,790.5 shows as 7,731,791), on 15 digits.
+        def rounded(x: Decimal) -> Decimal:
+            return x.quantize(Decimal(1).scaleb(-decimals), ROUND_HALF_UP, Context(prec=400))
+
+        exact = Decimal(f"{value:.15g}")
         if "%" in section:
-            return f"{value * 100:.{decimals}f}%"
+            return f"{rounded(exact * 100):.{decimals}f}%"
         if re.search(r"[#0]", section) and section != "General":
-            text = f"{value:,.{decimals}f}" if "," in section else f"{value:.{decimals}f}"
+            exact = rounded(exact)
+            text = f"{exact:,.{decimals}f}" if "," in section else f"{exact:.{decimals}f}"
             return ("$" + text.lstrip("-") if "$" in section else text) if value >= 0 or "$" not in section else "-$" + text.lstrip("-")
         if float(value).is_integer():
             return str(int(value))
@@ -769,7 +777,7 @@ SCRATCH = {("cia-f2ila-fall-2025-paper", "Q4a"): {(8, 6), (8, 7), (8, 8)}}
 # Tabs where the participant filled in the question's own table, above the answer marker:
 # their figures in its empty cells are part of the answer.
 FILLED_ABOVE = {"cia-f3ila-april-2025-paper": {"Q1a"}, "cia-f1ila-june-2025-paper": {"Q7b"},
-                "cia-f1ret-june-2025-paper": {"Q4e"}}
+                "cia-f1ret-june-2025-paper": {"Q4e"}, "cia-f1pc-june-2025-paper": {"Q8c"}}
 
 
 def filled_above(answer_ws, solution_ws, own_labels: bool = False) -> dict:
@@ -843,6 +851,17 @@ def added_cells(answer_ws, solution_ws) -> dict:
     below = {k: v for k, v in filled.items() if mark is None or k[0] > mark}
     # F1FIE's "blank" sheet was published with the answers already on it.
     return {k: v for k, v in below.items() if blank.get(k) != v} or (below if mark is not None else {})
+
+
+def picture_folder(out: Path | None) -> Path:
+    """Where a run's pictures go: the vault's own folder only when its questions go into the
+    vault's bank, else beside the questions it writes, so a comparison run leaves the vault alone."""
+    import fsa_write  # noqa: PLC0415
+
+    bank = (HERE.parent / "questions").resolve()
+    if out is None or bank in out.resolve().parents:
+        return fsa_write.MEDIA
+    return out / "pictures"
 
 
 def load_book(path: Path):
@@ -1210,6 +1229,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="the sidecar of errors found in the answers (default scripts/cia_notes/<source>.json)")
     ap.add_argument("--answer-hashes", action="store_true",
                     help="print each part's key and the sha256 of its answer as published, to key a note")
+    ap.add_argument("--overwrite-pictures", action="store_true",
+                    help="cut again the pictures already in the folder (some were corrected by hand); without it they are kept")
     ap.add_argument("--untranslated", type=Path,
                     help="write the French answers that have no translation yet, to translate")
     args = ap.parse_args(argv)
@@ -1253,7 +1274,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.reader == "layout":
             import fsa_write  # noqa: PLC0415
             pictures = fsa_write.Pictures({"paper": str(paper), "solutions": str(solutions_pdf)},
-                                          write=bool(args.out) and not args.dry_run, publisher="CIA")
+                                          write=bool(args.out) and not args.dry_run, publisher="CIA",
+                                          folder=picture_folder(args.out), overwrite=args.overwrite_pictures)
         read += len(questions)
         records["paper"] += [q.__dict__ | {"num": q.num + offset, "parts": [p.__dict__ for p in q.parts]} for q in questions]
         records["solutions"] |= {n + offset: a for n, a in solutions.items()}
@@ -1283,6 +1305,9 @@ def main(argv: list[str] | None = None) -> int:
                 args.out.mkdir(parents=True, exist_ok=True)
                 (args.out / f"{qid}.md").write_text(text, encoding="utf-8")
                 written += 1
+        if pictures and pictures.kept:
+            warnings.append(f"{len(pictures.kept)} pictures already there, kept (--overwrite-pictures to cut them again): "
+                            + ", ".join(pictures.kept))
     if args.records:
         args.records.write_text(json.dumps(records, indent=1, ensure_ascii=False, default=str))
     if hashes is not None:

@@ -45,9 +45,6 @@ Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 - Stale fact checks: Capital Available, Capital Required, Return on Capital, Insurance Market
   Imperfections, Risk-Adjusted Performance, Risk-Adjusted Pricing, Strategic Management Process.
 - Exam 9: 157 answerability quotes have moved; `cas7-2015-q29:r1` is on no page in reach.
-- F1PC Q8(c): the participant's ULAE column, typed beside the question's table, is not shown
-  (`FILLED_ABOVE` in `cia_extract.py`). F1PC is read by the older reader and is verified, so fixing it
-  means checking Q8 again.
 - F2GB Q6, F3RET Q4(d), and F1RET Q5, Q8 and Q9 (tables the converter broke or repeated, 25 Dec) were laid out by hand after conversion: don't apply a fresh
   regeneration to those files, which would undo it. The converter splits a bulleted list and a table's
   last row on F2GB Q6, and drops labels beside the table (survival 99%, EPV 101.64) on F3RET Q4(d).

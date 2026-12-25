@@ -46,3 +46,14 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Worked each part from the paper before reading our note; arithmetic recomputed; answers compared with the paper and sample solutions
 - sources_checked: CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck of the figures corrected in the answer's tables. Each changed row was matched to its row in the CIA's sample solutions workbook, and every changed cell was formatted again from its stored value and number format by separate code. The rest of the file was compared with the version last checked.
+- sources_checked: CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707; CIA, sample solutions workbook, sha256:8f37d50b9fee6e51861e0d6e0026d3e1946fb6b89d23bbd9e3e9fd8fdc776357 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707#member=F3RET%20Sample%20Solutions.xlsx
+- note: Every changed figure agrees with the workbook, and nothing else in the text changed.

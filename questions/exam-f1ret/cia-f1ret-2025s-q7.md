@@ -17,8 +17,8 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret-b
-  content_hash: sha256:74d3acdb786274faf5d392fdbb1134615aeebc2cfa4e850391335345e509ed59
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:65f02c76e9e239fc265c65d253e6d6626250af31143e25f3c06874320bc56f12
   sources:
     - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q7, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
     - "CIA, F1RET June 2025 sample solutions (workbook), Q7b and Q7c, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
@@ -239,7 +239,7 @@ We assume that contributions are made mid-year.
 | interest rate |  |  |
 |---|---|---|
 | risk-free | risky | blend |
-| 3% | 4.65% | 3.82% |
+| 3% | 4.65% | 3.83% |
 | 3% | 1.25% | 2.13% |
 | 3% | 4.95% | 3.97% |
 | 3% | 12.71% | 7.85% |
@@ -326,7 +326,7 @@ Annuity payable from the MGP: \$37,857.33
 > | taux d'intérêt |  |  |
 > |---|---|---|
 > | sans risque | risque | blend |
-> | 3% | 4.65% | 3.82% |
+> | 3% | 4.65% | 3.83% |
 > | 3% | 1.25% | 2.13% |
 > | 3% | 4.95% | 3.97% |
 > | 3% | 12.71% | 7.85% |

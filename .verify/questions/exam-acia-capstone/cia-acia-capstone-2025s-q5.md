@@ -70,3 +70,14 @@ created: 2026-12-25
 - confidence: high
 - checks_run: The question and the answers compared with the CIA's PDFs in code: the words match. Every figure in the published tables is in the published workbook. Both valuations recalculated: 399,402.70, up 4.82%, as published; 399,282, up 4.79%, with uniform distribution of decrements; 398,350, up 4.55%, with no deaths after 60.
 - sources_checked: CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck of the figures corrected in the answer's tables. Each changed row was matched to its row in the CIA's sample solutions workbook, and every changed cell was formatted again from its stored value and number format by separate code. The rest of the file was compared with the version last checked.
+- sources_checked: CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622; CIA, sample solutions workbook, sha256:2f1899b79a6994eabca6db6d1636b706f9ffac8ad119f55a0f50194d81150086 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622#member=Specialized%20Long-term%20Sample%20Solutions.xlsx
+- note: Every changed figure agrees with the workbook, and nothing else in the text changed.

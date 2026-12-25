@@ -16,12 +16,13 @@ points: 8
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f1ila
-  content_hash: sha256:5e760a0e9a2c6ae6a3c42873e1a0de1152724a5a84a693d2462cb4c8699027f7
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:74012226c907472088f0341e35d8d85747e6cc7efc88b53f4dd35d0ad6e0932c
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+    - "CIA, sample solutions workbook, sha256:d4a88e348e01f4c447adee6470e0d014777c17cf94232f7ddd0f2bd90ceaac13 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=708240&fid=708241#member=F1ILA%20Sample%20Solutions.xlsx"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q2.md
@@ -67,7 +68,7 @@ Calculate the present value of the GMDB liability. Please use the "F1ILA Q2a" ta
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-| Initial fund = | 50000000 | margin offset | 0% |
+| Initial fund = | 50000000 | margin offset | 1% |
 |---|---|---|---|
 | S0 | 300 | other expense | 2% |
 |  |  | G | 50000000 |
@@ -103,7 +104,7 @@ Present value of the liability for the guarantee is the discounted value of the 
 
 > [!quote]- Original answer (French)
 >
-> | Fonds de départ = | 50000000 | margin offset | 0% |
+> | Fonds de départ = | 50000000 | margin offset | 1% |
 > |---|---|---|---|
 > | S0 | 300 | autre dépense | 2% |
 > |  |  | G | 50000000 |
@@ -160,7 +161,7 @@ Recalculate the present value of the GMDB liability using the guarantee as descr
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-| Initial fund = | 50000000 | margin offset | 0% |
+| Initial fund = | 50000000 | margin offset | 1% |
 |---|---|---|---|
 | S0 | 300 | other expense | 2% |
 |  |  | G | 50000000 |
@@ -196,7 +197,7 @@ Present value of the liability for the guarantee is the discounted value of the 
 
 > [!quote]- Original answer (French)
 >
-> | Fonds de départ = | 50000000 | margin offset | 0% |
+> | Fonds de départ = | 50000000 | margin offset | 1% |
 > |---|---|---|---|
 > | S0 | 300 | autre dépense | 2% |
 > |  |  | G | 50000000 |

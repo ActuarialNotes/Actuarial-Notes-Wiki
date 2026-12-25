@@ -1,6 +1,6 @@
 {
  "q1e": {
-  "source_sha256": "f7312c836e884d35fd7f38fc02735f0a169f9d40ad097c89cfbbf97957638bd0",
+  "source_sha256": "aed0d3e7ee88a82677df4944d335d86da2acda9b1657315e37d16d109a7ab071",
   "reviewed": false,
   "errors": [
    "The gross premium at 3% inflation is \\$1,498.69, as calculated in (d), not \\$1,468.69.",

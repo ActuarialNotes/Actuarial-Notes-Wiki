@@ -10,8 +10,11 @@ Nothing here opens a PDF or a workbook file.
 from __future__ import annotations
 
 import datetime
+import json
+import re
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,6 +23,19 @@ import cia_extract as ce  # noqa: E402
 
 
 class TabKeyTest(unittest.TestCase):
+    def test_a_half_is_rounded_as_excel_rounds_it(self):
+        self.assertEqual(ce.excel_display(7731790.5, '"$"#,##0'), "$7,731,791")
+        self.assertEqual(ce.excel_display(476.5, '"$"#,##0'), "$477")
+        self.assertEqual(ce.excel_display(-476.5, '"$"#,##0'), "-$477")
+        self.assertEqual(ce.excel_display(1.005, "0.00"), "1.01")
+        self.assertEqual(ce.excel_display(0.125, "0%"), "13%")
+        self.assertEqual(ce.excel_display(2.4, "#,##0"), "2")
+        self.assertEqual(ce.excel_display(3.6e30, "#,##0.00"), f"{36 * 10 ** 29:,}.00")
+
+    def test_a_blank_as_wide_as_a_dollar_sign_is_not_one(self):
+        self.assertEqual(ce.excel_display(0.51, r'_("$"* #,##0.00_)'), "$0.51")
+        self.assertEqual(ce.excel_display(0.51, r"_-* #,##0.00\ _$_-;\-* #,##0.00\ _$_-"), "0.51")
+
     def test_english_french_and_short_names_meet(self):
         self.assertEqual(ce.tab_key("F1PC Q5a"), "Q5a")
         self.assertEqual(ce.tab_key("F1IARD Q5a"), "Q5a")
@@ -455,6 +471,30 @@ class PartBoundaryTest(unittest.TestCase):
         mixed = "The bond is liquid and it is safe.\n\nLa caisse ne peut investir dans des entreprises"
         self.assertTrue(ce.has_french(mixed))
         self.assertFalse(ce.has_french("The bond is liquid and it is safe."))
+
+
+class PictureFolder(unittest.TestCase):
+    def test_only_a_run_into_the_bank_writes_to_the_vault(self):
+        import fsa_write as fw
+        self.assertEqual(ce.picture_folder(ce.HERE.parent / "questions" / "exam-f1pc"), fw.MEDIA)
+        self.assertEqual(ce.picture_folder(Path("/tmp/compare")), Path("/tmp/compare/pictures"))
+
+    def test_a_picture_already_there_is_kept_unless_asked(self):
+        import tempfile
+
+        import fsa_write as fw
+        slot = {"boxes": [[0, 0, 0, 1, 1]], "alt": "chart"}
+        for overwrite, left in ((False, "corrected"), (True, "cut again")):
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "q-1.png").write_text("corrected")
+                pics = fw.Pictures.__new__(fw.Pictures)
+                pics.publisher, pics.docs, pics.write, pics.made = "CIA", {"paper": None}, True, []
+                pics.folder, pics.overwrite, pics.kept = Path(d), overwrite, []
+                pics.cut = lambda doc, box, out, printed=False: out.write_text("cut again")
+                with unittest.mock.patch.object(fw, "SLOT", re.compile(r"<<(.*?)>>")):
+                    pics.place(f"<<{json.dumps(slot)}>>", "paper", "q")
+                self.assertEqual((Path(d) / "q-1.png").read_text(), left)
+                self.assertEqual(pics.kept, [] if overwrite else ["q-1.png"])
 
 
 if __name__ == "__main__":

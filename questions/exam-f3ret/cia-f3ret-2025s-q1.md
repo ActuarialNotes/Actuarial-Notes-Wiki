@@ -16,11 +16,12 @@ points: 9
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f3ret2
-  content_hash: sha256:071ccfb27385f8581168b7fd3b2cfc1547998c01fe5f585686e4f1ea5988e198
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:8019f9ab1125c1f09d414fe725f01ad4fd62a6c3974f3cad46dbd5fec15668d9
   sources:
     - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "CIA, sample solutions workbook, sha256:8f37d50b9fee6e51861e0d6e0026d3e1946fb6b89d23bbd9e3e9fd8fdc776357 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707#member=F3RET%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q1.md
@@ -127,7 +128,7 @@ Use the CAPM model to estimate the expected required return for stock XYZ. Pleas
 | r_M | 0.09 |
 |---|---|
 | rf | 0.0385 |
-| covariance | 0.72477733333333338% |
+| covariance | 0.72477733333333300% |
 | variance_M | 0.00979519 |
 
 beta: 0.7399318781

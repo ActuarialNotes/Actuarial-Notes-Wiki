@@ -14,12 +14,13 @@ points: 6
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:617b48eae9b28e97ee715eca06131407d2497f82d5f8499af6d1ba2ba5abaad6
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:3e88d7eb3c10bdf43cd3d543d22518cbf0fdd197adac5fb2a4365d63daeb6ce9
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q1, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+    - "CIA, sample solutions workbook, sha256:d4a88e348e01f4c447adee6470e0d014777c17cf94232f7ddd0f2bd90ceaac13 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=708240&fid=708241#member=F1ILA%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q1.md
@@ -139,7 +140,7 @@ Multiplied the portfolio's return calculated in A * r%
 | 3 | 0.10% | 0.35% | 0.46% |
 | 5 | 0.12% | 0.42% | 0.54% |
 | 7 | 0.13% | 0.46% | 0.59% |
-| 10 | 0.15% | 0.52% | 0.68% |
+| 10 | 0.15% | 0.53% | 0.68% |
 | 30 | 0.17% | 0.59% | 0.76% |
 
 Illiquidity premium for each option =  r*spread of the reference portfolio + constant illiquidity premium
@@ -153,7 +154,7 @@ Illiquidity premium for each option =  r*spread of the reference portfolio + con
 | 3 | 0.10% | 0.35% | 0.46% |
 | 5 | 0.12% | 0.42% | 0.54% |
 | 7 | 0.13% | 0.46% | 0.59% |
-| 10 | 0.15% | 0.52% | 0.68% |
+| 10 | 0.15% | 0.53% | 0.68% |
 | 30 | 0.17% | 0.59% | 0.76% |
 
 | Option 2: Illiquidity premium of 40 bps |  |  |  |
@@ -165,7 +166,7 @@ Illiquidity premium for each option =  r*spread of the reference portfolio + con
 | 3 | 0.50% | 0.75% | 0.86% |
 | 5 | 0.52% | 0.82% | 0.94% |
 | 7 | 0.53% | 0.86% | 0.99% |
-| 10 | 0.55% | 0.92% | 1.07% |
+| 10 | 0.55% | 0.93% | 1.08% |
 | 30 | 0.57% | 0.99% | 1.16% |
 
 Option  1: Interest rate curve
@@ -180,7 +181,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 | 3 | 3.01% | 3.26% | 3.37% |
 | 5 | 3.13% | 3.43% | 3.55% |
 | 7 | 3.26% | 3.59% | 3.72% |
-| 10 | 3.39% | 3.76% | 3.91% |
+| 10 | 3.39% | 3.77% | 3.92% |
 | 30 | 3.52% | 3.94% | 4.11% |
 
 Option  2: Interest rate curve
@@ -195,7 +196,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 | 3 | 3.41% | 3.66% | 3.77% |
 | 5 | 3.53% | 3.83% | 3.95% |
 | 7 | 3.66% | 3.99% | 4.12% |
-| 10 | 3.79% | 4.17% | 4.31% |
+| 10 | 3.79% | 4.17% | 4.32% |
 | 30 | 3.92% | 4.34% | 4.51% |
 
 > [!quote]- Original answer (French)
@@ -212,7 +213,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 > | 3 | 0.10% | 0.35% | 0.46% |
 > | 5 | 0.12% | 0.42% | 0.54% |
 > | 7 | 0.13% | 0.46% | 0.59% |
-> | 10 | 0.15% | 0.52% | 0.68% |
+> | 10 | 0.15% | 0.53% | 0.68% |
 > | 30 | 0.17% | 0.59% | 0.76% |
 >
 > Prime d'illiquidité pour chaque option =  r*spread du portefeuille de référence + Pirme d'illiquidité constante
@@ -226,7 +227,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 > | 3 | 0.10% | 0.35% | 0.46% |
 > | 5 | 0.12% | 0.42% | 0.54% |
 > | 7 | 0.13% | 0.46% | 0.59% |
-> | 10 | 0.15% | 0.52% | 0.68% |
+> | 10 | 0.15% | 0.53% | 0.68% |
 > | 30 | 0.17% | 0.59% | 0.76% |
 >
 > | Option 2: Prime d'illiquidité de 40 bps |  |  |  |
@@ -238,7 +239,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 > | 3 | 0.50% | 0.75% | 0.86% |
 > | 5 | 0.52% | 0.82% | 0.94% |
 > | 7 | 0.53% | 0.86% | 0.99% |
-> | 10 | 0.55% | 0.92% | 1.07% |
+> | 10 | 0.55% | 0.93% | 1.08% |
 > | 30 | 0.57% | 0.99% | 1.16% |
 >
 > Option  1: Courbe de taux d'intérêt
@@ -253,7 +254,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 > | 3 | 3.01% | 3.26% | 3.37% |
 > | 5 | 3.13% | 3.43% | 3.55% |
 > | 7 | 3.26% | 3.59% | 3.72% |
-> | 10 | 3.39% | 3.76% | 3.91% |
+> | 10 | 3.39% | 3.77% | 3.92% |
 > | 30 | 3.52% | 3.94% | 4.11% |
 >
 > Option  2: Courbe de taux d'intérêt
@@ -268,7 +269,7 @@ Interest rate curve (Added the risk-free rate to the illiquidity premium)
 > | 3 | 3.41% | 3.66% | 3.77% |
 > | 5 | 3.53% | 3.83% | 3.95% |
 > | 7 | 3.66% | 3.99% | 4.12% |
-> | 10 | 3.79% | 4.17% | 4.31% |
+> | 10 | 3.79% | 4.17% | 4.32% |
 > | 30 | 3.92% | 4.34% | 4.51% |
 
 ## Part c (2 points)

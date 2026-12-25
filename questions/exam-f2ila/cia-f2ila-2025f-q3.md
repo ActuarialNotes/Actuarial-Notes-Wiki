@@ -15,9 +15,9 @@ points: 8
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:eeeea24bfce3e27f6158de64a1673bda5c48fbcfd5ca70c10229ab53cd753723
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:799eee36cff757e9469bc8ece38a425a9a91eaed3b51e6fd8b90da708f339c1a
   sources:
     - "CIA Exam F2ILA Fall 2025 paper, Q3, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
     - "CIA Exam F2ILA Fall 2025 sample solutions, Q3, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
@@ -103,13 +103,13 @@ Notations x represents age.
 |  |  |  |  |  | Mortality |  |  | Actual to Expected |  |
 |---|---|---|---|---|---|---|---|---|---|
 | x | Blx (per th.) | Bdx (per th.) | Bwx (per th.) | Tx | BEx | Bqx | Bpx | x | Mortality |
-| 55 | 18,456 | 29 | 2 | 1 | 18,455 | 0.0016 | 0.9984 | 55 | 70.6% |
+| 55 | 18,456 | 29 | 3 | 1 | 18,455 | 0.0016 | 0.9984 | 55 | 70.6% |
 | 56 | 18,424 | 37 | 6 | 1 | 18,421 | 0.0020 | 0.9980 | 56 | 71.5% |
 | 57 | 18,381 | 44 | 5 | 1 | 18,379 | 0.0024 | 0.9976 | 57 | 71.1% |
 | 58 | 18,332 | 54 | 6 | 1 | 18,329 | 0.0029 | 0.9971 | 58 | 71.7% |
 | 59 | 18,272 | 64 | 9 | 1 | 18,267 | 0.0035 | 0.9965 | 59 | 71.0% |
-| 60 | 18,198 | 78 | 4 | 1 | 18,197 | 0.0043 | 0.9957 | 60 | 72.2% |
-| 61 | 18,117 | 90 | 2 | 1 | 18,115 | 0.0050 | 0.9950 | 61 | 70.4% |
+| 60 | 18,199 | 78 | 4 | 1 | 18,197 | 0.0043 | 0.9957 | 60 | 72.2% |
+| 61 | 18,117 | 90 | 3 | 1 | 18,115 | 0.0050 | 0.9950 | 61 | 70.4% |
 | 62 | 18,024 | 101 | 9 | 1 | 18,020 | 0.0056 | 0.9944 | 62 | 67.7% |
 | 63 | 17,914 | 120 | 5 | 1 | 17,912 | 0.0067 | 0.9933 | 63 | 69.6% |
 | 64 | 17,789 | 133 | 1 | 1 | 17,789 | 0.0075 | 0.9925 | 64 | 67.5% |

@@ -16,9 +16,9 @@ points: 6
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f2gb
-  content_hash: sha256:64cd4582fca2e53f08698ff1543dc9e8dc622550e8accc87efaca4005a22e496
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:ca6779237f03046001f4955bc9e37bf0621be8ca2e289c0037af504219c30e16
   sources:
     - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
     - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
@@ -104,7 +104,7 @@ You are tasked with reviewing the proposed and final rates and providing advice 
 
 | Trend |  |  |
 |---|---|---|
-| 99.413866666666678% |  |  |
+| 99.413866666666700% |  |  |
 | 6.90% | Proposed | 6% |
 
 **(ii)** 24 month guarantee

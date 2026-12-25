@@ -44,3 +44,14 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Worked from the paper and workbook before the note was read. 83,250.25 less claim 1's payments of February 14 and March 14, 2025, with the workbook's own discount factors, is 79,415.31. The variable expense reads 'Medical Information Bureau' in the English paper (p. 3) and 'prestations minimales d'assurance' in the French (p. 23), as the note says; the finding's 'monthly' was wrong.
 - sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck of the figures corrected in the answer's tables. Each changed row was matched to its row in the CIA's sample solutions workbook, and every changed cell was formatted again from its stored value and number format by separate code. The rest of the file was compared with the version last checked.
+- sources_checked: CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427; CIA, sample solutions workbook, sha256:249be23c71c3e65bea97a6944793b93594b0312d54022ca28ee4040b66c81e8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427#member=F3GB%20Sample%20solutions.xlsx
+- note: Every changed figure agrees with the workbook, and nothing else in the text changed.

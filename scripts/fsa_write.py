@@ -181,19 +181,23 @@ def tab_answer(sol: dict, asked: dict | None, part: str | None) -> str | None:
 
 
 class Pictures:
-    def __init__(self, paths: dict[str, str], write: bool, publisher: str = "SOA"):
+    def __init__(self, paths: dict[str, str], write: bool, publisher: str = "SOA",
+                 folder: Path = MEDIA, overwrite: bool = True):
         import pymupdf
         self.publisher = publisher
         self.docs = {k: pymupdf.open(p) for k, p in paths.items()}
         self.write, self.made = write, []
+        self.folder, self.overwrite, self.kept = folder, overwrite, []
 
     def place(self, text: str, side: str, qid: str) -> str:
         def one(m):
             slot = json.loads(m.group(1))
             name = f"{qid}-{len(self.made_for(qid)) + 1}.png"
             self.made.append(name)
-            if self.write:
-                self.cut(self.docs[side], slot["boxes"][0], MEDIA / name, slot["alt"] == "printed")
+            if self.write and not self.overwrite and (self.folder / name).exists():
+                self.kept.append(name)
+            elif self.write:
+                self.cut(self.docs[side], slot["boxes"][0], self.folder / name, slot["alt"] == "printed")
             alt = ALT.get(slot["alt"], ALT["chart"]).replace("SOA", self.publisher)
             return f"![{alt}]({RAW}{name})"
         return SLOT.sub(one, text)

@@ -18,11 +18,12 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-cap-c1b
-  content_hash: sha256:bc90bd39b9ad8dc1b8d1e766b13d1cb03ba31aa5a23531fcaf567a2caaa05de5
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:3cb559c084036c3888efb23928cc7f2a21cea5d454aaa6ba52f31f8313864791
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
+    - "CIA, sample solutions workbook, sha256:2f1899b79a6994eabca6db6d1636b706f9ffac8ad119f55a0f50194d81150086 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622#member=Specialized%20Long-term%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q5.md
@@ -91,8 +92,8 @@ Payable monthly, in advance
 | 61.5 | 10% | 45,000 | 4,500 |
 | 62.5 | 10% | 40,500 | 4,050 |
 | 63.5 | 10% | 36,450 | 3,645 |
-| 64.5 | 10% | 32,805 | 3,280 |
-| 65 | 100% | 29,524 | 29,524 |
+| 64.5 | 10% | 32,805 | 3,281 |
+| 65 | 100% | 29,525 | 29,525 |
 
 | Plan provisions |  |  |
 |---|---|---|
@@ -163,7 +164,7 @@ Payable monthly, in advance
 | 59.5 | 1,500 | 0.00000 | 0.0000 | 0.4762 | 0.00 |  |  |  |  |  |  |
 | 60 | 1,500 | 50% | 13.4563 | 0.4642 | 112,425.81 |  |  |  |  |  |  |
 | 60.5 | 1,500 | 5% | 13.3400 | 0.4524 | 108,639.06 |  |  |  |  |  |  |
-| 61.5 | 1,500 | 4% | 13.0999 | 0.4299 | 101,361.90 |  |  |  |  |  |  |
+| 61.5 | 1,500 | 5% | 13.0999 | 0.4299 | 101,361.90 |  |  |  |  |  |  |
 | 62.5 | 1,500 | 4% | 12.8504 | 0.4084 | 94,472.12 |  |  |  |  |  |  |
 | 63.5 | 1,500 | 4% | 12.5912 | 0.3881 | 87,948.69 |  |  |  |  |  |  |
 | 64.5 | 1,500 | 3% | 12.3219 | 0.3687 | 81,775.03 |  |  |  |  |  |  |
@@ -190,7 +191,7 @@ Payable monthly, in advance
 | 59.5 | 3,300 | 0.00000 | 0.0000 | 0.6150 | 0.00 |  |  |  |  |  |  |
 | 60 | 3,300 | 50% | 13.4563 | 0.5995 | 319,447.31 |  |  |  |  |  |  |
 | 60.5 | 3,300 | 5% | 13.3400 | 0.5843 | 308,687.60 |  |  |  |  |  |  |
-| 61.5 | 3,300 | 4% | 13.0999 | 0.5552 | 288,010.25 |  |  |  |  |  |  |
+| 61.5 | 3,300 | 5% | 13.0999 | 0.5552 | 288,010.25 |  |  |  |  |  |  |
 | 62.5 | 3,300 | 4% | 12.8504 | 0.5275 | 268,433.59 |  |  |  |  |  |  |
 | 63.5 | 3,300 | 4% | 12.5912 | 0.5012 | 249,897.87 |  |  |  |  |  |  |
 | 64.5 | 3,300 | 3% | 12.3219 | 0.4762 | 232,356.01 |  |  |  |  |  |  |

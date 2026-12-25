@@ -7,7 +7,7 @@
   ]
  },
  "q1e": {
-  "source_sha256": "1bbcce3947f4071c6beec010f191d61630b150c172a3567adb2ce00952d3a18a",
+  "source_sha256": "448d72a409c99dce88e4f82505e7768ee93f840aeac5858ccc263b6ba4db990c",
   "reviewed": false,
   "errors": [
    "The covariance and the variance are not on the same basis: 0.7248% is the sum of the products of deviations, while 0.0098 is 1.5 times the sum of squared deviations. On one basis, beta is 0.7248 / 0.6530 = 1.11, not 0.74, and the required return is 3.85% + 1.11 × 5.15% = 9.57%, not 7.66%."

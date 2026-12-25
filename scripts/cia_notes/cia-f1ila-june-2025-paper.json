@@ -1,6 +1,6 @@
 {
  "q2a": {
-  "source_sha256": "c59bc4bdccd56dcaa3fc69a38c912978f6e1a23f296972883c4543639e9c300c",
+  "source_sha256": "f637ca85367e05b25c63397af1287a4345581cde36c8f2f36af417704c022748",
   "reviewed": false,
   "errors": [
    "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting.",
@@ -8,7 +8,7 @@
   ]
  },
  "q2c": {
-  "source_sha256": "9c61ef6e9877284a09f2a64eed0e055912b6cbd54064111ed47769046ada1e35",
+  "source_sha256": "b83c23ba291549296df9cd4ca7743a2538a10fbf764e5ed53506e41a4ccb29ad",
   "reviewed": false,
   "errors": [
    "The present value of 203,527.95 is about a hundred times too small. The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03, as in part (a).",
@@ -16,7 +16,7 @@
   ]
  },
  "q5a": {
-  "source_sha256": "b312786fe5704aab9b374ae3f39d2c65af067d5025b2411212a240cf5158946d",
+  "source_sha256": "233b508d3c1dc39e0aa4c17dbcb911b83219c51eb1a04a48cd9bd1645c8ba40d",
   "reviewed": false,
   "errors": [
    "The answer swaps the two parts of the acquisition expenses. The question says that 62.5% of the 200,000 is not directly attributable, so the attributable part is 75,000 and not 125,000.",
@@ -24,7 +24,7 @@
   ]
  },
  "q5b": {
-  "source_sha256": "3294b256bf1f88149e9747604718f98ee403bba7824555003951b84cc30f7ca4",
+  "source_sha256": "1315cb2a2695daaebc5a1da3fd729a4595a7b3982df703dea4c078787cef9839",
   "reviewed": false,
   "errors": [
    "The other expense in year 1 uses the same swapped split. It should be -137,500, which is 125,000 of acquisition expenses and 12,500 of maintenance expenses that aren't directly attributable.",
@@ -57,7 +57,7 @@
   ]
  },
  "q11b": {
-  "source_sha256": "1b52351cf66fd125540fff31f8ad555e38bed9bb7fe687841f9929eec99aaf8f",
+  "source_sha256": "e1857efc5925d277c49daab76fedb0bee91fbe843038efa90d7c2083e7c903ac",
   "reviewed": false,
   "errors": [
    "The capital in this worksheet leaves out the other solvency buffers, which the question sets at 5.0% of the present value of future cash flows. With them included in the same way as the operational and market risk buffers, the contractual service margin is about 1,408 and not 1,043. The conclusion that the product isn't onerous doesn't change."

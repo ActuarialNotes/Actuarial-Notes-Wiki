@@ -15,7 +15,7 @@
   ]
  },
  "q7c": {
-  "source_sha256": "43d4ef7a0aaadcd3c1421f6151112e62b1ee9f61e571daf12191962a36f2944b",
+  "source_sha256": "c7d455d9b472ad0cd7615979f47344fff05e99d51676bf1563d1d238b0ebbd2f",
   "reviewed": false,
   "errors": [
    "The accumulation stops a year early. \\$559,024.98 is the account at age 64, before the last contribution of about \\$23,390 and the return for year 30, when the index goes from 224.52 to 231.48. With mid-year contributions, the account at 65 is about \\$599,745.",

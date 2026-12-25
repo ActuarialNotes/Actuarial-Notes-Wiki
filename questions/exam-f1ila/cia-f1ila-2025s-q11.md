@@ -17,12 +17,13 @@ points: 6
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk2-f1ila
-  content_hash: sha256:cee17fee5d94aba3a67f6447daae340c2b60a3f8f9654540c30ee15347d19efd
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:8c13a0c7a0f5e1f2ba46eb3f3c589b119da3cf92eb6a1f7a56ed068d3ee84138
   sources:
     - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q11, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
     - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+    - "CIA, sample solutions workbook, sha256:d4a88e348e01f4c447adee6470e0d014777c17cf94232f7ddd0f2bd90ceaac13 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=708240&fid=708241#member=F1ILA%20Sample%20Solutions.xlsx"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q11.md
@@ -107,7 +108,7 @@ Calculate the present value of future cash flows and the risk adjustment. Please
 | Hurdle Rate | 12% |
 | Earned rate on capital | 4% |
 | Discount rate | 6% |
-| Own Entity Credit Risk | 0.2% |
+| Own Entity Credit Risk | 0.3% |
 
 Part B
 

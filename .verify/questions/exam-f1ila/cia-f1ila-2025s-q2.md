@@ -119,3 +119,62 @@ created: 2026-12-24
 - checks_run: Part c's table compared with tab F1AIR Q2c, cell by cell, in the French answer and in the translation: 99 cells each, none different. The translated headings and labels read against the French. The present value reworked from the printed cash flows: 20,352,795 at 3% compounded once a year and 20,287,568 at 3% compounded continuously, against the 203,527.95 printed. The only other change since the last check is that our own solution to part c is gone.
 - sources_checked: CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/; CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064
 - note: The answer, its translation and both points of its note are right.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- resolves: F-004
+- status: resolved
+- note: The table no longer shows 0%. It now shows 1%, as the workbook does, and a new issue covers that figure.
+
+## [F-005] The margin offset is shown as 1%
+- entry_type: finding
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- severity: nit
+- status: open
+- locus: Parts (a) and (b), the answers' tables
+- claim: Margin offset: 1%
+- evidence: The cell in the CIA's sample solutions workbook, tab F1AIR Q2a, row 23, holds 0.005, which is the 0.5% the question gives. Its format shows whole percentages, so the workbook shows 1%. The cash flows use 0.5%.
+- source_rank: 1
+- proposed_action: Show 0.5% in the table, or add a note that the cell holds 0.5%.
+- applied: false
+- fingerprint: 4ac92f05b969
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/74ed
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck of the figures corrected in the answer's tables. Each changed row was matched to its row in the CIA's sample solutions workbook, and every changed cell was formatted again from its stored value and number format by separate code. The rest of the file was compared with the version last checked.
+- sources_checked: CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q2, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/; CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064; CIA, sample solutions workbook, sha256:d4a88e348e01f4c447adee6470e0d014777c17cf94232f7ddd0f2bd90ceaac13 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=708240&fid=708241#member=F1ILA%20Sample%20Solutions.xlsx
+- note: Every changed figure agrees with the workbook, and nothing else in the text changed.
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/f95d
+- date: 2026-12-25
+- resolves: F-005
+- status: resolved
+- note: Replaced by the next issue: this one named part (b), but the second table is in part (c).
+
+## [F-006] The margin offset is shown as 1% in parts (a) and (c)
+- entry_type: finding
+- author: agent:validate-chk-6u-us2
+- run_id: 2026-12-25T23:14Z/f95d
+- date: 2026-12-25
+- severity: nit
+- status: open
+- locus: Parts (a) and (c), the first table of each answer
+- claim: The margin offset reads 1% in both tables.
+- evidence: In the CIA's sample solutions workbook, cells E23 of tab F1AIR Q2a and E25 of tab F1AIR Q2c hold 0.005, which is the 0.5% the question gives. Their format shows whole percentages, so the workbook shows 1%.
+- source_rank: 1
+- proposed_action: Show 0.5% in the tables, or add a note that the cells hold 0.5%.
+- applied: false
+- fingerprint: 47acfd71f1fc

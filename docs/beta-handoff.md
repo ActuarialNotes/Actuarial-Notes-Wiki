@@ -6,7 +6,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Done on this branch
 
-- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB and F3GB.
+- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB and F3RET.
 - The question bank downloads one exam at a time (`quiz/src/lib/questionBanks.ts`, `questionIndex.ts`,
   `parsedQuestions.ts`).
 
@@ -17,21 +17,9 @@ item here when it is done, and delete the file when none is left.
 - Converting new questions comes before fact checking Exam 6U.
 - **Not decided:** whether to convert the CIA's Spring 2025 papers. Ask first.
 
-## Where it was paused (24 Dec 2026)
-
-- **F3RET** passes B1 to B6 and is written and fact checked. It has not been promoted. Do that next.
-- **F1RET** is written. Its CIA paper, concept pages and exam page still need the fact check, by an
-  agent that didn't write them. So do the borrowed questions' fit reads: the check of 001 to 050 is
-  recorded, but it was stopped before it reported.
-- **F2RET** (10 questions) and **F1FIE** (7 questions) are only started. Four F1FIE concept pages
-  (Feynman-Kac Theorem, Foreign Exchange Market, Jensen's Inequality, Security (Finance)) were saved
-  as their author was stopped; read them before relying on them.
-- F1GB, F2GB and F3GB are in beta, but their questions haven't been opened in the app yet. Build with
-  the browser tests' environment variables first: without them the app draws a blank page.
-
 ## Next, in order
 
-1. **The other CIA papers**, at most four exams at once: F3RET, F1RET, F2RET and F1FIE
+1. **The other CIA papers**, at most four exams at once: F1RET, F2RET and F1FIE
    (being written or checked), then F2FIE and the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
    three questions a concept (borrow through `scripts/shared_questions.json`, then write), then a fact
    check by an agent that wrote none of it. `publication_readiness.py --beta <exam>` counts what is left.

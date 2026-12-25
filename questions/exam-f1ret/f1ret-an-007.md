@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Plan+Merger+and+Spin-Off
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:0412faf9eaf51b800c6848720d2609bca2feef651e6e0ec9815b20aa0c2a0093
+  content_hash: sha256:23737332eb6db2375c63a6c56dfb2b3ee66f6cca50066f72594b3ffc128c6eb1
   sources:
     - "2020 Agreement Respecting Multi-Jurisdictional Pension Plans (Ontario Gazette, vol. 153, issue 24), ss. 3, 5, 8, 10, 11, 13 and 16, sha256:4396347be889ed09c5f392581ac7243f8c7bec565961159d6d5239b1b92c8daf — https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-other"
   open_findings: 1
@@ -73,7 +73,7 @@ After the sale, could the plan's major authority change? State the test, and one
 
 **Sample answer**
 
-- It depends on where the remaining active members are. The major authority is the regulator for the jurisdiction with the most active members. If only Ontario members are left, the plan is under Ontario alone.
+- It depends on where the remaining active members are. The major authority is first the regulator for the jurisdiction with the most active members. It changes when its jurisdiction has no active members left, when it has less than 75% as many as another jurisdiction, or when it has had fewer than another for three fiscal years in a row. If only Ontario members are left, the plan is under Ontario alone.
 - If British Columbia's regulator had been the major authority, supervision would move to Ontario's. The old funding rules would keep applying until the next valuation report is due.
 
-Source: [2020 Agreement Respecting Multi-Jurisdictional Pension Plans](https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-other), sections 3, 8, 10, 11 and 13.
+Source: [2020 Agreement Respecting Multi-Jurisdictional Pension Plans](https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-other), sections 3, 5, 8, 10, 11, 13 and 16.

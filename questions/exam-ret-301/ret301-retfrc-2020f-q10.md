@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Commuted+Value
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0a44d6bde31eb087d2fad3c4e817b6aad7a2778b5fe6e14d4633720651d4071a
+  content_hash: sha256:f0f4d10fc26c576e04eb24b0e57068dded940f119cb9a97bc16ed38d06727cbe
   sources:
     - "Exam RET 301 curated past exam questions, pp. 63-64, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
     - "Exam RET 301 curated past exam solutions, pp. 93-95, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
@@ -110,6 +110,9 @@ Member B
 
 > [!note] Editor's note
 > For Member B, the earliest unreduced age is 65, not 60. The reduction is 3% for each year before 65, as part b says.
+
+> [!note] Editor's note
+> These commuted values use the standard in force on January 1, 2020, which assumed that the member starts the pension at the age that gives the highest value. For valuations from December 1, 2020, the CIA's standard takes half of the value at that age and half at the earliest age with an unreduced pension. Part b uses the old standard too.
 
 ### Examiner Report
 

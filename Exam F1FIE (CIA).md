@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6b60e1562fba2a9c9550adc7275bcc80d6386609971a40a170650db53571bf3c
+  content_hash: sha256:2e254a8a02efb29480b66042283b8409033a92beb040ce662e3c876853fc0d0f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -97,9 +97,9 @@ verification:
 > 3. Compare and contrast different approaches to [[Hedging|hedging]]. (C4)
 > 4. Perform [[Delta Hedging|delta hedging]] and understand the interplay between [[Hedging|hedging]] assumptions and [[Hedging|hedging]] outcomes. (B3)
 > 5. Describe and understand economic scenarios where [[Hedging|hedging strategies]] may be ineffective for certain portfolios. (B2)
-> 6. Demonstrate how [[Interest Rate Swap|interest rate swaps]], [[Forward Contract|forwards]], and [[Futures Contract|futures]] can be used to modify a portfolio’s risk and return. (C3)
+> 6. Demonstrate how [[Swap|interest rate swaps]], [[Forward Contract|forwards]], and [[Futures Contract|futures]] can be used to modify a portfolio’s risk and return. (C3)
 > 7. Utilize derivatives to achieve targeted [[Equity Risk|equity]] and [[Interest Rate Risk|interest rate risk]] exposures. (C3)
-> 8. Discuss methods of [[Volatility Forecasting|forecasting volatility]] and understand the applications of [[Volatility Swap|volatility]] and [[Variance Swap|variance swaps]]. (C5)
+> 8. Discuss methods of [[Volatility Forecasting|forecasting volatility]] and understand the applications of [[Variance Swap#Volatility swap|volatility]] and [[Variance Swap|variance swaps]]. (C5)
 
 > [!example]- Fixed-income securities {20%}
 >
@@ -108,24 +108,24 @@ verification:
 > 3. Analyze the different characteristics of [[Agency Security|securities issued by government agencies]]. (B4)
 > 4. Evaluate features of [[Municipal Bond|provincial and municipal bonds]], and the role of [[Rating Agency|rating agencies]] in pricing them. (C5)
 > 5. Describe the cash flow of various [[Corporate Bond|corporate bonds]] considering underlying risks such as [[Interest Rate Risk|interest rate]], [[Credit Risk|credit]], and [[Event Risk|event risks]]. (A2)
-> 6. Analyze cash-flow patterns and underlying drivers and risks of [[Mortgage-Backed Security|mortgage-backed securities]] and [[Collateralized Mortgage Obligation|collateralized mortgage obligations]]. (D4)
+> 6. Analyze cash-flow patterns and underlying drivers and risks of [[Mortgage-Backed Security|mortgage-backed securities]] and [[Mortgage-Backed Security#Collateralized mortgage obligations|collateralized mortgage obligations]]. (D4)
 > 7. Construct [[Fixed Income Portfolio|portfolios of fixed-income securities]] using the following broad categories: (D6)
-> 8. Managing funds against a target return; and
+> 8. Managing funds against a [[Fixed Income Portfolio#Liability-based and total-return mandates|target return]]; and
 > 9. Evaluate strategies for managing funds and [[Immunization|immunizing funds against single and multiple liabilities]].
 > 10. Understand and discuss approaches to setting [[Capital Market Expectations|expectations for fixed-income returns]]. (D5)
 > 11. Evaluate the effects of [[Capital Market Expectations|capital markets expectations]] on the [[Yield Curve|yield curve]]. (C5)
-> 12. Perform calculations of [[Modified Duration|modified duration]], [[Convexity|convexity]], and [[Duration Times Spread|duration times spread]] (DTS) and its applications towards various fixed-income strategies (D5)
-> 13. Apply the model to price common interest sensitive instruments, including [[Callable Bond|callable bonds]], [[Bond Option|bond options]], [[Interest Rate Cap|caps]], [[Interest Rate Floor|floors]] and [[Swaption|swaptions]]. (C3)
+> 12. Perform calculations of [[Modified Duration|modified duration]], [[Convexity|convexity]], and [[Credit Spread#Duration times spread|duration times spread]] (DTS) and its applications towards various fixed-income strategies (D5)
+> 13. Apply the model to price common interest sensitive instruments, including [[Callable Bond|callable bonds]], [[Swaption#Swaptions as bond options|bond options]], [[Interest Rate Cap|caps]], [[Interest Rate Floor|floors]] and [[Swaption|swaptions]]. (C3)
 
 > [!example]- Guaranteed investment products and annuities {15%}
 >
-> 1. Identify and evaluate the impact of [[Embedded Option|embedded options]] in liabilities, specifically [[Variable Annuity Guarantee|variable annuities guaranteed riders]] ([[Guaranteed Minimum Accumulation Benefit|guaranteed minimum accumulation benefit]] [GMAB], [[Guaranteed Minimum Death Benefit|guaranteed minimum death benefit]] [GMDB], [[Guaranteed Minimum Withdrawal Benefit|guaranteed minimum withdrawal benefit]] [GMWB], and [[Guaranteed Minimum Income Benefit|guaranteed minimum income benefit]] [GMIB]). (C5)
-> 2. Understand risks associated with [[Variable Annuity Guarantee|guaranteed riders]], including market, insurance, [[Dynamic Policyholder Behavior|policyholder behaviour]], basis, credit, regulatory, and accounting. (B2)
+> 1. Identify and evaluate the impact of [[Embedded Option|embedded options]] in liabilities, specifically [[Equity-Linked Insurance#Guarantees embedded in the contract|variable annuities guaranteed riders]] ([[Guaranteed Minimum Accumulation Benefit|guaranteed minimum accumulation benefit]] [GMAB], [[Guaranteed Minimum Death Benefit|guaranteed minimum death benefit]] [GMDB], [[Guaranteed Minimum Withdrawal Benefit|guaranteed minimum withdrawal benefit]] [GMWB], and [[Guaranteed Minimum Income Benefit|guaranteed minimum income benefit]] [GMIB]). (C5)
+> 2. Understand risks associated with [[Equity-Linked Insurance#Guarantees embedded in the contract|guaranteed riders]], including market, insurance, [[Dynamic Policyholder Behavior|policyholder behaviour]], basis, credit, regulatory, and accounting. (B2)
 > 3. Perform risk management and [[Dynamic Hedging|dynamic hedging]] for existing GMxB and its [[Embedded Option|embedded options]]. (D6)
 > 4. Analyze hedgeable components that are equity, interest rate, volatility, and [[Option Greeks|cross Greeks]]. (C4)
 > 5. Analyze partially hedgeable or unhedgeable components that are [[Dynamic Policyholder Behavior|policyholder behaviour]], [[Mortality|mortality]] and [[Lapse|lapse]], [[Basis Risk|basis risk]], [[Counterparty Risk|counterparty exposure]], foreign bonds and equities, correlation, and operation failures. (C2)
 > 6. Compare and contrast [[Static Hedging|static]] vs. [[Dynamic Hedging|dynamic hedging]]. (C4)
-> 7. Analyze how differences between modeled and actual outcomes for guarantees affect financial results over time. (D4)
+> 7. Analyze how differences between [[Dynamic Hedging#When it fails|modeled and actual outcomes]] for guarantees affect financial results over time. (D4)
 
 ## Source Material
 > [!answer]- Source Material

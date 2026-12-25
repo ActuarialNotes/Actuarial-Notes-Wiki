@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Pension+Minimum+Standards
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-24
   last_checked_by: agent:validate-chk-f1ret
-  content_hash: sha256:0bd58cc9e2529eba9f24b89acc4789c70125c2fec0c698dff08c4f900df97a49
+  content_hash: sha256:cbeaea126a7fb30caece4ffd9071fe7325368facc75e8e135ff776218da764c5
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 14, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/statute/90p08"
     - "Ontario Regulation 909 under the Pension Benefits Act, s. 21.1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
@@ -28,7 +28,7 @@ verification:
 
 An Ontario defined benefit (DB) plan is amended to provide defined contribution (DC) benefits. Members may choose to exchange the pension they have already earned for an amount in a DC account.
 
-Lucia, 52, has an accrued pension of \$22,000 a year. Its commuted value is \$341,000. For her age, the *Income Tax Regulations* let the plan move \$12.90 for each \$1 of yearly pension to the DC account, an illustrative factor. The plan's transfer ratio is 1.02.
+Lucia, who turns 52 today, has an accrued pension of \$22,000 a year. Its commuted value is \$341,000. For her age, the *Income Tax Regulations* let the plan move \$9.80 for each \$1 of yearly pension to the DC account. The plan's transfer ratio is 1.02.
 
 ## Part a (2 points)
 
@@ -36,12 +36,12 @@ Calculate the amount that she can require the plan to pay to her outside the DC 
 
 ### Answer
 
-57200
+125400
 
 ### Explanation
 
-- The most that can move is ${}12.90 \times 22{,}000 = \$283{,}800$.
-- The excess is ${}341{,}000 - 283{,}800 = \$57{,}200$. She can require the plan to pay it to her, and it is taxable income.
+- The most that can move is ${}9.80 \times 22{,}000 = \$215{,}600$.
+- The excess is ${}341{,}000 - 215{,}600 = \$125{,}400$. She can require the plan to pay it to her, and it is taxable income.
 
 ## Part b (2 points)
 
@@ -66,7 +66,7 @@ Lucia asks you, the plan's actuary, what she should compare before choosing. Lis
 - **Early retirement.** A DB pension with a generous early retirement reduction may be worth more to her than the commuted value suggests if she plans to retire early.
 - **Control and estate.** The account leaves a balance at death and she chooses the investments.
 - **Security.** The DB pension depends on the plan's funding and the employer.
-- **Tax.** The \$57,200 is taxed in one year unless she has room to shelter it.
+- **Tax.** The \$125,400 is taxed in one year unless she has room to shelter it.
 
 Any three, each explained, earn full credit. The actuary works for the plan and should suggest that she get her own advice.
 

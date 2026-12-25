@@ -78,7 +78,7 @@
     {"page": "RET-M2 (CIA).md", "exam_id": "RET-M2", "wiki_id": "ret-m2", "progress_key": "CIA-RET-M2", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "Exam F1RET (CIA).md", "exam_id": "F1RET", "wiki_id": "f1ret-1", "progress_key": "CIA-F1RET", "body": "CIA", "bank": "exam-f1ret", "status": "development"},
     {"page": "Exam F2RET (CIA).md", "exam_id": "F2RET", "wiki_id": "f2ret-1", "progress_key": "CIA-F2RET", "body": "CIA", "bank": "exam-f2ret", "status": "development"},
-    {"page": "Exam F3RET (CIA).md", "exam_id": "F3RET", "wiki_id": "f3ret-1", "progress_key": "CIA-F3RET", "body": "CIA", "bank": "exam-f3ret", "status": "development"},
+    {"page": "Exam F3RET (CIA).md", "exam_id": "F3RET", "wiki_id": "f3ret-1", "progress_key": "CIA-F3RET", "body": "CIA", "bank": "exam-f3ret", "status": "beta"},
     {"page": "FIE-M1 (CIA).md", "exam_id": "FIE-M1", "wiki_id": "fie-m1", "progress_key": "CIA-FIE-M1", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "FIE-M2 (CIA).md", "exam_id": "FIE-M2", "wiki_id": "fie-m2", "progress_key": "CIA-FIE-M2", "body": "CIA", "bank": null, "status": "development", "weighted": false},
     {"page": "Exam F1FIE (CIA).md", "exam_id": "F1FIE", "wiki_id": "f1fie-1", "progress_key": "CIA-F1FIE", "body": "CIA", "bank": "exam-f1fie", "status": "development"},

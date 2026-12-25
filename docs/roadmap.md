@@ -168,8 +168,8 @@ are in Appendix A.
 | Exam 6T | none | — | development |
 | Non-exam requirements (VEE ×3, PAF, ASF, FAP, APC, DMAC, FAC, COP) | none | — | development |
 | CIA: F1PC, F2PC, F3PC | 30, 30 and 62, with 96, 94 and 60 borrowed | all, 3 or more | beta |
-| CIA: F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB | 50, 46, 55, 57, 52 and 40, with 28, 61, 90, 46, 16 and 53 borrowed | all, 3 or more | beta |
-| CIA: the rest of the ACIA and FCIA | 6 solved papers, not fact checked | — | development |
+| CIA: F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F3RET | 50, 46, 55, 57, 52, 40 and 57, with 28, 61, 90, 46, 16, 53 and 67 borrowed | all, 3 or more | beta |
+| CIA: the rest of the ACIA and FCIA | 5 solved papers, not fact checked | — | development |
 
 Fact Check status by file type:
 

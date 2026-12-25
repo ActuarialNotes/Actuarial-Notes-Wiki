@@ -1,0 +1,52 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7a38e010b4b2058498f6c464968d8ae05738eae7592be4990888dc584b247e34
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Employment Standards Legislation.md
+---
+
+**Employment Standards Legislation** is the law that sets the minimum terms of employment in a jurisdiction, such as pay, hours, leaves, notice of termination and severance pay. A contract can give more than the minimum, but an employee can't agree to less. Each province has its own act. Federally regulated employers are under the *Canada Labour Code*.
+
+These laws don't require an employer to offer a pension. They do affect an existing plan during leaves, at termination and in how it treats groups of employees. The rules below are from Ontario's *Employment Standards Act, 2000*.
+
+## Benefits during a leave
+
+During a protected leave such as a parental leave, the employee keeps taking part in the pension plan and in life, health and similar benefit plans. The employer must keep paying its contributions, unless the employee gives written notice that he or she won't pay the employee's share.
+
+## Notice of termination
+
+An employer must give written notice, or pay in lieu of it. The notice grows with service, from one week in the first year to eight weeks after eight years. Larger group layoffs need longer notice: 8 weeks for 50 to 199 employees, 12 weeks for 200 to 499 and 16 weeks for 500 or more.
+
+The employer must also continue its benefit plan contributions for the notice period, even if it pays the wages as a lump sum. For a pension plan this can mean one more period of accrual.
+
+## Severance pay
+
+Severance pay is separate from notice. An employee with at least five years of service gets it if the employer's payroll is at least $\$2.5$ million, or if 50 or more employees lose their jobs within six months because part of the business closes. It is
+
+> $$S = W \times \min\!\left(Y + \frac{m}{12},\ 26\right)$$
+
+- $W$ is regular pay for a regular week.
+- $Y$ is completed years of service, and $m$ is the completed months in the last part year.
+
+> [!example]- What minimum notice and severance does this employee get? {Example}
+> An Ontario employee is let go after 11 years and 6 months of service. Regular pay is $\$1{,}200$ a week, and the employer's payroll is $\$9$ million. It isn't a mass layoff.
+>
+> > [!answer]-
+> > - Notice is eight weeks, or $8 \times 1{,}200 = \$9{,}600$ in lieu.
+> > - Severance pay is $1{,}200 \times 11.5 = \$13{,}800$, since 11.5 is below the limit of 26.
+> > - If the notice is paid in lieu, the employer still makes its pension contributions for the eight weeks.
+
+An employee who leaves with an actuarially unreduced pension can lose severance pay for the service counted in that pension.
+
+## Equal treatment in benefit plans
+
+An employer's benefit plans can't treat employees differently because of age, sex or marital status, unless a regulation allows it. The regulation on benefit plans allows, for example, a pension plan to use different employer contributions for men and women where actuaries need them to give equal pensions. [[Human Rights Legislation]] adds a wider ban on discrimination.
+
+> [!trap] Ending pension contributions on the last day of work
+> Paying the notice as a lump sum lets the employee leave at once, but it doesn't end the employer's benefit plan contributions. They are owed to the end of the notice period that the act requires.

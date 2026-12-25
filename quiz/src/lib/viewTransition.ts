@@ -110,6 +110,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/you', tab: 4, depth: 0, below: 1 },
   // About, and each of its pages a sheet over it.
   { prefix: '/you/about', tab: 4, depth: 1, below: 2 },
+  // Updates, and a week's post a sheet over the list.
+  { prefix: '/updates', tab: 4, depth: 1, below: 2 },
   // Your reports, and for an admin the Reports inbox under it, a report's
   // reply screen a sheet over that.
   { prefix: '/you/reports', tab: 4, depth: 1 },

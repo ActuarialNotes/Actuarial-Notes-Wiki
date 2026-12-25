@@ -30,7 +30,10 @@ import { buildZip } from './src/lib/xlsx'
 import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
 import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
-import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
+import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRoute, questionRuns } from './src/lib/seoQuestions'
+import { readUpdate, updateMarkdown, type UpdateCounts, type UpdatePost } from './src/lib/updates'
+import { UPDATES_PATH, updatePath } from './src/lib/updatesPath'
+import { UPDATES_HEAD, updateHead } from './src/lib/seoHead'
 import { filterQuestions, type Question } from './src/lib/parser'
 import { parseAllQuestions, parseQuestion } from './src/lib/questionParser'
 import { buildQuestionIndex } from './src/lib/questionIndex'
@@ -693,6 +696,43 @@ function factCheckCoveragePlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectFactCheckCoverage())}`
+    },
+  }
+}
+
+// Updates (docs/updates.md): the weekly posts in the vault's Updates/ folder,
+// newest first. A post whose introduction isn't written is a draft: a
+// production deploy leaves it out, and every other build shows it marked Draft.
+async function collectUpdates(): Promise<UpdatePost[]> {
+  const dir = path.join(REPO_ROOT, 'Updates')
+  const weeks = (await readdir(dir).catch(() => [] as string[]))
+    .filter(name => /^\d{4}-\d{2}-\d{2}\.md$/.test(name)).map(name => name.slice(0, -3)).sort().reverse()
+  const posts = await Promise.all(weeks.map(async week => {
+    const counts = JSON.parse(await readFile(path.join(dir, `${week}.json`), 'utf8')) as UpdateCounts
+    // Only the pages the post names are read, never the whole vault.
+    const texts = new Map(await Promise.all(counts.corrected.map(async ({ path: p }) =>
+      [p, await readFile(path.join(REPO_ROOT, p), 'utf8').catch(() => null)] as const)))
+    return readUpdate(await readFile(path.join(dir, `${week}.md`), 'utf8'), counts, {
+      exists: p => texts.get(p) != null,
+      question: p => {
+        const q = parseQuestion(texts.get(p) ?? '')
+        return q && { name: questionName(q), to: hasQuestionPage(q) ? questionRoute(q.id) : undefined }
+      },
+    })
+  }))
+  return process.env.VERCEL_ENV === 'production' ? posts.filter(p => !p.draft) : posts
+}
+
+function updatesPlugin(): Plugin {
+  const POSTS = 'virtual:updates'
+  // Whether there is a post to open, for the account menu in the first-paint bundle.
+  const LIVE = 'virtual:updates-live'
+  return {
+    name: 'updates',
+    resolveId: (id) => id === POSTS || id === LIVE ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id === '\0' + LIVE) return `export default ${(await collectUpdates()).length > 0}`
+      if (id === '\0' + POSTS) return `export default ${JSON.stringify(await collectUpdates())}`
     },
   }
 }
@@ -1382,10 +1422,23 @@ function seoPagesPlugin(): Plugin {
       // the SPA rewrite (quiz/vercel.json). Vercel serves this for it: the app
       // still boots and handles the path (an alias, an old link it redirects),
       // but a crawler is told there is no such page.
+      // Updates: the list and each public post (a draft has no file, wherever it is built).
+      const posts = (await collectUpdates()).filter(p => !p.draft)
+      const updatePages = posts.length === 0 ? [] : [
+        { route: UPDATES_PATH, head: UPDATES_HEAD, name: 'Updates', markdown: posts.map(p => `- [${p.title}](${updatePath(p.week)}): ${p.summary}`).join('\n') },
+        ...posts.map(p => ({ route: updatePath(p.week), head: updateHead(p), name: p.title, markdown: updateMarkdown(p) })),
+      ]
+      for (const { route, head, name, markdown } of updatePages) {
+        const body = staticBody({ page: { kind: 'hub', path: route, name, title: head.title, description: head.description }, markdown, resolve })
+        const file = path.join(outDir, ...route.split('/'), 'index.html')
+        await mkdir(path.dirname(file), { recursive: true })
+        await writeFile(file, renderStaticPage(template, head, body))
+      }
       await writeFile(path.join(outDir, '404.html'), renderStaticPage(template, NOT_FOUND_HEAD, ''))
       const modified = await vaultLastModified()
       const listed = [
         ...SITEMAP_APP_PATHS,
+        ...updatePages.map(p => p.route),
         ...indexable.map(p => ({ path: p.path, lastmod: p.source ? modified.get(p.source) : undefined })),
         ...questionPages.map(({ question, page }) => {
           const source = contentPathFromVerification(question.verification)
@@ -1400,7 +1453,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

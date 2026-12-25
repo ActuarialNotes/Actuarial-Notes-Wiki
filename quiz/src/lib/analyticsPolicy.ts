@@ -141,6 +141,7 @@ const CONTENT_GROUPS: ReadonlyArray<readonly [prefix: string, group: string]> = 
   ['/store', 'Store'],
   ['/store/gems', 'Gem Shop'],
   ['/upgrade', 'Upgrade'],
+  ['/updates', 'Updates'],
   ['/settings', 'Settings'],
   ['/auth', 'Account'],
   ['/workflows', 'Workflows'],

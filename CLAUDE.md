@@ -81,6 +81,7 @@ Media/Attachments/                                — images referenced via ![[.
 Assumptions/*.md                                  — the Assumptions Bank: one published document's figures
                                                     and facts per file, a typed table with locators
                                                     (docs/assumptions-bank.md; assumption_lint.py)
+Updates/<Monday>.{md,json}                        — the weekly public posts at /updates (docs/updates.md)
 .verify/<mirrors the vault path>.md               — VERIFY: one append-only fact-check log per
                                                     content file (+ `_runs/` batch summaries)
 scripts/                                          — Python content-maintenance scripts (one-off/batch)
@@ -395,6 +396,14 @@ before touching that area**:
   sign-in by `components/NotificationSync.tsx`); a Pro item read is also marked seen on its row.
   Logic `lib/notifications.ts`, pure and tested; the flows are in `e2e/you.spec.ts`. **A change a
   reader would notice in how their levels, plan or scores behave gets an announcement.**
+- `docs/updates.md` — **Updates** (`/updates`, public, a row of the account menu and You): one post a
+  week, `Updates/<Monday>.md` (the words) beside `Updates/<Monday>.json` (the figures, written by
+  `scripts/weekly_update.py count` from git and the VERIFY logs; never hand-edit them), on what
+  changed in the app and which study notes were corrected, added and fact checked. **The maintainer
+  writes the `## Introduction` and Claude the rest; a post with none is a draft**, left out of a
+  production build and marked Draft everywhere else. Reader `lib/updates.ts`, page
+  `pages/Updates.tsx`, `virtual:updates`; the procedure is the `weekly-update` skill and `check` is
+  a CI step. Say in a post only what a reader can open today.
 - `docs/leagues.md` — the opt-in weekly XP leagues (roadmap P4.1): the tier ladder and
   promotion/relegation math, the lazy Monday-UTC rollover, and the privacy model
   (snapshot-on-join / delete-on-leave, RPC-only board reads).
@@ -2785,6 +2794,7 @@ modules that read directly from the repo root:
 - `virtual:team-media` — the concept figures' file names, each resource page's first picture and
   its `Available from` link (how a project's public source finds its resource page),
   for the Community Projects screens' pictures (`lib/teamMedia.ts`, read only by their lazy chunk)
+- `virtual:updates` — the weekly posts in `Updates/` (`virtual:updates-live`: whether there is one)
 - `virtual:store-books` — the Store's textbook aisle: the `Resources/Books` textbooks with
   an ISBN that an exam assigns, with each exam's chapters (`lib/storeBooks.ts`, ~20 KB)
 - `virtual:seo-pages` — every exam, concept and resource page, described (`lib/seo.ts`).

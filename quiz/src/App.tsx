@@ -130,6 +130,7 @@ const { Component: You, preload: loadYou } = lazyRoute(() => import('@/pages/You
 const { Component: League, preload: loadLeague } = lazyRoute(() => import('@/pages/League'))
 const { Component: Stickers, preload: loadStickers } = lazyRoute(() => import('@/pages/Stickers'))
 const { Component: Notifications, preload: loadNotifications } = lazyRoute(() => import('@/pages/Notifications'))
+const { Component: Updates, preload: loadUpdates } = lazyRoute(() => import('@/pages/Updates'))
 const { Component: About, preload: loadAbout } = lazyRoute(() => import('@/pages/About'))
 // Reader reports (docs/verification.md): the reader's own, and an admin's inbox.
 const { Component: YourReports, preload: loadYourReports } = lazyRoute(() => import('@/pages/YourReports'))
@@ -195,6 +196,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/you/league') return loadLeague()
   if (route === '/you/stickers') return loadStickers()
   if (route === '/you/notifications') return loadNotifications()
+  if (route === '/updates' || route.startsWith('/updates/')) return loadUpdates()
   if (route === '/you/about' || route.startsWith('/you/about/')) return loadAbout()
   if (route === '/you/reports') return loadYourReports()
   if (route.startsWith('/you/reports/inbox')) return loadReportInbox()
@@ -669,6 +671,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you/league" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><League /></Suspense></ErrorBoundary>} />
                 <Route path="/you/stickers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Stickers /></Suspense></ErrorBoundary>} />
                 <Route path="/you/notifications" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Notifications /></Suspense></ErrorBoundary>} />
+                <Route path="/updates" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Updates /></Suspense></ErrorBoundary>} />
+                <Route path="/updates/:week" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Updates /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/about/:section" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><About /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><YourReports /></Suspense></ErrorBoundary>} />

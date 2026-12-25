@@ -23,6 +23,9 @@ item here when it is done, and delete the file when none is left.
    concept has three questions. **In beta** (25 Dec), with U.S. sections added to 14 concept pages.
 2. **The CIA papers with solutions are all in beta.** F3FIE and F3BNK have no published solutions.
 
+Promoting a ladder exam (a CAS or SOA one) also gives it Concept Craft boards, whose connections need labels in
+`quiz/src/data/craftRelations.json`: run `conceptCraftVault.test.ts` before the promotion is committed.
+
 ## Checking the CIA papers: answers to doubt
 
 Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.

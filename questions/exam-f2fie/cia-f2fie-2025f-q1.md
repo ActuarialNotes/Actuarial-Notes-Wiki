@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Risk+Diversification
 points: 5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:98d7d3238f5319185a8bfcb89f16c479bbab50015a525e388d8ed2b7b1b86361
+  content_hash: sha256:eb7e7f64fb0d5e5845929a66ed8389ac377dc58360ab075b0052d724dd90c7f8
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.2-3; sample solutions p.5; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
   open_findings: 1
@@ -35,7 +35,7 @@ Investment objectives
 - Return objective: The principal aim is to preserve the purchasing power of the fund after accounting for inflation and expenses, while achieving a Sharpe ratio above 0.55 and an optimal risk-return portfolio.
 - Risk objective: To limit portfolio volatility to under 9.5%, ensuring controlled exposure to market fluctuations consistent with PQR's risk tolerance.
 
-Using detailed data on the four asset classes, eight corner portfolios have been constructed and mapped onto a
+Using detailed data on the four asset classes, eight corner portfolios have been constructed and mapped onto a mean-variance efficient frontier to identify optimal risk-return trade-offs.
 
 ![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2fie-2025f-q1-1.png)
 

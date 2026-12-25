@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Interest+Rate+Model
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7e29c86268bd93be1b82413a0c3fb5efe84db423c1e189ead8db63111f6eacf0
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
+    - "Cuchiero, Filipovic and Teichmann, Affine Models, sha256:50e11bcf88d1817a9610d35ed11d3c7167d276f73be063cc18b2d351fecef0a4 — https://arxiv.org/pdf/0809.1985"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-211.md

@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:36f670b1d4b882a32e613a63d71767157d0e3f22b62432325fbce982acfe06e4
-  sources: []
+  sources:
+    - "Research Foundation of the ICFA, Controlling Misfit Risk in Multiple-Manager Investment Programs (1998), sha256:3acba999f8bef222c3aa2c6993b88d06d155724c38262cf6ac5e2bc5bdc7eee4 — https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1998/rf-v1998-n2-4465-pdf.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-206.md

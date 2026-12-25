@@ -11,11 +11,11 @@ wiki_link:
 answer: "75209"
 points: 2
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:41a85a755acd4f9141e6e7b28d6b300d9e13e1a72d0146fa1e49df98c6d98097
+  content_hash: sha256:7f00761bc879c0d9c7bd95d369d23062965688077b876af35d9f194f0e312afd
   sources: []
   open_findings: 1
   open_critical: 0
@@ -44,4 +44,4 @@ The loan is **\$75,209**.
 - **77,567** is ${}9{,}000\,a_{\overline{12}|0.055}$, the loan that level payments at 5.5% would repay. It treats the deposits as if they earned the loan rate.
 - **82,067** is ${}9{,}000\,a_{\overline{12}|0.045}$, which charges the loan at the fund rate.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 39, pp. 353 to 355.
+Source: Olivier, [*Business Math: A Step-by-Step Handbook*](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/14%3A_Bonds_and_Sinking_Funds/14.04%3A__Debt_Retirement_and_Amortization), section 14.4, on the annual cost and book value of a debt.

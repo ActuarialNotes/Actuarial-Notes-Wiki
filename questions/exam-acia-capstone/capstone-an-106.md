@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Number+of+Periods
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b323733e6c55055dea55950022ac78a775c79ea0bfe7cf37e6f653a39ae9117e
+  content_hash: sha256:b371af4d7f0df0665707c671e70942ba281bec44ef36f68d3a551c1dc441f411
   sources:
     - "Society of Actuaries, Exam FM sample solutions, solutions 4, 6 and 82, increasing annuities and equations of value, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 1
@@ -68,4 +68,4 @@ With level deposits of \$500, the account needs 23 deposits to reach \$20,000. E
 
 With level deposits the only equation is ${}500\,s_{\overline{n}|0.05} = 20{,}000$. It has $n$ only in the exponent, so it can be solved with logarithms: ${}n = \ln(3)/\ln(1.05) = 22.5$, which rounds up to 23.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 26, on annuities in arithmetic progression.
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 4, 6 and 82, on increasing annuities and equations of value.

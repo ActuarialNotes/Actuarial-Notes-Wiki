@@ -12,12 +12,14 @@ wiki_link:
 answer: "A, C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:5ad8db70f2dd5543b4557cdf06d1fe05dde992f57f462632a68fcfd2bf8daa1b
-  sources: []
+  sources:
+    - "Petajisto, Active Share and Mutual Fund Performance (2013), sha256:4bd3c9956daf785480d14b63fd15457fd4df38f3706556b89a7b8936c9671864 — https://www.petajisto.net/papers/petajisto%202013%20faj%20-%20active%20share.pdf"
+    - "Sharpe, Asset Allocation: Management Style and Performance Measurement, sha256:3f82fa85b9e0cf9f13877d4ab87eae0cf7d6efe3e47853e635b820831a676286 — https://web.stanford.edu/~wfsharpe/art/sa/sa.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-202.md

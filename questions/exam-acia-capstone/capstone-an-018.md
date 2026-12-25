@@ -12,12 +12,14 @@ wiki_link:
 answer: "1B 2C 3A 4C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:b5446a257ed5a87d4d5edb5b9f7efc351dbd0e0d9d0928d57100e54190f58101
-  sources: []
+  sources:
+    - "Wikipedia, Semi-structured data, sha256:f13b32ae2a57855c032c0ee87f77589436c1d1964e3827f481ca1e541356aa1e — https://en.wikipedia.org/wiki/Semi-structured_data"
+    - "Wikipedia, Unstructured data, sha256:bde6479a1f485a59c747f5051a4fcd4007832bc26d192eb24bf578ad6a03734a — https://en.wikipedia.org/wiki/Unstructured_data"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-018.md

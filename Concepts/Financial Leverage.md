@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f955bb9f536e245f5b6a50b017767fc2afead9816777a0934bfb8e469b57ff41
+  content_hash: sha256:f8034a4788a2a66353a115119a57eb569c7be64f300cc9033e666981c5c6382e
   sources:
     - "CalPERS, Total Fund Investment Policy, section VI, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
     - "Derivatives Sound Practices for Federally Regulated Private Pension Plans - Office of the Superintendent of Financial Institutions, market risk and leverage, sha256:7149bc46499e292591e3019c296801d909bda4109e80e1930348a5e63469fb7f — https://www.osfi-bsif.gc.ca/en/supervision/pensions/administering-pension-plans/guidance-topic/derivatives-sound-practices-federally-regulated-private-pension-plans"
@@ -41,12 +41,12 @@ Leverage adds to the return only when the assets earn more than the borrowing co
 | Derivatives | [[Futures Contract\|Futures]] and [[Swap\|swaps]] give exposure to the full value of an asset for a small deposit |
 | Embedded | A fund the investor holds borrows, or a company it owns has debt of its own |
 
-A measure that counts only borrowing misses the other two. CalPERS, a U.S. public pension fund, measures its leverage as gross notional exposure less cash equivalents, divided by net asset value. The effect of a company's own debt on its shareholders is on [[Capital Structure#Leverage and return on equity|Capital Structure]].
+A measure that counts only borrowing misses the other two. CalPERS, a U.S. public pension fund, [measures its leverage](https://www.calpers.ca.gov/documents/total-fund-investment-policy/download) as gross notional exposure less cash equivalents, divided by net asset value. The effect of a company's own debt on its shareholders is on [[Capital Structure#Leverage and return on equity|Capital Structure]].
 
 ## Why use it in an asset allocation
 
 - **Hedging liabilities.** A pension plan can hold its return-seeking assets and still match the duration of its liabilities, by adding long bonds with borrowed money or an interest rate swap overlay.
-- **More diversification.** A plan that needs a higher return can lever a balanced mix, where the alternative is to concentrate in equities. **Risk parity** does this. It gives each class a similar share of the risk, which puts most of the money in bonds, and then uses leverage to raise the expected return.
+- **More diversification.** A plan that needs a higher return can lever a balanced mix, where the alternative is to concentrate in equities. [**Risk parity**](https://pages.stern.nyu.edu/~lpederse/papers/LeverageAversionRP.pdf) does this. It gives each class a similar share of the risk, which puts most of the money in bonds, and then uses leverage to raise the expected return.
 - **Rebalancing and liquidity.** Borrowing can meet a cash need without selling assets at a bad time.
 
 In theory, [[Mean-Variance Optimization#The tangency portfolio|every investor should hold the tangency portfolio]] and use cash or borrowing to set the risk. Many can't or won't borrow, and buy riskier assets to reach their target return. Asness, Frazzini and Pedersen argue that this demand lowers the return on risky assets for the risk taken, and rewards those who are willing to lever safer ones.
@@ -66,7 +66,7 @@ In theory, [[Mean-Variance Optimization#The tangency portfolio|every investor sh
 - **Cost.** Short-term borrowing rates can rise above the return on the assets.
 - **Counterparty risk.** The other side of a swap or repo may fail.
 
-OSFI's guide to derivatives for pension plans asks administrators to set limits on leverage that reflect the plan's total exposure from all its levered strategies. The [[Investment Policy Statement|investment policy]] should say:
+OSFI's [guide to derivatives for pension plans](https://www.osfi-bsif.gc.ca/en/supervision/pensions/administering-pension-plans/guidance-topic/derivatives-sound-practices-federally-regulated-private-pension-plans) asks administrators to set limits on leverage that reflect the plan's total exposure from all its levered strategies. The [[Investment Policy Statement|investment policy]] should say:
 
 1. What leverage is for, and which forms are allowed.
 2. How it is measured, and the limit for the whole fund.

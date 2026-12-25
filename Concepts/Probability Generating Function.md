@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:f6e424ad60a211ae05c2678bb39010e60b019009da3476ff1c6c59858a48d5e4
-  sources: []
+  sources:
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Generating Functions, sha256:40fa48baaa2d9caa1ce28569da70af31c2cf65cd86f0fe091974481ad6a2b625 — https://www.randomservices.org/random/expect/Generating.html"
+    - "SOA, Tables for Exam C (Fall 2009), B.2.1.1 to B.2.1.4, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
+    - "Frees et al., Loss Data Analytics, chapter 5, Aggregate Loss Models, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Probability Generating Function.md

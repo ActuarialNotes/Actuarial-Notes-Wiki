@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:68920b7c2354c565ffe8cad8db22e7c233edce3f3b604e3f08044df9e240c708
-  sources: []
+  sources:
+    - "Research Foundation of the ICFA, Controlling Misfit Risk in Multiple-Manager Investment Programs (1998), chapters 1 and 3 and appendix A, sha256:3acba999f8bef222c3aa2c6993b88d06d155724c38262cf6ac5e2bc5bdc7eee4 — https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1998/rf-v1998-n2-4465-pdf.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Core-Satellite Approach.md

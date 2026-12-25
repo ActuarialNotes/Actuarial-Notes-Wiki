@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ecfa7950921c3fd43f91f4487a98392ad13a49cb1bc54c680f6a121d437565bd
-  sources: []
+  sources:
+    - "SOA, INV 101 Curated Past Exam Solutions, questions 5 and 39, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
+    - "Petajisto, Active Share and Mutual Fund Performance (2013), note 2 and the cost and tracking error tables, sha256:4bd3c9956daf785480d14b63fd15457fd4df38f3706556b89a7b8936c9671864 — https://www.petajisto.net/papers/petajisto%202013%20faj%20-%20active%20share.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Enhanced Indexing.md

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7332fe16cd27a005a9f1333bce689c4a80728d5f67c7bb7bd42db165a5f638f5
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hull-White Model.md

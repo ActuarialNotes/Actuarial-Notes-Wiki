@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1038123c798b4bbcf4cd86e8bcc3dcd92c6a1f335ad141cd9cb50f47321f70f9
+  content_hash: sha256:302b80eebf53d9cf27a54400ee981bd4fe27ec0be6d9ed31fa7d00a1b68a2833
   sources:
     - "Regulatory notice - Culture Risk Management - Office of the Superintendent of Financial Institutions, whole notice, sha256:7e2910ffff299bf5d002dcb4750372b56fa95d471a8f36117e9e75997db467cd — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-notice-culture-risk-management"
   open_findings: 1
@@ -44,7 +44,7 @@ A strong culture is not always a good one. A sales culture shared by everyone ca
 
 ## What shapes it
 
-OSFI expects senior management to shape the culture on purpose, through:
+OSFI's [notice on culture risk](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-notice-culture-risk-management) expects senior management to shape the culture on purpose, through:
 
 | Tool | Supports the culture when |
 | :--- | :--- |

@@ -5,13 +5,14 @@ syllabus:
   source_sha256: e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559
   extracted_at: 2026-12-23
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:505412e654e809cce6974ae94e6d90d8b846ef4af40441bc19fe677000106915
-  sources: []
-  open_findings: 2
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:d89baa3cb067d8ad6ef9e8358efe0f09fca06272ab46c0f8ce92b83c2c966d63
+  sources:
+    - "CIA Education Syllabus, ACIA Capstone Exam and Modules (last updated November 10, 2026), sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
+  open_findings: 3
   open_critical: 0
   log: .verify/Exam ACIA-CAPSTONE (CIA).md
 ---
@@ -157,7 +158,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > **A2.7 Interest rate swaps**
 >
 > 1. Recognize and define the following terms: [[Swap#Swap rate|swap rate]], [[Interest Rate Swap|swap term]], or [[Interest Rate Swap|swap tenor]]; [[Interest Rate Swap|notional amount]]; [[Interest Rate Swap#Market value of a swap|market value of a swap]]; settlement dates; settlement period; counterparties; [[Interest Rate Swap#Deferred swap|deferred swap]]; [[Interest Rate Swap#Amortizing and accreting swaps|amortizing swap]]; [[Interest Rate Swap#Amortizing and accreting swaps|accreting swap]]; and [[Interest Rate Swap|interest rate swap]] net payments.
-> 2. Calculate the [[Swap#Swap rate|swap rate]] and the [[Market Value|market value]] of an [[Interest Rate Swap|interest rate swap]], [[Interest Rate Swap#Deferred swap|deferred]] or otherwise, and with either constant or varying [[Interest Rate Swap|notional amount]].
+> 2. Calculate the [[Swap#Swap rate|swap rate]] and the [[Interest Rate Swap#Market value of a swap|market value]] of an [[Interest Rate Swap|interest rate swap]], [[Interest Rate Swap#Deferred swap|deferred]] or otherwise, and with either constant or varying [[Interest Rate Swap|notional amount]].
 > 3. Explain how [[Asset-Liability Management|asset/liability modelling]] can be used to develop an appropriate [[Asset Allocation|investment strategy]]; explain methods of quantifying the risk of investing in different classes and subclasses of investment.
 >
 > **A2.8 Determinants of interest rates**
@@ -424,7 +425,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A4.14 Short-term insurance and reinsurance coverages**
 >
-> 1. Describe different types of [[Short-Term Insurance Coverage|short-term insurance coverage]], including [[Homeowners Policy|homeowners]], [[Liability Insurance|liability]], health, [[Disability Income Insurance|disability]], and dental.
+> 1. Describe different types of [[Short-Term Insurance Coverage|short-term insurance coverage]], including [[Homeowners Policy#Home insurance in Canada|homeowners]], [[Liability Insurance|liability]], health, [[Disability Income Insurance|disability]], and dental.
 > 2. Describe the types of [[Policy Limit|policy limits]] and [[Coverage Modifications|coverage modifications]] for [[Short-Term Insurance Coverage|short-term insurance]].
 > 3. Describe the operation of basic forms of [[Pro Rata Reinsurance|proportional]] and [[Excess of Loss|excess of loss reinsurance]].
 > 4. Derive the distribution of claim amounts paid by the insurer and reinsurer under [[Types of Reinsurance|various forms of reinsurance]].

@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5fc6db773ae3c8b9c21ceabc67f7a6cf5223cd846d68dee50446e18eb3d9d696
+  content_hash: sha256:6a7c27c186840f7e3cc0aedad6fd5a8c91ae2a4fa9bc4f4f9f5437001a70441a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -95,6 +95,27 @@ Defense costs are paid in addition to $L_E$.
 ## The HO forms
 
 The HO-2 covers dwelling and contents for named perils (broad form), the HO-3 covers the dwelling for open perils and contents for named perils, and the HO-5 covers both for open perils. The HO-4 covers a tenant's contents and liability, the HO-6 a condominium unit owner's, and the HO-8 is a modified form for older homes whose replacement cost far exceeds their market value. Coverage is broadened or adjusted by [[Endorsement|endorsements]].
+
+## Home insurance in Canada
+
+Canadian insurers sell home insurance under their own names for each level of cover, not under the HO forms above. The Insurance Bureau of Canada describes four levels:
+
+| Level | What it covers |
+| --- | --- |
+| Comprehensive | The building and its contents for all risks, except those the policy excludes |
+| Broad | The building and other large items for all risks, and the contents for named perils |
+| Basic, or named perils | Only the perils the policy names |
+| No frills | Homes that don't meet an insurer's normal standards |
+
+An owner may be able to add flood, earthquake or sewer backup cover for an extra premium. A policy at any of the levels has a personal liability part. It pays, up to the limit, for injury or damage the household causes to others without intent, anywhere in the world, and for the legal costs of a covered suit. It doesn't pay for injuries to the policyholder or members of the household.
+
+> [!example]- Which levels pay for this loss? {Example}
+> Paint spilled by accident ruins a hardwood floor worth $\$9{,}000$ and a sofa worth $\$2{,}000$. No policy names spilled paint as a peril, and no policy excludes it. The deductible is $\$1{,}000$.
+>
+> > [!answer]-
+> > - Comprehensive covers both items, so it pays $9{,}000 + 2{,}000 - 1{,}000 = \$10{,}000$.
+> > - Broad covers the floor, which is part of the building, but not the sofa. It pays $9{,}000 - 1{,}000 = \$8{,}000$.
+> > - Basic pays nothing, because spilled paint isn't a named peril.
 
 > [!trap] Applying the dwelling's open perils to the contents
 > Under the HO-3 a loss can be covered for the dwelling and not for the contents in it, because only the dwelling is on an open perils basis. A loss to contents is covered only if one of the sixteen named perils caused it.

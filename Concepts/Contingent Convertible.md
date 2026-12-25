@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
-  content_hash: sha256:6bfad55ae9cb46e6cef6a81fec242e37ef105f7fa3c3fb0d4801f99f425d6c4d
+  content_hash: sha256:d311b238fac766b7fa74d79ff832d2ef1cfa64db811a5ccc32309cc6f276204d
   sources:
     - "OSFI, Capital Adequacy Requirements (2026), Chapter 2, section 2.2, sha256:e24001f602ec986996c166440436560b6acceac8e3f04bdb1671a965fbf490f3 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/capital-adequacy-requirements-car-2026-chapter-2-definition-capital"
     - "Bank for International Settlements, CoCos: a primer (2013), abstract page only, sha256:15bafe65418bf3b4c00ab757daeeaec6ee0ea47246be26082ef6d458a21c39b7 — https://www.bis.org/publ/qtrpdf/r_qt1309f.htm"
@@ -45,9 +45,9 @@ OSFI's requirements for **non-viability contingent capital** apply to a bank's p
 
 - The terms must require a full and permanent conversion into common shares when a trigger is met.
 - One trigger is an announcement by the Superintendent that the bank has ceased to be viable, or is about to, and that conversion is reasonably likely to restore it.
-- The other is an announcement that the bank has agreed to accept capital from a federal or provincial government without which it would have been found non-viable.
+- The other is an announcement that the bank has agreed to accept capital, or equivalent support, from a federal or provincial government without which it would have been found non-viable.
 - The conversion must refer to the market value of the shares, and must include a limit on the number issued.
-- Former holders of subordinated debt must do better than former preferred shareholders, who must do better than the old common shareholders.
+- The terms should leave former holders of subordinated debt better off than former preferred shareholders, and both better off than the old common shareholders.
 - Conversion isn't a default.
 
 ## Why invest

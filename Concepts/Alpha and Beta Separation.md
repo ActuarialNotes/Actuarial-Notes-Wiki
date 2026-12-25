@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4e91e5ded9f60a4ef87ebc05a087b3d53ed622c1bd498c1d4f59ec780ec35a97
-  sources: []
+  sources:
+    - "Cambridge Associates, Portable Alpha (2005), sha256:322a1c74591748a9398a28867147bdf3fedb337593610d28d6d7a678bb9d2813 — https://publishedresearch.cambridgeassociates.com/wp-content/uploads/2014/12/Portable-Alpha-2005.pdf"
+    - "Petajisto, Active Share and Mutual Fund Performance (2013), sha256:4bd3c9956daf785480d14b63fd15457fd4df38f3706556b89a7b8936c9671864 — https://www.petajisto.net/papers/petajisto%202013%20faj%20-%20active%20share.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Alpha and Beta Separation.md

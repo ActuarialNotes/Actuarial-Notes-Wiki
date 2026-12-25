@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f4edc6713657b74273eef953b95289db778958affdb7975008e861a33a917ca0
+  content_hash: sha256:d6db397e5363270b0f0d1f42ea144199fadc6555da0cfa68dac867c9c8f1d17c
   sources:
     - "SOA, Course INV 101 Solutions, July 2026, question 3(a), pp. 7-9, sha256:962527308367d87a82148c3f240767642c6319edb31ebf845578eb875b2580c1 — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-inv101-solutions.pdf"
     - "Bai, Liu and Wong, Making Markowitz's Portfolio Optimization Theory Practically Useful, p.5 of the file, sha256:6d4f478759d601342a3c6e2d6a99b21e1544c3555f48bb1395f74861929cfb12 — https://mpra.ub.uni-muenchen.de/74360/1/MPRA_paper_74360.pdf"
@@ -21,7 +21,7 @@ verification:
 - $\mu$ is the vector of expected returns, and $R$ is the target.
 - $\Sigma$ is the [[Covariance|covariance]] matrix of the returns.
 
-Most investors add $w_i \ge 0$, which rules out short sales. Solving the problem for every target return traces the **efficient frontier**, the portfolios with the highest expected return for each level of risk. A portfolio below the frontier could earn more for the same risk, or take less risk for the same return. MVO is the usual tool for setting a [[Asset Allocation#Strategic and tactical asset allocation|strategic asset allocation]].
+Most investors add $w_i \ge 0$, which rules out short sales. Solving the problem for every target return, from that of the minimum-variance portfolio up, traces the **efficient frontier**, the portfolios with the highest expected return for each level of risk. A portfolio below the frontier could earn more for the same risk, or take less risk for the same return. MVO is the usual tool for setting a [[Asset Allocation#Strategic and tactical asset allocation|strategic asset allocation]].
 
 > [!idea] The idea
 > An asset class earns its weight by what it adds to the return and risk of the whole portfolio, so a volatile class can lower total risk if its [[Correlation|correlation]] with the rest is low.
@@ -80,7 +80,7 @@ A fund that spends a fraction $s$ of its assets a year, and wants to keep up wit
 
 ## Weaknesses
 
-- **Sensitive to inputs.** A small change in an expected return can move the weights a long way. Michaud called optimizers "estimation-error maximizers", because they overweight the classes whose returns are overestimated.
+- **Sensitive to inputs.** A small change in an expected return can move the weights a long way. Michaud called optimizers ["estimation-error maximizers"](https://mpra.ub.uni-muenchen.de/74360/1/MPRA_paper_74360.pdf), because they overweight the classes whose returns are overestimated.
 - **Concentrated mixes.** The result may put nothing in several classes.
 - **Risk as variance only.** Skewness, fat tails and illiquidity are left out.
 - **One period.** Rebalancing, cash flows and taxes along the way are ignored.

@@ -13,12 +13,14 @@ wiki_link:
 answer: "B, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:933b26a21e6dbd1c1352354447da0dd76bc2bcc2a3ce4ddbe9d807ac207cb970
-  sources: []
+  sources:
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), section 3.3, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Wikipedia, Leakage (machine learning), sha256:14185ed781b74dac1707073453f7ee34c3815fe9d966b1edd9e41c49d145d167 — https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-019.md

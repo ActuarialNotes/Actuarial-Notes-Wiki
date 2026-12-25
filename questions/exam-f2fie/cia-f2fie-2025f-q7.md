@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Deterministic-Shift+Extension
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ef483010334ee89debe4aa08f880b4eab8ae230ea5fa598bcbb8414e37843b03
+  content_hash: sha256:e00fa4d2b7b41c5e893dc595f10d4d3cf6cd9b13403ab45cbc13641ce48d9a35
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.12-13; sample solutions p.12; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "Brigo and Mercurio, On deterministic-shift extensions of short-rate models, introduction, sha256:1f7cb1cd323efd44ce54b08326e9ed02a6e291476d3243c11599aebf8718c4f4 — https://www.ma.imperial.ac.uk/~dbrigo/detshiftrep.pdf"
@@ -119,6 +119,8 @@ No solutions deemed sufficient were available.
 **What they are good for.** They are simple, quick and stable. ABC can use them to teach, to test other models and to study how rates might behave over a long period.
 
 **Recommendation.** For valuation and pricing, use a time-inhomogeneous model, which adds a function of time chosen to match today's curve exactly. Adding a deterministic shift to CIR gives CIR++, and letting Vasicek's mean level vary with time gives the Hull-White model.
+
+Sources: [Brigo and Mercurio, On Deterministic-Shift Extensions of Short-Rate Models](https://www.ma.imperial.ac.uk/~dbrigo/detshiftrep.pdf), introduction and section 3, on fitting the initial term structure.
 
 ## Part c (2 points)
 

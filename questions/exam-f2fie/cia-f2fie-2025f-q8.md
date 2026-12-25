@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/European+Option
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d67b621a85116947ab9163415a3e4388ff39d538381aa28ebae8a48d399e887c
+  content_hash: sha256:7c821ee64cf1a207db2ec6fc91686d5f9c9f61b1926cd9c7b22a7d92c6c20613
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.14-15; sample solutions p.13; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
   open_findings: 1
@@ -79,7 +79,14 @@ As part of this transition, the team aims to strengthen its understanding of Eur
 
 Your associate has calibrated the market data to the G2++ model and developed the following parameters:
 
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2fie-2025f-q8-6.png)
+| Parameters | Values |
+|---|---|
+| Mean reversion rate (a) | 0.0800 |
+| Mean reversion rate (b) | 0.0300 |
+| Volatility (σ) | 0.0150 |
+| Volatility (η) | 0.0120 |
+| Correlation (ρ) | -0.4000 |
+| $f^{M}$(0,T) | 0.0393 |
 
 | | Price |
 |---|---|
@@ -89,15 +96,6 @@ Your associate has calibrated the market data to the G2++ model and developed th
 Where $f^{M}$(0,T) is the instantaneous forward rate at time 0 for a maturity T.
 
 Calculate the risk-neutral probability of negative rates at time 0 under the G2++ model. Show all work. Please use the "F2FIE Q8d" tab in the Excel answer sheet to provide your answer.
-
-| Parameters | Values |
-|---|---|
-| Mean reversion rate (a) | 0.0800 |
-| Mean reversion rate (b) | 0.0300 |
-| Volatility (σ) | 0.0150 |
-| Volatility (η) | 0.0120 |
-| Correlation (ρ) | -0.4000 |
-| fM(0,T ) | 0.0393 |
 
 ### Explanation
 

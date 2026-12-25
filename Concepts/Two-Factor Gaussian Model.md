@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:314aff773a2df797439a16b5c38fdaf894f5d6dd4b80a503c8015e7bd976e1cc
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3b, sha256:d1fc8ed0273286a1395086bb8dac560850c79f1ac64f97c02568ae7051165d61 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3b.pdf"
+    - "The Gauss2++ Model, sha256:ff9b2c04ea51f4ee4c4334e4d1ba99602ee001b5b13bddb5c8fd956b6760ec7b — https://arxiv.org/pdf/2006.08004"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Two-Factor Gaussian Model.md

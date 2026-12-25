@@ -39,3 +39,27 @@ created: 2026-12-25
 - run_id: 2026-12-25T21:01Z/9afb
 - date: 2026-12-25
 - note: Sections A2 and A4 only: compared word for word with the CIA syllabus of the recorded sha256, with no difference in the words. All 235 links resolve to a page or heading. The rest of the page was not checked in this pass.
+
+## [F-003] The t and F tests have no links
+- entry_type: finding
+- author: agent:validate-chk3
+- run_id: 2026-12-26T00:00Z/chk3
+- date: 2026-12-25
+- severity: nit
+- status: open
+- locus: A5, generalized linear models, item 4
+- claim: t and F tests is plain text.
+- evidence: The other tests on the line are linked, and the vault has pages for the t distribution and the F distribution.
+- source_rank: 5
+- proposed_action: Link t to [[Student's t-Distribution|t]] and F to [[F-Distribution|F]].
+- applied: false
+- fingerprint: ce808bef4018
+
+## [C-002] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-26T00:00Z/chk3
+- date: 2026-12-25
+- status_set: in_review
+- checks_run: The top of the page and sections A1 and A5, compared with the syllabus by code and by eye. The words are the same. Two headings are ours: Parts of the exam and Grading. Every link in A1 and A5 opens a page or heading that exists. Section A3 wasn't checked in this pass.
+- sources_checked: CIA Education Syllabus, ACIA Capstone Exam and Modules (last updated November 10, 2026), sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235

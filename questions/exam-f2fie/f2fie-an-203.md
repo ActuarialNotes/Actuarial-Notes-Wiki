@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Factor+Investing
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4b6b0d90545fa03cdb1c0891d94ced98479eeaa7dd49ddf519e2c91691964797
-  sources: []
+  sources:
+    - "Sharpe, Asset Allocation: Management Style and Performance Measurement, sha256:3f82fa85b9e0cf9f13877d4ab87eae0cf7d6efe3e47853e635b820831a676286 — https://web.stanford.edu/~wfsharpe/art/sa/sa.htm"
+    - "Kenneth R. French Data Library, description of the Fama/French factors, sha256:c47f2501fa3a5a762fc6a73b5e84eb378933eed02dcc969b6c53f2ee2af7785d — https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-203.md

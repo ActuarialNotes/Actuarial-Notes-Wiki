@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Risk-Based+Capital
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a11b5cf73611688927ad7bb3f46d8a356bf7a3d964f41bc6edb819b631f9936d
+  content_hash: sha256:e44dcfd1bd355ab7f317952f37fa725088b7721934748e7505a6fbc8b97f96ff
   sources:
     - "NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR027, pp.81-84, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf"
     - "NAIC, risk-based capital instructions excerpt for the C-3 field test (LR027, dated September 14, 2026), LR027, pp.5-8, sha256:0c65b7ebe22fc2a4ec3d0860b46442167b783e2f53b4d3435e8424ac88a71057 — https://content.naic.org/sites/default/files/inline-files/rbc-instructions-excerpt-for-c3-field-test-20261008.pdf"
@@ -24,11 +24,11 @@ verification:
   log: .verify/questions/exam-f2fie/f2fie-an-022.md
 ---
 
-A U.S. life insurer calculates C3 Phase II for a block of variable annuities under the Macro Tax Adjustment. It runs 200 scenarios. The five largest scenario reserves, in \$ millions, are 1,960, 1,780, 1,690, 1,630 and 1,590. The additional standard projection amount is 20, the statutory reserve is 1,480 and the tax reserve is 1,430. The federal tax rate is 21%.
+A U.S. life insurer calculates C3 Phase II for a block of variable annuities under the Macro Tax Adjustment. It runs 200 scenarios. The five largest scenario reserves, in \$ millions, are 1,960, 1,780, 1,690, 1,630 and 1,590. The additional standard projection amount is 20, the statutory reserve is 1,480 and the tax reserve is 1,430. The federal tax rate is 21%. Assume that the limit on the tax adjustment doesn't apply.
 
 ## Part a (3 points)
 
-Calculate the requirement after tax, before any smoothing. Then put it on a pre-tax basis.
+Calculate the requirement after tax, before any phase-in. Then put it on a pre-tax basis.
 
 ### Answer
 
@@ -76,4 +76,4 @@ The result says only that the reserve covers the outcomes the reserve is designe
 
 **What earns credit:** the reserve and the measure are the same average; the role of the floor; reference to the tail beyond the reserve.
 
-Source: NAIC, [LR027 instructions for C3 Phase II, exposure of January 29, 2026](https://content.naic.org/sites/default/files/inline-files/C3P2%20updates%2020260129.pdf), paragraphs A, B and D and the steps before them. The figures are the solution's own.
+Source: NAIC, life risk-based capital instructions, page LR027, [2023 edition](https://www.in.gov/idoi/files/indrbclf23.pdf) and the [text dated September 14, 2026](https://content.naic.org/sites/default/files/inline-files/rbc-instructions-excerpt-for-c3-field-test-20261008.pdf), paragraphs A, B and D and the steps before them. The figures are the solution's own.

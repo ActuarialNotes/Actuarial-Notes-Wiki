@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:22a5fcc0fb04cff1527295e74d1bb4ab6e75e1e860a7e04bc8bed32f5bb22644
+  content_hash: sha256:130a6985757492251ef63e79d5faf4bff235347ee720bcf79f37bb27a8a230ba
   sources:
     - "Society of Actuaries, Exam FM sample solutions, solutions 31 and 32, level and growing dividends, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 1
@@ -51,4 +51,4 @@ The answer is **D**.
 - **C** leaves the growth factor 1.04 out of the third dividend.
 - **E** is the price at time 2, before discounting.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 48, on preferred and common stocks.
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 31 and 32, on level and growing dividends.

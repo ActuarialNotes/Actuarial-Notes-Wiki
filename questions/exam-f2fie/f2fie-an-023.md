@@ -11,11 +11,11 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:456c9190240e031958e138e9626e5d7cbc13fb7b505a80a3d041a62055a979e0
+  content_hash: sha256:528ea7b2f01db3baa45d565f43d95f153d245dccf5033c6c942e73457393d248
   sources:
     - "NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR027, pp.81-84, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf"
     - "NAIC, risk-based capital instructions excerpt for the C-3 field test (LR027, dated September 14, 2026), LR027, pp.5-8, sha256:0c65b7ebe22fc2a4ec3d0860b46442167b783e2f53b4d3435e8424ac88a71057 — https://content.naic.org/sites/default/files/inline-files/rbc-instructions-excerpt-for-c3-field-test-20261008.pdf"
@@ -24,7 +24,7 @@ verification:
   log: .verify/questions/exam-f2fie/f2fie-an-023.md
 ---
 
-A U.S. insurer calculates C3 Phase II under the Macro Tax Adjustment, with a tax rate of 21%. The requirement after tax is well above zero, and there is no smoothing. Suppose that its required statutory reserve, which is also its VM-21 reserve, were \$40 million higher. The $\text{CTE}_{98}$, the additional standard projection amount and the tax reserve stay the same. What happens to the requirement after tax and to the Total Asset Requirement, the sum of the reserve and that requirement?
+A U.S. insurer calculates C3 Phase II under the Macro Tax Adjustment, with a tax rate of 21%. The requirement after tax is well above zero, and there is no phase-in. Assume that the limit on the tax adjustment doesn't apply. Suppose that its required statutory reserve, which is also its VM-21 reserve, were \$40 million higher. The $\text{CTE}_{98}$, the additional standard projection amount and the tax reserve stay the same. What happens to the requirement after tax and to the Total Asset Requirement, the sum of the reserve and that requirement?
 
 - A) The requirement falls by \$40 million, and the Total Asset Requirement doesn't change.
 - B) The requirement falls by \$10 million, and the Total Asset Requirement rises by \$30 million.
@@ -49,4 +49,4 @@ A rise of 40 changes the first term by $-40(0.79) = -31.6$ and the second by $-4
 - **D** — The requirement is an excess over the reserve, so it can't ignore the reserve.
 - **E** — The sign is wrong. A higher reserve covers more of the tail and leaves less for capital.
 
-Source: NAIC, [LR027 instructions for C3 Phase II, exposure of January 29, 2026](https://content.naic.org/sites/default/files/inline-files/C3P2%20updates%2020260129.pdf), paragraphs B and D. The figures are the solution's own.
+Source: NAIC, life risk-based capital instructions, page LR027, [2023 edition](https://www.in.gov/idoi/files/indrbclf23.pdf) and the [text dated September 14, 2026](https://content.naic.org/sites/default/files/inline-files/rbc-instructions-excerpt-for-c3-field-test-20261008.pdf), paragraphs B and D. The figures are the solution's own.

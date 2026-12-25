@@ -7986,12 +7986,6 @@
      "Agency Theory"
     ]
    },
-   "cfe101-an-009": {
-    "objective": "Investment policy and governance",
-    "concepts": [
-     "Credit Risk"
-    ]
-   },
    "cfe101-erm-2020f-q2": {
     "objective": "Alternative assets",
     "concepts": [
@@ -8115,15 +8109,13 @@
    "cp312-2025nov-q3": {
     "objective": "Advanced option pricing",
     "concepts": [
-     "Hull-White Model",
-     "Model Validation"
+     "Hull-White Model"
     ]
    },
    "cp312-2026mar-q1": {
     "objective": "Advanced option pricing",
     "concepts": [
-     "Hull-White Model",
-     "Model Validation"
+     "Hull-White Model"
     ]
    },
    "cp351-2026jul-q7": {
@@ -8219,12 +8211,6 @@
     "concepts": [
      "Fiduciary Duty",
      "Responsible Investment"
-    ]
-   },
-   "f2ret-an-214": {
-    "objective": "Investment policy and governance",
-    "concepts": [
-     "Fiduciary Duty"
     ]
    },
    "f3gb-an-015": {
@@ -8895,12 +8881,6 @@
     "concepts": [
      "Bias-Variance Tradeoff",
      "Overfitting"
-    ]
-   },
-   "ret101-2025nov-q5": {
-    "objective": "Alternative assets",
-    "concepts": [
-     "Infrastructure Investment"
     ]
    },
    "srm-032": {

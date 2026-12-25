@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:de25e52ba3e5db12fa8613f5f72e71632c5c5507f218d9c344488910d809296b
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Deterministic-Shift Extension.md

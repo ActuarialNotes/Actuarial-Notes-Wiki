@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
-  content_hash: sha256:f03049e936e553ad02b6b7ae07075eee5571eaacbb67ad1e2b4c2eef1a4d54a9
+  content_hash: sha256:884aaf2947183cc2eff58db1aeb1bcff50ed003c94685d046ebd8cef2a1b3d6d
   sources:
     - "Blake, Cairns and Dowd, Living with Mortality (2006), sections 4.2, 4.3 and 6, sha256:b929524449b1e2e5a6fabf6c1d209ae96ae1daa0c3237e582ccdc723ac2c600d — https://www.actuaries.org.uk/system/files/documents/pdf/63613baj121153-2282006blake.pdf"
   open_findings: 1
@@ -52,7 +52,7 @@ The reasons help to explain why the market has stayed small:
 - **Term.** Payments stopped after 25 years, when the members would be 90. The risk of very long lives beyond that stayed with the plan.
 - **[[Basis Risk|Basis risk]].** One group of men isn't like a plan with members of both sexes and many ages, whose own mortality may differ from the nation's.
 - **Capital.** The buyer had to pay for the whole bond to hedge a small part of its risk. A [[Longevity Swap|longevity swap]] needs much less cash.
-- **Sellers.** Few investors gain when people live longer, so there is no natural issuer.
+- **Sellers.** Few investors gain when people live longer, so there are few natural issuers.
 
 ## Compared with a longevity swap
 

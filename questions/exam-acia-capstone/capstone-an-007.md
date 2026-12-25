@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Conditional+and+Marginal+Probability+Functions
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:61d52e6ce85ad9dfced7ebfa854bf7b1b44b99126e16fbe7a19656b267b3cf8e
-  sources: []
+  sources:
+    - "Siegrist (randomservices.org), Joint Distributions, sha256:2192ffa7b60a3d5e969c74398a7c539483ce8d4e484febd66b251b19897f1f98 — https://www.randomservices.org/random/dist/Joint.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-007.md

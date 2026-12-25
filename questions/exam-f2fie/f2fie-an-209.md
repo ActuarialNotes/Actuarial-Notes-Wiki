@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Alpha+and+Beta+Separation
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f8dd1ca5a07b80217389c8f313738120725ae27a14fac2a32b980995a646a07c
-  sources: []
+  sources:
+    - "Cambridge Associates, Portable Alpha (2005), sha256:322a1c74591748a9398a28867147bdf3fedb337593610d28d6d7a678bb9d2813 — https://publishedresearch.cambridgeassociates.com/wp-content/uploads/2014/12/Portable-Alpha-2005.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-209.md

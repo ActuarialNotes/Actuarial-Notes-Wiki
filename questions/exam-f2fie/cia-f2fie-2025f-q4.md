@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Private+Debt
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6591ee4a07fc7c182e31d0084e207bfb4e36ef980ca0e3f926edb15df20afb2f
+  content_hash: sha256:9ed4df48e8e9de1598f365c415111a586eb749c6ba4766d4076271c822c20fc9
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.8-9; sample solutions p.8; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "CalPERS, Total Fund Investment Policy, p.67, private equity and private debt benchmarks, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
@@ -137,7 +137,7 @@ This is the most suitable index for this option since the fund is US-based and t
 
 *Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
 
-**(ii)** Each index is of liquid, public securities, so each needs an adjustment for what the fund does differently.
+Each index is of liquid, public securities, so each needs an adjustment for what the fund does differently.
 
 | Option | Index | Adjustment |
 |---|---|---|

@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7438f0f70dd12b36af6b5bb24f3132dc7460d051608e6611a805b674acc85e7d
+  content_hash: sha256:e8a0bf6ccd0e6400a08e533a52b24ddb990791d91d453ebf4f1f96b07efccce2
   sources:
     - "Finding Your Balance: Tradeoffs and Decisions in Portfolio Rebalancing | Dimensional, tolerance bands and trading cost, sha256:e7dfda56aed3d62cc73db1831ce90abe6741fc70b232bd9b6dd6ea9a7f5af1ba — https://www.dimensional.com/de-de/insights/finding-your-balance-tradeoffs-and-decisions-in-portfolio-rebalancing"
     - "Rebalancing your portfolio: How to rebalance | Vanguard, rebalancing at a threshold, sha256:fa9d180198e561c2f61ccc28d9c62f6366a0536e2c38b4364f03b405af5f5b4d — https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio"
@@ -73,4 +73,4 @@ A trustee makes two proposals. First, wait, because equities have momentum. Seco
 
 **What earns credit:** waiting recognized as a market view; proper reasons for the width of a range; separation of the rule from today's trade; a recommendation.
 
-Source: Actuarial Notes, *Portfolio Rebalancing*, on ranges and on trending markets. The figures are the solution's own.
+Source: Dimensional, [*Finding Your Balance*](https://www.dimensional.com/de-de/insights/finding-your-balance-tradeoffs-and-decisions-in-portfolio-rebalancing), on tolerance bands and the cost of trading; Vanguard, [*Rebalancing your portfolio*](https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio), on rebalancing at a threshold. The figures and the advice on the two proposals are the solution's own.

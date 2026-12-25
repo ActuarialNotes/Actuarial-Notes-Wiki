@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Time+Series+Forecast
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:032acd375edba9195339eb4465a066cd4c9eacd3af834625ecc7d8eca9349863
-  sources: []
+  sources:
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice (3rd ed.), chapter 8, Exponential smoothing, sha256:552d604c10adb1d1577ccea5e87c3c92628cf4529815e767992198af0ad33d28 — https://otexts.com/fpp3/ses.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-014.md

@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Amortization+Schedule
 points: 10
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:959bfcbd0966f50d68de92eef4b2063efe5071da7561221e9fce8246f4bd91fa
+  content_hash: sha256:09f933c51db4ddf9f7164ff76d14975608a17f95f6e5f1edfc70136c7894f4b1
   sources: []
   open_findings: 1
   open_critical: 0
@@ -75,4 +75,4 @@ The company's treasurer says, "The sinking fund is better, because after three y
 - The company has paid \$599.35 more each year to get there. Those extra payments, accumulated at 6%, are worth ${}599.35 \times s_{\overline{3}|0.06} = 1{,}908.09$, which is more than the gap of \$1,369.80.
 - So the claim compares balances and leaves out the larger payments. With a fund rate below the loan rate, the sinking fund costs more overall. It could still be chosen for another reason, for example if the lender requires repayment in one amount.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 39, pp. 353 to 355, for the method. The figures are the solution's own.
+Source: Olivier, [*Business Math: A Step-by-Step Handbook*](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/14%3A_Bonds_and_Sinking_Funds/14.04%3A__Debt_Retirement_and_Amortization), section 14.4, on the annual cost and book value of a debt. The figures are the solution's own.

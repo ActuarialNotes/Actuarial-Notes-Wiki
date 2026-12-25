@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Portfolio
 points: 7
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d6d1e3cc6ce5acff8db1ae580748feac99ae3b0fd8c8eb1eb9019085abf0b19
+  content_hash: sha256:72325fcb4946255d2b910c8b8ac514638a41d3c1610ce1a45ab266503deb23b3
   sources: []
   open_findings: 1
   open_critical: 0
@@ -65,4 +65,4 @@ The investment manager reports 7.85%. The sponsor says that the true figure is 4
 - They differ because the contribution came just before the poor half of the year. More money was invested when returns were negative, which pulls down the dollar-weighted figure. If the \$50 million had come at the start of the year, the good half would have counted for more.
 - Neither figure is wrong. Each answers a different question.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), sections 33 and 34, on dollar-weighted and time-weighted rates. The figures are the solution's own.
+Source: Society of Actuaries, [*INV 101 Curated Past Exam Solutions*](https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf) (2025), question 36, p. 231, comparing the two rates. The figures are the solution's own.

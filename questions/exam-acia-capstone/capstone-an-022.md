@@ -12,12 +12,13 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:a5c6f2b2a37bffae9d9caf8afb1cff9d3655dc94dbf4d83f95584152a400c143
-  sources: []
+  sources:
+    - "UK and Welsh Governments, Guidance on Developing Business Cases (2026), sha256:d32441753d216b4bcfdd513aa954dcfed96f138e030f53244cfe8eb89d1741b5 — https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-022.md

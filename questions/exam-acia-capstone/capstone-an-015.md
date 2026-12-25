@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Time+Series+Forecast
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:11ad21342f7f06b6f6c5cbe90f89640df5aced12d4c45b21048dda66a6c79538
-  sources: []
+  sources:
+    - "Wikipedia, Autoregressive conditional heteroskedasticity, sha256:892755382a6186dd3801f13c532d12adccf43024d98818e908988b84b7a6fdb2 — https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-015.md

@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Investment+Benchmark
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:91f714ce946dd3f258541dedee1b0cf05e6e3f33444664e1973c1002a130d1da
+  content_hash: sha256:b34a5fd97c7e01d974578c10fc6b7927cc7dab7545b70450a191420045508418
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.6-7; sample solutions p.7; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "Asset Allocation: Management Style and Performance Measurement, sections on mutual fund styles and performance measurement, sha256:3f82fa85b9e0cf9f13877d4ab87eae0cf7d6efe3e47853e635b820831a676286 — https://web.stanford.edu/~wfsharpe/art/sa/sa.htm"
@@ -84,10 +84,6 @@ Table C: Rolling style analysis highlights (12-month rolling analysis)
 
 **(ii)** (1 point) Analyze the calculated results. Please use the textbox in Brightspace to provide your answer.
 
-F2FIE Question 3 (8 points)
-
-Table A: Returns-based style analysis results
-
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
@@ -147,7 +143,7 @@ No solutions deemed sufficient were available.
 - The share is of variance. As a standard deviation, selection risk is $\sqrt{12.7\%} = 35.6\%$ of the volatility of KLM's returns. KLM isn't simply tracking a mix of indices.
 - It shows how much active risk KLM takes, and doesn't show whether the risk paid off. A manager who chooses badly has a selection component just as large as one who chooses well.
 
-**Did it add value?** That depends on the average **selection return**, KLM's return less the return of its style benchmark, and on whether it is reliably above zero over the 36 months. Table B doesn't give it. The active returns it does give are both negative, and the information ratio against the Composite is -0.14, so nothing here shows that KLM has added value.
+**Did it add value?** That depends on the average **selection return**, KLM's return less the return of its style benchmark, and on whether it is reliably above zero over the two years that Table B covers. Table B doesn't give it. The active returns it does give are both negative, and the information ratio against the Composite is -0.14, so nothing here shows that KLM has added value.
 
 **Limits.** Because KLM's style drifted (Table C), some of the selection component comes from the change in style and not from choosing stocks. The benchmark also leaves out any asset outside the four indices. The associate should compute the selection return against the style benchmark, net of fees, before judging KLM's skill.
 

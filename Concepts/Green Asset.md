@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
-  content_hash: sha256:68c60cd626137c0b952a8cd706edc3f5f265c4fad94bc4a079164fc681c79f9b
+  content_hash: sha256:9ccb0a806a92c30ee73cb643710c5971103bd753f27b368940984e397c37c7fa
   sources:
     - "International Capital Market Association, Green Bond Principles (June 2022), four core components and Appendix I, sha256:0c70b7f1a0614d06766f420a1f610ce7cf877dfdb39a4090b3234b7d0451bea7 — https://www.icmagroup.org/assets/documents/Sustainable-finance/2022-updates/Green-Bond-Principles-June-2022-060623.pdf"
   open_findings: 1
@@ -19,7 +19,7 @@ A green bond is an ordinary bond with a limit on how its proceeds are used. Unde
 1. **Use of proceeds.** The money goes to eligible green projects, new or existing.
 2. **Process for project evaluation and selection.** The issuer explains how it decides which projects are eligible.
 3. **Management of proceeds.** The money is tracked until it is spent.
-4. **Reporting.** The issuer says each year where the money went and what effect it is expected to have.
+4. **Reporting.** The issuer says each year, until all the money is spent, where it went and what effect it is expected to have.
 
 The principles are voluntary. An outside reviewer often checks the issuer's framework, but the issuer isn't bound by law to follow it unless the bond's own terms say so.
 

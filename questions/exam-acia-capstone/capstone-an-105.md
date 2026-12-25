@@ -13,11 +13,11 @@ wiki_link:
 answer: "981.91"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:52164249080eefe74e7423402127fd6f418e29da67674cbac44339ac6878bae5
+  content_hash: sha256:1776c38c1d5f0ca16e5806187fd4da72b50d48c56454f2dc21ae7320e6ecf6c9
   sources:
     - "Society of Actuaries, Exam FM sample solutions, solutions 4 and 82, increasing annuities, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 1
@@ -49,4 +49,4 @@ The current value is **\$981.91**.
 - **1062.04** is the accumulated value at time 5.
 - **1000** adds the payments with no interest.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), sections 12 and 26, for equations of value and payments in arithmetic progression.
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 4 and 82, on increasing annuities.

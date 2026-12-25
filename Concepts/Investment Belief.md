@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:62418c291a74c4fd058f69a1cbcc00a2b1b9d0cd9e690078bc310841fb2d30df
+  content_hash: sha256:ba91cd95f796244950717c063eae40a376f55d4461b730283e575c4b069f7dc5
   sources:
     - "CalPERS, Total Fund Investment Policy, Appendix 3, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
     - "University of Victoria, investment beliefs for the Combination and Money Purchase Pension Plans (April 2020), beliefs, sha256:40339419dabea9a9b51f55587203d7029f046609f2d3a2a37e4207e00ddf4de1 — https://www.uvic.ca/pensions/assets/docs/cp-mp-beliefs-apr-03-2020.pdf"
@@ -20,7 +20,7 @@ An **Investment Belief** is a statement of what an investor holds to be true abo
 2. **It has support**, from evidence, theory or the investor's own circumstances.
 3. **It changes a decision**, such as a weight, a limit or the choice of a manager.
 
-CalPERS, a U.S. public pension fund, holds that "markets are not perfectly efficient, but inefficiencies are difficult to exploit after costs", which passes all three. "We seek good returns" passes none.
+CalPERS, a U.S. public pension fund, [holds](https://www.calpers.ca.gov/documents/total-fund-investment-policy/download) that "markets are not perfectly efficient, but inefficiencies are difficult to exploit after costs", which passes all three. "We seek good returns" passes none.
 
 > [!idea] The idea
 > The [[Investment Policy Statement|investment policy]] says what the investor will do, and the beliefs say why.
@@ -51,7 +51,7 @@ Each part of the policy rests on a belief, whether or not anyone has written it 
 | Alternatives and derivatives | Complex strategies are worth their cost only with the staff to oversee them | Limits on size, and a list of permitted uses of derivatives |
 | [[Responsible Investment\|Responsible investment]] | Environmental, social and governance factors affect long-term returns | Managers report on how they use the factors |
 
-Investors with the same facts can reach opposite policies. The University of Victoria's pension board states that active management will add value over its benchmark. CalPERS uses index strategies where it lacks evidence that active management adds value. Washington State's investment board prefers a broadly diversified portfolio to one driven by its liabilities, while the first of CalPERS's beliefs is that liabilities must influence the asset structure.
+Investors with the same facts can reach opposite policies. The University of Victoria's pension board [states](https://www.uvic.ca/pensions/assets/docs/cp-mp-beliefs-apr-03-2020.pdf) that active management will add value over its benchmark. CalPERS uses index strategies where it lacks evidence that active management adds value. Washington State's investment board [prefers](https://www.sib.wa.gov/docs/info/inv_beliefs.pdf) a broadly diversified portfolio to one driven by its liabilities, while the first of CalPERS's beliefs is that liabilities must influence the asset structure.
 
 ## Writing and using them
 

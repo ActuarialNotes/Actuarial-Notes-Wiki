@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Mixture+Distribution
 points: 6
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:378bd4da402b7cf70ab4aead125a5e49285cb419729f889b113c130d51f33a65
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6e0fc0491ca98a027551bc88b2efabbde96e6515ed2f3fabfab20362a3888bc5
+  sources:
+    - "Brigo, The general mixture-diffusion SDE and its relationship with an uncertain-volatility option model, sha256:dc078f769dfd71d6040f81e51457998e84f6d084dc5deb04ab6bfb2cdfcf4b2b — https://arxiv.org/pdf/0812.4052"
+    - "Brigo, Pisani and Rapisarda, The Multivariate Mixture Dynamics Model: Shifted dynamics and correlation skew, sha256:9bea7132f25100a3ba501db187806039cf98649ba6f16e65a5be75b33f096d3d — https://arxiv.org/pdf/1512.04741"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-229.md
 ---
@@ -70,6 +72,8 @@ Give the components different forward prices, with a lower one for the 40% case.
 
 The weighted average of the forward prices must still be 50, or the model would misprice the stock itself. For example, 47 for the 40% case needs $(50 - 0.4 \times 47)/0.6 = 52$ for the other.
 
+Moving the forward prices gives the slope. To match both quotes the component volatilities have to be refitted as well. Forward prices of 43 and 54.67 with volatilities of 34% and 17% give 31.7% and 26.0%.
+
 **What earns credit:** a lower forward price in the high-volatility case, and the average equal to the market's forward price.
 
-Source: [*Randomization of Short-Rate Models, Analytic Pricing and Flexibility in Controlling Implied Volatilities*](https://arxiv.org/pdf/2211.05014), on densities built from mixtures of lognormals. The figures are the solution's own.
+Source: Brigo, [*The general mixture-diffusion SDE and its relationship with an uncertain-volatility option model*](https://arxiv.org/pdf/0812.4052), section 3, on prices under a mixture; Brigo, Pisani and Rapisarda, [*The Multivariate Mixture Dynamics Model*](https://arxiv.org/pdf/1512.04741), section 2, on where the smile has its minimum. The figures are the solution's own.

@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Black's+Model
 points: 7
 verification:
-  status: unverified
+  status: stale
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:aa8f16b2b6a37296adf363dd3b75ea73e749af91f083dc1189d59e2446698c31
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c52bfd5fdfe4995098b1ff4a205458e4f242b87b946f7ca37eaa78775235fe85
+  sources:
+    - "Haugh, Market Models, sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — http://www.columbia.edu/~mh2078/market_models.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-215.md
 ---
@@ -47,8 +48,8 @@ With Black's formula each caplet is worth ${}10{,}000{,}000 \times P \times [F\,
 
 - Caplet 1 at 24%: \$27,275. This is the price of the first cap.
 - Caplet 1 at 27%: \$31,103
-- Caplet 2 at 27%: \$56,193
-- The second cap is worth ${}31{,}103 + 56{,}193 = \$87{,}296$.
+- Caplet 2 at 27%: \$56,194
+- The second cap is worth ${}31{,}103 + 56{,}194 = \$87{,}297$.
 
 ## Part b (2 points)
 
@@ -60,7 +61,7 @@ About 29.2%
 
 ### Explanation
 
-Caplet 1 must have the same price in both caps. Caplet 2 is therefore worth ${}87{,}296 - 27{,}275 = \$60{,}021$. Black's formula gives that price at a volatility of 29.2%.
+Caplet 1 must have the same price in both caps. Caplet 2 is therefore worth ${}87{,}297 - 27{,}275 = \$60{,}022$. Black's formula gives that price at a volatility of 29.2%.
 
 The flat 27% is a kind of average. Caplet 1 is below it, so caplet 2 has to be above it.
 

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Hull-White+Model
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e10f8dd440fe47269d05a46d0733627a6c6190711025a78a69be9903eb53900d
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3b, sha256:d1fc8ed0273286a1395086bb8dac560850c79f1ac64f97c02568ae7051165d61 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3b.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-220.md

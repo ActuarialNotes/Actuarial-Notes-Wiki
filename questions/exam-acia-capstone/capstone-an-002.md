@@ -12,13 +12,14 @@ wiki_link:
   - Concepts/Probability
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:32fbb3eb76170986f069094699d4422f389d373a4db793776bb350008d342978
-  sources: []
-  open_findings: 0
+  sources:
+    - "Siegrist (randomservices.org), Combinatorial Structures, sha256:63ef90fd651593defb33d7772ecbe92f6198b6b655219a5cb726c76cdc393ccb — https://www.randomservices.org/random/foundations/Structures.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-002.md
 ---

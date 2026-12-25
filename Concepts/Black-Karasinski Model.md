@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f727ffd3d77333006c0227f017bbd4035727121570dc2b01f71cee0dda79a3b9
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
+    - "Itkin, Lipton and Muravey, From the Black-Karasinski to the Verhulst model, sha256:de9434766a1fabf6a7a1775d69cc39454715357a1144a4ff3626a4b0a6053f72 — https://arxiv.org/pdf/2006.11976"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Black-Karasinski Model.md

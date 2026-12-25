@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
-  content_hash: sha256:351da5d6b1b98af63b75c90666e74454fdefed47a6d1ee2d6af0684fe00ec10e
+  content_hash: sha256:cb1b215acaeae983e1b9741721ed871710596e8167a48dd8869896a1e59214fc
   sources:
     - "Norges Bank Investment Management, Discussion Note 2-2013, whole document, sha256:7eb1b9a408b177f4e98a7be43c6389b8be929928ac597dafd25eca77dd64de84 — https://www.nbim.no/globalassets/documents/dicussion-paper/2013/discussionnote_2-13.pdf"
     - "Ofgem, Handbook for Implementing the RIIO Model (2010), chapters 5 and 8, sha256:f79aa9b5d46c2f662ac4877976a75230fb8e5d64721a2365b915b848ea958f3a — https://www.ofgem.gov.uk/sites/default/files/docs/2010/10/riio_handbook_0.pdf"
@@ -30,7 +30,7 @@ A **greenfield** project is yet to be built. It has construction risk, no record
 
 ## Income of a regulated asset
 
-A regulator commonly lets a utility earn a set return on its **regulated asset base**. The yearly revenue allowed is
+A regulator commonly lets a utility earn a set return on its **regulated asset base**. Ofgem, the British energy regulator, adds up the same parts in its [RIIO handbook](https://www.ofgem.gov.uk/sites/default/files/docs/2010/10/riio_handbook_0.pdf). The yearly revenue allowed is
 
 > $$\text{Revenue} = r \times \text{RAB} + \text{Depreciation} + \text{Operating costs}$$
 

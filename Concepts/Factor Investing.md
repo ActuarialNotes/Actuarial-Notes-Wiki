@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7429420a82faec58619872d14ff29d18c95c0448482be8933310028640556bef
-  sources: []
+  sources:
+    - "Kenneth R. French Data Library, description of the Fama/French factors, sha256:c47f2501fa3a5a762fc6a73b5e84eb378933eed02dcc969b6c53f2ee2af7785d — https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html"
+    - "MSCI, Foundations of Factor Investing (2013), sections 2 to 4, with the table of explanations, sha256:46c744a5e0817cbe33c9ec33778e1ce641387fc3dd481f85b36afdf11e20a5a5 — https://www.msci.com/documents/1296102/1336482/Foundations_of_Factor_Investing.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Factor Investing.md

@@ -12,12 +12,14 @@ wiki_link:
 answer: "1D 2B 3C 4A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d13031469ac8570872d7cbc3a14c75e6931c81cfdd673d3368a65398c820a747
-  sources: []
+  sources:
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
+    - "Itkin, Lipton and Muravey, From the Black-Karasinski to the Verhulst model, sha256:de9434766a1fabf6a7a1775d69cc39454715357a1144a4ff3626a4b0a6053f72 — https://arxiv.org/pdf/2006.11976"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-212.md

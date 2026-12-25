@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6831e1eb22fbfca1a2f5e434a3804ecfec77aa0d09f85f8a84b6ed91a98b2658
+  content_hash: sha256:a6142b8b6589f6512114da2455c1a1a3aea4d61f0d3504cae2ff6389d910b2d8
   sources:
     - "IFRS Foundation, Conceptual Framework Project Summary (March 2018), chapters 1 to 7, sha256:0e59b63faaddbcebad62b8fedc5ea467d5570458ad107ad9aa77b17d6678d80a — https://www.ifrs.org/content/dam/ifrs/project/conceptual-framework/fact-sheet-project-summary-and-feedback-statement/conceptual-framework-project-summary.pdf"
     - "IFRS - Conceptual Framework for Financial Reporting, About, sha256:21f4b81e67a38417dcdeaf667c953d1bc91cc0542374cbbfc34fa61defb16db8 — https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/"
@@ -13,7 +13,7 @@ verification:
   log: .verify/Concepts/Conceptual Framework for Financial Reporting.md
 ---
 
-A **Conceptual Framework for Financial Reporting** is the set of ideas that a body that writes accounting standards builds them on: what financial reports are for, what makes information useful, and what counts as an asset, a liability, income or an expense. The International Accounting Standards Board (IASB), which writes [[IFRS]], issued its current framework in 2018. Its parts are:
+A **Conceptual Framework for Financial Reporting** is the set of ideas that a body that writes accounting standards builds them on: what financial reports are for, what makes information useful, and what counts as an asset, a liability, income or an expense. The International Accounting Standards Board (IASB), which writes [[IFRS]], issued its [current framework](https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/) in 2018. Its parts are:
 
 1. The objective of financial reporting.
 2. The qualities of useful information.
@@ -22,6 +22,7 @@ A **Conceptual Framework for Financial Reporting** is the set of ideas that a bo
 5. Recognition and derecognition.
 6. Measurement.
 7. Presentation and disclosure.
+8. Capital and capital maintenance.
 
 The framework is not a standard, and it doesn't override one. The Board uses it to keep new standards consistent. A company uses it to choose an accounting policy when no standard applies, or when a standard allows a choice.
 

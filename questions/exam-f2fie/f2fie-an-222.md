@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Caplet+Volatility
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:94c223dc159528460e83bb0f849523c5192fce214af865e18e58285d9cd2d980
-  sources: []
+  sources:
+    - "A guide to the Bachelier model, sha256:25ce7efaf7af655f1cebed8d76d7966db84911efcc8646c9edbeadc74ed7d448 — https://arxiv.org/pdf/2104.08686"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-222.md

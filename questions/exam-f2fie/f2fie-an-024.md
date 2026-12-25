@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Risk-Based+Capital
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b5f1b88da8391a2e3f4ce4279d8da9486ddbeecc196da6a7f4dc800e06d78733
+  content_hash: sha256:a0ea2fc903f45860267b14c3eb7ccc9e5b9e0bc9d4a39a85bce4af1a5601ae33
   sources:
     - "NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR030 and LR031, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf"
   open_findings: 1
@@ -47,7 +47,7 @@ Calculate the total with and without the market risk charge, and the share of th
 
 ## Part b (2 points)
 
-An operational risk charge of 3% of the total is added, and the Authorized Control Level is half of the result. The insurer's total adjusted capital is \$1,050 million. Calculate its ratio to the Authorized Control Level.
+An operational risk charge of 3% of the total is added, and the Authorized Control Level is half of the result. The insurer's total adjusted capital is \$1,050 million. Ignore the offset for the $C_{4a}$ charge. Calculate its ratio to the Authorized Control Level.
 
 ### Answer
 

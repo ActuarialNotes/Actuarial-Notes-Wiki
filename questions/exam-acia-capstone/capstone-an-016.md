@@ -15,12 +15,15 @@ wiki_link:
 answer: "1C 2E 3A 4B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:f512f25d3242cce256029238846b65a663f85a12384ae91cab5a09b8db3f7035
-  sources: []
+  sources:
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice (3rd ed.), chapter 9, ARIMA models, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice (3rd ed.), chapter 8, Exponential smoothing, sha256:552d604c10adb1d1577ccea5e87c3c92628cf4529815e767992198af0ad33d28 — https://otexts.com/fpp3/ses.html"
+    - "Wikipedia, Autoregressive conditional heteroskedasticity, sha256:892755382a6186dd3801f13c532d12adccf43024d98818e908988b84b7a6fdb2 — https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-016.md

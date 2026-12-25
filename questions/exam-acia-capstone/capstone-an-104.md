@@ -12,11 +12,11 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b96c4f7e5328983cca0068235e5d1539f60d3136acea8127c09e100d5e84ffb0
+  content_hash: sha256:6e1de384323f3676602e124ef31d66aed990fbac8f9f42a4894bbebc3c375e6d
   sources:
     - "Society of Actuaries, Exam FM sample solutions, solutions 6 and 36, equations of value, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 1
@@ -51,4 +51,4 @@ The answer is **B**.
 - **D** is the accumulated value at time 6.
 - **E** accumulates the two receipts correctly but multiplies the payment by ${}1.05^2$ instead of dividing by it.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 12, on equations of value and time diagrams.
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 6 and 36, on equations of value.

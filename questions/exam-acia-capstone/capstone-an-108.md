@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Dividend+Discount+Model
 points: 10
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a630665619a5949c40c33913abf6c39f91a479bc985957186c2ef7fc1e43e2fc
+  content_hash: sha256:a39997cb9f4d1de487252480746db57189fef9b2fc1df17c5d39c6f9026f21a7
   sources:
     - "Society of Actuaries, Exam FM sample solutions, solutions 31 and 32, level and growing dividends, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 1
@@ -73,4 +73,4 @@ The analyst's manager wants to use the same formula for a young technology compa
 - The model itself still applies. A share's value is the present value of the dividends it will pay, so use stages: no dividends at first, then a period of high growth, then a constant rate at or below the growth of the economy.
 - Most of the value would then come from the last stage, so test the price against the date dividends start, the long-term growth rate and the required return. Compare it with another method, such as the prices of similar companies.
 
-Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 48, on preferred and common stocks. The judgments in parts c and d are the solution's own.
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 31 and 32, on level and growing dividends. The judgments in parts c and d are the solution's own.

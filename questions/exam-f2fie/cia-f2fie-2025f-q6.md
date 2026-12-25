@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Regularization
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:473bf6ba7b832a1c3eb44795d04fea673f00687b20b0006445b1f6eca38fb972
+  content_hash: sha256:72326cc17ba2706d02c92fa56f19ba7a3fcc07a3724cca69afbd7b7fef974eda
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.11; sample solutions p.11; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "scikit-learn, Metrics and scoring, mean Poisson deviance; ROC AUC, sha256:1bf3854d260c8caca4f2ae3b5de03f04d9caf76ba5d53797499bf3e585bfa5e9 — https://scikit-learn.org/stable/modules/model_evaluation.html"
@@ -97,9 +97,9 @@ The model predicts a probability of death for each life and year, and actual dea
 
 **1. Poisson deviance**
 
-With $y_i$ the deaths in cell $i$ (0 or 1 for a single life) and $\hat{{y}}_i$ the number the model expects,
+With $y_i$ the deaths in cell $i$ (0 or 1 for a single life) and $\hat{y}_i$ the number the model expects,
 
-$$D = \frac{{2}}{{n}}\sum_i \left[y_i \ln\frac{{y_i}}{{\hat{{y}}_i}} - (y_i - \hat{{y}}_i)\right]$$
+$$D = \frac{2}{n}\sum_i \left[y_i \ln\frac{y_i}{\hat{y}_i} - (y_i - \hat{y}_i)\right]$$
 
 where the first term is zero when $y_i = 0$. Lower is better.
 

@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Net+Present+Value
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:2ab371f81de01674e0431ac3946e4417943f8582e8970aa5ca80d14515560345
-  sources: []
+  sources:
+    - "Wikipedia, Annuity, sha256:08c90902186cd89b3bfa19cae41d73902d06933dbbca9514ce29fa353daaaef5 — https://en.wikipedia.org/wiki/Annuity"
+    - "UK and Welsh Governments, Guidance on Developing Business Cases (2026), sha256:d32441753d216b4bcfdd513aa954dcfed96f138e030f53244cfe8eb89d1741b5 — https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-020.md

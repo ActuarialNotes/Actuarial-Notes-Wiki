@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e2656d58af99e2864ba7ad47989cbe527967953f3549ac028b1b6b360b9da86b
-  sources: []
-  open_findings: 0
+  sources:
+    - "Haugh, Market Models, equations (3) and (26) and the smile section, sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — http://www.columbia.edu/~mh2078/market_models.pdf"
+    - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Caplet Volatility.md
 ---
@@ -21,7 +23,7 @@ verification:
 
 ## Caps and caplets
 
-A cap is quoted with one volatility for all its caplets, called the **flat volatility**. Each caplet's own volatility, the **spot volatility**, has to be found from caps of different lengths. The difference between the prices of a two-year and a three-year cap is the price of the caplets in the third year, and Black's formula turns it into their volatility. Starting with the shortest cap and working out is called **stripping**.
+A cap is quoted with one volatility for all its caplets, called the **flat volatility**. Each caplet's own volatility, the **spot volatility**, has to be found from caps of different lengths. The difference between the prices of a two-year and a three-year cap with the same strike is the price of the caplets in the third year, and Black's formula turns it into their volatility. Starting with the shortest cap and working out is called **stripping**.
 
 The graph of caplet volatility against maturity often has a hump, rising over the first few years and then falling.
 

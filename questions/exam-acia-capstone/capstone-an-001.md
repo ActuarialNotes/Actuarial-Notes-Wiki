@@ -12,12 +12,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:7f6d2646a2d9c78055cf3d867f384a56bb7b6d710fcd8e422fe05e003ee6c6ce
-  sources: []
+  sources:
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed.), section 1.2, sample spaces and events, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-001.md

@@ -64,6 +64,11 @@ Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
   prediction-interval task and Policyholder1's data moved from part d to part c. Q6: the columns split off
   the answer tables of parts b, c and d(i) at the page breaks joined back onto their rows, in the English
   and the French. The words and figures are unchanged; a fresh regeneration would undo the layout.
+- F2FIE Q1, Q3, Q8 and Q11 (`cia-f2fie-2025f-q1`, `-q3`, `-q8`, `-q11`) were laid out by hand after conversion
+  (25 Dec) too. Q1: the end of the sentence above the graph moved from the picture into the text, and the picture cropped.
+  Q3: two workbook headings taken off the end of part a. Q8: the table of parameters in one piece in part d, and its
+  picture removed. Q11: the split tables joined, and our solution to b(i) put before the participant's b(ii). Don't
+  regenerate them.
 - Errors in participants' answers with no note yet: F1PC Q4, Q7, Q10; F2PC Q2, Q3. F3PC Q8 prints the
   return's line names apart from their figures.
 - The CIA's annuity guidance 225103e has been replaced by 226099e.

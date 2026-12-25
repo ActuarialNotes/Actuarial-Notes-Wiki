@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Business+Ethics
 points: 6
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:58034436ae4a357952194c86357a6ad83649fbfd042b572221797092f3d7f858
+  content_hash: sha256:94d4dee82bace1c2f60a02083fd9ec1e76aade9ca92e38e9d717f9761406e65e
   sources:
     - "SEC, Staff Report Concerning Examinations of Select Pension Consultants (May 2005), findings and recommendations, sha256:55df7dde10848687ccf2cbc13a070d9ef1ba822e0afd443be6ad0d52d82ce194 — https://www.sec.gov/news/studies/pensionexamstudy.pdf"
     - "Popular Infomation - The Prize in Economic Sciences 2016, conditions for a contract problem, sha256:4ee02febabf2253885e8c7ca6351dfa32fa5c71e1582bca8778d9ed11234e853 — https://www.nobelprize.org/uploads/2018/06/popular-economicsciences2016.pdf"
@@ -67,6 +67,4 @@ Recommend two changes that reduce the problem in future, and explain which condi
 
 **What earns credit:** each change is tied to a condition, and at least one goes beyond asking the consultant to be honest.
 
-The figures are the solution's own.
-
-Source: Actuarial Notes, *Agency Theory*, on the two conditions for an agency problem.
+Source: U.S. Securities and Exchange Commission, [*Staff Report Concerning Examinations of Select Pension Consultants*](https://www.sec.gov/news/studies/pensionexamstudy.pdf) (2005), on consultants paid by managers; Nobel Prize, [popular background to the 2016 prize in economic sciences](https://www.nobelprize.org/uploads/2018/06/popular-economicsciences2016.pdf), on the two conditions. The figures are the solution's own.

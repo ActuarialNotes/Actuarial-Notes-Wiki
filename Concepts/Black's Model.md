@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:43cf3f8c3a4b4097dfe206effe18926c94cc79a6d336f29d695b72cdebb505ba
-  sources: []
+  sources:
+    - "Haugh, Market Models, equations (3), (5) and (8), sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — http://www.columbia.edu/~mh2078/market_models.pdf"
+    - "A guide to the Bachelier model, sha256:25ce7efaf7af655f1cebed8d76d7966db84911efcc8646c9edbeadc74ed7d448 — https://arxiv.org/pdf/2104.08686"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Black's Model.md"

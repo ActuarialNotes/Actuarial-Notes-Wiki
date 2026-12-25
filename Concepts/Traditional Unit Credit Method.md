@@ -2,12 +2,14 @@
 aliases:
   - Traditional Unit Credit
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:3fbcac3f907a2b853c63391dfe96a1c449606462dbebffe62b0934267b2c6397
-  sources: []
+  sources:
+    - "SOA, Exam ALTAM sample written-answer solutions (January 2026), p. 79 on, sha256:3e52f41d261382185358d31d5ce2eed38ef94578f2c04dce17a3d38b50385e90 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf"
+    - "Winklevoss, Pension Mathematics with Numerical Illustrations, 2nd ed. (Pension Research Council), ch. 10, p. 144, sha256:74fba6d0b52a402134af346bf0d254c1ecdecbb8cbe20a8f29ee77e7f7e6c10e — https://pensionresearchcouncil.wharton.upenn.edu/wp-content/uploads/2015/09/0-8122-3196-1-10.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Traditional Unit Credit Method.md

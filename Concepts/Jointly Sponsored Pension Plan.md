@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:7ff013d722d9560b9ca086c7bfa17f601047bf5af461a344f5c07c8ee2784133
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 1(2), 10(3), 74 and 74.1, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Ontario, R.R.O. 1990, Regulation 909, s. 1.3.1(3), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Jointly Sponsored Pension Plan.md

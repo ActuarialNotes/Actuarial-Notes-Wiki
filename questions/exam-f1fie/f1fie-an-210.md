@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5b0bdd588375b982be9998c7f6d5c7363ee6c49c1bfc90552ad710c72859013f
+  content_hash: sha256:a4f18631ff22c06a1c33a4d1bd7ec6c2ad58931372d7037c06558d7af296bb57
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,11 +34,11 @@ New price about 79.29, a loss of 20.7%, against an estimate of 23.9%
 
 ### Explanation
 
-The new yield is $3.80\% + 4.30\% = 8.10\%$, so the price is
+The new yield is ${}3.80\% + 4.30\% = 8.10\%$, so the price is
 
 $$5\left(\frac{1 - 1.081^{-10}}{0.081}\right) + 100(1.081)^{-10} = 79.29$$
 
-The holder loses $20.7\%$. The duration estimate is $7.72 \times 3.10\% = 23.9\%$. The price curve is convex, so its slope at the old yield overstates the loss from a rise as large as 310 basis points.
+The holder loses ${}20.7\%$. The duration estimate is ${}7.72 \times 3.10\% = 23.9\%$. The price curve is convex, so its slope at the old yield overstates the loss from a rise as large as 310 basis points.
 
 ## Part b (2 points)
 
@@ -52,7 +52,7 @@ About 1.15% a year
 
 ### Explanation
 
-The covenant saves $101 - 79.29 = 21.71$ per 100 of face value. If the yearly probability is $p$, the expected saving is $21.71p$, and the cost is $0.25$ a year:
+The covenant saves ${}101 - 79.29 = 21.71$ per 100 of face value. If the yearly probability is $p$, the expected saving is ${}21.71p$, and the cost is ${}0.25$ a year:
 
 $$p = \frac{0.25}{21.71} = 1.15\%$$
 

@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:cdcabd40bf1fc4d55a980c58f13e51ce451e96c36cf6ad95fc261e174172be3d
-  sources: []
+  sources:
+    - "Solvency Funding Relief Regulations, SOR/2006-275, Parts 1 to 3, sha256:a11f17db18788a5053c3da49e520f726f8511a79d0653a1037e6f3779eaaefab — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2006-275.xml"
+    - "Ontario, R.R.O. 1990, Regulation 909, relief options and the 2020 deferral, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Funding Relief.md

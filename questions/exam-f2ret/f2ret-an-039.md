@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cfb1fe2b1fccd80f176bb31584c48f9fb267049147025b9fca40e7eafc19ef01
+  content_hash: sha256:28cab5371de3d60c50a510859de278ce3414812b59325b91e127f98e0de0a92c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,4 +59,4 @@ It doesn't by itself. For financial reporting, assumptions are best estimates un
 
 If the assumption were not appropriate, I would adjust the wording of the opinion and describe the area that doesn't comply. I couldn't give the four standard opinions for work that doesn't meet the standards, even if the engagement required it.
 
-Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), section 3400; IAS 19, paragraphs 103, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Standards of Practice*.
+Source: Canadian Institute of Actuaries, [Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (April 2026), section 3400; IAS 19, paragraphs 76 and 103, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Standards of Practice*.

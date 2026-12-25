@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fadd6861522cf2e3fd94d160654f4540b8be2f38d777acb2f685c215bec67ee2
+  content_hash: sha256:c4fb0a0599e07ced2cf763e47d6ead7b1d6e199d3faf89428cfab99e736f37d2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,10 +38,10 @@ The correct answer is **B**.
 
 The prices of 1 paid in 1, 2 and 3 years are 0.952381, 0.915730 and 0.888996.
 
-- Bond X is worth $2(2.757107) + 88.8996 = 94.41$, a yield of $4.01\%$.
-- Bond Y is worth $8(2.757107) + 88.8996 = 110.96$, a yield of $4.05\%$.
+- Bond X is worth ${}2(2.757107) + 88.8996 = 94.41$, a yield of ${}4.01\%$.
+- Bond Y is worth ${}8(2.757107) + 88.8996 = 110.96$, a yield of ${}4.05\%$.
 
-A yield to maturity is a blend of the spot rates at which the payments are discounted. Bond Y pays more early, when this curve is at its highest, so its yield is higher. The par yield of $4.03\%$ lies between the two.
+A yield to maturity is a blend of the spot rates at which the payments are discounted. Bond Y pays more early, when this curve is at its highest, so its yield is higher. The par yield of ${}4.03\%$ lies between the two.
 
 **Why not the others**
 

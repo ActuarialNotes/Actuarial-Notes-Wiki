@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1983e89621f43796b73476268bcf6d47501f275ab6d24101604dc6f76434f1ae
+  content_hash: sha256:8769dcd24d02e116b4e210f6320e07763ad2bfed054f9e56dcc4268853676714
   sources: []
   open_findings: 0
   open_critical: 0
@@ -183,6 +183,13 @@ CIA: UFR
 
 **(iv)** No solutions deemed sufficient were available.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (i), the CIA note goes beyond 10 years with Aa provincial bond yields, plus a spread set from A corporate yields. It doesn't extend the curve from a last liquid point towards a set rate.
+> - In (ii), the CIA note doesn't use an ultimate forward rate. Neither does IAS 19, which says only to extrapolate current market rates along the yield curve.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** IAS 19: taux dérivés des rendements de sociétés AA sur un marché profond, si manque de profondeur, on extrapole.
@@ -196,3 +203,17 @@ CIA: UFR
 > **(iii)** No solutions deemed sufficient were available.
 >
 > **(iv)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(iii) Prescription for a method**
+
+- IAS 19 prescribes none. Where long bonds are scarce, it tells the entity to estimate the rate by extrapolating current market rates along the yield curve.
+- The CIA note recommends a specific method. It adds a spread to Aa provincial yields, set from A corporate yields. The note is guidance and says that other methods may be appropriate.
+
+**(iv) Consistency across practitioners**
+
+- IAS 19 leaves room for different readings of "high quality", of which bonds to include and of how to extrapolate. Two actuaries can reach different rates for the same plan.
+- The CIA approach gives more consistency in Canada, because it describes one method and a curve is published each month. Differences remain, since its use isn't compulsory and each plan's cash flows give a different single rate.
+
+Sources: [CIA, Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (second revision, December 2020)](https://www.cia-ica.ca/publications/220174e/), sections 2, 6 and 10; [IAS 19 Employee Benefits, as adopted in Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 83 to 86.

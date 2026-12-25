@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d7456f60b318d3894462bbfcd43ac9923438c82998828178c5f1cf10282f2421
+  content_hash: sha256:3b076f10440881f9bf576c60976242d2ddff6a7506f4fbc64db501a196f9ca2c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ Explain why the debentures lost value, and why shareholders gained from the same
 
 ### Explanation
 
-A debenture's holder has a fixed claim, so its value can't rise with the company's fortunes but falls when the chance of being paid falls. The guarantee placed $\$30$ billion of further claims on Bell Canada's cash flow without adding assets to support them. The chance of default rose and the likely recovery fell. The market discounted the same coupons and principal at a wider spread.
+A debenture's holder has a fixed claim, so its value can't rise with the company's fortunes but falls when the chance of being paid falls. The guarantee added $\$30$ billion of claims on Bell Canada's cash flow without adding assets to support them. The new debt was subordinate to the debentures, but its size alone made a default more likely. The market discounted the same coupons and principal at a wider spread.
 
 The shareholders were paid the premium by a buyer who expected to profit, in part by using more debt. The debentureholders were given nothing for the extra risk, so part of the shareholders' gain can be seen as value taken from them.
 
@@ -65,4 +65,4 @@ Better controls act on the event itself:
 
 A sound answer reaches the same view: keep the rating rule as a first filter and add at least one control aimed at events.
 
-Source: Bennett Jones, [BCE: Bondholders and the Oppression Remedy](https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en) (2008), for the facts of the transaction and the decision at that date. The decision was appealed further, and this question concerns the first judgment only.
+Source: Bennett Jones, [BCE: Bondholders and the Oppression Remedy](https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en) (2008), for the facts of the transaction and the decision at that date. The Quebec Court of Appeal reversed the decision, and the Supreme Court of Canada then restored the approval: Sallée and Tournier, [*Reorganization: A Commercial Concept Juridically Defined*](https://cbr.cba.org/index.php/cbr/article/download/4127/4120/4127), Canadian Bar Review.

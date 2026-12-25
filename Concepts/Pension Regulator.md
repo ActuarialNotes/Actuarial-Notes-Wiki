@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:8a275d8d624ab4c0e0a40da90eb8dd5a5e281753928460723dc4459739960ae6
-  sources: []
+  sources:
+    - "CAPSA, Who you should contact if you have questions about a pension plan, whole document, sha256:102b1babed2cca5417c087fd2a173570e6f0797ca88dc37e925bbacc21ae9632 — https://www.capsa-acor.org/Documents/View/1712"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 1 and administration, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pension Regulator.md

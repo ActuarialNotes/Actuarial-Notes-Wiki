@@ -16,14 +16,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6a49eee64af64ac365daae6afabcaf2d3535ba1e3f948917db522362d3b2f111
+  content_hash: sha256:a854e43e8b1ea4d6015e75cdc38ad0fb9cb23a824fff60baa6708d34a590f8e2
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-033.md
 ---
 
-Four Ontario pension plans have fiscal years ending on December 31. Which statements about their filings are correct? Select every option that applies.
+These statements are about Ontario pension plans whose fiscal years end on December 31. Which are correct? Select every option that applies.
 
 - A) A defined benefit plan with \$14 million at market value must file an auditor's report.
 - B) A defined benefit plan with \$6 million at market value has no financial statements to file.

@@ -10,14 +10,14 @@ wiki_link:
   - Concepts/Accrual+Accounting
   - Concepts/Pension+Accounting
   - Concepts/Funding
-answer: "B"
+answer: "C"
 points: 1
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:f8b961b6d7f6d1c0c3df43a78711054e45ebdc3c2f6a0a1a56430624954da1d0
+  content_hash: sha256:a09de2a435242414d35e316c531d842faee74df52727fbb6648da5ef3055eeeb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,19 +26,19 @@ verification:
 
 An employer's pension cost for the year is \$9 million under IAS 19. Its actuarial valuation requires contributions of \$14 million. It pays \$10 million during the year and the other \$4 million in January, within the time the law allows. There are no remeasurements, and the \$4 million isn't yet counted in plan assets. How does the net pension liability on its balance sheet change over the year?
 
-- A) It falls by \$5 million.
-- B) It falls by \$1 million.
-- C) It rises by \$4 million.
-- D) It doesn't change.
+- A) It rises by \$3 million.
+- B) It doesn't change.
+- C) It falls by \$1 million.
+- D) It falls by \$5 million.
 
 ## Explanation
 
-The answer is **B**. The cost adds 9, and the contributions that the plan received take away 10: ${}9 - 10 = -1$.
+The answer is **C**. The cost adds 9, and the contributions that the plan received take away 10: ${}9 - 10 = -1$.
 
 **Why not the others**
 
-- **A** uses the full \$14 million. The last \$4 million hadn't reached the plan by year-end, so it isn't in the plan assets that the employer deducts.
-- **C** treats the unpaid contribution as an extra liability. The employer's net liability already includes the whole deficit, so adding it would count it twice.
-- **D** assumes that the cost always equals the contribution. Accounting sets one and pension law sets the other.
+- **A** adds the unpaid \$4 million as an extra liability, ${}9 - 10 + 4 = 3$. The employer's net liability already includes the whole deficit, so adding the contribution would count it twice.
+- **B** assumes that the cost always equals the contribution. Accounting sets one and pension law sets the other.
+- **D** uses the full \$14 million. The last \$4 million hadn't reached the plan by year-end, so it isn't in the plan assets that the employer deducts.
 
 Source: IAS 19, paragraphs 57, 63, 103 and 120, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Accrual Accounting*.

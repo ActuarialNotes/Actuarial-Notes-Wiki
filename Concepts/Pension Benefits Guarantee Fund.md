@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:91dab7a5283b6b163268c69c2446dcc76ad30b42bfee9a7c68583690b72870f5
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 82 to 86, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Ontario, R.R.O. 1990, Regulation 909, s. 37, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pension Benefits Guarantee Fund.md

@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19dce88db7ab2254df9c7bd931e6c2e88b4c1cfb375b5ac12f7cc159dde02734
+  content_hash: sha256:e43b77ee652d717246b8a5924bb65f3f5efa0a9dd8eb44219432009d6815c92a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,8 +45,8 @@ How much of the rise in the 5-year yield is due to the term premium?
 
 The correct answer is **C**.
 
-- Before, the average expected rate is $(2.75 + 2.25 + 2.00 + 2.00 + 2.25)/5 = 2.25\%$, so the term premium is $2.65 - 2.25 = 0.40\%$.
-- After, the average is $(2.75 + 2.50 + 2.25 + 2.00 + 2.25)/5 = 2.35\%$, so the term premium is $2.95 - 2.35 = 0.60\%$.
+- Before, the average expected rate is $(2.75 + 2.25 + 2.00 + 2.00 + 2.25)/5 = 2.25\%$, so the term premium is ${}2.65 - 2.25 = 0.40\%$.
+- After, the average is $(2.75 + 2.50 + 2.25 + 2.00 + 2.25)/5 = 2.35\%$, so the term premium is ${}2.95 - 2.35 = 0.60\%$.
 - The yield rose by 0.30%, of which 0.10% is a change in expected rates and 0.20% a change in the term premium.
 
 A rise in government borrowing is one reason investors might ask for a larger premium.

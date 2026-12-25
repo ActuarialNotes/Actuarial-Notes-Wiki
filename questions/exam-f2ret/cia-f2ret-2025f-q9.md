@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3ce2f891eee4ff67c8ba16c5548ba04124f59d12af33e419be4cd949b73c9539
+  content_hash: sha256:0ac9ab1bccabc598c4dc1c44d17f7ffa4ddca12776c55a6458414173596e0b1d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -81,6 +81,23 @@ Estimate the NPPC of this DB plan. Please use the "F2RET Q9b" tab in the Excel a
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+| Component | Amount |
+|---|---|
+| Service cost | 57,000 |
+| Interest cost: 4.75% of 180,500 | 8,573.75 |
+| Expected return: 4.05% of 185,000 | (7,492.50) |
+| Amortization of prior service cost | 6,200 |
+| Amortization of gains and losses | None |
+| **NPPC** | **\$64,281.25** |
+
+**The actual return isn't used.** The cost uses the expected return. The fund actually earned 27,750, so it had a gain of 27,750 - 7,492.50 = 20,257.50. That goes to other comprehensive income.
+
+**The corridor has no effect in 2024.** Amortization is tested on the net gain or loss at the start of the year, and the question gives none. The corridor is 10% of the larger of the PBO and the assets, or 18,500 at the start of 2024. If this year's gain were still there when next year begins, it would be compared with a corridor worked out at that date.
+
+Sources: [FASB Statement No. 87, Employers' Accounting for Pensions](https://storage.fasb.org/fas87.pdf), paragraphs 30 to 34.
+
 ## Part c (1 point)
 
 As part of the year-end audit, external auditors are reviewing the calculation of the NPPC under US GAAP. You are now preparing a report with exhibits to send to the external auditors.
@@ -90,6 +107,19 @@ Outline and explain four key items the auditors would expect to review in order 
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+| Item | What the auditors check |
+|---|---|
+| **Membership data and plan terms** | The data agree with payroll and the administrator's records, and are complete. The valuation reflects the current plan text and any amendment. |
+| **Assumptions and their support** | How the discount rate was chosen at the measurement date, and the evidence for pay growth, mortality, turnover and retirement ages. They are consistent with each other and with last year, or the change is explained. |
+| **Plan assets and the expected return** | The fair value agrees with the custodian's statements. The expected return is supported by the plan's target mix and long-term forecasts. The market-related value is calculated the same way each year. |
+| **Roll-forward and amortization schedules** | The PBO and the assets are reconciled from the start of the year to the end. Prior service cost and net gains or losses in accumulated OCI are traced to their source, with the corridor test and the remaining service period. |
+
+The actuary should also send a report that shows each component of the cost, the cost method and the date of the data, so that another actuary could judge whether the result is reasonable.
+
+Sources: [FASB Statement No. 87, Employers' Accounting for Pensions](https://storage.fasb.org/fas87.pdf), paragraphs 24 to 34 and 39 to 48.
 
 ## Part d (1 point)
 

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:593a3ca4f15f44a4b4678acee1c3c4a1bfbc3aadd529d06aff5cbdcc6d7a232b
+  content_hash: sha256:5f6659b98da174e9e89b941e3d683eb605fe1637f0e96082d2d0bf93ff33b414
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,7 +54,7 @@ Let $P(t)$ be the price today of 1 paid in $t$ years. Each par bond is worth its
 
 ### Explanation
 
-**(i)** The rate from year 1 to year 2 is $P(1)/P(2) - 1 = 0.968992/0.931579 - 1 = 4.02\%$. The rate from year 2 to year 3 is $0.931579/0.891124 - 1 = 4.54\%$.
+**(i)** The rate from year 1 to year 2 is $P(1)/P(2) - 1 = 0.968992/0.931579 - 1 = 4.02\%$. The rate from year 2 to year 3 is ${}0.931579/0.891124 - 1 = 4.54\%$.
 
 **(ii)** At three years the forward rate is 4.54%, the spot rate 3.92% and the par yield 3.90%.
 

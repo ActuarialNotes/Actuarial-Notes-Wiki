@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6ff5f3098a0bc3bb9146ddc2cbf48bd211e198b67b60ab7ec12c5a0e009583ae
+  content_hash: sha256:411d9ca8ec6937cd161775ed9820124ec01c978d506f031726bacff74352ce58
   sources: []
   open_findings: 0
   open_critical: 0
@@ -55,6 +55,6 @@ The employer now caps its share of claims at \$3,500 a year for each retiree, an
 
 The claims become \$3,392.00, \$3,500 and \$3,500. Their present value is \$9,129.
 
-The cap stops the employer's cost from growing after the second year, so a higher trend would have little effect from then on. IAS 19 requires the obligation to reflect a limit on the employer's share of the cost. The trend still matters to retirees, who pay the rest.
+The cap applies from the second year, so a higher trend would then have no effect on the employer's cost. IAS 19 requires the obligation to reflect a limit on the employer's share of the cost. The trend still matters to retirees, who pay the rest.
 
-Source: IAS 19, paragraphs 87 to 90, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Retiree Group Benefits*.
+Source: IAS 19, paragraphs 87, 91 and 96 to 98, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Retiree Group Benefits*.

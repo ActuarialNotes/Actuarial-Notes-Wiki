@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:a5efc2b17f88bf1d34cb886f6dda488b8fa4ba90887df7b716e39d57b8ae7760
-  sources: []
+  sources:
+    - "Québec, Supplemental Pension Plans Act, CQLR c. R-15.1, ss. 132 and 146.6, sha256:becaf910a592d051b922edbcdd2c9936a1f28142ce587df7793c3397b98df92e — https://www.legisquebec.gouv.qc.ca/en/document/cs/R-15.1"
+    - "Québec, Regulation respecting supplemental pension plans, CQLR c. R-15.1, r. 6, s. 60.6, sha256:c0f23ea3ef6673f31298b419ad4365e5d37fbaa677e90dc402dfa32bb4340862 — https://www.legisquebec.gouv.qc.ca/en/document/cr/R-15.1,%20r.%206"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Stabilization Provision.md

@@ -15,14 +15,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e591362391cddc619905f31340837caa70787485c0f7fe35cd4f4be71ab6e271
+  content_hash: sha256:6333b55a8ddfd8cf2ec8db4d46277e67fe79df5a25f1e7ce46036ba875745a67
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-215.md
 ---
 
-A dealer quotes a one-year variance swap on an index at a strike of $24^2$ and, for the same index and term, a volatility swap at a strike of 24. The two notionals are matched so that both gain the same amount for a small rise in volatility at 24%. Neither contract has a cap.
+A dealer quotes a one-year variance swap on an index at a strike of ${}24^2$ and, for the same index and term, a volatility swap at a strike of 24. The two notionals are matched so that both gain the same amount for a small rise in volatility at 24%. Neither contract has a cap.
 
 A hedge fund can enter either contract on either side at these strikes. Which trade can't lose at maturity, before costs?
 

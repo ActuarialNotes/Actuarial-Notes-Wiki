@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:21eeae237e5b571a5d73ef3d7b4d138d5dacb91cd7f998e1acf7793283f63cc4
-  sources: []
+  sources:
+    - "CIA, Rules of Professional Conduct (January 2024, document 223164), Rules 1 to 13 and annotations 8-2 and 8-3, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/CIA Rules of Professional Conduct.md

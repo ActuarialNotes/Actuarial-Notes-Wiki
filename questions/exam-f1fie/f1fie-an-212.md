@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d29309562daa326240bc0c8596b4770c46612d1e7a928128301b78debd1590ff
+  content_hash: sha256:a9e85ca17f69fd5b58bb207a336b511182c83cd7627d7a0f19b3d0661fac1790
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,7 +38,7 @@ In units of percent squared, the variance is
 
 $$0.94(0.80)^2 + 0.06(2.50)^2 = 0.9766$$
 
-The daily volatility is $\sqrt{0.9766} = 0.99\%$. The yearly rate is $0.988\% \times \sqrt{252} = 15.7\%$.
+The daily volatility is $\sqrt{0.9766} = 0.99\%$. The yearly rate is ${}0.988\% \times \sqrt{252} = 15.7\%$.
 
 ## Part b (3 points)
 
@@ -52,12 +52,12 @@ Calculate the yearly volatility it forecasts for the next 21 trading days and fo
 
 ### Explanation
 
-The excess over the long-run variance is $0.9766 - 0.64 = 0.3366$, and it shrinks by a factor of 0.97 each day. The average variance over $n$ days is
+The excess over the long-run variance is ${}0.9766 - 0.64 = 0.3366$, and it shrinks by a factor of 0.97 each day. The average variance over $n$ days is
 
 $$0.64 + 0.3366 \times \frac{1 - 0.97^n}{n(1 - 0.97)}$$
 
-- For 21 days it is $0.8925$, and $\sqrt{252 \times 0.8925} = 15.0\%$.
-- For 252 days it is $0.6845$, and $\sqrt{252 \times 0.6845} = 13.1\%$.
+- For 21 days it is ${}0.8925$, and $\sqrt{252 \times 0.8925} = 15.0\%$.
+- For 252 days it is ${}0.6845$, and $\sqrt{252 \times 0.6845} = 13.1\%$.
 
 The long-run level is $\sqrt{252 \times 0.64} = 12.7\%$ a year. The longer the period, the closer the forecast is to it.
 

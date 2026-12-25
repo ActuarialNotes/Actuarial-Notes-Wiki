@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:643d52d6246f7052ca80457b8b7f907933ecce8d495ad1f37fc595be5b5e4003
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Standards of Practice (revised April 1, 2026), 4220, 4230 and 4500, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Capitalized Value.md
 ---

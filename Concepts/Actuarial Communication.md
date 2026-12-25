@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:ad3efaf5a9bd078d2b38a6287a159dfb56956ca4583c97e1d9c8542b18a30850
-  sources: []
-  open_findings: 0
+  sources:
+    - "ASOP No. 41, Actuarial Communications (December 2010), 2.1, 2.2, 3.2 to 3.4, sha256:7b3cb1144736290c1a53075f869c8b6514af8c5c24008798e1449a6d9dce1999 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop041_120.pdf"
+    - "CIA, Standards of Practice (revised April 1, 2026), 1700, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Actuarial Communication.md
 ---

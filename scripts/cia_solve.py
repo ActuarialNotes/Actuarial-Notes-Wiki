@@ -599,7 +599,88 @@ def f1fie_2025_q11d(text: str) -> dict:
             "real": 1 + real, "infl": 1 + infl, "check": (1 + real) * (1 + infl), "total": sum(flows), "last": flows[-1]}
 
 
+# ─── Solvers: F2RET Fall 2025 ─────────────────────────────────────────────────
+
+def f2ret_2025_q1d(text: str) -> dict:
+    """The loss recognized when annuities settle part of a pension obligation, and what leaves AOCI."""
+    pbo = _given(text, r"\(PBO\) \| ([\d,]+)")
+    old_loss = _given(text, r"Unrecognized net actuarial loss[^|\n]*\| ([\d,]+)")
+    psc = _given(text, r"Unrecognized prior service cost[^|\n]*\| ([\d,]+)")
+    service, interest = _given(text, r"Service cost for 2026 \| ([\d,]+)"), _given(text, r"Interest cost for 2026[^|\n]*\| ([\d,]+)")
+    cost = 1e6 * _given(text, r"cost of these annuity contracts is \\?\$([\d.]+) million")
+    settled = 1e6 * _given(text, r"immediately before the settlement is \\?\$([\d.]+) million")
+    share, new_loss = settled / pbo, cost - settled
+    pool = old_loss + new_loss
+    return {"pbo": pbo, "old_loss": old_loss, "psc": psc, "threshold": service + interest, "cost": cost, "settled": settled,
+            "share": 100 * share, "new_loss": new_loss, "pool": pool, "loss": share * pool, "from_old": share * old_loss,
+            "from_new": share * new_loss, "left": (1 - share) * pool}
+
+
+def f2ret_2025_q2b(text: str) -> dict:
+    """Expected return, ESG score and the range of standard deviation of two allocations whose correlations aren't given."""
+    out = {}
+    for tag, name in (("a", "Initial allocation"), ("b", "Revised allocation")):
+        rows = [[percent(c) for c in r[1:4]] + [number(r[4])] for r in table_with(text, name)[1:]]
+        assert abs(sum(r[0] for r in rows) - 1) < 1e-9
+        out |= {f"r{tag}": 100 * sum(w * r for w, r, _, _ in rows), f"hi{tag}": 100 * sum(w * s for w, _, s, _ in rows),
+                f"lo{tag}": 100 * sum((w * s) ** 2 for w, _, s, _ in rows) ** 0.5, f"esg{tag}": sum(w * e for w, _, _, e in rows)}
+    return out
+
+
+def f2ret_2025_q3d(text: str) -> dict:
+    """A DC balance at retirement: three funds, each with its own share of the opening balance and of every contribution."""
+    n = int(_given(text, r"Retirement age \| (\d+)") - _given(text, r"Current age \| (\d+)"))
+    start = _given(text, r"Balance from prior DC plan \| \\?\$([\d,]+)")
+    own = _given(text, r"Annual contribution to the new DC plan[^|\n]*\| \\?\$([\d,]+)")
+    rate = _given(text, r"Employer matching contribution \| ([\d.]+)%") / 100
+    cap = _given(text, r"Maximum employer matching contribution \| \\?\$([\d,]+)")
+    match = min(rate * own, cap)
+    out = {"n": n, "start": start, "own": own, "uncapped": rate * own, "match": match, "total": own + match}
+    balance = 0.0
+    for tag, name in (("e", "Equity fund"), ("b", "Bond fund"), ("c", "Cash/money market")):
+        m = re.search(re.escape(name) + r" \| ([\d.]+)% \| ([\d.]+)%", text)
+        w, i = float(m.group(1)) / 100, float(m.group(2)) / 100
+        g = (1 + i) ** n
+        a, c = w * start * g, w * (own + match) * (g - 1) / i
+        out |= {f"{tag}0": w * start, f"{tag}c": w * (own + match), f"{tag}i": 100 * i, f"{tag}A": a, f"{tag}C": c, f"{tag}T": a + c}
+        balance += a + c
+    return {**out, "balance": balance}
+
+
+def f2ret_2025_q6c(text: str) -> dict:
+    """The standard deviation of a surplus from those of the assets and the liability and their correlation."""
+    assets = _given(text, r"Fair value of the plan assets[^|\n]*\| ([\d.]+)")
+    we, wb = _given(text, r"Equity allocation \| ([\d.]+)%") / 100, _given(text, r"Fixed income allocation \| ([\d.]+)%") / 100
+    se, sb = _given(text, r"Volatility of equity returns \| ([\d.]+)%") / 100, _given(text, r"Volatility of fixed income returns \| ([\d.]+)%") / 100
+    rho = _given(text, r"Correlation between equity and fixed income returns \| ([\d.]+)%") / 100
+    sl = _given(text, r"standard deviation of the plan.s liability is estimated at \\?\$([\d.]+) million")
+    k = _given(text, r"correlation between asset returns and DBO changes is (-?\d+\.\d+)")
+    e, b, x = (we * se) ** 2, (wb * sb) ** 2, 2 * we * wb * se * sb * rho
+    sp = (e + b + x) ** 0.5
+    sa = assets * sp
+    return {"assets": assets, "we": we, "wb": wb, "se": se, "sb": sb, "rho": rho, "sl": sl, "k": k, "e": e, "b": b, "x": x,
+            "two": 2, "var_p": e + b + x, "sp": 100 * sp, "sa": sa, "va": sa ** 2, "vl": sl ** 2, "cov": -2 * k * sa * sl,
+            "var_s": sa ** 2 + sl ** 2 - 2 * k * sa * sl, "ss": (sa ** 2 + sl ** 2 - 2 * k * sa * sl) ** 0.5}
+
+
+def f2ret_2025_q9b(text: str) -> dict:
+    """Net periodic pension cost, and why this year's asset gain isn't in it."""
+    pbo = _given(text, r"Projected benefit obligation \(PBO\)[^|\n]*\| \\?\$([\d,]+)")
+    assets = _given(text, r"Fair value of the asset portfolio[^|\n]*\| \\?\$([\d,]+)")
+    i, er = _given(text, r"Interest rate \| ([\d.]+)%") / 100, _given(text, r"Expected return of the asset portfolio \| ([\d.]+)%") / 100
+    sc, psc = _given(text, r"Service cost for year 2024 \| \\?\$([\d,]+)"), _given(text, r"Prior service cost amortization[^|\n]*\| \\?\$([\d,]+)")
+    actual = _given(text, r"actual asset return for the portfolio is ([\d.]+)%") / 100
+    corridor = _given(text, r"([\d.]+)% corridor") / 100
+    return {"sc": sc, "psc": psc, "ic": i * pbo, "er": er * assets, "cost": sc + i * pbo - er * assets + psc,
+            "act": actual * assets, "gain": (actual - er) * assets, "corr": corridor * max(pbo, assets)}
+
+
 SOLVERS = {
+    "f2ret_2025_q1d": f2ret_2025_q1d,
+    "f2ret_2025_q2b": f2ret_2025_q2b,
+    "f2ret_2025_q3d": f2ret_2025_q3d,
+    "f2ret_2025_q6c": f2ret_2025_q6c,
+    "f2ret_2025_q9b": f2ret_2025_q9b,
     "f1fie_2025_q1b": f1fie_2025_q1b,
     "f1fie_2025_q2d": f1fie_2025_q2d,
     "f1fie_2025_q10c": f1fie_2025_q10c,

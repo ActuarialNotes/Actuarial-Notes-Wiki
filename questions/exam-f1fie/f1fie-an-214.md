@@ -14,18 +14,18 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:994a864705cbf5778cd65d390f256978d6a21ba8793e12fa017c6fdbe2384d97
+  content_hash: sha256:8d5d0f4a2edaa3f44ceea8e31bb4490f50ac08ddc951cf500920c31886b5a938
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-214.md
 ---
 
-A Canadian insurer has sold guarantees on equity segregated funds and hedges their delta with index futures. It buys a variance swap on the index with a strike of $22^2$, quoted in volatility points squared. The swap is sized to behave near the strike like a volatility swap of $\$150{,}000$ per volatility point.
+A Canadian insurer has sold guarantees on equity segregated funds and hedges their delta with index futures. It buys a variance swap on the index with a strike of ${}22^2$, quoted in volatility points squared. The swap is sized to behave near the strike like a volatility swap of $\$150{,}000$ per volatility point.
 
 ## Part a (2 points)
 
-A short test contract runs for five trading days. The daily returns are 1.2%, −2.0%, 0.4%, −3.1% and 1.5%. Calculate the annualized realized volatility under the usual terms of a variance swap, with 252 days in a year and a mean of zero.
+A short test contract runs for five trading days. The daily returns are 1.2%, -2.0%, 0.4%, -3.1% and 1.5%. Calculate the annualized realized volatility under the usual terms of a variance swap, with 252 days in a year and a mean of zero.
 
 ### Answer
 
@@ -33,7 +33,7 @@ A short test contract runs for five trading days. The daily returns are 1.2%, �
 
 ### Explanation
 
-The squared returns, in percent squared, add to $1.44 + 4.00 + 0.16 + 9.61 + 2.25 = 17.46$. The realized variance is
+The squared returns, in percent squared, add to ${}1.44 + 4.00 + 0.16 + 9.61 + 2.25 = 17.46$. The realized variance is
 
 $$\frac{252}{5}(17.46) = 880.0$$
 
@@ -47,14 +47,14 @@ The realized volatility is $\sqrt{880.0} = 29.7\%$.
 
 ### Explanation
 
-**(i)** The notional is $150{,}000/(2 \times 22) = \$3{,}409.09$ per point squared.
+**(i)** The notional is ${}150{,}000/(2 \times 22) = \$3{,}409.09$ per point squared.
 
 **(ii)**
 
 | Realized volatility | Variance swap | Volatility swap |
 | ---: | ---: | ---: |
-| 16% | $3{,}409.09(16^2 - 22^2) = -\$777{,}273$ | $150{,}000(-6) = -\$900{,}000$ |
-| 40% | $3{,}409.09(40^2 - 22^2) = \$3{,}804{,}545$ | $150{,}000(18) = \$2{,}700{,}000$ |
+| 16% | ${}3{,}409.09(16^2 - 22^2) = -\$777{,}273$ | ${}150{,}000(-6) = -\$900{,}000$ |
+| 40% | ${}3{,}409.09(40^2 - 22^2) = \$3{,}804{,}545$ | ${}150{,}000(18) = \$2{,}700{,}000$ |
 
 The variance swap pays more in both cases, because its payoff is convex in volatility. That is why the fair strike of a volatility swap is below the square root of the fair variance strike.
 

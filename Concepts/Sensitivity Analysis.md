@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:240b29a343b483c24ebaf663d85c2a2f3e9754c7ee181675a29139ba03f265b5
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (revised April 1, 2026), 3260.07 and 3260.08, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Sensitivity Analysis.md

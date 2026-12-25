@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:2ba2a81619411b7a114271b1d8024e2ed28258313c2a4ba84e68bcf9c4cfb248
+  content_hash: sha256:6a3043f5c1cc4d23f664bd1445816f1af4888b6ab548eff7b8852128c50036c3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -35,11 +35,11 @@ Accrued interest 0.75, settlement price 101.21, clean price 100.46
 
 ### Explanation
 
-One payment remains, the final coupon of $2.25$ with the principal of $100$.
+One payment remains, the final coupon of ${}2.25$ with the principal of ${}100$.
 
 - Settlement price: $\dfrac{102.25}{1 + 0.031(121/365)} = 101.21$.
-- Accrued interest: $4.5(61/365) = 0.75$.
-- Clean price: $101.21 - 0.75 = 100.46$.
+- Accrued interest: ${}4.5(61/365) = 0.75$.
+- Clean price: ${}101.21 - 0.75 = 100.46$.
 
 ## Part b (2 points)
 
@@ -57,7 +57,7 @@ The bond's payments sold separately are worth
 
 $$2.1(0.9850 + 0.9695 + 0.9535 + 0.9370) + 100(0.9370) = 101.77$$
 
-That is $101.7745 - 101.55 = 0.2245$ more than the bond costs. The dealer buys the bond, separates its payments and sells each one. The profit is $0.2245\% \times \$10{,}000{,}000 = \$22{,}450$. Buying the bond pushes its price up and selling the separate payments pushes theirs down until the gap is no more than the cost of trading.
+That is ${}101.7745 - 101.55 = 0.2245$ more than the bond costs. The dealer buys the bond, separates its payments and sells each one. The profit is ${}0.2245\% \times \$10{,}000{,}000 = \$22{,}450$. Buying the bond pushes its price up and selling the separate payments pushes theirs down until the gap is no more than the cost of trading.
 
 ## Part c (2 points)
 

@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:c629434f96f1887534c8b0085f0e5244ef667ece059c718d463c604bc2bf2696
-  sources: []
-  open_findings: 0
+  sources:
+    - "2020 Agreement Respecting Multi-Jurisdictional Pension Plans (Ontario Gazette, vol. 153, issue 24), ss. 3, 5, 6, 8, 9, 10, 13, 19 and Schedule B, sha256:4396347be889ed09c5f392581ac7243f8c7bec565961159d6d5239b1b92c8daf — https://www.ontario.ca/document/ontario-gazette-volume-153-issue-24-june-13-2020/government-notices-aeu-o"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Agreement Respecting Multi-Jurisdictional Pension Plans.md
 ---

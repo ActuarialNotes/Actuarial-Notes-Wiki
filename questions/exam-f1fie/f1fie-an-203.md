@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0642a912d3dff43c0e2aeb24a23c776f732c9ce00cdda85c560f53c9ad274e8e
+  content_hash: sha256:c1d051b850110f5d05d3bd2c5fa91eaf2dbc73078c43258cf087e69acd45b0bb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,6 +39,6 @@ $$c = \frac{2(1 - 0.9400)}{3.8665} = 3.10\%$$
 **Common wrong entries**
 
 - **1.55** is the coupon for one half-year.
-- **3.12** is the 2-year spot rate, $2(0.9400^{-1/4} - 1)$. It uses only the last price, and leaves out the coupons paid before it.
+- **3.12** is the 2-year spot rate, ${}2(0.9400^{-1/4} - 1)$. It uses only the last price, and leaves out the coupons paid before it.
 
 Source: Bolder and Stréliski, *Yield Curve Modelling at the Bank of Canada* ([Bank of Canada Technical Report No. 84](https://oar-rao.bank-banque-canada.ca/record/1138/files/tr84.pdf)), appendix, section A.4. The figures are illustrative.

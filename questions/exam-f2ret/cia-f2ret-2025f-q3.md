@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7cc56886315ae3ae6e560c75945ff0b9cd5656a1f8162ad731c725bbb62f4c18
+  content_hash: sha256:4eb2f34c4c062ddeb57a21b10ac980d4d41c591499fdfbd12e8180b06f33627c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -98,6 +98,17 @@ Please use the textbox in Brightspace to provide your answers to the following:
 >
 > **(ii)** No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** The answer to (i) already rates each characteristic. The table puts the ratings in order. They are judgments, and the plan's own data could change them.
+
+| Characteristic | Sensitivity | Why |
+|---|---|---|
+| Investment time horizon | High | A long horizon leaves years of pay and contributions to recover from a loss. Most default funds use it alone to set the equity share. |
+| Employer's defined benefit plan | High to moderate | A guaranteed pension acts like a bond holding. The larger it is beside the DC account, the more equity the member can bear. |
+| Income and wealth | Moderate | A richer member can absorb losses. The effect weakens once basic needs are covered, and it depends on what else the member owns. |
+| Financial literacy | Moderate | It affects whether a member invests in equities at all more than it affects the right amount. Good defaults make it matter less. |
+
 ## Part c (2 points)
 
 The plan offers a choice between a risk-free bond fund and an equity fund as follows:
@@ -144,6 +155,18 @@ And another allocates 60% to equity.
 | Participant B | 70% | 30% | 4.50% | 4.50% |
 | Participant C | 20% | 80% | 12.00% | 7.00% |
 
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(i)**
+
+| Participant | Equity | Justification |
+|---|---|---|
+| A, age 30, moderate risk tolerance | 60% | The long horizon supports a high share of equity. The moderate tolerance keeps it below the maximum. |
+| B, age 55, low risk tolerance | 30% | Retirement is about ten years away, and B doesn't want large losses. |
+| C, age 45, high risk tolerance | 80% | C still has a long time to retirement and accepts large swings in value. |
+
+Age alone would give A the highest share, since A has the longest horizon. Tolerance decides between A and C here, because a member who sells after a loss gains nothing from a high equity share. Before settling on 80% for C, ask about other savings and pensions.
+
 ## Part d (1 point)
 
 Participant D, aged 30, has just started a new job and is enrolling in their company's DC plan. We have summarized the data in the table below:
@@ -175,6 +198,22 @@ Estimate the projected balance of participant D's DC plan when the participant r
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+**Contributions.** The match is half of \$9,000, or \$4,500, but it is capped at \$4,000. The total is \$13,000 a year, paid at the end of each of 35 years.
+
+Without rebalancing, each fund grows on its own.
+
+| Fund | Share of the opening balance | Share of each contribution | Balance grown to 65 | Contributions grown to 65 | Total |
+|---|---|---|---|---|---|
+| Equity, 8.0% | 15,000 | 7,800 | 221,780 | 1,344,071 | 1,565,851 |
+| Bond, 4.5% | 7,500 | 3,900 | 35,005 | 317,837 | 352,842 |
+| Cash, 0.5% | 2,500 | 1,300 | 2,977 | 49,589 | 52,566 |
+
+**Projected balance at age 65: \$1,971,259.**
+
+This assumes level contributions and that every return is as expected each year.
+
 ## Part e (1 point)
 
 Participant D's target is to have accumulated at least \$2 million at age 65. Participant D decides to invest a lump sum residual amount into the bond fund as of the enrolment of the DC plan in order to achieve this retirement goal.
@@ -194,6 +233,13 @@ Shortfall for 2M\$: \$172,433.50
 Amount to invest today in the bond fund:
 
 \$36,944.64
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The shortfall of \$172,433.50 comes from a projection over 34 years. From age 30 to age 65 is 35 years.
+> - Over 35 years the balance is \$1,971,258.96, as in part (d), so the shortfall is \$28,741.04. Discounted at 4.5% for 35 years, the amount to invest today is \$6,157.90.
 
 > [!quote]- Original answer (French)
 >

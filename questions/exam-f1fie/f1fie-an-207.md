@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ccb1d30cbc570fe1a09d9939c30cb915ad78520dc54a9efcb113e8b62bd70652
+  content_hash: sha256:878e345e19aa8b8640f140544b753954bc95a8737c4e851cf0dad5b9fac27e92
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,6 +51,6 @@ Match each Canadian bond to the main thing its holder relies on for payment.
 
 **Item 4: B.** The Authority borrows for the province's local governments. It holds back 1% of each borrowing in a debt reserve fund, and its trustees can tax property across the province to refill the fund.
 
-**C** is the distractor. Provincial law controls municipal borrowing, but neither municipal bond here carries a provincial guarantee.
+**C** is the distractor. Provincial law controls municipal borrowing, but the law and the fact sheet below name no provincial guarantee of either bond.
 
 Source: CMHC, [Guarantee of Canada Mortgage Bonds](https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/securitization/canada-mortgage-bonds/canada-mortgage-and-housing-corporations-guarantee-of-canada-mortgage-bonds). [Municipal Act, 2001](https://www.ontario.ca/laws/statute/01m25) (Ontario), section 408. Union of BC Municipalities, [Fact Sheet 13: The Municipal Finance Authority](https://www.ubcm.ca/sites/default/files/2026-03/13%20MFA%20-%202024%20update.pdf).

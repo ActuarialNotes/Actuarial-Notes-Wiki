@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:903508fe1a90b9d116aae1d26e0028b886472e06d1b92c553efccd7fecdc9bb6
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 67.2 to 67.4, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Ontario, O. Reg. 287/11 (Family Law Matters), s. 18, sha256:aef34285b5175964bb7cbd9322b303d6439c1e36922c62a907fafde07b02c121 — https://www.ontario.ca/laws/regulation/110287"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Marriage Breakdown.md

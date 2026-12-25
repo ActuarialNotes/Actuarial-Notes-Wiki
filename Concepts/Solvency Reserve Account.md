@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:46b7f74913e857820e25eeecd53c1a4fc183779ed917bc7d21abc5adb3fb3c18
-  sources: []
+  sources:
+    - "Alberta Superintendent of Pensions, Interpretive Guideline 07: Solvency Reserve Account (March 2015), pp. 1-3, sha256:ae53fc0c95581c82ca2abb42078cc5198c5a7d9a1aecc4e63a596eb8734cd5a0"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Solvency Reserve Account.md

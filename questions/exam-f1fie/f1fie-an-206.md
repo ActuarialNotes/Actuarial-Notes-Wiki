@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:76ff077175951dad7d9b93ce67584ca01f4f8e3fdc1940e062cbc2c8d7ab3a63
+  content_hash: sha256:0b56701c828d07508b55d526f1d24f7a6328870ff0852648b58d48641e8181ad
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,7 +48,7 @@ About 5.5 basis points
 
 ### Explanation
 
-The CMB earns $3.85\% - 3.43\% = 0.42\%$ more over the year. A widening of $\Delta s$ costs about $7.6\,\Delta s$ of its price, so the two are equal at
+The CMB earns ${}3.85\% - 3.43\% = 0.42\%$ more over the year. A widening of $\Delta s$ costs about ${}7.6\,\Delta s$ of its price, so the two are equal at
 
 $$\Delta s = \frac{0.42\%}{7.6} = 0.055\%$$
 
@@ -64,7 +64,7 @@ In a crisis, the Government of Canada yield falls at once by 40 basis points and
 
 ### Explanation
 
-**(i)** The new yields are $3.03\%$ and $3.03\% + 0.75\% = 3.78\%$. With 20 half-yearly payments:
+**(i)** The new yields are ${}3.03\%$ and ${}3.03\% + 0.75\% = 3.78\%$. With 20 half-yearly payments:
 
 - The Government of Canada bond is worth **103.43**.
 - The CMB is worth **100.58**.

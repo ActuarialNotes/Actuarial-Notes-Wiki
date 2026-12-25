@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:35cae8962024e3e158e45347c6e3af43ed84e749648eaeb6c4ec4b9ce550cc98
+  content_hash: sha256:b24f1cf7e075e666de54daa4ef8fe9d848b1f3048bfe3966b833c6eb46f8eb42
   sources: []
   open_findings: 0
   open_critical: 0
@@ -52,6 +52,15 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(i)** Climate-related risk is not idiosyncratic since it doesn't affect a single aspect of life, it affects multiple components of the system. It is more a systemic risk.
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** Two considerations for an actuary:
+
+- **The transition can change the value of assets.** Carbon prices, new rules and new technology may cut the profits of companies that depend on fossil fuels, and some of their assets may lose their value early. The actuary should ask how exposed the fund is and whether past returns are still a fair guide to future ones.
+- **The path and its timing are uncertain.** The transition could be early and orderly, or late and sudden. One best estimate hides that. The actuary can test the plan's funded status under several scenarios, over the plan's own horizon, and say what each assumes.
+
+Other valid points are the effect on the sponsor's own business and its ability to contribute, the effect on inflation and interest rates, and the poor quality of emissions data.
 
 ## Part b (3 points)
 
@@ -88,6 +97,34 @@ Please use the textbox in Brightspace to provide your answers to the following q
 | Sharpe ratio of green infrastructure | 0.28 |  |  |
 
 **(iii)** Data quality and Consistency (inconsistent ESG metrics, limited coverage for private firms and differing rating methodologies and Regulatory Fragmentation (Different disclosure standards complicate comparability)
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), no portfolio is recommended, although the question asks for one with reasons. The two Sharpe ratios are right for a risk-free rate of 3%, but they compare two asset classes and not the two portfolios.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(i)**
+
+| | Initial | Revised |
+|---|---|---|
+| Expected return | 5.00% | 5.10% |
+| Standard deviation if all correlations are one | 9.40% | 9.60% |
+| Standard deviation if all correlations are zero | 5.80% | 5.74% |
+| ESG score | 66.0 | 70.5 |
+
+- The expected return rises slightly, because green infrastructure is expected to return more than the corporate bonds it replaces.
+- The question gives no correlations, so the standard deviation can't be fixed at one figure. The weighted average, which assumes perfect correlation, is the highest it can be. By that measure the revised portfolio is a little riskier.
+- With no correlation the revised portfolio is slightly less risky, because it is spread over five asset classes instead of four.
+- The risk of the two portfolios is close either way.
+
+**(ii), the recommendation.** The answer above compares two asset classes and stops before recommending a portfolio. The revised portfolio is the better choice on these figures. It has a higher expected return, about the same risk and a higher ESG score. Before acting, the fund should check:
+
+- how green infrastructure moves with its other assets and with its liabilities
+- the fees, and how quickly the investment could be sold
+- whether the investment policy allows it.
 
 ## Part c (1 point)
 

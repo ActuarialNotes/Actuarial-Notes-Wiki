@@ -9,14 +9,14 @@ bloom: evaluate
 wiki_link:
   - Concepts/Executive+Compensation
   - Concepts/Corporate+Governance
-answer: "B"
+answer: "A"
 points: 1
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b55b2b80f996c14588cc6a8f2f1772896c7596b4a6f5a4683aab7ab834da213e
+  content_hash: sha256:692b1b64f614d14609f3626bbaf32b0a87600ed489e22e7b345abff3ba4e7cf6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,18 +25,18 @@ verification:
 
 A compensation committee of three independent directors reviews executive pay with the help of a consulting firm. Which fact most weakens the committee's claim that the advice is independent?
 
-- A) The firm compared the company's pay with that of 14 companies of a similar size.
-- B) The firm was paid \$90,000 for its pay advice and \$2.4 million by management for running the company's benefits.
+- A) The firm earned \$90,000 for this advice and \$2.4 million from management for other work.
+- B) The firm compared the company's pay with that of 14 companies of a similar size.
 - C) The committee rejected two of the firm's five recommendations.
 - D) The firm advises compensation committees at other public companies.
 
 ## Explanation
 
-The answer is **B**. The firm earns far more from management than from the committee, and management's pay is the subject of the advice. The firm could lose that work if management dislikes its report. This is why the proxy circular discloses the fees for other work beside the fees for pay advice.
+The answer is **A**. The firm earns far more from management than from the committee, and management's pay is the subject of the advice. The firm could lose that work if management dislikes its report. This is why the proxy circular discloses the fees for other work beside the fees for pay advice.
 
 **Why not the others**
 
-- **A** is normal practice. A comparison group is a question of quality, and the circular names the companies used.
+- **B** is normal practice. A comparison group is a question of quality, and the circular names the companies used.
 - **C** suggests that the committee used its own judgment.
 - **D** shows experience. Other clients of the same kind don't make the firm depend on this company's management.
 

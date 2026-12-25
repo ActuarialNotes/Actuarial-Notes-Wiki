@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:db17e18cd3c66ef48b52998ab058aefc88ed602f81162cda01c4816624fbe718
+  content_hash: sha256:9dfb53d8f9af952ce53b8f7dfc37b891b141172610daad85a3a3262629d912bb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,7 +39,7 @@ An insurer's investment committee is setting its expected return for a Canadian 
 
 $$3.90 + 0.20 + 6.4(0.30) - 0.15 = 5.87\%$$
 
-**(ii)** With no change in yields the return is $3.90 + 0.20 - 0.15 = 3.95\%$. The portfolio matches the bill when the price loss is $3.95 - 2.60 = 1.35\%$, which happens when yields rise by $1.35/6.4 = 0.21\%$.
+**(ii)** With no change in yields the return is ${}3.90 + 0.20 - 0.15 = 3.95\%$. The portfolio matches the bill when the price loss is ${}3.95 - 2.60 = 1.35\%$, which happens when yields rise by ${}1.35/6.4 = 0.21\%$.
 
 ## Part b (2 points)
 

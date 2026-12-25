@@ -8,14 +8,14 @@ type: multiple-select
 bloom: apply
 wiki_link:
   - Concepts/Proxy+Circular
-answer: "A,B,C,D"
+answer: "A,B,D"
 points: 2
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e6c5f0b178b93fe5409338b57cf3ebfa7ae8b9b24f8909a4f41758525d009d2a
+  content_hash: sha256:b4a3d63110efb723265954731886751d58fdfbf468bc78a300ca3e46f1b7135f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ A public company has the following people in office at some time during the year
 
 - A) The chief executive, in office all year, paid \$1,240,000
 - B) The interim chief financial officer, in office for 3 months, paid \$95,000
-- C) The chief actuary, an executive officer all year, paid \$330,000
+- C) The chief actuary, an executive officer all year, paid \$270,000
 - D) The chief operating officer, paid \$510,000 before leaving in August
 - E) The head of human resources, an executive officer all year, paid \$148,000
 
@@ -34,10 +34,10 @@ At year-end, there were three other executive officers besides C and E. They wer
 
 ## Explanation
 
-The answer is **A, B, C and D**.
+The answer is **A, B and D**.
 
 - **A** and **B**: anyone who acted as chief executive or chief financial officer during the year is included, however short the time and however low the pay.
-- **C**: the three highest paid others at year-end earned \$460,000, \$385,000 and \$330,000, so the chief actuary is third.
+- **C** is not included. The three highest paid others at year-end earned \$460,000, \$385,000 and \$290,000, so the chief actuary is fourth.
 - **D**: he wasn't in office at year-end, but his pay would have put him in the top three.
 - **E** is not included. The pay is below \$150,000 and isn't among the top three.
 

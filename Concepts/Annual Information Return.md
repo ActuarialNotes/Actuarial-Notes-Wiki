@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:d388fda2f0fc678afcd05f9017be486a0ebff6eecd5480a2d4a20400b376c5c4
-  sources: []
+  sources:
+    - "Ontario, R.R.O. 1990, Regulation 909, s. 18, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
+    - "Pension Benefits Standards Act, 1985 (Canada), s. 12, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Annual Information Return.md

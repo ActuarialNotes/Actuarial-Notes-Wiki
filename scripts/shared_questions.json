@@ -7344,6 +7344,18 @@
      "Guaranteed Minimum Income Benefit"
     ]
    },
+   "cas6c-2016f-q23": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Rating Agency"
+    ]
+   },
+   "cfe101-erm-2022s-q2": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   },
    "cia-f1ila-2025s-q2": {
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
@@ -7375,12 +7387,38 @@
      "Convexity"
     ]
    },
+   "cp351-2026jul-q3": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Liquidity Risk Management",
+     "Scenario Analysis"
+    ]
+   },
+   "cp351-2026jul-q4": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Interest Rate Derivative"
+    ]
+   },
+   "cp351-2026jul-q8": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Interest Rate Derivative"
+    ]
+   },
    "cp351-2026mar-q4": {
     "objective": "Fixed-income securities",
     "concepts": [
      "Interest Rate Risk",
      "Modified Duration",
      "Convexity"
+    ]
+   },
+   "cp351-2026mar-q5": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Liquidity Risk Management",
+     "Liquidity Metric"
     ]
    },
    "cp351-ilalam-2020f-q2": {
@@ -7394,6 +7432,20 @@
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
      "Embedded Option"
+    ]
+   },
+   "cp351-qfiirm-2023f-q1": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "ARCH Model",
+     "Financial Time Series"
+    ]
+   },
+   "cp351-qfiirm-2024s-q6": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Liquidity Risk Management",
+     "Liquidity Risk"
     ]
    },
    "f1ila-an-018": {
@@ -7414,10 +7466,52 @@
      "Guaranteed Minimum Accumulation Benefit"
     ]
    },
+   "f3ila-an-031": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Rating Agency",
+     "Liquidity Risk",
+     "Liability-Termination Provision"
+    ]
+   },
    "f3ila-an-037": {
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
      "Basis Risk"
+    ]
+   },
+   "f3pc-an-008": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Liquidity Risk",
+     "Liquidity Metric"
+    ]
+   },
+   "f3pc-an-010": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Liquidity Risk",
+     "Liquidity Risk Management"
+    ]
+   },
+   "f3ret-an-009": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Financial Time Series",
+     "Statistics"
+    ]
+   },
+   "f3ret-an-010": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "ARCH Model",
+     "Financial Time Series"
+    ]
+   },
+   "f3ret-an-011": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Financial Time Series"
     ]
    },
    "fm-028": {
@@ -7478,6 +7572,12 @@
      "Callable Bond"
     ]
    },
+   "gh201u-an-019": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   },
    "ila101-ilalpm-2022s-q8": {
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
@@ -7485,10 +7585,49 @@
      "Embedded Option"
     ]
    },
+   "inv101-2025nov-q3": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Portfolio Construction"
+    ]
+   },
+   "inv101-2025nov-q8": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Risk Modeling"
+    ]
+   },
+   "inv101-2026jul-q1": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Structured Finance"
+    ]
+   },
    "inv101-2026jul-q4": {
     "objective": "Fixed-income securities",
     "concepts": [
      "Fixed Income Portfolio"
+    ]
+   },
+   "inv101-2026jul-q5": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Portfolio Construction",
+     "Corporate Bond"
+    ]
+   },
+   "inv101-2026jul-q7": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Risk",
+     "Expected Credit Loss",
+     "Credit Risk Modeling"
+    ]
+   },
+   "inv101-2026mar-q1": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Mortgage-Backed Security"
     ]
    },
    "inv101-2026mar-q2": {
@@ -7504,10 +7643,48 @@
      "Modified Duration"
     ]
    },
+   "inv101-2026mar-q7": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Risk",
+     "Expected Credit Loss"
+    ]
+   },
+   "inv101-2026mar-q8": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Risk Modeling"
+    ]
+   },
+   "inv101-qfipm-2021f-q8": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Portfolio Construction"
+    ]
+   },
    "inv101-qfipm-2021s-q5": {
     "objective": "Fixed-income securities",
     "concepts": [
      "Callable Bond"
+    ]
+   },
+   "inv101-qfipm-2022f-q8": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Corporate Bond"
+    ]
+   },
+   "inv101-qfipm-2022f-q9": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Mortgage-Backed Security"
+    ]
+   },
+   "inv101-qfipm-2023f-q12": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Structured Finance",
+     "Corporate Bond"
     ]
    },
    "inv101-qfipm-2023f-q7": {
@@ -7516,10 +7693,38 @@
      "Fixed Income Portfolio"
     ]
    },
+   "inv101-qfipm-2024f-q14": {
+    "objective": "Fixed-income securities",
+    "concepts": [
+     "Mortgage-Backed Security",
+     "Structured Finance"
+    ]
+   },
+   "inv101-qfipm-2024s-q13": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Risk",
+     "Rating Agency"
+    ]
+   },
    "inv201-2025nov-q1": {
     "objective": "Derivatives and hedging",
     "concepts": [
-     "Swap"
+     "Swap",
+     "Counterparty Risk"
+    ]
+   },
+   "inv201-2025nov-q3": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Girsanov's Theorem"
+    ]
+   },
+   "inv201-2025nov-q4": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Model Calibration",
+     "Interest Rate Model"
     ]
    },
    "inv201-2025nov-q5": {
@@ -7529,6 +7734,13 @@
      "Equity Risk",
      "Futures Contract",
      "Forward Contract"
+    ]
+   },
+   "inv201-2026jul-q2": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes Model",
+     "No-Arbitrage Condition"
     ]
    },
    "inv201-2026jul-q6": {
@@ -7545,6 +7757,22 @@
      "Equity-Linked Insurance",
      "Dynamic Hedging",
      "Option Greeks"
+    ]
+   },
+   "inv201-2026mar-q2": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Martingale",
+     "No-Arbitrage Condition",
+     "Risk-Neutral Valuation"
+    ]
+   },
+   "inv201-2026mar-q3": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Itō's Lemma",
+     "Itō Calculus",
+     "Stochastic Differential Equation"
     ]
    },
    "inv201-2026mar-q6": {
@@ -7622,6 +7850,31 @@
      "Forward Contract"
     ]
    },
+   "inv201-an-111": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Derivative"
+    ]
+   },
+   "inv201-an-112": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Credit Derivative",
+     "Credit Spread"
+    ]
+   },
+   "inv201-an-208": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes-Merton PDE"
+    ]
+   },
+   "inv201-an-209": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes-Merton PDE"
+    ]
+   },
    "inv201-an-215": {
     "objective": "Derivatives and hedging",
     "concepts": [
@@ -7642,6 +7895,51 @@
      "Basis Risk"
     ]
    },
+   "inv201-an-218": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Counterparty Risk"
+    ]
+   },
+   "inv201-an-219": {
+    "objective": "Introduction to credit and liquidity risk",
+    "concepts": [
+     "Counterparty Risk"
+    ]
+   },
+   "inv201-qfiqf-2020f-q1": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Stochastic Differential Equation",
+     "Itō's Lemma"
+    ]
+   },
+   "inv201-qfiqf-2020f-q12": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Feynman-Kac Theorem",
+     "Girsanov's Theorem"
+    ]
+   },
+   "inv201-qfiqf-2020f-q2": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Girsanov's Theorem"
+    ]
+   },
+   "inv201-qfiqf-2020f-q3": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Itō's Lemma",
+     "Itō Calculus"
+    ]
+   },
+   "inv201-qfiqf-2020f-q6": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes-Merton PDE"
+    ]
+   },
    "inv201-qfiqf-2021f-q11": {
     "objective": "Derivatives and hedging",
     "concepts": [
@@ -7657,6 +7955,51 @@
      "Option Greeks"
     ]
    },
+   "inv201-qfiqf-2021s-q12": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes Model"
+    ]
+   },
+   "inv201-qfiqf-2021s-q2": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Martingale"
+    ]
+   },
+   "inv201-qfiqf-2021s-q4": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Risk-Neutral Valuation",
+     "No-Arbitrage Condition"
+    ]
+   },
+   "inv201-qfiqf-2022f-q1": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Martingale"
+    ]
+   },
+   "inv201-qfiqf-2022f-q2": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "No-Arbitrage Condition",
+     "Risk-Neutral Valuation"
+    ]
+   },
+   "inv201-qfiqf-2022f-q4": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Itō Calculus",
+     "Stochastic Differential Equation"
+    ]
+   },
+   "inv201-qfiqf-2022s-q12": {
+    "objective": "Introduction to option pricing theory",
+    "concepts": [
+     "Black-Scholes Model"
+    ]
+   },
    "inv201-qfiqf-2023f-q7": {
     "objective": "Derivatives and hedging",
     "concepts": [
@@ -7670,6 +8013,44 @@
     "concepts": [
      "Volatility Forecasting",
      "Equity-Linked Insurance"
+    ]
+   },
+   "inv201-qfiqf-2023s-q3": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Girsanov's Theorem"
+    ]
+   },
+   "inv201-qfiqf-2024f-q1": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Martingale",
+     "Jensen's Inequality"
+    ]
+   },
+   "masi-2018f-q15": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Statistics"
+    ]
+   },
+   "p-237": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Probability"
+    ]
+   },
+   "p-325": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "Probability"
+    ]
+   },
+   "srm-an-005": {
+    "objective": "Mathematics, statistics and stochastic calculus",
+    "concepts": [
+     "ARCH Model",
+     "Financial Time Series"
     ]
    }
   }

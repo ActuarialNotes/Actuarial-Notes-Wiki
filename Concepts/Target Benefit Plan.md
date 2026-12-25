@@ -2,13 +2,15 @@
 aliases:
   - Shared Risk Plan
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:d79b1d1df157cb2d559caca7bc823252936ee08a9d38d311bea22e568b19eaad
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Report of the Task Force on Target Benefit Plans (June 2015, document 215043), pp. 2-3 and sections 3.3 and 4, sha256:6017eabf819090fd7b5c70d60eb1997f5469d21d632bea9f653d937fad5596dd — https://www.cia-ica.ca/publications/215043e/"
+    - "New Brunswick Regulation 2012-75, Shared Risk Plans Regulation, s. 7, sha256:417ecd0734d04421209eebd204ee455bde64c9469543fda675190550dac47c2e — https://laws.gnb.ca/en/document/cr/2012-75"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Target Benefit Plan.md
 ---

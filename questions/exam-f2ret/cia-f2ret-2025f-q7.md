@@ -18,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:eead2b9a5efd234397a3aa778374932a95f47d5d601af5f13c7fcf5ce539692c
+  content_hash: sha256:e163d2aec9fd3ba38a083c82d9da304c6021f565b7d9fb255f630077f2e5eca5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -46,6 +46,12 @@ Please use the textbox in Brightspace to provide your answers to the following:
 **(ii)** Broader documents that include the audited financial statements along with other information such as management's discussion and analysis, corporate governance reports, sustainability reports and other disclosures. Include supplementary information that provides context and insights about the entity's operations, strategy and governance. Purpose: give stakeholders a comprehensive view of the entity's overall performance, risks and future outlook, supported by the audited financial data.
 
 **(iii)** the auditor objective is to provide audited information to stakeholders in order to be transparent and makes sure that the information divulged is right.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (iii), an auditor doesn't make sure that the information is right. The aim is reasonable assurance that the statements as a whole have no material misstatement, and an opinion on whether they are fairly presented.
 
 ## Part b (1 point)
 
@@ -134,6 +140,15 @@ return because was expecting 392k of interest income
 
 -\$1,176,750
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (i), a full year of interest is added to the service cost (990,000 × 1.0405 = 1,030,095). The question gives 990,000 as the benefits earned in 2024 and puts cash flows at the end of the year, so no interest is due on it.
+> - Half a year of interest is added to the plan amendment (367,290 instead of 360,000). Interest from July 1 can be argued for, but it would be net interest and not part of the amendment's cost.
+> - Without these additions the cost in profit or loss is 990,000 + 360,000 + 546,750 - 492,075 = \$1,404,675.
+> - The answers don't agree with each other. The closing liability of \$1,176,750 in (iii) is right, and it follows from \$1,404,675. With \$1,452,060 it would be \$1,224,135.
+
 ## Part d (1 point)
 
 ABC also sponsors a pension plan. The members of the pension committee are discussing their responsibilities regarding the pension fund and the financial statements of the company.
@@ -145,6 +160,13 @@ Discuss whether or not the pension plan administrators of ABC share responsibili
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 The financial report must be audited by an accountant who is a member of CPA. Management is responsible for preparation and fair representation of the financial report in accordance with the financial reporting provisions. those charged with governance are responsible for overseeing the plan's financial reporting process and in this case the pension committee is the plan administrator so yes.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The conclusion is wrong for the company's statements. ABC's management prepares them, and ABC's board oversees them. The pension committee doesn't share that responsibility because it administers the plan.
+> - The committee is responsible for the pension plan's own financial statements, which are a separate document. It also has to give the company and its auditor accurate data on the plan.
 
 ## Part e (1 point)
 

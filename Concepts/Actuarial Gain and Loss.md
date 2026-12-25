@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:a664bb0964f1bfa7c730a2333ea3c8b23813f1d8c6aef8a56e5fcb1dd993b4ee
-  sources: []
+  sources:
+    - "SOA, Exam RET 201 curated past exam solutions, pp. 47-48, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "CIA, Standards of Practice (revised April 1, 2026), 3260.23, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Actuarial Gain and Loss.md

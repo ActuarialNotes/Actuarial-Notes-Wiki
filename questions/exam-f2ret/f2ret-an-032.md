@@ -8,14 +8,14 @@ type: multi-part
 bloom: analyze
 wiki_link:
   - Concepts/Audited+Financial+Statement
-  - Concepts/Actuarial+Data
+  - Concepts/Actuary+and+Auditor+Relationship
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3cc3bc96d91f3296bbe5a6429c24df891febacb683021e0a93eff19534890d7a
+  content_hash: sha256:dfdc7b88bef3d5c1be507ba0e6820eba139d5775ed3b61ab5a86c1225ac170a9
   sources: []
   open_findings: 0
   open_critical: 0

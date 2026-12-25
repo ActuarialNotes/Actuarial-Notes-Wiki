@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c1a728f738c829656b7b20993d95baa17187181c556bee8ce9cd9f3e421ed768
+  content_hash: sha256:7ca1847835a2a790727052ad5daaf9ca6e7a8a19e50d6ebfdf2de9d4939b7a5c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -65,6 +65,13 @@ You are responsible for measuring the pension obligation of a defined benefit (D
 | ABO | 2231045.962 | 418736.7744 | 0.1580268331 |
 
 **(iii)** The relative size of the PBO and ABO can influence the sponsor's asset allocation decision because if the ABO is relatively close to the PBO in size that means most of these benefits have already accrued and will need to be paid out in short order. Therefore, the plan likely requires an asset allocation that is less risky and more liquid as they will need the funds to meet benefit obligations very quickly. On the other hand, if the ABO is significantly less than the PBO this means benefits still have to accrue and there is room for more growth seeking assets.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the pension is valued as if it were paid for 45 years (plan A) and 25 years (plan B) after retirement. The table gives these as the remaining expected lifetime. Counted from today, they leave 15 and 20 years of pension. The PBO less the ABO would then be about \$129,523 for plan A and \$367,334 for plan B.
+> - In (iii), the gap between the PBO and the ABO isn't benefits still to accrue. Both measure service already given. The gap is the effect of future pay growth on that service, so plan A's obligation moves more with wages, which is the usual argument for some equity.
 
 ## Part b (3 points)
 
@@ -115,6 +122,8 @@ duration · 15.18429753 · 15.18429753
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - In (ii), the sign is wrong. A rise of 0.5% in interest rates lowers the PBO, so the change is about -15.18 × 0.5% = -7.6%.
+> - In (iii), convexity doesn't capture the shape of the yield curve. It improves the estimate for a large change that is the same at every maturity. The student is right that duration alone isn't enough, but a change in the curve's shape needs key rate durations.
+> - The duration of 15.18 also rests on the 25 years of payments used in part (a). With 20 years of payments it is about 13.52.
 
 ## Part c (3 points)
 

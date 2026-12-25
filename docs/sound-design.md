@@ -280,8 +280,9 @@ The engine owns the counting (`soundEngine.ts`) and sounds one copy of the cue
 per Shepard layer; the decisions are pure and tested (`comboVoicing` /
 `comboBloom` / `nextComboIndex` in `soundConfig.ts`). Two call sites end a run:
 a wrong answer in `pages/Quiz.tsx` and an "Again" rating in
-`pages/Flashcards.tsx`. If a third place ever starts playing `correct`, it
-should reset the combo on its failure path too.
+`pages/Flashcards.tsx`. A sprint (`pages/Sprint.tsx`) plays `check` then
+`correct` on each right answer, and its misses end the run the same way. Any
+other place that starts playing `correct` should reset the combo on its failure path too.
 
 `fileAway` climbs for the same reason on a much shorter clock. "Clear Completed
 Flashcards" fires it once per card, a couple of hundred milliseconds apart, and

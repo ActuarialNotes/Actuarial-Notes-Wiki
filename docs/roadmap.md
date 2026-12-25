@@ -1318,7 +1318,7 @@ Shipped:
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
 | L14 | Checklist self-marking for written parts | ✅ 2026-11-08 | Built | `answer-checking.md` layer 2; `learning-review.md` §3.4. |
-| L15 | Pacing report, triage, fluency sets | ⬜ | Proposed | `learning-review.md` §3.5. The data is already in `quiz_sessions`. |
+| L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
@@ -1644,6 +1644,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
 | `docs/calculator.md` | calculator keys beside worked examples, and the simulator (mock-up in `calculator-mockup.html`) | L38 (§3.4), D56–D60 | Phases 1 and 2 built | 2026-12-25 |
+| `docs/sprints.md` | Build spec: sprints | L15 | Step 1 built (P, FM) | 2026-12-25 |
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |

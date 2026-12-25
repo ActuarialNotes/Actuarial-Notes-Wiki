@@ -123,6 +123,7 @@ One thing, one name. Use these exactly.
 | A question's history, as a dot | "Answered correctly", "Answered incorrectly", "Not attempted" | Right, Wrong, New |
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
+| Ninety seconds of one-step calculations | **Sprints**; Start sprint, Go again, Sprint my slowest 3; **Formula** / **Keypad** switch what the foot shows; a right answer's popup says **Correct**; a **skill** is **automatic**; 90 seconds or No clock | Drills, speed round, mental math mode, fluent, mastered |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
 | The coverage figure, everywhere including the Help guide's slide | **Syllabus** | Exam Readiness, Projected readiness, Study Guide |
 | A credential's requirements | **track** | path |

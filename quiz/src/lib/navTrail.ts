@@ -187,6 +187,8 @@ export function backTarget(trail: NavTrail, options: BackOptions = {}): BackTarg
 const STATIC_LABELS: Record<string, string> = {
   '/': 'Practice',
   '/papers': 'Past papers',
+  '/practice/sprints': 'Sprints',
+  '/sprint': 'Sprint',
   '/dashboard': 'Today',
   '/wiki': 'Study Guides',
   '/wiki/resources': 'Resources',

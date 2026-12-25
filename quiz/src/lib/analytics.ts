@@ -100,6 +100,8 @@ export interface AnalyticsEventMap {
   search_query: { query: string; exam: string; difficulty: string }
   battle_started: { format: string; matched: boolean; exam?: string; rounds?: number }
   project_started: { project: string; mode: string; language: string }
+  /** An exam's formula sheet sent to print (docs/formula-sheet.md). */
+  formula_sheet_printed: { exam: string; show: string; length: string; formulas: number }
   /**
    * Two concepts dropped together on a Concept Craft board (docs/concept-craft.md).
    * `outcome` is what the drop did — `new` (a connection found), `known` (one
@@ -577,6 +579,9 @@ export function trackCraftMedalWon(params: AnalyticsEventMap['craft_medal_won'])
 }
 
 /** A project attempt is created on the Projects tab (the PCPA simulator). */
+export function trackFormulaSheetPrinted(params: AnalyticsEventMap['formula_sheet_printed']) {
+  track('formula_sheet_printed', params)
+}
 export function trackProjectStarted(params: AnalyticsEventMap['project_started']) {
   track('project_started', params)
 }

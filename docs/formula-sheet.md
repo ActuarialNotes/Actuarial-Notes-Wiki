@@ -1,0 +1,61 @@
+# Formula sheet
+
+Roadmap L27, built 2026-12-25. One exam's formulas in syllabus order, narrowed to the ones the
+reader knows or doesn't know yet, and printed or saved as a PDF. At `/wiki/formulas/<exam page>`,
+opened from the **Formula sheet** row at the foot of the exam's study guide. Free, and open to a
+visitor.
+
+| Piece | Where |
+|---|---|
+| What is on the sheet, the filters, the remembered choice | `quiz/src/lib/formulaSheet.ts` (pure, tested) |
+| The screen | `quiz/src/pages/wiki/FormulaSheet.tsx` (lazy) |
+| The paper | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
+| The row on the exam page | `quiz/src/pages/wiki/WikiExam.tsx`, its count from `virtual:formula-counts` (worked out by the build) |
+| Tests | `formulaSheet.test.ts`, `formulaSheetVault.test.ts` (every formula of every exam typesets), `e2e/formula-sheet.spec.ts` |
+
+## What is on it
+
+Nothing is authored for the sheet and no LaTeX is edited. A formula is a `> $$…$$` box on a
+concept page, one equation a box as the page draws it (`splitFormulaBoxes`). The working inside a
+callout (an example, a trap) is not a formula box.
+
+- **Order**: the exam page's objectives and their concepts. A concept two objectives name is under
+  the first.
+- **Section headings stay.** The `##` heading a formula is under is printed over it, because it
+  often says when the formula holds.
+- **A formula written on two pages prints once**, under the first of them on *this* sheet. The
+  repeats are dropped after the filter, so hiding a concept the reader knows never hides a formula
+  of one they don't.
+- **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
+  The screen also says how many of its concept pages are fact checked.
+- An exam whose pages hold no formula has no row.
+
+## The two choices
+
+Both are remembered in the browser (`formula-sheet:choice`).
+
+- **All / Know / Don't know yet**, each with its count. A concept is known at **Level 2 or
+  Level 3**; New, Level 1 and Forgotten are not known yet (the maintainer's decision, 2026-12-25).
+  The level is the concept's best across exams (`useConceptLevels`).
+- **Main formulas / All formulas**. Main is what a page opens with, before its first `##`, and a
+  *Mean and variance* section (`isMainSection`). It is a rule about where a formula sits, so there
+  is no list to keep. The sheet opens on Main (decided 2026-12-25).
+
+## Printing
+
+**Print or save as PDF** is `window.print()`. The paper hangs off `<body>` beside the app, and
+`@media print` drops the app, so the browser's own Print gives the same sheet. It is black on white
+in either theme, three columns, on the reader's own paper size. Two traps:
+
+- The columns are on an inner box. On the body itself, Chromium prints one page and silently drops
+  the rest.
+- A long formula breaks at its operators, so don't set `white-space: nowrap` on it: that shrank 72
+  of Exam 5's main formulas, one to 43%. Only what still doesn't fit is shrunk, in steps, off the
+  page before printing.
+
+Pages on US Letter, Main / All: Exam P 2 / 6, Exam 5 3 / 6, MAS-I 4 / 12.
+
+## Not built
+
+What a formula's symbols mean, ticking single formulas, printing one objective, and a self-test
+sheet with the right-hand sides blank.

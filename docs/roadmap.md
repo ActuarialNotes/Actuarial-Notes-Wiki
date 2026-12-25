@@ -1216,8 +1216,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      ("briefly describe", "calculate", "fully discuss") beside how much the sample answers
      wrote for its points, and practice by command word. `commandWord` in `lib/tutor/items.ts`
      and the Written answers section already read the words.
-  6. **L27, a formula sheet per exam** (M). Every formula box of the exam's concept pages in
-     syllabus order, filtered by level, printable. Read off the pages at build time.
+  6. **L27, a formula sheet per exam** (M). ✅ **Built 2026-12-25** (`docs/formula-sheet.md`).
+     Every formula box of the exam's concept pages in syllabus order, filtered by level, printable.
   7. **L28, a syllabus change notice** (S). When `data/syllabusVintages.ts` gains an edition
      for one of the reader's exams, Today says what was added and dropped once, linking to the
      Resources shelf's Vintage view.
@@ -1319,7 +1319,7 @@ Shipped:
 | L24 | Why I missed it | ⬜ | Proposed | §3.4. One tap after a miss; a column on `question_responses`. |
 | L25 | A solution one step at a time | ⬜ | Proposed | §3.4. Cut at the explanation's own breaks. Near L16. |
 | L26 | Command-word trainer | ⬜ | Proposed | §3.4. Written exams; `commandWord`. |
-| L27 | A formula sheet per exam | ⬜ | Proposed | §3.4. The concept pages' formula boxes, in syllabus order. |
+| L27 | A formula sheet per exam | ✅ | Built 2026-12-25 | `docs/formula-sheet.md`. The concept pages' formula boxes, in syllabus order. |
 | L28 | Syllabus change notice | ⬜ | Proposed | §3.4. From `data/syllabusVintages.ts`. |
 | L29 | Anki export | ⬜ | Proposed | §3.4. The reader's deck. |
 | L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |

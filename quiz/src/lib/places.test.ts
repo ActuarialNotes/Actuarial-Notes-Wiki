@@ -63,6 +63,7 @@ describe('showsPlaceBar', () => {
 
   it('is off the knowledge graph, whose map owns the screen', () => {
     expect(showsPlaceBar('/wiki/graph')).toBe(false)
+    expect(showsPlaceBar('/wiki/formulas/Exam+P-1+(SOA)')).toBe(false)
   })
 
   it('is off Upgrade, whose foot is Get Pro', () => {

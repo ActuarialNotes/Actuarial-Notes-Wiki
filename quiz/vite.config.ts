@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
+import { formulaCount } from './src/lib/formulaSheet'
 import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
@@ -659,6 +660,36 @@ function questionCountsPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectQuestionCounts())}`
+    },
+  }
+}
+
+// How many formulas each exam's sheet holds (docs/formula-sheet.md), for the
+// row on its study guide: reading every concept page of the exam to print one
+// number is the build's work, not a phone's.
+async function collectFormulaCounts() {
+  const counts: Record<string, number> = {}
+  const pages = new Map<string, string>()
+  for (const name of await readdir(path.join(REPO_ROOT, 'Concepts'))) {
+    if (name.endsWith('.md')) pages.set(name.slice(0, -3), await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8'))
+  }
+  for (const name of await readdir(REPO_ROOT)) {
+    if (!isSyllabusPage(name)) continue
+    const count = formulaCount(await readFile(path.join(REPO_ROOT, name), 'utf8'), concept => pages.get(concept))
+    if (count > 0) counts[name.slice(0, -3)] = count
+  }
+  return counts
+}
+
+function formulaCountsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:formula-counts'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'formula-counts',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectFormulaCounts())}`
     },
   }
 }
@@ -1400,7 +1431,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

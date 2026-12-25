@@ -790,6 +790,11 @@ before touching that area**:
   concept is made of. localStorage only, and only the connections found — the hand is
   re-derived from them (`boardState`); feeds no mastery or XP. Read before touching anything
   named `craft*`, `conceptCraft` or `conceptGraph`.
+- `docs/formula-sheet.md` — an exam's **Formula sheet** (`/wiki/formulas/<exam page>`, lazy, free; a
+  row at the foot of the exam page): every formula box of its concept pages in syllabus order, All /
+  Know (Level 2 up) / Don't know yet, Main formulas (the default) or All formulas, and printed or
+  saved as a PDF. Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
+  `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: two traps are there.
 - `docs/knowledge-graph.md` — **the knowledge graph** (`/wiki/graph`, lazy; a row under Resources on
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen
@@ -2751,6 +2756,7 @@ modules that read directly from the repo root:
 - `virtual:question-counts` — how many questions a quiz on each exam can draw (`filterQuestions`
   with the exam alone), by lower-case exam label: a few bytes, so Practice's home shows the count
   without the question bank's chunk. `lib/questionCounts.test.ts` holds it to the bank
+- `virtual:formula-counts` — how many formulas each exam's formula sheet holds (`docs/formula-sheet.md`)
 - `virtual:wiki-content` — the syllabus pages, `Concepts/`, every folder under `Resources/` (resource
   pages in any folder are indexed as documents; `installWikiBundle` in `lib/wikiBundle.ts`
   registers where each lives — `lib/resourceFolders.ts`, `resourceRepoPath`)

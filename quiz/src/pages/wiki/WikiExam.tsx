@@ -45,12 +45,14 @@ import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
+import { FORMULA_SHEET_ROUTE } from '@/lib/formulaSheet'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import questionCounts from 'virtual:question-counts'
+import formulaCounts from 'virtual:formula-counts'
 import { formatExamLength, formatExamUnits } from '@/lib/quizBankInfo'
 import { paceForExam } from '@/lib/quizTiming'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -195,6 +197,9 @@ function WikiExamPage() {
   }, [examFileName])
 
   const page = useMemo(() => (content ? parseExamPage(content) : null), [content])
+
+  // The Formula sheet row, and no row for an exam with no formulas.
+  const formulas = formulaCounts[examFileName] ?? 0
 
   // The page's own `# ` heading, with the examining-body suffix the vault
   // filenames carry stripped off — "Exam MAS-I", never "Exam MAS-I (CAS)".
@@ -689,6 +694,13 @@ function WikiExamPage() {
                   />
                 </div>
               </FootRow>
+            )}
+            {formulas > 0 && (
+              <Link to={`${FORMULA_SHEET_ROUTE}/${slug}`} className={FOOT_LINK} data-testid="exam-formula-sheet">
+                <span className="min-w-0 flex-1">Formula sheet</span>
+                <span className="font-bold tabular-nums">{formulas}</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
             )}
             {notes.map(note => (
               <FootRow key={note.title} label={note.title} open={openRow === note.title} onToggle={() => toggleRow(note.title)}>

@@ -108,6 +108,12 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:formula-counts' {
+  /** How many formulas each exam page's sheet holds, by its file name; an exam with none is absent (lib/formulaSheet.ts). */
+  const counts: Record<string, number>
+  export default counts
+}
+
 declare module 'virtual:fact-check-coverage' {
   /** Every content file's fact-check status, counted by kind (lib/factCheckCoverage.ts). */
   const rows: import('./lib/factCheckCoverage').CoverageRow[]

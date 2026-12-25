@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Simulation+Modeling
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:e0a26fc8d7fdd1b11554807376ea78f345cd4ec0301d44f94fcd91ad59089a65
-  sources: []
+  sources:
+    - "White, SOA IFM-21-18, sha256:73b1e08232bea036a194edc8d09e5d758c99a84fa0c8756e2cc9637ebff9f277 — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf"
+    - "NIST, Confidence Limits for the Mean, sha256:4cc7754962a8559839b1f4f93a7b9059d4080ca678a9a3fe17af432286c20909 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-357.md

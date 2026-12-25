@@ -2,16 +2,17 @@
 aliases:
   - Asian Option
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:44532fef4b67d83ccdfe8643677f8e22850f93ac5d1ad7e9e945b9dea6dbe204
   sources:
-    - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
-    - "Bionic Turtle, slides on Hull, Exotic Options, https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf"
-    - "Beane, MTH 326 notes, chapter 5, Exotic Options, https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf"
-  open_findings: 0
+    - "Bionic Turtle, slides on Hull, Exotic Options, sha256:6246034684e9647a27ee79031543dba3697f64117b345a949fa46c21d7e43de7 — https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf"
+    - "Beane, MTH 326 notes, chapter 5, Exotic Options, sha256:e3def69fd38d6add46d1da9f60d9436b4895376d1d414116d1bd53bf4e0022b0 — https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf"
+    - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), sha256:c373b3c8100f60a43036b2a45a4d13aa51e389eecf7aee24227a21667960c40e — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
+    - "Ng, chapter 3, Asian Options, sha256:025d8cdb526ef7eec0ec3f5f88ecdc8498c7f8960f88b136ef522206e5d4de86 — https://kennthng.github.io/assets/notes/5636/Ch3%20Asian%20Options.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Exotic Option.md
 ---

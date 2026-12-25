@@ -2,14 +2,16 @@
 aliases:
   - Derivatives Strategy
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:c18b794c74511f185ae23de818ab2030f4d51b10da65f22e729ec79deb2eefdd
   sources:
-    - "Bourse de Montreal, Short ratio call spread, https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
-    - "Options Industry Council, Collar (Protective Collar), https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
+    - "Bourse de Montreal, Short Ratio Call Spread, sha256:74ff3b5df06370dd0fd031f06f1cb56602c89c12fc8b0fb49b9ca2a71cb03325 — https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
+    - "Options Industry Council, Collar (Protective Collar), sha256:f08576c7231cbd62bdd0a773e9f73b60f15defb3c66dd9fed5df933a5c00480b — https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
+    - "Milliman, Indexed annuities: U.S. statutory accounting (July 2022), sha256:24ed82b8bae329ab770b8a596800916ddf4950a1496d15ed08020adc400d102d — https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/PDFs/2022-Articles/7-15-22_FIA-Reserving-and-Capital.pdf"
+    - "SOA, Exam IFM Derivatives Sample Questions and Solutions, sha256:cc7a79d610e7057202ab0ac5c7164f6ff997459341fdcdbefbd9f81cff13f29b — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Option Trading Strategy.md

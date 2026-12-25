@@ -11,13 +11,14 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:9ffb4514e9a2a2d0707d6d6c3f0fc23973b3dc82b95fa9705df4838fb5e75d8d
-  sources: []
-  open_findings: 0
+  sources:
+    - "National Instrument 45-106, consolidated to September 19, 2025, sections 2.10 and 5A.2, sha256:ec0a065118260c3406d183f1ef547274dbe7d359ca268cf6e8e1539817e116b1 — https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-363.md
 ---

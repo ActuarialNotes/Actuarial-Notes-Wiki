@@ -12,14 +12,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:8cec2a210032e6fa51522bbe60291f383f4bce635ccece5fe4e8a16eb7d36911
   sources:
-    - "Wang, 15.401 Lecture Notes, Chapter 7 (Portfolio Theory), https://www.its.caltech.edu/~rosentha/courses/BEM103/Readings/JWCh07.pdf"
-  open_findings: 1
+    - "Wang, 15.401 Lecture Notes, Chapter 7: Portfolio Theory, sha256:d06173af3c5d0765d12bbe41489433dbc79777e10d3ca363a581a393249a1e0a — https://www.its.caltech.edu/~rosentha/courses/BEM103/Readings/JWCh07.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-342.md
 ---

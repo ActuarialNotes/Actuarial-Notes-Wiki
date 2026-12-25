@@ -26,3 +26,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Solved before reading the key. Recomputed every figure, the wrong options included, in code. Read the published sources named.
 - sources_checked: Damodaran, chapter 29 draft (option to abandon), https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf; Damodaran, Capital Budgeting under Uncertainty, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Fixed in the current text: outside sources are named, or the wording is corrected. Sources opened.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Read whole after the correction, new sources opened. 0.7, 5.5 and 4.7 recomputed.
+- sources_checked: Damodaran, The Options to Expand and Abandon, chapter 29, sha256:ea865563046bfdec05707d80df81274963ee11fa1f38cd39f24f691d7d9555f1 — https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf; Damodaran, Capital Budgeting under Uncertainty, sha256:b000d5e8fb2a8c8c2887e3be0037810f6583bfb88a9f3156f743d3262f135375 — https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html

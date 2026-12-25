@@ -12,12 +12,13 @@ wiki_link:
 answer: "3.0|22.6"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:11fe36285d412e819d131cc0a4cfa12d20dce0b9835e2d38eb8a3315afdcba7f
-  sources: []
+  sources:
+    - "McDonald, Volatility chapter, sha256:59a2cbfd025e265b82ff784fe278ee88f78d81b0baf7b824c94af29c60f49971 — https://www.kellogg.northwestern.edu/faculty/mcdonald/ftp/d67/vol_chapter.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-362.md

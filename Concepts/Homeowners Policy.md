@@ -7,9 +7,9 @@ verification:
   confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-cap-c2b
-  content_hash: sha256:0e1fe686ec337de28b4c48d73cb3e82b734db7eb874e9c9d1a55bf38fd13d54b
+  content_hash: sha256:a16d6fa22b70bfba50ccaa9df1f58cc8f7327293ce85b92c564d754bfca5aeab
   sources:
-    - "Insurance Services Office, Homeowners 3 – Special Form, HO 00 03 05 11 (copy on Munich Re's site), sha256:327bfafeb851d314170233bed729ffddc9a4dec97a8cfe089bf73f2611bf2685 — https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
+    - "Insurance Services Office, Homeowners 3 – Special Form, HO 00 03 05 11 (Nevada Division of Insurance's copy), sha256:b9d12f77739341d9d8a77b32c8d23746f0cf1bf277e7f7a882ea6daa7b287f9f — https://doi.nv.gov/uploadedFiles/doinvgov/_public-documents/Consumers/Home/American_Family/Homesite_HO_00_03_05_11.pdf"
     - "National Association of Insurance Commissioners, Homeowners Insurance Report: Data for 2023 (2026), printed pp. 3 and 4, sha256:b157866e6656e17041416665557867f4effe77b7b124656a747d2833ea9f4739 — https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf"
     - "Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
   open_findings: 0
@@ -124,6 +124,6 @@ An owner may be able to add flood, earthquake or sewer backup cover for an extra
 
 ## Sources
 
-- The HO-3's coverages, perils, exclusions and conditions: Insurance Services Office, [*Homeowners 3 – Special Form*, HO 00 03 05 11](https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf), pp. 3 to 5 (coverages), 9 to 12 (perils), 12 to 16 (exclusions and conditions) and 17 to 22 (liability).
+- The HO-3's coverages, perils, exclusions and conditions: Insurance Services Office, [*Homeowners 3 – Special Form*, HO 00 03 05 11](https://doi.nv.gov/uploadedFiles/doinvgov/_public-documents/Consumers/Home/American_Family/Homesite_HO_00_03_05_11.pdf) (Nevada Division of Insurance's copy), pp. 3 to 5 (coverages), 9 to 12 (perils), 12 to 16 (exclusions and conditions) and 17 to 22 (liability).
 - The other HO forms, and the HO-3 as the most common: National Association of Insurance Commissioners, [*Homeowners Insurance Report: Data for 2023*](https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf) (2026), printed pp. 3 and 4.
 - The levels of cover in Canada: Insurance Bureau of Canada, [*Types of home insurance coverage*](https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage).

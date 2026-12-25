@@ -12,14 +12,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:6f6c05f3171bb1a1a8d2aacfc68a438989179433827a6277203d8765426da51e
   sources:
-    - "SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
-  open_findings: 1
+    - "U.S. SEC, Bid Price/Ask Price, sha256:ced23383b282e42fdd6a3088a239651e842a498ffdae350c43b206aa33894302 — https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-337.md
 ---

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8afcc4abdd3751a6ed6c7d9733171303b6455ad03a5bc85c6a6377dfa23a914d
+  content_hash: sha256:10846e11507c41bda828411d7bbf2c008b838f9784776faa3540812c64a663af
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,3 +51,7 @@ The fund can absorb the failure of small and medium insurers. The failure of a v
 
 > [!trap] Treating the fund as full coverage
 > A guaranty fund pays covered claims up to its limits. The part of a claim above the cap, and claims outside covered classes, are left to the liquidation, where the claimant is an unsecured creditor.
+
+## Guaranty funds in the United States
+
+In the United States, each state has its own guaranty association, which pays covered claims after an insurer fails and assesses the state's other insurers for the cost. Under the NAIC's [model act for property and casualty insurance](https://content.naic.org/sites/default/files/model-law-540.pdf) (#540), an insurer's share follows its net direct written premium, up to 2% of that premium a year. Workers compensation claims are paid in full and most other claims up to $\$500{,}000$ per claimant, but each state sets its own limits. The details are under [[Receivership#Guaranty associations|guaranty associations]].

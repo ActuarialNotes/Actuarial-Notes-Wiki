@@ -26,3 +26,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Solved before reading the key. Recomputed every figure, the wrong options included, in code. Read the published sources named.
 - sources_checked: Cudina, solutions to McDonald chapter 18, question 18.9, https://web.ma.utexas.edu/users/mcudina/Solns/Chapter18.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Fixed in the current text: outside sources are named, or the wording is corrected. Sources opened.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Read whole after the correction, new sources opened. 39.5%, 22.22, 48.86, 69.61 and 7.74 recomputed.
+- sources_checked: Cudina, solutions to McDonald chapter 18, question 18.9, sha256:d0465ee8e7abef496fa192ce15281bc5dc670a790dee0947ff79438eb31d576a — https://web.ma.utexas.edu/users/mcudina/Solns/Chapter18.pdf

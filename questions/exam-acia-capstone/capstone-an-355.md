@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Decision+Analysis
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:38f06ff2ce5af752f2da1c9c68d5f1c0188c2f4effb58ac2205a478a956f0c43
-  sources: []
+  sources:
+    - "Trick, Decision Trees, Carnegie Mellon University, sha256:ddfa54d01e811ab015420585fb068917bce1281834fa3b4b386eb6061e195a04 — https://mat.tepper.cmu.edu/classes/QUANT/NOTES/chap9/node4.html"
+    - "Gross, ECE 307 Lecture 15: Value of Information, University of Illinois, sha256:c381258989d23373cfb11389c3c7d620bf8ac0a0999dd136ef5e4a520063d57a — https://courses.engr.illinois.edu/ece307/sp2019/handouts/Lecture15.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-355.md

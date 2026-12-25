@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:869ac3b1de8b9f2ee32f985c2d47fc46bebdc54f6e60ae877b25b879ba2aa1de
+  content_hash: sha256:01271f67cb442c7a3a51f3051aea52b501dce1bfa28d1176887909c748cf9c1a
   sources: []
   open_findings: 0
   open_critical: 0
@@ -48,3 +48,7 @@ The valuation is the actuary's. Reconsidering an assumption when management has 
 
 > [!trap] Resigning instead of reporting
 > An Appointed Actuary who resigns quietly over a deficiency leaves it undisclosed, which is the outcome the statutory framework is built to prevent. The duty is to report it up the escalation chain, and OSFI must be notified of the change in appointment in any event.
+
+## The Appointed Actuary in the United States
+
+In the United States, the Appointed Actuary of a property and casualty insurer is the actuary its board of directors appoints to give the opinion on its loss reserves. The person must be a Qualified Actuary under the National Association of Insurance Commissioners' instructions, or be approved by the insurance commissioner of the insurer's home state. A new appointment must be made by December 31 of the year the opinion covers, and the actuary reports to the board each year on the items the opinion covers ([NAIC 2025 instructions, reprinted in the American Academy of Actuaries' practice note](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf)). The full duties are under [[Appointed Actuary Responsibilities]].

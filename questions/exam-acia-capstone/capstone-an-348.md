@@ -12,14 +12,15 @@ wiki_link:
   - Concepts/Option+Trading+Strategy
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:4569142add3d94c430d846d607a2df29990dc4bdc227d761852cecb31e9c9a95
   sources:
-    - "Options Industry Council, Collar (Protective Collar), https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
-    - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
+    - "Options Industry Council, Collar (Protective Collar), sha256:f08576c7231cbd62bdd0a773e9f73b60f15defb3c66dd9fed5df933a5c00480b — https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
+    - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), sha256:c373b3c8100f60a43036b2a45a4d13aa51e389eecf7aee24227a21667960c40e — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
+    - "Berends and King, Derivatives and collateral at U.S. life insurers (Chicago Fed, Economic Perspectives 1Q 2015), sha256:24bbe840461a92e87ba977e8587aa2fe5c28cbb8d9e8ae3270dca1f4c5abcf94 — https://www.chicagofed.org/-/media/publications/economic-perspectives/2015/1q2015-part2-berends-king-pdf.pdf?sc_lang=en"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-348.md

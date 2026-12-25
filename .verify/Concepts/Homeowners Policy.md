@@ -69,3 +69,13 @@ created: 2026-12-25
 - confidence: high
 - checks_run: The HO-3's coverages, perils, exclusions, conditions and liability terms were read against the form's pages 3 to 22, the other forms against the NAIC report, and the Canadian levels against the Insurance Bureau of Canada's page. All three worked examples were calculated again.
 - sources_checked: Insurance Services Office, Homeowners 3 – Special Form, HO 00 03 05 11 (copy on Munich Re's site), sha256:327bfafeb851d314170233bed729ffddc9a4dec97a8cfe089bf73f2611bf2685 — https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf; National Association of Insurance Commissioners, Homeowners Insurance Report: Data for 2023 (2026), printed pp. 3 and 4, sha256:b157866e6656e17041416665557867f4effe77b7b124656a747d2833ea9f4739 — https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf; Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-26T01:00Z/chkc2d
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Only the HO-3 link in Sources changed since the last check. It now opens the Nevada Division of Insurance's copy, which the Division's list of policy forms links to. All 24 pages have the same words as the copy the page was checked against, so its facts and page numbers stand.
+- sources_checked: Insurance Services Office, Homeowners 3 – Special Form, HO 00 03 05 11 (Nevada Division of Insurance's copy), sha256:b9d12f77739341d9d8a77b32c8d23746f0cf1bf277e7f7a882ea6daa7b287f9f — https://doi.nv.gov/uploadedFiles/doinvgov/_public-documents/Consumers/Home/American_Family/Homesite_HO_00_03_05_11.pdf; National Association of Insurance Commissioners, Homeowners Insurance Report: Data for 2023 (2026), printed pp. 3 and 4, sha256:b157866e6656e17041416665557867f4effe77b7b124656a747d2833ea9f4739 — https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf; Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage

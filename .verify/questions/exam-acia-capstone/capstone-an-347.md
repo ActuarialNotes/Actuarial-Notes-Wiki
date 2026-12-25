@@ -39,3 +39,31 @@ created: 2026-12-25
 - status_set: in_review
 - checks_run: Solved before reading the key. Recomputed every figure, the wrong options included, in code. Read the published sources named.
 - sources_checked: D'Arcy and Gorvett, Measuring the Interest Rate Sensitivity of Loss Reserves (CAS Proceedings, 2000), https://www.casact.org/sites/default/files/database/proceed_proceed00_00365.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Fixed in the current text: outside sources are named, or the wording is corrected. Sources opened.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: Option E is now 54%, which is (90 + 72)/300.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Read whole after the correction, new sources opened. 30% recomputed, and option E is now 54%, (90 + 72)/300.
+- sources_checked: D'Arcy and Gorvett, Measuring the Interest Rate Sensitivity of Loss Reserves (CAS Proceedings, 2000), section 7, sha256:9ae45f870df26195c3f6b77fb93c88a96b1bad4da315b90f1f70edbd142bd506 — https://www.casact.org/sites/default/files/database/proceed_proceed00_00365.pdf

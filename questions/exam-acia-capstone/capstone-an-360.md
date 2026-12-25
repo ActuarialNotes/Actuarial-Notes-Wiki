@@ -11,12 +11,13 @@ wiki_link:
 answer: "1D 2E 3B 4A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:6494849dc05a3877adc87b2f78735dd53ac440e35e7dcc8c3c511c158b9c158f
-  sources: []
+  sources:
+    - "Ritter, Behavioral Finance (2003), sha256:bb9e699fa38301e938889290f94d714185f5118543b049abafa5b0bf55726bc3 — https://site.warrington.ufl.edu/ritter/files/2016/01/Behavioral-Finance-2003-09.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-360.md

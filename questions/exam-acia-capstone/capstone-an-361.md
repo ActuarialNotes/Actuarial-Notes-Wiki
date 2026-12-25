@@ -11,12 +11,13 @@ wiki_link:
 answer: "3100|8400"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:5317bf7b5ef0def01c72e74023d68b6a6a4eada8e463ed2f480a3cbf927c7564
-  sources: []
+  sources:
+    - "CFTC, Glossary: initial margin, maintenance margin, margin call, sha256:87ab61dc60a228d0c1f0b8bd12fce6804c3ab2d5cd35d65c109e2a8839799fe4 — https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-361.md

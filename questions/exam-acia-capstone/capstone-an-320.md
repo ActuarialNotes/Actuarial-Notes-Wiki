@@ -12,13 +12,15 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:c4e39427700eb8ac3de2304a91adcb01c13166868aa32c07536b04d29f49d0f4
   sources:
-    - "Actuarial reasoning only; no published source opened"
+    - "Dawson, Terms of Endurement, Entrepreneur (2000), sha256:90bed58280c8757d3e5fb00b4a3380fbd89cbe3b9cb9eaf4c9b4dbe0db368315 — https://www.entrepreneur.com/business-news/business-build-your-business-terms-of-endurement/28018"
+    - "Chase, Business line of credit vs. loan, sha256:b2fdd7ee0401d0a9f688cec6780c3a73e1d268031618eced7184a684ce4aa5db — https://www.chase.com/business/knowledge-center/grow/business-loan-vs-line-of-credit"
+    - "Federal Reserve Board, Firms' financing choice between short-term and long-term debts (FEDS Notes, May 3, 2024), sha256:09ff39c897f1b0be86760c4c2f69335e5d297608b089f7861984b47e43e1349b — https://www.federalreserve.gov/econres/notes/feds-notes/firms-financing-choice-between-short-term-and-long-term-debts-are-they-substitutes-20240503.html"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-320.md

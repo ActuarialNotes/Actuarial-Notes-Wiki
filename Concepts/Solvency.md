@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c3a28f1260eb7c8d7afbaf1ebd535d194a952962645a6e39b7b9b4dfa02ea14e
+  content_hash: sha256:ea41e927ae0018e679eb01183e3f9ba16793a115b04a43596ca07971e9764449
   sources: []
   open_findings: 0
   open_critical: 0
@@ -44,7 +44,7 @@ Solvency is used at three levels, which are kept distinct:
 
 ## Why insurers fail
 
-[[PACICC]]'s research is consistent: **inadequate pricing and deficient reserves** dominate, followed by rapid growth into unfamiliar lines, reinsurance failure or dispute, catastrophe exposure, and fraud. Asset losses are a less frequent primary cause. Solvency also depends on pricing, because suppressed rates lead to eventual insolvency pressure, and a solvency regulator that cannot set rates can only observe the consequence.
+[[PACICC]]'s research finds that **inadequate pricing and deficient reserves** are the leading causes of insolvency for Canadian P&C insurers ([KPMG's paper for PACICC](https://www.pacicc.ca/wp-content/uploads/2017/11/Actuaries-Role-in-Safeguarding-the-Solvency.pdf)). Its [2022 report](https://www.pacicc.ca/wp-content/uploads/Why-Insurers-Fail-Mapping-the-road-to-ruin-2022.pdf) also lists rapid growth into new markets, diversification into new lines of business, misuse of reinsurance, bad investments and natural disasters, each as a cause of its own. Bad investments are a primary cause of only one of the six failures it tabulates. Solvency also depends on pricing, because suppressed rates lead to eventual insolvency pressure, and a solvency regulator that cannot set rates can only observe the consequence.
 
 ## Assessing solvency
 

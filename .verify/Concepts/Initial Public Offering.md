@@ -26,3 +26,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Read the whole page against the sources and recomputed every example and table figure in code.
 - sources_checked: Torys, Initial Public Offerings in Canada (2026), https://www.torys.com/-/media/project/zenith-tenant/zenith-site/pdf/business-law-guides/2026/initial-public-offerings-in-canada.pdf; National Instrument 45-106, consolidated to September 19, 2025, https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The listed issuer exemption is in the table and the instrument is cited.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Whole page read. Net proceeds, money left on the table and the rights issue recomputed. Steps, commissions of 4% to 7%, bought deal and exemptions checked.
+- sources_checked: Torys, Initial Public Offerings in Canada (2026), sha256:01ad29207da6a974731bfd9a5f909ae99ac91a1f4e6765750b352ddaf9135cc9 — https://www.torys.com/-/media/project/zenith-tenant/zenith-site/pdf/business-law-guides/2026/initial-public-offerings-in-canada.pdf; National Instrument 45-106, consolidated to September 19, 2025, sections 2.10 and 5A.2, sha256:ec0a065118260c3406d183f1ef547274dbe7d359ca268cf6e8e1539817e116b1 — https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf

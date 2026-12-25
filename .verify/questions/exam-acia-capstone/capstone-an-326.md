@@ -25,3 +25,22 @@ created: 2026-12-25
 - status_set: in_review
 - checks_run: Solved before reading the key. Recomputed every figure, the wrong options included, in code. Read the published sources named.
 - sources_checked: https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf; Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), https://www.nber.org/papers/w6145
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Fixed in the current text: outside sources are named, or the wording is corrected. Sources opened.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Read whole after the correction, new sources opened. Table recomputed. A forced sale is now an indirect cost.
+- sources_checked: Damodaran, Dealing with Distress in Valuation, sha256:bde6bad1ff1fee2a095641d9f79429db780397f465253ffff50473b874e3a957 — https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf; Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), abstract, sha256:f02de4e9b0eb479a419eae6378f8e226f27c14eaa26a303f39208eda5d562b28 — https://www.nber.org/papers/w6145

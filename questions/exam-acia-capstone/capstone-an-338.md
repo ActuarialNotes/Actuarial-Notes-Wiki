@@ -13,14 +13,14 @@ wiki_link:
 answer: "1C 2E 3A 4D"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:53d23866ca91e8595d41a0cf0dbad4c3fa0e14732397a0915164e3a8aedc58d1
   sources:
-    - "SOA, Exam IFM Derivatives Sample Questions and Solutions, https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf"
-  open_findings: 1
+    - "SOA, Exam IFM Derivatives Sample Questions and Solutions, sha256:cc7a79d610e7057202ab0ac5c7164f6ff997459341fdcdbefbd9f81cff13f29b — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-338.md
 ---

@@ -11,15 +11,15 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:517c39b68829e7b1ecc49a8ea91bb54467961fcc437372d71f7ffaf5a19cc79c
   sources:
-    - "Damodaran, chapter 29 draft (option to abandon), https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf"
-    - "Damodaran, Capital Budgeting under Uncertainty, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
-  open_findings: 1
+    - "Damodaran, The Options to Expand and Abandon, chapter 29, sha256:ea865563046bfdec05707d80df81274963ee11fa1f38cd39f24f691d7d9555f1 — https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf"
+    - "Damodaran, Capital Budgeting under Uncertainty, sha256:b000d5e8fb2a8c8c2887e3be0037810f6583bfb88a9f3156f743d3262f135375 — https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-351.md
 ---

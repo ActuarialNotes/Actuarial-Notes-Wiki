@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7ead5f95d496d0935ac4b500907c9207bf91ff6c98961b261cb243290aa7e839
+  content_hash: sha256:6fab33e3a6619081b3159faafd08d0798589bc04233741e29b0deb21bca3e6b1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -80,3 +80,7 @@ Under [[International Standards of Actuarial Practice|ISAP 1]], data are deficie
 - Decline or stop the work.
 - Change the assignment with the client, or obtain more data.
 - Do the work as well as possible and disclose the gap and its possible effect, if the code of conduct allows it.
+
+## The Statement of Actuarial Opinion in the United States
+
+A U.S. property and casualty insurer attaches the opinion to page 1 of its [[NAIC Annual Statement]]. It covers loss and loss adjustment expense reserves and has four sections: Identification, Scope, Opinion and Relevant Comments. The [[Appointed Actuary Responsibilities|Appointed Actuary]] says whether the reserves make a **reasonable provision** for the insurer's unpaid claims, and marks the opinion as reasonable, deficient, redundant, qualified or no opinion ([NAIC 2025 instructions, reprinted in the American Academy of Actuaries' practice note](https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf)). The required wording is under [[SAO Language]].

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:742a00de144c0b550c2c2343bdf5bda65877988c20f0ac5ad8d4a562db198730
+  content_hash: sha256:32f552e24a6d6620f2e98ebdea12a8fb9d3dc6435197e254257a76885237bdc2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -51,3 +51,7 @@ Solvency and rate regulation can conflict. A regulator that suppresses rates for
 > > - Insurers restrict writing in the province. This relieves the capital strain but creates an availability problem, pushing risks into the [[Facility Association]] and the [[Residual Market|residual market]].
 > > - If the [[FCT]]'s adverse scenarios show the ratio falling below the supervisory target, OSFI escalates, but it cannot fix the cause, because it does not set rates.
 > > - Reducing what the product costs is the lever that reconciles affordability with solvency, which is why [[Automobile Insurance Reform|auto reform]] is usually about benefits rather than prices.
+
+## Solvency regulation in the United States
+
+In the United States, each state's insurance department has the final responsibility for insurer solvency, and the National Association of Insurance Commissioners (NAIC) assists the states without binding them. Insurers file standard financial statements, regulators analyze them and examine each insurer at least once every five years, and a low [[Risk-Based Capital|risk-based capital]] ratio requires regulators to act. Some insolvencies are expected, and the aim is to limit how often they happen and how large they are ([NAIC, 2013](https://www.casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf)). The tools are under [[Solvency Monitoring]].

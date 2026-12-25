@@ -12,12 +12,14 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:437e171f06181322a7b4493a8e6b2446f78b33eda8881664e5af26244d0b7f20
-  sources: []
+  sources:
+    - "Damodaran, The Options to Expand and Abandon, chapter 29, sha256:ea865563046bfdec05707d80df81274963ee11fa1f38cd39f24f691d7d9555f1 — https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf"
+    - "Trick, Decision Trees, Carnegie Mellon University, sha256:ddfa54d01e811ab015420585fb068917bce1281834fa3b4b386eb6061e195a04 — https://mat.tepper.cmu.edu/classes/QUANT/NOTES/chap9/node4.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-356.md

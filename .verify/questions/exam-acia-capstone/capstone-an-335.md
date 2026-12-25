@@ -26,3 +26,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Solved before reading the key. Recomputed every figure, the wrong options included, in code. Read the published sources named.
 - sources_checked: SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Fixed in the current text: outside sources are named, or the wording is corrected. Sources opened.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c4b
+- run_id: 2026-12-25T22:35Z/281f
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Read whole after the correction, new sources opened. All amounts recomputed.
+- sources_checked: U.S. SEC, Bid Price/Ask Price, sha256:ced23383b282e42fdd6a3088a239651e842a498ffdae350c43b206aa33894302 — https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:aa081334a0b6827b3cd78bbac75a31a6fbc0dfa2abc2af1880db5571f3056257
+  content_hash: sha256:b28184f2b789faa92a322e6ba2be70076fb28cb504adc4699dad6a2979b161ae
   sources: []
   open_findings: 0
   open_critical: 0
@@ -63,3 +63,7 @@ The [[Appointed Actuary]] is a regulatory creation. The [[Insurance Companies Ac
 
 > [!trap] Naming only one regulator
 > There is no single regulator. An answer that names only OSFI for a market-conduct question, or only the province for a capital question, has missed the split.
+
+## Insurance regulation in the United States
+
+In the United States, the states are the main regulators of insurance, for solvency as well as market conduct. Under the McCarran-Ferguson Act, a federal law doesn't override a state law that regulates the business of insurance unless the federal law specifically relates to that business ([15 U.S.C. § 1012](https://www.law.cornell.edu/uscode/text/15/1012)). The [[National Association of Insurance Commissioners]] helps the states work together. The roles of the states and the federal government are under [[State and Federal Insurance Regulation]].

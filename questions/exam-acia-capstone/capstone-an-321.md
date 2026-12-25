@@ -11,13 +11,14 @@ wiki_link:
 answer: "15.9|298"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:6ff8edfcc5ac89cfebf0866cce08fb60bb13d6bcb670cef3e16579369cec1043
   sources:
-    - "OpenStax, Principles of Finance, 19.2 What Is Trade Credit?, https://openstax.org/books/principles-finance/pages/19-2-what-is-trade-credit"
+    - "U.S. Treasury Office of Inspector General, OIG-13-CA-008, quoting Treasury Financial Manual 1-6-8040.40, sha256:a753cf674393b847ac3ec5b268802f451404a08baf8f30d39d44e448c063a287 — https://www.oversight.gov/sites/default/files/oig-reports/OIG-13-CA-008.pdf"
+    - "U.S. Bureau of the Fiscal Service, Formula and Calculator for Discounts, sha256:235bf688f3da06c758c8cfaad807a5fed446d2c881a1ca61b263bfb1bdc92aab — https://fiscal.treasury.gov/payments-from-government/prompt-payment/calculator"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-321.md

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ce645119f28712f1c8d6e7d34aa87ec2eb6da95452e250e4b3a4739831390d31
+  content_hash: sha256:994aa55ccd0c86c420db65bf9e4af4db56f8bf48826fa0dfe5bd1b21adb7863c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ Assessments are levied after a failure, allocated by market share in the affecte
 
 ## Why insurers fail
 
-PACICC's research finds that inadequate pricing and deficient reserves are the dominant causes of insurer failure. Rapid growth into unfamiliar lines, reinsurance failure, catastrophe exposure and fraud follow. Investment losses are a less common primary cause than candidates expect.
+PACICC has identified inadequate pricing and deficient reserves as the leading causes of insolvency for Canadian P&C insurers ([KPMG's paper for PACICC](https://www.pacicc.ca/wp-content/uploads/2017/11/Actuaries-Role-in-Safeguarding-the-Solvency.pdf)). Its [2022 report](https://www.pacicc.ca/wp-content/uploads/Why-Insurers-Fail-Mapping-the-road-to-ruin-2022.pdf) lists rapid growth (entry into new markets) and inappropriate diversification (new lines of business) as separate causes, beside poor underwriting, insufficient reserving, weak governance, poor capital management, bad investments and misuse of reinsurance. Across the six failures it tabulates, rapid growth is a primary cause of four, and new lines and bad investments of one each. Fraud is a secondary cause of one. The report adds natural disasters as a new cause, from recent failures abroad.
 
 > [!example]- What failure pattern does this insurer show, and what should have caught it? {Example}
 > An insurer grows written premium $45\%$ in two years by entering commercial trucking, a line it has not written before, at rates $15\%$ below the market. It sets reserves by applying its personal auto development factors. Two years later it reports a $\$60$ million reserve strengthening, and its [[MCT]] ratio falls to $118\%$.
@@ -49,4 +49,4 @@ PACICC's research finds that inadequate pricing and deficient reserves are the d
 Post-failure assessment funding is pro-cyclical: surviving members pay when the market is under strain. Assessment by market share creates [[Moral Hazard|moral hazard]], since a member that writes cautiously pays for the failure of one that did not. Capacity is insufficient for the failure of a very large member. PACICC is the last line of defence, not the primary one.
 
 > [!trap] Naming investment losses as the main cause of failure
-> PACICC's research puts inadequate pricing and deficient reserves first. Investment losses are a less common primary cause.
+> PACICC's research puts inadequate pricing and deficient reserves first. Bad investments are a primary cause of one of the six failures in its 2022 report's table.

@@ -11,15 +11,15 @@ wiki_link:
   - Concepts/Capital+Asset+Pricing+Model
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-c4check
+  last_checked_by: agent:validate-chk-cap-c4b
   content_hash: sha256:8ba9c2b81dfc6708a7e76d25eae5e88353339b4379d05b4fd3a82d05d4e25152
   sources:
-    - "https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html"
-    - "Franzoni, Efficient Markets Hypothesis lecture slides (USI, 2026), https://people.lu.usi.ch/franzonf/EMH%202026.pdf"
-  open_findings: 1
+    - "Reserve Bank of Australia, Research Discussion Paper 2000-01, section 3, sha256:23157d39441ec5a25ac820231d1aa2773fc9b3ddce316a77d335390f2967c366 — https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html"
+    - "Franzoni, Efficient Markets Hypothesis slides (USI, 2026), sha256:8dee259eedc8af298c8ca75261033d10be5b02a36604f3b11b5c4b8f0cd6c628 — https://people.lu.usi.ch/franzonf/EMH%202026.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-314.md
 ---

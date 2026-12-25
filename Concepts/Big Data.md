@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:3a7294721d7c831175af61318eb1838dcdd49b33d17a6ed52b972742bc8a7317
-  sources: []
+  sources:
+    - "American Academy of Actuaries, Big Data and the Role of the Actuary (2018), whole document, sha256:e49569581e9e2c6d273adb36ffb55020b1c1499efbca2c08c5b353019da74fda — https://www.actuary.org/wp-content/uploads/2018/06/BigDataAndTheRoleOfTheActuary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Big Data.md

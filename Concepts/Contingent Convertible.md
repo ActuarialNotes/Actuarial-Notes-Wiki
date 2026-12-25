@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:6bfad55ae9cb46e6cef6a81fec242e37ef105f7fa3c3fb0d4801f99f425d6c4d
-  sources: []
-  open_findings: 0
+  sources:
+    - "OSFI, Capital Adequacy Requirements (2026), Chapter 2, section 2.2, sha256:e24001f602ec986996c166440436560b6acceac8e3f04bdb1671a965fbf490f3 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/capital-adequacy-requirements-car-2026-chapter-2-definition-capital"
+    - "Bank for International Settlements, CoCos: a primer (2013), abstract page only, sha256:15bafe65418bf3b4c00ab757daeeaec6ee0ea47246be26082ef6d458a21c39b7 — https://www.bis.org/publ/qtrpdf/r_qt1309f.htm"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Contingent Convertible.md
 ---

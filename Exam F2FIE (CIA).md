@@ -5,12 +5,13 @@ syllabus:
   source_sha256: 596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4c0f74c978569381324b6d2f77b49615e5781c8f6270efae0dd9f05026b4bc48
-  sources: []
+  sources:
+    - "FCIA Syllabus - Finance, Investments and ERM Track with Option in Banking, exam format p.3; Exam F2FIE, pp.8-11, sha256:596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36225&fid=17007"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F2FIE (CIA).md

@@ -13,13 +13,14 @@ wiki_link:
 answer: "981.91"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:52164249080eefe74e7423402127fd6f418e29da67674cbac44339ac6878bae5
-  sources: []
-  open_findings: 0
+  sources:
+    - "Society of Actuaries, Exam FM sample solutions, solutions 4 and 82, increasing annuities, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-105.md
 ---

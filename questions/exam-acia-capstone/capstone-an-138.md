@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Unpaid+Claims
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6b639465a106e1014289a3f6c6b371bd4a1110720bd90de916dab9021f0c9819
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, claim delays, sha256:040c5904f5d17dccd17772da19b8d45cf2a23fbec75661549d5168e6e611e939 — https://openacttexts.github.io/Loss-Data-Analytics/ChapLossReserves.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-138.md

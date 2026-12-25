@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Profit+Testing
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1f2d8cdcffd38874e2445f9e86f0a07d619b386310d2360e82dacf8f0f04a5b2
-  sources: []
+  sources:
+    - "Society of Actuaries, ALTAM sample questions (January 2026), question 28, part (c)(ii), sha256:49872aa3db3e280fce82dc8c261668a20462050dd761c2995ab214ffc31dc4de — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-questions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-128.md

@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:1a64b6a20d3eb838626ba5b45a438e4ca5e246a0696526b90d5191ba6e97dbc0
-  sources: []
+  sources:
+    - "scikit-learn, Preprocessing data, on standardization, ranges and outliers, sha256:0d90381c7e5cb0f62efbc50d4f49000064a2be17c83057636721da8259176b73 — https://scikit-learn.org/stable/modules/preprocessing.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Feature Scaling.md

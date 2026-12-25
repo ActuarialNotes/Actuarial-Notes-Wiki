@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Mixture+Distribution
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f3b6b505893c274ec60564c6204552dd31957355bb48d81eeed5eaf94beffab1
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 3.3, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-131.md

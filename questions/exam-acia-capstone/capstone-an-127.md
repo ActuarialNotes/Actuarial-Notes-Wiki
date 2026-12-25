@@ -11,12 +11,13 @@ wiki_link:
 answer: "0.15"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6f0edbd5750ac1521712931a217644891eb77d8f7e49c28f6ad32cdc2c94edb0
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 4.1.1.4, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-127.md

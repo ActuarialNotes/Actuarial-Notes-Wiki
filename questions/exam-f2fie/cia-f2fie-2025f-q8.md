@@ -13,13 +13,14 @@ wiki_link:
   - Concepts/European+Option
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d67b621a85116947ab9163415a3e4388ff39d538381aa28ebae8a48d399e887c
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.14-15; sample solutions p.13; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q8.md
 ---

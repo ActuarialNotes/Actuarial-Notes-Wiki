@@ -11,12 +11,13 @@ wiki_link:
 answer: "B, C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9eab3db14f251c6ee0bf83da015738b8f5dfd4ba08bbde0875d5ac93938d863b
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 8.3, sha256:ee2d79d134ff0822a15b12237aeab0552fb33d4d3392ca2478de76ae3e4b8799 — https://openacttexts.github.io/Loss-Data-Analytics/ChapRiskClass.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-143.md

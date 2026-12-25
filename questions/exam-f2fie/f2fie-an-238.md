@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Longevity+Bond
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:6a15e214621ed81729288a3277f913823413cf5c9206e2c0adaef91b1b18922f
-  sources: []
+  sources:
+    - "Blake, Cairns and Dowd, Living with Mortality (2006), sections 4.3 and 6, sha256:b929524449b1e2e5a6fabf6c1d209ae96ae1daa0c3237e582ccdc723ac2c600d — https://www.actuaries.org.uk/system/files/documents/pdf/63613baj121153-2282006blake.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-238.md

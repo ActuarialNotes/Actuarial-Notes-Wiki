@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:0ba106eb464926adfacd03aacb8a372faf155232c68e2c8b8862c5b27ecbcb3c
-  sources: []
+  sources:
+    - "Popovic et al., Understanding blockchain for insurance use cases (2020), sections 2 to 5, sha256:3e6b39a9b0ce81025e93176399493dee61dfb938b0449b17835eb571a7fb843c — https://doi.org/10.1017/S1357321720000148"
+    - "NIST, Blockchain Technology Overview (NISTIR 8202), on consensus and permissions, sha256:8cb346731900118be97a2eaf2a1613b2ed58922eb99ab1b766960932a741d0e6 — https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf"
+    - "Ethereum Foundation, Hard fork completed (July 20, 2016), whole page, sha256:9494029d48057d856b0af83328ab164372ddf883544d0fbbd496eeb2a83d2cff — https://blog.ethereum.org/2016/07/20/hard-fork-completed"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Blockchain.md

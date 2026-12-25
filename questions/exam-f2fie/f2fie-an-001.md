@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Portfolio+Rebalancing
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c406d5a26113e8abec47c7848da910343bd71a51205e788700684c77ae189f1e
-  sources: []
+  sources:
+    - "Asness, Frazzini and Pedersen, Leverage Aversion and Risk Parity, introduction and conclusion, sha256:72c3ee8bcc392db5a324af7b49a0be1446161f6f796d5c67cae7061d13277c2e — https://pages.stern.nyu.edu/~lpederse/papers/LeverageAversionRP.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-001.md

@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Cox+Proportional+Hazards+Model
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:5e40b370cc10af49f25b2de9158d9572c812b947287055027a0cf75eedf980cc
-  sources: []
+  sources:
+    - "Rodríguez, Non-Parametric Estimation in Survival Models, Cox's partial likelihood, sha256:17a232a02179f7ca5f6720d3c9f6163be0faa3cbf82840caf7ca014f5737aa85 — https://grodri.github.io/survival/NonParametricSurvival.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-125.md

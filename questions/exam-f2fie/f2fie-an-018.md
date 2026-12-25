@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Fair+Value
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:2100776b6836567ce8f4d1e3f2d628691bd08291f30d2b66cc5f0f42b40b9e10
-  sources: []
+  sources:
+    - "IFRS 9, as adopted in Commission Regulation (EU) 2023/1803, paragraphs 4.1.2, 4.1.2A, 4.1.4, 5.7.10 and B5.7.1A, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-018.md

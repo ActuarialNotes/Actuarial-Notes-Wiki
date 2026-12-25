@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:aec470d3e8b219b33b5a47a68b92a2ee3fcb7b1244a57da5fddecd5144b4a380
-  sources: []
+  sources:
+    - "Regulatory notice - Culture Risk Management - Office of the Superintendent of Financial Institutions, key terms; fostering the desired culture, sha256:7e2910ffff299bf5d002dcb4750372b56fa95d471a8f36117e9e75997db467cd — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-notice-culture-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-008.md

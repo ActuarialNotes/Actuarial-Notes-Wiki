@@ -9017,16 +9017,6 @@
      "Multiple State Model"
     ]
    },
-   "altam-026": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Analysis of Surplus",
-     "Policy Value",
-     "Insurance Premium",
-     "Life Insurance",
-     "Equivalence Principle"
-    ]
-   },
    "altam-027": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9041,15 +9031,6 @@
      "Profit Testing",
      "Policy Value",
      "Discounted Payback Period"
-    ]
-   },
-   "altam-032": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Analysis of Surplus",
-     "Policy Value",
-     "Expected Value",
-     "Future Lifetime Random Variable"
     ]
    },
    "altam-035": {
@@ -9071,47 +9052,6 @@
      "Defined Contribution Plan"
     ]
    },
-   "altam-039": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Replacement Ratio",
-     "Salary Scale",
-     "Accrued Benefit",
-     "Defined Benefit Plan"
-    ]
-   },
-   "altam-043": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Projected Unit Credit Method",
-     "Salary Scale",
-     "Normal Cost",
-     "Woolhouse's Formula",
-     "Joint Life",
-     "Actuarial Accrued Liability"
-    ]
-   },
-   "altam-045": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Traditional Unit Credit Method",
-     "Normal Cost",
-     "Accrued Benefit",
-     "Service Table",
-     "Actuarial Accrued Liability"
-    ]
-   },
-   "altam-046": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Traditional Unit Credit Method",
-     "Fractional Age Assumption",
-     "Normal Cost",
-     "Joint Life",
-     "Service Table",
-     "Actuarial Accrued Liability"
-    ]
-   },
    "altam-049": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9129,49 +9069,6 @@
      "Net Present Value",
      "Universal Life Insurance",
      "Multiple Decrement Model"
-    ]
-   },
-   "altam-056": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Equity-Linked Insurance",
-     "Black-Scholes Model",
-     "Replicating Portfolio"
-    ]
-   },
-   "altam-061": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Equity-Linked Insurance",
-     "Black-Scholes Model",
-     "Replicating Portfolio",
-     "Payoff"
-    ]
-   },
-   "altam-2023f-q1": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Analysis of Surplus",
-     "Policy Value",
-     "Joint Life",
-     "Equivalence Principle"
-    ]
-   },
-   "altam-2023s-q6": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Equity-Linked Insurance",
-     "Delta Hedging",
-     "Replicating Portfolio"
-    ]
-   },
-   "altam-2024f-q4": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Profit Testing",
-     "Internal Rate of Return",
-     "Profit Vector",
-     "Profit Margin"
     ]
    },
    "altam-2025f-q4": {
@@ -9202,17 +9099,6 @@
      "Disability Income Insurance",
      "Equivalence Principle",
      "Kolmogorov's Forward Equation"
-    ]
-   },
-   "altam-2025s-q5": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Defined Benefit Plan",
-     "Woolhouse's Formula",
-     "Replacement Ratio",
-     "Projected Unit Credit Method",
-     "Actuarial Accrued Liability",
-     "Defined Contribution Plan"
     ]
    },
    "astam-001": {
@@ -9299,15 +9185,6 @@
      "Lognormal Distribution"
     ]
    },
-   "astam-020": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Chain Ladder Method",
-     "Bornhuetter-Ferguson Method",
-     "Unpaid Claims",
-     "Bühlmann-Straub Credibility"
-    ]
-   },
    "astam-023": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9373,15 +9250,6 @@
      "Bayesian Estimation"
     ]
    },
-   "astam-2026s-q5": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Bühlmann-Straub Credibility",
-     "Bornhuetter-Ferguson Method",
-     "Unpaid Claims",
-     "Chain Ladder Method"
-    ]
-   },
    "atpa-an-001": {
     "objective": "A5. Predictive analytics",
     "concepts": [
@@ -9418,8 +9286,7 @@
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Generalized Linear Model",
-     "Loss Ratio Method",
-     "Exposure Base"
+     "Loss Ratio Method"
     ]
    },
    "cas5-2015s-q2": {
@@ -9454,12 +9321,6 @@
      "Pure Premium Method",
      "Full Credibility Standard",
      "Loss Ratio Method"
-    ]
-   },
-   "cas5-2017-q12": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Experience Rating"
     ]
    },
    "cas5-2018f-q7": {
@@ -9531,13 +9392,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Capital Budgeting"
-    ]
-   },
-   "cia-f3ila-2025s-q7": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Asset-Liability Management",
-     "Asset Allocation"
     ]
    },
    "cp311-an-007": {
@@ -9703,19 +9557,7 @@
      "Volatility"
     ]
    },
-   "f1ila-an-020": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Stochastic Reserving"
-    ]
-   },
    "f1ila-an-021": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Select and Ultimate Mortality"
-    ]
-   },
-   "f1ila-an-022": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Select and Ultimate Mortality"
@@ -9844,12 +9686,6 @@
      "Correlation"
     ]
    },
-   "f2ret-an-011": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Retiree Group Benefits"
-    ]
-   },
    "f2ret-an-036": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9867,25 +9703,6 @@
     "concepts": [
      "Asset Allocation",
      "Asset-Liability Management"
-    ]
-   },
-   "f3gb-an-008": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Stochastic Reserving"
-    ]
-   },
-   "f3gb-an-030": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Asset-Liability Management",
-     "Stochastic Reserving"
-    ]
-   },
-   "f3gb-an-031": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Retiree Group Benefits"
     ]
    },
    "f3ila-an-003": {
@@ -9956,7 +9773,6 @@
     "concepts": [
      "Annuities",
      "Annuity Contract",
-     "Universal Life Insurance",
      "Long-Term Insurance Coverage"
     ]
    },
@@ -10002,8 +9818,7 @@
    "faml-4-03": {
     "objective": "A2. Financial mathematics",
     "concepts": [
-     "Interest Rate",
-     "Interest"
+     "Interest Rate"
     ]
    },
    "faml-4-04": {
@@ -10021,12 +9836,6 @@
      "Interest Rate"
     ]
    },
-   "faml-4-17": {
-    "objective": "A1. Probability",
-    "concepts": [
-     "Median"
-    ]
-   },
    "faml-5-13": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -10035,48 +9844,12 @@
      "Life Annuity"
     ]
    },
-   "faml-6-13": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Future Loss Random Variable",
-     "Expenses"
-    ]
-   },
    "faml-6-30": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Future Loss Random Variable",
      "Variance",
      "Expenses"
-    ]
-   },
-   "faml-6-45": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Percentile",
-     "Future Loss Random Variable",
-     "Fractional Age Assumption"
-    ]
-   },
-   "faml-7-20": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Modified Net Premium Policy Value",
-     "Policy Value",
-     "Expenses",
-     "Equivalence Principle"
-    ]
-   },
-   "faml-7-35": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Modified Net Premium Policy Value"
-    ]
-   },
-   "faml-7-40": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Modified Net Premium Policy Value"
     ]
    },
    "fams-003": {
@@ -11053,23 +10826,10 @@
    "ila101-ilalpm-2021s-q9": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
-     "Internal Rate of Return"
-    ]
-   },
-   "ila101-ilalpm-2023s-q3": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Annuity Contract",
-     "Mortality"
+     "Rate of Return"
     ]
    },
    "ila201u-an-012": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Policyholder Dividend"
-    ]
-   },
-   "ila201u-an-013": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Policyholder Dividend"
@@ -11089,12 +10849,6 @@
     ]
    },
    "inv101-an-001": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Asset Class"
-    ]
-   },
-   "inv101-an-002": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Asset Class"
@@ -11138,23 +10892,11 @@
      "Private Equity"
     ]
    },
-   "inv101-qfipm-2021f-q9": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Mortgage Loan"
-    ]
-   },
    "inv101-qfipm-2022f-q11": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Private Equity",
      "Initial Public Offering"
-    ]
-   },
-   "inv101-qfipm-2022f-q9": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Mortgage Loan"
     ]
    },
    "inv101-qfipm-2023f-q1": {
@@ -11169,28 +10911,10 @@
      "Mean-Variance Optimization"
     ]
    },
-   "inv101-qfipm-2023s-q6": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Mortgage Loan"
-    ]
-   },
    "inv101-qfipm-2023s-q7": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Behavioral Finance"
-    ]
-   },
-   "inv101-qfipm-2024s-q6": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Total Return"
-    ]
-   },
-   "inv201-2025nov-q1": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Swap"
     ]
    },
    "inv201-2026jul-q1": {
@@ -11750,13 +11474,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Correlation"
-    ]
-   },
-   "masi-an-165": {
-    "objective": "A5. Predictive analytics",
-    "concepts": [
-     "Confidence Interval",
-     "ANOVA"
     ]
    },
    "masii-2018f-q2": {
@@ -12408,12 +12125,6 @@
      "Statistical Software"
     ]
    },
-   "ret101-retda-2023f-q4": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Early Retirement"
-    ]
-   },
    "ret201-2025nov-q3": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -12428,15 +12139,6 @@
      "Projected Unit Credit Method",
      "Traditional Unit Credit Method",
      "Actuarial Accrued Liability"
-    ]
-   },
-   "ret201-retfrc-2024f-q4": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Actuarial Cost Method",
-     "Projected Unit Credit Method",
-     "Actuarial Accrued Liability",
-     "Normal Cost"
     ]
    },
    "srm-002": {

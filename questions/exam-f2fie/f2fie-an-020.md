@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Asset+Allocation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7438f0f70dd12b36af6b5bb24f3132dc7460d051608e6611a805b674acc85e7d
-  sources: []
-  open_findings: 0
+  sources:
+    - "Finding Your Balance: Tradeoffs and Decisions in Portfolio Rebalancing | Dimensional, tolerance bands and trading cost, sha256:e7dfda56aed3d62cc73db1831ce90abe6741fc70b232bd9b6dd6ea9a7f5af1ba — https://www.dimensional.com/de-de/insights/finding-your-balance-tradeoffs-and-decisions-in-portfolio-rebalancing"
+    - "Rebalancing your portfolio: How to rebalance | Vanguard, rebalancing at a threshold, sha256:fa9d180198e561c2f61ccc28d9c62f6366a0536e2c38b4364f03b405af5f5b4d — https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-020.md
 ---

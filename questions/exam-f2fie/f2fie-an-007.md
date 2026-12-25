@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Organizational+Culture
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:dbd483c0362c499ed410512c7caea826a9b0f881564e67434d4a7c6b7cee9049
-  sources: []
+  sources:
+    - "Regulatory notice - Culture Risk Management - Office of the Superintendent of Financial Institutions, key terms; fostering the desired culture, sha256:7e2910ffff299bf5d002dcb4750372b56fa95d471a8f36117e9e75997db467cd — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-notice-culture-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-007.md

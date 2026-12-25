@@ -14,13 +14,15 @@ wiki_link:
   - Concepts/Private+Debt
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6591ee4a07fc7c182e31d0084e207bfb4e36ef980ca0e3f926edb15df20afb2f
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.8-9; sample solutions p.8; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
+    - "CalPERS, Total Fund Investment Policy, p.67, private equity and private debt benchmarks, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q4.md
 ---

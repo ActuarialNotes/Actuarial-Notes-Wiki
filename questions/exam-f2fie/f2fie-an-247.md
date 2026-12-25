@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Data+Preparation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:83dc1a39da283b7711a3770ade7c213c82dffb8a0afeef3b8109496dfde8e130
-  sources: []
+  sources:
+    - "American Academy of Actuaries, Big Data and the Role of the Actuary (2018), whole document, sha256:e49569581e9e2c6d273adb36ffb55020b1c1499efbca2c08c5b353019da74fda — https://www.actuary.org/wp-content/uploads/2018/06/BigDataAndTheRoleOfTheActuary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-247.md

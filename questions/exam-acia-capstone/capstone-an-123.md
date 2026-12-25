@@ -11,12 +11,13 @@ wiki_link:
 answer: "B, C, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ce4f8586ff33210c4ba0085147efc312cde1cd433ed4ddcf389719f365687977
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 4.3.2.2, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-123.md

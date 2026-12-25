@@ -11,12 +11,13 @@ wiki_link:
 answer: "1D 2A 3E 4B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c448f7f92d352e3b5617effce68decd0713920c82bdc00ef6084fa449b439259
-  sources: []
+  sources:
+    - "Beckley, Interest Rate Swaps (SOA study note FM-25-17), section 2, sha256:f780e33f64d2cb61d250bc00f94309b667632b93357d403da7aaef3564b1584f — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-interest-rate-swaps.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-113.md

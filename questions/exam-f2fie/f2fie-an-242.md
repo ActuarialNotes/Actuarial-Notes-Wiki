@@ -11,12 +11,13 @@ wiki_link:
 answer: "B, D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:f87c935f08a4dc67201ff77518046a53c2b5b4500e26a86005616a0311fd4e0f
-  sources: []
+  sources:
+    - "OSFI, Capital Adequacy Requirements (2026), Chapter 2, section 2.2, principles 1, 3, 4 and 5, sha256:e24001f602ec986996c166440436560b6acceac8e3f04bdb1671a965fbf490f3 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/capital-adequacy-requirements-car-2026-chapter-2-definition-capital"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-242.md

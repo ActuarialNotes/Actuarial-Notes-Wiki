@@ -61,3 +61,56 @@ created: 2026-12-25
 - confidence: high
 - checks_run: second point of the note read against the paper; one clause has an open minor finding
 - sources_checked: CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022; Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and introduction, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-d
+- run_id: 2026-12-25T21:02Z/1aae
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The clause now says that rebalancing more often follows the exposure more closely but adds trading costs. That agrees with section 3.1 of the paper, where discrete trading is a source of hedge error.
+
+## [F-003] The hedge in this question already covers changes in volatility
+- entry_type: finding
+- author: agent:validate-chk-f1fie-d
+- run_id: 2026-12-25T21:02Z/1aae
+- date: 2026-12-25
+- severity: minor
+- status: open
+- locus: part c, second point of the note
+- claim: Rebalancing leaves risks the hedge doesn't cover, such as jumps and changes in volatility.
+- evidence: Part c is about a dynamic hedge for delta, rho and vega. Vega is the exposure to changes in volatility, so this hedge covers them, at least for small changes. The example fits a hedge of delta alone. Jumps are a right example.
+- source_rank: 1
+- proposed_action: Write 'such as jumps', or 'such as jumps and, if only delta is hedged, changes in volatility'.
+- applied: false
+- fingerprint: 22b3f328f292
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1fie-d
+- run_id: 2026-12-25T21:02Z/1aae
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: second point of the note read against the paper, the question and the participant's answer; one example has an open minor finding
+- sources_checked: CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022; Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and sections 1, 3.1 and 4, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf
+
+## [F-003/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:03Z/f218
+- date: 2026-12-25
+- resolves: F-003
+- status: resolved
+- note: Changes in volatility is gone from the list. Jumps stay, and hedging delta, rho and vega does not cover them.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:03Z/f218
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: the changed sentence read against part c, which hedges delta, rho and vega
+- sources_checked: CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022; Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and sections 1, 3.1 and 4, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf

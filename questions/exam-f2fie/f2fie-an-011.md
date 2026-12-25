@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:56bc0b4644787cdb453d13845ba8901c7d0c6475b9e6bee3bb08c3dddd5e35e5
-  sources: []
+  sources:
+    - "Business Ethics (Stanford Encyclopedia of Philosophy), deception; responsibility, sha256:5573f5fe75087c7321d2600c5b393da29c706a4b074257830a46e6f599dfc36c — https://plato.stanford.edu/entries/ethics-business/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-011.md

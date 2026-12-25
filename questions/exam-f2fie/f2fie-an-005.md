@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Active+Management
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c06a43d9587223c2b35d3dc943c8f3b7192774e37829291593a7ce4fa1871f0b
-  sources: []
+  sources:
+    - "CalPERS, Total Fund Investment Policy, Appendix 3, belief 7, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-005.md

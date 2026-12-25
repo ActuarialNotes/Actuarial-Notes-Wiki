@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6831e1eb22fbfca1a2f5e434a3804ecfec77aa0d09f85f8a84b6ed91a98b2658
-  sources: []
-  open_findings: 0
+  sources:
+    - "IFRS Foundation, Conceptual Framework Project Summary (March 2018), chapters 1 to 7, sha256:0e59b63faaddbcebad62b8fedc5ea467d5570458ad107ad9aa77b17d6678d80a — https://www.ifrs.org/content/dam/ifrs/project/conceptual-framework/fact-sheet-project-summary-and-feedback-statement/conceptual-framework-project-summary.pdf"
+    - "IFRS - Conceptual Framework for Financial Reporting, About, sha256:21f4b81e67a38417dcdeaf667c953d1bc91cc0542374cbbfc34fa61defb16db8 — https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Conceptual Framework for Financial Reporting.md
 ---

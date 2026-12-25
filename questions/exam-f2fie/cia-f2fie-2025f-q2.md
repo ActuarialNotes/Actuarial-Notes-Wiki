@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Investment+Benchmark
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1ab8dc4b5efee4290fd7e8902e6d8418957c51b405cabc7f73f0a2a3f21f413c
-  sources: []
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.4-5; sample solutions p.6; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q2.md

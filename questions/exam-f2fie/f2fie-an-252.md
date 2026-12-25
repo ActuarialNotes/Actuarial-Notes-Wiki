@@ -12,12 +12,13 @@ wiki_link:
 answer: "39"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:c3de2eeacc6e964564c220e5c6a1f88c3547873b6d41f009a5769fa18ae026f3
-  sources: []
+  sources:
+    - "scikit-learn, Preprocessing data, on encoding categories, sha256:0d90381c7e5cb0f62efbc50d4f49000064a2be17c83057636721da8259176b73 — https://scikit-learn.org/stable/modules/preprocessing.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-252.md

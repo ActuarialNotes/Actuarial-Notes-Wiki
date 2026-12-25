@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Investment+Belief
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:59ddba5e905c1c7b7fa2f0586ea9fde310ab9d024cc3257162aa8ca585a79d7b
-  sources: []
+  sources:
+    - "University of Victoria, investment beliefs for the Combination and Money Purchase Pension Plans (April 2020), section 4(d), sha256:40339419dabea9a9b51f55587203d7029f046609f2d3a2a37e4207e00ddf4de1 — https://www.uvic.ca/pensions/assets/docs/cp-mp-beliefs-apr-03-2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-021.md

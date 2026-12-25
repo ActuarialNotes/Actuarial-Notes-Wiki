@@ -11,12 +11,13 @@ wiki_link:
 answer: "1B 2D 3A 4C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:38662f5f01fc6ac2ba931b3842fdbd1392e64dc42b642ac0b3129829646c4ce2
-  sources: []
+  sources:
+    - "Cambridge Associates, Timberland Investing: An Introduction (2005), on sources of return, sha256:5360855ba3f4ebee6e076dfa6b61aa55771e68c9f5565c0e25e51152ebe20e7d — https://publishedresearch.cambridgeassociates.com/wp-content/uploads/2005/12/Introduction-to-Timberland-Investing.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-233.md

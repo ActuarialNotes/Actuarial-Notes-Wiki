@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Kaplan-Meier+Estimator
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:84c5cd5c433171a992b78729f2a49ec25b1ca1b33fde5adcd56741c359d68f39
-  sources: []
+  sources:
+    - "Rodríguez, Non-Parametric Estimation in Survival Models, Greenwood's formula and the Nelson-Aalen estimator, sha256:17a232a02179f7ca5f6720d3c9f6163be0faa3cbf82840caf7ca014f5737aa85 — https://grodri.github.io/survival/NonParametricSurvival.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-122.md

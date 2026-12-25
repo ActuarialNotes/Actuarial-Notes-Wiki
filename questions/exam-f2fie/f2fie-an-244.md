@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Blockchain
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:99807ebcba3a5634b4e6d3143ef42193afc071cd47756a1c8676d2edab1276d1
-  sources: []
+  sources:
+    - "Popovic et al., Understanding blockchain for insurance use cases (2020), sections 2 to 4, sha256:3e6b39a9b0ce81025e93176399493dee61dfb938b0449b17835eb571a7fb843c — https://doi.org/10.1017/S1357321720000148"
+    - "NIST, Blockchain Technology Overview (NISTIR 8202), on smart contracts, sha256:8cb346731900118be97a2eaf2a1613b2ed58922eb99ab1b766960932a741d0e6 — https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-244.md

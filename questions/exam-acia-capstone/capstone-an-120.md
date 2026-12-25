@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2A 3D 4B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:20aef9ea04256ade7c87c3f539831547826c76bbe20a89726628229c3774d26b
-  sources: []
+  sources:
+    - "Bean, Determinants of Interest Rates (SOA study note FM-26-17), section 3.1, sha256:da8843eec15c93a271c0d75736343f17d32f71f4e80324c36b7da9a214940b90 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-determinants-interest-rates.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-120.md

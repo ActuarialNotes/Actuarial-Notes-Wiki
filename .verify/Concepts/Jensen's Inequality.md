@@ -61,3 +61,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: new passage and link
 - sources_checked: An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-d
+- run_id: 2026-12-25T21:02Z/1aae
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The sentence now says 'at least as much'. The solution to Exercise 3.6 shows exactly that, for one step and a zero interest rate.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1fie-d
+- run_id: 2026-12-25T21:02Z/1aae
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: changed sentence read against Exercise 3.6 and its solution
+- sources_checked: An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, and its solution, p.174, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355

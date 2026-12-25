@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2D 3B 4E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:7f6741ba6fa1170b073eda15ffbd5821bbd5ec0d347727d97871057a8c53cfa9
-  sources: []
+  sources:
+    - "American Academy of Actuaries, Big Data and the Role of the Actuary (2018), whole document, sha256:e49569581e9e2c6d273adb36ffb55020b1c1499efbca2c08c5b353019da74fda — https://www.actuary.org/wp-content/uploads/2018/06/BigDataAndTheRoleOfTheActuary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-248.md

@@ -12,7 +12,7 @@
   "reviewed": false,
   "errors": [
    "Dynamic hedging also rebalances a finite number of times in practice. What makes a hedge static is that it is set up at the start and then left in place, with little or no rebalancing.",
-   "A dynamic hedge doesn't always cost more or protect better. The options in a static hedge have to be paid for at the start, and rebalancing more often doesn't by itself give more protection. When [Nalholm and Poulsen (2005)](https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf) tested hedges for barrier options, those built from plain vanilla options did considerably better than the usual delta hedges, though they were more sensitive to the choice of model."
+   "A dynamic hedge doesn't always cost more or protect better. The options in a static hedge have to be paid for at the start, and rebalancing more often follows the exposure more closely but adds trading costs. It also leaves risks the hedge doesn't cover, such as jumps. When [Nalholm and Poulsen (2005)](https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf) tested hedges for barrier options, those built from plain vanilla options did considerably better than the usual delta hedges, though they were more sensitive to the choice of model."
   ]
  },
  "q11c": {

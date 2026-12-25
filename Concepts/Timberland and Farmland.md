@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:8a37af559c12a68452f25e419668e6b9558b0f3875682537c2c8165606d753bb
-  sources: []
-  open_findings: 0
+  sources:
+    - "Cambridge Associates, Timberland Investing: An Introduction (2005), whole document, sha256:5360855ba3f4ebee6e076dfa6b61aa55771e68c9f5565c0e25e51152ebe20e7d — https://publishedresearch.cambridgeassociates.com/wp-content/uploads/2005/12/Introduction-to-Timberland-Investing.pdf"
+    - "USDA Economic Research Service, Farmland Value, whole page, sha256:b6ee27df31c7afda5853d07b72d453a03d3ec21a6211d1ca9a2cb5d56d58133d — https://www.ers.usda.gov/topics/farm-economy/land-use-land-value-tenure/farmland-value/"
+  open_findings: 4
   open_critical: 0
   log: .verify/Concepts/Timberland and Farmland.md
 ---

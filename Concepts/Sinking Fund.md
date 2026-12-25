@@ -1,9 +1,9 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d4320b5b426a9dc411d8d3217b82ff9f54d346a934268fcae12cf48438778331
   sources: []
   open_findings: 0

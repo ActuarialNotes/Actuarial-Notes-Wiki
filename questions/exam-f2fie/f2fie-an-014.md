@@ -11,12 +11,13 @@ wiki_link:
 answer: "ACE"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b846884478bf14cda2ba8fb76ee5b9176a87c53a79d78b0ad99211362472c7fa
-  sources: []
+  sources:
+    - "Corporate Governance – Guideline (2018) - Office of the Superintendent of Financial Institutions, principles 3, 4 and 8; section IV, sha256:fc6587f8af183842e9fa3e13c2acbb5b5a14c935edb20448dcdaea7ab4d9e5ae — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/corporate-governance-guideline-2018"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-014.md

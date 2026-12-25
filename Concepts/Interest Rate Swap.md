@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1be3ffdaac7965a542ab1c5828f1c071706b7d12ac620080540f98c68848051c
-  sources: []
+  sources:
+    - "Beckley, Interest Rate Swaps (SOA study note FM-25-17), sections 2 to 6, sha256:f780e33f64d2cb61d250bc00f94309b667632b93357d403da7aaef3564b1584f — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-interest-rate-swaps.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Interest Rate Swap.md

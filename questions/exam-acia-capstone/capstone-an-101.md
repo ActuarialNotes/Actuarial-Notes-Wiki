@@ -11,13 +11,13 @@ wiki_link:
   - Concepts/Amortization+Schedule
 points: 10
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:959bfcbd0966f50d68de92eef4b2063efe5071da7561221e9fce8246f4bd91fa
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-101.md
 ---

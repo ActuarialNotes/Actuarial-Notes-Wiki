@@ -1,12 +1,15 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f955bb9f536e245f5b6a50b017767fc2afead9816777a0934bfb8e469b57ff41
-  sources: []
-  open_findings: 0
+  sources:
+    - "CalPERS, Total Fund Investment Policy, section VI, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
+    - "Derivatives Sound Practices for Federally Regulated Private Pension Plans - Office of the Superintendent of Financial Institutions, market risk and leverage, sha256:7149bc46499e292591e3019c296801d909bda4109e80e1930348a5e63469fb7f — https://www.osfi-bsif.gc.ca/en/supervision/pensions/administering-pension-plans/guidance-topic/derivatives-sound-practices-federally-regulated-private-pension-plans"
+    - "Asness, Frazzini and Pedersen, Leverage Aversion and Risk Parity, introduction, sha256:72c3ee8bcc392db5a324af7b49a0be1446161f6f796d5c67cae7061d13277c2e — https://pages.stern.nyu.edu/~lpederse/papers/LeverageAversionRP.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Financial Leverage.md
 ---

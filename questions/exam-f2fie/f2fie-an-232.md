@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Timberland+and+Farmland
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:f09fe4d466ffb4016f511220f648772b4a295a1a8f4b57c37bc92d448fb0f3d9
-  sources: []
+  sources:
+    - "Cambridge Associates, Timberland Investing: An Introduction (2005), on biological growth and timing of harvests, sha256:5360855ba3f4ebee6e076dfa6b61aa55771e68c9f5565c0e25e51152ebe20e7d — https://publishedresearch.cambridgeassociates.com/wp-content/uploads/2005/12/Introduction-to-Timberland-Investing.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-232.md

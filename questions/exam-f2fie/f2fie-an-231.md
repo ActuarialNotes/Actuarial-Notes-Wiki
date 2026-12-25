@@ -11,12 +11,13 @@ wiki_link:
 answer: "1B 2D 3A 4C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:da9b54252c3d4ea286e9cc3fa10d7105c244457ba1a7116b89809cd25f631e5a
-  sources: []
+  sources:
+    - "Norges Bank Investment Management, Discussion Note 2-2013, on kinds of infrastructure and risks, sha256:7eb1b9a408b177f4e98a7be43c6389b8be929928ac597dafd25eca77dd64de84 — https://www.nbim.no/globalassets/documents/dicussion-paper/2013/discussionnote_2-13.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-231.md

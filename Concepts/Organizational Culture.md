@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1038123c798b4bbcf4cd86e8bcc3dcd92c6a1f335ad141cd9cb50f47321f70f9
-  sources: []
-  open_findings: 0
+  sources:
+    - "Regulatory notice - Culture Risk Management - Office of the Superintendent of Financial Institutions, whole notice, sha256:7e2910ffff299bf5d002dcb4750372b56fa95d471a8f36117e9e75997db467cd — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/regulatory-notice-culture-risk-management"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Organizational Culture.md
 ---

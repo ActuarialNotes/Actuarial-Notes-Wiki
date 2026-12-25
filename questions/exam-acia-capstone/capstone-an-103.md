@@ -10,13 +10,13 @@ wiki_link:
   - Concepts/Sinking+Fund
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:058106f6d4d0cfffac2afaf1b6c9a804b5ddddafc76879b0c2b9a673d13e1bd3
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-103.md
 ---

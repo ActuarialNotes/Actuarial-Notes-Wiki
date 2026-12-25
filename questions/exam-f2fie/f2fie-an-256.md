@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Neural+Network
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:7f2408dbcf796e118ddbe14456d7efd42eae769deef38a62a77f32962b7f44aa
-  sources: []
+  sources:
+    - "Sutton and Barto, Reinforcement Learning: An Introduction, second edition, chapters 1 and 9, sha256:2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6 — http://incompleteideas.net/book/RLbook2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-256.md

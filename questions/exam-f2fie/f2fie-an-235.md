@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Green+Asset
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:3193f526bc5f6126d274aad61bc568ac511ff06e012eb4b299c65c86d0c184f8
-  sources: []
+  sources:
+    - "International Capital Market Association, Green Bond Principles (June 2022), use of proceeds and reporting, sha256:0c70b7f1a0614d06766f420a1f610ce7cf877dfdb39a4090b3234b7d0451bea7 — https://www.icmagroup.org/assets/documents/Sustainable-finance/2022-updates/Green-Bond-Principles-June-2022-060623.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-235.md

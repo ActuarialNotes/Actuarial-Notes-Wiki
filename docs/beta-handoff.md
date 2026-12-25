@@ -6,7 +6,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Done on this branch
 
-- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET and F3RET.
+- In beta: the 23 SOA fellowship courses, PCPA, Exam 6I, and the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET and F1FIE.
 - The question bank downloads one exam at a time (`quiz/src/lib/questionBanks.ts`, `questionIndex.ts`,
   `parsedQuestions.ts`).
 
@@ -19,7 +19,7 @@ item here when it is done, and delete the file when none is left.
 
 ## Next, in order
 
-1. **The other CIA papers**, at most four exams at once: F1FIE, F2FIE and the Capstone
+1. **The other CIA papers**, at most four exams at once: F2FIE and the Capstone
    (being written or checked). All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
    three questions a concept (borrow through `scripts/shared_questions.json`, then write), then a fact
    check by an agent that wrote none of it. `publication_readiness.py --beta <exam>` counts what is left.

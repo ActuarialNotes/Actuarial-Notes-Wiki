@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Liability+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:eb2c196bd7409ebcd0e802620637a2de74f6e2a44a39f7d558d0a2c668be83e3
-  sources: []
+  sources:
+    - "Insurance Bureau of Canada, Types of Home Coverage, whole page, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-135.md

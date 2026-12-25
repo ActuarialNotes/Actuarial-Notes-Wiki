@@ -11,12 +11,13 @@ wiki_link:
 answer: "23.2"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:c4bee875ccf0131040266d788ce0ee7277148aee49705a81b6db59ae683b0640
-  sources: []
+  sources:
+    - "Sutton and Barto, Reinforcement Learning: An Introduction, second edition, section 6.5, sha256:2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6 — http://incompleteideas.net/book/RLbook2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-255.md

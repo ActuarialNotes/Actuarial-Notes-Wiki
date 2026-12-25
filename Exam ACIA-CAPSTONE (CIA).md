@@ -11,7 +11,7 @@ verification:
   last_checked_by: null
   content_hash: sha256:505412e654e809cce6974ae94e6d90d8b846ef4af40441bc19fe677000106915
   sources: []
-  open_findings: 0
+  open_findings: 2
   open_critical: 0
   log: .verify/Exam ACIA-CAPSTONE (CIA).md
 ---

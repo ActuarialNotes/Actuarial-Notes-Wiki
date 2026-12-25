@@ -11,12 +11,13 @@ wiki_link:
 answer: "A, C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:b46b84cc34bbed9950989c546a3c032326c2c6e0ca4b718bf579c2b7608c1111
-  sources: []
+  sources:
+    - "International Capital Market Association, Green Bond Principles (June 2022), four core components, sha256:0c70b7f1a0614d06766f420a1f610ce7cf877dfdb39a4090b3234b7d0451bea7 — https://www.icmagroup.org/assets/documents/Sustainable-finance/2022-updates/Green-Bond-Principles-June-2022-060623.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-236.md

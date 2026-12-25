@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Fair+Value
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6534ff07e0d4a060ce82b28d12fb9223b0e7ea0c413d8122d1fd594d6f87b68b
-  sources: []
+  sources:
+    - "IFRS Foundation, Conceptual Framework Project Summary (March 2018), chapters 2 and 6, sha256:0e59b63faaddbcebad62b8fedc5ea467d5570458ad107ad9aa77b17d6678d80a — https://www.ifrs.org/content/dam/ifrs/project/conceptual-framework/fact-sheet-project-summary-and-feedback-statement/conceptual-framework-project-summary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-016.md

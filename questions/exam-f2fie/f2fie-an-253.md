@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Feature+Scaling
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:b6725e637556055b3db50a65f405913151c3d0c5fd212c8a673dbc98de7bcfda
-  sources: []
+  sources:
+    - "scikit-learn, Preprocessing data, on standardization, sha256:0d90381c7e5cb0f62efbc50d4f49000064a2be17c83057636721da8259176b73 — https://scikit-learn.org/stable/modules/preprocessing.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-253.md

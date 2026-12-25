@@ -11,13 +11,13 @@ wiki_link:
 answer: "75209"
 points: 2
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:41a85a755acd4f9141e6e7b28d6b300d9e13e1a72d0146fa1e49df98c6d98097
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-102.md
 ---

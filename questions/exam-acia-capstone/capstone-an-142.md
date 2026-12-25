@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Generalized+Linear+Model
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ea27dd8eea13fc5b8b48ff9a5f18184cf91f12c1c80bea97fc45ac8b2a29ef3e
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 8.3 and the supplement on rating factors, sha256:ee2d79d134ff0822a15b12237aeab0552fb33d4d3392ca2478de76ae3e4b8799 — https://openacttexts.github.io/Loss-Data-Analytics/ChapRiskClass.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-142.md

@@ -11,13 +11,13 @@ wiki_link:
   - Concepts/Portfolio
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4d6d1e3cc6ce5acff8db1ae580748feac99ae3b0fd8c8eb1eb9019085abf0b19
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-145.md
 ---

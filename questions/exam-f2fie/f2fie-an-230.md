@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Infrastructure+Investment
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:f01ca25441c91ed7885ccd821c7b26faed46cf7b18b0c98fdf314f8433efb6fc
-  sources: []
+  sources:
+    - "Norges Bank Investment Management, Discussion Note 2-2013, on returns and risks, sha256:7eb1b9a408b177f4e98a7be43c6389b8be929928ac597dafd25eca77dd64de84 — https://www.nbim.no/globalassets/documents/dicussion-paper/2013/discussionnote_2-13.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-230.md

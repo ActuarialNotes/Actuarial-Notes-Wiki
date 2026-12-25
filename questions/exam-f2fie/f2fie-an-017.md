@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2B 3E 4A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:157a4cdb03532e5cf35f1eb13894ce8ed0d091aaccad2a7ead537d7b010f0498
-  sources: []
+  sources:
+    - "IFRS Foundation, Conceptual Framework Project Summary (March 2018), chapter 2, sha256:0e59b63faaddbcebad62b8fedc5ea467d5570458ad107ad9aa77b17d6678d80a — https://www.ifrs.org/content/dam/ifrs/project/conceptual-framework/fact-sheet-project-summary-and-feedback-statement/conceptual-framework-project-summary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-017.md

@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0c1796bda861f0c13d3611fb651a1f4ee65bb007915529520cc4a5b4406b3111
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 4.3.2.2, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
+    - "Rodríguez, Non-Parametric Estimation in Survival Models, Greenwood's formula and the Nelson-Aalen estimator, sha256:17a232a02179f7ca5f6720d3c9f6163be0faa3cbf82840caf7ca014f5737aa85 — https://grodri.github.io/survival/NonParametricSurvival.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Kaplan-Meier Estimator.md

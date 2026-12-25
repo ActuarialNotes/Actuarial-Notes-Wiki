@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/CAT+Bonds
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:df8278cc40380ee38bb724f7a858ba30e734b9a65f3064e7f353e480f088b6e4
-  sources: []
+  sources:
+    - "Bank for International Settlements, CoCos: a primer (2013), abstract page only, sha256:15bafe65418bf3b4c00ab757daeeaec6ee0ea47246be26082ef6d458a21c39b7 — https://www.bis.org/publ/qtrpdf/r_qt1309f.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-243.md

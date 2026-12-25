@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Types+of+Reinsurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a61c70f5c48440514afd1807945119be985430fdb9771cd2b3a842a0845f2532
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 10.4, sha256:0dcbdf4bb875807b9db33d06cff8a94770a74a940f660a89de13116ee829ed13 — https://openacttexts.github.io/Loss-Data-Analytics/ChapPortMgt.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-140.md

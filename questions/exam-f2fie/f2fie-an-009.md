@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Organizational+Culture
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f5872d22fcb6491c1e239ea12d73b82f27bd7c6a873260176f68b2c524a1de9e
-  sources: []
+  sources:
+    - "Corporate Governance – Guideline (2018) - Office of the Superintendent of Financial Institutions, principles 1, 2 and 6; oversight functions, sha256:fc6587f8af183842e9fa3e13c2acbb5b5a14c935edb20448dcdaea7ab4d9e5ae — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/corporate-governance-guideline-2018"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-009.md

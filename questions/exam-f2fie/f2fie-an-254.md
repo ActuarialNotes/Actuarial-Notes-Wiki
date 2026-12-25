@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Reinforcement+Learning
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:8bfdfc9b7e18f69dd4166b237b284e46f9f834f37de7e432f1765be252373380
-  sources: []
+  sources:
+    - "Sutton and Barto, Reinforcement Learning: An Introduction, second edition, section 3.3, sha256:2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6 — http://incompleteideas.net/book/RLbook2020.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-254.md

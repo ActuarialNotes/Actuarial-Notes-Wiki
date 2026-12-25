@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Individual+Risk+Model
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:cbbea6e29bdf043ff7118ec2ee9b045a6485a3abb52cd9b8acbd5aaa616dfcb3
-  sources: []
+  sources:
+    - "Actuarial Community, Loss Data Analytics, section 5.2, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-132.md

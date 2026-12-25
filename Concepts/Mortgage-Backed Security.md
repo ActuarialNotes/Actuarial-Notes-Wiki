@@ -8,8 +8,8 @@ verification:
   last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:3506851ea2d9faada1105832e83d6b18aa61d725a8d3db0f1d0b62855135f63d
   sources:
-    - "Fuster, Lucca and Vickery, Mortgage-Backed Securities (New York Fed Staff Report 1001), sections 2.3, 3 and 4.2, sha256:cb9df2877449ce8218695ffa8f278caa5172f5d905f23bda873fd2fe029a972c — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1001.pdf"
-    - "SIFMA, Uniform Practices, chapter SF, Standard Formulas, section B.2, sha256:9ca07655579c51cd2d9bb783d4d3486e99150f19d99ddf7b0782573c1b738784 — https://www.sifma.org/wp-content/uploads/2017/08/chsf.pdf"
+    - "Fuster, Lucca and Vickery, Mortgage-Backed Securities (New York Fed Staff Report 1001), sections 2.1, 3 and 4.1, sha256:cb9df2877449ce8218695ffa8f278caa5172f5d905f23bda873fd2fe029a972c — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1001.pdf"
+    - "SIFMA, Uniform Practices, chapter SF, Standard Formulas, sections B.2 and C.2, sha256:9ca07655579c51cd2d9bb783d4d3486e99150f19d99ddf7b0782573c1b738784 — https://www.sifma.org/wp-content/uploads/2017/08/chsf.pdf"
     - "Federal Reserve, Trading and Capital-Markets Activities Manual, section 4000, product profile of CMOs (PAC and support tranches), sha256:ff965e3aedf744b095e9327a3bc031eee87cb4e73823d2687be8898cf4174585 — https://www.federalreserve.gov/boarddocs/supmanual/trading/4000p1.pdf"
     - "Investor.gov, Mortgage-Backed Securities and Collateralized Mortgage Obligations, sha256:863b4eeb07c094136c3fd218235e2b576d4de3a3ad198c8c9ead3ba17dc6c11d — https://www.investor.gov/introduction-investing/investing-basics/glossary/mortgage-backed-securities-and-collateralized"
     - "Bhutta, Dokko and Shan, The Depth of Negative Equity and Mortgage Default Decisions (Federal Reserve Board, 2010), abstract, sha256:9f9017abc9f0fca9012bc7214e19ebb96e4cb77f8c95a8920b63eba1c0540b71 — https://federalreserve.gov/PUBS/FEDS/2010/201035/201035pap.pdf"

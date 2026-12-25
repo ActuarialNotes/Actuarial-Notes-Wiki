@@ -15,13 +15,15 @@ wiki_link:
   - Concepts/Regularization
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:473bf6ba7b832a1c3eb44795d04fea673f00687b20b0006445b1f6eca38fb972
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.11; sample solutions p.11; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
+    - "scikit-learn, Metrics and scoring, mean Poisson deviance; ROC AUC, sha256:1bf3854d260c8caca4f2ae3b5de03f04d9caf76ba5d53797499bf3e585bfa5e9 — https://scikit-learn.org/stable/modules/model_evaluation.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q6.md
 ---

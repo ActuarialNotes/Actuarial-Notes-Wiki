@@ -11,12 +11,13 @@ wiki_link:
 answer: "A, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ade54eafb05094ecf3e9985c1986e634204c2150da8102ec41e01664b528b461
-  sources: []
+  sources:
+    - "Rodríguez, Non-Parametric Estimation in Survival Models, Cox's model, sha256:17a232a02179f7ca5f6720d3c9f6163be0faa3cbf82840caf7ca014f5737aa85 — https://grodri.github.io/survival/NonParametricSurvival.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-126.md

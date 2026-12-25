@@ -13,12 +13,13 @@ wiki_link:
 answer: "1B 2E 3A 4D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3e7677bfd92f7ba823b3449fe3db0e11d18b134fa98bc7fd1e5f05c0a4fa59bb
-  sources: []
+  sources:
+    - "Insurance Bureau of Canada, Types of Home Coverage, whole page, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-134.md

@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Data+Preparation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:fba17a0744a9a627803746d7f25299dcb63eb598a1e1632135299ae01a2ab197
-  sources: []
+  sources:
+    - "scikit-learn, Preprocessing data, on encoding categories, sha256:0d90381c7e5cb0f62efbc50d4f49000064a2be17c83057636721da8259176b73 — https://scikit-learn.org/stable/modules/preprocessing.html"
+    - "American Academy of Actuaries, Big Data and the Role of the Actuary (2018), on preparing data, sha256:e49569581e9e2c6d273adb36ffb55020b1c1499efbca2c08c5b353019da74fda — https://www.actuary.org/wp-content/uploads/2018/06/BigDataAndTheRoleOfTheActuary.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-250.md

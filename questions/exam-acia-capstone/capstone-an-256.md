@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Supply+and+Demand
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c1b09ad2f7aab27d3abaa593bdb21c91ca7509c40fc5da562f0e47b27b221a5a
+  content_hash: sha256:9283161b96f545d48768fdf6dc3d878cd58e32d9262efd82d53fba4133165ffd
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 19: Trade: Welfare and Policy, sha256:119176079c6aaff62068bd108d2e72db0c3b1de2d7142647c33ce1840db383c8 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 18: International Trade, sha256:442c8cee54af88a4b873edaab1231801abc4ce9a4445a77b738cf39c9e35be86 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf"
@@ -62,4 +62,4 @@ The steel makers support the tariff. Give one argument for it that an economist 
 
 **A view** should follow from the arguments. One reasonable view is that help paid directly to steel workers would cost buyers less than the tariff does.
 
-Source: Actuarial Notes, *International Trade*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 19: Trade: Welfare and Policy](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 18: International Trade](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf); Actuarial Notes, *International Trade*. The figures are invented for the question.

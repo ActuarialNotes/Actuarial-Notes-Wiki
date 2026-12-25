@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Fiscal+Policy
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c0ff7f5f85d1502e1c589eeafdc8a9d8487558d286f755e4a1c1015fe2f4bd28
+  content_hash: sha256:7019a575e2103887046a50c39f98578446360b20259f11d3de9651db62800bec
   sources: []
   open_findings: 0
   open_critical: 0
@@ -57,4 +57,4 @@ The benefit also goes mainly to people who can already save the present limit. A
 
 Support for going ahead now is acceptable if the answer deals with the short-run effect, for example by adding temporary public spending.
 
-Source: Actuarial Notes, *Savings and Consumption*.
+Source: Parliamentary Budget Officer, [*The Tax-Free Savings Account*](https://distribution-a617274656661637473.pbo-dpb.ca/68a1514c053cbb965758d718c99ae6b85f2893edfebdcf48c2f488e2079ccc9d), 2015; Madrian and Shea, [*The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior*](https://www.nber.org/papers/w7682), NBER; CORE Econ, [*The Economy 2.0: Macroeconomics*, s. 5.8](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-08-government-austerity.html); Reserve Bank of Australia, [The Neutral Interest Rate](https://www.rba.gov.au/publications/bulletin/2017/sep/2.html), 2017; Actuarial Notes, *Savings and Consumption*.

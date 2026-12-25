@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fb196ec8d461400f1e5f9b8c1115e6ae0a73a4d692e9271bbac0b81c750d176a
+  content_hash: sha256:02e2c91aabb7879f695e1d26350a00c39758cb70f8c06f685f18d43a9f54fbb0
   sources:
     - "IFRS Foundation, IFRS S1 summary page, sha256:f61853bbb2b92056c3aa29a58e11bb6384efec4fdf32b65ea3a7eed2e2208d37 — https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/"
     - "Global Reporting Initiative, Universal Standards, sha256:a611b196c35a22806a0aaf65aeba82916dcf09ee39ea08692276235ba2aa4c16 — https://www.globalreporting.org/standards/standards-development/universal-standards/"
@@ -43,4 +43,4 @@ The GRI Standards look outward, at the company's effects on the economy, the env
 - **C** overlooks that IFRS S1 is limited to information useful to investors and lenders.
 - **E** gives the wrong reason. Sustainability reports exist to add what the financial statements leave out.
 
-Source: IFRS Foundation, [*IFRS S1*](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/); Actuarial Notes, *Sustainability Reporting*.
+Source: IFRS Foundation, [*IFRS S1*](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/); Global Reporting Initiative, [Universal Standards](https://www.globalreporting.org/standards/standards-development/universal-standards/); Actuarial Notes, *Sustainability Reporting*.

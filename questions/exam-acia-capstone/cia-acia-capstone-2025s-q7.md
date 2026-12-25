@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Poisson+Distribution
 points: 25
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk3
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:95523c3668e9dfec20a0e6c12e039931eac2f3812496c8923d4cd2b3408a9f9b
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized short-term part, sha256:2de4ebc2eb6cb3e853068b19c8635fffa73e5c32e072a5b66bcda160eb3d6f9d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623667&fid=623668"

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Risk-Based+Capital
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:375385d4e49713e09ab2f819545f305378db9e4e9be4182c1efecfa7218ed63b
-  sources: []
+  sources:
+    - "NAIC, Risk Management and Own Risk and Solvency Assessment Model Act (#505), Sections 4 and 6, sha256:d5df715f08b8061178f58fbf5d6aefd4b5993d845584455f0fa7eef492108798 — https://content.naic.org/sites/default/files/model-law-505.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-066.md

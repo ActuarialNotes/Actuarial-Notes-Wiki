@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Derivative+Instrument
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:01879aa2df12a14043713df9eab3bbd4b102cebe06b2fd0eeb4c43952b8062d1
-  sources: []
+  sources:
+    - "OSFI, Derivatives Sound Practices for Federally Regulated Private Pension Plans, section 7.1, sha256:7149bc46499e292591e3019c296801d909bda4109e80e1930348a5e63469fb7f — https://www.osfi-bsif.gc.ca/en/supervision/pensions/administering-pension-plans/guidance-topic/derivatives-sound-practices-federally-regulated-private-pension-plans"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-025.md

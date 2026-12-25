@@ -11,11 +11,11 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4f2a74ee81cbcafab91420ab33510d10c320e89fd2af33bf9ec506c073494bbe
+  content_hash: sha256:a9de52b4e39a8a1bb88d4fc2c908032aa032825ebaa268224f0f4d98e6f0c1e6
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 2.3, sha256:3f374f1cf2337db9b57a48fe5adfbbe2e7235a04df671e18b7e318b3e5130e55 — https://books.core-econ.org/the-economy/microeconomics/02-technology-incentives-03-comparative-advantage.html"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 18: International Trade, sha256:442c8cee54af88a4b873edaab1231801abc4ce9a4445a77b738cf39c9e35be86 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf"
@@ -43,4 +43,4 @@ Being ahead in every industry is an absolute advantage. The more productive coun
 - **C** is backwards. Tariffs reduce trade.
 - **D** names something the argument doesn't mention, and wage differences are not needed for trade to pay.
 
-Source: Actuarial Notes, *International Trade*.
+Source: CORE Econ, [The Economy 2.0: Microeconomics, s. 2.3](https://books.core-econ.org/the-economy/microeconomics/02-technology-incentives-03-comparative-advantage.html); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 18: International Trade](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf); Actuarial Notes, *International Trade*.

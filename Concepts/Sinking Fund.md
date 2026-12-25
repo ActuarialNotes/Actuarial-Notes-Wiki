@@ -1,11 +1,13 @@
 ---
 verification:
-  status: in_review
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:d4320b5b426a9dc411d8d3217b82ff9f54d346a934268fcae12cf48438778331
-  sources: []
+  sources:
+    - "Olivier, Business Math (LibreTexts), 14.3 Sinking Fund Schedules, sha256:d67c76fc93c28538bf108b945b0f4e4611e9c87302cd8f00f101c257505d6cea — https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/14%3A_Bonds_and_Sinking_Funds/14.03%3A_Sinking_Fund_Schedules"
+    - "Olivier, Business Math (LibreTexts), 14.4 Debt Retirement and Amortization, sha256:c557c2552d31b26baea9fbbf20e20d9d90c0e5020f25f4de469a91658f370045 — https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/14%3A_Bonds_and_Sinking_Funds/14.04%3A__Debt_Retirement_and_Amortization"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Sinking Fund.md

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dd5db60494af24724416047c7f450b65d68782d1e44bedebbc9f4a62e1d75fe8
+  content_hash: sha256:fa73bdf20f8ac1b6aef33d911f11293a2163e769003a5992e96043c87b00b1e9
   sources:
     - "Canada Revenue Agency, Current income tax rates, 2026 federal and Ontario brackets (modified 2026-06-25), read by WebFetch — https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
     - "Canada Revenue Agency, T4127 Payroll Deductions Formulas, 122nd edition, effective 1 January 2026, basic personal amount, read by WebFetch — https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html"
@@ -39,7 +39,7 @@ Provincial tax is added on top. Ontario's lowest rates for 2026 are 5.05% up to 
 The **marginal rate** is the tax on one more dollar of income. The **average rate** is the total tax divided by income. The marginal rate decides whether a deduction or an extra dollar of pay is worthwhile, and the average rate shows the overall burden.
 
 > [!example]- What federal tax does a person with taxable income of $\$100{,}000$ pay for 2026? {Example}
-> The only credit claimed is for the basic personal amount of $\$16{,}452$, at 14%.
+> The only credit claimed is for the basic personal amount, at 14%. For 2026 the amount is $\$16{,}452$ for a person with net income of $\$181{,}440$ or less. It falls as income rises above that, to $\$14{,}829$ from $\$258{,}482$.
 >
 > - The first bracket gives $0.14 \times 58{,}523 = \$8{,}193$.
 > - The second gives $0.205 \times (100{,}000 - 58{,}523) = \$8{,}503$.

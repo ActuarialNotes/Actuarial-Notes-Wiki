@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Elasticity
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dfed50a715f7934e1b27694a7ac0f81aeec072a83da5e0efcee7b166b51edb2e
+  content_hash: sha256:286bb32d79f6786be272fea86b7b6251137f37396fa4d44eb2430b14e02681e6
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.6, sha256:a9f2fa09b709527ff78509ab77363ba6762d0ca57df1db062641b1e27479b910 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html"
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.12, sha256:1b3c1224e004abf0918d0e41ef48f2fcf1241eaed421f9b1add242e84fb881f5 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-12-effect-of-tax.html"
@@ -64,4 +64,4 @@ Calculate the elasticities of supply and demand at the original equilibrium, and
 
 The side that responds less to price bears more of a tax, because it is less able to move away from it. Demand is less elastic, so buyers bear 1.38 ÷ (1.38 + 0.92) = 60%. Who pays the government has no effect on the split.
 
-Source: Actuarial Notes, *Supply and Demand*, *Elasticity*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Microeconomics, s. 8.6](https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html); CORE Econ, [The Economy 2.0: Microeconomics, s. 8.12](https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-12-effect-of-tax.html); CORE Econ, [The Economy 2.0: Microeconomics, s. 7.5](https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-05-demand-elasticity-revenue.html); Actuarial Notes, *Supply and Demand*, *Elasticity*. The figures are invented for the question.

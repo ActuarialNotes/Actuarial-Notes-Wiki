@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
 points: 7
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8de448104b1abace93fb487e26926d5fbded5af7b798b73407116d5a51070a24
+  content_hash: sha256:8bc955fe486bf09bf2567dc2eba99630afa44aa7fcd8a8e401634a3220d7a526
   sources: []
   open_findings: 1
   open_critical: 0
@@ -39,7 +39,7 @@ Any four of these, each explained:
 4. **Audit.** The annual statements must be audited, by a firm overseen by the Canadian Public Accountability Board.
 5. **Risk disclosure.** It must disclose the material risks of its business.
 
-Its duties under the *Canada Business Corporations Act* stay as they were.
+Its duties under the *Canada Business Corporations Act* continue, and a corporation whose shares are held by the public has further ones. It needs at least three directors, two of them not its officers or employees (section 102), sends its annual statements to the Director appointed under the Act (section 160) and has an audit committee (section 171). The last two also count as changes.
 
 ## Part b (3 points)
 
@@ -51,4 +51,4 @@ The objective is to give investors and lenders the information they need to deci
 
 A listed company has thousands of investors who can't ask, so the report has to answer questions they would raise. Under the cost constraint, information should be required when its benefit justifies its cost. The benefit grows with the number of outside users, and the cost is a smaller share of a large company's income.
 
-Source: Actuarial Notes, *Accounting Regulation*, *Annual Report*, *Conceptual Framework for Financial Reporting*.
+Source: [*Canada Business Corporations Act*](https://laws-lois.justice.gc.ca/eng/acts/C-44/), R.S.C. 1985, c. C-44, sections 102, 160 and 171; [National Instrument 51-102](https://www.osc.ca/sites/default/files/2025-08/ni_20230609_51-102_unofficial-consolidation.pdf), Parts 4 and 5; IFRS Foundation, [*Conceptual Framework for Financial Reporting*](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html), paragraphs 1.2, 1.5 and 2.39; Actuarial Notes, *Accounting Regulation*, *Annual Report*, *Conceptual Framework for Financial Reporting*.

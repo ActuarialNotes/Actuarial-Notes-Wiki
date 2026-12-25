@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:55c872bf6e9654b5de530059f624d77694e5dd5de8ddd44a9f7d266ef9e92ce9
+  content_hash: sha256:b76fed2f62b1ddebbcea163c4072836af2d96edbc12598a31cc72f49a66dac3a
   sources:
     - "Business Development Bank of Canada, The 5 most common pricing strategies, sha256:7d0192a4798c8238c778bf13b9727502d04782745205eebd81b7b232f788f170 — https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies"
     - "International Competition Network, Unilateral Conduct Workbook, ch. 6 Tying and Bundling, paras 17-19, 58, 92-93, sha256:d16dab9e88d30476ede0e8897909e1ec098f6b23619708a98da13b5aefce6aeb — https://www.internationalcompetitionnetwork.org/wp-content/uploads/2018/07/UCWG_UCW-Ch6.pdf"
@@ -20,7 +20,7 @@ A **Pricing Strategy** is the plan a firm follows to set the price of a product,
 | Strategy | How the price is set | Suits |
 | :--- | :--- | :--- |
 | Cost-plus | Unit cost plus a mark-up | Firms that know their costs better than their demand |
-| Break-even | The price that covers fixed and variable cost at the volume expected | Setting a floor for the price |
+| Break-even | The price at which expected sales just cover [total costs](https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/break-even-point) | Finding the price below which the plan loses money |
 | Skimming | High at launch, lowered over time | A new product with few rivals and keen early buyers |
 | Penetration | Low at launch, to win customers quickly | Price-sensitive markets where cost falls with volume |
 | Price discrimination | Different prices to different buyers | Groups that differ in elasticity and can't resell |

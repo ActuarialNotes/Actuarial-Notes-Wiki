@@ -13,11 +13,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:1632313fb7bf00cfb11bb7b16d0ab88bd7c599e562605ddcb86bd55fdbe99d04
+  content_hash: sha256:00360ccc437e130d9c3d627130ffd7af19a4b944ea8397534b3f41175f5b69ad
   sources:
     - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
   open_findings: 1
@@ -46,4 +46,4 @@ At retirement, a plan pays each member the larger of the member's account balanc
 
 The benefit can also be written as $G + \max(A - G, 0)$, a fixed amount and a call. By put-call parity the two descriptions have the same value.
 
-Source: Actuarial Notes, *Payoff* and *Put Option* and *Funding*.
+Source: Bean, *Actuarial Applications of Options and Other Financial Derivatives* (SOA IFM-22-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf); Actuarial Notes, *Payoff* and *Put Option* and *Funding*.

@@ -14,14 +14,14 @@ wiki_link:
   - Concepts/Risk+Diversification
 points: 5
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:eb7e7f64fb0d5e5845929a66ed8389ac377dc58360ab075b0052d724dd90c7f8
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.2-3; sample solutions p.5; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q1.md
 ---

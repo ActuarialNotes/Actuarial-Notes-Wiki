@@ -12,11 +12,11 @@ wiki_link:
 answer: "5.9|9.8"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:36213f4e58fab561c150a52663eff073d6040421bb77825f74926ead70e8ea8e
+  content_hash: sha256:b43925282d8e26f26e11bc62a29adfa6135fddabd54044aa87a47fa1ff094b71
   sources:
     - "OpenStax, Introductory Statistics 2e, 4.2 Mean or Expected Value and Standard Deviation, https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation"
   open_findings: 1
@@ -46,4 +46,4 @@ and its square root is 9.8%.
 
 Taking the simple average of the three returns gives 3.7% and ignores the probabilities. Dividing by $n - 1$ is also a mistake here, because that applies to a sample of past returns and not to a full set of probabilities.
 
-Source: Actuarial Notes, *Total Return*.
+Source: White, *Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis* (SOA IFM-21-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf); Actuarial Notes, *Total Return*.

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Volatility+Smile
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:84ad4f4519d2e95038322097cc61cbc844a75d58e224106ffe120909bfa048bc
-  sources: []
+  sources:
+    - "Brigo, The general mixture-diffusion SDE and its relationship with an uncertain-volatility option model, section 3, sha256:dc078f769dfd71d6040f81e51457998e84f6d084dc5deb04ab6bfb2cdfcf4b2b — https://arxiv.org/pdf/0812.4052"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-259.md

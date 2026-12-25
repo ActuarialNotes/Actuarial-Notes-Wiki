@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:dec756e0dddfa70d9f6989d278656653de92f9830734d15d42d347a56b3bbee9
+  content_hash: sha256:517c39b68829e7b1ecc49a8ea91bb54467961fcc437372d71f7ffaf5a19cc79c
   sources:
     - "Damodaran, chapter 29 draft (option to abandon), https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf"
     - "Damodaran, Capital Budgeting under Uncertainty, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
@@ -67,4 +67,4 @@ A colleague says that the second calculation overstates the value of the option 
 - The cost of capital for the basic project isn't the right rate for either. Risk-neutral valuation avoids the problem by adjusting the probabilities and discounting at the risk-free rate.
 - The size of the error isn't obvious, and it may go either way. The decision to enter doesn't depend on it here, since the net present value is above zero even with no option.
 
-Source: Actuarial Notes, *Decision Analysis* and *Capital Budgeting*.
+Source: Damodaran, *The Options to Expand and Abandon*, chapter 29 (https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch29.pdf); Damodaran, *Capital Budgeting under Uncertainty* (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html); Actuarial Notes, *Decision Analysis* and *Capital Budgeting*.

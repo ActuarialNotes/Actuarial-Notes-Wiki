@@ -25,3 +25,22 @@ created: 2026-12-25
 - date: 2026-12-25
 - status_set: in_review
 - checks_run: Solved from the stem before reading the key. Every figure was recalculated in code and agrees with the key. No official source for the method was opened, so the question is not marked verified.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:00Z/chkc2b
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The source is now the SOA's own INV 101 solutions, question 36. Opened, and it compares the two returns as the answer does.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:00Z/chkc2b
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Every figure in the key, the explanation and the wrong options was calculated again in code, and all agree. The new source was opened.
+- sources_checked: SOA, INV 101 solutions (November 2025), question 36, p. 231, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf

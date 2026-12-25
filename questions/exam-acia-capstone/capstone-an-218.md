@@ -12,11 +12,11 @@ wiki_link:
 answer: "1C 2E 3A 4D 5B"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e72128db983cb9027833a73e0a557b9c498d8746a8b86cb2f0cd6408c966b23f
+  content_hash: sha256:114fa0171426f458eb6ec3d2b0774698b7ccd83fd66f955d74b26af78c551c81
   sources:
     - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
   open_findings: 0
@@ -54,4 +54,4 @@ Match each question a reader might ask to the part of a company's accounts that 
 
 **Item 5: B.** The notes give the accounting policies behind the figures.
 
-Source: Actuarial Notes, *Financial Statements*, *Notes to Financial Statements*.
+Source: IAS 1, as adopted in [Commission Regulation (EU) 2023/1803, consolidated 30 July 2025](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730); Actuarial Notes, *Financial Statements*, *Notes to Financial Statements*.

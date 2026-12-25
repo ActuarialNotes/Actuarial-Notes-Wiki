@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Interest+Rate
 points: 8
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:92591628017ab0c858e1614396c134dedbec3f68d13bb7d524f5250b75e884b3
+  content_hash: sha256:4942fad198659a81092938fe57cba1e225d772babfb3c3c3e2de12fec35ded31
   sources:
     - "Reserve Bank of Australia, Bulletin, September 2017, The Neutral Interest Rate, saving and investment, sha256:3e6c5fdd7b6cbb36fabf1095962872ce1b10910fc4f560d38b76f1369480a35d — https://www.rba.gov.au/publications/bulletin/2017/sep/2.html"
   open_findings: 0
@@ -59,4 +59,4 @@ Any three:
 - **Maturity.** A longer loan ties up the money and exposes the bank to changes in rates.
 - **Costs and margin.** The bank has to pay for its own work and earn a return on its capital.
 
-Source: Actuarial Notes, *Savings and Consumption*. The figures are invented for the question.
+Source: Reserve Bank of Australia, [Bulletin, September 2017, The Neutral Interest Rate, saving and investment](https://www.rba.gov.au/publications/bulletin/2017/sep/2.html); Actuarial Notes, *Savings and Consumption*. The figures are invented for the question.

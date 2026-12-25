@@ -11,11 +11,11 @@ wiki_link:
 answer: "A, D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:294d8ccf6d3281d27fd77b5d91e21bc405e4e012d4417690d5de29542610fb9e
+  content_hash: sha256:36ed1f2dfff6270c06be1da75542ecd284f0ec89bb31e1cda4e22189f9a0afee
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.2, sha256:dc07576c8a52bff882d83ae4f9999f7eb971eed1b130e6f9fa3b779b8b480de9 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.3, sha256:3fea42567f8d6b05b1e4594854c20e1ab309860c4a8209c1444523b7bfdff53c — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-03-components-of-gdp.html"
@@ -45,4 +45,4 @@ Select every option that applies.
 - **C** is a transfer. Nothing is produced in return.
 - **E** is an input. Its value is in the price of the bread, so counting both would count it twice.
 
-Source: Actuarial Notes, *Gross Domestic Product*.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.2](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.3](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-03-components-of-gdp.html); Actuarial Notes, *Gross Domestic Product*.

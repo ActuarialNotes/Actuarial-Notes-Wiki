@@ -11,11 +11,11 @@ wiki_link:
 answer: "1B 2D 3A 4C"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cfd06346512f44c417f5ec3f87021fc2bfee3fc3fdfb71643f1473417a51f203
+  content_hash: sha256:2670b07fe567af95ee4a6a1dcb625d658083fe0f99fa005ecf86a77868b3a246
   sources:
     - "Reserve Bank of Australia, Explainer: Unemployment: Its Measurement and Types, sha256:28513242fe5eea314478eea045dc1a1cb559c23133c8040e8cb032608690639a — https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html"
   open_findings: 0
@@ -49,4 +49,4 @@ Match each case to the action most likely to help.
 
 **Item 4: C.** This is seasonal unemployment, which the workers expect. Published rates are usually adjusted for it.
 
-Source: Actuarial Notes, *Unemployment*.
+Source: Reserve Bank of Australia, [Explainer: Unemployment: Its Measurement and Types](https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html); Actuarial Notes, *Unemployment*.

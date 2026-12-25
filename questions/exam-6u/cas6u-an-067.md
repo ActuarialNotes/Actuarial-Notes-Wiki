@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Tort+Reform
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:e461ae3c2346601bc34c24e78dc398d053150b6bacdf39febc3b26bc8f394ab0
-  sources: []
+  sources:
+    - "Cole and Marzen, Nuclear Verdicts, Tort Liability, and Legislative Responses, Journal of Insurance Regulation (2023), pp. 12 to 15, sha256:9e3e0344aa71d34b5fcdbf6ecf3ea5cfb41c558f4821c16a9d6691a4e51641cf — https://content.naic.org/sites/default/files/cipr-jir-2023-3.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-067.md

@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:28df38abbf95db0b5b82e9984ed7e47fa6c3959cd14fbb5b46dc39b7d7632d97
+  content_hash: sha256:7625167d0b84e6737adfe57a4750d63fdd137d03333a9be3bfe98007aea94d83
   sources:
     - "IFRS Foundation, IFRS S1 summary page, sha256:f61853bbb2b92056c3aa29a58e11bb6384efec4fdf32b65ea3a7eed2e2208d37 — https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/"
     - "Global Reporting Initiative, Universal Standards, sha256:a611b196c35a22806a0aaf65aeba82916dcf09ee39ea08692276235ba2aa4c16 — https://www.globalreporting.org/standards/standards-development/universal-standards/"
@@ -55,4 +55,4 @@ Give the arguments against, and recommend what the fund should do.
 
 **A reasonable recommendation:** use the reports with care. Give more weight to figures that are measured the same way each year and reviewed by an outside firm. Compare a company with its own past, check its claims against fines and news, and ask companies in the fund's largest holdings about gaps.
 
-Source: Actuarial Notes, *Sustainability Reporting*.
+Source: IFRS Foundation, [IFRS S1 summary page](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/); Global Reporting Initiative, [Universal Standards](https://www.globalreporting.org/standards/standards-development/universal-standards/); IFRS Foundation, [Jurisdictional snapshot: Canada](https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-snapshots/canada-ifrs-snapshot.pdf); Actuarial Notes, *Sustainability Reporting*.

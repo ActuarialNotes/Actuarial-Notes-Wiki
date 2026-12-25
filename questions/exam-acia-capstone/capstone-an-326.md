@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Modigliani-Miller+Theorem
 points: 7
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:b6490c6b5f1741f21b8dd1b612e7a8c101672519a1fa14b5a999734340547604
+  content_hash: sha256:b91f3384c6a7350f08612a2d509c284b8265815b5c90982086972cfb26891d14
   sources:
     - "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
     - "Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), https://www.nber.org/papers/w6145"
@@ -65,9 +65,9 @@ Give two direct and two indirect costs that could make up the \$150 million.
 
 Direct costs, any two of:
 
-- fees of lawyers, accountants and a trustee
+- fees of lawyers and accountants
+- fees of a trustee
 - court costs
-- losses from selling assets in a hurry
 
 Indirect costs, any two of:
 
@@ -75,6 +75,7 @@ Indirect costs, any two of:
 - suppliers who ask for cash
 - skilled staff who resign
 - good projects dropped for lack of money, or poor risky ones taken
+- assets sold in a hurry for less than they are worth
 
 ## Part c (2 points)
 
@@ -87,4 +88,4 @@ It would be higher.
 - Buildings can be sold to others for close to their value, so less is lost in distress. A research team may leave, and unfinished patents are worth little to another owner.
 - With a smaller cost if distress happens, the expected cost rises more slowly with debt. The tax saving is worth pursuing further.
 
-Source: Damodaran, *Dealing with Distress in Valuation* (https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf); Actuarial Notes, *Financial Distress*.
+Source: Damodaran, *Dealing with Distress in Valuation* (https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf); Andrade and Kaplan, *How Costly is Financial (not Economic) Distress?* (NBER working paper 6145, 1997) (https://www.nber.org/papers/w6145); Actuarial Notes, *Financial Distress*.

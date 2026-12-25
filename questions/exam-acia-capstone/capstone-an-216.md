@@ -12,11 +12,11 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:33fe52800447fe5be0d26cb22c8c6a7cf5da9a6fb5502fcd82a0cefdf15605a5
+  content_hash: sha256:0daab7ad80a18c7752166cfb51eb9e0b7068267168d030d587e6a0120b5cd39b
   sources:
     - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
     - "IAS 7, direct and indirect methods, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
@@ -44,4 +44,4 @@ Depreciation spreads the cost of equipment over the years that use it. The cash 
 - **C** uses cash and reduces a liability. The cost was an expense last year, when the goods were sold.
 - **D** raises cash and reduces an asset. The sale was income last year.
 
-Source: Actuarial Notes, *Income Statement*.
+Source: IAS 1 and IAS 7, as adopted in [Commission Regulation (EU) 2023/1803, consolidated 30 July 2025](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730); Actuarial Notes, *Income Statement*.

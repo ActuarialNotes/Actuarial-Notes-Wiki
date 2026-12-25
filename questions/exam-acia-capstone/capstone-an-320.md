@@ -12,11 +12,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:3429018eff08a6eb4673453461886d20853ddf5ca660ab88fbe0b71386a2b968
+  content_hash: sha256:c4e39427700eb8ac3de2304a91adcb01c13166868aa32c07536b04d29f49d0f4
   sources:
     - "Actuarial reasoning only; no published source opened"
   open_findings: 1
@@ -43,4 +43,4 @@ A retailer is short of cash for two separate needs. It is building a warehouse t
 - **C**: This has the two needs the wrong way round.
 - **E**: Trade credit may suit the stock, but the bank could decline to renew the line of credit long before the warehouse has paid for itself.
 
-Source: Actuarial Notes, *Short-Term Financing* and *Long-Term Debt*.
+Source: Dawson, *Terms of Endurement*, Entrepreneur (2000) (https://www.entrepreneur.com/business-news/business-build-your-business-terms-of-endurement/28018); Chase, *Business line of credit vs. loan* (https://www.chase.com/business/knowledge-center/grow/business-loan-vs-line-of-credit); Actuarial Notes, *Short-Term Financing* and *Long-Term Debt*.

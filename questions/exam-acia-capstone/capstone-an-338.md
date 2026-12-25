@@ -13,11 +13,11 @@ wiki_link:
 answer: "1C 2E 3A 4D"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:ca71c1ee65734bd0fb15a8a9e33006308175fa3f62e35ef9e96722b35814d55b
+  content_hash: sha256:53d23866ca91e8595d41a0cf0dbad4c3fa0e14732397a0915164e3a8aedc58d1
   sources:
     - "SOA, Exam IFM Derivatives Sample Questions and Solutions, https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf"
   open_findings: 1
@@ -52,4 +52,4 @@ Match each position on a share to its payoff at expiry, before any premiums. $S$
 
 Payoff B belongs to the holder of a call. The premium that each writer received isn't part of the payoff.
 
-Source: Actuarial Notes, *Short Selling* and *Payoff*.
+Source: SOA, *Exam IFM Derivatives Sample Questions and Solutions* (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf); Actuarial Notes, *Short Selling* and *Payoff*.

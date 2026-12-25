@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Supply+and+Demand
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7894d46bb9dc3f12085bedeefde1af84975fc9158032e472fcc1cee046693c5d
+  content_hash: sha256:f344fadc339e1dd04bbd15f74a2fcc911993fa7e05d7b9cc1cf59a5d024a9ee5
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.13, sha256:60634ff56bed12a8545042d746d79b6ef7e6a462dbff6bba2b972d1687274c87 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-13-price-controls.html"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 10: Welfare Economics, sha256:fe02940574c77dc2c49f9f57f264f63bfc7dec51954c0f8bffa30ebbd6966d81 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec10.pdf"
@@ -58,4 +58,4 @@ Evaluate the policy. Say who gains and who loses, and suggest one alternative.
 
 A good answer weighs quick relief for current tenants against fewer apartments later.
 
-Source: Actuarial Notes, *Supply and Demand*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Microeconomics, s. 8.13](https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-13-price-controls.html); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 10: Welfare Economics](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec10.pdf); Actuarial Notes, *Supply and Demand*. The figures are invented for the question.

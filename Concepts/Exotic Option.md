@@ -2,11 +2,11 @@
 aliases:
   - Asian Option
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:06e79e6a5c02d789800f5b201fc6151a560e90d64ded7132501d74147360e8fa
+  content_hash: sha256:44532fef4b67d83ccdfe8643677f8e22850f93ac5d1ad7e9e945b9dea6dbe204
   sources:
     - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
     - "Bionic Turtle, slides on Hull, Exotic Options, https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf"
@@ -15,7 +15,7 @@ verification:
   open_critical: 0
   log: .verify/Concepts/Exotic Option.md
 ---
-An **Exotic Option** is any option whose terms differ from those of a plain [[European Option|European]] or American call or put. Its payoff may depend on the path of the underlying price and not only its final value, on more than one exercise decision, or on a fixed cash amount. Exotics are mostly traded over the counter, written to fit a client's exposure, and many of them sit inside insurance and [[Structured Product|structured products]].
+An **Exotic Option** is any option whose terms differ from those of a plain [[European Option|European]] or American call or put. Its payoff may depend on the path of the underlying price and not only its final value, on more than one exercise decision, or on a fixed cash amount. Exotics are mostly traded over the counter, written to fit a client's exposure. Similar options are built into insurance contracts.
 
 Each exotic is priced against the regular option by what the holder gains or gives up. A barrier option and an Asian option are cheaper than the regular option, while a lookback is dearer and a chooser is dearer than either a call or a put alone.
 
@@ -25,7 +25,7 @@ A European option can be exercised only at expiry $T$, an American option at any
 
 ## Chooser option
 
-The holder of a chooser decides at a time $t_1 < T$ whether the option is a call or a put. By [[Put-Call Parity|put-call parity]], the value at $t_1$ is the call plus a put on the shortfall, so a chooser is a package of a call expiring at $T$ and a put expiring at $t_1$.
+The holder of a chooser decides at a time $t_1 < T$ whether the option is a call or a put. By [[Put-Call Parity|put-call parity]], the larger of the two values at $t_1$ equals the call plus the payoff of a put with strike $Ke^{-(r-q)(T-t_1)}$. A chooser is therefore a package of a call with strike $K$ expiring at $T$ and $e^{-q(T-t_1)}$ of those puts expiring at $t_1$, where $q$ is the dividend yield.
 
 ## Barrier option
 
@@ -44,7 +44,7 @@ The parity holds only when the two barrier options have the same barrier, strike
 > > [!answer]-
 > > - If the price touches 85, the knock-out dies and the knock-in comes alive. If it does not, the reverse happens, so together they pay what the regular call pays.
 > > - $c_{\text{di}} = c - c_{\text{do}} = 11.84 - 10.58 = 1.26$.
-> > - The down-and-in call is worth about $\$1.26$, which matches the closed-form value of $\$1.25$ to rounding.
+> > - The down-and-in call is worth about $\$1.26$, or $\$1.25$ when the two prices are not rounded first.
 > > - It is cheap because the price must first fall 15% to activate it and must then recover above $\$100$ by expiry to pay anything.
 
 ## Binary option
@@ -73,7 +73,7 @@ With $S_{t_i}$ the prices on the $n$ averaging dates, the arithmetic average is
 
 > $$\bar{S} = \frac{1}{n}\sum_{i=1}^{n} S_{t_i}$$
 
-The average uses only the stated observation dates, so including the starting price $S_0$ when the contract does not changes the payoff. An average-strike call pays $(S_T - \bar{S})^+$. The average is less volatile than the final price, so an Asian option is cheaper than the European. The geometric average of lognormal prices is lognormal, which gives a closed form, while the arithmetic average needs an approximation or simulation.
+The average uses only the stated observation dates, so including the starting price $S_0$ when the contract does not changes the payoff. An average-strike call pays $(S_T - \bar{S})^+$. The average is less volatile than the final price, so an Asian option is cheaper than the European. The geometric average of lognormal prices is lognormal, which gives a [closed form](https://kennthng.github.io/assets/notes/5636/Ch3%20Asian%20Options.pdf). The arithmetic average has none, so its price is found numerically.
 
 > [!example]- What do an average-price call, an average-strike call and a European call pay on this path? {Example}
 > A one-year call on an index has $K = 100$, and the average is taken over the quarterly closing prices. The prices at the four quarter-ends turn out to be 104, 110, 97 and 115.

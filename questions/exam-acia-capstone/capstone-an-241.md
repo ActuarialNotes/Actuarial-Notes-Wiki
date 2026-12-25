@@ -12,11 +12,11 @@ wiki_link:
 answer: "1D 2A 3C 4B"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6b12e4f5ea2742c95614d5b77d57ff6fec830da9c9c9cd9bca122bcf70cce863
+  content_hash: sha256:2958dc707bf695ded8c2266848a8c18d5391b6f879394c2044a725e70d7acc33
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 7: Competition I, sha256:4d617804fe3eec66b45aa24e2a4ddd0ec49c2469cd857be98412f44eb1592878 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 12: Monopoly II, sha256:aa5865fe6b59b5f3647b67d7f91642fe477e7c384fe1b1a99ff27e0150c69823 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf"
@@ -52,4 +52,4 @@ Match each market to the structure that describes it best.
 
 **Item 4: B.** The product is identical and no farm is large enough to move the price.
 
-Source: Actuarial Notes, *Imperfect Competition*, *Perfect Competition*.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 7: Competition I](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 12: Monopoly II](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 13: Oligopoly](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec13.pdf); Actuarial Notes, *Imperfect Competition*, *Perfect Competition*.

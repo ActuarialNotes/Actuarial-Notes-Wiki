@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Balance+of+Payments
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3d66fd8c0d718cbf395ad2aa4e57b3f2b04e28b947b1895856ab946f3eede46c
+  content_hash: sha256:6f2e029fca30740a5f38f5456d8c5124fc40bd59ea6524b8f5e2a939dd079b6d
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.4, sha256:b31ff6ac9eb70ffa01e4711309420a4037d857f0059d3fffcb4b3d78682a5f9e — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-04-interpreting-gdp.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 1.3, sha256:2d7f2ce265929ddfc0e1345833eb12850f17168f78f237b3026f0d92ec8e715a — https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html"
@@ -74,4 +74,4 @@ The data don't support a clear winner. A leads in total growth, jobs and public 
 
 Useful further information, any two: the level of GDP per person at purchasing power parity, how income is shared, whether A's foreign borrowing pays for investment or consumption, the age of each population, and results over a longer period.
 
-Source: Actuarial Notes, *Gross Domestic Product*, *Price Inflation*, *Unemployment*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.4](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-04-interpreting-gdp.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 1.3](https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html); Reserve Bank of Australia, [Explainer: Causes of Inflation](https://www.rba.gov.au/education/resources/explainers/causes-of-inflation.html); Reserve Bank of Australia, [Explainer: The Balance of Payments](https://www.rba.gov.au/education/resources/explainers/the-balance-of-payments.html); Actuarial Notes, *Gross Domestic Product*, *Price Inflation*, *Unemployment*. The figures are invented for the question.

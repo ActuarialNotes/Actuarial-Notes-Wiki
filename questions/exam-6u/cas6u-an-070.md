@@ -13,12 +13,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:64de203c3ec169dcc9923d82beb8121d543f5b4049b76496c2d29c03e355137c
-  sources: []
+  sources:
+    - "Klann, Reinsurance Commutation (CAS), pp. 6 to 8, sha256:241b38316fff3c862305dd389852ac192e851252c966f5a73072e7c1f8122492 — https://www.casact.org/sites/default/files/2021-03/6U_Klann.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-070.md

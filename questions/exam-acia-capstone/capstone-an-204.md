@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Corporate+Taxation
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9865c942b0a08e2822e9d16ec92be4b078dab692b65748ec57d1671511976dde
+  content_hash: sha256:edd3066ed688093b6ab87f5b8d783f88360cb6e9ec19a27a0d80b150fe62287b
   sources:
     - "Canada Revenue Agency, T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends (read for this vault's Taxation of Investments page) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html"
     - "PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination"
@@ -70,4 +70,4 @@ The manager of the pension fund says a preferred share is a good holding for the
 
 The statement is wrong for this fund. The advantage of a dividend belongs to a taxable holder, who can deduct it or claim a credit. Taxable investors accept a lower yield for that advantage, which is why the preferred share yields 4.2% against 5.0% on the bond at equal risk. The fund would give up 0.8 percentage points a year for a tax benefit it can't use. The share could still have a place for another reason, such as diversification.
 
-Source: Actuarial Notes, *Taxation of Investments*. The yields and the individual's rates are invented for the question.
+Source: Canada Revenue Agency, [T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html); PwC Tax Summaries, [Canada: Income determination, dividend income and capital gains](https://taxsummaries.pwc.com/canada/corporate/income-determination); Actuarial Notes, *Taxation of Investments*. The yields and the individual's rates are invented for the question.

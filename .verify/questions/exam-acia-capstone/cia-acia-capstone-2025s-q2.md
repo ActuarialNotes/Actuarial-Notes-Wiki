@@ -41,3 +41,31 @@ created: 2026-12-25
 - status_set: in_review
 - checks_run: The words match the CIA's PDFs, and every figure in the tables is in the published workbook. Prices, deltas, gammas and the hedge in d recalculated: 33.83, -25.63, -17.26, 31.23 and 18.10, net 40.27, fees 12.18, total 52.45. The prices in e are 0.21 and 0.90. The second bullet of the note on a is wrong, so the file waits for that change.
 - sources_checked: CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The bullet is gone, and the drift is worked out with 0.0129 and 0.0448. Recalculated from the 120 prices: 0.012939, 0.044821 and a drift of -0.0047.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The memo now expects shares traded to rise by less than the volatility. A simulation of 100,000 paths gives 0.51 shares at 4.48% and 0.65 at 10%.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The question and the answers compared with the CIA's PDFs in code: the words match. Every figure in the tables is in the published workbook. Recalculated: monthly deviation 0.012939, volatility 0.0448, drift -0.0047, and prices of 0.21 and 0.90. The note on a no longer calls the volatility wrong.
+- sources_checked: CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622

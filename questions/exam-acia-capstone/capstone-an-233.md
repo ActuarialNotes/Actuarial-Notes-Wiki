@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Imperfect+Competition
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b474a422a7c379b334dca0e12eec13b52a9a5093a38792e23bfbe4e85264f092
+  content_hash: sha256:3843978b28da3292acd530d0696510e0f230dbb303895f9c42f61891057e155a
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 11: Monopoly I, sha256:27d1d5b4b66c8524687e7e2d62261c4ca05427b1e1832e86ae2fc4c0d3cd02bf — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf"
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.6, sha256:b440e4654eae443963727011e0ca6ebca2bc6199636602421b265e949c0f624e — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-06-maximize-profit.html"
@@ -56,4 +56,4 @@ The finance director wants to add \$6 to both prices because the firm's office r
 
 Rent is a fixed cost. It doesn't change with the number of users, so it doesn't change marginal cost or the best prices. A higher price would lose customers and lower the profit that helps to pay the rent. The rent matters to a different question, whether the product is worth offering at all.
 
-Source: Actuarial Notes, *Pricing Strategy*, *Elasticity*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 11: Monopoly I](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf); CORE Econ, [The Economy 2.0: Microeconomics, s. 7.6](https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-06-maximize-profit.html); CORE Econ, [The Economy 2.0: Microeconomics, s. 7.5](https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-05-demand-elasticity-revenue.html); Actuarial Notes, *Pricing Strategy*, *Elasticity*. The figures are invented for the question.

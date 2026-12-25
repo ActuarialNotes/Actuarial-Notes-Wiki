@@ -11,14 +11,14 @@ wiki_link:
   - Concepts/Black's+Model
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:c52bfd5fdfe4995098b1ff4a205458e4f242b87b946f7ca37eaa78775235fe85
   sources:
     - "Haugh, Market Models, sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — http://www.columbia.edu/~mh2078/market_models.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-215.md
 ---

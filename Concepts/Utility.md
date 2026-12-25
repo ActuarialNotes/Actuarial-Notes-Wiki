@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ae5f3463a3396e009b347aac921bf51076c32e8e0c8a11764376e7cfbe322c96
+  content_hash: sha256:7a582788d638114425ee074b683a5fbaa84dd4b40fc092452d9d0ae442e443f4
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 2: Preferences and Utility, sha256:9bb690e9f1fc931fa585c395bc2bdca87c37bad0cf3144222fbf6056403233ef — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 3: Budget Constraints, sha256:14abcbac7f4598eef89f11f76751c95b35159eefcfec6c7ca885a2541d56302d — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf"
@@ -15,7 +15,7 @@ verification:
   log: .verify/Concepts/Utility.md
 ---
 
-A **Utility** is a number that measures how much a person values a bundle of goods or an amount of wealth, with a higher number for a preferred choice. Economists use it to describe what a consumer chooses. When there is no risk, only the ranking matters: a utility of 20 is preferred to a utility of 10, and it doesn't mean twice as good.
+**Utility** is a number that measures how much a person values a bundle of goods or an amount of wealth, with a higher number for a preferred choice. Economists use it to describe what a consumer chooses. When there is no risk, only the ranking matters: a utility of 20 is preferred to a utility of 10, and it doesn't mean twice as good.
 
 The extra utility from one more unit of a good is its **marginal utility**, which is
 

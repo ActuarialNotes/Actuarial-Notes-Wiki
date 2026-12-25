@@ -13,15 +13,15 @@ wiki_link:
   - Concepts/Capital+Available
 points: 5
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:15d72cd2efadc055c907877bcffb0871c4d087396de978d654f45e128892b773
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.20; sample solutions p.16; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "Life Insurance Capital Adequacy Test (2025) – Chapter 1 Overview and General Requirements - Office of the Superintendent of Financial Institutions, sections 1.1.1 and 1.2, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q11.md
 ---

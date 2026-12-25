@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Perfect+Competition
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:edb652fd14c2bced8058350f88f32e7b0617e9d08df3113088587f4f6324991e
+  content_hash: sha256:2166e1adf993c1fcea90319454e3474f93b7248638f1009fa171cc4469f50bd7
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 11: Monopoly I, sha256:27d1d5b4b66c8524687e7e2d62261c4ca05427b1e1832e86ae2fc4c0d3cd02bf — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 12: Monopoly II, sha256:aa5865fe6b59b5f3647b67d7f91642fe477e7c384fe1b1a99ff27e0150c69823 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf"
@@ -59,4 +59,4 @@ A politician proposes to set the price at \$30 by law. Assess the proposal.
 
 A good answer finds that the monopoly price has a real cost and that \$30 is too low without other funding.
 
-Source: Actuarial Notes, *Imperfect Competition*, *Perfect Competition*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 11: Monopoly I](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 12: Monopoly II](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf); Actuarial Notes, *Imperfect Competition*, *Perfect Competition*. The figures are invented for the question.

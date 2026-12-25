@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:c678d86d6d157f30cf558c2644678fc3e50f646dc3f6a5f24aa81e0fd2c245e8
+  content_hash: sha256:18be8b3f04ce7aee0316e0a3a860996943654bbf0e77c0d3d5dfe5d729789be5
   sources:
     - "Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), https://www.nber.org/papers/w6145"
     - "Damodaran, Valuing Distressed and Declining Companies, https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
@@ -29,13 +29,13 @@ verification:
 | Cost | Kind | Example |
 | :--- | :--- | :--- |
 | Legal, accounting and court fees | Direct | Lawyers and a trustee paid during a bankruptcy |
-| Assets sold cheaply | Direct | A fleet sold in a hurry for less than it is worth in use |
 | Lost sales | Indirect | Customers don't buy a car whose maker may not honour the warranty |
 | Harder terms from suppliers | Indirect | Suppliers ask for cash on delivery |
 | Lost staff | Indirect | Skilled employees leave for safer employers |
 | Poor investment decisions | Indirect | Good projects are turned down for lack of money |
+| Assets sold cheaply | Indirect | A fleet sold in a hurry for less than it is worth in use |
 
-The indirect costs are harder to measure and are often much larger. Andrade and Kaplan (1998) studied highly leveraged companies that became distressed and put the cost at 10% to 23% of the company's value.
+The indirect costs are harder to measure and are often much larger. Andrade and Kaplan (1998) studied highly leveraged companies that became distressed and put the cost at 10% to 20% of the company's value.
 
 The costs are highest when customers rely on the company's future, as they do on an insurer's or an airline's, or when its assets are worth little to anyone else. A property company can sell its buildings for close to their value, so distress costs it less.
 

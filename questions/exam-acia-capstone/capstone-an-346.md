@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Derivative+Instrument
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:5dd887d48a085cde38d2f3a239f7d0148533f8ae5c76176d2d881697f2249df0
+  content_hash: sha256:7f6f46aa5605b4a4753281a652dffcb70ce17daecb4acde15e51bc9140f54c58
   sources:
     - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
   open_findings: 1
@@ -62,4 +62,4 @@ Any two of:
 - **Quantity risk.** The claims or the annuity payments may differ from the amounts hedged.
 - **Rollover risk.** A hedge shorter than the liability has to be renewed at prices not known today.
 
-Source: Actuarial Notes, *Hedging* and *Derivative Instrument*.
+Source: Bean, *Actuarial Applications of Options and Other Financial Derivatives* (SOA IFM-22-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf); Actuarial Notes, *Hedging* and *Derivative Instrument*.

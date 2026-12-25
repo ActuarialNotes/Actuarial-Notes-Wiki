@@ -11,14 +11,14 @@ wiki_link:
   - Concepts/Risk-Based+Capital
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:a0ea2fc903f45860267b14c3eb7ccc9e5b9e0bc9d4a39a85bce4af1a5601ae33
   sources:
     - "NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR030 and LR031, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-024.md
 ---

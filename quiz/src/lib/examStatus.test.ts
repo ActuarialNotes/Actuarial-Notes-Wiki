@@ -45,7 +45,7 @@ describe('examStatus', () => {
     for (const id of ['6U', 'F3BNK', 'PC-M1', 'ACIA-M2']) {
       expect(isExamInDevelopment(wikiExamIdToProgressKey(id), id)).toBe(true)
     }
-    for (const id of ['P-1', 'MAS-II', 'DISC-DA', 'DISC-RM', 'DISC-IA', '5', 'PCPA', '6C', '6I', '7', '8', '9', 'F1PC', 'F2PC', 'F3PC', 'F3ILA', 'F2ILA', 'F1ILA', 'F1GB', 'F2GB', 'F3GB', 'F3RET', 'F1RET', 'F2RET', 'F1FIE']) {
+    for (const id of ['P-1', 'MAS-II', 'DISC-DA', 'DISC-RM', 'DISC-IA', '5', 'PCPA', '6C', '6I', '7', '8', '9', 'F1PC', 'F2PC', 'F3PC', 'F3ILA', 'F2ILA', 'F1ILA', 'F1GB', 'F2GB', 'F3GB', 'F3RET', 'F1RET', 'F2RET', 'F1FIE', 'F2FIE']) {
       expect(isExamInDevelopment(wikiExamIdToProgressKey(id), id)).toBe(false)
     }
   })

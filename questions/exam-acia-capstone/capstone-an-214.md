@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Cash+Flow+Statement
 points: 10
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8f2b6dc75b8801f457ccec826cd709cd6e606858d6eb65bd72db14f54af7b2b4
+  content_hash: sha256:01977108ecd0e429bc7a9c550ad8c6f59f80ea6e07319aebf8da2a8bbfdc539d
   sources:
     - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
     - "IAS 7, direct and indirect methods, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
@@ -99,4 +99,4 @@ The two measure different things. Most of the cash, 350, came from the sharehold
 
 Trading itself brought in 54 of cash, close to the net income of 44.25. The gap comes from depreciation and unpaid bills and tax, less sales not yet collected and goods still in stock.
 
-Source: Actuarial Notes, *Income Statement*. The figures are invented for the question.
+Source: IAS 1 and IAS 7, as adopted in [Commission Regulation (EU) 2023/1803, consolidated 30 July 2025](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730); Actuarial Notes, *Income Statement*. The figures are invented for the question.

@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:799656b93689ea9fb31b2b0487d432371af3d157412ce087e787bb4c0ba08c64
+  content_hash: sha256:b0c0d6f69e4e7437904fddaaab547e576161762f259a8443b984ce197adc38ff
   sources:
     - "D'Arcy and Gorvett, Measuring the Interest Rate Sensitivity of Loss Reserves (CAS Proceedings, 2000), https://www.casact.org/sites/default/files/database/proceed_proceed00_00365.pdf"
   open_findings: 2
@@ -29,7 +29,7 @@ An insurer has assets of \$1,500 million and liabilities of \$1,200 million at m
 - B) 7.5%
 - C) 24%
 - D) 30%
-- E) 36%
+- E) 54%
 
 ## Explanation
 
@@ -40,6 +40,6 @@ An insurer has assets of \$1,500 million and liabilities of \$1,200 million at m
 - **A**: This is the fall in the assets. Surplus is one fifth of the assets, so the percentage loss is five times as large.
 - **B**: This compares the loss of \$90 million with the liabilities.
 - **C**: This multiplies 6% by the ratio of liabilities to surplus, which is 4.
-- **E**: This compares a loss on assets and one on liabilities of the same percentage as if they added up. The liabilities didn't change.
+- **E**: This adds a 6% rise in the liabilities to the 6% fall in the assets: ${}(90 + 72)/300$. The liabilities did not change.
 
-Source: Actuarial Notes, *Financial Risk*.
+Source: D'Arcy and Gorvett, *Measuring the Interest Rate Sensitivity of Loss Reserves* (CAS Proceedings, 2000) (https://www.casact.org/sites/default/files/database/proceed_proceed00_00365.pdf); Actuarial Notes, *Financial Risk*.

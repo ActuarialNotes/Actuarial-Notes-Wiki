@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bc0a7e0bd3d88c4684a223820de83cce312de2ccab7146c002275f9338f8eb85
+  content_hash: sha256:73b78304702f0f74d250b301ed0bd22abee6d714736f82e596c4eb22468308a7
   sources:
     - "Bank of Canada, Selected monetary aggregates and their components, read by WebFetch — https://www.bankofcanada.ca/rates/banking-and-financial-statistics/selected-monetary-aggregates-and-their-components-formerly-e1/"
     - "Reserve Bank of Australia, Explainer: What is Money?, sha256:c6ee2efe8e6caf6df9f1a8683db1133276f3c6e609d5d037eac258c44efc3812 — https://www.rba.gov.au/education/resources/explainers/what-is-money.html"
@@ -15,22 +15,21 @@ verification:
   log: .verify/Concepts/Money.md
 ---
 
-**Money** is anything widely accepted in payment for goods and services and in settlement of debts. It has four functions:
+**Money** is anything widely accepted in payment for goods and services and in settlement of debts. It has three functions:
 
 | Function | What it does |
 | :--- | :--- |
 | Medium of exchange | Removes the need for barter, in which each side must want what the other has |
 | Unit of account | Gives one measure for all prices |
 | Store of value | Lets people earn today and spend later |
-| Standard of deferred payment | Lets loans and contracts state what is owed in future |
 
-[[Price Inflation|Inflation]] weakens the last two. Modern money is **fiat** money: people accept it because the law and confidence in the issuer support it, and it can't be exchanged for gold.
+[[Price Inflation|Inflation]] weakens money as a store of value. Modern money is **fiat** money: people accept it because the law and confidence in the issuer support it, and it can't be exchanged for gold.
 
 Most money is bank deposits and not cash. A bank that makes a loan credits the borrower's account, which creates a deposit. Capital rules, the bank's own need for cash and the cost of funds limit how much it can lend.
 
 ## Measuring money
 
-The Bank of Canada publishes several totals. **M1+** is currency held outside banks plus chequable deposits at banks, trust companies, credit unions and similar institutions. **M1++** adds their non-chequable deposits that can be withdrawn on notice. Broader totals add other deposits.
+The Bank of Canada publishes several totals. **M1+** is currency held outside banks plus chequable deposits at banks, trust companies, credit unions and similar institutions. **M1++** adds the non-chequable deposits at banks that can be withdrawn on notice, and all non-chequable deposits at the other institutions. Broader totals add other deposits.
 
 ## Money, output and prices
 

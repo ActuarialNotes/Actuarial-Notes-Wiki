@@ -13,15 +13,15 @@ wiki_link:
   - Concepts/Investment+Benchmark
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:b34a5fd97c7e01d974578c10fc6b7927cc7dab7545b70450a191420045508418
   sources:
     - "CIA, Exam F2FIE, Fall 2025: exam paper p.6-7; sample solutions p.7; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
     - "Asset Allocation: Management Style and Performance Measurement, sections on mutual fund styles and performance measurement, sha256:3f82fa85b9e0cf9f13877d4ab87eae0cf7d6efe3e47853e635b820831a676286 — https://web.stanford.edu/~wfsharpe/art/sa/sa.htm"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q3.md
 ---

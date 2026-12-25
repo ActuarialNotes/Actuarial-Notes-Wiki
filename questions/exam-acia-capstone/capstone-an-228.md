@@ -11,11 +11,11 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f6b0c2a1a82a6b645096a2d872ae8a12dd5ba7e64ff977fdda0de61cf4c3ada6
+  content_hash: sha256:fdc17e7cecb3c2da59f6a882ced9ae4499e661c572be90834ecc55ff2028a5a6
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 2: Preferences and Utility, sha256:9bb690e9f1fc931fa585c395bc2bdca87c37bad0cf3144222fbf6056403233ef — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 3: Budget Constraints, sha256:14abcbac7f4598eef89f11f76751c95b35159eefcfec6c7ca885a2541d56302d — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf"
@@ -43,4 +43,4 @@ A dollar spent on bread adds 24 ÷ 4 = 6 units and a dollar spent on juice adds 
 - **D** gives up utility, and the budget here has no other use.
 - **E** confuses spending everything with spending it well.
 
-Source: Actuarial Notes, *Utility*.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 2: Preferences and Utility](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 3: Budget Constraints](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf); Actuarial Notes, *Utility*.

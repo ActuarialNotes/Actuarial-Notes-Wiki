@@ -70,3 +70,37 @@ created: 2026-12-25
 - run_id: 2026-12-25T21:07Z/8bca
 - date: 2026-12-25
 - note: Compared by code with the text of the PDF downloaded today (CIA, syllabus document for the ACIA Capstone Exam, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235, sha256 e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559): the ten headings and every item match word for word. All 80 links on these lines land on a page that exists, and every heading they name exists. This covers these lines only.
+
+## [C-004] A5, item 4: links for t and F tests
+- entry_type: comment
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- note: The words match the CIA's syllabus (sha256:e3e6880b, objective A5 d). The links from t to Student's t-Distribution and from F to F-Distribution are right. Only this line was checked.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:00Z/chkc2b
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The swap's market value now links to the swap page. The words still match the CIA's.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:00Z/chkc2b
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The homeowners link now opens the section on home insurance in Canada, which was read against the IBC page.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:00Z/chkc2b
+- date: 2026-12-25
+- resolves: F-003
+- status: resolved
+- note: The t and F tests are now linked, and both links open the right pages.

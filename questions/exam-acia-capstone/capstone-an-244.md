@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Gross+Domestic+Product
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d839cec8d695a73496c667ebce202ce5f30d9f05ab8fdc64c6f4bae66a28cf0d
+  content_hash: sha256:12b0a42a4e8c818baec888cc45fa87da50c14000edebdbbd67cf4fbc1d481fb0
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.2, sha256:dc07576c8a52bff882d83ae4f9999f7eb971eed1b130e6f9fa3b779b8b480de9 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.3, sha256:3fea42567f8d6b05b1e4594854c20e1ab309860c4a8209c1444523b7bfdff53c — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-03-components-of-gdp.html"
@@ -72,4 +72,4 @@ The 4.2% is growth in nominal GDP, 2,710 ÷ 2,600 - 1, and most of it is higher 
 
 GDP per person is also an average. It says nothing about how income is shared, and it leaves out unpaid work and leisure.
 
-Source: Actuarial Notes, *Gross Domestic Product*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.2](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.3](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-03-components-of-gdp.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.4](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-04-interpreting-gdp.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 4.2](https://books.core-econ.org/the-economy/macroeconomics/04-inflation-and-employment-02-measuring-the-economy-inflation.html); Actuarial Notes, *Gross Domestic Product*. The figures are invented for the question.

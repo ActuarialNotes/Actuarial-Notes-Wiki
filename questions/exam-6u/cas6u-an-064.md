@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Insurance+Governance
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:92ac7dbd595e1da9a4aee1e4452e9f6f3eb19220bba5a4dee7797f8c28bdf60f
-  sources: []
+  sources:
+    - "NAIC, Annual Financial Reporting Model Regulation (#205), Sections 14 and 15, sha256:bc18de490be114c875b8cc569f0d092560395c0206c1784349f23dcb1c0531dc — https://content.naic.org/sites/default/files/model-law-205.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-064.md

@@ -13,12 +13,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:46d6d9907baa25605c08b9e349d6af69832cffb63bece9a84f03147891ed4500
-  sources: []
+  sources:
+    - "Sarbanes-Oxley Act of 2002, Public Law 107-204, Section 404, sha256:f6666256313bbaddac941da3f5bda04645e5abaf08a6c53394eef2d26a93a127 — https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf"
+    - "NAIC, Annual Financial Reporting Model Regulation (#205), Sections 15 and 17, sha256:bc18de490be114c875b8cc569f0d092560395c0206c1784349f23dcb1c0531dc — https://content.naic.org/sites/default/files/model-law-205.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-063.md

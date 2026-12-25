@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Production+Choice
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a96dd1f40a0c30c910c35869fe9d71fb17545d807fb9ec3b57b397b1e447ab1f
+  content_hash: sha256:3732b620682a5c279a81696c96f02ada580392857d21ae7d3eefefb77920aab8
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 6: Production to Costs, sha256:bde73608805f6a5aaa7d308c7d2a6d9b4122f734cb28bcf98fdb8f26dcf70a41 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 7: Competition I, sha256:4d617804fe3eec66b45aa24e2a4ddd0ec49c2469cd857be98412f44eb1592878 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf"
@@ -54,4 +54,4 @@ The price returns to \$45 and stays there. Should the firm stay in business in t
 
 No, unless it can lower its costs. In the short run the firm produces at \$45 because the price covers its variable cost and part of its fixed cost. In the long run it can avoid the fixed cost too. At \$45 no output covers all its costs, since the best result is a loss of \$5 a day, so it should leave when its commitments end.
 
-Source: Actuarial Notes, *Production Choice*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 6: Production to Costs](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 7: Competition I](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 8: Competition II](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec8.pdf); Actuarial Notes, *Production Choice*. The figures are invented for the question.

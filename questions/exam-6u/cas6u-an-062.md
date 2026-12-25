@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Sarbanes-Oxley
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:0d6bba77f7bafab5a8e25f60edf277843c01fbfaa8d63bd8f0753c5ad8c1c8cd
-  sources: []
+  sources:
+    - "Sarbanes-Oxley Act of 2002, Public Law 107-204, Sections 302, 304 and 404, sha256:f6666256313bbaddac941da3f5bda04645e5abaf08a6c53394eef2d26a93a127 — https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-062.md

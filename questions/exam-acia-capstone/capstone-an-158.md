@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Replicating+Portfolio
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:496f688c7d80c6f1b769ed7a85f8937e12aae46c1f885de0fe3736c71f45045c
-  sources: []
+  sources:
+    - "SOA, ALTAM Sample Solutions (January 2026), questions 56 and 61, sha256:3e52f41d261382185358d31d5ce2eed38ef94578f2c04dce17a3d38b50385e90 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-158.md

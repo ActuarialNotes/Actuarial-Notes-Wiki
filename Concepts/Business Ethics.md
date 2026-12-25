@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:9f73d6c4de8536a78a130436e9292a663d2a7e893dd07752a56bcb016c8547d7
   sources:
     - "Business Ethics (Stanford Encyclopedia of Philosophy), ends and means of the firm; ethical theories; international business, sha256:5573f5fe75087c7321d2600c5b393da29c706a4b074257830a46e6f599dfc36c — https://plato.stanford.edu/entries/ethics-business/"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Business Ethics.md
 ---

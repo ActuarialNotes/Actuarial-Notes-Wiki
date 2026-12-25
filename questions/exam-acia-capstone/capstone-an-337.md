@@ -12,11 +12,11 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:a60188ee16dd80de913de7108b8cb36696d1f1f3e4229ac4232f663c6de0dbed
+  content_hash: sha256:6f6c05f3171bb1a1a8d2aacfc68a438989179433827a6277203d8765426da51e
   sources:
     - "SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
   open_findings: 1
@@ -43,4 +43,4 @@ A dealer quotes a share at \$18.20 and \$18.35. An investor wants to open a shor
 - **D**: This has half the spread as a gain. The dealer earns it, not the investor.
 - **E**: The dealer sells at the ask and buys at the bid. This would be the dealer's gain. The spread costs the investor the same whether a long or a short position is opened.
 
-Source: Actuarial Notes, *Security (Finance)* and *Short Selling*.
+Source: U.S. SEC, *Bid Price/Ask Price* (https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price); Actuarial Notes, *Security (Finance)* and *Short Selling*.

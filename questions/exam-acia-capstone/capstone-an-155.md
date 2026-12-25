@@ -13,12 +13,13 @@ wiki_link:
   - Concepts/Salary+Scale
 points: 14
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:53bd4283d077e501f79c4b4b00f15f8379e34ce46a930dd916d6afe1f28a6094
-  sources: []
+  sources:
+    - "SOA, ALTAM Sample Solutions (January 2026), questions 40 and 42, sha256:3e52f41d261382185358d31d5ce2eed38ef94578f2c04dce17a3d38b50385e90 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-155.md

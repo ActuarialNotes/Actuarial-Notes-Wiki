@@ -11,12 +11,13 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:3a71440e687333ecc838c0af68cd7641e27ab66234799a41bf0163c059842026
-  sources: []
+  sources:
+    - "Olivier, Business Math (LibreTexts), 13.4 Special Application: Mortgages, sha256:0d24d3611c7909a77ffa784d86ca176886638340f56418fafc467d0d9369b86b — https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/13%3A_Understanding_Amortization_and_its_Applications/13.04%3A_Special_Application_-_Mortgages"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-149.md

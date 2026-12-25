@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3ffa7587b333dbac25f6b50ff97d9f593da4835079ba76489bb0eae925dc988b
+  content_hash: sha256:d5e9dd7c1dbf47d99c1117ce6cf299f0556784049b68097912c7570b8bbd53d4
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 6: Production to Costs, sha256:bde73608805f6a5aaa7d308c7d2a6d9b4122f734cb28bcf98fdb8f26dcf70a41 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf"
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.3, sha256:acb6b2948ccab2223c2516b97dd2992032686573c67b247ed2e2005b0192e2c1 — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-03-large-scale-production.html"
@@ -70,4 +70,4 @@ The owner chooses the large oven because its expected cost is lower. Give the ca
 
 **Advice:** start small if a second oven can be added at a similar cost, or if a weak year would threaten the business. Choose the large oven if there is good evidence of high demand, such as signed orders.
 
-Source: Actuarial Notes, *Production Choice*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 6: Production to Costs](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf); CORE Econ, [The Economy 2.0: Microeconomics, s. 7.3](https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-03-large-scale-production.html); Actuarial Notes, *Production Choice*. The figures are invented for the question.

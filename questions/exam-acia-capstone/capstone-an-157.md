@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Universal+Life+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:0ba75b60f0160eb57d75505d5a74e9a2a87302728bde0d2340b997e938cbac07
-  sources: []
+  sources:
+    - "SOA, ALTAM Sample Solutions (January 2026), questions 51 and 54, sha256:3e52f41d261382185358d31d5ce2eed38ef94578f2c04dce17a3d38b50385e90 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-157.md

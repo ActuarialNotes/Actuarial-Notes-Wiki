@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Corporate+Taxation
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:19c54e9ab35ea1ec0bed81c28dbc257e26a36285872b02e62563d47d882596ea
+  content_hash: sha256:aad704fcdeb302ad744c4fea074cdd749239640e83bee16b6416dbf77d265d22
   sources:
     - "https://www.bdc.ca/en/articles-tools/start-buy-business/start-business/how-choose-your-business-structure"
     - "https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/starting-a-business/choosing-your-business-structure"
@@ -59,7 +59,7 @@ A limited partnership could also protect investors, but at least one general par
 
 ## Part c (2 points)
 
-Once it is profitable, the corporation earns \$150,000 before tax. Its tax rate is 12%, and it pays all that is left as a dividend, which is taxed at 30% in the owners' hands. Compare what the owners keep with a partnership whose partners pay 42% on the profit. Explain what would change the comparison.
+Once it is profitable, the corporation earns \$150,000 before tax. For illustration, take its tax rate as 12% and suppose it pays all that is left as a dividend, taxed at 30% in the owners' hands. Compare what the owners keep with a partnership whose partners pay 42% on the profit. Explain what would change the comparison.
 
 ### Answer
 \$92,400 from the corporation and \$87,000 from the partnership
@@ -68,6 +68,6 @@ Once it is profitable, the corporation earns \$150,000 before tax. Its tax rate 
 
 - The corporation pays \$18,000 and distributes \$132,000. After 30% the owners keep \$92,400, an overall rate of 38.4%.
 - The partners keep ${}150{,}000(1 - 0.42) = \$87{,}000$.
-- The corporation does better by \$5,400 with these rates. The advantage would be larger if some of the profit stayed in the company, because the tax on the dividend is then put off. It would shrink or reverse at a higher corporate or dividend rate. The costs of running a corporation also count against it.
+- The corporation does better by \$5,400 with these illustrative rates. The advantage would be larger if some of the profit stayed in the company, because the tax on the dividend is then put off. It would shrink or reverse at a higher corporate or dividend rate. The costs of running a corporation also count against it.
 
 Source: Government of British Columbia, *Choosing your business structure* (https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/starting-a-business/choosing-your-business-structure); BDC, *How to choose your business structure* (https://www.bdc.ca/en/articles-tools/start-buy-business/start-business/how-choose-your-business-structure).

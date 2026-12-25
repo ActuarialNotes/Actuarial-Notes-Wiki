@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Expected+Value
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:e5752cfadd51a9972b51a670b4d567a5e75b5f646d31a976667008649452fbb9
+  content_hash: sha256:48d5a6dbd118167ece33f68687963d069f001b93ae056ada248890f47a07c3f6
   sources:
     - "Cudina, solutions to McDonald chapter 18, question 18.9, https://web.ma.utexas.edu/users/mcudina/Solns/Chapter18.pdf"
   open_findings: 1
@@ -70,4 +70,4 @@ $$E(S_2 \mid S_2 > 50) = 40e^{0.20}\,\frac{N(\hat d_1)}{N(\hat d_2)} = 48.86 \ti
 - The expected payoff is $(69.61 - 50)(0.3949) = \$7.74$.
 - This isn't the price of the call. The price uses the risk-free rate in place of $\alpha$ and is discounted.
 
-Source: Actuarial Notes, *Lognormal Distribution* and *Black-Scholes Model*.
+Source: Cudina, solutions to McDonald, *Derivatives Markets*, chapter 18, question 18.9 (https://web.ma.utexas.edu/users/mcudina/Solns/Chapter18.pdf); Actuarial Notes, *Lognormal Distribution* and *Black-Scholes Model*.

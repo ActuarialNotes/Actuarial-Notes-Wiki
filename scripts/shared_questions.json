@@ -759,7 +759,8 @@
     "objective": "United States Laws and Regulations",
     "concepts": [
      "Mass Tort",
-     "Asbestos"
+     "Asbestos",
+     "Latent Liability"
     ]
    },
    "gi201-gifreu-2021f-q18": {
@@ -779,7 +780,8 @@
     "objective": "United States Laws and Regulations",
     "concepts": [
      "Mass Tort",
-     "Asbestos"
+     "Asbestos",
+     "Latent Liability"
     ]
    },
    "gi302-2026jul-q1": {
@@ -881,18 +883,85 @@
      "Statement of Actuarial Opinion"
     ]
    },
-   "gi302-2026jul-q3": {
-    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
-    "concepts": [
-     "Actuarial Standards of Practice",
-     "Statement of Actuarial Opinion"
-    ]
-   },
    "cas6i-an-029": {
     "objective": "Reinsurance Accounting Principles",
     "concepts": [
      "Insurer",
      "Financial Health"
+    ]
+   },
+   "gi302-gifreu-2024s-q3": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "National Association of Insurance Commissioners"
+    ]
+   },
+   "gi302-an-026": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "American Academy of Actuaries"
+    ]
+   },
+   "gi302-an-027": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "American Academy of Actuaries",
+     "Professional Responsibilities of the Actuary"
+    ]
+   },
+   "gi302-an-028": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Actuarial Standards of Practice",
+     "American Academy of Actuaries"
+    ]
+   },
+   "gi101-an-001": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Professional Responsibilities of the Actuary"
+    ]
+   },
+   "gi101-an-003": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Professional Responsibilities of the Actuary"
+    ]
+   },
+   "gi302-an-023": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "gi302-an-024": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "gi302-an-025": {
+    "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
+    "concepts": [
+     "Financial Reporting"
+    ]
+   },
+   "gi201-an-022": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Captive Insurance Company"
+    ]
+   },
+   "gi201-an-023": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Captive Insurance Company"
+    ]
+   },
+   "gi201-gifreu-2021f-q21": {
+    "objective": "United States Laws and Regulations",
+    "concepts": [
+     "Captive Insurance Company"
     ]
    }
   },
@@ -9688,12 +9757,6 @@
      "Elasticity"
     ]
    },
-   "f1pc-an-007": {
-    "objective": "A3. Business, economics, and finance",
-    "concepts": [
-     "Elasticity"
-    ]
-   },
    "f1ret-an-034": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -10274,7 +10337,6 @@
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Bond Price",
-     "Market Value",
      "Redemption Value",
      "Bonds",
      "Face Value",
@@ -10420,7 +10482,6 @@
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Bond Price",
-     "Market Value",
      "Redemption Value",
      "Bonds",
      "Face Value",
@@ -10478,7 +10539,6 @@
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Bond Price",
-     "Market Value",
      "Yield Rate",
      "Redemption Value",
      "Bonds",
@@ -10505,7 +10565,6 @@
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Bond Price",
-     "Market Value",
      "Yield Rate",
      "Redemption Value",
      "Bonds",

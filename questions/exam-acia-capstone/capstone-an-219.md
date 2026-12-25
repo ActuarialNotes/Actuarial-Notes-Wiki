@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Financial+Ratio
 points: 7
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b1c2d89e236b6043ea65cc603e91192ad21e59347b2774185678413274829dc0
+  content_hash: sha256:a0284b56a6ca711bf91bc20b3620adaca2ebc00788daa0ed4b57e6f270bcaad0
   sources: []
   open_findings: 0
   open_critical: 0
@@ -60,4 +60,4 @@ Costs rise by 1% of sales at both companies and prices can't be raised. Each pay
 
 A business with a thin margin and a high turnover is much more exposed to a small rise in cost, although its return on equity started at the same level.
 
-Source: Actuarial Notes, *Financial Ratio*. The figures are invented for the question.
+Source: MIT OpenCourseWare 15.511 Summer 2004, [Financial Statement Analysis](https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/3194d8a51e842fa0c43b51963aff65e8_lec8.pdf); Actuarial Notes, *Financial Ratio*. The figures are invented for the question.

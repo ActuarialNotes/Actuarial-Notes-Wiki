@@ -2,11 +2,11 @@
 aliases:
   - Derivatives Strategy
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:0aa15409af4e0d6dd530b76d756804652390f34673bcd42f2dee5287b13f2d8c
+  content_hash: sha256:c18b794c74511f185ae23de818ab2030f4d51b10da65f22e729ec79deb2eefdd
   sources:
     - "Bourse de Montreal, Short ratio call spread, https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
     - "Options Industry Council, Collar (Protective Collar), https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
@@ -34,7 +34,7 @@ A bull spread buys the lower strike and sells the higher one, using calls or put
 
 > $$(S_T - K_1)^+ - (S_T - K_2)^+$$
 
-A bull spread gains from a moderate rise, with both the gain and the loss capped. A bear spread buys the higher strike and sells the lower one, and gains from a fall. A bull call spread costs money up front, while a bull put spread brings in a premium. An [[Indexed Annuity|indexed annuity]] with a floor and a cap gives the policyholder a call spread on the index.
+A bull spread gains from a moderate rise, with both the gain and the loss capped. A bear spread buys the higher strike and sells the lower one, and gains from a fall. A bull call spread costs money up front, while a bull put spread brings in a premium. An [[Indexed Annuity|indexed annuity]] that credits the index's yearly gain up to a cap, and nothing in a bad year, gives the policyholder a call spread on the index, and insurers [hedge it with one](https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/PDFs/2022-Articles/7-15-22_FIA-Reserving-and-Capital.pdf).
 
 ## Butterfly spread
 
@@ -96,7 +96,7 @@ A straddle is a call and a put at the same strike, with payoff $|S_T - K|$, whic
 
 > $$(K_1 - S_T)^+ + (S_T - K_2)^+$$
 
-A strangle is cheaper than a straddle, but the price has to move further before it pays anything. Both are bets on high volatility, and selling them is a bet on calm markets with unlimited loss.
+A strangle is cheaper than a straddle, but the price has to move further before it pays anything. Both are bets on high volatility, and selling them is a bet on calm markets with no limit on the loss if the price rises.
 
 ## Collar
 

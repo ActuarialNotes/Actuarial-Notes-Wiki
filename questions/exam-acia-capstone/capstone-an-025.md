@@ -12,12 +12,14 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:8336122ab475a7e6c05faa5bcafba0f671bc21afe65828261a703e0afcabb44b
-  sources: []
+  sources:
+    - "scikit-learn User Guide, Common pitfalls, Data leakage, sha256:ec6550771792208784ef2a4e173d12679fa5ee114c1f8e03b21438d8b216a7f2 — https://scikit-learn.org/stable/common_pitfalls.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), chapter 11, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-025.md

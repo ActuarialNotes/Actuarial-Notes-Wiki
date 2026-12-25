@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Utility
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2abdf8c03ea81b5abc6cefa38e964501c1f5d141c325827025bc6364ff22cda2
+  content_hash: sha256:018846e7b8f3858146696b2642884ddf4f68d987e6ad2f5bb90eb9b885b0a622
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 2: Preferences and Utility, sha256:9bb690e9f1fc931fa585c395bc2bdca87c37bad0cf3144222fbf6056403233ef — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 3: Budget Constraints, sha256:14abcbac7f4598eef89f11f76751c95b35159eefcfec6c7ca885a2541d56302d — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf"
@@ -57,4 +57,4 @@ Films didn't change, although meals became dearer. Explain this with the substit
 
 For films the two effects are equal and opposite with this utility function. For meals both effects reduce the amount, from 20 to 15.
 
-Source: Actuarial Notes, *Utility*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 2: Preferences and Utility](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 3: Budget Constraints](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf); CORE Econ, [The Economy 2.0: Microeconomics, s. 3.7](https://books.core-econ.org/the-economy/microeconomics/03-scarcity-wellbeing-07-income-substitution-effects.html); Actuarial Notes, *Utility*. The figures are invented for the question.

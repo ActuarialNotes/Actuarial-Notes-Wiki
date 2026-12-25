@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Option+Trading+Strategy
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:c07ea3fa0aaf9e9372f01e94c8f5d502c1abb2def776a48f59f9663bc940a68c
+  content_hash: sha256:4569142add3d94c430d846d607a2df29990dc4bdc227d761852cecb31e9c9a95
   sources:
     - "Options Industry Council, Collar (Protective Collar), https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
     - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
@@ -69,4 +69,4 @@ The plan's liabilities would rise if interest rates fell. Explain why the collar
 - The collar's payoff depends on share prices. If rates fall, the liabilities rise in value whether or not shares move, and the collar pays nothing for that.
 - An option that gains when rates fall would help. Examples are a receiver swaption, which gives the right to receive a fixed rate, an interest rate floor or a call on long bonds. The plan has to manage its assets and liabilities together.
 
-Source: Actuarial Notes, *Funding* and *Asset-Liability Management*.
+Source: Options Industry Council, *Collar (Protective Collar)* (https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar); Bean, *Actuarial Applications of Options and Other Financial Derivatives* (SOA IFM-22-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf); Actuarial Notes, *Funding* and *Asset-Liability Management*.

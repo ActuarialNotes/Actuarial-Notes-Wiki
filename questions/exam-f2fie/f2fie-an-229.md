@@ -11,15 +11,15 @@ wiki_link:
   - Concepts/Mixture+Distribution
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:6e0fc0491ca98a027551bc88b2efabbde96e6515ed2f3fabfab20362a3888bc5
   sources:
     - "Brigo, The general mixture-diffusion SDE and its relationship with an uncertain-volatility option model, sha256:dc078f769dfd71d6040f81e51457998e84f6d084dc5deb04ab6bfb2cdfcf4b2b — https://arxiv.org/pdf/0812.4052"
     - "Brigo, Pisani and Rapisarda, The Multivariate Mixture Dynamics Model: Shifted dynamics and correlation skew, sha256:9bea7132f25100a3ba501db187806039cf98649ba6f16e65a5be75b33f096d3d — https://arxiv.org/pdf/1512.04741"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-229.md
 ---

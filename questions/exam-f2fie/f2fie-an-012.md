@@ -11,15 +11,15 @@ wiki_link:
   - Concepts/Business+Ethics
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:94d4dee82bace1c2f60a02083fd9ec1e76aade9ca92e38e9d717f9761406e65e
   sources:
     - "SEC, Staff Report Concerning Examinations of Select Pension Consultants (May 2005), findings and recommendations, sha256:55df7dde10848687ccf2cbc13a070d9ef1ba822e0afd443be6ad0d52d82ce194 — https://www.sec.gov/news/studies/pensionexamstudy.pdf"
     - "Popular Infomation - The Prize in Economic Sciences 2016, conditions for a contract problem, sha256:4ee02febabf2253885e8c7ca6351dfa32fa5c71e1582bca8778d9ed11234e853 — https://www.nobelprize.org/uploads/2018/06/popular-economicsciences2016.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-012.md
 ---

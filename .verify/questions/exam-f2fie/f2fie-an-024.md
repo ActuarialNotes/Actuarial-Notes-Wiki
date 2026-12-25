@@ -27,3 +27,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: The question was solved before the key was read, and the answer agrees. Every calculation was reworked in code. The sources listed were opened.
 - sources_checked: NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR030 and LR031, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f2fie-b
+- run_id: 2026-12-25T22:25Z/07b4
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The stem now tells the reader to leave out the offset.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f2fie-b
+- run_id: 2026-12-25T22:25Z/07b4
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file or in the first check. Solved from the stem before reading the key, and every figure agrees.
+- sources_checked: NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR030 and LR031, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf

@@ -3,13 +3,14 @@ aliases:
   - ISO Homeowner
   - HO
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:6a7c27c186840f7e3cc0aedad6fd5a8c91ae2a4fa9bc4f4f9f5437001a70441a
-  sources: []
-  open_findings: 0
+  sources:
+    - "Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Homeowners Policy.md
 ---

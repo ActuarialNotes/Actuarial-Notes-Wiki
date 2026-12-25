@@ -11,11 +11,11 @@ wiki_link:
 answer: "15.9|298"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:725e140040cc3fae6f61bee0e4ab0cf51f4811a5d1bb16dd91e228b2376d86bc
+  content_hash: sha256:6ff8edfcc5ac89cfebf0866cce08fb60bb13d6bcb670cef3e16579369cec1043
   sources:
     - "OpenStax, Principles of Finance, 19.2 What Is Trade Credit?, https://openstax.org/books/principles-finance/pages/19-2-what-is-trade-credit"
   open_findings: 1
@@ -37,4 +37,4 @@ $$\frac{0.015}{0.985} \times \frac{365}{35} = 15.9\%$$
 
 Using 45 days in place of 35 in the first blank gives 12.4%. The first 10 days of credit are free whether or not the discount is taken, so they don't count. The discount is worth taking whenever the bank's rate is below 15.9%.
 
-Source: Actuarial Notes, *Short-Term Financing*.
+Source: Dummies, *How to Use Financial Reports to Decide If Discount Offers Make Good Financial Sense* (https://www.dummies.com/article/business-careers-money/business/accounting/calculation-analysis/how-to-use-financial-reports-to-decide-if-discount-offers-make-good-financial-sense-157438/); U.S. Bureau of the Fiscal Service, *Formula and Calculator for Discounts* (https://fiscal.treasury.gov/payments-from-government/prompt-payment/calculator); Actuarial Notes, *Short-Term Financing*.

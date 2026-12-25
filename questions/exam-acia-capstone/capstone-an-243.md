@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:586112ea1357ef77cbcb303d11761dcf4daf6edcb487e06772ffee74f0849809
+  content_hash: sha256:e9080ac3bd8f076b4cfe54f40b4457719ff2ef23a1ec9e1f3851115ba22d91b1
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 13: Oligopoly, sha256:a4ebf1c4c44a1627f7a50c6935486b51736bd3b34e1eeb8e6bd992c12f8df712 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec13.pdf"
   open_findings: 0
@@ -49,4 +49,4 @@ If the second advertises, the first earns 30 by advertising and 20 by not. If th
 - **C** would mean choosing half the time an action that is always worse.
 - **E** gives an effect on the industry as a reason for one firm. Neither firm counts the other's loss.
 
-Source: Actuarial Notes, *Imperfect Competition*.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 13: Oligopoly](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec13.pdf); Actuarial Notes, *Imperfect Competition*.

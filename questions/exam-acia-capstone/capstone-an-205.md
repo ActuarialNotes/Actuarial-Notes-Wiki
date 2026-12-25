@@ -11,11 +11,11 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ba2e84463cc31f9e9527e901a89c2b02aa9d0a9e78cf10062769237549da5a08
+  content_hash: sha256:87b2b81ba023e9272ca9b0f23bb5746f99fb4047a65d480e2d79203935279d94
   sources:
     - "PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination"
   open_findings: 0
@@ -46,4 +46,4 @@ The answer is **C**.
 - **D** compares the two before tax.
 - **E** exchanges the two tax rates, solving for a deposit rate that would match 5.20% growth.
 
-Source: Actuarial Notes, *Taxation of Investments*.
+Source: PwC Tax Summaries, [Canada: Income determination, dividend income and capital gains](https://taxsummaries.pwc.com/canada/corporate/income-determination); Actuarial Notes, *Taxation of Investments*.

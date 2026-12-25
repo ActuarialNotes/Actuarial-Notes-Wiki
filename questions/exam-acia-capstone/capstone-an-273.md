@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6d19216abc5b43182b088fd9f212854b9fc777b83bf02f74d10584ab4a61b6e4
+  content_hash: sha256:af5bbea87667b2d8f06f4dccef163db458676f041e8293f28aa7911157d72e22
   sources:
     - "Reserve Bank of Australia, Explainer: What is Money?, sha256:c6ee2efe8e6caf6df9f1a8683db1133276f3c6e609d5d037eac258c44efc3812 — https://www.rba.gov.au/education/resources/explainers/what-is-money.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 6.5, sha256:ccdf94851240ffb2871cbc2e03d936f5f30ab54f9cc24eb603df3c4ad7ba2eeb — https://books.core-econ.org/the-economy/macroeconomics/06-financial-sector-05-introducing-money.html"
@@ -42,4 +42,4 @@ Quoting prices in U.S. dollars shows that the local currency no longer serves as
 - **C** is incomplete. It leaves out the prices quoted in dollars.
 - **E** goes too far, since people still pay with it.
 
-Source: Actuarial Notes, *Money*.
+Source: Reserve Bank of Australia, [Explainer: What is Money?](https://www.rba.gov.au/education/resources/explainers/what-is-money.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 6.5](https://books.core-econ.org/the-economy/macroeconomics/06-financial-sector-05-introducing-money.html); Actuarial Notes, *Money*.

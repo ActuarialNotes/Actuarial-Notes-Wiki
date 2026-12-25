@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Exchange+Rate
 points: 9
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1908f4927d3f1dc53109abb984d968c7fb485e05c1122daca502059627137e69
+  content_hash: sha256:12d51547e331a7faa84603f47e34ec1e5a21d3a086d7eee15f422ef91f3e8179
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.13, sha256:6d8c55487ff2a175cc26c60324427eb5e74499f58688340c8bb9222df28e250b — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-13-transmission-of-policy-decisions.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"
@@ -59,4 +59,4 @@ Explain in what sense the two policies work against each other.
 
 The central bank is trying to reduce total demand and the government is adding to it. Inflation will fall more slowly than the rate rise alone would achieve, so rates may have to go higher or stay high for longer. The mix also changes who bears the cost: private borrowers and exporters give up spending to make room for the roads.
 
-Source: Actuarial Notes, *Monetary Policy*, *Fiscal Policy*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 5.13](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-13-transmission-of-policy-decisions.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 5.14](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html); Reserve Bank of Australia, [Explainer: The Transmission of Monetary Policy](https://www.rba.gov.au/education/resources/explainers/the-transmission-of-monetary-policy.html); Actuarial Notes, *Monetary Policy*, *Fiscal Policy*. The figures are invented for the question.

@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Production+Choice
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8e7069f14b284f8e0b98e872c67e5a84bdbd681a0f40f8896d7ebdd8661ad2ac
+  content_hash: sha256:e2027d95ce330abe13da7002c79c1d59a83b4046ea96b65e2a2a31f38b793c51
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 7: Competition I, sha256:4d617804fe3eec66b45aa24e2a4ddd0ec49c2469cd857be98412f44eb1592878 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 8: Competition II, sha256:cedd0594ffbaf628a5deb81dfcbfeab8066eb41817b97b279a7126754a7f27eb — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec8.pdf"
@@ -57,4 +57,4 @@ The profit is real, and it is temporary. Nothing stops others from entering, and
 
 An investor who enters early earns a profit for a while and then a normal return on the capital. The advice is sound only if the early profit covers the cost of entry and the investor would be content with a normal return after that. A lasting advantage would need something other firms can't copy, such as lower costs.
 
-Source: Actuarial Notes, *Perfect Competition*. The figures are invented for the question.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 7: Competition I](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 8: Competition II](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec8.pdf); Actuarial Notes, *Perfect Competition*. The figures are invented for the question.

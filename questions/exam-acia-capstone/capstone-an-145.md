@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Portfolio
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:72325fcb4946255d2b910c8b8ac514638a41d3c1610ce1a45ab266503deb23b3
-  sources: []
-  open_findings: 1
+  sources:
+    - "SOA, INV 101 solutions (November 2025), question 36, p. 231, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-145.md
 ---

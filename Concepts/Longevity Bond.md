@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:884aaf2947183cc2eff58db1aeb1bcff50ed003c94685d046ebd8cef2a1b3d6d
   sources:
     - "Blake, Cairns and Dowd, Living with Mortality (2006), sections 4.2, 4.3 and 6, sha256:b929524449b1e2e5a6fabf6c1d209ae96ae1daa0c3237e582ccdc723ac2c600d — https://www.actuaries.org.uk/system/files/documents/pdf/63613baj121153-2282006blake.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Longevity Bond.md
 ---

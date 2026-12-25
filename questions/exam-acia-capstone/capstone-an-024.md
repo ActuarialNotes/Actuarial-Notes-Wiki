@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/F-Distribution
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:6feb607cbe4453967d19ea80b08797214d8feb16c9e337d07e3db32f7e4b59ac
-  sources: []
+  sources:
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, section 7.4.3.3, The ANOVA table and tests of hypotheses about means, sha256:53c4ccaa7bc94f298abfce4b9cb12846efe03f42fb762bd28e30395a216bec0c — https://www.itl.nist.gov/div898/handbook/prc/section4/prc433.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.6.7.3, Upper critical values of the F distribution, sha256:2cf86399bb62b87bf67fba30eb4d925a52db39bc54c80a8de56cce96c3176e34 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda3673.htm"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), section 3.2, formula 3.24, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-024.md

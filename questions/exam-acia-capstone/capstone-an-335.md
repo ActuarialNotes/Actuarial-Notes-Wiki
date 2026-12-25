@@ -11,11 +11,11 @@ wiki_link:
 answer: "5029.95|340.10|59.90"
 points: 3
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:c510ac7ec8349a94b9f0b6afa339b5d08dc68852255b1720c8463a9287cb7625
+  content_hash: sha256:3d9561ad8f3d02d53c495acc1caecb8552d60d6ab0d6c609c10ca2bbdd2dc678
   sources:
     - "SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
   open_findings: 1
@@ -42,4 +42,4 @@ The investor pays \${{1}} in total to buy the shares, including the commission. 
 
 A likely mistake is to buy at the bid and sell at the ask. That gives a profit of \$420.10, which is what a dealer would earn. The investor is on the other side of each trade.
 
-Source: Actuarial Notes, *Security (Finance)*.
+Source: U.S. SEC, *Bid Price/Ask Price* (https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price); Actuarial Notes, *Security (Finance)*.

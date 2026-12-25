@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Production+Choice
 points: 9
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:615b1a7119126e24f8f57ac84fdb2fef2e24a163f4c4c35e59112c626377d1f0
+  content_hash: sha256:118cce24415d562675aa1d7a1e40a5e627f7d6d88acd63449d4bb14dd624ac7d
   sources:
     - "Business Development Bank of Canada, The 5 most common pricing strategies, sha256:7d0192a4798c8238c778bf13b9727502d04782745205eebd81b7b232f788f170 — https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies"
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.3, sha256:acb6b2948ccab2223c2516b97dd2992032686573c67b247ed2e2005b0192e2c1 — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-03-large-scale-production.html"
@@ -68,4 +68,4 @@ Penetration is the better plan on these figures. A sound answer says what would 
 
 A recommendation for skimming is acceptable if it rests on doubts of this kind.
 
-Source: Actuarial Notes, *Pricing Strategy*. The figures are invented for the question.
+Source: Business Development Bank of Canada, [The 5 most common pricing strategies](https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies); CORE Econ, [The Economy 2.0: Microeconomics, s. 7.3](https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-03-large-scale-production.html); Actuarial Notes, *Pricing Strategy*. The figures are invented for the question.

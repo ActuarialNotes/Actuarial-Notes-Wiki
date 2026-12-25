@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:68dee72c76405cacdabc6adf2a0d788add902819ffbd8cd78d41e966ffac35c7
+  content_hash: sha256:445a1d8aab90ac4abf56e755c571958b5ebef20a9ef642cd30ad57028cfa6043
   sources:
     - "Statistics Canada, The Daily, 30 November 2026, Table 1, sha256:4747b2f38488ef3881a76edd06149f14f06bfba273cab33c03b619d3b9b30c59 — https://www150.statcan.gc.ca/n1/daily-quotidien/261130/t001a-eng.htm"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.2, sha256:dc07576c8a52bff882d83ae4f9999f7eb971eed1b130e6f9fa3b779b8b480de9 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html"
@@ -15,7 +15,7 @@ verification:
   log: .verify/Concepts/Gross Domestic Product.md
 ---
 
-A **Gross Domestic Product** (GDP) is the market value of all final goods and services produced in a country during a period, usually a year or a quarter. It is the most used measure of the size of an economy. Added up from what is bought, it is
+**Gross Domestic Product** (GDP) is the market value of all final goods and services produced in a country during a period, usually a year or a quarter. It is the most used measure of the size of an economy. Added up from what is bought, it is
 
 > $$\text{GDP} = C + I + G + (X - M)$$
 

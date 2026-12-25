@@ -12,11 +12,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:eb67d53980aff5fb3a7d02c7ec5e5fe8078be917452a57ac6b9196d9defaf619
+  content_hash: sha256:8cec2a210032e6fa51522bbe60291f383f4bce635ccece5fe4e8a16eb7d36911
   sources:
     - "Wang, 15.401 Lecture Notes, Chapter 7 (Portfolio Theory), https://www.its.caltech.edu/~rosentha/courses/BEM103/Readings/JWCh07.pdf"
   open_findings: 1
@@ -49,4 +49,4 @@ The first term goes to zero and the second goes to ${}0.25(0.16) = 0.04$. The st
 
 The 20% that is left is market risk. Holding assets from other classes or countries, whose returns have lower correlations with these shares, can reduce it further.
 
-Source: Actuarial Notes, *Efficient Frontier* and *Risk Diversification*.
+Source: Wang, *15.401 Lecture Notes, Chapter 7: Portfolio Theory* (https://www.its.caltech.edu/~rosentha/courses/BEM103/Readings/JWCh07.pdf); Actuarial Notes, *Efficient Frontier* and *Risk Diversification*.

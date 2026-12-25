@@ -16,15 +16,15 @@ wiki_link:
   - Concepts/Ordinary+Least+Squares
 points: 25
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk3
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:6f595edd2aece61f7dd19c37783a949facd15fe54e3237654d731806e46dd3d1
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q4.md
 ---

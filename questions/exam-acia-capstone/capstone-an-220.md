@@ -11,11 +11,11 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f5da6347e72ed9f0f3f931ec649e6f8017e7816141993216a2e500b7ed479e66
+  content_hash: sha256:8d80b4c7ae2317bbbe4cd5fec373cc065a50295be06e6236cbc8df9ec079ba68
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,4 +50,4 @@ The answer is **A**. The company is left with \$20 million of cash, so a higher 
 - **C** and **D** add the same amount to both sides, which moves a ratio above 1 towards 1.
 - **E** adds long-term money to current assets. The ratio rises, but by less than in A.
 
-Source: Actuarial Notes, *Financial Ratio*.
+Source: Business Development Bank of Canada, [4 types of financial ratios](https://www.bdc.ca/en/articles-tools/money-finance/manage-finances/financial-ratios-4-ways-assess-business); Business Development Bank of Canada, [Current ratio](https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools/current-ratio); Actuarial Notes, *Financial Ratio*.

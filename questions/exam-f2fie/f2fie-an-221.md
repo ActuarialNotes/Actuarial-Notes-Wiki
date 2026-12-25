@@ -10,16 +10,16 @@ wiki_link:
   - Concepts/Two-Factor+Gaussian+Model
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:a13403da1adbcb895278527506163add449af903bd3fc900f69601f4a8fad9fe
   sources:
     - "The Gauss2++ Model, sha256:ff9b2c04ea51f4ee4c4334e4d1ba99602ee001b5b13bddb5c8fd956b6760ec7b — https://arxiv.org/pdf/2006.08004"
     - "Sabbioni, Restelli and Prampolini, Fast Direct Calibration of Interest Rate Derivatives Pricing Models, sections 1 and 5, sha256:c0e93baf05652c77f996ecae303e97d7278a11879429aaa2e178cc5d49535a69 — https://re.public.polimi.it/retrieve/e0c31c12-a0b7-4599-e053-1705fe0aef77/3383455.3422534.pdf"
     - "Choi and Kang, How to calibrate Gaussian two-factor model using swaption, PLoS ONE 18(2) (2023), abstract and conclusion, sha256:e08c7436eccb2e7f178499c12d8849df3b00e86b7ac40e92cdc36e16ed236afa — https://scholarworks.bwise.kr/hanyang/bitstream/2021.sw.hanyang/184963/1/journal.pone.0280829.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-221.md
 ---

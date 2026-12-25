@@ -12,11 +12,11 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:274a3e472afcd2993342bb1b0becb0b5b04d6315eaf8458671b312a8691b923f
+  content_hash: sha256:5b9af460b0561c9c634c7a7f5193402c9864532ace795a66daed50ac593ab747
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 23: Taxation, sha256:8b2c9d385bbc4d69ab99da628ebffe529ad2702812895fd0e5846d42684333ab — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec23.pdf"
   open_findings: 0
@@ -42,4 +42,4 @@ The first household pays 800 ÷ 40,000 = 2.0% of its income and the second pays 
 - **B** uses the rate on purchases. The two rates of 2.0% and 1.2% of income are not equal.
 - **D** reaches the right word for a reason that has nothing to do with it.
 
-Source: Actuarial Notes, *Public Finance*.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 23: Taxation](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec23.pdf); Actuarial Notes, *Public Finance*.

@@ -11,11 +11,11 @@ wiki_link:
 answer: "B, C, E"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bad366cde9284832bf262a1f0ae662e8d20988ec6cb2b3ab5afe3f23b186fa40
+  content_hash: sha256:f1256f74ae3d59771295ef9518bdeb829677bd5460d87fde099672010daf5401
   sources:
     - "Canada Revenue Agency, T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends (read for this vault's Taxation of Investments page) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html"
     - "PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination"
@@ -45,4 +45,4 @@ Select every option that applies.
 - **A** is wrong. An allowable capital loss can be set only against taxable capital gains, of this year, the three years before or any later year.
 - **D** is wrong. A pension fund is generally exempt, and an insurer is taxed on its investment income.
 
-Source: Actuarial Notes, *Taxation of Investments*.
+Source: Canada Revenue Agency, [T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html); PwC Tax Summaries, [Canada: Income determination, dividend income and capital gains](https://taxsummaries.pwc.com/canada/corporate/income-determination); Actuarial Notes, *Taxation of Investments*.

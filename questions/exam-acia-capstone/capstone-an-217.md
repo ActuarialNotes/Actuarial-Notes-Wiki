@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Balance+Sheet
 points: 10
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:35d4e59ad305655279fed1978f99dc24dccb553ce9a9ef0c2fef207439de9f88
+  content_hash: sha256:abad5a8ae4470f8fa98b978fdea5123a3c0f068b4c717271d2cb8d20aaeb691e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -79,4 +79,4 @@ Any two, for example:
 - The age of the amounts owed by customers, and the allowance for those who won't pay.
 - Sales and profit by division, which would show where the margin fell.
 
-Source: Actuarial Notes, *Financial Ratio*, *Financial Statements*. The figures are invented for the question.
+Source: MIT OpenCourseWare 15.511 Summer 2004, [Financial Statement Analysis](https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/3194d8a51e842fa0c43b51963aff65e8_lec8.pdf); Business Development Bank of Canada, [4 types of financial ratios](https://www.bdc.ca/en/articles-tools/money-finance/manage-finances/financial-ratios-4-ways-assess-business); Actuarial Notes, *Financial Ratio*, *Financial Statements*. The figures are invented for the question.

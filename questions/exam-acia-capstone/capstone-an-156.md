@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Expenses
 points: 13
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:53ad6c4f0a16355fe6b94710885e61497ac109d527bd7eb25b1a7b511a32b864
-  sources: []
+  sources:
+    - "SOA, Exam FAM-L Sample Solutions (October 2024), sha256:68e8cc7c977cb44ab10909508a1c26d7e1cb02ccecee5761abaec1240f85d48f — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-l-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-156.md

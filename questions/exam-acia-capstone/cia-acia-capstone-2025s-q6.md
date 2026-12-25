@@ -14,15 +14,15 @@ wiki_link:
   - Concepts/Policy+Value
 points: 25
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk3
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:4d81de9c07e0b4ad83efbdce0ee0876ba26e908c6715d60ccf501c447c382753
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q6.md
 ---

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Model+Training+and+Evaluation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:c0dc9ac7b0628781ad8408ac7c056d968e3ad984dc3b06a666617e695f874ab3
-  sources: []
+  sources:
+    - "scikit-learn, Cross-validation: evaluating estimator performance, validation and test sets, sha256:bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d — https://scikit-learn.org/stable/modules/cross_validation.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-257.md

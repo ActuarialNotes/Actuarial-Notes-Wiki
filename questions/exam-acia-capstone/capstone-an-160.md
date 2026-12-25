@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Total+Return
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:77bfaff1f38255688e2837d1021786475db5697a4a2743a8c2bd4012bd12d427
-  sources: []
+  sources:
+    - "Damodaran, Historical Returns on Stocks, Bonds and Bills, sha256:127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647 — https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-160.md

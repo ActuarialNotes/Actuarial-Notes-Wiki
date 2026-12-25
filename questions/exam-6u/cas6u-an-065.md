@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/ORSA
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:26fe2fa30dc8d6c8ee3ef22dce3f8629e927dec4bda190271c5a05a1bbe02227
-  sources: []
+  sources:
+    - "NAIC, Corporate Governance Annual Disclosure Model Act (#305), Sections 1, 3, 5 and 6, sha256:8ae9cdde0ecc51884b9299b925008c5f9733e236cece540382ce551a4e98c64a — https://content.naic.org/sites/default/files/model-law-305.pdf"
+    - "NAIC, Risk Management and Own Risk and Solvency Assessment Model Act (#505), Section 2, sha256:d5df715f08b8061178f58fbf5d6aefd4b5993d845584455f0fa7eef492108798 — https://content.naic.org/sites/default/files/model-law-505.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-065.md

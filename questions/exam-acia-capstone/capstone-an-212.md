@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e0d740893d21b440ef5aba671e6431f52bd9cacd958f6926e7070c705d9a9aa6
+  content_hash: sha256:bacb4282036b8fd584c7baa7483a0d637c85dcd5030e3734c77ba9b75d18a083
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,4 +54,4 @@ It should disclose that the land is carried at its 1995 cost, that its fair valu
 
 The statement of financial position then shows a figure that can be verified, and the reader can still judge what the land might add. A lender could allow for the lower estimate, for example. Showing the range is better than one figure, because it tells the reader how uncertain the value is.
 
-Source: Actuarial Notes, *Conceptual Framework for Financial Reporting*. The figures are invented for the question.
+Source: IFRS Foundation, [*Conceptual Framework for Financial Reporting*](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html), paragraphs 2.6, 2.12 to 2.19 and 2.22; Actuarial Notes, *Conceptual Framework for Financial Reporting*. The figures are invented for the question.

@@ -11,13 +11,14 @@ wiki_link:
   - Concepts/Amortization+Schedule
 points: 10
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:09f933c51db4ddf9f7164ff76d14975608a17f95f6e5f1edfc70136c7894f4b1
-  sources: []
-  open_findings: 1
+  sources:
+    - "Olivier, Business Math (LibreTexts), 14.4 Debt Retirement and Amortization, sha256:c557c2552d31b26baea9fbbf20e20d9d90c0e5020f25f4de469a91658f370045 — https://math.libretexts.org/Bookshelves/Applied_Mathematics/Business_Math_%28Olivier%29/14%3A_Bonds_and_Sinking_Funds/14.04%3A__Debt_Retirement_and_Amortization"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-101.md
 ---

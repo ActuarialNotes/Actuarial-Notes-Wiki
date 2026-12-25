@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:362783730e53e5120c2a51f97dad5f8fba7cde9eb46c3fd27c217fe1c3fe6d0e
+  content_hash: sha256:b7d2068bde4861671c53196347f8dbd2ead3bf3b479f80ce57558bbddbf55887
   sources:
     - "Torys, Initial Public Offerings in Canada (2026), https://www.torys.com/-/media/project/zenith-tenant/zenith-site/pdf/business-law-guides/2026/initial-public-offerings-in-canada.pdf"
     - "National Instrument 45-106, consolidated to September 19, 2025, https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf"
@@ -97,8 +97,9 @@ A **private placement** is a sale of securities under an exemption from the pros
 | Minimum amount | A buyer that isn't an individual and pays at least $\$150{,}000$ in cash |
 | Family, friends and business associates | People close to those who run the business |
 | Offering memorandum | The public, with a shorter disclosure document and limits for most individuals |
+| Listed issuer financing | Any buyer, from a company already listed and reporting for at least 12 months, up to a limit on what it raises in a year |
 
-The issuer saves time and disclosure, and doesn't become a reporting issuer by using an exemption. The buyers can't freely resell the securities at first, so they ask for a higher return. Both shares and debt are sold this way. A life insurer often buys privately placed bonds to hold against long liabilities, as [[Private Debt]] describes.
+The issuer saves time and disclosure, and doesn't become a reporting issuer by using an exemption. Under most exemptions the buyers can't freely resell the securities at first, so they ask for a higher return. Both shares and debt are sold this way. A life insurer often buys privately placed bonds to hold against long liabilities, as [[Private Debt]] describes.
 
 > [!example]- Should a company raise $\$20$ million by an IPO or a private placement? {Example}
 > The company is young and growing, and it doesn't want competitors to see its accounts. Two pension funds are willing to invest.

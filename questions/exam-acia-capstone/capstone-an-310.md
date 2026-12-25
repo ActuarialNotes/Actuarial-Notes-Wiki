@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Factor+Model
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:12961b7f579162fd730d0d429264ada4c91f2802e9741c1b0959d47b8e016d34
+  content_hash: sha256:7fd8c9f5c09424a1403fda4b78df0a02419f0fa37ef8a6705947ace34a6a4c09
   sources:
     - "Kogan and Wang, 15.415x Lecture 7: Arbitrage Pricing Theory, https://courses.edx.org/assets/courseware/v1/188cac18ccf077b2bc1a5a9dae8f1f46/asset-v1:MITx+15.415.1x+3T2022+type@asset+block/Lec_07.pdf"
   open_findings: 1
@@ -64,4 +64,4 @@ Actual return 11.05%; factor surprises contributed 2.05%
 - The return was ${}7.0\% + 2.05\% + 2.0\% = 11.05\%$.
 - The 2.05% comes from factors that affect many companies, so it stays in a diversified portfolio of similar shares. The 2.0% is firm-specific, and gains and losses of that kind average out across many holdings.
 
-Source: Actuarial Notes, *Factor Model*.
+Source: Kogan and Wang, *15.415x Lecture 7: Arbitrage Pricing Theory* (https://courses.edx.org/assets/courseware/v1/188cac18ccf077b2bc1a5a9dae8f1f46/asset-v1:MITx+15.415.1x+3T2022+type@asset+block/Lec_07.pdf); Actuarial Notes, *Factor Model*.

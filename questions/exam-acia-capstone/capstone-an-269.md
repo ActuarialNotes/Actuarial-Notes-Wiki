@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Unemployment
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0385ff90d6525d0c7e5a0789449259b4fe26977ff7d562533d75d3b66ac11405
+  content_hash: sha256:7239a954a34bddeb0110138c885475ad92e351f7eaab0e4f55697e68b8f2a7ee
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 1.3, sha256:2d7f2ce265929ddfc0e1345833eb12850f17168f78f237b3026f0d92ec8e715a — https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html"
     - "Reserve Bank of Australia, Explainer: Unemployment: Its Measurement and Types, sha256:28513242fe5eea314478eea045dc1a1cb559c23133c8040e8cb032608690639a — https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html"
@@ -57,4 +57,4 @@ The government announces that its jobs policy is working. Name a better measure 
 
 The **employment rate** is a better measure, because it doesn't depend on who is looking for work. It is 6.10 ÷ 10.0 = 61.0% in both years, so no jobs were gained. The participation rate fell from 65.2% to 64.2%, which shows that people left the labour force.
 
-Source: Actuarial Notes, *Unemployment*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 1.3](https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html); Reserve Bank of Australia, [Explainer: Unemployment: Its Measurement and Types](https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html); Actuarial Notes, *Unemployment*. The figures are invented for the question.

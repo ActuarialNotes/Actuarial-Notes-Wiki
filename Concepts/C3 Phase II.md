@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:a20ec2d94ec4c62411f8055b37f5bd212ef294e9bda3c6635b7f84702851211b
   sources:
     - "NAIC, 2023 Life and Fraternal Risk-Based Capital Forecasting and Instructions, LR027, pp.81-84, sha256:a103b8f3770a10e7c7d39c20f4ee5ef6942629f956fd9864492557de15511e0a — https://www.in.gov/idoi/files/indrbclf23.pdf"
     - "NAIC, risk-based capital instructions excerpt for the C-3 field test (LR027, dated September 14, 2026), LR027, pp.5-8, sha256:0c65b7ebe22fc2a4ec3d0860b46442167b783e2f53b4d3435e8424ac88a71057 — https://content.naic.org/sites/default/files/inline-files/rbc-instructions-excerpt-for-c3-field-test-20261008.pdf"
     - "NAIC, LR027 instructions for C3 Phase II, exposure of January 29, 2026, paragraphs A to F, with the changes marked, sha256:d49a336af31a0885af76f382ef77201d4ae34bac92afe327a716352a86fbd434 — https://content.naic.org/sites/default/files/inline-files/C3P2%20updates%2020260129.pdf"
-  open_findings: 5
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/C3 Phase II.md
 ---

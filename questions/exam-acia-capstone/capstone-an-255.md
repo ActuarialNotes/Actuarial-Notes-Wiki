@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/International+Trade
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2bfd68c86d98876da89d44a923de1ce0f45733b4ee8dd6a82e1a8a2e72060fae
+  content_hash: sha256:561f25a50ebde92c390ca78f2da3d2d405cfd0d09ca0f8015ef071d8f578d0a6
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 2.3, sha256:3f374f1cf2337db9b57a48fe5adfbbe2e7235a04df671e18b7e318b3e5130e55 — https://books.core-econ.org/the-economy/microeconomics/02-technology-incentives-03-comparative-advantage.html"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 18: International Trade, sha256:442c8cee54af88a4b873edaab1231801abc4ce9a4445a77b738cf39c9e35be86 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf"
@@ -57,4 +57,4 @@ State the range of prices at which both countries gain, and who gains more near 
 
 Both gain at any price between **3 and 5 sacks for a table**. Near 3, A earns little more than its own cost, and most of the gain goes to B. Near 5, B pays almost what a table would cost it to make, and most of the gain goes to A.
 
-Source: Actuarial Notes, *International Trade*. The figures are invented for the question.
+Source: CORE Econ, [The Economy 2.0: Microeconomics, s. 2.3](https://books.core-econ.org/the-economy/microeconomics/02-technology-incentives-03-comparative-advantage.html); MIT OpenCourseWare 14.01 Fall 2023, [Lecture 18: International Trade](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec18.pdf); Actuarial Notes, *International Trade*. The figures are invented for the question.

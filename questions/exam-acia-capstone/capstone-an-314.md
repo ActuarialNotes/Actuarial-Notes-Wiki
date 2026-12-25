@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Capital+Asset+Pricing+Model
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:35f198620d34b4d55cde0cf4ad2af7b4acea0de02887ffec5ff8d2f4173ec2ab
+  content_hash: sha256:8ba9c2b81dfc6708a7e76d25eae5e88353339b4379d05b4fd3a82d05d4e25152
   sources:
     - "https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html"
     - "Franzoni, Efficient Markets Hypothesis lecture slides (USI, 2026), https://people.lu.usi.ch/franzonf/EMH%202026.pdf"
@@ -64,4 +64,4 @@ Any four of these:
 - **The incentive of the seller.** The test was chosen and shown by someone who earns a fee.
 - **Estimation error.** An excess of 1.0% a year may not be statistically different from zero.
 
-Source: Reserve Bank of Australia, *Research Discussion Paper 2000-01*, section 3 (https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html).
+Source: Reserve Bank of Australia, *Research Discussion Paper 2000-01*, section 3 (https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html); Franzoni, *Efficient Markets Hypothesis* lecture slides (USI, 2026) (https://people.lu.usi.ch/franzonf/EMH%202026.pdf).

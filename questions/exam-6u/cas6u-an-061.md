@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:f074483a0c8bb958f710f9afeb4f132f724d07c6ded82f006759176e0d99eea9
-  sources: []
+  sources:
+    - "Sarbanes-Oxley Act of 2002, Public Law 107-204, Section 201, sha256:f6666256313bbaddac941da3f5bda04645e5abaf08a6c53394eef2d26a93a127 — https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-061.md

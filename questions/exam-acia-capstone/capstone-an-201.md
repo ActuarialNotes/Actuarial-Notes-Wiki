@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Personal+Income+Tax
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:db73dfa163871bd350a95d14d0c76cc35e5acc497bc680bff196d2cdb6b4f854
+  content_hash: sha256:f91a91b6273792930ababb50d8e9cb2817a129afe17712d0d8ac5eb46eb4f253
   sources:
     - "Canada Revenue Agency, Current income tax rates, 2026 federal and Ontario brackets (modified 2026-06-25), read by WebFetch — https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
     - "Canada Revenue Agency, T4127 Payroll Deductions Formulas, 122nd edition, effective 1 January 2026, basic personal amount, read by WebFetch — https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html"
@@ -73,4 +73,4 @@ The colleague's last \$10,000 of income is taxed at 14%, so the deduction saves 
 
 A non-refundable credit is multiplied by one fixed rate, 14% for most federal credits in 2026. A credit amount of \$10,000 would save each of them \$1,400, as long as each has at least that much tax to pay.
 
-Source: Canada Revenue Agency, [*Current income tax rates*](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html), 2026; Actuarial Notes, *Personal Income Tax*. The person is invented.
+Source: Canada Revenue Agency, [*Current income tax rates*](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html), 2026; Canada Revenue Agency, [*Payroll Deductions Formulas* (T4127)](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html), 122nd edition, for the basic personal amount; Actuarial Notes, *Personal Income Tax*. The person is invented.

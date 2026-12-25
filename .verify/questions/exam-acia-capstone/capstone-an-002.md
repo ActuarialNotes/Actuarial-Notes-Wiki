@@ -27,3 +27,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Solved from the question before reading the key, and the two agree. All 210 orders were listed in code: 10 have the school first and the library later, or 0.0476.
 - sources_checked: Siegrist (randomservices.org), Combinatorial Structures, sha256:63ef90fd651593defb33d7772ecbe92f6198b6b655219a5cb726c76cdc393ccb — https://www.randomservices.org/random/foundations/Structures.html
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The question now says that two of the 7 buildings are a school and a library.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Solved before reading the key of b: all 210 orders listed in code, and 10 have the school first and the library later, or 0.0476. The new sentence is right.
+- sources_checked: Siegrist (randomservices.org), Combinatorial Structures, sha256:63ef90fd651593defb33d7772ecbe92f6198b6b655219a5cb726c76cdc393ccb — https://www.randomservices.org/random/foundations/Structures.html

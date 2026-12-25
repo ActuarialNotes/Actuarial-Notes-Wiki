@@ -12,11 +12,11 @@ wiki_link:
 answer: "1E 2A 3C 4D"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:ed760f2f240edc124bb8eea4f010c31319015e6c374fd6797a7cd1f7987cf6e6
+  content_hash: sha256:e64023d145f274bccc46bd057e42507ce378728047f768b3eaf815d253c3746f
   sources:
     - "https://chung-jiwoong.github.io/BUSS386/notes/B386_Lec13_Exotic.pdf"
     - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
@@ -54,4 +54,4 @@ A share trades at \$50 today. Over the next year its lowest price is \$42 and it
 
 The payoff of \$8 (B) belongs to a regular call with a strike of \$50.
 
-Source: Chung, *Exotic Options* lecture notes (https://chung-jiwoong.github.io/BUSS386/notes/B386_Lec13_Exotic.pdf); Actuarial Notes, *Exotic Option*.
+Source: Chung, *Exotic Options* lecture notes (https://chung-jiwoong.github.io/BUSS386/notes/B386_Lec13_Exotic.pdf); Bean, *Actuarial Applications of Options and Other Financial Derivatives* (SOA IFM-22-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf); Bionic Turtle, slides on Hull, *Exotic Options* (https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf); Beane, MTH 326 notes, chapter 5, *Exotic Options* (https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf); Actuarial Notes, *Exotic Option*.

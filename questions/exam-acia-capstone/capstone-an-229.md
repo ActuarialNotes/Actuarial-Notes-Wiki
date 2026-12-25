@@ -11,11 +11,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ca6137a6aea0c3f218c865681063370031750803d31e1549d5007f247bb860f7
+  content_hash: sha256:d6b01e669113b647df5b516b558fa89ded1988f09ed6dca849db6424b5c0fe5e
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 20: Uncertainty, sha256:fd366bcc1b613c38cc08bd8f382fca095831a2d0cbb7e8e3ffaed64ee09bbdbe — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec20.pdf"
   open_findings: 0
@@ -42,4 +42,4 @@ Expected utility without insurance is ${}0.8\sqrt{144} + 0.2\sqrt{64} = 9.6 + 1.
 - **C** is the expected loss. A risk-averse person pays more than that.
 - **E** is the full loss. Paying it would leave her as badly off as after a fire.
 
-Source: Actuarial Notes, *Utility*.
+Source: MIT OpenCourseWare 14.01 Fall 2023, [Lecture 20: Uncertainty](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec20.pdf); Actuarial Notes, *Utility*.

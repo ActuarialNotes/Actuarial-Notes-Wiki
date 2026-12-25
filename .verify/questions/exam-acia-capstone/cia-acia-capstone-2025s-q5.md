@@ -42,3 +42,31 @@ created: 2026-12-25
 - confidence: high
 - checks_run: The words match the CIA's PDFs, and every figure in the tables is in the published workbook. The service table and both valuations recalculated from the setup rates. As published: 399,402.70, up 4.82%. With uniform distribution of decrements: 107,005.65 + 292,276.34 = 399,281.99, up 18,257.51, or 4.79%. The method in a is right, and it states both readings of deaths after 60.
 - sources_checked: CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The note on b gives the strict reading. Recalculated: 106,782 + 291,567 = 398,350, up 17,325, or 4.55%.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: Each table now has its own title and row labels, and they match the published sheets.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c1b
+- run_id: 2026-12-25T22:27Z/4c22
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The question and the answers compared with the CIA's PDFs in code: the words match. Every figure in the published tables is in the published workbook. Both valuations recalculated: 399,402.70, up 4.82%, as published; 399,282, up 4.79%, with uniform distribution of decrements; 398,350, up 4.55%, with no deaths after 60.
+- sources_checked: CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663; CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622

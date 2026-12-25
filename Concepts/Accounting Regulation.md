@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:266114af3231703fe0078de821a4adb783640a7d81f95456e6fec1b7e3f74a57
+  content_hash: sha256:5f25cea0c1f5a4f987bce4f64e43ec82b4144619b8b8e33dd76c2ea679a87c3c
   sources:
     - "Canada Business Corporations Act, R.S.C. 1985, c. C-44, ss. 102, 155, 158, 160, 161, 171, saved copy of the Justice Laws XML, sha256:698d6002af7b8d69aaa5c5820fd53c4fd4e9e2d627d92cdaae0f8e54628aa1f8 — https://laws-lois.justice.gc.ca/eng/acts/C-44/"
     - "Accounting Standards Board, About, sha256:3abf56bd1a0706a349f92d230b52d46998d96f8e94937baaaad2cea902390cae — https://www.frascanada.ca/en/acsb/about"
@@ -49,7 +49,7 @@ In the United States the Financial Accounting Standards Board writes [[GAAP]].
 
 ## Securities law
 
-A company whose securities are held by the public is generally a reporting issuer. National Instrument 51-102 sets what it files and the deadlines, and National Instrument 52-107 sets the accounting principles and auditing standards those filings must meet. The rules are made by the provincial and territorial regulators, who work together as the Canadian Securities Administrators. The filings are described in [[Annual Report#Rules in the United States and Canada|Annual Report]].
+A company whose securities are held by the public is generally a reporting issuer. [National Instrument 51-102](https://www.osc.ca/sites/default/files/2025-08/ni_20230609_51-102_unofficial-consolidation.pdf) requires it to file audited annual statements, interim statements and management's discussion and analysis, and sets the deadlines. [National Instrument 52-107](https://www.osc.ca/sites/default/files/pdfs/irps/ni_20160113_52-107_unofficial-consolidated.pdf) sets the accounting principles and auditing standards those filings must meet. The rules are made by the provincial and territorial regulators, who work together as the Canadian Securities Administrators. The filings are described in [[Annual Report#Rules in the United States and Canada|Annual Report]].
 
 ## Oversight
 

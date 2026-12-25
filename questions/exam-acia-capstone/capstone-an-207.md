@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Accounting+Regulation
 points: 6
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3ac4ef1268cd47df08548aefe0b93818a393901297d6bc0955737858f287af0c
+  content_hash: sha256:75ef13fa84505930c1213f1e80f6c5d204f67888984c68e3b4bf60d0cdaead6e
   sources:
     - "Canada Business Corporations Act, R.S.C. 1985, c. C-44, ss. 102, 155, 158, 160, 161, 171, saved copy of the Justice Laws XML, sha256:698d6002af7b8d69aaa5c5820fd53c4fd4e9e2d627d92cdaae0f8e54628aa1f8 — https://laws-lois.justice.gc.ca/eng/acts/C-44/"
   open_findings: 0
@@ -47,4 +47,4 @@ Under the *Canada Business Corporations Act*, state one duty of the directors an
 - The **directors** must approve the annual statements, shown by a director's signature, and place them before the shareholders. Named people are therefore responsible for them.
 - The **auditor** must be independent of the corporation, its affiliates and their directors and officers. An auditor with an interest in the results might not report a problem.
 
-Source: *Canada Business Corporations Act*, R.S.C. 1985, c. C-44, sections 155, 158 and 161; Actuarial Notes, *Annual Report*, *Accounting Regulation*.
+Source: [*Canada Business Corporations Act*](https://laws-lois.justice.gc.ca/eng/acts/C-44/), R.S.C. 1985, c. C-44, sections 155, 158 and 161; Actuarial Notes, *Annual Report*, *Accounting Regulation*.

@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Data+Preparation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:51b7d3309c2dfff9aae6de2cff290006e21cf0f554c0302916d65fd5e66e8034
-  sources: []
+  sources:
+    - "scikit-learn, Cross-validation: evaluating estimator performance, grouped data and time series data, sha256:bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d — https://scikit-learn.org/stable/modules/cross_validation.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-258.md

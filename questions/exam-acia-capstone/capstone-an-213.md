@@ -12,11 +12,11 @@ wiki_link:
 answer: "1D 2B 3E 4A 5C"
 points: 2
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:517aeadfeff337867986df34acbd24e61b2a27d38463acd6fdc08c182a261da9
+  content_hash: sha256:b7626ecf3cd0aa6258766214f4cae2f67dfbe7724faf4eb65cb978063871f562
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,4 +53,4 @@ Match each accounting treatment to the concept that explains it.
 
 **Item 5: C.** The buyer will hand the goods back for a fixed price, so the deal works as a loan. A faithful representation shows what happened in substance.
 
-Source: Actuarial Notes, *Conceptual Framework for Financial Reporting*.
+Source: IFRS Foundation, [*Conceptual Framework for Financial Reporting*](https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html), paragraphs 1.17, 2.11, 2.12, 2.26, 3.9 and 4.59; Actuarial Notes, *Conceptual Framework for Financial Reporting*.

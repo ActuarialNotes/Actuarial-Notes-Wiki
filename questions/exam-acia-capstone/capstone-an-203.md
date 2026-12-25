@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Personal+Income+Tax
 points: 6
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:83251b0fdb752aaec1236aa4b366048e650affa31dc2772d095fad923f6be2a1
+  content_hash: sha256:b7c295ab64077cc287c8097b22dfb5dc9ec8ff5b6213dc00d8841a140714d518
   sources: []
   open_findings: 0
   open_critical: 0
@@ -65,4 +65,4 @@ Explain what the comparison says about the way tax affects a company's financing
 - The tax system therefore favours debt.
 - Any one reason for equity: interest must be paid in a bad year and dividends need not be; more debt raises the chance of financial distress; the law limits how much interest can be deducted; profit kept in the company is not taxed as a dividend until it is paid out.
 
-Source: Actuarial Notes, *Corporate Taxation*. The shareholder's and lender's rates are assumed for the question.
+Source: PwC Tax Summaries, Canada: [Taxes on corporate income](https://taxsummaries.pwc.com/canada/corporate/taxes-on-corporate-income) (15% federal and 11.5% Ontario), [Deductions](https://taxsummaries.pwc.com/canada/corporate/deductions) (interest) and [Group taxation](https://taxsummaries.pwc.com/canada/corporate/group-taxation) (the limit on interest); Canada Revenue Agency, [Federal dividend tax credit](https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html); Actuarial Notes, *Corporate Taxation*. The shareholder's and lender's rates are assumed for the question.

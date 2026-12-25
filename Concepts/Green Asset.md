@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:9ccb0a806a92c30ee73cb643710c5971103bd753f27b368940984e397c37c7fa
   sources:
     - "International Capital Market Association, Green Bond Principles (June 2022), four core components and Appendix I, sha256:0c70b7f1a0614d06766f420a1f610ce7cf877dfdb39a4090b3234b7d0451bea7 — https://www.icmagroup.org/assets/documents/Sustainable-finance/2022-updates/Green-Bond-Principles-June-2022-060623.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Green Asset.md
 ---

@@ -12,11 +12,11 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ee5beeeda38b41995377a16fbdfd1a106b43988f0a9bb6c62b268ebf5d336f0f
+  content_hash: sha256:62e52dcefd9195ea7ae17c721a8157105fafe66e6a38b68cb7ddba03e0ebe47d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -42,4 +42,4 @@ The opinion covers the financial statements and their notes. The auditor also re
 - **C** is management's job. The auditor can ask for the change.
 - **E** misreads the discussion. It explains the results and is not another set of them.
 
-Source: Actuarial Notes, *Annual Report*.
+Source: International Auditing and Assurance Standards Board, [ISA 720 (Revised)](https://www.ifac.org/system/files/publications/files/ISA-720-%28Revised%29.pdf), paragraphs 11 and 14; Actuarial Notes, *Annual Report*.

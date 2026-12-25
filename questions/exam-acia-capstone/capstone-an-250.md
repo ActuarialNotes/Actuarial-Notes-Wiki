@@ -11,11 +11,11 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:48710af41fabb3b4fb3f31f769fb85c77b0ef7071e5c3c15e9c6dd86c21f7e30
+  content_hash: sha256:2bdf98ef972ec824f140fe2711c136d0336e7932f3760798f822c147097d0a97
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.6, sha256:230abb9c11e3d9aeccc48cc9aaeea9badb99a02691ee2da61af719f8cd7ccc14 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.8, sha256:97064e74a736d908de4f8790306b427663bf36a55b5d1aac9b097cf40dae7a6e — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-08-government-net-exports.html"
@@ -48,4 +48,4 @@ Households spend only 75% of the tax cut, so the first round is \$3 billion and 
 - **D** applies the multiplier to the whole tax cut, as if it were government purchases.
 - **E** uses 1 ÷ (1 - 0.75) = 4 and leaves out taxes and imports.
 
-Source: Actuarial Notes, *Fiscal Policy*.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.6](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.8](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-08-government-net-exports.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 5.7](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-07-multiplier-and-fiscal-policy.html); Actuarial Notes, *Fiscal Policy*.

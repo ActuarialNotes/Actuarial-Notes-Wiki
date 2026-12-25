@@ -12,14 +12,14 @@ wiki_link:
 answer: "B"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:6e1de384323f3676602e124ef31d66aed990fbac8f9f42a4894bbebc3c375e6d
   sources:
-    - "Society of Actuaries, Exam FM sample solutions, solutions 6 and 36, equations of value, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
-  open_findings: 1
+    - "SOA, Exam FM Sample Solutions (October 2018), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-104.md
 ---

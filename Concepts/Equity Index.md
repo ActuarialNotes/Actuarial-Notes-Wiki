@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:78ca1d099ede20307f453ffdeddef646a983ab6daead2c7aab50c65b291e6f87
   sources:
     - "STOXX Calculation Guide, sections 7.1 and 7.2, sha256:a574cb3ecaca79ce9448385d52be0042ce66ae91f083aa404df4f91ce4098ff2 — https://www.stoxx.com/document/Indices/Common/Indexguide/stoxx_calculation_guide.pdf"
     - "SOA, INV 101 Curated Past Exam Solutions, questions 5 and 42, sha256:6cee3f1c2bcd1ddd9d379a1ae28c7eba056f5db471b057e0003d6881aeaf5b53 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf"
     - "Thomas, Clare and Motson, An Evaluation of Alternative Equity Indices, Part 2: Fundamental Weighting Schemes (2013), sha256:02dce5fd5ace05ca5df1b85eded419f3b54db385d3ae7395caa2ffca39a0bc8b — https://openaccess.city.ac.uk/id/eprint/16843/1/An%20evaluation%20of.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Equity Index.md
 ---

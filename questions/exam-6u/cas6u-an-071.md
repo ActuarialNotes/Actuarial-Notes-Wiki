@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Workers+Compensation+Insurance
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-an
   content_hash: sha256:c1ecbcef9c750ec065e075cf357e0587fefb8acac05b7689b0e91fd0cf501e2a
-  sources: []
+  sources:
+    - "Germani et al., Government Insurers Study Note (CAS, 2017), pp. 12 to 14, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
+    - "CMS, Workers' Compensation Medicare Set Aside Arrangements, review thresholds, sha256:669d51ae2a68fbde2dc1db2b138c55d278da82cbbb3eeaf9d5c76edf2c8bf43f — https://www.cms.gov/medicare/coordination-benefits-recovery/workers-comp-set-aside-arrangements"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6u/cas6u-an-071.md

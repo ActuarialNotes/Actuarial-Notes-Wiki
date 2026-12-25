@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9ee78fecbe464d4d91b42ca950b0cf43c1c28037c3320c6fc92f9377cbaba12d
+  content_hash: sha256:558d30602913e82a10ab8306eeb716a3e2810bcc35af4f28bbfe289037b29830
   sources:
     - "IFRS Foundation, IFRS S1 summary page, sha256:f61853bbb2b92056c3aa29a58e11bb6384efec4fdf32b65ea3a7eed2e2208d37 — https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/"
     - "Global Reporting Initiative, Universal Standards, sha256:a611b196c35a22806a0aaf65aeba82916dcf09ee39ea08692276235ba2aa4c16 — https://www.globalreporting.org/standards/standards-development/universal-standards/"
@@ -64,4 +64,4 @@ One risk is that claims in the report can't be supported, which readers would ca
 
 Another acceptable risk is that rivals learn about its strategy. The insurer can report exposures by region and not by individual rate plan.
 
-Source: IFRS Foundation, [*IFRS S1*](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/); Actuarial Notes, *Sustainability Reporting*.
+Source: IFRS Foundation, [*IFRS S1*](https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/); Global Reporting Initiative, [Universal Standards](https://www.globalreporting.org/standards/standards-development/universal-standards/); IFRS Foundation, [Jurisdictional snapshot: Canada](https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-snapshots/canada-ifrs-snapshot.pdf); Actuarial Notes, *Sustainability Reporting*.

@@ -12,11 +12,11 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:da3c277984ad01d5d64cf3759d2b31243c5d1efe3f57671b2e3a5d2fc6e905e1
+  content_hash: sha256:9619460701d9d2d0f1b04d3c1c5e74895049b400e7e76137c7bc8127ac96eaf4
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"
   open_findings: 0
@@ -47,4 +47,4 @@ The domestic currency appreciated by about 4%, which hurts exporters. Slower inf
 - **D** uses the inflation gap alone and ignores the exchange rate.
 - **E** has the exchange rate moving the wrong way. A cheaper foreign currency means that the domestic one is stronger.
 
-Source: Actuarial Notes, *Exchange Rate*.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 5.14](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html); Actuarial Notes, *Exchange Rate*.

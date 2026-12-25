@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a8f9e6ca90163b373b72f5c2653a2f7c8944061c019dbcb17d28c7692dc221f9
+  content_hash: sha256:9a3758d770594b980c6471dd20054111a60d293a0c57ef9f4be183c09eff1f99
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,14 +21,13 @@ The **Income Statement** reports an insurer's profit for a period. The statutory
 - $\text{Losses}$ and $\text{LAE}$ are losses and loss adjustment expenses incurred.
 - $\text{UW expenses}$ is other underwriting expenses incurred.
 
-Losses incurred are **calendar-year** amounts: the current accident year's losses *plus* development on prior years' reserves. A reserve strengthening therefore lands entirely in the year it is recognised.
+Losses and LAE incurred are **calendar-year** amounts. They include the change during the year in the estimated ultimate losses of earlier years, so an increase in old reserves reduces this year's income.
 
 > [!example]- An insurer earned $\$1{,}000$M and incurred $\$620$M of losses, $\$580$M of them for the current accident year. What are its calendar-year and accident-year loss ratios? {Example}
 > - Prior-year development is $620 - 580 = \$40$M of adverse development.
 > - The calendar-year loss ratio is $620/1{,}000 = 62.0\%$.
 > - The current-accident-year loss ratio is $580/1{,}000 = 58.0\%$.
 > - Four points of the reported loss ratio are about business written in earlier years. The income statement alone cannot show that, and [[Schedule P]] Part 2's development by accident year can.
-> - A reader judging current pricing should use the accident-year figure, and one judging reserve adequacy should ask why the prior years moved.
 
 ## Net income
 
@@ -38,11 +37,11 @@ Statutory net income is
 
 - $\text{PH dividends}$ is dividends to policyholders.
 
-**Net investment gain** is net investment income earned plus net realised capital gains, the latter shown **net of capital gains tax**. Unrealised gains and losses never pass through statutory income. They go straight to surplus.
+**Net investment gain** is net investment income earned plus net realised capital gains, the latter shown **net of capital gains tax**. The change in unrealised gains and losses is left out of net income and recorded directly in surplus.
 
-**Other income** collects finance and service charges, agents' balances charged off, and write-ins such as a retroactive reinsurance gain.
+**Other income** includes service charges on payment plans, agents' balances charged off, and write-ins such as a gain on retroactive reinsurance.
 
-**Federal income tax** on the statement is **current** tax only. The change in deferred tax is a direct entry to surplus.
+**Federal income tax** on the statement is the **current** tax for the year. The change in net deferred tax goes directly to surplus.
 
 > [!example]- What is this insurer's statutory net income, and where does the unrealised gain go? {Example}
 > For the year, in $\$$ millions:
@@ -69,7 +68,7 @@ Statutory net income is
 > > - Net income is $87 - 7 - 12 = \$68$M. A $102\%$ combined ratio on earned premium was rescued by investment income.
 > > - The $\$25$M unrealised gain bypasses the income statement and is credited directly to surplus in the capital and surplus account.
 
-The ratios built on the income statement, the [[Loss Ratio|loss]], [[Expense Ratio|expense]] and [[Combined Ratio|combined ratios]] and the operating ratio, are the core [[Key Financial Measures]]. The [[Insurance Expense Exhibit]] allocates the same income by line of business.
+The [[Loss Ratio|loss]], [[Expense Ratio|expense]] and [[Combined Ratio|combined ratios]] are built from the underwriting lines. The [[Insurance Expense Exhibit]] shows results by line of business.
 
 ## Statements of a simple company
 
@@ -103,7 +102,15 @@ Income and expenses are recorded when they are earned or incurred, not when cash
 
 ## The income statement under GAAP and IFRS
 
-[[GAAP]] amortises acquisition costs through DAC instead of expensing them. It runs fair-value changes on equity securities through net income and unrealised gains on available-for-sale bonds through other comprehensive income, and it includes deferred tax in tax expense. [[IFRS]] 17 replaces premium with insurance revenue and separates the insurance service result from insurance finance income or expense.
+U.S. [[GAAP]] defers the direct cost of acquiring a policy as an asset (DAC) and expenses it as the premium is earned. Statutory accounting expenses it at once. Under GAAP, changes in the fair value of most equity securities go through net income, and those on available-for-sale bonds go through other comprehensive income.
+
+[[IFRS]] 17 reports insurance revenue, which measures the services provided in the period. It shows the insurance service result separately from insurance finance income or expenses.
 
 > [!trap] Putting unrealised gains in statutory net income
-> Statutory net income includes realised capital gains, net of capital gains tax, and nothing unrealised. An unrealised gain on common stocks is credited directly to surplus. Under GAAP the same fair-value change on equity securities does run through net income.
+> Statutory net income includes realised capital gains, net of capital gains tax, and nothing unrealised. An unrealised gain on common stocks is credited directly to surplus. Under GAAP the same change in fair value is part of net income.
+
+## Sources
+
+- Odomirok et al., [*Financial Reporting Through the Lens of a Property/Casualty Actuary*](https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf), CAS, chapters 8 and 9 for the statutory statement, and Part VI for GAAP.
+- *The CPA Journal*, [Examining the Recognition and Measurement of Financial Assets and Financial Liabilities under ASU 2016-01](https://www.cpajournal.com/2022/06/08/examining-the-recognition-and-measurement-of-financial-assets-and-financial-liabilities-under-asu-2016-01/), for equity securities under GAAP.
+- IAS 1 and IFRS 17, paragraphs 80 to 87, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730).

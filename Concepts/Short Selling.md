@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:ae63802cd00431877a02dd0b6fb9fb7d4b065945a1e7674653bcb510127d79bf
+  content_hash: sha256:f88c426ef24d522827eee95e71092fe9427fe7d853273ca5910c7799c66f0656
   sources:
     - "OSC, GetSmarterAboutMoney, More complex ways to invest in stocks, https://www.getsmarteraboutmoney.ca/invest/investment-products/stocks/short-selling/"
     - "SEC, Investor.gov, Stock Purchases and Sales: Long and Short, https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/stock-purchases-and-sales-long-and"
@@ -77,7 +77,7 @@ The broker keeps the money from the sale and asks for more as security, called *
 - A hedger shorts an asset to offset a loss on something else it owns.
 - An arbitrageur shorts the dearer side of a mispricing and buys the cheaper one ([[No-Arbitrage Condition]]).
 
-Besides the unlimited loss, the lender can ask for the asset back at any time. When a rising price forces many short sellers to buy at once, their orders push it higher still, which is a **short squeeze**.
+Besides the unlimited loss, the lender can ask for the asset back at any time. When a rising price forces many short sellers to buy at once, their orders push it higher still, which is a [**short squeeze**](https://www.chase.com/personal/investments/learning-and-insights/article/what-is-a-short-squeeze).
 
 > [!trap] Leaving the dividend out
 > A share usually falls by about the dividend when it is paid, which looks like a gain to the short seller. The dividend owed to the lender cancels it.

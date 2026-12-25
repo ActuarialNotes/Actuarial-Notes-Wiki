@@ -14,11 +14,11 @@ wiki_link:
 answer: "1B 2E 3A 4D"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-c4check
-  content_hash: sha256:3354ec1436d2c5d253b0a5b860c937da9606e1f97c1c94b6b0898942206e4f27
+  content_hash: sha256:9af79f2b7cfbb7cdc9caaf8614ba01c385d8aad1006022c1cf5270ddd518334a
   sources:
     - "Damodaran, Capital Budgeting under Uncertainty, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
     - "White, Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis (SOA IFM-21-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf"
@@ -54,4 +54,4 @@ A company is studying the risk of a new project. Match each question it asks to 
 
 The payback period (C) measures how long a project takes to return its cost. It is a way of judging a project, not of studying its risk.
 
-Source: Actuarial Notes, *Break-Even Analysis* and *Scenario Analysis*.
+Source: Damodaran, *Capital Budgeting under Uncertainty* (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html); White, *Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis* (SOA IFM-21-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf); Actuarial Notes, *Break-Even Analysis* and *Scenario Analysis*.

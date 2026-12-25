@@ -10,14 +10,14 @@ wiki_link:
   - Concepts/Interest+Rate+Swap
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c2b
   content_hash: sha256:1bfda07fedd2b7059ca9c51503469d8e9c80775993b5af1b6e93872aaad35f86
   sources:
-    - "Beckley, Interest Rate Swaps (SOA study note FM-25-17), section 6, sha256:f780e33f64d2cb61d250bc00f94309b667632b93357d403da7aaef3564b1584f — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-interest-rate-swaps.pdf"
-  open_findings: 1
+    - "Beckley, Interest Rate Swaps (SOA study note, 2017), sha256:f780e33f64d2cb61d250bc00f94309b667632b93357d403da7aaef3564b1584f — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-interest-rate-swaps.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-112.md
 ---

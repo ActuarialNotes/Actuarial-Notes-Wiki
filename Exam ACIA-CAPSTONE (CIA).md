@@ -12,7 +12,7 @@ verification:
   content_hash: sha256:179e10089dd75ec9650ee08f89e0ce4410b7f106a07fc1f5c41910f497514dc9
   sources:
     - "CIA Education Syllabus, ACIA Capstone Exam and Modules (last updated November 10, 2026), sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam ACIA-CAPSTONE (CIA).md
 ---

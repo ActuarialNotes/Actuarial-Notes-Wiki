@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Cumulative+Distribution+Function+(CDF)
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c1b
   content_hash: sha256:cdc71937efad2ac89ea61d156c6925e0cc7b4468707d35893324f7fd0c63f8c4
-  sources: []
+  sources:
+    - "Siegrist (randomservices.org), Distribution and Quantile Functions, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-023.md

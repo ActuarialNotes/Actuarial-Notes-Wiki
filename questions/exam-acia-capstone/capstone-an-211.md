@@ -11,11 +11,11 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e193e2451b26296a91cc4b562fcffbb0e18d82222decb70ba902d304eae32152
+  content_hash: sha256:0913bb444f5b05cdc9a5109ae08a90c3f00ab0c6421ed116052803e37580aaf7
   sources:
     - "IAS 37, para 19, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
   open_findings: 0
@@ -42,4 +42,4 @@ A liability is a present obligation to transfer an economic resource because of 
 - **D** arises as the workers provide next year's service, which they haven't done.
 - **E** is an expected cost of future cover. The company can shop for another insurer or go without.
 
-Source: Actuarial Notes, *Conceptual Framework for Financial Reporting*.
+Source: IAS 37, paragraph 19, as adopted in [Commission Regulation (EU) 2023/1803, consolidated 30 July 2025](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730); Actuarial Notes, *Conceptual Framework for Financial Reporting*.

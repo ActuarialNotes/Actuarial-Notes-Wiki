@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f2fie-b
   content_hash: sha256:d6db397e5363270b0f0d1f42ea144199fadc6555da0cfa68dac867c9c8f1d17c
   sources:
     - "SOA, Course INV 101 Solutions, July 2026, question 3(a), pp. 7-9, sha256:962527308367d87a82148c3f240767642c6319edb31ebf845578eb875b2580c1 — https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-inv101-solutions.pdf"
     - "Bai, Liu and Wong, Making Markowitz's Portfolio Optimization Theory Practically Useful, p.5 of the file, sha256:6d4f478759d601342a3c6e2d6a99b21e1544c3555f48bb1395f74861929cfb12 — https://mpra.ub.uni-muenchen.de/74360/1/MPRA_paper_74360.pdf"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mean-Variance Optimization.md
 ---

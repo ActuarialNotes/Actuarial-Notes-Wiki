@@ -12,11 +12,11 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8c4468e907f527ac325ff492c390f12d369f7aba8112b2fce0077eadb71073fa
+  content_hash: sha256:1da42d9cc6db9fe9dd02f65102768c796a32df1e8d1eeb86c25d3605434606c4
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.6, sha256:230abb9c11e3d9aeccc48cc9aaeea9badb99a02691ee2da61af719f8cd7ccc14 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html"
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.8, sha256:e1b37435a212f88dd884593f5305a74ef83fd8b2013a8e90324ab0efab4957d1 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-08-government-austerity.html"
@@ -44,4 +44,4 @@ At first $Y = 100 + 0.75Y + 200$, so $Y = 1{,}200$ and saving is 1,200 - 1,000 =
 - **D** has output right. Saving must equal investment, which is fixed at 200.
 - **E** describes the long run, when lower interest rates can raise investment. Here investment is fixed.
 
-Source: Actuarial Notes, *Savings and Consumption*.
+Source: CORE Econ, [The Economy 2.0: Macroeconomics, s. 3.6](https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html); CORE Econ, [The Economy 2.0: Macroeconomics, s. 5.8](https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-08-government-austerity.html); Actuarial Notes, *Savings and Consumption*.

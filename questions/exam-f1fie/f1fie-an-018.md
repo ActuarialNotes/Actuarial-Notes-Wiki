@@ -11,11 +11,11 @@ wiki_link:
 answer: "5.11"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f2bebd1d39cbca8b697ad17a3fcf7621d0d96ad63f80a8ce91fb7283b5f6330c
+  content_hash: sha256:0d330eb416e3cc01f23ec0a9fa9491d8d17217031116510d396830cbb3abdc00
   sources:
     - "Surrender Charge | Investor.gov, definition, sha256:49392ccf30771e29d7e3bd023f667319726d1677f52a8129112bdbafd4ce2952 — https://www.investor.gov/introduction-investing/investing-basics/glossary/surrender-charge"
   open_findings: 1
@@ -43,4 +43,4 @@ So a rise of about 1.6 points in market rates makes the charge too small to hold
 - **9.50** adds the whole charge to one year's rate.
 - **10.11** spreads the charge over a single year.
 
-Source: worked from the contract terms given. The figures are illustrative.
+Source: Investor.gov, *Surrender Charge* ([glossary](https://www.investor.gov/introduction-investing/investing-basics/glossary/surrender-charge)), for a charge that falls to zero. The rest is worked from the contract terms given. The figures are illustrative.

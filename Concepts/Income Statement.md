@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:337bc7e925b1be68c2df380c341f13513efd1427528a752cc9fc6db92ea781d3
+  content_hash: sha256:a8f9e6ca90163b373b72f5c2653a2f7c8944061c019dbcb17d28c7692dc221f9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -70,6 +70,36 @@ Statutory net income is
 > > - The $\$25$M unrealised gain bypasses the income statement and is credited directly to surplus in the capital and surplus account.
 
 The ratios built on the income statement, the [[Loss Ratio|loss]], [[Expense Ratio|expense]] and [[Combined Ratio|combined ratios]] and the operating ratio, are the core [[Key Financial Measures]]. The [[Insurance Expense Exhibit]] allocates the same income by line of business.
+
+## Statements of a simple company
+
+A company that is not an insurer reports sales less its costs. The statement, also called the statement of profit or loss or of financial performance, works down in steps:
+
+1. **Gross profit** is sales less the cost of the goods sold.
+2. **Operating profit** is gross profit less wages, rent, depreciation and other running costs.
+3. **Profit before tax** is operating profit less interest.
+4. **Net income** is profit before tax less income tax.
+
+Income and expenses are recorded when they are earned or incurred, not when cash moves ([[Accrual Accounting]]). The three statements then fit together. Net income less dividends goes into retained earnings on the [[Balance Sheet#An ordinary company's balance sheet|statement of financial position]], and the change in cash on the [[Cash Flow Statement|cash flow statement]] explains the movement in the cash balance.
+
+> [!example]- What do the three statements show after this company's first year? {Example}
+> In $\$$ thousands, the company:
+>
+> - issues shares for 100 and borrows 60, both in cash
+> - pays 80 for equipment that will last eight years, depreciated evenly
+> - buys goods for 90 on credit and pays suppliers 70
+> - sells goods that cost 75 for 130, and collects 115
+> - pays wages of 25 and interest of 3
+> - owes income tax of 5 at year-end and pays a dividend of 4
+>
+> > [!answer]-
+> > - Gross profit is $130 - 75 = 55$, and operating profit is $55 - 25 - 80/8 = 20$.
+> > - Profit before tax is $20 - 3 = 17$ and net income is $17 - 5 = 12$.
+> > - Cash from operations is $115 - 70 - 25 - 3 = 17$, from investing $-80$ and from financing $100 + 60 - 4 = 156$. Cash ends at 93.
+> > - Assets are cash 93, receivables 15, goods in stock 15 and equipment 70, a total of 193.
+> > - Liabilities are suppliers 20, tax 5 and the loan 60, a total of 85.
+> > - Equity is shares 100 plus retained earnings $12 - 4 = 8$, a total of 108. Liabilities and equity also add to 193.
+> > - Net income is 12 and cash rose by 93. The difference is mostly money raised from owners and the lender, which is not income.
 
 ## The income statement under GAAP and IFRS
 

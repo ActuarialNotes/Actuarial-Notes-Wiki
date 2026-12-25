@@ -1,0 +1,70 @@
+---
+id: "capstone-an-106"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Arithmetic Progression"
+learning_objective: "A2. Financial mathematics"
+difficulty: medium
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Arithmetic+Progression
+  - Concepts/Number+of+Periods
+points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b323733e6c55055dea55950022ac78a775c79ea0bfe7cf37e6f653a39ae9117e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-106.md
+---
+
+A saver deposits \$500 at the end of the first year. Each deposit after that is \$100 larger than the one before. The account earns an annual effective rate of 5%.
+
+## Part a (2 points)
+
+Calculate the total of the first 10 deposits, before interest, in dollars.
+
+### Answer
+
+9500
+
+### Explanation
+
+The deposits form an arithmetic progression with first term 500, common difference 100 and tenth term ${}500 + 9(100) = 1{,}400$. The total is ${}\frac{10}{2}(500 + 1{,}400) = 9{,}500$.
+
+## Part b (3 points)
+
+Calculate the number of deposits needed for the account to reach at least \$20,000.
+
+### Answer
+
+14
+
+### Explanation
+
+After $n$ deposits the account holds
+
+$$
+500\,s_{\overline{n}|0.05} + 100\,\frac{s_{\overline{n}|0.05} - n}{0.05}
+$$
+
+- For ${}n = 13$ it is 18,282.46.
+- For ${}n = 14$ it is 20,996.58.
+
+So 14 deposits are needed. The equation has $n$ both in an exponent and on its own, so it is solved by trying values.
+
+## Part c (1 point)
+
+With level deposits of \$500, the account needs 23 deposits to reach \$20,000. Explain why solving for the number of periods is simpler in that case.
+
+### Explanation
+
+**Sample answer**
+
+With level deposits the only equation is ${}500\,s_{\overline{n}|0.05} = 20{,}000$. It has $n$ only in the exponent, so it can be solved with logarithms: ${}n = \ln(3)/\ln(1.05) = 22.5$, which rounds up to 23.
+
+Source: Finan, [*A Basic Course in the Theory of Interest and Derivatives Markets*](https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf), section 26, on annuities in arithmetic progression.

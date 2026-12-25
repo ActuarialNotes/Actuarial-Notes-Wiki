@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Business+Ethics
 answer: "D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:56bc0b4644787cdb453d13845ba8901c7d0c6475b9e6bee3bb08c3dddd5e35e5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-011.md
 ---
 
 An analyst prepares a report to a pension board on a private debt fund. Every figure in it is correct. Her manager asks her to delete a sentence saying that the fund's largest loan was last valued 14 months ago, and that the borrower has since missed a payment. "The numbers are right, and nobody asked about dates," he says. Which assessment is best?
@@ -17,7 +27,7 @@ An analyst prepares a report to a pension board on a private debt fund. Every fi
 - A) The change is acceptable, because the report contains no false statement.
 - B) The change is acceptable, because the manager is responsible for the report and takes the blame.
 - C) The change is acceptable if it follows the custom of the industry.
-- D) The change misleads by leaving out what the board needs, so she should object and raise it further if necessary.
+- D) The change misleads the board by omission, so she should object.
 - E) The change is wrong only if the fund later reports a loss on the loan.
 
 ## Explanation

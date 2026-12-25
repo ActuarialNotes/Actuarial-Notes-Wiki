@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Corporate+Governance
 answer: "ACE"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b846884478bf14cda2ba8fb76ee5b9176a87c53a79d78b0ad99211362472c7fa
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-014.md
 ---
 
 Select **all** the arrangements at a Canadian bank or insurer that conflict with OSFI's *Corporate Governance Guideline*.
@@ -24,14 +34,14 @@ Select **all** the arrangements at a Canadian bank or insurer that conflict with
 
 The arrangements in conflict are **A**, **C** and **E**. In each of them, someone who should be checked controls the check.
 
-**A conflicts.** The guideline says that the chair should be separate from the chief executive, which it calls critical to the board's independence.
+**A** applies. The guideline says that the chair should be separate from the chief executive, which it calls critical to the board's independence.
 
-**B is consistent.** Sessions without management are one of the practices the guideline names as showing that the board can act independently.
+**B** doesn't apply. This is consistent with the guideline. Sessions without management are one of the practices the guideline names as showing that the board can act independently.
 
-**C conflicts.** The chief risk officer's pay shouldn't be linked to the performance of a business line, because the officer has to judge that line's risks.
+**C** applies. The chief risk officer's pay shouldn't be linked to the performance of a business line, because the officer has to judge that line's risks.
 
-**D is consistent.** The officer should have unfettered access and a functional reporting line to the board or its risk committee.
+**D** doesn't apply. This is consistent too. The officer should have unfettered access and a functional reporting line to the board or its risk committee.
 
-**E conflicts.** The audit committee, not senior management, should recommend the auditor's appointment to shareholders, because the auditor examines management's work.
+**E** applies. The audit committee, not senior management, should recommend the auditor's appointment to shareholders, because the auditor examines management's work.
 
 Source: OSFI, [*Corporate Governance Guideline*](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/corporate-governance-guideline-2018) (2018), principles 3, 4 and 8 and section IV.

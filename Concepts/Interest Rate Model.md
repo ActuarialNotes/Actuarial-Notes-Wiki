@@ -3,11 +3,11 @@ aliases:
   - Short-Rate Model
   - Term Structure Model
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:021a95beba40276819a4c16d1e3e1d6fe61dac0c578e3af677aab781589142c7
+  content_hash: sha256:e322e084c0af84e94ca3f33873eab3c51b849601c5387152779f49b04cae556a
   sources:
     - "Short Rates and Bond Pricing (Chapter 17) - Introduction to Stochastic Finance with Market Examples, sections 17.1 and 17.4, Proposition 17.2, sha256:3ff44894bcc442a707b359681391a7bccbec41a3a56236e49d1f248bae550cf4 — https://personal.ntu.edu.sg/nprivault/MA5182/short-rates-bond-pricing.pdf"
   open_findings: 1
@@ -84,7 +84,7 @@ The rate cannot become negative, and it never reaches zero when $2ab \ge \sigma^
 | Suits | Long projections and studying how rates behave | Pricing and hedging derivatives |
 | Weakness | Misprices the bonds that underlie the derivative | Parameters have to be refitted as the curve changes |
 
-[[Model Calibration]] shows how the time-dependent drift is found. A model with one random factor makes all yields move together, so a second factor is needed for a product whose value depends on the slope of the curve.
+[Privault's lecture notes](https://personal.ntu.edu.sg/nprivault/MA5182/short-rates-bond-pricing.pdf) (chapter 17) derive the bond prices of the short-rate models and give the time-dependent versions. [[Model Calibration]] shows how the time-dependent drift is found. A model with one random factor makes all yields move together, so a second factor is needed for a product whose value depends on the slope of the curve.
 
 ## Mean reversion and long-term yields
 

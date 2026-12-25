@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:50e162f77b45e83b58cbdd1bf3a0721e1e8b3f66e63e3c947ed68a21aca6bc81
+  content_hash: sha256:90249d95fab0fd42752476572edad789d80621f67adb2cf3e34aa46c47890f06
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.13; sample solutions p.11; sample solutions workbook, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
   open_findings: 2
@@ -66,6 +66,10 @@ T Bond 1: 1.1041
 | 2.5 | -0.04886516595 | 1.497103482 | 0.9036946178 |
 | 3.0 | -0.06599176331 | 1.641510977 | 0.8838705643 |
 
+> [!note] The first line
+>
+> *Added by Actuarial Notes.* "T Bond 1: 1.1041" is on the CIA's own workbook. Nothing in the table uses it, and it isn't part of the answer.
+
 ## Part b (3 points)
 
 Estimate the values of one-year call and put options on a two-year zero coupon bond with strike K = \$90 out of a \$100 principal. Please use the "F1FIE 7b" tab in the Excel sheet to provide your answer.
@@ -107,6 +111,10 @@ Estimate the values of one-year call and put options on a two-year zero coupon b
 | d2 | 0.5511149683 |
 | Call price *100 | 2.26509425 |
 | Put price *100 | 0.5389080546 |
+
+> [!note] Two readings of the bond's term
+>
+> *Added by Actuarial Notes.* This is a choice of reading, not an error in the answer. The answer takes the bond to have two years left when the options expire, so it matures three years from today. The table in part a, which runs to three years, supports that. If the bond matures two years from today, it has one year left when the options expire, and the same formulas give a call of 5.70 and a put of 0.0007 per \$100 of principal.
 
 ## Part c (1 point)
 

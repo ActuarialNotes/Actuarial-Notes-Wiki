@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9030229f31fb55113bacf04c8f135c9701c90e5aebc245f9952c88c0a7973caa
+  content_hash: sha256:505412e654e809cce6974ae94e6d90d8b846ef4af40441bc19fe677000106915
   sources: []
   open_findings: 0
   open_critical: 0
@@ -109,7 +109,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A2.1 Time value of money**
 >
-> 1. Define and recognize the definitions of the following terms: [[Interest Rate|interest rate]]; [[Simple Interest|simple interest]]; [[Compound Interest|compound interest]]; [[Accumulation Function|accumulation function]]; [[Future Value|future value]]; [[Current Value|current value]], [[Present Value|present value]], and [[Net Present Value|net present value]]; [[Discount Factor|discount factor]]; [[Discount Rate|discount rate]]; [[Convertible m-thly|convertible m-thly]]; [[Nominal Interest Rate|nominal rate]]; [[Effective Rate|effective rate]]; [[Inflation|inflation]] and [[Real Rate of Interest|real rate of interest]]; [[Force of Interest|force of interest]]; and [[Equation of Value|equation of value]].
+> 1. Define and recognize the definitions of the following terms: [[Interest Rate|interest rate]]; [[Simple Interest|simple interest]]; [[Compound Interest|compound interest]]; [[Accumulation Function|accumulation function]]; [[Future Value|future value]]; [[Current Value|current value]], [[Present Value|present value]], and [[Net Present Value|net present value]]; [[Discount Factor|discount factor]]; [[Discount Rate|discount rate]]; [[Convertible m-thly|convertible m-thly]]; [[Nominal Interest Rate|nominal rate]]; [[Effective Rate|effective rate]]; [[Price Inflation|inflation]] and [[Real Rate of Interest|real rate of interest]]; [[Force of Interest|force of interest]]; and [[Equation of Value|equation of value]].
 > 2. Given any three of [[Interest Rate|interest rate]], [[Number of Periods|period]], [[Present Value|present value]], and [[Future Value|future value]], calculate the remaining item based on [[Simple Interest|simple]] or [[Compound Interest|compound interest]].
 > 3. Solve [[Time Value of Money Equations|time value of money equations]] involving [[Variable Force of Interest|variable force of interest]].
 > 4. Given any one of the [[Effective Rate|effective interest rate]], the [[Nominal Interest Rate Convertible m-thly|nominal interest rate convertible m-thly]], the [[Effective Discount Rate|effective discount rate]], the [[Nominal Discount Rate Convertible m-thly|nominal discount rate convertible m-thly]], or the [[Force of Interest|force of interest]], calculate all of the other items.
@@ -162,7 +162,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A2.8 Determinants of interest rates**
 >
-> 1. Define and recognize the components of [[Interest Rate|interest rates]] including the following: [[Real Rate of Interest|real risk-free rate]], [[Inflation|inflation rate]], [[Interest Rate Component#Default risk premium|default risk premium]], [[Interest Rate Component#Liquidity premium|liquidity premium]], and [[Interest Rate Component#Maturity risk premium|maturity risk premium]].
+> 1. Define and recognize the components of [[Interest Rate|interest rates]] including the following: [[Real Rate of Interest|real risk-free rate]], [[Price Inflation|inflation rate]], [[Interest Rate Component#Default risk premium|default risk premium]], [[Interest Rate Component#Liquidity premium|liquidity premium]], and [[Interest Rate Component#Maturity risk premium|maturity risk premium]].
 > 2. Explain how the components of [[Interest Rate|interest rates]] apply in various contexts, such as commercial loans, [[Mortgage Loan|mortgages]], credit cards, [[Bonds|bonds]], and government securities.
 > 3. Explain the theories of why interest rates differ by term, including [[Term Structure Theory#Liquidity preference theory|liquidity preference]] (opportunity cost), [[Term Structure Theory#Expectations theory|expectations]], [[Term Structure Theory#Preferred habitat theory|preferred habitat]], and [[Term Structure Theory#Market segmentation theory|market segmentation]].
 > 4. Explain how [[Interest Rate|interest rates]] differ from one country to another (e.g., U.S. vs. Canada).
@@ -171,14 +171,14 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A3.1 Basic accounting and finance**
 >
-> 1. Describe the basic principles of personal and [[Corporate Taxation|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
+> 1. Describe the basic principles of [[Personal Income Tax|personal]] and [[Corporate Taxation|corporate taxation]] and the [[Taxation of Investments|taxation of investments held by institutions]].
 > 2. Explain why companies are required to produce [[Annual Report|annual reports]] and accounts.
-> 3. Explain fundamental [[Accounting Standards|accounting concepts]] and terms and describe the main sources of [[Accounting Regulation|accounting regulation]].
-> 4. Explain the purpose and interactions between a [[Income Statement|statement of financial performance]], [[Financial Position|statement of financial position]], and [[Cash Flow Statement|cash-flow statements]].
+> 3. Explain fundamental [[Conceptual Framework for Financial Reporting|accounting concepts]] and terms and describe the main sources of [[Accounting Regulation|accounting regulation]].
+> 4. Explain the purpose and interactions between a [[Income Statement#Statements of a simple company|statement of financial performance]], [[Balance Sheet#An ordinary company's balance sheet|statement of financial position]], and [[Cash Flow Statement|cash-flow statements]].
 > 5. Explain the value of [[Sustainability Reporting|reporting on environmental, social, and economic sustainability]], and other alternatives to traditional [[Financial Reporting|financial reporting]], and describe possible contents of such reports.
 > 6. Explain the basic structure of company and [[Consolidated Financial Statements|group accounts]].
 > 7. Explain the purpose of the main components of [[Financial Statements|company accounts]] and interpret them.
-> 8. Construct simple [[Financial Position|statements of financial position]] and [[Income Statement|profit or loss]].
+> 8. Construct simple [[Balance Sheet#An ordinary company's balance sheet|statements of financial position]] and [[Income Statement#Statements of a simple company|profit or loss]].
 > 9. Calculate and interpret [[Financial Ratio|financial and accounting ratios]].
 > 10. Explain the characteristics of various forms of [[Equity Capital|equity capital]] from the point of view of the issuer and the investor.
 > 11. Explain the characteristics of various forms of [[Long-Term Debt|long-term debt capital]] from the point of view of the issuer and the investor.
@@ -189,26 +189,26 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A3.2 Microeconomics**
 >
-> 1. Explain the concept of [[Utility|utility]] and how [[Utility Maximization|rational utility-maximizing agencies]] make consumption choices.
+> 1. Explain the concept of [[Utility|utility]] and how [[Utility#Utility maximization|rational utility-maximizing agencies]] make consumption choices.
 > 2. Explain the [[Elasticity|elasticity]] of [[Supply and Demand|supply and demand]] and the effects on a market of the different levels of [[Elasticity|elasticity]].
-> 3. Explain the interaction between [[Supply and Demand|supply and demand]] and the way in which [[Market Equilibrium|equilibrium market prices]] are achieved.
+> 3. Explain the interaction between [[Supply and Demand|supply and demand]] and the way in which [[Supply and Demand#Market equilibrium|equilibrium market prices]] are achieved.
 > 4. Explain various [[Pricing Strategy|pricing strategies]] that can be used by firms.
-> 5. Explain the core economic concepts involved in choices made by businesses with respect to [[Long-Run Investment|short-and long-run investment]] and [[Production Choice|production choices]].
-> 6. Explain [[Competitive Market|competitive markets]] and how they operate.
+> 5. Explain the core economic concepts involved in choices made by businesses with respect to [[Production Choice#Long-run investment|short-and long-run investment]] and [[Production Choice|production choices]].
+> 6. Explain [[Perfect Competition|competitive markets]] and how they operate.
 > 7. Explain profitability in markets with [[Imperfect Competition|imperfect competition]].
 >
 > **A3.3 Macroeconomics**
 >
 > 1. Explain basic macroeconomic measures (e.g., [[Gross Domestic Product|GDP]]) used to compare the economies of countries.
 > 2. Describe the structure of [[Public Finance|public finances]] for an industrialized country.
-> 3. Explain the effect of [[Fiscal Policy|fiscal]] and [[Monetary Policy|monetary policy]] on the economy, including the effect on [[Financial Market|financial markets]].
+> 3. Explain the effect of [[Fiscal Policy|fiscal]] and [[Monetary Policy|monetary policy]] on the economy, including the effect on [[Monetary Policy#Effect on financial markets|financial markets]].
 > 4. Explain the role of [[International Trade|international trade]], [[Exchange Rate|exchange rates]], and the [[Balance of Payments|balance of payments]] in the economy.
 > 5. Explain the effect of [[Savings and Consumption|savings and consumption rates]] on the economy.
-> 6. Explain the major factors affecting the level of [[Interest Rate|interest rates]], the rate of [[Inflation|inflation]], the [[Exchange Rate|exchange rate]], the level of employment, and the rate of growth for an industrialized country.
+> 6. Explain the major factors affecting the level of [[Interest Rate|interest rates]], the rate of [[Price Inflation|inflation]], the [[Exchange Rate|exchange rate]], the level of [[Unemployment|employment]], and the [[Gross Domestic Product#Economic growth|rate of growth]] for an industrialized country.
 > 7. Describe the function of [[Money|money]] in the economy.
-> 8. Explain how [[Interest Rate|interest rates]] are determined.
-> 9. Explain the relationship between [[Money|money]] and [[Interest Rate|interest rates]].
-> 10. Explain how [[Macroeconomic Policy|macroeconomic policies]] affect businesses.
+> 8. Explain how [[Savings and Consumption#The market for loanable funds|interest rates]] are determined.
+> 9. Explain the relationship between [[Money#Money and interest rates|money]] and [[Interest Rate|interest rates]].
+> 10. Explain how [[Fiscal Policy#How policy affects businesses|macroeconomic policies]] affect businesses.
 >
 > **A3.4 Mean-variance portfolio theory**
 >

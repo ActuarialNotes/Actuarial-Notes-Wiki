@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:69b0796fcdc3d2fa23063d7623f0ab38708c3447436ef6d4f05b33aa1f85d147
+  content_hash: sha256:c406d5a26113e8abec47c7848da910343bd71a51205e788700684c77ae189f1e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,7 +30,7 @@ Calculate the expected return and the volatility of the fund's own capital, and 
 
 ### Answer
 
-Expected return 6.71%, volatility 11.7%, return in the loss case −14.35%
+Expected return 6.71%, volatility 11.7%, return in the loss case -14.35%
 
 ### Explanation
 

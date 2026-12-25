@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:c5145bcdc577ad61e301e82b8e47c4aa3387436a6a1751651b3eb4c8b3d0666f
-  sources: []
+  sources:
+    - "IAS 1, paragraphs 60 to 76, and IAS 19, paragraph 133, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Balance Sheet.md

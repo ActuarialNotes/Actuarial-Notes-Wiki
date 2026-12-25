@@ -15,14 +15,16 @@ wiki_link:
   - Concepts/Prepayment+Risk
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f2ret-b
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:d5f623b7457fea27379d23caf6d2c44614f118da4cb99ddab3324fcc0d4ec722
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 10-11, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 9-10, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "Federal Reserve Bank of New York, Staff Report 674, Understanding Mortgage Spreads, section 2, sha256:915a587b23ef8db0ffd136e5d9d2cfb9a535a3583b694d2a608be85f988ba95b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr674.pdf"
+    - "Freddie Mac, 2024 Form 10-K, page 76, Interest-Rate Risk, sha256:fbf240901eced310757472f6ddd7743303d8f391c87d5ac794108aa410c4d50e — https://www.freddiemac.com/investors/financials/pdf/10k_021325.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q5.md

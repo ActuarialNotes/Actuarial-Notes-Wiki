@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Confidence+Interval
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e336c6ac243b2c48f8c6687d37d9141f806c3083a75b856b986dab256d63c00c
+  content_hash: sha256:69f0024be8f49fea179775d32df3a72dd76774fcb04662149b201f04a506a8a5
   sources:
     - "1.3.5.2. Confidence Limits for the Mean, definition of the confidence interval, sha256:29730923d203905a9a43748273cf792892562cb0f26fc7ce804f6c008a86b5e9 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
     - "Ahn and Fessler, Standard Errors of Mean, Variance, and Standard Deviation Estimators (2003), sections II.A and II.C, sha256:7fb5078a3d363483831fcd77e56fd000e8802af934e9e5cba9af75e41e848585 — https://web.eecs.umich.edu/~fessler/papers/files/tr/stderr.pdf"
@@ -61,4 +61,4 @@ The actuary will use the model for two purposes: to value an option on the index
 
 **Longer history.** It helps slowly. The width of the interval falls with the square root of the number of months. To estimate the monthly mean within $\pm 0.25\%$ takes $(1.96 \times 4.20/0.25)^2 = 1{,}084$ months, or 90 years. Returns that old may not come from the same distribution. The actuary should use judgment and outside evidence for the mean, and show results for several values of it.
 
-Source: worked from the sampling distributions of the mean and standard deviation of a normal sample. The figures are illustrative.
+Sources: NIST, *Confidence Limits for the Mean* ([handbook](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm)); Ahn and Fessler, *Standard Errors of Mean, Variance, and Standard Deviation Estimators* ([2003](https://web.eecs.umich.edu/~fessler/papers/files/tr/stderr.pdf)), for the standard error of the standard deviation. The figures are illustrative.

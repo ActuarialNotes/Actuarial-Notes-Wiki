@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Stakeholder
   - Concepts/Investment+Policy+Statement
 points: 5
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:8ba444c5c2953a95a0e9067c05e644fb686eefdfed6a4f425150bc4ed4a7bfb6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-013.md
 ---
 
 A Canadian stock life insurer has assets of \$8,000 million and surplus of \$600 million. Its board is considering a new investment policy that raises equities from 10% to 25% of assets, with the money taken from bonds. The insurer has participating policies, whose dividends depend partly on investment returns, and non-participating policies with fixed benefits. It has also issued long-term debt.

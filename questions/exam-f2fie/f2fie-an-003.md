@@ -15,14 +15,14 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:978781687c47efadbff8bae6eae5f253f19b7964eb9845a5915842292ec2e7a3
+  content_hash: sha256:b9dc6cf53a841eaa896a119198564e49acd6b8503206dfa391d31279cfc3e0c1
   sources: []
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/f2fie-an-003.md
 ---
 
-A fund measures its leverage as (gross notional exposure − cash equivalents) / net asset value. Assets bought with borrowed money are in the gross exposure, and currency derivatives used for hedging are left out. The fund holds, in \$ millions:
+A fund measures its leverage as (gross notional exposure - cash equivalents) / net asset value. Assets bought with borrowed money are in the gross exposure, and currency derivatives used for hedging are left out. The fund holds, in \$ millions:
 
 | Item | Amount |
 | :--- | ---: |

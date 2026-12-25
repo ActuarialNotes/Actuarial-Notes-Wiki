@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539
   extracted_at: 2026-10-19
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:98d04430f18ef8ef3f500f5ea664e19446395798d0d083aff34381c8f6b4fb5c
+  content_hash: sha256:0645fbc178ac1c4d0df24d56d077b36153bf0802418727b8bda1d03269be1841
   sources:
     - "FCIA Syllabus - Finance, Investments and ERM Track with Option in Banking, Exam F1FIE, pp.5-7, sha256:596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36225&fid=17007"
   open_findings: 2
@@ -79,7 +79,7 @@ verification:
 > 3. Apply and assess [[Credit Risk Modeling|credit-valuation models]]. (B6)
 > 4. Apply and assess the [[Credit Risk Modeling#Structural models|Merton asset-value models]] in the context of [[Credit Risk|credit risk]]. (B6)
 > 5. Understand and apply [[Credit Derivative#Credit default swap|credit-default swaps]]. (C3)
-> 6. Apply and assess mortgage-default models in the valuation of [[Mortgage-Backed Security|mortgage-backed securities]] (B6)
+> 6. Apply and assess [[Mortgage-Backed Security#Mortgage default models|mortgage-default models]] in the valuation of [[Mortgage-Backed Security|mortgage-backed securities]] (B6)
 > 7. Measure and perform marking-to-market [[Counterparty Risk|counterparty credit risk]] in [[Credit Derivative|credit derivatives]]. (C5)
 > 8. Understand the rationale, markets, and risks of [[Structured Finance|structured finance]]. (B4)
 > 9. Compare the use of [[Credit Spread|credit-spread]] measures in [[Portfolio Construction|portfolio construction]]. (C2)
@@ -89,7 +89,7 @@ verification:
 > 13. Understand [[Liability-Termination Provision|liability-termination provisions]] such as [[Liability-Termination Provision#Book-value surrender|book-value surrender]] and the impact on a company’s overall liquidity risk. (B3)
 > 14. Apply [[Liquidity Risk|liquidity risk]] models, including modelling cash flow of various types of assets under various [[Scenario Analysis|scenario analysis]] and time horizons. (D6)
 > 15. Create [[Liquidity Risk Management|liquidity risk management plans]] and procedures, including addressing appropriate product design, investment guidelines, and reporting given a desired liquidity risk level. (C6)
-> 16. Be familiar with [[Rating Agency|rating agency]] expectations for liquidity and the implications for company ratings. (D4)
+> 16. Be familiar with [[Liquidity Risk Management#Rating agencies|rating agency expectations]] for liquidity and the implications for company ratings. (D4)
 
 > [!example]- Derivatives and hedging {10%}
 >

@@ -26,3 +26,22 @@ created: 2026-12-25
 - status_set: in_review
 - checks_run: Independent check by an agent that didn't write the item. Solved from the stem before the answer was read, and every figure recomputed. The answer holds only if notice was worked, which the question doesn't say.
 - sources_checked: Ontario, Employment Standards Act, 2000, sections 57, 64 and 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T22:20Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The question now says that eight weeks' written notice was given and worked.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T22:20Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Sections 57, 64(1) and 65(1), (4) and (5) read. 1,350 x 14 8/12 = 19,800, and 19,912.50 is right for the case with no notice.
+- sources_checked: Ontario, Employment Standards Act, 2000, sections 57, 64 and 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc

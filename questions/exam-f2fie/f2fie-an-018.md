@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Financial+Reporting
   - Concepts/Fair+Value
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2100776b6836567ce8f4d1e3f2d628691bd08291f30d2b66cc5f0f42b40b9e10
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-018.md
 ---
 
 An insurer reports under IFRS. Its results for the year, before tax and in \$ millions, are:
@@ -25,7 +35,7 @@ An insurer reports under IFRS. Its results for the year, before tax and in \$ mi
 | Insurance service result | 20 |
 | Other expenses | (10) |
 
-Insurance finance income and expenses are zero, and no asset was sold.
+Insurance finance income and expenses are zero, and no asset was sold. The bonds at fair value through OCI were all bought at the start of the year.
 
 ## Part a (2 points)
 
@@ -33,7 +43,7 @@ Calculate the profit, the OCI and the total comprehensive income.
 
 ### Answer
 
-Profit \$42 million, OCI −\$15 million, total comprehensive income \$27 million
+Profit \$42 million, OCI -\$15 million, total comprehensive income \$27 million
 
 ### Explanation
 

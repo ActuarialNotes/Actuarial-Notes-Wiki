@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
 answer: "1C 2B 3E 4A"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:157a4cdb03532e5cf35f1eb13894ce8ed0d091aaccad2a7ead537d7b010f0498
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-017.md
 ---
 
 The 2018 *Conceptual Framework* lists qualities that make financial information useful. Match each situation to the quality that is most clearly **lacking**. One option is not used.

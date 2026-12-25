@@ -11,14 +11,14 @@ wiki_link:
 answer: "19800"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f2ret-b
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:d387a2ffcc98153ebbe8445d7b5b48b21c8de740a065e53409f5b9f0dfed5d64
   sources:
     - "Ontario, Employment Standards Act, 2000, sections 57, 64 and 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-215.md
 ---

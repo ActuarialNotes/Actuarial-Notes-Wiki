@@ -1,0 +1,47 @@
+---
+id: "f2fie-an-217"
+exam: "Exam F2FIE"
+topic: "Caplet Volatility"
+learning_objective: "Advanced option pricing"
+difficulty: hard
+type: multiple-select
+bloom: evaluate
+wiki_link:
+  - Concepts/Caplet+Volatility
+answer: "B, C"
+points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:489b25ee21d9b24473c2d362f151d404ef1a0bbbdca2c04d45d7539013486d1a
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-217.md
+---
+
+An analyst is fitting short-rate models to quoted caplet volatilities, which rise to a peak at about three years and then fall. Which of these statements are correct?
+
+Select every option that applies.
+
+- A) A Vasicek model with constant parameters, once shifted to fit the yield curve, will also match the hump at every maturity.
+- B) Fitting to prices in dollars gives most influence to the caplets that cost the most, so short caplets may be fitted badly.
+- C) Letting the volatility parameter vary with time can match every quote today but may imply odd volatilities at later dates.
+- D) The volatility parameter of a one-factor normal model can be read directly from the quoted Black volatility of the shortest caplet.
+- E) Flat volatilities can be used in place of spot volatilities, because the two are equal when the curve is humped.
+
+## Explanation
+
+**B** is correct. Squared dollar errors are largest for expensive caplets, which are usually the long ones. Errors in volatility or in percentages spread the weight.
+
+**C** is correct. The extra freedom gives an exact fit, and the future volatility structure it implies may look like nothing seen in the market.
+
+**Why not the others**
+
+- **A:** the shift fits bond prices only. Two constants for volatility can't reproduce a hump at every maturity.
+- **D:** one is in percentage points and the other is a proportion of the forward rate. They have to be compared through the caplet's price.
+- **E:** the flat volatility of a cap mixes its caplets' volatilities, and the two are equal only when the spot volatilities are level.
+
+Source: Bingham, [interest rate notes, chapter III](https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf), on fitting models to caps.

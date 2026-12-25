@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Business+Ethics
   - Concepts/Stakeholder
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:268f790ecb1fccaebc163b28171c5f4827011a0b1b3248bd1587e5433b6cc895
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-010.md
 ---
 
 A fund company sells the "Clean Future Equity Fund". The prospectus says, on page 31, that the fund "may hold companies in any industry". Its brochure, website and sales talks describe it as a way to "invest without fossil fuels". An analyst at the company finds that 14% of the fund is in oil and gas producers. The legal department confirms that the prospectus is accurate. The head of sales says, "Then there's nothing to fix."

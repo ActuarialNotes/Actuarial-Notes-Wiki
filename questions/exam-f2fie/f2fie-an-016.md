@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
   - Concepts/Fair+Value
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:6534ff07e0d4a060ce82b28d12fb9223b0e7ea0c413d8122d1fd594d6f87b68b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-016.md
 ---
 
 An insurer in a country without IFRS 17 carries its bonds at fair value and its policy liabilities at an amount based on the interest rate when each policy was sold. At the start of the year the bonds are worth \$640 million, with a duration of 7.5. The liabilities are carried at \$600 million, which is also what they are worth at current rates, with a duration of 8. During the year all interest rates fall by 0.5 points. Ignore convexity and everything else that happens in the year.

@@ -3,11 +3,11 @@ aliases:
   - Currency Market
   - Forex Market
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8b0017b8730a50c3c34301f0555c79644ee55f5406dce5417fe4d71f4b8329bd
+  content_hash: sha256:06bd7b3b1717248d49cb6de33e41f29c2ff9d37d8b325030940181fd15cf40a0
   sources:
     - "IMF Staff Papers - Volume 50, Number 3, 2003 - An Unbiased Appraisal of Purchasing Power Parity by Paul Cashin and C. John McDermott (December 2003), abstract, p.321, note 2, p.322, and section II, sha256:45fa5a349bf0171a211b6d93516f395da709e0465ba757af820bc24f484145c6 — https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf"
     - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.7, p.71, and Exercise 6.9, p.122, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
@@ -70,7 +70,7 @@ The absolute form needs both countries to consume the same basket. The relative 
 > > - $S_5 = 1.3000 \times (1.020/1.035)^5 = 1.2085$.
 > > - The foreign currency is expected to lose about 7% of its value, which offsets its higher inflation and leaves the real exchange rate unchanged.
 
-Exchange rates can stay away from purchasing power parity for years, so it is a guide to long horizons and a poor forecast for a hedging decision. Covered interest parity is different, since a gap there is an arbitrage. A forward rate follows from interest rates alone and is not a forecast.
+Exchange rates can stay away from purchasing power parity for years. The consensus of earlier studies is that half of a gap closes in three to five years, and [Cashin and McDermott](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf) found an average of about five for 20 industrial countries. Purchasing power parity is therefore a guide to long horizons and a poor forecast for a hedging decision. Covered interest parity is different, since a gap there is an arbitrage. A forward rate follows from interest rates alone and is not a forecast.
 
 > [!trap] Turning the quote upside down
 > With $S$ in domestic units per foreign unit, the domestic rate goes in the numerator. If the rate is quoted as foreign units per domestic unit, both the rate and the ratio are inverted. Check that the currency with the higher interest rate comes out weaker forward.

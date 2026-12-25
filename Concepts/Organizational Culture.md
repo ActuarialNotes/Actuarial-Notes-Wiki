@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b8869f677642c6abc947053805c69d2e152055d3d7f6bb82f7ce159046426298
+  content_hash: sha256:1038123c798b4bbcf4cd86e8bcc3dcd92c6a1f335ad141cd9cb50f47321f70f9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -24,7 +24,7 @@ Where the levels disagree, employees follow the second and third.
 
 ## Culture and governance
 
-[[Corporate Governance|Governance mechanisms]] such as an independent board, limits and an [[Audit|audit]] depend on people passing on bad news. Rules can be followed to the letter while risks are hidden. A sound culture makes the mechanisms work in three ways:
+[[Corporate Governance|Governance mechanisms]] such as an independent board, limits and an audit depend on people passing on bad news. Rules can be followed to the letter while risks are hidden. A sound culture makes the mechanisms work in three ways:
 
 - Staff report breaches and mistakes early, because it is safe to do so.
 - Challenge from risk and compliance staff is expected.

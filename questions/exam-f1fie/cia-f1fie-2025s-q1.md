@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Expected+Credit+Loss
 points: 5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a2bb9da8a10e8fe6bc8617a11600bd24d1b8886d15b46848ec86f5c639ff53a4
+  content_hash: sha256:1542ba7a08c22e3629d3160540ec97f9566dffd13cb30a2a70da71f3e26f6ddb
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.2-3; sample solutions p.5, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
   open_findings: 1
@@ -62,12 +62,12 @@ It is the opposite for equity holders since they are long call, which will gain 
 
 You are given this table:
 
-| Issuer A | Issuer B | Issuer C | Issuer D | Issuer E |
-|---|---|---|---|---|
-| Exposure at default (EAD) | | | | |
-| Probability of default (PD) | | | | |
-| Loss given default (LGD) | | | | |
-| Expected loss (EL) | | | | |
+| | Issuer A | Issuer B | Issuer C | Issuer D | Issuer E |
+|---|---|---|---|---|---|
+| Exposure at default (EAD) | | | | | |
+| Probability of default (PD) | | | | | |
+| Loss given default (LGD) | | | | | |
+| Expected loss (EL) | | | | | |
 
 Use the Merton asset value model to complete this table. Please use the "F1FIE Q1b" tab in the Excel sheet to provide your answer.
 

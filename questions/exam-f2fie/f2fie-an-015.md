@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
 answer: "D"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d89f4b381597233423e6077cff65ce4e1cbee4cf04d2aff3a4aad40e1c7c4fc1
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-015.md
 ---
 
 Under the definitions in the International Accounting Standards Board's 2018 *Conceptual Framework*, which of these items is a **liability** of a life insurer at December 31?
@@ -17,7 +27,7 @@ Under the definitions in the International Accounting Standards Board's 2018 *Co
 - A) The cost of a computer system that the board has decided to buy in March.
 - B) Commissions that it expects to pay on policies it hopes to sell next year.
 - C) A possible fall in the value of its real estate during the coming year.
-- D) A bonus to staff for the year just ended, paid by custom each February, so that staff rely on it.
+- D) A bonus for the past year that it pays staff by custom each February.
 - E) The money that its shareholders paid for their shares.
 
 ## Explanation

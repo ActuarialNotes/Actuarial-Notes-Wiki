@@ -11,11 +11,11 @@ wiki_link:
 answer: "1.33"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e52982fac7b316980be021050a75563ba55ecc0a43d13acaa44a615bd2274d40
+  content_hash: sha256:185566a993c530d3287155a0a653d6bd1431bc4ea482696b3ab8985512eb89d3
   sources:
     - "IMF Staff Papers - Volume 50, Number 3, 2003 - An Unbiased Appraisal of Purchasing Power Parity by Paul Cashin and C. John McDermott (December 2003), abstract, p.321, note 2, p.322, and section II, sha256:45fa5a349bf0171a211b6d93516f395da709e0465ba757af820bc24f484145c6 — https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf"
   open_findings: 1
@@ -41,4 +41,4 @@ Prices rise faster in the euro area, so the euro loses value against the Canadia
 - **1.38** is the rate after one year.
 - **1.50** uses Canadian inflation alone.
 
-Source: worked from the definition of relative purchasing power parity. The figures are illustrative.
+Source: Cashin and McDermott, *An Unbiased Appraisal of Purchasing Power Parity* ([IMF Staff Papers, 2003](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf)), note 2, for relative purchasing power parity. The figures are illustrative.

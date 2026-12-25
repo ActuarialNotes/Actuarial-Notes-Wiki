@@ -7290,12 +7290,6 @@
      "Guaranteed Minimum Income Benefit"
     ]
    },
-   "cas6c-2016f-q23": {
-    "objective": "Introduction to credit and liquidity risk",
-    "concepts": [
-     "Rating Agency"
-    ]
-   },
    "cfe101-erm-2022s-q2": {
     "objective": "Introduction to credit and liquidity risk",
     "concepts": [
@@ -7358,7 +7352,8 @@
     "objective": "Introduction to credit and liquidity risk",
     "concepts": [
      "Liquidity Risk Management",
-     "Liquidity Metric"
+     "Liquidity Metric",
+     "Scenario Analysis"
     ]
    },
    "cp351-ilalam-2020f-q2": {
@@ -7385,7 +7380,8 @@
     "objective": "Introduction to credit and liquidity risk",
     "concepts": [
      "Liquidity Risk Management",
-     "Liquidity Risk"
+     "Liquidity Risk",
+     "Liquidity Metric"
     ]
    },
    "f1ila-an-018": {
@@ -7418,20 +7414,6 @@
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
      "Basis Risk"
-    ]
-   },
-   "f3pc-an-008": {
-    "objective": "Introduction to credit and liquidity risk",
-    "concepts": [
-     "Liquidity Risk",
-     "Liquidity Metric"
-    ]
-   },
-   "f3pc-an-010": {
-    "objective": "Introduction to credit and liquidity risk",
-    "concepts": [
-     "Liquidity Risk",
-     "Liquidity Risk Management"
     ]
    },
    "f3ret-an-009": {
@@ -7512,23 +7494,11 @@
      "Callable Bond"
     ]
    },
-   "gh201u-an-019": {
-    "objective": "Introduction to credit and liquidity risk",
-    "concepts": [
-     "Scenario Analysis"
-    ]
-   },
    "ila101-ilalpm-2022s-q8": {
     "objective": "Guaranteed investment products and annuities",
     "concepts": [
      "Guaranteed Minimum Withdrawal Benefit",
      "Embedded Option"
-    ]
-   },
-   "inv101-2025nov-q3": {
-    "objective": "Fixed-income securities",
-    "concepts": [
-     "Portfolio Construction"
     ]
    },
    "inv101-2025nov-q8": {
@@ -7588,12 +7558,6 @@
     "objective": "Introduction to credit and liquidity risk",
     "concepts": [
      "Credit Risk Modeling"
-    ]
-   },
-   "inv101-qfipm-2021f-q8": {
-    "objective": "Fixed-income securities",
-    "concepts": [
-     "Portfolio Construction"
     ]
    },
    "inv101-qfipm-2021s-q5": {
@@ -7966,18 +7930,6 @@
     "objective": "Mathematics, statistics and stochastic calculus",
     "concepts": [
      "Statistics"
-    ]
-   },
-   "p-237": {
-    "objective": "Mathematics, statistics and stochastic calculus",
-    "concepts": [
-     "Probability"
-    ]
-   },
-   "p-325": {
-    "objective": "Mathematics, statistics and stochastic calculus",
-    "concepts": [
-     "Probability"
     ]
    },
    "srm-an-005": {
@@ -8603,6 +8555,23 @@
      "Multiple Decrement Model"
     ]
    },
+   "altam-056": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Black-Scholes Model",
+     "Replicating Portfolio"
+    ]
+   },
+   "altam-061": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Black-Scholes Model",
+     "Replicating Portfolio",
+     "Payoff"
+    ]
+   },
    "altam-2023f-q1": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -8610,6 +8579,14 @@
      "Policy Value",
      "Joint Life",
      "Equivalence Principle"
+    ]
+   },
+   "altam-2023s-q6": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Delta Hedging",
+     "Replicating Portfolio"
     ]
    },
    "altam-2024f-q4": {
@@ -8730,6 +8707,13 @@
      "Delta Method"
     ]
    },
+   "astam-018": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "BIC",
+     "Likelihood Ratio Test"
+    ]
+   },
    "astam-019": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -8797,7 +8781,14 @@
      "Panjer Recursion",
      "Mixture Distribution",
      "Aggregate Loss Model",
-     "Stop-Loss Reinsurance"
+     "Stop-Loss Reinsurance",
+     "Probability Generating Function"
+    ]
+   },
+   "astam-2026s-q4": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bayesian Estimation"
     ]
    },
    "astam-2026s-q5": {
@@ -8807,6 +8798,32 @@
      "Bornhuetter-Ferguson Method",
      "Unpaid Claims",
      "Chain Ladder Method"
+    ]
+   },
+   "atpa-an-001": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "atpa-an-003": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "atpa-an-009": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Missing Data",
+     "Data Quality"
+    ]
+   },
+   "atpa-an-020": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Accuracy",
+     "Gini Index"
     ]
    },
    "cas5-2015f-q10": {
@@ -8878,10 +8895,54 @@
      "Frequency-Severity Method"
     ]
    },
+   "cas7-an-004": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Moment",
+     "Percentile"
+    ]
+   },
    "cas7-an-008": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Types of Reinsurance"
+    ]
+   },
+   "cas8-2019-q6": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Interaction",
+     "Generalized Linear Model",
+     "Variable Transformation"
+    ]
+   },
+   "cfe201-an-001": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Capital Structure",
+     "Cost of Capital",
+     "Financial Distress"
+    ]
+   },
+   "cfe201-an-002": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Cost of Capital",
+     "Capital Budgeting"
+    ]
+   },
+   "cfe201-cfefd-2021s-q1": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Cost of Capital",
+     "Capital Structure"
+    ]
+   },
+   "cfe201-cfefd-2024s-q2": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Capital Budgeting"
     ]
    },
    "cia-f3ila-2025s-q7": {
@@ -8891,12 +8952,161 @@
      "Asset Allocation"
     ]
    },
+   "cp311-an-007": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Capital Budgeting"
+    ]
+   },
+   "cp311-cfesdm-2021s-q4": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Simulation Modeling"
+    ]
+   },
+   "cp311-cfesdm-2023s-q4": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Decision Analysis",
+     "Simulation Modeling"
+    ]
+   },
+   "cp311-cfesdm-2024s-q3": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Decision Analysis",
+     "Simulation Modeling"
+    ]
+   },
+   "cp321-an-004": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset-Liability Management"
+    ]
+   },
    "cp351-qfipm-2021f-q6": {
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Asset Allocation",
      "Pension Plan",
      "Inflation"
+    ]
+   },
+   "discda-an-002": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Missing Data",
+     "Data Quality"
+    ]
+   },
+   "discda-an-022": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Validation"
+    ]
+   },
+   "discda-an-023": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Unstructured Data",
+     "Structured Data"
+    ]
+   },
+   "discda-an-024": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Unstructured Data",
+     "Structured Data",
+     "Feature Engineering"
+    ]
+   },
+   "discda-an-025": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Outlier",
+     "Data Validation",
+     "Data Issues"
+    ]
+   },
+   "discda-an-027": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Exploratory Data Analysis",
+     "Bivariate Data Exploration"
+    ]
+   },
+   "discda-an-029": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bivariate Data Exploration"
+    ]
+   },
+   "discda-an-205": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Visualization Design Principles"
+    ]
+   },
+   "discda-an-206": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Visualization Design Principles"
+    ]
+   },
+   "discda-an-213": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Design"
+    ]
+   },
+   "discda-an-214": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Feature Engineering",
+     "Data Design"
+    ]
+   },
+   "discda-an-215": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Design"
+    ]
+   },
+   "discda-an-229": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Ethics"
+    ]
+   },
+   "discda-an-233": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Visualization Design Principles"
+    ]
+   },
+   "discda-an-235": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "discda-an-236": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "discrm-an-461": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Median"
+    ]
+   },
+   "f1fie-an-212": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Volatility"
     ]
    },
    "f1ila-an-020": {
@@ -8923,6 +9133,25 @@
      "Select and Ultimate Mortality"
     ]
    },
+   "f1ila-an-026": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Validation",
+     "Data Quality"
+    ]
+   },
+   "f1ret-an-034": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Valuation Method"
+    ]
+   },
+   "f1ret-an-035": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Valuation Method"
+    ]
+   },
    "f1ret-an-049": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -8937,10 +9166,41 @@
      "Early Retirement"
     ]
    },
+   "f1ret-an-167": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Sensitivity Analysis"
+    ]
+   },
+   "f1ret-an-168": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Sensitivity Analysis"
+    ]
+   },
+   "f1ret-an-169": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Sensitivity Analysis"
+    ]
+   },
+   "f1ret-an-174": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Standards of Practice",
+     "Actuarial Communication"
+    ]
+   },
    "f2gb-an-010": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Mortality"
+    ]
+   },
+   "f2gb-an-040": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Corporate Taxation"
     ]
    },
    "f2ila-an-021": {
@@ -8956,6 +9216,12 @@
      "Standards of Practice",
      "Policyholder Dividend",
      "Actuarial Communication"
+    ]
+   },
+   "f2pc-an-105": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Markov Chain Monte Carlo"
     ]
    },
    "f2ret-an-011": {
@@ -9009,10 +9275,45 @@
      "Data Issues"
     ]
    },
+   "f3ila-an-010": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Agency Theory"
+    ]
+   },
+   "f3ila-an-043": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Agency Theory"
+    ]
+   },
    "f3pc-an-032": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Generalized Extreme Value Distribution"
+    ]
+   },
+   "f3ret-an-028": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Issues",
+     "Predictive Analytics"
+    ]
+   },
+   "fam-an-001": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "Payoff",
+     "European Option"
+    ]
+   },
+   "fam-an-002": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Delta Hedging",
+     "Black-Scholes Model",
+     "European Option"
     ]
    },
    "fam-an-004": {
@@ -9100,6 +9401,12 @@
      "Interest Rate"
     ]
    },
+   "faml-4-17": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Median"
+    ]
+   },
    "faml-5-13": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9169,6 +9476,12 @@
      "Exponential Distribution"
     ]
    },
+   "fams-010": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Convolution"
+    ]
+   },
    "fams-012": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9215,6 +9528,12 @@
      "Loss Elimination Ratio",
      "Scale and Shape Parameters",
      "Inflation"
+    ]
+   },
+   "fams-042": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Convolution"
     ]
    },
    "fams-044": {
@@ -9272,6 +9591,18 @@
      "Excess of Loss"
     ]
    },
+   "fams-077": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Put-Call Parity"
+    ]
+   },
+   "fams-078": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Put-Call Parity"
+    ]
+   },
    "fams-081": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -9301,6 +9632,43 @@
     "concepts": [
      "Bornhuetter-Ferguson Method",
      "Chain Ladder Method"
+    ]
+   },
+   "fams-100": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Binomial Option Pricing Model",
+     "Risk-Neutral Valuation",
+     "European Option"
+    ]
+   },
+   "fams-101": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Put-Call Parity",
+     "Black-Scholes Model",
+     "European Option"
+    ]
+   },
+   "fams-103": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Binomial Option Pricing Model",
+     "Risk-Neutral Valuation",
+     "Payoff"
+    ]
+   },
+   "fams-104": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Lognormal Distribution"
+    ]
+   },
+   "fams-108": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Binomial Option Pricing Model",
+     "Risk-Neutral Valuation"
     ]
    },
    "fm-003": {
@@ -10075,10 +10443,80 @@
      "Policyholder Dividend"
     ]
    },
+   "inv101-2026jul-q3": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Mean-Variance Optimization"
+    ]
+   },
+   "inv101-2026jul-q6": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Portfolio Management Process",
+     "Behavioral Finance"
+    ]
+   },
+   "inv101-an-001": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-an-002": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-an-003": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Class"
+    ]
+   },
+   "inv101-an-005": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Portfolio Management Process"
+    ]
+   },
+   "inv101-an-006": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Portfolio Management Process"
+    ]
+   },
+   "inv101-qfipm-2020f-q5": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Behavioral Finance"
+    ]
+   },
+   "inv101-qfipm-2021f-q12": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Mean-Variance Optimization",
+     "Efficient Frontier",
+     "Portfolio"
+    ]
+   },
+   "inv101-qfipm-2021f-q4": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Private Equity"
+    ]
+   },
    "inv101-qfipm-2021f-q9": {
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Mortgage Loan"
+    ]
+   },
+   "inv101-qfipm-2022f-q11": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Private Equity",
+     "Initial Public Offering"
     ]
    },
    "inv101-qfipm-2022f-q9": {
@@ -10087,10 +10525,34 @@
      "Mortgage Loan"
     ]
    },
+   "inv101-qfipm-2023f-q1": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Private Equity"
+    ]
+   },
+   "inv101-qfipm-2023s-q11": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Mean-Variance Optimization"
+    ]
+   },
    "inv101-qfipm-2023s-q6": {
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Mortgage Loan"
+    ]
+   },
+   "inv101-qfipm-2023s-q7": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Behavioral Finance"
+    ]
+   },
+   "inv101-qfipm-2024s-q6": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Total Return"
     ]
    },
    "inv201-2025nov-q1": {
@@ -10099,10 +10561,166 @@
      "Swap"
     ]
    },
+   "inv201-2026jul-q1": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Exotic Option",
+     "Forward Contract",
+     "European Option",
+     "American Option"
+    ]
+   },
+   "inv201-2026jul-q2": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "American Option",
+     "Option Price Bounds",
+     "Black-Scholes Model",
+     "No-Arbitrage Condition"
+    ]
+   },
+   "inv201-2026mar-q1": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "American Option",
+     "Put Option",
+     "Option Greeks"
+    ]
+   },
+   "inv201-2026mar-q5": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Binomial Option Pricing Model",
+     "Exotic Option",
+     "Option Greeks"
+    ]
+   },
+   "inv201-an-006": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Futures Contract",
+     "Daily Settlement"
+    ]
+   },
+   "inv201-an-007": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Daily Settlement"
+    ]
+   },
+   "inv201-an-008": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Daily Settlement"
+    ]
+   },
+   "inv201-an-009": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "Payoff"
+    ]
+   },
+   "inv201-an-101": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Hedging",
+     "Futures Contract"
+    ]
+   },
+   "inv201-an-102": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Derivative Instrument",
+     "Futures Contract"
+    ]
+   },
    "inv201-an-103": {
     "objective": "A2. Financial mathematics",
     "concepts": [
      "Swap"
+    ]
+   },
+   "inv201-an-108": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Forward Contract",
+     "No-Arbitrage Condition",
+     "Replicating Portfolio"
+    ]
+   },
+   "inv201-an-109": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Black-Scholes Model",
+     "Call Option"
+    ]
+   },
+   "inv201-an-117": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "Put-Call Parity",
+     "No-Arbitrage Condition"
+    ]
+   },
+   "inv201-an-118": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy"
+    ]
+   },
+   "inv201-an-120": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "Put Option"
+    ]
+   },
+   "inv201-an-121": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Trading Strategy",
+     "Call Option"
+    ]
+   },
+   "inv201-an-204": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Price Bounds",
+     "No-Arbitrage Condition"
+    ]
+   },
+   "inv201-an-205": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Price Bounds"
+    ]
+   },
+   "inv201-an-216": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Hedging"
+    ]
+   },
+   "inv201-an-217": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Equity-Linked Insurance",
+     "Hedging"
+    ]
+   },
+   "inv201-an-220": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Exotic Option"
+    ]
+   },
+   "inv201-an-222": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Delta Hedging"
     ]
    },
    "inv201-qfiqf-2021f-q5": {
@@ -10111,6 +10729,43 @@
      "Derivative Instrument",
      "Swap",
      "Forward Contract"
+    ]
+   },
+   "inv201-qfiqf-2021s-q12": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Option Greeks",
+     "Black-Scholes Model",
+     "Call Option",
+     "Put Option"
+    ]
+   },
+   "inv201-qfiqf-2023f-q7": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Volatility",
+     "Delta Hedging",
+     "Black-Scholes Model"
+    ]
+   },
+   "masi-2018f-q24": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Transformations of Random Variables",
+     "Moment Generating Function"
+    ]
+   },
+   "masi-2018f-q32": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "ANOVA"
+    ]
+   },
+   "masi-2018f-q36": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Local Regression"
     ]
    },
    "masi-2018f-q9": {
@@ -10124,6 +10779,32 @@
     "concepts": [
      "Estimator",
      "Order Statistics"
+    ]
+   },
+   "masi-2018s-q35": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Clustering",
+     "Statistical Learning",
+     "Supervised Learning",
+     "Unsupervised Learning"
+    ]
+   },
+   "masi-2018s-q43": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Autocorrelation Function",
+     "Covariance",
+     "Time Series"
+    ]
+   },
+   "masi-2018s-q44": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Time Series Forecast",
+     "Prediction Interval",
+     "Time Series",
+     "Autoregressive Model"
     ]
    },
    "masi-2019f-q17": {
@@ -10140,11 +10821,104 @@
      "Hypothesis Testing"
     ]
    },
+   "masi-2019f-q24": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Bias",
+     "Order Statistics"
+    ]
+   },
+   "masi-2019f-q27": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Exponential Family",
+     "Link Function",
+     "Response Variable"
+    ]
+   },
+   "masi-2019f-q28": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Principal Components Regression",
+     "Variable Selection",
+     "Principal Components Analysis",
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "masi-2019f-q31": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Outlier",
+     "Model Diagnostics"
+    ]
+   },
+   "masi-2019f-q42": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Time Series Forecast",
+     "Random Walk",
+     "Stationarity",
+     "Autoregressive Model"
+    ]
+   },
+   "masi-2019s-q15": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Density Function (PDF)",
+     "Cumulative Distribution Function (CDF)"
+    ]
+   },
+   "masi-2019s-q16": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bias"
+    ]
+   },
    "masi-2019s-q20": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Kernel Density Estimation",
      "Probability Density Function (PDF)"
+    ]
+   },
+   "masi-2019s-q26": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Order Statistics",
+     "Percentile",
+     "Cumulative Distribution Function (CDF)"
+    ]
+   },
+   "masi-2019s-q31": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Outlier",
+     "Model Diagnostics"
+    ]
+   },
+   "masi-2019s-q33": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Interaction",
+     "Generalized Linear Model",
+     "ANOVA"
+    ]
+   },
+   "masi-2019s-q37": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Principal Components Regression",
+     "Variable Selection",
+     "Regularization",
+     "Partial Least Squares"
+    ]
+   },
+   "masi-2019s-q38": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Interaction",
+     "Generalized Additive Model",
+     "Local Regression"
     ]
    },
    "masi-an-009": {
@@ -10161,6 +10935,13 @@
      "Mixing Distribution",
      "Bayesian Credibility",
      "Gamma"
+    ]
+   },
+   "masi-an-013": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Coefficient of Variation",
+     "Covariance"
     ]
    },
    "masi-an-015": {
@@ -10187,6 +10968,20 @@
      "Estimator"
     ]
    },
+   "masi-an-039": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Random Variable"
+    ]
+   },
+   "masi-an-040": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Random Variable",
+     "Cumulative Distribution Function (CDF)"
+    ]
+   },
    "masi-an-072": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -10197,6 +10992,176 @@
      "Mean Excess Loss"
     ]
    },
+   "masi-an-073": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Moment Generating Function"
+    ]
+   },
+   "masi-an-091": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Extended Linear Model",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-092": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Extended Linear Model",
+     "Model Structure"
+    ]
+   },
+   "masi-an-093": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Model Structure",
+     "Response Variable"
+    ]
+   },
+   "masi-an-095": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Offset Variable",
+     "Data Types"
+    ]
+   },
+   "masi-an-096": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Types"
+    ]
+   },
+   "masi-an-098": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Statistical Software"
+    ]
+   },
+   "masi-an-102": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Offset Variable",
+     "Likelihood Ratio Test",
+     "Confidence Interval"
+    ]
+   },
+   "masi-an-105": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Generalized Linear Model",
+     "Predictor Variable"
+    ]
+   },
+   "masi-an-106": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Interaction",
+     "Predictor Variable",
+     "Variable Transformation"
+    ]
+   },
+   "masi-an-129": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Exploratory Data Analysis",
+     "Univariate Plot",
+     "Bivariate Data Exploration"
+    ]
+   },
+   "masi-an-130": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Exploratory Data Analysis",
+     "Generalized Linear Model",
+     "Bivariate Data Exploration"
+    ]
+   },
+   "masi-an-133": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Types",
+     "Univariate Plot"
+    ]
+   },
+   "masi-an-134": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Univariate Plot",
+     "Exploratory Data Analysis"
+    ]
+   },
+   "masi-an-135": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Density Function (PDF)"
+    ]
+   },
+   "masi-an-136": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Response Variable",
+     "Generalized Linear Model"
+    ]
+   },
+   "masi-an-165": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Confidence Interval",
+     "ANOVA"
+    ]
+   },
+   "masii-2018f-q2": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Restricted Maximum Likelihood",
+     "Linear Mixed Model",
+     "Likelihood Ratio Test"
+    ]
+   },
+   "masii-2018f-q28": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Bayes Theorem",
+     "Bayesian Estimation"
+    ]
+   },
+   "masii-2018f-q31": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Bayes Theorem",
+     "Bayesian Estimation",
+     "Conditional Probability"
+    ]
+   },
+   "masii-2018f-q36": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "K-Nearest Neighbors",
+     "Supervised Learning"
+    ]
+   },
+   "masii-2018f-q40": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Entropy",
+     "Gini Index",
+     "Classification Tree",
+     "Decision Tree"
+    ]
+   },
+   "masii-2018f-q41": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Loading Vector",
+     "Principal Components Analysis",
+     "Proportion of Variance Explained"
+    ]
+   },
    "masii-2019f-q35": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -10205,11 +11170,26 @@
      "Poisson Distribution"
     ]
    },
+   "masii-2019f-q41": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Loading Vector",
+     "Principal Components Analysis",
+     "Proportion of Variance Explained"
+    ]
+   },
    "masii-2019f-q5": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Empirical Bayes Credibility",
      "Bühlmann Credibility"
+    ]
+   },
+   "masii-2019s-q12": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Restricted Maximum Likelihood",
+     "Linear Mixed Model"
     ]
    },
    "masii-2019s-q19": {
@@ -10220,11 +11200,52 @@
      "Binomial Distribution"
     ]
    },
+   "masii-2019s-q2": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Linear Mixed Model",
+     "Model Structure",
+     "AIC"
+    ]
+   },
    "masii-2019s-q28": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Conjugate Prior",
-     "Binomial Distribution"
+     "Binomial Distribution",
+     "Markov Chain Monte Carlo",
+     "Bayesian Estimation"
+    ]
+   },
+   "masii-2019s-q30": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Bayes Theorem",
+     "Conditional Probability"
+    ]
+   },
+   "masii-2019s-q38": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "K-Nearest Neighbors",
+     "Bias-Variance Tradeoff",
+     "Supervised Learning"
+    ]
+   },
+   "masii-2019s-q39": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Boosting",
+     "Regression Tree",
+     "Decision Tree"
+    ]
+   },
+   "masii-2019s-q41": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Loading Vector",
+     "Principal Components Analysis",
+     "Proportion of Variance Explained"
     ]
    },
    "masii-2019s-q5": {
@@ -10251,6 +11272,503 @@
      "Bühlmann-Straub Credibility"
     ]
    },
+   "masii-an-006": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "AIC",
+     "BIC",
+     "Summary Statistics",
+     "Linear Mixed Model"
+    ]
+   },
+   "masii-an-015": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Regularization",
+     "Generalized Linear Model",
+     "Extended Linear Model"
+    ]
+   },
+   "masii-an-020": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Accuracy"
+    ]
+   },
+   "masii-an-021": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Accuracy",
+     "Gini Index"
+    ]
+   },
+   "masii-an-025": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Restricted Maximum Likelihood",
+     "Linear Mixed Model",
+     "Variable Selection",
+     "Likelihood Ratio Test"
+    ]
+   },
+   "p-042": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Probability Mass Function (PMF)"
+    ]
+   },
+   "p-073": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Random Variables"
+    ]
+   },
+   "p-078": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Random Variables"
+    ]
+   },
+   "p-145": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Random Variables"
+    ]
+   },
+   "p-153": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Set Function",
+     "Event",
+     "Sample Space"
+    ]
+   },
+   "p-175": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Moments for Linear Combinations",
+     "Probabilities for Linear Combinations",
+     "Normal Distribution"
+    ]
+   },
+   "p-179": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Combinatorics",
+     "Order Statistics",
+     "Probability Mass Function (PMF)"
+    ]
+   },
+   "p-183": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Set Function",
+     "Probability"
+    ]
+   },
+   "p-185": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Combinatorics",
+     "Permutation",
+     "Combination"
+    ]
+   },
+   "p-187": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Events",
+     "Probability Multiplication Rule"
+    ]
+   },
+   "p-191": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Events",
+     "Probability Addition Rule",
+     "Mutually Exclusive Events"
+    ]
+   },
+   "p-192": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Axioms of Probability",
+     "Event",
+     "Mutually Exclusive Events"
+    ]
+   },
+   "p-196": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Combinatorics",
+     "Probability",
+     "Combination"
+    ]
+   },
+   "p-238": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Cumulative Distribution Function"
+    ]
+   },
+   "p-239": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Cumulative Distribution Function",
+     "Independent Events"
+    ]
+   },
+   "p-252": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Coefficient of Variation",
+     "Probabilities for Linear Combinations"
+    ]
+   },
+   "p-270": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probabilities for Linear Combinations",
+     "Standard Deviation"
+    ]
+   },
+   "p-291": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Correlation Coefficient",
+     "Joint Probability Function",
+     "Covariance"
+    ]
+   },
+   "p-296": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Set Function"
+    ]
+   },
+   "p-305": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Events",
+     "Probability",
+     "Normal Distribution"
+    ]
+   },
+   "p-325": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Axioms of Probability",
+     "Probability"
+    ]
+   },
+   "p-333": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Combinatorics",
+     "Probability",
+     "Combination"
+    ]
+   },
+   "p-346": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Addition Rule",
+     "Mutually Exclusive Events",
+     "Event",
+     "Axioms of Probability"
+    ]
+   },
+   "p-347": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Coefficient of Variation",
+     "Standard Deviation"
+    ]
+   },
+   "p-349": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Multiplication Rule",
+     "Conditional Probability"
+    ]
+   },
+   "p-393": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Random Variables",
+     "Mode"
+    ]
+   },
+   "p-394": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Mode",
+     "Percentile"
+    ]
+   },
+   "p-397": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Mode"
+    ]
+   },
+   "p-410": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Random Variables",
+     "Conditional and Marginal Probability Functions",
+     "Joint Probability Function",
+     "Joint Cumulative Distribution Function"
+    ]
+   },
+   "p-422": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Addition Rule",
+     "Mutually Exclusive Events",
+     "Axioms of Probability",
+     "Event"
+    ]
+   },
+   "p-449": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Conditional and Marginal Probability Functions",
+     "Joint Probability Function",
+     "Joint Cumulative Distribution Function"
+    ]
+   },
+   "p-506": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Combinatorics",
+     "Bayes Theorem",
+     "Conditional Probability"
+    ]
+   },
+   "p-514": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Joint Probability Function",
+     "Moments for Joint Distributions"
+    ]
+   },
+   "p-525": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Variance for Conditional and Marginal Distributions",
+     "Conditional Probability",
+     "Joint Probability Function"
+    ]
+   },
+   "p-526": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Normal Distribution",
+     "Central Limit Theorem"
+    ]
+   },
+   "p-602": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Mass Function (PMF)"
+    ]
+   },
+   "p-607": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Probability Addition Rule",
+     "Mutually Exclusive Events"
+    ]
+   },
+   "p-627": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Conditional and Marginal Probability Functions"
+    ]
+   },
+   "p-636": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Central Limit Theorem"
+    ]
+   },
+   "p-637": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Central Limit Theorem"
+    ]
+   },
+   "p-650": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Expected Value",
+     "Moments for Joint Distributions"
+    ]
+   },
+   "p-651": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Conditional and Marginal Probability Functions",
+     "Moments for Joint Distributions"
+    ]
+   },
+   "p-652": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Conditional and Marginal Probability Functions"
+    ]
+   },
+   "p-658": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Conditional Probability",
+     "Probability Addition Rule"
+    ]
+   },
+   "p-908": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Probability Density Function"
+    ]
+   },
+   "p-920": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Moments for Linear Combinations"
+    ]
+   },
+   "p-925": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Events",
+     "Conditional Probability",
+     "Normal Distribution"
+    ]
+   },
+   "p-932": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Correlation Coefficient",
+     "Joint Probability Function",
+     "Covariance"
+    ]
+   },
+   "p-933": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Variance for Conditional and Marginal Distributions",
+     "Moments for Linear Combinations"
+    ]
+   },
+   "p-937": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Correlation Coefficient",
+     "Joint Probability Function",
+     "Covariance"
+    ]
+   },
+   "p-940": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Variance for Conditional and Marginal Distributions",
+     "Standard Deviation"
+    ]
+   },
+   "p-943": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Median",
+     "Percentile"
+    ]
+   },
+   "p-944": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Independent Events",
+     "Probability Multiplication Rule"
+    ]
+   },
+   "p-951": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Probability Density Function"
+    ]
+   },
+   "p-952": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Probability Density Function"
+    ]
+   },
+   "p-953": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Joint Probability Density Function"
+    ]
+   },
+   "p-963": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Transformations of Random Variables"
+    ]
+   },
+   "p-an-005": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Random Variable",
+     "Conditional Probability",
+     "Cumulative Distribution Function (CDF)"
+    ]
+   },
+   "pa-an-002": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Predictive Analytics"
+    ]
+   },
+   "pa-an-011": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Visualization"
+    ]
+   },
+   "pa-an-012": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Visualization"
+    ]
+   },
+   "pcpa-an-007": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Missing Data",
+     "Statistical Software",
+     "Summary Statistics"
+    ]
+   },
+   "pcpa-an-008": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Summary Statistics"
+    ]
+   },
+   "pcpa-an-012": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Data Visualization"
+    ]
+   },
+   "pcpa-an-014": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Statistical Software"
+    ]
+   },
    "ret101-retda-2023f-q4": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -10274,6 +11792,224 @@
      "Projected Unit Credit Method",
      "Actuarial Accrued Liability",
      "Normal Cost"
+    ]
+   },
+   "srm-002": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "K-Means Clustering",
+     "Hierarchical Clustering",
+     "Unsupervised Learning",
+     "Clustering"
+    ]
+   },
+   "srm-007": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Exponential Family",
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-009": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Gini Index",
+     "Decision Tree",
+     "Classification Tree",
+     "Entropy"
+    ]
+   },
+   "srm-012": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bias-Variance Tradeoff",
+     "Regularization",
+     "Bagging",
+     "Statistical Learning"
+    ]
+   },
+   "srm-014": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Variable Transformation",
+     "Ordinary Least Squares",
+     "Model Diagnostics"
+    ]
+   },
+   "srm-023": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Ordinary Least Squares",
+     "Fitted Values"
+    ]
+   },
+   "srm-026": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Decision Tree",
+     "Classification Tree"
+    ]
+   },
+   "srm-034": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "K-Means Clustering",
+     "Hierarchical Clustering",
+     "Clustering"
+    ]
+   },
+   "srm-036": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Clustering",
+     "Hierarchical Clustering"
+    ]
+   },
+   "srm-038": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Stationarity",
+     "Random Walk",
+     "Time Series"
+    ]
+   },
+   "srm-039": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Generalized Linear Model",
+     "Decision Tree",
+     "Random Forest"
+    ]
+   },
+   "srm-043": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Unsupervised Learning",
+     "Principal Components Analysis",
+     "K-Means Clustering",
+     "Clustering"
+    ]
+   },
+   "srm-045": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Link Function",
+     "Fitted Values",
+     "Generalized Linear Model"
+    ]
+   },
+   "srm-046": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Time Series Forecast",
+     "Exponential Smoothing",
+     "Time Series"
+    ]
+   },
+   "srm-049": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Confidence Interval",
+     "Prediction Interval"
+    ]
+   },
+   "srm-050": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bias-Variance Tradeoff",
+     "Regularization",
+     "Bagging",
+     "Statistical Learning"
+    ]
+   },
+   "srm-055": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Time Series Forecast",
+     "Fitted Values",
+     "Random Walk"
+    ]
+   },
+   "srm-056": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Fitted Values",
+     "Prediction Interval"
+    ]
+   },
+   "srm-061": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "AIC",
+     "Variable Selection",
+     "BIC"
+    ]
+   },
+   "srm-062": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Confidence Interval"
+    ]
+   },
+   "srm-068": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Boosting",
+     "Regression Tree",
+     "Hyperparameter"
+    ]
+   },
+   "srm-069": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Boosting",
+     "Regression Tree",
+     "Hyperparameter"
+    ]
+   },
+   "srm-071": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Bias"
+    ]
+   },
+   "srm-074": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Hyperparameter",
+     "Bagging",
+     "Random Forest"
+    ]
+   },
+   "srm-075": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Exponential Family"
+    ]
+   },
+   "srm-an-003": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Ordinary Least Squares",
+     "K-Nearest Neighbors",
+     "Statistical Learning"
+    ]
+   },
+   "srm-an-004": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Time Series",
+     "Autocorrelation Function"
+    ]
+   },
+   "srm-an-005": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Stationarity",
+     "ARCH Model",
+     "Autocorrelation Function",
+     "Autoregressive Model"
     ]
    }
   }

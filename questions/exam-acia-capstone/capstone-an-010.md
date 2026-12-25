@@ -1,0 +1,68 @@
+---
+id: "capstone-an-010"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Transformations of Random Variables"
+learning_objective: "A1. Probability"
+difficulty: medium
+type: multi-part
+bloom: apply
+wiki_link:
+  - Concepts/Transformations+of+Random+Variables
+  - Concepts/Exponential+Distribution
+  - Concepts/Probability+Density+Function+(PDF)
+points: 3
+---
+
+A random variable $X$ is exponential with mean $\frac{1}{3}$. A claim amount, in thousands of dollars, is modeled as $Y = 100e^{X}$.
+
+## Part a (1 point)
+
+Calculate the probability that a claim exceeds \$200,000. Give your answer to three decimal places.
+
+### Answer
+0.125
+
+### Explanation
+
+Rewrite the event about $Y$ as an event about $X$:
+
+$$
+\begin{align*}
+P(Y > 200) &= P(e^{X} > 2) \\
+&= P(X > \ln 2) \\
+&= e^{-3\ln 2} \\
+&= \mathbf{0.125}
+\end{align*}
+$$
+
+- An answer of 0.794 uses the mean as the rate: $e^{-(\ln 2)/3}$. An exponential with mean $\frac{1}{3}$ has rate 3.
+
+## Part b (2 points)
+
+Which is the density of $Y$ for $y > 100$?
+
+- A) $3e^{-3y}$
+- B) $\dfrac{3(100)^3}{y^4}$
+- C) $\dfrac{3(100)^3}{y^3}$
+- D) $\dfrac{100^3}{y^3}$
+
+### Answer
+B
+
+### Explanation
+
+The transformation is increasing, with inverse $x = \ln(y/100)$ and $\frac{dx}{dy} = \frac{1}{y}$:
+
+$$
+\begin{align*}
+f_Y(y) &= f_X\!\left(\ln\frac{y}{100}\right)\left|\frac{dx}{dy}\right| \\
+&= 3\left(\frac{100}{y}\right)^{3}\frac{1}{y} \\
+&= \frac{3(100)^3}{y^4}
+\end{align*}
+$$
+
+The answer is **B**.
+
+- **A** replaces $x$ with $y$ in the density of $X$ and doesn't invert the transformation.
+- **C** inverts the transformation but leaves out the factor $\frac{1}{y}$. It doesn't integrate to 1.
+- **D** is the survival function $P(Y > y)$. The density is the negative of its derivative.

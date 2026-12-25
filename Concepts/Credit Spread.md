@@ -3,11 +3,11 @@ aliases:
   - Yield Spread
   - Z-Spread
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:90155da69b7e8d24c061744af2baf7f8ea508693c5ceff48008d520745367541
+  content_hash: sha256:194f540799ecd743439c334328aeb8ea27e259d6012898b34060be08b73053ef
   sources:
     - "CFA Digest (August 2007), summary of Ben Dor et al., DTS (Duration Times Spread), pp.20-22, sha256:f7fe71279c5024d2f00d65df2312234c9058463570abd88e3778adf4b77bfb68 — https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf"
     - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), trade mechanics of the CDS-bond basis, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
@@ -85,7 +85,7 @@ When the basis is negative, an investor can buy the bond, buy protection on it, 
 
 Many borrowers and derivative counterparties have no traded bond or swap, so their spread is estimated from others.
 
-- The **intersection** method, also called curve mapping, averages the spreads of issuers with the same rating, sector and region. It is simple, but a bucket may hold few names, and every name in it gets the same spread.
+- **Curve mapping** averages the spreads of issuers with the same rating, sector and region. It is simple, but a bucket may hold few names, and every name in it gets the same spread.
 - The **cross-section** method assumes that a spread is a product of factors, and estimates them by regression on all issuers at once:
 
 > $$s = f_{\text{global}} \times f_{\text{sector}} \times f_{\text{region}} \times f_{\text{rating}} \times f_{\text{seniority}}$$

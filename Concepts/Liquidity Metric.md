@@ -3,11 +3,11 @@ aliases:
   - Liquidity Ratio
   - Liquidity Coverage Ratio
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d98451c518c28738603897f19bc733b08546363dbded4b8744f020977fcff73
+  content_hash: sha256:cc4ccd755fec559af92906436db89daeb9bcc12f822d66d2750ffe0d3b8c701a
   sources:
     - "IAIS, Liquidity Metrics as an Ancillary Indicator (2022), section on surrender values and Table 4, pp.31-33, sha256:470e7b105d0614868adcdbd029807383f5b045479348b821b029d9ced3761b84 — https://www.iais.org/uploads/2022/11/Level-2-document-Liquidity-Metrics-as-an-ancillary-indicator.pdf"
     - "IAIS, Application Paper on Liquidity Risk Management (June 2020), sections 3.2 to 3.4, 4, 6 and 7, sha256:63cd8feb0380cad056562e70503ec1b1206d39c258ee7ca761b0044e82b487b9 — https://iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf"
@@ -66,7 +66,7 @@ For institutional policyholders the factors that are not zero are twice as large
 
 ## Horizons and scenarios
 
-The IAIS suggests testing horizons such as one month and three months, and up to one year. A short horizon allows only the best assets to be counted, because there is no time to sell the rest. A ratio in normal conditions, one for a stress of the whole market and one for a loss of confidence in the insurer answer different questions. The Canadian Institute of Actuaries' 1996 [note on measuring liquidity risk](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=34599&fid=13386), since archived, set out separate ratios for stress and for panic for this reason.
+The IAIS's [2020 paper on liquidity risk management](https://iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf) suggests testing horizons such as one month and three months, and up to one year. A short horizon allows only the best assets to be counted, because there is no time to sell the rest. A ratio in normal conditions, one for a stress of the whole market and one for a loss of confidence in the insurer answer different questions. The Canadian Institute of Actuaries' 1996 [note on measuring liquidity risk](https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=34599&fid=13386), since archived, set out separate ratios for stress and for panic for this reason.
 
 > [!trap] Counting an asset on both sides
 > The coupons and maturities of a bond belong in the projected cash flows only if the bond is kept. If its sale value is counted as a source, its later payments can't also be used to reduce the needs.

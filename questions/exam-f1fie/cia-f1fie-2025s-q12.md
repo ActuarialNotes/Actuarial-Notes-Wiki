@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Bond+Price
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:da4f1cb7495c0344c4252d3368256408f4394a63d7b9966160ea83dadb4e07db
+  content_hash: sha256:f8ddecbfbb2ccf80a4b5782fee904b63e0cb08095d35bc205c3eb18421a3f555
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.19-20; sample solutions p.16; sample solutions workbook, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
   open_findings: 2
@@ -82,14 +82,6 @@ After calibrating the market data into the CIR model, you get the estimates of t
 
 Calculate the missing numbers (C, D and E). Please use the "F1FIE Q12c" tab in the Excel sheet to provide your answer.
 
-After calibrating the market data into the CIR model, you get the estimates of the following parameters:
-
-=  0.6
-
-= 7%
-
-= 6.25 %
-
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
@@ -113,9 +105,7 @@ After calibrating the market data into the CIR model, you get the estimates of t
 
 You are required to price a special bond that pays \$10 million twice a year in the first year, \$20 million twice a year in the second year and \$30 million twice a year in the third year. The bond will pay back the principal amount of \$250 million at the end of the third year. Assume the credit rating of this bond has the same credit rating as the Treasury bills. The following graph shows the coupon interests.
 
-0.50 1.00 1.50 2.00 2.50 3.00
-
-Time
+![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1fie-2025s-q12-5.png)
 
 Explain how to use the CIR model to price this special bond. Please use the "F1FIE Q12d tab in the Excel sheet to provide your answer.
 

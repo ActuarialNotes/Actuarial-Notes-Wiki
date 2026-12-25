@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Agency+Theory
   - Concepts/Business+Ethics
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:58034436ae4a357952194c86357a6ad83649fbfd042b572221797092f3d7f858
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-012.md
 ---
 
 A small foundation has \$80 million. Its board of volunteers pays a consultant a fixed \$60,000 a year to recommend investment managers. For the past three years the consultant has recommended Manager X, which charges 0.40% a year. Managers with a similar strategy and record charge 0.25%. The board learns by chance that Manager X pays the consultant 0.05% a year of the assets it brings.

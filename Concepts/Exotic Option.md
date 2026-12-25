@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b4472f89c139752c177319b7487c8231ceb9b9200ea6110cdaf81cdd009a731b
+  content_hash: sha256:06e79e6a5c02d789800f5b201fc6151a560e90d64ded7132501d74147360e8fa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -81,6 +81,53 @@ The average uses only the stated observation dates, so including the starting pr
 > > - The average-strike call pays $115 - 106.50 = 8.50$.
 > > - The European call pays $115 - 100 = 15$, because the index ended at its high.
 > > - A buyer who needs the average price, such as an insurer crediting an annuity on the average of an index, does not need to pay for the European call's exposure to the last day.
+
+## Gap option
+
+A gap option pays the difference between $S_T$ and the strike $K_1$, but a separate **trigger** price $K_2$ decides whether it pays. A gap call pays $S_T - K_1$ if $S_T > K_2$. Its value is
+
+> $$S_0e^{-qT}N(d_1) - K_1e^{-rT}N(d_2)$$
+
+- $K_2$, not $K_1$, goes into $d_1$ and $d_2$.
+
+If $K_1 > K_2$ the payoff can be negative, so a gap option is not always a right without an obligation.
+
+> [!example]- What is a gap call with a strike of $\$50$ and a trigger of $\$55$ worth? {Example}
+> A stock trades at $\$50$ and pays no dividends, with $r = 4\%$, $\sigma = 30\%$ and one year to expiry.
+>
+> > [!answer]-
+> > - $d_1 = \dfrac{\ln(50/55) + (0.04 + 0.045)}{0.3} = -0.0344$ and $d_2 = -0.3344$.
+> > - The value is $50N(-0.0344) - 50e^{-0.04}N(-0.3344) = \$6.59$.
+> > - A regular call with a strike of $\$55$ is worth $\$4.81$. The gap call pays $\$5$ more whenever it pays.
+
+## Exchange option
+
+An exchange option gives the right to give up one asset for another. It pays $\max(U_T - V_T, 0)$, and its value when neither asset pays income is
+
+> $$U_0N(d_1) - V_0N(d_2)$$
+
+- $d_1 = \dfrac{\ln(U_0/V_0) + \tfrac{1}{2}\hat\sigma^2T}{\hat\sigma\sqrt{T}}$ and $d_2 = d_1 - \hat\sigma\sqrt{T}$.
+- $\hat\sigma^2 = \sigma_U^2 + \sigma_V^2 - 2\rho\,\sigma_U\sigma_V$, where $\rho$ is the correlation of the two returns.
+
+The interest rate doesn't appear, because the strike is itself an asset. The value falls as the correlation rises.
+
+> [!example]- What is the right to swap a $\$95$ share for a $\$100$ share in one year worth? {Example}
+> The volatilities are $25\%$ for the share received and $20\%$ for the share given up. The correlation is $0.6$, and neither pays dividends.
+>
+> > [!answer]-
+> > - $\hat\sigma^2 = 0.0625 + 0.04 - 2(0.6)(0.25)(0.2) = 0.0425$, so $\hat\sigma = 20.6\%$.
+> > - $d_1 = 0.3519$ and $d_2 = 0.1457$.
+> > - The value is $100(0.6375) - 95(0.5579) = \$10.75$.
+
+## Other exotic options
+
+| Option | What makes it different |
+| :--- | :--- |
+| **Compound** | An option to buy or sell another option. A company bidding for a foreign contract can buy the right to buy a currency option later |
+| **Forward start** | Paid for now, with the strike set at a later date, often at the price of the asset on that day |
+| **Shout** | The holder can once lock in the gain so far and still keep any later gain |
+| **Rainbow** | The payoff depends on several assets, such as the best or the worst of them |
+| **Quanto** | The payoff on a foreign asset is converted at a fixed exchange rate |
 
 ## Variance and volatility swaps
 

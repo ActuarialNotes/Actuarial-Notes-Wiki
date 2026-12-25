@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f2ret-b
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:a6f3879ca32f3b8075b6e58ec08ae52150b05616e5cb849d1bd13eca665189a8
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, sections 8, 22 and 24, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
     - "Justice Canada, Pension Benefits Standards Act, 1985, sections 7, 7.1 and 7.2, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Plan Administrator.md
 ---

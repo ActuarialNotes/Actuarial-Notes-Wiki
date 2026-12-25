@@ -5,14 +5,14 @@ syllabus:
   source_sha256: 346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150
   extracted_at: 2026-10-19
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f2ret-b
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:30668f05739ead906dd2c9df0359f47383893f807692952a7de20e426fe11843
   sources:
     - "CIA, FCIA Syllabus, Retirement benefits track (2024), pages 3 and 9 to 11, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam F2RET (CIA).md
 ---

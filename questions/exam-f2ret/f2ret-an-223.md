@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:62ad2b1ae5729609db7c5535b7e85d1c428afbff78c41cd24d62f71be4c76a34
-  sources: []
+  sources:
+    - "CFA Institute, The Portfolio Management Process and the Investment Policy Statement (2018), section 5.3.1, sha256:3c84dc9476ef1bf2c95879ca1a94302587d8887668444a06130ed77304821907 — https://www.cfainstitute.org/-/media/documents/article/refresher-readings-free/rr-2018-l2v6r47.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-223.md

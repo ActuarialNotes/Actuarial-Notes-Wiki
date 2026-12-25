@@ -2,11 +2,11 @@
 aliases:
   - Expected Loss (Credit)
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cf336f443a8424b1eccdfb4ec37ede10d0bea0db2de8eb0309c3d0f5a5fef796
+  content_hash: sha256:ee60674bdce532464da6f5ba40f5d903037dfec923bb4896b7098c4def7be171
   sources:
     - "IFRS 9 and expected loss provisioning - Executive Summary, three stages of impairment, sha256:ed8ad2c489013fee98524685b68545ca6604ec168f488600fbe9994985bb3a8a — https://www.bis.org/fsi/fsisummaries/ifrs9.pdf"
   open_findings: 1
@@ -78,7 +78,7 @@ The expected loss over the life of a loan adds the marginal losses, each discoun
 > > - The discounted losses are $\$0.1371$, $\$0.0888$ and $\$0.0457$ million.
 > > - The lifetime expected loss is $\$0.272$ million, about twice the loss for the first year.
 
-IFRS 9 uses both measures. A loan carries an allowance for defaults possible in the next 12 months, and moves to an allowance for lifetime expected losses once its credit risk has increased significantly since it was first recognized.
+[IFRS 9](https://www.bis.org/fsi/fsisummaries/ifrs9.pdf) uses both measures. A loan carries an allowance for defaults possible in the next 12 months, and moves to an allowance for lifetime expected losses once its credit risk has increased significantly since it was first recognized.
 
 > [!trap] Mixing horizons
 > A five-year cumulative probability of default is not five times an annual one that applies only to survivors, and it cannot be multiplied by today's balance if the loan amortizes. Keep each probability, exposure and discount factor for the same year.

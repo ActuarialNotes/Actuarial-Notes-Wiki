@@ -1,0 +1,35 @@
+---
+id: "f2fie-an-205"
+exam: "Exam F2FIE"
+topic: "Core-Satellite Approach"
+learning_objective: "Equities"
+difficulty: medium
+type: free-entry
+bloom: apply
+wiki_link:
+  - Concepts/Core-Satellite+Approach
+answer: "65"
+points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:656de1dbfed03faba72219fb7ea59b86347f5db3550eb72e4eb5a4beb9bb3ba3
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-205.md
+---
+
+A plan's target index holds 25% in technology companies. Active managers run 80% of the plan's equities, and their combined benchmark holds 15% in technology. The other 20% is a long-only completeness fund.
+
+What percentage of the completeness fund must be in technology for the plan's total weight to equal the target? Enter a whole number, without the percent sign.
+
+## Explanation
+
+The two parts have to add to the target, so ${}0.80(15\%) + 0.20x = 25\%$. This gives ${}0.20x = 13\%$ and $x = 65\%$.
+
+An answer of 35 comes from adding the 10-point gap to the target weight. It ignores that the completeness fund is only a fifth of the money, so it has to lean much further than the gap. A long-only fund would run out of room at 100%, which happens here when the managers hold less than 6.25% in technology.
+
+Source: CFA Institute Research Foundation, [*Controlling Misfit Risk in Multiple-Manager Investment Programs*](https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1998/rf-v1998-n2-4465-pdf.pdf) (1998), on completeness funds. The figures are the solution's own.

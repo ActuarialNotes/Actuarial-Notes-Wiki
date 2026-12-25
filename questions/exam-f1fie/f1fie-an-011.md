@@ -11,11 +11,11 @@ wiki_link:
 answer: "1C 2E 3A 4B"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e26a98c22ffefeb57ae33b4a49f6a1fb1a0f1750ae5863443fbaca691aae9b6d
+  content_hash: sha256:23839d982abfdf037f8c01f40de0e1d42c18dd2871a09a78c0c7471c2bbf5993
   sources:
     - "Bonds | FINRA.org, buying and selling bonds; accrued interest, sha256:d6ac3165ca76e8a0e77c22e1e65bcf942af72c8825f63ee8125c2d9b1ccd371a — https://www.finra.org/investors/investing/investment-products/bonds"
     - "SEC, Investor Bulletin: What Are Corporate Bonds?, p.4, covenants, sha256:fcdfdef506909c8ddff4587923fdad418638510edea880df08bf514f3dbf1c37 — https://www.sec.gov/files/ib_corporatebonds.pdf"
@@ -51,4 +51,4 @@ Match each description to the term it defines. One term is not used.
 
 **Item 4: B.** The seller owes the bond to its lender, and gains if the price falls before it is bought back.
 
-Source: standard definitions of the terms used in bond markets.
+Sources: FINRA, *Bonds* ([page](https://www.finra.org/investors/investing/investment-products/bonds)), for the primary and secondary markets; U.S. Securities and Exchange Commission, *What Are Corporate Bonds?* ([bulletin](https://www.sec.gov/files/ib_corporatebonds.pdf)), for covenants; Bank of Canada, *Calculation of the Clean Price of a Bond in a Cash Management Bond Repurchase Operation* ([note](https://www.bankofcanada.ca/wp-content/uploads/2010/07/cal_clean_price.pdf)); Investor.gov, *Short Sales* ([glossary](https://www.investor.gov/introduction-investing/investing-basics/glossary/short-sales)).

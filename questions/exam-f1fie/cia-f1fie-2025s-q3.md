@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Option+Greeks
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:270d0903a96b5ed637c4fc6c656290af0f10f435782fe7a1acc2268092cd79ac
+  content_hash: sha256:359477b0208de4a94ef7efff5a70ec8eaec52d304fe6feddd5fa81b901c14346
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
     - "Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and introduction, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf"
@@ -96,3 +96,4 @@ Dynamic hedging often requires estimating future values of parameters that are d
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - Dynamic hedging also rebalances a finite number of times in practice. What makes a hedge static is that it is set up at the start and then left in place, with little or no rebalancing.
+> - A dynamic hedge doesn't always cost more or protect better. The options in a static hedge have to be paid for at the start, and rebalancing more often doesn't by itself give more protection. When [Nalholm and Poulsen (2005)](https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf) tested hedges for barrier options, those built from plain vanilla options did considerably better than the usual delta hedges, though they were more sensitive to the choice of model.

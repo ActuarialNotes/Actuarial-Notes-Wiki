@@ -15,16 +15,17 @@ wiki_link:
   - Concepts/Pension+Investment+Rules
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f2ret-b
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:bb6df38b06b4c7e252454975ae6169748e348db8a7cfb580cd2f83f093ed2a34
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 5-6, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 6, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
     - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.4.2 to 7.4.7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
-  open_findings: 1
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.1 and 7.3, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q2.md
 ---

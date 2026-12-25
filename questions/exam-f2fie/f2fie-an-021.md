@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Risk+Diversification
   - Concepts/Investment+Belief
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:59ddba5e905c1c7b7fa2f0586ea9fde310ab9d024cc3257162aa8ca585a79d7b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-021.md
 ---
 
 A Canadian foundation holds all its equities in 120 Canadian companies. The portfolio has a volatility of 18%. A foreign equity index has a volatility of 17% measured in Canadian dollars, and its correlation with the portfolio is 0.55.
@@ -38,7 +48,7 @@ A trustee says that 120 companies are already enough. Explain what holding more 
 
 **Sample answer**
 
-With 120 companies, the risks that belong to a single firm have mostly averaged out, so more names would add little. They can't remove the risks that the companies share: the Canadian economy and interest rates, and the industries that are large in the Canadian market. If the 120 are concentrated in a few sectors, the portfolio is less diversified than the number suggests. Foreign equities bring in other economies and sectors, which is why volatility falls in Part a without a lower expected return being needed.
+With 120 companies, the risks that belong to a single firm have mostly averaged out, so more names would add little. They can't remove the risks that the companies share: the Canadian economy and interest rates, and the industries that are large in the Canadian market. If the 120 are concentrated in a few sectors, the portfolio is less diversified than the number suggests. Foreign equities bring in other economies and sectors, which is why volatility falls in Part a although the fund still holds only equities.
 
 ## Part c (2 points)
 

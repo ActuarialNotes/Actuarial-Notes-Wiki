@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/C3+Phase+II
   - Concepts/Risk-Based+Capital
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a11b5cf73611688927ad7bb3f46d8a356bf7a3d964f41bc6edb819b631f9936d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-022.md
 ---
 
 A U.S. life insurer calculates C3 Phase II for a block of variable annuities under the Macro Tax Adjustment. It runs 200 scenarios. The five largest scenario reserves, in \$ millions, are 1,960, 1,780, 1,690, 1,630 and 1,590. The additional standard projection amount is 20, the statutory reserve is 1,480 and the tax reserve is 1,430. The federal tax rate is 21%.

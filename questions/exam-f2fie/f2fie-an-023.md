@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/C3+Phase+II
 answer: "B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:456c9190240e031958e138e9626e5d7cbc13fb7b505a80a3d041a62055a979e0
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-023.md
 ---
 
 A U.S. insurer calculates C3 Phase II under the Macro Tax Adjustment, with a tax rate of 21%. The requirement after tax is well above zero, and there is no smoothing. Suppose that its required statutory reserve, which is also its VM-21 reserve, were \$40 million higher. The $\text{CTE}_{98}$, the additional standard projection amount and the tax reserve stay the same. What happens to the requirement after tax and to the Total Asset Requirement, the sum of the reserve and that requirement?

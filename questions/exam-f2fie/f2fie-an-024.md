@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/C3+Phase+II
   - Concepts/Risk-Based+Capital
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b5f1b88da8391a2e3f4ce4279d8da9486ddbeecc196da6a7f4dc800e06d78733
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-024.md
 ---
 
 A U.S. life insurer combines its risk-based capital charges as

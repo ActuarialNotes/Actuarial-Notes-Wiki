@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:54cc779b3727d1de95171a2934d5a0529ff7bdf2a8ec72d839b0a5af84a8e592
+  content_hash: sha256:09559480571c0b076d0a7d2a192f0515e7f6d5907709e80046b54203fe280295
   sources:
     - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
   open_findings: 1
@@ -55,7 +55,7 @@ The same $-\sigma^2/2$ appears when [[Itō's Lemma|Itō's lemma]] is applied to 
 
 ## Options
 
-A call payoff $\max(S_T - K, 0)$ is a convex function of the stock price, so the expected payoff is at least the payoff at the expected price. If a stock now at 100 ends at 130 or 70 with equal probability, a call struck at 100 has an expected payoff of 15, while its payoff at the expected price of 100 is zero. A wider spread around the same mean raises the expected payoff further, which is why [[Volatility|volatility]] adds to the value of calls and puts.
+A call payoff $\max(S_T - K, 0)$ is a convex function of the stock price, so the expected payoff is at least the payoff at the expected price. If a stock now at 100 ends at 130 or 70 with equal probability, a call struck at 100 has an expected payoff of 15, while its payoff at the expected price of 100 is zero. A wider spread around the same mean raises the expected payoff further, which is why [[Volatility|volatility]] adds to the value of calls and puts. The inequality also explains why waiting pays. In a one-step model with a zero interest rate, an American option with a convex payoff is worth more held than exercised at once ([Lorig](https://arxiv.org/pdf/2611.01355), Exercise 3.6).
 
 > [!trap] Projecting a convex guarantee on the average scenario
 > A single best-estimate scenario gives $f(E[X])$. For a guarantee, whose cost is a convex function of the fund value, that understates $E[f(X)]$ and can show a cost of zero.

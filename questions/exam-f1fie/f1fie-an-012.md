@@ -12,11 +12,11 @@ wiki_link:
 answer: "1963000"
 points: 2
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8ee9e0e9092f430c3d8742d6ba765cdffb4a47e64b8bd9fe55fe769ea8257462
+  content_hash: sha256:b3a86b1c3bea1a5ae3505042c78e8c207d19ecc1cb39bdddc355ef75988b020a
   sources:
     - "CALCULATION OF THE CLEAN PRICE OF A BOND IN A CASH MANAGEMENT BOND REPURCHASE OPERATION, p.1, sha256:f70b78eac8c75adc9556da14d6594b89de73c156332dcc8e9ea5b9f1bb34f6ff — https://www.bankofcanada.ca/wp-content/uploads/2010/07/cal_clean_price.pdf"
     - "Bonds | FINRA.org, buying and selling bonds; accrued interest, sha256:d6ac3165ca76e8a0e77c22e1e65bcf942af72c8825f63ee8125c2d9b1ccd371a — https://www.finra.org/investors/investing/investment-products/bonds"
@@ -44,4 +44,4 @@ $$2{,}000{,}000 \times \frac{97.35 + 0.80}{100} = \mathbf{\$1{,}963{,}000}$$
 - **1947000** leaves out the accrued interest.
 - **1995000** adds the whole coupon of 2.40.
 
-Source: worked from the standard definitions of quoted price and accrued interest. The figures are illustrative.
+Sources: Bank of Canada, *Calculation of the Clean Price of a Bond in a Cash Management Bond Repurchase Operation* ([note](https://www.bankofcanada.ca/wp-content/uploads/2010/07/cal_clean_price.pdf)), for the settlement price as the clean price plus accrued interest; FINRA, *Bonds* ([page](https://www.finra.org/investors/investing/investment-products/bonds)), for the buyer paying accrued interest to the seller. The figures are illustrative.

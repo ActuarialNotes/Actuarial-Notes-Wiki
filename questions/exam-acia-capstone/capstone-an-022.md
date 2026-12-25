@@ -1,0 +1,31 @@
+---
+id: "capstone-an-022"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Business Case"
+learning_objective: "A5. Predictive analytics"
+difficulty: easy
+type: multiple-choice
+bloom: understand
+wiki_link:
+  - Concepts/Business+Case
+  - Concepts/Predictive+Analytics
+answer: "A"
+points: 1
+---
+
+A business case for a new claims triage model compares buying the model with building it. Why should it also include the option of leaving the current process as it is?
+
+- A) It is the baseline that shows how much each proposal adds, and whether either is worth its cost
+- B) It is the option the decision-maker is expected to choose when the two proposals cost about the same
+- C) It sets the discount rate that is used to value the savings from the two proposals
+- D) It removes the need to test how the result changes when the assumed savings change
+
+## Explanation
+
+The benefits and costs of a proposal are measured against what would happen without it. Including the current process makes that comparison explicit, and it can show that neither proposal is worth its cost. The answer is **A**.
+
+**Why not the others**
+
+- **B** treats the baseline as a tie-breaker. If two proposals cost the same and both are worth more than the current process, one of them should be chosen.
+- **C** confuses the baseline with the rate. The discount rate reflects the insurer's cost of money and the risk of the savings.
+- **D** is wrong because the savings of each proposal are still estimates. The case should test how far they can fall before the ranking changes.

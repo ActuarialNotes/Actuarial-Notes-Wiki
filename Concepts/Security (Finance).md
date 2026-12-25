@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cdcbea597108594f6396060dbbe19bef7389146248b83c6ada8402e069fc1883
+  content_hash: sha256:29ce30f5935e05256cf715fbe6a9e9088b85d4dcc51882d164ece575f75ffef4
   sources:
     - "Bonds | FINRA.org, buying and selling bonds; accrued interest, sha256:d6ac3165ca76e8a0e77c22e1e65bcf942af72c8825f63ee8125c2d9b1ccd371a — https://www.finra.org/investors/investing/investment-products/bonds"
     - "SEC, Investor Bulletin: What Are Corporate Bonds?, p.4, covenants, sha256:fcdfdef506909c8ddff4587923fdad418638510edea880df08bf514f3dbf1c37 — https://www.sec.gov/files/ib_corporatebonds.pdf"
@@ -32,6 +32,8 @@ A **financial product** is any contract sold to provide investment, protection o
 
 ## Terms of a debt security
 
+These terms are used in the same way by regulators, such as [FINRA](https://www.finra.org/investors/investing/investment-products/bonds) and the [U.S. Securities and Exchange Commission](https://www.sec.gov/files/ib_corporatebonds.pdf).
+
 - **Par value**, also called face value or principal, is the amount repaid at **maturity**.
 - The **coupon rate** is the annual interest as a percentage of par.
 - **Seniority** is the order in which creditors are paid in a default. A **secured** bond also has named assets pledged to it.
@@ -43,7 +45,7 @@ A **financial product** is any contract sold to provide investment, protection o
 - The **primary market** is where a security is first sold, and the issuer receives the money. The **secondary market** is where investors trade it with one another.
 - The **bid** is the price at which a dealer will buy and the **ask** the price at which the dealer will sell. The gap between them is a cost to the investor.
 - A **long position** is owning the security. A **short position** is having borrowed and sold it, with a duty to return it later.
-- The **clean price** of a bond leaves out the interest earned since the last coupon. The **dirty price** adds it, and is what the buyer pays.
+- The **clean price** of a bond leaves out the interest earned since the last coupon. The **dirty price** adds it, and is what the buyer pays. The Bank of Canada calls it the [settlement price](https://www.bankofcanada.ca/wp-content/uploads/2010/07/cal_clean_price.pdf).
 
 > [!example]- What does an investor earn from a bond bought and sold six months apart? {Example}
 > A dealer quotes a 4% annual-coupon bond at a clean price of 98.40 bid and 98.80 ask, per 100 of par, on the day after a coupon. Six months later the quote is 99.10 bid and 99.50 ask. The investor buys on the first date and sells on the second.

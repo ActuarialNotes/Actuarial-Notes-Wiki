@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:51a982570cf2f9b3a391a5edf71d0bd1f2f508023f48f196ca97ed2a35df4ecc
-  sources: []
+  sources:
+    - "IAS 1, paragraphs 112 to 125, and IAS 19, paragraphs 135 to 147, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Notes to Financial Statements.md

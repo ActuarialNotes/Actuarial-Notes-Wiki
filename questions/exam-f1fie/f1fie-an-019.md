@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/Credit+Derivative
 points: 10
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8268cf2a66969999ccfc48553f5d55a0c0613398dd4396b01baa70801d2ea3a9
+  content_hash: sha256:9e6a79150699c5f0c1c55b22a1004248e86854eba36c8d2085bf263aec67eb61
   sources:
     - "CFA Digest (August 2007), summary of Ben Dor et al., DTS (Duration Times Spread), pp.20-22, sha256:f7fe71279c5024d2f00d65df2312234c9058463570abd88e3778adf4b77bfb68 — https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf"
     - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), abstract and trade mechanics, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
@@ -79,4 +79,4 @@ Any two reasons:
 - The seller of protection may fail at the same time as the issuer.
 - The bond may be hard to sell, so the insurer may have to hold the position to maturity to earn the gap. The gap can widen in the meantime, which shows as a loss.
 
-Source: Ben Dor et al., "DTS (Duration Times Spread)", [CFA Digest summary](https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf) (2007); Boyarchenko et al., *Trends in Credit Basis Spreads* ([New York Fed Staff Report 784](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf)). The figures are illustrative.
+Source: Ben Dor et al., "DTS (Duration Times Spread)", [CFA Digest summary](https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf) (2007); Boyarchenko et al., *Trends in Credit Market Arbitrage* ([New York Fed Staff Report 784](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf)). The figures are illustrative.

@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Investment+Policy+Statement
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:3d469b9b762348ba8c38d22d7ddc598393a85f935634e4ee4fab863efc82f9f4
-  sources: []
+  sources:
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 5, 7.1, 7.3 and 7.4, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "Justice Canada, Pension Benefits Standards Regulations, 1985, section 7.2(1), sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-224.md

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Financial+Reporting
 answer: "C"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:81312e332acafd971a7887c882e2bf275be71d679c81e32d3960dae77f774050
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-019.md
 ---
 
 Two companies each buy the same shares for \$50 million. At year-end the shares are worth \$56 million. Company P measures them at fair value through profit or loss. Company Q made the irrevocable choice under IFRS 9 to present changes in their fair value in other comprehensive income (OCI). Both sell the shares early in the next year for \$56 million. Ignore tax and dividends. Which statement is correct?

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8b7e628491273e4220ce52294544bec4c70a762e7555efebe9f7c59a5dfd6a20
+  content_hash: sha256:cab39fc8b056062224da5874268c3dabbe10581c37f37f119c8af71c0e69c105
   sources: []
   open_findings: 0
   open_critical: 0
@@ -66,6 +66,25 @@ The stochastic volatility inspired (SVI) formula for one expiry is
 > > - At $k = -0.2$, $w = 0.02 + 0.10(0.12 + 0.28284) = 0.0603$, a volatility of 24.6%.
 > > - At $k = 0.2$, $w = 0.02 + 0.10(-0.12 + 0.28284) = 0.0363$, a volatility of 19.0%.
 > > - The negative $\rho$ gives the downward slope seen in equity index options.
+
+## Mixtures of lognormals
+
+A [[Mixture Distribution|mixture]] model gives a smile with very little work. The stock price at expiry is lognormal with volatility $\sigma_i$ with probability $\lambda_i$, and every component has the same forward price. An option's price is then a weighted average of Black-Scholes prices:
+
+> $$C = \sum_i \lambda_i\,C_{BS}(\sigma_i)$$
+
+- The weights $\lambda_i$ are positive and add to 1.
+
+> [!example]- What smile does a mixture of a calm and a stormy year give? {Example}
+> The stock and its forward price are 100 for one year. The volatility is 15% with probability 0.75 and 35% with probability 0.25.
+>
+> > [!answer]-
+> > - At a strike of 80 the call is worth $0.75(20.40) + 0.25(24.92) = 21.53$, an implied volatility of 21.7%.
+> > - At 100 it is worth $0.75(5.98) + 0.25(13.89) = 7.96$, or 20.0%.
+> > - At 120 it is worth $0.75(0.89) + 0.25(7.28) = 2.49$, or 21.2%.
+> > - The smile is lowest near the forward price and rises on both sides. Components with different forward prices are needed for a slope.
+
+Such a mixture can't allow arbitrage at one expiry, because its density is never negative. It says nothing by itself about how the price moves on the way to expiry.
 
 ## Practical issues
 

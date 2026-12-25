@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ab629df6889c85fdf2f4471ab28327d136ee56e344edf5fa6a7ec525354b49c5
+  content_hash: sha256:3506851ea2d9faada1105832e83d6b18aa61d725a8d3db0f1d0b62855135f63d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -75,6 +75,34 @@ A **planned amortization class** (PAC) tranche receives principal on a fixed sch
 > > - Principal goes to A until it is retired, so A receives $\min(3{,}500{,}000,\ 2{,}000{,}000) = \$2{,}000{,}000$.
 > > - The rest, $3{,}500{,}000 - 2{,}000{,}000 = \$1{,}500{,}000$, goes to B, which now has $\$33.5$ million.
 > > - C receives interest only. Its principal does not start until B is gone, which is why the last tranche is the longest and the most exposed to extension when rates rise.
+
+## Mortgage default models
+
+A **private-label** MBS has no agency guarantee, so its investors bear the borrowers' defaults and need a model of how many there will be. There are three main kinds:
+
+- An **option model** treats default as a choice. The borrower holds a [[Put Option|put option]] to give the house to the lender in place of the loan balance, and uses it when the house is worth less than the mortgage, counting the value of keeping the option open. House prices and interest rates drive the result.
+- A **double-trigger model** needs two events, a house worth less than the loan and a shock such as a lost job. A borrower with positive equity who has a shock can sell the house and repay.
+- A **hazard model** is fitted to the histories of many loans. It gives a monthly rate of default for each age and set of borrower and loan features, alongside a competing rate of prepayment, since a loan can end only once.
+
+The first is built on theory but predicts too many defaults. Many borrowers go on paying when the house is worth less than the loan. In a [Federal Reserve study](https://federalreserve.gov/PUBS/FEDS/2010/201035/201035pap.pdf) of non-prime loans made in 2006 with no down payment, about 80% of defaults came from an income shock together with negative equity. A hazard model is only as good as the house prices put into it. [Foote and Willen](https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2017/wp1713.pdf), who review all three kinds, find that once house prices had fallen, defaults in the 2008 crisis ran much as such models predicted. The forecast of house prices was what failed.
+
+Any of them gives a default rate for each month. The market quotes it as a conditional default rate (CDR), an annual rate, and the monthly default rate (MDR) follows as the SMM does from the CPR. The pool's loss in month $t$ is then
+
+> $$\text{Loss}_t = \left[1 - (1 - \text{CDR}_t)^{1/12}\right] \times B_{t-1} \times \text{Severity}_t$$
+
+- $B_{t-1}$ is the balance of performing loans at the start of the month.
+- $\text{Severity}_t$ is the share of the defaulted balance lost after the house is sold.
+
+> [!example]- What does this private-label pool lose in a month, and who bears it? {Example}
+> A $\$100$ million pool has a CDR of 4.8% and a severity of 40%. The tranche that takes the first losses is $\$6$ million. Ignore scheduled principal and prepayments.
+>
+> > [!answer]-
+> > - The MDR is $1 - (1 - 0.048)^{1/12} = 0.0040908$.
+> > - Loans of $0.0040908 \times 100{,}000{,}000 = \$409{,}080$ default in the first month.
+> > - The loss is $0.40 \times 409{,}080 = \$163{,}632$, and it comes off the first-loss tranche. The other $\$245{,}448$ is recovered and paid out as principal.
+> > - The first year's losses are $0.40 \times 0.048 \times 100 = \$1.92$ million. At this pace the first-loss tranche is gone in about 3.3 years, and the next tranche starts to lose.
+
+To value the security, future interest rates and house prices are simulated together. On each path the model gives defaults and prepayments, the loss formula and the tranche rules give the cash flows, and the price is the average discounted value. One pair of rates for every path hides the main risk, because a fall in house prices raises defaults and severity at the same time.
 
 ## Negative convexity
 

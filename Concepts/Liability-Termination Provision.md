@@ -3,11 +3,11 @@ aliases:
   - Termination Provision
   - Surrender Provision
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d04ea5af58e2acb9a2cca0939c98460a33af5c1d1dc2b5d754180b1249810c8c
+  content_hash: sha256:2d6efc4ab0f0076e0465fb2bea3e342871ba7a57b9ca2fd237656c2f8f2614bd
   sources:
     - "IAIS, Liquidity Metrics as an Ancillary Indicator (2022), section on surrender values and Table 4, pp.31-33, sha256:470e7b105d0614868adcdbd029807383f5b045479348b821b029d9ced3761b84 — https://www.iais.org/uploads/2022/11/Level-2-document-Liquidity-Metrics-as-an-ancillary-indicator.pdf"
     - "IAIS, Application Paper on Liquidity Risk Management (June 2020), sections 3.2 to 3.4, 4, 6 and 7, sha256:63cd8feb0380cad056562e70503ec1b1206d39c258ee7ca761b0044e82b487b9 — https://iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf"
@@ -27,7 +27,7 @@ A **liability-termination provision** is a term of an insurance or annuity contr
 | Instalments | Book value paid over several years | Time to pay from maturing assets |
 | Put on a downgrade | The balance at book value, on short notice, if the insurer's rating falls | Many claims at once, when the insurer is weakest |
 
-Two features matter most for liquidity: how long the holder must wait, and what it costs to leave. Institutional holders are also more likely than individuals to act together and quickly.
+Two features matter most for liquidity: how long the holder must wait, and what it costs to leave. Institutional holders are also more likely than individuals to act together and quickly. The International Association of Insurance Supervisors sets its [surrender factors](https://www.iais.org/uploads/2022/11/Level-2-document-Liquidity-Metrics-as-an-ancillary-indicator.pdf) by these three things, and the factors for institutions are twice those for individuals.
 
 ## Book-value surrender
 

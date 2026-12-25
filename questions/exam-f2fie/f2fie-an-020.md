@@ -10,9 +10,19 @@ wiki_link:
   - Concepts/Portfolio+Rebalancing
   - Concepts/Asset+Allocation
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7438f0f70dd12b36af6b5bb24f3132dc7460d051608e6611a805b674acc85e7d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-020.md
 ---
 
-A pension fund of \$800 million has these targets: 55% equities, 35% bonds and 10% real estate. Its policy says that a class is rebalanced to its target when its weight is more than 4 percentage points away. Over the year equities return +18%, bonds −4% and real estate +6%. There are no other cash flows.
+A pension fund of \$800 million has these targets: 55% equities, 35% bonds and 10% real estate. Its policy says that a class is rebalanced to its target when its weight is more than 4 percentage points away. Over the year equities return +18%, bonds -4% and real estate +6%. There are no other cash flows.
 
 ## Part a (2 points)
 
@@ -27,8 +37,8 @@ Equities 59.5%, bonds 30.8%, real estate 9.7%. Equities and bonds have triggered
 | Class | Start | End | Weight | Difference |
 | :--- | ---: | ---: | ---: | ---: |
 | Equities | 440.0 | 519.2 | 59.5% | +4.5 |
-| Bonds | 280.0 | 268.8 | 30.8% | −4.2 |
-| Real estate | 80.0 | 84.8 | 9.7% | −0.3 |
+| Bonds | 280.0 | 268.8 | 30.8% | -4.2 |
+| Real estate | 80.0 | 84.8 | 9.7% | -0.3 |
 | Total | 800.0 | 872.8 | 100% | |
 
 ## Part b (2 points)

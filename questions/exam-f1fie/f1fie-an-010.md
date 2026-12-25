@@ -10,11 +10,11 @@ wiki_link:
   - Concepts/Foreign+Exchange+Market
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f382dcc7573fc0754187b7fbb917d59c3f3b936cc3b3555f2c34843fe6dd6017
+  content_hash: sha256:0c99d045433dc382f775b885d6dc764ed7e668c055ef4a54c1816a6e1b3696c2
   sources:
     - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.7, p.71, and Exercise 6.9, p.122, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
     - "IMF Staff Papers - Volume 50, Number 3, 2003 - An Unbiased Appraisal of Purchasing Power Parity by Paul Cashin and C. John McDermott (December 2003), abstract, p.321, note 2, p.322, and section II, sha256:45fa5a349bf0171a211b6d93516f395da709e0465ba757af820bc24f484145c6 — https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf"
@@ -58,7 +58,7 @@ Assess the manager's statement, and recommend what the insurer should do.
 
 **Assessment.** The statement mixes up a tendency and a guarantee.
 
-- Purchasing power parity describes where the exchange rate tends to go. Rates can stay well away from it for years, because many goods and services aren't traded and the two countries' price indexes measure different baskets. The liability is due on one date.
+- Purchasing power parity describes where the exchange rate tends to go. Rates can stay well away from it for years. Earlier studies put the time for half of a gap to close at three to five years. One reason is that many goods and services aren't traded and the two countries' price indexes measure different baskets. The liability is due on one date.
 - Even if parity held, it would protect the real value of the investment. The liability is a fixed number of Canadian dollars, so the insurer also needs actual inflation in both countries to match what was expected.
 - The two calculations are close here because the yield gap is close to the inflation gap. That doesn't turn the forecast into a contract.
 
@@ -66,4 +66,4 @@ Assess the manager's statement, and recommend what the insurer should do.
 
 Leaving the currency open can be justified only if the insurer has the capital and the appetite for the loss in part b.
 
-Source: Lorig, *An Introduction to Financial Derivatives* ([lecture notes](https://arxiv.org/pdf/2611.01355)), Exercise 6.9, for the no-arbitrage forward rate. The figures and the assessment are the solution's own.
+Source: Lorig, *An Introduction to Financial Derivatives* ([lecture notes](https://arxiv.org/pdf/2611.01355)), Exercise 6.9, for the no-arbitrage forward rate; Cashin and McDermott, *An Unbiased Appraisal of Purchasing Power Parity* ([IMF Staff Papers, 2003](https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf)), for how long gaps from parity last. The figures and the assessment are the solution's own.

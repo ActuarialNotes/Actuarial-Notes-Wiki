@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d651a45b47d2345ad3dabae2e11a12fc23fcdafe44450909788dba6ba7d00802
+  content_hash: sha256:0aa15409af4e0d6dd530b76d756804652390f34673bcd42f2dee5287b13f2d8c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,6 +59,34 @@ The payoff is a tent that peaks at $K_3 - K_2$ when $S_T = K_2$ and is zero outs
 > >
 > > - The profit is zero where the payoff equals $2.00$, at $S_T = 92$ and $S_T = 108$.
 > > - The investor risks at most $\$2.00$ to gain up to $\$8.00$, if the price ends between $\$92$ and $\$108$.
+
+## Ratio spread
+
+A ratio spread buys and sells different numbers of options on the same asset and with the same expiry. A common one buys one call at $K_1$ and sells two at a higher strike $K_2$. Its payoff is
+
+> $$(S_T - K_1)^+ - 2(S_T - K_2)^+$$
+
+It pays most at $S_T = K_2$. The extra short call has nothing behind it, so the loss has no limit above $2K_2 - K_1$.
+
+> [!example]- What does this ratio spread earn at $\$45$, $\$60$ and $\$75$, and where does it start to lose on the upside? {Example}
+> An investor buys one 50 call for $\$4.00$ and sells two 60 calls for $\$1.50$ each.
+>
+> - The net premium is $4.00 - 2(1.50) = \$1.00$.
+> - At $\$45$ no option pays, and the loss is $\$1$.
+> - At $\$60$ the payoff is $10$ and the profit is $\$9$.
+> - At $\$75$ the payoff is $25 - 2(15) = -5$ and the loss is $\$6$.
+> - It starts to lose above $2(60) - 50 - 1 = \$69$.
+
+## Insurance for a short position
+
+An investor who has [[Short Selling|sold an asset short]] loses if the price rises. Buying a call at $K$ caps the price paid to buy the asset back. The cost of closing the position is
+
+> $$\min(S_T,\ K)$$
+
+> [!example]- What is the largest loss on a share sold short at $\$50$ with a 55 call bought for $\$1.80$? {Example}
+> - At any price above $\$55$ the investor uses the call and pays $\$55$.
+> - The loss is $55 - 50 + 1.80 = \$6.80$ and can't be larger.
+> - If the price falls to $\$40$, the profit is $10 - 1.80 = \$8.20$.
 
 ## Straddle and strangle
 

@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:add2da130128bc4a3a82ef9a9486f1e2c658f1054cd53f466ac99ebbc0ce4228
+  content_hash: sha256:c06a43d9587223c2b35d3dc943c8f3b7192774e37829291593a7ce4fa1871f0b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,7 +26,7 @@ A board's stated belief is: "We use index strategies unless we have evidence tha
 
 | Year | 1 | 2 | 3 | 4 | 5 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Excess return | +1.2% | −0.4% | +0.9% | −0.6% | +0.5% |
+| Excess return | +1.2% | -0.4% | +0.9% | -0.6% | +0.5% |
 
 ## Part a (2 points)
 
@@ -34,7 +34,7 @@ Calculate the manager's average excess return after fees, and the average annual
 
 ### Answer
 
-Average after fees −0.23%; a loss of \$540,000 a year against the index fund
+Average after fees -0.23%; a loss of \$540,000 a year against the index fund
 
 ### Explanation
 

@@ -4,8 +4,9 @@
 // Invoked hourly by pg_cron (supabase/migrations/20260721_daily_plan_email.sql)
 // with an x-cron-secret header. Each run picks the users whose local clock —
 // per the timezone stored on their user_email_prefs row — currently reads
-// their chosen send_hour_local, derives today's concepts from the cached study
-// plan in exam_progress.study_plan_cache, and sends via Resend. last_sent_date
+// their chosen send_hour_local, builds today's plan as the app would and caches
+// it in exam_progress.study_plan_cache (so the app opens on the plan that was
+// mailed), and sends via Resend. last_sent_date
 // (the user's local calendar date) makes retried or duplicate runs idempotent.
 //
 // Required secrets (supabase secrets set):
@@ -13,13 +14,15 @@
 //   RESEND_API_KEY               — Resend API key
 //   DAILY_PLAN_EMAIL_FROM        — optional From header override
 //
-// The plan-derivation helpers below (deriveTodaysConcepts, localDateHour) are mirrored verbatim from the tested source of truth in
+// The plan-derivation helpers below (deriveTodaysConcepts, emailConceptLists, localDateHour) are mirrored verbatim from the tested source of truth in
 // quiz/src/lib/dailyEmail.ts — this function cannot import from quiz/src.
 // If you change them there, update them here (same contract as the league
 // math mirrored into SQL — docs/leagues.md).
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { dailyPlanEmail, type ExamSection, type Pacing } from './email.ts'
+// The app's own planner, bundled: `npm run plan:bundle` in quiz/ (lib/planForDay.ts).
+import { planForDay } from './planEngine.js'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
 // Where the preference lives: Settings' Daily email popup. `?reminders=1` opens it over Today.
@@ -66,7 +69,7 @@ function examLabel(key: string): string {
 interface EmailPlanSnapshot {
   generatedDate?: string
   todaysConcepts?: string[]
-  assignments?: Array<{ conceptName?: string; scheduledDate?: string }>
+  assignments?: Array<{ conceptName?: string; scheduledDate?: string; initialState?: string }>
   reviewConcepts?: string[]
   status?: string
   dayNumber?: number
@@ -94,6 +97,39 @@ function deriveTodaysConcepts(plan: EmailPlanSnapshot, today: string): string[] 
     out.push(name)
   }
   return out
+}
+
+/**
+ * The day's concepts as Today's card divides them: what is New under *Learn*,
+ * the rest under *Review* (hooks/useTodaySession.ts). A Level 3 refresher is
+ * already at its target, so Today doesn't ask for it and it isn't listed. On a
+ * day with nothing else, the plan's review suggestions are listed instead. In
+ * review mode the day's list is all review and stays whole, under `learn`: the
+ * email heads it *You'll review*.
+ */
+function emailConceptLists(plan: EmailPlanSnapshot, today: string): { learn: string[]; review: string[] } {
+  const concepts = deriveTodaysConcepts(plan, today)
+  const suggestions = (plan.reviewConcepts ?? []).filter(c => typeof c === 'string')
+  if (plan.status === 'review_mode') {
+    const listed = new Set(concepts.map(c => c.toLowerCase()))
+    return { learn: concepts, review: suggestions.filter(c => !listed.has(c.toLowerCase())) }
+  }
+  const stateOf = new Map<string, string | undefined>()
+  const from = plan.generatedDate ?? today
+  for (const a of plan.assignments ?? []) {
+    if (!a?.conceptName || !a.scheduledDate || a.scheduledDate > today) continue
+    if (from === today ? a.scheduledDate !== today : a.scheduledDate <= from) continue
+    const key = a.conceptName.toLowerCase()
+    if (!stateOf.has(key)) stateOf.set(key, a.initialState)
+  }
+  const learn: string[] = []
+  const review: string[] = []
+  for (const c of concepts) {
+    const state = stateOf.get(c.toLowerCase())
+    if (state === 'level3') continue
+    ;(state === 'new' ? learn : review).push(c)
+  }
+  return learn.length + review.length > 0 ? { learn, review } : { learn: [], review: suggestions }
 }
 
 /**
@@ -360,6 +396,95 @@ async function loadPodcastClips(supabaseUrl: string): Promise<PodcastClips> {
   }
 }
 
+// ── Today's plan ──────────────────────────────────────────────────────────────
+
+/** What the planner reads of the vault, by exam key, fetched once per run. */
+type PlanDataCache = Map<string, Promise<unknown>>
+
+/** The build's plan data for an exam, or null (an unknown path answers with the app's HTML). */
+function loadPlanData(examId: string, cache: PlanDataCache): Promise<unknown> {
+  let data = cache.get(examId)
+  if (!data) {
+    data = fetch(`${APP_URL}/study-plan/${encodeURIComponent(examId)}.json`)
+      .then(res => (res.ok ? res.json() : null))
+      .catch(() => null)
+    cache.set(examId, data)
+  }
+  return data
+}
+
+interface ExamRow {
+  exam_id: string
+  target_date: string | null
+  study_plan_config: Record<string, unknown> | null
+  study_plan_cache: EmailPlanSnapshot
+}
+
+/**
+ * The plan to mail for one exam: the one Today will open on. A plan cached
+ * today still stands; an earlier day's is built again from where the reader's
+ * concepts are now, and cached, so the app takes it as the day's plan. When it
+ * can't be built, the cached plan is mailed as it is.
+ */
+// deno-lint-ignore no-explicit-any
+async function planToMail(admin: any, userId: string, row: ExamRow, today: string, timeZone: string, now: Date, dataCache: PlanDataCache): Promise<EmailPlanSnapshot> {
+  const cached = row.study_plan_cache
+  const config = row.study_plan_config ?? cached.config
+  if (!config) return cached
+  try {
+    const data = await loadPlanData(row.exam_id, dataCache)
+    if (!data) return cached
+    const [mastery, levelUps] = await Promise.all([
+      // Over 1,000 concepts on one exam doesn't happen; PostgREST would cut there.
+      admin.from('concept_mastery').select('*').eq('user_id', userId).eq('exam_id', row.exam_id),
+      admin.from('daily_completions').select('concept_slug').eq('user_id', userId).eq('exam_id', row.exam_id).eq('day', today),
+    ])
+    // Never plan from a failed read: every concept would look New.
+    if (mastery.error) throw new Error(mastery.error.message)
+    if (levelUps.error) throw new Error(levelUps.error.message)
+    // A concept still New may have its level in the completions alone; the app looks there too.
+    const stillNew = (mastery.data ?? [])
+      .filter((r: { state: string }) => r.state === 'new')
+      .map((r: { concept_slug: string }) => r.concept_slug)
+    const completions = stillNew.length > 0
+      ? await admin.from('daily_completions').select('concept_slug, to_state, at')
+        .eq('user_id', userId).in('concept_slug', stillNew).order('at', { ascending: false })
+      : { data: [], error: null }
+    if (completions.error) throw new Error(completions.error.message)
+    const built = planForDay({
+      examId: row.exam_id,
+      data,
+      config,
+      examDate: row.target_date,
+      masteryRecords: mastery.data ?? [],
+      completions: completions.data ?? [],
+      todaysLevelUps: (levelUps.data ?? []).map((l: { concept_slug: string }) => l.concept_slug),
+      timeZone,
+      now,
+      cached,
+    })
+    if (!built) return cached
+    if (!built.fresh) return built.plan
+    // Only over the plan that was read: the app may have built today's meanwhile,
+    // and then that one is the day's plan.
+    let write = admin.from('exam_progress')
+      .update({ study_plan_cache: built.plan })
+      .eq('user_id', userId).eq('exam_id', row.exam_id)
+    write = cached.generatedDate
+      ? write.eq('study_plan_cache->>generatedDate', cached.generatedDate)
+      : write.is('study_plan_cache->>generatedDate', null)
+    const { data: written, error } = await write.select('exam_id')
+    if (error) throw new Error(error.message)
+    if (written?.length) return built.plan
+    const { data: current } = await admin.from('exam_progress')
+      .select('study_plan_cache').eq('user_id', userId).eq('exam_id', row.exam_id).maybeSingle()
+    return current?.study_plan_cache ?? built.plan
+  } catch (err) {
+    console.error(`plan for ${row.exam_id} not built: ${err instanceof Error ? err.message : String(err)}`)
+    return cached
+  }
+}
+
 // ── Email composition ─────────────────────────────────────────────────────────
 
 function daysBetweenISO(fromISO: string, toISO: string): number {
@@ -372,12 +497,7 @@ function daysBetweenISO(fromISO: string, toISO: string): number {
 function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, clips: PodcastClips): ExamSection | null {
   // A study vacation day: the plan asks for nothing, so neither does the email.
   if (isVacationDay(plan, today)) return null
-  const concepts = deriveTodaysConcepts(plan, today)
-  // In review mode today's concepts already include the refreshers; list
-  // each concept once.
-  const listed = new Set(concepts.map(c => c.toLowerCase()))
-  const reviewConcepts = (plan.reviewConcepts ?? [])
-    .filter(c => typeof c === 'string' && !listed.has(c.toLowerCase()))
+  const { learn: concepts, review: reviewConcepts } = emailConceptLists(plan, today)
   if (concepts.length === 0 && reviewConcepts.length === 0) return null
 
   // The plan's own day count, as the app shows it. Review mode has no
@@ -391,7 +511,10 @@ function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, cl
     daysToReady: scheduled && readyDate && readyDate >= today ? daysBetweenISO(today, readyDate) : null,
   }
 
-  const episode = planEpisode(concepts, reviewConcepts, plan.status, clips)
+  // The app's episode reads the concepts Today lists and no others (planSessionEpisode in quiz/src/lib/podcast.ts).
+  const episode = plan.status === 'review_mode'
+    ? planEpisode(concepts, reviewConcepts, plan.status, clips)
+    : planEpisode([...concepts, ...reviewConcepts], [], plan.status, clips)
 
   return {
     examId,
@@ -401,9 +524,9 @@ function buildSection(examId: string, plan: EmailPlanSnapshot, today: string, cl
     pacing,
     catchUp: !!plan.generatedDate && plan.generatedDate < today,
     episode: episode.concepts > 0 ? { minutes: episodeMinutesLabel(episode.seconds), concepts: episode.concepts } : null,
-    // The app's own Today's Plan quiz: the review list in review mode, else the
-    // day's concepts (planConceptsToday in quiz/src/lib/planCompletion.ts).
-    quizUrl: quizUrl(examId, plan.status === 'review_mode' || concepts.length === 0 ? reviewConcepts : concepts),
+    // The app's own Today's Plan quiz: every concept listed, or in review mode
+    // the plan's review list (planConceptsToday in quiz/src/lib/planCompletion.ts).
+    quizUrl: quizUrl(examId, plan.status === 'review_mode' ? plan.reviewConcepts ?? [] : [...concepts, ...reviewConcepts]),
   }
 }
 
@@ -477,6 +600,7 @@ Deno.serve(async (req: Request) => {
   // The podcast's recordings, read once per run (empty → no Listen buttons).
   const podcastClips = await loadPodcastClips(Deno.env.get('SUPABASE_URL')!)
 
+  const planData: PlanDataCache = new Map()
   const now = new Date()
   let sent = 0
   let skipped = 0
@@ -501,14 +625,16 @@ Deno.serve(async (req: Request) => {
       // a cached plan alone would mail every exam the account ever had.
       const { data: examRows, error: examErr } = await admin
         .from('exam_progress')
-        .select('exam_id, study_plan_cache')
+        .select('exam_id, target_date, study_plan_config, study_plan_cache')
         .eq('user_id', row.user_id)
         .eq('status', 'in_progress')
         .not('study_plan_cache', 'is', null)
       if (examErr) throw new Error(examErr.message)
 
-      const sections = (examRows ?? [])
-        .map(r => buildSection(r.exam_id as string, r.study_plan_cache as EmailPlanSnapshot, localDate, podcastClips))
+      const plans = await Promise.all(((examRows ?? []) as ExamRow[]).map(async r =>
+        [r.exam_id, await planToMail(admin, row.user_id, r, localDate, row.timezone || 'UTC', now, planData)] as const))
+      const sections = plans
+        .map(([examId, plan]) => buildSection(examId, plan, localDate, podcastClips))
         .filter((s): s is ExamSection => s !== null)
       if (sections.length === 0) { skipped++; continue }
 

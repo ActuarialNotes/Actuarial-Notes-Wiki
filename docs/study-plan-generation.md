@@ -421,6 +421,9 @@ The plan is automatically rebuilt when:
 - You change your study vacation days.
 - You tap **Refresh plan** on Your plan to force a fresh rebuild.
 
+For a reader who gets the daily email, the email's function builds the new day's plan at the send hour
+and stores the cloud copy, so the app opens on the plan that was mailed ([daily-plan-email.md](daily-plan-email.md)).
+
 Whether a stored plan (the server's or the local one) stands in for a fresh one is one pure
 check, `cachedPlanFits` in `lib/studyPlan.ts`: the current plan version, built today, from the
 same ready date, strategy and study vacation, for the same exam date.

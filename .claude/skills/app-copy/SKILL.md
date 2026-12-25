@@ -100,6 +100,7 @@ One thing, one name. Use these exactly.
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
 | The exam page's foot rows | **Readings**; the page's own titles (**Exam format**); **What you should know first**; **Fact Check** | Source Material, Prerequisite knowledge, Prerequisites |
+| An exam's formulas to print | **Formula sheet**, with **All** / **Know** / **Don't know yet** and **Main formulas** / **All formulas**; its button is **Print or save as PDF** | Cheat sheet, Formulas list, Mastered, Export |
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |

@@ -156,6 +156,7 @@ const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => imp
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
 const { Component: KnowledgeGraph, preload: loadKnowledgeGraph } = lazyRoute(() => import('@/pages/wiki/KnowledgeGraph'))
+const { Component: FormulaSheet, preload: loadFormulaSheet } = lazyRoute(() => import('@/pages/wiki/FormulaSheet'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
 // Today, the question screen and the results: each carries the markdown and
 // math renderer (react-markdown, KaTeX) and the concept reader, which together
@@ -214,6 +215,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/wiki/resources') return Promise.all([loadWikiLayout(), loadWikiResources()])
   if (route === '/wiki/graph') return loadKnowledgeGraph()
   if (route.startsWith('/wiki/exam/')) return Promise.all([loadWikiLayout(), loadWikiExam()])
+  if (route.startsWith('/wiki/formulas/')) return loadFormulaSheet()
   if (route.startsWith('/wiki/concept/')) return Promise.all([loadWikiLayout(), loadWikiConcept()])
   if (route.startsWith('/wiki/resource/')) return Promise.all([loadWikiLayout(), loadWikiResource()])
   if (route.startsWith('/wiki/question/')) return Promise.all([loadWikiLayout(), loadWikiQuestion()])
@@ -746,6 +748,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Study Guides' knowledge graph (docs/knowledge-graph.md): its own
                     top row and panel, so no WikiLayout and its search bar. */}
                 <Route path="/wiki/graph" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><KnowledgeGraph /></Suspense></ErrorBoundary>} />
+                {/* An exam's formula sheet (docs/formula-sheet.md): its own top row and foot. */}
+                <Route path="/wiki/formulas/:slug" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><FormulaSheet /></Suspense></ErrorBoundary>} />
                 <Route path="/wiki/exam/:slug" element={
                   <Suspense fallback={<WikiFallback />}>
                     <WikiLayout><WikiExam /></WikiLayout>

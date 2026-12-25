@@ -66,6 +66,20 @@ declare module 'virtual:assumption-bank' {
   export default sets
 }
 
+declare module 'virtual:calculator-keys' {
+  import type { ExampleKeys } from '@/lib/calculator/keySequence'
+  /** Every `Keystrokes/*.md` file, parsed, by concept — docs/calculator.md. */
+  const keys: Record<string, ExampleKeys[]>
+  export default keys
+}
+
+declare module 'virtual:calculator-question-keys' {
+  import type { ModelKeys, CalculatorModel } from '@/lib/calculator/keySequence'
+  /** The questions with keys, a bank at a time, and each bank's own chunk. */
+  const banks: { ids: string[]; load: () => Promise<{ default: Record<string, Record<CalculatorModel, ModelKeys>> }> }[]
+  export default banks
+}
+
 declare module 'virtual:exam-pages' {
   /** Every root `Exam *.md` syllabus page, keyed by file name. */
   const examPages: Record<string, string>
@@ -104,6 +118,12 @@ declare module 'virtual:team-media' {
 
 declare module 'virtual:question-counts' {
   /** How many questions a quiz on each exam can draw, by the exam's label in lower case. */
+  const counts: Record<string, number>
+  export default counts
+}
+
+declare module 'virtual:formula-counts' {
+  /** How many formulas each exam page's sheet holds, by its file name; an exam with none is absent (lib/formulaSheet.ts). */
   const counts: Record<string, number>
   export default counts
 }

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react'
 import { AnswerOption, AnswerList } from '@/components/AnswerOption'
 import { ExplanationPanel } from '@/components/ExplanationPanel'
 import { TopicBadge } from '@/components/TopicBadge'
+import { SolutionCalculator } from '@/components/SolutionCalculator'
 import { MarkdownText, MARKDOWN_LIST_CLASS, READING_MD_CLASS } from '@/components/MarkdownText'
 import { SelfGradeButtons } from '@/components/SelfGradeButtons'
 import { GradeSuggestion } from '@/components/GradeSuggestion'
@@ -560,6 +561,7 @@ export function QuestionCard({
   const lesson = (
     <>
       <Solution markdown={question.explanation} />
+      <SolutionCalculator question={question} />
       {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
       {onOpenConcept && <ConceptRows links={question.wiki_link} onOpen={onOpenConcept} />}
     </>

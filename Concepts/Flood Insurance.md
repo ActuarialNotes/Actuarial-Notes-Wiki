@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a03044289562daf77c485ab34736cff74c7c4c4595b6bcce6fa056420025d1a1
+  content_hash: sha256:862b75af19b897cab5bf074d44414e42c5789b181439a438b8e4ddf5309e49b6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -101,3 +101,31 @@ In its July 2026 report, [[The State of the Flood Insurance Market in Canada (IB
 
 > [!trap] Pricing from the flood record
 > The historical record understates future flood losses because climate change is shifting the hazard. Price from catastrophe models of the current hazard, not from experience or historical return periods.
+
+## Flood insurance in the United States
+
+Most U.S. homeowners policies don't cover flood. Flood is insured by a separate policy, mainly through the federal **National Flood Insurance Program** (NFIP), created by the National Flood Insurance Act of 1968 and managed by the Federal Emergency Management Agency (FEMA). Congress set it up to share the risk of flood losses and to reduce the burden of disaster relief.
+
+- **Who can buy it.** The program sells cover only where the community has adopted and enforces land-use rules that meet federal criteria.
+- **Who must buy it.** A regulated lender may not make a loan secured by a building in a special flood hazard area where the cover is sold unless the building is insured against flood. The cover must be at least the loan balance or the program's limit, whichever is less. Private flood insurance that meets the requirements also counts.
+- **Limits.** The limits are $\$250{,}000$ for a residential building of one to four families and $\$100{,}000$ for a residence's contents.
+- **Who sells it.** Under the Write Your Own program, private insurers sell and service the policy in their own names for an expense allowance. FEMA sets the rates and cover, and the federal government keeps the underwriting losses.
+- **Rates.** FEMA's pricing approach, Risk Rating 2.0, has applied to all policies since April 2023 and is meant to reflect each property's flood risk. By statute, most properties' premiums may not rise by more than 18% a year, so a premium far below the risk-based rate takes years to reach it.
+
+The CAS study note on government insurers, written in 2017, names two weaknesses. The rates didn't seem actuarially sound, and people usually bought the cover only when a law or a lender required it, while the uninsured seemed to receive federal disaster aid.
+
+> [!example]- How much flood cover must this borrower buy, and what does it pay? {Example}
+> A house in a special flood hazard area secures a regulated lender's mortgage with a balance of $\$320{,}000$. The owner buys the least building cover allowed and $\$100{,}000$ on contents. A flood does $\$290{,}000$ of damage to the building and $\$60{,}000$ to the contents. Leave out the deductibles.
+>
+> > [!answer]-
+> > - The required building cover is $\min(320{,}000,\ 250{,}000) = \$250{,}000$.
+> > - The policy pays $\$250{,}000$ for the building, its limit, and $\$60{,}000$ for the contents, $\$310{,}000$ in total.
+> > - The owner bears the other $\$40{,}000$ of building damage, unless a private policy covers it.
+
+## Sources
+
+The section on the United States is from:
+
+- [42 U.S.C. § 4001](https://www.govinfo.gov/link/uscode/42/4001) (purpose), [§ 4012a](https://www.govinfo.gov/link/uscode/42/4012a) (required purchase), [§ 4013](https://www.govinfo.gov/link/uscode/42/4013) (limits), [§ 4015](https://www.govinfo.gov/link/uscode/42/4015) (rates) and [§ 4022](https://www.govinfo.gov/link/uscode/42/4022) (land use).
+- FEMA, [*Flood Insurance*](https://www.fema.gov/flood-insurance), [*Work with the National Flood Insurance Program*](https://www.fema.gov/flood-insurance/work-with-nfip) and [*NFIP's Pricing Approach*](https://www.fema.gov/flood-insurance/risk-rating).
+- Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), p. 5.

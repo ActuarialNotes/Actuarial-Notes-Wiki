@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:887fab4c2968b6cb87e7bcd5c40cf664fc8404073069f9a004de155cde0309de
+  content_hash: sha256:bd3db157656125696f058f0a39666aa7d74582d4cac08b60b5f560e682277270
   sources: []
   open_findings: 0
   open_critical: 0
@@ -12,7 +12,7 @@ verification:
 ---
 ![[Media/Figures/Rate_Regulation.svg|340]]
 
-**Rate Regulation** is provincial oversight of the premiums insurers may charge. It applies most intensively to compulsory private passenger [[Automobile Insurance Reform|automobile insurance]].
+**Rate Regulation** in Canada is provincial oversight of the premiums insurers may charge. It applies most intensively to compulsory private passenger [[Automobile Insurance Reform|automobile insurance]].
 
 The statutory standard across Canada, the same three-part test used in the United States, is that rates be:
 
@@ -55,3 +55,11 @@ Regulators also approve the [[Risk Classification Restrictions|risk classificati
 
 > [!trap] Restating the indication to match the approved rate
 > An approved rate below the indication does not make the indication wrong. The indication stays as estimated, and the gap between the two is what the actuary reports.
+
+## Rate regulation in the United States
+
+In the United States, the states regulate property and casualty rates, not the federal government. The standard is the same: a rate may not be excessive, inadequate or unfairly discriminatory. Each state's law sets the filing method, which can differ by line, from prior approval to use and file. [[State Rating Laws]] covers the standards and the methods.
+
+## Sources
+
+The section on the United States is from the National Association of Insurance Commissioners, [*Property and Casualty Model Rating Law*](https://content.naic.org/sites/default/files/GL1780.pdf) (prior approval version), sections 1 and 4, and its chart of [*Rate Filing Methods for Property/Casualty Insurance*](https://content.naic.org/sites/default/files/model-law-chart-pa-10-rate-filing-methods-for-property-casualty-insurance-workers-comp-title.pdf) by state.

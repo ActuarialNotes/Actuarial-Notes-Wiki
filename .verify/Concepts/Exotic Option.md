@@ -35,3 +35,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Whole page read. Chooser package tested by numerical integration with dividends. Barrier 1.25, gap 6.59 and 4.81, exchange 10.75, Asian 106.50 and 106.29 recomputed.
 - sources_checked: Bionic Turtle, slides on Hull, Exotic Options, sha256:6246034684e9647a27ee79031543dba3697f64117b345a949fa46c21d7e43de7 — https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf; Beane, MTH 326 notes, chapter 5, Exotic Options, sha256:e3def69fd38d6add46d1da9f60d9436b4895376d1d414116d1bd53bf4e0022b0 — https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf; Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), sha256:c373b3c8100f60a43036b2a45a4d13aa51e389eecf7aee24227a21667960c40e — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf; Ng, chapter 3, Asian Options, sha256:025d8cdb526ef7eec0ec3f5f88ecdc8498c7f8960f88b136ef522206e5d4de86 — https://kennthng.github.io/assets/notes/5636/Ch3%20Asian%20Options.pdf
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The multiplier is now in the sentence.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file. Only one sentence changed since the last pass. Numerical integration and the package of a call and puts both give 19.3208, with S = 100, K = 105, r = 5%, q = 3%, volatility 30%, T = 1 and t1 = 0.4.
+- sources_checked: Bionic Turtle, slides on Hull, Exotic Options, sha256:6246034684e9647a27ee79031543dba3697f64117b345a949fa46c21d7e43de7 — https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf; Beane, MTH 326 notes, chapter 5, Exotic Options, sha256:e3def69fd38d6add46d1da9f60d9436b4895376d1d414116d1bd53bf4e0022b0 — https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf; Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), sha256:c373b3c8100f60a43036b2a45a4d13aa51e389eecf7aee24227a21667960c40e — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf; Ng, chapter 3, Asian Options, sha256:025d8cdb526ef7eec0ec3f5f88ecdc8498c7f8960f88b136ef522206e5d4de86 — https://kennthng.github.io/assets/notes/5636/Ch3%20Asian%20Options.pdf

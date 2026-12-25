@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:304449c882be572982e6398265ed695f2cb0c940f75722b3f74630d0d40d6597
+  content_hash: sha256:ab13cbf219103e65df96d08bae9137f8c9bfe66c34b32bf1d5c6bf02b0ed49c5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -52,3 +52,37 @@ Agencies act on forward-looking information and often move before regulatory met
 
 > [!trap] Treating the MCT ratio as the answer to a rating concern
 > An MCT ratio above the supervisory target says the insurer clears the regulator's floor. It does not answer an agency's concern, because the agency's model and tolerance are different and stricter.
+
+## Rating agencies in the United States
+
+A.M. Best rates mainly insurers. Standard & Poor's, Moody's and Fitch rate mainly bonds, and rate insurers too. In 2011, Best or another agency rated over 90% of insurers.
+
+Best divides insurers into two groups. Ratings from A++ down to B+ are **secure**, which means the insurer is likely to meet its obligations. Ratings of B and below are **vulnerable**, which means it may not meet them in adverse scenarios.
+
+An agency gives one of two kinds of rating:
+
+| Kind | What it uses |
+| :--- | :--- |
+| Interactive | Public data, the insurer's own data and meetings with its senior managers. The insurer pays for it |
+| Public | Published data only, with no input from the insurer |
+
+An interactive rating has five steps:
+
+1. The analyst studies public data, and the insurer sends its own.
+2. The analysts meet the insurer's senior managers.
+3. The lead analyst prepares a proposal.
+4. A ratings committee, not the analyst, decides the rating.
+5. The agency publishes the rating, and sells the analysis to subscribers.
+
+Ratings also enter U.S. regulation. The Securities and Exchange Commission designates rating organizations whose ratings its rules can use. Risk-based capital charges on bonds depend on the bond's rating. The Appointed Actuary considers reinsurers' ratings when judging whether reinsurance can be collected, and some insurance departments require an A- or better to write surety.
+
+> [!example]- Can an insurer avoid a downgrade by stopping its interactive rating? {Example}
+> An insurer expects a downgrade after a bad year, so it declines to pay for this year's interactive rating.
+>
+> - The agency can still issue a public rating, from the insurer's published statements.
+> - It may do so to tell investors that the old rating is no longer valid.
+> - The insurer has then lost its chance to explain its results, and has less control over the information the agency uses.
+
+## Sources
+
+The section on the United States is from Feldblum, [*Rating Agencies*](https://www.casact.org/sites/default/files/2021-03/6C_Feldblum.pdf) (Casualty Actuarial Society, 2011), pp. 1 to 7 and 18.

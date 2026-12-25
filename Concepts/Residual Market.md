@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c57db48d002b3a4c3a1362bed86c9da743dd60278523df0d77fc1fdb50f64ea0
+  content_hash: sha256:6e871c152e0b16dd5e1613763ab82b67166868b81d1662bbea85ac517a6919d5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -49,3 +49,32 @@ A large or rapidly growing residual market is evidence that approved rates are i
 > > - The share shows rate inadequacy, not a change in drivers.
 > > - Pressing insurers to write the business does not help. Under the [[Take-All-Comers Rule]] they already write every risk their filed rules accept.
 > > - Adequate approved rates reverse it. Classification flexibility, take-out incentives and cost reduction through [[Automobile Insurance Reform|product reform]] support them.
+
+## The residual market in the United States
+
+Each U.S. state sets up its own residual markets, by line:
+
+- **Auto.** Assigned risk plans, joint underwriting associations, reinsurance facilities or, in Maryland, a state-owned insurer. [[Automobile Plans]] compares them.
+- **Workers compensation.** A state fund may be the insurer of last resort. Without one, an employer generally enters the residual market after at least two private insurers decline it.
+- **Property.** Fair Access to Insurance Requirements (FAIR) plans and windstorm plans cover property owners who can't find cover on the open market.
+
+In workers compensation, the mechanism takes one of three forms:
+
+| Form | Who writes the policy | Who bears the result |
+| :--- | :--- | :--- |
+| Assignment | An insurer assigned the employer, based on market share | That insurer |
+| Reinsurance pool | An insurer, which reinsures the policy with the pool | All insurers, by market share |
+| Joint underwriting association | The association | Its member insurers, pro rata |
+
+Residual market rates are generally higher than voluntary rates, but the business still tends to lose money. In workers compensation, its combined ratio ran between 105% and 115% in the years before 2017, so the voluntary market subsidizes it.
+
+> [!example]- What does the residual market cost this insurer? {Example}
+> A state's workers compensation reinsurance pool writes $\$50$ million of premium at a combined ratio of 110%. An insurer has 6% of the state's voluntary market.
+>
+> > [!answer]-
+> > - The pool loses $0.10 \times 50 = \$5$ million.
+> > - The insurer's share is $0.06 \times 5 = \$0.3$ million, whether or not it ceded any policy to the pool.
+
+## Sources
+
+The section on the United States is from Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), pp. 2 to 4 and 10 to 11.

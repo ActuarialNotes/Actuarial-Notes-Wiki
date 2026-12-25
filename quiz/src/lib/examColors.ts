@@ -121,6 +121,7 @@ export const BETWEEN_RUNGS: readonly { before: string; keys: readonly string[]; 
  * a CIA fellowship exam beside the SOA's courses in the same area.
  */
 export const PAST_LADDER: Readonly<Record<string, number>> = {
+  'CIA-ACIA-CAPSTONE': 9,
   ATPA: 11,
   'FSA-CP311': 18, 'FSA-CP312': 23, 'FSA-CP321': 29, 'FSA-CP341': 35, 'FSA-CP351': 42,
   'FSA-CFE101': 49, 'FSA-CFE201': 56,

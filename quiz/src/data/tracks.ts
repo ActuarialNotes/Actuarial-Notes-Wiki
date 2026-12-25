@@ -151,6 +151,12 @@ export const TRACKS: Track[] = [
         ],
       },
       {
+        label: 'CIA Associateship Exam',
+        items: [
+          { id: 'CIA-ACIA-CAPSTONE', name: 'ACIA Capstone Exam', color: 'indigo' },
+        ],
+      },
+      {
         label: 'CIA Fellowship Exams',
         items: [
           { id: 'CIA-F1PC', name: 'Exam F1PC', color: 'rose' },

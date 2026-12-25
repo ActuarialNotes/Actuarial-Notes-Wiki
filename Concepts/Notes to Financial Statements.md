@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:51a982570cf2f9b3a391a5edf71d0bd1f2f508023f48f196ca97ed2a35df4ecc
+  content_hash: sha256:04e4360a6efde6d7c7891be6b8bf0c0354bf53c26295622a895bc229fbe16eba
   sources:
     - "IAS 1, paragraphs 112 to 125, and IAS 19, paragraphs 135 to 147, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
@@ -69,6 +69,27 @@ The pension note is often one of the longest. It reconciles the obligation and t
 > > - The lender should look in the note for the plan's assets by class and any strategy that matches them to the obligation.
 
 These rules are in [IAS 1](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 112 to 125, and IAS 19 in the same regulation, paragraphs 135 to 147.
+
+## Statutory notes in the United States
+
+[[Statutory Accounting Principles]] require notes with each insurance company's [[NAIC Annual Statement|Annual Statement]]. Five of them often need an actuary's direct input:
+
+1. **Reinsurance.** Discloses credit risk, such as unsecured recoverables from any one reinsurer above 3% of the insurer's policyholder surplus, recoverables in dispute and amounts written off as uncollectible. It also covers [[Commutations#Commutations in the United States|commutations]], retroactive reinsurance and contracts accounted for as deposits.
+2. **Change in incurred losses and loss adjustment expenses.** Gives the amount of the change in the estimates for prior accident years, the lines of business behind it and the reason.
+3. **[[Premium Deficiency|Premium deficiency reserves]].** Gives the reserve and whether investment income was considered. When the reserve is recorded within the unearned premium reserve, only this note shows that it exists.
+4. **Discounting of unpaid losses.** Says whether reserves carry a tabular or non-tabular discount, and on what basis.
+5. **[[Asbestos]] and environmental reserves.** Describes the exposure and the reserving method, with five years of reserves, incurred losses and payments.
+
+> [!example]- What does the prior-year note add to this insurer's result? {Example}
+> An insurer reports net income of $\$3$ million. Its notes say that loss and loss adjustment expense reserves for prior accident years developed favorably by $\$5$ million during the year.
+>
+> > [!answer]-
+> > - Lower estimates for prior accident years reduce this year's incurred losses, so the $\$5$ million raised pre-tax income.
+> > - Without the change, pre-tax income would have been $\$5$ million lower.
+> > - The current business may be less profitable than the net income suggests.
+> > - The reader should check earlier years. Favorable development every year may mean the insurer sets its reserves conservatively.
+
+The notes are described in Chapter 10 of [[CAS Financial Reporting]].
 
 ## Materiality
 

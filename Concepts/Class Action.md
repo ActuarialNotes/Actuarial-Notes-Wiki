@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:19a777f5f884e1e623ec58a22f69164ca29b2597a2d2b488badc107013b3f0a5
+  content_hash: sha256:5f59be2aa204ea6d88f1d4b7125625fd8707fd5644f0612ef3df4acd2cb5fe40
   sources: []
   open_findings: 0
   open_critical: 0
@@ -15,7 +15,7 @@ verification:
 
 A **Class Action** is a proceeding in which one representative plaintiff sues on behalf of a class of people with common claims, binding every class member who does not opt out. It turns many claims too small to litigate individually into a single action large enough to litigate, and it exposes an insurer to a practice rather than to an event.
 
-A class action must first be certified. A court certifies it only if it finds:
+A class action must first be certified. A court in British Columbia, for example, certifies it only if it finds:
 
 1. An identifiable class.
 2. Common issues.
@@ -54,6 +54,19 @@ A class action is hard to reserve for four reasons:
 ## Class actions in Canada
 
 Canadian class actions are governed provincially. Ontario, Quebec and British Columbia are the principal venues, and Quebec's regime has historically been the most permissive on certification. Contingency fees and cost rules make Canada's class-action environment less expansive than the American one, but the number of filings has been rising, one of the [[Tort Litigation|tort litigation]] trends the syllabus asks about.
+
+## Class actions in the United States
+
+[Rule 23](https://www.govinfo.gov/content/pkg/USCODE-2023-title28/pdf/USCODE-2023-title28-app-federalru-dup1-rule23.pdf) of the Federal Rules of Civil Procedure governs class actions in federal court. Every class must meet four conditions:
+
+1. The class is so numerous that joining all its members as parties is impracticable.
+2. There are questions of law or fact common to the class.
+3. The representative parties' claims or defenses are typical of the class's.
+4. The representative parties will fairly and adequately protect the interests of the class.
+
+The action must also be one of the types the rule allows. In one of them, the court must find that the common questions predominate over questions affecting only individual members, and that a class action is superior to the other ways of deciding the dispute. Members of this type of class are sent notice and may ask to be excluded, and the judgment binds those who don't. A certified class's claims can be settled only with the court's approval.
+
+State courts hear class actions under their own rules. A federal court can also hear one if the class has at least 100 members, more than $\$5$ million is in dispute and any plaintiff class member is a citizen of a different state from any defendant ([28 U.S.C. § 1332(d)](https://www.govinfo.gov/content/pkg/USCODE-2023-title28/pdf/USCODE-2023-title28-partIV-chap85-sec1332.pdf)).
 
 > [!trap] Reading the expected value as a central estimate
 > A class action's expected value is a probability-weighted average of a near-zero outcome and a large one. Neither outcome is near the expected value, so state the two outcomes and their probabilities beside it.

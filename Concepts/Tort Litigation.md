@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fad4616c259ca6fa6e7565678f921eb23a7383fff68806db05a47e5d03d5ad50
+  content_hash: sha256:ec41a0db348d07f4f5aa047febd2e66f111b51d7cdce3edeb9006e7797dafa2f
   sources:
     - "Davidson, The Cap on Non-Pecuniary General Damages (CAS Exam 6C reading), pp. 1-5 (the 1978 trilogy and the non-pecuniary cap), sha256:9b544951d4a031e08f3c40a9a30b552764f705bc09a7a6ea2af3d57e5907149f — https://www.casact.org/sites/default/files/2021-03/6C_Davidson.pdf"
     - "Cappelletti, Tort Law: Topics for General Insurance Actuaries (SOA GI-201 study note, rev. May 2025), PDF pp. 5, 8, 10-15, 31, 33, 60-66 (printed pp. 3, 6, 8-13, 29, 31, 58-64), sha256:5316698581bb73d51dbcfb9a74ea92254fed6fc2b018253e2b26abc346ca2a6f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-tort-law.pdf"
@@ -54,3 +54,14 @@ In Canada costs follow the event: the losing party generally pays a portion of t
 ## The legal environment in a reserving analysis
 
 A change in the legal environment, such as a court decision, a tort reform or a change in the statute of limitations, is an external [[Changing Conditions|changing condition]]. It can invalidate the development technique's assumption that past development predicts future development, even when the insurer's case reserving and settlement speed are unchanged. The actuary then considers other techniques or adjusts the selected development factors.
+
+## Tort litigation in the United States
+
+An injured plaintiff can recover compensatory damages, which are economic (medical expenses, lost wages, property damage) or non-economic (pain and suffering, loss of companionship). [[Punitive Damages]] may be added, generally where the defendant's misconduct was willful and wanton. The jury can also weigh the plaintiff's own fault. Several jurisdictions reduce the award by the plaintiff's share of the fault and bar any recovery once that share is 50% or more.
+
+Two trends pull in opposite directions:
+
+- **Larger verdicts.** [[Nuclear Verdicts]] have become more common in premises liability, personal injury and commercial trucking cases. The fear of one can lead a defendant to agree to a larger settlement.
+- **[[Tort Reform|Tort reform]].** States began passing reforms in the 1970s, most of them in the 1980s. The measures include caps on non-economic and punitive damages, limits on joint and several liability, and a higher standard of proof for punitive damages.
+
+These trends are described in [[Nuclear Verdicts Tort Liability and Legislative Responses (Cole & Marzen - 2023)|Cole and Marzen's 2023 paper]].

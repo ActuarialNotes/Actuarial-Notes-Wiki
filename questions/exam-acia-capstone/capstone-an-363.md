@@ -14,11 +14,11 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-cap-c4b
-  content_hash: sha256:9ffb4514e9a2a2d0707d6d6c3f0fc23973b3dc82b95fa9705df4838fb5e75d8d
+  last_checked_by: agent:validate-chk-cap-c3b
+  content_hash: sha256:a2cdc15d8cdf3eadf981d15c3583bde30914eafbb811b1baf947dd54c4c1bf22
   sources:
     - "National Instrument 45-106, consolidated to September 19, 2025, sections 2.10 and 5A.2, sha256:ec0a065118260c3406d183f1ef547274dbe7d359ca268cf6e8e1539817e116b1 — https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-363.md
 ---
@@ -33,7 +33,7 @@ A mining company has been listed on a Canadian exchange, and has filed regular p
 
 ## Explanation
 
-**E is correct.** The exemption is for a company that is already listed and has been reporting for at least 12 months. Anyone may buy. The company may raise only a limited amount under it each year, and at least \$5 million is allowed.
+**E is correct.** The exemption is for a company that is already listed and has been reporting for at least 12 months. Anyone may buy. The company may raise only a limited amount under it each year. The limit is at least \$5 million, as long as the issue does not raise the number of listed shares by more than 50%.
 
 **Why not the others:**
 

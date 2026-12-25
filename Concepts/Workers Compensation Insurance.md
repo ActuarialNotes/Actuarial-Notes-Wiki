@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0e20377c568c501d612ab350ad55b6918f5165bd8ca550d4d2f9ef3e154fd877
+  content_hash: sha256:bf6d9f4d7988d8ec66e49a9e9656dc37952da34cfb496046ade5386d5227556d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -59,3 +59,31 @@ An employer's general liability policy does not cover employee injury, because t
 
 > [!trap] Assuming private insurers write it in Canada
 > In the United States private carriers write workers compensation in most states, but in Canada the provincial boards hold a monopoly. An employer cannot buy it from a private insurer, and its general liability policy does not cover employee injury.
+
+## Workers compensation in the United States
+
+Each U.S. state has its own workers compensation law. The state sets the benefits, and the employer must provide them, usually by buying insurance. Federal programs cover some groups instead, such as federal employees, longshore and harbor workers, and coal miners with black lung disease.
+
+A state can take one of three roles:
+
+| Role of the state | Who insures the employer |
+| :--- | :--- |
+| Partner | Private insurers only, paying the benefits the law sets |
+| Competitor | A competitive state fund or a private insurer. In 2016, 19 states had a competitive fund |
+| Exclusive insurer | The state fund only. In 2016, these states were North Dakota, Ohio, Washington and Wyoming |
+
+In almost every state, an employer that shows it has the financial capacity can also self-insure. An employer that no private insurer will accept goes to the state fund, if that fund is the insurer of last resort, or to the state's [[Residual Market#The residual market in the United States|residual market]].
+
+If a worker is also covered by [[Medicare]], workers compensation pays first and Medicare second. A settlement that includes future medical costs may have to set money aside for them, so that Medicare doesn't pay for the injury later.
+
+> [!example]- Where can this employer buy its workers compensation insurance? {Example}
+> A contractor has employees in Ohio, in Pennsylvania, which has a competitive state fund, and in a third state with no fund. Two private insurers in the third state have declined it because of its loss record. It doesn't self-insure.
+>
+> > [!answer]-
+> > - In Ohio it must buy from the state fund, which is the exclusive insurer.
+> > - In Pennsylvania it can buy from the state fund or from a private insurer.
+> > - In the third state it applies to the residual market. A private insurer issues the policy there, or an association of insurers does, and insurers share the results.
+
+## Sources
+
+The section on the United States is from Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), pp. 7 to 13.

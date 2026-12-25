@@ -58,3 +58,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Read whole after the correction, new sources opened. Key and distractors.
 - sources_checked: Dawson, Terms of Endurement, Entrepreneur (2000), sha256:90bed58280c8757d3e5fb00b4a3380fbd89cbe3b9cb9eaf4c9b4dbe0db368315 — https://www.entrepreneur.com/business-news/business-build-your-business-terms-of-endurement/28018; Chase, Business line of credit vs. loan, sha256:b2fdd7ee0401d0a9f688cec6780c3a73e1d268031618eced7184a684ce4aa5db — https://www.chase.com/business/knowledge-center/grow/business-loan-vs-line-of-credit; Federal Reserve Board, Firms' financing choice between short-term and long-term debts (FEDS Notes, May 3, 2024), sha256:09ff39c897f1b0be86760c4c2f69335e5d297608b089f7861984b47e43e1349b — https://www.federalreserve.gov/econres/notes/feds-notes/firms-financing-choice-between-short-term-and-long-term-debts-are-they-substitutes-20240503.html
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The Federal Reserve note replaces Chase. It covers both uses and the rollover risk.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file. Only the Source line changed since the last pass. The new source was opened and covers what it is cited for.
+- sources_checked: Dawson, Terms of Endurement, Entrepreneur (2000), sha256:90bed58280c8757d3e5fb00b4a3380fbd89cbe3b9cb9eaf4c9b4dbe0db368315 — https://www.entrepreneur.com/business-news/business-build-your-business-terms-of-endurement/28018; Federal Reserve Board, Firms' financing choice between short-term and long-term debts (FEDS Notes, May 3, 2024), sha256:09ff39c897f1b0be86760c4c2f69335e5d297608b089f7861984b47e43e1349b — https://www.federalreserve.gov/econres/notes/feds-notes/firms-financing-choice-between-short-term-and-long-term-debts-are-they-substitutes-20240503.html

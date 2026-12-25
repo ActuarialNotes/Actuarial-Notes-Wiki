@@ -484,7 +484,7 @@ the answer (`WORKED_ABOVE`). F1FIE's blank workbook was published with the answe
 The French answers are translated, and where only some paragraphs are French, only those are.
 Six answers carried an error note at first, each reworked from the paper's figures; the converters
 listed about forty more that look wrong, for the fact check. Those of F2PC and F3PC are checked and
-noted (23 Dec 2026), and those of F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE and F2FIE (24 and 25 Dec), each note read by an agent that
+noted (23 Dec 2026), and those of F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the Capstone (24 and 25 Dec), each note read by an agent that
 didn't write it. Two solutions PDFs name a tab the workbook doesn't have; the converter reads the tab
 the question names instead (F1ILA Q2(c), F2RET Q2(b)(ii)). Where a participant typed into the
 question's own table above the answer marker, those figures are part of the answer (`FILLED_ABOVE`:

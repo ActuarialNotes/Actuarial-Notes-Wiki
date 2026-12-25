@@ -17,13 +17,13 @@ verification:
   status: verified
   confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-cap-c4b
-  content_hash: sha256:9af79f2b7cfbb7cdc9caaf8614ba01c385d8aad1006022c1cf5270ddd518334a
+  last_checked_by: agent:validate-chk-cap-c3b
+  content_hash: sha256:7f2a34d07c49be498892348d174cff810fa1f0739b321237289e24decde517ba
   sources:
     - "Damodaran, Capital Budgeting under Uncertainty, sha256:b000d5e8fb2a8c8c2887e3be0037810f6583bfb88a9f3156f743d3262f135375 — https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
     - "White, SOA IFM-21-18, sha256:73b1e08232bea036a194edc8d09e5d758c99a84fa0c8756e2cc9637ebff9f277 — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf"
     - "Singer, FINA 7330 lecture 3, Project Analysis, University of Houston (2008), sha256:d3a497cd2cccf648b6f1250b657eba5bc8f0f3382e21e60b691c31e1a2619638 — https://www.bauer.uh.edu/singer/Fina7330/fall08/7330-l03-project-analysis-f08.ppt"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-302.md
 ---
@@ -55,4 +55,4 @@ A company is studying the risk of a new project. Match each question it asks to 
 
 The payback period (C) measures how long a project takes to return its cost. It is a way of judging a project, not of studying its risk.
 
-Source: Damodaran, *Capital Budgeting under Uncertainty* (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html); White, *Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis* (SOA IFM-21-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf); Actuarial Notes, *Break-Even Analysis* and *Scenario Analysis*.
+Source: Damodaran, *Capital Budgeting under Uncertainty* (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html); White, *Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis* (SOA IFM-21-18) (https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf); Singer, *Project Analysis*, University of Houston (https://www.bauer.uh.edu/singer/Fina7330/fall08/7330-l03-project-analysis-f08.ppt); Actuarial Notes, *Break-Even Analysis* and *Scenario Analysis*.

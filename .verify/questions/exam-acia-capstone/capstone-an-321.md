@@ -59,3 +59,22 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Read whole after the correction, new sources opened. 15.9%, 298 and the 12.4% slip recomputed.
 - sources_checked: U.S. Treasury Office of Inspector General, OIG-13-CA-008, quoting Treasury Financial Manual 1-6-8040.40, sha256:a753cf674393b847ac3ec5b268802f451404a08baf8f30d39d44e448c063a287 — https://www.oversight.gov/sites/default/files/oig-reports/OIG-13-CA-008.pdf; U.S. Bureau of the Fiscal Service, Formula and Calculator for Discounts, sha256:235bf688f3da06c758c8cfaad807a5fed446d2c881a1ca61b263bfb1bdc92aab — https://fiscal.treasury.gov/payments-from-government/prompt-payment/calculator
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: OIG-13-CA-008 replaces Dummies and prints the formula.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:36Z/5627
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file. Only the Source line changed since the last pass. The new source was opened and covers what it is cited for.
+- sources_checked: U.S. Treasury Office of Inspector General, OIG-13-CA-008, quoting Treasury Financial Manual 1-6-8040.40, sha256:a753cf674393b847ac3ec5b268802f451404a08baf8f30d39d44e448c063a287 — https://www.oversight.gov/sites/default/files/oig-reports/OIG-13-CA-008.pdf; U.S. Bureau of the Fiscal Service, Formula and Calculator for Discounts, sha256:235bf688f3da06c758c8cfaad807a5fed446d2c881a1ca61b263bfb1bdc92aab — https://fiscal.treasury.gov/payments-from-government/prompt-payment/calculator

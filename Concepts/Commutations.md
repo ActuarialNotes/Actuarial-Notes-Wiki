@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:720a98ad438501e0ababed9cb21b3f08a3973e2ba54f2a1cece6a50cac8849e1
+  content_hash: sha256:a5ef11e7ed22106da6eefa8688e1021237c0977864b51428d8498779f827bf71
   sources: []
   open_findings: 0
   open_critical: 0
@@ -45,9 +45,15 @@ A reinsurer commutes to close a book and release the capital supporting it, to c
 
 ## Accounting and capital effects
 
-The effects are immediate. The [[Reinsurance Contracts Held|reinsurance asset]] is derecognised, cash is received, and the difference goes through profit or loss. The gross liability is unchanged, so [[Capital Required]] rises, because the capital credit the reinsurance provided is gone.
+For a Canadian insurer the effects are immediate. The [[Reinsurance Contracts Held|reinsurance asset]] is derecognised, cash is received, and the difference goes through profit or loss. The gross liability is unchanged, so [[Capital Required]] rises, because the capital credit the reinsurance provided is gone.
 
 [[Risk Transfer]] questions attach too. A commutation on terms that unwind a contract retroactively, or one accompanied by a replacement arrangement that returns the risk, invites scrutiny of whether risk was ever transferred.
+
+## Commutations in the United States
+
+Under [[SSAP 62R Property and Casualty Reinsurance (NAIC - 2025)|SSAP No. 62R]], the cedant eliminates the recoverable it had recorded against its loss reserve and records the cash as a negative paid loss. The reinsurer removes a reserve carried at ultimate cost and pays an amount calculated at present value. Each reports its gain or loss in underwriting income. A price below the cedant's undiscounted recoverable therefore reduces the cedant's surplus, and a price below the reinsurer's reserve raises the reinsurer's.
+
+The cedant discloses the year's commutations in the reinsurance note of its [[Notes to Financial Statements#Statutory notes in the United States|statutory notes]], because a commutation distorts the loss triangles in [[Schedule P]]. Taxable income is measured against discounted reserves instead, and [[Tax Treatment of Reinsurance|the tax treatment of reinsurance]] works both results for one commutation.
 
 > [!trap] Judging a commutation on expected value alone
 > After commutation the cedant carries the full tail, including the adverse development it had ceded. A price at or above the expected present value can still be a bad trade if the book's tail is what the cedant most needs protection from.

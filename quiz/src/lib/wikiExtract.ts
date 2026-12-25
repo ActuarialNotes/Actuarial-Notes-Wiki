@@ -32,7 +32,7 @@ export function stripWikiChrome(text: string): string {
 export function extractWikiLinkOccurrences(text: string): WikiEntryRef[] {
   const cleaned = stripWikiChrome(text)
 
-  const regex = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+  const regex = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g
   const refs: WikiEntryRef[] = []
   let match: RegExpExecArray | null
 

@@ -7,24 +7,26 @@ import { test, expect } from './test'
 // results screen's ceremony plays the collect animation for them — two
 // concepts, so both cards trace in one grid — and Continue closes it.
 //
-// p-004 links Independent Events and Probability Addition Rule; its answer is A.
+// fm-402 links Real Rate of Interest and Inflation, and few of the bank's
+// questions mainly test either, so a right answer gives both a full point
+// (lib/masteryCredit.ts); its answer is B.
 test.describe('flashcard collection', () => {
   // The suite resolves animations instantly; this one is about the animation.
   test.use({ reducedMotion: 'no-preference' })
 
   test('collects a concept by answering its question right', async ({ page }) => {
-    await page.goto('/quiz?ids=p-004')
+    await page.goto('/quiz?ids=fm-402')
 
     // Every concept is New on a fresh session, so the list comes first.
     await expect(page.getByRole('heading', { name: 'Level up' })).toBeVisible()
 
     // The rows are text: nothing on the list opens the concept popup.
-    await expect(page.getByRole('listitem').filter({ hasText: 'Independent Events' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Independent Events' })).toHaveCount(0)
+    await expect(page.getByRole('listitem').filter({ hasText: 'Real Rate of Interest' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Real Rate of Interest' })).toHaveCount(0)
 
     await page.getByRole('button', { name: 'Start Quiz' }).click()
 
-    await page.getByRole('button', { name: 'Option A' }).click()
+    await page.getByRole('button', { name: 'Option B' }).click()
     await page.getByRole('button', { name: 'Check' }).click()
     await page.getByRole('button', { name: /Finish Quiz/i }).click()
 

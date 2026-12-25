@@ -59,6 +59,12 @@ async function setUp(page: Page) {
     route.fulfill({ status: 200, contentType: 'audio/mpeg', body: CLIP }))
   await page.route(`${PLACEHOLDER}/storage/v1/object/public/podcast/bridge/intro-*.json`, route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: INTRO_TIMINGS }))
+  // The read-along asks GitHub for a concept page until the vault's chunk is
+  // in; it is served from the repo, so the test never waits on the network.
+  await page.route('https://raw.githubusercontent.com/**/Concepts/*.md', route => {
+    const file = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()!)
+    return route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(resolve(HERE, '../../Concepts', file), 'utf8') })
+  })
 }
 
 test('Today plays today\'s episode, and it keeps playing across the app', async ({ page }) => {

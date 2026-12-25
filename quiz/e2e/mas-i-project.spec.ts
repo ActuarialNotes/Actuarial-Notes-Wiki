@@ -22,7 +22,7 @@ test('a MAS-I brief is started, handed back and graded', async ({ page }) => {
   await expect(page.getByTestId('attempt-overview')).toBeVisible()
   await page.getByTestId('overview-continue').click()
   await expect(page).toHaveURL(/view=brief/)
-  await page.getByRole('button', { name: /On the syllabus/ }).click()
+  await page.getByRole('heading', { name: 'On the syllabus' }).scrollIntoViewIfNeeded()
   await expect(page.getByRole('link', { name: 'Offset Variable' })).toBeVisible()
 
   await page.goto(page.url().replace('view=brief', 'view=submit'))

@@ -15,9 +15,8 @@ quiz's results and the free reader's popup).
 - **Today** has a Quiz history card for the exam in focus, over the last 30 days
   (`components/today/QuizHistoryCard.tsx`, lazy, what it says is `todayHistory` in
   `lib/quizHistory.ts`): on a phone a tile under Syllabus and Analytics, the quiz count, the share
-  of points kept and each quiz's score as a column, opening the history; on a wide screen a
-  section of *Where you stand* under Analytics, the same figure and the last three quizzes, each
-  opening its results. **Both open over Today**, as Analytics does, never by navigating
+  of points kept and each quiz's score as a column, opening the history; on a wide screen the same
+  tile at the foot of *Where you stand*. **The history opens over Today**, as Analytics does, never by navigating
   (`components/today/QuizHistoryOverlay.tsx`, lazy): the history's own body
   (`QuizHistoryBody` in `pages/QuizHistory.tsx`, its filters kept by the overlay rather than the
   address) and a quiz's results in place over it (`PastQuizResults` in

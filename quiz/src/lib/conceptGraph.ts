@@ -94,7 +94,8 @@ export function flattenLine(line: string): FlatLine {
       if (embed) continue
       const inner = line.slice(start, end)
       const bar = inner.indexOf('|')
-      const target = bar >= 0 ? inner.slice(0, bar) : inner
+      // In a table the pipe is written `\|`, and the backslash is no part of the name.
+      const target = bar >= 0 ? inner.slice(0, bar).replace(/\\$/, '') : inner
       const shown = bar >= 0 ? inner.slice(bar + 1) : linkTargetName(target)
       links.push({ at: text.length, target })
       push(shown, false)

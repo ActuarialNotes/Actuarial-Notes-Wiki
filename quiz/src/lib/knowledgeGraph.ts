@@ -79,7 +79,7 @@ export interface GraphPage {
   markdown: string
 }
 
-const LINK_RE = /(!?)\[\[([^\]|#\n]+)(?:#[^\]|\n]*)?(?:\|[^\]\n]*)?\]\]/g
+const LINK_RE = /(!?)\[\[([^\]|#\n]+?)(?:#[^\]|\n]*?)?(?:\\?\|[^\]\n]*)?\]\]/g
 
 /** A link's target as the name it points to: the last path segment, `+` read as a space, no `.md`. */
 export function linkTarget(raw: string): string {

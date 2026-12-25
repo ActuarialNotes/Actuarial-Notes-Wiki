@@ -15,9 +15,11 @@ test.describe('app shell', () => {
     await expect(page).toHaveTitle(/Actuarial Notes/)
     // The four places are present (the rail on desktop) for signed-out users.
     const places = page.getByRole('navigation', { name: 'Places' })
-    for (const name of ['Today', 'Learn', 'Practice', 'Apply', 'You']) {
+    for (const name of ['Today', 'Learn', 'Practice', 'Apply']) {
       await expect(places.getByRole('link', { name, exact: true })).toBeVisible()
     }
+    // The rail's foot is the account menu's button, not a link.
+    await expect(places.getByRole('button', { name: 'Account' })).toBeVisible()
     await expect(places.getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page')
     // The landing rendered content, not the error boundary.
     await expect(page.getByText('Something went wrong')).toHaveCount(0)

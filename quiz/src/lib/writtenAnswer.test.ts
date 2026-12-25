@@ -3,6 +3,12 @@ import { gradingProgress, splitSampleAnswers, ungradedWrittenParts, writtenParts
 import { parseQuestion } from './questionParser'
 
 describe('splitSampleAnswers', () => {
+  it('drops the loose marks of a title cut out of a bold heading', () => {
+    const { samples } = splitSampleAnswers('**Sample 1: Average Case**\n\nfirst\n\n**Sample 2: Closure Rate**\n\nsecond')
+    expect(samples).toEqual(['Average Case\n\nfirst', 'Closure Rate\n\nsecond'])
+    expect(splitSampleAnswers('**Sample 1** — Closure Rate\n\na\n\n**Sample 2** — Paid\n\nb').samples[1]).toBe('Paid\n\nb')
+  })
+
   it('leaves a single sample whole', () => {
     const text = 'Sample responses include any of the following:\n\n- Increases competition\n- Increases innovation'
     expect(splitSampleAnswers(text)).toEqual({ intro: null, samples: [text] })

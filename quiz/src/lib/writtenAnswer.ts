@@ -148,6 +148,14 @@ function capitalised(text: string): string {
   return text.replace(/^([*_("“]*)([a-z])/, (_, markup: string, letter: string) => markup + letter.toUpperCase())
 }
 
+// A title cut out of a bold heading — "**Sample 1: Claim Closure Rate**" —
+// keeps the closing marks and loses the opening ones. Drop them: a title is
+// drawn plain, as one after "Accepted Answer 2 — " is.
+function withoutLooseMarks(title: string | undefined): string | undefined {
+  const mark = title?.match(/(\*\*|__)$/)?.[1]
+  return title && mark && title.split(mark).length === 2 ? title.slice(0, -mark.length).trim() : title
+}
+
 export function splitSampleAnswers(markdown: string): SampleAnswers {
   const whole = markdown.trim().replace(OPENING_LABEL, '').trim()
   const lines = whole.split('\n')
@@ -163,7 +171,7 @@ export function splitSampleAnswers(markdown: string): SampleAnswers {
     if (!inCode && !inMath) {
       const numbered = NUMBERED_SAMPLE.exec(line)
       if (numbered) {
-        const title = numbered.groups?.title?.trim()
+        const title = withoutLooseMarks(numbered.groups?.title?.trim())
         chunks.push({ lines: title ? [title] : [], numbered: true })
         continue
       }

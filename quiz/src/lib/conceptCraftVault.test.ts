@@ -219,6 +219,6 @@ describe('Concept Craft over the vault', () => {
           }
         }
       }
-    })
+    }, 30_000) // it reads pairs on every board, which outgrew the default 5 seconds under load
   })
 })

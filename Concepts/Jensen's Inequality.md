@@ -1,9 +1,9 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:09559480571c0b076d0a7d2a192f0515e7f6d5907709e80046b54203fe280295
   sources:
     - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"

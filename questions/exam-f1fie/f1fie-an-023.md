@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Credit+Risk+Modeling
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:2927a46ea96631c30b3ed2a0ea9e0346799fa4f4283b9e976d7bc40e9545672d
-  sources: []
+  sources:
+    - "Grinstead and Snell, Introduction to Probability (authors' free edition), section 4.1, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-023.md

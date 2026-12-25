@@ -20,7 +20,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a4ed1823f96f7006666ec39dbcd20e0cf47c4a2ceb82c7d6b70982ddace83adc
+  content_hash: sha256:792a7bf5d12014f6ccf04fe94ea2385a9f4619acf1e88bd98250a9d780d2c99f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -238,6 +238,12 @@ Hello Amanda, the analysis of the model indicates that the coefficient associate
 
 Consider a policyholder, Policyholder1, whose profile was not included in the development of the Poisson regression model.
 
+Using his profile information below, calculate a 90% prediction interval in R for the claim size. Please copy your code and output in the textbox in Brightspace.
+
+Policyholder1 &lt;- data.frame(Duration = 366, Insured.age = 37, Car.age = 5, Region =
+
+as.factor("Urban"),Years.noclaims = 10, Credit.score = 769, Marital = as.factor("Married"))
+
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
@@ -259,12 +265,6 @@ fit lwr upr
 1 2164.904 259.1206 18087.36
 
 ## Part d (6 points)
-
-Using his profile information below, calculate a 90% prediction interval in R for the claim size. Please copy your code and output in the textbox in Brightspace.
-
-Policyholder1 &lt;- data.frame(Duration = 366, Insured.age = 37, Car.age = 5, Region =
-
-as.factor("Urban"),Years.noclaims = 10, Credit.score = 769, Marital = as.factor("Married"))
 
 Amanda has requested an analysis to determine if the current model can be simplified by removing redundant predictors.
 

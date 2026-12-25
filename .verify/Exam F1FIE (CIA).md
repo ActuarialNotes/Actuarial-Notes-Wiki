@@ -42,3 +42,31 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Every objective, weight and reading was compared with the CIA's syllabus. Every link leads to an existing page and heading.
 - sources_checked: FCIA Syllabus - Finance, Investments and ERM Track with Option in Banking, Exam F1FIE, pp.5-7, sha256:596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36225&fid=17007
+
+## [F-001/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The link opens the new section Mortgage default models, which describes the models and uses one to value a pool.
+
+## [F-002/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The link opens the section Rating agencies on Liquidity Risk Management, which covers expectations for liquidity and the effect on ratings.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: the two changed links
+- sources_checked: FCIA Syllabus - Finance, Investments and ERM Track with Option in Banking, Exam F1FIE, pp.5-7, sha256:596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36225&fid=17007

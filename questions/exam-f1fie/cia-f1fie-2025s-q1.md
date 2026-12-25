@@ -12,14 +12,14 @@ wiki_link:
   - Concepts/Expected+Credit+Loss
 points: 5
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:1542ba7a08c22e3629d3160540ec97f9566dffd13cb30a2a70da71f3e26f6ddb
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.2-3; sample solutions p.5, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q1.md
 ---

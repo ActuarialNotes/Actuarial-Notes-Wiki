@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Credit+Spread
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:439ad59211ff4f3278c138411bc1d2991e9e3d6c03043d05aa155a20deee031d
-  sources: []
+  sources:
+    - "CFA Digest summary of Ben Dor et al., DTS (Duration Times Spread) (2007), pp.20-22, sha256:f7fe71279c5024d2f00d65df2312234c9058463570abd88e3778adf4b77bfb68 — https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-021.md

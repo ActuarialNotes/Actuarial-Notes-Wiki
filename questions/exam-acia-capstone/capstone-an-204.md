@@ -1,0 +1,71 @@
+---
+id: "capstone-an-204"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Taxation of Investments"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: hard
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Taxation+of+Investments
+  - Concepts/Corporate+Taxation
+points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:9865c942b0a08e2822e9d16ec92be4b078dab692b65748ec57d1671511976dde
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-204.md
+---
+
+Three investors can each choose one of three Canadian investments of equal risk for a year.
+
+| Investment | Return before tax | Form of the return |
+| :--- | ---: | :--- |
+| Bond | 5.0% | Interest |
+| Preferred shares | 4.2% | Dividends from a Canadian company |
+| Growth shares | 4.6% | A capital gain, realized at the end of the year |
+
+- The pension fund pays no tax on its investments.
+- The public company, a manufacturer, pays tax at 26.5% and deducts dividends from Canadian companies in full.
+- The individual pays 40% on interest and 24% on these dividends, after the dividend tax credit.
+
+Half of a capital gain is taxed.
+
+## Part a (4 points)
+
+Calculate the after-tax return on each investment for the company and the individual.
+
+### Explanation
+
+| Investment | Company | Individual |
+| :--- | ---: | ---: |
+| Bond | 5.0 × 0.735 = 3.68% | 5.0 × 0.60 = 3.00% |
+| Preferred shares | 4.20% | 4.2 × 0.76 = 3.19% |
+| Growth shares | 4.6 × (1 - 0.5 × 0.265) = 3.99% | 4.6 × (1 - 0.5 × 0.40) = 3.68% |
+
+## Part b (2 points)
+
+State which investment each of the three should choose, and explain why the choices differ.
+
+### Explanation
+
+- The **pension fund** chooses the bond, at 5.0%. It pays no tax, so the highest return before tax is also the highest after tax.
+- The **company** chooses the preferred shares, at 4.20%. The dividend was paid out of profit already taxed in the company that paid it, so the law lets the receiving company deduct it.
+- The **individual** chooses the growth shares, at 3.68%, because only half of the gain is taxed.
+
+The investments are the same. The after-tax ranking depends on the investor and on the form of the return.
+
+## Part c (2 points)
+
+The manager of the pension fund says a preferred share is a good holding for the fund because dividends are "tax-efficient". Assess the statement.
+
+### Explanation
+
+The statement is wrong for this fund. The advantage of a dividend belongs to a taxable holder, who can deduct it or claim a credit. Taxable investors accept a lower yield for that advantage, which is why the preferred share yields 4.2% against 5.0% on the bond at equal risk. The fund would give up 0.8 percentage points a year for a tax benefit it can't use. The share could still have a place for another reason, such as diversification.
+
+Source: Actuarial Notes, *Taxation of Investments*. The yields and the individual's rates are invented for the question.

@@ -1,0 +1,46 @@
+---
+id: "capstone-an-252"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Monetary Policy"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: multiple-choice
+bloom: analyze
+wiki_link:
+  - Concepts/Monetary+Policy
+  - Concepts/Price+Inflation
+  - Concepts/Interest+Rate
+answer: "B"
+points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:64cd0c8882fdde3a0ce451fe8e4cd35cb325f9bdb0aabe084ed1a43141bc1ea6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-252.md
+---
+
+Over a year a central bank raises its policy rate from 3.0% to 4.0%. Expected inflation rises from 2.0% to 3.5%. Which statement about the effect on spending is best supported?
+
+- A) Policy became tighter by 1.0 point, because the policy rate rose
+- B) Policy became looser, because the approximate real rate fell from 1.0% to 0.5%
+- C) Policy became tighter by 2.5 points, the rise in both rates
+- D) Policy was unchanged, because both the policy rate and inflation rose
+- E) Policy became looser, because the policy rate is still above inflation
+
+## Explanation
+
+Decisions to spend or save depend on the real rate, which is about the nominal rate less expected inflation. It was 3.0 - 2.0 = 1.0% and is now 4.0 - 3.5 = 0.5%. Borrowing is cheaper in real terms than a year ago. The answer is **B**.
+
+**Why not the others**
+
+- **A** looks at the nominal rate alone.
+- **C** adds two changes that work in opposite directions.
+- **D** would need equal rises. Expected inflation rose by more.
+- **E** gives a reason that points the other way. A rate above inflation means that the real rate is positive.
+
+Source: Actuarial Notes, *Monetary Policy*.

@@ -14,10 +14,10 @@ wiki_link:
   - Concepts/Option+Greeks
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:359477b0208de4a94ef7efff5a70ec8eaec52d304fe6feddd5fa81b901c14346
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"

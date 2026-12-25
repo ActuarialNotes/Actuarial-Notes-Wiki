@@ -1,0 +1,58 @@
+---
+id: "capstone-an-239"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Perfect Competition"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Perfect+Competition
+  - Concepts/Production+Choice
+points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:8e7069f14b284f8e0b98e872c67e5a84bdbd681a0f40f8896d7ebdd8661ad2ac
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-239.md
+---
+
+Every firm in a competitive market has total cost ${}200 + 20q + 2q^2$, in dollars. Market demand is $Q = 4{,}000 - 35P$. The price today is \$80.
+
+## Part a (3 points)
+
+Calculate each firm's output, its economic profit and the number of firms.
+
+### Explanation
+
+Marginal cost is ${}20 + 4q$. Setting it equal to 80 gives $q = 15$.
+
+- Revenue is 80 × 15 = \$1,200, and cost is 200 + 300 + 450 = \$950, so profit is **\$250**.
+- The market quantity is 4,000 - 2,800 = 1,200, supplied by 1,200 ÷ 15 = **80 firms**.
+
+## Part b (3 points)
+
+Calculate the price, each firm's output and the number of firms in the long run.
+
+### Explanation
+
+Firms enter until the price equals the lowest average total cost. That cost is ${}200/q + 20 + 2q$, which is lowest where ${}200/q^2 = 2$, at $q = 10$. Its value there is 20 + 20 + 20 = \$60.
+
+The long-run price is **\$60**, and each firm makes **10 units**. The market quantity is 4,000 - 2,100 = 1,900, supplied by **190 firms**.
+
+## Part c (3 points)
+
+A consultant advises an investor to enter this market today, because firms are earning \$250. Comment on the advice.
+
+### Explanation
+
+The profit is real, and it is temporary. Nothing stops others from entering, and the same \$250 attracts them. As they do, the price falls towards \$60, where economic profit is zero.
+
+An investor who enters early earns a profit for a while and then a normal return on the capital. The advice is sound only if the early profit covers the cost of entry and the investor would be content with a normal return after that. A lasting advantage would need something other firms can't copy, such as lower costs.
+
+Source: Actuarial Notes, *Perfect Competition*. The figures are invented for the question.

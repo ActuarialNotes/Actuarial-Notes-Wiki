@@ -27,3 +27,37 @@ created: 2026-12-25
 - confidence: high
 - checks_run: The question and sample answers were compared with the CIA's paper and sample solutions. Every calculation was reworked in code. The note under part c is correct.
 - sources_checked: CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022; Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and introduction, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf
+
+## [F-002] More frequent rebalancing does improve a delta hedge
+- entry_type: finding
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- severity: minor
+- status: open
+- locus: part c, second point of the note
+- claim: Rebalancing more often doesn't by itself give more protection.
+- evidence: The paper linked in the same point says that a large part of the error of a delta hedge comes from trading at separate dates (section 3.1). Trading more often therefore reduces the error, before trading costs. What the paper supports is that a delta hedge can still do worse than one built from options.
+- source_rank: 1
+- proposed_action: Replace the clause: rebalancing more often reduces the error of a delta hedge but raises trading costs, and it still leaves the risks the hedge does not cover, such as jumps and volatility.
+- applied: false
+- fingerprint: 5276f1f3bf70
+
+## [F-001/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The second point is there. The paper's abstract supports what is said about hedges built from options, and the copy is the university's own. One clause goes too far and has a finding of its own.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1fie-c
+- run_id: 2026-12-25T21:01Z/1ccb
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: second point of the note read against the paper; one clause has an open minor finding
+- sources_checked: CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022; Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and introduction, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf

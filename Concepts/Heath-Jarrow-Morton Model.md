@@ -2,15 +2,15 @@
 aliases:
   - HJM Model
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:423e0d75ba4407e05417be39aeb367a63015232479fa98d930f0eefaf4a75d5a
   sources:
     - "Forward Rates (Chapter 18) - Introduction to Stochastic Finance with Market Examples, Definition 18.13 and Proposition 18.14, pp.673-674, sha256:f376ffd3e35cc2c8ca55f94cdf3258f198c10b416bae04ced3e9968aa79b37d5 — https://personal.ntu.edu.sg/nprivault/MA5182/forward_rates.pdf"
     - "Pirjol and Zhu, Explosion in the quasi-Gaussian HJM model (2019), abstract and introduction, sha256:a9cde59de5444d4d96509d4bed5f96ea88e7caf3a12793c0e557b7fa73d0eb4f — https://arxiv.org/pdf/1908.07102"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Heath-Jarrow-Morton Model.md
 ---

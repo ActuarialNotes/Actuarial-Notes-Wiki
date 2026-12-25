@@ -13,14 +13,14 @@ wiki_link:
   - Concepts/Bond+Price
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:f8ddecbfbb2ccf80a4b5782fee904b63e0cb08095d35bc205c3eb18421a3f555
   sources:
     - "CIA, Exam F1FIE, Spring 2025: exam paper p.19-20; sample solutions p.16; sample solutions workbook, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
-  open_findings: 2
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q12.md
 ---

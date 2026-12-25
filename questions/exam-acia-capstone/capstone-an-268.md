@@ -1,0 +1,67 @@
+---
+id: "capstone-an-268"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Price Inflation"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Price+Inflation
+points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:6b1b19ac108e09fda41087cbb7c7e5f86cc03ffc08681f4bb941aff2edd570cd
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-268.md
+---
+
+A country's consumer price index has four parts. The table also gives the share of spending of a typical retired couple.
+
+| Part | Price change | Index weight | Retired couple |
+| :--- | ---: | ---: | ---: |
+| Food | 4.5% | 17% | 30% |
+| Housing | 2.0% | 29% | 40% |
+| Transport | -1.5% | 16% | 5% |
+| Everything else | 1.8% | 38% | 25% |
+
+## Part a (2 points)
+
+Calculate the inflation rate, as a percentage to two decimal places.
+
+### Answer
+
+1.79
+
+### Explanation
+
+0.17(4.5) + 0.29(2.0) + 0.16(-1.5) + 0.38(1.8) = 0.765 + 0.580 - 0.240 + 0.684 = **1.79%**
+
+## Part b (2 points)
+
+Calculate the rate for the retired couple's own spending, to two decimal places.
+
+### Answer
+
+2.53
+
+### Explanation
+
+0.30(4.5) + 0.40(2.0) + 0.05(-1.5) + 0.25(1.8) = 1.350 + 0.800 - 0.075 + 0.450 = 2.525, or **2.53%**
+
+## Part c (4 points)
+
+The couple's pension of \$40,000 rises each year with the index. Explain what the difference means for them, and what it would mean if the pension weren't indexed at all. Assume that rates like these continue.
+
+### Explanation
+
+With indexing, the pension rises by 1.79% a year and their costs rise by 2.53%, so what it buys falls by about 0.7% a year. After 20 years it buys (1.0179 ÷ 1.0253)²⁰ = 87% of what it does today. They spend more than the average household on food, which rose fastest, and little on transport, which fell.
+
+Without indexing, its value would fall to 1 ÷ 1.0253²⁰ = 61% after 20 years. Indexing removes most of the risk, but not the part that comes from having a basket unlike the average one.
+
+Source: Actuarial Notes, *Price Inflation*. The figures are invented for the question.

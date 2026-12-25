@@ -2,15 +2,15 @@
 aliases:
   - Feynman-Kac Formula
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:ed926adda014108a817a75fff03b4af3566cd884f2fddeadd852935ac33d4080
   sources:
     - "R. Kohn (NYU), PDE for Finance, 2014 lecture notes, section 1, equations 2 and 3, pp.2-3, sha256:3ac4b4c0a82335fb8ff11cefc7132d4ebff4891296b272ad29576442f33ed179 — https://math.nyu.edu/~kohn/pde.finance/2014/section1.pdf"
     - "Black-Scholes Pricing and Hedging (Chapter 6) - Introduction to Stochastic Finance with Market Examples, Proposition 6.1, sha256:167696a4bbddc0a46390bb60e20e70fa3912df0a1ff520012d1405561eba3b38 — https://personal.ntu.edu.sg/nprivault/MA5182/black-scholes-pde.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Feynman-Kac Theorem.md
 ---

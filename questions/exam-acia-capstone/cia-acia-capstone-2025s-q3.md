@@ -21,7 +21,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cd5f96e18b5def0c11c78c095875857369b6152ca0c31d264814df10dd979367
+  content_hash: sha256:7f45e5b8e67291c00cdbfe0cb0e752e7fe3fea9513740588ea8c7c41207c11dd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -60,6 +60,16 @@ Use this RF model to predict the number of claims for the policyholder Participa
 
 ![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q3-1.png)
 
+Name: Participant1
+
+| | |
+|---|---|
+| Insured.sex: Male | Insured.age: 49 |
+| Marital: Married | Car.age: 3 |
+| Car.use: Private | Credit.score: 832 |
+| Region: Urban | Annual.miles.drive: 6,213 |
+| Duration: 350 | Years.noclaims: 15 |
+
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
@@ -77,16 +87,6 @@ Random Forecast prediction = (0.013 + 0.032)/2 = 0.0225, roughly 0.2
 > - The average, 0.0225, rounds to 0.02, not 0.2.
 
 ## Part b (5 points)
-
-Name: Participant1
-
-| | |
-|---|---|
-| Insured.sex: Male | Insured.age: 49 |
-| Marital: Married | Car.age: 3 |
-| Car.use: Private | Credit.score: 832 |
-| Region: Urban | Annual.miles.drive: 6,213 |
-| Duration: 350 | Years.noclaims: 15 |
 
 RF models typically improve in predictive performance as more trees are included. Describe how increasing the number of trees affects the model's variance and bias and the model's performance. Please use the textbox in Brightspace to provide your answer.
 

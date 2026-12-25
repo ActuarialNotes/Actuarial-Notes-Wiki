@@ -12,12 +12,14 @@ wiki_link:
 answer: "0.2344"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:00b55bfe1039c15f25e54d1f6705a8f7ef7dc15e88c12b7416df9f1f30466124
-  sources: []
+  sources:
+    - "Grinstead and Snell, Introduction to Probability (authors' free edition), chapter 3, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Lorig, An Introduction to Financial Derivatives (lecture notes, posted by the author on arXiv), chapter 11, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-022.md

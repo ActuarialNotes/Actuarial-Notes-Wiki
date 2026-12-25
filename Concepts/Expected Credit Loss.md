@@ -2,14 +2,14 @@
 aliases:
   - Expected Loss (Credit)
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-f1fie-c
   content_hash: sha256:ee60674bdce532464da6f5ba40f5d903037dfec923bb4896b7098c4def7be171
   sources:
     - "IFRS 9 and expected loss provisioning - Executive Summary, three stages of impairment, sha256:ed8ad2c489013fee98524685b68545ca6604ec168f488600fbe9994985bb3a8a — https://www.bis.org/fsi/fsisummaries/ifrs9.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Expected Credit Loss.md
 ---

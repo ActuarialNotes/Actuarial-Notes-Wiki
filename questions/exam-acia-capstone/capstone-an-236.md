@@ -1,0 +1,54 @@
+---
+id: "capstone-an-236"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Production Choice"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: multi-part
+bloom: analyze
+wiki_link:
+  - Concepts/Production+Choice
+points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a96dd1f40a0c30c910c35869fe9d71fb17545d807fb9ec3b57b397b1e447ab1f
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-236.md
+---
+
+A small firm takes the market price as given. Its fixed cost is \$60 a day.
+
+| Output | 1 | 2 | 3 | 4 | 5 | 6 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Variable cost (\$) | 40 | 70 | 96 | 128 | 170 | 228 |
+
+## Part a (3 points)
+
+Find the output that maximizes profit at a price of \$45, and the profit or loss.
+
+### Explanation
+
+Marginal costs are 40, 30, 26, 32, 42 and 58. The fifth unit adds \$45 of revenue for \$42 of cost, and the sixth costs \$58. The firm makes **5 units**. Its result is 5 × 45 - 170 - 60 = **a loss of \$5**.
+
+## Part b (3 points)
+
+The price falls to \$30. What should the firm do today, and what does it lose?
+
+### Explanation
+
+Average variable cost is 40, 35, 32, 32, 34 and 38, so its lowest value is \$32. A price of \$30 doesn't cover the variable cost at any output. The firm should **shut down** and lose its fixed cost of **\$60**. Making 3 units would lose 60 + 96 - 90 = \$66.
+
+## Part c (2 points)
+
+The price returns to \$45 and stays there. Should the firm stay in business in the long run? Explain.
+
+### Explanation
+
+No, unless it can lower its costs. In the short run the firm produces at \$45 because the price covers its variable cost and part of its fixed cost. In the long run it can avoid the fixed cost too. At \$45 no output covers all its costs, since the best result is a loss of \$5 a day, so it should leave when its commitments end.
+
+Source: Actuarial Notes, *Production Choice*. The figures are invented for the question.

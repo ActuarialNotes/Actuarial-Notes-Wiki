@@ -77,6 +77,8 @@ export function Popup({
 
     function onKeyDown(e: KeyboardEvent) {
       if (suspendedRef.current) return
+      // A calculator over the popup keeps its own keys, Escape among them.
+      if ((e.target as Element | null)?.closest?.('[data-own-keys]')) return
       if (aboveReader && document.documentElement.dataset.conceptSplitOpen) return
       if (e.key === 'Escape') {
         e.stopPropagation()

@@ -54,6 +54,7 @@ import { LoadingMark } from '@/components/LoadingMark'
 import { spreadsheetProfileFor } from '@/data/examSpreadsheets'
 import SpreadsheetProPopup from '@/components/quiz/SpreadsheetProPopup'
 import { useQuestionSheetStore } from '@/stores/questionSheetStore'
+import { QUIZ_CALCULATOR, calculatorShelf, useCalculator } from '@/stores/calculator'
 import { useSubscription } from '@/hooks/useSubscription'
 import { examAccentStyle } from '@/lib/examColors'
 import { lazyRoute } from '@/lib/lazyRoute'
@@ -72,6 +73,8 @@ const FINISH_LEAD_MS = 330
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
 const { Component: QuestionSheet } = lazyRoute(() => import('@/components/quiz/QuestionSheet'))
+// The calculator (docs/calculator.md), fetched when More opens it.
+const { Component: QuizCalculator } = lazyRoute(() => import('@/components/calculator/QuizCalculator'))
 
 // Question info opens from More, and with the Fact Check sheet behind it, it
 // is too much to send every reader before the first question.
@@ -194,6 +197,12 @@ export default function Quiz() {
   const { isPro, loading: subscriptionLoading } = useSubscription()
   const sheetProPrompt = useQuestionSheetStore(s => s.proPrompt)
   const setSheetProPrompt = useQuestionSheetStore(s => s.setProPrompt)
+  const calculatorOpen = useCalculator(s => s.openFor === QUIZ_CALCULATOR)
+  // One of the calculator and the spreadsheet is open at a time.
+  useEffect(() => {
+    if (sheetOpen) useCalculator.getState().close(QUIZ_CALCULATOR)
+  }, [sheetOpen])
+  useEffect(() => () => useCalculator.getState().close(QUIZ_CALCULATOR), [])
   // A quiz of past mistakes reads the answer history, so a fix on a question
   // missed more than once before is crossed out twice (`fixCue`).
   const { byQuestionId: attempts } = useQuestionAttempts(isFixQuiz(steps, searchParams))
@@ -877,6 +886,18 @@ export default function Quiz() {
       ? { open: sheetOpen, onToggle: () => setSheetOpen(!sheetOpen) }
       : { locked: true as const, onOpen: () => setSheetProPrompt(true) }
 
+  // The DISCs, The Institutes' exams, name no calculator a candidate may bring.
+  const calculatorRow = /^CAS-(DA|RM|IA)$/.test(examLogoKey ?? '')
+    ? undefined
+    : {
+        open: calculatorOpen,
+        onToggle: () => {
+          if (calculatorOpen) { useCalculator.getState().close(QUIZ_CALCULATOR); return }
+          setSheetOpen(false)
+          useCalculator.getState().open(QUIZ_CALCULATOR)
+        },
+      }
+
   const examWord = mode === 'mock-exam' ? 'exam' : 'quiz'
   // The exam's name for the header's logo: the bank's label where it names the
   // exam ("Exam 6C"), else the key ("Probability" → "Exam P", CAS-5 → "Exam 5").
@@ -947,6 +968,7 @@ export default function Quiz() {
           onFlag={flagCurrent}
           onInfo={() => setShowQuestionInfo(true)}
           spreadsheet={sheetRow}
+          calculator={calculatorRow}
           soundOn={soundEnabled}
           onSound={() => { toggleSound(); playSound('toggleOn') }}
           onSettings={() => setShowSettings(true)}
@@ -1131,6 +1153,11 @@ export default function Quiz() {
           />
         </Suspense>
       </div>
+    )}
+    {calculatorOpen && (
+      <Suspense fallback={null}>
+        <QuizCalculator shelf={calculatorShelf(examLogoKey)} onClose={() => useCalculator.getState().close(QUIZ_CALCULATOR)} />
+      </Suspense>
     )}
     {sheetProPrompt && sheetProfile && sheetLocked && (
       <SpreadsheetProPopup profile={sheetProfile} onClose={() => setSheetProPrompt(false)} />

@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:fd38f891956745899efb3aab0acc8dc4092e0f4d3ee0ba3194104bd7eba804b6
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
+  content_hash: sha256:1ded37deb6432e992345709042e1811982d4950e2e07e190b8743569cc389eac
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.6, 9 fn.5 (PDF pp.12, 15), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "ASOP No. 36, Statements of Actuarial Opinion Regarding Property/Casualty Loss and Loss Adjustment Expense Reserves (ASB, March 2024, Doc. No. 213), §§3.8-3.11, 3.14, 4.2-4.3, pp.7-11 (PDF pp.14-18), sha256:3bdfe0e5e237233d7333a051b34fa8c1bf805510f0f1dbe8947c52a3cfe14b8b — https://www.actuarialstandardsboard.org/wp-content/uploads/2024/09/asop036_213.pdf"
-    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§1.2, 4.1-4.2, pp.1-10 (PDF pp.6-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch. 1 pp. 5, 6 and 9, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "ASOP No. 36 (ASB, March 2024, Doc. No. 213), sections 3.8 to 3.11 and 3.14, sha256:3bdfe0e5e237233d7333a051b34fa8c1bf805510f0f1dbe8947c52a3cfe14b8b — https://www.actuarialstandardsboard.org/wp-content/uploads/2024/09/asop036_213.pdf"
+    - "NAIC, Accounting Practices and Procedures Manual (March 2026), Preamble paragraph 30 (PDF p. 40), sha256:572b86e1e45582656f23d218d4695ba5a102e5f13f00c4cb34ae68e54d3830a0 — https://content.naic.org/sites/default/files/publication-app-manual.pdf"
+    - "NAIC, Property and Casualty Insurance Guaranty Association Model Act (#540), sections 2 and 8, sha256:dc6da2405ba511c4310b26d120684d045df8ce5aea850696b0bd2d42e4365a2f — https://content.naic.org/sites/default/files/model-law-540.pdf"
+    - "PACICC, Coverage, sha256:f05fbee3573529f16317ac130219a70eb380af8e8af8b19cb6d2c8760b3eb4ee — https://www.pacicc.ca/what-we-do/coverage/"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Regulatory Reporting.md
 ---
@@ -26,6 +27,8 @@ verification:
 Schedule P is critical to monitoring the [[Solvency|solvency]] of insurers. It holds a ten-year summary by line of earned premiums, claim and claim expense payments and unpaid claims and expenses. It also holds claim development schedules by line for net incurred claims, net paid claims and net bulk and IBNR reserves. The NAIC has required most property and casualty insurers to file a Statement of Actuarial Opinion since 1990, and since 1993 the actuary signing it is the [[Appointed Actuary]], appointed by the board of directors.
 
 In Canada, the Insurance Companies Act requires every federally regulated insurer to have an Appointed Actuary, whose first responsibility is to value the policy liabilities at the end of each financial year in accordance with the standards of the Canadian Institute of Actuaries. OSFI sets the requirements of the Appointed Actuary's report.
+
+A regulator's main concern is the insurer's solvency, to protect policyholders: the preamble to the NAIC's [accounting manual](https://content.naic.org/sites/default/files/publication-app-manual.pdf) makes it the emphasis of each state insurance department's primary responsibility. If the insurer fails, a [[Guaranty Funds|guaranty fund]] pays its policyholders' covered claims, up to the fund's limits (NAIC [model act #540](https://content.naic.org/sites/default/files/model-law-540.pdf) in the U.S., [PACICC](https://www.pacicc.ca/what-we-do/coverage/) in Canada).
 
 > [!example]- An insurer carried inadequate reserves for several years before it failed. How did the inadequacy delay its regulator? {Example}
 > - The regulator judges the insurer's financial position from its financial statements.

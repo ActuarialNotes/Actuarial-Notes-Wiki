@@ -1,11 +1,22 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:10846e11507c41bda828411d7bbf2c008b838f9784776faa3540812c64a663af
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us
+  content_hash: sha256:d81fcbed9a77dbbf77b658359c150cd96b3a82a95ebf2a4641e45ea1940425e6
+  sources:
+    - "NAIC Model Act 540, sections 5 and 8, PDF pages 7 to 11, sha256:dc6da2405ba511c4310b26d120684d045df8ce5aea850696b0bd2d42e4365a2f — https://content.naic.org/sites/default/files/model-law-540.pdf"
+    - "PACICC, Coverage, membership, premium refunds and limits, sha256:4bd258d82e93f05a235874b2dbd47fb4e4d1fa144d297626a7f5b64800336274 — https://www.pacicc.ca/what-we-do/coverage/"
+    - "PACICC, Guide to the Compensation Plan, 2010, section 8, PDF pages 5 to 6, sha256:5f983f23846df2d2d36fdc6a8b20578b058eed910e3c96d2f9be30162b229441 — https://www.casact.org/sites/default/files/2021-03/6C_PACICC.pdf"
+    - "Winding-up and Restructuring Act (Canada), Department of Justice XML, s. 161(1), sha256:a89cbbeb738a6f6541925efe648a7dee46c635894cc47279ba5decfdb24249b1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/W-11.xml"
+    - "PACICC, Coverage, membership and limits, sha256:4bd258d82e93f05a235874b2dbd47fb4e4d1fa144d297626a7f5b64800336274 — https://www.pacicc.ca/what-we-do/coverage/"
+    - "PACICC's 2010 guide, section 8, sha256:5f983f23846df2d2d36fdc6a8b20578b058eed910e3c96d2f9be30162b229441 — https://www.casact.org/sites/default/files/2021-03/6C_PACICC.pdf"
+    - "Winding-up and Restructuring Act, Department of Justice XML, s. 161, sha256:a89cbbeb738a6f6541925efe648a7dee46c635894cc47279ba5decfdb24249b1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/W-11.xml"
+    - "PACICC, Why Insurers Fail: Analyzing Failure Clusters, 2024, PDF page 7, sha256:58dd40bc61d548a4b4156026058b183d77b6d14e799579b22e4c9602c286a081 — https://www.pacicc.ca/wp-content/uploads/WIF-2024-Analyzing-Failure-Clusters.pdf"
+    - "Assuris, about, sha256:c2afc000c855b62c36cacd40d531a948789ed57fcdec0a9a3b3fd12b8af89785 — https://assuris.ca/about-us/"
+    - "SOA, The General Insurance Regulatory Environment, 2025, section 9.2, sha256:2820ae03f8988217aeb587e3eae3d819234ca440cc2699de51500256e2e6e6ab — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-gi-regulatory.pdf"
+    - "OSFI, Guide to Intervention, stages, sha256:ed8d2f848e1f56ec9ce286cf0d9f52c83c3feb1366df052e22e7c847e6e36df9 — https://www.osfi-bsif.gc.ca/en/supervision/supervisory-practices/guides-intervention/guide-intervention-federally-regulated-property-casualty-insurance-companies"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Guaranty Funds.md
@@ -13,44 +24,48 @@ verification:
 
 ![[Media/Figures/Guaranty_Funds.svg|340]]
 
-**Guaranty Funds** are industry-financed arrangements that pay the claims of an insolvent insurer's policyholders, up to defined limits, so that a failure does not leave claimants uncompensated. Canada's property and casualty fund is [[PACICC]], and membership is a condition of licensing in every province.
+**Guaranty Funds** are industry-financed arrangements that pay the claims of an insolvent insurer's policyholders, up to defined limits, so that a failure does not leave claimants uncompensated. Canada's main property and casualty fund is [[PACICC]]. Every licensed property and casualty insurer must belong to a guarantee fund, and [almost all](https://www.pacicc.ca/what-we-do/coverage/) of those that insure homes, cars and businesses belong to PACICC.
 
-The Canadian model is post-assessment funding. The fund holds only modest standing resources and levies surviving insurers after a failure, in proportion to their market share in the affected jurisdiction and lines, so the assessment of surviving insurer $i$ is
+PACICC is funded mainly after a failure. It pays the policyholders, then recovers what it can from the failed insurer and assesses the rest on the other insurers, separately in each jurisdiction where the failed insurer wrote business. They share it by direct written premium for protected policies there ([PACICC's 2010 guide](https://www.casact.org/sites/default/files/2021-03/6C_PACICC.pdf), section 8), so the assessment of insurer $i$ is
 
 > $$\text{Assessment}_i = \text{Shortfall} \times \frac{\text{Premium}_i}{\sum_j \text{Premium}_j}$$
 
-- $\text{Shortfall}$ is the failed insurer's eligible claims left unpaid after its assets are applied, within the fund's coverage limits.
-- $\text{Premium}_i$ is insurer $i$'s premium in the affected jurisdiction and lines.
-- $\sum_j \text{Premium}_j$ is the industry's premium there.
-
-Pre-funded models, as in some other countries, hold capital in advance instead. Life and health insurers have a separate fund, Assuris, distinct in coverage, funding and limits.
+- $\text{Shortfall}$ is what PACICC paid, less what it recovered from the insolvent insurer and third parties.
+- $\text{Premium}_i$ is insurer $i$'s direct written premium for protected policies in the affected jurisdiction.
+- $\sum_j \text{Premium}_j$ is the same premium for all the insurers assessed there.
 
 > [!example]- What is this surviving insurer's assessment? {Example}
-> An insurer with $\$180$ million of premium fails, leaving a shortfall of $\$95$ million after its assets are applied. Guaranty fund coverage limits reduce eligible claims to $\$78$ million. Industry premium in the affected jurisdiction is $\$14$ billion, and a surviving insurer writes $\$420$ million there.
+> An insurer that wrote business in one province fails. PACICC pays $\$120$ million of covered claims and recovers $\$42$ million. The insurers assessed there write $\$14$ billion of premium for protected policies, and one of them writes $\$420$ million.
 >
 > > [!answer]-
-> > - The surviving insurer's market share is $420/14{,}000 = 3.0\%$.
-> > - Its assessment is $0.030 \times \$78\text{M} = \$2{,}340{,}000$, which is manageable for a failure of this size.
-> > - The other $95 - 78 = \$17$ million of claims, above coverage limits or outside covered classes, are not paid by the fund. Those policyholders rank as unsecured creditors in the liquidation.
-> > - The assessment is unrelated to prudence: the insurer pays $\$2.34$ million because it is large, not because it took risk.
-> > - Had the failure been ten times larger, the same insurer's assessment would be $\$23.4$ million, absorbed by an industry already weakened by whatever caused the failure.
+> > - The shortfall is $120 - 42 = \$78$ million.
+> > - The insurer's share is $420/14{,}000 = 3.0\%$.
+> > - Its assessment is $0.030 \times \$78\text{M} = \$2{,}340{,}000$, about $0.56\%$ of its premium.
+> > - The 2010 guide caps the yearly levy at $1.5\%$ of premium in the jurisdiction, which is $\$6.3$ million here, so one year is enough.
+
+Life and health insurers have a separate fund, [Assuris](https://assuris.ca/about-us/), which every life and health insurer authorized in Canada must join.
 
 ## Limits of coverage
 
-[[PACICC]] pays defined maximums per claim and per policy, and refunds a portion of unearned premium. Large commercial claims above the cap, and claims of a kind excluded from coverage, are not made whole. A guaranty fund is a safety net, not a substitute for solvency.
+[[PACICC]] pays valid claims up to a [limit per policy](https://www.pacicc.ca/what-we-do/coverage/), and refunds $70\%$ of unearned premium up to a maximum. The part of a claim above the limit, and claims under policies of a kind it doesn't cover, are left to the liquidation. There, policyholders are paid after the costs of liquidation and preferred creditors ([Winding-up and Restructuring Act](https://laws-lois.justice.gc.ca/eng/acts/W-11/section-161.html), s. 161).
 
-## Moral hazard in assessments
+## Funding before or after a failure
 
-Assessments are based on market share, not on the assessed insurer's own risk. A prudently capitalised insurer therefore pays for a reckless one's failure, and the reckless one's policyholders were protected all along. This is the standard criticism, and it is the argument for risk-based assessment, which no Canadian fund uses.
+A fund can assess insurers after a failure or collect money in advance ([Society of Actuaries study note, 2025](https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-gi-regulatory.pdf), section 9.2):
+
+- **After a failure**, with assessments that follow premium, an insurer pays for its size, not its risk. This may lead insurers to take more risk, a form of [[Moral Hazard|moral hazard]].
+- **In advance**, with assessments that follow risk, insurers have a reason to manage their risks better. The cost can keep new insurers out, and someone must decide how large the fund should be.
+
+PACICC also holds a Compensation Fund, built by levies in 1998 to 2000 and worth about $\$43$ million in June 2009 (2010 guide, section 8).
 
 ## Capacity of the fund
 
-The fund can absorb the failure of small and medium insurers. The failure of a very large insurer, or of several at once after a catastrophe, would exceed what the survivors can be assessed without threatening their own solvency. This is why [[Solvency Regulation|solvency regulation]] does the real work and the fund handles the residual.
+PACICC can absorb the failure of an average-sized member, but not every failure. Its [2024 study](https://www.pacicc.ca/wp-content/uploads/WIF-2024-Analyzing-Failure-Clusters.pdf) found that it could handle failures needing up to $\$1.3$ billion of assessments a year. Above $\$3$ billion its funding would be inadequate, and the failures would threaten the industry itself. This is why [[Solvency Regulation|solvency regulation]] comes first.
 
-[[OSFI]] and [[PACICC]] share information, and OSFI's early-intervention ladder exists partly to give the fund an orderly wind-up rather than a disorderly failure. An insurer resolved early costs the fund far less.
+[[OSFI]] and PACICC also work together before a failure. OSFI tells a PACICC committee when it moves an insurer to an intervention stage and why, and PACICC helps plan the liquidation if one is needed ([OSFI's guide to intervention](https://www.osfi-bsif.gc.ca/en/supervision/supervisory-practices/guides-intervention/guide-intervention-federally-regulated-property-casualty-insurance-companies)).
 
 > [!trap] Treating the fund as full coverage
-> A guaranty fund pays covered claims up to its limits. The part of a claim above the cap, and claims outside covered classes, are left to the liquidation, where the claimant is an unsecured creditor.
+> A guaranty fund pays covered claims up to its limits. The part of a claim above the limit, and claims outside the covered classes, are left to the liquidation, where they may not be paid in full.
 
 ## Guaranty funds in the United States
 

@@ -7491,7 +7491,15 @@
        "page": "Rate Regulation",
        "quote": "In a rising-cost environment lag alone produces inadequacy, which is a [[Solvency Regulation|solvency]] problem the rate regulator does not own."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "State Rating Laws",
+      "quote": "A rate is inadequate if it is clearly insufficient to sustain projected losses, expenses and special assessments, and its use substantially lessens competition or tends to create a monopoly. An optional version ties inadequacy to endangering the insurer's solvency instead.",
+      "note": "Quote re-found on the page that states the definition, after Rate Regulation's lag sentence was corrected.",
+      "date": "2026-12-25",
+      "run": "C2-6u-us2"
+     }
     },
     {
      "id": "r3",

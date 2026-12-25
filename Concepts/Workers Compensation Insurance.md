@@ -2,17 +2,18 @@
 verification:
   status: stale
   confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:bf6d9f4d7988d8ec66e49a9e9656dc37952da34cfb496046ade5386d5227556d
-  sources: []
-  open_findings: 0
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:6d64ffc3e3d8d63f87c18e5a1660ffe32eedf8a09ff666db304b6713c74c6155
+  sources:
+    - "Germani et al., Government Insurers Study Note, CAS, April 2017, pp.7-13, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
+  open_findings: 3
   open_critical: 0
   log: .verify/Concepts/Workers Compensation Insurance.md
 ---
 ![[Media/Figures/Workers_Compensation_Insurance.svg|340]]
 
-**Workers Compensation Insurance** in Canada is a compulsory, exclusive, provincially administered [[Social Insurance|social insurance]] program. Workers injured on the job receive no-fault medical care, wage replacement and rehabilitation from a provincial board, funded entirely by employer assessments, and in exchange they give up the right to sue their employer.
+**Workers Compensation Insurance** in Canada is a compulsory, exclusive, provincially administered [[Social Insurance|social insurance]] program. Workers injured on the job receive no-fault medical care, wage replacement and rehabilitation from a provincial or territorial board, funded by employers and not by government, and in exchange they give up the right to sue their employer.
 
 The [[Meredith Principles]] are its foundation:
 
@@ -24,51 +25,54 @@ The [[Meredith Principles]] are its foundation:
 
 ## The historic bargain
 
-Before workers compensation, an injured worker had to prove employer negligence and faced three defences that defeated most claims: contributory negligence, assumption of risk and the fellow-servant rule. The bargain trades the possibility of a full tort recovery for the certainty of a limited benefit.
+Before workers compensation, an injured worker could only sue the employer, a long and expensive process with an uncertain outcome. The bargain trades the possibility of a full tort recovery for the certainty of a limited benefit.
 
 > [!example]- Does the workers compensation bargain favour this worker? {Example}
-> A worker suffers a permanent partial disability. Under the provincial board they receive lifetime wage-loss benefits with a present value of $\$310{,}000$, paid without proving fault and beginning within weeks. Had they been able to sue and prove employer negligence, a court would have assessed $\$540{,}000$. The worker's chance of proving negligence is $45\%$, and litigation would take four years.
+> A worker suffers a permanent partial disability. Under the provincial board they receive wage-loss benefits with a present value of $\$310{,}000$, paid without proving fault and beginning within weeks. Had they been able to sue and prove employer negligence, a court would have assessed $\$540{,}000$. The worker's chance of proving negligence is $45\%$, and litigation would take four years.
 >
 > > [!answer]-
 > > - The expected value of the tort route, ignoring costs and delay, is $0.45 \times \$540{,}000 = \$243{,}000$, already below the $\$310{,}000$ certain benefit.
 > > - Legal costs of perhaps $25\%$ on a contingency basis reduce the expected recovery to about $\$182{,}000$.
-> > - Four years of delay reduce the present value further, and leave an injured worker with no income for four years.
+> > - Four years of delay reduce the present value further, and the worker has no award to live on while they last.
 > > - The tort outcome is $\$540{,}000$ with probability $0.45$ and $\$0$ with probability $0.55$, a risk a worker unable to work cannot bear.
-> > - The bargain favours this worker substantially. A worker with a clearly negligent employer and a severe injury gives up a great deal, because the benefit schedule is capped well below full compensation.
-> > - The system transfers value from the strongest claims to the weakest ones, which is the defining property of [[Social Insurance|social insurance]].
+> > - The bargain favours this worker. A worker certain to prove negligence would do better in court, with $\$540{,}000$ before costs and delay against $\$310{,}000$.
 
 ## Provincial boards and private insurers
 
-Private insurers do not write workers compensation in any province. The boards (WSIB in Ontario, WorkSafeBC, WCB Alberta, CNESST in Quebec) hold a monopoly. This is the largest single difference from the United States, where private carriers write workers compensation in most states.
+Each province and territory has a board with exclusive jurisdiction, and the Northwest Territories and Nunavut share one. In Ontario it is the Workplace Safety and Insurance Board. Private insurers therefore don't write the cover, unlike in most of the United States.
 
 ## Funding and rate setting
 
-Employers are assigned to rate groups by industry and pay an assessment per $\$100$ of insurable payroll. The assessment is adjusted by [[Experience Rating|experience rating]], so an employer's own claim record affects its rate.
+Employers are grouped by industry and pay an assessment, also called a premium, per $\$100$ of payroll. [[Experience Rating|Experience rating]] then moves an employer's rate up or down with its own claims. Some employers, such as federal and provincial governments, pay their own workers' claims instead.
 
-The boards target full funding of the liability for benefits already awarded. Many spent decades recovering from unfunded positions, and funding ratios are a standing policy issue.
+Ontario's law requires the insurance fund to be sufficient for current and future benefits. The liability is the present value of what current and past claims will cost, as the board's actuary determines it. Loss-of-earnings benefits there are $85\%$ of the lost net earnings, can run until age 65 and are indexed, so the value depends on the discount rate, inflation and how long claims last.
 
-Permanent disability and survivor benefits are lifetime annuities, so a board's liability behaves like a pension plan's. It is sensitive to the discount rate, mortality and indexation, and actuaries value it on that basis rather than by triangle methods.
+> [!example]- What does this Ontario worker receive for a partial loss of earnings? {Example}
+> A 40-year-old's net average earnings were $\$1{,}000$ a week before an injury. In a lighter job they are $\$600$.
+>
+> - The loss of net earnings is $1{,}000 - 600 = \$400$ a week.
+> - The benefit is $0.85 \times 400 = \$340$ a week, for as long as the loss lasts, up to age 65.
 
 ## Statutory benefits in ratemaking
 
 Statutes set the benefit structure: the compensation rate as a percentage of pre-injury wage, and minimum and maximum weekly benefits as percentages of the state average weekly wage. Werner & Modlin price a benefit change by its direct effect on total benefits across the wage distribution and a judgmental indirect effect on claimant behaviour. The calculation is on [[Policy Provision Changes]].
 
-## Interaction with private insurance
+## Injuries caused by someone else
 
-An employer's general liability policy does not cover employee injury, because the board has exclusive jurisdiction. The board's [[Salvage and Subrogation|subrogation]] rights against negligent third parties bring it into ordinary liability claims. An injured worker's tort claim against a third party is coordinated with board benefits as a [[Collateral Benefits|collateral benefit]].
+In Ontario, benefits replace the worker's right to sue the employer. If someone the worker may still sue caused the injury, such as another driver, the worker chooses within three months between claiming benefits and suing. If the worker takes the benefits, the board takes over the claim against that person by [[Salvage and Subrogation|subrogation]], and pays the worker any amount left after its costs.
 
 > [!trap] Assuming private insurers write it in Canada
-> In the United States private carriers write workers compensation in most states, but in Canada the provincial boards hold a monopoly. An employer cannot buy it from a private insurer, and its general liability policy does not cover employee injury.
+> In the United States private insurers write workers compensation in most states. In Canada the board of each province or territory has exclusive jurisdiction, so an employer can't buy the cover from a private insurer instead.
 
 ## Workers compensation in the United States
 
-Each U.S. state has its own workers compensation law. The state sets the benefits, and the employer must provide them, usually by buying insurance. Federal programs cover some groups instead, such as federal employees, longshore and harbor workers, and coal miners with black lung disease.
+Each U.S. state has its own workers compensation law. The state sets the benefits, and the employer must provide them, usually by buying insurance. Federal programs also cover some groups, such as federal employees, longshore and harbor workers, and coal miners with black lung disease. The last two may also be eligible for state benefits.
 
 A state can take one of three roles:
 
 | Role of the state | Who insures the employer |
 | :--- | :--- |
-| Partner | Private insurers only, paying the benefits the law sets |
+| Partner | Private insurers, paying the benefits the law sets |
 | Competitor | A competitive state fund or a private insurer. In 2016, 19 states had a competitive fund |
 | Exclusive insurer | The state fund only. In 2016, these states were North Dakota, Ohio, Washington and Wyoming |
 
@@ -82,8 +86,13 @@ If a worker is also covered by [[Medicare]], workers compensation pays first and
 > > [!answer]-
 > > - In Ohio it must buy from the state fund, which is the exclusive insurer.
 > > - In Pennsylvania it can buy from the state fund or from a private insurer.
-> > - In the third state it applies to the residual market. A private insurer issues the policy there, or an association of insurers does, and insurers share the results.
+> > - In the third state it applies to the residual market. Depending on the state, it is assigned to an insurer, reinsured through a pool, or insured by a joint underwriting association.
 
 ## Sources
 
-The section on the United States is from Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), pp. 7 to 13.
+The Canadian sections are from:
+
+- Association of Workers' Compensation Boards of Canada, [*History*](https://awcbc.org/about-us/history) and [*Workers' Compensation Essentials*](https://awcbc.org/about-us/our-members/workers-compensation-essentials).
+- Ontario, [*Workplace Safety and Insurance Act, 1997*](https://www.ontario.ca/laws/statute/97w16), sections 26 to 30 (the right to sue), 43 and 49 (benefits), 81 and 83 (premiums), and 96 (funding).
+
+The section on the United States is from Germani and others, [*Government Insurers Study Note*](https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf) (Casualty Actuarial Society, 2017), pp. 7 to 13. Page 7 is also the source for what an injured worker faced before.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9954828d618aa17b29114c1794adbfdf5f35cbd7011204bc1b05aae68c987324
+  content_hash: sha256:8b0aa6cb55d6a797a295c89fe9c083c0b443e30dd89717de8730a2eb9f5f8b01
   sources: []
   open_findings: 0
   open_critical: 0
@@ -56,7 +56,7 @@ The assessment must consider all terms, disclosed or not. A side letter, an undi
 > > - There is no scenario with commercial substance in which the reinsurer loses significantly, so the contract is a financing arrangement and requires deposit accounting.
 > > - Booked as reinsurance, it would improve the loss ratio by amounts that are not recoveries and overstate the [[MCT]] ratio, so the actuary says so in writing before it is booked.
 > > - The actuary asks explicitly about side letters and records the answer in the file.
-> > - If it is booked anyway, the matter has material adverse effects on the company's financial condition. The [[Appointed Actuary|appointed actuary]] reports to the CEO and CFO, then the directors, then [[OSFI]], the [[Duty to Report]] path under the [[Insurance Companies Act]], with s. 361 protection from civil liability for doing so in good faith.
+> > - If it is booked anyway, the matter has material adverse effects on the company's financial condition. The [[Appointed Actuary|appointed actuary]] reports to the CEO and CFO with a copy to the directors at once, then to [[OSFI]] if suitable action is not taken. This is the [[Duty to Report]] path under the [[Insurance Companies Act]] ([s. 369](https://laws-lois.justice.gc.ca/eng/acts/I-11.8/FullText.html)), with s. 370 protection from civil liability for doing so in good faith.
 > > - Noting the concern privately, or accepting an assurance that the auditors are comfortable, is not acceptable. The [[Standards of Practice]] do not permit deferring the judgement to someone else.
 
 ## Scrutiny and legitimate uses

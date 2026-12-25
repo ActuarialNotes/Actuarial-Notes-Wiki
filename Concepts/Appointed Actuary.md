@@ -1,11 +1,16 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:01271f67cb442c7a3a51f3051aea52b501dce1bfa28d1176887909c748cf9c1a
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us
+  content_hash: sha256:77f19debaef8b4d29bf960b9f964601325b85c5ed8311e4342ae34778399c5e6
+  sources:
+    - "American Academy of Actuaries, P&C Practice Note 2025, PDF pages 15 and 149 to 150, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
+    - "Insurance Companies Act (Canada), Department of Justice XML, ss. 2, 357 to 370, sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-11.8.xml"
+    - "Insurance Companies Act (Canada), Department of Justice XML, ss. 2, 357, 360 and 363 to 370, sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-11.8.xml"
+    - "OSFI, Guideline E-15, qualifications, professional development, and reporting, sha256:76fdab602dbe2d894fd6082ac55052a87b7f64aaed805d5992f9956311165323 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/appointed-actuary-legal-requirements-qualifications-peer-review-guideline-2023"
+    - "CIA, Standards of Practice, 1520, 2230.25 to 2230.30, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Appointed Actuary.md
@@ -13,41 +18,41 @@ verification:
 
 ![[Media/Figures/Appointed_Actuary.svg|340]]
 
-The **Appointed Actuary** (AA) is the actuary a Canadian insurer's board of directors appoints under the [[Insurance Companies Act]], or its provincial equivalent, to value the company's [[Insurance Contract Liabilities|insurance contract liabilities]], report on its financial condition and give the [[Statement of Actuarial Opinion]]. The role is statutory, with duties owed to the company, to the board and, in defined circumstances, to [[OSFI]].
+The **Appointed Actuary** (AA) is the actuary the directors of a federally regulated Canadian insurer appoint under the [[Insurance Companies Act]] to value the company's [[Insurance Contract Liabilities|policy liabilities]], report on its financial position and give the [[Statement of Actuarial Opinion]]. The role is statutory, with duties to the company, its directors and, in defined circumstances, [[OSFI]].
 
-The Appointed Actuary's core duties are to:
+Under the [Act](https://laws-lois.justice.gc.ca/eng/acts/I-11.8/FullText.html), the Appointed Actuary's core duties are to:
 
-1. Value the liabilities in accordance with [[Accepted Actuarial Practice|accepted actuarial practice]] (s. 365) and give an opinion on them in the [[Statement of Actuarial Opinion]].
-2. Report to the directors on financial condition in the [[FCT]] report, at least annually.
-3. Report material adverse matters to the CEO and CFO, then the directors, then OSFI, under the [[Duty to Report|duty to report]].
-4. Prepare the [[Appointed Actuary's Report]] documenting the valuation.
+1. Value the liabilities at year end in accordance with [[Accepted Actuarial Practice|accepted actuarial practice]] (s. 365), and state whether the annual statement presents the results fairly (s. 367).
+2. Meet with the directors or their audit committee at least once a year to report on the company's financial position (s. 368). OSFI also expects a yearly report on its expected future financial condition, the [[FCT]] report ([Guideline E-15](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/appointed-actuary-legal-requirements-qualifications-peer-review-guideline-2023)).
+3. Report matters with material adverse effects on financial condition in writing to the CEO and CFO, with a copy to the directors at once, and to OSFI if suitable action is not taken (s. 369). This is the [[Duty to Report|duty to report]].
+
+The [[Appointed Actuary's Report]] filed with OSFI documents the valuation.
 
 ## Appointment and protections
 
-The AA is appointed by the directors and removable only by them (s. 357). OSFI is notified of any change, and the actuary has an opportunity to state the reasons. That reporting line, above management, is the structural protection the role depends on.
+Only the directors can remove the AA (s. 360). The company notifies OSFI of an appointment (s. 357) or a removal (s. 360), and an actuary who resigns or is removed must give the directors and OSFI a written statement of the reasons (s. 363).
 
-The AA has a right of access to the records needed for the work, and civil immunity for statements made in good faith in carrying out these duties (s. 361). The AA is usually an employee, paid by the company and working alongside management, and is still required to reach conclusions management may not want and to escalate over their heads if necessary.
+The AA has a right of access to the records needed for the work (s. 366), and is not liable in a civil action for a report of adverse matters made in good faith (s. 370).
 
-Qualification requires Fellowship of the [[Canadian Institute of Actuaries (CIA)]] with relevant experience. The actuary must comply with the CIA's Rules of Professional Conduct and its continuing professional development requirements.
+The actuary must be a Fellow of the [[Canadian Institute of Actuaries (CIA)]] (s. 2). OSFI also expects three years of Canadian experience in the last six, at least one of them valuing Canadian liabilities and doing FCT for a similar insurer, and up-to-date continuing professional development ([Guideline E-15](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/appointed-actuary-legal-requirements-qualifications-peer-review-guideline-2023)).
 
-The AA is not the auditor. The [[External Auditor]] audits the financial statements and uses the actuary's work for the liabilities, and each has a professional duty to communicate with the other ([[Actuary and Auditor Relationship]]).
+The AA is not the auditor. The [[External Auditor]] audits the financial statements and may use the actuary's work, and a joint policy statement in the [CIA's Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (section 1520) sets out how the two communicate ([[Actuary and Auditor Relationship]]).
 
 ## Disagreement with management
 
-The valuation is the actuary's. Reconsidering an assumption when management has information the actuary lacked, such as a change in settlement strategy, a legal development or a data error, is part of the work. A challenge that only finds the answer inconvenient does not change the estimate.
+The Act gives the valuation to the actuary, not to management. The AA may use an assumption another party sets only if able to take responsibility for the work. If the financial statements report liabilities materially different from the actuary's, the opinion gives both amounts, says where the difference is explained, and says that the reported amount is not appropriate ([CIA Standards of Practice](https://www.cia-ica.ca/publications/226011e/), 2230.25 to 2230.30).
 
 > [!example]- What must the Appointed Actuary do here? {Example}
-> The AA's central estimate of the [[Liability for Incurred Claims|LIC]] is $\$318$ million, with a reasonable range of $\$298$ million to $\$342$ million. Management proposes to carry $\$285$ million, arguing that the actuary's assumptions are pessimistic. Surplus is $\$160$ million.
+> The AA values the policy liabilities at $\$318$ million. Management reports $\$285$ million in the financial statements, arguing that the actuary's assumptions are pessimistic. Surplus is $\$160$ million. The actuary judges the difference to be material and the matter to need rectifying.
 >
 > > [!answer]-
-> > - Section 365 requires the liabilities to be valued in accordance with accepted actuarial practice, and that valuation gives $\$318$ million, so the actuary does not adopt management's number.
-> > - $\$285$ million is below the bottom of the range, so the actuary cannot give an opinion that the amount carried makes appropriate provision.
-> > - The opinion must be qualified or adverse, stating a deficiency of at least $\$13$ million against the low end and $\$33$ million against the central estimate.
-> > - A $\$33$ million shortfall against $\$160$ million of surplus is material, so the actuary reports to the CEO and CFO, then to the directors if it is not addressed, then to OSFI.
-> > - Section 361 protects the report made in good faith.
+> > - Section 365 requires the actuary's valuation to follow accepted actuarial practice, so the actuary does not adopt management's number.
+> > - The opinion gives both amounts, $\$318$ million and $\$285$ million, and says that the reported amount is not appropriate.
+> > - The $\$33$ million shortfall is about $21\%$ of surplus. The actuary reports it in writing to the CEO and CFO, sends the directors a copy at once, and sends a copy to OSFI if suitable action is not taken (s. 369).
+> > - Section 370 protects the report made in good faith.
 
 > [!trap] Resigning instead of reporting
-> An Appointed Actuary who resigns quietly over a deficiency leaves it undisclosed, which is the outcome the statutory framework is built to prevent. The duty is to report it up the escalation chain, and OSFI must be notified of the change in appointment in any event.
+> Resigning is not a way to stay silent. An Appointed Actuary who resigns must still give the directors and OSFI a written statement of the reasons (s. 363), and a successor must ask for that statement before accepting the appointment (s. 364).
 
 ## The Appointed Actuary in the United States
 

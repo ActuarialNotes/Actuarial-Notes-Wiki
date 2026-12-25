@@ -1,7 +1,7 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-page
   content_hash: sha256:519a4538a7fd7bb61230b96cc2dc668bb8fed2fe7803edc1e6df422c9e1b220a
@@ -13,7 +13,7 @@ verification:
     - "Germani, Klann, Levine, McNair-Grove and Smolen, Government Insurers Study Note, CAS, April 2017, 18 pp., PDF pp.1 and 16-17, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf"
     - "Allstate Insurance Company, Annual Statement for the year ended December 31, 2025, 706 pp., PDF pp.1-4, sha256:a5e27827a681eccff1593a306558d276acd3525b6fe814dc6ca82fa1022c4f50 — https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf"
     - "Liberty Mutual Insurance Company and affiliates, Combined Annual Statement for the year ended December 31, 2024, 107 pp., PDF pp.1-2, sha256:4c3cfad3e1fcfaa7e4b12bcd9e52c66e63cfa9c7f4d16f7183b5f47720af1d24 — https://www.libertymutualgroup.com/about-lm/investor-relations/documents/liberty-mutual-group-combined-annual-statements.pdf"
-  open_findings: 4
+  open_findings: 0
   open_critical: 0
   log: .verify/Exam 6U (CAS).md
 ---

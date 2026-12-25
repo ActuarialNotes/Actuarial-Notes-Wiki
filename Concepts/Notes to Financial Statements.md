@@ -1,12 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk3
-  content_hash: sha256:04e4360a6efde6d7c7891be6b8bf0c0354bf53c26295622a895bc229fbe16eba
+  last_checked_by: agent:validate-chk-6u-us
+  content_hash: sha256:f393759f4cd1bc840c7e3546d47445c62a95994e062a5da0ed86aa53569dca96
   sources:
-    - "IAS 1, paragraphs 112 to 125, and IAS 19, paragraphs 135 to 147, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "Commission Regulation (EU) 2023/1803, IAS 1 paragraphs 112 to 125, IAS 19 paragraphs 135 to 147, IFRS 17 paragraphs 117 to 120 and 130, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "Odomirok et al., Financial Reporting Through the Lens of a Property/Casualty Actuary, Chapter 10, PDF pages 61 to 68, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
+    - "Commission Regulation (EU) 2023/1803, IFRS 17 paragraphs 97 to 101, 105A, 109, 114 to 132; IFRS 7 paragraphs 31 to 42; IAS 1 paragraphs 7, 30A and 31, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "Insurance Companies Act (Canada), Department of Justice XML, s. 365(1), sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-11.8.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Notes to Financial Statements.md
@@ -16,19 +19,19 @@ verification:
 
 The **Notes to Financial Statements** are the narrative and tabular disclosures accompanying an insurer's primary statements. Under [[IFRS 17]], whose measurement is judgement-intensive and entity-specific, the notes are where a reader learns what the numbers mean and whether two insurers' figures are comparable.
 
-The IFRS 17 disclosures that matter most are:
+The main disclosures in [IFRS 17](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 97 to 130, are:
 
-1. Reconciliations from opening to closing balance of the [[Liability for Remaining Coverage|liability for remaining coverage]], the [[Loss Component|loss component]] and the [[Liability for Incurred Claims|liability for incurred claims]], and of the [[Contractual Service Margin|contractual service margin]] where one exists.
-2. The [[Risk Adjustment for Non-Financial Risk|risk adjustment]]'s confidence level, and the level at which diversification is recognised.
-3. The [[IFRS 17 Discount Rates|discount rate]] methodology (bottom-up or top-down) and the yield curves used.
-4. The [[Coverage Units|coverage units]] driver and the [[Insurance Acquisition Cash Flows|acquisition cash flow]] policy election.
-5. Claims development tables, showing how each accident year's estimate has moved.
-6. The [[Transition to IFRS 17|transition]] approach, and a reconciliation of the contractual service margin by approach.
+1. Reconciliations from opening to closing balance of the [[Liability for Remaining Coverage|liability for remaining coverage]], the [[Loss Component|loss component]] and the [[Liability for Incurred Claims|liability for incurred claims]], and of the [[Contractual Service Margin|contractual service margin]] for contracts outside the [[Premium Allocation Approach|premium allocation approach]].
+2. The [[Risk Adjustment for Non-Financial Risk|risk adjustment]]'s confidence level, and the approach used to determine it, which may say where diversification is recognised.
+3. The approach used to determine [[IFRS 17 Discount Rates|discount rates]], such as bottom-up or top-down, and the yield curves used.
+4. When the remaining contractual service margin is expected to reach profit or loss, in time bands. Under the premium allocation approach, the method chosen for [[Insurance Acquisition Cash Flows|acquisition cash flows]].
+5. Claims development, comparing actual claims with earlier estimates. It need not go back more than 10 years.
+6. How contracts were measured at [[Transition to IFRS 17|transition]], with the contractual service margin and insurance revenue shown separately for each transition approach.
 
-The risk disclosures under IFRS 7 and IFRS 17 add insurance risk concentration, sensitivity analyses to key assumptions, credit exposure by reinsurer rating, liquidity maturity profiles and market risk sensitivities.
+Paragraphs 121 to 132 add the risks from insurance contracts: concentrations of risk, sensitivity to insurance and market risk, the credit quality of reinsurance assets, and a maturity analysis for liquidity risk. IFRS 7 asks for similar disclosures about financial instruments.
 
 > [!idea] The idea
-> The risk adjustment, discount rate and coverage-unit choices are all levers on reported profit and equity, and only the notes reveal which choices were made.
+> The risk adjustment and the discount rates depend on the insurer's own judgments, which change its reported profit and equity. The notes say how each was determined.
 
 Two insurers with identical portfolios can therefore report materially different results.
 
@@ -47,7 +50,7 @@ Two insurers with identical portfolios can therefore report materially different
 > > - B recognises diversification at group level, which produces a smaller risk adjustment than entity-level recognition for the same portfolio. B's margin is lower for two reasons.
 > > - A's $70$ basis point illiquidity premium is disclosed and can be judged. B's top-down rate depends on its asset portfolio's yield less credit adjustments, so the analyst should look for the resulting rate itself in the note.
 > > - The reported figures are not comparable as they stand. An analyst would restate B's risk adjustment to an $85\text{th}$-percentile equivalent before comparing equity, and compare the two discount curves at similar durations.
-> > - Both restatements are possible only because the confidence level and the method are required disclosures.
+> > - IFRS 17 requires each insurer to disclose the confidence level and the yield curves. It doesn't specifically require the level at which diversification is recognised, so another insurer's note may leave it out.
 
 ## An ordinary company's notes
 
@@ -93,8 +96,8 @@ The notes are described in Chapter 10 of [[CAS Financial Reporting]].
 
 ## Materiality
 
-Disclosure is required where it is [[Materiality|material]] to a user's understanding. An insurer cannot bury a significant judgement in boilerplate, and the [[External Auditor|external auditor]] and the regulator both test this.
+IFRS requires a disclosure only if the information is [[Materiality|material]], meaning that leaving it out, misstating it or obscuring it could reasonably be expected to influence the decisions of the statements' main users. Vague wording can obscure a material item, and so can surrounding it with immaterial detail. These rules are in [IAS 1](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 7, 30A and 31.
 
 ## The appointed actuary and the notes
 
-The [[Appointed Actuary|appointed actuary]]'s work underlies several notes directly: the liability reconciliations, the risk adjustment confidence level, the development tables and the sensitivity analyses. The actuary is therefore responsible for far more of the notes than of the primary statements.
+In Canada, the [[Appointed Actuary|appointed actuary]] of a federal insurer must value its actuarial and other policy liabilities at each year end ([Insurance Companies Act](https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-11.8.xml), section 365). Several notes explain figures from that valuation, including the reconciliations of the liabilities, the risk adjustment's confidence level and the claims development.

@@ -1,11 +1,19 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5f59be2aa204ea6d88f1d4b7125625fd8707fd5644f0612ef3df4acd2cb5fe40
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us
+  content_hash: sha256:c51a0ca271f36b7adcccf9470b2ed085e9db04e02046b78383c0c7e73298e905
+  sources:
+    - "Federal Rules of Civil Procedure, Rule 23(a), (b)(3), (c)(2), (c)(3) and (e), sha256:848b4a4a20bd575075cc7a03503b84063ceed7a0cd6dfd8727605b88def50f49 — https://www.govinfo.gov/content/pkg/USCODE-2023-title28/pdf/USCODE-2023-title28-app-federalru-dup1-rule23.pdf"
+    - "28 U.S.C. § 1332, § 1332(d)(2), (5) and (6), sha256:b8746a7e5fa99850b433edddb3a3bcb43ee74fee7a5a058e3edc201f6988cf7b — https://www.govinfo.gov/content/pkg/USCODE-2023-title28/pdf/USCODE-2023-title28-partIV-chap85-sec1332.pdf"
+    - "British Columbia, Class Proceedings Act, RSBC 1996 c. 50, s. 4(1), sha256:fa273e307fac523c08d2d661095a5d9dbab7e082ce8b4133829c7576eb2d45bf — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96050_01"
+    - "Law Commission of Ontario, Class Actions, 2019, PDF pages 13, 22 to 24, 47, 54, 86 and 134, sha256:0e72f7c026ddef317c52d491c20d58808fa11f93cf77f50a5b9bd9c88d8ba0be — https://www.lco-cdo.org/wp-content/uploads/2019/07/LCO-Class-Actions-Report-FINAL-July-17-2019.pdf"
+    - "SOA, Tort Law study note, section 6.2, PDF pages 63 to 65, sha256:5316698581bb73d51dbcfb9a74ea92254fed6fc2b018253e2b26abc346ca2a6f — https://www.soa.org/globalassets/assets/files/edu/2025/fall/study-note/2025-11-gi-201-study-note-tort-law.pdf"
+    - "Allstate Insurance Company, 2025 statutory notes, PDF pages 47 and 48, sha256:a5e27827a681eccff1593a306558d276acd3525b6fe814dc6ca82fa1022c4f50 — https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques, PDF page 201, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CIA, Financial Condition Testing educational note, PDF page 48, sha256:5502a6c0c143d68852377d0e92c15559af43b28ed56481dd75c4faf5edf5d3e0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36179&fid=16915"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Class Action.md
@@ -17,27 +25,32 @@ A **Class Action** is a proceeding in which one representative plaintiff sues on
 
 A class action must first be certified. A court in British Columbia, for example, certifies it only if it finds:
 
-1. An identifiable class.
-2. Common issues.
-3. A suitable representative plaintiff.
+1. Pleadings that disclose a cause of action.
+2. An identifiable class of two or more people.
+3. Common issues.
 4. That a class proceeding is the preferable procedure.
+5. A suitable representative plaintiff.
 
-Most of the litigation risk is decided at certification. Certification usually forces a settlement, and refusal usually ends the matter.
+These are in section 4 of the province's [Class Proceedings Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96050_01). Certification decides whether the case goes on as a class action. It doesn't decide who wins. The [Law Commission of Ontario](https://www.lco-cdo.org/wp-content/uploads/2019/07/LCO-Class-Actions-Report-FINAL-July-17-2019.pdf) estimated in 2019 that about 73% of Ontario's contested certification motions had succeeded at least in part. Of 30 Ontario cases decided on their merits, 16 favoured the class.
 
 ## Class actions against insurers
 
-Insurers face class actions over improper claims-handling practices, systematic underpayment (such as depreciation deducted from replacement cost), premium or fee overcharges, denial of a coverage across a book, and privacy breaches. What these have in common is a practice applied uniformly, which is exactly what creates the common issues.
+An insurer can be sued over a practice it applies to many policyholders, since the shared practice gives the class its common issues. Allstate's [notes to its 2025 statutory statements](https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf) describe class actions, most of them not certified, over:
 
-Insurers appear on both sides. They are defendants for their own practices, and as liability insurers they defend policyholders facing class actions in product liability, environmental, securities and mass-tort claims.
+- deducting depreciation on labour and sales tax from homeowners claims,
+- underpaying total-loss vehicle claims,
+- the limits paid under uninsured and underinsured motorist coverage,
+- collecting and using data on driving behaviour.
+
+A liability insurer can also be involved through a policyholder that is the defendant. For example, [[Directors and Officers Liability Insurance|directors and officers insurance]] can cover a company sued by its shareholders. Securities cases were the most common class actions filed in Ontario from 1993 to early 2018, at 16%, followed by competition and product liability cases at 15% each.
 
 ## Reserving a class action
 
-A class action is hard to reserve for four reasons:
+A class action is hard to reserve for three reasons:
 
-1. Its aggregate exposure does not develop like ordinary claims, so no development pattern applies.
-2. Its outcome is binary, turning on certification and liability.
-3. The size of the class is known only after a long delay.
-4. Every affected policy is exposed to the same decision at the same time, the opposite of the independence ordinary reserving assumes.
+1. **Its average claim isn't comparable with others.** [[Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)|Friedland]] warns that averaging slip-and-fall claims with a class action that groups thousands of injured people gives a figure with little meaning.
+2. **The result depends on court decisions.** Allstate's note says that the outcome of its cases can't be predicted, and that an unfavorable one could cost more than the amount it has accrued.
+3. **It can reach back.** The CIA's guidance on [[CIA Educational Note - Financial Condition Testing (2023)|financial condition testing]] lists class actions that take effect retroactively as an adverse scenario for the liability for incurred claims.
 
 > [!example]- How should this class action be reserved? {Example}
 > An insurer is a defendant in a certified class action alleging it improperly deducted depreciation on $60{,}000$ replacement-cost claims over six years. The average alleged underpayment is $\$1{,}400$. Counsel assesses a $35\%$ probability that liability is established and estimates that, if it is, $70\%$ of class members would ultimately be paid.
@@ -53,7 +66,14 @@ A class action is hard to reserve for four reasons:
 
 ## Class actions in Canada
 
-Canadian class actions are governed provincially. Ontario, Quebec and British Columbia are the principal venues, and Quebec's regime has historically been the most permissive on certification. Contingency fees and cost rules make Canada's class-action environment less expansive than the American one, but the number of filings has been rising, one of the [[Tort Litigation|tort litigation]] trends the syllabus asks about.
+Quebec introduced class actions in 1978 and Ontario in 1992, and every Canadian jurisdiction now permits them. They are less common than in the United States, although Ontario averaged more than 100 new cases a year in the years before 2018. Class actions are among the [[Tort Litigation|tort litigation]] trends an actuary follows.
+
+The rules differ by province. In the Law Commission of Ontario's 2019 comparison:
+
+- **Evidence needed for certification.** Quebec asks for the least, then Ontario, then British Columbia and Alberta. The U.S. federal rule is the most rigorous.
+- **Legal costs.** In Ontario the losing side normally pays part of the winner's costs. In British Columbia each side normally bears its own from the certification application on. Quebec limits costs to a modest tariff.
+
+Canadian law permits contingency fees with few restraints, much as U.S. law does. The history and the comparison with the United States are in section 6.2 of the study note [[Tort Law – Topics for General Insurance Actuaries (SOA - 2025)|Tort Law]].
 
 ## Class actions in the United States
 

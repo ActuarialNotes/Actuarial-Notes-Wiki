@@ -1,9 +1,9 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:validate-v1
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us
   content_hash: sha256:ec41a0db348d07f4f5aa047febd2e66f111b51d7cdce3edeb9006e7797dafa2f
   sources:
     - "Davidson, The Cap on Non-Pecuniary General Damages (CAS Exam 6C reading), pp. 1-5 (the 1978 trilogy and the non-pecuniary cap), sha256:9b544951d4a031e08f3c40a9a30b552764f705bc09a7a6ea2af3d57e5907149f — https://www.casact.org/sites/default/files/2021-03/6C_Davidson.pdf"
@@ -14,7 +14,9 @@ verification:
     - "British Columbia, Negligence Act, RSBC 1996 c. 333, s. 1 (apportionment of liability), sha256:60a11965a28bea6404152e1f5e4f300f4f61a1583f5f29e597e6677a735e34b2 — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96333_01"
     - "Alberta, Contributory Negligence Act, RSA 2000 c. C-27, ss. 1-2 (apportionment of liability), sha256:29bb28f7ffd94841f33d8678e4ec7aa827cd42832e4d87aceba4725bbab00bfe — https://kings-printer.alberta.ca/documents/Acts/C27.pdf"
     - "British Columbia, Law and Equity Act, RSBC 1996 c. 253, s. 56 (discount rates), sha256:fe5fbf9f78fd1eba8ba3f454bea9eefb0d960f6209f195dc77074bc352acb4bf — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96253_01"
-  open_findings: 0
+    - "Cole and Marzen, Nuclear Verdicts, Tort Liability, and Legislative Responses, Journal of Insurance Regulation, 2023, PDF pages 5, 7, 9, 13, 15 and 18, sha256:9e3e0344aa71d34b5fcdbf6ecf3ea5cfb41c558f4821c16a9d6691a4e51641cf — https://content.naic.org/sites/default/files/cipr-jir-2023-3.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques, PDF pages 50, 102 and 143, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Tort Litigation.md
 ---

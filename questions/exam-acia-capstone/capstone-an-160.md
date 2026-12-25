@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3514c4731e59367161a4a5afd030001aa18d75f2d3690d81d938a16871296986
+  content_hash: sha256:77bfaff1f38255688e2837d1021786475db5697a4a2743a8c2bd4012bd12d427
   sources: []
   open_findings: 0
   open_critical: 0
@@ -34,7 +34,7 @@ Calculate the bond's total return for the year, as a percentage to two decimal p
 ### Explanation
 
 - For each \$100 of face value, the price at the end of the year is ${}3.4\,a_{\overline{9}|4.1\%} + 100(1.041)^{-9} = 94.82$.
-- The change in price is −5.18% and the coupon adds 3.40%, so the total return is −1.78%.
+- The change in price is -5.18% and the coupon adds 3.40%, so the total return is -1.78%.
 
 ## Part b (2 points)
 
@@ -46,7 +46,7 @@ Prices in general rose by 2.1% in the year. Calculate the bond's real total retu
 
 ### Explanation
 
-${}\frac{1 - 0.0178}{1.021} - 1 = -3.80\%$. Subtracting the two rates gives −3.88%, which is only an approximation.
+${}\frac{1 - 0.0178}{1.021} - 1 = -3.80\%$. Subtracting the two rates gives -3.88%, which is only an approximation.
 
 ## Part c (2 points)
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:0d0e53e69720f60c0c8b15d62e909eb2de3ae9fd0cbb2eae76147c49f5a69997
+  content_hash: sha256:9416787f01123d448af872310aaac6649e2bfe62dffced09a6a8b872ffd01445
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,24 @@ An ORSA is forward-looking over the business planning horizon. It considers the 
 ## ORSA and the FCT
 
 The ORSA determines how much capital is needed and sets the internal target. The [[FCT]] tests whether the insurer's condition holds up under specified adverse scenarios. The ORSA is management's process and the FCT is the [[Appointed Actuary|appointed actuary]]'s report, so the two overlap in content and differ in ownership.
+
+## ORSA in the United States
+
+In the United States, the ORSA is required by the NAIC's [Risk Management and Own Risk and Solvency Assessment Model Act](https://content.naic.org/sites/default/files/model-law-505.pdf) (#505), as each state enacts it. An insurer must maintain a risk management framework and conduct an ORSA at least annually, and again whenever its risk profile changes significantly. The assessment covers the material and relevant risks of the current business plan and whether capital is sufficient to support them.
+
+- **ORSA Summary Report**: a confidential high-level summary of the ORSA, prepared consistently with the NAIC's ORSA Guidance Manual. The insurer files it when the commissioner asks, no more than once a year. The chief risk officer, or the executive responsible for [[Enterprise Risk Management|enterprise risk management]], signs it and attests that a copy went to the board or its committee.
+- **Lead state**: an insurer in a group files the report with its own commissioner, asked or not, if that commissioner is the group's lead state commissioner.
+- **Exemption**: an insurer is exempt if its own annual direct written and unaffiliated assumed premium is under $\$500$ million and its group's is under $\$1$ billion. Premium reinsured with the Federal Crop Insurance Corporation and the Federal Flood Program is left out of both.
+- **Confidentiality**: the report is privileged and is not open to public records requests, subpoena, or discovery in a private civil action. The commissioner may use it in regulatory or legal action, and may share it with other regulators and the NAIC if they agree in writing to keep it confidential.
+
+If the insurer is under its limit and its group is not, the report must cover every insurer in the group. If the group is under its limit and the insurer is not, the report need only cover that insurer. The commissioner may still require an ORSA from an exempt insurer, for example one at the company action level of [[Risk-Based Capital|risk-based capital]] or in hazardous financial condition.
+
+> [!example]- Must these two insurers conduct an ORSA under the model act? {Example}
+> Insurer A writes $\$300$ million a year and its group writes $\$1.4$ billion. Insurer B writes $\$450$ million and its group writes $\$800$ million. Neither commissioner has made an exception.
+>
+> > [!answer]-
+> > - Insurer A must. It is under $\$500$ million, but its group is over $\$1$ billion, and both limits have to be met. The report covers every insurer in the group.
+> > - Insurer B is exempt, since it is under both limits.
 
 ## ORSA as principles-based regulation
 

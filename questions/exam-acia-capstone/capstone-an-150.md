@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c898f00302da99d525e5cb4911d8971485fded6937d35d984d1952428c44312b
+  content_hash: sha256:702b7616e3e2cd2997ddf99960ef56d6b81d97ef83e88a8f75ab117fe03f420d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,9 +74,9 @@ Each source is moved from its assumed value to its actual value in turn.
 | Source | Calculation | Gain (\$) |
 | --- | --- | ---: |
 | Interest | ${}2{,}000(18{,}000 + 2{,}400 - 120)(0.051 - 0.045)$ | 243,360 |
-| Expenses | ${}2{,}000(120 - 135)(1.051)$ | −31,530 |
-| Mortality | ${}(14 - 19)(150{,}000 - 19{,}600)$ | −652,000 |
-| Total | | −440,170 |
+| Expenses | ${}2{,}000(120 - 135)(1.051)$ | -31,530 |
+| Mortality | ${}(14 - 19)(150{,}000 - 19{,}600)$ | -652,000 |
+| Total | | -440,170 |
 
 ## Part d (2 points)
 

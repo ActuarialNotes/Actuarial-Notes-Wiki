@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e5843bbc6df093b7b11a0d334002bfbea6441add1794e70edd416cf1320efaa5
+  content_hash: sha256:e9ab06fdd972489f3c46d57f94601954b90714efefc28173521f916102bc89b4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -26,10 +26,10 @@ An insurer splits the gain on a block of term insurance by source each year. The
 
 | Source | Year 1 | Year 2 | Year 3 |
 | --- | ---: | ---: | ---: |
-| Interest | 120 | −80 | 60 |
-| Expenses | −45 | −52 | −61 |
-| Mortality | 300 | −410 | 95 |
-| Lapses | −20 | −95 | −170 |
+| Interest | 120 | -80 | 60 |
+| Expenses | -45 | -52 | -61 |
+| Mortality | 300 | -410 | 95 |
+| Lapses | -20 | -95 | -170 |
 
 In each year, about 40 deaths were expected and the sum at risk was \$100,000 for each policy.
 
@@ -43,7 +43,7 @@ Calculate the total gain over the three years, in thousands of dollars. Use a mi
 
 ### Explanation
 
-The yearly totals are 355, −637 and −76, which add to −358.
+The yearly totals are 355, -637 and -76, which add to -358.
 
 ## Part b (3 points)
 
@@ -67,7 +67,7 @@ Recommend which assumptions the insurer should review first. Justify your answer
 
 - **Lapses first.** The loss has grown every year, from 20 to 170, so it looks like a trend and not chance. The insurer should compare lapse rates by policy year and find out why they are drifting from the assumption.
 - **Expenses second.** The losses are smaller, but all three have the same sign and they are rising. The insurer should find out whether unit costs are higher than assumed, or whether fixed costs are being spread over fewer policies as the block lapses.
-- **Mortality can wait.** It has the largest gains and losses in a single year, but all three are within one standard deviation of zero, and their sum is −15. The data give no reason to change the assumption.
+- **Mortality can wait.** It has the largest gains and losses in a single year, but all three are within one standard deviation of zero, and their sum is -15. The data give no reason to change the assumption.
 - **Interest** shows no trend either. The signs differ, and the gains add to 100.
 
 A good answer looks at the pattern over time and the size of chance variation, and not only at the largest number.

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1249d9eca6e13f9f3d28d0864795c926feea2c0153d78c0da079332270589fa5
+  content_hash: sha256:9accae0996e5aaf984a0ca6b527e25b07174b67a640d7171f7146bca98a5c5a9
   sources:
     - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
     - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
@@ -34,15 +34,15 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >
 > Candidates will also be able to showcase knowledge in:
 > - Regulations for solvency in the US, including financial ratios tested by the National Association of Insurance Commissioners and [[Guaranty Funds|guaranty fund]] mechanisms set up by various states.
-> - [[ORSA]] and [[Risk-Based Capital|risk-based capital]] calculations from the statutory blank and how they are used to monitor solvency.
+> - [[ORSA#ORSA in the United States|ORSA]] and [[Risk-Based Capital|risk-based capital]] calculations from the statutory blank and how they are used to monitor solvency.
 > - The judicial role in the development of [[Tort Law|tort law]], as it is related to actuarial subjects.
 >
 > 1. Describe the [[History of Insurance Regulation|historic development]] and the current state of [[Insurance Regulation|insurance regulation]] and [[Insurance Governance|governance]] (e.g., [[Antitrust Law|antitrust provisions]], [[Rate Regulation|rate regulation]], [[Rating Agency|rating agencies]], the business of insurance, relevant federal laws and Supreme court decisions).
 >    - *Key concepts:* [[State and Federal Insurance Regulation]] · [[Sarbanes-Oxley]] · [[Dodd-Frank]]
 > 2. Describe the functions of [[National Association of Insurance Commissioners|NAIC]].
-> 3. Discuss the current [[Solvency Monitoring|programs used to monitor solvency]] (e.g., [[Risk-Based Capital|RBC]], insurance department examination, [[Receivership|receivership]], NAIC regulatory tests such as [[IRIS Ratios|IRIS]] and [[ORSA|Own Risk Solvency Assessment (ORSA)]]).
+> 3. Discuss the current [[Solvency Monitoring|programs used to monitor solvency]] (e.g., [[Risk-Based Capital|RBC]], insurance department examination, [[Receivership|receivership]], NAIC regulatory tests such as [[IRIS Ratios|IRIS]] and [[ORSA#ORSA in the United States|Own Risk Solvency Assessment (ORSA)]]).
 >    - *Key concepts:* [[Solvency Regulation]] · [[History of Solvency Regulation]]
-> 4. Describe current regulations addressing [[Specialized Insurance Topics|specialized insurance topics]] (e.g., [[Excess and Surplus Lines|Surplus Lines Companies]], [[Risk Retention Groups]], Risk Purchasing Groups, [[Captive Insurance Company|captives]], non-admitted companies).
+> 4. Describe current regulations addressing specialized insurance topics (e.g., [[Excess and Surplus Lines|Surplus Lines Companies]], [[Risk Retention Groups]], Risk Purchasing Groups, [[Captive Insurance Company|captives]], non-admitted companies).
 > 5. Describe regulation related to [[Emerging Regulatory Issues|emerging issues]] (e.g., [[Price Optimization|price optimization]] models, [[Predictive Analytics|predictive analytics]]).
 >    - *Key concepts:* [[Credit-Based Insurance Scoring]]
 > 6. Discuss trends in [[Tort Litigation|tort litigation]] (e.g., [[Tort Reform|tort reform]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].

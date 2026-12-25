@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7332fe16cd27a005a9f1333bce689c4a80728d5f67c7bb7bd42db165a5f638f5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Hull-White Model.md
+---
+
 The **Hull-White Model** is the [[Interest Rate Model#Vasicek model|Vasicek model]] with a drift that changes with time, chosen so that the model gives today's [[Yield Curve|yield curve]] exactly. It is also called the extended Vasicek model. The short rate under the risk-neutral measure follows
 
 > $$dr = [\theta(t) - a\,r]\,dt + \sigma\,dW$$

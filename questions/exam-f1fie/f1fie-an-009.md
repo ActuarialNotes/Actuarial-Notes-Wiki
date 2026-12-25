@@ -11,13 +11,14 @@ wiki_link:
 answer: "1.33"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e52982fac7b316980be021050a75563ba55ecc0a43d13acaa44a615bd2274d40
-  sources: []
-  open_findings: 0
+  sources:
+    - "IMF Staff Papers - Volume 50, Number 3, 2003 - An Unbiased Appraisal of Purchasing Power Parity by Paul Cashin and C. John McDermott (December 2003), abstract, p.321, note 2, p.322, and section II, sha256:45fa5a349bf0171a211b6d93516f395da709e0465ba757af820bc24f484145c6 — https://imf.org/external/pubs/ft/staffp/2003/03/pdf/cashin.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-009.md
 ---

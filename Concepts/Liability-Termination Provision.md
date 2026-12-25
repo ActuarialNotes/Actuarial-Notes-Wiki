@@ -3,13 +3,16 @@ aliases:
   - Termination Provision
   - Surrender Provision
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d04ea5af58e2acb9a2cca0939c98460a33af5c1d1dc2b5d754180b1249810c8c
-  sources: []
-  open_findings: 0
+  sources:
+    - "IAIS, Liquidity Metrics as an Ancillary Indicator (2022), section on surrender values and Table 4, pp.31-33, sha256:470e7b105d0614868adcdbd029807383f5b045479348b821b029d9ced3761b84 — https://www.iais.org/uploads/2022/11/Level-2-document-Liquidity-Metrics-as-an-ancillary-indicator.pdf"
+    - "IAIS, Application Paper on Liquidity Risk Management (June 2020), sections 3.2 to 3.4, 4, 6 and 7, sha256:63cd8feb0380cad056562e70503ec1b1206d39c258ee7ca761b0044e82b487b9 — https://iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf"
+    - "Surrender Charge | Investor.gov, definition, sha256:49392ccf30771e29d7e3bd023f667319726d1677f52a8129112bdbafd4ce2952 — https://www.investor.gov/introduction-investing/investing-basics/glossary/surrender-charge"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Liability-Termination Provision.md
 ---

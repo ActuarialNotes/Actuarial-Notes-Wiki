@@ -3,12 +3,14 @@ aliases:
   - 2008 Financial Crisis
   - Subprime Mortgage Crisis
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9072397a45cb6f624a7ed4c5ded37ada1070d1b0be7334f743d2bc4263fb4c02
-  sources: []
+  sources:
+    - "Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report (2011), Conclusions, pp.xvii-xxv, and dissenting statements, sha256:4ff588a66237fda69da2e08b162003716a08bce95be2e2fad0ee8c2d2825ae7c — https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf"
+    - "Self-fulfilling Runs: Evidence from the U.S. Life Insurance Industry, abstract and introduction, sha256:98b441d3cb54f498be9215a5cd6564a5d7759ae28f8d68c7c17f707f32ce5feb — https://www.federalreserve.gov/econresdata/feds/2015/files/2015032r1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Global Financial Crisis.md

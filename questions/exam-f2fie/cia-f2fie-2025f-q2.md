@@ -9,14 +9,14 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Equity+Index
-  - Concepts/Performance+Benchmark
+  - Concepts/Investment+Benchmark
 points: 10
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:264020b515db487c9abe94a1beeeef744a1b7eb21bb7670532f9873451d1c264
+  content_hash: sha256:1ab8dc4b5efee4290fd7e8902e6d8418957c51b405cabc7f73f0a2a3f21f413c
   sources: []
   open_findings: 0
   open_critical: 0

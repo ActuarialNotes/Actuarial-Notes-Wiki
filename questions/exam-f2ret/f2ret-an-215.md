@@ -11,11 +11,11 @@ wiki_link:
 answer: "19800"
 points: 1
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:c4e784ce0ffadf74a79136de7549e36af2b3c1f1af0521e775dbab9455a29b1d
+  content_hash: sha256:d387a2ffcc98153ebbe8445d7b5b48b21c8de740a065e53409f5b9f0dfed5d64
   sources:
     - "Ontario, Employment Standards Act, 2000, sections 57, 64 and 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc"
   open_findings: 1
@@ -23,7 +23,7 @@ verification:
   log: .verify/questions/exam-f2ret/f2ret-an-215.md
 ---
 
-An Ontario employee is dismissed after 14 years and 8 months of service, with no gap in employment. Regular pay is \$1,350 for a regular work week. The employer's payroll is \$6 million a year. The employee isn't receiving a pension.
+An Ontario employee is dismissed after 14 years and 8 months of service, with no gap in employment. The employer gave eight weeks of written notice, and the employee worked all of it. The 14 years and 8 months run to the last day worked. Regular pay is \$1,350 for a regular work week. The employer's payroll is \$6 million a year. The employee isn't receiving a pension.
 
 Calculate the minimum severance pay under the *Employment Standards Act, 2000*, in dollars.
 
@@ -36,7 +36,8 @@ Calculate the minimum severance pay under the *Employment Standards Act, 2000*, 
 **Likely wrong entries**
 
 - 18,900 leaves out the 8 months.
-- 10,800 is eight weeks of pay, which is the notice of termination. It is owed as well as severance pay.
+- 10,800 is eight weeks of pay. That is what the employer would owe in lieu of notice, but the notice was worked. Severance pay is separate from it.
+- 19,912.50 adds the notice period to the service. Section 65(4) does this only when the required notice isn't given.
 - 20,250 rounds the service up to 15 years.
 
 Source: [Employment Standards Act, 2000](https://www.ontario.ca/laws/statute/00e41) (Ontario), sections 57, 64 and 65.

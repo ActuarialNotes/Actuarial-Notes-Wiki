@@ -13,12 +13,13 @@ wiki_link:
 answer: "B,C,E"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:24d7826ce0d680f63fdc1e725a3aa7b3aaff3d64077d3ebbddc4e8a89c5a4ece
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:ee839f68fbbe0c0d966c51b06d92d947b8993f935fdc1ecc6632d8e52c89e2d1
+  sources:
+    - "Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 1.3(1)(b) and 3.1(10)(a), (b) and (e), sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-040.md
@@ -29,7 +30,7 @@ A public company's chief executive has the benefits below. Her salary is \$700,0
 Which items must the summary compensation table include as her pay? Select every option that applies.
 
 - A) The premium for the group life and health plan that covers all salaried employees on the same terms
-- B) The cost of an executive medical program open to five officers, worth \$74,000 a year to her
+- B) The cost of an executive medical program open to five officers, which costs the company \$74,000 a year for her
 - C) The premium for a personal life insurance policy that names her estate as beneficiary
 - D) The company's contributions to the Canada Pension Plan for her
 - E) The cost of retiree health insurance that only executives receive

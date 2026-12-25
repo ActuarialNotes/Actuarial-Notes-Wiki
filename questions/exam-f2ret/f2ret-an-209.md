@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Insolvency+Legislation
 points: 9
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:f49cabcab22a428cb24ecb4a2ca00e26ebb1a15365090c2bc47d042fd02674b9
+  content_hash: sha256:91db660ae430a8a1fc4409679d7ce6e58f9d500d5200c82a11bb7d2b18bf8772
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, section 57, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
     - "Sun Indalex Finance, LLC v. United Steelworkers, 2013 SCC 6, judgment as reproduced in a court book of authorities, sha256:3ca6a37e38a34634142dde0338b55d5d91c189cda493f6435d06a7748d2486b3 — https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf"
@@ -79,4 +79,4 @@ Explain why the members may still not collect the full amount.
 - A deemed trust depends on the company having assets. Here it has \$2.4 million of cash and may have other debts.
 - In an insolvency the ranking is set by federal law, which overrides a provincial deemed trust when the two conflict. A court-ordered charge for a rescue loan came first in *Indalex*.
 
-Source: [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), section 57; Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([docket 34308](https://www.scc-csc.ca/cases-dossiers/search-recherche/34308)).
+Source: [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), section 57; Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([judgment, as filed in a court book of authorities](https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf)).

@@ -12,11 +12,11 @@ wiki_link:
 answer: "A, C, D"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:16eef7371b3bd75dc4b68d227e87520aacb971636385403b0024f74ee083ce39
+  content_hash: sha256:3461b14b8419976835bc2cfb8acb78060d49fcfd4ddcdb3b637db8af35350656
   sources:
     - "Justice Canada, Companies' Creditors Arrangement Act, sections 3, 6, 11.02 and 11.2, sha256:196572613194923275cb146ebd1f05db98bfdaf053fbb3593ce69120a98e2d10 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-36.xml"
     - "Sun Indalex Finance, LLC v. United Steelworkers, 2013 SCC 6, judgment as reproduced in a court book of authorities, sha256:3ca6a37e38a34634142dde0338b55d5d91c189cda493f6435d06a7748d2486b3 — https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf"
@@ -44,4 +44,4 @@ An insolvent manufacturer owes \$80 million and administers an underfunded Ontar
 - **B** is wrong. Assets in the pension trust belong to the plan. The employer's creditors have no claim to them.
 - **E** is wrong. Where a federal insolvency statute and a provincial statute conflict, the federal one prevails. In *Indalex* the Supreme Court of Canada put the court-ordered loan ahead of Ontario's deemed trust.
 
-Source: [Companies' Creditors Arrangement Act](https://laws-lois.justice.gc.ca/eng/acts/C-36/), sections 6, 11.02 and 11.2; Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([docket 34308](https://www.scc-csc.ca/cases-dossiers/search-recherche/34308)).
+Source: [Companies' Creditors Arrangement Act](https://laws-lois.justice.gc.ca/eng/acts/C-36/), sections 6, 11.02 and 11.2; Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([judgment, as filed in a court book of authorities](https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf)).

@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e5749f0d5d28f87731cc49c94b49645d29f951ec25865d82d951972a17fd9e91
+  content_hash: sha256:9030229f31fb55113bacf04c8f135c9701c90e5aebc245f9952c88c0a7973caa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -85,7 +85,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A1.2 Univariate random variables**
 >
-> 1. Explain and apply the concepts of [[Random Variable|random variables]], [[Probability|probability]] and [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
+> 1. Explain and apply the concepts of [[Random Variable|random variables]], [[Probability Mass Function (PMF)|probability]] and [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
 > 2. Calculate [[Conditional Probability|conditional probabilities]].
 > 3. Explain and calculate [[Expected Value|expected value]], [[Mode|mode]], [[Median|median]], [[Percentile|percentile]], and [[Moment|higher moments]].
 > 4. Explain and calculate [[Variance|variance]], [[Standard Deviation|standard deviation]], and [[Coefficient of Variation|coefficient of variation]].
@@ -97,7 +97,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Explain and perform calculations concerning [[Joint Probability Function|joint probability]] and [[Joint Probability Density Function|probability density functions]] and [[Joint Cumulative Distribution Function|cumulative distribution functions]].
 > 2. Determine [[Conditional and Marginal Probability Functions|conditional and marginal probability]] and probability density functions and cumulative distribution functions.
 > 3. Calculate [[Moments for Joint Distributions|moments for joint, conditional, and marginal random variables]].
-> 4. Explain and apply [[Moment Generating Function|joint moment-generating functions]].
+> 4. Explain and apply [[Moment Generating Function#Joint moment generating function|joint moment-generating functions]].
 > 5. Calculate [[Variance for Conditional and Marginal Distributions|variance and standard deviation for conditional and marginal probability distributions]].
 > 6. Calculate [[Moments for Joint Distributions|joint moments]], such as the [[Covariance|covariance]] and the [[Correlation Coefficient|correlation coefficient]].
 > 7. Determine the distribution of a [[Transformations of Random Variables|transformation of jointly distributed random variables]].
@@ -450,8 +450,8 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Describe and explain the components of, in particular, the [[Exponential Family|exponential family]] of distributions and [[Link Function|link functions]].
 > 2. Estimate parameters using [[Ordinary Least Squares|least squares]] and [[Maximum Likelihood Estimation|maximum likelihood]].
 > 3. Interpret [[Model Diagnostics|diagnostic tests]] of model fit and assumption checking using both graphical and quantitative methods.
-> 4. Select an appropriate model, including distribution and [[Link Function|link function]], [[Variable Transformation|variable transformations]] and [[Interaction|interactions]], [[Pearson Residual|Pearson’s chi-square statistic]], t and F tests, [[Likelihood Ratio Test|likelihood ratio test]], and [[AIC]] and [[BIC]].
-> 5. Interpret model results with emphasis on using the model to answer the underlying business question.
+> 4. Select an appropriate model, including distribution and [[Link Function|link function]], [[Variable Transformation|variable transformations]] and [[Interaction|interactions]], [[Chi-Square Goodness-of-Fit Test|Pearson’s chi-square statistic]], t and F tests, [[Likelihood Ratio Test|likelihood ratio test]], and [[AIC]] and [[BIC]].
+> 5. [[Generalized Linear Model#Evaluating a rating variable from GLM output|Interpret model results]] with emphasis on using the model to answer the underlying business question.
 > 6. Calculate and interpret [[Fitted Values|predicted values]], [[Confidence Interval|confidence]], and [[Prediction Interval|prediction intervals]].
 > 7. Understand how approaches may differ compared to using an [[Ordinary Least Squares|ordinary least squares]] model, including [[Regularization|lasso, ridge regression]], and [[K-Nearest Neighbors|k-nearest neighbors]] (KNN).
 > 8. Implement [[Ordinary Least Squares|ordinary least squares regression]] in a [[Statistical Software|coding language]] and understand model assumptions.
@@ -468,7 +468,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 2. Evaluate models developed using the [[Extended Linear Model|extended linear model]] approach.
 > 3. Understand the algorithms behind the numerical solutions for the different forms of the [[Extended Linear Model|extended linear model]] family to enable interpretation of output from the [[Statistical Software|statistical software]] employed in modelling and to make appropriate modelling choices when selecting modelling options.
 > 4. Understand and be able to select the appropriate [[Model Structure|model structure]] for an [[Extended Linear Model|extended linear model]] given the behavior of the dataset to be modelled.
-> 5. Identify the advantages and limitations of modelling techniques.
+> 5. Identify the [[Model Selection#Choosing the model family|advantages and limitations of modelling techniques]].
 >
 > **A5.4 Linear mixed models**
 >
@@ -481,7 +481,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Evaluate the different options available when creating and using [[Bayesian Estimation|Bayesian models]] for a given modelling assignment.
 > 2. Understand how to set up a Bayesian [[Markov Chain Monte Carlo|Markov chain Monte Carlo]] (MCMC) model and evaluate how a given set of design choices affects the results of a model.
 > 3. Understand Bayesian computation, how [[Markov Chain Monte Carlo|MCMC methods]] are used, and how to evaluate model performance.
-> 4. Interpret and calculate [[MCMC Diagnostics|diagnostics of simulation performance]] to evaluate when a given modelling approach should be used.
+> 4. Interpret and calculate [[Markov Chain Monte Carlo#Convergence checks|diagnostics of simulation performance]] to evaluate when a given modelling approach should be used.
 > 5. Understand how to apply model checking, evaluation, comparison, and expansion techniques as an aid to interpreting and evaluating [[Model Diagnostics|model diagnostics]].
 >
 > **A5.6 Time-series models**
@@ -500,7 +500,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > **A5.8 Decision trees**
 >
 > 1. Explain the purpose and uses of [[Decision Tree|decision trees]].
-> 2. Explain and interpret [[Decision Tree|decision trees]] considering [[Regression Tree|regression trees]] and [[Recursive Binary Splitting|recursive binary splitting]].
+> 2. Explain and interpret [[Decision Tree|decision trees]] considering [[Regression Tree|regression trees]] and [[Decision Tree#Recursive binary splitting|recursive binary splitting]].
 > 3. Explain and interpret [[Bagging|bagging]], [[Boosting|boosting]], and [[Random Forest|random forests]].
 > 4. Explain and interpret [[Classification Tree|classification trees]], their construction, [[Gini Index|Gini index]], and [[Entropy|entropy]].
 > 5. Compare [[Decision Tree|decision trees]] to linear models.
@@ -520,15 +520,15 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A5.10 Predictive analytics problem definition and tools**
 >
-> 1. Understand the different types of [[Predictive Analytics|predictive modelling]] problems.
+> 1. Understand the different types of [[Statistical Learning|predictive modelling]] problems.
 > 2. Write and execute basic commands in R using RStudio or other [[Statistical Software|coding languages]].
 > 3. Translate a vague question into one that can be analyzed with statistics and [[Predictive Analytics|predictive analytics]] to solve a business problem.
-> 4. Consider factors such as available data and technology, significance of business impact, and implementation challenges to [[Problem Definition|define the problem]]
+> 4. Consider factors such as available data and technology, significance of business impact, and implementation challenges to [[Predictive Analytics#The modeling workflow|define the problem]]
 >
 > **A5.11 Data types, exploration, and visualization**
 >
 > 1. Identify [[Structured Data|structured]], [[Unstructured Data|unstructured]], and semi-structured data.
-> 2. Identify the [[Data Types|types of variables]] and terminology used in [[Predictive Analytics|predictive modelling]].
+> 2. Identify the [[Data Types|types of variables]] and terminology used in predictive modelling.
 > 3. Understand basic methods of handling [[Missing Data|missing data]].
 > 4. Implement effective [[Data Design|data design]] with respect to time frame, sampling, and granularity.
 > 5. Apply [[Univariate Plot|univariate]] and [[Bivariate Data Exploration|bivariate data exploration]] techniques.
@@ -545,8 +545,8 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 >
 > **A5.13 Communication in predictive analytics**
 >
-> 1. Develop and justify a recommended analytics solution.
-> 2. Communicate in a clear and straightforward manner using common language that is appropriate for the [[Audience|intended audience]].
+> 1. Develop and [[Business Case|justify a recommended analytics solution]].
+> 2. Communicate in a clear and straightforward manner using common language that is appropriate for the [[Actuarial Communication#Communicating to a non-technical audience|intended audience]].
 > 3. Structure a [[Actuarial Communication|report]] in an effective manner.
 > 4. Follow [[Standards of Practice|standards of practice]] for [[Actuarial Communication|actuarial communication]].
 

@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Confidence+Interval
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e336c6ac243b2c48f8c6687d37d9141f806c3083a75b856b986dab256d63c00c
-  sources: []
-  open_findings: 0
+  sources:
+    - "1.3.5.2. Confidence Limits for the Mean, definition of the confidence interval, sha256:29730923d203905a9a43748273cf792892562cb0f26fc7ce804f6c008a86b5e9 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+    - "Ahn and Fessler, Standard Errors of Mean, Variance, and Standard Deviation Estimators (2003), sections II.A and II.C, sha256:7fb5078a3d363483831fcd77e56fd000e8802af934e9e5cba9af75e41e848585 — https://web.eecs.umich.edu/~fessler/papers/files/tr/stderr.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-020.md
 ---

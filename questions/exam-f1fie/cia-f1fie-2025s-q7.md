@@ -14,13 +14,14 @@ wiki_link:
   - Concepts/Interest+Rate+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:50e162f77b45e83b58cbdd1bf3a0721e1e8b3f66e63e3c947ed68a21aca6bc81
-  sources: []
-  open_findings: 0
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.13; sample solutions p.11; sample solutions workbook, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q7.md
 ---

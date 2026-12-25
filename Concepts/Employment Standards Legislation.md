@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:b565c5997e524053fb5332c91eefa75818a61a3ff74a9d15f9921092276a3bdd
+  content_hash: sha256:ab73dc3370db24138776b552f445a3b570f9326e484b085ee568071a5cad4e1d
   sources:
     - "Ontario, Employment Standards Act, 2000, sections 44, 51, 57 to 61, 64 and 65, sha256:778af7afb2a5795741241465362d85cb2180d20c2967ae860f03999968f6e5ac — https://www.ontario.ca/laws/docs/00e41_e.doc"
     - "Ontario, O. Reg. 288/01, sections 3 and 9, sha256:c579ad78be8c61e4e47819dbc2ec2a2fed20566270cf3ba37a57efdcf355ca91 — https://www.ontario.ca/laws/docs/010288_e.doc"
@@ -37,13 +37,15 @@ Severance pay is separate from notice. An employee with at least five years of s
 - $W$ is regular pay for a regular week.
 - $Y$ is completed years of service, and $m$ is the completed months in the last part year.
 
+If the employer doesn't give the required notice, service is counted as if the employee had stayed until the notice would have ended. Pay in lieu of notice can therefore add to severance pay.
+
 > [!example]- What minimum notice and severance does this employee get? {Example}
-> An Ontario employee is let go after 11 years and 6 months of service. Regular pay is $\$1{,}200$ a week, and the employer's payroll is $\$9$ million. It isn't a mass layoff.
+> An Ontario employee is let go after exactly 11 years and 6 months of service. Regular pay is $\$1{,}200$ a week, and the employer's payroll is $\$9$ million. It isn't a mass layoff.
 >
 > > [!answer]-
 > > - Notice is eight weeks, or $8 \times 1{,}200 = \$9{,}600$ in lieu.
-> > - Severance pay is $1{,}200 \times 11.5 = \$13{,}800$, since 11.5 is below the limit of 26.
-> > - If the notice is paid in lieu, the employer still makes its pension contributions for the eight weeks.
+> > - If the notice is paid in lieu, eight more weeks count as service, which is one more completed month. Severance pay is $1{,}200 \times (11 + 7/12) = \$13{,}900$. The employer also makes its pension contributions for the eight weeks.
+> > - If the notice was worked, and the 11 years and 6 months include it, severance pay is $1{,}200 \times 11.5 = \$13{,}800$.
 
 An employee who leaves with an actuarially unreduced pension can lose severance pay for the service counted in that pension.
 

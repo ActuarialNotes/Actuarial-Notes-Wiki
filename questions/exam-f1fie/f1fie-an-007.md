@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Convexity
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:92e6b76d5ee8a945b92e163228a7125ac45dd35dbbea3b1dc57bb9c8a98d986f
-  sources: []
+  sources:
+    - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-007.md

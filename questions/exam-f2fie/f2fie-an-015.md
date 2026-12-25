@@ -1,0 +1,34 @@
+---
+id: "f2fie-an-015"
+exam: "Exam F2FIE"
+topic: "Conceptual Framework for Financial Reporting"
+learning_objective: "Financial reporting"
+difficulty: medium
+type: multiple-choice
+bloom: apply
+wiki_link:
+  - Concepts/Conceptual+Framework+for+Financial+Reporting
+answer: "D"
+points: 2
+---
+
+Under the definitions in the International Accounting Standards Board's 2018 *Conceptual Framework*, which of these items is a **liability** of a life insurer at December 31?
+
+- A) The cost of a computer system that the board has decided to buy in March.
+- B) Commissions that it expects to pay on policies it hopes to sell next year.
+- C) A possible fall in the value of its real estate during the coming year.
+- D) A bonus to staff for the year just ended, paid by custom each February, so that staff rely on it.
+- E) The money that its shareholders paid for their shares.
+
+## Explanation
+
+A liability is a present obligation to transfer an economic resource as a result of past events. An obligation is a duty that the entity has no practical ability to avoid, and it can come from customary practice as well as from a contract. The staff have done the work, and the insurer can't in practice act against its own custom. The answer is **D**.
+
+**Why not the others**
+
+- **A** — A decision by the board can be reversed. There is no obligation until there is a contract, and usually until the supplier has delivered.
+- **B** — The event that creates the duty, a sale, hasn't happened.
+- **C** — A future loss isn't an obligation to anyone. It would be an expense when it occurs.
+- **E** — This is equity, the owners' share of what is left after liabilities.
+
+Source: IFRS Foundation, [*Conceptual Framework for Financial Reporting: Project Summary*](https://www.ifrs.org/content/dam/ifrs/project/conceptual-framework/fact-sheet-project-summary-and-feedback-statement/conceptual-framework-project-summary.pdf) (March 2018), chapter 4.

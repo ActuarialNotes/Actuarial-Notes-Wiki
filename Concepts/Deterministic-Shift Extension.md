@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:de25e52ba3e5db12fa8613f5f72e71632c5c5507f218d9c344488910d809296b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Deterministic-Shift Extension.md
+---
+
 A **Deterministic-Shift Extension** is a way of making a short-rate model fit today's [[Yield Curve|yield curve]] by adding a known function of time to its short rate. The short rate becomes
 
 > $$r_t = x_t + \varphi(t)$$

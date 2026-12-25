@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:156af170360e1238b8cf2e548f2ca6523bbee57804d1b3751c111211eccad377
+  content_hash: sha256:a6f3879ca32f3b8075b6e58ec08ae52150b05616e5cb849d1bd13eca665189a8
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, sections 8, 22 and 24, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
     - "Justice Canada, Pension Benefits Standards Act, 1985, sections 7, 7.1 and 7.2, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
@@ -38,7 +38,7 @@ The administrator is a different role from the [[Plan Sponsor|sponsor]], who dec
 A **board of trustees** holds the pension fund in trust and administers the plan as a group. It is the usual administrator of a multi-employer plan set up by collective agreements, because no single employer could speak for all the others.
 
 - In Ontario, at least half of the trustees of a multi-employer plan must represent the members.
-- Under the federal act, a multi-employer plan under a collective agreement is run by a board of trustees or a similar body with member representatives.
+- Under the federal act, a multi-employer plan under a collective agreement is run by a board of trustees or a similar body set up under the plan or the agreement.
 - A trustee nominated by a union or an employer owes the duty to all of the plan's members, and not to whoever made the nomination.
 
 ## Pension committee

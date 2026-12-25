@@ -3,13 +3,16 @@ aliases:
   - Yield Spread
   - Z-Spread
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:90155da69b7e8d24c061744af2baf7f8ea508693c5ceff48008d520745367541
-  sources: []
-  open_findings: 0
+  sources:
+    - "CFA Digest (August 2007), summary of Ben Dor et al., DTS (Duration Times Spread), pp.20-22, sha256:f7fe71279c5024d2f00d65df2312234c9058463570abd88e3778adf4b77bfb68 — https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf"
+    - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), trade mechanics of the CDS-bond basis, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
+    - "Brummelhuis and Luo, CDS Rate Construction Methods by Machine Learning Techniques, p.3, sha256:d4c01a49b2de852ed034c54a460a420a67444b1c73ba0b73d2a0561c28dc3b70 — https://arxiv.org/pdf/1705.06899"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Credit Spread.md
 ---

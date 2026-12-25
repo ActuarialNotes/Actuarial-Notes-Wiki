@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:bd18d03031cf67594d8c0236b248622b4ca30311b369727405c60859a9191e49
-  sources: []
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.4-5; sample solutions p.6, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
+    - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), title page and abstract, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q2.md

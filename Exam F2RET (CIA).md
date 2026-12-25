@@ -5,11 +5,11 @@ syllabus:
   source_sha256: 346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150
   extracted_at: 2026-10-19
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:8f423864619453eeb078460cb1af668684824a4da11c2bcd37e666287309fa70
+  content_hash: sha256:30668f05739ead906dd2c9df0359f47383893f807692952a7de20e426fe11843
   sources:
     - "CIA, FCIA Syllabus, Retirement benefits track (2024), pages 3 and 9 to 11, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023"
   open_findings: 1
@@ -46,7 +46,7 @@ verification:
 
 > [!example]- Accounting standards {30%}
 >
-> 1. Recognize, define, calculate, and interpret financial-statement components: [[Balance Sheet|balance sheet]]/[[Income Statement|profit-and-loss statement]]/changes in [[Comprehensive Income|other comprehensive income]]/[[Notes to Financial Statements|notes to financial statements]]. (B3)
+> 1. Recognize, define, calculate, and interpret financial-statement components: [[Balance Sheet#An ordinary company's balance sheet|balance sheet]]/[[Income Statement#Statements of a simple company|profit-and-loss statement]]/changes in [[Comprehensive Income|other comprehensive income]]/[[Notes to Financial Statements#An ordinary company's notes|notes to financial statements]]. (B3)
 > 2. Compare and contrast applicable [[Accounting Standards|accounting standards]]. (B4)
 > 3. Evaluate recognition of [[Defined Benefit Obligation|liability]]/[[Pension Accounting|accounting expense]]. (C5)
 > 4. Apply [[Actuarial Cost Method|actuarial cost methods]]. (C3)

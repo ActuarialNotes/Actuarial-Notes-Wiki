@@ -1,10 +1,10 @@
 ---
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:bad1ae60762a9e598cde60ac8d12882be177bcfe2579199a31386ac6c18bc46d
+  content_hash: sha256:6e8fd78ea4793564244f096e6862911c078883c570a54392a7450f4fabbb5249
   sources:
     - "World Health Organization, Private Medical Insurance in the United Kingdom, corporate market, experience rating and hospital networks, sha256:f47242b682a8f1c3fef426e9dd9afde7f313b74a27de656b5f30e0ce92c570a5 — https://iris.who.int/server/api/core/bitstreams/f4968fff-2246-471f-9117-1f0a9d01321b/content"
     - "NITI Aayog, Health Insurance for India's Missing Middle (2021), pages 27 to 34, sha256:e9aa3407fe96bb60402cf08623b664aed08daa482c485543f23cce86cb276dc1 — https://www.niti.gov.in/sites/default/files/2021-10/HealthInsurance-forIndiasMissingMiddle_28-10-2021.pdf"
@@ -16,7 +16,7 @@ verification:
 
 A **Stakeholder** is a person or group with an interest in a company. A company's stakeholders do not always share the same objectives, and those differences shape the decisions the company makes.
 
-An insurer's stakeholders, and what each wants from its [[Capital|capital]], are:
+Robert Painter and Dan Isaac's paper [[A Multi-Stakeholder Approach to Capital Adequacy (Conning Research)|A Multi-Stakeholder Approach to Capital Adequacy]] describes an insurer's stakeholders, and what each wants from its [[Capital|capital]]:
 
 1. **[[Policyholder|Policyholders]]** want enough capital to be fully protected if there is a loss. They are less concerned with whether the capital is used efficiently.
 2. **Regulators** are concerned first with policyholders. They want rates to be affordable and claims to be paid in full, and they set the minimum capital needed to keep operating.
@@ -32,7 +32,7 @@ An insurer's stakeholders, and what each wants from its [[Capital|capital]], are
 
 ## Company structure
 
-Which stakeholders a company must satisfy depends on how it is organized. A stock insurer is owned by shareholders and must meet their needs. A mutual insurer is owned by its policyholders and has no shareholders to satisfy.
+Which stakeholders a company must satisfy depends on how it is organized. A stock insurer is owned by shareholders and must meet their needs. A mutual insurer has no shareholders to satisfy.
 
 > [!example]- A stock insurer and a mutual insurer are deciding how much capital to hold. Which stakeholder does only the stock insurer have to satisfy? {Example}
 > - The stock insurer must satisfy its shareholders, who want a high return on capital.
@@ -41,6 +41,8 @@ Which stakeholders a company must satisfy depends on how it is organized. A stoc
 ## Stakeholders in a decision
 
 A decision is better when the stakeholders it affects are part of it. The SOA's [[Decision-Making#Decision-making in a team|Integrated Decision-Making Process]] starts by enlisting them, and ends its Make Decision stage with a shared decision that best meets the needs of all of them. An actuary also reports results to stakeholders outside the profession. Unpaid claim estimates, for example, go to internal management, investors and regulators, who each rely on them for different decisions. This is [[Stakeholder Reporting|stakeholder reporting]].
+
+The stages are in the SOA's [module objectives for Decision Making and Communication](https://www.soa.org/globalassets/assets/files/edu/dmac-objectives.pdf). The readers of a claim estimate are in Friedland's [Estimating Unpaid Claims Using Basic Techniques](https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf), chapter 1.
 
 ## Stakeholders in health care systems
 

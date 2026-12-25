@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Plan+Administrator
 points: 12
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:6f7c0420e0e9960be35e312430fe94bc9328cd7d29eaf86d8e838a6c20e42d26
+  content_hash: sha256:667d3dd99fb9218ad0459def3630d562e5189d58f267f4a5a865667660e545a1
   sources:
     - "Sun Indalex Finance, LLC v. United Steelworkers, 2013 SCC 6, judgment as reproduced in a court book of authorities, sha256:3ca6a37e38a34634142dde0338b55d5d91c189cda493f6435d06a7748d2486b3 — https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf"
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, sections 22 and 57, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
@@ -83,4 +83,4 @@ A member says that the breach should put the members ahead of the lender. How di
 
 It refused. The majority wouldn't impose a constructive trust in the members' favour, so the lender kept its place. A breach of duty by the employer didn't give the members a claim to assets promised to a third party that had lent the money.
 
-Source: Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([docket 34308](https://www.scc-csc.ca/cases-dossiers/search-recherche/34308)); [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), sections 22 and 57.
+Source: Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([judgment, as filed in a court book of authorities](https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf)); [Pension Benefits Act](https://www.ontario.ca/laws/statute/90p08) (Ontario), sections 22 and 57.

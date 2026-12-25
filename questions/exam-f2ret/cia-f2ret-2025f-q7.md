@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Plan+Administrator
 points: 8
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:e163d2aec9fd3ba38a083c82d9da304c6021f565b7d9fb255f630077f2e5eca5
+  content_hash: sha256:23ec9afcfeed18ce350bce91120febc05ae43cef8c51515aa9012e6578e30045
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 14-15, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 12-13, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
@@ -152,6 +152,7 @@ return because was expecting 392k of interest income
 > - Half a year of interest is added to the plan amendment (367,290 instead of 360,000). Interest from July 1 can be argued for, but it would be net interest and not part of the amendment's cost.
 > - Without these additions the cost in profit or loss is 990,000 + 360,000 + 546,750 - 492,075 = \$1,404,675.
 > - The answers don't agree with each other. The closing liability of \$1,176,750 in (iii) is right, and it follows from \$1,404,675. With \$1,452,060 it would be \$1,224,135.
+> - In (ii), 392k should be 492k. The expected interest income is \$492,075, as the participant's own working shows.
 
 ## Part d (1 point)
 

@@ -27,3 +27,22 @@ created: 2026-12-25
 - proposed_action: Replace the sentence with one that says the consolidation was still listed as current on that date.
 - applied: false
 - fingerprint: 3ad001d7e64d
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The sentence now says the consolidation was still listed as current on December 25, 2026. The commission's page, read again that day, lists it so.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: medium
+- checks_run: The changed sentence, against the commission's page. Both examples recalculated. The rest hasn't changed since the last pass.
+- sources_checked: Alberta Securities Commission, instrument page for National Instrument 51-102, read December 25, 2026 — https://asc.ca/securities-law-and-policy/regulatory-instruments/51-102; Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 1.2, 1.3 and 3.1, sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf

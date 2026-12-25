@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:a125f4c7a5b4565affc09e6d5fa460273127cdb1e563a6362b6dbb3d27e2fa58
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:d3218ece28b76571ccc2e576ea6fbc984a14e6d4ea59dab2e6bcd9ca58948049
   sources:
-    - "IFRIC 14, paragraphs 7 to 24, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
-  open_findings: 1
+    - "IFRIC 14, paragraphs 7 to 24, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/IFRIC 14.md
 ---
@@ -80,4 +80,4 @@ Contributions required to fix a past shortfall normally add no liability, becaus
 > > - The net liability is $100 + 80 = 180$. Paying 300 then takes it to an asset of 120, with no gain or loss on the payment.
 
 > [!trap] Comparing the funding deficit with the accounting surplus
-> A plan can be in deficit for [[Funding|funding]] and in surplus under IAS 19, because the two use different assumptions. IFRIC 14 applies in exactly that case. A funding deficit doesn't mean the asset is zero, and an accounting surplus doesn't mean it can all be recorded.
+> A plan can be in deficit for [[Funding|funding]] and in surplus under IAS 19, because the two use different assumptions. IFRIC 14 matters most in that case. A funding deficit doesn't mean the asset is zero, and an accounting surplus doesn't mean it can all be recorded.

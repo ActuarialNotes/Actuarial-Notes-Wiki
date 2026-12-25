@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:314aff773a2df797439a16b5c38fdaf894f5d6dd4b80a503c8015e7bd976e1cc
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Two-Factor Gaussian Model.md
+---
+
 The **Two-Factor Gaussian Model**, written G2++, is a short-rate model that adds two correlated, normally distributed factors and a shift that fits today's [[Yield Curve|yield curve]]. The short rate is
 
 > $$r_t = x_t + y_t + \varphi(t)$$

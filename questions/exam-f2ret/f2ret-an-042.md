@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Executive+Compensation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:00a89c771ca0aa8c1fbee707b57589dd886c39453f616a04ccfd4bcb6f741d92
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:3dbe3fd66b0c19c251018afb4c14e93140fc5cad5d14d6c453323688f5c23d5e
+  sources:
+    - "CLHIA, Guideline G3, Group Life and Group Health Insurance (2026), section 6, sha256:b46dd5b40d8563d3714f1d67fc08ea058cae69056d8670a2e8d6eda440f1cd43 — https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/2026-G3-Guideline-EN-Public.pdf"
+    - "Québec, Regulation under the Insurers Act (CQLR, c. A-32.1, r. 1), section 62, sha256:260414b8993d7094cae878b78d68d8124f1db7d4a55ea4f2a671416a1be385d1 — https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-042.md
@@ -59,10 +61,10 @@ The company's lawyer says that the promise costs nothing more than 18 months of 
 
 **Sample answer**
 
-The lawyer is wrong. The promise binds the company, and the group policy binds the insurer. The policy covers active employees only, so the insurer doesn't have to extend it. If she dies in the 18 months, her family may claim the missing insurance from the company. The company would then be carrying up to \$1,000,000 of life insurance itself, on someone who isn't well.
+The lawyer is wrong. The promise binds the company, and the group policy binds the insurer. The policy covers active employees only, so the insurer doesn't have to extend it. If she dies in the 18 months, her family may claim the missing insurance from the company. The company would then be carrying up to \$1,000,000 of life insurance itself, on someone who isn't well. The same gap can arise for disability and health cover.
 
 The company should act now. It can ask the insurer to agree in writing to continue the cover, and tell her about the 31-day limit for conversion.
 
-A better promise covers only what the insurer agrees to continue, or pays cash in place of the benefits, with a stated amount and an end date.
+A better promise covers only what the insurer agrees to continue, or pays cash in place of the benefits, with a stated amount and an end date. Other sound recommendations earn credit.
 
 Source: CLHIA, [Guideline G3](https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/2026-G3-Guideline-EN-Public.pdf), section 6; Québec, [Regulation under the Insurers Act](https://www.legisquebec.gouv.qc.ca/en/document/cr/A-32.1,%20r.%201), section 62; Actuarial Notes, *Group Insurance*. Part c is reasoning from the terms given.

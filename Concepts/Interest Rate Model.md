@@ -3,13 +3,14 @@ aliases:
   - Short-Rate Model
   - Term Structure Model
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:021a95beba40276819a4c16d1e3e1d6fe61dac0c578e3af677aab781589142c7
-  sources: []
-  open_findings: 0
+  sources:
+    - "Short Rates and Bond Pricing (Chapter 17) - Introduction to Stochastic Finance with Market Examples, sections 17.1 and 17.4, Proposition 17.2, sha256:3ff44894bcc442a707b359681391a7bccbec41a3a56236e49d1f248bae550cf4 — https://personal.ntu.edu.sg/nprivault/MA5182/short-rates-bond-pricing.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Interest Rate Model.md
 ---

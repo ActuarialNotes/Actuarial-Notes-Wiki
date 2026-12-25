@@ -13,11 +13,11 @@ wiki_link:
 answer: "1-B, 2-E, 3-D, 4-A, 5-C"
 points: 1
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:96bbf4de3da205fd416b144c375cfd3a9fe5ad7d6a7b6464d5fd88e2002cfa47
+  content_hash: sha256:916577410b41bafc61ac360d4b08ad76f43008dbef3cd066735b39ddb027b0c8
   sources:
     - "Osgoode Hall Law School, Buschau v Rogers Communication, sha256:8be1de210076cc4b000ddde28087f0aaddacd99025a298734192088c5bed0549 — https://yorku.ca/osgoode/thecourt/2007/01/15/buschau-v-rogers-communication"
     - "Surplus Distribution on the Partial Wind-Up of a Pension Plan (Mondaq), on Monsanto, 2004 SCC 54, sha256:394f599890786c160a846b8c8f6078aba2a824190faeb2d942c6b9965bf16b4f — https://www.mondaq.com/canada/workforce-management/27835/surplus-distribution-on-the-partial-wind-up-of-a-pension-plan"
@@ -56,4 +56,4 @@ Match each decision of the Supreme Court of Canada with the point it is known fo
 - **Item 4 – A.** The original plan didn't have to send part of its surplus to the buyer's plan with them.
 - **Item 5 – C.** The order was made under a federal statute, which prevailed over the provincial deemed trust.
 
-Source: Osgoode Hall Law School, [Buschau v Rogers Communication](https://yorku.ca/osgoode/thecourt/2007/01/15/buschau-v-rogers-communication), on *Schmidt v. Air Products* and *Buschau v. Rogers*; Supreme Court of Canada, *Monsanto Canada Inc. v. Ontario (Superintendent of Financial Services)*, 2004 SCC 54, as described in [Surplus Distribution on the Partial Wind-Up of a Pension Plan](https://www.mondaq.com/canada/workforce-management/27835/surplus-distribution-on-the-partial-wind-up-of-a-pension-plan); Supreme Court of Canada, *Burke v. Hudson's Bay Co.*, 2010 SCC 34 ([docket 32789](https://www.scc-csc.ca/cases-dossiers/search-recherche/32789)); Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([docket 34308](https://www.scc-csc.ca/cases-dossiers/search-recherche/34308)).
+Source: Osgoode Hall Law School, [Buschau v Rogers Communication](https://yorku.ca/osgoode/thecourt/2007/01/15/buschau-v-rogers-communication), on *Schmidt v. Air Products* and *Buschau v. Rogers*; Supreme Court of Canada, *Monsanto Canada Inc. v. Ontario (Superintendent of Financial Services)*, 2004 SCC 54, as described in [Surplus Distribution on the Partial Wind-Up of a Pension Plan](https://www.mondaq.com/canada/workforce-management/27835/surplus-distribution-on-the-partial-wind-up-of-a-pension-plan); Supreme Court of Canada, *Burke v. Hudson's Bay Co.*, 2010 SCC 34 ([judgment, as filed in a court book of authorities](https://kmlaw.ca/wp-content/uploads/2021/07/Book-of-Authorities.pdf), tab 7); Supreme Court of Canada, *Sun Indalex Finance, LLC v. United Steelworkers*, 2013 SCC 6 ([judgment, as filed in a court book of authorities](https://rsmcanada.com/content/dam/rsm/restructuring/vonc/book-of-authorities-fsco-aug-25-tab-10.pdf)).

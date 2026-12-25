@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Stochastic+Differential+Equation
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:855419cb621703c2d74c46d07870e5ad081e5c0c8e3f743c2e89f76e3a7b79f3
-  sources: []
+  sources:
+    - "Black-Scholes Pricing and Hedging (Chapter 6) - Introduction to Stochastic Finance with Market Examples, Proposition 6.1, sha256:167696a4bbddc0a46390bb60e20e70fa3912df0a1ff520012d1405561eba3b38 — https://personal.ntu.edu.sg/nprivault/MA5182/black-scholes-pde.pdf"
+    - "Martingale Approach to Pricing and Hedging (Chapter 7) - Introduction to Stochastic Finance with Market Examples, section 7.4, equations 7.21-7.25, sha256:2d96693eb19e6e0959f8df0d08fc07b916aca56ca5377ad5f3ee3f602503f0f6 — https://personal.ntu.edu.sg/nprivault/MA5182/martingale-pricing-hedging.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-004.md

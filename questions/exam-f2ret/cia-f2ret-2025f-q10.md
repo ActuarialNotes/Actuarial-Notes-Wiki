@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Defined+Benefit+Obligation
 points: 10
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:8769dcd24d02e116b4e210f6320e07763ad2bfed054f9e56dcc4268853676714
+  content_hash: sha256:5b2cdbb4bf7af907184df18c7e9fe01cb48c5850d3b2f2e5b1f43fd835159dc5
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 18-19, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 16, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
@@ -50,6 +50,25 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(ii)** No solutions deemed sufficient were available.
 
 **(iii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**(i) Challenges**
+
+- **Few bonds exist.** Canada has a reasonably deep market in Aa corporate bonds with short and medium terms, but few or none with more than 10 years to run. On the one source the note cites, none of a useful size remained by late 2020. A curve built on so few points depends on judgment.
+- **The prices are less reliable.** Bonds that rarely trade are often priced from similar bonds. In volatile markets that works badly, and the gap between bid and ask prices widens. Rating agencies can also disagree on whether a bond is Aa.
+
+**(ii) Rationales for provincial bonds**
+
+- **The market is deep at every maturity.** Aa provincial bonds supply data beyond 10 years, where corporate bonds don't.
+- **They are high quality and in Canadian dollars.** They match the currency of the benefits. Their yields are expected to sit below Aa corporate yields, so a spread can be added for the extra corporate risk.
+
+**(iii) Consequences of the second revision**
+
+- **The long end of the curve is built differently.** The note recommends using A corporate bonds as well as Aa provincial bonds to set the spread. This holds the Aa curve between the two. Under the earlier method, the Aa curve rose above the A curve in March 2020. In such a market the new method gives lower long yields, and so a larger obligation.
+- **One curve is published each month.** The CIA arranged for Fiera Capital to publish a spot curve on this basis. Actuaries save the work of building their own, and results become easier to compare. An actuary who uses the curve still has to judge whether it is suitable for the plan.
+
+Sources: [CIA, Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (second revision, December 2020)](https://www.cia-ica.ca/publications/220174e/), sections 3, 5, 6, 8, 10 and 11.
 
 ## Part b (3 points)
 

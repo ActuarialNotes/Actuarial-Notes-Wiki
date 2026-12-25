@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:a364e321c2e96f451614a42be5e137049b5cfb6da14ebdfdc59f70e84eb468aa
+  content_hash: sha256:02b8e0b81d683aa11670ada7da50a609d80e723c7cc2cd7beb63259427956487
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, section 22, sha256:62ea1c41c5ce6c8a10ef94c938ce4b51ee6fd8860aa9c786c2444efba88a4751 — https://www.ontario.ca/laws/docs/90p08_e.doc"
     - "Justice Canada, Pension Benefits Standards Act, 1985, sections 8(4) to 8(10), sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
@@ -47,7 +47,7 @@ An employer that administers its own plan has an interest in lower contributions
 - making sure that the members have independent representation
 - having someone else administer the plan while the conflict lasts.
 
-Under the federal act, an administrator with a material conflict must end it or resign within 90 days. An employer that is the administrator must instead declare it to the pension council or the members within 30 days, and act in the members' best interests.
+Under the federal act, a member of the board of trustees or pension committee with a material conflict must end it or resign within 90 days. An employer that is the administrator must instead declare it to the pension council or the members within 30 days, and act in the members' best interests.
 
 ## Financial interest and other goals
 

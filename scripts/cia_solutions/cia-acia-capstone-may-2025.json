@@ -11,7 +11,7 @@
   "partial": true,
   "why": "The CIA published no answer to (ii).",
   "solver": "capstone_2025_q4a",
-  "md": "**(ii)**\n\nTo: Amanda\n\nDrivers with higher credit scores have smaller claims, with the other predictors held constant. Each extra point lowers the expected claim by about {one:.2f}%, and {many} points by about {hundred:.0f}%. The effect is highly significant (p-value below 0.001).\n\n*Where the figures come from: the model is for the log of the claim, so a coefficient b multiplies the claim by e^b for each point. The output in (i) gives b = {b} for Credit.score.*"
+  "md": "**(ii)**\n\nTo: Amanda\n\nDrivers with higher credit scores have smaller claims, with the other predictors held constant. Each extra point lowers the expected claim by about {one:.2f}%, and {many} points by about {hundred:.0f}%. The output gives strong evidence that this effect isn't chance.\n\n*Where the figures come from: the model is for the log of the claim, so a coefficient b multiplies the claim by e^b for each point. The output in (i) gives b = {b} for Credit.score.*"
  },
  "q5a": {
   "reviewed": false,

@@ -11,13 +11,14 @@ wiki_link:
 answer: "5.11"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f2bebd1d39cbca8b697ad17a3fcf7621d0d96ad63f80a8ce91fb7283b5f6330c
-  sources: []
-  open_findings: 0
+  sources:
+    - "Surrender Charge | Investor.gov, definition, sha256:49392ccf30771e29d7e3bd023f667319726d1677f52a8129112bdbafd4ce2952 — https://www.investor.gov/introduction-investing/investing-basics/glossary/surrender-charge"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-018.md
 ---

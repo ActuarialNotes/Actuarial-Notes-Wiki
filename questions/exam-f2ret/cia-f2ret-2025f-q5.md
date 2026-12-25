@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Prepayment+Risk
 points: 9
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:7ca1847835a2a790727052ad5daaf9ca6e7a8a19e50d6ebfdf2de9d4939b7a5c
+  content_hash: sha256:d5f623b7457fea27379d23caf6d2c44614f118da4cb99ddab3324fcc0d4ec722
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 10-11, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 9-10, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
@@ -148,3 +148,25 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(ii)** No solutions deemed sufficient were available.
 
 **(iii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+An MBS passes on the payments of a pool of mortgages. The borrowers can usually repay early, so the investor has in effect sold them an option.
+
+**(i) Volatility risk** is the risk that a change in the volatility of interest rates changes a security's value.
+
+- Higher volatility makes the borrowers' option to repay worth more.
+- An MBS is worth a bond without that option, less the option. Its price therefore falls when volatility rises, even if the level of rates is the same.
+- The pension liability has no such option, so nothing on the other side offsets the loss.
+
+**(ii) Prepayment risk** is the risk that borrowers repay sooner than expected.
+
+- They do this mostly when rates fall, because they can refinance at a lower rate. The fund gets its principal back early and must reinvest at the lower rate.
+- When rates rise, borrowers repay more slowly, and the fund is left with a low rate for longer. This is called extension risk.
+- For plan B it works in the wrong direction both ways. When rates fall, the PBO rises by a lot because its duration is long, while the MBS gains little and its duration shortens. When rates rise, the MBS lengthens and loses more.
+- The student's suggestion is therefore weak. Long bonds without an early repayment option match the liability better.
+
+**(iii) Measures**
+
+- **Volatility risk: vega**, also called volatility duration. It is the change in price for a one-point change in the volatility of interest rates, with the level of rates and the spread held constant.
+- **Prepayment risk: prepayment duration.** It is the percentage change in price when the assumed speed of prepayment changes by a set percentage. Effective duration and effective convexity help as well, because they let the cash flows change with rates. Negative convexity shows that the repayment option is costing the investor.

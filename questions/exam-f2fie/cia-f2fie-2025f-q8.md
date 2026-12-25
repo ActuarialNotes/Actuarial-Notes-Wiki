@@ -1,17 +1,15 @@
 ---
 id: "cia-f2fie-2025f-q8"
 exam: "Exam F2FIE"
-topic: "G2++ Model"
+topic: "Two-Factor Gaussian Model"
 learning_objective: "Advanced option pricing"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/G2+++Model
-  - Concepts/Short-Rate+Model
-  - Concepts/Term+Structure
-  - Concepts/Negative+Interest+Rate
+  - Concepts/Two-Factor+Gaussian+Model
+  - Concepts/Interest+Rate+Model
   - Concepts/European+Option
 points: 8
 verification:
@@ -19,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:73245f97c5bfb93989fa59e04ad4e7d0fe5680262f3643825cf1825d86bd533f
+  content_hash: sha256:d67b621a85116947ab9163415a3e4388ff39d538381aa28ebae8a48d399e887c
   sources: []
   open_findings: 0
   open_critical: 0

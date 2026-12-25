@@ -1,0 +1,67 @@
+---
+id: "f2fie-an-022"
+exam: "Exam F2FIE"
+topic: "C3 Phase II"
+learning_objective: "Financial reporting"
+difficulty: hard
+type: multi-part
+bloom: apply
+wiki_link:
+  - Concepts/C3+Phase+II
+  - Concepts/Risk-Based+Capital
+points: 7
+---
+
+A U.S. life insurer calculates C3 Phase II for a block of variable annuities under the Macro Tax Adjustment. It runs 200 scenarios. The five largest scenario reserves, in \$ millions, are 1,960, 1,780, 1,690, 1,630 and 1,590. The additional standard projection amount is 20, the statutory reserve is 1,480 and the tax reserve is 1,430. The federal tax rate is 21%.
+
+## Part a (3 points)
+
+Calculate the requirement after tax, before any smoothing. Then put it on a pre-tax basis.
+
+### Answer
+
+\$57.6 million after tax; \$72.9 million before tax
+
+### Explanation
+
+The largest 2% of 200 scenarios is four scenarios:
+
+$$
+\text{CTE}_{98} = \frac{1{,}960 + 1{,}780 + 1{,}690 + 1{,}630}{4} = 1{,}765
+$$
+
+The amount above the statutory reserve is ${}1{,}765 + 20 - 1{,}480 = 305$. Then
+
+$$
+25\%\big[305(1 - 0.21) - (1{,}480 - 1{,}430)(0.21)\big] = 25\%(240.95 - 10.50) = 57.6
+$$
+
+Dividing by ${}1 - 0.21$ gives 72.9.
+
+## Part b (2 points)
+
+The statutory reserve comes from the same scenarios, averaged over the largest 30%. Explain why capital uses the largest 2%, and why only 25% of the excess is required.
+
+### Explanation
+
+**Sample answer**
+
+The reserve is meant to cover moderately bad outcomes. Capital is for outcomes that are much worse, so it looks further into the tail. Because both use the same projections, capital is measured as the excess over what the reserve already covers.
+
+The 25% makes the result a minimum requirement for this one risk, not a full provision for the average of the worst 2%. The regulator's formula compares the insurer's capital with a level at which to act. An insurer that wants to survive the tail has to hold more than the formula asks for.
+
+## Part c (2 points)
+
+An analyst uses the average of the largest 30% in place of the largest 2% and gets a requirement of zero. She concludes that the block has no market risk. Explain her error.
+
+### Explanation
+
+**Sample answer**
+
+The statutory reserve is already based on the largest 30%, so comparing the two leaves almost no excess by construction. After the deduction for the difference between the statutory and tax reserves, the formula gives less than zero, and the floor sets it to zero.
+
+The result says only that the reserve covers the outcomes the reserve is designed for. The scenarios that matter for capital lie beyond it: the average of the worst four is \$285 million above the reserve.
+
+**What earns credit:** the reserve and the measure are the same average; the role of the floor; reference to the tail beyond the reserve.
+
+Source: NAIC, [LR027 instructions for C3 Phase II, exposure of January 29, 2026](https://content.naic.org/sites/default/files/inline-files/C3P2%20updates%2020260129.pdf), paragraphs A, B and D and the steps before them. The figures are the solution's own.

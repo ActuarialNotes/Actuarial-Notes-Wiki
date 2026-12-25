@@ -13,12 +13,13 @@ wiki_link:
   - Concepts/Real+Rate+of+Interest
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3701091a61fa8a9cf8117b478c2e9df4b27b3dbbd3ca19dc8a9562b3ad35065e
-  sources: []
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.18; sample solutions p.15, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q11.md

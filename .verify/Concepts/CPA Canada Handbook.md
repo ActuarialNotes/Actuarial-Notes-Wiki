@@ -27,3 +27,22 @@ created: 2026-12-25
 - proposed_action: Add the second branch to the definition.
 - applied: false
 - fingerprint: 09631b787d7d
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The definition now has both tests and leaves out not-for-profit organizations, as the profile does.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The changed definition, against the profile's own words. The buy-in example was recalculated. The rest hasn't changed since the last pass.
+- sources_checked: IFRS Foundation, Canada jurisdiction profile, sha256:577a8bdb87e3822a5e020ade818ea53c487dee158f852dc1a545e83a901e8f8a — https://www.ifrs.org/content/dam/ifrs/publications/jurisdictions/pdf-profiles/canada-ifrs-profile.pdf

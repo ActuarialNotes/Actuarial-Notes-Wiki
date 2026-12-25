@@ -1,25 +1,23 @@
 ---
 id: "cia-f2fie-2025f-q7"
 exam: "Exam F2FIE"
-topic: "Short-Rate Model"
+topic: "Interest Rate Model"
 learning_objective: "Advanced option pricing"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Short-Rate+Model
-  - Concepts/Vasicek+Model
-  - Concepts/Cox-Ingersoll-Ross+Model
+  - Concepts/Interest+Rate+Model
   - Concepts/Affine+Term+Structure+Model
-  - Concepts/CIR+++Model
+  - Concepts/Deterministic-Shift+Extension
 points: 7
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9b8d466c4a00e519312fdd91b929eea1f584a77c11a502905522fe5b87e51534
+  content_hash: sha256:ef483010334ee89debe4aa08f880b4eab8ae230ea5fa598bcbb8414e37843b03
   sources: []
   open_findings: 0
   open_critical: 0

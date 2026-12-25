@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:de813ca5ccfd0bb9f6c0f48d46bb59d8b758818d78363683ac1db3190cc791f5
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Affine Term Structure Model.md
+---
+
 An **Affine Term Structure Model** is an [[Interest Rate Model|interest rate model]] in which the yield on every zero-coupon bond is a constant plus a multiple of the short rate. The price at time $t$ of a zero-coupon bond maturing at $T$ is
 
 > $$P(t,T) = A(t,T)\,e^{-B(t,T)\,r_t}$$

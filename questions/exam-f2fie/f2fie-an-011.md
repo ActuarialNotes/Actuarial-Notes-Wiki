@@ -1,0 +1,34 @@
+---
+id: "f2fie-an-011"
+exam: "Exam F2FIE"
+topic: "Business Ethics"
+learning_objective: "Investment policy and governance"
+difficulty: medium
+type: multiple-choice
+bloom: analyze
+wiki_link:
+  - Concepts/Business+Ethics
+answer: "D"
+points: 2
+---
+
+An analyst prepares a report to a pension board on a private debt fund. Every figure in it is correct. Her manager asks her to delete a sentence saying that the fund's largest loan was last valued 14 months ago, and that the borrower has since missed a payment. "The numbers are right, and nobody asked about dates," he says. Which assessment is best?
+
+- A) The change is acceptable, because the report contains no false statement.
+- B) The change is acceptable, because the manager is responsible for the report and takes the blame.
+- C) The change is acceptable if it follows the custom of the industry.
+- D) The change misleads by leaving out what the board needs, so she should object and raise it further if necessary.
+- E) The change is wrong only if the fund later reports a loss on the loan.
+
+## Explanation
+
+The board will read the value as current. The analyst knows that it probably isn't, and that the reader would want to know. A report can deceive through true statements when a fact that changes their meaning is left out. The answer is **D**.
+
+**Why not the others**
+
+- **A** — The test is whether the reader is misled, not whether each sentence is true.
+- **B** — An instruction doesn't remove her own responsibility for taking part.
+- **C** — A common practice can still be dishonest. The board relies on the report and hasn't agreed to such a custom.
+- **E** — The deception happens when the report is sent. Whether the loan is repaid is a matter of luck.
+
+Source: Stanford Encyclopedia of Philosophy, [*Business Ethics*](https://plato.stanford.edu/entries/ethics-business/), on deception, and on responsibility within organizations.

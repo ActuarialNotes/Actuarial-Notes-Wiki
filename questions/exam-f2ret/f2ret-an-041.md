@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Executive+Compensation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6f455bd474886c1136b9b1ee3f0683d475f5536d885a382bc0c2c99ace4e608b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:85f8e0f1aa7afb04d7e337e9d73a0aa5d424abb96411a9045aee5d35ef0a1899
+  sources:
+    - "Justice Canada, Income Tax Act, paragraph 6(1)(f), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://laws-lois.justice.gc.ca/eng/acts/I-3.3/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-041.md
@@ -65,4 +66,4 @@ When the employer has contributed to the plan, periodic disability benefits are 
 
 One sound point for each side is enough.
 
-Source: Income Tax Act, [section 6](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-6.html), paragraph 6(1)(f); Actuarial Notes, *Group Insurance*.
+Source: Income Tax Act, [section 6](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-6.html), paragraph 6(1)(f); Actuarial Notes, *Group Insurance*. The points for each side in part c are reasoning.

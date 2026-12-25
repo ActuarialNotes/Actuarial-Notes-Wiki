@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e2656d58af99e2864ba7ad47989cbe527967953f3549ac028b1b6b360b9da86b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Caplet Volatility.md
+---
+
 **Caplet Volatility** is the volatility that makes [[Interest Rate Cap#Pricing with Black's model|Black's formula]] give the market price of a caplet, an option on one future interest rate. Traders quote it in place of the price. With $F$ the forward rate for the caplet's period, it is the $\sigma$ that solves
 
 > $$C_{\text{market}} = L\,\tau\,P(0,t+\tau)\left[F\,N(d_1) - K\,N(d_2)\right]$$

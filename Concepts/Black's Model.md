@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:43cf3f8c3a4b4097dfe206effe18926c94cc79a6d336f29d695b72cdebb505ba
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: ".verify/Concepts/Black's Model.md"
+---
+
 **Black's Model** is a formula for a European option that treats the forward price or rate behind it as lognormal. It is the market's usual way to price [[Interest Rate Cap|caps]] and [[Swaption|swaptions]]. A call on a forward rate $F$ that is set at time $T$ and pays at a date with discount factor $P$ is worth
 
 > $$C = P\left[F\,N(d_1) - K\,N(d_2)\right]$$

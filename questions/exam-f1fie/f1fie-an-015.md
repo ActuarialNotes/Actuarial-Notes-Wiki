@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8714167d4ad02d673a43ef3016efd74d45897c3c3b043284b44f8afa0e7f6d7e
-  sources: []
+  sources:
+    - "Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report (2011), Conclusions, pp.xvii-xxv, and the chapters on AIG's collateral calls, sha256:4ff588a66237fda69da2e08b162003716a08bce95be2e2fad0ee8c2d2825ae7c — https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-015.md

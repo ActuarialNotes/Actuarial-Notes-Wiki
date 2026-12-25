@@ -27,3 +27,22 @@ created: 2026-12-25
 - proposed_action: Change it to "paragraph 7".
 - applied: false
 - fingerprint: f2a4d947e921
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The line now reads "paragraph 7".
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The source line is the only change. Answer A, B and D holds under ASU 2018-14 too.
+- sources_checked: FASB, Statement No. 158, paragraphs 4 and 7, sha256:4c9a0827c9de6b51c4079f5e35dfe9026dc42aa4f2712928567bd3ee5a62ccfe — https://storage.fasb.org/fas158.pdf; FASB, Accounting Standards Update No. 2018-14, summary (main provisions) and paragraph 715-20-50-1, sha256:33229dae1d2cbbcd4ac60835cdfd083580ae32b35febe2b20dbf590f4c41f044 — https://storage.fasb.org/ASU_2018-14.pdf; IAS 19, paragraphs 103, 122, 140 and 145, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803

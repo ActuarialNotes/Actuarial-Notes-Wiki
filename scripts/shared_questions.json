@@ -7175,18 +7175,6 @@
      "Portfolio Management Process"
     ]
    },
-   "inv101-an-005": {
-    "objective": "Investments and asset allocation",
-    "concepts": [
-     "Portfolio Management Process"
-    ]
-   },
-   "inv101-an-006": {
-    "objective": "Investments and asset allocation",
-    "concepts": [
-     "Portfolio Management Process"
-    ]
-   },
    "inv101-qfipm-2020f-q10": {
     "objective": "Investments and asset allocation",
     "concepts": [
@@ -8411,6 +8399,1881 @@
     "concepts": [
      "Active Management",
      "Passive Management"
+    ]
+   }
+  },
+  "Exam ACIA-CAPSTONE": {
+   "altam-005": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Multiple State Model",
+     "Present Value",
+     "Annuities",
+     "Transition Intensity",
+     "Health Insurance"
+    ]
+   },
+   "altam-006": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Multiple State Model",
+     "Present Value",
+     "Annuities",
+     "Transition Intensity",
+     "Health Insurance"
+    ]
+   },
+   "altam-007": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Kolmogorov's Forward Equation",
+     "Insurance Premium",
+     "Transition Intensity",
+     "Equivalence Principle",
+     "Multiple State Model"
+    ]
+   },
+   "altam-008": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Thiele's Differential Equation",
+     "Policy Value",
+     "Annuities",
+     "Equivalence Principle",
+     "Multiple State Model"
+    ]
+   },
+   "altam-009": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Long-Term Insurance Coverage",
+     "Multiple State Model",
+     "Health Insurance"
+    ]
+   },
+   "altam-010": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Long-Term Insurance Coverage",
+     "Annuities",
+     "Transition Intensity",
+     "Multiple State Model",
+     "Kolmogorov's Forward Equation"
+    ]
+   },
+   "altam-014": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Multiple Decrement Model",
+     "Policy Value",
+     "Transition Intensity",
+     "Life Insurance",
+     "Equivalence Principle"
+    ]
+   },
+   "altam-015": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Disability Income Insurance",
+     "Transition Intensity",
+     "Equivalence Principle",
+     "Multiple State Model"
+    ]
+   },
+   "altam-016": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Thiele's Differential Equation",
+     "Policy Value",
+     "Markov Chain",
+     "Multiple State Model"
+    ]
+   },
+   "altam-026": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Analysis of Surplus",
+     "Policy Value",
+     "Insurance Premium",
+     "Life Insurance",
+     "Equivalence Principle"
+    ]
+   },
+   "altam-027": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Internal Rate of Return",
+     "Profit Vector"
+    ]
+   },
+   "altam-028": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Policy Value",
+     "Discounted Payback Period"
+    ]
+   },
+   "altam-032": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Analysis of Surplus",
+     "Policy Value",
+     "Expected Value",
+     "Future Lifetime Random Variable"
+    ]
+   },
+   "altam-035": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Policy Value",
+     "Net Present Value",
+     "Profit Margin"
+    ]
+   },
+   "altam-038": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Replacement Ratio",
+     "Salary Scale",
+     "Accrued Benefit",
+     "Defined Benefit Plan",
+     "Defined Contribution Plan"
+    ]
+   },
+   "altam-039": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Replacement Ratio",
+     "Salary Scale",
+     "Accrued Benefit",
+     "Defined Benefit Plan"
+    ]
+   },
+   "altam-043": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Projected Unit Credit Method",
+     "Salary Scale",
+     "Normal Cost",
+     "Woolhouse's Formula",
+     "Joint Life",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "altam-045": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Traditional Unit Credit Method",
+     "Normal Cost",
+     "Accrued Benefit",
+     "Service Table",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "altam-046": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Traditional Unit Credit Method",
+     "Fractional Age Assumption",
+     "Normal Cost",
+     "Joint Life",
+     "Service Table",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "altam-049": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Profit Vector",
+     "Net Present Value",
+     "Universal Life Insurance",
+     "Profit Margin"
+    ]
+   },
+   "altam-054": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Net Present Value",
+     "Universal Life Insurance",
+     "Multiple Decrement Model"
+    ]
+   },
+   "altam-2023f-q1": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Analysis of Surplus",
+     "Policy Value",
+     "Joint Life",
+     "Equivalence Principle"
+    ]
+   },
+   "altam-2024f-q4": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Profit Testing",
+     "Internal Rate of Return",
+     "Profit Vector",
+     "Profit Margin"
+    ]
+   },
+   "altam-2025f-q4": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Mortality",
+     "Hypothesis Testing",
+     "Estimator"
+    ]
+   },
+   "altam-2025f-q6": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Pension Plan",
+     "Normal Cost",
+     "Actuarial Accrued Liability",
+     "Defined Benefit Plan",
+     "Early Retirement",
+     "Projected Unit Credit Method"
+    ]
+   },
+   "altam-2025s-q2": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Multiple State Model",
+     "Thiele's Differential Equation",
+     "Disability Income Insurance",
+     "Equivalence Principle",
+     "Kolmogorov's Forward Equation"
+    ]
+   },
+   "altam-2025s-q5": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Defined Benefit Plan",
+     "Woolhouse's Formula",
+     "Replacement Ratio",
+     "Projected Unit Credit Method",
+     "Actuarial Accrued Liability",
+     "Defined Contribution Plan"
+    ]
+   },
+   "astam-001": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Chi-Square Goodness-of-Fit Test",
+     "Poisson Distribution",
+     "Hypothesis Testing",
+     "Model Selection"
+    ]
+   },
+   "astam-007": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Excess of Loss",
+     "Aggregate Loss Model",
+     "Pro Rata Reinsurance",
+     "Coverage Modifications",
+     "Lognormal Distribution"
+    ]
+   },
+   "astam-011": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Chi-Square Goodness-of-Fit Test",
+     "Maximum Likelihood Estimation",
+     "Poisson Distribution",
+     "Hypothesis Testing",
+     "Geometric Distribution"
+    ]
+   },
+   "astam-013": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Exponential Distribution",
+     "Delta Method"
+    ]
+   },
+   "astam-014": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Mixture Distribution",
+     "Risk Measure",
+     "Tail Weight",
+     "Mean Excess Loss",
+     "Moment",
+     "Severity Distribution"
+    ]
+   },
+   "astam-015": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Panjer Recursion",
+     "Negative Binomial Distribution",
+     "Deductible",
+     "Creating New Distributions",
+     "Coverage Modifications"
+    ]
+   },
+   "astam-017": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Truncation",
+     "Censoring",
+     "Policy Limit",
+     "Delta Method"
+    ]
+   },
+   "astam-019": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Variance",
+     "Delta Method",
+     "Lognormal Distribution"
+    ]
+   },
+   "astam-020": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Chain Ladder Method",
+     "Bornhuetter-Ferguson Method",
+     "Unpaid Claims",
+     "Bühlmann-Straub Credibility"
+    ]
+   },
+   "astam-023": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Bühlmann Credibility",
+     "Poisson Distribution",
+     "Empirical Bayes Credibility"
+    ]
+   },
+   "astam-2024f-q2": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Increased Limits",
+     "Deductible",
+     "Policy Limit",
+     "Coverage Modifications"
+    ]
+   },
+   "astam-2024f-q4": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Risk Measure",
+     "Tail Weight",
+     "Hazard Rate",
+     "Mean Excess Loss",
+     "Severity Distribution",
+     "Generalized Extreme Value Distribution"
+    ]
+   },
+   "astam-2024f-q5": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Empirical Bayes Credibility",
+     "Bühlmann Credibility",
+     "Geometric Distribution"
+    ]
+   },
+   "astam-2025f-q3": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Generalized Extreme Value Distribution",
+     "Mean Excess Loss"
+    ]
+   },
+   "astam-2025s-q2": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Panjer Recursion",
+     "Mixture Distribution",
+     "Aggregate Loss Model",
+     "Stop-Loss Reinsurance"
+    ]
+   },
+   "astam-2026s-q5": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Bühlmann-Straub Credibility",
+     "Bornhuetter-Ferguson Method",
+     "Unpaid Claims",
+     "Chain Ladder Method"
+    ]
+   },
+   "cas5-2015f-q10": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Generalized Linear Model",
+     "Loss Ratio Method",
+     "Exposure Base"
+    ]
+   },
+   "cas5-2015s-q2": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Exposure Base"
+    ]
+   },
+   "cas5-2016f-q11": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Increased Limits"
+    ]
+   },
+   "cas5-2016f-q14": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Coinsurance"
+    ]
+   },
+   "cas5-2016f-q7": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Insurance Premium",
+     "Pure Premium Method",
+     "Loss Ratio Method"
+    ]
+   },
+   "cas5-2016s-q6": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Pure Premium Method",
+     "Full Credibility Standard",
+     "Loss Ratio Method"
+    ]
+   },
+   "cas5-2017-q12": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Experience Rating"
+    ]
+   },
+   "cas5-2018f-q7": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Frequency-Severity Method",
+     "Pure Premium Method"
+    ]
+   },
+   "cas5-2019-q15": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Frequency-Severity Method",
+     "Development Triangle"
+    ]
+   },
+   "cas5-2019-q20": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Development Triangle",
+     "Frequency-Severity Method"
+    ]
+   },
+   "cas7-an-008": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Types of Reinsurance"
+    ]
+   },
+   "cia-f3ila-2025s-q7": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Asset-Liability Management",
+     "Asset Allocation"
+    ]
+   },
+   "cp351-qfipm-2021f-q6": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Asset Allocation",
+     "Pension Plan",
+     "Inflation"
+    ]
+   },
+   "f1ila-an-020": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Stochastic Reserving"
+    ]
+   },
+   "f1ila-an-021": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Select and Ultimate Mortality"
+    ]
+   },
+   "f1ila-an-022": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Select and Ultimate Mortality"
+    ]
+   },
+   "f1ila-an-023": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Select and Ultimate Mortality"
+    ]
+   },
+   "f1ret-an-049": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Retirement Plan",
+     "Funding",
+     "Pension Plan"
+    ]
+   },
+   "f1ret-an-152": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Early Retirement"
+    ]
+   },
+   "f2gb-an-010": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Mortality"
+    ]
+   },
+   "f2ila-an-021": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Annuity Contract",
+     "Life Annuity"
+    ]
+   },
+   "f2ila-an-026": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Standards of Practice",
+     "Policyholder Dividend",
+     "Actuarial Communication"
+    ]
+   },
+   "f2ret-an-011": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Retiree Group Benefits"
+    ]
+   },
+   "f2ret-an-036": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Actuarial Cost Method"
+    ]
+   },
+   "f2ret-an-038": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Retiree Group Benefits"
+    ]
+   },
+   "f3gb-an-006": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Asset Allocation",
+     "Asset-Liability Management"
+    ]
+   },
+   "f3gb-an-008": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Stochastic Reserving"
+    ]
+   },
+   "f3gb-an-030": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Asset-Liability Management",
+     "Stochastic Reserving"
+    ]
+   },
+   "f3gb-an-031": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Retiree Group Benefits"
+    ]
+   },
+   "f3ila-an-003": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Model Selection",
+     "Data Issues"
+    ]
+   },
+   "f3pc-an-032": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Generalized Extreme Value Distribution"
+    ]
+   },
+   "fam-an-004": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Defined Benefit Plan",
+     "Retirement Plan"
+    ]
+   },
+   "fam-an-005": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Defined Contribution Plan",
+     "Retirement Plan",
+     "Life Annuity"
+    ]
+   },
+   "faml-1-03": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Annuities",
+     "Annuity Contract",
+     "Universal Life Insurance",
+     "Long-Term Insurance Coverage"
+    ]
+   },
+   "faml-1-04": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Disability Income Insurance",
+     "Long-Term Insurance Coverage"
+    ]
+   },
+   "faml-2-01": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Future Lifetime Random Variable",
+     "Survival Model",
+     "Hazard Rate"
+    ]
+   },
+   "faml-2-02": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Variance for Conditional and Marginal Distributions",
+     "Mixture Distribution",
+     "Binomial Distribution",
+     "Survival Model"
+    ]
+   },
+   "faml-2-05": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Future Lifetime Random Variable",
+     "Survival Model"
+    ]
+   },
+   "faml-4-02": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Nominal Interest Rate Convertible m-thly",
+     "Present Value",
+     "Fractional Age Assumption"
+    ]
+   },
+   "faml-4-03": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Interest Rate",
+     "Interest"
+    ]
+   },
+   "faml-4-04": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Payable Continuously",
+     "Variance",
+     "Future Lifetime Random Variable"
+    ]
+   },
+   "faml-4-07": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Variance",
+     "Interest Rate"
+    ]
+   },
+   "faml-5-13": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Woolhouse's Formula",
+     "Annuity Due",
+     "Life Annuity"
+    ]
+   },
+   "faml-6-13": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Future Loss Random Variable",
+     "Expenses"
+    ]
+   },
+   "faml-6-30": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Future Loss Random Variable",
+     "Variance",
+     "Expenses"
+    ]
+   },
+   "faml-6-45": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Percentile",
+     "Future Loss Random Variable",
+     "Fractional Age Assumption"
+    ]
+   },
+   "faml-7-20": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Modified Net Premium Policy Value",
+     "Policy Value",
+     "Expenses",
+     "Equivalence Principle"
+    ]
+   },
+   "faml-7-35": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Modified Net Premium Policy Value"
+    ]
+   },
+   "faml-7-40": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Modified Net Premium Policy Value"
+    ]
+   },
+   "fams-003": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Frequency Distribution",
+     "Model Selection",
+     "Negative Binomial Distribution",
+     "Poisson Distribution"
+    ]
+   },
+   "fams-009": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Grouped Data",
+     "Exponential Distribution"
+    ]
+   },
+   "fams-012": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Partial Credibility",
+     "Aggregate Loss Model",
+     "Limited Fluctuation Credibility",
+     "Full Credibility Standard"
+    ]
+   },
+   "fams-020": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Stop-Loss Reinsurance",
+     "Geometric Distribution",
+     "Aggregate Loss Model"
+    ]
+   },
+   "fams-029": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Stop-Loss Reinsurance",
+     "Deductible",
+     "Aggregate Loss Model"
+    ]
+   },
+   "fams-030": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Frequency Distribution",
+     "Poisson Distribution"
+    ]
+   },
+   "fams-033": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Coverage Modifications",
+     "Coinsurance",
+     "Short-Term Insurance Coverage"
+    ]
+   },
+   "fams-036": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Loss Elimination Ratio",
+     "Scale and Shape Parameters",
+     "Inflation"
+    ]
+   },
+   "fams-044": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Individual Risk Model",
+     "Variance",
+     "Binomial Distribution"
+    ]
+   },
+   "fams-048": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Truncation",
+     "Censoring"
+    ]
+   },
+   "fams-054": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Truncation",
+     "Censoring"
+    ]
+   },
+   "fams-056": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Maximum Likelihood Estimation",
+     "Grouped Data"
+    ]
+   },
+   "fams-057": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Deductible",
+     "Policy Limit",
+     "Coinsurance",
+     "Short-Term Insurance Coverage"
+    ]
+   },
+   "fams-064": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Deductible",
+     "Grouped Data",
+     "Loss Elimination Ratio"
+    ]
+   },
+   "fams-075": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Increased Limits",
+     "Excess of Loss"
+    ]
+   },
+   "fams-081": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Loss Elimination Ratio",
+     "Exponential Distribution",
+     "Deductible",
+     "Scale and Shape Parameters",
+     "Inflation"
+    ]
+   },
+   "fams-084": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Frequency Distribution",
+     "Poisson Distribution"
+    ]
+   },
+   "fams-093": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Development Triangle",
+     "Unpaid Claims"
+    ]
+   },
+   "fams-097": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Bornhuetter-Ferguson Method",
+     "Chain Ladder Method"
+    ]
+   },
+   "fm-003": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Effective Rate",
+     "Simple Interest",
+     "Compound Interest"
+    ]
+   },
+   "fm-010": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Force of Interest",
+     "Accumulation Function",
+     "Effective Rate",
+     "Variable Force of Interest"
+    ]
+   },
+   "fm-015": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Non-level Annuities",
+     "Arithmetic Increasing Annuity"
+    ]
+   },
+   "fm-017": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Payable Continuously",
+     "Accumulation Function",
+     "Force of Interest"
+    ]
+   },
+   "fm-018": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bond Price",
+     "Market Value",
+     "Redemption Value",
+     "Bonds",
+     "Face Value",
+     "Coupon",
+     "Non-Callable Bond",
+     "Coupon Rate"
+    ]
+   },
+   "fm-024": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Perpetuity",
+     "Level Perpetuity"
+    ]
+   },
+   "fm-026": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Geometric Increasing Annuity",
+     "Present Value",
+     "Real Rate of Interest",
+     "Non-level Annuities",
+     "Geometric Progression"
+    ]
+   },
+   "fm-030": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Duration",
+     "Modified Duration",
+     "Bonds",
+     "Macaulay Duration"
+    ]
+   },
+   "fm-035": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Term of Annuity",
+     "Level Payment Annuity",
+     "Payable m-thly"
+    ]
+   },
+   "fm-036": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Effective Rate",
+     "Present Value",
+     "Discount Factor",
+     "Time Value of Money Equations",
+     "Equation of Value"
+    ]
+   },
+   "fm-046": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Force of Interest",
+     "Effective Rate",
+     "Variable Force of Interest",
+     "Accumulation Function",
+     "Number of Periods"
+    ]
+   },
+   "fm-049": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Term of Loan",
+     "Amortization",
+     "Outstanding Balance",
+     "Balloon Payment",
+     "Final Payment"
+    ]
+   },
+   "fm-051": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Duration",
+     "Bonds",
+     "1st-Order Linear Approximation",
+     "Modified Duration"
+    ]
+   },
+   "fm-062": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Compound Interest",
+     "Effective Rate",
+     "Number of Periods"
+    ]
+   },
+   "fm-068": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Equation of Value",
+     "Future Value"
+    ]
+   },
+   "fm-075": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Effective Rate",
+     "Present Value",
+     "Discount Factor",
+     "Time Value of Money Equations",
+     "Equation of Value"
+    ]
+   },
+   "fm-076": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Discount Factor",
+     "Convertible m-thly",
+     "Compound Interest",
+     "Discount Rate",
+     "Nominal Discount Rate Convertible m-thly",
+     "Effective Discount Rate"
+    ]
+   },
+   "fm-082": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Non-level Annuities",
+     "Present Value",
+     "Arithmetic Increasing Annuity"
+    ]
+   },
+   "fm-085": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Payable Continuously",
+     "Present Value",
+     "Force of Interest"
+    ]
+   },
+   "fm-096": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bond Price",
+     "Market Value",
+     "Redemption Value",
+     "Bonds",
+     "Face Value",
+     "Coupon",
+     "Non-Callable Bond",
+     "Coupon Rate"
+    ]
+   },
+   "fm-099": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Cash Flow",
+     "Yield Curve",
+     "Spot Rate",
+     "Forward Rate"
+    ]
+   },
+   "fm-101": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Duration",
+     "Present Value",
+     "1st-Order Linear Approximation"
+    ]
+   },
+   "fm-112": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Force of Interest",
+     "Effective Rate",
+     "Simple Interest"
+    ]
+   },
+   "fm-127": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Term of Loan",
+     "Amortization",
+     "Interest Rate"
+    ]
+   },
+   "fm-133": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Term of Loan",
+     "Amortization",
+     "Final Payment",
+     "Drop Payment",
+     "Refinancing"
+    ]
+   },
+   "fm-136": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bond Price",
+     "Market Value",
+     "Yield Rate",
+     "Redemption Value",
+     "Bonds",
+     "Callable Bond",
+     "Face Value",
+     "Coupon",
+     "Coupon Rate"
+    ]
+   },
+   "fm-138": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Amortization of Premium",
+     "Bonds",
+     "Term of Bond",
+     "Face Value",
+     "Coupon",
+     "Book Value",
+     "Interest",
+     "Coupon Rate"
+    ]
+   },
+   "fm-139": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bond Price",
+     "Market Value",
+     "Yield Rate",
+     "Redemption Value",
+     "Bonds",
+     "Face Value",
+     "Coupon",
+     "Callable Bond",
+     "Coupon Rate"
+    ]
+   },
+   "fm-140": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bonds",
+     "Term of Bond",
+     "Face Value",
+     "Coupon",
+     "Book Value",
+     "Interest",
+     "Accumulation of Discount",
+     "Coupon Rate"
+    ]
+   },
+   "fm-147": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Immunization",
+     "Redington Immunization",
+     "Duration",
+     "Portfolio",
+     "Duration Matching",
+     "Convexity",
+     "Full Immunization",
+     "Cash Flow Matching"
+    ]
+   },
+   "fm-154": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Duration",
+     "Present Value",
+     "Bonds",
+     "Macaulay Duration",
+     "Modified Duration",
+     "1st-Order Linear Approximation"
+    ]
+   },
+   "fm-157": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Immunization",
+     "Redington Immunization",
+     "Duration",
+     "Portfolio",
+     "Duration Matching",
+     "Convexity",
+     "Cash Flow Matching"
+    ]
+   },
+   "fm-172": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Discount Factor",
+     "Convertible m-thly",
+     "Compound Interest",
+     "Discount Rate",
+     "Nominal Discount Rate Convertible m-thly",
+     "Effective Discount Rate"
+    ]
+   },
+   "fm-173": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Perpetuity",
+     "Present Value",
+     "Level Perpetuity"
+    ]
+   },
+   "fm-174": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Present Value",
+     "Arithmetic Increasing Annuity",
+     "Non-level Annuities",
+     "Perpetuity"
+    ]
+   },
+   "fm-175": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuities",
+     "Term of Annuity",
+     "Present Value",
+     "Level Payment Annuity",
+     "Annuity Immediate",
+     "Perpetuity",
+     "Level Annuity"
+    ]
+   },
+   "fm-178": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Future Value",
+     "Simple Interest"
+    ]
+   },
+   "fm-186": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Nominal Interest Rate",
+     "Effective Rate",
+     "Nominal Interest Rate Convertible m-thly",
+     "Convertible m-thly"
+    ]
+   },
+   "fm-216": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Amortization of Premium",
+     "Bonds",
+     "Term of Bond",
+     "Face Value",
+     "Coupon",
+     "Book Value",
+     "Accumulation of Discount",
+     "Coupon Rate"
+    ]
+   },
+   "fm-222": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Cash Flow",
+     "Yield Curve",
+     "Spot Rate",
+     "Forward Rate"
+    ]
+   },
+   "fm-225": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Cash Flow",
+     "Present Value",
+     "Yield Curve",
+     "Spot Rate",
+     "Forward Rate"
+    ]
+   },
+   "fm-232": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Term of Loan",
+     "Amortization",
+     "Outstanding Balance",
+     "Balloon Payment",
+     "Final Payment"
+    ]
+   },
+   "fm-242": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuities",
+     "Term of Annuity",
+     "Present Value",
+     "Level Payment Annuity",
+     "Annuity Immediate",
+     "Level Annuity"
+    ]
+   },
+   "fm-245": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Geometric Increasing Annuity",
+     "Non-level Annuities",
+     "Present Value",
+     "Geometric Progression"
+    ]
+   },
+   "fm-253": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuities",
+     "Term of Annuity",
+     "Present Value",
+     "Level Payment Annuity",
+     "Annuity Immediate",
+     "Perpetuity",
+     "Level Annuity"
+    ]
+   },
+   "fm-278": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuities",
+     "Term of Annuity",
+     "Present Value",
+     "Level Payment Annuity",
+     "Payable m-thly",
+     "Annuity Immediate"
+    ]
+   },
+   "fm-285": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Term of Annuity",
+     "Present Value",
+     "Level Payment Annuity",
+     "Payable m-thly"
+    ]
+   },
+   "fm-291": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Nominal Interest Rate",
+     "Effective Rate",
+     "Present Value",
+     "Convertible m-thly",
+     "Nominal Interest Rate Convertible m-thly",
+     "Compound Interest"
+    ]
+   },
+   "fm-334": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Future Value",
+     "Compound Interest"
+    ]
+   },
+   "fm-337": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Term of Loan",
+     "Amortization",
+     "Outstanding Balance",
+     "Balloon Payment",
+     "Final Payment"
+    ]
+   },
+   "fm-339": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Immunization",
+     "Redington Immunization",
+     "Duration",
+     "Portfolio",
+     "Duration Matching",
+     "Bonds",
+     "Full Immunization"
+    ]
+   },
+   "fm-341": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Geometric Increasing Annuity",
+     "Force of Interest",
+     "Non-level Annuities",
+     "Perpetuity",
+     "Geometric Progression"
+    ]
+   },
+   "fm-347": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Net Present Value",
+     "Current Value",
+     "Cash Flow",
+     "Force of Interest"
+    ]
+   },
+   "fm-349": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Discount Factor",
+     "Force of Interest",
+     "Convertible m-thly",
+     "Discount Rate",
+     "Nominal Discount Rate Convertible m-thly",
+     "Effective Discount Rate"
+    ]
+   },
+   "fm-357": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Effective Rate",
+     "Payment Period",
+     "Present Value",
+     "Equation of Value"
+    ]
+   },
+   "fm-362": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Yield Rate",
+     "Rate of Return"
+    ]
+   },
+   "fm-364": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Amortization Schedule",
+     "Annuity Immediate"
+    ]
+   },
+   "fm-367": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Payment Amount",
+     "Effective Rate"
+    ]
+   },
+   "fm-369": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Refinancing",
+     "Effective Rate",
+     "Outstanding Balance"
+    ]
+   },
+   "fm-370": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Nominal Interest Rate",
+     "Effective Rate",
+     "Payment Period"
+    ]
+   },
+   "fm-380": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Term of Loan",
+     "Drop Payment"
+    ]
+   },
+   "fm-394": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Force of Interest",
+     "Effective Rate",
+     "Variable Force of Interest"
+    ]
+   },
+   "fm-400": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Yield Rate",
+     "Nominal Interest Rate",
+     "Rate of Return"
+    ]
+   },
+   "fm-401": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Principal",
+     "Payment Amount",
+     "Amortization Schedule"
+    ]
+   },
+   "fm-402": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Real Rate of Interest",
+     "Inflation"
+    ]
+   },
+   "fm-406": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Real Rate of Interest",
+     "Inflation"
+    ]
+   },
+   "fm-407": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Drop Payment",
+     "Nominal Interest Rate"
+    ]
+   },
+   "fm-411": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Duration",
+     "Perpetuity",
+     "Macaulay Duration",
+     "Modified Duration"
+    ]
+   },
+   "fm-417": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Bond Price",
+     "Callable Bond",
+     "Non-Callable Bond",
+     "Yield Rate"
+    ]
+   },
+   "fm-422": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Nominal Interest Rate",
+     "Annuity Due",
+     "Payment Amount"
+    ]
+   },
+   "fm-428": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Perpetuity",
+     "Effective Rate",
+     "Payment Period",
+     "Present Value",
+     "Level Perpetuity"
+    ]
+   },
+   "fm-431": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Book Value",
+     "Amortization of Premium"
+    ]
+   },
+   "fm-432": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Redington Immunization",
+     "Full Immunization",
+     "Convexity",
+     "Cash Flow Matching"
+    ]
+   },
+   "fm-437": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Accumulation of Discount",
+     "Book Value",
+     "Redemption Value"
+    ]
+   },
+   "fm-439": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Refinancing",
+     "Outstanding Balance"
+    ]
+   },
+   "fm-446": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Annuity Due",
+     "Arithmetic Progression",
+     "Nominal Interest Rate"
+    ]
+   },
+   "fm-452": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Yield Rate",
+     "Cash Flow",
+     "Net Present Value",
+     "Rate of Return"
+    ]
+   },
+   "fm-an-001": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Time Value of Money Equations"
+    ]
+   },
+   "gi201-2026mar-q1": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Types of Reinsurance",
+     "Excess of Loss"
+    ]
+   },
+   "gi301-giadv-2023s-q13": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Types of Reinsurance"
+    ]
+   },
+   "ila101-ilalpm-2021s-q9": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Internal Rate of Return"
+    ]
+   },
+   "ila101-ilalpm-2023s-q3": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Annuity Contract",
+     "Mortality"
+    ]
+   },
+   "ila201u-an-012": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Policyholder Dividend"
+    ]
+   },
+   "ila201u-an-013": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Policyholder Dividend"
+    ]
+   },
+   "inv101-qfipm-2021f-q9": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Mortgage Loan"
+    ]
+   },
+   "inv101-qfipm-2022f-q9": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Mortgage Loan"
+    ]
+   },
+   "inv101-qfipm-2023s-q6": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Mortgage Loan"
+    ]
+   },
+   "inv201-2025nov-q1": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-an-103": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-qfiqf-2021f-q5": {
+    "objective": "A2. Financial mathematics",
+    "concepts": [
+     "Derivative Instrument",
+     "Swap",
+     "Forward Contract"
+    ]
+   },
+   "masi-2018f-q9": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Markov Chain"
+    ]
+   },
+   "masi-2018s-q17": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Estimator",
+     "Order Statistics"
+    ]
+   },
+   "masi-2019f-q17": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Kernel Density Estimation",
+     "Cumulative Distribution Function (CDF)"
+    ]
+   },
+   "masi-2019f-q20": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Chi-Square Goodness-of-Fit Test",
+     "Hypothesis Testing"
+    ]
+   },
+   "masi-2019s-q20": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Kernel Density Estimation",
+     "Probability Density Function (PDF)"
+    ]
+   },
+   "masi-an-009": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Gamma",
+     "Mixing Distribution",
+     "Experience Rating"
+    ]
+   },
+   "masi-an-012": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Mixing Distribution",
+     "Bayesian Credibility",
+     "Gamma"
+    ]
+   },
+   "masi-an-015": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Negative Binomial Distribution",
+     "Gamma",
+     "Mixing Distribution",
+     "Scale and Shape Parameters"
+    ]
+   },
+   "masi-an-021": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Markov Chain",
+     "Poisson Distribution",
+     "Experience Rating"
+    ]
+   },
+   "masi-an-035": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Order Statistics",
+     "Estimator"
+    ]
+   },
+   "masi-an-072": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Severity Distribution",
+     "Exponential Distribution",
+     "Hazard Rate",
+     "Gamma",
+     "Mean Excess Loss"
+    ]
+   },
+   "masii-2019f-q35": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Conjugate Prior",
+     "Gamma",
+     "Poisson Distribution"
+    ]
+   },
+   "masii-2019f-q5": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Empirical Bayes Credibility",
+     "Bühlmann Credibility"
+    ]
+   },
+   "masii-2019s-q19": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Conjugate Prior",
+     "Bayesian Credibility",
+     "Binomial Distribution"
+    ]
+   },
+   "masii-2019s-q28": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Conjugate Prior",
+     "Binomial Distribution"
+    ]
+   },
+   "masii-2019s-q5": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Bühlmann-Straub Credibility",
+     "Full Credibility Standard",
+     "Limited Fluctuation Credibility",
+     "Partial Credibility"
+    ]
+   },
+   "masii-2019s-q6": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Partial Credibility",
+     "Full Credibility Standard",
+     "Limited Fluctuation Credibility"
+    ]
+   },
+   "masii-an-004": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Exposure Base",
+     "Bühlmann-Straub Credibility"
+    ]
+   },
+   "ret101-retda-2023f-q4": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Early Retirement"
+    ]
+   },
+   "ret201-retfrc-2020f-q8": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Actuarial Cost Method",
+     "Normal Cost",
+     "Projected Unit Credit Method",
+     "Traditional Unit Credit Method",
+     "Actuarial Accrued Liability"
+    ]
+   },
+   "ret201-retfrc-2024f-q4": {
+    "objective": "A4. Actuarial mathematics",
+    "concepts": [
+     "Actuarial Cost Method",
+     "Projected Unit Credit Method",
+     "Actuarial Accrued Liability",
+     "Normal Cost"
     ]
    }
   }

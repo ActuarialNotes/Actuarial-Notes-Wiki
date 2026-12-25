@@ -12,13 +12,15 @@ wiki_link:
   - Concepts/Credit+Derivative
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8268cf2a66969999ccfc48553f5d55a0c0613398dd4396b01baa70801d2ea3a9
-  sources: []
-  open_findings: 0
+  sources:
+    - "CFA Digest (August 2007), summary of Ben Dor et al., DTS (Duration Times Spread), pp.20-22, sha256:f7fe71279c5024d2f00d65df2312234c9058463570abd88e3778adf4b77bfb68 — https://rpc.cfainstitute.org/-/media/documents/article/cfa-digest/2007/dig-v37-n3-4779-pdf.pdf"
+    - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), abstract and trade mechanics, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-019.md
 ---

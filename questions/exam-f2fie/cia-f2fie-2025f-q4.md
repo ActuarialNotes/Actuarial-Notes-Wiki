@@ -10,8 +10,7 @@ session: Fall
 wiki_link:
   - Concepts/Private+Equity
   - Concepts/Alternative+Investment
-  - Concepts/Performance+Benchmark
-  - Concepts/Venture+Capital
+  - Concepts/Investment+Benchmark
   - Concepts/Private+Debt
 points: 9
 verification:
@@ -19,7 +18,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:20ee8929faae2012db25b15d4588094022f742d61e35040bd54cb1b8f86e0f7c
+  content_hash: sha256:6591ee4a07fc7c182e31d0084e207bfb4e36ef980ca0e3f926edb15df20afb2f
   sources: []
   open_findings: 0
   open_critical: 0

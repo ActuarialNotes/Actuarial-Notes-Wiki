@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/IAS+19
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:34658674a638483b66c2480514cefb137feff6ceed3cf0f7712f849088b53928
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:83bd3d60e1d9073f89b8eaaf04f95cc4a2c58b0cd1bca431e17b4dc78e31a924
+  sources:
+    - "IAS 19, paragraphs 99, 102, 103, 120, 122A and 123A, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-044.md
@@ -77,6 +78,6 @@ A loss of 0.75, in other comprehensive income
 - Actual net liability on the old terms: ${}84.0 - 74.0 = 10.0$
 - Loss: ${}10.0 - 9.25 = 0.75$
 
-The loss comes from the lower discount rate and other experience, not from the amendment. It must be kept out of the past service cost.
+The whole loss is on the assets, which were expected to reach $70.0(1.025) + 3.0 = 74.75$. The obligation is 84.0, as expected, so other gains offset the effect of the lower discount rate. None of the loss comes from the amendment, and it must be kept out of the past service cost.
 
 Source: IAS 19, paragraphs 99, 102, 103, 120, 122A and 123A, as adopted in [Commission Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803); Actuarial Notes, *Plan Amendment* and *Past Service Cost*.

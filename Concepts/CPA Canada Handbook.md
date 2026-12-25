@@ -1,16 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:f79ad1d2fa2576713507a035b1baba9910e3471eb08a9582d47d70c33f15c5f3
   sources:
     - "IFRS Foundation, Canada jurisdiction profile, sha256:577a8bdb87e3822a5e020ade818ea53c487dee158f852dc1a545e83a901e8f8a — https://www.ifrs.org/content/dam/ifrs/publications/jurisdictions/pdf-profiles/canada-ifrs-profile.pdf"
-    - "CPA Canada, Financial Reporting Alert: 2022 Amendments to Pension Plans, Section 4600 (February 2023), sha256:ac56dd228685824c21142cbe0a6030b7d1dd2922129ff91f28e472e3f6fa9180 — https://www.doanegrantthornton.ca/globalassets/1.-member-firms/canada/insights/pdfs/04050-rg_financial-reporting-alert---pension-plan_en_final.pdf"
-    - "Ontario Regulation 909 under the Pension Benefits Act, section 76(5), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
-    - "Canadian Institute of Actuaries, Standards of Practice (April 2026), subsection 1520, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/CPA Canada Handbook.md
 ---

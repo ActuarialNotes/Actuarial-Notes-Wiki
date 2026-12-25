@@ -1,3 +1,16 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f727ffd3d77333006c0227f017bbd4035727121570dc2b01f71cee0dda79a3b9
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Black-Karasinski Model.md
+---
+
 The **Black-Karasinski Model** is a short-rate model in which the logarithm of the short rate is mean reverting and normally distributed, so the rate itself is lognormal and always positive. The logarithm of the short rate follows
 
 > $$d\ln r = [\theta(t) - a\,\ln r]\,dt + \sigma\,dW$$

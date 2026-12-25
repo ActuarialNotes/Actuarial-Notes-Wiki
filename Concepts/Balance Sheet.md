@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:24d970fdec9db06c25fd271fb60ee95f8911ad0b7daf7b84d327404abdbd7bef
+  content_hash: sha256:c5145bcdc577ad61e301e82b8e47c4aa3387436a6a1751651b3eb4c8b3d0666f
   sources: []
   open_findings: 0
   open_critical: 0
@@ -73,6 +73,36 @@ Surplus comprises capital stock, gross paid-in and contributed surplus, surplus 
 > > - **GAAP:** liabilities $\$1{,}000$M and $\$500$M gross. Assets are $\$300$M reinsurance recoverable (less a credit-loss allowance) and $\$100$M prepaid reinsurance premium.
 > > - **IFRS 17:** gross insurance contract liabilities, discounted and with a risk adjustment, and a separately measured reinsurance contract asset reduced for non-performance risk.
 > > - Net of reinsurance, SAP and GAAP agree, but only the grossed-up presentations show the $\$400$M of counterparty exposure on the face of the statement.
+
+## An ordinary company's balance sheet
+
+A company that makes or sells things, such as a pension [[Plan Sponsor|plan sponsor]], has no admitted assets. Its balance sheet, which IFRS calls the **statement of financial position**, shows
+
+> $$\text{Equity} = \text{Assets} - \text{Liabilities}$$
+
+- $\text{Equity}$ is the owners' share: the money they put in and the profit kept in the company.
+
+Assets and liabilities are split by time. An item is **current** if the company expects to use, collect or settle it within twelve months or its normal operating cycle. Cash, inventory, customers' unpaid bills and amounts owed to suppliers are current. Property, equipment and long-term debt are not.
+
+A [[Defined Benefit Plan|defined benefit plan]] adds one line, the net defined benefit liability or asset, which is the [[Defined Benefit Obligation|obligation]] less the plan's assets. The two gross amounts are in the [[Notes to Financial Statements#An ordinary company's notes|notes]]. The [[Income Statement#Statements of a simple company|income statement]] page shows how the balance sheet links to profit and cash.
+
+> [!example]- How does the pension deficit change this company's equity and current ratio? {Example}
+> Amounts are in $\$$ millions. The pension obligation is $800$ and the plan's assets are $640$.
+>
+> | Assets | | Liabilities | |
+> | :--- | ---: | :--- | ---: |
+> | Cash | 120 | Suppliers | 130 |
+> | Customers' unpaid bills | 90 | Debt due within a year | 40 |
+> | Inventory | 210 | Long-term debt | 300 |
+> | Property and equipment | 500 | Net pension liability | ? |
+>
+> > [!answer]-
+> > - The net pension liability is $800 - 640 = 160$.
+> > - Assets are $120 + 90 + 210 + 500 = 920$, and liabilities are $130 + 40 + 300 + 160 = 630$.
+> > - Equity is $920 - 630 = \$290$ million. Without the pension deficit it would be $\$450$ million, ignoring tax.
+> > - The current ratio is $(120 + 90 + 210)/(130 + 40) = 2.47$. The deficit doesn't change it if the pension liability is shown as non-current.
+
+The split between current and non-current is in [IAS 1](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 60 to 76. [[IAS 19]] doesn't say whether to split the pension liability that way.
 
 ## Uses of the balance sheet
 

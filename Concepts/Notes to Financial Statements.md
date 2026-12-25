@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9cde789ffbf6b1571890adb4663bbd6ba4c7e39818f907fc667a255d5c323e46
+  content_hash: sha256:51a982570cf2f9b3a391a5edf71d0bd1f2f508023f48f196ca97ed2a35df4ecc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -47,6 +47,27 @@ Two insurers with identical portfolios can therefore report materially different
 > > - A's $70$ basis point illiquidity premium is disclosed and can be judged. B's top-down rate depends on its asset portfolio's yield less credit adjustments, so the analyst should look for the resulting rate itself in the note.
 > > - The reported figures are not comparable as they stand. An analyst would restate B's risk adjustment to an $85\text{th}$-percentile equivalent before comparing equity, and compare the two discount curves at similar durations.
 > > - Both restatements are possible only because the confidence level and the method are required disclosures.
+
+## An ordinary company's notes
+
+Under IFRS any company's notes, such as those of a pension [[Plan Sponsor|plan sponsor]], do four things:
+
+1. **Say how the statements were prepared.** They name the accounting framework and describe the accounting policies that matter to a reader.
+2. **Explain the lines.** Each line on the [[Balance Sheet#An ordinary company's balance sheet|balance sheet]] and the income statement refers to the note that breaks it down.
+3. **Disclose the main judgments and estimates.** These include assumptions with a significant risk of a material change in the next year, such as the discount rate for pensions.
+4. **Report what the statements leave out**, such as commitments and contingent liabilities.
+
+The pension note is often one of the longest. It reconciles the obligation and the plan's assets from the start of the year to the end, and gives the assumptions and how sensitive the obligation is to them. The page on [[IAS 19#Disclosures|IAS 19]] lists its contents.
+
+> [!example]- What does the pension note tell a lender that the balance sheet doesn't? {Example}
+> Two companies each show a net pension liability of $\$20$ million. The notes show an obligation of $\$50$ million at the first company and $\$900$ million at the second. Each note says that the obligation rises by 14% if the discount rate falls by 1%.
+>
+> > [!answer]-
+> > - The first obligation would rise by $0.14 \times 50 = \$7$ million, and the second by $0.14 \times 900 = \$126$ million.
+> > - The second company carries far more risk for the same line on the balance sheet, unless its plan's assets would rise as well.
+> > - The lender should look in the note for the plan's assets by class and any strategy that matches them to the obligation.
+
+These rules are in [IAS 1](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 112 to 125, and IAS 19 in the same regulation, paragraphs 135 to 147.
 
 ## Materiality
 

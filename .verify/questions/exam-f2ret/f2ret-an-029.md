@@ -27,3 +27,22 @@ created: 2026-12-25
 - proposed_action: Add Regulation 909, section 76, to the source line.
 - applied: false
 - fingerprint: 828d79b6f44a
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Regulation 909, section 76, is in the source line. Subsection 76(5) requires the accrual basis.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The source line is the only change. Figures recalculated: 65.6, 2.2 and 0.4.
+- sources_checked: Ontario Regulation 909 under the Pension Benefits Act, section 76, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc

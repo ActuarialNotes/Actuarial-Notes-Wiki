@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:54cc779b3727d1de95171a2934d5a0529ff7bdf2a8ec72d839b0a5af84a8e592
-  sources: []
-  open_findings: 0
+  sources:
+    - "An Introduction to Financial Derivatives: Open Lecture Notes, Exercise 3.6, p.71, sha256:49d8cd318c822708f3ae8ffd88f506c808622ae531c86465b844915e0b1b2cca — https://arxiv.org/pdf/2611.01355"
+  open_findings: 1
   open_critical: 0
   log: ".verify/Concepts/Jensen's Inequality.md"
 ---

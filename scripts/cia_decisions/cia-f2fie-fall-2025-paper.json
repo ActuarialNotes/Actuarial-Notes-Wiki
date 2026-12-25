@@ -1,24 +1,116 @@
 {
- "1": {"topic": "Mean-Variance Optimization", "learning_objective": "Asset allocation", "difficulty": "medium",
-       "wiki_link": ["Concepts/Mean-Variance Optimization", "Concepts/Asset Allocation", "Concepts/Investment Policy Statement", "Concepts/Risk Diversification"]},
- "2": {"topic": "Equity Index", "learning_objective": "Equities", "difficulty": "medium",
-       "wiki_link": ["Concepts/Equity Index", "Concepts/Performance Benchmark"]},
- "3": {"topic": "Investment Style", "learning_objective": "Equities", "difficulty": "medium",
-       "wiki_link": ["Concepts/Investment Style", "Concepts/Active Management", "Concepts/Active Risk", "Concepts/Performance Benchmark"]},
- "4": {"topic": "Private Equity", "learning_objective": "Alternative assets", "difficulty": "medium",
-       "wiki_link": ["Concepts/Private Equity", "Concepts/Alternative Investment", "Concepts/Performance Benchmark", "Concepts/Venture Capital", "Concepts/Private Debt"]},
- "5": {"topic": "Agency Theory", "learning_objective": "Investment policy and governance", "difficulty": "medium",
-       "wiki_link": ["Concepts/Agency Theory", "Concepts/Stakeholder", "Concepts/Fiduciary Duty", "Concepts/Corporate Governance", "Concepts/Business Ethics"]},
- "6": {"topic": "Model Training and Evaluation", "learning_objective": "Machine learning, neural networks, application of blockchain on insurance", "difficulty": "medium",
-       "wiki_link": ["Concepts/Model Training and Evaluation", "Concepts/Overfitting", "Concepts/Supervised Learning", "Concepts/Unsupervised Learning", "Concepts/Regularization"]},
- "7": {"topic": "Short-Rate Model", "learning_objective": "Advanced option pricing", "difficulty": "hard",
-       "wiki_link": ["Concepts/Short-Rate Model", "Concepts/Vasicek Model", "Concepts/Cox-Ingersoll-Ross Model", "Concepts/Affine Term Structure Model", "Concepts/CIR++ Model"]},
- "8": {"topic": "G2++ Model", "learning_objective": "Advanced option pricing", "difficulty": "hard",
-       "wiki_link": ["Concepts/G2++ Model", "Concepts/Short-Rate Model", "Concepts/Term Structure", "Concepts/Negative Interest Rate", "Concepts/European Option"]},
- "9": {"topic": "Portfolio Rebalancing", "learning_objective": "Asset allocation", "difficulty": "medium",
-       "wiki_link": ["Concepts/Portfolio Rebalancing", "Concepts/Asset Allocation"]},
- "10": {"topic": "IFRS 17 Discount Rates", "learning_objective": "Financial reporting", "difficulty": "hard",
-       "wiki_link": ["Concepts/IFRS 17 Discount Rates", "Concepts/IFRS 17", "Concepts/Yield Curve"]},
- "11": {"topic": "LICAT", "learning_objective": "Financial reporting", "difficulty": "medium",
-       "wiki_link": ["Concepts/LICAT", "Concepts/Base Solvency Buffer", "Concepts/Capital Available"]}
+ "1": {
+  "topic": "Mean-Variance Optimization",
+  "learning_objective": "Asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Mean-Variance Optimization",
+   "Concepts/Asset Allocation",
+   "Concepts/Investment Policy Statement",
+   "Concepts/Risk Diversification"
+  ]
+ },
+ "2": {
+  "topic": "Equity Index",
+  "learning_objective": "Equities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Equity Index",
+   "Concepts/Investment Benchmark"
+  ]
+ },
+ "3": {
+  "topic": "Investment Style",
+  "learning_objective": "Equities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Investment Style",
+   "Concepts/Active Management",
+   "Concepts/Investment Benchmark"
+  ]
+ },
+ "4": {
+  "topic": "Private Equity",
+  "learning_objective": "Alternative assets",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Private Equity",
+   "Concepts/Alternative Investment",
+   "Concepts/Investment Benchmark",
+   "Concepts/Private Debt"
+  ]
+ },
+ "5": {
+  "topic": "Agency Theory",
+  "learning_objective": "Investment policy and governance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Agency Theory",
+   "Concepts/Stakeholder",
+   "Concepts/Fiduciary Duty",
+   "Concepts/Corporate Governance",
+   "Concepts/Business Ethics"
+  ]
+ },
+ "6": {
+  "topic": "Model Training and Evaluation",
+  "learning_objective": "Machine learning, neural networks, application of blockchain on insurance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Model Training and Evaluation",
+   "Concepts/Overfitting",
+   "Concepts/Supervised Learning",
+   "Concepts/Unsupervised Learning",
+   "Concepts/Regularization"
+  ]
+ },
+ "7": {
+  "topic": "Interest Rate Model",
+  "learning_objective": "Advanced option pricing",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Interest Rate Model",
+   "Concepts/Affine Term Structure Model",
+   "Concepts/Deterministic-Shift Extension"
+  ]
+ },
+ "8": {
+  "topic": "Two-Factor Gaussian Model",
+  "learning_objective": "Advanced option pricing",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Two-Factor Gaussian Model",
+   "Concepts/Interest Rate Model",
+   "Concepts/European Option"
+  ]
+ },
+ "9": {
+  "topic": "Portfolio Rebalancing",
+  "learning_objective": "Asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Portfolio Rebalancing",
+   "Concepts/Asset Allocation"
+  ]
+ },
+ "10": {
+  "topic": "IFRS 17 Discount Rates",
+  "learning_objective": "Financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/IFRS 17",
+   "Concepts/Yield Curve"
+  ]
+ },
+ "11": {
+  "topic": "LICAT",
+  "learning_objective": "Financial reporting",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/LICAT",
+   "Concepts/Base Solvency Buffer",
+   "Concepts/Capital Available"
+  ]
+ }
 }

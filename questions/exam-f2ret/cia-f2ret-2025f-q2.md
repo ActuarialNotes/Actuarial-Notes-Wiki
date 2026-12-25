@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Pension+Investment+Rules
 points: 7
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f2ret-b
-  content_hash: sha256:b24f1cf7e075e666de54daa4ef8fe9d848b1f3048bfe3966b833c6eb46f8eb42
+  content_hash: sha256:bb6df38b06b4c7e252454975ae6169748e348db8a7cfb580cd2f83f093ed2a34
   sources:
     - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 5-6, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
     - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 6, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
@@ -171,6 +171,14 @@ Explain two applications for each of the above rules (I and II) to mitigate pens
 The prudence principle: The prudent person rules (PPR) aim to limit the risk that participants hold risky assets in their defined contribution account. For defined contribution plans, this translates into the obligation for plan sponsors to offer a diversified range of investment options, thereby allowing participants to invest according to their risk profile and to diversify their investments. The PPR also apply to the plan's default option, which must be designed so that participants' investments reflect their risk profile and incorporate adequate diversification.
 
 The prudent delegation principle: This principle is that sponsors prudently choose the third party that will have to carry out this responsibility. In addition, the plan administrator will have to monitor this third party on an ongoing basis
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The hybrid plan (B) isn't covered, although the question asks about both plans. Only the first rule is applied to a plan at all, and that is the defined contribution plan (A).
+> - In a hybrid plan the prudent person rule applies to each part. The defined benefit part needs a diversified asset mix that suits its liabilities, and the defined contribution part needs a suitable default option and range of choices.
+> - The prudent delegation rule applies to both parts as well. The administrator chooses qualified managers and a record keeper with care, sets out their mandates in writing, and monitors their results and fees.
 
 > [!quote]- Original answer (French)
 >

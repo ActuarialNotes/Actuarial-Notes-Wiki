@@ -80,7 +80,9 @@
  },
  "q5c": {
   "reviewed": false,
-  "md": "An MBS passes on the payments of a pool of mortgages. The borrowers can usually repay early, so the investor has in effect sold them an option.\n\n**(i) Volatility risk** is the risk that a change in the volatility of interest rates changes a security's value.\n\n- Higher volatility makes the borrowers' option to repay worth more.\n- An MBS is worth a bond without that option, less the option. Its price therefore falls when volatility rises, even if the level of rates is the same.\n- The pension liability has no such option, so nothing on the other side offsets the loss.\n\n**(ii) Prepayment risk** is the risk that borrowers repay sooner than expected.\n\n- They do this mostly when rates fall, because they can refinance at a lower rate. The fund gets its principal back early and must reinvest at the lower rate.\n- When rates rise, borrowers repay more slowly, and the fund is left with a low rate for longer. This is called extension risk.\n- For plan B it works in the wrong direction both ways. When rates fall, the PBO rises by a lot because its duration is long, while the MBS gains little and its duration shortens. When rates rise, the MBS lengthens and loses more.\n- The student's suggestion is therefore weak. Long bonds without an early repayment option match the liability better.\n\n**(iii) Measures**\n\n- **Volatility risk: vega**, also called volatility duration. It is the change in price for a one-point change in the volatility of interest rates, with the level of rates and the spread held constant.\n- **Prepayment risk: prepayment duration.** It is the percentage change in price when the assumed speed of prepayment changes by a set percentage. Effective duration and effective convexity help as well, because they let the cash flows change with rates. Negative convexity shows that the repayment option is costing the investor."
+  "md": "An MBS passes on the payments of a pool of mortgages. The borrowers can usually repay early, so the investor has in effect sold them an option.\n\n**(i) Volatility risk** is the risk that a change in the volatility of interest rates changes a security's value.\n\n- Higher volatility makes the borrowers' option to repay worth more.\n- An MBS is worth a bond without that option, less the option. Its price therefore falls when volatility rises, even if the level of rates is the same.\n- The pension liability has no such option, so nothing on the other side offsets the loss.\n\n**(ii) Prepayment risk** is the risk that borrowers repay sooner than expected.\n\n- They do this mostly when rates fall, because they can refinance at a lower rate. The fund gets its principal back early and must reinvest at the lower rate.\n- When rates rise, borrowers repay more slowly, and the fund is left with a low rate for longer. This is called extension risk.\n- For plan B it works in the wrong direction both ways. When rates fall, the PBO rises by a lot because its duration is long, while the MBS gains little and its duration shortens. When rates rise, the MBS lengthens and loses more.\n- The student's suggestion is therefore weak. Long bonds without an early repayment option match the liability better.\n\n**(iii) Measures**\n\n- **Volatility risk: vega**, also called volatility duration. It is the change in price for a one-point change in the volatility of interest rates, with the level of rates and the spread held constant.\n- **Prepayment risk: prepayment duration.** It is the percentage change in price when the assumed speed of prepayment changes by a set percentage. Effective duration and effective convexity help as well, because they let the cash flows change with rates. Negative convexity shows that the repayment option is costing the investor.",
+  "partial": true,
+  "why": "The CIA published no answer to this part."
  },
  "q6c": {
   "reviewed": false,
@@ -137,7 +139,9 @@
     "url": "https://www.cia-ica.ca/publications/220174e/",
     "locator": "sections 3, 5, 6, 8, 10 and 11"
    }
-  ]
+  ],
+  "partial": true,
+  "why": "The CIA published no answer to this part."
  },
  "q10d": {
   "reviewed": false,

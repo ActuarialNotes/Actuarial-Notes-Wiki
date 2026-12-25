@@ -27,3 +27,22 @@ created: 2026-12-25
 - proposed_action: Define the rate as that of the company that will make the contributions: the acquired company in a share sale, the buyer in an asset sale.
 - applied: false
 - fingerprint: 0d1febd93a94
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The rate is now that of the employer that will contribute, normally the acquired company in a share sale and the buyer in an asset sale.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk3
+- run_id: 2026-12-25T21:40Z/chk3
+- date: 2026-12-25
+- status_set: verified
+- confidence: medium
+- checks_run: The changed definition of the tax rate, against subsection 147.2(1), which gives the deduction to the employer that contributes. Both examples recalculated. The rest hasn't changed since the last pass. The price formula is stated as an agreement between the parties.
+- sources_checked: Justice Canada, Income Tax Act, subsection 147.2(1), sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://laws-lois.justice.gc.ca/eng/acts/I-3.3/; IFRS 3, paragraph 26, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803

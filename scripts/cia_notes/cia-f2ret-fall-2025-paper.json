@@ -30,6 +30,15 @@
    "In (ii), no portfolio is recommended, although the question asks for one with reasons. The two Sharpe ratios are right for a risk-free rate of 3%, but they compare two asset classes and not the two portfolios."
   ]
  },
+ "q2d": {
+  "source_sha256": "3897bf7c6b76f5f39cd8d3c2653c9edf9095437ddeb7c36847e3ad3029a0bf8a",
+  "reviewed": false,
+  "errors": [
+   "The hybrid plan (B) isn't covered, although the question asks about both plans. Only the first rule is applied to a plan at all, and that is the defined contribution plan (A).",
+   "In a hybrid plan the prudent person rule applies to each part. The defined benefit part needs a diversified asset mix that suits its liabilities, and the defined contribution part needs a suitable default option and range of choices.",
+   "The prudent delegation rule applies to both parts as well. The administrator chooses qualified managers and a record keeper with care, sets out their mandates in writing, and monitors their results and fees."
+  ]
+ },
  "q3e": {
   "source_sha256": "f2cba530609421a2aaded1e0419e4c837f07bce84826d1ee5742e0b5dd978c3a",
   "reviewed": false,
@@ -77,7 +86,8 @@
    "In (i), a full year of interest is added to the service cost (990,000 × 1.0405 = 1,030,095). The question gives 990,000 as the benefits earned in 2024 and puts cash flows at the end of the year, so no interest is due on it.",
    "Half a year of interest is added to the plan amendment (367,290 instead of 360,000). Interest from July 1 can be argued for, but it would be net interest and not part of the amendment's cost.",
    "Without these additions the cost in profit or loss is 990,000 + 360,000 + 546,750 - 492,075 = \\$1,404,675.",
-   "The answers don't agree with each other. The closing liability of \\$1,176,750 in (iii) is right, and it follows from \\$1,404,675. With \\$1,452,060 it would be \\$1,224,135."
+   "The answers don't agree with each other. The closing liability of \\$1,176,750 in (iii) is right, and it follows from \\$1,404,675. With \\$1,452,060 it would be \\$1,224,135.",
+   "In (ii), 392k should be 492k. The expected interest income is \\$492,075, as the participant's own working shows."
   ]
  },
  "q7d": {

@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Defined+Benefit+Obligation
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
   content_hash: sha256:56127ee0fe21799e1a4077b2e0b0ffd538c74a6a692d97bacdf41d1f9b97a125
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 28 to 30, 87, 88 and 91, as adopted in Commission Regulation (EU) 2023/1803, sha256:006897affd8f6f6892c479e57cd1185433b7619484514e2e7223ea4c77bd445c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-043.md

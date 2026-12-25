@@ -10,15 +10,14 @@ session: Fall
 wiki_link:
   - Concepts/Investment+Style
   - Concepts/Active+Management
-  - Concepts/Active+Risk
-  - Concepts/Performance+Benchmark
+  - Concepts/Investment+Benchmark
 points: 8
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:eccaf53734a6f251a8b5bd4e8a991a7b860800eb0b52951dfcb9923c096ce244
+  content_hash: sha256:91f714ce946dd3f258541dedee1b0cf05e6e3f33444664e1973c1002a130d1da
   sources: []
   open_findings: 0
   open_critical: 0

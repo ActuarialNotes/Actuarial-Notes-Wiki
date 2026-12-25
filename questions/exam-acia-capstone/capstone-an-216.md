@@ -12,10 +12,10 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:0daab7ad80a18c7752166cfb51eb9e0b7068267168d030d587e6a0120b5cd39b
   sources:
     - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"

@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Currency+Derivative
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:91ac5b54bd2db3d740b4e8bce36efd3d4e2e0b2753efd68daf4d927a8d3a7c8b
   sources:
     - "Reserve Bank of Australia, Explainer: Drivers of the Australian Dollar Exchange Rate, sha256:c95bd17ec7b6a87e4319c67e48aad9bbc0bea0c0bd8fca4014dfcbb5c891be24 — https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html"

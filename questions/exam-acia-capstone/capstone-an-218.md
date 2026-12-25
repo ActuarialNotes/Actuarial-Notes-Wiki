@@ -12,10 +12,10 @@ wiki_link:
 answer: "1C 2E 3A 4D 5B"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:114fa0171426f458eb6ec3d2b0774698b7ccd83fd66f955d74b26af78c551c81
   sources:
     - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"

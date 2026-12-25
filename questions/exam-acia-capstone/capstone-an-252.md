@@ -13,10 +13,10 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:b8ed5e2053ea4e10343d3b31dd1108e53375651f94e5877eb07480ea64c86332
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.13, sha256:6d8c55487ff2a175cc26c60324427eb5e74499f58688340c8bb9222df28e250b — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-13-transmission-of-policy-decisions.html"

@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:56e10078fc949c8d9848be02c1e9e9bba5ed07a090cb3e44f750792f3444b2b0
   sources:
     - "Statistics Canada, The Daily, 27 November 2026, Table 2 (seasonally adjusted), sha256:319660a2a3cfd933f4b2e77b9efbe8737e821359dcffaf89fd2a8a21d7f0bdba — https://www150.statcan.gc.ca/n1/daily-quotidien/261127/t002a-eng.htm"
     - "Reserve Bank of Australia, Explainer: The Balance of Payments, sha256:cae242b4fae6228d31695b7964f846e92c3a8a24345cf6637e6f2dce14699e5b — https://www.rba.gov.au/education/resources/explainers/the-balance-of-payments.html"
     - "Reserve Bank of Australia, Bulletin, March 2022, The Significant Shift in Australia's Balance of Payments, saving-investment identity, sha256:965aa893832319c83e539eaa5c197e7843f5d01da0199fdb2145c939d75870cf — https://www.rba.gov.au/publications/bulletin/2022/mar/the-significant-shift-in-australias-balance-of-payments.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Balance of Payments.md
 ---

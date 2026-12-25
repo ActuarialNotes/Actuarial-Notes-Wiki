@@ -11,10 +11,10 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:af5bbea87667b2d8f06f4dccef163db458676f041e8293f28aa7911157d72e22
   sources:
     - "Reserve Bank of Australia, Explainer: What is Money?, sha256:c6ee2efe8e6caf6df9f1a8683db1133276f3c6e609d5d037eac258c44efc3812 — https://www.rba.gov.au/education/resources/explainers/what-is-money.html"

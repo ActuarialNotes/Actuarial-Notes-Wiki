@@ -12,10 +12,10 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:9619460701d9d2d0f1b04d3c1c5e74895049b400e7e76137c7bc8127ac96eaf4
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"

@@ -11,10 +11,10 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:d6b01e669113b647df5b516b558fa89ded1988f09ed6dca849db6424b5c0fe5e
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 20: Uncertainty, sha256:fd366bcc1b613c38cc08bd8f382fca095831a2d0cbb7e8e3ffaed64ee09bbdbe — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec20.pdf"

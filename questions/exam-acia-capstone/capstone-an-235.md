@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Production+Choice
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:118cce24415d562675aa1d7a1e40a5e627f7d6d88acd63449d4bb14dd624ac7d
   sources:
     - "Business Development Bank of Canada, The 5 most common pricing strategies, sha256:7d0192a4798c8238c778bf13b9727502d04782745205eebd81b7b232f788f170 — https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies"

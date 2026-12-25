@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Imperfect+Competition
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:3843978b28da3292acd530d0696510e0f230dbb303895f9c42f61891057e155a
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 11: Monopoly I, sha256:27d1d5b4b66c8524687e7e2d62261c4ca05427b1e1832e86ae2fc4c0d3cd02bf — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf"

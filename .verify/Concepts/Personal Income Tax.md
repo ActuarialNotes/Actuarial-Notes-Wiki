@@ -26,3 +26,22 @@ created: 2026-12-25
 - confidence: medium
 - checks_run: Definitions, formulas and dated figures compared with the sources; worked examples reworked.
 - sources_checked: Canada Revenue Agency, Current income tax rates, 2026 federal and Ontario brackets (modified 2026-06-25), read by WebFetch — https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html; Canada Revenue Agency, T4127 Payroll Deductions Formulas, 122nd edition, effective 1 January 2026, basic personal amount, read by WebFetch — https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:31Z/81ba
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: The page now says that $16,452 is the maximum amount.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:31Z/81ba
+- date: 2026-12-25
+- status_set: verified
+- confidence: medium
+- checks_run: Recheck by an agent that had no part in writing the file or in the first check. The changes were compared with the sources and every example was recalculated.
+- sources_checked: Canada Revenue Agency, Current income tax rates, 2026 federal and Ontario brackets (modified 2026-06-25), read by WebFetch — https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html; Canada Revenue Agency, T4127 Payroll Deductions Formulas, 122nd edition, effective 1 January 2026, basic personal amount, read by WebFetch — https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html

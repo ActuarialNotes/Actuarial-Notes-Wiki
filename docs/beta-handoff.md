@@ -26,7 +26,6 @@ item here when it is done, and delete the file when none is left.
 2. **Exam 6U**: fact check paused at 275 of 372. Restarted 25 Dec: the open
    majors are fixed, the Fall 2012, Fall 2013 and Spring 2014 papers are being checked, and the concepts
    under three questions are being written.
-3. Re-run `scripts/question_image_tones.py` (scans were added).
 
 ## Checking the CIA papers: answers to doubt
 

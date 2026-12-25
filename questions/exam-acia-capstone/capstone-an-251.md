@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Exchange+Rate
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:12d51547e331a7faa84603f47e34ec1e5a21d3a086d7eee15f422ef91f3e8179
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.13, sha256:6d8c55487ff2a175cc26c60324427eb5e74499f58688340c8bb9222df28e250b — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-13-transmission-of-policy-decisions.html"

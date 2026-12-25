@@ -12,11 +12,11 @@ wiki_link:
   - Concepts/IRIS+Ratios
 points: 4.5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-an
-  content_hash: sha256:23525d773c7348b977146c96d47cd21f4aafdbfaa678dcebdf1b2ce2647189ef
+  content_hash: sha256:30b585657f1ad10440531eb0c59eaff4a4b676b4e6e92fcc1a9d4fcdd86be5e6
   sources:
     - "Cedar and Thompson, Reinsurance Accounting and Strategy for the Actuary (CAS, 2020), sections 3 and 5, sha256:97c981bafe132e26ee5647f37d6a2e3a10ee95251c4deaa17dbe26abbe63f88f — https://www.casact.org/sites/default/files/2021-03/6U_Cedar.pdf"
     - "NAIC, IRIS Ratios Manual, 2025 Edition, Ratio 4, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf"
@@ -78,10 +78,10 @@ A director says the treaty "has made us \$17.5 million stronger". Evaluate the s
 
 The \$17.5 million is the commission on the ceded unearned premium, ${}0.28 \times 62.5$. The statement gives it too much weight.
 
-- It is an effect of statutory accounting. Statutory rules expense acquisition costs when premium is written, and the commission refunds part of that expense. Under GAAP it reduces deferred acquisition costs, and equity barely moves.
+- It is an effect of statutory accounting. Statutory rules expense acquisition costs when premium is written, and the commission refunds part of that expense. GAAP defers those costs instead, as an asset shown net of the ceded part.
 - It is a matter of timing. The commission would otherwise have been earned as the premium was earned.
 - Regulators look for it. IRIS ratio 4 compares surplus aid with surplus. Here it is ${}17.5/137.5 = 12.7\%$, inside the usual limit of 15%, but close to it.
 
 The treaty does transfer part of the risk on the ceded business, and it lowers net leverage. That is what Redwood buys with the expected \$10 million a year.
 
-Source: Cedar and Thompson, [Reinsurance Accounting and Strategy for the Actuary](https://www.casact.org/sites/default/files/2021-03/6U_Cedar.pdf) (2020), sections 3 and 5. The insurer is invented.
+Source: Cedar and Thompson, [Reinsurance Accounting and Strategy for the Actuary](https://www.casact.org/sites/default/files/2021-03/6U_Cedar.pdf) (2020), sections 3 and 5; CAS, [Financial Reporting Through the Lens of a Property/Casualty Actuary](https://www.casact.org/sites/default/files/2021-03/6C_CAS_Financial_Reporting.pdf) (Odomirok, 5th ed.), pages 140, 316 and 317; NAIC, [IRIS Ratios Manual](https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf) (2025), Ratio 4. The insurer is invented.

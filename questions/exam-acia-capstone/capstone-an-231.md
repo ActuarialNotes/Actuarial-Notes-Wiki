@@ -11,10 +11,10 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:34c154bda4ace181e2a45282eb0a3d03ef8a014ff52c77faf9a4034dc6b9449f
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.6, sha256:a9f2fa09b709527ff78509ab77363ba6762d0ca57df1db062641b1e27479b910 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html"

@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Savings+and+Consumption
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:56928cb83ee8c7e7b98c516607c60b5597caf64dcce5877dd3f8c5f203cadb10
   sources:
     - "Reserve Bank of Australia, Explainer: The Balance of Payments, sha256:cae242b4fae6228d31695b7964f846e92c3a8a24345cf6637e6f2dce14699e5b — https://www.rba.gov.au/education/resources/explainers/the-balance-of-payments.html"

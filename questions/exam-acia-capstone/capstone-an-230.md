@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Elasticity
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:286bb32d79f6786be272fea86b7b6251137f37396fa4d44eb2430b14e02681e6
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.6, sha256:a9f2fa09b709527ff78509ab77363ba6762d0ca57df1db062641b1e27479b910 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html"

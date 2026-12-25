@@ -3,18 +3,18 @@ aliases:
   - ISO Homeowner
   - HO
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-cap-c2b
-  content_hash: sha256:6a7c27c186840f7e3cc0aedad6fd5a8c91ae2a4fa9bc4f4f9f5437001a70441a
+  content_hash: sha256:0e1fe686ec337de28b4c48d73cb3e82b734db7eb874e9c9d1a55bf38fd13d54b
   sources:
     - "Insurance Bureau of Canada, Types of home insurance coverage, sha256:20fb464db37059f73dd56d4ef24cb7d9681a4990bd918c25b0cddf2a19397969 — https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage"
   open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Homeowners Policy.md
 ---
-A **Homeowners Policy** (HO) is a package policy that insures a household's dwelling and personal property and its personal [[Liability Insurance|liability]] in one contract. The Insurance Services Office (ISO) publishes a family of homeowners forms, and the HO-3 special form is the most widely sold. Section I covers the property and Section II the liability, each with its own coverages, perils, exclusions and conditions.
+A **Homeowners Policy** (HO) is a package policy that insures a household's dwelling and personal property and its personal [[Liability Insurance|liability]] in one contract. The Insurance Services Office (ISO) publishes a family of homeowners forms, and the HO-3 special form is the most common in the United States. Section I covers the property and Section II the liability, each with its own coverages, perils, exclusions and conditions.
 
 The HO-3's coverages are:
 
@@ -31,11 +31,11 @@ Section I's coverages pay for damage to the insured's own property. Section II p
 
 ## Section I, property
 
-The HO-3 form caps Coverage B at 10% of the Coverage A limit, in addition to A. Coverage C's limit is whatever the declarations show. Coverage C insures personal property owned or used by an insured anywhere in the world, with special limits for categories such as money, securities, watercraft and the theft of jewelry, firearms and silverware. Coverage D, loss of use, pays the additional living expense of living elsewhere while the home is repaired, or the fair rental value of a part rented to others. Additional coverages include debris removal, reasonable repairs, trees and shrubs, and collapse.
+The HO-3 form caps Coverage B at 10% of the Coverage A limit, in addition to A. Coverage C's limit is whatever the declarations show. Special limits apply to categories such as money, securities, watercraft and the theft of jewelry, firearms and silverware. Coverage D, loss of use, pays the additional living expense of living elsewhere while the home is repaired, or the fair rental value of a part rented to others. Additional coverages include debris removal, reasonable repairs, trees and shrubs, and abrupt collapse.
 
-Coverages A and B are written on an open perils basis: the HO-3 covers risk of direct physical loss unless it is excluded. Coverage C is written on a named perils basis and covers only the sixteen listed perils, which the [[Causes of Loss]] page lists.
+Coverages A and B are written on an open perils basis: the HO-3 covers direct physical loss unless it is excluded. Coverage C is written on a named perils basis and covers only the sixteen listed perils, which the [[Causes of Loss]] page lists.
 
-The general exclusions remove ordinance or law, earth movement, water damage (flood, surface water, sewer backup and underground water), power failure away from the premises, neglect, war, nuclear hazard, intentional loss and governmental action. They are excluded because they are catastrophic, uninsurable or better insured elsewhere, as with [[Flood Insurance|flood insurance]] and earthquake endorsements. The open perils coverage also excludes wear and tear, deterioration, mechanical breakdown, settling, and damage by insects, vermin or the insured's own animals.
+The general exclusions remove ordinance or law, earth movement, water damage (flood, surface water, sewer backup and underground water), power failure away from the premises, neglect, war, nuclear hazard, intentional loss and governmental action. The open perils coverage also excludes wear and tear, deterioration, mechanical breakdown, settling, and damage by insects, vermin or the insured's own animals.
 
 The insured must give prompt notice, protect the property from further damage, inventory the damaged property and submit a sworn proof of loss. Loss settlement pays [[Replacement Cost|replacement cost]] on buildings when the dwelling is insured for at least 80% of its replacement cost ([[Insurance to Value]]), and actual cash value on personal property unless an endorsement changes it. Other conditions cover appraisal, other insurance, the mortgage clause and suits against the insurer.
 
@@ -91,15 +91,17 @@ Defense costs are paid in addition to $L_E$.
 > > - Coverage E pays the settlement, $\min(45{,}000,\ 300{,}000) = \$45{,}000$.
 > > - The defense is paid in addition to the Coverage E limit, so the insurer pays $3{,}800 + 45{,}000 + 12{,}000 = \$60{,}800$.
 > > - The child's injury is not covered, because Coverage F excludes residents of the household and Coverage E excludes injury to an insured.
-> > - The child's medical costs belong to the family's health insurance.
 
 ## The HO forms
 
-The HO-2 covers dwelling and contents for named perils (broad form), the HO-3 covers the dwelling for open perils and contents for named perils, and the HO-5 covers both for open perils. The HO-4 covers a tenant's contents and liability, the HO-6 a condominium unit owner's, and the HO-8 is a modified form for older homes whose replacement cost far exceeds their market value. Coverage is broadened or adjusted by [[Endorsement|endorsements]].
+The HO-2 covers the dwelling and contents for named perils (broad form), the HO-3 covers the dwelling for open perils and the contents for named perils, and the HO-5 covers both for open perils. The HO-4 is for tenants, the HO-6 is for condominium unit owners, and the HO-8 is for homes whose replacement cost greatly exceeds their market value. Coverage is broadened or adjusted by [[Endorsement|endorsements]].
+
+> [!trap] Applying the dwelling's open perils to the contents
+> Under the HO-3 a loss can be covered for the dwelling and not for the contents in it, because only the dwelling is on an open perils basis. A loss to contents is covered only if one of the sixteen named perils caused it.
 
 ## Home insurance in Canada
 
-Canadian insurers sell home insurance under their own names for each level of cover, not under the HO forms above. The Insurance Bureau of Canada describes four levels:
+The Insurance Bureau of Canada describes four levels of home insurance:
 
 | Level | What it covers |
 | --- | --- |
@@ -118,5 +120,8 @@ An owner may be able to add flood, earthquake or sewer backup cover for an extra
 > > - Broad covers the floor, which is part of the building, but not the sofa. It pays $9{,}000 - 1{,}000 = \$8{,}000$.
 > > - Basic pays nothing, because spilled paint isn't a named peril.
 
-> [!trap] Applying the dwelling's open perils to the contents
-> Under the HO-3 a loss can be covered for the dwelling and not for the contents in it, because only the dwelling is on an open perils basis. A loss to contents is covered only if one of the sixteen named perils caused it.
+## Sources
+
+- The HO-3's coverages, perils, exclusions and conditions: Insurance Services Office, [*Homeowners 3 – Special Form*, HO 00 03 05 11](https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf), pp. 3 to 5 (coverages), 9 to 12 (perils), 12 to 16 (exclusions and conditions) and 17 to 22 (liability).
+- The other HO forms, and the HO-3 as the most common: National Association of Insurance Commissioners, [*Homeowners Insurance Report: Data for 2023*](https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf) (2026), printed pp. 3 and 4.
+- The levels of cover in Canada: Insurance Bureau of Canada, [*Types of home insurance coverage*](https://www.ibc.ca/insurance-basics/home/types-of-home-insurance-coverage).

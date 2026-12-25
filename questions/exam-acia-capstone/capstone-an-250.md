@@ -11,10 +11,10 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:2bdf98ef972ec824f140fe2711c136d0336e7932f3760798f822c147097d0a97
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.6, sha256:230abb9c11e3d9aeccc48cc9aaeea9badb99a02691ee2da61af719f8cd7ccc14 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html"

@@ -13,10 +13,10 @@ wiki_link:
   - Concepts/Balance+of+Payments
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:6f2e029fca30740a5f38f5456d8c5124fc40bd59ea6524b8f5e2a939dd079b6d
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.4, sha256:b31ff6ac9eb70ffa01e4711309420a4037d857f0059d3fffcb4b3d78682a5f9e — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-04-interpreting-gdp.html"

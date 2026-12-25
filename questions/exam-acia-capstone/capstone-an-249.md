@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Public+Finance
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:c07ed70318b9ae16b413724dfa76297719267968cfa5d4afcb2b0d6c8d1ed6d3
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.7, sha256:b5cbea0d71054a0e62ed7bbc82b87183cf53fbe041cbe9b3eb5f4e617cba8dc7 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-07-multiplier-and-fiscal-policy.html"

@@ -12,13 +12,16 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:8bc955fe486bf09bf2567dc2eba99630afa44aa7fcd8a8e401634a3220d7a526
-  sources: []
-  open_findings: 1
+  sources:
+    - "Canada Business Corporations Act, R.S.C. 1985, c. C-44, ss. 102, 160 and 171, saved copy of the Justice Laws XML, sha256:698d6002af7b8d69aaa5c5820fd53c4fd4e9e2d627d92cdaae0f8e54628aa1f8 — https://laws-lois.justice.gc.ca/eng/acts/C-44/"
+    - "Ontario Securities Commission, National Instrument 51-102 Continuous Disclosure Obligations, unofficial consolidation June 2023, Parts 4 and 5, sha256:0cfe8b96d862deefaa55a97d756ff8f85b8614cd8f01def2c301a07b1ca08b86 — https://www.osc.ca/sites/default/files/2025-08/ni_20230609_51-102_unofficial-consolidation.pdf"
+    - "IFRS Foundation, Conceptual Framework for Financial Reporting, paras 1.2, 1.5 and 2.39, sha256:751acb8605102009315655c0febca88d9396783b78a6d93661323a888b04c4e8 — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-210.md
 ---

@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Monetary+Policy
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:df3c831231519ca1d1598d6a23c7075baa6c5b576e361e71c6f7ac277c9739d0
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 7.2, sha256:640fe9eb68839cadeb74c389c8833cfc43b848d1db9aa75f59bf7de9d99c3c6f — https://books.core-econ.org/the-economy/macroeconomics/07-macroeconomic-policy-global-economy-02-exchange-rate-regimes-monetary-policy-inflation.html"

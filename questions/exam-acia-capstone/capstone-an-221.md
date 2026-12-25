@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:558d30602913e82a10ab8306eeb716a3e2810bcc35af4f28bbfe289037b29830
   sources:
     - "IFRS Foundation, IFRS S1 summary page, sha256:f61853bbb2b92056c3aa29a58e11bb6384efec4fdf32b65ea3a7eed2e2208d37 — https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/"

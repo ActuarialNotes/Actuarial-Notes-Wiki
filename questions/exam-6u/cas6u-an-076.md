@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Guaranty+Funds
 points: 4.5
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-an
-  content_hash: sha256:8f55b3314cd4edaa0a9c53784e324572b0643419a1f2865c196e6994e8fd0c89
+  content_hash: sha256:5c67cecb9b8d0c34b4c153fededa48e909ba49f34413803ce516e5adac59a16a
   sources:
     - "NAIC, Insurer Receivership Model Act (#555), Sections 403C, 611 and 801, sha256:692adcb4c2ccc22fca440cf8b018f49c0ac75a718717061679fbbd6fdc06c774 — https://content.naic.org/sites/default/files/model-law-555.pdf"
     - "NAIC, Property and Casualty Insurance Guaranty Association Model Act (#540), Section 5, Insolvent insurer, sha256:dc6da2405ba511c4310b26d120684d045df8ce5aea850696b0bd2d42e4365a2f — https://content.naic.org/sites/default/files/model-law-540.pdf"
@@ -82,4 +82,4 @@ The reinsurer owes ${}0.80 \times 2{,}000{,}000 = \$1{,}600{,}000$, not 80% of \
 
 The act says that the amount recoverable from reinsurers is not reduced because of the insolvency, whatever the contract says. The recovery goes to the receiver and is shared among all the creditors by class.
 
-Source: NAIC, [Insurer Receivership Model Act](https://content.naic.org/sites/default/files/model-law-555.pdf) (Model #555), Sections 402, 611 and 801; NAIC, [Property and Casualty Insurance Guaranty Association Model Act](https://content.naic.org/sites/default/files/model-law-540.pdf) (Model #540), Section 5. The insurer is invented.
+Source: NAIC, [Insurer Receivership Model Act](https://content.naic.org/sites/default/files/model-law-555.pdf) (Model #555), Sections 403, 611 and 801; NAIC, [Property and Casualty Insurance Guaranty Association Model Act](https://content.naic.org/sites/default/files/model-law-540.pdf) (Model #540), Section 5. The insurer is invented.

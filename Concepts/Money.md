@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:73b78304702f0f74d250b301ed0bd22abee6d714736f82e596c4eb22468308a7
   sources:
     - "Bank of Canada, Selected monetary aggregates and their components, read by WebFetch — https://www.bankofcanada.ca/rates/banking-and-financial-statistics/selected-monetary-aggregates-and-their-components-formerly-e1/"
     - "Reserve Bank of Australia, Explainer: What is Money?, sha256:c6ee2efe8e6caf6df9f1a8683db1133276f3c6e609d5d037eac258c44efc3812 — https://www.rba.gov.au/education/resources/explainers/what-is-money.html"
     - "Federal Reserve Bank of St. Louis, What Does Money Velocity Tell Us about Low Inflation in the U.S.?, 2014, sha256:0fa03572584dfc9ad1aeca6f161262bc3b88537f339eb57e18a393378471e35e — https://www.stlouisfed.org/on-the-economy/2014/september/what-does-money-velocity-tell-us-about-low-inflation-in-the-us"
     - "Saylor Foundation, International Economics: Theory and Policy, s. 18.6 Money Demand, sha256:cf22e3214118410176565440392a695dbe323090c76e9a660acc1bf472992f21 — https://saylordotorg.github.io/text_international-economics-theory-and-policy/s21-06-money-demand.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Money.md
 ---

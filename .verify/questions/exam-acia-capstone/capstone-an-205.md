@@ -12,3 +12,13 @@ created: 2026-12-25
 - confidence: high
 - checks_run: Solved from the stem before reading the key; every figure recomputed in code where there is one; the rule tested read in the source. Agrees with the key.
 - sources_checked: PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:31Z/81ba
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file or in the first check. A script comparison with the version checked before shows that only the Source line changed. Each source on it was opened and covers what the answer uses.
+- sources_checked: PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination

@@ -11,10 +11,10 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:fdc17e7cecb3c2da59f6a882ced9ae4499e661c572be90834ecc55ff2028a5a6
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 2: Preferences and Utility, sha256:9bb690e9f1fc931fa585c395bc2bdca87c37bad0cf3144222fbf6056403233ef — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf"

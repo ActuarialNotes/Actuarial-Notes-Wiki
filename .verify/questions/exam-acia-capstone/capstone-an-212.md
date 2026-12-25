@@ -10,3 +10,13 @@ created: 2026-12-25
 - date: 2026-12-25
 - status_set: in_review
 - checks_run: Solved from the stem before reading the key; figures recomputed in code. Agrees with the key. No outside source for the rule was opened in this pass, so it is not marked verified.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c3b
+- run_id: 2026-12-25T22:31Z/81ba
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by an agent that had no part in writing the file or in the first check. The answer was worked again from the stem and agrees, and the paragraphs cited were read.
+- sources_checked: IFRS Foundation, Conceptual Framework for Financial Reporting, paras 2.6, 2.12 to 2.19 and 2.22, sha256:751acb8605102009315655c0febca88d9396783b78a6d93661323a888b04c4e8 — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html

@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Supply+and+Demand
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:9283161b96f545d48768fdf6dc3d878cd58e32d9262efd82d53fba4133165ffd
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 19: Trade: Welfare and Policy, sha256:119176079c6aaff62068bd108d2e72db0c3b1de2d7142647c33ce1840db383c8 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec19.pdf"

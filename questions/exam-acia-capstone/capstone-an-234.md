@@ -11,10 +11,10 @@ wiki_link:
 answer: "1C 2E 3A 4B 5D"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:138f530a255768f6b3c17345291c1a8525a6917adeedfc3fc3679182cc5f1b12
   sources:
     - "Business Development Bank of Canada, The 5 most common pricing strategies, sha256:7d0192a4798c8238c778bf13b9727502d04782745205eebd81b7b232f788f170 — https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies"

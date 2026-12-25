@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: medium
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:7a582788d638114425ee074b683a5fbaa84dd4b40fc092452d9d0ae442e443f4
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 2: Preferences and Utility, sha256:9bb690e9f1fc931fa585c395bc2bdca87c37bad0cf3144222fbf6056403233ef — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec2.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 3: Budget Constraints, sha256:14abcbac7f4598eef89f11f76751c95b35159eefcfec6c7ca885a2541d56302d — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec3.pdf"
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 20: Uncertainty, sha256:fd366bcc1b613c38cc08bd8f382fca095831a2d0cbb7e8e3ffaed64ee09bbdbe — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec20.pdf"
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 3.7, sha256:dbfef4bc1749a168ee4cef1849a7ee17cae862ca517a78adecfcf696657719fe — https://books.core-econ.org/the-economy/microeconomics/03-scarcity-wellbeing-07-income-substitution-effects.html"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Utility.md
 ---

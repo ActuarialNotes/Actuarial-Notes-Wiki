@@ -10,10 +10,10 @@ wiki_link:
   - Concepts/International+Trade
 points: 9
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:561f25a50ebde92c390ca78f2da3d2d405cfd0d09ca0f8015ef071d8f578d0a6
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 2.3, sha256:3f374f1cf2337db9b57a48fe5adfbbe2e7235a04df671e18b7e318b3e5130e55 — https://books.core-econ.org/the-economy/microeconomics/02-technology-incentives-03-comparative-advantage.html"

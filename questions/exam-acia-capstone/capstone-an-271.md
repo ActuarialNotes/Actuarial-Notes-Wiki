@@ -12,10 +12,10 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:c099ad42b76626f0aa3582a241339933ea7bf1547f5360fb9ac381f7fae71412
   sources:
     - "Federal Reserve Bank of St. Louis, What Does Money Velocity Tell Us about Low Inflation in the U.S.?, 2014, sha256:0fa03572584dfc9ad1aeca6f161262bc3b88537f339eb57e18a393378471e35e — https://www.stlouisfed.org/on-the-economy/2014/september/what-does-money-velocity-tell-us-about-low-inflation-in-the-us"

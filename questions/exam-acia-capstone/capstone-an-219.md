@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Financial+Ratio
 points: 7
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:a0284b56a6ca711bf91bc20b3620adaca2ebc00788daa0ed4b57e6f270bcaad0
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 15.511 Summer 2004, Financial Statement Analysis, lecture 8, sha256:d4877cc919c8ca6d1e40b5f3f80fc5eaabea4fd4112ed6b6b7a539dedfa3a4d4 — https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/3194d8a51e842fa0c43b51963aff65e8_lec8.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-219.md

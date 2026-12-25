@@ -11,10 +11,10 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:e9080ac3bd8f076b4cfe54f40b4457719ff2ef23a1ec9e1f3851115ba22d91b1
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 13: Oligopoly, sha256:a4ebf1c4c44a1627f7a50c6935486b51736bd3b34e1eeb8e6bd992c12f8df712 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec13.pdf"

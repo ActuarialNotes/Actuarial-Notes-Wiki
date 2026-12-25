@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Accounting+Regulation
 points: 6
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:75ef13fa84505930c1213f1e80f6c5d204f67888984c68e3b4bf60d0cdaead6e
   sources:
     - "Canada Business Corporations Act, R.S.C. 1985, c. C-44, ss. 102, 155, 158, 160, 161, 171, saved copy of the Justice Laws XML, sha256:698d6002af7b8d69aaa5c5820fd53c4fd4e9e2d627d92cdaae0f8e54628aa1f8 — https://laws-lois.justice.gc.ca/eng/acts/C-44/"

@@ -10,10 +10,10 @@ wiki_link:
   - Concepts/Price+Inflation
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:e8a53c81524bfa72daffa82917106ce77ca26e3ca3aa6912e3d0eccf03bed856
   sources:
     - "CORE Econ, The Economy 2.0: Macroeconomics, s. 4.2, sha256:a2dcd1f40f4428ac7e2b5dd712f616fa5e1175b95bf6483d7ec3f75e10db17dc — https://books.core-econ.org/the-economy/macroeconomics/04-inflation-and-employment-02-measuring-the-economy-inflation.html"

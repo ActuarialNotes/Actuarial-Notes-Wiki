@@ -11,11 +11,11 @@ wiki_link:
   - Concepts/Schedule+P
 points: 3
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-6u-an
-  content_hash: sha256:278dc624936b85b7b46ed7daa59671610b9e63cb19356c773049d17a84286cd0
+  content_hash: sha256:b90e5126aec6cf1a9c009d18184f33ed501220f46e167d127cd1dc65cb792ce6
   sources:
     - "NAIC SSAP No. 55 paras 3 to 6, reproduced in American Academy of Actuaries, COPLFR Practice Note 2025, Appendix IV, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
   open_findings: 1
@@ -33,7 +33,7 @@ An insurer defended its policyholder in a bodily injury suit, and later disputed
 | Independent adjuster's fee | 12 |
 | Outside counsel in a suit against the policyholder over coverage | 60 |
 | Counsel defending the policyholder's bad-faith suit against the insurer | 45 |
-| Judgment in the bad-faith suit | 150 |
+| Judgment in the bad-faith suit (no punitive damages) | 150 |
 
 ## Part a (2 points)
 

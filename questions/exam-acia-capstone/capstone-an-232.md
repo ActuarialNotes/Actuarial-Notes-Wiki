@@ -10,10 +10,10 @@ wiki_link:
   - Concepts/Supply+and+Demand
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:f344fadc339e1dd04bbd15f74a2fcc911993fa7e05d7b9cc1cf59a5d024a9ee5
   sources:
     - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.13, sha256:60634ff56bed12a8545042d746d79b6ef7e6a462dbff6bba2b972d1687274c87 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-13-price-controls.html"

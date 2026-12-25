@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Corporate+Taxation
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:edd3066ed688093b6ab87f5b8d783f88360cb6e9ec19a27a0d80b150fe62287b
   sources:
     - "Canada Revenue Agency, T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends (read for this vault's Taxation of Investments page) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html"

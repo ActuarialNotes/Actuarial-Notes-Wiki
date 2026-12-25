@@ -12,12 +12,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:62e52dcefd9195ea7ae17c721a8157105fafe66e6a38b68cb7ddba03e0ebe47d
-  sources: []
+  sources:
+    - "International Auditing and Assurance Standards Board, ISA 720 (Revised), paras 11 and 14, sha256:df64f835f857159fdfb790d729af14ddc6158e6bf452622c4717bf1173b3b4c0 — https://www.ifac.org/system/files/publications/files/ISA-720-%28Revised%29.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-209.md

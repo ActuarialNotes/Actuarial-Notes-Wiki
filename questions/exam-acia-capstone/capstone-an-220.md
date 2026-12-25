@@ -11,12 +11,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:8d80b4c7ae2317bbbe4cd5fec373cc065a50295be06e6236cbc8df9ec079ba68
-  sources: []
+  sources:
+    - "Business Development Bank of Canada, 4 types of financial ratios, liquidity, profitability and leverage ratios, sha256:7fb5722e4819b06c7dc2acf9f6468186bf9f4368cf3bdc34fb05348010bb3b62 — https://www.bdc.ca/en/articles-tools/money-finance/manage-finances/financial-ratios-4-ways-assess-business"
+    - "Business Development Bank of Canada, Current ratio, definition, sha256:20bbe893229d6b615a1ef1d83dd3001265b567b9c491695fd82ab8a9f4f8a41f — https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/financial-tools/current-ratio"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-220.md

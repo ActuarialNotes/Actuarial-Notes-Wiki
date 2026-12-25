@@ -931,7 +931,9 @@
    "gi302-an-023": {
     "objective": "Financial Reporting and Professional Responsibilities of the Actuary",
     "concepts": [
-     "Financial Reporting"
+     "Financial Reporting",
+     "Statutory Accounting Principles",
+     "GAAP"
     ]
    },
    "gi302-an-024": {
@@ -947,12 +949,6 @@
     ]
    },
    "gi201-an-022": {
-    "objective": "United States Laws and Regulations",
-    "concepts": [
-     "Captive Insurance Company"
-    ]
-   },
-   "gi201-an-023": {
     "objective": "United States Laws and Regulations",
     "concepts": [
      "Captive Insurance Company"
@@ -9523,40 +9519,6 @@
      "Capital Budgeting"
     ]
    },
-   "cia-f1ret-2025s-q8": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Traditional Unit Credit Method",
-     "Early Retirement",
-     "Accrued Benefit"
-    ]
-   },
-   "cia-f2ila-2025f-q5": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Internal Rate of Return",
-     "Profit Margin"
-    ]
-   },
-   "cia-f2ila-2025f-q6": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Policyholder Dividend"
-    ]
-   },
-   "cia-f2ret-2025f-q3": {
-    "objective": "A2. Financial mathematics",
-    "concepts": [
-     "Asset Allocation",
-     "Defined Contribution Plan"
-    ]
-   },
-   "cia-f3gb-2025s-q5": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Retiree Group Benefits"
-    ]
-   },
    "cp311-an-007": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -9573,12 +9535,6 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Asset-Liability Management"
-    ]
-   },
-   "cp321-an-023": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Retiree Group Benefits"
     ]
    },
    "cp341-an-005": {
@@ -9742,13 +9698,6 @@
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Early Retirement"
-    ]
-   },
-   "f1ret-an-157": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Actuarial Cost Method",
-     "Projected Unit Credit Method"
     ]
    },
    "f1ret-an-167": {
@@ -12317,13 +12266,6 @@
      "Projected Unit Credit Method",
      "Traditional Unit Credit Method",
      "Actuarial Accrued Liability"
-    ]
-   },
-   "ret201-retfrc-2023s-q5": {
-    "objective": "A4. Actuarial mathematics",
-    "concepts": [
-     "Normal Cost",
-     "Actuarial Cost Method"
     ]
    },
    "srm-002": {

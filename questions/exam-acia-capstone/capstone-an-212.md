@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:bacb4282036b8fd584c7baa7483a0d637c85dcd5030e3734c77ba9b75d18a083
-  sources: []
+  sources:
+    - "IFRS Foundation, Conceptual Framework for Financial Reporting, paras 2.6, 2.12 to 2.19 and 2.22, sha256:751acb8605102009315655c0febca88d9396783b78a6d93661323a888b04c4e8 — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-212.md

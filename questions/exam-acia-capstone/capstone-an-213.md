@@ -12,12 +12,13 @@ wiki_link:
 answer: "1D 2B 3E 4A 5C"
 points: 2
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:b7626ecf3cd0aa6258766214f4cae2f67dfbe7724faf4eb65cb978063871f562
-  sources: []
+  sources:
+    - "IFRS Foundation, Conceptual Framework for Financial Reporting, paras 1.17, 2.11, 2.12, 2.26, 3.9 and 4.59, sha256:751acb8605102009315655c0febca88d9396783b78a6d93661323a888b04c4e8 — https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/cf.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-213.md

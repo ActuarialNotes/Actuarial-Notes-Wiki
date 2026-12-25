@@ -12,10 +12,10 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-v1
+  last_checked_by: agent:validate-chk-cap-c3b
   content_hash: sha256:5b9af460b0561c9c634c7a7f5193402c9864532ace795a66daed50ac593ab747
   sources:
     - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 23: Taxation, sha256:8b2c9d385bbc4d69ab99da628ebffe529ad2702812895fd0e5846d42684333ab — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec23.pdf"

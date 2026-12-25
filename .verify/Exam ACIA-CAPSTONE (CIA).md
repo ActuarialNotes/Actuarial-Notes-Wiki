@@ -104,3 +104,13 @@ created: 2026-12-25
 - resolves: F-003
 - status: resolved
 - note: The t and F tests are now linked, and both links open the right pages.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-cap-c2b
+- run_id: 2026-12-25T23:40Z/chkpage
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: The whole page. The PDF was downloaded again today and hasn't changed. Compared by code, sections A1 to A5 match it word for word and the items are numbered in order. The top of the page matches too, apart from our own headings and the table of exam parts, set as a list and read by eye. The six hours, the two sections and the open-book rule are right. The CIA gives no section weights or exam dates here, and the page states none. All 809 links open a page and heading that exist, and each of the 477 targets was read for the right meaning. Every reading, chapter and section code in Source Material matches the CIA's four tables.
+- sources_checked: CIA Education Syllabus, ACIA Capstone Exam and Modules (last updated November 10, 2026), sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235

@@ -112,22 +112,23 @@ export const BETWEEN_RUNGS: readonly { before: string; keys: readonly string[]; 
 ]
 
 /**
- * The exams past the end of the ladder and their hues, in the order of the
- * credential tracks, so one practice area's exams sit together on the wheel.
+ * The exams past the end of the ladder and their hues, by practice area in the
+ * order of the SOA's track, so one practice area's exams sit together on the wheel.
  *
  * Authored rather than stepped: equal steps of hue look unequal here (ten of
  * them land on the same green), so these are spaced to look equally far apart
- * as the tiles are filled. A new exam goes in its area, between its neighbours.
+ * as the tiles are filled. A new exam goes in its area, between its neighbours:
+ * a CIA fellowship exam beside the SOA's courses in the same area.
  */
 export const PAST_LADDER: Readonly<Record<string, number>> = {
   ATPA: 11,
   'FSA-CP311': 18, 'FSA-CP312': 23, 'FSA-CP321': 29, 'FSA-CP341': 35, 'FSA-CP351': 42,
   'FSA-CFE101': 49, 'FSA-CFE201': 56,
-  'FSA-GH101': 64, 'FSA-GH201': 73, 'FSA-GH301': 83,
+  'FSA-GH101': 64, 'CIA-F1GB': 68, 'FSA-GH201': 73, 'CIA-F2GB': 78, 'FSA-GH301': 83, 'CIA-F3GB': 89,
   'FSA-GI101': 95, 'FSA-GI201': 116, 'FSA-GI301': 140, 'FSA-GI302': 152,
-  'FSA-ILA101': 162, 'FSA-ILA201': 172,
+  'CIA-F1ILA': 157, 'FSA-ILA101': 162, 'CIA-F2ILA': 167, 'FSA-ILA201': 172, 'CIA-F3ILA': 176,
   'FSA-INV101': 181, 'FSA-INV201': 188,
-  'FSA-RET101': 195, 'FSA-RET201': 200, 'FSA-RET301': 205,
+  'FSA-RET101': 195, 'FSA-RET201': 200, 'FSA-RET301': 205, 'CIA-F3RET': 207.5,
   'CIA-F1PC': 210, 'CIA-F2PC': 213, 'CIA-F3PC': 217,
 }
 

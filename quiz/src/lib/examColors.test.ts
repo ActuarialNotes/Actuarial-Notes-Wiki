@@ -47,7 +47,7 @@ describe('examHue', () => {
   })
 
   it('has no accent for requirements that cannot be studied yet', () => {
-    for (const key of ['VEE-ECON', 'CAS-APC', 'FAP', 'FSA-DMAC', 'CIA-F1ILA', '']) {
+    for (const key of ['VEE-ECON', 'CAS-APC', 'FAP', 'FSA-DMAC', 'CIA-F3BNK', '']) {
       expect(examHue(key)).toBeUndefined()
       expect(examAccent(key)).toBeUndefined()
       expect(examAccentVivid(key)).toBeUndefined()
@@ -91,9 +91,14 @@ describe('compareExams', () => {
 describe('the exams past the ladder', () => {
   const keys = Object.keys(PAST_LADDER)
 
-  it('follow the order of the credential tracks', () => {
-    const order = ['FSA', 'FCIA'].flatMap(k => TRACKS.find(t => t.key === k)!.sections.flatMap(s => s.items.map(i => i.id)))
-    expect(order.filter(id => id in PAST_LADDER)).toEqual(keys)
+  it('follow the order of the credential tracks, a CIA exam in the hues of its practice area', () => {
+    const order = (track: string) => TRACKS.find(t => t.key === track)!.sections
+      .flatMap(s => s.items.map(i => i.id)).filter(id => id in PAST_LADDER)
+    expect(order('FSA')).toEqual(keys.filter(k => !k.startsWith('CIA-')))
+    for (const area of ['PC', 'ILA', 'GB', 'RET']) {
+      const inArea = (id: string) => /^CIA-F\d/.test(id) && id.endsWith(area)
+      expect(order('FCIA').filter(inArea)).toEqual(keys.filter(inArea))
+    }
     expect(Object.values(PAST_LADDER)).toEqual(Object.values(PAST_LADDER).sort((a, b) => a - b))
   })
 

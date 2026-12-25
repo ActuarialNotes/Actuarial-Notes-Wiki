@@ -11,13 +11,14 @@ wiki_link:
 answer: "15.9|298"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:725e140040cc3fae6f61bee0e4ab0cf51f4811a5d1bb16dd91e228b2376d86bc
-  sources: []
-  open_findings: 0
+  sources:
+    - "OpenStax, Principles of Finance, 19.2 What Is Trade Credit?, https://openstax.org/books/principles-finance/pages/19-2-what-is-trade-credit"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-321.md
 ---

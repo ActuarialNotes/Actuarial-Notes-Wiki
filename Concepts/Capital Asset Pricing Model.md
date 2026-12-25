@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:010c2059dc91b464751341e96cd220970879eb0b26e7ac4e6933ba136e688253
-  sources: []
+  sources:
+    - "Nobel Prize, economic sciences 1990, press release, https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
+    - "Wang, 15.401 Lecture Notes, Chapter 7 (Portfolio Theory), https://www.its.caltech.edu/~rosentha/courses/BEM103/Readings/JWCh07.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Capital Asset Pricing Model.md

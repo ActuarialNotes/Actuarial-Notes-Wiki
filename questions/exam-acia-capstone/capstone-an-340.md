@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Risk+Diversification
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:f5d465fadb3c29f983cee6f3114a6cdc97e5c3819ae2f4b9b64e0a3d5d0f536f
-  sources: []
+  sources:
+    - "https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-340.md

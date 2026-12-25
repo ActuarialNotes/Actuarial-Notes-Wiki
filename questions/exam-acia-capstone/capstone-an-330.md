@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Financial+Distress
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:5b563c00455505f940c8a5c624a4969ccc900c4ad4ce1bb29cc489ee1496569d
-  sources: []
+  sources:
+    - "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
+    - "https://www.bostonfed.org/-/media/Documents/conference/33/conf33d.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-330.md

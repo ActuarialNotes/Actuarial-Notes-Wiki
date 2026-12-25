@@ -11,10 +11,10 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f5da6347e72ed9f0f3f931ec649e6f8017e7816141993216a2e500b7ed479e66
   sources: []
   open_findings: 0

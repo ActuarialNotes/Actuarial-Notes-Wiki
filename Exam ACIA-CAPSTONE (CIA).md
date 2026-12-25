@@ -5,11 +5,11 @@ syllabus:
   source_sha256: e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559
   extracted_at: 2026-12-23
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:d89baa3cb067d8ad6ef9e8358efe0f09fca06272ab46c0f8ce92b83c2c966d63
+  content_hash: sha256:179e10089dd75ec9650ee08f89e0ce4410b7f106a07fc1f5c41910f497514dc9
   sources:
     - "CIA Education Syllabus, ACIA Capstone Exam and Modules (last updated November 10, 2026), sha256:e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
   open_findings: 3
@@ -451,7 +451,7 @@ The **ACIA Capstone Exam** is the Canadian Institute of Actuaries' exam toward t
 > 1. Describe and explain the components of, in particular, the [[Exponential Family|exponential family]] of distributions and [[Link Function|link functions]].
 > 2. Estimate parameters using [[Ordinary Least Squares|least squares]] and [[Maximum Likelihood Estimation|maximum likelihood]].
 > 3. Interpret [[Model Diagnostics|diagnostic tests]] of model fit and assumption checking using both graphical and quantitative methods.
-> 4. Select an appropriate model, including distribution and [[Link Function|link function]], [[Variable Transformation|variable transformations]] and [[Interaction|interactions]], [[Chi-Square Goodness-of-Fit Test|Pearson’s chi-square statistic]], t and F tests, [[Likelihood Ratio Test|likelihood ratio test]], and [[AIC]] and [[BIC]].
+> 4. Select an appropriate model, including distribution and [[Link Function|link function]], [[Variable Transformation|variable transformations]] and [[Interaction|interactions]], [[Chi-Square Goodness-of-Fit Test|Pearson’s chi-square statistic]], [[Student's t-Distribution|t]] and [[F-Distribution|F]] tests, [[Likelihood Ratio Test|likelihood ratio test]], and [[AIC]] and [[BIC]].
 > 5. [[Generalized Linear Model#Evaluating a rating variable from GLM output|Interpret model results]] with emphasis on using the model to answer the underlying business question.
 > 6. Calculate and interpret [[Fitted Values|predicted values]], [[Confidence Interval|confidence]], and [[Prediction Interval|prediction intervals]].
 > 7. Understand how approaches may differ compared to using an [[Ordinary Least Squares|ordinary least squares]] model, including [[Regularization|lasso, ridge regression]], and [[K-Nearest Neighbors|k-nearest neighbors]] (KNN).

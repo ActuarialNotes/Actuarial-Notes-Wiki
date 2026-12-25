@@ -14,13 +14,15 @@ wiki_link:
 answer: "1B 2E 3A 4D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:3354ec1436d2c5d253b0a5b860c937da9606e1f97c1c94b6b0898942206e4f27
-  sources: []
-  open_findings: 0
+  sources:
+    - "Damodaran, Capital Budgeting under Uncertainty, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/cbuncert.html"
+    - "White, Measures of Investment Risk, Monte Carlo Simulation, and Empirical Evidence on the Efficient Markets Hypothesis (SOA IFM-21-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-21-18-study-note.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-302.md
 ---

@@ -11,13 +11,16 @@ wiki_link:
   - Concepts/Corporate+Taxation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:19c54e9ab35ea1ec0bed81c28dbc257e26a36285872b02e62563d47d882596ea
-  sources: []
-  open_findings: 0
+  sources:
+    - "https://www.bdc.ca/en/articles-tools/start-buy-business/start-business/how-choose-your-business-structure"
+    - "https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/starting-a-business/choosing-your-business-structure"
+    - "TaxTips, Ontario 2026 rates, https://www.taxtips.ca/taxrates/on.htm"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-305.md
 ---

@@ -11,12 +11,15 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:48710af41fabb3b4fb3f31f769fb85c77b0ef7071e5c3c15e9c6dd86c21f7e30
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.6, sha256:230abb9c11e3d9aeccc48cc9aaeea9badb99a02691ee2da61af719f8cd7ccc14 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.8, sha256:97064e74a736d908de4f8790306b427663bf36a55b5d1aac9b097cf40dae7a6e — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-08-government-net-exports.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.7, sha256:b5cbea0d71054a0e62ed7bbc82b87183cf53fbe041cbe9b3eb5f4e617cba8dc7 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-07-multiplier-and-fiscal-policy.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-250.md

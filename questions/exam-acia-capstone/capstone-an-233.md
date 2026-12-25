@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Imperfect+Competition
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b474a422a7c379b334dca0e12eec13b52a9a5093a38792e23bfbe4e85264f092
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 11: Monopoly I, sha256:27d1d5b4b66c8524687e7e2d62261c4ca05427b1e1832e86ae2fc4c0d3cd02bf — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf"
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.6, sha256:b440e4654eae443963727011e0ca6ebca2bc6199636602421b265e949c0f624e — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-06-maximize-profit.html"
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.5, sha256:be147f027763d99504e4e90168e2d84322f630a2d8d6a37e1a188c43f5c6e50b — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-05-demand-elasticity-revenue.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-233.md

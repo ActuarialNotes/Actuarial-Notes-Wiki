@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Portfolio
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:e95451f7a4c9d6cd56becf793ef801c64505d738e68cf04d3bcf386dabb45e95
-  sources: []
+  sources:
+    - "https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-307.md

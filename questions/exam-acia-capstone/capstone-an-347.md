@@ -11,13 +11,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:799656b93689ea9fb31b2b0487d432371af3d157412ce087e787bb4c0ba08c64
-  sources: []
-  open_findings: 0
+  sources:
+    - "D'Arcy and Gorvett, Measuring the Interest Rate Sensitivity of Loss Reserves (CAS Proceedings, 2000), https://www.casact.org/sites/default/files/database/proceed_proceed00_00365.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-347.md
 ---

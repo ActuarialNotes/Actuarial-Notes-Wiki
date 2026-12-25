@@ -12,12 +12,13 @@ wiki_link:
 answer: "AB"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:c333707e849e3ff860b009c6524f55d7118348888a8b77da2255664e2821047e
-  sources: []
+  sources:
+    - "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-327.md

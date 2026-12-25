@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Cash+Flow+Statement
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8f2b6dc75b8801f457ccec826cd709cd6e606858d6eb65bd72db14f54af7b2b4
-  sources: []
+  sources:
+    - "IAS 1, statement of financial position, profit or loss and notes, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
+    - "IAS 7, direct and indirect methods, as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-214.md

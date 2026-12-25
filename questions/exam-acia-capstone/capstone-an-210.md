@@ -12,13 +12,13 @@ wiki_link:
   - Concepts/Conceptual+Framework+for+Financial+Reporting
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8de448104b1abace93fb487e26926d5fbded5af7b798b73407116d5a51070a24
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-210.md
 ---

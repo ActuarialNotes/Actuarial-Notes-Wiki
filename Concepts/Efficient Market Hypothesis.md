@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:6b0e0ab575d81937e56fe490ad45b01a82d209a59bbbdbf82605bad45e999ebb
-  sources: []
+  sources:
+    - "Reserve Bank of Australia, RDP 2000-01, section 3, https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html"
+    - "Franzoni, Efficient Markets Hypothesis lecture slides (USI, 2026), https://people.lu.usi.ch/franzonf/EMH%202026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Efficient Market Hypothesis.md

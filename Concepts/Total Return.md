@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:67ffaeaea14ecc70173e5c556bcf1d544f98d7b3b6f72e0d190c8356017e537b
-  sources: []
+  sources:
+    - "Damodaran, Historical Returns on Stocks, Bonds and Bills 1928-2025, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    - "OpenStax, Introductory Statistics 2e, 4.2 Mean or Expected Value and Standard Deviation, https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Total Return.md

@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Unemployment
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0385ff90d6525d0c7e5a0789449259b4fe26977ff7d562533d75d3b66ac11405
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 1.3, sha256:2d7f2ce265929ddfc0e1345833eb12850f17168f78f237b3026f0d92ec8e715a — https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html"
+    - "Reserve Bank of Australia, Explainer: Unemployment: Its Measurement and Types, sha256:28513242fe5eea314478eea045dc1a1cb559c23133c8040e8cb032608690639a — https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-269.md

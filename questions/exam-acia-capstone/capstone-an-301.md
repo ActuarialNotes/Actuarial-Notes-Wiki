@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Net+Present+Value
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:aa364c1a19ff59c76a74e1c5a2a689d18bf50463b96ca279d87fc2505bd7a915
-  sources: []
+  sources:
+    - "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-301.md

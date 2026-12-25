@@ -2,12 +2,15 @@
 aliases:
   - Asian Option
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:06e79e6a5c02d789800f5b201fc6151a560e90d64ded7132501d74147360e8fa
-  sources: []
+  sources:
+    - "Bean, Actuarial Applications of Options and Other Financial Derivatives (SOA IFM-22-18), https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-22-18-study-note.pdf"
+    - "Bionic Turtle, slides on Hull, Exotic Options, https://frm-bionicturtle.s3.amazonaws.com/FRM/2020/Videos/PPTSlides/R19.P1.T3.Hull_Ch26_exotics-v5.pdf"
+    - "Beane, MTH 326 notes, chapter 5, Exotic Options, https://drbeane.github.io/_pages/courses/mth326/Ch%2005%20-%20Exotic%20Options.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Exotic Option.md

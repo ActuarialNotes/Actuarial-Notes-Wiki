@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Asset+Class
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:3a14295d4e83017613d270614702d716082bad71c9bc60059a0563a5c059d2f8
-  sources: []
+  sources:
+    - "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-343.md

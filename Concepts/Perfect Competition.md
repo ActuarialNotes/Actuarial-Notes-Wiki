@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9b0eec4869dce480564fcd5692ec6fae4e3b25bf458caa3771cd25979494e091
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 7: Competition I, sha256:4d617804fe3eec66b45aa24e2a4ddd0ec49c2469cd857be98412f44eb1592878 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 8: Competition II, sha256:cedd0594ffbaf628a5deb81dfcbfeab8066eb41817b97b279a7126754a7f27eb — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec8.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Perfect Competition.md

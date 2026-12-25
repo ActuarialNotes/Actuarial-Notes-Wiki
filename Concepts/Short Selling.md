@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:ae63802cd00431877a02dd0b6fb9fb7d4b065945a1e7674653bcb510127d79bf
-  sources: []
+  sources:
+    - "OSC, GetSmarterAboutMoney, More complex ways to invest in stocks, https://www.getsmarteraboutmoney.ca/invest/investment-products/stocks/short-selling/"
+    - "SEC, Investor.gov, Stock Purchases and Sales: Long and Short, https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/stock-purchases-and-sales-long-and"
+    - "Chase, What is a short squeeze?, https://www.chase.com/personal/investments/learning-and-insights/article/what-is-a-short-squeeze"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Short Selling.md

@@ -12,13 +12,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:a60188ee16dd80de913de7108b8cb36696d1f1f3e4229ac4232f663c6de0dbed
-  sources: []
-  open_findings: 0
+  sources:
+    - "SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-337.md
 ---

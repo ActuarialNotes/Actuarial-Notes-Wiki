@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:c678d86d6d157f30cf558c2644678fc3e50f646dc3f6a5f24aa81e0fd2c245e8
-  sources: []
-  open_findings: 0
+  sources:
+    - "Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), https://www.nber.org/papers/w6145"
+    - "Damodaran, Valuing Distressed and Declining Companies, https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Financial Distress.md
 ---

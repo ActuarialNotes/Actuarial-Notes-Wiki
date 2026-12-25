@@ -11,12 +11,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:655949c4301d313aa7c422ed9ae96a5536ed1e0e27ea7bf35cc43756c5f59748
-  sources: []
+  sources:
+    - "https://www.getsmarteraboutmoney.ca/invest/investment-products/stocks/short-selling/"
+    - "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/stock-purchases-and-sales-long-and"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-339.md

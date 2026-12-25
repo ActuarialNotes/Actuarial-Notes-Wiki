@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Policy+Value
 points: 25
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:b7797b7e256521b7d6eb0477de21091892a172ab5c9167b2f6455fc173a38c47
+  content_hash: sha256:4d81de9c07e0b4ad83efbdce0ee0876ba26e908c6715d60ccf501c447c382753
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -41,9 +41,9 @@ To price this policy (which has been assigned the policy number 202345), Sophie 
 - The future lifetimes of these two policyholders follow the mortality tables given in the "LTQ2Assumptions" tab of the Excel workbook.
 - The annual interest rate is 5% in all future years.
 
-|  | Table de mortalité (probabilité de décès) |  |  |  |
+|  | Mortality table (probability of death) |  |  |  |
 |---|---|---|---|---|
-| Âge | Femme | Homme | Taux d'intérêt | 6% |
+| Age | Female | Male | Interest rate | 6% |
 | 0 | 0.003159 | 0.004883 |  |  |
 | 1 | 0.000194 | 0.000277 |  |  |
 | 2 | 9.5e-05 | 0.000226 |  |  |
@@ -156,6 +156,8 @@ To price this policy (which has been assigned the policy number 202345), Sophie 
 | 109 | 0.5 | 0.5 |  |  |
 | 110+ | 1 | 1 |  |  |
 
+*Added by Actuarial Notes:* the CIA published this sheet in French, and its headings are translated here. The sheet shows 6%, the rate in Anton's work. The question asks for 5%.
+
 ## Part a (4 points)
 
 Anton, a more senior actuarial colleague on your team, informs you that a few months ago, he worked on pricing the same identical product. He agrees to share with you some of his work, which can be found in the "LTQ2 Anton" tab in the Excel workbook. You plan to use Anton's work to complete your newly assigned task. Detail two steps you'd take to ensure your work will result in a high-quality output. Please use the textbox in Brightspace to provide your answer.
@@ -207,7 +209,7 @@ Then, as a second measure, I would do the calculations on my side with my own to
 >
 > D'abord, comme première mesure, je regarderais le travail fait par Anton, par exemple si c'est un fichier Excel, je regardais les formules utilisées si ça fait du sens, je regarderais si les hypothèses utilisées sont conformes (mortalité, taux d'intérêt, inflation...).
 >
-> Ensuite, comme deuxième mesure, je ferais les calculs de mon côté avec mes outils personnels et j'utili-serais le travail d'Anton pour me valider.
+> Ensuite, comme deuxième mesure, je ferais les calculs de mon côté avec mes outils personnels et j'utiliserais le travail d'Anton pour me valider.
 
 ## Part b (6 points)
 
@@ -598,7 +600,7 @@ Regards,
 >
 > Bonjour Sophie,
 >
-> J'ai effectué l'analyse de sensibilité comme demandé avec le premier scénario avec un taux d'intérêt inchangé de 5 % et le deuxième scénario avec un taux d'intérêt plus faible de 4 %. La valeur de la police au temps 1 correspond à la réserve au temps 1. La réserve au temps 1 pour le premier scénario (taux d'intérêt de 5 %) est de 1180,76 \$. La réserve au temps 1 pour le deuxième scénario (taux d'intérêt de 4 %) est de 2919,10 \$. Il y a une augmentation de 1738,34 \$. C'est tout à fait normal puisqu'une baisse de taux d'intérêt fait augmenter la valeur présente de l'assurance et des primes. Toutefois, l'impact est plus important sur la valeur actualisée de paiements de réclamations et de frais que sur la valeur actualisée des primes, c'est ce qui ex-plique l'augmentation de la valeur de la police.
+> J'ai effectué l'analyse de sensibilité comme demandé avec le premier scénario avec un taux d'intérêt inchangé de 5 % et le deuxième scénario avec un taux d'intérêt plus faible de 4 %. La valeur de la police au temps 1 correspond à la réserve au temps 1. La réserve au temps 1 pour le premier scénario (taux d'intérêt de 5 %) est de 1180,76 \$. La réserve au temps 1 pour le deuxième scénario (taux d'intérêt de 4 %) est de 2919,10 \$. Il y a une augmentation de 1738,34 \$. C'est tout à fait normal puisqu'une baisse de taux d'intérêt fait augmenter la valeur présente de l'assurance et des primes. Toutefois, l'impact est plus important sur la valeur actualisée de paiements de réclamations et de frais que sur la valeur actualisée des primes, c'est ce qui explique l'augmentation de la valeur de la police.
 >
 > Cordialement,
 >

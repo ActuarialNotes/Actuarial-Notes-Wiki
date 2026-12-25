@@ -11,12 +11,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8fa5adbd4cf2ee354dfb8a1140e469ad413830f67782cf22d2771651734b19aa
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.6, sha256:a9f2fa09b709527ff78509ab77363ba6762d0ca57df1db062641b1e27479b910 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-231.md

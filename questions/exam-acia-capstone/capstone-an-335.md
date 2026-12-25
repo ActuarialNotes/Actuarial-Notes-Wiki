@@ -11,13 +11,14 @@ wiki_link:
 answer: "5029.95|340.10|59.90"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:c510ac7ec8349a94b9f0b6afa339b5d08dc68852255b1720c8463a9287cb7625
-  sources: []
-  open_findings: 0
+  sources:
+    - "SEC, Investor.gov, Bid Price/Ask Price, https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-335.md
 ---

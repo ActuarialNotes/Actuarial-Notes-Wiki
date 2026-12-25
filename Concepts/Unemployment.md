@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3ed95d01bef7d5bc2720ed53a362d8ca3a38f5f54d3acbefaebff106437f447f
-  sources: []
+  sources:
+    - "Statistics Canada, The Daily, Labour Force Survey, November 2026, sha256:d0fc85981a421af136a9ea3855ed7204cfc898a04724e5d8cd052d0a0b8bca54 — https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 1.3, sha256:2d7f2ce265929ddfc0e1345833eb12850f17168f78f237b3026f0d92ec8e715a — https://books.core-econ.org/the-economy/macroeconomics/01-supply-side-macroeconomy-03-output-employment-inactivity.html"
+    - "Reserve Bank of Australia, Explainer: Unemployment: Its Measurement and Types, sha256:28513242fe5eea314478eea045dc1a1cb559c23133c8040e8cb032608690639a — https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Unemployment.md

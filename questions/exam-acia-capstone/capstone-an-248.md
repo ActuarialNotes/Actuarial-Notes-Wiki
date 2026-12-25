@@ -12,12 +12,13 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:274a3e472afcd2993342bb1b0becb0b5b04d6315eaf8458671b312a8691b923f
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 23: Taxation, sha256:8b2c9d385bbc4d69ab99da628ebffe529ad2702812895fd0e5846d42684333ab — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec23.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-248.md

@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Currency+Derivative
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3d5083adc6f8386a759a5c97c21682e6928a822630a30c10e4c110730cb792a3
-  sources: []
+  sources:
+    - "Reserve Bank of Australia, Explainer: Drivers of the Australian Dollar Exchange Rate, sha256:c95bd17ec7b6a87e4319c67e48aad9bbc0bea0c0bd8fca4014dfcbb5c891be24 — https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-258.md

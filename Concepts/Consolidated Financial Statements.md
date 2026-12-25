@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:06ec2271406653f2f09bfc03b1d638c333c821a3f0e1bff8690de9321a2566f4
-  sources: []
+  sources:
+    - "IFRS 10, paras 7, 12, B35-B45 and Example 4; IFRS 3; IAS 28, paras 5, 10; IAS 36, para 10(b), as adopted in Commission Regulation (EU) 2023/1803, consolidated 30 July 2025, sha256:a2ac21328906593e998b16d5b69f377047007920cce6c0c15b7b10ae8a7425ca — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02023R1803-20250730"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Consolidated Financial Statements.md

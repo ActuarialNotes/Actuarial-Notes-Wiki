@@ -10,12 +10,16 @@ wiki_link:
   - Concepts/Gross+Domestic+Product
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d839cec8d695a73496c667ebce202ce5f30d9f05ab8fdc64c6f4bae66a28cf0d
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.2, sha256:dc07576c8a52bff882d83ae4f9999f7eb971eed1b130e6f9fa3b779b8b480de9 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-02-gross-domestic-product.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.3, sha256:3fea42567f8d6b05b1e4594854c20e1ab309860c4a8209c1444523b7bfdff53c — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-03-components-of-gdp.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.4, sha256:b31ff6ac9eb70ffa01e4711309420a4037d857f0059d3fffcb4b3d78682a5f9e — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-04-interpreting-gdp.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 4.2, sha256:a2dcd1f40f4428ac7e2b5dd712f616fa5e1175b95bf6483d7ec3f75e10db17dc — https://books.core-econ.org/the-economy/macroeconomics/04-inflation-and-employment-02-measuring-the-economy-inflation.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-244.md

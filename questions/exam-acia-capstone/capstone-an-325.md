@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:08147f9cba293d0fddb51c1ecc7e18369058de3a182245d0e7ea6d913ae4d896
-  sources: []
+  sources:
+    - "https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-325.md

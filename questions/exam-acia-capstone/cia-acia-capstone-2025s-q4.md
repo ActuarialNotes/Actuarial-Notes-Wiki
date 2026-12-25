@@ -16,11 +16,11 @@ wiki_link:
   - Concepts/Ordinary+Least+Squares
 points: 25
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:792a7bf5d12014f6ccf04fe94ea2385a9f4619acf1e88bd98250a9d780d2c99f
+  content_hash: sha256:6f595edd2aece61f7dd19c37783a949facd15fe54e3237654d731806e46dd3d1
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -59,41 +59,46 @@ To assess the impact of each predictor, you consider a log-transformed linear mo
 
 **(i)**
 
-The character variables have to be changed to factors auto\_data\$Region &lt;- as.factor(auto\_data\$Region) auto\_data\$Marital &lt;- as.factor(auto\_data\$Marital) auto\_data\$Insured.sex &lt;- as.factor(auto\_data\$Insured.sex) auto\_data\$Car.use &lt;- as.factor(auto\_data\$Car.use) model &lt;- lm(log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region + Years.noclaims + Credit.score + Marital, data = auto\_data) summary(model)
+The character variables have to be changed to factors
 
+```r
+auto_data$Region <- as.factor(auto_data$Region)
+auto_data$Marital <- as.factor(auto_data$Marital)
+auto_data$Insured.sex <- as.factor(auto_data$Insured.sex)
+auto_data$Car.use <- as.factor(auto_data$Car.use)
+model <- lm(log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region + Years.noclaims +
+Credit.score + Marital, data = auto_data)
+summary(model)
+```
+
+```
 > summary(model)
 
 Call:
-
-lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
-
-Region + Years.noclaims + Credit.score + Marital, data = auto\_data)
+lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+    Region + Years.noclaims + Credit.score + Marital, data = auto_data)
 
 Residuals:
-
-Min 1Q Median 3Q Max
-
--6.5112 -0.8054 0.0630 0.8576 3.1158
+    Min      1Q  Median      3Q     Max
+-6.5112 -0.8054  0.0630  0.8576  3.1158
 
 Coefficients:
-
-Estimate Std. Error t value Pr(>|t|)
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-3.png)
-
-Years.noclaims -0.0223778 0.0067852 -3.298 0.00104 \*\*
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-4.png)
-
+                 Estimate Std. Error t value Pr(>|t|)
+(Intercept)     8.7017027  0.7409141  11.745  < 2e-16 ***
+Duration        0.0029451  0.0012477   2.360  0.01864 *
+Insured.age     0.0130155  0.0070043   1.858  0.06374 .
+Car.age        -0.0346781  0.0154444  -2.245  0.02519 *
+RegionUrban     0.0710659  0.1490633   0.477  0.63375
+Years.noclaims -0.0223778  0.0067852  -3.298  0.00104 **
+Credit.score   -0.0029323  0.0007097  -4.132 4.23e-05 ***
+MaritalSingle   0.0386834  0.1255646   0.308  0.75816
 ---
-
-Signif. codes: 0 '\*\*\*' 0.001 '\*\*' 0.01 '\*' 0.05 '.' 0.1 ' ' 1
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Residual standard error: 1.284 on 492 degrees of freedom
-
-Multiple R-squared: 0.1075, Adjusted R-squared: 0.09478
-
-F-statistic: 8.464 on 7 and 492 DF, p-value: 8.517e-10
+Multiple R-squared:  0.1075, Adjusted R-squared:  0.09478
+F-statistic: 8.464 on 7 and 492 DF,  p-value: 8.517e-10
+```
 
 **(ii)**
 
@@ -103,41 +108,46 @@ No solutions deemed sufficient were available.
 >
 > **(i)**
 >
-> On doit changer en facteur les variables à charactères auto\_data\$Region &lt;- as.factor(auto\_data\$Region) auto\_data\$Marital &lt;- as.factor(auto\_data\$Marital) auto\_data\$Insured.sex &lt;- as.factor(auto\_data\$Insured.sex) auto\_data\$Car.use &lt;- as.factor(auto\_data\$Car.use) model &lt;- lm(log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region + Years.noclaims + Credit.score + Marital, data = auto\_data) summary(model)
+> On doit changer en facteur les variables à charactères
 >
+> ```r
+> auto_data$Region <- as.factor(auto_data$Region)
+> auto_data$Marital <- as.factor(auto_data$Marital)
+> auto_data$Insured.sex <- as.factor(auto_data$Insured.sex)
+> auto_data$Car.use <- as.factor(auto_data$Car.use)
+> model <- lm(log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region + Years.noclaims +
+> Credit.score + Marital, data = auto_data)
+> summary(model)
+> ```
+>
+> ```
 > > summary(model)
 >
 > Call:
->
-> lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
->
-> Region + Years.noclaims + Credit.score + Marital, data = auto\_data)
+> lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+>     Region + Years.noclaims + Credit.score + Marital, data = auto_data)
 >
 > Residuals:
->
-> Min 1Q Median 3Q Max
->
-> -6.5112 -0.8054 0.0630 0.8576 3.1158
+>     Min      1Q  Median      3Q     Max
+> -6.5112 -0.8054  0.0630  0.8576  3.1158
 >
 > Coefficients:
->
-> Estimate Std. Error t value Pr(>|t|)
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-3.png)
->
-> Years.noclaims -0.0223778 0.0067852 -3.298 0.00104 \*\*
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-4.png)
->
+>                  Estimate Std. Error t value Pr(>|t|)
+> (Intercept)     8.7017027  0.7409141  11.745  < 2e-16 ***
+> Duration        0.0029451  0.0012477   2.360  0.01864 *
+> Insured.age     0.0130155  0.0070043   1.858  0.06374 .
+> Car.age        -0.0346781  0.0154444  -2.245  0.02519 *
+> RegionUrban     0.0710659  0.1490633   0.477  0.63375
+> Years.noclaims -0.0223778  0.0067852  -3.298  0.00104 **
+> Credit.score   -0.0029323  0.0007097  -4.132 4.23e-05 ***
+> MaritalSingle   0.0386834  0.1255646   0.308  0.75816
 > ---
->
-> Signif. codes: 0 '\*\*\*' 0.001 '\*\*' 0.01 '\*' 0.05 '.' 0.1 ' ' 1
+> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 >
 > Residual standard error: 1.284 on 492 degrees of freedom
->
-> Multiple R-squared: 0.1075, Adjusted R-squared: 0.09478
->
-> F-statistic: 8.464 on 7 and 492 DF, p-value: 8.517e-10
+> Multiple R-squared:  0.1075, Adjusted R-squared:  0.09478
+> F-statistic: 8.464 on 7 and 492 DF,  p-value: 8.517e-10
+> ```
 >
 > **(ii)**
 >
@@ -169,29 +179,26 @@ Amanda inquires whether there is statistical evidence to support that the true c
 
 **(i)**
 
-(beta &lt;- coef(model)["Years.noclaims"]) (stderror &lt;- summary(model)\$coefficients["Years.noclaims", "Std. Error"]) (z &lt;- (beta - (-0.01)) / stderror) (p\_value &lt;- pnorm(z))
+```r
+(beta <- coef(model)["Years.noclaims"])
+(stderror <- summary(model)$coefficients["Years.noclaims", "Std. Error"])
+(z <- (beta - (-0.01)) / stderror)
+(p_value <- pnorm(z))
+```
 
-> (beta &lt;- coef(model)["Years.noclaims"])
-
+```
+> (beta <- coef(model)["Years.noclaims"])
 Years.noclaims
-
--0.02237777
-
-> (stderror &lt;- summary(model)\$coefficients["Years.noclaims", "Std. Er-ror"])
-
+   -0.02237777
+> (stderror <- summary(model)$coefficients["Years.noclaims", "Std. Error"])
 [1] 0.006785175
-
-> (z &lt;- (beta - (-0.01)) / stderror)
-
+> (z <- (beta - (-0.01)) / stderror)
 Years.noclaims
-
--1.824238
-
-> (p\_value &lt;- pnorm(z))
-
+     -1.824238
+> (p_value <- pnorm(z))
 Years.noclaims
-
-0.03405806
+    0.03405806
+```
 
 **(ii)**
 
@@ -208,29 +215,26 @@ Hello Amanda, the analysis of the model indicates that the coefficient associate
 >
 > **(i)**
 >
-> (beta &lt;- coef(model)["Years.noclaims"]) (stderror &lt;- summary(model)\$coefficients["Years.noclaims", "Std. Error"]) (z &lt;- (beta - (-0.01)) / stderror) (p\_value &lt;- pnorm(z))
+> ```r
+> (beta <- coef(model)["Years.noclaims"])
+> (stderror <- summary(model)$coefficients["Years.noclaims", "Std. Error"])
+> (z <- (beta - (-0.01)) / stderror)
+> (p_value <- pnorm(z))
+> ```
 >
-> > (beta &lt;- coef(model)["Years.noclaims"])
->
+> ```
+> > (beta <- coef(model)["Years.noclaims"])
 > Years.noclaims
->
-> -0.02237777
->
-> > (stderror &lt;- summary(model)\$coefficients["Years.noclaims", "Std. Er-ror"])
->
+>    -0.02237777
+> > (stderror <- summary(model)$coefficients["Years.noclaims", "Std. Error"])
 > [1] 0.006785175
->
-> > (z &lt;- (beta - (-0.01)) / stderror)
->
+> > (z <- (beta - (-0.01)) / stderror)
 > Years.noclaims
->
-> -1.824238
->
-> > (p\_value &lt;- pnorm(z))
->
+>      -1.824238
+> > (p_value <- pnorm(z))
 > Years.noclaims
->
-> 0.03405806
+>     0.03405806
+> ```
 >
 > **(ii)**
 >
@@ -250,21 +254,18 @@ as.factor("Urban"),Years.noclaims = 10, Credit.score = 769, Marital = as.factor(
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-Policyholder1 &lt;- data.frame(Duration = 366, Insured.age = 37, Car.age = 5, Region =
+```r
+Policyholder1 <- data.frame(Duration = 366, Insured.age = 37, Car.age = 5, Region =
+                              as.factor("Urban"),Years.noclaims = 10, Credit.score = 769, Marital = as.factor("Married"))
+pred_log <- predict(model, newdata = Policyholder1, interval = "prediction", level = 0.90)
+(pred_dollar <- exp(pred_log)
+```
 
-as.factor("Urban"),Years.noclaims = 10, Credit.score = 769, Marital = as.factor("Mar-
-
-ried"))
-
-pred\_log &lt;- predict(model, newdata = Policyholder1, interval = "prediction", level = 0.90)
-
-(pred\_dollar &lt;- exp(pred\_log)
-
-> (pred\_dollar &lt;- exp(pred\_log))
-
-fit lwr upr
-
+```
+> (pred_dollar <- exp(pred_log))
+       fit      lwr      upr
 1 2164.904 259.1206 18087.36
+```
 
 ## Part d (6 points)
 
@@ -282,80 +283,87 @@ Amanda has requested an analysis to determine if the current model can be simpli
 
 **(i)**
 
-(model\_aic &lt;- step(model, direction = "backward", trace = TRUE)) summary(model\_aic)
+```r
+(model_aic <- step(model, direction = "backward", trace = TRUE))
+summary(model_aic)
+```
 
-> (model\_aic &lt;- step(model, direction = "backward", trace = TRUE))
+```
+> (model_aic <- step(model, direction = "backward", trace = TRUE))
+Start:  AIC=257.93
+log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region +
+    Years.noclaims + Credit.score + Marital
 
-Start: AIC=257.93
+                 Df Sum of Sq    RSS    AIC
+- Marital         1    0.1565 811.31 256.02
+- Region          1    0.3747 811.53 256.16
+<none>                        811.16 257.93
+- Insured.age     1    5.6929 816.85 259.42
+- Car.age         1    8.3121 819.47 261.02
+- Duration        1    9.1861 820.34 261.56
+- Years.noclaims  1   17.9329 829.09 266.86
+- Credit.score    1   28.1467 839.30 272.98
 
-log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region +
+Step:  AIC=256.02
+log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region +
+    Years.noclaims + Credit.score
 
-Years.noclaims + Credit.score + Marital
+                 Df Sum of Sq    RSS    AIC
+- Region          1    0.4026 811.72 254.27
+<none>                        811.31 256.02
+- Insured.age     1    5.5589 816.87 257.44
+- Car.age         1    8.1972 819.51 259.05
+- Duration        1    9.3226 820.64 259.74
+- Years.noclaims  1   18.2185 829.53 265.13
+- Credit.score    1   28.7962 840.11 271.46
 
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-5.png)
+Step:  AIC=254.27
+log(AMT_Claim) ~ Duration + Insured.age + Car.age + Years.noclaims +
+    Credit.score
 
-Step: AIC=256.02
-
-log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region +
-
-Years.noclaims + Credit.score
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-6.png)
-
-Step: AIC=254.27
-
-log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Years.noclaims +
-
-Credit.score
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-7.png)
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-8.png)
+                 Df Sum of Sq    RSS    AIC
+<none>                        811.72 254.27
+- Insured.age     1    5.8435 817.56 255.86
+- Car.age         1    8.4607 820.18 257.45
+- Duration        1    9.9538 821.67 258.37
+- Years.noclaims  1   19.0659 830.78 263.88
+- Credit.score    1   29.2266 840.94 269.96
 
 Call:
-
-lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
-
-Years.noclaims + Credit.score, data = auto\_data)
+lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+    Years.noclaims + Credit.score, data = auto_data)
 
 Coefficients:
+   (Intercept)        Duration     Insured.age         Car.age
+Years.noclaims    Credit.score
+      8.780205        0.003039        0.013073       -0.034840
+-0.022884       -0.002971
 
-| (Intercept) Years.noclaims | Duration Credit.score | Insured.age | Car.age |
-|---|---|---|---|
-| 8.780205 | 0.003039 | 0.013073 | -0.034840 |
-| -0.022884 | -0.002971 | | |
-
-> summary(model\_aic)
+> summary(model_aic)
 
 Call:
-
-lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
-
-Years.noclaims + Credit.score, data = auto\_data)
+lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+    Years.noclaims + Credit.score, data = auto_data)
 
 Residuals:
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-9.png)
+    Min      1Q  Median      3Q     Max
+-6.5151 -0.8076  0.0778  0.8587  3.1190
 
 Coefficients:
-
-Estimate Std. Error t value Pr(>|t|)
-
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-10.png)
-
-| Years.noclaims -0.0228836 | | 0.0067179 | -3.406 0.000712 \*\*\* |
-|---|---|---|---|
-| Credit.score | -0.0029709 | 0.0007044 | -4.217 2.94e-05 \*\*\* |
-
+                 Estimate Std. Error t value Pr(>|t|)
+(Intercept)     8.7802049  0.7259687  12.094  < 2e-16 ***
+Duration        0.0030391  0.0012348   2.461 0.014186 *
+Insured.age     0.0130727  0.0069321   1.886 0.059907 .
+Car.age        -0.0348401  0.0153537  -2.269 0.023689 *
+Years.noclaims -0.0228836  0.0067179  -3.406 0.000712 ***
+Credit.score   -0.0029709  0.0007044  -4.217 2.94e-05 ***
 ---
-
-Signif. codes: 0 '\*\*\*' 0.001 '\*\*' 0.01 '\*' 0.05 '.' 0.1 ' ' 1
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Residual standard error: 1.282 on 494 degrees of freedom
-
-| Multiple R-squared: | 0.1069, Adjusted R-squared: | 0.09783 |
-|---|---|---|
-| F-statistic: 11.82 on 5 and 494 DF, | p-value: 8.128e-11 | |
+Multiple R-squared:  0.1069, Adjusted R-squared:  0.09783
+F-statistic: 11.82 on 5 and 494 DF,  p-value: 8.128e-11
+```
 
 **(ii)**
 
@@ -381,80 +389,87 @@ ACIA-C exam candidate
 >
 > **(i)**
 >
-> (model\_aic &lt;- step(model, direction = "backward", trace = TRUE)) summary(model\_aic)
+> ```r
+> (model_aic <- step(model, direction = "backward", trace = TRUE))
+> summary(model_aic)
+> ```
 >
-> > (model\_aic &lt;- step(model, direction = "backward", trace = TRUE))
+> ```
+> > (model_aic <- step(model, direction = "backward", trace = TRUE))
+> Start:  AIC=257.93
+> log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region +
+>     Years.noclaims + Credit.score + Marital
 >
-> Start: AIC=257.93
+>                  Df Sum of Sq    RSS    AIC
+> - Marital         1    0.1565 811.31 256.02
+> - Region          1    0.3747 811.53 256.16
+> <none>                        811.16 257.93
+> - Insured.age     1    5.6929 816.85 259.42
+> - Car.age         1    8.3121 819.47 261.02
+> - Duration        1    9.1861 820.34 261.56
+> - Years.noclaims  1   17.9329 829.09 266.86
+> - Credit.score    1   28.1467 839.30 272.98
 >
-> log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region +
+> Step:  AIC=256.02
+> log(AMT_Claim) ~ Duration + Insured.age + Car.age + Region +
+>     Years.noclaims + Credit.score
 >
-> Years.noclaims + Credit.score + Marital
+>                  Df Sum of Sq    RSS    AIC
+> - Region          1    0.4026 811.72 254.27
+> <none>                        811.31 256.02
+> - Insured.age     1    5.5589 816.87 257.44
+> - Car.age         1    8.1972 819.51 259.05
+> - Duration        1    9.3226 820.64 259.74
+> - Years.noclaims  1   18.2185 829.53 265.13
+> - Credit.score    1   28.7962 840.11 271.46
 >
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-5.png)
+> Step:  AIC=254.27
+> log(AMT_Claim) ~ Duration + Insured.age + Car.age + Years.noclaims +
+>     Credit.score
 >
-> Step: AIC=256.02
->
-> log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Region +
->
-> Years.noclaims + Credit.score
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-6.png)
->
-> Step: AIC=254.27
->
-> log(AMT\_Claim) \~ Duration + Insured.age + Car.age + Years.noclaims +
->
-> Credit.score
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-7.png)
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-8.png)
+>                  Df Sum of Sq    RSS    AIC
+> <none>                        811.72 254.27
+> - Insured.age     1    5.8435 817.56 255.86
+> - Car.age         1    8.4607 820.18 257.45
+> - Duration        1    9.9538 821.67 258.37
+> - Years.noclaims  1   19.0659 830.78 263.88
+> - Credit.score    1   29.2266 840.94 269.96
 >
 > Call:
->
-> lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
->
-> Years.noclaims + Credit.score, data = auto\_data)
+> lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+>     Years.noclaims + Credit.score, data = auto_data)
 >
 > Coefficients:
+>    (Intercept)        Duration     Insured.age         Car.age
+> Years.noclaims    Credit.score
+>       8.780205        0.003039        0.013073       -0.034840
+> -0.022884       -0.002971
 >
-> | (Intercept) Years.noclaims | Duration Credit.score | Insured.age | Car.age |
-> |---|---|---|---|
-> | 8.780205 | 0.003039 | 0.013073 | -0.034840 |
-> | -0.022884 | -0.002971 | | |
->
-> > summary(model\_aic)
+> > summary(model_aic)
 >
 > Call:
->
-> lm(formula = log(AMT\_Claim) \~ Duration + Insured.age + Car.age +
->
-> Years.noclaims + Credit.score, data = auto\_data)
+> lm(formula = log(AMT_Claim) ~ Duration + Insured.age + Car.age +
+>     Years.noclaims + Credit.score, data = auto_data)
 >
 > Residuals:
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-9.png)
+>     Min      1Q  Median      3Q     Max
+> -6.5151 -0.8076  0.0778  0.8587  3.1190
 >
 > Coefficients:
->
-> Estimate Std. Error t value Pr(>|t|)
->
-> ![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q4-10.png)
->
-> | Years.noclaims -0.0228836 | | 0.0067179 | -3.406 0.000712 \*\*\* |
-> |---|---|---|---|
-> | Credit.score | -0.0029709 | 0.0007044 | -4.217 2.94e-05 \*\*\* |
->
+>                  Estimate Std. Error t value Pr(>|t|)
+> (Intercept)     8.7802049  0.7259687  12.094  < 2e-16 ***
+> Duration        0.0030391  0.0012348   2.461 0.014186 *
+> Insured.age     0.0130727  0.0069321   1.886 0.059907 .
+> Car.age        -0.0348401  0.0153537  -2.269 0.023689 *
+> Years.noclaims -0.0228836  0.0067179  -3.406 0.000712 ***
+> Credit.score   -0.0029709  0.0007044  -4.217 2.94e-05 ***
 > ---
->
-> Signif. codes: 0 '\*\*\*' 0.001 '\*\*' 0.01 '\*' 0.05 '.' 0.1 ' ' 1
+> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 >
 > Residual standard error: 1.282 on 494 degrees of freedom
->
-> | Multiple R-squared: | 0.1069, Adjusted R-squared: | 0.09783 |
-> |---|---|---|
-> | F-statistic: 11.82 on 5 and 494 DF, | p-value: 8.128e-11 | |
+> Multiple R-squared:  0.1069, Adjusted R-squared:  0.09783
+> F-statistic: 11.82 on 5 and 494 DF,  p-value: 8.128e-11
+> ```
 >
 > **(ii)**
 >

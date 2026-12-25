@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Perfect+Competition
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:edb652fd14c2bced8058350f88f32e7b0617e9d08df3113088587f4f6324991e
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 11: Monopoly I, sha256:27d1d5b4b66c8524687e7e2d62261c4ca05427b1e1832e86ae2fc4c0d3cd02bf — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec11.pdf"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 12: Monopoly II, sha256:aa5865fe6b59b5f3647b67d7f91642fe477e7c384fe1b1a99ff27e0150c69823 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-242.md

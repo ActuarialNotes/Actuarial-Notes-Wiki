@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Public+Finance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:507be1c955ac94125bc852411340964f9439fde05836a131b7efad2d232761b4
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.7, sha256:b5cbea0d71054a0e62ed7bbc82b87183cf53fbe041cbe9b3eb5f4e617cba8dc7 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-07-multiplier-and-fiscal-policy.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.8, sha256:e1b37435a212f88dd884593f5305a74ef83fd8b2013a8e90324ab0efab4957d1 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-08-government-austerity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-249.md

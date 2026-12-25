@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Mixture+Distribution
   - Concepts/Volatility+Smile
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:84ad4f4519d2e95038322097cc61cbc844a75d58e224106ffe120909bfa048bc
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-259.md
 ---
 
 An index is at 100, and interest rates and dividends are zero. A model gives the index level in one year a mixture of two lognormal distributions:

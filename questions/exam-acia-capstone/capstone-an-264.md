@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Interest+Rate
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:92591628017ab0c858e1614396c134dedbec3f68d13bb7d524f5250b75e884b3
-  sources: []
+  sources:
+    - "Reserve Bank of Australia, Bulletin, September 2017, The Neutral Interest Rate, saving and investment, sha256:3e6c5fdd7b6cbb36fabf1095962872ce1b10910fc4f560d38b76f1369480a35d — https://www.rba.gov.au/publications/bulletin/2017/sep/2.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-264.md

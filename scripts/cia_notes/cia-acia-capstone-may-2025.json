@@ -11,8 +11,7 @@
   "source_sha256": "98c8b1d1e7585003e7f5eebbf9cd0fe1f77caa4865861ee5fa646c250f41f30b",
   "reviewed": false,
   "errors": [
-   "The drift is wrong. The monthly log returns average -0.00048 and their standard deviation is 0.0130, so under geometric Brownian motion the annual drift is 12 × (-0.00048) + 0.0449²/2 = -0.0047, or about -0.5% a year. A drift of 3.93 would be growth of 393% a year.",
-   "The sample standard deviation gives an annual volatility of 0.0449. The answer's 0.0448 is a small difference that barely changes the option price."
+   "The drift is wrong. The monthly log returns average -0.00048 and their standard deviation is 0.0129, so under geometric Brownian motion the annual drift is 12 × (-0.00048) + 0.0448²/2 = -0.0047, or about -0.5% a year. A drift of 3.93 would be growth of 393% a year."
   ]
  },
  "q2c": {
@@ -78,7 +77,7 @@
   "source_sha256": "695683690adf626293f12f19ba425aac3c373c3148acc8eb47e19960c6a3f9b1",
   "reviewed": false,
   "errors": [
-   "The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \\$107,006 and \\$292,277, for a total of \\$399,282: an increase of \\$18,257 (4.79%), not \\$18,378 (4.82%)."
+   "The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \\$107,006 and \\$292,277, for a total of \\$399,282: an increase of \\$18,257 (4.79%), not \\$18,378 (4.82%). If no deaths are counted after age 60, the total is \\$398,350, an increase of 4.55%."
   ]
  },
  "q5c": {

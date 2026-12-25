@@ -11,12 +11,14 @@ wiki_link:
 answer: "1E 2D 3A 4B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:3e5a77d527a5b513010d3f77af4ac50fa144a40ac548e2acddcf5b983d2679c7
-  sources: []
+  sources:
+    - "https://www.bdc.ca/en/articles-tools/start-buy-business/start-business/how-choose-your-business-structure"
+    - "https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/starting-a-business/choosing-your-business-structure"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-304.md

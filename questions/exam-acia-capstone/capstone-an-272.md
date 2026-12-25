@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Monetary+Policy
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1995fe1e25521b8eedbee578ad9b48ea5662c3e7e4718a37eed30d92bc3919b5
-  sources: []
+  sources:
+    - "Saylor Foundation, International Economics: Theory and Policy, s. 18.6 Money Demand, sha256:cf22e3214118410176565440392a695dbe323090c76e9a660acc1bf472992f21 — https://saylordotorg.github.io/text_international-economics-theory-and-policy/s21-06-money-demand.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-272.md

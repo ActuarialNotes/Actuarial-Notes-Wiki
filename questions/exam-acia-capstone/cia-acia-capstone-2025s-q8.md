@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Panjer+Recursion
 points: 25
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:f1dde63569703aa63f6020f01f39d2340133b11cac0f551ca52658e7b6e5a296
+  content_hash: sha256:abe9c85680f9c175362db4dae9b1d113ba273d75bbbb39f8e4dd5e91d7ffea1b
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized short-term part, sha256:2de4ebc2eb6cb3e853068b19c8635fffa73e5c32e072a5b66bcda160eb3d6f9d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623667&fid=623668"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -78,9 +78,16 @@ aggregate claim. Please copy your code as well as the output in the textbox in B
 
 **(i)** Code:
 
-VaRf(CPrecursion(lambda=48,alpha=3,theta=50,maxS=6000),kappa=0.95) Output:
+```r
+VaRf(CPrecursion(lambda=48,alpha=3,theta=50,maxS=6000),kappa=0.95)
+```
 
-> VaRf(CPrecursion(lambda=48,alpha=3,theta=50,maxS=6000),kappa=0.95) [1] 1798
+Output:
+
+```
+> VaRf(CPrecursion(lambda=48,alpha=3,theta=50,maxS=6000),kappa=0.95)
+[1] 1798
+```
 
 So we can say that the VaR at k=0.95 of this model is equal to 1798
 
@@ -148,65 +155,64 @@ can be used as an alternative to VaR for reserving purposes. However, he is not 
 
 Code:
 
-# discretizing continuous law maxS=10000 alpha=3 theta=50
-
+```r
+# discretizing continuous law
+maxS=10000
+alpha=3
+theta=50
 for (k in 1:maxS){
-
-vect&lt;-1:maxS sev\_pmf&lt;-c() sev\_pmf[1]&lt;-1-((theta/(0.5+theta))^alpha) sev\_pmf[vect+1]&lt;-((theta/(vect-0.5+theta))^alpha)-
-
+    vect<-1:maxS
+    sev_pmf<-c()
+    sev_pmf[1]<-1-((theta/(0.5+theta))^alpha)
+    sev_pmf[vect+1]<-((theta/(vect-0.5+theta))^alpha)-
 ((theta/(vect+0.5+theta))^alpha)
-
 }
-
-#take into account that E[N] still equal to 48 since we are modelling the same thing, because if not r can take any value r &lt;- 480 b &lt;- 0.1
-
+#take into account that E[N] still equal to 48 since we are modelling the same thing, because if not r can take any value
+r <- 480
+b <- 0.1
 # Probability at 0 = Pn(fx(0))
-
-S0 &lt;- (1-(b\*(sev\_pmf[1]-1)))^(-r)
-
-#parameter m &lt;- 10000 a &lt;- b/(1+b) b &lt;- (r-1)\*(b/(1+b)) s &lt;- numeric(m+1) s[1] &lt;- S0
-
-Sx &lt;- sev\_pmf # discrete frequency law
-
-#recursion formula for (i in 1:m)
-
-{ w &lt;- numeric(min(i, m)) for (j in 1:min(i,m)) {
-
-w[j] &lt;- ((a + b \* (j/i)) \* Sx[j+1] \* s[i-j+1] )/(1-(a\*Sx[1]))
-
-} s[i+1] &lt;- sum(w)
-
-} sum(s)
-
-######Documentation: the VaRf function (see below) returns the Value-at-Risk of a rv S defined on the non-negative integers. The function has the following inputs:
-
-#pmf is a vector of the values of the pmf of the rv S
-
-#kappa is the desired confidence level of the Value-at-Risk (must be be-tween 0 and 1)
-
-VaRf&lt;-function(pmf,kappa){
-
-VaR&lt;-min(which(cumsum(pmf)>=kappa))-1
-
-return(VaR)
-
+S0 <- (1-(b*(sev_pmf[1]-1)))^(-r)
+#parameter
+m <- 10000
+a <- b/(1+b)
+b <- (r-1)*(b/(1+b))
+s <- numeric(m+1)
+s[1] <- S0
+Sx <- sev_pmf # discrete frequency law
+#recursion formula
+for (i in 1:m)
+{
+w <- numeric(min(i, m))
+for (j in 1:min(i,m)) {
+    w[j] <- ((a + b * (j/i)) * Sx[j+1] * s[i-j+1] )/(1-(a*Sx[1]))
 }
+s[i+1] <- sum(w)
+}
+sum(s)
+######Documentation: the VaRf function (see below) returns the Value-at-Risk of a rv S defined on the non-negative integers. The function has the following inputs:
+#pmf is a vector of the values of the pmf of the rv S
+#kappa is the desired confidence level of the Value-at-Risk (must be between 0 and 1)
+VaRf<-function(pmf,kappa){
 
+    VaR<-min(which(cumsum(pmf)>=kappa))-1
+
+    return(VaR)
+}
 VaRf(s,kappa=0.95)
+```
 
 Output:
 
+```
 > sum(s)
-
 [1] 0.9999912
-
-> VaRf&lt;-function(pmf,kappa){ + + VaR&lt;-min(which(cumsum(pmf)>=kappa))-1 + + return(VaR) + }
-
-> VaRf(s,kappa=0.95)
-
+> VaRf<-function(pmf,kappa){ + + VaR<-min(which(cumsum(pmf)>=kappa))-1
++ + return(VaR) + }
+ > VaRf(s,kappa=0.95)
 [1] 1806
+```
 
-With this output, we can see that the new VaR is 1806. I redid the code since it was easier for me, but I tested it for the poisson law and the result were the same. I reused the same method-ology
+With this output, we can see that the new VaR is 1806. I redid the code since it was easier for me, but I tested it for the poisson law and the result were the same. I reused the same methodology
 
 **(iii)**
 

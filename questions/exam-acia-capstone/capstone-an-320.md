@@ -12,13 +12,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:3429018eff08a6eb4673453461886d20853ddf5ca660ab88fbe0b71386a2b968
-  sources: []
-  open_findings: 0
+  sources:
+    - "Actuarial reasoning only; no published source opened"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-320.md
 ---

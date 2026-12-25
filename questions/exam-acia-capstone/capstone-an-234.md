@@ -11,12 +11,14 @@ wiki_link:
 answer: "1C 2E 3A 4B 5D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:20169bf292261cf7c1ee2c30d5893809e29198e4cad7bbefc7df0d939f72759e
-  sources: []
+  sources:
+    - "Business Development Bank of Canada, The 5 most common pricing strategies, sha256:7d0192a4798c8238c778bf13b9727502d04782745205eebd81b7b232f788f170 — https://www.bdc.ca/en/articles-tools/marketing-sales-export/marketing/pricing-5-common-strategies"
+    - "International Competition Network, Unilateral Conduct Workbook, ch. 6 Tying and Bundling, paras 17-19, 58, 92-93, sha256:d16dab9e88d30476ede0e8897909e1ec098f6b23619708a98da13b5aefce6aeb — https://www.internationalcompetitionnetwork.org/wp-content/uploads/2018/07/UCWG_UCW-Ch6.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-234.md

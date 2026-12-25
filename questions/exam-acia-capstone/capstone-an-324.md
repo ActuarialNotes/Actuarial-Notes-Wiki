@@ -13,12 +13,13 @@ wiki_link:
 answer: "1.00|1.60|11.0"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:e0fc251a15e702771d5312c552dbcfab4efb34ff24cfa879715bbf51da600597
-  sources: []
+  sources:
+    - "https://www.nobelprize.org/prizes/economic-sciences/1990/press-release/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-324.md

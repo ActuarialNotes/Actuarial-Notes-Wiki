@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Personal+Income+Tax
 points: 6
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:83251b0fdb752aaec1236aa4b366048e650affa31dc2772d095fad923f6be2a1
   sources: []
   open_findings: 0

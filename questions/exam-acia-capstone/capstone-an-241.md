@@ -12,12 +12,15 @@ wiki_link:
 answer: "1D 2A 3C 4B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6b12e4f5ea2742c95614d5b77d57ff6fec830da9c9c9cd9bca122bcf70cce863
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 7: Competition I, sha256:4d617804fe3eec66b45aa24e2a4ddd0ec49c2469cd857be98412f44eb1592878 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec7.pdf"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 12: Monopoly II, sha256:aa5865fe6b59b5f3647b67d7f91642fe477e7c384fe1b1a99ff27e0150c69823 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec12.pdf"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 13: Oligopoly, sha256:a4ebf1c4c44a1627f7a50c6935486b51736bd3b34e1eeb8e6bd992c12f8df712 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec13.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-241.md

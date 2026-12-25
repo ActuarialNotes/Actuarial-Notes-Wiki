@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Agency+Theory
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:ab8b81c30c45082329a7aedafb12281c1610e549fc1d85efdc22b83c26cd9662
-  sources: []
+  sources:
+    - "https://www.bostonfed.org/-/media/Documents/conference/33/conf33d.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-328.md

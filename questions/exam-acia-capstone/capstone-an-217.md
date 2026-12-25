@@ -12,10 +12,10 @@ wiki_link:
   - Concepts/Balance+Sheet
 points: 10
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:35d4e59ad305655279fed1978f99dc24dccb553ce9a9ef0c2fef207439de9f88
   sources: []
   open_findings: 0

@@ -59,11 +59,18 @@ Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 - F1FIE Q1, Q7 and Q12 were also edited by hand after conversion (25 Dec): Q1(b)'s table got its empty first heading, Q7(a) and
   Q7(b) carry two notes that aren't errors (the notes sidecar only draws errors), and Q12 lost the parameters repeated from the
   answer sheet in (c) and got the paper's chart in (d) (`cia-f1fie-2025s-q12-5.png`). Don't regenerate them.
-- ACIA Capstone Q3, Q4 and Q6 (`cia-acia-capstone-2025s-q3`, `-q4`, `-q6`) were laid out by hand after
-  conversion (25 Dec) too. Q3: Participant 1's profile moved from part b to part a. Q4: the
-  prediction-interval task and Policyholder1's data moved from part d to part c. Q6: the columns split off
-  the answer tables of parts b, c and d(i) at the page breaks joined back onto their rows, in the English
-  and the French. The words and figures are unchanged; a fresh regeneration would undo the layout.
+- All eight ACIA Capstone questions (`cia-acia-capstone-2025s-q1` to `-q8`) were edited by hand after conversion (25 Dec).
+  Don't regenerate them.
+  - Q1: a note after (d) on the unused $2,000 settlement expense (the notes sidecar only draws errors).
+  - Q3: Participant 1's profile moved from part b to part a.
+  - Q4: the prediction-interval task and Policyholder1's data moved from part d to part c. The R code and output of the answers
+    to a to d are code blocks in the PDF's text and line breaks, in place of the pictures `cia-acia-capstone-2025s-q4-3.png` to
+    `-10.png`, which nothing uses now.
+  - Q5: the setup tables got their row labels, interest rates and headings from the CIA's workbook.
+  - Q6: the mortality table's headings are in English, with a line on its 6%. The columns split off the answer tables of
+    b, c and d(i) at the page breaks were joined back onto their rows, in the English and the French.
+  - Q8: the R code and output of a(i) and b(ii) are code blocks.
+  - Q2, Q4, Q6, Q7 and Q8: words split at the PDF's line ends were joined.
 - F2FIE Q1, Q3, Q8 and Q11 (`cia-f2fie-2025f-q1`, `-q3`, `-q8`, `-q11`) were laid out by hand after conversion
   (25 Dec) too. Q1: the end of the sentence above the graph moved from the picture into the text, and the picture cropped.
   Q3: two workbook headings taken off the end of part a. Q8: the table of parameters in one piece in part d, and its

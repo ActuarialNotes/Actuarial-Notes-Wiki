@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Public+Finance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b6b9263d8bb0d838bd0f71de00ebe5ebffbbf691a5b3a56b9cff972c293ffd77
-  sources: []
+  sources:
+    - "Parliamentary Budget Office (Ireland), Debt Sustainability Analysis Calculator, Explainer Guide, 2022, sha256:c0206d17df8c6b8e6a9a062e2e2b5ee7c4309ee993656ccbd8922dc57fbe456b — https://data.oireachtas.ie/ie/oireachtas/parliamentaryBudgetOffice/2022/2022-08-22_pbo-debt-sustainability-analysis-calculator-explainer_en.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-247.md

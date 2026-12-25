@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Exchange+Rate
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1908f4927d3f1dc53109abb984d968c7fb485e05c1122daca502059627137e69
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.13, sha256:6d8c55487ff2a175cc26c60324427eb5e74499f58688340c8bb9222df28e250b — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-13-transmission-of-policy-decisions.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"
+    - "Reserve Bank of Australia, Explainer: The Transmission of Monetary Policy, sha256:3a7e4d487d33bf24aae192c2f08fdda92708a7c6b7760e9a91234098cf028886 — https://www.rba.gov.au/education/resources/explainers/the-transmission-of-monetary-policy.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-251.md

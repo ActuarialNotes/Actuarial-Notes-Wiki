@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Elasticity
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:dfed50a715f7934e1b27694a7ac0f81aeec072a83da5e0efcee7b166b51edb2e
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.6, sha256:a9f2fa09b709527ff78509ab77363ba6762d0ca57df1db062641b1e27479b910 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-06-changes-in-supply-demand.html"
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.12, sha256:1b3c1224e004abf0918d0e41ef48f2fcf1241eaed421f9b1add242e84fb881f5 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-12-effect-of-tax.html"
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.5, sha256:be147f027763d99504e4e90168e2d84322f630a2d8d6a37e1a188c43f5c6e50b — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-05-demand-elasticity-revenue.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-230.md

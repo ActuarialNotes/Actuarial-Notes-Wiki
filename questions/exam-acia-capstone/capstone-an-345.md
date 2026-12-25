@@ -12,12 +12,13 @@ wiki_link:
 answer: "1B 2C 3A 4D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:ce51ac87e5cf212ded616141091185d4f159a07e57f61048937659acbd056e38
-  sources: []
+  sources:
+    - "https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-345.md

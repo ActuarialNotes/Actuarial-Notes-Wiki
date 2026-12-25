@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Monetary+Policy
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:35f687c9aaa5f52cbffaac8d2291735f14e58559e03353946cf797f3a2842cc1
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 7.2, sha256:640fe9eb68839cadeb74c389c8833cfc43b848d1db9aa75f59bf7de9d99c3c6f — https://books.core-econ.org/the-economy/macroeconomics/07-macroeconomic-policy-global-economy-02-exchange-rate-regimes-monetary-policy-inflation.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.14, sha256:4290aed79331c1a754bfd27c6b271ea21016b6d43581316b6d7aed417a325c23 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-14-exchange-rate.html"
+    - "Reserve Bank of Australia, Explainer: The Balance of Payments, sha256:cae242b4fae6228d31695b7964f846e92c3a8a24345cf6637e6f2dce14699e5b — https://www.rba.gov.au/education/resources/explainers/the-balance-of-payments.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-260.md

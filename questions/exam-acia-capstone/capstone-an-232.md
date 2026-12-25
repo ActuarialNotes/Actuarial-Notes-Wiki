@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Supply+and+Demand
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7894d46bb9dc3f12085bedeefde1af84975fc9158032e472fcc1cee046693c5d
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 8.13, sha256:60634ff56bed12a8545042d746d79b6ef7e6a462dbff6bba2b972d1687274c87 — https://books.core-econ.org/the-economy/microeconomics/08-supply-demand-13-price-controls.html"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 10: Welfare Economics, sha256:fe02940574c77dc2c49f9f57f264f63bfc7dec51954c0f8bffa30ebbd6966d81 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec10.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-232.md

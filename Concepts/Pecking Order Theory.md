@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:d8520421a8283304487eceabe847044dd5dc6dc39e19b3928a332006b954513a
-  sources: []
+  sources:
+    - "Myers, Still Searching for Optimal Capital Structure (Boston Fed Conference 33), https://www.bostonfed.org/-/media/Documents/conference/33/conf33d.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pecking Order Theory.md

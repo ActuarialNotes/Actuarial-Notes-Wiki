@@ -12,12 +12,14 @@ wiki_link:
 answer: "C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8c4468e907f527ac325ff492c390f12d369f7aba8112b2fce0077eadb71073fa
-  sources: []
+  sources:
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 3.6, sha256:230abb9c11e3d9aeccc48cc9aaeea9badb99a02691ee2da61af719f8cd7ccc14 — https://books.core-econ.org/the-economy/macroeconomics/03-aggregate-demand-06-introducing-multiplier-model.html"
+    - "CORE Econ, The Economy 2.0: Macroeconomics, s. 5.8, sha256:e1b37435a212f88dd884593f5305a74ef83fd8b2013a8e90324ab0efab4957d1 — https://books.core-econ.org/the-economy/macroeconomics/05-macroeconomic-policy-08-government-austerity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-265.md

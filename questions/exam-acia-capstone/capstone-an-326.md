@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Modigliani-Miller+Theorem
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:b6490c6b5f1741f21b8dd1b612e7a8c101672519a1fa14b5a999734340547604
-  sources: []
-  open_findings: 0
+  sources:
+    - "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf"
+    - "Andrade and Kaplan, How Costly is Financial (not Economic) Distress? (NBER working paper 6145, 1997), https://www.nber.org/papers/w6145"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-326.md
 ---

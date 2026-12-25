@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Option+Greeks
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:81533ec8a7ad83e5c2559e442ac7e62d941e27d2ff8c30c9eab373dcb15799f6
-  sources: []
+  sources:
+    - "https://www.kellogg.northwestern.edu/faculty/mcdonald/htm/erratum395.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-332.md

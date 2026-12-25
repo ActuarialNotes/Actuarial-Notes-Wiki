@@ -11,12 +11,13 @@ wiki_link:
 answer: "1C 2B 3A"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:660fe20e011e1e7c04d9def888e035ba654f3ad07fe4ef65bd016f96fc7fa43b
-  sources: []
+  sources:
+    - "https://www.rba.gov.au/publications/rdp/2000/2000-01/predictions-of-the-efficient-market-hypothesis.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-313.md

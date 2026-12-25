@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:3e84787353216670af218118800cd3fd9096f6cc6bac6216ea5ec76a830ed35c
-  sources: []
+  sources:
+    - "Kogan and Wang, 15.415x Lecture 7: Arbitrage Pricing Theory, https://courses.edx.org/assets/courseware/v1/188cac18ccf077b2bc1a5a9dae8f1f46/asset-v1:MITx+15.415.1x+3T2022+type@asset+block/Lec_07.pdf"
+    - "French, Description of Fama/French Factors, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Factor Model.md

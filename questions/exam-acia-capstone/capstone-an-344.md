@@ -12,13 +12,14 @@ wiki_link:
 answer: "5.9|9.8"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:36213f4e58fab561c150a52663eff073d6040421bb77825f74926ead70e8ea8e
-  sources: []
-  open_findings: 0
+  sources:
+    - "OpenStax, Introductory Statistics 2e, 4.2 Mean or Expected Value and Standard Deviation, https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-344.md
 ---

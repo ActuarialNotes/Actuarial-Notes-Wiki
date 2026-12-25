@@ -11,12 +11,13 @@ wiki_link:
 answer: "1D 2A 3C 4B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:c0d12c06ce3275ce8c254a267a243a6bc684f3155b9cd84c5ea7acdb1f3204ce
-  sources: []
+  sources:
+    - "https://www.investor.gov/introduction-investing/investing-basics/glossary/convertible-securities"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-319.md

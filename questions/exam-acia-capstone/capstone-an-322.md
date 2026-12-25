@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Short-Term+Financing
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:8c88ea34ca5bce4abc5574d38cc96afa560899c998970a1ec4b09d9641cb17df
-  sources: []
+  sources:
+    - "https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/factoring"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-322.md

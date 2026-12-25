@@ -10,10 +10,10 @@ wiki_link:
   - Concepts/Financial+Ratio
 points: 7
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b1c2d89e236b6043ea65cc603e91192ad21e59347b2774185678413274829dc0
   sources: []
   open_findings: 0

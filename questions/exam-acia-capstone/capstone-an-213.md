@@ -12,10 +12,10 @@ wiki_link:
 answer: "1D 2B 3E 4A 5C"
 points: 2
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:517aeadfeff337867986df34acbd24e61b2a27d38463acd6fdc08c182a261da9
   sources: []
   open_findings: 0

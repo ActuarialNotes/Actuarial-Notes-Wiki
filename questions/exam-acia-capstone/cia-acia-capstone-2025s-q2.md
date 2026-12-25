@@ -14,11 +14,11 @@ wiki_link:
   - Concepts/Volatility
 points: 25
 verification:
-  status: in_review
+  status: stale
   confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:b05482af408886cc41512d4fa05bac020550ca9322da7bc72d3e1ecd1c5a9187
+  content_hash: sha256:4609c73aedcbd4e576dd1f505c728c7e51c6ca382ba6325e8ee8bb98b187f71f
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -306,8 +306,7 @@ The tab 'CQ2 Data and Assumptions' shows historical stock price data in the Exce
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The drift is wrong. The monthly log returns average -0.00048 and their standard deviation is 0.0130, so under geometric Brownian motion the annual drift is 12 × (-0.00048) + 0.0449²/2 = -0.0047, or about -0.5% a year. A drift of 3.93 would be growth of 393% a year.
-> - The sample standard deviation gives an annual volatility of 0.0449. The answer's 0.0448 is a small difference that barely changes the option price.
+> - The drift is wrong. The monthly log returns average -0.00048 and their standard deviation is 0.0129, so under geometric Brownian motion the annual drift is 12 × (-0.00048) + 0.0448²/2 = -0.0047, or about -0.5% a year. A drift of 3.93 would be growth of 393% a year.
 
 > [!quote]- Original answer (French)
 >
@@ -624,7 +623,7 @@ Regards,
 >
 > Bonjour actuaire en chef,
 >
-> À la suite des inquiétudes par rapport à l'effet de l'inflation, j'ai fait une analyse de sensibilité en ajustant l'hypothèse d'inflation pour la comparer avec nos résultats utilisant les hypothèses ac-tuelles. La prime brute annuelle qui est présentement chargée est 1498,69\$ si nous utilisons une inflation de 3% annuellement. En revanche, si l'inflation s'avère être 5% au lieu de 3%, les primes brutes annuelles devraient être de 2617,46\$, ce qui représente une hausse de 1118,77\$ (augmen-tation de 74.7%). Cela représente une très grande hausse de la prime et cela nous générerait énor-mément de pertes si nous utilisons une inflation de 3% annuellement, mais que l'inflation réel est 5% annuellement. Si nous avons des doutes sur cette hypothèse très importante puisque nous of-frons une assurance long terme, je suggère d'augmenter l'inflation pour tenir compte de notre vul-nérabilité et du risque que comporte cette hypothèse.
+> À la suite des inquiétudes par rapport à l'effet de l'inflation, j'ai fait une analyse de sensibilité en ajustant l'hypothèse d'inflation pour la comparer avec nos résultats utilisant les hypothèses actuelles. La prime brute annuelle qui est présentement chargée est 1498,69\$ si nous utilisons une inflation de 3% annuellement. En revanche, si l'inflation s'avère être 5% au lieu de 3%, les primes brutes annuelles devraient être de 2617,46\$, ce qui représente une hausse de 1118,77\$ (augmentation de 74.7%). Cela représente une très grande hausse de la prime et cela nous générerait énormément de pertes si nous utilisons une inflation de 3% annuellement, mais que l'inflation réel est 5% annuellement. Si nous avons des doutes sur cette hypothèse très importante puisque nous offrons une assurance long terme, je suggère d'augmenter l'inflation pour tenir compte de notre vulnérabilité et du risque que comporte cette hypothèse.
 >
 > Veuillez me contacter pour toute question.
 >
@@ -646,6 +645,6 @@ Subject: XYZ call option if volatility is higher
 
 **Hedging cost.** I expect the total to rise. After selling the call, we buy shares when the price goes up and sell when it goes down, so every rebalancing loses a little. Larger monthly moves make each loss larger. Before fees, the expected cost of the hedge is close to the option's price, which is higher.
 
-The \$5 fees are less certain. Prices move more, but at a higher volatility delta changes less for the same move, so the number of shares traded may change little. The actual cost depends on the path the price takes.
+The \$5 fees are less certain. Prices move more, but at a higher volatility delta changes less for the same move, so I expect the number of shares traded to rise by less than the volatility does. The actual cost depends on the path the price takes.
 
 **Recommendation.** We should agree on the volatility assumption before we sell, and consider buying options to offset some of the gamma, since delta hedging doesn't protect us against a change in volatility.

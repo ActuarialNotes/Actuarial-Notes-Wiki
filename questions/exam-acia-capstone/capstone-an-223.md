@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:28df38abbf95db0b5b82e9984ed7e47fa6c3959cd14fbb5b46dc39b7d7632d97
-  sources: []
+  sources:
+    - "IFRS Foundation, IFRS S1 summary page, sha256:f61853bbb2b92056c3aa29a58e11bb6384efec4fdf32b65ea3a7eed2e2208d37 — https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/"
+    - "Global Reporting Initiative, Universal Standards, sha256:a611b196c35a22806a0aaf65aeba82916dcf09ee39ea08692276235ba2aa4c16 — https://www.globalreporting.org/standards/standards-development/universal-standards/"
+    - "IFRS Foundation, Canada jurisdictional snapshot (CSSB standards, CSA pause of April 2025), sha256:cfea714f596e4177c338eb923c8217e06bd62a01afc8bdaaa62f7b5176132b23 — https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-snapshots/canada-ifrs-snapshot.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-223.md

@@ -2,12 +2,14 @@
 aliases:
   - Derivatives Strategy
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:0aa15409af4e0d6dd530b76d756804652390f34673bcd42f2dee5287b13f2d8c
-  sources: []
+  sources:
+    - "Bourse de Montreal, Short ratio call spread, https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
+    - "Options Industry Council, Collar (Protective Collar), https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Option Trading Strategy.md

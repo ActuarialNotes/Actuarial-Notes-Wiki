@@ -12,10 +12,10 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ee5beeeda38b41995377a16fbdfd1a106b43988f0a9bb6c62b268ebf5d336f0f
   sources: []
   open_findings: 0

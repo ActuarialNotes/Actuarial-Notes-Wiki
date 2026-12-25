@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:59a99e4b34ffecec8e7c8dd0f26b51d2e5ac8642fa97d70f8c8001a8d530b70e
-  sources: []
+  sources:
+    - "BC government, Choosing your business structure, https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/starting-a-business/choosing-your-business-structure"
+    - "BDC, How to choose your business structure, https://www.bdc.ca/en/articles-tools/start-buy-business/start-business/how-choose-your-business-structure"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Business Entity.md

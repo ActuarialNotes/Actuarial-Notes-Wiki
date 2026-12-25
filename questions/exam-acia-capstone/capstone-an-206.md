@@ -11,12 +11,14 @@ wiki_link:
 answer: "B, C, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:bad366cde9284832bf262a1f0ae662e8d20988ec6cb2b3ab5afe3f23b186fa40
-  sources: []
+  sources:
+    - "Canada Revenue Agency, T4012 T2 Corporation Income Tax Guide, ch. 3, section 112 dividends (read for this vault's Taxation of Investments page) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4012/t2-corporation-income-tax-guide-chapter-3-page-3-t2-return.html"
+    - "PwC Tax Summaries, Canada: Income determination, dividend income and capital gains, sha256:96637b579ffd6c6ea2b145524cdd52ef563b7bb8ace83918d55b40cb77ac2b9a (read for this vault's Taxation of Investments page) — https://taxsummaries.pwc.com/canada/corporate/income-determination"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-206.md

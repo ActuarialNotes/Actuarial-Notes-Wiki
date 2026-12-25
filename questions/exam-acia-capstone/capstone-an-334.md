@@ -11,12 +11,13 @@ wiki_link:
 answer: "AD"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:613ec11d324aba3fa467115c1014bdfc48e98103ea465968ed5a40b470c458dc
-  sources: []
+  sources:
+    - "https://www.kellogg.northwestern.edu/faculty/mcdonald/htm/erratum395.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-334.md

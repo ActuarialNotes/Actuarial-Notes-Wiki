@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:362783730e53e5120c2a51f97dad5f8fba7cde9eb46c3fd27c217fe1c3fe6d0e
-  sources: []
-  open_findings: 0
+  sources:
+    - "Torys, Initial Public Offerings in Canada (2026), https://www.torys.com/-/media/project/zenith-tenant/zenith-site/pdf/business-law-guides/2026/initial-public-offerings-in-canada.pdf"
+    - "National Instrument 45-106, consolidated to September 19, 2025, https://fcnb.ca/sites/default/files/2026-07/45-106-NI-CONS-2025-09-19-E.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Initial Public Offering.md
 ---

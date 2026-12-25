@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:749d09a4f841e49ae6222d9a1b83d49d022197544b4491169556201798851509
-  sources: []
+  sources:
+    - "Department of Finance Canada, Annual Financial Report 2025-2026, revenue and expense tables, read by WebFetch — https://www.canada.ca/en/department-finance/services/publications/annual-financial-report/2026.html"
+    - "Parliamentary Budget Office (Ireland), Debt Sustainability Analysis Calculator, Explainer Guide, 2022, sha256:c0206d17df8c6b8e6a9a062e2e2b5ee7c4309ee993656ccbd8922dc57fbe456b — https://data.oireachtas.ie/ie/oireachtas/parliamentaryBudgetOffice/2022/2022-08-22_pbo-debt-sustainability-analysis-calculator-explainer_en.pdf"
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 23: Taxation, sha256:8b2c9d385bbc4d69ab99da628ebffe529ad2702812895fd0e5846d42684333ab — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec23.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Public Finance.md

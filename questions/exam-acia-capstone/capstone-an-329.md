@@ -12,12 +12,13 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:f664a2db5ac73e2628fe5c95aac8d8f2de9024cee83f272aab758815e3df2088
-  sources: []
+  sources:
+    - "https://www.bostonfed.org/-/media/Documents/conference/33/conf33d.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-329.md

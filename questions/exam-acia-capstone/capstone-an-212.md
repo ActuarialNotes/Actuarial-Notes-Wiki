@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Financial+Reporting
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e0d740893d21b440ef5aba671e6431f52bd9cacd958f6926e7070c705d9a9aa6
   sources: []
   open_findings: 0

@@ -11,10 +11,10 @@ wiki_link:
   - Concepts/Fiscal+Policy
 points: 8
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c0ff7f5f85d1502e1c589eeafdc8a9d8487558d286f755e4a1c1015fe2f4bd28
   sources: []
   open_findings: 0

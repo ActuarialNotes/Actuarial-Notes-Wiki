@@ -11,12 +11,13 @@ wiki_link:
 answer: "15000|18750|30000"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:5bd609f3554741f32b8550f81529ca01ba4bc9f6233511999e2d4258fd626951
-  sources: []
+  sources:
+    - "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-303.md

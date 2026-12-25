@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Capital+Budgeting
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3ffa7587b333dbac25f6b50ff97d9f593da4835079ba76489bb0eae925dc988b
-  sources: []
+  sources:
+    - "MIT OpenCourseWare 14.01 Fall 2023, Lecture 6: Production to Costs, sha256:bde73608805f6a5aaa7d308c7d2a6d9b4122f734cb28bcf98fdb8f26dcf70a41 — https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf"
+    - "CORE Econ, The Economy 2.0: Microeconomics, s. 7.3, sha256:acb6b2948ccab2223c2516b97dd2992032686573c67b247ed2e2005b0192e2c1 — https://books.core-econ.org/the-economy/microeconomics/07-firm-and-customers-03-large-scale-production.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-237.md

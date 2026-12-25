@@ -15,11 +15,11 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 25
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:d092e96ef82e6f5af8d49247d18fd3f3fa347dfd1fa637803d9c7dda5e3bb454
+  content_hash: sha256:bc90bd39b9ad8dc1b8d1e766b13d1cb03ba31aa5a23531fcaf567a2caaa05de5
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -60,6 +60,10 @@ Payable monthly, in advance
 | 64.5 | 12.3219 |
 | 65 | 12.1829 |
 
+Whole life annuity factors, at 3%, for calculating lump sum withdrawal and death benefits
+
+Payable monthly, in advance
+
 | Age | Factor |
 |---|---|
 | 65 | 15.0173 |
@@ -90,16 +94,22 @@ Payable monthly, in advance
 | 64.5 | 10% | 32,805 | 3,280 |
 | 65 | 100% | 29,524 | 29,524 |
 
-| 150.00 | per month, for each year of service |
-|---|---|
-| 60 |  |
-| Single life |  |
+| Plan provisions |  |  |
+|---|---|---|
+| Pension accrual rate | 150.00 | per month, for each year of service |
+| Unreduced retirement age | 60 |  |
+| Form of pension at retirement | Single life |  |
 
 | Membership at valuation date |  |  |
 |---|---|---|
 | ID # | Age | Service |
 | 1 | 45 | 10 |
 | 2 | 50 | 22 |
+
+| Assumptions |  |
+|---|---|
+| Valuation interest rate | 5.25% |
+| Prescribed interest rate used for calculating lump sum withdrawal and death benefit | 3.00% |
 
 | Independent decrement rates |  |  |  |
 |---|---|---|---|
@@ -410,7 +420,7 @@ Annuity factor at age 65 (monthly payments, in advance)
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \$107,006 and \$292,277, for a total of \$399,282: an increase of \$18,257 (4.79%), not \$18,378 (4.82%).
+> - The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \$107,006 and \$292,277, for a total of \$399,282: an increase of \$18,257 (4.79%), not \$18,378 (4.82%). If no deaths are counted after age 60, the total is \$398,350, an increase of 4.55%.
 
 ## Part c (5 points)
 

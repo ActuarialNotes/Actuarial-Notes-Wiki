@@ -12,12 +12,13 @@ wiki_link:
 answer: "AD"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:ca315da0fb7d3839d4a4f35078392510eb22a57875a11eaae16792e48398fd14
-  sources: []
+  sources:
+    - "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-312.md

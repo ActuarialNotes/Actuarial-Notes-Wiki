@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e2656d58af99e2864ba7ad47989cbe527967953f3549ac028b1b6b360b9da86b
+  content_hash: sha256:80e2232f40bc8bc93e7e273d1e0a19cbe6f4540fe99b5652225bcbd1bd718d3c
   sources:
     - "Haugh, Market Models, equations (3) and (26) and the smile section, sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — http://www.columbia.edu/~mh2078/market_models.pdf"
     - "Bingham, interest rate lecture notes 3a, sha256:2461986911df571991ec17743d25f8e03fb97a3ffba892cec350d0604ce37694 — https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf"

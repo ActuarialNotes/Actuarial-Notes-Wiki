@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Private+Equity
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:6b0c9760da4c200a12ca9a6c77e9108617e9199a00f7b1ae2092d5a971158b8e
-  sources: []
+  sources:
+    - "https://asc.ca/small-business/going-public"
+    - "https://www.torys.com/-/media/project/zenith-tenant/zenith-site/pdf/business-law-guides/2026/initial-public-offerings-in-canada.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-331.md

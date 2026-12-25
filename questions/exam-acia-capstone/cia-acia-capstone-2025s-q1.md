@@ -13,11 +13,11 @@ wiki_link:
   - Concepts/Inflation
 points: 25
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk3
-  content_hash: sha256:f3ad40b80256a81c484e96fc3e12e1dbf45e641a05e9d47ca40251211ca361b3
+  content_hash: sha256:134ae19c449ec259d9b452bf32d93179d4c927aedef41b91f94531334fe6ae60
   sources:
     - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
     - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
@@ -473,6 +473,10 @@ b) · Present value of DB when survival function >= 80% · \$29,435.64
 | 58 | 98 | 0.1117201831 | 0.02650471755 | 356,452 | 0.05621229993 | 531.0741929 | 20036.96858 | FALSE | 0.05902291493 | 0.006594050866 | \$1,366.63 | 269.582572 | \$1,498.69 |
 | 59 | 99 | 0.0852154656 | 0.0223647145 | 367,145 | 0.05353552375 | 439.5854421 | 19655.31204 | FALSE | 0.05621229993 | 0.004790157311 | \$1,366.63 | 277.6700492 | \$1,498.69 |
 | 60 | 100 | 0.0628507511 | 0.0628507511 | 378,160 | 0.05098621309 | 1211.820627 | 19280.92514 | FALSE | 0.05353552375 | 0.003364747878 | \$1,366.63 | 286.0001507 | \$1,498.69 |
+
+> [!note] An unused figure
+>
+> *Added by Actuarial Notes.* The assumptions tab also lists a \$2,000 settlement expense. The question's list of expenses doesn't include it, and this answer leaves it out.
 
 ## Part e (7 points)
 

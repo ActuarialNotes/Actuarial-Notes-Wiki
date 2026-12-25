@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Initial+Public+Offering
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:be6483b52d9e9a6c08f5bff150c77b28b5ee28a905895d39201c97f0dae62525
-  sources: []
+  sources:
+    - "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-316.md

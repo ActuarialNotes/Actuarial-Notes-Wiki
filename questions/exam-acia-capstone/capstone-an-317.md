@@ -11,12 +11,13 @@ wiki_link:
 answer: "BD"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:7f276a1309d45f955642f5a58e40f99ad371307f36f72ca166ad7a2c88cb881f
-  sources: []
+  sources:
+    - "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-317.md

@@ -12,13 +12,14 @@ wiki_link:
   - Concepts/Expected+Value
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-c4check
   content_hash: sha256:e5752cfadd51a9972b51a670b4d567a5e75b5f646d31a976667008649452fbb9
-  sources: []
-  open_findings: 0
+  sources:
+    - "Cudina, solutions to McDonald chapter 18, question 18.9, https://web.ma.utexas.edu/users/mcudina/Solns/Chapter18.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/capstone-an-350.md
 ---

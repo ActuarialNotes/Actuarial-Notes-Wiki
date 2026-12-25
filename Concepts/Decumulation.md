@@ -2,15 +2,15 @@
 aliases:
   - Decumulation Feature
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:aa41c876a2fd55ed91943889a13954bd805f5e6020b6435d2a91d7415c186d96
   sources:
     - "Income Tax Regulations, C.R.C., c. 945, 7308(4), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "Ontario, R.R.O. 1990, Regulation 909, Schedule 1.1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Decumulation.md
 ---

@@ -11,12 +11,15 @@ wiki_link:
   - Concepts/Actuary+and+Auditor+Relationship
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:dfdc7b88bef3d5c1be507ba0e6820eba139d5775ed3b61ab5a86c1225ac170a9
-  sources: []
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, section 76, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
+    - "IAS 1, paragraphs 49 and 50, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "Canadian Institute of Actuaries, Standards of Practice (April 2026), subsections 1440 and 1520, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-032.md

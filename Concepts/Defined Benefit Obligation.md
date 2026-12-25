@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d96a0e5d41b2e0c16f74ef38b4c4912f1b30eb9a3d8b6f418c86c321ab6fc7af
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 8, 67 to 72, 75 to 91, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "FASB, Statement No. 87, paragraph 17, sha256:35bde2a2b7adcf57dce79808360293746155e03c0a748bacfe360a901b56dc1d — https://storage.fasb.org/fas87.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Defined Benefit Obligation.md

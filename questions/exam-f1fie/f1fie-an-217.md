@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Capital+Market+Expectations
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9dfb53d8f9af952ce53b8f7dfc37b891b141172610daad85a3a3262629d912bb
-  sources: []
+  sources:
+    - "FP Canada and the Institute of Financial Planning, Projection Assumption Guidelines 2026, guidelines table, p. 5, and the fixed income sources and margin, pp. 16-18, sha256:6cb348f3c2529063b36917a67dbaf7b6daa181279b382bf644686d525c987e6d — https://institutpf.org/assets/Documents/Normes-projection/InstituteFP-PAG2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-217.md

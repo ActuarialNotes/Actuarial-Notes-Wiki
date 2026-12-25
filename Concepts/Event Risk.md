@@ -1,13 +1,17 @@
 ---
 aliases: []
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0e4258ee446e523c6201d3b7624cbf34fb2758ecf41cf03d681d7049339ff64f
-  sources: []
-  open_findings: 0
+  sources:
+    - "Bennett Jones, BCE, Bondholders and the Oppression Remedy (2008), whole article, sha256:0916c0a26318852c5de42d7b06200813c854614da455785580ab41b2f0781219 — https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en"
+    - "Sallée and Tournier, Canadian Bar Review, passage on the BCE plan and the appeals, sha256:9ace653c461e26036503a24aacb1c002f5f2659a214f94892f84bed929142147 — https://cbr.cba.org/index.php/cbr/article/download/4127/4120/4127"
+    - "Federal Reserve Bank of Chicago, Chicago Fed Letter, January 1989, results for 20 buyouts, table 4, sha256:ea1c3f514ae1e980eb58d1062699939e6903092eaacd3c5d93cee625e57686bd — https://www.chicagofed.org/publications/chicago-fed-letter/1989/january-17"
+    - "Feldhütter and co-authors, paper on leveraged buyouts and bond spreads, introduction (21 basis points between protected and unprotected bonds), sha256:5abcaab91db861b43ef141d6a8b74510a2ad221e2af7cd01b5656b67dbfe72a2 — https://research-api.cbs.dk/ws/files/60082880/peter_feldh_tter_et_al_leveraged_buyouts_acceptedmanuscript.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Event Risk.md
 ---

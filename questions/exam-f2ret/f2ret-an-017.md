@@ -12,12 +12,14 @@ wiki_link:
 answer: "B,C,D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4d067cbcefdec85be35788c8838914a9cfdc42d596889294254d6da43ef6ebf3
-  sources: []
+  sources:
+    - "Borden Ladner Gervais, The impact of pension deficits, sections Purchase options and Conclusion, sha256:ed92555178d3dbe38bc9aceb508e3359b1fd47ec1d4eb17dd0fa93a26d380b5f — https://www.mondaq.com/canada/employee-benefits-compensation/217562/the-impact-of-pension-deficits"
+    - "Torys, Pension issues in mergers and acquisitions (2011), sha256:bd8c5d733502b21bcb3b2a526aa6f70ff98511269e3cf3377447d2bc27db6b63 — https://www.mondaq.com/canada/employee-benefits-compensation/139924/pension-issues-in-mergers-and-acquisitions"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-017.md

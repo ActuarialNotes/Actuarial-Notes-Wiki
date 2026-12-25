@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Government+Bond
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6a3043f5c1cc4d23f664bd1445816f1af4888b6ab548eff7b8852128c50036c3
-  sources: []
+  sources:
+    - "Bank of Canada, Calculation of the Clean Price of a Bond, p. 1, sha256:f70b78eac8c75adc9556da14d6594b89de73c156332dcc8e9ea5b9f1bb34f6ff — https://www.bankofcanada.ca/wp-content/uploads/2010/07/cal_clean_price.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-204.md

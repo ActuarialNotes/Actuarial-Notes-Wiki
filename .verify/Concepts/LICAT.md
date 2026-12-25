@@ -109,3 +109,37 @@ created: 2026-12-24
 - confidence: high
 - checks_run: The mortality row against sections 6.1, 6.2.2 and 6.2.3. The rest has not changed.
 - sources_checked: OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements; OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025; OSFI, LICAT 2025, chapter 6, sections 6.2.2, 6.4.1, 6.4.3 and 6.6.1, read 2026-12-24, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 6, sections 6.1 and 6.2.2 to 6.2.3, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk
+
+## [F-003/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- resolves: F-003
+- status: resolved
+- note: Slower mortality improvement is now in the row, as in section 6.2.3. The point about the time left on the guarantee is recorded as F-004.
+
+## [F-004] For mortality, the time left on the guarantee is what counts
+- entry_type: finding
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- severity: nit
+- status: open
+- locus: Group insurance in LICAT, mortality row
+- claim: If rates are guaranteed for more than 12 months, a permanent increase in deaths is added for the later years
+- evidence: The 12-month test is in section 6.4.1, for morbidity. Chapter 6 has no such test for mortality. Section 6.1 projects group cash flows to the end of the guarantee, and 6.2.2 takes out the first year after the reporting date. A two-year guarantee with six months left therefore adds nothing.
+- source_rank: 1
+- proposed_action: Write "If the rate guarantee has more than 12 months left, …" in the mortality row. The morbidity row is right as it is.
+- applied: false
+- fingerprint: 508db630bf68
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Recheck by a second agent of the mortality row against chapter 6, sections 6.1, 6.2.2, 6.2.3 and 6.4.1. The page has a new hash again; those sections say the same as before. The rest is unchanged since the last pass.
+- sources_checked: OSFI, LICAT 2025, chapter 6, sections 6.4, 6.6.1 and 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements; OSFI, Life Insurance Capital Adequacy Test (2025), sections 1.1 to 1.1.5 and 10.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025; OSFI, LICAT 2025, chapter 6, sections 6.2.2, 6.4.1, 6.4.3 and 6.6.1, read 2026-12-24, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 6, sections 6.1 and 6.2.2 to 6.2.3, sha256:e948dc42bf7fe61e3677f10b448b6a4bbe0b9b9eecc1588e8189c7580e2bd5d5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk; OSFI, LICAT 2025, chapter 6, sections 6.1, 6.2.2, 6.2.3 and 6.4.1, read 2026-12-25, sha256:fb75f20db1e2f317c933b49742edb9e65ef98e655b5ff6990c5ec51ecb5e304b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk

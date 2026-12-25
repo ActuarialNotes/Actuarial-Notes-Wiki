@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:44c133767ccc52fa3a304bd69e385e61970fc37a88c4a790f51d81572c8be1e2
-  sources: []
+  sources:
+    - "Canadian Institute of Actuaries, Standards of Practice (April 2026), subsection 1520, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-034.md

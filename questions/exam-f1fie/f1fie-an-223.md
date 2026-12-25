@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Dynamic+Hedging
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d24d7216911acb30e09756a1a39d2dc99bc63b5c8eb78cf7de22b521d3cd769d
-  sources: []
+  sources:
+    - "Milliman, How effective is variable annuity guarantee hedging? (2016), p. 8, basis risk and gap risk, sha256:c150f51ce833e0e0c1410d184e53caa93b99101c1a0c485fd621d9651c1191fc — https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/importedfiles/uploadedFiles/insight/2016/variable-annuity-guarantee-hedging.pdf"
+    - "Society of Actuaries, survey of variable annuity hedging programs (2007), valuation and attribution; rebalancing, sha256:aab666f6b40b7ff7365d789b9f43cd6e4ff4af182e1a02b8541ae46b040f639c — https://www.soa.org/globalassets/assets/files/research/projects/va-hedging-final-07.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-223.md

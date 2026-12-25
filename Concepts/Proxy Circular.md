@@ -1,12 +1,15 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:241a07a802efc1320c7583cb33e931778a39a08f5cc00b6bfa478d2258129a52
-  sources: []
-  open_findings: 0
+  sources:
+    - "Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 1.2, 1.3(6), 3.1, 5.1 and 6.1, sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf"
+    - "National Instrument 51-102, consolidation effective September 22, 2026, sections 9.1 and 9.3.1, sha256:5bfbd04f49bd9125aa09c998ff12749ad231fe096bf07e6c657e3f81341fa53d — https://asc.ca/-/media/ASC-Documents-part-1/Regulatory-Instruments/2026/09/6302928--51-102-NI-Consolidation-Eff-September-22-2026.pdf"
+    - "Alberta Securities Commission, instrument page for National Instrument 51-102, which lists the June 30, 2015 consolidation of Form 51-102F6 as current, form sha256:51193327ece73643650de1f2e87a042c1214b8dc76b376145bcfda6b0057d0fe — https://asc.ca/securities-law-and-policy/regulatory-instruments/51-102"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Proxy Circular.md
 ---

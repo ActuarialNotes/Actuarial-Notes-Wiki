@@ -2,17 +2,19 @@
 aliases:
   - Retirement Funding Alternative
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk3
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:960102a33d7326810e02a7fc6fea63e58355735a28d2753df282abb7365227f4
   sources:
-    - "Justice Canada, Income Tax Act, 20(1)(r), 56(1)(x), 207.5(1), 207.7, 207.71 and 248(1) \"retirement compensation arrangement\", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Justice Canada, Income Tax Act, 20(1)(r), 56(1)(x), 207.5(1), 207.7, 207.71 and 248(1) \\\"retirement compensation arrangement\\\", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
     - "Canada Revenue Agency, Retirement Compensation Arrangements guide, refundable tax and distributions, sha256:188bc71cadd78954e20ed7849bb0108205842fb74e36657155e88eb5729de857 — https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html"
     - "Internal Revenue Service, Nonqualified Deferred Compensation Audit Technique Guide, Publication 5528 (Rev. 3-2024), pp. 4-7, sha256:0d2b5d2f90fe7f8ceff694d1ecf3bcf18f4ce87775ac1368fd45f847183d9965 — https://www.irs.gov/pub/irs-pdf/p5528.pdf"
     - "SOA RET 301 November 2025 model solutions, pp. 11-14, sha256:85e5e303ac7b3579d30f28d56c0ccebef00bd72df0cfda567128b70cd2fab96d — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret301-solutions.pdf"
-  open_findings: 3
+    - "Justice Canada, Income Tax Regulations, 8300(1), individual pension plan, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "SOA, RET 301 course syllabus, learning objectives, sha256:fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-301/2026-2027-ret-301-syllabus.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Executive Retirement Plan.md
 ---

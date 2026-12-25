@@ -13,13 +13,16 @@ wiki_link:
 answer: "A,B,D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0dc55416ac9e1dbdae1cf10074228c60568c485701a2bf320dc85415d741b4e1
-  sources: []
-  open_findings: 0
+  sources:
+    - "FASB, Statement No. 158, paragraphs 4 and 7, sha256:4c9a0827c9de6b51c4079f5e35dfe9026dc42aa4f2712928567bd3ee5a62ccfe — https://storage.fasb.org/fas158.pdf"
+    - "IAS 19, paragraphs 103, 122, 140 and 145, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "FASB, Accounting Standards Update No. 2018-14, summary (main provisions) and paragraph 715-20-50-1(s) and (t), sha256:33229dae1d2cbbcd4ac60835cdfd083580ae32b35febe2b20dbf590f4c41f044 — https://storage.fasb.org/ASU_2018-14.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-006.md
 ---

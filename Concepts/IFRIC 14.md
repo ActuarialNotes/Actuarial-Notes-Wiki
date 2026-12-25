@@ -1,12 +1,13 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:029e351cad8424b46d3a7641cf8f97385b5a33ce58b0755144bbd56dc6c0127b
-  sources: []
-  open_findings: 0
+  sources:
+    - "IFRIC 14, paragraphs 7 to 24, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/IFRIC 14.md
 ---

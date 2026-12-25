@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e79bca1e1fce7b894a7179a8912e1c2c3d409cab9bde33deb4e96a37abfdec6c
-  sources: []
+  sources:
+    - "Torys, Pension issues in mergers and acquisitions (2011), sha256:bd8c5d733502b21bcb3b2a526aa6f70ff98511269e3cf3377447d2bc27db6b63 — https://www.mondaq.com/canada/employee-benefits-compensation/139924/pension-issues-in-mergers-and-acquisitions"
+    - "Borden Ladner Gervais, The impact of pension deficits, sections Purchase options and Conclusion, sha256:ed92555178d3dbe38bc9aceb508e3359b1fd47ec1d4eb17dd0fa93a26d380b5f — https://www.mondaq.com/canada/employee-benefits-compensation/217562/the-impact-of-pension-deficits"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-015.md

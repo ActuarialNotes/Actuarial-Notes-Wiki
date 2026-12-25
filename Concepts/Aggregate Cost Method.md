@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
   last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:61aa11e19dd0016bd212325798f8456eca7c49b280e7c0cb69298ae15022247a
   sources:
-    - "SOA, Exam RET 201 curated past exam solutions, aggregate cost method, pp. 9-10 and 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "SOA, Exam RET 201 curated past exam solutions, aggregate cost method, pp. 9-10 and 38-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf"
+    - "Winklevoss, Pension Mathematics with Numerical Illustrations, 2nd ed. (Pension Research Council), ch. 10, p. 147, sha256:74fba6d0b52a402134af346bf0d254c1ecdecbb8cbe20a8f29ee77e7f7e6c10e — https://pensionresearchcouncil.wharton.upenn.edu/wp-content/uploads/2015/09/0-8122-3196-1-10.pdf"
     - "Ontario Regulation 909 under the Pension Benefits Act, subsection 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Aggregate Cost Method.md
 ---

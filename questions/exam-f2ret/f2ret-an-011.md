@@ -13,12 +13,14 @@ wiki_link:
   - Concepts/ASC+715
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c9271ab6eeb3d4d6e75a47ae628557423950c99d5a6b29f492a7ed6eb5a012d0
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 70 to 73, with example 2 of paragraph 73, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "FASB, Statement No. 106, paragraphs 43 and 44, sha256:4e576edbb3a614c54eab666d5db1cb272a89b7b6cfbb6e54e0233a2646aff1b0 — https://storage.fasb.org/fas106.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-011.md

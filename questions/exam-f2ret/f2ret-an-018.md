@@ -11,12 +11,14 @@ wiki_link:
   - Concepts/Long-Term+Incentive+Plan
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:788038ae4433c997ed5a58b617c9102f890e75745663036c9e6ac7100aa4c153
-  sources: []
+  sources:
+    - "Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 2.1 and 3.1, sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf"
+    - "Canadian Coalition for Good Governance, statement on performance share units (June 2016), sha256:8a8954fa167c328585a437d725dde1aa2add2dd75ad21f557fd8403865ef4889 — https://ccgg.ca/download/4032"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-018.md

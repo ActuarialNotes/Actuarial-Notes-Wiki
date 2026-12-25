@@ -10,12 +10,14 @@ wiki_link:
   - Concepts/Municipal+Bond
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:5075ec442bab36373a426d7b68808c19e1edce189af90e30b5d0e72813fe5ae7
-  sources: []
+  sources:
+    - "Municipal Act, 2001 (Ontario), s. 408(2.1), (3), (4), (7), (8) and s. 409, sha256:bc57899f75b772b2c20be4bd4369b93cc85b3dec17219f875bdc40bff155d3a9 — https://www.ontario.ca/laws/docs/01m25_e.doc"
+    - "Union of BC Municipalities, Fact Sheet 13, sections on borrowing and the Debt Reserve Fund, sha256:730ead85dedf13cd3ea1de1ac0f404b4541c36e825730b9152cd446e92a15899 — https://www.ubcm.ca/sites/default/files/2026-03/13%20MFA%20-%202024%20update.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-208.md

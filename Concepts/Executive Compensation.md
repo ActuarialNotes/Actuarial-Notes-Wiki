@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1f12493b34ada72fd9dfab897b37bf586f4f9f2ac84d0c0e908f4ab586ef8d54
-  sources: []
+  sources:
+    - "Form 51-102F6, Statement of Executive Compensation, consolidation to June 30, 2015, sections 1.1, 2.1, 2.4, 3.1, 5.1 and 6.1, sha256:5e58346dcd3b55f3cbc6da56ab7f9ef3afe1b93b5168fd2ccff7de8e8909c1a8 — https://www.osc.ca/sites/default/files/2020-09/rule_20150630_51-102f6_unofficial-consolidation.pdf"
+    - "Alberta Securities Commission, instrument page for National Instrument 51-102, which lists the June 30, 2015 consolidation of Form 51-102F6 as current, form sha256:51193327ece73643650de1f2e87a042c1214b8dc76b376145bcfda6b0057d0fe — https://asc.ca/securities-law-and-policy/regulatory-instruments/51-102"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Executive Compensation.md

@@ -12,12 +12,14 @@ wiki_link:
 answer: "B, C, E"
 points: 3
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:02308fa41e318bbbd73c1940fa8c0dbe0d7225fddd48e129bae2bb2d6ef384e1
-  sources: []
+  sources:
+    - "Bank of Canada Staff Working Paper 2025-33, section with Table 3 (relative contributions by maturity), sha256:d9640dc449cbea9cf2690a6b0dd322408997ed757b0d8b8a2682778b935ee25a — https://www.bankofcanada.ca/wp-content/uploads/2025/11/swp2025-33.pdf"
+    - "Bolder and Stréliski, Yield Curve Modelling at the Bank of Canada (Technical Report No. 84), appendix C, sha256:29283e33b09704365847960518a01786944008795ba2a3a76956d664d35130fe — https://oar-rao.bank-banque-canada.ca/record/1138/files/tr84.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-219.md

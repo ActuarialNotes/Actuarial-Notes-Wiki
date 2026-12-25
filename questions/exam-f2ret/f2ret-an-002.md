@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Actuarial+Gain+and+Loss
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3eab7bd356f7ffd01453b5c60d56a225a41272bdd58bd463eb7fad1e97bb4fb5
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 57, 120, 123 and 127, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-002.md

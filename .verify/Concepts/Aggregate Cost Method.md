@@ -81,3 +81,22 @@ created: 2026-12-24
 - confidence: high
 - checks_run: Recheck of the paragraph on how the rate changes, by a checker who did not word it, against the formula, a projection in code and f1ret-an-146. The rest is unchanged since the last pass, which read the whole page.
 - sources_checked: SOA, Exam RET 201 curated past exam solutions, aggregate cost method, pp. 9-10 and 39-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf; Ontario Regulation 909 under the Pension Benefits Act, subsection 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-f1ret
+- run_id: 2026-12-25T20:38Z/a663
+- date: 2026-12-25
+- resolves: F-003
+- status: resolved
+- note: The sentence now opens with "As the members near retirement". Four closed groups projected in code, with and without terminations: once future pay starts to fall it falls every year to the last retirement, so the same loss raises the rate by more each year. It may grow at first in a very young group, which the new wording allows for.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1ret
+- run_id: 2026-12-25T20:38Z/a663
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Whole page read. The paragraph on new members and closing was checked against the formula and by projecting four closed groups: the rate holds until the last member retires, and a loss weighs more as the members near retirement. The example recomputes: 10%, 2.80, 12% and 3.36.
+- sources_checked: SOA, Exam RET 201 curated past exam solutions, aggregate cost method, pp. 9-10 and 38-40, sha256:09544e5a92b574dd9e42834a6eb1a2efff883a9aa14a655b2621453b4436bb46 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf; Winklevoss, Pension Mathematics with Numerical Illustrations, 2nd ed. (Pension Research Council), ch. 10, p. 147, sha256:74fba6d0b52a402134af346bf0d254c1ecdecbb8cbe20a8f29ee77e7f7e6c10e — https://pensionresearchcouncil.wharton.upenn.edu/wp-content/uploads/2015/09/0-8122-3196-1-10.pdf; Ontario Regulation 909 under the Pension Benefits Act, subsection 14(8.1), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909

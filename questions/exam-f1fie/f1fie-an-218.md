@@ -12,12 +12,13 @@ wiki_link:
 answer: "C"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e43b77ee652d717246b8a5924bb65f3f5efa0a9dd8eb44219432009d6815c92a
-  sources: []
+  sources:
+    - "Bank of Canada Staff Working Paper 2025-33, section with Table 3 (relative contributions by maturity), sha256:d9640dc449cbea9cf2690a6b0dd322408997ed757b0d8b8a2682778b935ee25a — https://www.bankofcanada.ca/wp-content/uploads/2025/11/swp2025-33.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-218.md

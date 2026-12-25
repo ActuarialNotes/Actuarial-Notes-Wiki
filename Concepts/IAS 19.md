@@ -1,11 +1,12 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6ff5d1f5addd063b29d6d540439925d8748f363dd0a4fdf13d68a88f204b105f
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 8, 28 to 37, 57 to 66, 83, 103, 120 to 130 and 135 to 148, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/IAS 19.md

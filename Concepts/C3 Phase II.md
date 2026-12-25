@@ -1,0 +1,97 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:563a760d167b6cc66d1ec035a4913e20f4d7a3842f2697cfe1ffa17f345e6d86
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/C3 Phase II.md
+---
+
+**C3 Phase II** is the part of the U.S. life [[Risk-Based Capital|risk-based capital]] (RBC) formula that sets capital for variable annuities with guarantees, using stochastic scenarios. The insurer projects its assets and guarantees over many paths of equity returns and interest rates, and its capital reflects the worst of them. An insurer that ignores tax in the projection calculates the requirement, after tax, as
+
+> $$\text{RBC} = 25\%\Big[(\text{CTE}_{98} + \text{ASPA} - SR)(1 - t) - (SR - TR)\,t\Big]$$
+
+- $\text{CTE}_{98}$ is the average of the largest $2\%$ of the scenario reserves, a [[Risk Measure#Tail Value at Risk|tail value at risk]].
+- $\text{ASPA}$ is the additional standard projection amount, the add-on that VM-21 requires after a projection on its own prescribed assumptions.
+- $SR$ is the statutory reserve the insurer holds, and $TR$ is its [[Tax Reserve|tax reserve]].
+- $t$ is the federal corporate income tax rate.
+
+A **scenario reserve** is what the insurer needs today to get through one scenario: its starting assets plus the greatest present value of the accumulated deficiency at any year-end. The method is the one VM-21 uses for the reserve ([[Principles-Based Reserving]]), which averages the largest $30\%$ instead. The requirement can't be less than zero.
+
+> [!idea] The idea
+> The reserve covers the bad scenarios and the capital goes part of the way to covering the very bad ones, so both come from one set of projections.
+
+> [!example]- What is the C3 Phase II requirement for this variable annuity block? {Example}
+> An insurer runs $500$ scenarios. The ten largest scenario reserves, in $\$$ millions, are $4{,}120$, $3{,}860$, $3{,}540$, $3{,}310$, $3{,}150$, $3{,}020$, $2{,}910$, $2{,}840$, $2{,}790$ and $2{,}730$. The additional standard projection amount is $45$, the statutory reserve is $2{,}650$, the tax reserve is $2{,}550$ and the tax rate is $21\%$.
+>
+> > [!answer]-
+> > - The largest $2\%$ of $500$ scenarios is ten scenarios, so $\text{CTE}_{98}$ is their average, $3{,}227$.
+> > - The amount above the reserve is $3{,}227 + 45 - 2{,}650 = 622$.
+> > - After tax it is $622(0.79) = 491.4$.
+> > - The tax reserve adjustment is $(2{,}650 - 2{,}550)(0.21) = 21.0$.
+> > - The requirement is $25\%(491.4 - 21.0) = 117.6$ after tax.
+
+## Steps in the calculation
+
+1. Generate scenarios of interest rates and fund returns.
+2. Project premiums, fees, claims, expenses and hedges in each, and find its scenario reserve.
+3. Average the largest $2\%$ to get $\text{CTE}_{98}$.
+4. Apply the formula. A small insurer with simple guarantees may use the **Alternative Methodology**, which applies published factors instead of its own projections.
+5. Smooth the result if the insurer has chosen to.
+6. Divide by $1 - t$ to put the amount on a pre-tax basis, and split it between interest rate risk and market risk.
+
+There are two ways to deal with tax. Under the **Macro Tax Adjustment** the projection ignores tax, and the formula above allows for it. Under **Specific Tax Recognition** tax is part of the projected cash flows, and the requirement is
+
+> $$\text{RBC} = 25\%\,(\text{CTEAT}_{98} + \text{ASPA} - SR)$$
+
+- $\text{CTEAT}_{98}$ is the average of the largest $2\%$ of the scenario reserves after tax.
+
+The **Total Asset Requirement** is the VM-21 reserve plus the RBC amount. In the example, if the $2{,}650$ held is the VM-21 reserve, it is $2{,}767.6$.
+
+## Smoothing
+
+A fall in markets can raise the requirement sharply in one year. An insurer may smooth it, using a ratio of RBC to reserve with $60\%$ weight on this year and $40\%$ on last year. It needs its regulator's approval to start or stop.
+
+> [!example]- What is the smoothed requirement if last year's ratio of RBC to reserve was $5.0\%$? {Example}
+> - This year's ratio is $117.6/2{,}650 = 4.44\%$.
+> - The smoothed ratio is $0.4(5.0\%) + 0.6(4.44\%) = 4.66\%$.
+> - The requirement is $4.66\%$ of $2{,}650$, or $123.6$, in place of $117.6$.
+
+## Where it enters the life RBC formula
+
+The life formula groups the risks that tend to move together, and combines the groups with a square root:
+
+> $$C_0 + C_{4a} + \sqrt{(C_{1o} + C_{3a})^2 + (C_{1cs} + C_{3c})^2 + C_2^2 + C_{3b}^2 + C_{4b}^2}$$
+
+| Charge | Risk |
+| :--- | :--- |
+| $C_0$ | Insurance affiliates and off-balance-sheet items |
+| $C_{1o}$, $C_{1cs}$ | Asset risk: common stock ($cs$) and all other assets ($o$) |
+| $C_2$ | Insurance risk |
+| $C_{3a}$, $C_{3b}$, $C_{3c}$ | Interest rate risk, health credit risk and market risk |
+| $C_{4a}$, $C_{4b}$ | Business risk |
+
+The market risk part of C3 Phase II is $C_{3c}$. It is added to the common stock charge inside the square, because both suffer when equities fall. The interest rate part goes into $C_{3a}$. An operational risk charge is added after the square root, and the Authorized Control Level is half of the total.
+
+> [!example]- How much does a market risk charge of $\$180$ million add to total RBC? {Example}
+> The other charges, in $\$$ millions, are $C_0 = 20$, $C_{1o} = 400$, $C_{1cs} = 150$, $C_2 = 300$, $C_{3a} = 100$, $C_{3b} = 10$, $C_{4a} = 30$ and $C_{4b} = 20$.
+>
+> > [!answer]-
+> > - Without it, the total is $50 + \sqrt{500^2 + 150^2 + 300^2 + 10^2 + 20^2} = 652.5$.
+> > - With it, the second group is $150 + 180 = 330$, and the total is $720.4$.
+> > - The charge adds $67.9$, well under half of its $180$, because the larger risks are assumed not to move with it.
+
+## The original standard
+
+The method the American Academy of Actuaries proposed in 2005 set the Total Asset Requirement at $\text{CTE}_{90}$, the average of the worst $10\%$ of scenarios. The capital was the whole excess over the statutory reserve. The current rule looks further into the tail and then takes a quarter of the excess. Older study material uses the $\text{CTE}_{90}$ version.
+
+> [!example]- What is $\text{CTE}_{90}$ if the ten worst of $100$ scenarios need $\$0$, $0$, $0$, $3$, $7$, $12$, $22$, $38$, $58$ and $100$ million? {Example}
+> - The worst $10\%$ is all ten, which add up to $240$.
+> - $\text{CTE}_{90} = 240/10 = \$24$ million.
+
+> [!trap] Taking the full excess of $\text{CTE}_{98}$ over the reserve as capital
+> Only $25\%$ of the after-tax excess is required. The full excess belongs to the original $\text{CTE}_{90}$ method.

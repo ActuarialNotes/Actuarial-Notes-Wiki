@@ -11,12 +11,13 @@ wiki_link:
 answer: "1-C, 2-D, 3-A, 4-B"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:13f81dfcac70c1e575837e85e795f4f01905eca439e919c0320062e70b483f95
-  sources: []
+  sources:
+    - "Canadian Coalition for Good Governance, statement on performance share units (June 2016), sha256:8a8954fa167c328585a437d725dde1aa2add2dd75ad21f557fd8403865ef4889 — https://ccgg.ca/download/4032"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-023.md

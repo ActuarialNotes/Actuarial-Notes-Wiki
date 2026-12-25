@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Audited+Financial+Statement
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:108e4d0c7a193d03f417b730b99c15371f8a7f31b846d5a1a4566239c195d493
-  sources: []
-  open_findings: 0
+  sources:
+    - "Ontario Regulation 909 under the Pension Benefits Act, section 76(5) and (10), sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/regulation/900909"
+    - "IAS 1, paragraphs 27 and 28, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-029.md
 ---

@@ -11,13 +11,15 @@ wiki_link:
   - Concepts/Event+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3b076f10440881f9bf576c60976242d2ddff6a7506f4fbc64db501a196f9ca2c
-  sources: []
-  open_findings: 0
+  sources:
+    - "Bennett Jones, BCE, Bondholders and the Oppression Remedy (2008), whole article, sha256:0916c0a26318852c5de42d7b06200813c854614da455785580ab41b2f0781219 — https://www.bennettjones.com/Publications-Section/Updates/BCE-Bondholders-and-the-Oppression-Remedy?sc_lang=en"
+    - "Sallée and Tournier, Canadian Bar Review, passage on the BCE plan and the appeals, sha256:9ace653c461e26036503a24aacb1c002f5f2659a214f94892f84bed929142147 — https://cbr.cba.org/index.php/cbr/article/download/4127/4120/4127"
+  open_findings: 2
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-211.md
 ---

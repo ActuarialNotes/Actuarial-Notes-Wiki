@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ebb6e187074b000d8d5f83b1d30996bb17603fabe08a7a514cb8f1fdf298bd38
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 103, 105, 109 to 112 and 159 to 170, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "FASB, Statement No. 88, paragraph 15, sha256:b20b1398533b0dd9954f162d6bc7de4b6e3d164656920ad0afe74f1fc21ee003 — https://storage.fasb.org/fas88.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Employment Termination Benefit.md

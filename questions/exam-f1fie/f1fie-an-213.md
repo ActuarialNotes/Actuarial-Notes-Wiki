@@ -11,12 +11,13 @@ wiki_link:
 answer: "10.0"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a18b622cbf8479ce2a21e7e37c9424b475a960316186b726602caf620165eb1d
-  sources: []
+  sources:
+    - "Reserve Bank of Australia, Research Discussion Paper 1999-04, model descriptions, sha256:bd292c1463a1839c1e98b6a8c6c4bc02a44b31c70e9a4dd0afca04fc31b4165c — https://www.rba.gov.au/publications/rdp/1999/1999-04/models-for-forecasting-the-variance-covariance-matrix.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-213.md

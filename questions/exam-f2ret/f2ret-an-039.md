@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Defined+Benefit+Obligation
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:28cab5371de3d60c50a510859de278ce3414812b59325b91e127f98e0de0a92c
-  sources: []
+  sources:
+    - "Canadian Institute of Actuaries, Standards of Practice (April 2026), paragraphs 3410.06 to 3410.11 and 3420.01 to 3420.03, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "IAS 19, paragraphs 76 and 103, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-039.md

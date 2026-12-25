@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:2dd231f3279b11c7d31abf4bb4916c9b018df69480f0d1d37fcc4567b46e96c1
   sources:
     - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 37, 49, 50 and 67, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
-    - "Ontario, R.R.O. 1990, Regulation 909, unlocking schedules, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
+    - "Ontario, R.R.O. 1990, Regulation 909, unlocking schedules, with Schedule 1.1, ss. 10.1 to 10.4, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
     - "Pension Benefits Standards Act, 1985 (Canada), s. 18, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Locking-In.md
 ---

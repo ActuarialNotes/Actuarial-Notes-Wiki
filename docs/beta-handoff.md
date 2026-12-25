@@ -19,8 +19,8 @@ item here when it is done, and delete the file when none is left.
 
 ## Next, in order
 
-1. **The other CIA papers**, at most four exams at once: F2RET, F1FIE and F2FIE
-   (being written or checked), then the Capstone. All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
+1. **The other CIA papers**, at most four exams at once: F2RET, F1FIE, F2FIE and the Capstone
+   (being written or checked). All are converted. Each needs its missing concept pages (many exist under another name: search before writing),
    three questions a concept (borrow through `scripts/shared_questions.json`, then write), then a fact
    check by an agent that wrote none of it. `publication_readiness.py --beta <exam>` counts what is left.
 2. **Exam 6U**: fact check paused at 275 of 372. Open majors: `cas6u-2015s-q17`, `cas6u-2015s-q20`

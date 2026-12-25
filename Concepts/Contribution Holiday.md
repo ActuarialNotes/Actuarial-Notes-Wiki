@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:4a61a5db85ad00312a3bef2a91a649e97ee811491746f4917a2fb6d8cd29ae91
   sources:
     - "Ontario, R.R.O. 1990, Regulation 909, ss. 7.0.2, 7.0.3 and 8, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
     - "Pension Benefits Standards Regulations, 1985 (Canada), s. 9(5), sha256:8870c0b56d35d163a83c6a0257e15c477d5c5d17a1e0aa4928e17254730f73fb — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-87-19.xml"
     - "Québec, Supplemental Pension Plans Act, CQLR c. R-15.1, s. 146.6, sha256:becaf910a592d051b922edbcdd2c9936a1f28142ce587df7793c3397b98df92e — https://www.legisquebec.gouv.qc.ca/en/document/cs/R-15.1"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Contribution Holiday.md
 ---

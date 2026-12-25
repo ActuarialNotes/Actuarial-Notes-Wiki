@@ -2,12 +2,13 @@
 aliases:
   - EWMA Volatility
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3cd8d4b9509ef4c41d44a0bf5b482b3454ba81be0fb6908963591aca8dbd4ad8
-  sources: []
+  sources:
+    - "Reserve Bank of Australia, Research Discussion Paper 1999-04, model descriptions, sha256:bd292c1463a1839c1e98b6a8c6c4bc02a44b31c70e9a4dd0afca04fc31b4165c — https://www.rba.gov.au/publications/rdp/1999/1999-04/models-for-forecasting-the-variance-covariance-matrix.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Volatility Forecasting.md

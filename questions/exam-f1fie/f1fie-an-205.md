@@ -13,13 +13,16 @@ wiki_link:
 answer: "A, D"
 points: 2
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1a36c35f7c0d0a12e06fc14c06833e85723e4c666a599e8cea7ea89958d36331
-  sources: []
-  open_findings: 0
+  sources:
+    - "CMHC, Guarantee of Canada Mortgage Bonds, text of the guarantee, sha256:cf8e257779a3371b308618acc220f9dd717866a21cb0e202a26de710a280e6c3 — https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/securitization/canada-mortgage-bonds/canada-mortgage-and-housing-corporations-guarantee-of-canada-mortgage-bonds"
+    - "Bank of Canada Staff Analytical Note 2018-30, introduction and the section on Alberta, sha256:b6830562f0f297b4b2d5c6f9dbc9ad8c08ad222f8bbc20b5465cdce3164b988b — https://www.bankofcanada.ca/2018/09/staff-analytical-note-2018-30/"
+    - "Municipal Act, 2001 (Ontario), s. 408(2.1), (3), (4), (7), (8) and s. 409, sha256:bc57899f75b772b2c20be4bd4369b93cc85b3dec17219f875bdc40bff155d3a9 — https://www.ontario.ca/laws/docs/01m25_e.doc"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-205.md
 ---

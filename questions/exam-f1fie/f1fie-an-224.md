@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Swaption
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0f58095d6d997eeb5b2350d359ffc7257f14d195c516005857bc6fbace3a6949
-  sources: []
+  sources:
+    - "Haugh, Market Models, section 1, swaptions, sha256:659cf486dc8fcd226c99d8f660388362cee0baa0e7f89728ebfe08a55d856a54 — https://www.columbia.edu/~mh2078/market_models.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-224.md

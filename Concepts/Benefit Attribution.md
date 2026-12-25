@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:cbfc4f33b5fcfb23c3a15af02fa7ff334c1165140d1b2b78fa323927f3d1eb6e
-  sources: []
+  sources:
+    - "IAS 19, paragraphs 70 to 74 and 157, as adopted in Commission Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "FASB, Statement No. 87, paragraphs 40 and 42, sha256:35bde2a2b7adcf57dce79808360293746155e03c0a748bacfe360a901b56dc1d — https://storage.fasb.org/fas87.pdf"
+    - "FASB, Statement No. 106, paragraphs 43 and 44, sha256:4e576edbb3a614c54eab666d5db1cb272a89b7b6cfbb6e54e0233a2646aff1b0 — https://storage.fasb.org/fas106.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Benefit Attribution.md

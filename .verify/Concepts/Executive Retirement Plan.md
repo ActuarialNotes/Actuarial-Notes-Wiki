@@ -54,3 +54,40 @@ created: 2026-12-24
 - confidence: medium
 - checks_run: Whole page. Item 5 agrees with 207.5(1). RCA deduction, 50% tax, refund and member tax read in the Act and the CRA guide. Plan names, the rabbi trust and tax on a trust safe from creditors read in the IRS guide, which describes the secular trust without using that name. Both examples and the growth formula recomputed: 8,000; 200,000; 95,000; 105,000; 190,000; 475,499; 744,094; 543,189; 67,700 and 14%. Two minor findings and a nit on claims with no source or loose words. The remarks on why companies use these plans, and on corporate-owned life insurance, were read for sense and not sourced.
 - sources_checked: Justice Canada, Income Tax Act, 20(1)(r), 56(1)(x), 207.5(1), 207.7, 207.71 and 248(1) "retirement compensation arrangement", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Canada Revenue Agency, Retirement Compensation Arrangements guide, refundable tax and distributions, sha256:188bc71cadd78954e20ed7849bb0108205842fb74e36657155e88eb5729de857 — https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html; Internal Revenue Service, Nonqualified Deferred Compensation Audit Technique Guide, Publication 5528 (Rev. 3-2024), pp. 4-7, sha256:0d2b5d2f90fe7f8ceff694d1ecf3bcf18f4ce87775ac1368fd45f847183d9965 — https://www.irs.gov/pub/irs-pdf/p5528.pdf; SOA RET 301 November 2025 model solutions, pp. 11-14, sha256:85e5e303ac7b3579d30f28d56c0ccebef00bd72df0cfda567128b70cd2fab96d — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret301-solutions.pdf
+
+## [F-001/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- resolves: F-001
+- status: resolved
+- note: Item 5 and the example no longer say that a letter of credit costs a small fraction of funding. The page now says that the cost depends on the bank's fee.
+
+## [F-002/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- resolves: F-002
+- status: resolved
+- note: The page now names the syllabus. The RET 301 objective reads "Evaluate retirement funding alternatives for the plan sponsor, shareholders and participants".
+
+## [F-003/R] Correction checked
+- entry_type: resolution
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- resolves: F-003
+- status: resolved
+- note: All three phrases are corrected. "An owner-manager or a few key people" fits the limit of fewer than four members in Regulation 8300(1).
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-f1ret-b
+- run_id: 2026-12-24T04:45Z/9109
+- date: 2026-12-25
+- status_set: verified
+- confidence: medium
+- checks_run: Recheck by a second agent of the letter of credit, the syllabus sentence and the three phrases. The rest is unchanged since the last pass.
+- sources_checked: Justice Canada, Income Tax Act, 20(1)(r), 56(1)(x), 207.5(1), 207.7, 207.71 and 248(1) \"retirement compensation arrangement\", sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml; Canada Revenue Agency, Retirement Compensation Arrangements guide, refundable tax and distributions, sha256:188bc71cadd78954e20ed7849bb0108205842fb74e36657155e88eb5729de857 — https://www.canada.ca/en/services/taxes/income-tax/trust-income-tax/retirement-compensation-arrangements-guide.html; Internal Revenue Service, Nonqualified Deferred Compensation Audit Technique Guide, Publication 5528 (Rev. 3-2024), pp. 4-7, sha256:0d2b5d2f90fe7f8ceff694d1ecf3bcf18f4ce87775ac1368fd45f847183d9965 — https://www.irs.gov/pub/irs-pdf/p5528.pdf; SOA RET 301 November 2025 model solutions, pp. 11-14, sha256:85e5e303ac7b3579d30f28d56c0ccebef00bd72df0cfda567128b70cd2fab96d — https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret301-solutions.pdf; Justice Canada, Income Tax Regulations, 8300(1), individual pension plan, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml; SOA, RET 301 course syllabus, learning objectives, sha256:fecfabdab80723b1993fcaf1c56497cd1e08aec591f6eb83d32ef6da23c241d2 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-301/2026-2027-ret-301-syllabus.pdf

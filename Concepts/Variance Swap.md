@@ -2,13 +2,14 @@
 aliases:
   - Volatility Swap
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6780f836bc74aa499142a94b1344b2e750a0ab36f8393b78c52200efe7664632
-  sources: []
-  open_findings: 0
+  sources:
+    - "Demeterfi, Derman, Kamal and Zou, More Than You Ever Wanted to Know About Volatility Swaps (1999), definitions; section on the effect of jumps, equations 35 to 42; capped swaps, sha256:ad289770b42f89cd0046f1e20ae42e4ecc2f15c419e1cd2705576739f762223e — https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Variance Swap.md
 ---

@@ -11,12 +11,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:33c1299819dd776e550d5fa30f27168c947660da58c167bed46f9491c326c1de
-  sources: []
+  sources:
+    - "Federal Reserve Bank of Chicago, Chicago Fed Letter, January 1989, results for 20 buyouts, table 4, sha256:ea1c3f514ae1e980eb58d1062699939e6903092eaacd3c5d93cee625e57686bd — https://www.chicagofed.org/publications/chicago-fed-letter/1989/january-17"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-209.md

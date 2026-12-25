@@ -10,12 +10,13 @@ wiki_link:
   - Concepts/Long-Term+Incentive+Plan
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:072e2f8dab94be41b3423ea3b249da491c743e044f4f8ada85d3ff1bd55a9747
-  sources: []
+  sources:
+    - "Canadian Coalition for Good Governance, statement on performance share units (June 2016), sha256:8a8954fa167c328585a437d725dde1aa2add2dd75ad21f557fd8403865ef4889 — https://ccgg.ca/download/4032"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-021.md

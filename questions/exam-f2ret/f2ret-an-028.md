@@ -12,12 +12,13 @@ wiki_link:
   - Concepts/Annuity+Purchase
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:4bdff35c9c6aacb4ad83db47b45677acfe624d1b256df349aa7bcdc025f902d1
-  sources: []
+  sources:
+    - "CPA Canada, Financial Reporting Alert: 2022 Amendments to Pension Plans, Section 4600 (February 2023), sha256:ac56dd228685824c21142cbe0a6030b7d1dd2922129ff91f28e472e3f6fa9180 — https://www.doanegrantthornton.ca/globalassets/1.-member-firms/canada/insights/pdfs/04050-rg_financial-reporting-alert---pension-plan_en_final.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/f2ret-an-028.md

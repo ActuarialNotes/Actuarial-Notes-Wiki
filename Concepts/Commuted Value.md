@@ -2,16 +2,16 @@
 aliases:
   - Portability Option
 verification:
-  status: stale
-  confidence: null
+  status: verified
+  confidence: high
   last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-f1ret
+  last_checked_by: agent:validate-chk-f1ret-b
   content_hash: sha256:9301b9f06e291ec469fb79af65d771b5c9f9484494b2a8d336977b0f93b4068b
   sources:
-    - "CIA, Standards of Practice (revised April 1, 2026), 3530 and 3540, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
-    - "Ontario, R.R.O. 1990, Regulation 909, s. 19, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
+    - "CIA, Standards of Practice (revised April 1, 2026), 3530.06 and 3540.03, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+    - "Ontario, R.R.O. 1990, Regulation 909, ss. 1(2) and 19, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
     - "U.S. Code, 26 U.S.C. §417, (e)(3), sha256:06e9af9cb50b4f710c32fd3061e8265049cad32b553079b763a5a47e5fa23c4c — https://www.law.cornell.edu/uscode/text/26/417"
-  open_findings: 3
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Commuted Value.md
 ---

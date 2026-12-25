@@ -11,12 +11,13 @@ wiki_link:
   - Concepts/Corporate+Bond
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a4f18631ff22c06a1c33a4d1bd7ec6c2ad58931372d7037c06558d7af296bb57
-  sources: []
+  sources:
+    - "Feldhütter and co-authors, paper on leveraged buyouts and bond spreads, introduction (21 basis points between protected and unprotected bonds), sha256:5abcaab91db861b43ef141d6a8b74510a2ad221e2af7cd01b5656b67dbfe72a2 — https://research-api.cbs.dk/ws/files/60082880/peter_feldh_tter_et_al_leveraged_buyouts_acceptedmanuscript.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/f1fie-an-210.md

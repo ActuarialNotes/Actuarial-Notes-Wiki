@@ -54,6 +54,7 @@ const STATIC_TITLES: Record<string, string> = {
   '/tools': `Actuarial Tools | ${SITE_NAME}`,
   '/data-sources': `Actuarial Data Sources | ${SITE_NAME}`,
   '/workflows': `Workflows | ${SITE_NAME}`,
+  '/updates': `Updates | ${SITE_NAME}`,
   '/wiki': `SOA & CAS Actuarial Exam Study Guides | ${SITE_NAME}`,
   '/wiki/resources': `Actuarial Exam Syllabus Readings & Resources | ${SITE_NAME}`,
 }
@@ -127,6 +128,25 @@ export const DATA_SOURCES_HEAD: PageHead = {
   description:
     'Published actuarial data read from the publisher: US and Canadian life tables, price indexes, Treasury yield curves, insurer filings, and the figures documents state, each with its page.',
   canonical: absoluteUrl('/data-sources'),
+}
+
+/** The Updates index's head (docs/updates.md). */
+export const UPDATES_HEAD: PageHead = {
+  title: STATIC_TITLES['/updates']!,
+  description:
+    'What changed in Actuarial Notes each week: new features, and the study notes that were corrected, added and fact checked.',
+  canonical: absoluteUrl('/updates'),
+}
+
+/** One weekly post's head. A draft is never indexed. */
+export function updateHead(post: { week: string; title: string; summary: string; draft: boolean }): PageHead {
+  return {
+    title: `${post.title} | ${SITE_NAME}`,
+    description: post.summary,
+    canonical: absoluteUrl(`/updates/${post.week}`),
+    ogType: 'article',
+    noindex: post.draft || undefined,
+  }
 }
 
 /**

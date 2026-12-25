@@ -1,7 +1,7 @@
 // The profile button (docs/redesign-spec.md R2, §7b): the reader's character in
 // a ring, at the top right of a place on a phone. It opens the account menu:
 // You (or Sign in, for a visitor), Settings, Community (for the accounts that
-// have it), the Store, About, Send feedback, light or dark, and Sign out. Each
+// have it), the Store, Updates, About, Send feedback, light or dark, and Sign out. Each
 // row leads with its icon, the one the app draws for the same thing elsewhere
 // (`MENU_ICON`). On a wide screen the rail's foot opens the same menu
 // (`RailYou` in Places.tsx, through `useAccountMenu`). A visitor, who has no character yet, gets an empty ring.
@@ -11,7 +11,7 @@
 // and `paper-chrome-profile` holds it still while the page under it moves.
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import { Bell, Info, LogOut, MessageSquare, Moon, Scissors, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
+import { Bell, Info, LogOut, MessageSquare, Moon, Newspaper, Scissors, Settings, ShoppingBag, Sun, Users, type LucideIcon } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { toggleTheme, useTheme, type Theme } from '@/hooks/useTheme'
@@ -23,6 +23,8 @@ import { useNotifications } from '@/hooks/useNotifications'
 import { useFeedback } from '@/stores/feedback'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { useToolsAccess } from '@/hooks/useToolsAccess'
+import { UPDATES_PATH } from '@/lib/updatesPath'
+import updatesLive from 'virtual:updates-live'
 import { startClip } from '@/stores/clips'
 import { cn } from '@/lib/utils'
 import { readerInitials } from '@/lib/you'
@@ -96,6 +98,7 @@ const MENU_ICON = {
   settings: Settings,
   community: Users,
   store: ShoppingBag,
+  updates: Newspaper,
   about: Info,
   feedback: MessageSquare,
   clip: Scissors,
@@ -242,6 +245,13 @@ function AccountMenu({ menuRef, place, onClose }: {
           <MenuIcon icon={MENU_ICON.store} />
           <span className="flex-1">Store</span>
         </button>
+        {/* The weekly post (docs/updates.md), once there is one to read. */}
+        {updatesLive && (
+          <button type="button" role="menuitem" onClick={() => go(UPDATES_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-updates">
+            <MenuIcon icon={MENU_ICON.updates} />
+            <span className="flex-1">Updates</span>
+          </button>
+        )}
         <button type="button" role="menuitem" onClick={() => go(ABOUT_PATH)} className={inkMenuItem(false)} data-testid="profile-menu-about">
           <MenuIcon icon={MENU_ICON.about} />
           <span className="flex-1">About</span>

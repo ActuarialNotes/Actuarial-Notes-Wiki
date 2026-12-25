@@ -108,6 +108,18 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:updates' {
+  /** The weekly posts, newest first (docs/updates.md); drafts only outside production. */
+  const posts: import('./lib/updates').UpdatePost[]
+  export default posts
+}
+
+declare module 'virtual:updates-live' {
+  /** Whether there is a post to open. */
+  const live: boolean
+  export default live
+}
+
 declare module 'virtual:fact-check-coverage' {
   /** Every content file's fact-check status, counted by kind (lib/factCheckCoverage.ts). */
   const rows: import('./lib/factCheckCoverage').CoverageRow[]

@@ -469,6 +469,11 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
+  what changed in the app and which study notes were corrected, added and fact checked. Not public
+  until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader
+  has studied is corrected.
+
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
   tile on a map of the venue city), a People tab and opt-in **live profiles** to connect and, in

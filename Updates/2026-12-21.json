@@ -1,0 +1,1151 @@
+{
+ "week": "2026-12-21",
+ "through": "2026-12-25",
+ "corrected": [
+  {
+   "path": "Concepts/ALM Risk.md",
+   "severity": "major",
+   "exams": [
+    "Exam CP-321 (SOA)",
+    "Exam CP-351 (SOA)",
+    "Exam F3RET (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Canadian Annual Return.md",
+   "severity": "major",
+   "exams": [
+    "Exam 6C (CAS)",
+    "Exam F2PC (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Capital and Surplus.md",
+   "severity": "major",
+   "exams": [
+    "Exam 6I (CAS)",
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "Concepts/Daily Settlement.md",
+   "severity": "major",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam INV-201 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Regulatory Capital.md",
+   "severity": "major",
+   "exams": [
+    "ACIA-M1 (CIA)",
+    "Exam CFE-101 (SOA)",
+    "Exam CP-321 (SOA)",
+    "Exam CP-351 (SOA)",
+    "Exam F1ILA (CIA)",
+    "Exam F1PC (CIA)",
+    "Exam F2GB (CIA)",
+    "Exam F2ILA (CIA)",
+    "Exam F3BNK (CIA)",
+    "Exam F3FIE (CIA)",
+    "Exam F3ILA (CIA)",
+    "Exam F3PC (CIA)",
+    "Exam GH-201U (SOA)",
+    "Exam ILA-201I (SOA)",
+    "Exam ILA-201U (SOA)",
+    "FAP (SOA)",
+    "GB-M2 (CIA)",
+    "ILA-M2 (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Retiree Group Benefits.md",
+   "severity": "major",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam CP-321 (SOA)",
+    "Exam F2RET (CIA)",
+    "Exam F3GB (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Risk-Based Capital.md",
+   "severity": "major",
+   "exams": [
+    "Exam 6I (CAS)",
+    "Exam 6U (CAS)",
+    "Exam F2FIE (CIA)",
+    "Exam GH-201U (SOA)",
+    "Exam GI-302 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam 6U (CAS).md",
+   "severity": "major",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2017f-q12.md",
+   "severity": "major",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2017f-q15.md",
+   "severity": "major",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-f1pc/cia-f1pc-2025s-q5.md",
+   "severity": "major",
+   "exams": [
+    "Exam F1PC (CIA)"
+   ]
+  },
+  {
+   "path": "questions/exam-mas-i/masi-an-178.md",
+   "severity": "major",
+   "exams": [
+    "Exam MAS-I (CAS)"
+   ]
+  },
+  {
+   "path": "Concepts/Cost of Capital.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 9 (CAS)",
+    "Exam F1ILA (CIA)",
+    "Exam F2PC (CIA)",
+    "Exam F3BNK (CIA)",
+    "VEE-AF (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Frequency-Severity Models.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 8 (CAS)",
+    "Exam F1PC (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Insurance Premium.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 5 (CAS)",
+    "Exam 6I (CAS)",
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam ALTAM (SOA)",
+    "Exam FAM (SOA)",
+    "RET-M1 (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Markov Chain Monte Carlo.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam F2PC (CIA)"
+   ]
+  },
+  {
+   "path": "Exam 5 (CAS).md",
+   "severity": "minor",
+   "exams": [
+    "Exam 5 (CAS)"
+   ]
+  },
+  {
+   "path": "Exam CFE-201 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam CFE-201 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam CP-312 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam CP-312 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam CP-351 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam CP-351 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam GH-201U (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam GH-201U (SOA)"
+   ]
+  },
+  {
+   "path": "Exam GH-301 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam GH-301 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam GI-101 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam GI-101 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam GI-201 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam GI-201 (SOA)"
+   ]
+  },
+  {
+   "path": "Exam RET-201 (SOA).md",
+   "severity": "minor",
+   "exams": [
+    "Exam RET-201 (SOA)"
+   ]
+  },
+  {
+   "path": "Resources/Books/General Insurance - U.S. Policies and Coverages (SOA - 2025).md",
+   "severity": "minor",
+   "exams": [
+    "Exam GI-302 (SOA)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q10.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q13.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q14.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q16.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q17.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q18.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q19.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q22.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q6.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016f-q7.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q12.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q13.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q14.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q17.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q18.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q20.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q24.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q26.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2016s-q9.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2017f-q17.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2017f-q18.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-6u/cas6u-2017f-q21.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 6U (CAS)"
+   ]
+  },
+  {
+   "path": "questions/exam-atpa/atpa-an-017.md",
+   "severity": "minor",
+   "exams": [
+    "ATPA (SOA)"
+   ]
+  },
+  {
+   "path": "questions/exam-f1pc/cia-f1pc-2025s-q1.md",
+   "severity": "minor",
+   "exams": [
+    "Exam F1PC (CIA)"
+   ]
+  },
+  {
+   "path": "questions/exam-f1pc/cia-f1pc-2025s-q2.md",
+   "severity": "minor",
+   "exams": [
+    "Exam F1PC (CIA)"
+   ]
+  },
+  {
+   "path": "questions/exam-f1pc/cia-f1pc-2025s-q4.md",
+   "severity": "minor",
+   "exams": [
+    "Exam F1PC (CIA)"
+   ]
+  }
+ ],
+ "added": {
+  "questions": 2555,
+  "concepts": 222,
+  "readings": 16
+ },
+ "checked": {
+  "questions": 2559,
+  "concepts": 233,
+  "syllabuses": 39
+ },
+ "checkedNew": 2593,
+ "exams": {
+  "ACIA-M1 (CIA)": {
+   "added": {
+    "concepts": 7
+   },
+   "checked": {
+    "concepts": 8
+   }
+  },
+  "ACIA-M2 (CIA)": {
+   "added": {
+    "concepts": 2
+   },
+   "checked": {
+    "concepts": 2
+   }
+  },
+  "APC (SOA)": {
+   "added": {
+    "concepts": 3
+   },
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "ASF (SOA)": {
+   "added": {
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "ATPA (SOA)": {
+   "added": {},
+   "checked": {
+    "questions": 9
+   }
+  },
+  "COP (CAS)": {
+   "added": {
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "DISC-IA (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "DMAC (SOA)": {
+   "added": {
+    "concepts": 3
+   },
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "Exam 5 (CAS)": {
+   "added": {
+    "questions": 8
+   },
+   "checked": {
+    "questions": 1,
+    "concepts": 1,
+    "syllabuses": 1
+   }
+  },
+  "Exam 6C (CAS)": {
+   "added": {
+    "questions": 48,
+    "readings": 1
+   },
+   "checked": {
+    "questions": 1,
+    "concepts": 1
+   }
+  },
+  "Exam 6I (CAS)": {
+   "added": {
+    "questions": 112,
+    "concepts": 18,
+    "readings": 1
+   },
+   "checked": {
+    "questions": 112,
+    "concepts": 22,
+    "syllabuses": 1
+   }
+  },
+  "Exam 6T (CAS)": {
+   "added": {
+    "concepts": 2
+   },
+   "checked": {
+    "concepts": 2
+   }
+  },
+  "Exam 6U (CAS)": {
+   "added": {
+    "concepts": 3,
+    "readings": 13
+   },
+   "checked": {
+    "questions": 148,
+    "concepts": 5,
+    "syllabuses": 1
+   }
+  },
+  "Exam 7 (CAS)": {
+   "added": {
+    "questions": 3
+   },
+   "checked": {
+    "syllabuses": 1
+   }
+  },
+  "Exam 8 (CAS)": {
+   "added": {
+    "questions": 5
+   },
+   "checked": {
+    "concepts": 1,
+    "syllabuses": 1
+   }
+  },
+  "Exam 9 (CAS)": {
+   "added": {
+    "questions": 6
+   },
+   "checked": {
+    "concepts": 1,
+    "syllabuses": 1
+   }
+  },
+  "Exam ACIA-CAPSTONE (CIA)": {
+   "added": {
+    "questions": 8,
+    "concepts": 15
+   },
+   "checked": {
+    "concepts": 18
+   }
+  },
+  "Exam ALTAM (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1,
+    "syllabuses": 1
+   }
+  },
+  "Exam ASTAM (SOA)": {
+   "added": {},
+   "checked": {
+    "syllabuses": 1
+   }
+  },
+  "Exam CFE-101 (SOA)": {
+   "added": {
+    "questions": 77,
+    "concepts": 9
+   },
+   "checked": {
+    "questions": 77,
+    "concepts": 10,
+    "syllabuses": 1
+   }
+  },
+  "Exam CFE-201 (SOA)": {
+   "added": {
+    "questions": 73,
+    "concepts": 7
+   },
+   "checked": {
+    "questions": 73,
+    "concepts": 7,
+    "syllabuses": 1
+   }
+  },
+  "Exam CP-311 (SOA)": {
+   "added": {
+    "questions": 58,
+    "concepts": 13
+   },
+   "checked": {
+    "questions": 58,
+    "concepts": 13,
+    "syllabuses": 1
+   }
+  },
+  "Exam CP-312 (SOA)": {
+   "added": {
+    "questions": 41,
+    "concepts": 2
+   },
+   "checked": {
+    "questions": 41,
+    "concepts": 2,
+    "syllabuses": 1
+   }
+  },
+  "Exam CP-321 (SOA)": {
+   "added": {
+    "questions": 101,
+    "concepts": 8
+   },
+   "checked": {
+    "questions": 101,
+    "concepts": 11,
+    "syllabuses": 1
+   }
+  },
+  "Exam CP-341 (SOA)": {
+   "added": {
+    "questions": 51,
+    "concepts": 6
+   },
+   "checked": {
+    "questions": 51,
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "Exam CP-351 (SOA)": {
+   "added": {
+    "questions": 65,
+    "concepts": 1
+   },
+   "checked": {
+    "questions": 65,
+    "concepts": 3,
+    "syllabuses": 1
+   }
+  },
+  "Exam F1FIE (CIA)": {
+   "added": {
+    "questions": 7,
+    "concepts": 16
+   },
+   "checked": {
+    "concepts": 16
+   }
+  },
+  "Exam F1GB (CIA)": {
+   "added": {
+    "questions": 12,
+    "concepts": 2,
+    "readings": 1
+   },
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "Exam F1ILA (CIA)": {
+   "added": {
+    "questions": 11,
+    "concepts": 4
+   },
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "Exam F1PC (CIA)": {
+   "added": {
+    "questions": 20,
+    "concepts": 9
+   },
+   "checked": {
+    "questions": 30,
+    "concepts": 11,
+    "syllabuses": 1
+   }
+  },
+  "Exam F1RET (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 10
+   },
+   "checked": {
+    "concepts": 10
+   }
+  },
+  "Exam F2FIE (CIA)": {
+   "added": {
+    "questions": 8,
+    "concepts": 13
+   },
+   "checked": {
+    "concepts": 14
+   }
+  },
+  "Exam F2GB (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 3,
+    "readings": 1
+   },
+   "checked": {
+    "questions": 1,
+    "concepts": 4
+   }
+  },
+  "Exam F2ILA (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 5
+   },
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "Exam F2PC (CIA)": {
+   "added": {
+    "questions": 30,
+    "concepts": 2
+   },
+   "checked": {
+    "questions": 30,
+    "concepts": 5,
+    "syllabuses": 1
+   }
+  },
+  "Exam F2RET (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "Exam F3BNK (CIA)": {
+   "added": {
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 8
+   }
+  },
+  "Exam F3FIE (CIA)": {
+   "added": {
+    "concepts": 15
+   },
+   "checked": {
+    "concepts": 16
+   }
+  },
+  "Exam F3GB (CIA)": {
+   "added": {
+    "questions": 9,
+    "concepts": 2,
+    "readings": 1
+   },
+   "checked": {
+    "concepts": 2,
+    "syllabuses": 1
+   }
+  },
+  "Exam F3ILA (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 22
+   },
+   "checked": {
+    "concepts": 23
+   }
+  },
+  "Exam F3PC (CIA)": {
+   "added": {
+    "questions": 62,
+    "concepts": 23
+   },
+   "checked": {
+    "questions": 62,
+    "concepts": 24,
+    "syllabuses": 1
+   }
+  },
+  "Exam F3RET (CIA)": {
+   "added": {
+    "questions": 10,
+    "concepts": 15
+   },
+   "checked": {
+    "questions": 1,
+    "concepts": 16
+   }
+  },
+  "Exam FAM (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam GH-101 (SOA)": {
+   "added": {
+    "questions": 94,
+    "concepts": 5
+   },
+   "checked": {
+    "questions": 94,
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "Exam GH-201C (SOA)": {
+   "added": {
+    "questions": 90,
+    "concepts": 6
+   },
+   "checked": {
+    "questions": 90,
+    "concepts": 7,
+    "syllabuses": 1
+   }
+  },
+  "Exam GH-201U (SOA)": {
+   "added": {
+    "questions": 106,
+    "concepts": 5
+   },
+   "checked": {
+    "questions": 106,
+    "concepts": 8,
+    "syllabuses": 1
+   }
+  },
+  "Exam GH-301 (SOA)": {
+   "added": {
+    "questions": 83,
+    "concepts": 8
+   },
+   "checked": {
+    "questions": 83,
+    "concepts": 7,
+    "syllabuses": 1
+   }
+  },
+  "Exam GI-101 (SOA)": {
+   "added": {
+    "questions": 146,
+    "concepts": 2
+   },
+   "checked": {
+    "questions": 146,
+    "concepts": 2,
+    "syllabuses": 1
+   }
+  },
+  "Exam GI-201 (SOA)": {
+   "added": {
+    "questions": 93,
+    "concepts": 4,
+    "readings": 2
+   },
+   "checked": {
+    "questions": 93,
+    "concepts": 4,
+    "syllabuses": 1
+   }
+  },
+  "Exam GI-301 (SOA)": {
+   "added": {
+    "questions": 139,
+    "concepts": 1
+   },
+   "checked": {
+    "questions": 139,
+    "concepts": 1,
+    "syllabuses": 1
+   }
+  },
+  "Exam GI-302 (SOA)": {
+   "added": {
+    "questions": 147,
+    "concepts": 5,
+    "readings": 1
+   },
+   "checked": {
+    "questions": 147,
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "Exam ILA-101 (SOA)": {
+   "added": {
+    "questions": 92,
+    "concepts": 4
+   },
+   "checked": {
+    "questions": 92,
+    "concepts": 4,
+    "syllabuses": 1
+   }
+  },
+  "Exam ILA-201I (SOA)": {
+   "added": {
+    "questions": 86,
+    "concepts": 3
+   },
+   "checked": {
+    "questions": 86,
+    "concepts": 4,
+    "syllabuses": 1
+   }
+  },
+  "Exam ILA-201U (SOA)": {
+   "added": {
+    "questions": 104,
+    "concepts": 5
+   },
+   "checked": {
+    "questions": 104,
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "Exam INV-101 (SOA)": {
+   "added": {
+    "questions": 127,
+    "concepts": 5
+   },
+   "checked": {
+    "questions": 127,
+    "concepts": 5,
+    "syllabuses": 1
+   }
+  },
+  "Exam INV-201 (SOA)": {
+   "added": {
+    "questions": 131,
+    "concepts": 38
+   },
+   "checked": {
+    "questions": 131,
+    "concepts": 39,
+    "syllabuses": 1
+   }
+  },
+  "Exam MAS-I (CAS)": {
+   "added": {},
+   "checked": {
+    "questions": 11
+   }
+  },
+  "Exam PA (SOA)": {
+   "added": {},
+   "checked": {
+    "questions": 7,
+    "syllabuses": 1
+   }
+  },
+  "Exam PCPA (CAS)": {
+   "added": {
+    "questions": 14
+   },
+   "checked": {
+    "questions": 14
+   }
+  },
+  "Exam RET-101 (SOA)": {
+   "added": {
+    "questions": 72,
+    "concepts": 12
+   },
+   "checked": {
+    "questions": 72,
+    "concepts": 12,
+    "syllabuses": 1
+   }
+  },
+  "Exam RET-201 (SOA)": {
+   "added": {
+    "questions": 94,
+    "concepts": 6
+   },
+   "checked": {
+    "questions": 94,
+    "concepts": 6,
+    "syllabuses": 1
+   }
+  },
+  "Exam RET-301 (SOA)": {
+   "added": {
+    "questions": 62,
+    "concepts": 9
+   },
+   "checked": {
+    "questions": 62,
+    "concepts": 9,
+    "syllabuses": 1
+   }
+  },
+  "FAC (SOA)": {
+   "added": {
+    "concepts": 7
+   },
+   "checked": {
+    "concepts": 7
+   }
+  },
+  "FAP (SOA)": {
+   "added": {
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 7,
+    "syllabuses": 1
+   }
+  },
+  "FIE-M1 (CIA)": {
+   "added": {
+    "concepts": 12
+   },
+   "checked": {
+    "concepts": 12
+   }
+  },
+  "FIE-M2 (CIA)": {
+   "added": {
+    "concepts": 11
+   },
+   "checked": {
+    "concepts": 11
+   }
+  },
+  "GB-M1 (CIA)": {
+   "added": {
+    "concepts": 5,
+    "readings": 1
+   },
+   "checked": {
+    "concepts": 5
+   }
+  },
+  "GB-M2 (CIA)": {
+   "added": {
+    "concepts": 10,
+    "readings": 1
+   },
+   "checked": {
+    "concepts": 11
+   }
+  },
+  "ILA-M1 (CIA)": {
+   "added": {
+    "concepts": 7
+   },
+   "checked": {
+    "concepts": 7
+   }
+  },
+  "ILA-M2 (CIA)": {
+   "added": {
+    "concepts": 11
+   },
+   "checked": {
+    "concepts": 12
+   }
+  },
+  "PAF (SOA)": {
+   "added": {
+    "concepts": 4
+   },
+   "checked": {
+    "concepts": 4
+   }
+  },
+  "PC-M1 (CIA)": {
+   "added": {
+    "concepts": 6
+   },
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "PC-M2 (CIA)": {
+   "added": {
+    "concepts": 2
+   },
+   "checked": {
+    "concepts": 2
+   }
+  },
+  "RET-M1 (CIA)": {
+   "added": {
+    "concepts": 5
+   },
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "RET-M2 (CIA)": {
+   "added": {
+    "concepts": 7
+   },
+   "checked": {
+    "concepts": 7
+   }
+  },
+  "VEE-AF (SOA)": {
+   "added": {
+    "concepts": 8
+   },
+   "checked": {
+    "concepts": 9
+   }
+  },
+  "VEE-ECON (SOA)": {
+   "added": {
+    "concepts": 1
+   },
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "VEE-MS (SOA)": {
+   "added": {
+    "concepts": 3
+   },
+   "checked": {
+    "concepts": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "week": "2026-12-14",
+ "through": "2026-12-20",
+ "corrected": [
+  {
+   "path": "Concepts/Coinsurance Percentage.md",
+   "severity": "major",
+   "exams": [
+    "Exam 5 (CAS)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Mode.md",
+   "severity": "major",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Binomial Distribution.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Calculus.md",
+   "severity": "minor",
+   "exams": [
+    "Exam MAS-II (CAS)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Claim.md",
+   "severity": "minor",
+   "exams": [
+    "DISC-IA (CAS)",
+    "Exam FAM (SOA)",
+    "Exam MAS-I (CAS)",
+    "Exam P-1 (SOA)",
+    "PC-M1 (CIA)",
+    "RET-M1 (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Coefficient of Variation.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Deductible.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam ASTAM (SOA)",
+    "Exam MAS-I (CAS)",
+    "Exam P-1 (SOA)",
+    "PC-M1 (CIA)"
+   ]
+  },
+  {
+   "path": "Concepts/Gamma.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam MAS-I (CAS)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Independent Random Variables.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Moment.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 7 (CAS)",
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam ASTAM (SOA)",
+    "Exam FAM (SOA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Payment Random Variable.md",
+   "severity": "minor",
+   "exams": [
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Percentile.md",
+   "severity": "minor",
+   "exams": [
+    "Exam 7 (CAS)",
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam FAM (SOA)",
+    "Exam MAS-I (CAS)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Probabilities for Linear Combinations.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Sample Space.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam P-1 (SOA)"
+   ]
+  },
+  {
+   "path": "Concepts/Standard Deviation.md",
+   "severity": "minor",
+   "exams": [
+    "Exam ACIA-CAPSTONE (CIA)",
+    "Exam MAS-I (CAS)",
+    "Exam P-1 (SOA)"
+   ]
+  }
+ ],
+ "added": {
+  "questions": 15,
+  "concepts": 31,
+  "readings": 44
+ },
+ "checked": {
+  "questions": 5,
+  "concepts": 73
+ },
+ "checkedNew": 5,
+ "exams": {
+  "ACIA-M1 (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "DISC-IA (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam 5 (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "Exam 6C (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam 6I (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam 6U (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam 7 (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 2
+   }
+  },
+  "Exam 8 (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam 9 (CAS)": {
+   "added": {
+    "concepts": 1
+   },
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam ACIA-CAPSTONE (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 45
+   }
+  },
+  "Exam ALTAM (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "Exam ASTAM (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 6
+   }
+  },
+  "Exam CP-351 (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam F1FIE (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam F1GB (CIA)": {
+   "added": {
+    "concepts": 1
+   },
+   "checked": {}
+  },
+  "Exam F1PC (CIA)": {
+   "added": {
+    "questions": 10
+   },
+   "checked": {}
+  },
+  "Exam F2PC (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam FAM (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 11
+   }
+  },
+  "Exam FM-2 (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam GI-201 (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "Exam MAS-I (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 22
+   }
+  },
+  "Exam MAS-II (CAS)": {
+   "added": {},
+   "checked": {
+    "concepts": 4
+   }
+  },
+  "Exam P-1 (SOA)": {
+   "added": {
+    "questions": 5
+   },
+   "checked": {
+    "questions": 5,
+    "concepts": 73
+   }
+  },
+  "Exam PA (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "FIE-M1 (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "GB-M1 (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  },
+  "ILA-M1 (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "PC-M1 (CIA)": {
+   "added": {
+    "concepts": 1
+   },
+   "checked": {
+    "concepts": 3
+   }
+  },
+  "PC-M2 (CIA)": {
+   "added": {
+    "concepts": 1
+   },
+   "checked": {}
+  },
+  "RET-M1 (CIA)": {
+   "added": {},
+   "checked": {
+    "concepts": 2
+   }
+  },
+  "VEE-MS (SOA)": {
+   "added": {},
+   "checked": {
+    "concepts": 1
+   }
+  }
+ }
+}

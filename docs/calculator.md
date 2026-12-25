@@ -1,6 +1,8 @@
 # Calculator keys and the calculator simulator
 
-**Status:** design, 2026-12-25. Nothing in the app yet. Roadmap L38; decisions D56 to D60.
+**Status:** Phase 1 (Exam FM's worked examples, on the concept page and in the reader) is built,
+2026-12-25. The quiz and the other exams are not. Roadmap L38; decisions D56 to D60, all taken
+2026-12-25 (§6).
 **Mock-up:** `docs/calculator-mockup.html`, one file that opens in a browser. Its calculators
 run; they are not pictures.
 
@@ -10,24 +12,28 @@ example for the BA II Plus and the TI-30XS MultiView, and a simulator that press
 
 ## 1. What the reader sees
 
-**On a concept page and in the reader.** Under a worked example that has keys, a card named
-**On your calculator**:
+**On a concept page and in the reader.** A worked example that has keys ends with one button, **On
+your calculator**. **It shows only while the example is unfolded** (the maintainer's rule,
+2026-12-25): a folded example shows nothing about a calculator, and folding one puts its calculator
+away. Pressed, the button becomes:
 
-- A switch, **BA II Plus | TI-30XS**, each with how many keys it takes. The choice is remembered
-  for the reader, not for the page.
-- The keys as steps. Each step says what it does ("20 half-years"), shows its keys as caps and
-  its numbers as plain figures, and shows what the screen reads once it is done. A second function
-  is written as `2ND` then the word printed above the key (`2ND` `CLR TVM`), as TI writes it.
+- A switch, **BA II Plus | TI-30XS**. It opens on the BA II Plus when the concept is read for Exam
+  FM and on the TI-30XS otherwise; the reader's own choice is remembered for each.
+- The keys as steps. Each step says what it does ("Payment and amount at the end"), shows its keys
+  as caps and its numbers as plain figures, and shows what the screen reads once it is done, where
+  the example prints that figure. A second function is written as `2ND` then the word printed above
+  the key (`2ND` `CLR TVM`), as TI writes it.
 - **Play the keys**, **Next key** and **Start over**. The next key is ringed on the calculator, and
-  pressing it there moves the steps on too. Any other key does what it would really do, the card
-  names the key that was next, and **Undo that key** goes back.
-- At the end, the calculator's screen is compared with the answer printed in the example.
+  pressing it there moves the steps on too. Any other key does what it would really do, the steps
+  say it isn't the next one, and **Take it back** returns to where they were.
+- At the end, the screens are compared with the figures printed in the example.
 
-**The calculator** sits beside the page on a wide screen. On a phone it is a sheet at the foot: its
-screen always shows, **Show keypad** opens the keys, and the step being pressed is kept in view
-above it. It is a whole calculator: a reader can ignore the steps and use it.
+**The calculator** sits at the bottom right of a wide screen, and the page keeps clear of it. On a
+narrow one it is a sheet at the foot: its screen always shows, **Show keypad** opens the keys, and
+the step being pressed is kept in view above it. It is a whole calculator: a reader can ignore the
+steps and use it, with the computer's own number keys too. One is open at a time.
 
-**In a quiz.** **Calculator** is a row of the question screen's More menu, beside *Open in
+**In a quiz (Phase 2, not built).** **Calculator** is a row of the question screen's More menu, beside *Open in
 spreadsheet*, and docks in the same place (one of the two is open at a time). It opens blank.
 A question's keys are part of its solution: they show only after the answer is checked, and not
 while answers are held to the end.
@@ -37,7 +43,8 @@ been cleared (`CALCULATOR_POLICIES` in `data/storeCatalog.ts`). On a BA II Plus 
 P/Y back to 12, the display to 2 decimals and the method to chain (guidebook p. 25). With P/Y at 12
 the Bond Price keys give 1,730.67, not 1,148.77. So the simulator keeps these settings between
 examples as a real one does, **Reset, as at the exam door** puts it in that state, and the card
-says when a setting would give a wrong answer, with **Set it up** to fix it:
+says when a setting would give a wrong answer, with **Set it up** to fix it. The simulator starts
+set up, and under keys that use P/Y a line gives the ones that set it to 1 on the reader's own. In full:
 
 ```
 2ND P/Y 1 ENTER  2ND QUIT  2ND FORMAT 9 ENTER  2ND QUIT
@@ -47,7 +54,8 @@ says when a setting would give a wrong answer, with **Set it up** to fix it:
 
 An example gets keys when a worksheet, a menu or a memory key replaces part of the formula on at
 least one of the two calculators. It then shows both, since a reader may own only one. Plain
-arithmetic gets none.
+arithmetic gets none. Where the TI-30XS can't do it (it has no key that solves for a rate), it says so,
+and checks the rates the example tries.
 
 | Calculation | BA II Plus | TI-30XS |
 |---|---|---|
@@ -57,7 +65,7 @@ arithmetic gets none.
 | Interest and principal in a payment | `AMORT` | the formula |
 | Uneven cash flows, NPV, yield | `CF`, `NPV`, `IRR` | the formula; a rate by the table |
 | Nominal and effective rates | `ICONV` | the formula |
-| Increasing and decreasing annuities | TVM with BGN and an FV (FM-23-05, pp. 14–15) | the formula |
+| Increasing and decreasing annuities | `CF` for a few payments; for more, TVM with P + Q/i as PMT and −nQ/i as FV | the formula |
 | Combinations, permutations, factorials | `nCr`, `nPr`, `x!` | the `prb` menu |
 | Mean and variance of data or of a table | `DATA`, `STAT` | `data`, `stat` |
 | Regression line and correlation | `STAT`, LIN | 2-Var Stats |
@@ -72,11 +80,11 @@ This is the rule the design rests on, and it is the tools' rule (`docs/actuarial
 
 1. **The simulator is tested against published keys.** Each fixture is a key sequence and the
    screen its source prints: TI's BA II Plus guidebook, TI's TI-30XS MultiView guidebook, and the
-   SOA's own study note FM-23-05 (Broverman). The mock-up's engine already
-   matches 40 of these, checked by a script that is not in the repo yet.
+   SOA's own study note FM-23-05 (Broverman). They are in `calculator.test.ts`.
 2. **Every example's keys are run in CI.** `calculatorKeys.test.ts` presses each sequence from the
-   set-up state and requires the last screen, rounded as the example rounds it, to be the answer
-   the example prints. A sequence that ends elsewhere fails the build.
+   set-up state and requires each figure a step names to be on the screen, rounded as the example
+   rounds it, and to be printed in the example. It also fails a sequence that leaves a setting
+   changed (BGN put back to END) or uses a key the simulator doesn't model.
 3. **An edited example loses its keys, loudly.** A sequence names its example by the question's own
    words. If the page's question changes, the test fails and names the file.
 
@@ -90,19 +98,21 @@ A key the simulator doesn't model says so. It never does something approximate.
 | TI, *BA II PLUS Calculator* guidebook, 1997, 2002 (third-party copy, rbcpa.com) | `6b0887b0c5106430ad7579278813849590feb0706338c6982e2a21d3de5f1a01` |
 | TI, *TI-30XS MultiView* guidebook, 2006 (third-party copy, people.math.wisc.edu) | `adb602ffc9fd0dd608a2bb217b3e7b671cd91425223e6d95c65e4a444e8007ee` |
 
-TI's own download links returned an error page from this environment on 2026-12-25. Fetch both
-guidebooks from TI and check the editions before the fixtures are written.
+**Open:** TI's own download links returned an error page from this environment on 2026-12-25, so
+the two guidebooks were read from other sites' copies. Fetch both from TI and check the editions.
 
 ## 4. How it is built
 
-**The engine**, `quiz/src/lib/calculator/`, pure and tested, in its own lazy chunk:
+**The engine**, `quiz/src/lib/calculator/`, pure and tested, in the calculator's own lazy chunk:
 
 | File | Is |
 |---|---|
-| `ba2plus.ts` | the BA II Plus as a state machine: `press(state, key)`, `screen(state)` |
-| `ti30xs.ts` | the TI-30XS: the entry line, its order of operations, menus and data editor |
-| `keySequence.ts` | reads a sequence (`20 N`, `2nd FV`), labels its keys, counts them, runs it |
-| `fixtures/*.json` | published key sequences and screens, each with its page |
+| `ba2plus.ts` | the BA II Plus as a state machine: `press(key)`, `text()`, `screen()`, `settings` |
+| `ti30xs.ts` | the TI-30XS: the entry line, its order of operations, stored variables, menus and data editor |
+| `shared.ts` | ten digits, counting, one-variable statistics, the shape of a screen |
+| `keySequence.ts` | a sequence's keys and labels, the `Keystrokes/` file, which example a section belongs to, whether a screen matches a printed figure |
+| `replay.ts` | the keys pressed so far, run from the starting settings: the next key, the step, the screens |
+| `calculator.test.ts`, `calculatorKeys.test.ts` | the published fixtures; every file's keys |
 
 Behaviour that has to be right, because an answer depends on it: chain or AOS on the BA II Plus;
 the sign of money in and out; P/Y and C/Y; that `AMORT` rounds the payment to the decimals shown
@@ -113,38 +123,46 @@ so the step says "until 1-V", not "four times"; MathPrint exponents on the TI-30
 
 ```markdown
 ---
-concept: "[[Bond Price]]"
+concept: "Bond Price"
 ---
-## What is the price of a $\$1{,}000$ 10-year bond paying 8% coupons semiannually, …?
+
+## What is the price of a $\$1{,}000$ 10-year bond paying 8% coupons semiannually, at a yield of 6% convertible semiannually?
 
 ### BA II Plus
-- Clear the last problem: `2nd FV`
-- 20 half-years: `20 N`
-- 3% a half-year: `3 IY`
-- Coupon of 40: `40 PMT`
-- Redeemed at 1,000: `1000 FV`
-- Compute the price: `CPT PV` (Negative: the price is money you pay.)
+
+- Clear old values: `2nd FV`
+- Periods and rate per period: `20 N 3 IY`
+- Payment and amount at the end: `40 PMT 1000 FV`
+- Price: `CPT PV` = 1,148.77
 
 ### TI-30XS
-- …
+
+- Price: `40 * ( 1 - 1.03 ^ neg 20 RT ) / .03 + 1000 / 1.03 ^ 20 enter` = 1,148.77
 ```
+
+A section's heading is the example's question, compared on its letters and digits; two examples that
+ask the same words take their sections in turn. A step is `` - Label: `keys` = figure (note) ``, the
+figure and the note optional. The figure is one the example prints, with its `%` when it is a
+percentage. A model with no way to do it has a sentence in place of steps, or before them.
 
 They are not in the concept page because an edit there makes its fact check stale (`verification.md`
 P4) and can move a quote the answerability check relies on. A question's keys go in the same folder
-under its id. The build bundles them as `virtual:calculator-keys`, an index in the page's chunk and
-the sequences with the engine.
+under its id. The build parses them into `virtual:calculator-keys`, in the same chunk as the engine.
 
-**The screens.** `components/calculator/CalculatorKeys.tsx` (the card, placed under its example by
-`WikiArticle`), `Calculator.tsx` (the drawing), `CalculatorDock.tsx` (the side panel and the phone's
-sheet, on `useStopSheet`), `stores/calculator.ts` (one calculator for the app, its settings kept in
-the browser). The keypad carries `data-own-keys`, as the spreadsheet does, so Enter never confirms
-an answer.
+**The screens.** `WikiArticle` gives a concept's examples a foot (`ExampleFootContext` in
+`components/exampleFoot.ts`), which `MarkdownCallout` draws only while the example is unfolded. It is
+`components/calculator/ExampleCalculator.tsx` (lazy: the button, and nothing for an example without
+keys), over `CalculatorSession.tsx` (the steps) and `CalculatorDock.tsx` (the drawing, and where it
+sits; `calculator.css`). `stores/calculator.ts` holds which example has it open, the calculator chosen
+and the BA II Plus's settings, the last two kept in the browser. The dock carries `data-own-keys` and
+keeps its key presses to itself, so Escape closes the calculator and not the reader behind it. The flow
+is `e2e/calculator.spec.ts`.
 
 ## 5. Phases
 
-1. **Exam FM.** Both engines with their fixtures, the card on the concept page and in the reader,
-   and the keys for FM's worked examples. FM has 276 worked examples on 91 concept pages, and 106
-   use an annuity symbol; that is the first list to go through.
+1. **Exam FM. Built 2026-12-25.** Both engines with their fixtures, the keys on the concept page and
+   in the reader, and the keys for 179 of FM's 276 worked examples, on 75 of its 91 concept pages. All
+   276 were read; the others are plain arithmetic, continuous interest or words.
 2. **The quiz.** The calculator in More, and keys in the solutions of FM's sample questions.
 3. **Exam P, MAS-I and MAS-II.** Counting, data and probability tables, regression. The CAS puts a
    TI-30XS MultiView on screen in its exams, so there the simulator is practice for the real one.
@@ -153,18 +171,20 @@ an answer.
 
 ## 6. Decisions
 
-| ID | Decision | Default |
+All taken by the maintainer, 2026-12-25.
+
+| ID | Decision | Taken |
 |---|---|---|
 | D56 | Free or Pro. The spreadsheet is Pro | Free, both the keys and the simulator |
 | D57 | Where the keys are kept | `Keystrokes/`, apart from the concept page |
 | D58 | How the calculators are drawn | Our own drawing with the real key positions and names, no TI logo, and "Not made or endorsed by Texas Instruments" |
 | D59 | What counts as a shortcut | §2: a worksheet, menu or memory key; both calculators shown |
-| D60 | Which calculator a new reader sees first | BA II Plus for SOA exams, TI-30XS for CAS exams, until they choose |
+| D60 | Which calculator a reader sees first | BA II Plus for Exam FM, TI-30XS for everything else, until they choose |
 
-## 7. What the mock-up leaves out
+## 7. What the simulator leaves out
 
-It runs six examples and one question. On the BA II Plus it doesn't model the bond, depreciation,
+On the BA II Plus it doesn't model the bond, depreciation,
 date, profit, breakeven, percent-change and memory worksheets, two-variable statistics, trigonometry
-or random numbers; on the TI-30XS, the fraction template, the table, stored variables, two-variable
+or random numbers; on the TI-30XS, the fraction template, the table, frequencies in the data editor, two-variable
 statistics, the cursor inside a line and the mode menu. Phase 3 needs two-variable
 statistics on both.

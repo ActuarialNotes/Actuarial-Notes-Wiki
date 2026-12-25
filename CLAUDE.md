@@ -78,6 +78,8 @@ comprehension-checks/<exam-id>/*.md               — retired flashcard-collect 
                                                     concept, parsed by lib/comprehensionCheckParser.ts);
                                                     kept in the vault, rendered nowhere
 Media/Attachments/                                — images referenced via ![[...]]
+Keystrokes/<Concept>.md                           — the calculator keys beside a concept's worked examples
+                                                    (docs/calculator.md; run in CI by calculatorKeys.test.ts)
 Assumptions/*.md                                  — the Assumptions Bank: one published document's figures
                                                     and facts per file, a typed table with locators
                                                     (docs/assumptions-bank.md; assumption_lint.py)
@@ -428,10 +430,17 @@ before touching that area**:
   `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's
   voice, the browser's voice until recorded (`lib/guideVoice.ts`). Read before adding or changing a
   sound.
-- `docs/calculator.md` — **Calculator keys and the simulator** (roadmap L38; designed 2026-12-25,
-  nothing built): the BA II Plus and TI-30XS keys beside a worked example, pressed by a working
-  calculator. Its rule: keys are shown only when the simulator, run on them in CI, ends on the
-  answer the example prints. Mock-up: `docs/calculator-mockup.html`.
+- `docs/calculator.md` — **Calculator keys and the simulator** (roadmap L38; Phase 1, Exam FM's
+  worked examples, built 2026-12-25; the quiz and other exams not yet): the BA II Plus and TI-30XS
+  keys for a worked example, pressed on a working calculator. The button, **On your calculator**, is
+  drawn **only while the example is unfolded** (`ExampleFootContext`, `components/exampleFoot.ts`), on
+  the concept page and in the reader. The keys are `Keystrokes/<Concept>.md`, apart from the page so
+  its fact check stays current, bundled as `virtual:calculator-keys` in a lazy chunk. The engines are
+  `lib/calculator/` (pure), the screens `components/calculator/`, the state `stores/calculator.ts`.
+  Its rule: keys are shown only when the simulator, run on them in CI (`calculatorKeys.test.ts`),
+  shows the figures the example prints, so **rewording an example's question or changing its figures
+  means editing its `Keystrokes/` section too**. The flow is `e2e/calculator.spec.ts`. Read before
+  adding keys or touching anything named `calculator*`. Mock-up: `docs/calculator-mockup.html`.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at
   Prometric — `data/examSpreadsheets.ts`, by progress key, one profile per test driver) gets an
@@ -2762,6 +2771,8 @@ modules that read directly from the repo root:
   (`lib/coworkVault.ts`): title, publisher, type, year, link, the lead's first sentence
 - `virtual:assumption-bank` — every `Assumptions/*.md` set, parsed by `lib/assumptionBank.ts`
   (small; Cowork's chunk reads it). A set the parser can't read fails the build
+- `virtual:calculator-keys` — every `Keystrokes/*.md` file, parsed, by concept (the calculator's own
+  lazy chunk). A file the parser can't read fails the build
 - `virtual:question-banks` — `questions/`, **a chunk per exam** (`lib/questionBanks.ts`): the manifest
   is an index (`lib/questionIndex.ts`: which bank holds an id, tags a concept or sat a paper, and how
   many questions a quiz on each concept draws) and a loader per bank for `virtual:question-bank/<folder>`,

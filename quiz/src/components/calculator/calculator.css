@@ -1,0 +1,149 @@
+/* The calculator and its key caps (docs/calculator.md), loaded with their own
+   lazy chunk. The body, key and screen colours are the objects' own and don't
+   follow the theme. */
+
+.calculator {
+  --body: #1b1b1d;
+  --key: #3b3b3f;
+  --digit: #c4c5c8;
+  --digit-text: #000;
+  --second: #f0ca62;
+  --lcd: #c8cebb;
+  position: fixed;
+  z-index: 58; /* over the concept reader (56), under a popup (80) */
+  right: 20px;
+  bottom: 20px;
+  width: 304px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 10px 14px 16px;
+  border-radius: 26px 26px 34px 34px;
+  background: var(--body);
+  color: #fff;
+  box-shadow: inset 0 2px 0 #ffffff30, inset 0 -5px 0 #00000045, 0 0 0 1px #ffffff30;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.calculator:focus { outline: none; }
+.calculator-xs {
+  --body: #35566d;
+  --key: #1f3a4d;
+  --digit: #f3f5f6;
+  --digit-text: #10222e;
+  --second: #d3f08c;
+  --lcd: #cdd3c4;
+}
+.calculator button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.calculator-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 4px 4px; font-size: 16px; font-weight: 700; }
+.calculator-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border-radius: 999px; }
+.calculator-toggle { display: none; height: 44px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.calculator-screen {
+  height: 104px;
+  overflow: hidden;
+  padding: 5px 10px 7px;
+  border-radius: 8px;
+  background: var(--lcd);
+  color: #15180f;
+  font: 600 16px/1.28 ui-monospace, Menlo, Consolas, monospace;
+  box-shadow: inset 0 3px 5px #0004;
+}
+.calculator-screen > div { white-space: pre; overflow: hidden; }
+.calculator-screen > .calculator-flags { font-size: 11px; line-height: 14px; }
+.calculator-screen [data-align='right'] { text-align: right; }
+/* A long line shows its end, where the typing is. */
+.calculator-xs .calculator-screen [data-align='left'] { display: flex; align-items: baseline; justify-content: flex-end; width: fit-content; max-width: 100%; }
+.calculator-ba .calculator-screen { height: 74px; }
+.calculator-ba .calculator-screen [data-align='right'] { font-size: 25px; line-height: 42px; letter-spacing: -0.03em; }
+.calculator-screen sup { font-size: 0.72em; line-height: 0; vertical-align: super; position: relative; top: -0.35em; }
+.calculator-screen i { display: inline-block; width: 8px; height: 1em; background: #15180f; vertical-align: -2px; }
+.calculator-screen b { background: #15180f; color: var(--lcd); font-weight: 600; }
+.calculator-cells { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+.calculator-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px 7px; margin-top: 8px; }
+.calculator-key { display: flex; min-width: 0; flex-direction: column; }
+.calculator-key > span { height: 14px; text-align: center; white-space: nowrap; font-size: 10.5px; font-weight: 600; line-height: 14px; color: var(--second); }
+.calculator-keys button {
+  flex: 1;
+  width: 100%;
+  min-height: 34px;
+  border-radius: 8px;
+  background: var(--key);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.05;
+  box-shadow: 0 2px 0 #0007;
+}
+.calculator-keys [data-kind='digit'] { background: var(--digit); color: var(--digit-text); font-size: 17px; }
+.calculator-keys [data-kind='tvm'] { background: #fff; color: #000; }
+.calculator-keys [data-kind='second'] { background: var(--second); color: #000; }
+.calculator-keys :is([data-key='var'], [data-key='ON']) { font-size: 11px; }
+.calculator-keys :is([data-key='ENTER'], [data-key='clear'], [data-key='enter'], [data-key='mode'], [data-key='del']) { font-size: 12.5px; }
+.calculator-arrows {
+  grid-area: span 2 / span 2;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 2px;
+  margin: 14px 4px 0;
+}
+.calculator-arrows button { min-height: 28px; }
+.calculator-arrows [data-key='UP'] { grid-area: 1 / 2; }
+.calculator-arrows [data-key='LT'] { grid-area: 2 / 1; }
+.calculator-arrows [data-key='RT'] { grid-area: 2 / 3; }
+.calculator-arrows [data-key='DN'] { grid-area: 3 / 2; }
+.calculator-keys [data-wanted] { box-shadow: 0 0 0 2px var(--body), 0 0 0 4px #fff; }
+.calculator-keys [data-hit] { transform: translateY(2px); filter: invert(1); }
+.calculator-note { padding: 8px 4px 0; font-size: 14px; }
+.calculator-reset { display: block; min-height: 44px; margin: 6px auto -10px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* A step's keys. */
+.calculator-cap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1.5px solid hsl(var(--foreground));
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.calculator-cap-number { min-width: 0; padding: 0 3px; border-color: transparent; border-radius: 6px; font-size: 18px; }
+.calculator-cap-next { border-color: hsl(var(--foreground)); background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.calculator-step { scroll-margin-block: 72px 24px; }
+
+/* What is behind it keeps clear. */
+@media (min-width: 1024px) {
+  /* The concept page: its text stops short of the calculator, and no shorter. */
+  html[data-calculator] .calculator-page {
+    max-width: min(42rem, calc(100vw - var(--sidebar-width) - 372px - max(0px, (100vw - var(--sidebar-width) - 56rem) / 2)));
+  }
+  html[data-calculator] .concept-popup-aside:not(.pdf-viewer-aside) { padding-right: 344px; }
+}
+@media (max-width: 1023px) {
+  .calculator {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-width: 480px;
+    margin-inline: auto;
+    max-height: 80dvh;
+    padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+  }
+  .calculator-toggle { display: block; }
+  .calculator:not([data-keypad]) :is(.calculator-keys, .calculator-reset) { display: none; }
+  .calculator-xs:not([data-keypad]) .calculator-screen { height: 84px; }
+  .calculator-keys button { min-height: 38px; }
+  .calculator-step { scroll-margin-block: 8px calc(var(--calculator-height, 0px) + 16px); }
+  html[data-calculator] :is(.calculator-page, .calculator-host) { padding-bottom: calc(var(--calculator-height, 0px) + 1rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calculator-keys button { transition: transform 80ms; }
+}

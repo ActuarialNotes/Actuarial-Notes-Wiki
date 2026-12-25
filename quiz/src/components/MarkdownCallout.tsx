@@ -1,4 +1,4 @@
-import { useState, isValidElement, Children, type ReactNode, type ReactElement, type ComponentType, type ComponentProps, Fragment } from 'react'
+import { useContext, useState, isValidElement, Children, type ReactNode, type ReactElement, type ComponentType, type ComponentProps, Fragment } from 'react'
 import {
   ChevronDown,
   Info,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import type { ExtraProps } from 'react-markdown'
 import { usePresence } from '@/hooks/usePresence'
+import { ExampleFootContext } from '@/components/exampleFoot'
 import { ExamWeightLabel } from '@/components/ExamWeightLabel'
 import { parseExamWeight, splitWeightTag } from '@/lib/examWeight'
 
@@ -497,7 +498,8 @@ function NoteCard({ style, title, titleRest = [], children }: { style: CalloutSt
   )
 }
 
-function Callout({ type, fold, title, titleRest = [], children }: CalloutProps) {
+function Callout({ type, fold, title, titleRest = [], offset, children }: CalloutProps & { offset?: number }) {
+  const exampleFoot = useContext(ExampleFootContext)
   const style = getStyle(type)
   if (style.card) {
     return (
@@ -510,7 +512,7 @@ function Callout({ type, fold, title, titleRest = [], children }: CalloutProps) 
     const tagged = splitExampleTag(title, titleRest)
     if (tagged.isExample) {
       return (
-        <FoldingCallout type={type} fold={fold} title={tagged.title} titleRest={tagged.titleRest} style={WORKED_EXAMPLE_STYLE} pill="Example">
+        <FoldingCallout type={type} fold={fold} title={tagged.title} titleRest={tagged.titleRest} style={WORKED_EXAMPLE_STYLE} pill="Example" foot={exampleFoot && offset !== undefined ? () => exampleFoot(offset) : undefined}>
           {children}
         </FoldingCallout>
       )
@@ -541,7 +543,12 @@ function CalloutBody({ open, animate, className, children }: { open: boolean; an
   )
 }
 
-function FoldingCallout({ type, fold, title, titleRest = [], style, pill, children }: CalloutProps & { style: CalloutStyle; pill?: string }) {
+function FoldingCallout({ type, fold, title, titleRest = [], style, pill, foot, children }: CalloutProps & {
+  style: CalloutStyle
+  pill?: string
+  /** Drawn under the body, and only while it is unfolded. */
+  foot?: () => ReactNode
+}) {
   const collapsible = fold !== ''
   const [open, setOpen] = useState(fold !== '-')
   // Once the reader has toggled it, the body folds open and folds shut
@@ -642,6 +649,7 @@ function FoldingCallout({ type, fold, title, titleRest = [], style, pill, childr
           {children}
         </CalloutBody>
       )}
+      {hasBody && open && foot?.()}
     </div>
   )
 }
@@ -678,7 +686,7 @@ function hasRenderedMath(node: ReactNode): boolean {
  * formula. Handed to react-markdown by `components/calloutComponents.ts`.
  */
 export function CalloutBlockquote(props: ComponentProps<'blockquote'> & ExtraProps) {
-  const { children, ...rest } = props
+  const { children, node, ...rest } = props
   const match = matchCallout(children)
   const isMathBlock = !match && hasRenderedMath(children)
 
@@ -700,7 +708,7 @@ export function CalloutBlockquote(props: ComponentProps<'blockquote'> & ExtraPro
     )
   }
   return (
-    <Callout type={match.type} fold={match.fold} title={match.title} titleRest={match.titleRest}>
+    <Callout type={match.type} fold={match.fold} title={match.title} titleRest={match.titleRest} offset={node?.position?.start.offset}>
       {match.body}
     </Callout>
   )

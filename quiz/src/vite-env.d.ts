@@ -66,6 +66,13 @@ declare module 'virtual:assumption-bank' {
   export default sets
 }
 
+declare module 'virtual:calculator-keys' {
+  import type { ExampleKeys } from '@/lib/calculator/keySequence'
+  /** Every `Keystrokes/*.md` file, parsed, by concept — docs/calculator.md. */
+  const keys: Record<string, ExampleKeys[]>
+  export default keys
+}
+
 declare module 'virtual:exam-pages' {
   /** Every root `Exam *.md` syllabus page, keyed by file name. */
   const examPages: Record<string, string>

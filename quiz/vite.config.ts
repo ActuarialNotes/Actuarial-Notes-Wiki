@@ -15,6 +15,7 @@ import { syllabusEditions } from './src/data/syllabusVintages'
 import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
+import { parseKeystrokes, type ExampleKeys } from './src/lib/calculator/keySequence'
 import { parseAssumptionSet, type AssumptionSet } from './src/lib/assumptionBank'
 import { examDisplayName, examIdFromFile } from './src/lib/wikiRoutes'
 import { resourcePdfUrl } from './src/lib/examPdf'
@@ -399,6 +400,32 @@ function assumptionBankPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectAssumptionBank())}`
+    },
+  }
+}
+
+// ── Calculator keys ──────────────────────────────────────────────────────────
+// The keys beside a concept's worked examples (`Keystrokes/<Concept>.md`,
+// docs/calculator.md), parsed here and read by the calculator's own lazy chunk.
+// A file that can't be read fails the build.
+async function collectCalculatorKeys() {
+  const folder = path.join(REPO_ROOT, 'Keystrokes')
+  const keys: Record<string, ExampleKeys[]> = {}
+  for (const name of (await readdir(folder)).sort()) {
+    if (name.endsWith('.md')) keys[name.replace(/\.md$/, '')] = parseKeystrokes(await readFile(path.join(folder, name), 'utf-8'))
+  }
+  return keys
+}
+
+function calculatorKeysPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:calculator-keys'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'calculator-keys',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectCalculatorKeys()))})`
     },
   }
 }
@@ -1400,7 +1427,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

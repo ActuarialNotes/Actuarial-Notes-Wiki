@@ -370,7 +370,7 @@ export function ConceptPagePanel({
         // steps through all of them. See lib/mathFocus.ts.
         data-math-scope=""
         data-fact-check-page={sourcePath}
-        className={`flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
+        className={`calculator-host flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
       >
         {status === 'loading' && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">

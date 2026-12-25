@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5d87cc448b69abba1bcb82fa400b9710269c7f41a33ebbc6d164f7cd7af7c89b
+  content_hash: sha256:6b0e0ab575d81937e56fe490ad45b01a82d209a59bbbdbf82605bad45e999ebb
   sources: []
   open_findings: 0
   open_critical: 0
@@ -62,7 +62,7 @@ A **market anomaly** is a pattern in returns that an efficient market and the us
 | Anomaly | Pattern | Possible explanation in terms of risk |
 | :--- | :--- | :--- |
 | Momentum | Winners of the past 3 to 12 months keep doing better | Hard to explain by risk. Slow reaction to news is one account |
-| Value | Shares with a low price relative to earnings, book value or cash flow do better over one to five years | Cheap companies may be riskier |
+| Value | Shares with a low price relative to earnings, book value or cash flow do better over one to five years | Cheap companies may be riskier, though one study (1994) found their returns no more variable than other shares' |
 | Size | Small companies have earned more than large ones | More small companies are in financial distress |
 | Long-term reversal | Heavy losers do better over the following years | Losers may have become riskier |
 | Profit announcement drift | Prices keep moving in the direction of a surprise for a long period | None widely accepted |

@@ -17,7 +17,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b2370987afaa56cf8a80a1e9fc58bcaa453e81f796cc56018c24debd9b47e0dd
+  content_hash: sha256:f3ad40b80256a81c484e96fc3e12e1dbf45e641a05e9d47ca40251211ca361b3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -600,3 +600,10 @@ I would be happy to run more scenarios for you or to further discuss our assumpt
 Best regards,
 
 [Participant]
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The gross premium at 3% inflation is \$1,498.69, as calculated in (d), not \$1,468.69.
+> - The question asks how much of the premium increase comes from each source. The 79% and 30% are how fast each piece grew. The gross premium rises by \$1,118.77: \$1,078.82 of it (96.4%) comes from the death benefit, through the net premium, and \$39.96 (3.6%) from the expense loading.

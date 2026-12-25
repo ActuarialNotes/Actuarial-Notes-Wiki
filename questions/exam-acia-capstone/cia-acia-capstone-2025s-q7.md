@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:39698266d13af159f480f8cd28ddc78fed94960193cc9bc2051c773a73038dfe
+  content_hash: sha256:e80d379df3035340c033719f622b0c2299fcb66d32d898043598eba696865ab5
   sources: []
   open_findings: 0
   open_critical: 0
@@ -67,13 +67,25 @@ Calculate the credibility premium for the first year of coverage, assuming that 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 | prob theta = 0.001 | 0.1666666667 |
 |---|---|
 | prob theta = 0.01 | 0.5 |
 | prob theta = 0.1 | 0.3333333333 |
-| montant réclamation | 10000000 |
+| claim amount | 10000000 |
 
-prime: 385000
+premium: 385000
+
+> [!quote]- Original answer (French)
+>
+> | prob theta = 0.001 | 0.1666666667 |
+> |---|---|
+> | prob theta = 0.01 | 0.5 |
+> | prob theta = 0.1 | 0.3333333333 |
+> | montant réclamation | 10000000 |
+>
+> prime: 385000
 
 ## Part c (10 points)
 
@@ -83,6 +95,8 @@ Calculate the revised credibility premium for the second year, knowing that one 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 | theta | prob theta |  |  |  |  |
 |---|---|---|---|---|---|
 | 0.001 | 0.1666666667 | P(s=x \| theta=0.001) | 0.0009990004998 | P(theta=0.001 \| s=x) | 0.004719658136 |
@@ -90,9 +104,22 @@ Calculate the revised credibility premium for the second year, knowing that one 
 | 0.1 | 0.3333333333 | P(s=x \| theta=0.1) | 0.0904837 | P(theta=0.1 \| s=x) | 0.8549591883 |
 |  |  | P(s=x) | 0.035278 |  |  |
 
-| montant réclamation | 10000000 |
+| claim amount | 10000000 |
 |---|---|
-| prime | 869038.5002 |
+| premium | 869038.5002 |
+
+> [!quote]- Original answer (French)
+>
+> | theta | prob theta |  |  |  |  |
+> |---|---|---|---|---|---|
+> | 0.001 | 0.1666666667 | P(s=x \| theta=0.001) | 0.0009990004998 | P(theta=0.001 \| s=x) | 0.004719658136 |
+> | 0.01 | 0.5 | P(s=x \| theta=0.01) | 0.0099005 | P(theta=0.01 \| s=x) | 0.1403211536 |
+> | 0.1 | 0.3333333333 | P(s=x \| theta=0.1) | 0.0904837 | P(theta=0.1 \| s=x) | 0.8549591883 |
+> |  |  | P(s=x) | 0.035278 |  |  |
+>
+> | montant réclamation | 10000000 |
+> |---|---|
+> | prime | 869038.5002 |
 
 ## Part d (5 points)
 
@@ -121,6 +148,12 @@ With the year of experience, the probabilities of being in the low and moderate 
 Regards,
 
 [Participant]
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The first-year premium is \$385,000, as calculated in (b), not \$385,500.
 
 > [!quote]- Original answer (French)
 >

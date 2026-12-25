@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ebb0e09266c6a6b2f733b63c0ae01bd1e4d2581ef137235f9e15757ccd663236
+  content_hash: sha256:1ca75e54a0dbf76acd45a07514d2434fb441c20f720697ce64e9c517956d8582
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,9 +36,9 @@ Variance adds over time. The total over three years is ${}0.22^2 \times 3 = 0.14
 
 **Why not the others**
 
-- **B:** averages the volatilities instead of the variances, ${}3(22) - 2(24) = 18$.
-- **C:** takes two points off the average, as if the decline continued by the same amount.
-- **D:** uses the three-year average for the third year alone.
-- **E:** a falling average is possible as long as total variance rises. The limit here is ${}0.24\sqrt{2/3} = 19.6\%$ for the three-year volatility.
+- **B** — Averages the volatilities instead of the variances, ${}3(22) - 2(24) = 18$.
+- **C** — Takes two points off the average, as if the decline continued by the same amount.
+- **D** — Uses the three-year average for the third year alone.
+- **E** — A falling average is possible as long as total variance rises. The limit here is ${}0.24\sqrt{2/3} = 19.6\%$ for the three-year volatility.
 
 Source: Haugh, [*Market Models*](http://www.columbia.edu/~mh2078/market_models.pdf), on forward rate volatilities. The figures are the solution's own.

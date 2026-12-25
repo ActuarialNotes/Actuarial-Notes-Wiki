@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Portfolio+Construction
   - Concepts/Credit+Spread
 points: 9
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:439ad59211ff4f3278c138411bc1d2991e9e3d6c03043d05aa155a20deee031d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-021.md
 ---
 
 An insurer is building a credit portfolio from three groups of bonds. It measures credit risk by duration times spread (DTS), in years times basis points. The portfolio's DTS may not be above 600.

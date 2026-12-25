@@ -7953,6 +7953,33 @@
      "Liability for Incurred Claims"
     ]
    },
+   "cas7-2012-q14": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Interest Rate Model"
+    ]
+   },
+   "cas9-2013-q13": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "CAT Bonds",
+     "Insurance-Linked Securities"
+    ]
+   },
+   "cas9-2017-q15": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "CAT Bonds",
+     "Insurance-Linked Securities"
+    ]
+   },
+   "cas9-2018-q11": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "CAT Bonds",
+     "Insurance-Linked Securities"
+    ]
+   },
    "cfe101-2026mar-q3": {
     "objective": "Investment policy and governance",
     "concepts": [
@@ -7965,10 +7992,69 @@
      "Credit Risk"
     ]
    },
+   "cfe101-erm-2020f-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Derivative Instrument"
+    ]
+   },
    "cfe101-erm-2022s-q5": {
     "objective": "Asset allocation",
     "concepts": [
-     "Asset-Liability Management"
+     "Asset-Liability Management",
+     "Risk-Return Trade-Off"
+    ]
+   },
+   "cfe101-erm-2024f-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Derivative Instrument"
+    ]
+   },
+   "cfe101-erm-2024s-q5": {
+    "objective": "Equities",
+    "concepts": [
+     "Risk-Return Trade-Off"
+    ]
+   },
+   "cfe201-2025nov-q6": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Machine Learning"
+    ]
+   },
+   "cfe201-2026jul-q5": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Machine Learning"
+    ]
+   },
+   "cfe201-2026mar-q4": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Machine Learning",
+     "Model Training and Evaluation"
+    ]
+   },
+   "cfe201-2026mar-q5": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Blockchain",
+     "Machine Learning"
+    ]
+   },
+   "cfe201-cfefd-2023f-q5": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Blockchain",
+     "Smart Contract"
+    ]
+   },
+   "cfe201-cfefd-2024f-q7": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Blockchain",
+     "Smart Contract"
     ]
    },
    "cia-f1ila-2025s-q10": {
@@ -8024,6 +8110,69 @@
     "objective": "Investment policy and governance",
     "concepts": [
      "Corporate Governance"
+    ]
+   },
+   "cp312-2025nov-q3": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Hull-White Model",
+     "Model Validation"
+    ]
+   },
+   "cp312-2026mar-q1": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Hull-White Model",
+     "Model Validation"
+    ]
+   },
+   "cp351-2026jul-q7": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Interest Rate Model"
+    ]
+   },
+   "discda-an-210": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Model Training and Evaluation"
+    ]
+   },
+   "discda-an-211": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Model Training and Evaluation",
+     "Overfitting"
+    ]
+   },
+   "discda-an-212": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Model Training and Evaluation"
+    ]
+   },
+   "discda-an-222": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Supervised Learning"
+    ]
+   },
+   "discda-an-228": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Data Preparation"
+    ]
+   },
+   "discrm-an-255": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Insurance-Linked Securities"
+    ]
+   },
+   "f1fie-an-212": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Volatility"
     ]
    },
    "f1ila-an-012": {
@@ -8172,6 +8321,12 @@
      "ESG"
     ]
    },
+   "fams-046": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Mixture Distribution"
+    ]
+   },
    "gh201c-an-010": {
     "objective": "Financial reporting",
     "concepts": [
@@ -8189,6 +8344,24 @@
     "concepts": [
      "Fair Value",
      "IFRS 17"
+    ]
+   },
+   "gi101-an-012": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Actuarial Control Cycle"
+    ]
+   },
+   "gi101-an-013": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Actuarial Control Cycle"
+    ]
+   },
+   "gi101-an-014": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Actuarial Control Cycle"
     ]
    },
    "gi302-an-024": {
@@ -8255,11 +8428,25 @@
      "GAAP"
     ]
    },
+   "inv101-2025nov-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Real Estate"
+    ]
+   },
    "inv101-2025nov-q5": {
     "objective": "Investment policy and governance",
     "concepts": [
      "Passive Management",
-     "Active Management"
+     "Active Management",
+     "Public Equity"
+    ]
+   },
+   "inv101-2026jul-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Hedge Fund",
+     "Private Equity"
     ]
    },
    "inv101-2026jul-q3": {
@@ -8273,7 +8460,8 @@
    "inv101-2026jul-q5": {
     "objective": "Investment policy and governance",
     "concepts": [
-     "Risk Diversification"
+     "Risk Diversification",
+     "Factor Investing"
     ]
    },
    "inv101-2026mar-q3": {
@@ -8286,7 +8474,8 @@
     "objective": "Investment policy and governance",
     "concepts": [
      "Passive Management",
-     "Active Management"
+     "Active Management",
+     "Public Equity"
     ]
    },
    "inv101-an-001": {
@@ -8315,6 +8504,18 @@
      "Portfolio Rebalancing"
     ]
    },
+   "inv101-qfipm-2020f-q11": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Manager Selection"
+    ]
+   },
+   "inv101-qfipm-2020f-q15": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Style"
+    ]
+   },
    "inv101-qfipm-2020f-q16": {
     "objective": "Asset allocation",
     "concepts": [
@@ -8322,10 +8523,36 @@
      "Investment Policy Statement"
     ]
    },
+   "inv101-qfipm-2020f-q8": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Hedge Fund"
+    ]
+   },
+   "inv101-qfipm-2021f-q1": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Benchmark"
+    ]
+   },
+   "inv101-qfipm-2021f-q4": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Private Equity"
+    ]
+   },
    "inv101-qfipm-2021f-q8": {
     "objective": "Investment policy and governance",
     "concepts": [
-     "Active Management"
+     "Active Management",
+     "Investment Style",
+     "Investment Manager Selection"
+    ]
+   },
+   "inv101-qfipm-2021s-q1": {
+    "objective": "Equities",
+    "concepts": [
+     "Equity Index"
     ]
    },
    "inv101-qfipm-2022f-q10": {
@@ -8334,10 +8561,43 @@
      "Credit Risk"
     ]
    },
+   "inv101-qfipm-2022f-q13": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Style",
+     "Investment Manager Selection",
+     "Investment Benchmark",
+     "Public Equity"
+    ]
+   },
+   "inv101-qfipm-2022f-q3": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Manager Selection"
+    ]
+   },
    "inv101-qfipm-2022f-q4": {
     "objective": "Investment policy and governance",
     "concepts": [
      "Alternative Investment"
+    ]
+   },
+   "inv101-qfipm-2022s-q13": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Private Debt"
+    ]
+   },
+   "inv101-qfipm-2022s-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Real Estate"
+    ]
+   },
+   "inv101-qfipm-2023f-q1": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Private Equity"
     ]
    },
    "inv101-qfipm-2023f-q3": {
@@ -8346,11 +8606,327 @@
      "Alternative Investment"
     ]
    },
+   "inv101-qfipm-2024f-q13": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Real Estate"
+    ]
+   },
+   "inv101-qfipm-2024f-q2": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Private Debt"
+    ]
+   },
    "inv101-qfipm-2024f-q5": {
     "objective": "Investment policy and governance",
     "concepts": [
      "Active Management",
-     "Passive Management"
+     "Passive Management",
+     "Enhanced Indexing"
+    ]
+   },
+   "inv101-qfipm-2024f-q8": {
+    "objective": "Equities",
+    "concepts": [
+     "Investment Style",
+     "Investment Benchmark",
+     "Hedge Fund"
+    ]
+   },
+   "inv101-qfipm-2024f-q9": {
+    "objective": "Equities",
+    "concepts": [
+     "Equity Index"
+    ]
+   },
+   "inv101-qfipm-2024s-q2": {
+    "objective": "Equities",
+    "concepts": [
+     "Equity Index"
+    ]
+   },
+   "inv101-qfipm-2024s-q3": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Hedge Fund"
+    ]
+   },
+   "inv101-qfipm-2024s-q4": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Private Equity"
+    ]
+   },
+   "inv101-qfipm-2024s-q6": {
+    "objective": "Equities",
+    "concepts": [
+     "Factor Investing",
+     "Public Equity"
+    ]
+   },
+   "inv201-2025nov-q1": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-2025nov-q4": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Hull-White Model",
+     "Yield Curve"
+    ]
+   },
+   "inv201-2026jul-q3": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Volatility"
+    ]
+   },
+   "inv201-2026jul-q4": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Stochastic Volatility",
+     "Volatility Smile",
+     "Volatility Surface"
+    ]
+   },
+   "inv201-an-001": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Black's Model"
+    ]
+   },
+   "inv201-an-103": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-an-104": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Black's Model"
+    ]
+   },
+   "inv201-an-105": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Swap"
+    ]
+   },
+   "inv201-an-107": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Black's Model"
+    ]
+   },
+   "inv201-an-123": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Volatility Smile"
+    ]
+   },
+   "inv201-an-210": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Local Volatility",
+     "Volatility Smile"
+    ]
+   },
+   "inv201-an-211": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Local Volatility",
+     "Volatility Smile",
+     "Volatility Surface"
+    ]
+   },
+   "inv201-an-212": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Jump Diffusion"
+    ]
+   },
+   "inv201-an-213": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Jump Diffusion"
+    ]
+   },
+   "inv201-an-214": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Jump Diffusion",
+     "Volatility Smile"
+    ]
+   },
+   "inv201-qfiqf-2020f-q7": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Volatility Smile",
+     "Stochastic Volatility"
+    ]
+   },
+   "inv201-qfiqf-2021f-q11": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Local Volatility"
+    ]
+   },
+   "inv201-qfiqf-2021f-q5": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Derivative Instrument",
+     "Swap"
+    ]
+   },
+   "inv201-qfiqf-2021f-q8": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Interest Rate Model"
+    ]
+   },
+   "inv201-qfiqf-2021s-q7": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Interest Rate Model"
+    ]
+   },
+   "inv201-qfiqf-2023f-q7": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Volatility"
+    ]
+   },
+   "inv201-qfiqf-2023s-q11": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Stochastic Volatility"
+    ]
+   },
+   "inv201-qfiqf-2023s-q5": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Hull-White Model",
+     "Yield Curve"
+    ]
+   },
+   "inv201-qfiqf-2024s-q6": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Interest Rate Model",
+     "Yield Curve"
+    ]
+   },
+   "masi-2018f-q37": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Regularization",
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "masi-2018s-q34": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Regularization",
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "masi-2018s-q35": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Supervised Learning",
+     "Unsupervised Learning"
+    ]
+   },
+   "masi-2019f-q36": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Regularization"
+    ]
+   },
+   "masi-an-041": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Mixture Distribution"
+    ]
+   },
+   "masi-an-042": {
+    "objective": "Advanced option pricing",
+    "concepts": [
+     "Mixture Distribution"
+    ]
+   },
+   "masi-sample-q2": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "masii-2019f-q40": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Feature Scaling",
+     "Unsupervised Learning"
+    ]
+   },
+   "masii-an-012": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Neural Network"
+    ]
+   },
+   "masii-an-013": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Neural Network"
+    ]
+   },
+   "masii-an-014": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Neural Network"
+    ]
+   },
+   "pa-an-004": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Bias-Variance Tradeoff",
+     "Overfitting"
+    ]
+   },
+   "ret101-2025nov-q5": {
+    "objective": "Alternative assets",
+    "concepts": [
+     "Infrastructure Investment"
+    ]
+   },
+   "srm-032": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Unsupervised Learning"
+    ]
+   },
+   "srm-037": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Feature Scaling"
+    ]
+   },
+   "srm-an-001": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Model Validation",
+     "Bias-Variance Tradeoff"
+    ]
+   },
+   "srm-an-002": {
+    "objective": "Machine learning, neural networks, application of blockchain on insurance",
+    "concepts": [
+     "Bias-Variance Tradeoff",
+     "Overfitting"
     ]
    }
   },
@@ -8740,6 +9316,12 @@
      "Empirical Bayes Credibility"
     ]
    },
+   "astam-2023s-q1": {
+    "objective": "A1. Probability",
+    "concepts": [
+     "Convolution"
+    ]
+   },
    "astam-2024f-q2": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -8824,6 +9406,12 @@
     "concepts": [
      "Predictive Accuracy",
      "Gini Index"
+    ]
+   },
+   "atpa-an-052": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Actuarial Communication"
     ]
    },
    "cas5-2015f-q10": {
@@ -8956,6 +9544,12 @@
     "objective": "A3. Business, economics, and finance",
     "concepts": [
      "Capital Budgeting"
+    ]
+   },
+   "cp311-an-011": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Scenario Analysis"
     ]
    },
    "cp311-cfesdm-2021s-q4": {
@@ -9197,6 +9791,13 @@
      "Mortality"
     ]
    },
+   "f2gb-an-030": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Standards of Practice",
+     "Actuarial Communication"
+    ]
+   },
    "f2gb-an-040": {
     "objective": "A3. Business, economics, and finance",
     "concepts": [
@@ -9222,6 +9823,13 @@
     "objective": "A5. Predictive analytics",
     "concepts": [
      "Markov Chain Monte Carlo"
+    ]
+   },
+   "f2pc-an-116": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Risk Diversification",
+     "Correlation"
     ]
    },
    "f2ret-an-011": {
@@ -10405,6 +11013,18 @@
      "Time Value of Money Equations"
     ]
    },
+   "gh201u-an-019": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   },
+   "gh201u-an-020": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Scenario Analysis"
+    ]
+   },
    "gi201-2026mar-q1": {
     "objective": "A4. Actuarial mathematics",
     "concepts": [
@@ -11108,6 +11728,18 @@
      "Generalized Linear Model"
     ]
    },
+   "masi-an-139": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Correlation"
+    ]
+   },
+   "masi-an-140": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Correlation"
+    ]
+   },
    "masi-an-165": {
     "objective": "A5. Predictive analytics",
     "concepts": [
@@ -11206,6 +11838,13 @@
      "Linear Mixed Model",
      "Model Structure",
      "AIC"
+    ]
+   },
+   "masii-2019s-q20": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Markov Chain Monte Carlo",
+     "Bayesian Estimation"
     ]
    },
    "masii-2019s-q28": {
@@ -11629,10 +12268,10 @@
      "Probability Addition Rule"
     ]
    },
-   "p-908": {
+   "p-668": {
     "objective": "A1. Probability",
     "concepts": [
-     "Joint Probability Density Function"
+     "Moment"
     ]
    },
    "p-920": {
@@ -11693,24 +12332,6 @@
      "Probability Multiplication Rule"
     ]
    },
-   "p-951": {
-    "objective": "A1. Probability",
-    "concepts": [
-     "Joint Probability Density Function"
-    ]
-   },
-   "p-952": {
-    "objective": "A1. Probability",
-    "concepts": [
-     "Joint Probability Density Function"
-    ]
-   },
-   "p-953": {
-    "objective": "A1. Probability",
-    "concepts": [
-     "Joint Probability Density Function"
-    ]
-   },
    "p-963": {
     "objective": "A1. Probability",
     "concepts": [
@@ -11757,6 +12378,12 @@
      "Summary Statistics"
     ]
    },
+   "pcpa-an-011": {
+    "objective": "A5. Predictive analytics",
+    "concepts": [
+     "Actuarial Communication"
+    ]
+   },
    "pcpa-an-012": {
     "objective": "A5. Predictive analytics",
     "concepts": [
@@ -11773,6 +12400,12 @@
     "objective": "A4. Actuarial mathematics",
     "concepts": [
      "Early Retirement"
+    ]
+   },
+   "ret201-2025nov-q3": {
+    "objective": "A3. Business, economics, and finance",
+    "concepts": [
+     "Asset Valuation Method"
     ]
    },
    "ret201-retfrc-2020f-q8": {

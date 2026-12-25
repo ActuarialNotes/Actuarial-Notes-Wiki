@@ -9,6 +9,16 @@ bloom: apply
 wiki_link:
   - Concepts/Variance+Gamma+Model
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a47aa53433ba00892e234e463c58ce8beb309b7aacd8159b030b5b4d7916c604
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-224.md
 ---
 
 An analyst models a stock that pays no dividends with a variance gamma process:

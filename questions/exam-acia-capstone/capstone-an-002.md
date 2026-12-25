@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Sample+Space
   - Concepts/Probability
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:32fbb3eb76170986f069094699d4422f389d373a4db793776bb350008d342978
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-002.md
 ---
 
 After a storm, an adjuster will inspect 3 of 7 damaged buildings, one after another. The 3 buildings and the order of the visits are chosen at random. The adjuster records which building is visited first, second and third.
@@ -31,7 +41,7 @@ $$
 $$
 
 - An answer of 35 is $\binom{7}{3}$. It counts which buildings are visited and ignores the order, which the adjuster records.
-- An answer of 343 is $7^3$. It lets the same building be visited more than once.
+- An answer of 343 is ${}7 \times 7 \times 7$. It lets the same building be visited more than once.
 
 ## Part b (2 points)
 

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Joint+Probability+Density+Function
   - Concepts/Conditional+and+Marginal+Probability+Functions
 points: 4
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:61d52e6ce85ad9dfced7ebfa854bf7b1b44b99126e16fbe7a19656b267b3cf8e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-007.md
 ---
 
 Let $X$ and $Y$ be the losses, in millions, on two layers of a property program. Their joint density is
@@ -49,7 +59,7 @@ Calculate the probability that the total loss $X + Y$ is less than 1. Give your 
 
 ### Explanation
 
-The region is the triangle below the line $x + y = 1$. With $x$ outside, $y$ runs from 0 to $1 - x$:
+The region is the triangle below the line $x + y = 1$. With $x$ outside, $y$ runs from 0 to ${}1 - x$:
 
 $$
 \begin{align*}
@@ -60,16 +70,16 @@ P(X + Y < 1) &= \frac{1}{4}\int_0^1 \int_0^{1-x} (2x + y)\,dy\,dx \\
 \end{align*}
 $$
 
-- An answer of 0.375 integrates over the square $0 < x < 1$, $0 < y < 1$. That is the probability that each loss is below 1, not their total.
+- An answer of 0.375 integrates over the square ${}0 < x < 1$, ${}0 < y < 1$. That is the probability that each loss is below 1, not their total.
 
 ## Part c (1 point)
 
-Which is the marginal density of $X$ for $0 < x < 1$?
+Which is the marginal density of $X$ for ${}0 < x < 1$?
 
 - A) $\dfrac{2x + y}{4}$
 - B) $\dfrac{2x + 1}{2}$
 - C) $\dfrac{1 + y}{4}$
-- D) $\dfrac{4x + 1}{4}$
+- D) $\dfrac{4x + 1}{8}$
 
 ### Answer
 B
@@ -90,4 +100,4 @@ The answer is **B**.
 
 - **A** is the joint density. The marginal density of $X$ has no $y$ in it.
 - **C** integrates over $x$, which gives the marginal density of $Y$.
-- **D** integrates $y$ from 0 to 1 only and rescales the wrong constant. It ignores part of the support.
+- **D** integrates $y$ from 0 to 1 only, which is half of its range.

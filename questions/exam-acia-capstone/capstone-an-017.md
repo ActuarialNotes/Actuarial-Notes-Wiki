@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Gini+Index
   - Concepts/Classification+Tree
 points: 4
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:81fb0265022aeb034a04c0bd43018cfad581d2cb39fb378ab24a79d327e6a1a0
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-017.md
 ---
 
 A node of a classification tree holds 100 claims: 60 that closed quickly and 40 that didn't. Two splits are being compared.
@@ -39,7 +49,7 @@ D &= -\left[0.6\ln 0.6 + 0.4\ln 0.4\right] \\
 \end{align*}
 $$
 
-- An answer of 0.480 is the Gini index, $1 - 0.6^2 - 0.4^2$.
+- An answer of 0.480 is the Gini index, ${}1 - 0.6^2 - 0.4^2$.
 - An answer of 0.971 uses base-2 logarithms.
 
 ## Part b (2 points)

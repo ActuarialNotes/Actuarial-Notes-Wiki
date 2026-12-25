@@ -1,0 +1,53 @@
+---
+id: "capstone-an-352"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Exotic Option"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: matching
+bloom: apply
+wiki_link:
+  - Concepts/Exotic+Option
+  - Concepts/Payoff
+answer: "1E 2A 3C 4D"
+points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ed760f2f240edc124bb8eea4f010c31319015e6c374fd6797a7cd1f7987cf6e6
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-352.md
+---
+
+A share trades at \$50 today. Over the next year its lowest price is \$42 and its highest price is \$64. It is worth \$52 after six months and \$58 at expiry. A second share is worth \$61 at expiry. Match each option to its payoff at expiry. One payoff is not used.
+
+## Items
+1. A lookback call that pays the final price less the lowest price
+2. A forward-start call whose strike is set at the share price after six months
+3. A rainbow call on the better of the two shares, with a strike of \$50
+4. A shout call with a strike of \$50, where the holder shouted when the price was \$64
+
+## Matches
+- A) \$6
+- B) \$8
+- C) \$11
+- D) \$14
+- E) \$16
+
+## Explanation
+
+**Item 1: E.** The payoff is ${}58 - 42 = \$16$.
+
+**Item 2: A.** The strike is \$52, so the payoff is ${}58 - 52 = \$6$.
+
+**Item 3: C.** The better share ends at \$61, and ${}61 - 50 = \$11$.
+
+**Item 4: D.** The shout locked in ${}64 - 50 = \$14$. The payoff at expiry is the larger of this and ${}58 - 50 = \$8$.
+
+The payoff of \$8 (B) belongs to a regular call with a strike of \$50.
+
+Source: Chung, *Exotic Options* lecture notes (https://chung-jiwoong.github.io/BUSS386/notes/B386_Lec13_Exotic.pdf); Actuarial Notes, *Exotic Option*.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Exponential+Distribution
   - Concepts/Probability+Density+Function+(PDF)
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ae760bab455b6046b3fca49e8d0c5d975f03d00bb013802f7edee9226d5abd8d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-010.md
 ---
 
 A random variable $X$ is exponential with mean $\frac{1}{3}$. A claim amount, in thousands of dollars, is modeled as $Y = 100e^{X}$.
@@ -41,7 +51,7 @@ $$
 
 Which is the density of $Y$ for $y > 100$?
 
-- A) $3e^{-3y}$
+- A) ${}3e^{-3y}$
 - B) $\dfrac{3(100)^3}{y^4}$
 - C) $\dfrac{3(100)^3}{y^3}$
 - D) $\dfrac{100^3}{y^3}$

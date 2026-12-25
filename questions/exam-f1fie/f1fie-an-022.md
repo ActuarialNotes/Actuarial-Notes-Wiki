@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Exotic+Option
 answer: "0.2344"
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:00b55bfe1039c15f25e54d1f6705a8f7ef7dc15e88c12b7416df9f1f30466124
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-022.md
 ---
 
 A stock is at 100. Each month its price rises by 5 or falls by 5, with equal probability, and the months are independent. A six-month down-and-out call has a strike price of 100. It ends worthless if the price is ever 95 or lower at a month's end.
@@ -19,7 +29,7 @@ Calculate the probability that the option pays something at the end of the sixth
 
 ## Explanation
 
-All $2^6 = 64$ paths are equally likely, so the probability is the number of paths that pay divided by 64.
+All ${}2^6 = 64$ paths are equally likely, so the probability is the number of paths that pay divided by 64.
 
 **Paths that end above 100.** There must be at least 4 rises: $\binom{6}{4} + \binom{6}{5} + \binom{6}{6} = 15 + 6 + 1 = 22$.
 

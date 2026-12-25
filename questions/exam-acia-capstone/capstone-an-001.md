@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Mutually+Exclusive+Events
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:7f6d2646a2d9c78055cf3d867f384a56bb7b6d710fcd8e422fe05e003ee6c6ce
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-001.md
 ---
 
 A tenant's insurance policy covers fire and theft. An actuary will record one outcome for each policy year and give each outcome a probability. Which list of outcomes is a sample space for the experiment?

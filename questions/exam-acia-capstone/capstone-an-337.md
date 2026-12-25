@@ -1,0 +1,45 @@
+---
+id: "capstone-an-337"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Security (Finance)"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: easy
+type: multiple-choice
+bloom: apply
+wiki_link:
+  - Concepts/Security+(Finance)
+  - Concepts/Short+Selling
+answer: "A"
+points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a60188ee16dd80de913de7108b8cb36696d1f1f3e4229ac4232f663c6de0dbed
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-337.md
+---
+
+A dealer quotes a share at \$18.20 and \$18.35. An investor wants to open a short position and close it a moment later, before the quote changes. Ignoring commissions, what is the investor's result for each share?
+
+- A) A loss of \$0.15
+- B) A loss of \$0.075
+- C) Zero
+- D) A gain of \$0.075
+- E) A gain of \$0.15
+
+## Explanation
+
+**A is correct.** The investor sells short at the dealer's bid of \$18.20 and buys back at the ask of \$18.35, so the round trip costs the whole spread of \$0.15.
+
+**Why not the others:**
+
+- **B**: Half of the spread is the cost of one trade, measured from the mid price. A round trip has two trades.
+- **C**: The price didn't change, but every trade has a cost.
+- **D**: This has half the spread as a gain. The dealer earns it, not the investor.
+- **E**: The dealer sells at the ask and buys at the bid. This would be the dealer's gain. The spread costs the investor the same whether a long or a short position is opened.
+
+Source: Actuarial Notes, *Security (Finance)* and *Short Selling*.

@@ -14,7 +14,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cc5eb5bb37a423cec1b97c822e3c7689ac0371defb8934bf34a7beac382205d2
+  content_hash: sha256:4b6b0d90545fa03cdb1c0891d94ced98479eeaa7dd49ddf519e2c91691964797
   sources: []
   open_findings: 0
   open_critical: 0
@@ -28,7 +28,7 @@ An insurer's equity fund returned 8.0% above the risk-free rate last year. A reg
 | Market | 1.05 | 6.0% |
 | Value | 0.40 | 2.0% |
 | Size | 0.20 | 1.0% |
-| Momentum | −0.10 | 3.0% |
+| Momentum | -0.10 | 3.0% |
 
 ## Part a (2 points)
 

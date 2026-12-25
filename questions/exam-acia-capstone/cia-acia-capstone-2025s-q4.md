@@ -13,13 +13,14 @@ wiki_link:
   - Concepts/AIC
   - Concepts/Hypothesis+Testing
   - Concepts/Prediction+Interval
+  - Concepts/Ordinary+Least+Squares
 points: 25
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c76fe320859c9159020dda0f502b554e62a9e2e63e42e058e7d634f0f230be3d
+  content_hash: sha256:a4ed1823f96f7006666ec39dbcd20e0cf47c4a2ceb82c7d6b70982ddace83adc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -140,6 +141,16 @@ No solutions deemed sufficient were available.
 >
 > No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to (ii). Its figures are computed from the question's own data, not typed.*
+
+**(ii)**
+
+To: Amanda
+
+Drivers with higher credit scores have smaller claims, with the other predictors held constant. Each extra point lowers the expected claim by about 0.29%, and 100 points by about 25%. The output gives strong evidence that this effect isn't chance.
+
+*Where the figures come from: the model is for the log of the claim, so a coefficient b multiplies the claim by e^b for each point. The output in (i) gives b = -0.0029323 for Credit.score.*
+
 ## Part b (5 points)
 
 Amanda inquires whether there is statistical evidence to support that the true coefficient for Years.noclaims is less than -0.01.
@@ -183,6 +194,13 @@ Years.noclaims
 **(ii)**
 
 Hello Amanda, the analysis of the model indicates that the coefficient associated with Years.noclaims is significantly less than -0,01 (estimated value: -0,0152 ; standard error: 0,0038 ; p-value = 0,0341). Since the p-value is below the 5 % threshold, we can reject the null hypothesis that the variable is not significant. We can conclude that a higher number of years without claims reduces the predicted amount of future claims.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The memo's estimate and standard error (-0,0152 and 0,0038) aren't the ones in the output, which are -0.0224 and 0.0068. The p-value of 0.0341 is right.
+> - The null hypothesis is that the coefficient is -0.01 or more. It isn't that the variable has no effect. Rejecting it is evidence that the coefficient is below -0.01.
 
 > [!quote]- Original answer (French)
 >

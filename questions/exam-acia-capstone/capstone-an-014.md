@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Exponential+Smoothing
   - Concepts/Time+Series+Forecast
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:032acd375edba9195339eb4465a066cd4c9eacd3af834625ecc7d8eca9349863
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-014.md
 ---
 
 An insurer forecasts its monthly number of glass claims with simple exponential smoothing. The smoothed value is

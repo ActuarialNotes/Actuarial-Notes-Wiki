@@ -1,0 +1,44 @@
+---
+id: "capstone-an-347"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Financial Risk"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: medium
+type: multiple-choice
+bloom: apply
+wiki_link:
+  - Concepts/Financial+Risk
+answer: "D"
+points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:799656b93689ea9fb31b2b0487d432371af3d157412ce087e787bb4c0ba08c64
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-347.md
+---
+
+An insurer has assets of \$1,500 million and liabilities of \$1,200 million at market value. A fall in share prices lowers the assets by 6%, and the liabilities don't change. By how much does its surplus fall?
+
+- A) 6%
+- B) 7.5%
+- C) 24%
+- D) 30%
+- E) 36%
+
+## Explanation
+
+**D is correct.** Surplus is ${}1{,}500 - 1{,}200 = \$300$ million. The assets fall by ${}0.06 \times 1{,}500 = \$90$ million, and all of it comes out of surplus: ${}90/300 = 30\%$.
+
+**Why not the others:**
+
+- **A**: This is the fall in the assets. Surplus is one fifth of the assets, so the percentage loss is five times as large.
+- **B**: This compares the loss of \$90 million with the liabilities.
+- **C**: This multiplies 6% by the ratio of liabilities to surplus, which is 4.
+- **E**: This compares a loss on assets and one on liabilities of the same percentage as if they added up. The liabilities didn't change.
+
+Source: Actuarial Notes, *Financial Risk*.

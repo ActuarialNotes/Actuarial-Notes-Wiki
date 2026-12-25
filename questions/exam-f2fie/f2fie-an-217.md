@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:489b25ee21d9b24473c2d362f151d404ef1a0bbbdca2c04d45d7539013486d1a
+  content_hash: sha256:5317c7a4f2036e317bc12a5dbcebb16f70b071d9f463da491d03ed3f4566f61c
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,8 +40,8 @@ Select every option that applies.
 
 **Why not the others**
 
-- **A:** the shift fits bond prices only. Two constants for volatility can't reproduce a hump at every maturity.
-- **D:** one is in percentage points and the other is a proportion of the forward rate. They have to be compared through the caplet's price.
-- **E:** the flat volatility of a cap mixes its caplets' volatilities, and the two are equal only when the spot volatilities are level.
+- **A** — The shift fits bond prices only. Two constants for volatility can't reproduce a hump at every maturity.
+- **D** — One is in percentage points and the other is a proportion of the forward rate. They have to be compared through the caplet's price.
+- **E** — The flat volatility of a cap mixes its caplets' volatilities, and the two are equal only when the spot volatilities are level.
 
 Source: Bingham, [interest rate notes, chapter III](https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf), on fitting models to caps.

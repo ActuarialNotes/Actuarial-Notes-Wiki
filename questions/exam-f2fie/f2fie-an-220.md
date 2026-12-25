@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Two-Factor+Gaussian+Model
   - Concepts/Hull-White+Model
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e10f8dd440fe47269d05a46d0733627a6c6190711025a78a69be9903eb53900d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-220.md
 ---
 
 An insurer prices options that depend on the slope of the yield curve. It is moving from a one-factor Hull-White model to a two-factor one:
@@ -30,7 +40,7 @@ Calculate $\eta$, $\sigma$ and $\rho$.
 
 ### Answer
 
-η = 1.50%, σ = 1.67%, ρ = −0.765
+η = 1.50%, σ = 1.67%, ρ = -0.765
 
 ### Explanation
 

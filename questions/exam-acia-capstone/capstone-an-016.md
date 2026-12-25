@@ -14,6 +14,16 @@ wiki_link:
   - Concepts/Autoregressive+Model
 answer: "1C 2E 3A 4B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:f512f25d3242cce256029238846b65a663f85a12384ae91cab5a09b8db3f7035
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-016.md
 ---
 
 Match each description of a monthly series to the model or method it describes. Each option is used at most once.

@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:656de1dbfed03faba72219fb7ea59b86347f5db3550eb72e4eb5a4beb9bb3ba3
+  content_hash: sha256:a72b1048e3e2fe6e6bc7177829e06a9c4b4993a68f78cf3c5a9fa754a502cac1
   sources: []
   open_findings: 0
   open_critical: 0
@@ -30,6 +30,6 @@ What percentage of the completeness fund must be in technology for the plan's to
 
 The two parts have to add to the target, so ${}0.80(15\%) + 0.20x = 25\%$. This gives ${}0.20x = 13\%$ and $x = 65\%$.
 
-An answer of 35 comes from adding the 10-point gap to the target weight. It ignores that the completeness fund is only a fifth of the money, so it has to lean much further than the gap. A long-only fund would run out of room at 100%, which happens here when the managers hold less than 6.25% in technology.
+The likely mistake is 35, which comes from adding the 10-point gap to the target weight. It ignores that the completeness fund is only a fifth of the money, so it has to lean much further than the gap. A long-only fund would run out of room at 100%, which happens here when the managers hold less than 6.25% in technology.
 
 Source: CFA Institute Research Foundation, [*Controlling Misfit Risk in Multiple-Manager Investment Programs*](https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1998/rf-v1998-n2-4465-pdf.pdf) (1998), on completeness funds. The figures are the solution's own.

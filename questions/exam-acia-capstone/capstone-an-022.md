@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Predictive+Analytics
 answer: "A"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:a5c6f2b2a37bffae9d9caf8afb1cff9d3655dc94dbf4d83f95584152a400c143
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-022.md
 ---
 
 A business case for a new claims triage model compares buying the model with building it. Why should it also include the option of leaving the current process as it is?

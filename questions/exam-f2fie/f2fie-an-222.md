@@ -10,9 +10,19 @@ wiki_link:
   - Concepts/Black's+Model
   - Concepts/Caplet+Volatility
 points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:94c223dc159528460e83bb0f849523c5192fce214af865e18e58285d9cd2d980
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-222.md
 ---
 
-A six-month forward rate is −0.35%. A caplet on it has a strike of −0.10%, a notional of \$25 million and two years until the rate is set. The payment period is 0.5 of a year. The discount factor to the payment date is 1.008, above one because rates are negative.
+A six-month forward rate is -0.35%. A caplet on it has a strike of -0.10%, a notional of \$25 million and two years until the rate is set. The payment period is 0.5 of a year. The discount factor to the payment date is 1.008, above one because rates are negative.
 
 The market quotes a volatility of 28% for a shifted lognormal model with a shift of 2.00%.
 
@@ -55,8 +65,8 @@ Compare the shifted lognormal model with a normal model for a market in which ra
 
 **Sample answer**
 
-The shifted model needs a shift chosen in advance. It can't give a rate below −2.00% here, and if the market gets close to that limit every quote has to be restated with a larger shift. The normal model has no lower limit, so the quotes stay valid as rates fall. Its weakness is that the size of moves doesn't depend on the level of rates, and it gives some chance to very negative rates.
+The shifted model needs a shift chosen in advance. It can't give a rate below -2.00% here, and if the market gets close to that limit every quote has to be restated with a larger shift. The normal model has no lower limit, so the quotes stay valid as rates fall. Its weakness is that the size of moves doesn't depend on the level of rates, and it gives some chance to very negative rates.
 
 **What earns credit:** the lower limit and restating of the shift, against the normal model's freedom and its fixed size of moves.
 
-Source: [*A Black–Scholes user’s guide to the Bachelier model*](https://arxiv.org/pdf/2104.08686), on displaced lognormal and normal models. The figures are the solution's own.
+Source: [*A Black–Scholes user's guide to the Bachelier model*](https://arxiv.org/pdf/2104.08686), on displaced lognormal and normal models. The figures are the solution's own.

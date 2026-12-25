@@ -12,15 +12,25 @@ wiki_link:
   - Concepts/Predictive+Accuracy
 answer: "D"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:e02eb10d0086b26dae64cf20ff1484490712decafccc1fe5d942369340b3b345
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-021.md
 ---
 
 An actuary recommends replacing an insurer's lapse model with a new one. The chief operating officer will decide and asks for the case on one page. Which paragraph justifies the recommendation best?
 
-- A) The new model is a boosted tree with 2,000 trees and a shrinkage of 0.01. It was tuned by ten-fold cross-validation, and its AUROC is 0.81.
+- A) The new model is a boosted tree with 2,000 trees and a shrinkage of 0.01. It was tuned by ten-fold cross-validation on four years of data, and its AUROC on the holdout sample is 0.81.
 - B) The new model is more accurate than the current one, uses the latest methods and has been well received by the analytics team. It should be adopted as soon as possible.
 - C) The new model would save \$400,000 a year. No other option was considered, because the saving is well above the cost of \$250,000.
-- D) At the current budget of 5,000 calls, the new model would reach about 300 more customers who are about to leave than the current one. It costs \$250,000 and should pay for itself within a year if one call in four keeps a customer.
-- E) The new model ranks customers better than the current one in every test. The technical appendix gives the results, from which the financial effect can be worked out.
+- D) Within the budget of 5,000 calls, the new model would reach about 300 more customers who are about to leave. It costs \$250,000 and pays for itself within a year if one in four of them stays.
+- E) The new model ranks customers better than the current one in every test. The technical appendix gives the results of the tests, from which the financial effect on the business can be worked out.
 
 ## Explanation
 

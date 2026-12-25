@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Principal+Components+Regression
   - Concepts/Fitted+Values
 points: 4
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d505bb586d736d6cad1e011b391f42c81008b323901c258614cd3628427d7d6b
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-013.md
 ---
 
 Four accounts have two standardized predictors, $x_1$ and $x_2$, and a loss cost $y$:
@@ -33,7 +43,7 @@ Calculate $\phi_{21}$. Give your answer to one decimal place.
 
 ### Explanation
 
-The mean of $y$ is 7, so the deviations are $-3$, $0$, $-1$ and $4$. The predictor $x_2$ has mean 0 and $\sum x_{i2}^2 = 4$:
+The mean of $y$ is 7, so the deviations are $-3$, ${}0$, $-1$ and ${}4$. The predictor $x_2$ has mean 0 and $\sum x_{i2}^2 = 4$:
 
 $$
 \begin{align*}
@@ -53,7 +63,7 @@ With $\phi_{11} = 1.5$ and $\phi_{21} = 2.0$, calculate the fitted loss cost of 
 
 ### Explanation
 
-The values of $Z_1 = 1.5x_1 + 2.0x_2$ are $-3.5$, $0.5$, $-0.5$ and $3.5$. Regress $y$ on them:
+The values of $Z_1 = 1.5x_1 + 2.0x_2$ are $-3.5$, ${}0.5$, $-0.5$ and ${}3.5$. Regress $y$ on them:
 
 $$
 \begin{align*}

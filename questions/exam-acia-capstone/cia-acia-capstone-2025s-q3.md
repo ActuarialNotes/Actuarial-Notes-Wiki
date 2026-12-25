@@ -13,13 +13,15 @@ wiki_link:
   - Concepts/Bias-Variance+Tradeoff
   - Concepts/Poisson+Regression
   - Concepts/Offset+Variable
+  - Concepts/Regression+Tree
+  - Concepts/Bagging
 points: 25
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:33e00949b014db2080644a4f842882178821b3d01e5b1216339f8a7611392fa9
+  content_hash: sha256:cd5f96e18b5def0c11c78c095875857369b6152ca0c31d264814df10dd979367
   sources: []
   open_findings: 0
   open_critical: 0
@@ -68,6 +70,12 @@ In Regression Tree 2, Credit.score (of 832)>750, go left. Duration =350 which is
 
 Random Forecast prediction = (0.013 + 0.032)/2 = 0.0225, roughly 0.2
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The average, 0.0225, rounds to 0.02, not 0.2.
+
 ## Part b (5 points)
 
 Name: Participant1
@@ -91,6 +99,12 @@ Variance: Random Random Forest reduces variance by averaging predictions from mu
 Bias: Averaging multiple trees' results. Single-tree bias can be offset; more diverse trees may lower overall bias.
 
 Performance: Reduced variance improves generalization; however, adding too many tress results in diminishing returns (performance won't keep improving forever).
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Averaging doesn't offset bias. Each bootstrapped tree has the same expected prediction, so their average has the same bias as one tree. Adding trees lowers the variance only.
 
 ## Part c (6 points)
 

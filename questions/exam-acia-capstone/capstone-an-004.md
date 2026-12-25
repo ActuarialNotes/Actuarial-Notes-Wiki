@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Probability+Generating+Function
   - Concepts/Variance
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:72672a6e4ba78843ac71ca1d2dea3c9f7119f968cbc4b9dda02f2fdc61516a64
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-004.md
 ---
 
 The number of claims on a policy in a year, $N$, has probability generating function

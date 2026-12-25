@@ -10,19 +10,29 @@ wiki_link:
   - Concepts/Permutation
   - Concepts/Combinatorics
   - Concepts/Probability
-answer: "B"
+answer: "C"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:deaf1c68718b3189da14c51c6492f54e1eacf089b8526edee83253d7456ba460
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-003.md
 ---
 
 Six claim files are processed in a random order. Three are auto, two are property and one is liability. A manager's log shows only the line of business of each file, in the order processed. Every distinct log is equally likely.
 
 Calculate the probability that the three auto files are processed one after another.
 
-- A) 0.10
-- B) 0.20
-- C) 0.40
-- D) 0.50
-- E) 0.60
+- A) 0.05
+- B) 0.10
+- C) 0.20
+- D) 0.40
+- E) 0.50
 
 ## Explanation
 
@@ -42,11 +52,11 @@ $$
 P = \frac{12}{60} = \mathbf{0.20}
 $$
 
-The answer is **B**.
+The answer is **C**.
 
 **Why not the others**
 
-- **A** counts 6 arrangements with the auto files together, dividing $4!$ by 4 instead of by $2!$.
-- **C** counts all $4! = 24$ arrangements of the block and the other files, as if the two property files could be told apart in the log.
-- **D** compares the 3 auto files with the 6 files. That is the chance that any one position holds an auto file.
-- **E** counts $4! \times 3! / 4 = 36$ arrangements, treating the auto files as different in the event but alike in the sample space.
+- **A** counts only the logs that start with the three auto files, which is 3 of the 60. The run can start in any of the first four places.
+- **B** counts 6 logs, dividing the 24 arrangements of the block and the other files by 4 instead of by 2.
+- **D** counts all 24 arrangements of the block and the other files, as if the two property files could be told apart in the log.
+- **E** compares the 3 auto files with the 6 files. That is the chance that any one position holds an auto file.

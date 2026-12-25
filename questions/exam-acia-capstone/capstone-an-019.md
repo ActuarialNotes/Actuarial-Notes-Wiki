@@ -12,6 +12,16 @@ wiki_link:
   - Concepts/Interaction
 answer: "B, E"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:933b26a21e6dbd1c1352354447da0dd76bc2bcc2a3ce4ddbe9d807ac207cb970
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-019.md
 ---
 
 An actuary has a linear regression for the severity of a workers' compensation claim, used on the day the claim is reported. Its predictors are the worker's age in years, the worker's years of service and an indicator for a manual job. The actuary can add one more feature at a time.

@@ -1,0 +1,70 @@
+---
+id: "capstone-an-348"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Funding"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: hard
+type: multi-part
+bloom: evaluate
+wiki_link:
+  - Concepts/Funding
+  - Concepts/Asset-Liability+Management
+  - Concepts/Option+Trading+Strategy
+points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:c07ea3fa0aaf9e9372f01e94c8f5d502c1abb2def776a48f59f9663bc940a68c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-348.md
+---
+
+A Canadian pension plan has assets of \$500 million, of which \$300 million is in shares. Its liabilities are worth \$520 million. The sponsor fears that a fall in shares would raise its required contributions over the next year, and it doesn't want to sell the shares. A dealer offers one-year options on the \$300 million share portfolio:
+
+- a put with a strike of \$270 million for \$9 million
+- a call with a strike of \$330 million, which the plan could sell for \$9 million
+
+## Part a (3 points)
+
+Calculate the value of the share portfolio after one year, net of any premium and ignoring interest on it, if it is worth \$220 million, \$300 million or \$380 million. Do so for buying the put alone and for a collar that buys the put and sells the call.
+
+### Explanation
+
+In millions of dollars:
+
+| Shares | Put alone | Collar |
+| ---: | ---: | ---: |
+| 220 | ${}270 - 9 = 261$ | 270 |
+| 300 | ${}300 - 9 = 291$ | 300 |
+| 380 | ${}380 - 9 = 371$ | 330 |
+
+The premiums of the collar cancel.
+
+## Part b (3 points)
+
+Recommend one of the two strategies to the sponsor. Refer to the plan's contributions.
+
+### Explanation
+
+The collar is a reasonable choice for a sponsor who mainly wants stable contributions.
+
+- Both strategies stop the shares from falling below \$270 million before premiums, which limits the rise in the deficit and in the special payments that follow.
+- The collar costs nothing now, while the put uses \$9 million of plan assets when the plan is already short by \$20 million.
+- The cost of the collar is the gain above \$330 million. A surplus may be of limited use to the sponsor, because contributions can only fall to zero and the surplus may be shared with members.
+
+A sponsor who is counting on share gains to close the deficit could prefer the put. That answer earns full credit if it is argued from the plan's position.
+
+## Part c (2 points)
+
+The plan's liabilities would rise if interest rates fell. Explain why the collar doesn't protect the funded status against this, and name an option that would.
+
+### Explanation
+
+- The collar's payoff depends on share prices. If rates fall, the liabilities rise in value whether or not shares move, and the collar pays nothing for that.
+- An option that gains when rates fall would help. Examples are a receiver swaption, which gives the right to receive a fixed rate, an interest rate floor or a call on long bonds. The plan has to manage its assets and liabilities together.
+
+Source: Actuarial Notes, *Funding* and *Asset-Liability Management*.

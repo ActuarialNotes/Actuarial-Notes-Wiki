@@ -10,9 +10,19 @@ wiki_link:
   - Concepts/Black's+Model
   - Concepts/Interest+Rate+Model
 points: 6
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:944ec96a50fc224aa75981468891532726e503c171f5c29856f66d76f6ece718
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-223.md
 ---
 
-A three-month forward rate is 0.10% and is quoted with a normal volatility of 0.55% a year. A caplet has a strike of −0.25%, one year until the rate is set, a payment period of 0.25 of a year and a notional of \$40 million. The discount factor to payment is 0.999.
+A three-month forward rate is 0.10% and is quoted with a normal volatility of 0.55% a year. A caplet has a strike of -0.25%, one year until the rate is set, a payment period of 0.25 of a year and a notional of \$40 million. The discount factor to payment is 0.999.
 
 ## Part a (3 points)
 
@@ -52,4 +62,4 @@ A floorlet with the same terms is also needed. Find its value per unit from Part
 
 A caplet less a floorlet is worth $F - K$ per unit before discounting. The floorlet is ${}0.004374 - 0.0035 = 0.000874$.
 
-Source: [*A Black–Scholes user’s guide to the Bachelier model*](https://arxiv.org/pdf/2104.08686). The figures are the solution's own.
+Source: [*A Black–Scholes user's guide to the Bachelier model*](https://arxiv.org/pdf/2104.08686). The figures are the solution's own.

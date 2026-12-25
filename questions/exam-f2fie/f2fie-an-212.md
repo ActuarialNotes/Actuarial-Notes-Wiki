@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:bad2cc4dad570575f081ccf191d5ad4ddd62c8fad7ae0f5ef6a879cff1df5233
+  content_hash: sha256:d13031469ac8570872d7cbc3a14c75e6931c81cfdd673d3368a65398c820a747
   sources: []
   open_findings: 0
   open_critical: 0
@@ -41,10 +41,10 @@ Match each short-rate model with its description. In each equation $a$, $b$ and 
 
 ## Explanation
 
-- **1 is D.** This is the Cox-Ingersoll-Ross model. Its squared volatility $\sigma^2r$ is a straight line in $r$, so it is affine.
-- **2 is B.** This is the Hull-White model. $\theta(t)$ fits the curve, and the drift and squared volatility are straight lines in $r$.
-- **3 is C.** This is the Black-Karasinski model. The short rate is lognormal, so it can't be negative, and there is no affine bond price.
-- **4 is A.** This is the Vasicek model, with constant coefficients and a normal rate.
+- **Item 1 is D.** This is the Cox-Ingersoll-Ross model. Its squared volatility $\sigma^2r$ is a straight line in $r$, so it is affine.
+- **Item 2 is B.** This is the Hull-White model. $\theta(t)$ fits the curve, and the drift and squared volatility are straight lines in $r$.
+- **Item 3 is C.** This is the Black-Karasinski model. The short rate is lognormal, so it can't be negative, and there is no affine bond price.
+- **Item 4 is A.** This is the Vasicek model, with constant coefficients and a normal rate.
 
 A time-dependent term lets a model fit the curve and ends its time homogeneity.
 

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Probability
   - Concepts/Credit+Risk+Modeling
 points: 8
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2927a46ea96631c30b3ed2a0ea9e0346799fa4f4283b9e976d7bc40e9545672d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f1fie/f1fie-an-023.md
 ---
 
 Over the next year the economy will be in a recession with probability 20%. Every bond in a portfolio has a default probability of 8% in a recession and 2% otherwise. Once the state of the economy is known, the bonds default independently of one another.

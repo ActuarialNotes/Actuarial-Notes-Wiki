@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Stationarity
   - Concepts/Time+Series+Forecast
 points: 4
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:11ad21342f7f06b6f6c5cbe90f89640df5aced12d4c45b21048dda66a6c79538
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-015.md
 ---
 
 The monthly return on an equity fund is modeled as
@@ -42,7 +52,7 @@ $$
 $$
 
 - An answer of 0.0012 squares the return of $-4.4\%$ and not the shock.
-- An answer of 0.0007 is the long-run variance, $0.0004/(1 - 0.40)$, which ignores this month's result.
+- An answer of 0.0007 is the long-run variance, ${}0.0004/(1 - 0.40)$, which ignores this month's result.
 
 ## Part b (1 point)
 

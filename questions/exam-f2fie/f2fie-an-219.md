@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8ca31eae4f03f5eaf46555c63568380872db80041d71e1c19a8274ad71d6be93
+  content_hash: sha256:3c32bb9d5b7e66c011ece6686db8267b63822c4e54cb92d533c84efa9e19f7cf
   sources: []
   open_findings: 0
   open_critical: 0
@@ -36,9 +36,9 @@ The shift is the market's forward curve less the curve given by the model for $x
 
 **Why not the others**
 
-- **A:** the volatility depends on $x$, not on $r$, and $x$ is unchanged.
-- **B:** the shift does the fitting to the curve for any parameters of $x$.
-- **D:** the formulas for $x$ still hold, with the new market prices in them.
-- **E:** reverses the two parts. The market's curve enters only through the shift.
+- **A** — The volatility depends on $x$, not on $r$, and $x$ is unchanged.
+- **B** — The shift does the fitting to the curve for any parameters of $x$.
+- **D** — The formulas for $x$ still hold, with the new market prices in them.
+- **E** — Reverses the two parts. The market's curve enters only through the shift.
 
 Source: Bingham, [interest rate notes, chapter III](https://www.ma.ic.ac.uk/~bin06/ULL-Int/ullint3a.pdf), on CIR++. The figures are the solution's own.

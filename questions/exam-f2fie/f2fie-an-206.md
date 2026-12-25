@@ -16,7 +16,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e82b60a18f11b8d17a19102f843b24c5955fd65125e78501dc0b556e42103dae
+  content_hash: sha256:36f670b1d4b882a32e613a63d71767157d0e3f22b62432325fbce982acfe06e4
   sources: []
   open_findings: 0
   open_critical: 0
@@ -39,9 +39,9 @@ The total active risk before is $\sqrt{3^2 + 4^2} = 5\%$. The completeness fund 
 
 **Why not the others**
 
-- **A:** adds the two risks, which is right only if they are perfectly correlated.
-- **B:** removes the manager's selection risk and leaves the misfit.
-- **D:** would need the fund to offset the manager's holdings and cancel the selection the plan pays for.
-- **E:** looks at the manager alone. Active risk is measured on the whole portfolio.
+- **A** — Adds the two risks, which is right only if they are perfectly correlated.
+- **B** — Removes the manager's selection risk and leaves the misfit.
+- **D** — Would need the fund to offset the manager's holdings and cancel the selection the plan pays for.
+- **E** — Looks at the manager alone. Active risk is measured on the whole portfolio.
 
 Source: CFA Institute Research Foundation, [*Controlling Misfit Risk in Multiple-Manager Investment Programs*](https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1998/rf-v1998-n2-4465-pdf.pdf) (1998), on misfit risk and completeness funds. The figures are the solution's own.

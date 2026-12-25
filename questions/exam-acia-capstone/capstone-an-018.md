@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Structured+Data
 answer: "1B 2C 3A 4C"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b5446a257ed5a87d4d5edb5b9f7efc351dbd0e0d9d0928d57100e54190f58101
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-018.md
 ---
 
 A disability insurer lists the data it could use to predict how long claimants will be off work. Match each source to its kind. An option may be used more than once or not at all.

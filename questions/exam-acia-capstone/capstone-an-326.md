@@ -1,0 +1,88 @@
+---
+id: "capstone-an-326"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Financial Distress"
+learning_objective: "A3. Business, economics, and finance"
+difficulty: hard
+type: multi-part
+bloom: evaluate
+wiki_link:
+  - Concepts/Financial+Distress
+  - Concepts/Capital+Structure
+  - Concepts/Corporate+Taxation
+  - Concepts/Modigliani-Miller+Theorem
+points: 7
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:b6490c6b5f1741f21b8dd1b612e7a8c101672519a1fa14b5a999734340547604
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-326.md
+---
+
+A company with no debt is worth \$500 million. Its tax rate is 26.5%. If it became distressed, the costs would be worth \$150 million. Its adviser gives these estimates:
+
+| Permanent debt (\$ million) | Probability of distress |
+| ---: | ---: |
+| 0 | 0% |
+| 100 | 3% |
+| 200 | 10% |
+| 300 | 28% |
+| 400 | 55% |
+
+## Part a (3 points)
+
+Calculate the value of the company at each level of debt under the trade-off theory, and identify the best level in the table.
+
+### Answer
+\$200 million of debt, with a value of \$538.0 million
+
+### Explanation
+
+The value is ${}500 + 0.265D - 150p$. In millions of dollars:
+
+| Debt | Tax saving | Expected cost of distress | Value |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 500.0 |
+| 100 | 26.5 | 4.5 | 522.0 |
+| 200 | 53.0 | 15.0 | **538.0** |
+| 300 | 79.5 | 42.0 | 537.5 |
+| 400 | 106.0 | 82.5 | 523.5 |
+
+Moving from \$200 million to \$300 million adds \$26.5 million of tax saving and \$27.0 million of expected cost.
+
+## Part b (2 points)
+
+Give two direct and two indirect costs that could make up the \$150 million.
+
+### Explanation
+
+Direct costs, any two of:
+
+- fees of lawyers, accountants and a trustee
+- court costs
+- losses from selling assets in a hurry
+
+Indirect costs, any two of:
+
+- customers who leave because they doubt the company's future
+- suppliers who ask for cash
+- skilled staff who resign
+- good projects dropped for lack of money, or poor risky ones taken
+
+## Part c (2 points)
+
+State how the best level of debt would change if the company's main assets were office buildings and not patents and a research team. Explain.
+
+### Explanation
+
+It would be higher.
+
+- Buildings can be sold to others for close to their value, so less is lost in distress. A research team may leave, and unfinished patents are worth little to another owner.
+- With a smaller cost if distress happens, the expected cost rises more slowly with debt. The tax saving is worth pursuing further.
+
+Source: Damodaran, *Dealing with Distress in Valuation* (https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/NewDistress.pdf); Actuarial Notes, *Financial Distress*.

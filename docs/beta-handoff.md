@@ -56,6 +56,9 @@ Capstone 1e(ii), 2a, 2e(ii), 3a, 4b(ii), 7d. F2FIE 1a, 1c, 2b, 8d.
 - F2GB Q6, F3RET Q4(d), and F1RET Q5, Q8 and Q9 (tables the converter broke or repeated, 25 Dec) were laid out by hand after conversion: don't apply a fresh
   regeneration to those files, which would undo it. The converter splits a bulleted list and a table's
   last row on F2GB Q6, and drops labels beside the table (survival 99%, EPV 101.64) on F3RET Q4(d).
+- F1FIE Q1, Q7 and Q12 were also edited by hand after conversion (25 Dec): Q1(b)'s table got its empty first heading, Q7(a) and
+  Q7(b) carry two notes that aren't errors (the notes sidecar only draws errors), and Q12 lost the parameters repeated from the
+  answer sheet in (c) and got the paper's chart in (d) (`cia-f1fie-2025s-q12-5.png`). Don't regenerate them.
 - Errors in participants' answers with no note yet: F1PC Q4, Q7, Q10; F2PC Q2, Q3. F3PC Q8 prints the
   return's line names apart from their figures.
 - The CIA's annuity guidance 225103e has been replaced by 226099e.

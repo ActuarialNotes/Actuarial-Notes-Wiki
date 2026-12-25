@@ -15,7 +15,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:db940b3d23cd437031cda3dd715772f06666e5f29f6b22c83a541d99571b2777
+  content_hash: sha256:9302060f7e8fb3c5e8a7ba020f14323f0407e2852c7136ce2ffdf19b6bb695dd
   sources: []
   open_findings: 0
   open_critical: 0
@@ -38,9 +38,9 @@ The index part would cost ${}0.80(0.05\%) = 0.04\%$ if bought on its own. The ot
 
 **Why not the others**
 
-- **A:** multiplies the fee by the active share, ${}0.20(0.70\%)$, instead of dividing.
-- **B:** subtracts the index fee and ignores how little of the fund is active.
-- **C:** divides the fee by the 80% that is the same as the index.
-- **E:** divides the whole fee by 20%, so it charges the index part nothing.
+- **A** — Multiplies the fee by the active share, ${}0.20(0.70\%)$, instead of dividing.
+- **B** — Subtracts the index fee and ignores how little of the fund is active.
+- **C** — Divides the fee by the 80% that is the same as the index.
+- **E** — Divides the whole fee by 20%, so it charges the index part nothing.
 
 Source: Petajisto, [*Active Share and Mutual Fund Performance*](https://www.petajisto.net/papers/petajisto%202013%20faj%20-%20active%20share.pdf) (2013), on funds that hold most of their index. The figures are the solution's own.

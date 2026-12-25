@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Cumulative+Distribution+Function+(CDF)
 answer: "E"
 points: 1
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:ee7cafdf52000a6f3b5ed3584cb0dd6548c6d4661c2031a6b2c55b5eb9da630c
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-008.md
 ---
 
 For a liability claim, let $X$ be the time in years from the accident to the report, and $Y$ the time in years from the accident to the settlement. Their joint density is

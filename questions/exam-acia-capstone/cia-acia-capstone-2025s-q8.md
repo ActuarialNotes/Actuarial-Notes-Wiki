@@ -19,7 +19,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:52a3ae83e4537d5f76ea76fa0c32a85fbf5d867e14248f7acd0fd35a9f5ef64c
+  content_hash: sha256:f1dde63569703aa63f6020f01f39d2340133b11cac0f551ca52658e7b6e5a296
   sources: []
   open_findings: 0
   open_critical: 0
@@ -83,6 +83,32 @@ VaRf(CPrecursion(lambda=48,alpha=3,theta=50,maxS=6000),kappa=0.95) Output:
 So we can say that the VaR at k=0.95 of this model is equal to 1798
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to (ii). Its figures are computed from the question's own data, not typed.*
+
+**(ii)**
+
+To: Leo
+
+Subject: Why the VaR didn't rise by 20%
+
+Hello Leo,
+
+You are right about the average. With 20% more claims expected, average annual claims go up by 20%, from about 1,000 to 1,200.
+
+The VaR has a second piece: a cushion on top of the average, for a bad year. The cushion doesn't grow as fast. In a larger group, some people's high claims are offset by other people's low claims, so total claims are steadier compared with their size.
+
+| | Last year | This year | Change |
+|---|---|---|---|
+| Average claims | 1,000 | 1,200 | +20% |
+| Cushion | 546 | 598 | +10% |
+| VaR | 1,546 | 1,798 | +16% |
+
+Multiplying last year's VaR by 1.2 gives about 1,855, which assumes the cushion also grows by 20%. We would hold more than the 95% level needs.
+
+It also works the other way: if the group shrinks, the reserve won't fall as fast as the number of members.
+
+Please call me if you would like to go through this together.
 
 ## Part b (17 points)
 
@@ -193,3 +219,9 @@ Hi Mr. Leo,
 The impact of changing the risk measure for the TVaR at a similar k level would be that the reserving needed would increase. It his easy to see since when looking at the TVaR formula we can see that this measure represent the expected value of all the x value greater than the VaR. That would mean that more capital would be needed for reserving . The TVaR is a great mesure to use when we are expecting large losses since it estimates the average capital needed for losses larger than the VaR. If the VaR is used and a large loss occurred no capital would have been saved for that loss and the company could face some problem. So, the advantage the TVaR is that we are better protected if large losses occurred, but getting approval from stakeholders to change the measure used from reserving could be difficult. This could be even more difficult since at the same confidence level the measure his higher. The TVaR his also a bit more difficult to calculate then the VaR.
 
 Please let me know if you had any other question
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (iii), a reserve set at the VaR isn't lost when a larger loss occurs. It still covers the loss up to the VaR. What the VaR doesn't show is how much larger the loss could be.

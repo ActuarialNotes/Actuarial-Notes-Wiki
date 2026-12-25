@@ -14,6 +14,16 @@ wiki_link:
   - Concepts/Regularization
 answer: "1D 2A 3E 4B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:1013d29c26ec8775f22c9fb7d68ee6ac882de669f5a87fe5632901cd2e7be3ea
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-011.md
 ---
 
 Match each modelling need to the method that fits it best. Each option is used at most once.

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Predictor+Variable
   - Concepts/Interaction
 points: 3
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:cde52109803d7ec5275019b6ea8f575fb1df91d609d6cb400023c589e4787a6d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-012.md
 ---
 
 A severity GAM for the logarithm of claim cost has intercept 6.80 and three fitted functions. Their values for some levels are:
@@ -51,9 +61,9 @@ D
 
 ### Explanation
 
-The difference is $0.45 - (-0.15) = 0.60$ for every vehicle value and territory. The other terms are the same for both drivers and cancel. The answer is **D**.
+The difference is ${}0.45 - (-0.15) = 0.60$ for every vehicle value and territory. The other terms are the same for both drivers and cancel. The answer is **D**.
 
-- **A** adds the urban effect, **B** adds the vehicle value effect ($0.35 - (-0.20)$) and **C** adds both. Those effects raise the prediction for each driver by the same amount.
+- **A** adds the urban effect, **B** adds the vehicle value effect (${}0.35 - (-0.20)$) and **C** adds both. Those effects raise the prediction for each driver by the same amount.
 
 ## Part c (1 point)
 

@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Business+Case
   - Concepts/Net+Present+Value
 points: 5
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:2ab371f81de01674e0431ac3946e4417943f8582e8970aa5ca80d14515560345
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-020.md
 ---
 
 An insurer wants to find fraudulent claims sooner. The actuary is preparing the business case. Amounts are in thousands of dollars. Savings are net of running costs, fall at the end of each of the next 5 years, and are discounted at 7%.
@@ -40,7 +50,7 @@ $$
 
 - An answer of 530.0 adds the savings without discounting them.
 
-The same calculation for the vendor's model gives $95(4.1002) - 150 = 239.5$.
+The same calculation for the vendor's model gives ${}95(4.1002) - 150 = 239.5$.
 
 ## Part b (2 points)
 
@@ -63,7 +73,7 @@ $$
 
 If building delivers less than about 85% of its planned saving, buying is worth more.
 
-- An answer of 53.9 finds where building only breaks even against the manual review, $420/779.0$.
+- An answer of 53.9 finds where building only breaks even against the manual review, ${}420/779.0$.
 
 ## Part c (1 point)
 

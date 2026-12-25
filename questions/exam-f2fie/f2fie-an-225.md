@@ -10,6 +10,16 @@ wiki_link:
   - Concepts/Variance+Gamma+Model
 answer: "B"
 points: 2
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:87fc8bd024bb10a176d2cf509adf80e1704e67b680a1a64b8ac4e19e8ccc107d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-f2fie/f2fie-an-225.md
 ---
 
 In a symmetric variance gamma model, with $\theta = 0$, the kurtosis of the log return over $t$ years is ${}3(1 + \nu/t)$. The one-month returns of a stock have a kurtosis of 6. What does the model give for six-month returns, and what does this imply for option prices?
@@ -26,10 +36,10 @@ From one month, ${}3(1 + 12\nu) = 6$ gives $\nu = 1/12$. At six months the kurto
 
 **Why not the others**
 
-- **A:** the kurtosis falls towards 3 and doesn't reach it at a fixed date.
-- **C:** halves the excess kurtosis. It falls in proportion to ${}1/t$, so it is a sixth of its one-month value.
-- **D:** treats kurtosis as the same over every period.
-- **E:** multiplies the excess by six instead of dividing.
+- **A** — The kurtosis falls towards 3 and doesn't reach it at a fixed date.
+- **C** — Halves the excess kurtosis. It falls in proportion to ${}1/t$, so it is a sixth of its one-month value.
+- **D** — Treats kurtosis as the same over every period.
+- **E** — Multiplies the excess by six instead of dividing.
 
 Quoted smiles for long options are often steeper than this model allows, which is a known weakness of models with independent steps.
 

@@ -11,6 +11,16 @@ wiki_link:
   - Concepts/Joint+Probability+Function
   - Concepts/Covariance
 points: 4
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:574c4c091b97fd9520c193eb23898dc84b0eed14f657b8cccf4ce23f651c904d
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-006.md
 ---
 
 Let $X$ be a household's number of auto claims in a year and $Y$ its number of home claims. Their joint moment generating function is
@@ -28,7 +38,7 @@ Calculate $P(X = 1)$. Give your answer to two decimal places.
 
 ### Explanation
 
-Each term $e^{sx + ty}$ is multiplied by $P(X = x, Y = y)$. The terms with $x = 1$ are $0.15e^{s}$ and $0.25e^{s + 2t}$:
+Each term $e^{sx + ty}$ is multiplied by $P(X = x, Y = y)$. The terms with $x = 1$ are ${}0.15e^{s}$ and ${}0.25e^{s + 2t}$:
 
 $$
 P(X = 1) = 0.15 + 0.25 = \mathbf{0.40}

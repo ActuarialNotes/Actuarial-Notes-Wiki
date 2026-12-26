@@ -13,6 +13,7 @@ import type { MasteryState } from './mastery'
 import { isSyllabusConcept } from './syllabusChapters'
 import { normalizeVaultMath } from './vaultMath'
 import { cleanWikiLinks } from './wikiParser'
+import { toSlug } from './wikiRoutes'
 
 export interface SheetFormula {
   /** The `##` heading it is under, its links reduced to their words; '' above the first one. */
@@ -171,9 +172,31 @@ export function countFormulas(objectives: readonly SheetObjective[]): number {
   return objectives.reduce((n, o) => n + o.concepts.reduce((m, c) => m + c.formulas.length, 0), 0)
 }
 
-/** Every formula of an exam's sheet, from its page: what the study guide's row counts. Run by the build (`virtual:formula-counts`). */
+/** An exam's whole sheet, from its page: every concept, all formulas. Run by the build. */
+export function wholeSheet(examMarkdown: string, read: (concept: string) => string | undefined): FormulaSheet {
+  const sheet = buildFormulaSheet(parseExamPage(examMarkdown).objectives, read)
+  return { ...sheet, objectives: pickSheet(sheet, 'all', 'all', () => 'new') }
+}
+
+/** Every formula of an exam's sheet: what the study guide's row counts (`virtual:formula-counts`). */
 export function formulaCount(examMarkdown: string, read: (concept: string) => string | undefined): number {
-  return countFormulas(pickSheet(buildFormulaSheet(parseExamPage(examMarkdown).objectives, read), 'all', 'all', () => 'new'))
+  return countFormulas(wholeSheet(examMarkdown, read).objectives)
+}
+
+/** The whole sheet as vault markdown: the article in the page's static file (docs/seo.md), each concept linked. */
+export function sheetMarkdown(sheet: FormulaSheet): string {
+  const out: string[] = []
+  for (const o of sheet.objectives) {
+    out.push(`## ${o.name}${o.weight ? ` (${o.weight})` : ''}`)
+    for (const c of o.concepts) {
+      out.push(`### [[Concepts/${c.name}|${c.name}]]`)
+      c.formulas.forEach((f, i) => {
+        if (f.section && f.section !== c.formulas[i - 1]?.section) out.push(f.section)
+        out.push(`$$\n${f.tex}\n$$`)
+      })
+    }
+  }
+  return out.join('\n\n')
 }
 
 // ── The choice, remembered in the browser ────────────────────────────────────
@@ -201,3 +224,6 @@ export function saveSheetChoice(storage: Pick<Storage, 'setItem'> | undefined, c
 
 /** The page's address, from an exam page's file name slug. */
 export const FORMULA_SHEET_ROUTE = '/wiki/formulas'
+
+/** The sheet of the exam page `file` ("Exam FM-2 (SOA)"). */
+export const formulaSheetRoute = (file: string): string => `${FORMULA_SHEET_ROUTE}/${toSlug(file)}`

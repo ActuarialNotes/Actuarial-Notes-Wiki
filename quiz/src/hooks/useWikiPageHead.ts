@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { usePageHead } from '@/hooks/usePageHead'
+import { formulaSheetRoute } from '@/lib/formulaSheet'
 import { NOT_FOUND_HEAD, pageHead } from '@/lib/seo'
 import { seoPageFor } from '@/lib/seoPages'
 import { wikiRoute, type WikiEntryKind } from '@/lib/wikiRoutes'
@@ -12,10 +13,10 @@ import { wikiRoute, type WikiEntryKind } from '@/lib/wikiRoutes'
  * describe (one fetched live that postdates the bundle) keeps the route's
  * fallback head.
  */
-export function useWikiPageHead(kind: Extract<WikiEntryKind, 'exam' | 'concept' | 'resource'> | 'hub', name: string, missing = false): void {
+export function useWikiPageHead(kind: Extract<WikiEntryKind, 'exam' | 'concept' | 'resource'> | 'hub' | 'formulas', name: string, missing = false): void {
   const head = useMemo(() => {
     if (missing) return NOT_FOUND_HEAD
-    const page = seoPageFor(kind === 'hub' ? '/wiki' : wikiRoute({ kind, name }))
+    const page = seoPageFor(kind === 'hub' ? '/wiki' : kind === 'formulas' ? formulaSheetRoute(name) : wikiRoute({ kind, name }))
     return page ? pageHead(page) : null
   }, [kind, name, missing])
   usePageHead(head)

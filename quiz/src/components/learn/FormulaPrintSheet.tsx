@@ -54,10 +54,10 @@ export function FormulaPrintSheet({ title, choice, objectives, leftOff, onReady 
   return createPortal(
     <div ref={ref} className="formula-print" aria-hidden="true" data-testid="formula-print">
       <style>{`@media print { @page formulas {
-        @bottom-left { content: ${cssString(`${title} · ${choice} · quiz.actuarialnotes.com · ${printed}`)}; font: 7.5pt sans-serif; white-space: nowrap; }
+        @bottom-left { content: ${cssString(`Actuarial Notes · ${title} · ${choice} · quiz.actuarialnotes.com · ${printed}`)}; font: 7.5pt sans-serif; white-space: nowrap; }
         @bottom-right { content: counter(page) " of " counter(pages); font: 7.5pt sans-serif; }
       } }`}</style>
-      <div className="formula-print-title"><b>{title}</b><span>{choice}</span></div>
+      <div className="formula-print-title"><b>{title}</b><span>{choice}</span><span className="formula-print-brand"><img src="/actuarialnotes-logo.svg" alt="" />Actuarial Notes</span></div>
       <div className="formula-print-columns">
         {objectives.map(o => (
           <section key={o.name}>

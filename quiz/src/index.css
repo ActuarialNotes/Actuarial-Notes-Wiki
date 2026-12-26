@@ -3083,8 +3083,10 @@ tr.fc-current { outline-offset: -2px; }
   font-size: calc(8.5 * var(--fp));
   line-height: 1.3;
 }
-.formula-print-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: calc(1.2 * var(--fp)) solid #000; padding-bottom: calc(3 * var(--fp)); margin-bottom: calc(7 * var(--fp)); }
+.formula-print-title { display: flex; gap: calc(8 * var(--fp)); align-items: baseline; border-bottom: calc(1.2 * var(--fp)) solid #000; padding-bottom: calc(3 * var(--fp)); margin-bottom: calc(7 * var(--fp)); }
 .formula-print-title b { font-size: calc(13 * var(--fp)); }
+.formula-print-brand { margin-left: auto; font-size: calc(10.5 * var(--fp)); font-weight: 700; white-space: nowrap; }
+.formula-print-brand img { display: inline-block; height: calc(13 * var(--fp)); width: calc(13 * var(--fp)); margin-right: calc(4 * var(--fp)); vertical-align: -22%; }
 .formula-print h2 { font-size: calc(10.5 * var(--fp)); font-weight: 700; border-bottom: calc(0.7 * var(--fp)) solid #000; padding: calc(4 * var(--fp)) 0 calc(2 * var(--fp)); break-after: avoid; }
 .formula-print h2 span { font-weight: 400; white-space: nowrap; }
 .formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; margin-top: calc(6 * var(--fp)); break-after: avoid; }

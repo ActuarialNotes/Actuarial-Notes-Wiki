@@ -2,7 +2,7 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
-import { formulaCount } from './src/lib/formulaSheet'
+import { formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
 import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
@@ -1388,7 +1388,7 @@ function seoPagesPlugin(): Plugin {
       if (id !== RESOLVED_ID) return
       const { pages } = await loadSite()
       // Which vault file a page came from is the build's business, not the app's.
-      return `export default ${JSON.stringify(pages.map(page => ({ ...page, source: undefined })))}`
+      return `export default ${JSON.stringify(pages.map(page => ({ ...page, source: undefined, sources: undefined })))}`
     },
     async closeBundle() {
       if (!isBuild) return
@@ -1400,6 +1400,7 @@ function seoPagesPlugin(): Plugin {
       const crumb = (p: SeoPage) => ({ name: p.name, path: p.path })
       const hubSections = [
         { heading: 'Exams', links: pages.filter(p => p.kind === 'exam').map(crumb) },
+        { heading: 'Formula sheets', links: indexable.filter(p => p.kind === 'formulas').map(crumb) },
         { heading: 'Syllabus readings', links: indexable.filter(p => p.kind === 'resource').map(crumb) },
       ]
       // A page per practice question — stem, options and parts, never the
@@ -1427,18 +1428,26 @@ function seoPagesPlugin(): Plugin {
           const tested = byConcept.get(path.basename(page.source, '.md').toLowerCase()) ?? []
           return [{ heading: 'Practice questions', links: tested.slice(0, CONCEPT_QUESTION_LINKS).map(e => crumb(e.page)) }]
         }
-        if (page.kind === 'exam' && page.bank) {
-          const openings = bankRunOpenings(runs, page.bank)
+        if (page.kind === 'exam') {
+          const sheet = indexable.filter(p => p.kind === 'formulas' && p.parent?.path === page.path).map(crumb)
+          const openings = (page.bank ? bankRunOpenings(runs, page.bank) : [])
             .map(({ name, question }) => ({ name, path: questionPath.get(question.id)?.path }))
             .filter((l): l is SeoCrumb => Boolean(l.path))
-          return [{ heading: 'Past papers and practice questions', links: openings }]
+          return [{ heading: 'Formula sheet', links: sheet }, { heading: 'Past papers and practice questions', links: openings }]
         }
         return []
       }
+      const markdownOf = (page: SeoPage) => {
+        const source = page.source ? files[page.source] : undefined
+        return page.kind === 'formulas' && source ? sheetMarkdown(wholeSheet(source, name => files[`Concepts/${name}.md`])) : source
+      }
+      // A page drawn from several files is as new as the newest of them.
+      const lastModified = (page: SeoPage, modified: Map<string, string>) =>
+        (page.sources ?? (page.source ? [page.source] : [])).map(f => modified.get(f)).filter((d): d is string => Boolean(d)).sort().pop()
       for (const page of pages) {
         const body = staticBody({
           page,
-          markdown: page.source ? files[page.source] : undefined,
+          markdown: markdownOf(page),
           resolve,
           sections: sectionsFor(page),
         })
@@ -1474,7 +1483,7 @@ function seoPagesPlugin(): Plugin {
       const modified = await vaultLastModified()
       const listed = [
         ...SITEMAP_APP_PATHS,
-        ...indexable.map(p => ({ path: p.path, lastmod: p.source ? modified.get(p.source) : undefined })),
+        ...indexable.map(p => ({ path: p.path, lastmod: lastModified(p, modified) })),
         ...questionPages.map(({ question, page }) => {
           const source = contentPathFromVerification(question.verification)
           return { path: page.path, lastmod: source ? modified.get(source) : undefined }

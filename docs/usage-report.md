@@ -182,6 +182,29 @@ the window (`place.locate_daily`: one `[city, day, seconds, people]` row per cit
 
 Every run also writes `brief.html`, the executive edition: three graphics told as situation → complication → resolution — engaged people per week, the ladder from engaged reader to paying subscriber, and how many accounts practised again by how far off their exam was at sign-up — with headlines worked out from the same figures. Its **What to do next** is the one hand-written part, passed with `--exec-notes`. It is published to its own artifact beside the detailed report.
 
+## People
+
+`people.py` follows the most active accounts one by one: the five that answered the most
+questions in finished quizzes over the last 60 days. Run it after `run.py`, on the same folder:
+
+```bash
+python3 scripts/usage_report/people.py usage-reports/<date>                       # pulls and writes people.json + people.html
+python3 scripts/usage_report/people.py usage-reports/<date> --from-json --notes usage-reports/<date>/people-notes.json
+```
+
+It pulls each account's answers (`question_responses`: time spent, the option chosen), quizzes,
+levels and exam dates, and reads each question's topic and difficulty off the vault. Each card
+has the answers by day, first-try against repeat accuracy, a typical answer's time against the
+paper's pace (`PACE`, from `quiz/src/lib/quizTiming.ts`), the weakest topics, every quiz, and
+**what the record suggests**: quick misses (wrong in under 30 seconds), stalls (over twice the
+pace, under 20 minutes; longer is a tab left open and is left out), questions missed twice with
+the same wrong option, a practice exam clicked through in seconds a question, questions left
+blank when a practice exam was handed in, a low score followed by days away, and Level 3 on a
+concept the reader misses more than a third of the time. These are inferences, and the page says
+so. `people-notes.json` holds the readings: `_top` for the page, and one per account id.
+Unfinished quizzes leave no record, so they can't be seen. Only masked emails and the first eight
+characters of an account id reach the page.
+
 ## What the numbers mean
 
 | Figure | Source and definition |

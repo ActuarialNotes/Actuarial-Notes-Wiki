@@ -822,6 +822,11 @@ before touching that area**:
   makes the PDF in the browser (`lib/formulaPdf.ts`, read off the sheet the browser typeset) and opens it in the
   app's PDF viewer, which downloads it, with the logo and name on every page. Each exam's sheet is a search result of its own (`formulaSheetSeo`; docs/seo.md). Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
   `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: the traps are there.
+- `docs/formula-symbols.md` — **what each symbol of a magnified formula means**: rows under the
+  formula in math focus mode, read off the concept page's own bullets and lead-in sentence
+  (`lib/formulaSymbols.ts`, pure and tested over the vault), gaps filled from other pages with the same
+  formula (`virtual:formula-pages`). A symbol no page defines is left out, never guessed; a row is
+  fixed by editing the page's bullet.
 - `docs/knowledge-graph.md` — **the knowledge graph** (`/wiki/graph`, lazy; a row under Resources on
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen

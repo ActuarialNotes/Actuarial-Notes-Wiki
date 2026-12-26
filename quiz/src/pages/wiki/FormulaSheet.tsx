@@ -185,7 +185,7 @@ export default function FormulaSheet() {
                     {/* A folded objective still names its concepts to a search engine, which never unfolds one. */}
                     {!open && <ul hidden>{o.concepts.map(c => <li key={c.name}><Link to={wikiRoute({ kind: 'concept', name: c.name })}>{c.name}</Link></li>)}</ul>}
                     {open && o.concepts.map(c => (
-                      <div key={c.name} className="border-t border-border px-4 pb-3 pt-1" data-formula-concept={c.name} data-math-scope>
+                      <div key={c.name} className="border-t border-border px-4 pb-3 pt-1" data-formula-concept={c.name} data-focus-title={c.name} data-math-scope>
                         <button
                           type="button"
                           onClick={() => openConceptOverlay(names, names.indexOf(c.name))}

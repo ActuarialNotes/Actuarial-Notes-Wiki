@@ -2,7 +2,8 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
-import { formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
+import { sharedFormulaPages } from './src/lib/formulaSymbols'
+import { conceptFormulas, formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
 import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
@@ -747,6 +748,28 @@ function formulaCountsPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectFormulaCounts())}`
+    },
+  }
+}
+
+// Which concept pages write the same formula (docs/formula-symbols.md): one of
+// them often explains a symbol another leaves to it. Only formulas on more than
+// one page, so a few kilobytes, in the magnified formula's own chunk.
+function formulaPagesPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:formula-pages'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'formula-pages',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      const pages: [string, string[]][] = []
+      for (const name of (await readdir(path.join(REPO_ROOT, 'Concepts'))).sort()) {
+        if (!name.endsWith('.md')) continue
+        const markdown = await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8')
+        pages.push([name.slice(0, -3), conceptFormulas(markdown).map(f => f.tex)])
+      }
+      return `export default ${JSON.stringify(sharedFormulaPages(pages))}`
     },
   }
 }
@@ -1497,7 +1520,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

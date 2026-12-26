@@ -474,7 +474,7 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
 
         {/* The same row on both faces, so the card doesn't jump as it turns. */}
         <div className="flex items-center gap-2.5">
-          <span className="min-w-0 flex-1 break-words text-2xl font-bold leading-tight">{current.name}</span>
+          <span data-focus-title={current.name} className="min-w-0 flex-1 break-words text-2xl font-bold leading-tight">{current.name}</span>
           <span className={cn('flex shrink-0 items-center gap-2.5', quiet && 'opacity-25 transition-opacity duration-300')}>
             {isCompleted && <CheckMark className="h-6 w-6 shrink-0 text-foreground" label="Completed" />}
             <LevelSquare state={level} size="md" today={inPlan(current.name)} />

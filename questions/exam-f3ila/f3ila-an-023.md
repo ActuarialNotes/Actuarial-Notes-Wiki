@@ -17,7 +17,7 @@ verification:
   last_checked_by: agent:validate-chk-f3ila
   content_hash: sha256:59b6abc2980a120e6c6bf6bf9106873031b798f4297e78bdc97ebd9495a912a1
   sources:
-    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, section 52, p.454, real rate of interest, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://departments.central.edu/actsci/files/2011/08/Exam_FM_Study_GuideFinan.pdf"
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, section 52, p.454, real rate of interest, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/f3ila-an-023.md

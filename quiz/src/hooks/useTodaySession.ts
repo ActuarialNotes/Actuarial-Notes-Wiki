@@ -35,6 +35,7 @@ import {
   learnCandidates,
   lengthFor,
   lengthFromStored,
+  missesInBank,
   planBudget,
   readSession,
   reviewCandidates,
@@ -215,6 +216,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     () => (examLabel ? questions.filter(q => q.exam === examLabel && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)) : []),
     [questions, examLabel],
   )
+  const bankIds = useMemo(() => new Set(examQuestions.map(q => q.id)), [examQuestions])
   const secondsEach = useMemo(() => {
     if (!pace || pace.per !== 'point' || examQuestions.length === 0) return secondsPerQuestion(pace)
     const total = examQuestions.reduce((n, q) => n + pointsForPace(q.points, pace), 0)
@@ -293,7 +295,15 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // already built today keeps the credit it was built with: work done since is
   // read against the session itself.
   const key = examKey ? sessionKey(userId, examKey) : null
-  const [stored, setStored] = useState<StoredSession | null>(() => (key ? readStoredSession(key) : null))
+  // The session is held with the exam it is for, and swapped during the render
+  // that changes exam. In an effect it would be a commit late, and the build
+  // effect below would save the last exam's session, misses and all, as this
+  // one's whenever this exam's bank is already here.
+  const [held, setHeld] = useState(() => ({ key, stored: key ? readStoredSession(key) : null, empty: false }))
+  if (held.key !== key) setHeld({ key, stored: key ? readStoredSession(key) : null, empty: false })
+  const { stored, empty } = held
+  const setStored = useCallback((next: StoredSession | null) => setHeld(h => ({ ...h, stored: next })), [])
+  const setEmpty = useCallback((next: boolean) => setHeld(h => ({ ...h, empty: next })), [])
   const credit = useMemo<SessionCredit | null>(() => {
     const kept = key ? readStoredSession(key) : null
     if (kept?.day === today) return kept.credit ?? null
@@ -446,12 +456,6 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     }), [sized, planTotal, supply, credit, today])
 
   // ── Today's session, frozen ───────────────────────────────────────────────
-  const [empty, setEmpty] = useState(false)
-  useEffect(() => {
-    setStored(key ? readStoredSession(key) : null)
-    setEmpty(false)
-  }, [key])
-
   const ready = !!key && !!syllabus && !loading && !mistakesLoading && !attemptsLoading
   const build = useCallback((forChoice: SessionChoice) => {
     if (!key) return
@@ -468,23 +472,30 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     setEmpty(false)
     setStored(next)
     try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* private window */ }
-  }, [key, today, sized, supply, credit, planTotal])
+  }, [key, today, sized, supply, credit, planTotal, setStored, setEmpty])
 
   useEffect(() => {
     if (!ready || empty) return
     if (!sessionIsCurrent(stored, today, choice, planTotal !== null)) { build(choice); return }
     if (!key || quizzable.size === 0) return
+    if (!missesInBank(stored, bankIds)) {
+      // Another exam's session, saved under this one: drop it, its credit
+      // included, and the next pass builds this exam's own.
+      try { localStorage.removeItem(key) } catch { /* private window */ }
+      setStored(null)
+      return
+    }
     const kept = askableSession(stored, name => quizzable.has(name.toLowerCase()))
     if (kept === stored) return
     if (sessionIsEmpty(kept)) { build(choice); return }
     setStored(kept)
     try { localStorage.setItem(key, JSON.stringify(kept)) } catch { /* private window */ }
-  }, [ready, empty, stored, today, choice, build, planTotal, key, quizzable])
+  }, [ready, empty, stored, today, choice, build, planTotal, key, quizzable, bankIds, setStored])
 
   const setMinutes = useCallback((next: SessionChoice, everyDay: boolean) => {
     setEmpty(false)
     saveLength(withLength(length, next, today, everyDay), everyDay)
-  }, [length, today, saveLength])
+  }, [length, today, saveLength, setEmpty])
 
   const planCredited = !!plan && choice === PLAN_LENGTH && !!stored?.credit
 
@@ -635,7 +646,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     const next: StoredSession = { ...stored, wrapped: true }
     setStored(next)
     try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* private window */ }
-  }, [key, stored, view])
+  }, [key, stored, view, setStored])
 
   const missedToday = useMemo(
     () => mistakes.filter(m => localDayKey(new Date(m.answeredAt)) === today).map(m => m.question.id),

@@ -4,6 +4,7 @@ import {
   DEFAULT_SESSION_LENGTH,
   PLAN_LENGTH,
   askableSession,
+  missesInBank,
   planBudget,
   sessionMinutes,
   buildCreditedSession,
@@ -563,5 +564,19 @@ describe('askableSession', () => {
 
   it('is the session itself when every concept can be asked', () => {
     expect(askableSession(session, () => true)).toBe(session)
+  })
+})
+
+describe('missesInBank', () => {
+  const session = buildSession('2026-12-26', 25, 25, 4, { mistakes: ['p-008', 'p-012'], learn: [], review: ['Trend'] })
+
+  it("tells another exam's misses from this exam's own", () => {
+    expect(session.fix.length).toBeGreaterThan(0)
+    expect(missesInBank(session, new Set(['p-008', 'p-012', 'p-020']))).toBe(true)
+    expect(missesInBank(session, new Set(['f1pc-an-001']))).toBe(false)
+  })
+
+  it('has nothing to object to in a session with no misses', () => {
+    expect(missesInBank({ ...session, fix: [] }, new Set(['f1pc-an-001']))).toBe(true)
   })
 })

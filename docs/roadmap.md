@@ -496,7 +496,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   | 7 | Strip names first | A script in the skill that removes claimant details on the consultant’s side before a tool sees the file | S |
   | | **Reserving** | | |
   | 8 | Diagnostics in one call | Paid to reported, closed to reported, average case and calendar-year effects | M |
-  | 9 | Actual against expected | What should have emerged since the last valuation, beside what did. Extends *Expected Emergence* (`actuarial-tools.md` §4.1, Phase 3) | S |
+  | 9 | Actual against expected | What should have emerged since the last valuation, beside what did. Extends *Expected Emergence* (`actuarial-tools.md` §4.2, Phase 3) | S |
   | 10 | Weight the methods | Takes the weights by year, returns the selected ultimates and records the reasons | S |
   | | **Pricing and reinsurance** | | |
   | 11 | Rate dislocation | How many policyholders get each size of change, before and after a cap | M |

@@ -1,8 +1,8 @@
 // An exam's formula sheet (docs/formula-sheet.md): `/wiki/formulas/<exam
 // page>`, a row at the foot of the exam's study guide. Free, and open to a
 // visitor. What is on it is `lib/formulaSheet.ts`, read off the bundled
-// concept pages; printing is the browser's own dialog, over
-// `FormulaPrintSheet`.
+// concept pages; its PDF is made here (`lib/formulaPdf.ts`) and read in the
+// app's own viewer.
 
 import { useEffect, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -20,7 +20,9 @@ import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { openConceptOverlay, useConceptPopup } from '@/hooks/useConceptPopup'
-import { trackFormulaSheetPrinted } from '@/lib/analytics'
+import { useCopyCountry } from '@/hooks/useCopyCountry'
+import { openPdfReader } from '@/hooks/usePdfReader'
+import { trackFormulaSheetPdfOpened } from '@/lib/analytics'
 import { examProgressKeyFromFile } from '@/lib/examMenu'
 import { parseExamPage } from '@/lib/examPage'
 import {
@@ -47,6 +49,9 @@ const EMPTY: Record<SheetShow, string> = {
   learn: 'You know every formula on this sheet.',
 }
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+
+/** The PDF made last: dropped when the next one is made, since the reader outlives this page. */
+let lastPdf: string | null = null
 
 export default function FormulaSheet() {
   const { slug = '' } = useParams()
@@ -84,22 +89,42 @@ export default function FormulaSheet() {
   const [openName, setOpenName] = useState<string | null | undefined>(undefined)
   const showing = openName === null ? null : picked.find(o => o.name === openName)?.name ?? picked[0]?.name
 
-  // The paper is typeset when it is first asked for: by the button, or by the
-  // browser's own Print.
-  const [paper, setPaper] = useState<'none' | 'printing' | 'ready'>('none')
+  // The paper is typeset when it is first asked for: by the button, whose PDF
+  // is read from it, or by the browser's own Print.
+  const [paper, setPaper] = useState<HTMLElement | 'none' | 'typesetting'>('none')
+  const [opening, setOpening] = useState(false)
+  const [country] = useCopyCountry()
   useEffect(() => {
     document.body.classList.add('prints-formula-sheet')
-    const before = () => flushSync(() => setPaper(p => (p === 'none' ? 'ready' : p)))
+    const before = () => flushSync(() => setPaper(p => (p === 'none' ? 'typesetting' : p)))
     window.addEventListener('beforeprint', before)
     return () => {
       document.body.classList.remove('prints-formula-sheet')
       window.removeEventListener('beforeprint', before)
     }
   }, [])
-  const print = () => {
-    trackFormulaSheetPrinted({ exam: examProgressKeyFromFile(file), show: choice.show, length: choice.length, formulas: countFormulas(picked) })
-    if (paper === 'none') setPaper('printing')
-    else window.print()
+  const title = `${exam} formula sheet`
+  const chosen = choice.show === 'all' ? LENGTH_LABEL[choice.length] : `${SHOW_LABEL[choice.show]} · ${LENGTH_LABEL[choice.length]}`
+  const makePdf = async (sheet: HTMLElement) => {
+    try {
+      const { makeFormulaPdf, paperFor } = await import('@/lib/formulaPdf')
+      const pdf = await makeFormulaPdf({ sheet, title, choice: chosen, paper: paperFor(country) })
+      if (lastPdf) URL.revokeObjectURL(lastPdf)
+      lastPdf = URL.createObjectURL(pdf)
+      openPdfReader({ url: lastPdf, title: 'Formula sheet', subtitle: `${exam} · ${chosen}`, fileName: `${title}.pdf` })
+    } catch (err) {
+      // A font or the PDF code didn't load: the browser can still print it.
+      console.error('Formula sheet PDF failed', err)
+      window.print()
+    } finally {
+      setOpening(false)
+    }
+  }
+  const openPdf = () => {
+    trackFormulaSheetPdfOpened({ exam: examProgressKeyFromFile(file), show: choice.show, length: choice.length, formulas: countFormulas(picked) })
+    setOpening(true)
+    if (paper instanceof HTMLElement && paper.isConnected) void makePdf(paper)
+    else setPaper('typesetting')
   }
   const popupOpen = useConceptPopup(s => s.open)
 
@@ -185,19 +210,18 @@ export default function FormulaSheet() {
       </div>
       {sheet && sheet.objectives.length > 0 && (
         <StickyFoot innerClassName="max-w-2xl" testId="formula-foot">
-          <Button size="main" onClick={print} disabled={picked.length === 0} data-testid="formula-print-button">Print or save as PDF</Button>
+          <Button size="main" onClick={openPdf} disabled={picked.length === 0 || opening} aria-busy={opening} data-testid="formula-pdf-button">{opening ? 'Opening PDF…' : 'Open PDF'}</Button>
         </StickyFoot>
       )}
       {paper !== 'none' && picked.length > 0 && (
         <FormulaPrintSheet
-          title={`${exam} formula sheet`}
-          choice={choice.show === 'all' ? LENGTH_LABEL[choice.length] : `${SHOW_LABEL[choice.show]} · ${LENGTH_LABEL[choice.length]}`}
+          title={title}
+          choice={chosen}
           objectives={picked}
           leftOff={sheet?.leftOff ?? []}
-          onReady={() => {
-            if (paper !== 'printing') return
-            setPaper('ready')
-            window.print()
+          onReady={el => {
+            setPaper(el)
+            if (opening && paper === 'typesetting') void makePdf(el)
           }}
         />
       )}

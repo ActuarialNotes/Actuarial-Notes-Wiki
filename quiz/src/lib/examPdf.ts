@@ -123,13 +123,18 @@ export function examPdfEndpoint(): string {
   return import.meta.env.VITE_EXAM_PDF_URL || '/api/exam-pdf'
 }
 
+/** A PDF the app made itself (the formula sheet): already here, so nothing is proxied. */
+const isLocalPdf = (url: string) => url.startsWith('blob:')
+
 /** Where the viewer reads the document's bytes from. */
 export function pdfProxyUrl(sourceUrl: string): string {
+  if (isLocalPdf(sourceUrl)) return sourceUrl
   return `${examPdfEndpoint()}?url=${encodeURIComponent(sourceUrl)}`
 }
 
 /** The same file, served as an attachment so the browser saves it. */
 export function pdfDownloadUrl(sourceUrl: string): string {
+  if (isLocalPdf(sourceUrl)) return sourceUrl
   return `${examPdfEndpoint()}?url=${encodeURIComponent(sourceUrl)}&download=1`
 }
 

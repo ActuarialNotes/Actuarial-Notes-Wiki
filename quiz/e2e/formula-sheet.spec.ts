@@ -1,8 +1,10 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect } from './test'
 import { studying } from './fixtures/visitor'
 
 // An exam's formula sheet (docs/formula-sheet.md): opened from the study
-// guide's foot, signed out, filtered, and printed as the sheet alone.
+// guide's foot, signed out, filtered, opened as a PDF in the app's
+// viewer, and printed as the sheet alone.
 const EXAM = '/wiki/exam/Exam+P-1+(SOA)'
 
 test('the study guide leads to its formula sheet, which opens on Main formulas', async ({ page }) => {
@@ -27,7 +29,7 @@ test('the study guide leads to its formula sheet, which opens on Main formulas',
   // A new reader knows nothing yet.
   await page.getByRole('radio', { name: /^Know,/ }).click()
   await expect(page.getByText('No concepts at Level 2 yet.')).toBeVisible()
-  await expect(page.getByTestId('formula-print-button')).toBeDisabled()
+  await expect(page.getByTestId('formula-pdf-button')).toBeDisabled()
 
   await page.getByTestId('formula-back').click()
   await expect(page.getByTestId('exam-page')).toBeVisible()
@@ -59,13 +61,40 @@ test("Know and Don't know yet split at Level 2, and a concept opens in the reade
   await expect(page).toHaveURL(/\/wiki\/formulas\//)
 })
 
-test('prints the sheet alone, every page of it', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' })
+test('Open PDF reads the sheet in the PDF viewer, which downloads it', async ({ page }) => {
   await page.addInitScript(() => { window.print = () => { document.documentElement.dataset.printed = '1' } })
+  await page.goto('/wiki/formulas/Exam+FM-2+(SOA)')
+  await page.getByRole('radio', { name: 'All formulas', exact: true }).click()
+  await page.getByTestId('formula-pdf-button').click()
+
+  const reader = page.getByRole('complementary', { name: 'Formula sheet, Exam FM · All formulas' })
+  await expect(reader).toBeVisible()
+  await expect(reader.getByLabel('Page 1', { exact: true })).toBeVisible()
+  // The browser's print dialog is only what is left when the PDF can't be made.
+  await expect(page.locator('html')).not.toHaveAttribute('data-printed', '1')
+
+  const [download] = await Promise.all([page.waitForEvent('download'), reader.getByRole('link', { name: 'Download PDF' }).click()])
+  expect(download.suggestedFilename()).toBe('Exam FM formula sheet.pdf')
+  const pdf = (await readFile(await download.path())).toString('latin1')
+  expect(pdf.startsWith('%PDF-')).toBe(true)
+  expect(pdf).toContain('KaTeX_Math-Italic')
+  const pages = Number(/\/Count (\d+)/.exec(pdf)?.[1] ?? 0)
+  expect(pages).toBeGreaterThan(3)
+  expect(pages).toBeLessThan(10)
+
+  // Another choice is another PDF.
+  await reader.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByRole('radio', { name: 'Main formulas' }).click()
+  await page.getByTestId('formula-pdf-button').click()
+  await expect(page.getByRole('complementary', { name: 'Formula sheet, Exam FM · Main formulas' })).toBeVisible()
+})
+
+test("the browser's own Print prints the sheet alone, every page of it", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/wiki/formulas/Exam+P-1+(SOA)')
   await page.getByRole('radio', { name: 'All formulas', exact: true }).click()
-  await page.getByTestId('formula-print-button').click()
-  await expect(page.locator('html')).toHaveAttribute('data-printed', '1')
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')))
+  await expect(page.locator('.formula-print-tex').first()).toBeAttached()
 
   // Nothing is wider than its column.
   const wide = await page.locator('.formula-print-tex').evaluateAll(boxes =>

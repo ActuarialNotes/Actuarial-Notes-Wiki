@@ -819,9 +819,10 @@ before touching that area**:
   named `craft*`, `conceptCraft` or `conceptGraph`.
 - `docs/formula-sheet.md` — an exam's **Formula sheet** (`/wiki/formulas/<exam page>`, lazy, free; a
   row at the foot of the exam page): every formula box of its concept pages in syllabus order, All /
-  Know (Level 2 up) / Don't know yet, Main formulas (the default) or All formulas, and printed or
-  saved as a PDF. Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
-  `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: two traps are there.
+  Know (Level 2 up) / Don't know yet, Main formulas (the default) or All formulas. **Open PDF**
+  makes the PDF in the browser (`lib/formulaPdf.ts`, read off the sheet the browser typeset) and opens it in the
+  app's PDF viewer, which downloads it. Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
+  `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: the traps are there.
 - `docs/knowledge-graph.md` — **the knowledge graph** (`/wiki/graph`, lazy; a row under Resources on
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen

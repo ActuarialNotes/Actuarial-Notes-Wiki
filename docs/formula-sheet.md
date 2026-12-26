@@ -1,7 +1,7 @@
 # Formula sheet
 
 Roadmap L27, built 2026-12-25. One exam's formulas in syllabus order, narrowed to the ones the
-reader knows or doesn't know yet, and printed or saved as a PDF. At `/wiki/formulas/<exam page>`,
+reader knows or doesn't know yet, and opened as a PDF in the app's own viewer, which downloads it. At `/wiki/formulas/<exam page>`,
 opened from the **Formula sheet** row at the foot of the exam's study guide. Free, and open to a
 visitor.
 
@@ -9,9 +9,10 @@ visitor.
 |---|---|
 | What is on the sheet, the filters, the remembered choice | `quiz/src/lib/formulaSheet.ts` (pure, tested) |
 | The screen | `quiz/src/pages/wiki/FormulaSheet.tsx` (lazy) |
-| The paper | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
+| The paper, typeset off screen | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
+| The PDF | `quiz/src/lib/formulaPdf.ts` (fetched by the button) |
 | The row on the exam page | `quiz/src/pages/wiki/WikiExam.tsx`, its count from `virtual:formula-counts` (worked out by the build) |
-| Tests | `formulaSheet.test.ts`, `formulaSheetVault.test.ts` (every formula of every exam typesets), `e2e/formula-sheet.spec.ts` |
+| Tests | `formulaSheet.test.ts`, `formulaPdf.test.ts`, `formulaSheetVault.test.ts` (every formula of every exam typesets, in shapes the PDF can draw), `e2e/formula-sheet.spec.ts` |
 
 ## What is on it
 
@@ -41,11 +42,28 @@ Both are remembered in the browser (`formula-sheet:choice`).
   *Mean and variance* section (`isMainSection`). It is a rule about where a formula sits, so there
   is no list to keep. The sheet opens on Main (decided 2026-12-25).
 
+## The PDF
+
+**Open PDF** makes the PDF in the browser and opens it in the app's PDF viewer
+(`components/PdfViewerPanel.tsx`), whose Download button saves it as `Exam FM formula sheet.pdf`
+(2026-12-26; it was the browser's print dialog). `lib/formulaPdf.ts` copies the sheet the browser
+has already typeset off screen: each word at its place in KaTeX's own fonts, each rule, each root
+sign and brace as its path. The text is real text. It is black on white in either theme, three
+columns, Letter or A4 by the reader's country, with the learning objectives as bookmarks, which
+the viewer's page bar is cut at.
+
+- Off screen the sheet is drawn at ten times its printed size (`--fp`, `SCREEN_SCALE`): a browser
+  rounds a font's height and a rule's thickness to whole pixels, which shows at 8pt. Change the two
+  together.
+- A path command KaTeX doesn't use today makes `parsePath` throw rather than draw a wrong shape;
+  `formulaSheetVault.test.ts` runs it over every formula.
+- If the PDF can't be made (a font didn't load), the button opens the browser's print dialog.
+- The document is a `blob:` URL, which `lib/examPdf.ts` hands through without the proxy.
+
 ## Printing
 
-**Print or save as PDF** is `window.print()`. The paper hangs off `<body>` beside the app, and
-`@media print` drops the app, so the browser's own Print gives the same sheet. It is black on white
-in either theme, three columns, on the reader's own paper size. Two traps:
+The paper hangs off `<body>` beside the app, and `@media print` drops the app, so the browser's own
+Print on this page gives the sheet alone. Two traps:
 
 - The columns are on an inner box. On the body itself, Chromium prints one page and silently drops
   the rest.

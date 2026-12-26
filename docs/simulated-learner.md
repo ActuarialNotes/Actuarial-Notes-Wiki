@@ -219,6 +219,12 @@ code as before; the places it finds are added to the requirement (`merge_relocat
 marked `relocated: <run>`), and its statement, status and any resolution stay. About half a cent a
 question. What it can't place is left open for a `resolve`, a link, or a fix to the page.
 
+CI keeps it from happening unseen: `answerability_lib.py guard --base <ref>` (the quote guard, in
+`content-validation.yml`) reads every study page a change touches as it was at the merge-base and as
+it is now, and fails on a requirement a quote held before and none holds after. It reads the record
+as the change leaves it, so `relocate --apply` (or `resolve`, or `not-required`) in the same PR
+clears it, and `lost` records a quote taken off on purpose; G8 still counts that item open.
+
 `PageIndex`, the quote matcher, lives in `answerability_lib.py`, so the gate reads a quote exactly
 as the check accepted it.
 

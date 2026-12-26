@@ -27,6 +27,7 @@ on:
     paths:
       - 'questions/**'
       - 'Concepts/**'
+      - 'Guides/**'
       - 'Resources/**'
       - 'Exam *.md'
       - '* (SOA).md'
@@ -50,6 +51,7 @@ on:
     paths:
       - 'questions/**'
       - 'Concepts/**'
+      - 'Guides/**'
       - 'Resources/**'
       - 'Exam *.md'
       - '* (SOA).md'
@@ -94,6 +96,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The quote guard reads each changed page as it was at the merge-base.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -125,6 +130,16 @@ jobs:
           else
             python3 scripts/publication_readiness.py --hold
           fi
+
+      # The quote guard (docs/content-plan.md, Phase R step 2; §1.2 rule 13): a
+      # change that takes a quoted passage off a study page fails unless the
+      # answerability record still holds that item after it: `relocate --apply`,
+      # `resolve`, `not-required`, or `lost` for a quote taken off on purpose.
+      - name: Quotes stay on their pages
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: python3 scripts/answerability_lib.py guard --base "$BASE"
 
   resources:
     name: lint resource pages

@@ -698,23 +698,18 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   below and in Phase 4); Exam 6I has three CAS sample workbooks; each of the 23 FSA courses has
   the SOA's curated set of past questions and up to three released sittings; the CIA posts 27
   papers for its Capstone and F1 to F3 exams. Its decisions D32 to D37 are the maintainer's.
-  Step 0 is built (28 Nov) except the workbook reader: `scripts/question_sources.json` (every
-  appendix address with its page, date and sha256) and the `exam-6u` bank's wiring. Step 1's
-  pilot, Spring 2017, is converted (27 questions, `cas6u-2017s-q1`–`q27`, Q1 `off_syllabus`),
-  accepted on 29 Nov with D32 to D37's defaults. Fall 2019 is converted (27 questions,
-  `cas6u-2019f-q1`–`q27`, Q1 `off_syllabus`, unverified), and Spring 2019 (24 questions,
-  `cas6u-2019s-q1`–`q24`, Q1 `off_syllabus`, unverified) and Fall 2018 (26 questions,
-  `cas6u-2018f-q1`–`q26`) and Spring 2018 (27 questions, `cas6u-2018s-q1`–`q27`, unverified).
-  Fall 2019 and Fall 2018 are fact checked (47 verified; the rest resolved and stale until
-  re-read). Fall 2017 is converted (28 questions, `cas6u-2017f-q1`–`q28`, Q2 `off_syllabus`,
-  unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next:
-  285 of 372 are read, and the rest is **paused** (22 Dec) so that conversion comes first.
-  **Step 3's curated sets are converted for all 23 FSA courses (22 Dec): 1,315 questions**, all
-  unverified; the table of concepts covered is in that doc. Left: the check of each bank against
-  its set (B5) and the concepts with fewer than three questions. **The new-code sittings are
-  converted too (22 Dec): 451 questions** from the 62 papers of November 2025 to July 2026, unverified.
-- **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
-  PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
+  **Status, 26 Dec: every step of it is converted**: 6U's fourteen papers (376 questions), the CAS's 6I
+  samples and practice items, Exam 6C's Fall 2012 paper, the 23 FSA courses' curated sets (1,315) and
+  sittings to July 2026 (451), and the CIA's papers, 140 of whose questions have no published answer. All are fact
+  checked but **70 CAS questions**: Exam 6C's 48, and the practice items of Exams 5 (8), 7 (3), 8 (5) and 9 (6).
+  That check is **on hold** at the maintainer's request (26 Dec); for Exams 5, 7 and 9 it stands between them and G7.
+  **What else could be converted** was searched for on 26 Dec (that doc's Step 6), nothing converted yet: the CIA's
+  March 2026 Capstone (8 questions), 21 papers of the exams MAS-I replaced (S, ST, LC and 3L, up to 575), Exam 5's
+  Spring 2018 make-up (26), five integrative questions, and Exam PA's tasks. **Next:** Spring 2017 Exam S as MAS-I's pilot,
+  then the rest of those papers, then Exam PA (D61, D62); Exam C and STAM are skipped (D63). Papers
+  the SOA sat in October and November 2026 wait on their solutions.
+- **Vault-written banks** — every beta exam with a bank now passes G6. PCPA's and
+  6U's are done (23 and 25 Dec). What is written from here goes through the `question-writer` skill, each question checked
   by a different agent from its writer.
 - **SOA published material** — where the SOA publishes sample questions or past written-answer
   papers for an ASA prelim (Phase 3 lists which, from the SOA's own pages), convert them with `soa-exam-converter` (Phase 3), never retyped.
@@ -1325,6 +1320,7 @@ build with the default until the decision is made.
 | D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled. Every exam needs questions, PCPA included (corrected the same day) |
 | D54 | — (new, 22 Dec) | May an exam count another exam's questions on the same concept? | ✅ settled 22 Dec 2026 by the maintainer: **yes, from a reviewed list per exam**. Needs an app change, not built |
 | D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again. Decided again 26 Dec 2026: **Phase R next** |
+| D61–D63 | — (new, 26 Dec) | The second search: convert Exams S, ST, LC and 3L for MAS-I; Exam PA's tasks; the retired Exam C and STAM sets | ✅ settled 26 Dec 2026 by the maintainer: **yes**, Spring 2017 Exam S as the pilot; **yes**, after that pilot; **no**, skipped (`docs/question-sources.md` §4) |
 | — | verification plan §7.5 | Write missing reading pages before their concepts' packets | ✅ settled: write them first (6U's and Exam 8's were) |
 | — | Exam 9 campaign (A.4) | Its three held questions | ✅ settled 18 Oct 2026: **2013 Q15** gets a note naming the two assumptions its key rests on (no investment income on capital; losses at year end), then a re-pass; **2014 Q16b** keeps CAS's ranking (the CDO² tranche safest) with a note that CAS accepted any ranking with a valid explanation, then a re-pass; ***Prepayment Risk*** is cut back to the outline's words; `cas9-an-009` was to be replaced by a C5 question on Panning or CJS, but that would leave *Prepayment Risk* with no served question (G6), so the maintainer kept it, noted as outside the readings |
 | — | CAS plan D6 | Frameworks only The Institutes' course states | ✅ settled 11 Oct 2026: rewritten to open sources (Appendix A.2.6) |

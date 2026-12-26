@@ -21,8 +21,8 @@ async function twoSkills(page: Page, record: Record<string, unknown> = {}) {
  * The test's own clock, with a frame every 240 ms: a sprint counts at most
  * 250 ms a frame, and 90 seconds of 60 a second is slow to simulate.
  */
-async function ownClock(page: Page) {
-  await page.clock.install()
+async function ownClock(page: Page, time?: string) {
+  await page.clock.install(time ? { time } : undefined)
   await page.addInitScript(() => {
     window.requestAnimationFrame = cb => window.setTimeout(() => cb(performance.now()), 240)
     window.cancelAnimationFrame = id => window.clearTimeout(id)
@@ -97,6 +97,23 @@ test.describe('Sprints', () => {
     await page.goto('/')
     await expect(page.getByTestId('practice-last-sprint')).toContainText('Last sprint · Today')
     await expect(page.getByTestId('practice-last-sprint')).toContainText('6 right')
+  })
+
+  test('the streak popup’s week ticks every day the streak counts', async ({ page }) => {
+    // A Saturday, on a streak begun on Monday with Thursday kept by a freeze.
+    await ownClock(page, '2026-12-26T12:00:00')
+    await twoSkills(page)
+    await page.addInitScript(() => {
+      localStorage.setItem('actuarial_streak_state', JSON.stringify({ currentStreak: 4, longestStreak: 4, lastActiveDay: '2026-12-25', freezes: 1 }))
+      localStorage.setItem('actuarial_streak_frozen_days', JSON.stringify(['2026-12-24']))
+    })
+    await page.goto('/practice/sprints')
+    await page.getByRole('button', { name: 'Start sprint' }).click()
+    for (let i = 0; i < 5; i++) await answerRight(page)
+    await page.clock.runFor(95_000)
+    const popup = page.getByRole('dialog', { name: '5 day streak' })
+    await expect(popup.getByRole('list', { name: 'This week: 5 days studied' })).toBeVisible()
+    await expect(popup.getByRole('listitem', { name: 'Thu, Dec 24, kept by a streak freeze' })).toBeVisible()
   })
 
   test('a right answer’s popup, and the formula from it and while answering', async ({ page }) => {

@@ -567,10 +567,9 @@ before touching that area**:
   `quiz/src/lib/emailTemplate.test.ts`); Supabase Auth's two are its output in `supabase/templates/`,
   set in the auth settings by hand. Read before writing an email, a recorded line or a new
   kind of message.
-- `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
-  word (true to the code or the source, one name per thing, no code words, say it once, and the
-  table of tells to cut), written from the UI copy review (`docs/ui-copy-review.md`). Every
-  writing skill links to it; the app's glossary and decisions log are in the `app-copy` skill.
+- `docs/writing-style.md` — **writing for readers**, one page: wordings the maintainer chose beside
+  the ones turned down, then a few rules. Conversational in the app, precise on concept pages. The
+  app's glossary and decisions log are in the `app-copy` skill.
 - `docs/design-review.md` — **the design review and the redesign in progress** (roadmap X11): the
   whole app held to the Laws of UX, 19 findings, and the proposal being built in five phases —
   four places in the order of the path (Today, Learn, Practice, Apply), one exam in focus, a next
@@ -2977,12 +2976,10 @@ first-paint bundle). Populating the corpus more deeply is the next phase.
 - Prefer editing/extending existing `lib/` modules and hooks over introducing new
   abstractions; the codebase favors small, pure, well-tested utility functions.
 - **Every word a reader sees follows `docs/writing-style.md`**: app screens, emails, edge-function
-  errors, the AI connector's descriptions, Fact Check findings, and the vault's own prose. Check
-  each sentence against what the code or the source does, use the app's nouns as the `app-copy`
-  skill's glossary spells them (Store, Today's Study Plan, Practice Exam, Level 1–3, Collect…),
-  and cut the tells it lists (em-dash hinges, rules of three, closing aphorisms, exclamation marks,
-  "No more X", things acting like people). For any UI string, use the `app-copy` skill; its
-  decisions log outranks everything. `quiz/src/lib/copyGuard.test.ts` fails a build on the
+  errors, the AI connector's descriptions, Fact Check findings, and the vault's own prose. Read its
+  examples first. In the app, say the one thing the reader needs the way you'd say it aloud, then
+  check it's true; leave conditions out rather than fitting them in. For any UI string, use the
+  `app-copy` skill; its decisions log outranks everything. `quiz/src/lib/copyGuard.test.ts` fails a build on the
   mechanical tells and holds UI em-dash hinges to a ceiling that only goes down.
 - AI is used for content organization, code, and review — but the README is explicit that
   no wiki content is published 100% AI-written without human review. Keep that in mind if

@@ -1,178 +1,79 @@
 # Writing for readers
 
-The one set of rules for every word a person reads from this project: the app's screens,
-its emails and server errors, the AI connector's descriptions, Fact Check findings, and
-the vault's own prose (concept pages, explanations, resource pages, guides). It was written
-from the UI copy review (`docs/ui-copy-review.md`, 2026-11-08) and the maintainer's
-decisions on it.
+How every word a person reads from this project should sound: the app's screens, its emails
+and errors, the AI connector's descriptions, Fact Check findings, and the vault's own prose.
+Text transcribed from someone else (a past paper, a syllabus, a seller's page) is copied as
+written and is outside this page.
 
-Each skill that writes for readers points here and adds only what is particular to its kind
-of text. App copy has its own skill, `.claude/skills/app-copy/`, which holds the glossary of
-the app's nouns and **the decisions log; that log outranks this page** when the two disagree.
-Text transcribed from someone else (a past paper, a syllabus, a seller's page, a review) is
-copied as written and is outside these rules.
+Read the examples first. They matter more than the rules, and a draft that follows every rule
+but doesn't sound like them is wrong. `app-copy` holds the app's nouns and the decisions log,
+which wins where the two disagree.
 
-## The voice and its tone
+## Two ways of writing
 
-One person who knows the material, talking to a candidate across a desk: plain, specific,
-a little dry, never selling harder than the thing deserves. Short, ordinary words ("use",
-not "leverage"); contractions are fine; vary the rhythm, since three sentences of one length
-and shape read as generated; and it is allowed to be modest.
+**In the app, talk.** Screens, emails, notices and help are one person explaining something to
+a candidate across a desk. Leave out whatever the reader doesn't need right now.
 
-It speaks to the reader directly: "you" is the subject wherever it can be, and "we" is what
-Actuarial Notes did.
+**On a concept page, be precise.** It reads like a good textbook: the defined terms, the exact
+relationship, complete sentences. Don't make it chatty. This rests on one choice, the last row
+below; question explanations and resource pages follow it until the maintainer says otherwise.
 
-The voice never changes. The **tone** moves with what the reader is doing, as Mailchimp's
-and Material's guides set it ([Sources](#sources)):
+## What it sounds like
 
-| Where | Tone |
-|---|---|
-| Errors, warnings, anything about money or data | Flat and exact: what happened, what to do. No warmth that delays the fix |
-| Controls, captions, empty states | As few words as do the job |
-| Explanations, guides, concept pages | Patient; a term explained the first time it appears, even for specialists |
-| The Upgrade page and other Pro offers | The same voice, a little warmer, still only facts the code supports (`app-copy`, "Selling Pro") |
-| Inside a game | The game's own words and figures (Shapes, below) |
+The maintainer chose these blind, each against the other wording of the same thing
+(2026-12-26).
 
-## Rules for all reader-facing text
-
-1. **Every sentence is a claim. Check it.** Before keeping or writing a sentence, check it
-   against the code, the source or the data. Copy that promises more than the thing does
-   breaks the vault's first rule, nothing invented. A tooltip describes what happens, not
-   what was planned.
-2. **Never hand-type a list of what is covered.** Lists of exams, features and counts go
-   stale. Derive them (`examStatus`, `scripts/exam_catalog.json`, the constants), or leave
-   them out.
-3. **One thing, one name.** Use the app's nouns exactly as the glossary in `app-copy` spells
-   them. A synonym makes the reader wonder whether it is a second thing.
-4. **No code words.** Gate and engine vocabulary ("reach", "tagged", "cycle", "the engine",
-   a tool's call name, a field key, an environment variable) never reaches a reader.
-5. **Things don't act like people.** A quiz doesn't "live" in a browser, progress doesn't
-   "come with you", a catalogue doesn't "carry" a document, a boss isn't "using" anything.
-   Say what is stored, where, and what the reader can do about it.
-6. **The reader's things are theirs.** Say "your results", not "this quiz". Talk to the
-   reader, not about the system.
-7. **Say it once.** One sentence that states the fact does the job. Don't follow it with a
-   second sentence that says the same thing with more feeling, and don't repeat a notice
-   elsewhere on the same screen or page.
-8. **Concrete over abstract.** Use a number, a name, a thing on screen. "Under the real 1,250-word
-   limit" beats "under realistic exam conditions". Define a number by what 100% means.
-9. **A status word is never bare.** "Beta", "In Development" and the like get their plain
-   meaning beside them, on screen, not only in a hover tooltip (the app is read on phones).
-10. **Not "mastered".** The app's levels are New, Level 1, Level 2, Level 3 and Forgotten.
-    Use them.
-11. **A line that doesn't apply to this reader is removed, not reworded.**
-12. **Start from the reader's words.** Before writing a benefit, a heading or a help line,
-    look for how candidates themselves say it (r/actuary posts, reviews, a reader's report)
-    and use their words where they are true of the app. Their question is the heading; our
-    feature name is the answer.
-13. **British spelling**, as the app is written: levelled, personalised. Two exceptions, both
-    as most often written in Canada: **practice**, with a *c* as noun and verb (practice,
-    practiced, practicing; decided 2026-11-15), and **analyze** (analyze, analyzed,
-    analyzing; decided 2026-11-29).
-14. **When you explain a rule, tell the reader what they can do.** Make "you" the subject, not
-    the rule, the score or "it". "You can only go up one level a day" beats "a concept moves up
-    one level a day at most". The same goes for news and status: "You have 30 days until Exam P"
-    beats "Exam P is 30 days away" (the maintainer, 2026-12-22; `docs/communications.md` §4.3).
-15. **Answer first, then the reason.** The title or first sentence is what the reader wanted to
-    know ("Ratemaking can reach Level 2 tomorrow"). A title that repeats their question ("Why
-    Ratemaking won't level up") makes them read on for it.
-16. **One condition a sentence.** Being exact (rule 1) doesn't mean fitting every exception in.
-    Say what is true for this reader now, leave the rest to the page that explains it in full,
-    and link there. Leaving a detail out is fine; getting it wrong isn't.
-17. **Read it aloud.** If you wouldn't say it to a candidate across the desk, rewrite it. Text can
-    pass every row of the table below and still sound like a rulebook.
-
-## Tells to cut
-
-These patterns make text read as model-written. Check every draft against them.
-
-| Tell | Example | Instead |
+| About | Chosen | Turned down |
 |---|---|---|
-| An em dash as the main hinge of a sentence | "each day's concepts are waiting — sized to your pace" | A full stop, a comma, or "and". A dash in a range or as a `·` separator is fine. |
-| "No more X" | "No more staring at a syllabus." | Say what happens now |
-| A rule of three | "every level gained, every slip caught, every question" | Pick the one that matters, or list plainly |
-| A closing aphorism | "Either way, every day moves you closer." / "The letters are not the finish line." | Stop after the fact |
-| "Not X, it's Y" | "Points per minute, not questions per minute." | Say what it is |
-| A colon reveal | "The result: confidence." | A plain sentence |
-| Inflated words | unlock, elevate, empower, supercharge, seamless, journey, effortless, master | The ordinary word, or nothing |
-| Inflated importance | "plays a vital role", "stands as a testament", "a key part of your prep" | Say what it does |
-| Feelings on the reader's behalf | "walk in confident", "feel your progress" | Show what they'll see |
-| Rhetorical questions | "Ready to pass?" / "Find someone else?" | A statement, or a button |
-| Exclamation marks and praise | "Quest complete!", "Great work!" | "Quest complete". (Inside a game, a game moment such as "Steal!" may keep one.) |
-| "Whether you're X or Y" | "Whether you're just starting or nearly done…" | Talk to one reader |
-| A title that is vague, not specific | "Make it yours", "See what's sticking" | The specific payoff or name: "Analyze Where You're Losing Marks", "Follow Topics" |
-| A clever word for a plain fact | "Its twin on the lists", "Vintage", "sorted" | "Also allowed", "Syllabus edition", "done" |
-| Packed fragments | "of 40 · retry 60% of 12" | One fact, with its unit visible |
-| Personification | "This quiz only lives in this browser", "it comes with you" | What is stored, where, and what to do |
-| A rulebook sentence: a rule or a number as the subject, "it" doing the work | "A perfect score gives it enough points for Level 2, but a concept moves up one level a day at most." | "You can only go up one level a day." |
-| Stacked qualifiers | "tomorrow or later", "one level a day at most", "mainly tests … most others on it" | The case this reader is in |
-| A status word on its own | "Beta" | "Beta · Questions and pages are still being added and checked." |
+| Practice done early | If you practiced before adding an exam, the questions you got right now count towards that day's session. | Practice an exam and then add it, and what you got right that day counts towards its first session, whichever concepts it was on. If it was as much as the session holds, today is done. |
+| Partly right answers | You don't need full marks to earn points any more. Get half the marks on a question and you'll get about half the points. | Get part of a question right and its concepts now earn that share of their points, rounded to the nearest half. On a question about a concept, 7 marks out of 8 earn 1 point and 4 out of 8 earn ½. Before, you earned nothing without full marks. |
+| Losing levels | Levels fade if you don't practice. A Level 3 concept drops to Level 2 after 30 days without a right answer, and it drops faster from there. | You lose levels with time too. If you go 30 days without a right answer on a Level 3 concept, you drop to Level 2. After 14 more days you drop to Level 1, and after 7 more the concept is Forgotten. |
+| Fact checked | "Fact checked" means we compared the page with the official exam material or the syllabus reading. You can look up the source yourself. | "Fact checked" means it was checked against a source you can look up: the official exam material first, then the syllabus reading. |
+| In Development | We're still writing the material for exams marked In Development. You can read the syllabus, but don't rely on the rest yet. | An exam marked In Development isn't ready to study from. You can read its syllabus, but many of its pages and questions are missing or haven't been checked. |
+| **Credibility, on its concept page** | Credibility reflects how much predictive value the experience has, given its volume and stability. Its role in ratemaking is to make a rate change reflect the signal in the data rather than the noise in sparse or erratic data. | The more data you have, the more you can trust it. With only a few claims, one bad year can swing the result, so you give your data less weight and lean on the complement. |
 
-One em dash on a page is not a crime. A page where every other sentence hinges on one is.
-The same goes for every row: a tell is a sign to look again, and a page is judged by how many
-it has, as Wikipedia's editors judge suspected AI text.
+In the maintainer's own words, from earlier reviews: "Today's Exam 5 Study Plan is ready" (an
+email's title) and, of a draft with several figures in it, "too much! Just one simple sentence
+with one stat".
+
+## Writing something for the app
+
+1. Decide the **one thing** the reader needs to know.
+2. Write it the way you'd say it out loud, before looking at the code's conditions.
+3. Then check that it's true. If it isn't, change the claim. Don't add the exceptions: "about
+   half" is better than the rounding rule. The help page can hold the detail.
+4. Ask whether the screen needs the line at all. Often it doesn't.
+
+## Rules
+
+1. **Nothing untrue.** Leaving a detail out is fine; getting it wrong isn't.
+2. **Talk to the reader.** "You" does things, and "we" is Actuarial Notes. A rule, a score or
+   "it" is rarely the subject.
+3. **Say it once,** answer first. No second sentence that repeats the first with more feeling.
+4. **One figure** in a sentence, and only if it helps.
+5. **One name per thing,** as the `app-copy` glossary spells it. No code words.
+6. **Don't type out lists or counts** of exams or features. They go stale; derive them.
+7. **Sell nothing with adjectives.** No praise, slogans, rhetorical questions, "not X, it's Y",
+   lists of three for rhythm, or sentences hinged on an em dash. No "unlock", "seamless",
+   "journey", "master" or "No more X". `copyGuard.test.ts` catches some of these.
+8. **British spelling** (levelled, personalised), except **practice** as noun and verb, and
+   **analyze**.
 
 ## Shapes in the app
 
-- **Title:** a verb and the most specific thing it names: the payoff, the real-world name or
-  the in-app name (`app-copy`, Shapes, has the examples), usually under eight words. Title Case for
-  card titles; page headings and body text stay in sentence case. No full stop.
-- **Most important first:** the fact the reader came for leads the screen, the sentence and the
-  list. Detail goes lower down, where a reader who wants it will scroll.
-- **Card body:** one or two sentences, under about 40 words. Lead with the concrete action and end
-  on the fact.
-- **Subtitle:** one short sentence. The screen below explains the rest.
-- **Button:** a verb and its object ("Get Pro", "Start the review"). In-world words never sit
-  on a button without a plain verb.
-- **Tooltip and aria-label:** a noun phrase. No dash, no list of three, no "click", "hover" or "tap".
-- **Info popup** (what an ⓘ opens): the title is the answer, about this reader's own case; the
-  body is one or two short sentences, the reason and what to do next; the general rules are a
-  link, never a paragraph here.
-- **Success:** what happened, in the past tense. No exclamation mark.
-- **Completion screen:** what happened and what it earned. No praise.
-- **Error:** what went wrong and what to do. Never `err.message` raw, and never a server's
-  internals. An edge function's `error:` string is reader copy.
-- **A tile or caption:** one fact, with its unit visible. If a screen reader is told the
-  unit, the screen shows it too.
-- **Inside a game:** keep the game's own nouns (card, hand, steal) and the figures as the
-  screen shows them (3, 2:00). An in-world word carries its plain meaning the first time it
-  appears on a screen.
+- **Title:** the specific thing, usually under eight words. Title Case on cards, sentence case
+  on pages. No full stop.
+- **Card body:** one or two sentences.
+- **Button:** a verb and its object ("Start the review").
+- **Tooltip and aria-label:** a noun phrase.
+- **Info popup:** the title is the answer; then one or two sentences, and a link for the rest.
+- **Success:** what happened, in the past tense.
+- **Error:** what went wrong and what to do. Never a raw `err.message`.
+- **Figure on a tile:** its unit is visible.
+- **Status word:** its plain meaning beside it, on screen.
+- **In a game:** the game's own nouns, each explained the first time.
 
-## Guardrails
+## When the maintainer rewords a line
 
-- `quiz/src/lib/copyGuard.test.ts` fails a build whose UI strings use an inflated word,
-  "No more X", praise or "Whether you're", and holds the count of em-dash hinges in UI
-  strings to a ceiling that only goes down.
-- The `app-copy` skill: its glossary and its decisions log.
-- Every writing skill (concept pages, questions, resource pages, Cowork sources, exam reviews,
-  the converters' own notes, the validate agent's findings) links here, and adds only what is
-  particular to its kind of text. Nothing here is copied into a skill.
-
-## Sources
-
-What these rules rest on, read 2026-11-29. A rule above that came from one names it.
-
-- Nielsen Norman Group, ["Concise, SCANNABLE, and Objective: How to Write for the
-  Web"](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/)
-  (Morkes & Nielsen, 1997): concise, scannable and objective text each measured more usable,
-  124% together, and promotional writing ("marketese") cost readers' trust. Old and small
-  studies; the direction, not the percentages, is the point. Behind *Say it once*, *Concrete
-  over abstract* and the inflated words.
-- GOV.UK, ["Writing for GOV.UK"](https://www.gov.uk/guidance/content-design/writing-for-gov-uk):
-  plain English for every reader, specialists included, with a needed term explained the first
-  time. Behind the tone of explanations.
-- Mailchimp, [Content Style Guide: Voice and Tone](https://styleguide.mailchimp.com/voice-and-tone/):
-  one voice, a tone that changes with the reader's situation. Behind the tone table.
-- Google, [Material's communication principles](https://codelabs.developers.google.com/codelabs/material-communication-guidance),
-  and Apple, [Human Interface Guidelines: Writing](https://developer.apple.com/design/human-interface-guidelines/writing):
-  short, scannable segments, the most important thing first, consistent patterns. Behind
-  *Most important first* and *One thing, one name*.
-- Copyhackers, ["Copywriting research"](https://copyhackers.com/2022/06/copywriting-research/),
-  and CXL, ["Voice of customer"](https://cxl.com/voice-of-customer/): write from the customer's
-  own words, then test. Behind *Start from the reader's words*.
-- Eugene Schwartz, *Breakthrough Advertising* (stages of awareness), and David Ogilvy,
-  *Ogilvy on Advertising* (the specific fact sells): behind `app-copy`'s "Selling Pro".
-- Wikipedia, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing):
-  behind the tells table, and the rule that one tell alone proves nothing.
-- For further reading: Torrey Podmajersky, *Strategic Writing for UX*; Kinneret Yifrah,
-  *Microcopy: The Complete Guide*.
+Save their exact words in the table above, with the line they replaced. Don't turn them into a
+new rule. If the table passes about a dozen rows, drop the weakest.

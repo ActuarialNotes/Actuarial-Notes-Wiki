@@ -141,7 +141,7 @@ function FullToolCard({
             <div key={t.symbol + t.label} className="flex min-w-0 flex-col justify-between rounded-[14px] border border-border px-2.5 py-1.5" title={`${t.symbol} ${t.label}`}>
               {/* The label wraps rather than being cut: "e40 Life exp…" said nothing. */}
               <p className="line-clamp-2 text-[13px] leading-4 text-foreground">
-                <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === 'Total' ? '' : t.label}
+                <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === t.symbol ? '' : t.label}
               </p>
               <p className="mt-1 truncate text-lg font-semibold leading-none tabular-nums" data-testid="tool-tile">{formatValue(t.value, t.unit)}</p>
             </div>

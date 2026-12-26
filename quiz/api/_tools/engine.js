@@ -177,6 +177,10 @@ var interestConverter = {
 // src/lib/tools/format.ts
 function formatValue(value, unit) {
   if (!Number.isFinite(value)) return "\u2014";
+  const text = formatSigned(value, unit);
+  return /^-[0.,%]*$/.test(text) ? text.slice(1) : text;
+}
+function formatSigned(value, unit) {
   switch (unit) {
     case "percent":
       return `${(value * 100).toFixed(2)}%`;
@@ -1391,7 +1395,7 @@ var durationConvexity = {
 var MATCH = 1e-4;
 var redingtonImmunization = {
   id: "finance.redington_immunization",
-  version: "1.0.0",
+  version: "1.0.1",
   name: "Redington Immunization",
   area: "finance",
   answers: "Are these assets Redington-immunized against these liabilities?",
@@ -1534,7 +1538,7 @@ function averageFactor(pairs, method, latest = 0) {
 }
 var ageToAgeFactors = {
   id: "reserving.age_to_age_factors",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Age-to-Age Factors",
   area: "reserving",
   answers: "How has each origin developed between ages, and what is the average at each age?",
@@ -1611,7 +1615,8 @@ var ageToAgeFactors = {
     });
     const shown = intervals.map(({ label }, k) => averages[k] == null ? null : `${label} ${averages[k].toFixed(4)}`).filter(Boolean);
     return {
-      tiles: [],
+      // The first interval's average, named by its ages: the factor the youngest origin develops by next.
+      tiles: averages[0] == null ? [] : [{ symbol: "f", label: `${tri.ages[0]} to ${tri.ages[1]} factor`, value: averages[0], unit: "factor" }],
       table: {
         columns: [
           { key: "origin", label: "Origin", kind: "text" },
@@ -1661,6 +1666,7 @@ var BASIS_FIELD = {
   default: "reported"
 };
 var reserveLabel = (basis) => basis === "paid" ? "Unpaid" : "IBNR";
+var reserveName = (basis) => basis === "paid" ? "Unpaid claims" : "IBNR";
 var ORIGIN_COLUMN = { key: "origin", label: "Origin", kind: "text" };
 var LATEST_COLUMN = { key: "latest", label: "Latest", kind: "number", unit: "money" };
 var CDF_COLUMN = { key: "cdf", label: "CDF", kind: "number", unit: "factor" };
@@ -1672,7 +1678,7 @@ function checkCdfs(rows) {
 }
 var chainLadder = {
   id: "reserving.chain_ladder",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Chain Ladder",
   area: "reserving",
   answers: "What's the ultimate by development?",
@@ -1712,7 +1718,7 @@ var chainLadder = {
     return {
       tiles: [
         { symbol: "U", label: "Ultimate", value: ult, unit: "money" },
-        { symbol: reserve, label: "Total", value: res, unit: "money" }
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: "money" }
       ],
       table: {
         columns: [
@@ -1740,7 +1746,7 @@ var chainLadder = {
 var EXPECTED_COLUMN = { key: "expected", label: "Expected", kind: "number", unit: "money" };
 var benktander = {
   id: "reserving.benktander",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Benktander",
   area: "reserving",
   answers: "What's the iterated Bornhuetter-Ferguson ultimate?",
@@ -1801,7 +1807,7 @@ var benktander = {
     return {
       tiles: [
         { symbol: "U", label: "Ultimate", value: ult, unit: "money" },
-        { symbol: reserve, label: "Total", value: res, unit: "money" }
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: "money" }
       ],
       table: {
         columns: [
@@ -1848,7 +1854,7 @@ var benktander = {
 var EXPECTED_COLUMN2 = { key: "expected", label: "Expected", kind: "number", unit: "money" };
 var bornhuetterFerguson = {
   id: "reserving.bornhuetter_ferguson",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Bornhuetter-Ferguson",
   area: "reserving",
   answers: "What's the Bornhuetter-Ferguson ultimate?",
@@ -1888,7 +1894,7 @@ var bornhuetterFerguson = {
     return {
       tiles: [
         { symbol: "U", label: "Ultimate", value: ult, unit: "money" },
-        { symbol: reserve, label: "Total", value: res, unit: "money" }
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: "money" }
       ],
       table: {
         columns: [
@@ -1934,7 +1940,7 @@ var bornhuetterFerguson = {
 var PREMIUM_COLUMN = { key: "premium", label: "Premium", kind: "number", unit: "money" };
 var capeCod = {
   id: "reserving.cape_cod",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Cape Cod",
   area: "reserving",
   answers: "What expected claim ratio do the data imply, and what ultimate follows?",
@@ -1981,7 +1987,7 @@ var capeCod = {
       tiles: [
         { symbol: "ELR", label: "Cape Cod claim ratio", value: elr, unit: "percent" },
         { symbol: "U", label: "Ultimate", value: ult, unit: "money" },
-        { symbol: reserve, label: "Total", value: res, unit: "money" }
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: "money" }
       ],
       table: {
         columns: [
@@ -3206,7 +3212,7 @@ var PREMIUM = { key: "premium", label: "Premium", kind: "number", unit: "money" 
 var FIXED_SHARE = { key: "fixed_share", label: "% fixed", kind: "number", unit: "percent", judgment: true };
 var expenseRatios = {
   id: "ratemaking.expense_ratios",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Expense Ratios",
   area: "ratemaking",
   answers: "What are the fixed and variable expense provisions?",
@@ -3247,7 +3253,7 @@ var expenseRatios = {
       tiles: [
         { symbol: "F", label: "Fixed provision", value: F2, unit: "percent" },
         { symbol: "V", label: "Variable provision", value: V, unit: "percent" },
-        { symbol: "F + V", label: "Total", value: F2 + V, unit: "percent" }
+        { symbol: "F + V", label: "Total expense provision", value: F2 + V, unit: "percent" }
       ],
       table: {
         columns: [
@@ -4181,7 +4187,7 @@ var limitedExpectedValue = {
 // src/lib/tools/distributions/expectedPayment.ts
 var expectedPayment = {
   id: "distributions.expected_payment",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Expected Payment",
   area: "distributions",
   answers: "What does the insurer expect to pay, per loss and per payment?",
@@ -4218,7 +4224,7 @@ var expectedPayment = {
     ];
     return {
       tiles: [
-        { symbol: "E[Y_L]", label: "Per loss", value: perLoss, unit: "money" },
+        { symbol: "E[Y_L]", label: "Expected payment per loss", value: perLoss, unit: "money" },
         { symbol: "E[Y_P]", label: "Per payment", value: perPayment, unit: "money" },
         { symbol: "S(d)", label: "Paid", value: sd, unit: "percent" }
       ],
@@ -4912,7 +4918,7 @@ var amount = (key, label, symbol, filed, dflt, description, min = 0) => ({
 });
 var mctRatio = {
   id: "capital.mct_ratio",
-  version: "1.0.1",
+  version: "1.1.0",
   name: "MCT Ratio",
   area: "capital",
   answers: "What's the MCT ratio?",
@@ -4948,7 +4954,7 @@ var mctRatio = {
     else if (test === "MCT" && shown < MCT_TARGET) warnings.push("Below OSFI's supervisory target of 150% (MCT guideline, \xA71.2.1).");
     return {
       tiles: [
-        { symbol: test, label: "Total", value: ratio, unit: "percent" },
+        { symbol: test, label: `${test} ratio`, value: ratio, unit: "percent" },
         { symbol: "MCR", label: "Minimum required", value: minimum, unit: "money" },
         { symbol: "DC", label: "Diversification credit", value: diversification, unit: "money" }
       ],

@@ -36,7 +36,8 @@
  * default is reported as one (`ToolResult.judgments`). Pure and tested.
  */
 
-import { defaultInput, runTool, toolById, ToolInputError, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { defaultInput, readNumber, runTool, toolById, ToolInputError, type FieldValue, type TableColumn, type TableField, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { TRIANGLE_METHODS, TRIANGLE_TOOL, triangleRows } from './toolColumns'
 import { STEP, fits, freeCellNear, nearestFit, type Cell } from './workflowGrid'
 import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable } from './workflowCsv'
 import type { SourceResource } from './coworkSources'
@@ -71,7 +72,17 @@ export interface WorkflowNode {
   data?: string
   /** An uploaded CSV, as it was read — or a source's table, as the reader has filled it in. */
   csv?: CsvTable
+  /**
+   * What the reader typed over a value a connection fills: by `field`, or by
+   * `field.column.rowLabel` for one cell of a table. The connection is kept and
+   * the reader's value is laid over what it brings (`withChanged`); a whole
+   * table under its field's key is the reader's own, rows and all.
+   */
+  changed?: Record<string, ChangedValue>
 }
+
+/** A value typed over a linked one: a number, a word, a blank, or a whole table. */
+export type ChangedValue = FieldValue | null
 
 export interface WorkflowEdge {
   from: string
@@ -305,10 +316,19 @@ export function moveStep(wf: Workflow, id: string, to: Cell, now: number): Workf
 
 /** Take a step off the board, with every connection to or from it. */
 export function removeStep(wf: Workflow, id: string, now: number): Workflow {
+  const fed = new Set(wf.edges.filter(e => e.from === id).map(e => e.to))
   return touched(wf, {
-    nodes: wf.nodes.filter(n => n.id !== id),
+    nodes: wf.nodes.filter(n => n.id !== id).map(n => (fed.has(n.id) ? withoutChanged(n) : n)),
     edges: wf.edges.filter(e => e.from !== id && e.to !== id),
   }, now)
+}
+
+/** A step without what was typed over its linked values: a connection into it has gone, and they were typed over that. */
+function withoutChanged(node: WorkflowNode): WorkflowNode {
+  if (!node.changed) return node
+  const next = { ...node }
+  delete next.changed
+  return next
 }
 
 export function updateStep(wf: Workflow, id: string, patch: Partial<Omit<WorkflowNode, 'id' | 'kind' | 'ref'>>, now: number): Workflow {
@@ -375,7 +395,10 @@ export function link(wf: Workflow, from: string, to: string, now: number): Workf
 }
 
 export function disconnect(wf: Workflow, from: string, to: string, now: number): Workflow {
-  return touched(wf, { edges: wf.edges.filter(e => !(e.from === from && e.to === to)) }, now)
+  return touched(wf, {
+    nodes: wf.nodes.map(n => (n.id === to ? withoutChanged(n) : n)),
+    edges: wf.edges.filter(e => !(e.from === from && e.to === to)),
+  }, now)
 }
 
 export function updateEdge(wf: Workflow, from: string, to: string, patch: Partial<Pick<WorkflowEdge, 'note' | 'map'>>, now: number): Workflow {
@@ -472,11 +495,15 @@ export interface StepRun {
   result: ToolResult | null
   error: string | null
   /**
-   * The fields a connection filled, by the step it came from. For a
+   * The fields a connection filled, by the step it came from: a field's key, or
+   * `field.column` where only that column of a table came from the step (a
+   * method's origins and latest values, from the triangle upstream). For a
    * sub-workflow, each named with the step inside it that took it in
    * (`Trend Fit: points`).
    */
   piped: { from: string; fields: string[] }[]
+  /** What the connections brought, by field, before anything the reader typed over it (`changed`). */
+  linked?: Partial<ToolInput>
   /** What the step hands on: its own result, or a sub-workflow's last calculations' results. */
   exits: ToolResult[]
   /** A sub-workflow's own steps, run. */
@@ -505,6 +532,155 @@ function carriedInto(
     } catch {
       // A hand-off that can't read its source carries nothing.
     }
+  }
+  return out
+}
+
+/**
+ * The triangle a method's rows start from (docs/workflows-redesign.md, Phase
+ * 0.1): the one Age-to-Age Factors step upstream of it, at any distance, when
+ * the step has no rows of its own. Development to Ultimate holds only factors,
+ * so the origins and their latest values have to come from the triangle behind
+ * it. With two triangles upstream there is no saying which is meant, and
+ * nothing is seeded.
+ */
+function triangleSeed(wf: Workflow, node: WorkflowNode, spec: ToolSpec, runs: Map<string, StepRun>): { from: string; rows: ToolInput['rows'] } | null {
+  if (!TRIANGLE_METHODS.includes(spec.id) || node.input?.rows !== undefined) return null
+  const upstream = wf.nodes.filter(n => n.kind === 'tool' && n.ref === TRIANGLE_TOOL && n.id !== node.id && reaches(wf, n.id, node.id))
+  if (upstream.length !== 1) return null
+  const result = runs.get(upstream[0].id)?.result
+  return result ? { from: upstream[0].id, rows: triangleRows(spec, result) } : null
+}
+
+// ─── A value typed over a linked one ─────────────────────────────────────────
+
+const blank = (v: unknown) => v == null || v === ''
+
+/** Whether two cells hold the same thing: both blank, the same number however it was typed, or the same words. */
+function sameValue(a: unknown, b: unknown): boolean {
+  if (blank(a) || blank(b)) return blank(a) && blank(b)
+  if (typeof a === 'object' || typeof b === 'object') return JSON.stringify(a) === JSON.stringify(b)
+  const x = readNumber(a, false)
+  const y = readNumber(b, false)
+  return x !== null && y !== null ? x === y : String(a).trim() === String(b).trim()
+}
+
+type Row = Record<string, unknown>
+
+/**
+ * What each row of a table is called in `changed`: its first column's value
+ * (an origin, an age), or its place (`#3`) where that is blank or two rows share it.
+ */
+export function rowLabels(field: TableField, rows: readonly Row[]): string[] {
+  const key = field.columns[0]?.key
+  const names = rows.map(r => String(r[key] ?? '').trim())
+  return names.map((name, i) => (name && names.indexOf(name) === names.lastIndexOf(name) ? name : `#${i + 1}`))
+}
+
+const isRows = (v: unknown): v is Row[] => Array.isArray(v) && v.every(r => r !== null && typeof r === 'object' && !Array.isArray(r))
+
+/**
+ * What the reader changed on a step's card, against what its connections
+ * brought (`linked`): each scalar that differs under its field's key, each
+ * cell of a table that differs under `field.column.rowLabel`. A table whose
+ * rows were added, removed or renamed is the reader's whole, under its field's
+ * key, since its cells no longer line up with the linked ones.
+ */
+export function changedFrom(spec: ToolSpec, linked: Partial<ToolInput>, input: ToolInput): Record<string, ChangedValue> {
+  const out: Record<string, ChangedValue> = {}
+  for (const field of spec.fields) {
+    if (!(field.key in linked) || !(field.key in input)) continue
+    const was = linked[field.key]
+    const now = input[field.key]
+    if (field.kind === 'table' && isRows(was) && isRows(now)) {
+      const labels = rowLabels(field, now)
+      if (JSON.stringify(labels) !== JSON.stringify(rowLabels(field, was))) {
+        out[field.key] = now as FieldValue
+        continue
+      }
+      now.forEach((row, i) => {
+        for (const c of field.columns) {
+          if (!sameValue(row[c.key], was[i][c.key])) out[`${field.key}.${c.key}.${labels[i]}`] = (row[c.key] ?? null) as ChangedValue
+        }
+      })
+    } else if (!sameValue(now, was)) {
+      out[field.key] = now
+    }
+  }
+  return out
+}
+
+/** A `changed` key read: the field, and for one cell its column and row label. */
+export function changedKey(key: string): { field: string; column?: string; row?: string } {
+  const a = key.indexOf('.')
+  if (a < 0) return { field: key }
+  const b = key.indexOf('.', a + 1)
+  return b < 0 ? { field: key } : { field: key.slice(0, a), column: key.slice(a + 1, b), row: key.slice(b + 1) }
+}
+
+/**
+ * What the connections brought with the reader's changes laid over it. Only a
+ * field a connection fills is touched: a change typed over a link that has
+ * since gone is not the step's own input. A cell whose row the link no longer
+ * brings (another triangle, without that origin) is left out, and kept.
+ */
+export function withChanged(spec: ToolSpec, linked: Partial<ToolInput>, changed: Record<string, ChangedValue> | undefined): Partial<ToolInput> {
+  if (!changed) return linked
+  const out: Record<string, unknown> = { ...linked }
+  for (const [key, value] of Object.entries(changed)) {
+    const at = changedKey(key)
+    if (!(at.field in linked)) continue
+    if (at.column === undefined) {
+      out[at.field] = value
+      continue
+    }
+    const field = spec.fields.find(f => f.key === at.field)
+    const rows = out[at.field]
+    if (field?.kind !== 'table' || !isRows(rows)) continue
+    const i = rowLabels(field, rows).indexOf(at.row!)
+    if (i < 0) continue
+    out[at.field] = rows.map((r, k) => (k === i ? { ...r, [at.column!]: value } : r))
+  }
+  return out as Partial<ToolInput>
+}
+
+/** One thing the reader changed, for the step to say: what it is, their value, and the linked one it stands over. */
+export interface ChangedEntry {
+  key: string
+  field: ToolField
+  /** For one cell: its column, and its row's label. */
+  column?: TableColumn
+  row?: string
+  value: ChangedValue
+  /** What the connection has there now; undefined for a whole table, or a cell whose row it no longer brings. */
+  linked?: unknown
+  /** The step the linked value comes from. */
+  from?: string
+}
+
+/** A step's changes that stand over a value a connection fills on this run, in the order they were made. */
+export function changedEntries(spec: ToolSpec, node: Pick<WorkflowNode, 'changed'>, run: Pick<StepRun, 'linked' | 'piped'> | undefined): ChangedEntry[] {
+  const linked = run?.linked ?? {}
+  const out: ChangedEntry[] = []
+  for (const [key, value] of Object.entries(node.changed ?? {})) {
+    const at = changedKey(key)
+    const field = spec.fields.find(f => f.key === at.field)
+    if (!field || !(at.field in linked)) continue
+    const by = (name: string) => [...(run?.piped ?? [])].reverse().find(p => p.fields.includes(name))?.from
+    const entry: ChangedEntry = { key, field, value }
+    if (at.column !== undefined && field.kind === 'table') {
+      const column = field.columns.find(c => c.key === at.column)
+      const rows = linked[at.field]
+      if (!column || !isRows(rows)) continue
+      const i = rowLabels(field, rows).indexOf(at.row!)
+      // A cell the connection leaves blank was filled in, not changed: there is nothing to change it back to.
+      if (i < 0 || blank(rows[i][column.key])) continue
+      Object.assign(entry, { column, row: at.row, linked: rows[i][column.key], from: by(`${at.field}.${at.column}`) ?? by(at.field) })
+    } else {
+      entry.from = by(at.field) ?? run?.piped.find(p => p.fields.some(f => f.startsWith(`${at.field}.`)))?.from
+      if (field.kind !== 'table' && field.kind !== 'triangle') entry.linked = linked[at.field]
+    }
+    out.push(entry)
   }
   return out
 }
@@ -563,20 +739,25 @@ export function evaluateWorkflow(
     if (!spec) continue
     const piped: StepRun['piped'] = []
     const carried: Partial<ToolInput> = { ...(overrides?.get(node.id) ?? {}) }
+    // The rows a hand-off lays its column over: the step's own, else the upstream triangle's.
+    const seed = triangleSeed(wf, node, spec, runs)
+    const own = (seed ? { rows: seed.rows, ...(node.input ?? {}) } : node.input ?? {}) as Partial<ToolInput>
     for (const e of into) {
       const from = byId.get(e.from)
       if (!from) continue
-      const values = carriedInto(from, e, runs.get(from.id), spec, { ...(node.input ?? {}), ...carried } as Partial<ToolInput>)
+      const values = carriedInto(from, e, runs.get(from.id), spec, { ...own, ...carried } as Partial<ToolInput>)
       if (!Object.keys(values).length) continue
       Object.assign(carried, values)
       piped.push({ from: e.from, fields: Object.keys(values) })
     }
-    const input = { ...(node.input ?? {}), ...carried } as ToolInput
+    // The triangle's rows are used only where a hand-off laid a column over them.
+    if (seed && 'rows' in carried) piped.push({ from: seed.from, fields: ['rows.origin', 'rows.latest'] })
+    const input = { ...(node.input ?? {}), ...withChanged(spec, carried, node.changed) } as ToolInput
     try {
       const result = runTool(spec, input)
-      runs.set(node.id, { input: result.input, result, error: null, piped, exits: [result] })
+      runs.set(node.id, { input: result.input, result, error: null, piped, linked: carried, exits: [result] })
     } catch (err) {
-      runs.set(node.id, { input, result: null, error: errorText(err), piped, exits: [] })
+      runs.set(node.id, { input, result: null, error: errorText(err), piped, linked: carried, exits: [] })
     }
   }
   return runs
@@ -674,6 +855,20 @@ const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typ
 const KINDS: StepKind[] = ['source', 'data', 'tool', 'concept', 'workflow']
 
 /**
+ * What was typed over linked values, read back: a number, a word or a blank
+ * under any key, a whole table only under a field's own key. Anything else is dropped.
+ */
+function parseChanged(raw: unknown): Record<string, ChangedValue> | null {
+  if (!isObject(raw)) return null
+  const out: Record<string, ChangedValue> = {}
+  for (const [key, value] of Object.entries(raw)) {
+    if (value === null || typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value))) out[key] = value
+    else if (!key.includes('.') && (isRows(value) || isObject(value))) out[key] = value as FieldValue
+  }
+  return Object.keys(out).length ? out : null
+}
+
+/**
  * A stored workflow, read field by field: localStorage is the reader's own,
  * but a page must open whatever an older version or a hand edit left there.
  * A workflow from before the fine grid has its cells spread onto it; a step
@@ -697,6 +892,8 @@ export function parseWorkflow(raw: unknown): Workflow | null {
     if (typeof n.label === 'string') node.label = n.label
     if (typeof n.data === 'string') node.data = n.data
     if (isObject(n.input)) node.input = n.input as ToolInput
+    const changed = parseChanged(n.changed)
+    if (changed) node.changed = changed
     if (n.ref === CSV_DATA || n.kind === 'source') {
       const csv = parseCsvTable(n.csv)
       if (csv) node.csv = csv

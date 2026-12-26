@@ -30,7 +30,7 @@ picking a number by hand are held. Where this file and the prototype differ, thi
 4. §2.1 has three questions the maintainer hasn't answered. None blocks Phases 0 to 3.
 5. After any change under `quiz/src/lib/tools/`, run `npm run tools:bundle`.
 
-Nothing in Phases 0 to 5 is built.
+**Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Connections and The library). Nothing in Phases 1 to 5 is built.
 
 ## 1. What changes, in one page
 

@@ -11,8 +11,8 @@
 //                    from — the library, or the workflow it is a step of
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Maximize, Plus, Trash2, ZoomIn, ZoomOut } from 'lucide-react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Maximize, Plus, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { playSound } from '@/lib/soundEngine'
 import { ClearButton, ControlGroup, MapButton } from '@/components/craft/CraftControls'
 import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
@@ -28,7 +28,7 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { SETTLE_MS, useSettledSound } from '@/hooks/useSettledSound'
-import { useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
+import { TEMPLATE_PARAM, useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
 import { subWorkflowChoices } from '@/lib/workflowLibrary'
@@ -130,15 +130,22 @@ export default function WorkflowBuilder() {
 
 /** One workflow's board, at `/workflows/:id`. An id that names none goes back to the library. */
 function BoardPage({ id }: { id: string }) {
-  const workflow = useWorkflows(s => s.workflows.find(w => w.id === id) ?? null)
+  const workflow = useWorkflows(s => s.workflows.find(w => w.id === id) ?? (s.draft?.id === id ? s.draft : null))
   const currentId = useWorkflows(s => s.currentId)
   const open = useWorkflows(s => s.open)
+  const openTemplate = useWorkflows(s => s.openTemplate)
+  // A template that was only looked at isn't kept (`draft`): its address names
+  // it, and a reload opens the same template under the same id.
+  const template = useSearchParams()[0].get(TEMPLATE_PARAM)
+  const [unknown, setUnknown] = useState(false)
   // The store edits the open workflow; the address says which that is.
   useEffect(() => {
-    if (workflow && currentId !== id) open(id)
-  }, [workflow, currentId, id, open])
+    if (workflow) {
+      if (currentId !== id) open(id)
+    } else if (!template || !openTemplate(id, template)) setUnknown(true)
+  }, [workflow, currentId, id, open, template, openTemplate])
   usePageLabel(workflow?.title)
-  if (!workflow) return <Navigate to="/workflows" replace />
+  if (!workflow) return unknown || !template ? <Navigate to="/workflows" replace /> : null
 
   return (
     // Always dark, as Concept Craft's board is: a canvas the steps are laid
@@ -174,6 +181,10 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   const [addOpen, setAddOpen] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [announce, setAnnounce] = useState('')
+  // A removal can be taken back from the notice that says it: the workflow as
+  // it was, for as long as nothing else has changed since (`after`).
+  const [undo, setUndo] = useState<{ before: Workflow; after: number } | null>(null)
+  const canUndo = !!undo && stored.updatedAt === undo.after
 
   // Every calculation, run live: what each card shows and each panel opens on.
   const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
@@ -192,13 +203,30 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
 
   useEffect(() => {
     if (!notice) return
-    const t = window.setTimeout(() => setNotice(null), 2400)
+    // A notice with Undo on it stays long enough to be read and reached.
+    const t = window.setTimeout(() => {
+      setNotice(null)
+      setUndo(null)
+    }, canUndo ? 8000 : 2400)
     return () => window.clearTimeout(t)
-  }, [notice])
+  }, [notice, canUndo])
 
   const say = (text: string) => {
+    setUndo(null)
     setNotice(text)
     setAnnounce(text)
+  }
+  /** Say a step or a connection was removed, with the way to put it back exactly as it was. */
+  const sayRemoved = (text: string, before: Workflow) => {
+    say(text)
+    const after = useWorkflows.getState().workflows.find(w => w.id === before.id)?.updatedAt
+    if (after !== undefined && after !== before.updatedAt) setUndo({ before, after })
+  }
+  const undoRemoval = () => {
+    if (!undo || !canUndo) return
+    update((_, now) => ({ ...undo.before, updatedAt: now }))
+    play('select')
+    say('Put back')
   }
   const nameOf = useCallback((id: string) => {
     const n = workflow.nodes.find(m => m.id === id)
@@ -397,7 +425,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
         update((wf, now) => removeStep(wf, openStep.id, now))
         setPanel(null)
         setCursor(null)
-        say(`Removed ${stepName(openStep)}`)
+        sayRemoved(`Removed ${stepName(openStep)}`, stored)
       }}
       onRead={read}
       onConnectFrom={() => onLink(openStep.id)}
@@ -427,6 +455,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       onRemove={() => {
         update((wf, now) => disconnect(wf, openEdge.from, openEdge.to, now))
         setPanel(null)
+        sayRemoved(`Removed the connection from ${nameOf(openEdge.from)} to ${nameOf(openEdge.to)}`, stored)
       }}
       onSelectStep={select}
     />
@@ -555,10 +584,20 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 px-24">
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 flex flex-col items-center gap-2 pl-4 pr-24 sm:px-24">
           {notice && (
-            <p role="status" className="toast-fade-in rounded-full border-[1.5px] border-foreground bg-ground px-4 py-2 text-[15px] text-foreground" data-testid="workflow-notice">
+            <p role="status" className="toast-fade-in pointer-events-auto flex items-center gap-3 rounded-3xl border-[1.5px] border-foreground bg-ground px-4 py-2 text-[15px] text-foreground" data-testid="workflow-notice">
               {notice}
+              {canUndo && (
+                <button
+                  type="button"
+                  onClick={undoRemoval}
+                  className="-mr-2 inline-flex min-h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  data-testid="workflow-undo"
+                >
+                  <Undo2 className="h-4 w-4" aria-hidden /> Undo
+                </button>
+              )}
             </p>
           )}
         </div>

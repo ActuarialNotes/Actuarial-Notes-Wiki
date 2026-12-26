@@ -9,6 +9,12 @@ import type { NumberUnit } from './types'
  */
 export function formatValue(value: number, unit: NumberUnit): string {
   if (!Number.isFinite(value)) return '—'
+  const text = formatSigned(value, unit)
+  // A value that rounds to nothing is zero, whichever side it came from: never "-0.00".
+  return /^-[0.,%]*$/.test(text) ? text.slice(1) : text
+}
+
+function formatSigned(value: number, unit: NumberUnit): string {
   switch (unit) {
     case 'percent':
       return `${(value * 100).toFixed(2)}%`

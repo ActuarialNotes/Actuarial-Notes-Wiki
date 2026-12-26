@@ -7,7 +7,7 @@ const MATCH = 1e-4
 
 export const redingtonImmunization: ToolSpec = {
   id: 'finance.redington_immunization',
-  version: '1.0.0',
+  version: '1.0.1',
   name: 'Redington Immunization',
   area: 'finance',
   answers: 'Are these assets Redington-immunized against these liabilities?',

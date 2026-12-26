@@ -26,6 +26,8 @@ async function dragBetween(page: Page, from: Point, to: Point) {
 }
 
 const step = (page: Page, name: string) => page.locator('[data-workflow-step]').filter({ hasText: name })
+/** A calculation's card: a concept can share a tool's name. */
+const calc = (page: Page, name: string) => page.locator('[data-workflow-step][data-kind="tool"]').filter({ hasText: name })
 
 /** A box once the board's camera has stopped moving — it frames what is open. */
 async function restingBox(locator: Locator) {
@@ -223,6 +225,10 @@ test.describe('workflows', () => {
 
   test('lists every workflow in the library, and renames, copies and deletes it there', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
+    // A template is saved at the first change to it: a note on a step, here.
+    await calc(page, 'Chain Ladder').click()
+    await page.getByTestId('workflow-step-note').fill('Paid basis next quarter')
+    await page.getByTestId('workflow-step-note').blur()
     await page.getByTestId('workflow-back').click()
     await expect(page).toHaveURL(/\/workflows$/)
     const card = page.getByTestId('workflow-card')
@@ -261,6 +267,81 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
     await page.reload()
     await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+  })
+
+  test('looks at a template without saving it, and keeps it at the first change', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    // The address is enough to draw it again, and still nothing is saved.
+    await page.reload()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await page.getByTestId('workflow-back').click()
+    await expect(page.getByTestId('workflow-card')).toHaveCount(0)
+
+    await openTemplate(page, 'reserve-review')
+    await calc(page, 'Chain Ladder').click()
+    await page.getByTestId('workflow-step-note').fill('Mine now')
+    await page.getByTestId('workflow-step-note').blur()
+    await page.reload()
+    await calc(page, 'Chain Ladder').click()
+    await expect(page.getByTestId('workflow-step-note')).toHaveValue('Mine now')
+    await page.goto('/workflows')
+    await expect(page.getByTestId('workflow-card')).toHaveCount(1)
+  })
+
+  test('puts a removed step back, with its place and its connections', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    const chain = calc(page, 'Chain Ladder')
+    const before = await restingBox(chain)
+    await chain.click()
+    await page.getByTestId('workflow-remove-step').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps · 3 connections')
+    const notice = page.getByTestId('workflow-notice')
+    await expect(notice).toContainText('Removed Chain Ladder')
+    await notice.getByTestId('workflow-undo').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await expect(page.getByTestId('workflow-edge')).toHaveCount(4)
+    const after = await restingBox(chain)
+    expect(Math.abs(after.x - before.x)).toBeLessThan(2)
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2)
+  })
+
+  test('carries the reader’s triangle through to the method', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    const chain = calc(page, 'Chain Ladder')
+    await expect(chain.getByTestId('workflow-step-value')).toContainText('7,854.11')
+    await step(page, 'Age-to-Age Factors').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await panel.getByLabel('Origin 2023, age 12').fill('13000')
+    await panel.getByLabel('Origin 2023, age 12').blur()
+    await expect(chain.getByTestId('workflow-step-value')).toContainText('27,830.87')
+  })
+
+  test('keeps a value typed over a linked one, and changes it back', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    const chain = calc(page, 'Chain Ladder')
+    const linked = (await chain.getByTestId('workflow-step-value').textContent()) ?? ''
+    await chain.click()
+    const panel = page.getByTestId('workflow-step-panel')
+    const cdf = panel.getByLabel('CDF, row 3')
+    const was = await cdf.inputValue()
+    await cdf.fill('1.8')
+    await cdf.blur()
+    const changed = panel.getByTestId('workflow-changed')
+    await expect(changed).toContainText('You changed')
+    await expect(changed).toContainText(was)
+    await expect(chain.getByTestId('workflow-step-value')).not.toHaveText(linked)
+
+    // Closed, reopened and reloaded, the 1.8 is still the reader's.
+    await page.reload()
+    await calc(page, 'Chain Ladder').click()
+    await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 3')).toHaveValue('1.8000')
+    await expect(page.getByTestId('workflow-changed')).toBeVisible()
+
+    await page.getByTestId('workflow-change-back').click()
+    await expect(page.getByTestId('workflow-changed')).toHaveCount(0)
+    await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 3')).toHaveValue(was)
+    await expect(calc(page, 'Chain Ladder').getByTestId('workflow-step-value')).toHaveText(linked)
   })
 
   test('adds a template as one step, opens it to edit, and comes back up', async ({ page }) => {

@@ -65,6 +65,12 @@ its own for members. The Institute of Actuaries of India posts SP7, SP8 and SA3 
 
 ## 3. The plan
 
+**Status, 26 Dec 2026: steps 1 to 4 are converted.** Exam 6U, the 23 FSA banks and the CIA's papers are
+fact checked. 70 converted CAS questions are not: Exam 6C's 48 (Fall 2012's 37, nine practice items and two
+from the 6I samples) and the practice items of Exams 5 (8), 7 (3), 8 (5) and 9 (6). Their check is on hold
+at the maintainer's request (26 Dec). What else could be converted is Step 6. A step's own notes below keep the
+counts of the day they were written.
+
 Rules that carry over unchanged: nothing a publisher prints is retyped by a model
 (`docs/pdf-question-pipeline.md`); a link in `data/examPdfLinks.ts` is transcribed from the
 publisher's page; no bank grows by unverified files, so each paper is converted and then fact
@@ -517,9 +523,88 @@ PCPA (already Phase 2's), and question sets on the concepts of the requirements 
 exam, if they are wanted at all. Exam 6T, F3BNK and the CIA modules get nothing until a source
 exists (D35).
 
+### Step 6. The second search (26 Dec 2026)
+
+Steps 1 to 4 are converted. The maintainer asked what else could be, so the CAS's, SOA's and CIA's
+own lists were read again on 2026-12-26, this time for exams that already have a bank. **Nothing
+here is converted.** The order is a proposal (D61 to D63, §4).
+
+| # | Source | Questions | For | What it takes |
+|---|---|---:|---|---|
+| 1 | **CIA Capstone, March 2026**, with sample solutions (published 4 Dec 2026) | 8 (4 common, 2 long-term, 2 short-term) | ACIA Capstone | `cia_extract.py` as it stands. One answer is marked as having no sufficient solution |
+| 2 | **CAS Exams S, ST, LC and 3L**, 21 papers, 2011 to 2016 and S to Fall 2017 | up to 575 | MAS-I | Multiple choice with a letter key and no worked solution, as MAS-I's own papers are, so the vault writes each solution. 20 of 21 are scans; Spring 2017 Exam S has only part of its text |
+| 3 | **CAS Exam 5, Spring 2018 make-up**, workbook and examiner's report | 26 | Exam 5 | An `.xls` paper, which needs a reader, and a PDF report with text. No text in common with the bank |
+| 4 | **CAS sample integrative questions**, Exams 7, 8 and 9 | 5 (1, 1 and 3) | Exams 7, 8, 9 | None is in the bank. Exam 9's first is on portfolio choice, which today's syllabus may have dropped |
+| 5 | **SOA Exam PA**, eight sittings from April 2023 to October 2026 and two in October 2022 | 9 or 10 tasks in the two read | PA | Written tasks with model solutions on every sitting but the newest. PA's bank was left to the vault because the exam is sat as a project (§3.1a of the content plan); D62 asks again |
+| 6 | **SOA Exam C and STAM sample sets** | 307 and 328 by their last number, many withdrawn, largely the same set | FAM, ASTAM, MAS-II | The exams are retired and FAM's own set already draws on these. Of the questions a script could read, 54 of 265 (C) and 65 of 207 (STAM) match one in `exam-fam`, a floor since the formulas don't extract. Only what is still on a syllabus is worth having |
+| 7 | **SOA Exam ATPA sample assessment** (2022) | 1 project | ATPA | A project with 219 MB of data, not a question set. Better as a brief in Projects |
+
+**Waiting on solutions.** The SOA has posted the November 2026 papers of 18 FSA courses (CFE 101,
+CP 311, 312, 321 and 351, GH 101, 201-C, 201-U and 301, GI 101 and 201, ILA 101, 201-I and 201-U,
+INV 101 and 201, RET 101 and 301) and the October 2026 ASTAM, ALTAM and PA papers, all without
+solutions so far. Convert each when its solutions appear; `fsa_sitting.py` reads the FSA ones.
+
+**Looked at and left out.**
+
+- **Exam 5, 2011 and 2012.** The shelf lists all four sittings, and none can be converted from what
+  the CAS hosts. The Spring 2012 file is the examiners' report alone and prints no questions, and no
+  CAS page links the other three.
+- **Exam 5's three *Answering & Grading Insights* workbooks**: one worked item each, for teaching.
+- **SOA Exams M, MLC and LTAM**: sample files still answer, but ALTAM's and FAM-L's sets already took
+  their questions from these papers.
+- **SOA Exams MFE and IFM**: no file found on soa.org.
+- **The UK's IFoA**: its papers moved behind its learning site in October 2025. India's and Taipei's
+  papers stay out under D35.
+
+**Why Exams S, ST, LC and 3L matter most.** They are the exams MAS-I replaced, and Phase R names
+MAS-I as the next exam. MAS-I's own bank gives 67 of its 178 syllabus concepts fewer than three
+questions (borrowed ones not counted), among them *Sufficiency*, *Neyman-Pearson Lemma*,
+*Chi-Square Goodness-of-Fit Test* and *Joint Life*. Which of those these papers reach is unread. Two things
+to settle on one paper first, Spring 2017 Exam S: how many questions are still on the syllabus, and
+whether S shares questions with ST and LC in Fall 2015 and Spring 2016, when all three were sat. A
+question MAS-I no longer covers is `off_syllabus`, and each carries `originally_exam`.
+
+The addresses, from the CAS's [past exams](https://www.casact.org/exams-admissions/exam-results/past-exams-pass-marks)
+and [examiners' reports](https://www.casact.org/exams-admissions/exam-results/examiners-reports) pages.
+They go into Appendix A, and so the manifest, when the conversion is approved:
+
+| Exam | Sitting | Questions | File |
+|---|---|---:|---|
+| S | Fall 2017 | 45 | https://www.casact.org/sites/default/files/2021-03/f17-s_0.pdf |
+| S | Spring 2017 | 45 | https://www.casact.org/sites/default/files/2021-03/sp17-s_0.pdf |
+| S | Fall 2016 | 45 | https://www.casact.org/sites/default/files/2021-03/f16-s_0.pdf |
+| S | Spring 2016 | 45 | https://www.casact.org/sites/default/files/2021-03/sp16-s_0.pdf |
+| S | Fall 2015 | 45 | https://www.casact.org/sites/default/files/2021-03/f15-s_0.pdf |
+| ST | Spring 2016 | 25 | https://www.casact.org/sites/default/files/2021-03/sp16-st.pdf |
+| ST | Fall 2015 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examst_f15-st.pdf |
+| ST | Spring 2015 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examst_sp15-st.pdf |
+| ST | Fall 2014 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examst_f14-st.pdf |
+| ST | Spring 2014 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examst_sp14-st.pdf |
+| LC | Spring 2016 | 15 | https://www.casact.org/sites/default/files/2021-03/sp16-lc.pdf |
+| LC | Fall 2015 | 15 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examlc_f15-lc.pdf |
+| LC | Spring 2015 | 15 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examlc_sp15-lc.pdf |
+| LC | Fall 2014 | 15 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examlc_f14-lc.pdf |
+| LC | Spring 2014 | 15 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_examlc_sp14-lc.pdf |
+| 3L | Fall 2013 | 25 | https://www.casact.org/sites/default/files/2021-03/fall13-3_0.pdf |
+| 3L | Spring 2013 | 25 | https://www.casact.org/sites/default/files/2021-03/sp13-3_0.pdf |
+| 3L | Fall 2012 | 25 | https://www.casact.org/sites/default/files/2021-03/f12-3_0.pdf |
+| 3L | Spring 2012 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam3_sp12-3.pdf |
+| 3L | Fall 2011 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam3_fall11-3.pdf |
+| 3L | Spring 2011 | 25 | https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam3_sp11-3.pdf |
+| 5 | Spring 2018 make-up, paper | 26 | https://www.casact.org/sites/default/files/2021-03/april_may_sp18-5-makeup.xls |
+| 5 | Spring 2018 make-up, report | | https://www.casact.org/sites/default/files/2021-03/april_may_sp18-5-makeup_examiners_report.pdf |
+| 7 | Sample integrative | 1 | https://www.casact.org/sites/default/files/2021-03/Exam7-IQ.pdf |
+| 8 | Sample integrative | 1 | https://www.casact.org/sites/default/files/2021-03/Exam8-IQ.pdf |
+| 9 | Sample integrative | 3 | https://www.casact.org/sites/default/files/2021-03/Exam9-IQ_1.pdf |
+
+The Capstone's page is https://www.cia-ica.ca/publications/226126e/ (its zip's sha256 on 26 Dec 2026:
+`c24958507fb457bb9e321653068799a06115af0fddb42e3a9d3ca7c7eb535489`). The SOA's papers are on
+https://www.soa.org/education/exam-req/syllabus-study-materials/edu-multiple-choice-exam/, and Exam C's
+set is at https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-quest.pdf.
+
 ## 4. Decisions for the maintainer
 
-Numbered on from the content plan's §6. Each has a default the plan above is written to. **All six were settled on 29 Nov 2026 as their defaults.**
+Numbered on from the content plan's §6. Each has a default the plan above is written to. **D32 to D37 were settled on 29 Nov 2026 as their defaults; D61 to D63 (26 Dec) are open.**
 
 | # | Question | Default |
 |---|---|---|
@@ -529,6 +614,9 @@ Numbered on from the content plan's §6. Each has a default the plan above is wr
 | D35 | Use another body's papers: India's SP7 / SP8 / SA3 for Exam 6I, Taipei's 6GA3 / 6GB3 for 6T? | **No.** India's papers are set on another syllabus, so each question would need a judgment the pipeline exists to avoid. Taipei's are in Chinese, and a translation is a model retyping the paper |
 | D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body. Confirmed 13 Dec 2026: the CIA appears as a publisher (the Source filter) |
 | D37 | Order: 6U, then the CAS workbooks, then the FSA courses, then the CIA | **As written.** 6U is the nearest to the pipeline as it stands and the only one that needs no new tooling |
+| D61 | Convert Exams S, ST, LC and 3L into MAS-I's bank, one pilot paper first (Step 6)? The CAS publishes only the answer letters, so every solution would be the vault's, as for MAS-I's own papers | **Open.** Proposed: yes, Spring 2017 Exam S as the pilot |
+| D62 | Convert Exam PA's written tasks? PA's bank is the vault's own because the exam is sat as a project, but the SOA publishes each sitting's tasks with a model solution | **Open.** Proposed: yes, after D61, one sitting as a pilot |
+| D63 | The retired SOA Exam C and STAM sets | **Open.** Proposed: no, unless a concept in FAM, ASTAM or MAS-II stays short of questions |
 
 ## 5. Not confirmed
 

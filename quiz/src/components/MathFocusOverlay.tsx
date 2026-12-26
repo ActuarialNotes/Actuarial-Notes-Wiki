@@ -4,10 +4,13 @@ import { playSound } from '@/lib/soundEngine'
 import { zoomCue } from '@/lib/soundInteractions'
 import {
   MATH_FOCUS_BASE_PX,
+  MATH_FOCUS_MIN_SCALE,
   fitScale,
   stepIndex,
 } from '@/lib/mathFocus'
+import { FormulaSymbols } from '@/components/FormulaSymbols'
 import { NavProgressBar } from '@/components/NavProgressBar'
+import { useFormulaSymbols } from '@/hooks/useFormulaSymbols'
 
 interface Props {
   /** Detached copies of the equations in the tapped scope, in reading order. */
@@ -50,6 +53,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
   const canPrev = index > 0
   const canNext = index < count - 1
   const heading = headings[index] ?? ''
+  const symbols = useFormulaSymbols(equations[index], title)
 
   /**
    * Every zoom goes through here, so it is heard as the loupe moving
@@ -97,16 +101,31 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
       // The inner .katex box is inline-block, so it reports the equation's own
       // size; .katex-display is a full-width block and would always "fit".
       const box = holder.querySelector<HTMLElement>('.katex') ?? holder
+      // On one line where that fits at a readable size; a longer one wraps at
+      // its operators.
+      holder.style.whiteSpace = 'nowrap'
+      if (box.getBoundingClientRect().width * MATH_FOCUS_MIN_SCALE > stage.clientWidth - 32) holder.style.whiteSpace = ''
       const rect = box.getBoundingClientRect()
       // The equation's number sits under it, so its height (and the gap) is
       // room the equation can't have.
       const numberHeight = numberRef.current ? numberRef.current.offsetHeight + 12 : 0
-      setFit(fitScale(rect.width, rect.height, stage.clientWidth - 32, stage.clientHeight - 32 - numberHeight))
+      const next = fitScale(
+        rect.width * 1.01, // glyph widths round as they grow: an exact fit would wrap
+        rect.height,
+        stage.clientWidth - 32,
+        stage.clientHeight - 32 - numberHeight,
+      )
+      // Set here as well as from state: an unchanged fit renders nothing, and
+      // would leave the copy at the size it was measured at.
+      holder.style.fontSize = `${MATH_FOCUS_BASE_PX * next * zoomRef.current}px`
+      setFit(next)
     }
 
     measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    // The stage, not the window: the symbols arriving under it take some of its room.
+    const observer = new ResizeObserver(measure)
+    observer.observe(stage)
+    return () => observer.disconnect()
   }, [equations, index])
 
   useLayoutEffect(() => {
@@ -210,6 +229,9 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
           </span>
         </div>
       </div>
+
+      {/* What each symbol means, in the concept page's words (docs/formula-symbols.md). */}
+      {symbols.length > 0 && <FormulaSymbols key={index} notes={symbols} />}
 
       {/* Zoom — the same slider the image gallery uses (`.zoom-slider`), which
           on a phone is dragged with the thumb that's already holding the

@@ -704,9 +704,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   `docs/question-sources.md` has the inventory, the conversion order (6U first) and six
   decisions (D32 to D37). **All of it converted by 26 Dec**, and fact checked but for
   70 CAS questions (Exam 6C's 48; practice items for Exams 5, 7, 8 and 9), a check on hold at the
-  maintainer's request. **Next, proposed 26 Dec** after a second search (that doc's Step 6): the CIA's
-  March 2026 Capstone, then a pilot paper of Exam S for MAS-I (21 papers of Exams S, ST, LC and 3L, up
-  to 575 questions), Exam 5's Spring 2018 make-up, and Exam PA's tasks. D61 to D63 are open.
+  maintainer's request. **Next, decided 26 Dec** after a second search (that doc's Step 6): Spring 2017
+  Exam S as a pilot for MAS-I, then the rest of the 21 papers of Exams S, ST, LC and 3L (up to 575
+  questions), then Exam PA's tasks. The CIA's March 2026 Capstone, Exam 5's Spring 2018 make-up and five
+  integrative questions fit in between. Exam C and STAM are skipped. D61 to D63 settled.
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:
@@ -1559,9 +1560,9 @@ Where a default is given, sessions build with it until the decision is made.
 | D58 | How the calculators are drawn | `calculator.md` §6 | L38 | **Taken 2026-12-25:** Our own drawing, no TI logo |
 | D59 | What counts as a shortcut | `calculator.md` §2 | L38 | **Taken 2026-12-25:** A worksheet, menu or memory key; both calculators shown |
 | D60 | Which calculator a new reader sees first | `calculator.md` §6 | L38 | **Taken 2026-12-25:** BA II Plus for Exam FM, TI-30XS otherwise |
-| D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | **Open** (26 Dec). Proposed: yes, Spring 2017 Exam S as a pilot |
-| D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | **Open** (26 Dec). Proposed: yes, after D61 |
-| D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | **Open** (26 Dec). Proposed: no, unless a concept stays short |
+| D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
+| D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
+| D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason

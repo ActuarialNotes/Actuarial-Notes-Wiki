@@ -705,7 +705,8 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   That check is **on hold** at the maintainer's request (26 Dec); for Exams 5, 7 and 9 it stands between them and G7.
   **What else could be converted** was searched for on 26 Dec (that doc's Step 6), nothing converted yet: the CIA's
   March 2026 Capstone (8 questions), 21 papers of the exams MAS-I replaced (S, ST, LC and 3L, up to 575), Exam 5's
-  Spring 2018 make-up (26), five integrative questions, and Exam PA's tasks. D61 to D63 are open. Papers
+  Spring 2018 make-up (26), five integrative questions, and Exam PA's tasks. **Next:** Spring 2017 Exam S as MAS-I's pilot,
+  then the rest of those papers, then Exam PA (D61, D62); Exam C and STAM are skipped (D63). Papers
   the SOA sat in October and November 2026 wait on their solutions.
 - **Vault-written banks** — every beta exam with a bank now passes G6. PCPA's and
   6U's are done (23 and 25 Dec). What is written from here goes through the `question-writer` skill, each question checked
@@ -1319,7 +1320,7 @@ build with the default until the decision is made.
 | D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled. Every exam needs questions, PCPA included (corrected the same day) |
 | D54 | — (new, 22 Dec) | May an exam count another exam's questions on the same concept? | ✅ settled 22 Dec 2026 by the maintainer: **yes, from a reviewed list per exam**. Needs an app change, not built |
 | D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again. Decided again 26 Dec 2026: **Phase R next** |
-| D61–D63 | — (new, 26 Dec) | The second search: convert Exams S, ST, LC and 3L for MAS-I; Exam PA's tasks; the retired Exam C and STAM sets | Open. Proposed in `docs/question-sources.md` §4: yes with a pilot, yes after it, no |
+| D61–D63 | — (new, 26 Dec) | The second search: convert Exams S, ST, LC and 3L for MAS-I; Exam PA's tasks; the retired Exam C and STAM sets | ✅ settled 26 Dec 2026 by the maintainer: **yes**, Spring 2017 Exam S as the pilot; **yes**, after that pilot; **no**, skipped (`docs/question-sources.md` §4) |
 | — | verification plan §7.5 | Write missing reading pages before their concepts' packets | ✅ settled: write them first (6U's and Exam 8's were) |
 | — | Exam 9 campaign (A.4) | Its three held questions | ✅ settled 18 Oct 2026: **2013 Q15** gets a note naming the two assumptions its key rests on (no investment income on capital; losses at year end), then a re-pass; **2014 Q16b** keeps CAS's ranking (the CDO² tranche safest) with a note that CAS accepted any ranking with a valid explanation, then a re-pass; ***Prepayment Risk*** is cut back to the outline's words; `cas9-an-009` was to be replaced by a C5 question on Panning or CJS, but that would leave *Prepayment Risk* with no served question (G6), so the maintainer kept it, noted as outside the readings |
 | — | CAS plan D6 | Frameworks only The Institutes' course states | ✅ settled 11 Oct 2026: rewritten to open sources (Appendix A.2.6) |

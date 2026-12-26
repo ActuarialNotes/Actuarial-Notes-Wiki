@@ -527,7 +527,15 @@ exists (D35).
 
 Steps 1 to 4 are converted. The maintainer asked what else could be, so the CAS's, SOA's and CIA's
 own lists were read again on 2026-12-26, this time for exams that already have a bank. **Nothing
-here is converted.** The order is a proposal (D61 to D63, §4).
+here is converted yet.** D61 to D63 (§4) are settled. The order:
+
+1. **Exam S, Spring 2017**, 45 questions, the MAS-I pilot. It reports how many are still on the syllabus,
+   which of the concepts short of questions they reach, and what S shares with ST and LC.
+2. **The other 20 papers** of Exams S, ST, LC and 3L, newest first, as the pilot finds them worth having.
+3. **Exam PA**, one sitting as a pilot, then the other sittings that have a model solution.
+
+The Capstone, the Exam 5 make-up and the integrative questions are small and can go in between.
+Exam C and STAM are skipped (D63). Each paper is fact checked before the next is converted.
 
 | # | Source | Questions | For | What it takes |
 |---|---|---:|---|---|
@@ -566,7 +574,7 @@ question MAS-I no longer covers is `off_syllabus`, and each carries `originally_
 
 The addresses, from the CAS's [past exams](https://www.casact.org/exams-admissions/exam-results/past-exams-pass-marks)
 and [examiners' reports](https://www.casact.org/exams-admissions/exam-results/examiners-reports) pages.
-They go into Appendix A, and so the manifest, when the conversion is approved:
+They go into Appendix A, and so the manifest, as the first task of the pilot:
 
 | Exam | Sitting | Questions | File |
 |---|---|---:|---|
@@ -604,7 +612,7 @@ set is at https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-qu
 
 ## 4. Decisions for the maintainer
 
-Numbered on from the content plan's §6. Each has a default the plan above is written to. **D32 to D37 were settled on 29 Nov 2026 as their defaults; D61 to D63 (26 Dec) are open.**
+Numbered on from the content plan's §6. Each has a default the plan above is written to. **D32 to D37 were settled on 29 Nov 2026 as their defaults; D61 to D63 on 26 Dec 2026.**
 
 | # | Question | Default |
 |---|---|---|
@@ -614,9 +622,9 @@ Numbered on from the content plan's §6. Each has a default the plan above is wr
 | D35 | Use another body's papers: India's SP7 / SP8 / SA3 for Exam 6I, Taipei's 6GA3 / 6GB3 for 6T? | **No.** India's papers are set on another syllabus, so each question would need a judgment the pipeline exists to avoid. Taipei's are in Chinese, and a translation is a model retyping the paper |
 | D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body. Confirmed 13 Dec 2026: the CIA appears as a publisher (the Source filter) |
 | D37 | Order: 6U, then the CAS workbooks, then the FSA courses, then the CIA | **As written.** 6U is the nearest to the pipeline as it stands and the only one that needs no new tooling |
-| D61 | Convert Exams S, ST, LC and 3L into MAS-I's bank, one pilot paper first (Step 6)? The CAS publishes only the answer letters, so every solution would be the vault's, as for MAS-I's own papers | **Open.** Proposed: yes, Spring 2017 Exam S as the pilot |
-| D62 | Convert Exam PA's written tasks? PA's bank is the vault's own because the exam is sat as a project, but the SOA publishes each sitting's tasks with a model solution | **Open.** Proposed: yes, after D61, one sitting as a pilot |
-| D63 | The retired SOA Exam C and STAM sets | **Open.** Proposed: no, unless a concept in FAM, ASTAM or MAS-II stays short of questions |
+| D61 | Convert Exams S, ST, LC and 3L into MAS-I's bank, one pilot paper first (Step 6)? The CAS publishes only the answer letters, so every solution would be the vault's, as for MAS-I's own papers | **Yes**, Spring 2017 Exam S as the pilot (settled 26 Dec 2026 by the maintainer) |
+| D62 | Convert Exam PA's written tasks? PA's bank is the vault's own because the exam is sat as a project, but the SOA publishes each sitting's tasks with a model solution | **Yes**, after D61's pilot, one sitting first (settled 26 Dec 2026 by the maintainer) |
+| D63 | The retired SOA Exam C and STAM sets | **No**, they are skipped (settled 26 Dec 2026 by the maintainer) |
 
 ## 5. Not confirmed
 

@@ -7,7 +7,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { useNavigate } from 'react-router-dom'
 import { Play } from 'lucide-react'
 import { QuestionFilterBar } from '@/components/QuestionFilterBar'
-import { PracticeCount, QuestionRow, ROW_FOCUS } from '@/components/search/QuestionRow'
+import { PracticeCount, QuestionRow, ROW_FOCUS, ShowAnswersSwitch } from '@/components/search/QuestionRow'
 import { ShowMore } from '@/components/ShowMore'
 import { Button } from '@/components/ui/button'
 import { usePagedList } from '@/hooks/usePagedList'
@@ -107,6 +107,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   useEffect(() => { listRef.current?.scrollTo(0, 0) }, [query, facetKey])
 
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
+  // Reading the list with its answers, without sitting a quiz.
+  const [showAnswers, setShowAnswers] = useState(false)
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results, picked), [results, picked])
   const found = drawable(results).length
@@ -143,7 +145,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
 
   return (
     <>
-      <div className="shrink-0 px-4 pb-1 pt-3">
+      <div className="flex shrink-0 flex-col px-4 pb-1 pt-3">
         <QuestionFilterBar
           pool={pool}
           selection={facets}
@@ -151,6 +153,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
           facets={facetsShown}
           attempts={attemptLookup}
         />
+        {found > 0 && <ShowAnswersSwitch on={showAnswers} onToggle={() => setShowAnswers(v => !v)} />}
       </div>
 
       <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
@@ -173,6 +176,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
                   onTogglePick={togglePick}
                   pointConcepts={pointConcepts}
                   practised={practised}
+                  showAnswers={showAnswers}
                 />
               ))}
             </ul>

@@ -2303,7 +2303,12 @@ Other important `lib/` modules:
   the concept's Practice overlay's list (`components/practice/PracticeOverlay.tsx`; the rows are
   `components/search/QuestionRow.tsx`, shared with the page). **Pressing a question's row ticks it
   for practice** on every surface; the chevron opens the whole question under the row (stem,
-  options, parts, never an answer), which is where its own page is linked from. Question lists
+  options, parts), which is where its own page is linked from and where **Show answer** opens its
+  answer (`components/QuestionSolution.tsx`, the question page's Show solution: the key written out
+  by `lib/answerKey.ts`, the worked solution, the examiner's report, no verdict). **Show answers**,
+  a switch over the list (`ShowAnswersSwitch`; `?answers=1` on the search), opens every question
+  with its answer, and the Quiz screen's **Questions and answers** row opens the exam's bank that
+  way. Reading an answer records nothing (roadmap L43). Question lists
   load their next page as the reader nears the foot (`ShowMore`'s `auto`). It
   replaced the old Search page, the Quiz tab's floating search and the Flashcards bar. The field,
   then four tabs with counts — All, Concepts, Resources, Questions — over every exam, the exam in

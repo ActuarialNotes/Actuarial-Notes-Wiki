@@ -53,9 +53,17 @@ export interface SearchState {
    * Absent or empty when none is chosen.
    */
   onExams?: ReadonlySet<string>
+  /**
+   * The Questions tab's **Show answers**: every question drawn whole with its
+   * answer under it, riding the address as `?answers=1`. Absent when off.
+   */
+  answers?: boolean
   /** The page the search was opened from (`lib/searchContext.ts`). Absent when it names none. */
   from?: string
 }
+
+/** The address key of the Questions tab's Show answers. */
+export const ANSWERS_PARAM = 'answers'
 
 /** The address key of the Concepts and Resources tabs' Exam filter. */
 export const EXAM_FILTER_PARAM = 'on'
@@ -90,6 +98,7 @@ export function searchStateFromParams(params: URLSearchParams): SearchState {
   const state: SearchState = { query: params.get('q') ?? '', tab: tab ?? 'all', facets }
   const on = params.getAll(EXAM_FILTER_PARAM).filter(Boolean)
   if (on.length > 0) state.onExams = new Set(on)
+  if (params.get(ANSWERS_PARAM) === '1') state.answers = true
   const from = params.get('from')
   if (from) state.from = from
   return state
@@ -104,6 +113,7 @@ export function searchParamsFromState(state: SearchState): URLSearchParams {
     for (const value of [...state.facets[facet]].sort()) params.append(facet, value)
   }
   for (const value of [...(state.onExams ?? [])].sort()) params.append(EXAM_FILTER_PARAM, value)
+  if (state.answers) params.set(ANSWERS_PARAM, '1')
   if (state.from) params.set('from', state.from)
   return params
 }

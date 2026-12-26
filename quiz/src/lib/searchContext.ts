@@ -114,7 +114,7 @@ function placeOrder(place: PlaceId | null): SearchKind[] {
 export function searchHref(
   from: string,
   query = '',
-  start: { tab?: string; exam?: string | null; on?: readonly string[] } = {},
+  start: { tab?: string; exam?: string | null; on?: readonly string[]; answers?: boolean } = {},
 ): string {
   const params = new URLSearchParams()
   if (query.trim()) params.set('q', query.trim())
@@ -122,6 +122,8 @@ export function searchHref(
   if (start.exam) params.append('exam', start.exam)
   // The Concepts and Resources tabs' Exam filter (`EXAM_FILTER_PARAM` in lib/oneSearch.ts).
   for (const exam of start.on ?? []) params.append('on', exam)
+  // The Questions tab's Show answers (`ANSWERS_PARAM` in lib/oneSearch.ts).
+  if (start.answers) params.set('answers', '1')
   const clean = cleanFrom(from)
   if (clean) params.set('from', clean)
   const qs = params.toString()

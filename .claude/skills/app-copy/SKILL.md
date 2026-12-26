@@ -215,6 +215,12 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-26 · Question lists and the Quiz screen · *Not yet reviewed.* A question opened in a
+  list has **Show answer** / **Hide answer**; the switch over a list is **Show answers**; the Quiz
+  screen's row is **Questions and answers**. "Answer", not "solution", for the button, since it
+  opens the key, the worked solution and the examiner's report together. The question page's
+  older "Show solution" link is unchanged.
+
 - 2026-12-26 · Workflows and Tools, Phase 0 of the redesign · *Not yet reviewed.* A value typed
   over a linked one: "You changed 2023’s CDF to 1.8000. Development to Ultimate has 1.6995." with
   **Change it back** ("Change them back" for several; past four, "You changed 5 linked values on

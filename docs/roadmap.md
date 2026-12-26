@@ -470,6 +470,46 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **L39 to L43: what the five most active readers' records ask for (proposed 2026-12-26).** From
+  the usage report's people page of 2026-12-26: the five accounts with the most answers over 60
+  days. All five practise in small quizzes on one concept, and their levels run ahead of what they
+  can do: first tries are right 48% to 66% of the time, repeats 76% to 86%, and three hold Level 3
+  on concepts they miss more than a third of the time. In the order the report gives:
+  1. **L39, an answer in a few seconds earns no level** (S–M). One reader went through a
+     35-question SRM Practice Exam at 1 to 7 seconds a question, got 10 right, and it raised 22
+     concepts to Level 1 and collected 22 cards. An answer faster than a floor gives no points to a
+     concept (`conceptCredits` in `lib/masteryCredit.ts`) and collects no card; it is still marked
+     and kept in the history. **To decide:** the floor (a fixed few seconds, or a share of the
+     exam's pace in `quizTiming.ts`, since a DISC question is fairly answered in 20 seconds and an
+     FM one is not), and whether a fast *miss* still counts against a level. Changes how levels
+     behave, so it ships with an announcement (`docs/notifications.md`).
+  2. **L40, the worked solution after the same wrong answer twice** (M). One reader missed 29
+     questions twice or more, 17 with the same wrong option each time: the explanation was read and
+     didn't land. On a second miss with the option chosen before, the feedback opens the solution
+     a step at a time (L25, which this needs) and names the option picked both times.
+     `question_responses` already holds each answer's choice.
+  3. **L41, a Practice Exam handed in with blanks or clicked through says so** (S–M). One reader
+     left 37 questions blank across 12 Practice Exams before failing FM, and nothing on the results
+     said so; another clicked through one in under two minutes. The results count the blanks and
+     what they cost ("7 unanswered, 7 points"), and a paper answered at a few seconds a question
+     gets one line offering the same questions with answers shown as they go, or **Questions and
+     answers** (L43). Sits beside the debrief (`practice-exam-debrief.md`); needs no new data.
+  4. **L42, after ten small quizzes, a mixed set or a Practice Exam** (S). Three of the five did 60
+     or more quizzes of five questions or fewer and no Practice Exam; the one who failed FM had
+     Level 3 on 100 of 101 concepts. Once an exam has ten finished quizzes of five questions or
+     fewer and no Practice Exam, the results (or Today) offer one, once, dismissable. Read off
+     `quiz_sessions`; signed-in readers only.
+  5. **L43, questions read with their answers** (S). ✅ **Built 2026-12-26.** For the reader who
+     wants to see an exam's questions and answers without sitting a quiz, which the click-through
+     above looks like. A question opened in any list of questions (the search's Questions tab, a
+     concept's Practice, a past paper's Browse questions) has **Show answer**: the key with the
+     option's text, the worked solution and the examiner's report, with no verdict. **Show
+     answers**, a switch over the list, opens every question with its answer (`?answers=1` on the
+     search), and the Quiz screen has a **Questions and answers** row that opens the exam's bank
+     that way. Reading an answer records nothing: no level, attempt, streak or XP. A question with
+     no answer yet says so. `lib/answerKey.ts`, `components/QuestionSolution.tsx` (the question
+     page's Show solution, moved out to be shared), `components/search/QuestionRow.tsx`. Free.
+
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the
@@ -1339,6 +1379,11 @@ Shipped:
 | L35 | Quiz history | ✅ 2026-12-09 | Built, Pro | §3.4; `quiz-history.md`. Every finished quiz in a table (`/practice/history`) with its score, time and the figures for the rows shown, and its results screen opened again (`/practice/history/<id>`, `Review.tsx` in its past mode). Needs migration `20261209_quiz_history.sql` applied. |
 | L37 | The CAS's new question formats | 🟡 Phases 0–3 built 2026-12-13 | Approved | §3.4; `question-formats.md`. Multiple Selection, Fill in the Blank with several blanks, Matching, Point and Click; D43–D46. |
 | L38 | Calculator keys and simulator | 🟡 Phases 1 and 2 (Exam FM, the quiz) built 2026-12-25 | Proposed | §3.4; `calculator.md`. D56–D60. |
+| L39 | An answer in a few seconds earns no level | ⬜ | Proposed | §3.4. A floor on answer time before `conceptCredits` pays; the floor is the maintainer's to set. Ships with an announcement. |
+| L40 | The worked solution after the same wrong answer twice | ⬜ | Proposed | §3.4. Needs L25. |
+| L41 | A Practice Exam handed in with blanks or clicked through says so | ⬜ | Proposed | §3.4. On the results, beside the debrief. |
+| L42 | After ten small quizzes, a mixed set or a Practice Exam | ⬜ | Proposed | §3.4. One offer, read off `quiz_sessions`. |
+| L43 | Questions read with their answers | ✅ 2026-12-26 | Built | §3.4. **Show answer** on an opened question, **Show answers** over a list, **Questions and answers** on the Quiz screen. Records nothing. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |
@@ -1757,6 +1802,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-26, the people report's proposals (L39 to L43).** The usage report's page on the five
+  most active accounts gave four changes, added under §3.4 in its order: a floor on answer time
+  before a level is earned (L39), the worked solution after the same wrong answer twice (L40), a
+  Practice Exam's blanks and click-throughs said on its results (L41), and a Practice Exam offered
+  after ten small quizzes (L42). L43, questions read with their answers, was built the same day.
 
 - **2026-12-26, Exam FM ready again (Phase R, step 3).** `publication_readiness.py --check FM-2`:
   8 / 8. G4 was the last gate, on *Call Premium*: the maintainer accepted glossary sources for its

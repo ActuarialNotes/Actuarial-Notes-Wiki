@@ -109,8 +109,6 @@ const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').th
 const TILE_SPAN = 30
 /** The span the phone's Analytics tile covers: the past week. */
 const WEEK_SPAN = 7
-/** Whether the reader left the week row unfolded on Today's card. */
-const WEEK_OPEN_KEY = 'actuarial_today_week_open'
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -151,9 +149,6 @@ export default function Dashboard() {
   const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
   // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
   const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
-  const [weekOpen, setWeekOpen] = useState(() => {
-    try { return localStorage.getItem(WEEK_OPEN_KEY) === '1' } catch { return false }
-  })
   /** Today is a study vacation day and the reader chose to study anyway. */
   const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
@@ -568,14 +563,6 @@ export default function Dashboard() {
   const weekRow = (
     <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-2.5 -my-1.5', dim)} />
   )
-  // On today's card the week is folded at its foot (progressive disclosure:
-  // the first glance is the session). It unfolds by itself while today's
-  // circle has a tick landing, and the reader's choice is remembered.
-  const weekUnfolded = weekOpen || reveal.get('week') !== undefined
-  const toggleWeek = () => setWeekOpen(o => {
-    try { localStorage.setItem(WEEK_OPEN_KEY, o ? '0' : '1') } catch { /* private mode */ }
-    return !o
-  })
   const weekInCard = !!(otherDay || vacationToday || session.view)
   const weekOutside = weekInCard ? null : <div className={cn('pt-4', dim)}>{weekRow}</div>
 
@@ -625,8 +612,6 @@ export default function Dashboard() {
       reveal={reveal}
       listen={podcast}
       week={weekRow}
-      onWeek={toggleWeek}
-      weekOpen={weekUnfolded}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (

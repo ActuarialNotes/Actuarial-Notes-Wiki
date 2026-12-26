@@ -78,8 +78,6 @@ test('Edit plan opens Your plan, and a weekday off every week shows on the week 
   await expect(forming).toHaveCount(0)
 
   // Sunday the 8th is a dashed ring now, and picking it says the day is off.
-  // The week is folded at the foot of the card until asked for.
-  await page.getByTestId('today-week-toggle').click()
   const sunday = page.getByTestId('today-week').locator('[data-day="2026-11-08"]')
   await expect(sunday).toHaveAttribute('data-vacation', '')
   await sunday.click()

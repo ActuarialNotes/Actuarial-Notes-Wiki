@@ -719,9 +719,9 @@ building it:
   not on the canvas.
 - **Progressive disclosure (2026-12-19).** Today's first glance is the session and one figure each
   for where the reader stands; the rest unfolds in place, one fold at a time. The session's steps
-  are folded at every width (the wide layout no longer lists them open); the week row is folded
-  under Start behind **This week** (remembered in the browser, unfolded by itself while today's
-  tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
+  are folded at every width (the wide layout no longer lists them open); the week row is
+  always open at the top of the card, between the title and the bar (2026-12-26; it was folded
+  under Start behind **This week**); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
   tapped, then one objective at a time opens to its squares, with the key and the study guide
   link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
   the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,

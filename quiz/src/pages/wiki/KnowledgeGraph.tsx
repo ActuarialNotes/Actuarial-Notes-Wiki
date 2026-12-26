@@ -1049,7 +1049,7 @@ function OrderAbout({ metric, example, onClose }: {
         footer={<p>Scores count only the pages on this map, so a concept can score differently for another exam.</p>}
       >
         {(example?.facts ?? []).map(f => (
-          <GroupRow key={f.label} label={f.label} detail={f.what} value={f.value} strong={f.score} />
+          <GroupRow key={f.label} label={f.label} detail={f.what} value={f.value} strong={f.score} className={f.score ? 'bg-pick text-pick-foreground' : undefined} />
         ))}
         <GroupRow label={ORDER_SCORE_MEANS[metric]} />
       </Group>

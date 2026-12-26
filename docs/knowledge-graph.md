@@ -105,7 +105,7 @@ back. The list shows 24 rows at a time.
 
 **How the order is worked out** (2026-12-26). An info button beside the card's count opens a popup
 (`OrderAbout`): the two rules below, then the score of the measure picked as its figures (reach,
-links, linked from) with the numbers of the first concept in the order (`scoreFacts`, with
+links, linked from) with the numbers of the first concept in the order, the score's row filled (`scoreFacts`, with
 `ORDER_SCORE_MEANS` for what a high score says).
 
 **The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,

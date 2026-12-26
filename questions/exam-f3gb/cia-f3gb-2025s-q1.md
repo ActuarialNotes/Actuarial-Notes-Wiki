@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Asset-Liability+Management
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2664ba39ac8fb4ac233add639a7e0bb2f8a485788a13aab0c0f834f0a38abaf3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:1ebb30a3e58b7861488604f0eb84023d46730a1102dea78d1507c5b374b96801
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "CIA, sample solutions workbook, sha256:249be23c71c3e65bea97a6944793b93594b0312d54022ca28ee4040b66c81e8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427#member=F3GB%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q1.md
@@ -138,7 +140,7 @@ They also take into account that benefits continue for up to 24 months, taking t
 | Claim 1 |  |  | Claim 2 |  |  |  |
 | Month | Termination rate | Undiscounted CFs (benefits and expenses) |  |  |  |  |
 | 1 | 0.9995 | 2,119 | Month | Termination rate | Undiscounted CFs (benefits and expenses) | PV factors (for ii.) |
-| 2 | 0.9990 | 2,098 | 1 | 0.9992 | 1,594 | 1.00 |
+| 2 | 0.9990 | 2,098 | 1 | 0.9993 | 1,594 | 1.00 |
 | 3 | 0.9984 | 2,097 | 2 | 0.9985 | 1,573 | 0.99 |
 | 4 | 0.9979 | 2,096 | 3 | 0.9978 | 1,571 | 0.99 |
 | 5 | 0.9974 | 2,095 | 4 | 0.9970 | 1,570 | 0.98 |
@@ -181,6 +183,13 @@ The present value factors are found in the previous sheet.
 
 \$83,250.25
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (ii), the liability for incurred claims includes two payments of claim 1, on February 14 and March 14, 2025, that were already made by March 31, 2025. Without them, and on the answer's other assumptions, it is about \$79,400.
+> - One line of the paper needs care. The English version gives the variable expense as 5% of "Medical Information Bureau", and the French version as 5% of the minimum insurance benefits. The answer adds 5% to each monthly benefit.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** Les flux monétaires tiennent compte que les prestations commencent à être versées après 30 jours de délai de carence (mois 1 = après le délai de carence de 30 jours)
@@ -192,7 +201,7 @@ The present value factors are found in the previous sheet.
 > | Réclamation 1 |  |  | Réclamation 2 |  |  |  |
 > | Mois | Taux de cessation | CF non actualisés (prestations et frais) |  |  |  |  |
 > | 1 | 0.9995 | 2,119 | Mois | Taux de cessation | CF non actualisés (prestations et frais) | Facteurs VA (pour ii.) |
-> | 2 | 0.9990 | 2,098 | 1 | 0.9992 | 1,594 | 1.00 |
+> | 2 | 0.9990 | 2,098 | 1 | 0.9993 | 1,594 | 1.00 |
 > | 3 | 0.9984 | 2,097 | 2 | 0.9985 | 1,573 | 0.99 |
 > | 4 | 0.9979 | 2,096 | 3 | 0.9978 | 1,571 | 0.99 |
 > | 5 | 0.9974 | 2,095 | 4 | 0.9970 | 1,570 | 0.98 |

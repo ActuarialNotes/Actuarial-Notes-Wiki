@@ -1,0 +1,14 @@
+---
+target: Concepts/Interest Rate Component.md
+created: 2026-12-25
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-25T21:01Z/9afb
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Every formula and worked example was recalculated in code. The definitions were compared with the sources listed.
+- sources_checked: Bean, Determinants of Interest Rates (SOA study note FM-26-17), section 3, sha256:da8843eec15c93a271c0d75736343f17d32f71f4e80324c36b7da9a214940b90 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-determinants-interest-rates.pdf

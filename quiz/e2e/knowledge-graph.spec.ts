@@ -280,11 +280,12 @@ test.describe('knowledge graph', () => {
       await expect.poll(async () => {
         const box = await routeBox()
         const inside = box.right > box.left && box.left > box.map.left + 4 && box.top > box.map.top + 4
-        // Above the card or left of it, and zoomed in until it fills most of that space one way.
+        // Above the card or left of it, and zoomed in until it fills about half of that space one
+        // way. A route of concepts that sit close together stops there: the map zooms to 4 times at most (`fitBounds`).
         const above = box.bottom < card.y, beside = box.right < card.x
         const width = (size.width > 1000 ? card.x : size.width) - box.map.left
         const height = (size.width > 1000 ? size.height : card.y) - box.map.top
-        const fills = (box.right - box.left) / width > 0.6 || (box.bottom - box.top) / height > 0.6
+        const fills = (box.right - box.left) / width > 0.45 || (box.bottom - box.top) / height > 0.45
         return !box.grey && inside && (above || beside) && fills
       }).toBe(true)
     })

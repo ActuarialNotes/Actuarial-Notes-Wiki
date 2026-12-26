@@ -2,12 +2,16 @@
 aliases:
   - Past Experience
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:64b80754d2d00147c29be6549a938b0e5bb35c5d680e57391bcb0e6b6edc46f4
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0288ec7a3c540c35cc55103c4ccc3e8472fd8e53808edc01692321a91570381a
+  sources:
+    - "Atkinson and McGarry, Experience Study Calculations (SOA, October 2016), exposure and force of mortality, sha256:8b190dffb097647a74b1a9eeb4d882002ee0fd7db9339a706ad289f70400eedd — https://www.soa.org/globalassets/assets/Files/Research/2016-10-experience-study-calculations.pdf"
+    - "Insurance Portal, Group insurance sales down 14% in 2024, report on the LIMRA survey, sha256:79040a32a0dda53004f3a2036f8c331ae3583693fb8a80d2f2664c2135972c07 — https://insurance-portal.ca/article/group-insurance-sales-down-14-in-2024/"
+    - "CIA, group long-term disability termination study, 2009-2015 (219012e), sha256:e273f3a86b3f0dd14059d0af138eb02451c4d11543516c8840db8f5dfcd2e0f0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35487&fid=15359"
+    - "CIA, group life waiver of premium study, 2020 (220015e), sha256:781098283391cc8ab20707f8145a9a04ae5aa9da8bf6ecfda23396446908dcf7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35655&fid=15713"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Experience Study.md
@@ -86,6 +90,29 @@ Under [[Limited Fluctuation Credibility|limited fluctuation credibility]], full 
 ## From past to future
 
 The study measures the past, and the assumption describes the future. The actuary adjusts for mortality improvement from the middle of the study period to the valuation date, for changes in underwriting or product design, and for anti-selection, such as the healthier lives leaving after a premium increase. A study period with a pandemic, a premium increase or an underwriting change has to be adjusted or excluded. A margin is added where the assumption is used for reserves or capital.
+
+## Industry sources for group insurance in Canada
+
+A group insurer compares its own studies with outside ones. Each answers a different question.
+
+| Source | What it gives | Main limits |
+| :--- | :--- | :--- |
+| Canadian Institute of Actuaries (CIA) [[Group Long-Term Disability Termination Study\|group LTD termination study]], 2009–2015 | Rates at which LTD claims end by recovery or death | Counts claims, not dollars, and gives no incidence rates |
+| CIA group life waiver study, 2020 | Deaths and recoveries of disabled lives, for [[Waiver of Premium\|waiver of premium]] reserves | Built from the same LTD data |
+| Krieger table, 1970 | Waiver of premium deaths and recoveries | Old, U.S. and not split by sex |
+| Canada and Québec Pension Plan reports | Disability incidence and termination for the whole workforce | A stricter test of disability than group insurance |
+| Life Insurance Market Research Association (LIMRA) surveys | Group sales, by product and insurer | Say what was sold, not what it cost |
+| Drug and health-care trend reports | Recent growth in claim costs | Each covers its author's own clients |
+
+LIMRA's survey of Canadian group life and health sales for 2024 covered 17 insurers. It is useful for a market share or a sales plan, and has no claims in it.
+
+Before an outside table is used, check its definition of the event, elimination period, population, years and weighting (by lives or by amount), and whether margins are built in. The CIA's waiver study found U.S. disabled mortality at about 350% of Canadian rates and U.S. recovery rates at about half, so a U.S. table can be wrong in both directions at once.
+
+> [!example]- Which table suits an insurer's waiver of premium reserve in Ontario? {Example}
+> - The benefit depends on when disabled members die or recover, so an incidence study or a sales survey can't help.
+> - Krieger is a 1970 U.S. table. Its deaths are too high and its recoveries too low for Canadian claims, and both errors raise the reserve.
+> - The CIA's 2020 study is split by region, so the rates for the rest of Canada fit Ontario.
+> - The insurer then adjusts them with its own actual-to-expected ratio, weighted by [[Credibility|credibility]].
 
 > [!trap] Exposing other exits to the end of the year
 > Under the actuarial method, only the decrement being studied is exposed to the end of the cell. In the policy-year-5 cell, exposing the 400 lapses to year-end as well gives 10,030 policy-years and a rate of 0.002991, understating mortality.

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:51508517c08290d2302f445a4379032ddec43e1df0c9b9a6e048b4b94df07665
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:0f7308f282cf530923c8182d73b316e2158e24db4c7b90e3adbc5f9697531650
   sources:
     - "Bailey & Richards, A Primer for Investment Trustees, 2nd ed. (CFA Institute Research Foundation, 2017), pp. 42, 46, 53-54, 57-66 — https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/2017/rf-v2017-n3-1.pdf (sha256 25d9832b4f97159fa477583805deed4028fd85dd4103cff71b1e97877fab7458)"
     - "Huang & Lalani, Corporate Pension Risk Management and Corporate Finance (SOA, 2015), pp. 3-16 — https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2015-corporate-pension-risk-management.pdf (sha256 a65dd876e022aa509512ea026b66de0f4423835b23a6056f346594ddbc32ddf7)"
@@ -14,6 +14,8 @@ verification:
     - "Actuarial Standards Board, ASOP No. 27 (December 2023, Doc. No. 211), section 3.10 (early retirement subsidy) and the investment return section (cash flow timing, benefit volatility) — https://www.actuarialstandardsboard.org/asops/adopted-asop-no-27-selection-of-assumptions-for-measuring-pension-obligations/ (sha256 4661ca09bd1421e6ce8d4cc16f59dec92640d1cd3c5f47dd163487d322ebbaa0)"
     - "Bailey & Richards, A Primer for Investment Trustees, 2nd ed. (CFA Institute Research Foundation, 2017), pp. 33-37 (when investment policy changes) — https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/2017/rf-v2017-n3-1.pdf (sha256 25d9832b4f97159fa477583805deed4028fd85dd4103cff71b1e97877fab7458)"
     - "CAPSA Guideline No. 7, Pension Plan Funding Policy, pp. 9-11 (projections and stress tests) — https://www.capsa-acor.org/Documents/View/1846 (sha256 5927bba0abd82213c1d18b9f00e6e62f7b87c7f22dd3e08a15b6ce15462ea33f)"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 3, sections 3.1.2-3.1.4, sha256:4f678048d67f50eb46a8772182e23b6319c072a583fc15da55667f904d9e34f8 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-3-credit-risk-balance-sheet-items"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 5, sections 5.1 and 5.2.1, sha256:cd285f2447a0334247b364bb2b17ef305fb4967535017ef63369f5988b7d691e — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-5-market-risk"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Investment Strategy.md
@@ -79,3 +81,32 @@ A closed or frozen plan often moves from the second part to the first as its fun
 When interest rates fall, the liabilities rise. If a recession also brings down equities, a plan invested mainly in them is hit on both sides at once. Projections that move assets and liabilities together show how far the funded ratio could change.
 
 The case for changing the policy should rest on fundamental changes, and a passing market move isn't one.
+
+## A life insurer's strategy
+
+A life insurer chooses the assets behind a product when it prices the product. Assets with a higher expected return allow a lower premium, but they also need more capital. A useful comparison is the extra return after the cost of that capital:
+
+> $$\text{Net gain} = \text{Extra return} - \text{Cost of capital rate} \times \text{Extra capital}$$
+
+In Canada the capital comes from OSFI's [[LICAT]] guideline. Its 2025 factors include:
+
+| Asset | Required capital, % of value |
+| :--- | ---: |
+| Government of Canada and provincial bonds | 0 |
+| Bond rated A, effective maturity 10 years or more | 3.00 |
+| Bond rated BBB, effective maturity 10 years or more | 4.75 |
+| Listed common equity in a developed market | 35 |
+
+The bond factors are for [[Credit Risk|credit risk]] ([chapter 3](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-3-credit-risk-balance-sheet-items)) and the equity factor is for [[Market Risk|market risk]] ([chapter 5](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-5-market-risk)). Interest rate risk is measured apart from them. The guideline discounts the cash flows of assets and liabilities under four stress scenarios, and the requirement comes from the one with the worst effect. Assets that are much shorter or longer than the liabilities therefore need more capital.
+
+The product matters too. On participating and adjustable products the insurer can pass part of a loss to policyholders, so the requirement can be lower. On a product with guaranteed premiums and benefits, the shareholders bear it all.
+
+> [!example]- Does the higher yield pay for its capital? {Example}
+> An insurer backs $\$100$ million of guaranteed liabilities with Government of Canada bonds that yield 3.5%. The alternative is 90% in BBB bonds with a 12-year effective maturity, yielding 5.0% after expected defaults, and 10% in Canadian listed equities expected to return 7.0%. Both have the same duration as the liabilities. Capital costs 9% a year, and diversification is ignored.
+>
+> > [!answer]-
+> > - The alternative is expected to earn $0.90(5.0\%) + 0.10(7.0\%) = 5.2\%$, which is $\$1.70$ million a year more.
+> > - It needs $90(0.0475) + 10(0.35) = 4.275 + 3.500 = \$7.775$ million of capital, at a cost of $0.09 \times 7.775 = \$0.70$ million.
+> > - The net gain is $\$1.00$ million a year.
+> > - The equities are a tenth of the assets and need 45% of the capital.
+> > - The net gain is an expected figure. Equity returns could be well below 7.0% for many years.

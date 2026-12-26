@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Option+Greeks
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d627a6e4d78e7f608c17ec1c948145590ebb20516fb139bc22f1911b8d2b0ace
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1fie-c
+  content_hash: sha256:8d1ec1d4f50bcda32687bdd2559ad86e7de2c4cd9c3302a62f0d1f58b05e48fd
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.6; sample solutions p.7, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
+    - "Nalholm and Poulsen, Static Replication and Model Risk: Razor's Edge or Trader's Hedge? (2005), abstract and sections 1, 3.1 and 4, sha256:c1da900f1fcec3d001c9ee5b5fb7e8c6b3c5bacf5d43bfc52450c365f8cef9b2 — https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q3.md
@@ -88,3 +90,10 @@ Dynamic hedging often requires estimating future values of parameters that are d
 3. Protection (Dynamic hedging offers far more protection than static hedging, given we are rebalancing as frequently as possible).
 
 4. Modeling requirement (Dynamic hedging is hard to maintain and requires a frequent observation on the dynamically hedge's portfolio performance. Static hedging does not require frequent observations on its performance and the market movements).
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Dynamic hedging also rebalances a finite number of times in practice. What makes a hedge static is that it is set up at the start and then left in place, with little or no rebalancing.
+> - A dynamic hedge doesn't always cost more or protect better. The options in a static hedge have to be paid for at the start, and rebalancing more often follows the exposure more closely but adds trading costs. It also leaves risks the hedge doesn't cover, such as jumps. When [Nalholm and Poulsen (2005)](https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2005_02.pdf) tested hedges for barrier options, those built from plain vanilla options did considerably better than the usual delta hedges, though they were more sensitive to the choice of model.

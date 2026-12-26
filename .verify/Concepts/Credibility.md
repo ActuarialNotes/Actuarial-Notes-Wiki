@@ -23,3 +23,10 @@ created: 2026-09-13
 - checks_run: delta only: the one added bullet read against Bailey & Simon p.159 and Couret & Venter pp.75-76; links resolve
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 12 pp.218-222 (PDF pp.230-234), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 p.30 (PDF p.36), Ch. 9 p.153 (PDF p.159), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf; AN ACTUARIAL NOTE ON THE CREDIBILITY OF EXPERIENCE OF A SINGLE PRIVATE PASSENGER CAR, Bailey & Simon, An Actuarial Note on the Credibility of Experience of a Single Private Passenger Car (PCAS 1959), pp.159-164 (PDF pp.1-6): Table 1-3, Appendix I-II, sha256:3e44bb5b3d17e96aaae61b27b0d72889043c44feb049a3ca3444095101f456e2 — https://www.casact.org/sites/default/files/2021-03/8_Bailey_Simon.pdf; Couret & Venter, Using Multi-Dimensional Credibility to Estimate Class Frequency Vectors in Workers Compensation (ASTIN Bulletin 38(1), 2008), pp.75-83 (PDF pp.3-11), eqs (1)-(4), Tables C-D, sha256:ce50d8a0fbc395621d29dd153836b0303a269d94697bb1932b5f334b47ebba18 — https://www.casact.org/sites/default/files/2021-03/8_Couret_Venter.pdf
 - note: Only the new 'On Exam 8' bullet was checked; the rest of the page was verified 2026-09-13 against the sources already listed and is unchanged.
+
+## [C-003] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- note: The new group insurance section was checked and is right. 5.3% and 61.2% agree. The table's ratings are general and there is no required scale, as the page says. Read against: CIA, study note, Experience rating on group health insurance, credibility section; CIA, predictive analytic models for group disability terminations, May 2019 (219060e). The page was already stale before that section was added, so the rest still needs its own check.

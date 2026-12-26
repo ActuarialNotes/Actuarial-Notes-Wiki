@@ -10,17 +10,20 @@ session: Spring
 wiki_link:
   - Concepts/Premium+Tax
   - Concepts/Premium+Sales+Tax
-  - Concepts/Administrative+Services+Only
+  - Concepts/Self-Insurance
   - Concepts/Taxation+of+Group+Benefits
-  - Concepts/Income+Tax
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5467670d63ae202936d1a01a562610c57f45d7135d88da56746fe3799d0e96c5
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f3gb
+  content_hash: sha256:38b22be33bec4b9555989f5fb81578dd302cc74465d562db6938e922c42e76e6
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance and benefits plans, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
+    - "Canada Revenue Agency, GST/HST policy statement P-136R, Administrative Services Only with Stop-Loss (revised April 2001) — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-136r/administrative-services-only-stop-loss.html"
+    - "Justice Canada, Financial Services and Financial Institutions (GST/HST) Regulations, SOR/91-26, section 4, sha256:51694aaf75245381eab6b1c851891704680e5dfb5d77f8f2de760b6657bedee8 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-91-26.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q8.md
@@ -92,7 +95,8 @@ These taxes could be deductible from the employer's income if they are related t
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - GST and HST are the wrong way round. Insurance premiums are exempt from them; the administration fees of an ASO plan are what they are charged on.
+> - GST and HST are the wrong way round. Insurance premiums are exempt from them, and the administration fees of an ASO plan usually bear them.
+> - Zeta's fees are an exception. When the same insurer also covers part of the plan with stop-loss insurance, all of its administration services for the plan are exempt ([Canada Revenue Agency, policy statement P-136R](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-136r/administrative-services-only-stop-loss.html)).
 
 ## Part c (3 points)
 

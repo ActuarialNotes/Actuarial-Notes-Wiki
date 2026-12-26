@@ -9,18 +9,19 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Employee+Benefit+Plan
-  - Concepts/Plan+Design
   - Concepts/Drug+Substitution
   - Concepts/Pharmacy+Benefit
   - Concepts/Dental+Benefit
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d87f63f52032dc38ef166555c9091ca92e786a7e9f7f2117d46674dd2dee1d03
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c54c6813c6852801a94d0122940eb0e1efd4fdeb9dc6e00325a866a404932c1c
+  sources:
+    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q6.md

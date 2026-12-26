@@ -1,13 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1e0199cfa6a6b7dd18ec2ce8f07b9b5c39f9e3ff209ddf80b5446a5900868e4f
+  content_hash: sha256:880f57079ff1a5978a60612f3aee6936ae608f031bc63b2369d0f49f979d74e4
   sources:
-    - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), §6.1 eqs.6.1-6.7, PDF pp.175-176; Example 6.3 and ILF eq.6.15 with ALAE factor (1+u), PDF p.179, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking, chapters 7 and 8, fixed and variable expenses in a premium, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "Chalke, Macro Pricing: A Comprehensive Product Development Process, marginal expense and overhead sections, sha256:53426cad8090294ecc7ba18b6f8c7d678340c4cc5b92bec9e12ea938329f5319 — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf"
+    - "SOA ILA 201U curated past exam questions, Q3 (Spring 2023), pp. 60-61, table of expenses, sha256:165de131024afcc426e38b4bb02ff3648f6fd1f34c48efd40dc627ffc35f4657 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf"
+    - "SOA ILA 101 curated past exam solutions, PDF pp. 85-86, 95-96, 142, 294-295, sha256:c4d45189e71a1478fc7b9872e9aba111f3ddec65abd5d5389aacaf9081ea0081 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf"
+    - "Bahnemann, Distributions for Actuaries (2015), section 6.1, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Expenses.md
 ---
@@ -70,3 +75,81 @@ Subtracting $(\text{LCF}-1)E$ removes the LAE that the conversion factor will co
 > > - The LAE collected is $0.12 \times 250{,}000 = \$30{,}000$, against $\$39{,}000$ expected, so it responded to the good year.
 > > - Taxes of $0.03 \times 384{,}600 = \$11{,}538$ responded to the lower premium. The $\$104{,}600$ basic premium was fixed at inception.
 > > - On average the plan's limits remove $I$ of losses, so $E[R] = (104{,}600 + 1.12 \times 295{,}000) \times 1.03 = \$448{,}050$. That equals $(e + E) \times \text{TM}$, so the plan is balanced.
+
+## Expenses in life insurance pricing
+
+In life insurance pricing, each expense is attached to the unit that drives it, and first-year expenses are kept apart from renewal expenses. For a policy with face amount $F$ and annual premium $G$, the expense in policy year $t$ is
+
+> $$E_t = a_t + b_t \times \frac{F}{1{,}000} + c_t \times G$$
+
+- $a_t$ is the expense per policy, such as issuing it, billing and keeping its records.
+- $b_t$ is the expense per $\$1{,}000$ of insurance, such as underwriting that grows with the amount.
+- $c_t$ is the percentage of premium, such as commissions and [[Premium Tax|premium tax]].
+
+The first-year amounts are much larger than the renewal ones, because commissions, underwriting and issue costs fall at the start. The insurer recovers them from later premiums, so an early [[Lapse|lapse]] can leave it with a loss.
+
+> [!example]- What are the first-year and renewal expenses for a small and a large term policy? {Example}
+> | Expense | First year | Renewal years |
+> | :--- | ---: | ---: |
+> | Per policy | $\$200$ | $\$40$ |
+> | Per $\$1{,}000$ of insurance | $\$1.00$ | $\$0$ |
+> | Percentage of premium | 90% | 5% |
+>
+> The small policy insures $\$250{,}000$ for a premium of $\$500$ a year. The large one insures $\$1{,}000{,}000$ for $\$2{,}000$ a year.
+>
+> > [!answer]-
+> > - Small policy, first year: $200 + 1.00 \times 250 + 0.90 \times 500 = \$900$, or 180% of the premium.
+> > - Small policy, renewal: $40 + 0.05 \times 500 = \$65$, or 13% of the premium.
+> > - Large policy, first year: $200 + 1.00 \times 1{,}000 + 0.90 \times 2{,}000 = \$3{,}000$, or 150% of the premium.
+> > - Large policy, renewal: $40 + 0.05 \times 2{,}000 = \$140$, or 7% of the premium.
+> > - Both premium rates are $\$2$ per $\$1{,}000$, so the large policy pays more towards profit. An insurer can pass that on with a lower rate for larger amounts or a separate policy fee.
+
+## Marginal expense
+
+The **marginal expense** of a decision is the change in the insurer's total expenses that the decision causes. An expense that stays the same whichever choice is made is **overhead** for that decision. The profit that a decision adds is therefore
+
+> $$\Delta\,\text{Profit} = Q\,(P - \text{ME}) - D$$
+
+- $Q$ is the number of policies the decision adds.
+- $P$ is the present value of premiums and investment income less benefits, per policy.
+- $\text{ME}$ is the present value of the marginal expense per policy.
+- $D$ is any one-time cost that the decision causes, such as a new administration system.
+
+Allocated overhead isn't in the formula, because turning the product down wouldn't save it. An expense can be overhead in one decision and marginal in another. The head office rent is overhead for one new rider, and it is marginal when the choice is whether to close the whole company.
+
+This is the treatment in Shane Chalke's paper [*Macro Pricing: A Comprehensive Product Development Process*](https://www.soa.org/globalassets/assets/files/edu/edu-2012-c16-1.pdf), which the [[Macro Pricing]] page covers. A fully allocated unit expense answers a different question, which is whether all the products together cover all the insurer's costs. They still have to, since the margins of all the products are the only money that pays the overhead.
+
+> [!example]- Should the insurer launch this term product? {Example}
+> The insurer expects to sell 10,000 policies. All amounts are present values.
+>
+> - Each policy brings in $\$430$ after benefits and before expenses, and adds $\$280$ of expenses.
+> - The usual allocation also charges each policy $\$180$ of head office cost, which wouldn't change if the product were launched.
+> - A new system for the product costs $\$900{,}000$.
+>
+> > [!answer]-
+> > - The system is marginal, because it is bought only if the product is launched.
+> > - The added profit is $10{,}000 \times (430 - 280) - 900{,}000 = \$600{,}000$, so the launch makes the insurer better off.
+> > - With the allocated cost, the result would be $10{,}000 \times (430 - 280 - 180) - 900{,}000 = -\$1{,}200{,}000$. Turning the product down for that reason would lose $\$600{,}000$ and save none of the head office cost.
+> > - The insurer still needs enough margin from all its products to pay the head office cost.
+
+## Expenses in group insurance
+
+A group insurer loads its claim cost so that each group pays the expenses it causes. The model has a term for each driver of cost:
+
+> $$P = \frac{C + a + b\,N + c\,K}{1 - v}$$
+
+- $C$ is expected claims.
+- $a$ is a fixed amount for each policy, such as underwriting and the renewal.
+- $b$ is the cost per employee a year on $N$ employees, such as enrolment and billing.
+- $c$ is the cost to settle a claim on $K$ claims.
+- $v$ is the share of premium for commissions, premium tax, risk and profit.
+
+> [!example]- What premium does each of these dental groups need? {Example}
+> Claims are $\$700$ an employee, and each employee makes 5 claims a year. Expenses are $\$2{,}000$ a policy, $\$30$ an employee and $\$3$ a claim. Commissions, premium tax and margin are 10% of premium.
+>
+> > [!answer]-
+> > - A group of 25 needs $(17{,}500 + 2{,}000 + 750 + 375)/0.90 = \$22{,}917$, or $\$917$ an employee.
+> > - A group of 1,000 needs $(700{,}000 + 2{,}000 + 30{,}000 + 15{,}000)/0.90 = \$830{,}000$, or $\$830$ an employee.
+> > - The policy charge is $\$80$ an employee for the small group and $\$2$ for the large one.
+
+The drivers differ by benefit. Dental and drug plans have many small claims, so the cost per claim matters. Long-term disability has few claims, but each needs years of case management and is charged per open claim. Life insurance has little of either, and its largest expenses are commissions and tax. Under [[Self-Insurance#Administrative services only|administrative services only]], the same expenses are charged as a fee.

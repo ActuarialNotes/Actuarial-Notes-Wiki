@@ -1,26 +1,26 @@
 ---
 id: "cia-f2fie-2025f-q7"
 exam: "Exam F2FIE"
-topic: "Short-Rate Model"
+topic: "Interest Rate Model"
 learning_objective: "Advanced option pricing"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Short-Rate+Model
-  - Concepts/Vasicek+Model
-  - Concepts/Cox-Ingersoll-Ross+Model
+  - Concepts/Interest+Rate+Model
   - Concepts/Affine+Term+Structure+Model
-  - Concepts/CIR+++Model
+  - Concepts/Deterministic-Shift+Extension
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:779b8bf7bf623e8666df7be04b0b9b4f9ab076dc987c5efe101aa423916f73ac
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
+  content_hash: sha256:e00fa4d2b7b41c5e893dc595f10d4d3cf6cd9b13403ab45cbc13641ce48d9a35
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.12-13; sample solutions p.12; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
+    - "Brigo and Mercurio, On deterministic-shift extensions of short-rate models, introduction and section 3, sha256:1f7cb1cd323efd44ce54b08326e9ed02a6e291476d3243c11599aebf8718c4f4 — https://www.ma.imperial.ac.uk/~dbrigo/detshiftrep.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q7.md
@@ -104,6 +104,23 @@ Critique your associate's statement, incorporating an explanation of what time-h
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+**What time-homogeneous means.** In a time-homogeneous short-rate model the drift and volatility depend on the rate itself and on constant parameters, and not on the calendar date. The chance of moving from one rate to another over a period depends only on the length of the period. In the Vasicek model, for example, $k$, $\theta$ and $\sigma$ are the same today and in 30 years. The statement is right that all three models are of this kind.
+
+**Where the statement goes too far.** The models can produce bond prices, but that doesn't make them fit for pricing at ABC.
+
+- **They don't reproduce today's yield curve.** With a few constants to choose, the model's curve comes out of the parameters and has only certain shapes. Fitting it to the Government of Canada curve leaves an error at most maturities. ABC would misprice the bonds it holds, and every product valued from the same curve would carry the error. This fails ABC's third criterion.
+- **They fit option prices poorly.** One constant volatility can't match the market prices of caps and swaptions at many maturities. The GMDB and GMWB guarantees and the universal life minimum rate are options, so they would be mispriced too.
+- **All rates move together.** Each model has one random factor, so changes in short and long rates are perfectly correlated. Products that depend on the shape of the curve need more.
+- **The three aren't equally usable.** Vasicek allows negative rates. Dothan has no practical formula for bond prices or bond options. CIR keeps rates positive and has formulas for both.
+
+**What they are good for.** They are simple, quick and stable. ABC can use them to teach, to test other models and to study how rates might behave over a long period.
+
+**Recommendation.** For valuation and pricing, use a time-inhomogeneous model, which adds a function of time chosen to match today's curve exactly. Adding a deterministic shift to CIR gives CIR++, and letting Vasicek's mean level vary with time gives the Hull-White model.
+
+Sources: [Brigo and Mercurio, On Deterministic-Shift Extensions of Short-Rate Models](https://www.ma.imperial.ac.uk/~dbrigo/detshiftrep.pdf), introduction and section 3, on fitting the initial term structure.
 
 ## Part c (2 points)
 

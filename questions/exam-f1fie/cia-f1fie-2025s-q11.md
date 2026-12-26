@@ -13,12 +13,13 @@ wiki_link:
   - Concepts/Real+Rate+of+Interest
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1046188e102bb50d8d42a0f55e0c708ebcb6320a04cf3039da9d04c56341a695
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3701091a61fa8a9cf8117b478c2e9df4b27b3dbbd3ca19dc8a9562b3ad35065e
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.18; sample solutions p.15, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q11.md
@@ -43,6 +44,17 @@ Verify each statement. Please use the textbox in Brightspace to provide your ans
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+None of the four statements is fully correct.
+
+1. **Partly correct.** The dollar amount of a TIPS coupon does vary and a Treasury bond's doesn't. But the coupon rate of a TIPS is fixed. The main difference is the principal: it is adjusted for the CPI, and the coupon varies because the fixed rate is applied to the adjusted principal.
+2. **Incorrect.** This describes the *real* yield, which is the growth in purchasing power from holding the TIPS to maturity. The nominal yield is the growth in dollars and includes inflation. Roughly, (1 + nominal yield) = (1 + real yield) × (1 + inflation).
+3. **Incorrect.** The first sentence is right: principal and coupons rise with the CPI. The second is wrong. TIPS are issued for up to 30 years, so they suit long-term goals that grow with prices, such as indexed pensions or benefits. A holder to maturity knows the real return on the bond, apart from the rate at which the coupons are reinvested. The company should check that its own liabilities follow the U.S. CPI, which TIPS track.
+4. **Partly correct.** If the CPI falls below its base, the adjusted principal falls below the original amount and the coupons fall with it. At maturity, though, the holder is paid the higher of the adjusted principal and the original principal. Deflation can't reduce the final payment below the original amount.
+
+Sources: [TreasuryDirect, Treasury Inflation-Protected Securities (TIPS)](https://www.treasurydirect.gov/marketable-securities/tips/), terms of 5, 10 or 30 years; how TIPS protects you against inflation.
 
 ## Part b (2 points)
 
@@ -116,6 +128,12 @@ Calculate cash flows from year 6 to year 10. Please use the "F1FIE Q11c" tab in 
 |---|---|
 | Annual yield | 6.0092% |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The annual yield of 6.0092% is not the yield of these cash flows. It takes the tenth root of the total received, as if no coupon were reinvested. The rate that discounts the ten cash flows back to the \$1,000 paid is 6.60% (part d).
+
 ## Part d (0.5 points)
 
 Calculate the TIPS realized nominal yield. Please use the textbox in Brightspace to provide your answer.
@@ -123,3 +141,13 @@ Calculate the TIPS realized nominal yield. Please use the textbox in Brightspace
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The TIPS is bought at its principal of \$1,000, so its real yield is its coupon rate. Every nominal cash flow is the real one grown at the inflation rate, so
+
+$$1 + \text{nominal yield} = 1.025 \times 1.04 = 1.066$$
+
+**The realized nominal yield is 6.60%.** This is the rate at which the ten nominal cash flows, ending with 1,517.25, have a present value of \$1,000. Adding the two rates gives 6.5%, a close approximation that leaves out their product of 0.1%.
+
+The yield assumes that the TIPS is held to maturity, that inflation is the same every year, and that coupons are reinvested at the same yield.

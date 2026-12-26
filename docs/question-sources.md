@@ -373,7 +373,8 @@ papers come with the CIA's sample solutions: the May 2025 Capstone, F1FIE Spring
 "June 2025" FIE zip is the same paper with no solutions), F2FIE Fall 2025, and for GB, ILA, PC
 and RET the June 2025 F1, the Fall 2025 F2 and the April 2025 F3. Every 2024 sitting (the
 September 2024 Capstone and the F1/F2 papers, F2's with Excel answer sheets) and F3FIE May 2025
-are questions alone, and stay out of the bank until a solution is published (D34). The May 2025
+are questions alone. They were left out until 26 Dec 2026, when the maintainer decided to include them
+"just with no answer yet" (`no_solution: true`, below). The May 2025
 Capstone's R data set is not published, so its data questions can't be sat as printed.
 
 **The converter**, `scripts/cia_extract.py` (tests `scripts/test_cia_extract.py`). The other
@@ -385,11 +386,24 @@ takes each part's printed solution. A solution that says "Please see the … tab
 that tab's cells as Excel shows them (number formats kept, nothing computed), only the cells
 below the yellow answer marker that differ from the blank sheet. A table the paper leaves to the
 answer workbook (F1PC Q7's claims, Q8's industry loss distribution) is placed where the paper
-names its tab. Each explanation opens with the CIA's own caveat that participants' answers are
+names its tab. A table that goes on past the answer
+marker for 150 rows or more (F1ILA Q7(c)'s 1,000 scenarios) is given data: the question shows its
+first ten rows and says how many there are. Each explanation opens with the CIA's own caveat that participants' answers are
 unedited, in their original language (many are in French), and may be wrong; a part with none
 says "No solutions deemed sufficient were available.", the CIA's words. Only the topic, the
 learning objective, the difficulty and the concepts are judged, in a decisions file per paper
 (`scripts/cia_decisions/<manifest id>.json`).
+
+**Questions with no answer yet.** Converted 26 Dec 2026: the twelve papers with no solutions
+(131 questions: the September 2024 Capstone, F1FIE, F1GB, F1ILA, F1PC, F1RET, F2FIE, F2GB, F2ILA,
+F2PC and F2RET of Fall 2024, and F3FIE May 2025, whose bank is `exam-f3fie`) and the nine questions of
+solved papers whose every part the CIA had no sufficient answer to (F1FIE Spring 2025 Q4, 5, 6, 8, 9;
+F2FIE Fall 2025 Q5, 9, 10; F3GB April 2025 Q6). Each carries `no_solution: true` after its `type:`.
+A part's Explanation says "No answer yet. The CIA published this paper without solutions.", or the
+CIA's own sentence in a solved paper. They are read by a path of their own (`open_blocks`), so no
+solved file changes. The CIA misprints three totals, kept as printed: F2ILA Q11 (heading 6 points,
+parts 4), F2PC Q4 (5 and 6) and F1RET Q9(c) (part 2, sub-parts 0.5). F1PC Q7's data workbook and the
+2024 Capstone's workbooks are not published, so the parts that need them can't be sat as printed.
 
 **Translations.** Many participants answered in French. The maintainer decided (13 Dec 2026)
 that each French answer is shown in English first, marked as a translation by Actuarial Notes,
@@ -457,7 +471,7 @@ checked by a person yet.
 **Converted, 22 Dec 2026: the other fourteen solved papers**, 136 questions, all `unverified`, every
 exam still in development. Ids `cia-<exam>-2025<s|f>-q<n>`; the F2 papers are Fall, the rest Spring.
 
-| Bank | Questions | Left out, no solution to any part (D34) |
+| Bank | Questions | No answer yet, no solution to any part (D34) |
 |---|---|---|
 | `exam-f1fie` | 7 | Q4, Q5, Q6, Q8, Q9 |
 | `exam-f1gb` | 12 | |
@@ -482,8 +496,12 @@ the answer (`WORKED_ABOVE`). F1FIE's blank workbook was published with the answe
 The French answers are translated, and where only some paragraphs are French, only those are.
 Six answers carried an error note at first, each reworked from the paper's figures; the converters
 listed about forty more that look wrong, for the fact check. Those of F2PC and F3PC are checked and
-noted (23 Dec 2026). No person has read a translation or a note
-yet, and no part without a solution has one from Actuarial Notes yet. Five F3PC
+noted (23 Dec 2026), and those of F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the Capstone (24 and 25 Dec), each note read by an agent that
+didn't write it. Two solutions PDFs name a tab the workbook doesn't have; the converter reads the tab
+the question names instead (F1ILA Q2(c), F2RET Q2(b)(ii)). Where a participant typed into the
+question's own table above the answer marker, those figures are part of the answer (`FILLED_ABOVE`:
+F3ILA Q1(a), F1ILA Q7(b), F1RET Q4(e)). F1PC Q8(c) has the same gap and is not yet fixed. No person has read a translation or a note
+yet. A part the CIA left unanswered has a solution by Actuarial Notes, labelled so, where an exam has reached its fact check. Five F3PC
 questions were corrected by hand after converting, and a re-run would undo it: the header row of the
 reserving table in Q7, Q8 and Q9 (the paper's two-row header had run together) and the meeting notes
 in Q10 and Q11 (printed in two columns, read as broken tables). The Capstone's Q2 prints
@@ -507,7 +525,7 @@ Numbered on from the content plan's §6. Each has a default the plan above is wr
 |---|---|---|
 | D32 | Convert Exam 6U's fourteen papers instead of writing its bank (overturns C7's "vault-written bank") | **Yes** |
 | D33 | The FSA banks: the SOA's curated sets, or the original Fall 2022 to Spring 2025 papers? The curated sets are sorted, pruned and updated by the SOA and reach two years further back; the papers are the questions as sat | **The curated sets.** The original papers are not converted separately; the new-code sittings are |
-| D34 | The CIA publishes no model solution, only candidates' passing answers, "unedited", which it says may be inaccurate. Serve a question with one as its sample answer? | **Yes, labelled as a candidate's answer in the CIA's words**, and a question with no published solution is kept out of draws. The other choice is questions only, which a reader cannot grade |
+| D34 | The CIA publishes no model solution, only candidates' passing answers, "unedited", which it says may be inaccurate. Serve a question with one as its sample answer? | **Yes, labelled as a candidate's answer in the CIA's words**. A question with no published solution is in the bank, marked `no_solution` and *No answer yet*, and kept out of draws (26 Dec 2026). The other choice is questions only, which a reader cannot grade |
 | D35 | Use another body's papers: India's SP7 / SP8 / SA3 for Exam 6I, Taipei's 6GA3 / 6GB3 for 6T? | **No.** India's papers are set on another syllabus, so each question would need a judgment the pipeline exists to avoid. Taipei's are in Chinese, and a translation is a model retyping the paper |
 | D36 | No body grants a licence to reproduce its exams; each file carries a plain copyright line. The vault already serves SOA and CAS questions on that footing. The CIA would be a third publisher | **Proceed as with the SOA and CAS**, every question linked to the publisher's own file. Worth a decision because it is a new body. Confirmed 13 Dec 2026: the CIA appears as a publisher (the Source filter) |
 | D37 | Order: 6U, then the CAS workbooks, then the FSA courses, then the CIA | **As written.** 6U is the nearest to the pipeline as it stands and the only one that needs no new tooling |

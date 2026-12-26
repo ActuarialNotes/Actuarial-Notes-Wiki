@@ -28,7 +28,8 @@ function freeEntryParts(): { id: string; part: Part }[] {
     for (const file of readdirSync(path.join(QUESTIONS_DIR, dir.name))) {
       if (!file.endsWith('.md')) continue
       const q = parseQuestion(readFileSync(path.join(QUESTIONS_DIR, dir.name, file), 'utf8'))
-      if (q?.type !== 'multi-part') continue
+      // A question with no answer yet has no figure to read.
+      if (q?.type !== 'multi-part' || q.no_solution) continue
       for (const part of q.parts ?? []) {
         // A question with no lettered parts asks its question in its own
         // stem, which the app hands the check in place of the part's.

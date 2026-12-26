@@ -9,17 +9,18 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Copula
-  - Concepts/Value+at+Risk
-  - Concepts/Tail+Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Risk+Tolerance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:283ed9464ddd83b91038c0f9a069983178e6869b8dfb3029009e0ba6d9123fe0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:ce66bbb4088fafdf3e4146e4662d46784e5ac01a31c6a5daa8764aa8129093d4
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 10, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 10, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q10.md

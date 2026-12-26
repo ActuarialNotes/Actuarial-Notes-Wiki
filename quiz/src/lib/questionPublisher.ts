@@ -65,6 +65,7 @@ export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'CIA-F3PC': 'CIA',
   'CIA-F1FIE': 'CIA',
   'CIA-F2FIE': 'CIA',
+  'CIA-F3FIE': 'CIA',
   'CIA-F1GB': 'CIA',
   'CIA-F2GB': 'CIA',
   'CIA-F3GB': 'CIA',

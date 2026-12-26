@@ -178,6 +178,10 @@ alone is a table of every in-development exam.
   second exam may use, each read against that exam's objective, since the same concept can be tested
   at another level or under another country's rules. The app serves each as a copy in the second
   exam's bank (`quiz/src/lib/sharedQuestions.ts`), and B3 and B5 count it there.
+  Before an exam is promoted, an agent that didn't choose its borrowed questions reads every one in
+  full, parts and solutions included. No script checks this. Of 51 borrowed for F1GB and 66 for F2ILA,
+  the full reading dropped ten each: property and casualty settings, U.S. rules, or a shared concept
+  name and nothing else.
 - Fact checking every concept page and reading (G4, G5) and answerability (G8) stay requirements
   for leaving beta, not for reaching it.
 
@@ -841,15 +845,15 @@ there from what is published.
 | Step | Exams | What is left | |
 |---|---|---|---|
 | 0 | The bar itself | The check, its CI gate, and GI-101's three catch-alls as its first test | ✅ 22 Dec |
-| 1 | **6U** | No missing page. 244 of 372 served questions to fact check (nine papers), 29 of 79 concepts short of three questions after borrowing 41 (69 to write), the page transcribed again from the Spring 2027 outline first, since that decides which concepts it needs | Now: the nine papers |
+| 1 | **6U** → beta (25 Dec) | All 14 papers (376 questions) fact checked, with notes where a rule has changed since; 29 of the vault's own questions and 53 borrowed, so every concept has three; the page transcribed again from the Spring 2027 outline; U.S. sections on 14 concept pages that mostly covered Canada; `--check-beta 6U` passes | ✅ 25 Dec |
 | 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. All 73 fact checked; `--check-beta PCPA` passes | ✅ 23 Dec |
 | 2 | **GI-101, GI-201, GI-301, GI-302** (in beta) | All four pass the bar: banks (144, 93, 139 and 147 questions) and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
 | 3 | **CP-311, CP-312, CP-321, CP-341, CP-351, CFE-101, CFE-201, GH-101, GH-201C, GH-201U, GH-301, ILA-101, ILA-201I, ILA-201U, INV-101, RET-101, RET-201, RET-301, INV-201** (in beta) | All nineteen pass the bar: banks and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
 | 5 | **6I** (in beta) | The CAS's 58 sample questions, 54 of the vault's own and 35 borrowed, all fact checked; 16 pages written and 12 widened beyond the U.S. and Canada; `--check-beta 6I` passes | ✅ 23 Dec |
-| 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | **F1PC, F2PC and F3PC → beta** (24 Dec): 25 concept pages, 91 of the vault's own questions, 250 borrowed. A second agent's check verifies a CIA question carrying our own text (maintainer, 24 Dec). Next: F1ILA |
+| 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | **F1PC, F2PC and F3PC → beta** (24 Dec): 25 concept pages, 91 of the vault's own questions, 250 borrowed. A second agent's check verifies a CIA question carrying our own text (maintainer, 24 Dec). **F1ILA, F2ILA and F3ILA → beta** (24 Dec): 39, 36 and 45 of the vault's own questions, 28, 61 and 90 borrowed. **F1GB → beta** (24 Dec): 45 own and 46 borrowed. **F2GB and F3GB → beta** (24 Dec): 42 and 31 own, 16 and 53 borrowed. **F3RET → beta** (25 Dec): 47 own and 67 borrowed. **F1RET → beta** (25 Dec): 123 own and 58 borrowed. A second agent read each error note. **F2RET → beta** (25 Dec): 68 own and 51 borrowed. **F1FIE → beta** (25 Dec): 50 own and 102 borrowed. **F2FIE → beta** (25 Dec): 83 own and 147 borrowed. **The Capstone → beta** (25 Dec): 223 own and 460 borrowed |
 
 **Staying in development (25):** the SOA's nine non-exam requirements, COP, 6T, the 12 CIA modules,
-F3FIE and F3BNK. They have no published questions with solutions, no exam to sit, or (6T) papers only
+F3FIE and F3BNK. (F3FIE has a bank, its May 2025 paper, all *No answer yet*.) They have no published questions with solutions, no exam to sit, or (6T) papers only
 in Chinese.
 
 The rules in §1.2 and Phase Q hold: nothing a publisher printed is retyped, no question is served

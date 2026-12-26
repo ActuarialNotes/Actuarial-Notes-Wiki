@@ -2,11 +2,12 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:6fc6bd78ee482af01779805e5d0486b2c2b94c71188d8c61903c49fd134a94ae
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
+  content_hash: sha256:984688de92371a7eb287cb1758b6bd74322d38310102366a393207a1e9eaec1e
   sources:
     - "CIA, Financial Condition Testing educational note (Aug 2025), Appendix B, p. 56, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Political Risk.md
@@ -43,6 +44,19 @@ The first loss is rarely the only one. The CIA's note suggests looking for effec
 > > - The pool loses money too, and its losses are shared among insurers through assessments.
 > > - Fixed expenses are spread over fewer policies, so the expense ratio rises.
 > > - The capital strain may lead to assets being sold at a poor time.
+
+## Pension plans
+
+For a pension plan, CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) calls this **legislation risk**. It is the risk that a public policy or political decision affecting the plan isn't anticipated, or makes it harder for the plan to meet its objectives. The guideline lists political stability separately, among the external and strategic risks.
+
+A government can change how fast a deficit must be paid, the benefits a plan has to provide, or the tax on contributions and investment income. The plan can't pass the cost on through its prices as an insurer can. It falls on the sponsor, or on the members where contributions are fixed.
+
+> [!example]- What does a shorter payment period cost this sponsor? {Example}
+> A plan has a deficit of $\$60$ million that may be paid off over 10 years. A new government cuts the period to 5 years. Ignore interest.
+>
+> > [!answer]-
+> > - The yearly payment rises from $60/10 = \$6$ million to $60/5 = \$12$ million.
+> > - The deficit is the same. The change takes cash from the business sooner.
 
 ## Measuring and managing it
 

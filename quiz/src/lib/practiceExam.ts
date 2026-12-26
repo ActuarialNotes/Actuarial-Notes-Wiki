@@ -95,6 +95,7 @@ export const PRACTICE_EXAM_TYPES: Readonly<Record<string, readonly QuestionType[
   'Exam F3PC': WRITTEN_ANSWER,
   'Exam F1FIE': WRITTEN_ANSWER,
   'Exam F2FIE': WRITTEN_ANSWER,
+  'Exam F3FIE': WRITTEN_ANSWER,
   'Exam F1GB': WRITTEN_ANSWER,
   'Exam F2GB': WRITTEN_ANSWER,
   'Exam F3GB': WRITTEN_ANSWER,

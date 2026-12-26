@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Duration
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:0fbf3c290d7a5cc7c661f6b42684aacce2665e4270f0e6f2b3d66ae90043092a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:8019f9ab1125c1f09d414fe725f01ad4fd62a6c3974f3cad46dbd5fec15668d9
+  sources:
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "CIA, sample solutions workbook, sha256:8f37d50b9fee6e51861e0d6e0026d3e1946fb6b89d23bbd9e3e9fd8fdc776357 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707#member=F3RET%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q1.md
@@ -85,6 +87,12 @@ Discuss the meaning of the capital market line (CML) and plot the CML of the abo
 
 The capital market line is a graphic representation that combine all portfolios that optimally combine risk-free assets with risky assets of the market portfolio.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer gives the meaning of the line but no plot, and it doesn't mention the two stocks. The line starts at the risk-free rate of 5% and passes through the market portfolio, which has an expected return of 10%. Its horizontal axis is total volatility, which the question doesn't give, so neither stock can be placed on it exactly. A single stock normally lies below the line, because part of its volatility can be diversified away. Beta places a stock on a different line, the security market line. There, the CAPM requires 10% for Stock X and 12.5% for Stock Y, against expected returns of 13% and 9%.
+
 ## Part d (2 points)
 
 Explain three reasons why the CAPM may not be valid. Please use the Brightspace textbox to provide your answer.
@@ -120,7 +128,7 @@ Use the CAPM model to estimate the expected required return for stock XYZ. Pleas
 | r_M | 0.09 |
 |---|---|
 | rf | 0.0385 |
-| covariance | 0.72477733333333338% |
+| covariance | 0.72477733333333300% |
 | variance_M | 0.00979519 |
 
 beta: 0.7399318781

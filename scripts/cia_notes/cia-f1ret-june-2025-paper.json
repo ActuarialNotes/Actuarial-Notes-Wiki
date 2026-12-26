@@ -1,0 +1,54 @@
+{
+ "q4e": {
+  "source_sha256": "42b8f3e055bf11395cee5f9885dc0e1bc099c3430f29284ce5ff56ddee969fc7",
+  "reviewed": false,
+  "errors": [
+   "The entry age normal half is unfinished, and its figures are wrong. The participant assumes 15 for the present value of a new entrant's earnings, but the table gives it: contributions of \\$100 million at 5% of pay mean earnings of \\$2,000 million. The normal cost is then 290 / 2,000 = 14.5% of pay, and the employer pays 9.5%.",
+   "The present value of benefits leaves out the \\$3,900 million for past service. With it, the total is \\$13,700 million, not \\$9,800 million, and the entry age normal liability is \\$5,768.5 million."
+  ]
+ },
+ "q6c": {
+  "source_sha256": "8c75c47891165d631b96fe53ca913745486d521893268dec7546a03f95e3ff2a",
+  "reviewed": false,
+  "errors": [
+   "The answer says that it assumes mid-period withdrawals, but its figures take each withdrawal on January 1, before the year's return is earned. On that basis \\$482,025.32 is right. With withdrawals in the middle of each year, the balance at the end of 2027 would be about \\$483,489."
+  ]
+ },
+ "q7c": {
+  "source_sha256": "c7d455d9b472ad0cd7615979f47344fff05e99d51676bf1563d1d238b0ebbd2f",
+  "reviewed": false,
+  "errors": [
+   "The accumulation stops a year early. \\$559,024.98 is the account at age 64, before the last contribution of about \\$23,390 and the return for year 30, when the index goes from 224.52 to 231.48. With mid-year contributions, the account at 65 is about \\$599,745.",
+   "At \\$599,745 the account buys about \\$44,740 a year, or \\$3,728 a month. That is \\$574 a month more than the minimum guaranteed plan pays, not \\$320.45."
+  ]
+ },
+ "q7d": {
+  "source_sha256": "3d3803969d9983246b91d0b8a29f02082eae3f88dad6777b250f3e4738b48c3a",
+  "reviewed": false,
+  "errors": [
+   "Company B's plan is a cash balance plan, a type of hybrid plan. The employer carries the investment risk, as in a defined benefit plan, but the benefit is defined as an account balance, as in a defined contribution plan. What is fixed is the return credited to the account. The amount at retirement still depends on the contributions made."
+  ]
+ },
+ "q9d": {
+  "source_sha256": "957ed082e563cb94d4e21fe322e6867793c79d42c4009b7432131c9d5ebe08ff",
+  "reviewed": false,
+  "errors": [
+   "An actuary working in Canada complies with the CIA Standards of Practice. The Actuarial Standards of Practice (ASOPs) are the U.S. standards. Subsection 1440 covers data that can't be made sufficient and reliable, and paragraph 3260.18 asks the actuary to describe any assumptions used for insufficient membership data."
+  ]
+ },
+ "q1e": {
+  "source_sha256": "bf7b3dd7907c5a2d92de0c87d30f798adea20968a32a681e0b9f244f8043e323",
+  "reviewed": false,
+  "errors": [
+   "Being simpler for employees to understand is an advantage. The answer lists it as a disadvantage.",
+   "The question also asks for a recommendation, and the answer doesn't give one."
+  ]
+ },
+ "q2c": {
+  "source_sha256": "d956daf4dc7f9165b03a1368008e71fb58166cf37a5e1d16a6febcc65bf68c23",
+  "reviewed": false,
+  "errors": [
+   "In (iii), the market calibration fits an accounting valuation better than the equilibrium one. Accounting standards generally set the discount rate from the market yields of high-quality corporate bonds on the measurement date ([CIA Educational Note 220174](https://www.cia-ica.ca/publications/220174e/), section 2), so the liability follows the market on that date."
+  ]
+ }
+}

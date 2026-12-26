@@ -21,6 +21,7 @@ describe('virtual:question-counts', () => {
 
   it.each(Object.keys(questionCounts))('%s: the count is what a quiz on it draws from', exam => {
     expect(questionCounts[exam]).toBe(filterQuestions(bank, { exam }).length)
-    expect(questionCounts[exam]).toBeGreaterThan(0)
+    // A bank whose every question has no answer yet (Exam F3FIE) draws none.
+    if (bank.some(q => q.exam.toLowerCase() === exam && !q.no_solution)) expect(questionCounts[exam]).toBeGreaterThan(0)
   })
 })

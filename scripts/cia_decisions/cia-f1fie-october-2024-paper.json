@@ -1,0 +1,108 @@
+{
+ "1": {
+  "topic": "Risk-Neutral Valuation",
+  "learning_objective": "Introduction to option pricing theory",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Risk-Neutral Valuation",
+   "Concepts/No-Arbitrage Condition",
+   "Concepts/Black-Scholes Model"
+  ]
+ },
+ "2": {
+  "topic": "Fixed Income Portfolio",
+  "learning_objective": "Fixed-income securities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Fixed Income Portfolio",
+   "Concepts/Interest Rate Risk",
+   "Concepts/Yield Curve",
+   "Concepts/Credit Spread"
+  ]
+ },
+ "3": {
+  "topic": "Delta Hedging",
+  "learning_objective": "Derivatives and hedging",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Delta Hedging",
+   "Concepts/Option Greeks",
+   "Concepts/Hedging"
+  ]
+ },
+ "4": {
+  "topic": "Equity-Linked Insurance",
+  "learning_objective": "Guaranteed investment products and annuities",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Equity-Linked Insurance",
+   "Concepts/Embedded Option",
+   "Concepts/Volatility"
+  ]
+ },
+ "5": {
+  "topic": "Volatility Forecasting",
+  "learning_objective": "Derivatives and hedging",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Volatility Forecasting",
+   "Concepts/Volatility",
+   "Concepts/ARCH Model"
+  ]
+ },
+ "6": {
+  "topic": "Equity-Linked Insurance",
+  "learning_objective": "Guaranteed investment products and annuities",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Equity-Linked Insurance",
+   "Concepts/Guaranteed Minimum Maturity Benefit",
+   "Concepts/Dynamic Hedging",
+   "Concepts/Option Greeks",
+   "Concepts/Black-Scholes Model"
+  ]
+ },
+ "7": {
+  "topic": "Credit Risk Modeling",
+  "learning_objective": "Introduction to credit and liquidity risk",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Credit Risk Modeling",
+   "Concepts/Credit Spread",
+   "Concepts/Risk-Neutral Valuation",
+   "Concepts/Liquidity Risk"
+  ]
+ },
+ "8": {
+  "topic": "Interest Rate Risk",
+  "learning_objective": "Fixed-income securities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Interest Rate Risk",
+   "Concepts/Modified Duration",
+   "Concepts/Swap",
+   "Concepts/Futures Contract"
+  ]
+ },
+ "9": {
+  "topic": "Credit Risk Modeling",
+  "learning_objective": "Introduction to credit and liquidity risk",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Credit Risk Modeling",
+   "Concepts/Credit Spread",
+   "Concepts/Credit Derivative",
+   "Concepts/Expected Credit Loss"
+  ]
+ },
+ "10": {
+  "topic": "Hedging",
+  "learning_objective": "Derivatives and hedging",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Hedging",
+   "Concepts/Equity Risk",
+   "Concepts/No-Arbitrage Condition"
+  ]
+ }
+}

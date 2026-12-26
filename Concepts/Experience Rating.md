@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:528650e41f0870b6d10993f77f05a96a9a549c170aa8d919efb1ea906d768e73
+  content_hash: sha256:359b84e8b2566661d28359116af6a4a189af629c95afd43b6d84ce645f7735db
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 1
@@ -136,6 +136,32 @@ An effective plan identifies risk differences among otherwise similar risks and 
 A downward trend in standard loss ratios as the mods increase means the plan gives too much credibility to the risks' own experience, and an upward trend means it gives too little. In the **efficiency test**, the statistic is the variance of the standard loss ratios across the quintiles divided by the variance of the manual loss ratios, and the plan with the lower ratio is better.
 
 Whatever already shows in a risk's past losses is already reflected in its experience mod, so a [[Schedule Rating|schedule rating]] credit for it would count it twice. In a workers compensation rate level indication, historical premium is brought to the mod level expected in the future by the ratio of the average projected mod to each year's historical average mod.
+
+## Group insurance renewals
+
+An insurer that experience rates a group health or dental plan compares the group's own claims with the premium at current rates. The rate change its experience calls for is
+
+> $$\Delta_{\text{exp}} = \frac{C_p - X + K + \Delta V}{P} \times \frac{1 + T}{\text{TLR}} - 1$$
+
+- $P$ is the premium of the experience period restated at current rates.
+- $C_p$ is paid claims, $X$ the amounts above the [[Claim Pooling|pooling point]] and $K$ the pooling charge.
+- $\Delta V$ is the increase in the reserve for unreported claims.
+- $T$ is the trend from the middle of the experience period to the middle of the rating period.
+- $\text{TLR}$ is the target loss ratio, the share of premium left for claims after retention.
+
+The renewal change weights it with the change in the manual rate:
+
+> $$\Delta = Z\,\Delta_{\text{exp}} + (1 - Z)\,\Delta_{\text{manual}}$$
+
+> [!example]- What rate change does this group need? {Example}
+> A group's premium at current rates is $\$800{,}000$. Paid claims are $\$640{,}000$, of which $\$30{,}000$ is above the pooling point. The pooling charge is $\$48{,}000$ and the reserve rose by $\$12{,}000$. Trend to the rating period is 9%, the target loss ratio 85%, the credibility 70%, and the manual rate is rising 4%.
+>
+> > [!answer]-
+> > - Claims are $640{,}000 - 30{,}000 + 48{,}000 + 12{,}000 = \$670{,}000$, a loss ratio of 83.75%.
+> > - The experience change is $0.8375 \times 1.09/0.85 - 1 = +7.4\%$.
+> > - The renewal change is $0.70 \times 7.4\% + 0.30 \times 4\% = +6.4\%$.
+
+A rate guaranteed for 24 months has to cover two years of trend. The middle of its rating period is six months later than for a 12-month rate, so it needs about half a year more trend. When the guarantee ends, the next renewal has to make up any trend it left out.
 
 > [!trap] Capping the actual losses but not the expected
 > The actual and expected losses must be on the same basis. Capping each claim in $A$ while comparing with uncapped expected losses gives every risk a credit, because the capped losses are compared with an expectation that includes the losses above the cap.

@@ -14,13 +14,18 @@ wiki_link:
   - Concepts/Group+Long-Term+Disability+Termination+Study
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b121c236ca9d437a487412664bba6a679803e4efd7cd916fdb587793f9e9b105
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4a50a911c34c7b057e97c0a31229091d99934414bbf94e84aab4af6a7e626e42
+  sources:
+    - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx"
+    - "CIA, group life waiver of premium study, 2020 (220015e), sha256:781098283391cc8ab20707f8145a9a04ae5aa9da8bf6ecfda23396446908dcf7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35655&fid=15713"
+    - "CIA, group long-term disability termination study, 2009-2015 (219012e), sha256:e273f3a86b3f0dd14059d0af138eb02451c4d11543516c8840db8f5dfcd2e0f0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35487&fid=15359"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q7.md
 ---
@@ -88,6 +93,12 @@ Referencing death and recovery rates, please explain why the 1970 SOA (Krieger) 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 1970 SOA (Krieger) waiver liabilities are higher than the 2005 SOA waiver liabilities and the CIA 2009-2015 (ROC) liabilities because US experience is much different than Canada and mortality & recovery has improved over time. US experience displays much higher mortality (approx. 350% higher) than Canada while their recoveries are half that of Canada due to stricter US disability definitions and different claim adjudication practices. For example, a common elimination period is 4 months in Canada vs. 9 months in the US, which influences the recovery rates. And the Krieger table waiver liabilities are higher than the 2005 SOA waiver liabilities because the updated 2005 table includes modern workforce demographics (female exposure increased from 15% to 39%), and overall mortality and morbidity experience has improved over time.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The CIA's study puts U.S. mortality of disabled lives at about 350% *of* Canadian rates, which is 250% higher, not 350% higher.
 
 ## Part c (2 points)
 

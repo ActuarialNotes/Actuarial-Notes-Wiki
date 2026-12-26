@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Retirement+Benefit+Formula
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f89ec3332d8d3ef0db36cab3264962d1660a1d9300f6238b4ae3e35a07d13821
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:65f02c76e9e239fc265c65d253e6d6626250af31143e25f3c06874320bc56f12
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q7, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q7b and Q7c, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q7a and Q7d, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q7.md
@@ -77,13 +80,15 @@ Calculate the monthly pension at retirement under the MGP plan. Please use the "
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
 |  |  | 1 | 75000 |
 |---|---|---|---|
 | s 30 4% | 56.08493775 | 2 | 78000.00 |
-| Sommes des salaires carrières | \$4,206,370 | 3 | 81120.00 |
+| Sum of career salaries | \$4,206,370 | 3 | 81120.00 |
 | B (65) | \$37,857 | 4 | 84364.80 |
 |  |  | 5 | 87739.39 |
-| Rente mensuelle | \$3,155 | 6 | 91248.97 |
+| Monthly pension | \$3,155 | 6 | 91248.97 |
 |  |  | 7 | 94898.93 |
 |  |  | 8 | 98694.88 |
 |  |  | 9 | 102642.68 |
@@ -108,6 +113,40 @@ Calculate the monthly pension at retirement under the MGP plan. Please use the "
 |  |  | 28 | 216252.64 |
 |  |  | 29 | 224902.75 |
 |  |  | 30 | 233898.86 |
+
+> [!quote]- Original answer (French)
+>
+> |  |  | 1 | 75000 |
+> |---|---|---|---|
+> | s 30 4% | 56.08493775 | 2 | 78000.00 |
+> | Sommes des salaires carrières | \$4,206,370 | 3 | 81120.00 |
+> | B (65) | \$37,857 | 4 | 84364.80 |
+> |  |  | 5 | 87739.39 |
+> | Rente mensuelle | \$3,155 | 6 | 91248.97 |
+> |  |  | 7 | 94898.93 |
+> |  |  | 8 | 98694.88 |
+> |  |  | 9 | 102642.68 |
+> |  |  | 10 | 106748.39 |
+> |  |  | 11 | 111018.32 |
+> |  |  | 12 | 115459.05 |
+> |  |  | 13 | 120077.42 |
+> |  |  | 14 | 124880.51 |
+> |  |  | 15 | 129875.73 |
+> |  |  | 16 | 135070.76 |
+> |  |  | 17 | 140473.59 |
+> |  |  | 18 | 146092.54 |
+> |  |  | 19 | 151936.24 |
+> |  |  | 20 | 158013.69 |
+> |  |  | 21 | 164334.24 |
+> |  |  | 22 | 170907.61 |
+> |  |  | 23 | 177743.91 |
+> |  |  | 24 | 184853.67 |
+> |  |  | 25 | 192247.81 |
+> |  |  | 26 | 199937.72 |
+> |  |  | 27 | 207935.23 |
+> |  |  | 28 | 216252.64 |
+> |  |  | 29 | 224902.75 |
+> |  |  | 30 | 233898.86 |
 
 ## Part c (3 points)
 
@@ -200,7 +239,7 @@ We assume that contributions are made mid-year.
 | interest rate |  |  |
 |---|---|---|
 | risk-free | risky | blend |
-| 3% | 4.65% | 3.82% |
+| 3% | 4.65% | 3.83% |
 | 3% | 1.25% | 2.13% |
 | 3% | 4.95% | 3.97% |
 | 3% | 12.71% | 7.85% |
@@ -239,6 +278,13 @@ Annuity payable from the MGP: \$37,857.33
 | Annual offset | \$3,845.39 |
 |---|---|
 | Monthly offset | \$320.45 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The accumulation stops a year early. \$559,024.98 is the account at age 64, before the last contribution of about \$23,390 and the return for year 30, when the index goes from 224.52 to 231.48. With mid-year contributions, the account at 65 is about \$599,745.
+> - At \$599,745 the account buys about \$44,740 a year, or \$3,728 a month. That is \$574 a month more than the minimum guaranteed plan pays, not \$320.45.
 
 > [!quote]- Original answer (French)
 >
@@ -280,7 +326,7 @@ Annuity payable from the MGP: \$37,857.33
 > | taux d'intérêt |  |  |
 > |---|---|---|
 > | sans risque | risque | blend |
-> | 3% | 4.65% | 3.82% |
+> | 3% | 4.65% | 3.83% |
 > | 3% | 1.25% | 2.13% |
 > | 3% | 4.95% | 3.97% |
 > | 3% | 12.71% | 7.85% |
@@ -368,6 +414,12 @@ Company B: DB plan because a predetermined amount is provided for each participa
 1. cannot take risk and hope for a better return
 
 2. complex to administer
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Company B's plan is a cash balance plan, a type of hybrid plan. The employer carries the investment risk, as in a defined benefit plan, but the benefit is defined as an account balance, as in a defined contribution plan. What is fixed is the return credited to the account. The amount at retirement still depends on the contributions made.
 
 > [!quote]- Original answer (French)
 >

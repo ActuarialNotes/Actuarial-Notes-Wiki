@@ -3,12 +3,14 @@ aliases:
   - Base Rate
   - Rating Manual
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:153e458f246e1c6b34c9a00e6d328a9571c99b54d5b477f1685c746edbdad9a2
-  sources: []
+  sources:
+    - "Werner & Modlin, Basic Ratemaking, chapters 7 and 8, fixed and variable expenses in a premium, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CIA, study note, Experience rating on group health insurance, credibility section, sha256:02758169109e63be01326d0337546440590674cea12ec953e2cadaa3f848ac12 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36313&fid=17207"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Manual Rate.md

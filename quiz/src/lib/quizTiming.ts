@@ -73,6 +73,7 @@ export const EXAM_PACE: Record<string, ExamPace> = {
   'Exam F3PC': { minutes: 240, per: 'point', units: 80, questions: 11 },
   'Exam F1FIE': { minutes: 240, per: 'point', units: 80, questions: 12 },
   'Exam F2FIE': { minutes: 240, per: 'point', units: 80, questions: 11 },
+  'Exam F3FIE': { minutes: 240, per: 'point', units: 80, questions: 10 },
   'Exam F1GB': { minutes: 240, per: 'point', units: 80, questions: 12 },
   'Exam F2GB': { minutes: 240, per: 'point', units: 80, questions: 10 },
   'Exam F3GB': { minutes: 240, per: 'point', units: 80, questions: 10 },

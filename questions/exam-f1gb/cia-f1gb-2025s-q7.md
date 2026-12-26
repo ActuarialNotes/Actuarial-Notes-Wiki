@@ -11,16 +11,19 @@ wiki_link:
   - Concepts/Affordable+Care+Act
   - Concepts/Medicare
   - Concepts/Medicaid
-  - Concepts/Health+Maintenance+Organization
-  - Concepts/Canada+Health+Act
+  - Concepts/Health+Insurance+Plans
+  - Concepts/Health+Care+Insurance
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f044be6ca4a8afca400a2a571368f535db10f5005094e9ba9dce8ba2955adf18
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1e25f957f7f61e270e67cb7bdc9923569bd1d13e2bfddb8139fc134eaa9c6b06
+  sources:
+    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "Justice Canada, Canada Health Act, R.S.C. 1985, c. C-6, s. 2, sha256:aefbbb400c524d6452537268f6f030203e19fac5cbd3958c871d5cb45cbc7954 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-6.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q7.md
@@ -204,6 +207,12 @@ The provinces still receive federal transfers, but must fund the balance themsel
 (d) Sales tax on group insurance plans
 
 The administration and delivery of health care are the responsibility of the provinces. The plan must be administered on a non-profit basis by a public authority accountable to the provincial government.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - RCMP members, First Nations and Inuit are not excluded from provincial plans. The *Canada Health Act* (section 2) excludes members of the Canadian Forces, federal inmates and new residents still in a waiting period.
 
 > [!quote]- Original answer (French)
 >

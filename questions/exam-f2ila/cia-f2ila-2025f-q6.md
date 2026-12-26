@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a766363b846bfec0342a96ef88bf2f471af8568780d86e3fe4a23d204b7de9cb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:466d696d17656b1889e948e0e830ebbf6f937e776005c81e28e57e7d43f8c657
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q6, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q6, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
+    - "Society of Actuaries, Mechanics of Dividends (2022), section 2.3.1, p. 9, and the experience premium formula, p. 13, sha256:09bedebb06253858d6bdc703c82e2b995229c328c467a535b486edb53a0550c0 — https://www.soa.org/globalassets/assets/files/resources/research-report/2022/mechanics-dividends.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q6.md
@@ -98,6 +101,13 @@ As part of the product development process, your manager needs to decide on the 
 **(ii)** Updating the dividend scale under the contribution method can be simple if the experience factors are used in the dividend determination formula
 
 Under the experience premium method, updating the dividend scale can also be simple as the only factor to update is the investment experience
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer leaves out the recommendation that part (ii) asks for. It doesn't choose a method.
+> - In (i), the second term of the experience premium method is described the wrong way. It is the gross premium, or a stand-in for it, less the experience premium. The experience premium is itself calculated with experience mortality and expenses and a conservatively low interest rate.
 
 ## Part e (1 point)
 

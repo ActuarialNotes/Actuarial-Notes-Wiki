@@ -100,8 +100,8 @@ Off the ladder there are two ways to get one, and neither moves the ladder's own
 - **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
   between Exam 5 and Exam 6.
 - **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
-  green and teal, back round to blue: ATPA, the SOA's fellowship exams by practice area, then the
-  CIA's. The hues are spaced to look equally far apart, and the yellows and greens are drawn
+  green and teal, back round to blue: ATPA, then the fellowship exams by practice area, each CIA
+  exam beside the SOA's courses in the same area, and the CIA's property and casualty exams last. The hues are spaced to look equally far apart, and the yellows and greens are drawn
   darker so white text reads on them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's

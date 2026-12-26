@@ -2,12 +2,14 @@
 aliases:
   - Decumulation Feature
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:78362fdad09e96e7c0698d438507cc65ed5d529a99e4d1b3ab49063b790b96fd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret-b
+  content_hash: sha256:aa41c876a2fd55ed91943889a13954bd805f5e6020b6435d2a91d7415c186d96
+  sources:
+    - "Income Tax Regulations, C.R.C., c. 945, 7308(4), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "Ontario, R.R.O. 1990, Regulation 909, Schedule 1.1, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Decumulation.md
@@ -67,7 +69,7 @@ A Canadian RRIF sets a minimum withdrawal each year. For an annuitant aged $x_t$
 
 > $$W_t^{\min} = \frac{F_t}{90 - x_t}$$
 
-Beyond 71 a prescribed table of rising percentages applies. Because each year's minimum is a fraction of the remaining balance, the minimums alone never exhaust the account. The income they produce falls after poor returns or a long life, and the rising percentage draws the account down hardest at the oldest ages. A RRIF or required minimum distribution sets the slowest pace at which tax-deferred money may come out, and it is not designed to produce a stable lifetime income.
+From 71, a prescribed table of rising percentages applies. Because each year's minimum is a fraction of the remaining balance, the minimums alone never exhaust the account. The income they produce falls after poor returns or a long life, and the rising percentage draws the account down hardest at the oldest ages. A RRIF or required minimum distribution sets the slowest pace at which tax-deferred money may come out, and it is not designed to produce a stable lifetime income.
 
 > [!example]- What is the RRIF minimum for a retiree aged 65 with $\$500{,}000$ at the start of the year? {Example}
 > - The minimum is $500{,}000/(90 - 65) = \$20{,}000$, or 4% of the account.

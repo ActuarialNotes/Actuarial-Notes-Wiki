@@ -1,0 +1,123 @@
+{
+ "1": {
+  "topic": "Mean-Variance Optimization",
+  "learning_objective": "Asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Mean-Variance Optimization",
+   "Concepts/Asset Allocation",
+   "Concepts/Investment Policy Statement"
+  ]
+ },
+ "2": {
+  "topic": "Equity Index",
+  "learning_objective": "Equities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Equity Index",
+   "Concepts/Passive Management",
+   "Concepts/Public Equity"
+  ]
+ },
+ "3": {
+  "topic": "Portfolio Rebalancing",
+  "learning_objective": "Asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Portfolio Rebalancing",
+   "Concepts/Asset Allocation",
+   "Concepts/Asset Class"
+  ]
+ },
+ "4": {
+  "topic": "Real Estate",
+  "learning_objective": "Alternative assets",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Real Estate",
+   "Concepts/Alternative Investment",
+   "Concepts/Investment Benchmark"
+  ]
+ },
+ "5": {
+  "topic": "Corporate Governance",
+  "learning_objective": "Investment policy and governance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Corporate Governance",
+   "Concepts/Stakeholder",
+   "Concepts/Agency Theory"
+  ]
+ },
+ "6": {
+  "topic": "LICAT",
+  "learning_objective": "Financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/LICAT"
+  ]
+ },
+ "7": {
+  "topic": "IFRS 17",
+  "learning_objective": "Financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IFRS 17",
+   "Concepts/General Measurement Model",
+   "Concepts/Fair Value"
+  ]
+ },
+ "8": {
+  "topic": "Active Management",
+  "learning_objective": "Equities",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Active Management",
+   "Concepts/Investment Manager Selection",
+   "Concepts/Investment Style",
+   "Concepts/Core-Satellite Approach"
+  ]
+ },
+ "9": {
+  "topic": "Interest Rate Model",
+  "learning_objective": "Advanced option pricing",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Interest Rate Model",
+   "Concepts/Affine Term Structure Model",
+   "Concepts/Hull-White Model"
+  ]
+ },
+ "10": {
+  "topic": "Two-Factor Gaussian Model",
+  "learning_objective": "Advanced option pricing",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Two-Factor Gaussian Model",
+   "Concepts/Hull-White Model",
+   "Concepts/Deterministic-Shift Extension",
+   "Concepts/Volatility"
+  ]
+ },
+ "11": {
+  "topic": "ESG",
+  "learning_objective": "Investment policy and governance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/ESG",
+   "Concepts/Responsible Investment",
+   "Concepts/Investment Policy Statement"
+  ]
+ },
+ "12": {
+  "topic": "Supervised Learning",
+  "learning_objective": "Machine learning, neural networks, application of blockchain on insurance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Supervised Learning",
+   "Concepts/Model Training and Evaluation",
+   "Concepts/Machine Learning",
+   "Concepts/Data Preparation"
+  ]
+ }
+}

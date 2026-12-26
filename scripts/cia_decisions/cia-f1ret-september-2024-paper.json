@@ -1,0 +1,126 @@
+{
+ "1": {
+  "topic": "Multi-Employer Plan",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Multi-Employer Plan",
+   "Concepts/Pension Adjustment",
+   "Concepts/Decumulation"
+  ]
+ },
+ "2": {
+  "topic": "Deferred Profit-Sharing Plan",
+  "learning_objective": "Income tax legislation and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Deferred Profit-Sharing Plan",
+   "Concepts/Pension Adjustment",
+   "Concepts/Defined Benefit Plan"
+  ]
+ },
+ "3": {
+  "topic": "Executive Retirement Plan",
+  "learning_objective": "Income tax legislation and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Executive Retirement Plan",
+   "Concepts/Tax Treatment of Retirement Plans",
+   "Concepts/Plan Design"
+  ]
+ },
+ "4": {
+  "topic": "Registered Retirement Income Fund",
+  "learning_objective": "Pension legislation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Registered Retirement Income Fund",
+   "Concepts/Registered Retirement Savings Plan",
+   "Concepts/Decumulation"
+  ]
+ },
+ "5": {
+  "topic": "Defined Benefit Plan",
+  "learning_objective": "Income tax legislation and regulation",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Defined Benefit Plan",
+   "Concepts/Registered Plan Limits",
+   "Concepts/Permissible Benefit",
+   "Concepts/Individual Pension Plan"
+  ]
+ },
+ "6": {
+  "topic": "Normal Cost",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Normal Cost",
+   "Concepts/Actuarial Gain and Loss",
+   "Concepts/Actuarial Accrued Liability",
+   "Concepts/Hybrid Plan"
+  ]
+ },
+ "7": {
+  "topic": "Executive Retirement Plan",
+  "learning_objective": "Income tax legislation and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Executive Retirement Plan",
+   "Concepts/Retirement Compensation Arrangement",
+   "Concepts/Letter of Credit"
+  ]
+ },
+ "8": {
+  "topic": "Actuarial Assumptions",
+  "learning_objective": "Professionalism and standards of practice relative to plan funding",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Commuted Value",
+   "Concepts/Decumulation"
+  ]
+ },
+ "9": {
+  "topic": "Going-Concern Valuation",
+  "learning_objective": "Professionalism and standards of practice relative to plan funding",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Going-Concern Valuation",
+   "Concepts/Solvency Valuation",
+   "Concepts/Asset Valuation Method",
+   "Concepts/Actuarial Valuation Report"
+  ]
+ },
+ "10": {
+  "topic": "Normal Cost",
+  "learning_objective": "Retirement benefits and pension mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Normal Cost",
+   "Concepts/Actuarial Accrued Liability",
+   "Concepts/Actuarial Cost Method",
+   "Concepts/Defined Benefit Plan"
+  ]
+ },
+ "11": {
+  "topic": "Death Benefit",
+  "learning_objective": "Pension legislation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Death Benefit",
+   "Concepts/Defined Benefit Plan",
+   "Concepts/Actuarial Communication"
+  ]
+ },
+ "12": {
+  "topic": "Pension Benefits Guarantee Fund",
+  "learning_objective": "Pension legislation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Pension Benefits Guarantee Fund",
+   "Concepts/Plan Termination",
+   "Concepts/Funding"
+  ]
+ }
+}

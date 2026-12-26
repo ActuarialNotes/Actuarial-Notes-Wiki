@@ -105,7 +105,7 @@ describe('the exams', () => {
     const cia = quizTrackGroups('CIA')
     expect(cia.map(g => g.key)).toEqual(['ACIA', 'FCIA'])
     expect(cia[0].exams.map(e => e.value)).toEqual(['Exam ACIA-CAPSTONE'])
-    expect(cia[1].exams).toHaveLength(14)
+    expect(cia[1].exams).toHaveLength(15)
   })
 
   it('finds an exam by its bank label', () => {

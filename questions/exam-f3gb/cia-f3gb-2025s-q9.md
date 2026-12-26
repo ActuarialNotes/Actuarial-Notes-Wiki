@@ -12,12 +12,15 @@ wiki_link:
   - Concepts/Critical+Illness+Insurance
 points: 7.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8246e6257eadbdf38d695cacc7456757d896e8117a65ec80fa409c0b76d21db2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f3gb
+  content_hash: sha256:6fb5d8b86c95d3a49ac37da759cc808e38d49bb3027a34e31b375671ce5d5c4c
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6 and 6.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-guideline-2025"
+    - "OSFI, LICAT 2025, chapter 6, sections 6.1 and 6.4 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q9.md
@@ -247,6 +250,15 @@ Assuming as per the LICAT PDF that volatility and cartastrophe shocks are applie
 | Part (ii) Volatility Risk Component | 1,463,931.32 | ANSWER |
 | Part (iii) Catastrophe Risk Component | 139,404.17 | ANSWER |
 | Part (iv) Morbidiity Risk Required Capital | 2,460,035.30 | ANSWER |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (ii), the workbook adds the shocked cash flows and the discount factors instead of multiplying them. Multiplied, the volatility risk component is \$1,394,041.74.
+> - The formula in part (iv) is right, but it uses the figure from part (ii). With the corrected figure, the total is \$2,390,476.12.
+> - The level shock applies only to contracts with a rate guarantee of more than 12 months. The answer applies it to all the cash flows, because the file does not separate the two groups.
+> - The 5% discount rate is not the one in OSFI's 2025 guideline, which is 5.3% for Canada. Using 5.3% changes the total by about 0.1%.
 
 ## Part c (0.5 points)
 

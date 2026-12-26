@@ -1289,11 +1289,11 @@ Other important `lib/` modules:
   Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
   each is promoted again once `--check` passes),
-  `beta` (those twelve, Exams 6C, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
-  the CIA's F1PC, F2PC and F3PC,
+  `beta` (those twelve, Exams 6C, 6U, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
+  the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the ACIA Capstone,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
-  projects — and PCPA) or `development` (Exams 6U and 6T, the CIA's other requirements — and the **non-exam
+  projects — and PCPA) or `development` (Exam 6T, the CIA's other requirements — and the **non-exam
   requirements**: the three VEEs (`VEE-MS`, `VEE-ECON`, `VEE-AF`), the SOA's e-learning modules
   PAF, ASF, FAP and DMAC (`FSA-DMAC`), its APC and FAC (`FSA-FAC`), and the CAS's Course on
   Professionalism, page id `COP`, still keyed `CAS-APC` because readers' progress is stored
@@ -2625,8 +2625,8 @@ compile — don't "clean up" the flagged code as dead.
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
   fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
-  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
-  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted and
+  fact checked — `docs/question-sources.md`, Step 1; beta), `exam-6i` (the CAS's own 6I sample
   workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
   6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
   fact checked, with the vault's own `cas6i-an-<n>`), the 23 FSA courses' banks
@@ -2638,7 +2638,8 @@ compile — don't "clean up" the flagged code as dead.
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
   sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; a second agent's check verifies a question carrying them; F1PC, F2PC and F3PC are beta, each with the vault's own questions beside the paper's, `f1pc-an-<n>` …), the CIA's
   fourteen other solved 2025 papers (`exam-f1fie` … `exam-f3ret` and `exam-acia-capstone`, 136 questions, the same
-  converter and sidecars; all but F2PC and F3PC unverified and `development`) and `exam-7` /
+  converter and sidecars; F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the Capstone are fact checked and beta), those exams' 2024 papers and F3FIE's May 2025
+  one (`exam-f3fie`, 140 questions with nine from the solved papers: `no_solution`, below) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's
@@ -2656,7 +2657,10 @@ compile — don't "clean up" the flagged code as dead.
   regulation such as TRIA and Dodd-Frank, and Exam 9's old portfolio theory, bond management,
   Hull, Butsic, Goldfarb, Bodoff and rate-of-return questions; kept for the record, out of
   quiz draws, still found by its sitting, its id or a search, and not held to the exam page
-  by `syllabus_lint.py`). A CAS question with no lettered parts is `type: multi-part` with
+  by `syllabus_lint.py`). A third, `no_solution: true`, is a question published without a solution
+  and with none here yet (the CIA's 2024 papers): served and hidden as an off-syllabus one is, marked
+  *No answer yet*, never graded, scored or recorded, and not served by the AI connector
+  (`lib/noSolution.test.ts`). Give it an answer and drop the key. A CAS question with no lettered parts is `type: multi-part` with
   `### Explanation` / `### Examiner Report` and no `## Part` heading — under `## Explanation`
   the app parses it to nothing; `lib/questionBank.test.ts` fails on any file that doesn't parse.
 - Comprehension-check files (`comprehension-checks/<exam-id>/<Concept Name>.md`) used to gate

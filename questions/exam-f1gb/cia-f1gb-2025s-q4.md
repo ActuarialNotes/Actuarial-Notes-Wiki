@@ -9,16 +9,17 @@ year: 2025
 session: Spring
 wiki_link:
   - Concepts/Self-Insurance
-  - Concepts/Canada+Health+Act
   - Concepts/Health+Care+Insurance
+  - Concepts/Stop-Loss+Insurance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:57e22220ec29f73ba6915ef33a897f70d0e33d6c2e4befcc76c7810facae28c2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7b8693fdc6ee42604fc4fb8e642b41373403029b819e67de6e2fbf80b1e17bea
+  sources:
+    - "University Health Insurance Plan, Get started, eligibility and premiums, sha256:8845c6eeed7290eb4d551694f4bde712bbf1a2df431eb8f6aca52e1122717096 — https://uhip.ca/get-started/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q4.md
@@ -76,6 +77,21 @@ Outline which sources and types of information you would need to estimate initia
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+The first-year cost is the expected claims per member times the number of members, plus expenses. Each part needs its own source.
+
+- **Members.** From the universities and the study-permit records: the number of students and dependants, their ages and sexes, where they live, how long they stay, and how many are expected in the next few years. The universities should also say whether everyone must join. If students may choose, those who expect to need care are more likely to join.
+- **Past claims of this group.** From the provincial plan: the number and cost of hospital stays, doctor visits, tests and births for these members, or for residents of the same ages if their own claims can't be separated. Claims that were paid late have to be included.
+- **Prices.** From the province and its hospitals: the doctors' fee schedule, and the rates hospitals charge to patients the province doesn't insure. These can be higher than what the province itself pays.
+- **Similar plans.** From insurers and other universities: the claims and premiums of plans that already cover foreign students. Ontario's University Health Insurance Plan is one example.
+- **Large claims.** From an insurer or reinsurer: how often a member's claims exceed \$100,000 in a year and by how much. This gives the stop-loss premium under structure 2, and the size of the risk the association keeps under structure 1.
+- **Expenses.** From quotations by insurers and administrators: fees for claims, enrolment and cards, the insurer's charge for risk, premium taxes, and the cost of setting up the plan.
+
+The province's experience is the best starting point, because the replacement plan is meant to be equivalent. It should be adjusted for prices, for the different mix of members and for any change in how much care they use.
+
+Sources: [University Health Insurance Plan (UHIP), Get started](https://uhip.ca/get-started/), coverage and premiums; [Canadian Institute for Health Information, National health expenditure trends](https://www.cihi.ca/en/national-health-expenditure-trends), data tables.
+
 ## Part d (1 point)
 
 Explain how you would forecast future changes to premiums.
@@ -83,3 +99,19 @@ Explain how you would forecast future changes to premiums.
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+Start from the first-year claims per member and project them, one cause of change at a time.
+
+1. **Trend.** Project the growth in the price of care and in the number of services each member uses. In the first years the plan has little experience, so take the trend from the province's fee agreements, hospital rates and national health spending. Allow for new treatments that cost more.
+2. **Membership.** Adjust for expected changes in the number of members and in their ages and family size. A change in federal limits on study permits could cut the number of students, and the fixed expenses would then be spread over fewer members.
+3. **Experience.** Compare actual claims with expected claims every year. Give the plan's own results more weight as they build up. With 10,000 members, ordinary claims soon become credible, but large claims still vary by chance, so treat them separately.
+4. **Stop-loss cost.** Expect this premium to grow faster than claims. If the limit stays at \$100,000 while costs rise, more claims exceed it, and the whole increase in a claim that is already above it falls on the insurer.
+5. **Expenses and past results.** Add changes in fees and taxes. Under structure 2, include any deficit to be recovered or surplus to be returned. Under structure 1, include what the association needs to add to its reserve.
+
+The premium for the next year is the projected claims below the limit, plus the stop-loss premium, the expenses, and the adjustment for past results, divided by the expected number of members.
+
+Because the association is worried about how costs will change, show it three to five years of premiums under low, expected and high trends, and with fewer students. A reserve for claim fluctuations, or a limit on the yearly increase, would make premiums steadier. The forecast should be updated each year.
+
+Sources: [University Health Insurance Plan (UHIP), Get started](https://uhip.ca/get-started/), reasons that premiums change each year; [Canadian Institute for Health Information, National health expenditure trends](https://www.cihi.ca/en/national-health-expenditure-trends), growth in spending.

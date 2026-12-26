@@ -13,12 +13,19 @@ wiki_link:
   - Concepts/Investment+Income+Tax
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:edc8c43d2c637bb0607f5440062e7b1792cffe74451d97a0b6ab657a6f8c1ff1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f2gb
+  content_hash: sha256:9df81ba22b4e5f339ac2a56d6c5930d4e43c8360f0317b29f4699e8131e781e8
+  sources:
+    - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx"
+    - "Income Tax Act, sections 18, 111, 138, 140, 211 and 211.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "SOA GH 201-C curated solutions, private drug plans and the RAMQ plan, sha256:6f3c1c5b64fde016c4faa1ae33a9e9c0d955683ee7c5b168226b47ed7c14cd70 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf"
+    - "Fall Economic Statement Implementation Act, 2022 (S.C. 2022, c. 19), sections 78 and 80, sha256:d690e14607d1639536f9eac63eda3d1c8424fb30a36753861044922309ab75d6 — https://www.parl.ca/DocumentViewer/en/44-1/bill/C-32/royal-assent"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q10.md
@@ -76,6 +83,13 @@ Refunds paid to policyholders are deductible from net income if they will be pai
 
 Policy acquisition expenses, expenses for interest paid to policyholders and prepaid expenses for reinsurance (so not necessarily total expenses) can be deducted from net income.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Claims paid are claims incurred *less* the increase in claim reserves, not plus it. The conclusion that both amounts reduce income still holds: claims paid are deductible, and the increase in reserves is deductible up to the tax reserve.
+> - The federal *Income Tax Act* lets a life insurer deduct its investment income tax with no exception for Québec (paragraph 138(3)(c)).
+
 > [!quote]- Original answer (French)
 >
 > Les revenus de primes et les revenus de placement sont à inclure dans le revenu net. Les revenus de primes incluent les primes nettes (donc incluant les primes de réassurance acceptée, mais excluant les primes de réassurance cédée).
@@ -107,6 +121,12 @@ With respect to the following balance sheet items, explain whether the item is d
 **(ii)** ERR reserve: A deduction for experience rating refunds is not permitted in respect of amounts credited under participating life insurance policies.
 
 **(iii)** Reserve for pending claims: Reserve for unpaid claims (including IBNR) is deductible. To my knowledge, this includes both reported but unpaid (pending) claims and IBNR, so this would be deductible.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the answer gives only the exception for participating policies. A refund is deductible if it is paid, credited without condition or applied to premiums in the year or within 12 months after it (subsection 140(1) and subparagraph 138(3)(a)(v)). An amount held against future claims doesn't meet that test. It is deductible only as part of the policy reserve, to the extent that the liabilities in Income Tax Regulations 1404(3), for life, and 1400(3), for health, include it.
 
 ## Part c (2 points)
 
@@ -153,6 +173,14 @@ Calculate the potential deductible amount for tax purposes of the ERR reserve. P
 | Reserves for pending claims | 300 | 175 | 475 |
 | Reserve for refunds | 250 | 400 | 650 |
 | Total liabilities | 3,550 | 5,075 | 8,625 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer's limit, the least of a reasonable amount, 25% of the premium for the last 12 months and the reported reserve, is in Income Tax Regulation 1401(1)(c.1). It covers group life insurance only, so it can't support the 400 for health. For life it gives 250 ('000s), because 25% of the premium is 1,250.
+> - That limit is part of the base for the investment income tax (subsection 211.1(3) of the Act). It doesn't set the deduction from income. For taxation years beginning after 2022, the policy reserve that can be deducted is based on the IFRS 17 liabilities for remaining coverage and for incurred claims, under Regulation 1404(3) for life and 1400(3) for health. The refund reserve counts only to the extent that it is in those liabilities, which the question doesn't say.
+> - A refund that is paid, credited without condition or applied to premiums in the year or within 12 months after it is deductible in its own right (subsection 140(1), and subparagraph 138(3)(a)(v) for life).
 
 > [!quote]- Original answer (French)
 >
@@ -227,3 +255,24 @@ MTAR is aggregate Life Insurance Policies Reserves, excluding Unpaid Claims Rese
 Prescribed Yield = Average interest rate on Government of Canada bonds * 55%
 
 MTAR: 8,150
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**The tax shown isn't correct.**
+
+1. **Only the life business is taxed.** Part XII.3 applies to the income of life insurance policies in Canada. Phi's health business has none, yet the statement charges it 60.
+2. **The rate is 15%.** The statement charges 10% of investment income on both lines: 100 on 1,000.
+
+The tax, in '000s:
+
+| | Life | Health | Total |
+|:---|---:|---:|---:|
+| Investment income | 400 | 600 | 1,000 |
+| Tax shown | 40 | 60 | 100 |
+| Tax at 15%, life only | 60 | 0 | 60 |
+
+The tax falls from 100 to 60. The statement overstates it by 40, so net income before other taxes rises by the same amount.
+
+**What this assumes.** The Act doesn't tax the investment income the insurer earned. Its base is a prescribed interest rate times the average of the policy reserves at the start and end of the year, adjusted for refund reserves and less amounts reported to policyholders and losses carried forward. The question gives no prescribed rate and no opening reserves, so the 400 of life investment income stands in for that base. The refund adjustment is 0, as stated. The reserves of 8,150 that the published answer ends on add the health reserves to the life ones and count refund reserves, so they aren't the base either.
+
+Sources: [Income Tax Act (Canada), Part XII.3](https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-211.1.html), sections 211 and 211.1 (15% tax on taxable Canadian life investment income).

@@ -10,16 +10,17 @@ session: Spring
 wiki_link:
   - Concepts/Asset-Liability+Management
   - Concepts/Asset+Allocation
-  - Concepts/Liability-Driven+Investing
   - Concepts/Risk+Appetite
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e0f1daba8b882d8fdeb3b17cb9072080e9ee3b72a65b8df047cd941a68124462
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:628d6795040f1160b0f02db8c59740cf8c0a0860b0cb5c475da707e49181274f
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 7, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 7, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q7.md

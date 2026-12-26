@@ -175,7 +175,7 @@ export function indexKnowledgeBase(kb) {
   // Practice-question counts per concept, per exam.
   const conceptQuestionCounts = new Map()
   for (const q of kb.questions) {
-    if (q.offSyllabus) continue
+    if (q.offSyllabus || q.noSolution) continue
     for (const c of q.concepts) {
       const doc = conceptByKey.get(normalizeTerm(c))
       const key = doc ? doc.title : c
@@ -334,6 +334,8 @@ export function indexKnowledgeBase(kb) {
     const conceptWanted = conceptTitle ? normalizeTerm(conceptTitle) : null
     return kb.questions.filter(q => {
       if (q.offSyllabus && !sittingWanted) return false
+      // Nothing to mark an answer against, whatever was asked for.
+      if (q.noSolution) return false
       if (examKey && q.exam !== examKey) return false
       if (difficulty && q.difficulty !== difficulty) return false
       if (objectiveWanted) {

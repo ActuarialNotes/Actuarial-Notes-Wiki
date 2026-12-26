@@ -10,14 +10,17 @@ session: Spring
 wiki_link:
   - Concepts/Health+Care+System
   - Concepts/Group+Health+Insurance
+  - Concepts/Stop-Loss+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:00ea42487866c6e74b56bd36c9e30446dee9e5dae63d824ac3f29c6dad798779
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0257ef8b1aa178d940a2ae9c490b794f40baeb4c5596644541bb803112e18d84
+  sources:
+    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q10.md
@@ -81,3 +84,10 @@ Calculate the impact of the stop-loss coverage on ABC Company for these two empl
 the stop loss for employee 1 in china is 10k, which is the exact same amout of its elligble expenses. so no stop loss payment needed employee 2 in canada has 20 000 expenses, since the plan pays 70% of those , plan pays 14k, which is greater than the stop loss threshold of 10k. So the amount will be 4k.
 
 stop loss are important to limit votality from non-predictable claims from large expenses (high cost drog, cancer treatment etc). Which helps the substainability of health plans.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Employee 1's plan cost is \$5,000 (part a), not \$10,000. It is below the stop-loss threshold, so the conclusion that nothing is recovered still holds.
+> - Employee 2's plan cost is \$15,000 once the \$5,000 out-of-pocket limit is applied (part a), not \$14,000. The stop-loss coverage pays \$5,000, not \$4,000.

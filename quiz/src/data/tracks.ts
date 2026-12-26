@@ -151,11 +151,28 @@ export const TRACKS: Track[] = [
         ],
       },
       {
+        label: 'CIA Associateship Exam',
+        items: [
+          { id: 'CIA-ACIA-CAPSTONE', name: 'ACIA Capstone Exam', color: 'indigo' },
+        ],
+      },
+      {
         label: 'CIA Fellowship Exams',
         items: [
           { id: 'CIA-F1PC', name: 'Exam F1PC', color: 'rose' },
           { id: 'CIA-F2PC', name: 'Exam F2PC', color: 'rose' },
           { id: 'CIA-F3PC', name: 'Exam F3PC', color: 'rose' },
+          { id: 'CIA-F1ILA', name: 'Exam F1ILA', color: 'teal' },
+          { id: 'CIA-F2ILA', name: 'Exam F2ILA', color: 'teal' },
+          { id: 'CIA-F3ILA', name: 'Exam F3ILA', color: 'teal' },
+          { id: 'CIA-F1GB', name: 'Exam F1GB', color: 'green' },
+          { id: 'CIA-F2GB', name: 'Exam F2GB', color: 'green' },
+          { id: 'CIA-F3GB', name: 'Exam F3GB', color: 'green' },
+          { id: 'CIA-F3RET', name: 'Exam F3RET', color: 'yellow' },
+          { id: 'CIA-F1RET', name: 'Exam F1RET', color: 'yellow' },
+          { id: 'CIA-F2RET', name: 'Exam F2RET', color: 'yellow' },
+          { id: 'CIA-F1FIE', name: 'Exam F1FIE', color: 'cyan' },
+          { id: 'CIA-F2FIE', name: 'Exam F2FIE', color: 'cyan' },
         ],
       },
     ],

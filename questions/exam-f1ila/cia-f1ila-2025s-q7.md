@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/IFRS+17
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:36d75a02549e82e4e967c9a7aba42bfe6a8b90eea70c9eab63c0615bb9508d18
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f1ila
+  content_hash: sha256:d94be84423d8eec77c1cc917bdf36b8a13a7a6fc86c816b1f16e4327fcb9be5e
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q7, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "CIA, IFRS 17 Risk Adjustment for Non-Financial Risk for Life and Health Insurance Contracts (2024), sections 6.1, 6.3.2 and 6.4, sha256:ff7eca10050da6f740f7f06b29aa2e25513d41004ebd51d069c8d23b6ff98950 — https://www.cia-ica.ca/publications/224118e/"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q7.md
@@ -73,6 +76,20 @@ Calculate the risk adjustment by using the cost of capital approach. Please use 
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
+| Year | Capital | rt | (1+dt)^t | RAt |
+|---|---|---|---|---|
+| 1 | 418 | 6% | 1.04 | 24.11538462 |
+| 2 | 473 | 6% | 1.0816 | 26.23890533 |
+| 3 | 512 | 6% | 1.124864 | 27.30996814 |
+| 4 | 417 | 6% | 1.16985856 | 21.38720086 |
+| 5 | 367 | 6% | 1.216652902 | 18.09883489 |
+| 6 | 288 | 6% | 1.265319018 | 13.656635 |
+| 7 | 239 | 6% | 1.315931779 | 10.89722144 |
+| 8 | 198 | 6% | 1.36856905 | 8.680599635 |
+| 9 | 165 | 6% | 1.423311812 | 6.955608682 |
+| 10 | 137 | 6% | 1.480244285 | 5.553137468 |
+|  |  |  |  | 162.8934961 |
+
 | WACC | 11% |
 |---|---|
 | Earned rate | 5% |
@@ -107,8 +124,6 @@ Your manager plans to use the quantile approach to calculate the risk adjustment
 
 Calculate the risk adjustment at conditional tail expectation at the 99% level (CTE(99%)) by using the quantile approach. Compare the result to the result in part (b). Please use the "F1ILA Q7c" tab in the Excel sheet to provide your answer.
 
-EFG Life is currently preparing its IFRS 17 reports and disclosures for the fiscal year 2024. EFG Life is required to disclose its risk adjustment for non-financial risk and its corresponding confidence level. The confidence level for disclosure should be directly available from the risk adjustment calculation. Your manager proposes using the cost of capital approach and the quantile approach to calculate the risk adjustment and the confidence level.  You are given the following data and the projection of capital for the calculation: -	The weighted average cost of capital is 11%. -	The rate earned on surplus is 5%. -	The discount rate is 4%.
-
 | Scenario | PV(Future cash flows for non-financial risk) |
 |---|---|
 | 1 | 107.11 |
@@ -121,18 +136,8 @@ EFG Life is currently preparing its IFRS 17 reports and disclosures for the fisc
 | 8 | 108.38 |
 | 9 | 85 |
 | 10 | 91.19 |
-| 11 | 66.62 |
-| 12 | 95.49 |
-| 13 | 50.25 |
-| 14 | 42.61 |
-| 15 | 68.38 |
-| 16 | 117.04 |
-| 17 | 87.08 |
-| 18 | 110.07 |
-| 19 | 125.02 |
-| 20 | 61.1 |
-| 21 | 93.99 |
-| 22 | 57.35 |
+
+*The first 10 of the 1,000 rows on the CIA's worksheet.*
 
 ### Explanation
 
@@ -148,6 +153,14 @@ EFG Life is currently preparing its IFRS 17 reports and disclosures for the fisc
 | RA | 162.901 |
 
 The RA obtained with the quantile method is practically identical to the one obtained by the quantile method
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - 162.901 is the conditional tail expectation of the cash flows themselves. The risk adjustment is the excess over their mean of 95.82, which is 67.08.
+> - The result is therefore well below the 162.9 of the cost of capital approach in part (b), and not practically identical to it.
+> - The last sentence names the quantile method twice. Its comparison is with the cost of capital approach.
 
 > [!quote]- Original answer (French)
 >

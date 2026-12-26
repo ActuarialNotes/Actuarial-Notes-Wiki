@@ -1,26 +1,29 @@
 ---
 id: "cia-f3ila-2025s-q4"
 exam: "Exam F3ILA"
-topic: "Tail Value at Risk"
+topic: "Risk Measure"
 learning_objective: "Risk measurement and assessment"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Tail+Value+at+Risk
-  - Concepts/Value+at+Risk
-  - Concepts/Capital+Allocation
+  - Concepts/Risk+Measure
+  - Concepts/Risk+Capital
   - Concepts/Economic+Capital
   - Concepts/Risk-Adjusted+Performance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:27d83affef28365b343dbdd7415f95b52d78bf4df4136f49bae6d52bb3120482
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c7c0ec5fe69776490eb30864574ea73c79050c9eabccefc352625b6373317ad5
+  sources:
+    - "CIA Exam F3ILA April 2025 paper, Q4, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
+    - "CIA April 2025 F3ILA sample solutions, Q4, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
+    - "CIA F3ILA sample solutions workbook, tabs for Q4, sha256:708e69259ea179bbb7eae8b35af22b8367f71d26564ec9bfc13b8d39d0e5cf9f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Sample%20Solutions.xlsx"
+    - "CIA F3ILA answer sheet workbook, sheet F3ILA 4.c (all 10,000 simulations), sha256:e30f4d9ea57fceba41dfd09abf33a8d118cefd6b6440334b63cb1f4e8301f4b3 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=MemberID-F3ILA-Answer%20Sheet.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q4.md
@@ -62,8 +65,6 @@ For tomorrow's meeting, your manager is planning to propose two key changes: (1)
 | $\mathrm{RAROC}_{CTE(99.0\%)}$ | | | | |
 | $\mathrm{RAROC}_{CTE(99.5\%)}$ | | | | |
 
-F3ILA Question 4 (7 points)
-
 | Simulation | A | B | C | Total |
 |---|---|---|---|---|
 | 1 | 6 | 49 | 55 | 110 |
@@ -76,27 +77,8 @@ F3ILA Question 4 (7 points)
 | 8 | 31 | 15799 | 473 | 16303 |
 | 9 | 39 | 2712 | 306 | 3057 |
 | 10 | 50 | 8695 | 458 | 9203 |
-| 11 | 54 | 528 | 814 | 1396 |
-| 12 | 71 | 1013 | 112 | 1196 |
-| 13 | 75 | 31 | 6 | 112 |
-| 14 | 82 | 99 | 28 | 209 |
-| 15 | 87 | 104 | 36 | 227 |
-| 16 | 92 | 1 | 0 | 93 |
-| 17 | 96 | 5 | 0 | 101 |
-| 18 | 106 | 54795 | 9336 | 64237 |
-| 19 | 117 | 134326 | 127766 | 262209 |
-| 20 | 121 | 219 | 146 | 486 |
-| 21 | 124 | 6729 | 1369 | 8222 |
-| 22 | 128 | 199 | 33 | 360 |
-| 23 | 128 | 6523 | 1093 | 7744 |
-| 24 | 133 | 125 | 5 | 263 |
-| 25 | 133 | 267 | 4 | 404 |
-| 26 | 139 | 18713 | 4317 | 23169 |
-| 27 | 140 | 1682 | 246 | 2068 |
-| 28 | 145 | 18246 | 6577 | 24968 |
-| 29 | 149 | 11244 | 128 | 11521 |
-| 30 | 153 | 6697 | 1795 | 8645 |
-| 31 | 161 | 126 | 29 | 316 |
+
+*The first 10 of the 10,000 rows on the CIA's worksheet.*
 
 |  | Product A | Product B | Product C | Total |
 |---|---|---|---|---|
@@ -156,6 +138,13 @@ Suppose the weighted average cost of capital is 12%. Use your manager's proposal
 | EVA | -40,312 | 52,152 | -3,959 |
 
 Line B is the only one that generates positive economic value.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer allocates each product its stand-alone CTE. The three amounts add up to 5,307,621, more than the total of 4,792,016. The manager proposed the co-CTE method, which averages each product's loss over the 100 simulations with the largest total loss.
+> - The co-CTE amounts are 1,956,964 for A, 2,126,316 for B and 708,736 for C. The returns on them are 11.11%, 15.60% and 13.49%. With a cost of capital of 12%, the economic value is -17,424 for A, 76,604 for B and 10,573 for C, so B and C both add value.
 
 > [!quote]- Original answer (French)
 >

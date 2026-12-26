@@ -2035,7 +2035,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Flood Insurance",
+      "quote": "Flood loss distributions are extremely heavy-tailed and correlated, so pricing depends on catastrophe models rather than experience. The [[Probable Maximum Loss|PML]] drives reinsurance and capital, and [[Concentration Risk|concentration]] in one area raises it.",
+      "note": "Quote re-found after the page dropped an unsourced clause about OSFI.",
+      "date": "2026-12-25",
+      "run": "C2-6u-us2"
+     }
     },
     {
      "id": "r5",

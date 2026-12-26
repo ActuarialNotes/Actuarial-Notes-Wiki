@@ -73,6 +73,7 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   'Exam F3PC': 'CIA-F3PC',
   'Exam F1FIE': 'CIA-F1FIE',
   'Exam F2FIE': 'CIA-F2FIE',
+  'Exam F3FIE': 'CIA-F3FIE',
   'Exam F1GB': 'CIA-F1GB',
   'Exam F2GB': 'CIA-F2GB',
   'Exam F3GB': 'CIA-F3GB',

@@ -1,25 +1,27 @@
 ---
 id: "cia-f3ila-2025s-q5"
 exam: "Exam F3ILA"
-topic: "Extreme-Value Theory"
+topic: "Extreme Value Theory"
 learning_objective: "Economic capital modelling and aggregation of risks"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Extreme-Value+Theory
+  - Concepts/Extreme+Value+Theory
   - Concepts/Economic+Capital
-  - Concepts/Tail+Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Parameter+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f12b763fdd3067e4bbe89c88ee25510bab2ae6f647b12c6f285ca335a503c8c9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila2
+  content_hash: sha256:e87850f1c91c436d3189ef2c5ef782f4173002d6a009d32986e03d7241bd0264
+  sources:
+    - "CIA Exam F3ILA April 2025 paper, Q5, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
+    - "CIA April 2025 F3ILA sample solutions, Q5, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q5.md
@@ -61,6 +63,13 @@ Evaluate your associate's parameter setting. Please use the textbox in Brightspa
 The estimated scale parameter is -0.6. This means that the distribution is a generalized beta distribution that is bounded on the left and on the right. Since we are interested in the extreme risk posed by the annuities, a distribution bounded on the right does not seem the best choice. The parameter should be reviewed so that it is greater than 0.
 
 The parameter d, for its part, is the bound above which we can model the distribution with a generalized Pareto. Comparing the bound of 19 M\$ with the simulations carried out, it seems extreme enough for the Pareto distribution to be properly applied. Indeed, we have to go to simulation 996 of the 1000 to exceed the bound.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The -0.60 is the shape parameter, not the scale parameter.
+> - The answer accepts a threshold of 19 million. Only 5 of the 1,000 losses are above it, which is too few to estimate two parameters well.
 
 > [!quote]- Original answer (French)
 >

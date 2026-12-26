@@ -31,7 +31,7 @@
   ]
  },
  "q8c": {
-  "source_sha256": "0b5acbcbff555d092a2349867db91c268983a0a76826d8ae44aefa8827337f70",
+  "source_sha256": "d10348c68171d3a2ad6aec48d4ef50de33ac57c3499e7cdc4d57041cae90c1f3",
   "reviewed": false,
   "errors": [
    "Adding ln(1.25) to the intercept multiplies the odds of a claim by 1.25, not the probability. The question asks for a probability 25% higher: 1.25 × 0.04743 = 0.05928, where the answer has 0.05859. With 0.05928 the indicated premium is about 2,705 rather than 2,673.80."

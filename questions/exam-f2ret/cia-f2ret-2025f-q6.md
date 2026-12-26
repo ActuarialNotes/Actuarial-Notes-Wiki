@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Defined+Benefit+Obligation
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:58e10453b3cef6e370fae5c77d24c774781c06c855ce78cb26a9e5e14f42d0b8
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:1828cf3818c4529603368906ccc10b58f690f46d49a78dfef37574f57d9dc16b
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 12-13, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 11, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q6.md
@@ -110,6 +112,13 @@ The assumptions that the actuary uses would be best estimate assumptions, unless
 
 **(iv)** a statement of compliance and a statement about the assumptions.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the yield on high-quality corporate bonds isn't a risk-free rate, because it includes some credit risk. The answer also leaves out the professional considerations, such as matching the currency and timing of the benefits and what to do when long bonds are scarce.
+> - In (iii), IAS 19 doesn't prescribe mortality. It asks for a best estimate, including expected improvements. The assumptions are the reporting entity's best estimates, which the actuary helps to set.
+
 > [!quote]- Original answer (French)
 >
 > **(i)** For financial reporting purposes, the actuary should use methods and assumptions for the value of assets and pension benefit obligations that are appropriate to the basis of financial reporting in the employer's or pension plan's financial statements, as applicable, and that are consistent with the terms of an appropriate engagement and the circumstances affecting the work. The actuary should reflect the specified terms of engagements and use assumptions and methods that are specified by the preparers of the financial statements.
@@ -161,3 +170,23 @@ Again no interest on BO and cont since paid at end of year
 Expected funded status: 28.85264497
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(ii)** Find the standard deviation of the assets, then combine it with the liability's.
+
+**Portfolio return**
+
+- Equity: (0.638 x 0.22)^2 = 0.019701.
+- Fixed income: (0.362 x 0.0495)^2 = 0.000321.
+- Both together: 2 x 0.638 x 0.362 x 0.22 x 0.0495 x 0.198 = 0.000996.
+- Variance = 0.021018, so the standard deviation is 14.498%.
+
+**Assets**, in \$ million: 156.75 x 14.498% = 22.725.
+
+**Surplus** = assets - liability, so
+
+- variance = 22.725^2 + 6.2^2 - 2 x (-0.35) x 22.725 x 6.2 = 516.42 + 38.44 + 98.63 = 653.49
+- **standard deviation = \$25.56 million.**
+
+The negative correlation adds to the risk. When the assets fall, the liability tends to rise, so the surplus is hit twice. The dollar figures use the value of the assets at the start of the year.

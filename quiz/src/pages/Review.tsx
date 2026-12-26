@@ -377,6 +377,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // Every question's final colour, and the bar cut by step in today's session.
   const states = finalSegments(session.questions, session.responses, manualGrades)
   const counts = answerCounts(states)
+  // Every question here has no answer yet, so there is no score to print.
+  const unscored = states.length > 0 && counts.ungraded === states.length
   const groups = segmentGroups(session.questions.length, session.steps)
   const fixRows = resultRows(session.questions, states, toFix)
   // Every question, in the order asked, and the ones the chip shows.
@@ -435,7 +437,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const hasCeremony = !past && ceremony.length > 0
   const showLevelUpCeremony = hasCeremony && !levelUpsDone
   const celebrationsReady = !hasCeremony || levelUpsDone
-  const showGuestSavePrompt = !past && celebrationsReady && celebrationsDone
+  const showGuestSavePrompt = !past && !unscored && celebrationsReady && celebrationsDone
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
@@ -593,10 +595,14 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
 
       {/* 1 and 2: the score as one figure, the bar, its counts. */}
       <section aria-label="Score" className="flex flex-col gap-4">
+        {unscored ? (
+          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.02em]">Not scored</h1>
+        ) : (
         <h1 className="flex items-baseline gap-2.5" aria-label={`${formatScore(points.earned)} of ${formatScore(points.possible)}${scoreUnit}`}>
           <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{formatScore(points.earned)}</span>
           <span className="text-[22px] font-medium">of {formatScore(points.possible)}{scoreUnit}</span>
         </h1>
+        )}
         <ResultsBar
           states={states}
           groups={groups}
@@ -604,12 +610,12 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           onOpen={index => setWalk({ list: allRows.map(row => row.index), current: index })}
         />
         <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
-          {(['correct', 'incorrect', 'partial', 'unanswered'] as const)
-            .filter(state => counts[state] > 0 || state === 'correct')
+          {(['correct', 'incorrect', 'partial', 'unanswered', 'ungraded'] as const)
+            .filter(state => counts[state] > 0 || (state === 'correct' && !unscored))
             .map(state => (
               <li key={state} className="flex items-center gap-[7px]">
                 <AnswerDot state={state} decorative />
-                <span><strong className="tabular-nums">{counts[state]}</strong> {ANSWER_LABEL[state].toLowerCase()}</span>
+                <span><strong className="tabular-nums">{counts[state]}</strong> {state === 'ungraded' ? 'with no answer yet' : ANSWER_LABEL[state].toLowerCase()}</span>
               </li>
             ))}
         </ul>
@@ -776,7 +782,7 @@ function ReviewPopup({ walk, row, states, total, points, onWalk, onClose, childr
       <div ref={scrollRef} className="flex flex-col gap-2" data-testid="results-review">
         <div className="flex items-center gap-2">
           <h2 className="flex-1 text-[17px] font-bold">Question {row.index + 1} of {total}</h2>
-          <span className="text-[14px] tabular-nums">{points} {points.endsWith('/1') ? 'point' : 'points'}</span>
+          <span className={cn('text-[14px] tabular-nums', row.state === 'ungraded' && 'hidden')}>{points} {points.endsWith('/1') ? 'point' : 'points'}</span>
           <button
             type="button"
             onClick={onClose}

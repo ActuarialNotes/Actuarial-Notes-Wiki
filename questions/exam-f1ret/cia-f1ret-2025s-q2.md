@@ -14,12 +14,17 @@ wiki_link:
   - Concepts/Real+Estate
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:07fd51a187fdd38b4e012c1289517e1fb5ed1ca3b5b80b65fb7bcaeec757e029
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret-b
+  content_hash: sha256:a596197923bf47f40e8f61fca4db813c3d33259ef6e27b6e2a129a8d71da996b
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q2, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q2aii, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q2, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
+    - "Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016), pp. 19, 55-56 and 83-85, sha256:48299317cc405120ddcde6f3823eb2d290dd29ae94974b5e721b80581e4f95dd — https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf"
+    - "CIA, Educational Note 220174, Setting the Accounting Discount Rate Assumption (December 2020), section 2, sha256:12b0446427564068f323022ae99bf37f14c86b40e35b3826b13e68ece8577cca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35779&fid=15959"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q2.md
@@ -122,6 +127,25 @@ Compare and contrast these two types of ESG calibration models.
 
 No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+An ESG has a set of parameters, and calibrating it means choosing them to meet a target. The two calibrations use different targets, so they answer different questions. The SOA's guide calls them *market-consistent* and *real-world*. A real-world calibration built around long-term steady-state levels is what the vendor calls the equilibrium calibration.
+
+| | Market calibration | Equilibrium calibration |
+|---|---|---|
+| Target | Prices seen in the market on the calibration date, such as the yield curve and traded derivatives | Long-term steady-state levels, volatilities and correlations, set from history and judgment |
+| Question it answers | What is this cash flow or guarantee worth today? | How might the economy and the plan's deficit develop over the coming years? |
+| Expected returns | Risk-neutral, so there is no reward for risk | Include risk premiums, such as the extra return expected on equity |
+| Judgment | Less: the model is checked by how well it reproduces market prices | More: someone must choose the long-term levels and how fast the variables return to them |
+| Changes over time | Changes with the date and with the instruments chosen | More stable from one valuation to the next |
+| Weakness | Its scenarios don't give realistic probabilities, and prices may be scarce or distorted | It may not reproduce today's prices, and it can rest on a wrong long-term view |
+
+**What they share.** Both use the same types of model for interest rates, credit spreads, equity and inflation. Both need the variables to move together in a sensible way, and both must be validated against their own targets.
+
+**For this client.** Projecting the pension deficit is a real-world question, so the equilibrium calibration fits it. The derivatives need a market calibration to be valued. If the projection has to revalue them in future years, the ESG must be able to do both.
+
+Sources: [Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016)](https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf), section 1.1 (p. 19) and section 5.1 (pp. 55-56).
+
 ## Part c (1.5 points)
 
 Recommend the ESG calibration model that is most appropriate for each of the valuations below and justify your answer.
@@ -141,6 +165,12 @@ Recommend the ESG calibration model that is most appropriate for each of the val
 **(ii)** Solvency purposes : The MV of these assets are available. The market calibration must be used to value the liabilities.
 
 **(iii)** Accounting purposes: The PV of future cash flows can be used in the accounting valuation of all assets. Therefore, the equilibrium ESG can also be used.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (iii), the market calibration fits an accounting valuation better than the equilibrium one. Accounting standards generally set the discount rate from the market yields of high-quality corporate bonds on the measurement date ([CIA Educational Note 220174](https://www.cia-ica.ca/publications/220174e/), section 2), so the liability follows the market on that date.
 
 ## Part d (2 points)
 

@@ -15,12 +15,18 @@ wiki_link:
   - Concepts/Supervisory+Target+Capital+Ratio
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8eee097dabf6923f230b30ddd6bcc30b32d4b2a57d38dc9c6f0c321f99bc0fa1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2gb
+  content_hash: sha256:7864046da66088a0e66c4d0f94c5ee87cbab1ecce6a62a15ea956bd7e62d39d5
+  sources:
+    - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx"
+    - "OSFI, LICAT 2025, chapter 6, sections 6.8.2 to 6.8.5, sha256:d12215b76b1ee74c4a891d3dece306e02555b81686509020e787c523c88c6680 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
+    - "OSFI, LICAT 2025, chapter 1, Total Ratio, Core Ratio and Surplus Allowance, sha256:901e740a15c357e16cbcd20b6b113bf9b8d74c5f14c5ab4b9174f6f4f454c75f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements"
+    - "OSFI, LICAT 2025, chapter 2, Adjusted Retained Earnings, sha256:df03bcf3ac581595dce86499ca26d62ebb68b9527aeeae915d1eedff72658c41 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-2-available-capital"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q2.md
@@ -105,6 +111,13 @@ Explain to the vice-president of capital management the adjustments that Gamma w
 
 Total  Ratio · 111% · 117%
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The 85% factor doesn't apply to a CFR. LICAT section 6.8.2 allows the smaller of the deposit and the marginal requirement, so the credit is \$3 million, as in part b. The factor belongs to hold-harmless agreements (section 6.8.3).
+> - The CFR is counted twice, as a smaller base solvency buffer and as an eligible deposit. A policyholder's deposit reduces only the buffer. The ratio is \$105 million / \$92 million = 114.1%, not 117%.
+
 ## Part d (2 points)
 
 During a recent team meeting, the vice-president of pricing says that he recently heard about the hold-harmless provision in an industry presentation and wonders if it's something Gamma should also consider including in E.T.'s agreement.
@@ -159,6 +172,12 @@ I assume that the effects of the claims fluctuation reserve must still be consid
 
 I also assume that E.T. is not a government policyholder, so the scalar factor that must be applied is 85 %.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The credits for the CFR (\$3 million) and for the hold-harmless provision (\$3.4 million) add to \$6.4 million, more than the \$4 million marginal requirement of the policy. Together they can't remove more than \$4 million, so the ratio is at most \$105 million / \$91 million = 115.4%.
+
 > [!quote]- Original answer (French)
 >
 > Après ajout de la clause d'exonération de responsabilité
@@ -194,3 +213,9 @@ Please use the textbox in Brightspace to provide your answers to the following:
 **(i)** A total LICAT ratio of 99.3% is below the supervisory target of 100% but still above the minimum threshold of 90%. Falling below the supervisory target triggers Stage 1 early warning and increased OSFI supervision. If Gamma was to fall below the minimum threshold of 90%, this raises concerns about solvency and policyholder protection, prompting OSFI intervention.
 
 **(ii)** Gamma could increase their RA's, CSM, and other profit margins to improve their amount of capital. Or they could further reduce the amount of required capital by adding stop-loss reinsurance or large amount pooling provisions.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), raising the risk adjustment or the CSM doesn't raise the Total Ratio, before tax. Both are liabilities, so a larger one leaves less in retained earnings. LICAT adds the CSM back to retained earnings (section 2.1.1) and counts the risk adjustment as Surplus Allowance (section 1.1.3), so the total stays the same. Higher profit margins in the premiums would help over time, as the profits are retained.

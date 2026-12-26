@@ -17,9 +17,9 @@ points: 8
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-pc-cia2
-  content_hash: sha256:647dc5c3f3bd5c95369e60eb9bc48a4a09fc60a244b8829d087e82f3295fa93f
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:fd368ba0076babc1545a4005de1237a9f7c23461db5ffb8d3f609e862a3c2b09
   sources:
     - "CIA Exam F1PC June 2025 paper, Q5, pp. 9-11, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
     - "CIA Exam F1PC June 2025 sample solutions, Q5, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
@@ -92,35 +92,35 @@ Please use the "F1PC Q5a" tab in the Excel sheet to provide your answer.
 
 | Year | Month | Number of written policies | Earned in 2024 | Earned Exposures 2024 |
 |---|---|---|---|---|
-| 2023 | Jan | 2,335 | 0.0000 | \$0 |
-| 2023 | Feb | 2,417 | 0.0833 | \$201 |
-| 2023 | Mar | 1,187 | 0.1667 | \$198 |
-| 2023 | Apr | 1,906 | 0.2500 | \$476 |
-| 2023 | May | 1,004 | 0.3333 | \$335 |
-| 2023 | Jun | 1,217 | 0.4167 | \$507 |
-| 2023 | Jul | 1,459 | 0.5000 | \$729 |
-| 2023 | Aug | 1,102 | 0.5833 | \$643 |
-| 2023 | Sep | 1,114 | 0.6667 | \$743 |
-| 2023 | Oct | 1,188 | 0.7500 | \$891 |
-| 2023 | Nov | 1,932 | 0.8333 | \$1,610 |
-| 2023 | Dec | 1,320 | 0.9167 | \$1,210 |
-| 2024 | Jan | 1,928 | 1.0000 | \$1,928 |
-| 2024 | Feb | 1,732 | 0.9167 | \$1,588 |
-| 2024 | Mar | 1,942 | 0.8333 | \$1,618 |
-| 2024 | Apr | 2,008 | 0.7500 | \$1,506 |
-| 2024 | May | 2,235 | 0.6667 | \$1,490 |
-| 2024 | Jun | 2,697 | 0.5833 | \$1,573 |
-| 2024 | Jul | 1,180 | 0.5000 | \$590 |
-| 2024 | Aug | 2,335 | 0.4167 | \$973 |
-| 2024 | Sep | 2,151 | 0.3333 | \$717 |
-| 2024 | Oct | 2,145 | 0.2500 | \$536 |
-| 2024 | Nov | 2,029 | 0.1667 | \$338 |
-| 2024 | Dec | 1,101 | 0.0833 | \$92 |
-|  |  |  |  | \$20,493 |
+| 2023 | Jan | 2,335 | 0.0000 | 0 |
+| 2023 | Feb | 2,417 | 0.0833 | 201 |
+| 2023 | Mar | 1,187 | 0.1667 | 198 |
+| 2023 | Apr | 1,906 | 0.2500 | 477 |
+| 2023 | May | 1,004 | 0.3333 | 335 |
+| 2023 | Jun | 1,217 | 0.4167 | 507 |
+| 2023 | Jul | 1,459 | 0.5000 | 730 |
+| 2023 | Aug | 1,102 | 0.5833 | 643 |
+| 2023 | Sep | 1,114 | 0.6667 | 743 |
+| 2023 | Oct | 1,188 | 0.7500 | 891 |
+| 2023 | Nov | 1,932 | 0.8333 | 1,610 |
+| 2023 | Dec | 1,320 | 0.9167 | 1,210 |
+| 2024 | Jan | 1,928 | 1.0000 | 1,928 |
+| 2024 | Feb | 1,732 | 0.9167 | 1,588 |
+| 2024 | Mar | 1,942 | 0.8333 | 1,618 |
+| 2024 | Apr | 2,008 | 0.7500 | 1,506 |
+| 2024 | May | 2,235 | 0.6667 | 1,490 |
+| 2024 | Jun | 2,697 | 0.5833 | 1,573 |
+| 2024 | Jul | 1,180 | 0.5000 | 590 |
+| 2024 | Aug | 2,335 | 0.4167 | 973 |
+| 2024 | Sep | 2,151 | 0.3333 | 717 |
+| 2024 | Oct | 2,145 | 0.2500 | 536 |
+| 2024 | Nov | 2,029 | 0.1667 | 338 |
+| 2024 | Dec | 1,101 | 0.0833 | 92 |
+|  |  |  |  | 20,493 |
 
 | Earned Premium 2024 | 49,182,800 |
 |---|---|
-| Avg Current Rate | \$2,400 |
+| Avg Current Rate | 2,400 |
 
 ## Part b (0.5 points)
 

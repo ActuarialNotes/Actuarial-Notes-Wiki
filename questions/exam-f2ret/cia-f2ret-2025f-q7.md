@@ -9,18 +9,21 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Audited+Financial+Statement
-  - Concepts/Audited+Financial+Report
-  - Concepts/Pension+Expense
-  - Concepts/Other+Comprehensive+Income
+  - Concepts/Pension+Accounting
+  - Concepts/Comprehensive+Income
   - Concepts/Plan+Administrator
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:08885484a1ce7d76d4f0aedf94634a7696ea0d1e11acac837ec23cb9d956507c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:23ec9afcfeed18ce350bce91120febc05ae43cef8c51515aa9012e6578e30045
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 14-15, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 12-13, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "IAS 19 as adopted in Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "CIA, Rules of Professional Conduct, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37849&fid=34009"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q7.md
@@ -47,6 +50,12 @@ Please use the textbox in Brightspace to provide your answers to the following:
 **(ii)** Broader documents that include the audited financial statements along with other information such as management's discussion and analysis, corporate governance reports, sustainability reports and other disclosures. Include supplementary information that provides context and insights about the entity's operations, strategy and governance. Purpose: give stakeholders a comprehensive view of the entity's overall performance, risks and future outlook, supported by the audited financial data.
 
 **(iii)** the auditor objective is to provide audited information to stakeholders in order to be transparent and makes sure that the information divulged is right.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (iii), an auditor doesn't make sure that the information is right. The aim is reasonable assurance that the statements as a whole have no material misstatement, and an opinion on whether they are fairly presented.
 
 ## Part b (1 point)
 
@@ -135,6 +144,16 @@ return because was expecting 392k of interest income
 
 -\$1,176,750
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (i), a full year of interest is added to the service cost (990,000 × 1.0405 = 1,030,095). The question gives 990,000 as the benefits earned in 2024 and puts cash flows at the end of the year, so no interest is due on it.
+> - Half a year of interest is added to the plan amendment (367,290 instead of 360,000). Interest from July 1 can be argued for, but it would be net interest and not part of the amendment's cost.
+> - Without these additions the cost in profit or loss is 990,000 + 360,000 + 546,750 - 492,075 = \$1,404,675.
+> - The answers don't agree with each other. The closing liability of \$1,176,750 in (iii) is right, and it follows from \$1,404,675. With \$1,452,060 it would be \$1,224,135.
+> - In (ii), 392k should be 492k. The expected interest income is \$492,075, as the participant's own working shows.
+
 ## Part d (1 point)
 
 ABC also sponsors a pension plan. The members of the pension committee are discussing their responsibilities regarding the pension fund and the financial statements of the company.
@@ -146,6 +165,13 @@ Discuss whether or not the pension plan administrators of ABC share responsibili
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 The financial report must be audited by an accountant who is a member of CPA. Management is responsible for preparation and fair representation of the financial report in accordance with the financial reporting provisions. those charged with governance are responsible for overseeing the plan's financial reporting process and in this case the pension committee is the plan administrator so yes.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The conclusion is wrong for the company's statements. ABC's management prepares them, and ABC's board oversees them. The pension committee doesn't share that responsibility because it administers the plan.
+> - The committee is responsible for the pension plan's own financial statements, which are a separate document. It also has to give the company and its auditor accurate data on the plan.
 
 ## Part e (1 point)
 

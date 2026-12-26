@@ -1,26 +1,29 @@
 ---
 id: "cia-f3ila-2025s-q1"
 exam: "Exam F3ILA"
-topic: "Value at Risk"
+topic: "Risk Measure"
 learning_objective: "Risk measurement and assessment"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Value+at+Risk
+  - Concepts/Risk+Measure
   - Concepts/Correlation
   - Concepts/Risk+Appetite
   - Concepts/Concentration+Risk
   - Concepts/Asset+Allocation
 points: 10.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e0a07bb4085469e27eebd5cc8456f0bceaa5444e0283a77f0458de4008f0689e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:0f81d73edf69cacb1f413a5f19680fa7d6ff626da2528accf575952d5d545c78
+  sources:
+    - "CIA Exam F3ILA April 2025 paper, Q1, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Exam.pdf"
+    - "CIA April 2025 F3ILA sample solutions, Q1, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=April%202025%20F3ILA%20Sample%20Solutions.pdf"
+    - "CIA F3ILA sample solutions workbook, tabs for Q1, sha256:708e69259ea179bbb7eae8b35af22b8367f71d26564ec9bfc13b8d39d0e5cf9f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=715114&fid=715116#member=F3ILA%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q1.md
@@ -80,6 +83,18 @@ Update the above table and use the delta-normal method to calculate the diversif
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
+|  | Asset class | Beta | Marginal VaR | Component VaR | Percentage contribution | Sharpe |  |
+|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  | (beta) |  |
+| A | Canadian government bonds | 0.144214 | 0.01465980936 | \$4.03 | 3.97% | 33% | (the Sharpe ratio seems very high) |
+| B | Canadian corporate bonds (investment-grade) | 1.100375 | 0.1118568431 | \$20.81 | 20.47% | 43% |  |
+| C | Canadian corporate bonds (high-yield) | 1.863672 | 0.1894484948 | \$29.74 | 29.26% | 29% |  |
+| D | US government bonds | 0.523936 | 0.05325987032 | \$5.59 | 5.50% | 38% |  |
+| E | US corporate bonds (investment-grade) | 1.147438 | 0.1166409348 | \$11.90 | 11.70% | 46% |  |
+| F | US corporate bonds (high-yield) | 1.322467 | 0.1344331952 | \$6.99 | 6.88% | 47% |  |
+| G | Canadian equity (large-cap) | 1.836033 | 0.1866389538 | \$11.94 | 11.75% | 40% |  |
+| H | US equity (large-cap) | 1.775401 | 0.1804754758 | \$10.65 | 10.47% | 37% |  |
+
 the 99% VaR is (including diversification): \$101.65
 
 | h (trading day a day) | 1 |  |
@@ -93,7 +108,7 @@ the 99% VaR is (including diversification): \$101.65
 | 1 | 275 | 1 | 275 | 0.28 | 2.44% | 0.00059536 | 1 | 0.2146 | 0.0928 | 0.3112 | 0.2197 | -0.0588 | -0.0752 | -0.1127 | 0.00059536 | 0.000293753064 | 0.000215563264 | 0.000323473728 | 0.000338258908 | -0.000135007152 | -0.00025963552 | -0.000367383968 | \$15.61 | \$150.82 | 0.144214 | 0.01466 | \$10,000.00 | \$146.60 | \$4.03 | 3.97% |
 |  | 186 | 1 | 186 | 0.19 | 5.61% | 0.00314721 | 0.2146 | 1 | 0.7652 | 0.7128 | 0.8544 | 0.2771 | 0.1783 | 0.3149 | 0.000293753064 | 0.00314721 | 0.004086718944 | 0.001703492208 | 0.003024499104 | 0.001462813671 | 0.001415372145 | 0.002360162904 | \$24.27 |  | 1.100375 | 0.11186 |  | \$0.00 | \$20.81 | 20.47% |
 |  | 157 | 1 | 157 | 0.16 | 9.52% | 0.00906304 | 0.0928 | 0.7652 | 1 | 0.4188 | 0.6077 | 0.4383 | 0.3405 | 0.3568 | 0.000215563264 | 0.004086718944 | 0.00906304 | 0.001698451776 | 0.003650526824 | 0.003926431656 | 0.0045868074 | 0.004538039296 | \$34.77 |  | 1.863672 | 0.18945 |  | \$0.00 | \$29.74 | 29.26% |
-|  | 105 | 1 | 105 | 0.10 | 4.26% | 0.00181476 | 0.3112 | 0.7128 | 0.4188 | 1 | 0.8394 | -0.0638 | -0.1474 | -0.0673 | 0.000323473728 | 0.001703492208 | 0.001698451776 | 0.00181476 | 0.002256357564 | -0.000255752508 | -0.00088851246 | -0.000383028528 | \$10.41 |  | 0.523936 | 0.05326 |  | \$0.00 | \$5.59 | 5.50% |
+|  | 105 | 1 | 105 | 0.11 | 4.26% | 0.00181476 | 0.3112 | 0.7128 | 0.4188 | 1 | 0.8394 | -0.0638 | -0.1474 | -0.0673 | 0.000323473728 | 0.001703492208 | 0.001698451776 | 0.00181476 | 0.002256357564 | -0.000255752508 | -0.00088851246 | -0.000383028528 | \$10.41 |  | 0.523936 | 0.05326 |  | \$0.00 | \$5.59 | 5.50% |
 |  | 102 | 1 | 102 | 0.10 | 6.31% | 0.00398161 | 0.2197 | 0.8544 | 0.6077 | 0.8394 | 1 | 0.3519 | 0.1969 | 0.197 | 0.000338258908 | 0.003024499104 | 0.003650526824 | 0.002256357564 | 0.00398161 | 0.002089480149 | 0.001758051185 | 0.00166074152 | \$14.97 |  | 1.147438 | 0.11664 |  | \$0.00 | \$11.90 | 11.70% |
 |  | 52 | 1 | 52 | 0.05 | 9.41% | 0.00885481 | -0.0588 | 0.2771 | 0.4383 | -0.0638 | 0.3519 | 1 | 0.7177 | 0.56 | -0.000135007152 | 0.001462813671 | 0.003926431656 | -0.000255752508 | 0.002089480149 | 0.00885481 | 0.009556283155 | 0.0070401856 | \$11.38 |  | 1.322467 | 0.13443 |  | \$0.00 | \$6.99 | 6.88% |
 |  | 64 | 1 | 64 | 0.06 | 14.15% | 0.02002225 | -0.0752 | 0.1783 | 0.3405 | -0.1474 | 0.1969 | 0.7177 | 1 | 0.6539 | -0.00025963552 | 0.001415372145 | 0.0045868074 | -0.00088851246 | 0.001758051185 | 0.009556283155 | 0.02002225 | 0.01236158716 | \$21.07 |  | 1.836033 | 0.18664 |  | \$0.00 | \$11.94 | 11.75% |
@@ -159,7 +174,25 @@ IF we want for 1 trading day (multiply by root 1/h)
 
 #VALUE!
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The table's Sharpe (beta) column divides each return over the risk-free rate by the asset class's volatility, which gives the ordinary Sharpe ratio: 0.328, 0.428, 0.294, 0.376, 0.460, 0.468, 0.396 and 0.367 for A to H. Dividing by beta, as the column's heading suggests, gives 0.055, 0.022, 0.015, 0.031, 0.025, 0.033, 0.031 and 0.028.
+
 > [!quote]- Original answer (French)
+>
+> |  | Classe d'actifs | Bêta | VaR marginale | VaR de la composante | Contribution en pourcentage | Sharpe |  |
+> |---|---|---|---|---|---|---|---|
+> |  |  |  |  |  |  | (Bêta) |  |
+> | A | Obligations du gouvernement du Canada | 0.144214 | 0.01465980936 | \$4.03 | 3.97% | 33% | (es sharp ratio semble très élever) |
+> | B | Obligations de sociétés canadiennes (catégorie investissement) | 1.100375 | 0.1118568431 | \$20.81 | 20.47% | 43% |  |
+> | C | Obligations de sociétés canadiennes (à haut rendement) | 1.863672 | 0.1894484948 | \$29.74 | 29.26% | 29% |  |
+> | D | Obligations du gouvernement des É.-U. | 0.523936 | 0.05325987032 | \$5.59 | 5.50% | 38% |  |
+> | E | Obligations de sociétés des É.-U. (catégorie investissement) | 1.147438 | 0.1166409348 | \$11.90 | 11.70% | 46% |  |
+> | F | Obligations de sociétés É.-U. (à haut rendement) | 1.322467 | 0.1344331952 | \$6.99 | 6.88% | 47% |  |
+> | G | Actions canadiennes (forte cap.) | 1.836033 | 0.1866389538 | \$11.94 | 11.75% | 40% |  |
+> | H | Actions américaines (forte cap.) | 1.775401 | 0.1804754758 | \$10.65 | 10.47% | 37% |  |
 >
 > la VaR 99% est de (incluant la diversification): \$101.65
 >
@@ -174,7 +207,7 @@ IF we want for 1 trading day (multiply by root 1/h)
 > | 1 | 275 | 1 | 275 | 0.28 | 2.44% | 0.00059536 | 1 | 0.2146 | 0.0928 | 0.3112 | 0.2197 | -0.0588 | -0.0752 | -0.1127 | 0.00059536 | 0.000293753064 | 0.000215563264 | 0.000323473728 | 0.000338258908 | -0.000135007152 | -0.00025963552 | -0.000367383968 | \$15.61 | \$150.82 | 0.144214 | 0.01466 | \$10,000.00 | \$146.60 | \$4.03 | 3.97% |
 > |  | 186 | 1 | 186 | 0.19 | 5.61% | 0.00314721 | 0.2146 | 1 | 0.7652 | 0.7128 | 0.8544 | 0.2771 | 0.1783 | 0.3149 | 0.000293753064 | 0.00314721 | 0.004086718944 | 0.001703492208 | 0.003024499104 | 0.001462813671 | 0.001415372145 | 0.002360162904 | \$24.27 |  | 1.100375 | 0.11186 |  | \$0.00 | \$20.81 | 20.47% |
 > |  | 157 | 1 | 157 | 0.16 | 9.52% | 0.00906304 | 0.0928 | 0.7652 | 1 | 0.4188 | 0.6077 | 0.4383 | 0.3405 | 0.3568 | 0.000215563264 | 0.004086718944 | 0.00906304 | 0.001698451776 | 0.003650526824 | 0.003926431656 | 0.0045868074 | 0.004538039296 | \$34.77 |  | 1.863672 | 0.18945 |  | \$0.00 | \$29.74 | 29.26% |
-> |  | 105 | 1 | 105 | 0.10 | 4.26% | 0.00181476 | 0.3112 | 0.7128 | 0.4188 | 1 | 0.8394 | -0.0638 | -0.1474 | -0.0673 | 0.000323473728 | 0.001703492208 | 0.001698451776 | 0.00181476 | 0.002256357564 | -0.000255752508 | -0.00088851246 | -0.000383028528 | \$10.41 |  | 0.523936 | 0.05326 |  | \$0.00 | \$5.59 | 5.50% |
+> |  | 105 | 1 | 105 | 0.11 | 4.26% | 0.00181476 | 0.3112 | 0.7128 | 0.4188 | 1 | 0.8394 | -0.0638 | -0.1474 | -0.0673 | 0.000323473728 | 0.001703492208 | 0.001698451776 | 0.00181476 | 0.002256357564 | -0.000255752508 | -0.00088851246 | -0.000383028528 | \$10.41 |  | 0.523936 | 0.05326 |  | \$0.00 | \$5.59 | 5.50% |
 > |  | 102 | 1 | 102 | 0.10 | 6.31% | 0.00398161 | 0.2197 | 0.8544 | 0.6077 | 0.8394 | 1 | 0.3519 | 0.1969 | 0.197 | 0.000338258908 | 0.003024499104 | 0.003650526824 | 0.002256357564 | 0.00398161 | 0.002089480149 | 0.001758051185 | 0.00166074152 | \$14.97 |  | 1.147438 | 0.11664 |  | \$0.00 | \$11.90 | 11.70% |
 > |  | 52 | 1 | 52 | 0.05 | 9.41% | 0.00885481 | -0.0588 | 0.2771 | 0.4383 | -0.0638 | 0.3519 | 1 | 0.7177 | 0.56 | -0.000135007152 | 0.001462813671 | 0.003926431656 | -0.000255752508 | 0.002089480149 | 0.00885481 | 0.009556283155 | 0.0070401856 | \$11.38 |  | 1.322467 | 0.13443 |  | \$0.00 | \$6.99 | 6.88% |
 > |  | 64 | 1 | 64 | 0.06 | 14.15% | 0.02002225 | -0.0752 | 0.1783 | 0.3405 | -0.1474 | 0.1969 | 0.7177 | 1 | 0.6539 | -0.00025963552 | 0.001415372145 | 0.0045868074 | -0.00088851246 | 0.001758051185 | 0.009556283155 | 0.02002225 | 0.01236158716 | \$21.07 |  | 1.836033 | 0.18664 |  | \$0.00 | \$11.94 | 11.75% |
@@ -279,6 +312,13 @@ our 99 % VaR is 101.65, which is too high compared with the desired maximum VaR 
 we have one asset  (Canadian corporate bond) that makes up 29% of our VaR, which is too much
 
 Solution
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The expected return is 4.95%, as the answer's own table says, not 4.5%. It meets the target of 4.50%.
+> - The asset class behind 29% of the VaR is high-yield Canadian corporate bonds (29.26%). Investment-grade Canadian corporate bonds contribute 20.47%, which is under the 25% limit.
 
 > [!quote]- Original answer (French)
 >

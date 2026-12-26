@@ -56,7 +56,9 @@ import {
   toggleTopicConcept,
   topicQuestionCounts,
   type PillSection,
+  QUIZ_SCREEN,
 } from '@/lib/practiceHome'
+import { searchHref } from '@/lib/searchContext'
 import { sessionQuizSteps, storeQuizSteps } from '@/lib/sessionSteps'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
@@ -692,6 +694,16 @@ export default function Landing() {
               <button type="button" aria-haspopup="dialog" onClick={() => setSheet('samples')} className={ROW}>
                 <RowBody title={examSourceName} detail={sourceRowDetail} />
               </button>
+            )}
+            {/* The bank read through, each question with its answer, without sitting a quiz. */}
+            {allQuestions.length > 0 && (
+              <Link
+                to={searchHref(`${QUIZ_SCREEN}?topic=${encodeURIComponent(topic)}`, '', { tab: 'questions', exam: topic, answers: true })}
+                className={ROW}
+                data-testid="browse-answers-row"
+              >
+                <RowBody title="Questions and answers" />
+              </Link>
             )}
             {/* Every quiz finished, and its results again (Pro, docs/quiz-history.md). */}
             <QuizHistoryEntry

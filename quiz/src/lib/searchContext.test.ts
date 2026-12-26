@@ -58,6 +58,8 @@ describe('searchHref', () => {
   it('carries the page it was opened from', () => {
     expect(searchHref('/wiki/exam/Exam+P-1?concept=X')).toBe('/search?from=%2Fwiki%2Fexam%2FExam%2BP-1%3Fconcept%3DX')
     expect(searchHref('/search?q=a')).toBe('/search')
+    expect(searchHref('/practice/quiz?topic=Exam+SRM', '', { tab: 'questions', exam: 'Exam SRM', answers: true }))
+      .toBe('/search?tab=questions&exam=Exam+SRM&answers=1&from=%2Fpractice%2Fquiz%3Ftopic%3DExam%2BSRM')
     expect(searchHref('/wiki', ' bayes ')).toBe('/search?q=bayes&from=%2Fwiki')
     expect(cleanFrom('//evil.example')).toBeNull()
   })

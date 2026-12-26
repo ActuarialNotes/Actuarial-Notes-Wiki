@@ -170,6 +170,14 @@ describe('runSearch', () => {
     ])
   })
 
+  it('carries Show answers on the address, and nothing when it is off', () => {
+    const state = searchStateFromParams(new URLSearchParams('tab=questions&exam=Exam+SRM&answers=1'))
+    expect(state.answers).toBe(true)
+    expect(searchParamsFromState(state).toString()).toBe('tab=questions&exam=Exam+SRM&answers=1')
+    expect(searchStateFromParams(new URLSearchParams('tab=questions')).answers).toBeUndefined()
+    expect(searchParamsFromState({ ...state, answers: false }).toString()).toBe('tab=questions&exam=Exam+SRM')
+  })
+
   it('carries the Exam filter in the address', () => {
     const state = searchStateFromParams(new URLSearchParams('tab=concepts&on=Exam+5&on=Exam+P-1'))
     expect([...(state.onExams ?? [])]).toEqual(['Exam 5', 'Exam P-1'])

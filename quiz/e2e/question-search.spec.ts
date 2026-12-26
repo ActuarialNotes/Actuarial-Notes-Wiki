@@ -179,4 +179,34 @@ test.describe('search', () => {
     await expect(page).toHaveURL(/\/quiz\?.*count=2/)
     await expect(page).toHaveURL(/selection=stored/)
   })
+
+  test('questions read with their answers, one at a time or the whole list', async ({ page }) => {
+    await page.goto('/search?q=p-004&tab=questions')
+    const row = page.getByTestId('search-question').first()
+    await expect(row).toBeVisible({ timeout: 30_000 })
+
+    // One question: opened, then its answer asked for.
+    await row.getByRole('button', { name: 'Show the whole question' }).click()
+    await expect(row.getByTestId('search-question-answer')).toHaveCount(0)
+    await row.getByRole('button', { name: 'Show answer' }).click()
+    await expect(row.getByTestId('search-question-answer')).toContainText('Answer:')
+    await row.getByRole('button', { name: 'Hide answer' }).click()
+    await expect(row.getByTestId('search-question-answer')).toHaveCount(0)
+
+    // The whole list: the switch opens every question with its answer, and rides the address.
+    await page.getByRole('switch', { name: 'Show answers' }).click()
+    await expect(page).toHaveURL(/answers=1/)
+    await expect(row.getByTestId('search-question-answer')).toContainText('Answer:')
+    await page.getByRole('switch', { name: 'Show answers' }).click()
+    await expect(page).not.toHaveURL(/answers=1/)
+    await expect(row.getByTestId('search-question-full')).toHaveCount(0)
+  })
+
+  test("the Quiz screen's Questions and answers opens the exam's questions with their answers", async ({ page }) => {
+    await page.goto('/practice/quiz?topic=Exam%205')
+    await page.getByTestId('browse-answers-row').click({ timeout: 30_000 })
+    await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam\+5&answers=1/)
+    await expect(page.getByRole('switch', { name: 'Show answers' })).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('search-question-answer').first()).toBeVisible({ timeout: 30_000 })
+  })
 })

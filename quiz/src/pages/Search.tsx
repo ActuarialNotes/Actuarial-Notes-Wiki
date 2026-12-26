@@ -25,7 +25,7 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeBack } from '@/components/practice/PracticeHeader'
 import { QuestionFilterBar } from '@/components/QuestionFilterBar'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
-import { PracticeCount, QuestionRow, ROW_FOCUS, ROW_RULE, ROW_SCROLL } from '@/components/search/QuestionRow'
+import { PracticeCount, QuestionRow, ROW_FOCUS, ROW_RULE, ROW_SCROLL, ShowAnswersSwitch } from '@/components/search/QuestionRow'
 import { handleResultKeys } from '@/components/search/resultKeys'
 import { INK_MARK, highlightMatch } from '@/components/SearchHighlight'
 import { ShowMore } from '@/components/ShowMore'
@@ -176,6 +176,8 @@ export default function Search() {
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { facets, onExams } = state
+  // The Questions tab's Show answers: every question whole, its answer under it.
+  const answers = state.answers === true
   const toolsAllowed = useToolsAccess()
   const SEARCH_TOOLS = toolsAllowed ? ALL_SEARCH_TOOLS : NO_TOOLS
   // An old `?tab=tools` link lands on All while the tools are hidden.
@@ -208,14 +210,14 @@ export default function Search() {
   }, [setSearchParams])
   useEffect(() => {
     if (text === written.current) return
-    const timer = setTimeout(() => write({ query: text, tab, facets, onExams, from }), ADDRESS_SETTLE_MS)
+    const timer = setTimeout(() => write({ query: text, tab, facets, onExams, answers, from }), ADDRESS_SETTLE_MS)
     return () => clearTimeout(timer)
-  }, [text, tab, facets, onExams, from, write])
+  }, [text, tab, facets, onExams, answers, from, write])
   // A change of tab or filter rewrites this entry at once: Back leaves the search.
   const update = useCallback((next: Partial<SearchState>) => {
     if (next.query !== undefined) setText(next.query)
-    write({ query: text, tab, facets, onExams, from, ...next })
-  }, [write, text, tab, facets, onExams, from])
+    write({ query: text, tab, facets, onExams, answers, from, ...next })
+  }, [write, text, tab, facets, onExams, answers, from])
   const toggleExam = useCallback((exam: string) => {
     const next = new Set(onExams ?? [])
     if (!next.delete(exam)) next.add(exam)
@@ -415,6 +417,7 @@ export default function Search() {
       onTogglePick={togglePick}
       pointConcepts={pointConcepts}
       practised={practised}
+      showAnswers={answers && tab === 'questions'}
     />
   )
 
@@ -744,7 +747,7 @@ export default function Search() {
 
           {tab === 'questions' && (
             <>
-              <div className="pb-2">
+              <div className="flex flex-col pb-2">
                 <QuestionFilterBar
                   pool={questionPool}
                   selection={facets}
@@ -752,6 +755,9 @@ export default function Search() {
                   facets={facets.concept.size > 0 ? QUESTION_FACETS_WITH_CONCEPT : QUESTION_FACETS_SHOWN}
                   attempts={attemptLookup}
                 />
+                {results.questions.length > 0 && (
+                  <ShowAnswersSwitch on={answers} onToggle={() => update({ answers: !answers })} />
+                )}
               </div>
               {questionsLoading ? (
                 <p className="py-6 text-[16px]" aria-live="polite">Loading the questions…</p>

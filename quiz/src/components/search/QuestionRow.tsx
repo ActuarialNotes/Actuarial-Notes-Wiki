@@ -3,11 +3,13 @@
 // Practice's own search (components/practice/PracticeSearchPanel.tsx).
 
 import { sourceQuestionId } from '@/lib/sharedQuestions'
-import { memo, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react'
 import { AnswerDot } from '@/components/AnswerDot'
 import { MarkdownText } from '@/components/MarkdownText'
+import { QuestionSolution } from '@/components/QuestionSolution'
+import { noAnswerText } from '@/lib/writtenAnswer'
 import { QuestionInfoButton } from '@/components/QuestionInfoButton'
 import { INK_MARK } from '@/components/SearchHighlight'
 import { TickBox } from '@/components/ui/TickBox'
@@ -97,10 +99,53 @@ export function ConceptPoints({ question, concepts, practised }: {
 export const ROW_SCROLL = 'scroll-mt-36 scroll-mb-28'
 
 /**
- * The whole question, opened under its row: the stem with its tables and
- * figures, the options, each part's prompt. Never an answer.
+ * **Show answers** over a list of questions: on, every question is drawn whole
+ * with its answer under it, for reading the bank through without sitting a
+ * quiz. Reading an answer records nothing.
  */
-export function FullQuestion({ question }: { question: Question }) {
+export function ShowAnswersSwitch({ on, onToggle, className }: { on: boolean; onToggle: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      data-sound="tick"
+      data-testid="show-answers"
+      onClick={onToggle}
+      className={cn('flex h-11 shrink-0 items-center gap-2.5 self-end rounded-full text-[15px] font-semibold', ROW_FOCUS, className)}
+    >
+      Show answers
+      <span
+        aria-hidden="true"
+        className={cn(
+          'flex h-[26px] w-[44px] shrink-0 rounded-full border-[1.5px] border-foreground p-[2.5px] transition-colors',
+          on ? 'justify-end bg-foreground' : 'justify-start bg-ground',
+        )}
+      >
+        <span className={cn('h-[18px] w-[18px] rounded-full', on ? 'bg-ground' : 'bg-foreground')} />
+      </span>
+    </button>
+  )
+}
+
+const FULL_BUTTON = 'inline-flex h-10 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[14px] font-bold transition-colors hover:bg-foreground/10'
+
+/**
+ * The whole question, opened under its row: the stem with its tables and
+ * figures, the options, each part's prompt. The answer stays shut until the
+ * reader asks for it with **Show answer** (or the list's Show answers is on):
+ * the key, the worked solution and the examiner's report, with no verdict,
+ * since nothing was answered and nothing is recorded.
+ */
+export function FullQuestion({ question, answer: held, onAnswer }: {
+  question: Question
+  /** Whether the answer is showing, when the row holds that; its own state otherwise. */
+  answer?: boolean
+  onAnswer?: (show: boolean) => void
+}) {
+  const [own, setOwn] = useState(false)
+  const answer = held ?? own
+  const setAnswer = onAnswer ?? setOwn
   const options = (list: Question['options']) => list.length > 0 && (
     <ul className="mt-2 flex flex-col gap-1.5">
       {list.map(o => (
@@ -124,21 +169,37 @@ export function FullQuestion({ question }: { question: Question }) {
           </div>
         </div>
       ))}
-      <Link
-        to={`/wiki/question/${encodeURIComponent(sourceQuestionId(question.id))}`}
-        className={cn('inline-flex h-10 items-center gap-1.5 self-start rounded-full border-[1.5px] border-foreground px-4 text-[14px] font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
-      >
-        Open question
-        <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-      </Link>
+      {answer && (question.no_solution
+        ? <p data-testid="search-question-answer">{noAnswerText(question)}</p>
+        : <div data-testid="search-question-answer"><QuestionSolution question={question} /></div>)}
+      <div className="flex flex-wrap items-center gap-2">
+        {!question.no_solution && (
+          <button
+            type="button"
+            aria-expanded={answer}
+            onClick={() => setAnswer(!answer)}
+            className={cn(FULL_BUTTON, ROW_FOCUS)}
+          >
+            {answer ? 'Hide answer' : 'Show answer'}
+          </button>
+        )}
+        <Link
+          to={`/wiki/question/${encodeURIComponent(sourceQuestionId(question.id))}`}
+          className={cn(FULL_BUTTON, ROW_FOCUS)}
+        >
+          Open question
+          <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   )
 }
 
 /**
  * A question among the results. Pressing the row ticks it for practice; the
- * chevron opens the whole question under it, which is where its own page is
- * linked from; Info says where it came from.
+ * chevron opens the whole question under it, which is where its answer is
+ * shown and its own page is linked from; Info says where it came from. With
+ * the list's Show answers on, every row is open with its answer.
  */
 export const QuestionRow = memo(function QuestionRow({
   result,
@@ -148,6 +209,7 @@ export const QuestionRow = memo(function QuestionRow({
   onTogglePick,
   pointConcepts,
   practised,
+  showAnswers = false,
 }: {
   result: QuestionResult
   query: string
@@ -160,9 +222,20 @@ export const QuestionRow = memo(function QuestionRow({
   pointConcepts?: readonly string[]
   /** The concepts a quiz started here practises (lib/masteryCredit.ts): a full point from every question. */
   practised?: ReadonlySet<string>
+  /** The list's Show answers: the row is drawn open, its answer under the question. */
+  showAnswers?: boolean
 }) {
   const [infoOpen, setInfoOpen] = useState(false)
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(showAnswers)
+  const [answer, setAnswer] = useState(showAnswers)
+  // The switch opens or shuts every row; each is still the reader's to fold after.
+  const switched = useRef(showAnswers)
+  useEffect(() => {
+    if (switched.current === showAnswers) return
+    switched.current = showAnswers
+    setExpanded(showAnswers)
+    setAnswer(showAnswers)
+  }, [showAnswers])
   const { question } = result
   const Chevron = expanded ? ChevronUp : ChevronDown
   return (
@@ -217,7 +290,7 @@ export const QuestionRow = memo(function QuestionRow({
           className="mt-1 shrink-0 px-2 text-foreground sm:px-2"
         />
       </div>
-      {expanded && <FullQuestion question={question} />}
+      {expanded && <FullQuestion question={question} answer={answer} onAnswer={setAnswer} />}
     </li>
   )
 })

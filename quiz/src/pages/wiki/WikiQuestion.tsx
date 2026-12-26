@@ -1,8 +1,7 @@
-import { SolutionSteps } from '@/components/SolutionSteps'
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { anyBlankFilled, blankKeys, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
 import { noAnswerText } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
@@ -26,10 +25,8 @@ import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { STEP_NEXT, STEP_PREV } from '@/lib/viewTransition'
 import { cn } from '@/lib/utils'
-import { MarkdownText, READING_MD_CLASS } from '@/components/MarkdownText'
 import { QuestionCard } from '@/components/QuestionCard'
-import { SolutionCalculator } from '@/components/SolutionCalculator'
-import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
+import { QuestionSolution } from '@/components/QuestionSolution'
 import { Button } from '@/components/ui/button'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { PopupFoot } from '@/components/ui/Popup'
@@ -350,7 +347,7 @@ export function QuestionPractice({ question, next, stepper, concepts, examPage, 
           </button>
         )}
 
-        {revealed && !answered && <SolutionPanel question={question} />}
+        {revealed && !answered && <QuestionSolution question={question} />}
 
         {done && (
           <div className="space-y-6 pt-2">
@@ -421,49 +418,5 @@ function Foot({ inPopup, children }: { inPopup: boolean; children: React.ReactNo
     <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
       {children}
     </StickyFoot>
-  )
-}
-
-/**
- * The solution for a reader who asked to see it without answering: the key,
- * the worked solution and the examiners' report, part by part. Neutral — there
- * is no verdict, because nothing was answered.
- */
-function SolutionPanel({ question }: { question: Question }) {
-  const parts = question.parts ?? []
-  return (
-    <section aria-label="Solution" className="min-w-0 space-y-4 overflow-x-auto rounded-lg bg-muted/40 p-4">
-      {parts.length === 0 ? (
-        <>
-          {question.answer && <AnswerKey answer={question.type === 'fill-in' ? blankKeys(question.answer).map((key, i) => `(${i + 1}) ${key}`).join(', ') : question.answer} />}
-          {question.explanation && <div data-math-scope><SolutionSteps markdown={question.explanation} className={READING_MD_CLASS} /></div>}
-          <SolutionCalculator question={question} />
-          {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
-        </>
-      ) : parts.map(part => (
-        <div key={part.label} className="space-y-2">
-          <h2 className="text-sm font-semibold">Part {part.label}</h2>
-          {part.answer && <AnswerKey answer={part.answer} />}
-          {part.explanation && (part.answer
-            ? <div data-math-scope><SolutionSteps markdown={part.explanation} className={READING_MD_CLASS} /></div>
-            : <SampleAnswerCards markdown={part.explanation} />)}
-          {part.examiner_report && <ExaminerReportCard markdown={part.examiner_report} />}
-        </div>
-      ))}
-    </section>
-  )
-}
-
-/**
- * A part's key: a figure or a letter on one line, or — when the bank keeps a
- * written part's sample answer in its key, as CAS parts do — the sample answer
- * in the cards the quiz shows it in.
- */
-function AnswerKey({ answer }: { answer: string }) {
-  if (answer.length > 40 || answer.includes('\n')) return <SampleAnswerCards markdown={answer} />
-  return (
-    <p className="text-sm text-muted-foreground">
-      Answer: <MarkdownText inline className="font-semibold text-foreground">{answer}</MarkdownText>
-    </p>
   )
 }

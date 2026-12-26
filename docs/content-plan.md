@@ -671,7 +671,7 @@ opens a page. For the maintainer:
   the working preferences, the six data analysis methods, the letters of the fundamental actuarial
   formula, and which competencies go with which stage. The pages say so, and label their own reading.
 - OpenStax's pages now say the books may not be ingested into language models without permission.
-  These pages don't cite it. About 78 older logs do; whether to keep them is the maintainer's call.
+  These pages don't cite it. 55 older logs do; whether to keep them is the maintainer's call.
 
 **The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
 check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.

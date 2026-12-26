@@ -51,6 +51,8 @@ Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
   figures.
 - **A skill's time** is the middle of its last five right answers. It is **automatic** when its
   last five answers are all right and that time is 5 seconds or less.
+- **The start screen** is the count that are automatic, one line, and the skills that have a time,
+  slowest first. A skill with none yet is only behind the skills button, so a first visit has no list.
 - **The best** is the most right in one timed sprint. A sprint with no clock leaves it alone.
 - **What it pays.** Five or more right in a finished sprint keeps the day's streak, through
   `recordStreakActivity`; the results play the streak popup themselves, since the marker it reads

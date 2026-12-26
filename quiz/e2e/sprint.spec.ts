@@ -60,6 +60,8 @@ test.describe('Sprints', () => {
     await expect(page.getByTestId('practice-sprints-count')).toHaveText('90 seconds')
     await page.getByTestId('practice-sprints-open').click()
     await expect(page.getByTestId('sprints-automatic')).toHaveText('0 of 2 automatic')
+    // No skill has a time yet, so none is listed.
+    await expect(page.getByTestId('sprint-skill')).toHaveCount(0)
     await page.getByRole('button', { name: 'Start sprint' }).click()
 
     await expect(page.getByTestId('sprint')).toBeVisible()
@@ -152,11 +154,12 @@ test.describe('Sprints', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0)
     expect((await stored(page)).runs[0].marks).toEqual([true])
 
-    // Go again starts a new one; the cross leaves it unrecorded.
+    // Go again starts a new one; the cross leaves it unrecorded. The start screen lists what has a time.
     await page.getByRole('button', { name: 'Go again' }).click()
     await answerRight(page)
     await page.getByRole('link', { name: 'Stop the sprint' }).click()
     await expect(page.getByTestId('sprints')).toBeVisible()
+    await expect(page.getByTestId('sprint-skill').first()).toContainText(' s')
     expect((await stored(page)).runs).toHaveLength(1)
   })
 

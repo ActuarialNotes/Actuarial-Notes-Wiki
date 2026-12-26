@@ -13,12 +13,12 @@ import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { levelNumber } from '@/lib/mastery'
 import { quizExamFor } from '@/lib/quizBuilder'
-import { AUTOMATIC_SECONDS, chosenSkills, isAutomatic, MIN_SKILLS, slowestFirst, toggleSkill } from '@/lib/sprint'
+import { AUTOMATIC_SECONDS, chosenSkills, isAutomatic, MIN_SKILLS, skillSeconds, slowestFirst, toggleSkill } from '@/lib/sprint'
 import { loadSprints, saveSprints, SPRINT_EXAMS, SPRINT_PATH, type SprintRecord } from '@/lib/sprintStore'
 import { cn } from '@/lib/utils'
 
 // Sprints (docs/sprints.md), opened from Practice's Sprints card: the skills
-// of the exam in focus, slowest first, each against the five-second line, and
+// of the exam in focus that have a time, slowest first, each against the five-second line, and
 // Start sprint, which opens the sprint itself (pages/Sprint.tsx).
 
 export default function Sprints() {
@@ -54,7 +54,8 @@ function Setup({ exam, topic }: { exam: string; topic: string }) {
   )
   const on = pool.map(s => s.id)
   const automatic = pool.filter(s => isAutomatic(record.times[s.id])).length
-  const timed = pool.some(s => record.times[s.id]?.right.length)
+  // Only skills with a time are listed; the rest are behind the skills button.
+  const timed = slowestFirst(pool.filter(s => skillSeconds(record.times[s.id]) !== null), record.times)
 
   function change(next: Partial<SprintRecord>) {
     const changed = { ...record, ...next }
@@ -69,16 +70,12 @@ function Setup({ exam, topic }: { exam: string; topic: string }) {
         <p className="mt-5 text-[28px] font-bold tracking-tight" data-testid="sprints-automatic">
           {automatic} of {pool.length} automatic
         </p>
-        <p className="mt-1.5 text-base">
-          One-step calculations, done in your head. A skill is automatic when your last five answers are right
-          and take you {AUTOMATIC_SECONDS} seconds or less.
-        </p>
-        <ul className="mt-3">
-          {slowestFirst(pool, record.times).map(s => <SkillRow key={s.id} name={s.concept} times={record.times[s.id]} />)}
-        </ul>
-        <p className="mt-3 text-sm">
-          {timed && <>The line marks {AUTOMATIC_SECONDS} seconds. </>}Your times are kept in this browser.
-        </p>
+        <p className="mt-1.5 text-base">Answer in your head, in {AUTOMATIC_SECONDS} seconds or less.</p>
+        {timed.length > 0 && (
+          <ul className="mt-3">
+            {timed.map(s => <SkillRow key={s.id} name={s.concept} times={record.times[s.id]} />)}
+          </ul>
+        )}
       </div>
 
       <StickyFoot innerClassName="max-w-[33.5rem]">

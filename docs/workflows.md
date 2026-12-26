@@ -78,6 +78,26 @@ What a connection *does* is read off its two ends (`edgeKind`):
   says what passes along it (the connection's note), and Claude carries the values across.
 - **informs** — a concept to a step; **applies** — a step to a concept.
 
+**The reader's triangle reaches the method.** Development to Ultimate hands on CDFs, which name
+no origin, so a method fed by it (Chain Ladder, Bornhuetter-Ferguson, Benktander, Cape Cod) also
+takes its rows from the Age-to-Age Factors step behind the CDFs: one row per origin of the
+triangle, at its latest diagonal (`triangleSeed` in `lib/workflow.ts`, `triangleRows` in
+`lib/toolColumns.ts`). The run records it in `piped` as `rows.origin` and `rows.latest` from the
+triangle's step. A method whose rows the reader typed keeps them. A column the triangle can't
+supply (Bornhuetter-Ferguson's expected claims) keeps the example's figures only while the
+triangle is the example; otherwise it is blank and the step says so. The tool pages do the same
+on *Use in* (`intoFor` in `components/tools/useToolCard.ts`).
+
+**A value typed over a linked one is kept.** A step stores it under `changed`, keyed by the field
+(`trend`) or the cell (`rows.cdf.2023`, the row named by its first text column), and
+`evaluateWorkflow` lays it over what the connection carries (`withChanged`). The step's panel
+says so in one line, with the linked value and **Change it back** (`changedEntries`). Adding or
+deleting a row makes the whole table the reader's. Removing the connection or the step it came
+from drops the entries with it. `StepRun.linked` is what the connections alone would have given.
+
+**Remove can be undone.** Removing a step or a connection shows one line with **Undo** for eight
+seconds, or until the next change; Undo puts back the step, its place and its connections.
+
 Only a concept's connection carries a word on the board (`edgeLabel`): values moving from
 one step to the next are the line itself, solid and heavier for a link. Every line is its own
 way into the connection's panel — a wide, unseen stroke under it takes the tap.
@@ -146,7 +166,9 @@ data is included verbatim.
 
 Workflows opens on the **library** (`/workflows`), the way a design tool opens on its files
 rather than on a blank canvas. First **Start a workflow**: a **New workflow** tile and a tile
-per template, each drawn as its board. Then **Your workflows**: every workflow the reader has
+per template, each drawn as its board. A template opened is a **draft**: it is drawn from its
+address (`/workflows/<id>?template=<template>`, so a reload keeps it) and saved to the library at
+the reader's first change to it (`draft` and `keep` in `hooks/useWorkflows.ts`). Then **Your workflows**: every workflow the reader has
 built, as a grid of cards, the most recently edited first (`libraryWorkflows`). A card is a
 drawing of the board — each step a block where it sits, in its kind's colour, each connection a
 line (`workflowThumbnail`, read off the saved layout, never a screenshot) — then the title, the

@@ -215,6 +215,16 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-26 · Workflows and Tools, Phase 0 of the redesign · *Not yet reviewed.* A value typed
+  over a linked one: "You changed 2023’s CDF to 1.8000. Development to Ultimate has 1.6995." with
+  **Change it back** ("Change them back" for several; past four, "You changed 5 linked values on
+  this step."); a table with a row added or deleted: "You changed the rows of Origins, so it no
+  longer follows Development to Ultimate." Removing: "Removed Chain Ladder" and "Removed the
+  connection from Trend Fit to Trend Factor", each with **Undo**, which answers "Put back". Answer
+  labels: **Total expense provision** (was "Total"), **Expected payment per loss** (was "Per
+  loss"), **IBNR** on reported claims and **Unpaid claims** on paid (was the symbol alone), **MCT
+  ratio** / **BAAT ratio**, and Age-to-Age Factors' answer is its first factor, "12 to 24 factor".
+  → An answer's label says what the figure is, without the tool's title beside it.
 - 2026-12-26 · Everywhere · The maintainer hadn't "quite nailed the directions to get natural
   sounding language", and picked blind between two wordings of six passages. The conversational one
   won all five times in the app, on About and in the announcements; the precise one won on a concept

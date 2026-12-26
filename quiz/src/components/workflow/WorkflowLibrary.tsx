@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Copy, MoreHorizontal, Pencil, Plus, Search, Trash2 } from 'lucide-react'
-import { useWorkflows } from '@/hooks/useWorkflows'
+import { useWorkflows, workflowPath } from '@/hooks/useWorkflows'
 import { useBack } from '@/hooks/useBack'
 import { HeaderBack } from '@/components/nav/Places'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
@@ -48,7 +48,7 @@ export function WorkflowLibrary() {
   const start = (template?: WorkflowTemplate) => {
     const id = create(template)
     if (template) play('collect')
-    navigate(`/workflows/${id}`)
+    navigate(workflowPath(id, template))
   }
 
   return (

@@ -1,12 +1,12 @@
 import { formatValue } from '../format'
 import { ToolInputError, type TableRow, type ToolSpec } from '../types'
-import { BASIS_FIELD, CDF_COLUMN, LATEST_COLUMN, ORIGIN_COLUMN, checkCdfs, reserveLabel } from './chainLadder'
+import { BASIS_FIELD, CDF_COLUMN, LATEST_COLUMN, ORIGIN_COLUMN, checkCdfs, reserveLabel, reserveName } from './chainLadder'
 
 const PREMIUM_COLUMN = { key: 'premium', label: 'Premium', kind: 'number' as const, unit: 'money' as const }
 
 export const capeCod: ToolSpec = {
   id: 'reserving.cape_cod',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Cape Cod',
   area: 'reserving',
   answers: 'What expected claim ratio do the data imply, and what ultimate follows?',
@@ -49,7 +49,7 @@ export const capeCod: ToolSpec = {
       tiles: [
         { symbol: 'ELR', label: 'Cape Cod claim ratio', value: elr, unit: 'percent' },
         { symbol: 'U', label: 'Ultimate', value: ult, unit: 'money' },
-        { symbol: reserve, label: 'Total', value: res, unit: 'money' },
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: 'money' },
       ],
       table: {
         columns: [

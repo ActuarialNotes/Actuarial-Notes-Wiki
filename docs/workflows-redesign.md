@@ -8,10 +8,29 @@ here lands; the phase that changes a behaviour updates that doc in the same PR.
 
 **Where this sits (2026-11-29, roadmap A14).** Workflows is the product for practising
 actuaries, and this build is its first step. Two later pieces are named there and are not in
-the five phases here: workflows saved on the account, and the **workpaper**, the record of a
+the phases here: workflows saved on the account, and the **workpaper**, the record of a
 run (each input and where it came from, each tool and its version, each judgment). Before
 this build lands, every reader is shown Workflows as *In Development* with a sign-up for
 updates (A15).
+
+**Revised 2026-12-26** after a review of Tools and Workflows as they stand, with a working
+prototype: *Tools and Workflows review* (<https://claude.ai/artifact/RbTLhWUs8hg6CGX7vUsDLw>,
+private to the maintainer). The direction is unchanged. What changed: a Phase 0 of wrong-answer
+fixes comes first, a phase that brings the tool pages into the same list is added, and Formula and
+picking a number by hand are held. Where this file and the prototype differ, this file wins.
+
+## 0. Start here
+
+1. Read this file, then `docs/workflows.md` (what is built), `docs/tool-template-v4.md` (the tool
+   page) and the `app-copy` skill before writing any word a reader sees.
+2. Look for unmerged work before starting: open pull requests, and branches without one that
+   touch `quiz/src/lib/workflow*`, `components/workflow/` or `components/tools/`. §8.1 lists what
+   was there on 2026-12-26.
+3. Build **Phase 0** (§8) as one PR and stop for review. Then one phase a PR.
+4. §2.1 has three questions the maintainer hasn't answered. None blocks Phases 0 to 3.
+5. After any change under `quiz/src/lib/tools/`, run `npm run tools:bundle`.
+
+**Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Connections and The library). Nothing in Phases 1 to 5 is built.
 
 ## 1. What changes, in one page
 
@@ -36,7 +55,9 @@ After this build:
 6. **Concepts and documents are not steps.** A step's concept is its **Learn the method** row; a
    published figure sits on its input with where it was read.
 7. **A custom formula is a tool**, Formula, with named inputs, one line of arithmetic and one
-   named result.
+   named result. (Held, §8.)
+8. **A tool's page and a workflow's step are the same thing**, if the maintainer agrees (Q1): *Use
+   in* adds a step below instead of opening another page.
 
 ## 2. Decisions
 
@@ -51,6 +72,20 @@ Made by the maintainer in the review. Don't re-open without a new reason.
 | W5 | No "confirm your defaults" step. A choice left as the tool set it has no mark in a workflow. *Run in Claude*'s brief still names it as the reader's call. |
 | W6 | Formula takes single numbers and `+ − × ÷` with brackets. No columns, no functions. |
 | W7 | A pair with no hand-off is not refused. The reader may pick any number of the right kind from an earlier step. |
+
+W2, W6 and W7 still say how Formula and picking a number work. The 2026-12-26 review recommends
+building them last, once people have used the list (§8, Held).
+
+### 2.1 Open questions
+
+Put to the maintainer on 2026-12-26 and not answered. Don't treat the recommendation as a decision;
+until there is an answer, build the *Until answered* column.
+
+| # | Question | Recommended | Until answered |
+|---|---|---|---|
+| Q1 | Should *Use in* on a tool's page add a step below, on the same page? | Yes. It replaces five ways of connecting two tools with one forward (*Use in*) and one back (where an input comes from). | Leave *Use in* opening the next tool. Phase 4 waits. |
+| Q2 | Can Practice move from the foot of a tool's page to a row beside Learn the method? | Yes. It covers the bottom 82 px of a phone. | Leave it. The maintainer chose the foot on 2026-12-19 (`tool-template-v4.md` §3). |
+| Q3 | May a tool's page say in one line that example figures are still in use? | Yes: one line, not a mark on every input. | Don't add it to tool pages. In a workflow, Default marks are already decided (W4). |
 
 ## 3. The words
 
@@ -172,7 +207,7 @@ It never replaces a link or a value the reader set. It runs once, on adding; a s
 *above* later does not rewire the steps below it (the reader is offered the new source on the
 input instead).
 
-### 5.3 A number picked by hand (W7)
+### 5.3 A number picked by hand (W7; held, §8)
 
 For an input no source fills. The reader taps the input, chooses *A result in this workflow*,
 and taps a number in an earlier step.
@@ -203,7 +238,7 @@ is underlined; one line under the input says "You changed 2023's CDF to 1.8000. 
 Ultimate has 1.6995." with **Change it back**. Today the typed value is discarded on the next
 run; `stepOwnInput`'s `piped` argument goes away with that rule.
 
-## 6. The Formula tool (W2, W6)
+## 6. The Formula tool (W2, W6; held, §8)
 
 A tool in the engine, so it runs on the card, in a workflow and through the connector alike.
 
@@ -238,8 +273,8 @@ A tool in the engine, so it runs on the card, in a workflow and through the conn
 | The first step, with ways to replace each Default under it | `fillers(wf, stepId, field)` in `lib/workflowSources.ts`: bank figures the field takes (`figuresOfKind` over its `bank:` kinds), then tools that are a source for it ("Add Expense Ratios"), then "Type it in", then "Work it out with a Formula" for a number. At most two are drawn on the step; the rest are in the sheet. |
 | Adding a step: "Benktander filled in 2 inputs", Undo | `autoFill` (§5.2); new `components/workflow/FilledInSheet.tsx`. |
 | Choosing by hand: "Where do the expected claims come from?" | New `components/workflow/SourceSheet.tsx` (not the tools' `SourceSheet`, which runs a tool in a sheet; rename on import). Replaces `EdgePanel` and `CsvMapEditor`'s frame; the column pickers inside are kept. |
-| Picking a number | A mode of `WorkflowSteps` (`picking: { step, field }`): steps above open with their tiles as buttons. |
-| The Formula tool | §6; drawn by `StepCard` like any tool, with the formula line above its terms. |
+| Picking a number (held) | A mode of `WorkflowSteps` (`picking: { step, field }`): steps above open with their tiles as buttons. |
+| The Formula tool (held) | §6; drawn by `StepCard` like any tool, with the formula line above its terms. |
 | A CSV: "Period uses the Quarter column." | `mappingSentences(table, spec, map)` in `lib/workflowCsv.ts`; **Change columns** opens the kept column pickers. |
 | Published figures, and the list at the foot | The input's `published` source tag, as on the tool page. `publishedIn(wf)` lists each document once under the steps. |
 | A table with a blank | `SourceTableEditor` (kept, from `WorkflowPanels.tsx`) behind **Fill it in**; the input's line names the row and column. |
@@ -264,47 +299,205 @@ change.
 Each phase is one PR, leaves Workflows working for the approved accounts, and updates
 `docs/workflows.md`, the e2e spec and the glossary for what it changed.
 
-**Phase 1. The model, with no screen changed.**
+| Phase | What | Waits on |
+|---|---|---|
+| 0 | Wrong answers, on today's board and tool pages | Nothing |
+| 1 | The model, with no screen changed | 0 |
+| 2 | The list replaces the board | 1 |
+| 3 | Connecting | 2 |
+| 4 | The tool pages join the list | 3, and Q1 |
+| 5 | The brief and the clean-up | 3 (and 4, if it is built) |
+| Held | Formula; picking a number | The maintainer |
+
+### Phase 0. Stop the wrong answers
+
+**0.1 The reader's triangle reaches the method.**
+
+*Today.* In Age-to-Age Factors, change the last origin's 1,300 to 13,000, then *Use in*
+Development to Ultimate, then *Use in* Chain Ladder. The answer stays 7,854.11. The same chain in
+a workflow does the same.
+
+*Why.* Development to Ultimate holds only factors, so its hand-off (`cdfHandoff` in
+`lib/tools/reserving/handoffs.ts`) has no latest claims to give. `baseRows` then lays the CDFs over
+Chain Ladder's example rows. A ten-year triangle ends up on the example's four rows. The fix
+can't be made in the hand-off alone: the origins and latest values have to come from the Age-to-Age
+Factors run behind it.
+
+*Build.* One pure helper beside `FROM_TRIANGLE_LATEST` in `lib/toolColumns.ts`: an Age-to-Age
+Factors result in, one row per origin out (`origin`, `latest`). It seeds the rows the CDFs are laid
+over, for the four methods that take both (Chain Ladder, Bornhuetter-Ferguson, Benktander, Cape
+Cod):
+
+- **In a workflow** (`evaluateWorkflow` in `lib/workflow.ts`): when the step has no rows of its own
+  and exactly one Age-to-Age Factors step is upstream of it, at any distance. With two upstream,
+  seed nothing. Record those fields in `piped` as coming from the Age-to-Age step.
+- **On a tool page** (`buildFor` in `components/tools/useToolCard.ts`): when Development to
+  Ultimate's factors still hold their link to Age-to-Age Factors, seed from `lastRun` of it, run
+  again through the engine.
+
+Don't add the triangle to Development to Ultimate's fields: its inputs are public through the
+connector, and Phase 1's sources make the pass-through unnecessary.
+
+*Rules.*
+
+- Rows the reader typed win over the triangle's.
+- Rows that arrived from an earlier triangle are not the reader's. `receiverDraft` reads the draft
+  kept on the device, so without this a second triangle would be ignored in favour of the first.
+  The example's rows are not the reader's either.
+- A column nothing fills (Bornhuetter-Ferguson's expected claims) keeps the example's values only
+  while the triangle is still the example. Once the triangle is the reader's, it is left blank, and
+  the tool names what is missing. The prototype keeps the example there under a Default mark; this
+  is stricter, because these screens have no mark yet and a longer triangle has no example rows.
+
+*Done when:*
+
+| Triangle | Chain Ladder ultimate | IBNR |
+|---|---|---|
+| The example | 7,854.11 | 1,204.11 |
+| Last origin 13,000 | 27,830.87 | 9,480.87 |
+
+on the tool pages and in a workflow, and in the workflow with the Reserve review template. Tests
+also cover a triangle with more origins than the example, a second triangle after a first, and rows
+the reader typed.
+
+**0.2 An edit over a linked value is kept.**
+
+*Today.* In the Reserve review, type 5,000 over a Latest value in Chain Ladder. The panel shows a new answer, the
+board keeps the old one, and the edit is gone when the step is opened again: `stepOwnInput` drops
+every field a connection fills.
+
+*Build.* §5.5's behaviour on today's model. Add `changed` to `WorkflowNode` in the shape §4 gives
+it, so Phase 1 carries it over as it is. `StepPanel`'s `onResult` compares the card's input with
+what the step ran on and stores the cells that differ; `evaluateWorkflow` lays them over what the
+connection brought. `parseWorkflow` reads the field defensively. The panel says what was changed,
+with **Change it back**. Adding or deleting a row of a linked table makes the whole table the
+reader's, with the same way back.
+
+*Done when:* the board and the panel show the same answer, it survives closing the step and
+reloading the page, a changed value stays while the others follow a new triangle, and Change it back restores
+the linked value.
+
+**0.3 Answers are named.**
+
+| Tool | Now | Change to |
+|---|---|---|
+| Chain Ladder, Bornhuetter-Ferguson, Benktander, Cape Cod | "Total" | "IBNR" on reported claims, "Unpaid claims" on paid |
+| Expense Ratios | "Total" | "Total expense provision" |
+| MCT Ratio | "Total" | "MCT ratio" |
+| Expected Payment | "Per loss" | "Expected payment per loss" |
+| Age-to-Age Factors | No headline figure | The first interval's average, named by its ages ("12 to 24 factor") |
+| Redington Immunization | "-0.00" | "0.00": `formatValue` never prints a negative zero, in any unit |
+
+Those four tools already know which it is: the tile's symbol is `reserveLabel(input.basis)`
+(`chainLadder.ts`), since paid claims leave the whole unpaid amount and not only IBNR. Test the
+label on both bases. These labels also reach the connector, so bump each tool's `version` and
+run the bundle.
+
+**0.4 Remove can be undone.** Removing a step or a connection says so in the board's notice line
+with **Undo**, which restores the step, its place and its connections exactly.
+
+**0.5 Looking at a template doesn't save it.** `create(template)` in `hooks/useWorkflows.ts` saves
+a copy on opening. Save it on the first change instead. Its address must still survive a reload.
+
+### Phase 1. The model, with no screen changed
+
 `workflowSources.ts` (§5.1) and its test over every tool. The new `Workflow` shape,
-`parseWorkflow`'s conversion (§4.1), `runOrder`, `usedBy`, `stepStatus`, `stillToDo`,
-`autoFill`, `removeStep(…, keep)`, and `evaluateWorkflow` over `links`. A thin adapter keeps
-the board drawing from the new shape for this one phase (links drawn as lines, no editing of
-lines). Templates rewritten as steps and links; the two templates' lines that carried nothing
-are dropped, which makes their inputs honestly Default.
-*Done when:* every lib test passes, the three templates evaluate, and an old saved workflow of
-each shape opens with the same results as before.
+`parseWorkflow`'s conversion (§4.1, plus `changed` from 0.2), `runOrder`, `usedBy`, `stepStatus`,
+`stillToDo`, `autoFill`, `removeStep(…, keep)`, and `evaluateWorkflow` over `links`. A thin adapter
+keeps the board drawing from the new shape for this one phase (links drawn as lines, no editing of
+lines). Templates rewritten as steps and links; the lines that carried nothing are dropped, which
+makes their inputs honestly Default. In the Reserve review, each method's Latest is linked straight
+to Age-to-Age Factors, which replaces 0.1's upstream search in workflows.
 
-**Phase 2. The list.**
-`WorkflowSteps`, `StepCard`, the rail, "Uses…", labelled results, Default and Missing marks,
-the grey result, Still to do, the wide-screen layout, the new library thumbnail. The existing
-CSV, source-table and sub-workflow views are opened from the step unchanged. Concepts and
-documents show as rows on the step. The board and the adapter are deleted.
+*Done when:* every lib test passes, the three templates evaluate, 0.1's figures still hold, and an
+old saved workflow of each shape opens with the same results as before.
+
+### Phase 2. The list
+
+`WorkflowSteps`, `StepCard`, the rail, "Uses…", labelled results, Default and Missing marks, the
+grey result, Still to do, the wide-screen layout, the new library thumbnail. The existing CSV,
+source-table and sub-workflow views are opened from the step unchanged. Concepts and documents show
+as rows on the step. The board and the adapter are deleted.
+
+- **`StepCard` is built to be a tool's page too** (Phase 4): it takes a tool, an input and where
+  each value comes from, and knows nothing about workflows. It follows template v4: no symbols, no
+  slider track at rest. Today the tool inside a step still draws what the tool pages dropped.
+- **Tables fit a phone.** At 390 px, ten of the 35 tool pages scroll a table sideways, and
+  Expense Ratios hides five columns. A step shows whole numbers and leaves out columns its answer
+  already gives. This is the "tables as phone rows" item left open in `tool-template-v4.md` §4.
+- **One tap edits a number.** The value is a field you type in, with where else it can come from
+  under it. Today, opening the value sheet on a computer and typing does nothing.
+
 *Done when:* everything the board could do can be done from the list, on a 390 px phone and a
-1280 px window, and `e2e/workflow.spec.ts` is rewritten against it.
+1280 px window, with nothing scrolling sideways, and `e2e/workflow.spec.ts` is rewritten against it.
 
-**Phase 3. Connecting.**
-`StartSheet`, `autoFill` on add with `FilledInSheet` and Undo, `SourceSheet`, `fillers` on the
-step, picking a number (§5.3), the delete popup, a value changed by hand (§5.5), moving a step
-up or down.
-*Done when:* the Reserve review can be built from an empty workflow and a CSV without typing a
-link, and Yield Curve's par yield can be picked as Bond Price's yield.
+### Phase 3. Connecting
 
-**Phase 4. Formula.**
-The tool (§6), the bundle, its card, "Work it out with a Formula" as a filler. Rate indication
-rebuilt with a Formula step for the Loss & LAE ratio, so the template links end to end.
-*Done when:* `bundle.test.ts` is green, `run_tool` runs `general.formula` on the local
-connector (`npm run mcp:local`), and the Rate indication template has no Default input that an
-earlier step computes.
+`StartSheet`, `autoFill` on add with `FilledInSheet` and Undo, `SourceSheet`, `fillers` on the step
+(without *Work it out with a Formula*), the delete popup, a value changed by hand drawn as §5.5 has
+it, moving a step up or down.
 
-**Phase 5. The brief and the clean-up.**
-`describeWorkflow` in `lib/workflowBrief.ts` written from steps and links: each input's source
-by step name, picked numbers and changed values named as the reader's choices, Default inputs
-named as not yet the reader's, Formula steps with their formula. The CSV mapping sentences on
-the step. Published figures at the foot. Dead code from §7 removed. `docs/workflows.md`
-rewritten as the description of what is built; `CLAUDE.md`'s Workflows paragraphs and
-`docs/cowork.md`'s diagram updated; style guide §13 gets the step list's pieces.
-*Done when:* a brief pasted into Claude with the connector reproduces the Reserve review's
-figures, and `grep -r WorkflowBoard quiz/src` finds nothing.
+- **The search finds plain words.** "reserve", "net present value", "compound interest", "IELR" and
+  "how many claims for full credibility" find nothing today. Add them as `aka` on the right specs, which the
+  Tools search and the connector's `list_tools` share.
+
+*Done when:* the Reserve review can be built from an empty workflow and a triangle without drawing
+a connection, Undo removes exactly what auto-fill linked, and each of those searches finds its tool.
+
+### Phase 4. The tool pages join the list (waits on Q1)
+
+A tool's page becomes `StepCard` with one step. *Use in* adds the next tool below it, filled in,
+and the page is then an unsaved workflow.
+
+- `/tools/<slug>`, run links and `?from=` keep working and open as one step.
+- Tools and Workflows have **separate approved lists** (`toolsAccess.ts`, `workflowsAccess.ts`).
+  Anyone who can open a tool can add steps; only an account with Workflows sees **Save as a
+  workflow**.
+- Unsaved steps live in `sessionStorage`, so a reload keeps them.
+- Data Sources' tables are tool pages too, and get the same treatment.
+- The other ways of connecting go: Takes from, *Or take it from*, the column header's From arrow
+  and the chain in More. What each could do must be reachable from *Use in* or from the input.
+- Q2 and Q3 are built here if the answer is yes.
+
+*Done when:* the triangle-to-Bornhuetter-Ferguson chain is worked on one page on a phone, with no
+page change, and `e2e/tools.spec.ts` covers a shared run link opening as before.
+
+### Phase 5. The brief and the clean-up
+
+`describeWorkflow` in `lib/workflowBrief.ts` written from steps and links: each input's source by
+step name, changed values named as the reader's choices, Default inputs named as not yet the
+reader's. The CSV mapping sentences on the step. Published figures at the foot. Dead code from §7
+removed. `docs/workflows.md` rewritten as the description of what is built; `CLAUDE.md`'s Workflows
+paragraphs and `docs/cowork.md`'s diagram updated; style guide §13 gets the step list's pieces.
+
+*Done when:* a brief pasted into Claude with the connector reproduces the Reserve review's figures,
+and `grep -r WorkflowBoard quiz/src` finds nothing.
+
+### Held
+
+Not to be built until the maintainer asks. The better test is watching a few practitioners do one
+real reserve review with Phases 0 to 3.
+
+- **Formula** (§6), and Rate indication rebuilt with it. Until then that template's loss ratio
+  stays a Default on Still to do, which is true.
+- **Picking a number by hand** (§5.3). An input no source fills is typed.
+- **More sub-workflow work.** What exists keeps working.
+
+### 8.1 Unmerged work, 2026-12-26
+
+| Branch | What it does | What to do |
+|---|---|---|
+| `claude/determined-hypatia-1gw8tc` (no PR, 2026-11-30) | Roadmap A15: Workflows shown as *In Development* with an email sign-up, and a Data Sources card on Apply | Independent of every phase. A separate PR when the maintainer asks for it. It conflicts with main in 10 files; its Data Sources card must follow `toolsAccess.ts`, which came later; its lead calls concepts part of the steps, against §1; its migration is the maintainer's to approve. `templatePreview` there reads the old model, so Phase 1 has to update it if it has merged. |
+| `claude/cool-dirac-qhbffl` (#2182) | Six Thinking tools, tiles that hold words, edits to `ToolTemplate` and the board | Ask whether it is wanted before Phase 2. If it merges, `StepCard` must draw a tile that holds words. |
+| `claude/friendly-ptolemy-eugy44` (no open PR) | Sliders that land on round numbers, on two tools | Conflicts with main in `SimpleTool.tsx`. Ask before Phase 2, which replaces that component in a step. |
+
+### 8.2 Checking a phase
+
+From `quiz/`: `npm run lint`, `npm test`, `npm run build`, `npm run size`, then
+`npm run test:e2e -- --trace off` for `workflow`, `tools`, `apply` and `data-sources`. The e2e build
+opens Workflows and Tools to everyone (the preview flags in `playwright.config.ts`). Then look at it
+at 390 px and 1280 px. Run the suite once before changing anything, so a failure that was already
+there isn't taken for yours: the 2026-12-26 review did not run it.
 
 ## 9. Not in this build
 
@@ -319,8 +512,6 @@ figures, and `grep -r WorkflowBoard quiz/src` finds nothing.
   be drawn from `links` later. Nothing here blocks it.
 - **Workflows over MCP** (`run_workflow`, roadmap A7). The new shape is simpler to send, and is
   not sent here.
-- **Changing the tool pages.** They already say Default and already have the From menu. Their
-  only change is reading sources through `workflowSources.ts` if that proves tidier.
 
 ## 10. Risks
 
@@ -334,3 +525,5 @@ figures, and `grep -r WorkflowBoard quiz/src` finds nothing.
   answer for anything past a dozen steps, and they already work.
 - **Old workflows with meaning in their layout** (a concept placed first as a heading) lose
   that placement. The concept is kept on a step; the reader's notes are kept.
+- **The two access lists** (Phase 4). A tool's page that has become a list must not show anything
+  of Workflows to an account that has only Tools.

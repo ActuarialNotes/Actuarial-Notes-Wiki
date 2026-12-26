@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { create } from 'zustand'
 import {
   EMPTY_TITLE,
+  TEMPLATES,
   fromTemplate,
   newWorkflow,
   parseWorkflow,
@@ -18,6 +19,10 @@ import { duplicateWorkflow } from '@/lib/workflowLibrary'
  * `/workflows` opens on, and what the + menu offers as sub-workflows
  * (`lib/workflowLibrary.ts`); there is no separate Save, since every change is
  * kept as it is made. Which is open follows the address (`/workflows/:id`).
+ * A template that has only been looked at is the one exception: it is held as
+ * `draft`, out of the library, and saved on its first change, so opening one to
+ * see what it does leaves nothing behind. Its address names the template
+ * (`?template=`), which is how a reload finds it again.
  * The old `saved` mark is still read, and decides nothing. localStorage only, like Concept Craft's board —
  * a workflow is a plan for a calculation, not a record anyone else needs —
  * and read back field by field (`parseWorkflow`), so a page always opens.
@@ -79,9 +84,21 @@ function persist(saved: Saved) {
   } catch { /* quota or private mode: the board still works for this visit */ }
 }
 
+/** The query a template's address carries until its first change saves it. */
+export const TEMPLATE_PARAM = 'template'
+
+/** Where a new workflow opens: a template's address names it, so a reload brings the same one back. */
+export function workflowPath(id: string, template?: WorkflowTemplate): string {
+  return template ? `/workflows/${id}?${TEMPLATE_PARAM}=${encodeURIComponent(template.id)}` : `/workflows/${id}`
+}
+
 interface WorkflowsState extends Saved {
-  /** Start a workflow — empty, or from a template — and open it. */
+  /** A template opened and not yet changed: on screen, and not in the library. */
+  draft: Workflow | null
+  /** Start a workflow and open it: an empty one, or a template, which is kept only once it is changed. */
   create: (template?: WorkflowTemplate) => string
+  /** Open a template under an id it was given before (a reload of its address). False when no template has that name. */
+  openTemplate: (id: string, templateId: string) => boolean
   open: (id: string) => void
   remove: (id: string) => void
   /** Change the open workflow. `change` is one of `lib/workflow.ts`'s reducers. */
@@ -99,33 +116,52 @@ export const useWorkflows = create<WorkflowsState>((set, get) => {
     persist(next)
     set(next)
   }
+  /** The draft becomes a workflow of the reader's: its first change. */
+  const keep = (wf: Workflow) => {
+    commit({ workflows: [wf, ...get().workflows], currentId: wf.id })
+    set({ draft: null })
+  }
   return {
     ...load(),
+    draft: null,
     create: template => {
       const id = makeId()
       const now = Date.now()
-      const wf = template ? fromTemplate(template, id, now) : newWorkflow(id, now)
-      commit({ workflows: [wf, ...get().workflows], currentId: id })
+      if (template) set({ draft: fromTemplate(template, id, now), currentId: id })
+      else commit({ workflows: [newWorkflow(id, now), ...get().workflows], currentId: id })
       return id
+    },
+    openTemplate: (id, templateId) => {
+      const template = TEMPLATES.find(t => t.id === templateId)
+      if (!template || get().workflows.some(w => w.id === id)) return false
+      set({ draft: fromTemplate(template, id, Date.now()), currentId: id })
+      return true
     },
     open: id => {
       if (get().workflows.some(w => w.id === id)) commit({ workflows: get().workflows, currentId: id })
+      else if (get().draft?.id === id) set({ currentId: id })
     },
     remove: id => {
+      if (get().draft?.id === id) set({ draft: null })
       const workflows = get().workflows.filter(w => w.id !== id)
       const currentId = get().currentId === id ? workflows[0]?.id ?? null : get().currentId
       commit({ workflows, currentId })
     },
     duplicate: id => {
-      const original = get().workflows.find(w => w.id === id)
+      const draft = get().draft
+      const original = get().workflows.find(w => w.id === id) ?? (draft?.id === id ? draft : undefined)
       if (!original) return null
       const copy = duplicateWorkflow(original, makeId(), Date.now())
       commit({ workflows: [copy, ...get().workflows], currentId: get().currentId })
       return copy.id
     },
     rename: (id, title) => {
-      const { workflows, currentId } = get()
+      const { workflows, currentId, draft } = get()
       const name = title.trim() || EMPTY_TITLE
+      if (draft?.id === id) {
+        if (name !== draft.title) keep({ ...draft, title: name, updatedAt: Date.now() })
+        return
+      }
       commit({ workflows: workflows.map(w => (w.id === id ? { ...w, title: name, updatedAt: Date.now() } : w)), currentId })
     },
     saveTemplate: template => {
@@ -135,8 +171,13 @@ export const useWorkflows = create<WorkflowsState>((set, get) => {
       return id
     },
     update: change => {
-      const { workflows, currentId } = get()
+      const { workflows, currentId, draft } = get()
       const at = workflows.findIndex(w => w.id === currentId)
+      if (at < 0 && draft && draft.id === currentId) {
+        const next = change(draft, Date.now())
+        if (next !== draft) keep(next)
+        return
+      }
       if (at < 0) return
       const next = change(workflows[at], Date.now())
       if (next === workflows[at]) return
@@ -153,5 +194,5 @@ export function useWorkflowResolver(): WorkflowResolver {
 
 /** The open workflow, if any. */
 export function useCurrentWorkflow(): Workflow | null {
-  return useWorkflows(s => s.workflows.find(w => w.id === s.currentId) ?? null)
+  return useWorkflows(s => s.workflows.find(w => w.id === s.currentId) ?? (s.draft?.id === s.currentId ? s.draft : null))
 }

@@ -527,6 +527,29 @@ test.describe('tools', () => {
     await expect(page.getByLabel('CDF, row 4')).toHaveValue('1.6995')
   })
 
+  test('carries a changed triangle through the factors to Chain Ladder', async ({ page }) => {
+    await page.goto('/tools/age-to-age-factors')
+    await page.getByLabel('Origin 2023, age 12').fill('13000')
+    await page.getByLabel('Origin 2023, age 12').blur()
+    await page.getByRole('button', { name: 'Use in Development to Ultimate' }).click()
+    await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
+    await page.getByRole('button', { name: 'Use in Chain Ladder' }).click()
+    await expect(page).toHaveURL(/\/tools\/chain-ladder\?from=development-to-ultimate#input=/)
+    // The method's rows are the triangle's origins, at its latest diagonal.
+    await expect(page.getByLabel('Latest, row 4')).toHaveValue('13,000')
+    await expect(page.getByTestId('tool-answer-label')).toHaveText('Ultimate')
+    await expect(page.getByTestId('tool-tile').first()).toHaveText('27,830.87')
+  })
+
+  test('names each answer for what it is', async ({ page }) => {
+    await page.goto('/tools/expense-ratios')
+    await expect(page.getByTestId('tool-answer-label')).toHaveText('Total expense provision')
+    await page.goto('/tools/expected-payment')
+    await expect(page.getByTestId('tool-answer-label')).toHaveText('Expected payment per loss')
+    await page.goto('/tools/age-to-age-factors')
+    await expect(page.getByTestId('tool-answer-label')).toHaveText('12 to 24 factor')
+  })
+
   test('draws the ratemaking chain on Permissible Loss Ratio', async ({ page }) => {
     await page.goto('/tools/permissible-loss-ratio')
     await page.getByRole('button', { name: 'More', exact: true }).click()

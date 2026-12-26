@@ -1,11 +1,11 @@
 import type { TableRow, ToolSpec } from '../types'
-import { BASIS_FIELD, CDF_COLUMN, LATEST_COLUMN, ORIGIN_COLUMN, checkCdfs, reserveLabel } from './chainLadder'
+import { BASIS_FIELD, CDF_COLUMN, LATEST_COLUMN, ORIGIN_COLUMN, checkCdfs, reserveLabel, reserveName } from './chainLadder'
 
 const EXPECTED_COLUMN = { key: 'expected', label: 'Expected', kind: 'number' as const, unit: 'money' as const }
 
 export const bornhuetterFerguson: ToolSpec = {
   id: 'reserving.bornhuetter_ferguson',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Bornhuetter-Ferguson',
   area: 'reserving',
   answers: "What's the Bornhuetter-Ferguson ultimate?",
@@ -41,7 +41,7 @@ export const bornhuetterFerguson: ToolSpec = {
     return {
       tiles: [
         { symbol: 'U', label: 'Ultimate', value: ult, unit: 'money' },
-        { symbol: reserve, label: 'Total', value: res, unit: 'money' },
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: 'money' },
       ],
       table: {
         columns: [

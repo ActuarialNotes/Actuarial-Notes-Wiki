@@ -8,6 +8,9 @@ export const BASIS_FIELD: ToolField = {
 
 export const reserveLabel = (basis: unknown) => (basis === 'paid' ? 'Unpaid' : 'IBNR')
 
+/** What the total reserve is called on its tile: paid claims leave every unpaid claim, not only IBNR. */
+export const reserveName = (basis: unknown) => (basis === 'paid' ? 'Unpaid claims' : 'IBNR')
+
 export const ORIGIN_COLUMN: TableColumn = { key: 'origin', label: 'Origin', kind: 'text' }
 export const LATEST_COLUMN: TableColumn = { key: 'latest', label: 'Latest', kind: 'number', unit: 'money' }
 export const CDF_COLUMN: TableColumn = { key: 'cdf', label: 'CDF', kind: 'number', unit: 'factor' }
@@ -21,7 +24,7 @@ export function checkCdfs(rows: TableRow[]): string[] {
 
 export const chainLadder: ToolSpec = {
   id: 'reserving.chain_ladder',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Chain Ladder',
   area: 'reserving',
   answers: "What's the ultimate by development?",
@@ -57,7 +60,7 @@ export const chainLadder: ToolSpec = {
     return {
       tiles: [
         { symbol: 'U', label: 'Ultimate', value: ult, unit: 'money' },
-        { symbol: reserve, label: 'Total', value: res, unit: 'money' },
+        { symbol: reserve, label: reserveName(input.basis), value: res, unit: 'money' },
       ],
       table: {
         columns: [

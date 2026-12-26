@@ -232,7 +232,7 @@ function MoreSheet({
           <Section title="Answer">
             {result.tiles.map(t => (
               <Row key={t.symbol + t.label}>
-                <span><Sym className="font-semibold">{t.symbol}</Sym> {t.label}</span>
+                <span><Sym className="font-semibold">{t.symbol}</Sym> {t.label === t.symbol ? '' : t.label}</span>
                 <b className="font-semibold tabular-nums" data-testid="tool-tile">{formatValue(t.value, t.unit)}</b>
               </Row>
             ))}

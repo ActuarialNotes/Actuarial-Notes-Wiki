@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowRight, BookOpen, FileText, FileUp, Library, LogIn, Plus, RotateCcw, Trash2, X } from 'lucide-react'
 import { ToolCard } from '@/components/tools/ToolCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { MetaPill } from '@/components/wiki/ResourcePills'
 import { formatPublished, resourceKindLabel, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
 import { formatValue, type ToolResult, type ToolSpec } from '@/lib/tools'
+import { formatCell } from '@/lib/toolColumns'
 import {
   CSV_DATA,
   CUSTOM_DATA,
   KIND_LABEL,
   TEMPLATE_PREFIX,
+  changedEntries,
+  changedFrom,
+  changedKey,
   edgeKind,
   edgeLabel,
   runOrder,
@@ -17,6 +21,7 @@ import {
   stepOwnInput,
   stepTable,
   stepTool,
+  type ChangedEntry,
   type StepRun,
   type Workflow,
   type WorkflowEdge,
@@ -168,7 +173,7 @@ export function StepPanel({
   run: StepRun | undefined
   layout: PanelLayout
   onClose: () => void
-  onUpdate: (patch: Partial<Pick<WorkflowNode, 'note' | 'input' | 'label' | 'data' | 'csv'>>) => void
+  onUpdate: (patch: Partial<Pick<WorkflowNode, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed'>>) => void
   onRemove: () => void
   onRead: (concept: string) => void
   onConnectFrom: () => void
@@ -191,8 +196,12 @@ export function StepPanel({
   const name = stepName(node)
   const piped = run?.piped.flatMap(p => p.fields) ?? []
   const pipedKey = JSON.stringify(run?.piped.map(p => [p.from, p.fields]) ?? [])
-  // The card restarts when what its connections carry changes, so it shows the new values.
-  const carried = JSON.stringify(piped.map(f => run?.input?.[f]))
+  // The card restarts when what its connections carry changes, so it shows the
+  // new values. What the reader types over one of them is not a restart: the
+  // card already holds it.
+  const carried = JSON.stringify(run?.linked ?? {})
+  // Changing a value back is: the card has to take the linked value up again.
+  const [restored, setRestored] = useState(0)
 
   const linkedFields = useMemo(() => new Set(piped), [piped.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
   const cardRef = useRef<HTMLDivElement>(null)
@@ -204,13 +213,29 @@ export function StepPanel({
     el.querySelector<HTMLElement>('input, select, button')?.focus({ preventScroll: true })
   }
 
-  const latest = useRef({ node, onUpdate, piped })
-  latest.current = { node, onUpdate, piped }
+  const latest = useRef({ node, onUpdate, piped, linked: run?.linked })
+  latest.current = { node, onUpdate, piped, linked: run?.linked }
   const onResult = (result: ToolResult | null) => {
     if (!result || !spec) return
-    const { node: current, onUpdate: update, piped: fields } = latest.current
-    const own = stepOwnInput(spec, result.input, fields)
-    if (JSON.stringify(own) !== JSON.stringify(current.input ?? {})) update({ input: own })
+    const { node: current, onUpdate: update, piped: fields, linked = {} } = latest.current
+    const own = stepOwnInput(spec, result.input, fields.map(f => f.split('.')[0]))
+    // What was typed over a linked value is kept beside the link (docs/workflows.md):
+    // the changes to the fields linked now, with any made to a field whose link is quiet for the moment.
+    const changed = {
+      ...Object.fromEntries(Object.entries(current.changed ?? {}).filter(([key]) => !(changedKey(key).field in linked))),
+      ...changedFrom(spec, linked, result.input),
+    }
+    const patch: Parameters<typeof update>[0] = {}
+    if (JSON.stringify(own) !== JSON.stringify(current.input ?? {})) patch.input = own
+    if (JSON.stringify(changed) !== JSON.stringify(current.changed ?? {})) patch.changed = Object.keys(changed).length ? changed : undefined
+    if (Object.keys(patch).length) update(patch)
+  }
+  const changes = spec ? changedEntries(spec, node, run) : []
+  const changeBack = (keys: string[]) => {
+    const changed = { ...(node.changed ?? {}) }
+    for (const key of keys) delete changed[key]
+    onUpdate({ changed: Object.keys(changed).length ? changed : undefined })
+    setRestored(n => n + 1)
   }
 
   return (
@@ -293,8 +318,16 @@ export function StepPanel({
               <LinkNote key={p.from} spec={spec} fields={p.fields} from={from} onField={showField} onStep={onSelectStep} />
             ) : null
           })}
+          <ChangedNote
+            entries={changes}
+            nameOf={id => {
+              const from = workflow.nodes.find(n => n.id === id)
+              return from ? stepName(from) : null
+            }}
+            onBack={changeBack}
+          />
           <ToolCard
-            key={`${node.id}:${pipedKey}:${carried}`}
+            key={`${node.id}:${pipedKey}:${carried}:${restored}`}
             spec={spec}
             initialInput={run?.input ?? node.input}
             onResult={onResult}
@@ -339,6 +372,14 @@ export function StepPanel({
   )
 }
 
+/** A linked field's name, or a table's column's for `field.column` (a method's Latest, from the triangle). */
+function fieldName(spec: ToolSpec, key: string): string {
+  const [field, column] = key.split('.')
+  const f = spec.fields.find(x => x.key === field)
+  if (column && f?.kind === 'table') return f.columns.find(c => c.key === column)?.label ?? key
+  return f?.label ?? key
+}
+
 /**
  * A linked field, said in one line: "**Annual trend** linked to **Trend
  * Fit**" — the field brings itself into view on the card below, the step
@@ -364,8 +405,8 @@ function LinkNote({
       {fields.map((key, i) => (
         <span key={key}>
           {i > 0 && (i === fields.length - 1 ? ' and ' : ', ')}
-          <button type="button" onClick={() => onField(key)} className={link} data-testid="workflow-link-field">
-            {spec.fields.find(f => f.key === key)?.label ?? key}
+          <button type="button" onClick={() => onField(key.split('.')[0])} className={link} data-testid="workflow-link-field">
+            {fieldName(spec, key)}
           </button>
         </span>
       ))}
@@ -374,6 +415,54 @@ function LinkNote({
         {stepName(from)}
       </button>
     </p>
+  )
+}
+
+/** A changed value as its field prints it. */
+function changedText(entry: ChangedEntry, value: unknown): string {
+  if (value == null || value === '') return 'blank'
+  if (entry.column) return entry.column.kind === 'number' ? formatCell(value, entry.column.unit) : String(value)
+  if (entry.field.kind === 'number') return formatValue(Number(value), entry.field.unit)
+  if (entry.field.kind === 'choice') return entry.field.options.find(o => o.value === value)?.label ?? String(value)
+  return String(value)
+}
+
+/**
+ * What the reader typed over a linked value (docs/workflows-redesign.md §5.5):
+ * "You changed 2023's CDF to 1.8000. Development to Ultimate has 1.6995.",
+ * with the way back. The link is kept, so every other value still follows it.
+ * Past a few, they are counted in one line.
+ */
+function ChangedNote({ entries, nameOf, onBack }: { entries: ChangedEntry[]; nameOf: (id: string) => string | null; onBack: (keys: string[]) => void }) {
+  if (!entries.length) return null
+  const box = 'flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[14px] border-[1.5px] border-foreground px-3 py-2 text-[15px]'
+  const back = 'inline-flex min-h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  if (entries.length > 4) {
+    return (
+      <p className={box} data-testid="workflow-changed">
+        <span className="min-w-0 flex-1">You changed {entries.length} linked values on this step.</span>
+        <button type="button" onClick={() => onBack(entries.map(e => e.key))} className={back} data-testid="workflow-change-back">Change them back</button>
+      </p>
+    )
+  }
+  return (
+    <>
+      {entries.map(e => {
+        const from = e.from ? nameOf(e.from) : null
+        const what = e.column ? `${e.row}’s ${e.column.label}` : e.field.label
+        const whole = e.column === undefined && (e.field.kind === 'table' || e.field.kind === 'triangle')
+        return (
+          <p key={e.key} className={box} data-testid="workflow-changed">
+            <span className="min-w-0 flex-1">
+              {whole
+                ? `You changed the rows of ${e.field.label}${from ? `, so it no longer follows ${from}` : ''}.`
+                : `You changed ${what} to ${changedText(e, e.value)}.${from ? ` ${from} has ${changedText(e, e.linked)}.` : ''}`}
+            </span>
+            <button type="button" onClick={() => onBack([e.key])} className={back} data-testid="workflow-change-back">Change it back</button>
+          </p>
+        )
+      })}
+    </>
   )
 }
 

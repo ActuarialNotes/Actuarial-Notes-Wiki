@@ -103,6 +103,11 @@ that it comes after, else the linked earlier concepts the reader has learned, el
 needed first. A row picks its concept on the map, and closing the concept's card brings the list
 back. The list shows 24 rows at a time.
 
+**How the order is worked out** (2026-12-26). An info button beside the card's count opens a popup
+(`OrderAbout`): the two rules below, then the score of the measure picked as its figures (reach,
+links, linked from) with the numbers of the first concept in the order, the score's row filled (`scoreFacts`, with
+`ORDER_SCORE_MEANS` for what a high score says).
+
 **The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,
 2026-12-24): edge to edge at the foot of the map, dragged by its head or its list, and resting at
 three stops: collapsed to its header, 56% of the map (where it opens), or all of the map under the top

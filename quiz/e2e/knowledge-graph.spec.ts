@@ -178,6 +178,14 @@ test.describe('knowledge graph', () => {
     // The first row is the next thing to learn, each row says why it sits there, and the foot reads it.
     await expect(rows.first()).toContainText('Next')
     await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveText(/Nothing needed first|Ready now|After /)
+    // The info button says how the order is worked out, with the first concept's own figures.
+    await page.getByTestId('knowledge-graph-order-info').click()
+    const about = page.getByRole('dialog', { name: 'How the order is worked out' })
+    await expect(about).toContainText('Linked from')
+    await expect(about).toContainText(/Reach \u00f7 links \u00d7 linked from: \d+% \u00f7 \d+ \u00d7 \d+/)
+    await page.keyboard.press('Escape')
+    await expect(about).toHaveCount(0)
+    await expect(panel).toBeVisible()
     const name = (await rows.first().getByTestId('knowledge-graph-row-name').textContent()) ?? ''
     await expect(page.getByTestId('knowledge-graph-order-read')).toHaveText(`Read ${name}`)
     await page.getByTestId('knowledge-graph-order-more').click()

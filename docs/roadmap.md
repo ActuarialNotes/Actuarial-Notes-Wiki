@@ -470,6 +470,83 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **A18: the connector for consultants, 50 ideas (proposed 2026-12-26).** The connector has 39
+  calculators. A consultant also has to get client data in, choose assumptions, run several methods
+  together and leave a file a reviewer can follow. These came out of a list of 100; the other 50
+  were already on this roadmap (A1, A2, A7, A8, A9, A11, A14). Each has its own number so it can be
+  ranked alone. Sizes are estimates: S, M or L.
+  - **Built first, if ranked:** 38, 42, then 28. They are small, need no sign-in, and make the
+    tools already there safer to use on client work. Around them go A7's practitioner skill and
+    table mapping, A9's bank over MCP, and A2's tail factor.
+  - **Waiting on sign-in (A1) or stored data:** 5, 47, and any version of 30 that remembers the
+    earlier run. They change the connector's "public, read-only" contract (`ai-connector.md`).
+  - **Against A14 as decided:** 44 means supporting an installation at each firm, and A14 says
+    nothing in the plan needs a person on call. Kept here for the maintainer to accept or strike.
+  - **Partly planned elsewhere:** 3, 9, 12, 19, 23, 28, 30 and 49. Each says where.
+
+  | # | Idea | What it does | Size |
+  |---|---|---|---|
+  | | **Get client data in** | | |
+  | 1 | Tie to control totals | Compares a claim listing with the ledger and shows the difference before anything runs | S |
+  | 2 | Compare with last valuation’s data | Shows every prior cell that has changed, and by how much | S |
+  | 3 | Reshape a triangle | Quarterly to annual, incremental to cumulative, and back. The app has a cumulative ↔ incremental switch on its grids (`actuarial-tools.md` §6.3); this is the same over MCP | S |
+  | 4 | State the units | Takes $ or $000 once and refuses a run that mixes them | S |
+  | 5 | Name a dataset once | Loads it once for later calls to refer to, so 10,000 rows aren’t sent again | L |
+  | 6 | Split out large losses and cats | Caps at a threshold, pulls out named events and gives back both pieces | M |
+  | 7 | Strip names first | A script in the skill that removes claimant details on the consultant’s side before a tool sees the file | S |
+  | | **Reserving** | | |
+  | 8 | Diagnostics in one call | Paid to reported, closed to reported, average case and calendar-year effects | M |
+  | 9 | Actual against expected | What should have emerged since the last valuation, beside what did. Extends *Expected Emergence* (`actuarial-tools.md` §4.1, Phase 3) | S |
+  | 10 | Weight the methods | Takes the weights by year, returns the selected ultimates and records the reasons | S |
+  | | **Pricing and reinsurance** | | |
+  | 11 | Rate dislocation | How many policyholders get each size of change, before and after a cap | M |
+  | 12 | Contract features | Sliding commissions, corridors and profit commissions. Reinstatements are already in *Cat Excess with Reinstatements* (`actuarial-tools.md`, Phase 2) | M |
+  | | **Capital and IFRS 17** | | |
+  | 13 | MCT what-if | Changes capital or one margin and shows the ratio against 150% | S |
+  | 14 | Discount a reserve | Applies a payment pattern and a curve, and shows the effect of discounting | S |
+  | 15 | Onerous contract test | Under the premium allocation approach, by group | M |
+  | 16 | Adverse scenarios | Runs one scenario set through claims, premium and capital, for an FCT or ORSA | L |
+  | 17 | U.S. risk-based capital | For firms with clients on both sides of the border | L |
+  | | **Published figures** | | |
+  | 18 | Loss trend benchmarks | Regulators’ published trends by coverage, transcribed into the Assumptions Bank. FSRA’s table is already a source, with its figures blank | M |
+  | 19 | Newer edition notice | Says when a cited source has been replaced. Needs the publisher watch in `cowork-agent-tools.md` §2.6 | M |
+  | | **Standards and regulation** | | |
+  | 20 | Cite by section | Gives a section’s reference and link, with the words where the licence allows | M |
+  | 21 | Which standards apply | An assignment and a jurisdiction in, a reading list out | M |
+  | 22 | What changed | Compares two editions of a guideline | M |
+  | 23 | Filter by jurisdiction | Keeps a U.S. rule from answering a Canadian question. The rule is in the agent plan; `search` has no filter for it | S |
+  | 24 | Filing checklists | What a rate filing needs, by regulator, each line cited | M |
+  | 25 | Report checklist | Checks a draft against the disclosures ASOP 41 or the CIA’s standards ask for | M |
+  | 26 | Cross-border glossary | The same term in CAS, SOA, CIA and IFRS 17 usage | S |
+  | 27 | French terms | Looks up and answers in French, for Quebec work | M |
+  | | **Whole pieces of work** | | |
+  | 28 | Compare methods in one call | Chain ladder, Bornhuetter-Ferguson and Cape Cod on one set of data, with the choices listed. A7’s `reserve_analysis` prompt does this as separate calls, and `actuarial-tools.md` §11, Phase 4 plans a side-by-side view | S |
+  | 29 | Sensitivity of any choice | Varies each judgment and ranks them by effect on the answer | M |
+  | 30 | Repeat last quarter | Runs the same analysis on new data, with the old choices shown for review. Re-runnable chains are `actuarial-tools.md` §11, Phase 4 | M |
+  | | **Workpapers and reports** | | |
+  | 31 | Numbered exhibits | In the usual layout, with column notes | M |
+  | 32 | Replay for peer review | Takes a workpaper (A14), runs it again and lists any difference | S |
+  | 33 | Draft report sections | Every number tied to the run it came from | M |
+  | 34 | Charts | A clean chart for any run, ready for a deck | M |
+  | 35 | Client summary | One page in plain words, with the uncertainty kept in | S |
+  | 36 | Explain the movement | Splits a change in ultimate into data, factors and method | M |
+  | 37 | Close-out file | Inputs, runs, versions and sources in one download | M |
+  | | **Trust and confidentiality** | | |
+  | 38 | Re-check the method pages | Chain Ladder, Bornhuetter-Ferguson, Cape Cod and MCT all read “Re-check needed” when a tool cites them (read 2026-12-26) | S |
+  | 39 | Pin a tool version | Re-runs a 2026 analysis in 2028 on the same code | M |
+  | 40 | Validation report | Printed and calculated values for each tool, side by side. The CI checks hold them already | S |
+  | 41 | Rank the warnings | Tells a note apart from something that should stop the work | S |
+  | 42 | Say what happens to client data | A plain statement the assistant can quote. Calculator inputs already stay out of the usage log | S |
+  | 43 | Strict mode | Refuses to run while a judgment is still at its default | S |
+  | 44 | Private deployment | The firm hosts it, and nothing leaves its network | L |
+  | 45 | Canadian hosting | For clients whose contracts require it | M |
+  | 46 | A second calculation | Checks results against an independent open-source library in CI | M |
+  | | **Where consultants work** | | |
+  | 47 | The firm’s own assumptions | House factors as private rows, used like published ones | L |
+  | 48 | Calculators inside the chat | A factor moved on the tool’s own card, without another prompt | M |
+  | 49 | R and Python packages | The same engine, called from a notebook. An npm package and a thin Python client are already planned (`actuarial-tools.md` §11, Phase 4); R is new | M |
+  | 50 | Excel functions | Calls a tool from a cell | L |
+
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the
@@ -1757,6 +1834,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-26, the connector for consultants (A18).** 50 ideas added to §3.4 Proposed, unranked.
 
 - **2026-12-26, Exam FM ready again (Phase R, step 3).** `publication_readiness.py --check FM-2`:
   8 / 8. G4 was the last gate, on *Call Premium*: the maintainer accepted glossary sources for its

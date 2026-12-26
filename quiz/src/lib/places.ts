@@ -82,7 +82,7 @@ export function showsPlaceBar(pathname: string): boolean {
   if (pathname.startsWith('/wiki/resource/')) return false
   // The knowledge graph's map owns the screen, with its own way back.
   if (pathname === '/wiki/graph') return false
-  // The formula sheet ends in its own foot: print.
+  // The formula sheet ends in its own foot: Open PDF.
   if (pathname.startsWith('/wiki/formulas/')) return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false

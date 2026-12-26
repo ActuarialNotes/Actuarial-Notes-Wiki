@@ -1285,11 +1285,11 @@ Other important `lib/` modules:
 - `conceptMatch.ts` — resolves concept name variants/aliases to a canonical slug (`slugForLink`)
 - `examStatus.ts` — how far along each exam's material is, keyed by exam_progress key:
   `ready` (an exam that passes all eight gates of `scripts/publication_readiness.py --check` —
-  **none today**: the twelve that were — P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs and
+  **P and FM today**: the twelve that were — P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs and
   Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
-  each is promoted again once `--check` passes),
-  `beta` (those twelve, Exams 6C, 6U, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
+  each is promoted again once `--check` passes, P on 2026-12-19 and FM on 2026-12-26),
+  `beta` (the other ten, Exams 6C, 6U, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
   the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the ACIA Capstone,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as

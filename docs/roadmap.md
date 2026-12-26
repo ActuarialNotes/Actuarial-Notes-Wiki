@@ -150,7 +150,7 @@ are in Appendix A.
 | Bank | Questions | Concepts covered in its own bank | Exam status |
 |---|---:|---|---|
 | Exam P | 733 | 72 / 72 | **ready** (again since 2026-12-19, 8 / 8; beta 2026-12-07 to 19 for G4 and G8) |
-| Exam FM | 461 | 91 / 91 | **ready** (again since 2026-10-30, 8 / 8; beta 2026-10-25 to 30 for G8) |
+| Exam FM | 461 | 91 / 91 | **ready** (again since 2026-12-26, 8 / 8; beta 2026-12-07 to 26 for G4) |
 | MAS-I | 281 | 178 / 178 | **ready** (again since 2026-10-31, 8 / 8; beta 2026-10-25 to 31 for G8) |
 | DISC-DA / RM / IA | 70 / 146 / 221 | 100% each | **ready** again since 2026-10-31 (8 / 8; beta 2026-10-25 to 31 for G8) |
 | Exam 7 | 144 | 26 / 29 | **ready** (again since 2026-10-31, 8 / 8; beta 2026-10-25 to 31 for G8) |
@@ -287,7 +287,7 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
 **Lane 3, content and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10-18):
 0000. **Exams out of development (decided 2026-12-22, D53 to D55).** Content plan Phase B: the beta
    bar is built and held in CI (step 0), then Exam 6U, then PCPA's bank (it has a
-   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. The order is decided again after that.
+   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. Done 2026-12-25; on 2026-12-26 the maintainer put the recovery below next.
 000. **Every ready exam back to beta (2026-12-07).** `publication_readiness.py` found all twelve
    ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9) failing G4 and
    G8: the concept pages rewritten in the short shape since 2026-11-06 were edited, so their fact
@@ -1554,7 +1554,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D52 | How long a paused profile's posts are kept before deletion | `community-makeover.md` §4 | X18 | 30 days |
 | D53 | The **beta bar**: what an exam needs to leave development, and whether exams already in beta are held to it | content plan §6 | C23 | ✅ settled 2026-12-22 by the maintainer: content plan §1.1a, for new promotions only |
 | D54 | May an exam count another exam's questions on the same concept | content plan §6 | C24 | ✅ settled 2026-12-22 by the maintainer: **yes**, from a reviewed list per exam |
-| D55 | Moving exams to beta ahead of Phase R | content plan §6 | C7, C10 | ✅ settled 2026-12-22 by the maintainer: Phase B's steps 0 to 2 first, then decide again |
+| D55 | Moving exams to beta ahead of Phase R | content plan §6 | C7, C10 | ✅ settled 2026-12-22 by the maintainer: Phase B's steps 0 to 2 first, then decide again. Decided again 2026-12-26: content plan Phase R next |
 | D56 | Calculator keys: free or Pro | `calculator.md` §6 | L38 | **Taken 2026-12-25:** Free |
 | D57 | Where the keys are kept | `calculator.md` §6 | L38 | **Taken 2026-12-25:** `Keystrokes/`, apart from the concept page |
 | D58 | How the calculators are drawn | `calculator.md` §6 | L38 | **Taken 2026-12-25:** Our own drawing, no TI logo |
@@ -1750,6 +1750,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-26, Exam FM ready again (Phase R, step 3).** `publication_readiness.py --check FM-2`:
+  8 / 8. G4 was the last gate, on *Call Premium*: the maintainer accepted glossary sources for its
+  definition, since no SOA document or syllabus text found defines the term, so the page is
+  verified at medium. FM is in `READY_EXAMS` and `exam_catalog.json`. D55 decided again: Phase R
+  goes next, now that Phase B is done.
 
 - **2026-12-22, the beta bar (C23).** The maintainer set what an exam needs to leave development:
   its concepts covered, three questions a concept, its page and bank fact checked, no open critical

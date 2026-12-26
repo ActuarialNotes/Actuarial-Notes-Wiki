@@ -471,7 +471,7 @@ checked by a person yet.
 **Converted, 22 Dec 2026: the other fourteen solved papers**, 136 questions, all `unverified`, every
 exam still in development. Ids `cia-<exam>-2025<s|f>-q<n>`; the F2 papers are Fall, the rest Spring.
 
-| Bank | Questions | Left out, no solution to any part (D34) |
+| Bank | Questions | No answer yet, no solution to any part (D34) |
 |---|---|---|
 | `exam-f1fie` | 7 | Q4, Q5, Q6, Q8, Q9 |
 | `exam-f1gb` | 12 | |

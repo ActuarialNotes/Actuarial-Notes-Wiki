@@ -45,3 +45,14 @@ created: 2026-12-24
 - checks_run: One change since the last check, confirmed by comparing the two versions: in the last topic, objective 6, "professional conduct guidelines" now links to CIA Rules of Professional Conduct. The objective read again on p. 8 of the syllabus; its words and level code agree. The linked page read: it covers the Rules, and Rule 13 on another member's breach.
 - sources_checked: CIA, FCIA Syllabus: Retirement benefits track (2024), pp. 3 and 5-8, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023
 - note: Only the changed line was read again. The rest of the page stands on the check of 2026-12-25.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-26T01:23Z/2e59
+- date: 2026-12-26
+- status_set: verified
+- confidence: high
+- checks_run: The link added to objective 6 of the last topic was taken out. The page's text is again identical to the version checked on 2026-12-25, confirmed by comparing the two. Objective 6 read again on p. 8 of the syllabus; its words and level code agree.
+- sources_checked: CIA, FCIA Syllabus: Retirement benefits track (2024), pp. 3 and 5-8, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023
+- note: Only objective 6 was read again. The rest of the page stands on the check of 2026-12-25.

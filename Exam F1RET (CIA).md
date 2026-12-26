@@ -9,7 +9,7 @@ verification:
   confidence: high
   last_checked: 2026-12-26
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04ee38a7bd222d03744ed5730e898b5b7cea254f3fb90179e007c2895b4b7869
+  content_hash: sha256:0af0bace159fe0c0a5d7f5827a70f47f91009bdda7865294d5c9661886129474
   sources:
     - "CIA, FCIA Syllabus: Retirement benefits track (2024), pp. 3 and 5-8, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023"
   open_findings: 1
@@ -153,7 +153,7 @@ verification:
 > 3. Explain and apply relevant [[Qualification Standard|qualification standards]]. (B3)
 > 4. Demonstrate compliance with requirements regarding the actuary’s responsibilities to participants, [[Plan Sponsor|plan sponsors]], etc. (B2)
 > 5. Explain and apply all of the applicable [[Standards of Practice|standards of practice]] related to valuing pension benefits. (C3)
-> 6. Recognize situations and actions that violate or compromise [[Standards of Practice#Deviation and enforcement|standards]] or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B2)
+> 6. Recognize situations and actions that violate or compromise [[Standards of Practice#Deviation and enforcement|standards]] or professional conduct guidelines. (B2)
 > 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D6)
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)

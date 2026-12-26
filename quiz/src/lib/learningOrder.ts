@@ -12,7 +12,7 @@
 // leaves some of those out, not yet learned, is told so (`missingFirst`).
 // Pure and tested.
 
-import type { CentralityMetric } from './graphCentrality'
+import { formatScore, type Centrality, type CentralityMetric } from './graphCentrality'
 
 /** The measures the card offers, the first the one it opens on. */
 export const ORDER_METRICS = ['torque', 'inDegree', 'reachEfficiency'] as const
@@ -24,6 +24,40 @@ export const ORDER_ABOUT: Record<OrderMetric, { label: string; what: string }> =
   torque: { label: 'Recommended path', what: 'Starts with what is quick to learn and many pages rely on.' },
   inDegree: { label: 'Foundations', what: 'Starts with what most other pages assume you know.' },
   reachEfficiency: { label: 'Quick wins', what: 'Starts with small topics that lead to much of the map.' },
+}
+
+/** What a high score on each measure says about a concept: the info popup's line over the figures. */
+export const ORDER_SCORE_MEANS: Record<OrderMetric, string> = {
+  torque: 'A high score means a concept is quick to learn and many pages rely on it.',
+  inDegree: 'A high score means many pages assume you know the concept.',
+  reachEfficiency: 'A high score means a small topic that leads to much of the map.',
+}
+
+/** One figure a score is worked out from: its name, what it counts, and a concept's own value. */
+export interface ScoreFact { label: string; what: string; value: string; score?: boolean }
+
+/**
+ * How a concept's score on a measure is worked out, a row a figure and the
+ * score last, with the concept's own numbers (lib/graphCentrality.ts). Reach is
+ * printed to the nearest percent, so the working can differ from the score in
+ * its last digit.
+ */
+export function scoreFacts(metric: OrderMetric, c: Centrality, node: number): ScoreFact[] {
+  const links = Math.round(c.size[node])
+  const from = Math.round(c.inDegree[node])
+  const reach = `${Math.round(c.reach[node] * 100)}%`
+  const linksRow: ScoreFact = { label: 'Links', what: 'Pages it links to or is linked from', value: String(links) }
+  const reachRow: ScoreFact = { label: 'Reach', what: 'The share of the map within two links of it', value: reach }
+  const fromRow: ScoreFact = { label: 'Linked from', what: 'Pages that link to it', value: String(from) }
+  const score = formatScore(metric, c[metric][node])
+  switch (metric) {
+    case 'inDegree':
+      return [{ ...fromRow, label: 'Score', score: true }]
+    case 'reachEfficiency':
+      return [reachRow, linksRow, { label: 'Score', what: `Reach \u00f7 links: ${reach} \u00f7 ${links}`, value: score, score: true }]
+    case 'torque':
+      return [reachRow, linksRow, fromRow, { label: 'Score', what: `Reach \u00f7 links \u00d7 linked from: ${reach} \u00f7 ${links} \u00d7 ${from}`, value: score, score: true }]
+  }
 }
 
 /** The measure an address names (`?analyze=inDegree`), else none; any other value opens on the first. */

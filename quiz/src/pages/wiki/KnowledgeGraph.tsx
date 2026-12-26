@@ -13,7 +13,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Layers, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Info, Layers, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -27,6 +27,9 @@ import { openConceptOverlay, openPagesOverlay, useConceptPopup } from '@/hooks/u
 import { HeaderBack, PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SwitchMark } from '@/components/you/rows'
 import { inkChip } from '@/components/ui/ink'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Group, GroupRow } from '@/components/ui/GroupedList'
+import { INFO_CLOSE } from '@/components/ui/InfoSheet'
 import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
@@ -60,11 +63,12 @@ import {
   type GraphGroup,
   type GraphPlace,
 } from '@/lib/knowledgeGraph'
-import { CENTRALITY_LABEL, graphCentrality, isGap, readScope, relativeScores, scopeLabel, shortExam } from '@/lib/graphCentrality'
+import { CENTRALITY_LABEL, graphCentrality, type Centrality, isGap, readScope, relativeScores, scopeLabel, shortExam } from '@/lib/graphCentrality'
 import {
   FIRST_ORDER_METRIC,
   ORDER_ABOUT,
   ORDER_METRICS,
+  ORDER_SCORE_MEANS,
   learningOrder,
   missingFirst,
   nameList,
@@ -74,8 +78,10 @@ import {
   readObjectives,
   readOrderMetric,
   readOrderSet,
+  scoreFacts,
   syllabusPositions,
   type OrderMetric,
+  type ScoreFact,
   type OrderSet,
 } from '@/lib/learningOrder'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
@@ -663,6 +669,7 @@ export default function KnowledgeGraph() {
             stop={orderStop}
             onStop={setOrderStop}
             metric={metric}
+            centrality={centrality}
             order={order.list}
             added={order.added}
             missing={order.missing}
@@ -751,7 +758,7 @@ export default function KnowledgeGraph() {
  *  row names the set, filled, and holds the drop-down for which of the concepts free to go next is
  *  put first. A learning objective is picked at the map's foot, before the card opens. */
 function OrderPanel({
-  cardRef, wide, stop, onStop, metric, order, added, missing, adding, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
+  cardRef, wide, stop, onStop, metric, centrality, order, added, missing, adding, reveal, working, reasonOf, levels, today, set, scope, hasPlan,
   objective, onSet, onAdding, onMetric, onPick, reading, onRead, onClose,
 }: {
   /** The card, measured for what it leaves of the map. */
@@ -762,6 +769,8 @@ function OrderPanel({
   stop: SheetStop
   onStop: (stop: SheetStop) => void
   metric: OrderMetric
+  /** Every measure's scores on this map, for the info popup's figures. */
+  centrality: Centrality | null
   /** The set's concepts still to learn, in order. */
   order: readonly number[]
   /** The concepts added because the set builds on them. */
@@ -792,6 +801,7 @@ function OrderPanel({
   onClose: () => void
 }) {
   const [measures, setMeasures] = useState(false)
+  const [about, setAbout] = useState(false)
   const [shown, setShown] = useState(ORDER_PAGE)
   // On a phone, a sheet like the Jobs list's: dragged by its head between its head alone, half
   // the map and all of it. On a wide screen, a card in the corner that expands to the whole screen.
@@ -850,10 +860,21 @@ function OrderPanel({
       )}
       <div data-sheet-head className={cn('relative flex shrink-0 flex-col border-b border-border pb-2.5 pl-[18px] pr-2', wide && 'pt-2', full && 'mx-auto w-full max-w-2xl')}>
         <div className="flex items-center gap-1">
-          <div className="flex min-w-0 flex-1 items-baseline gap-2">
+          <div className="flex min-w-0 items-baseline gap-2">
             <h2 className="shrink-0 whitespace-nowrap text-[17px] font-bold">Learning order</h2>
             {!busy && <span className="truncate text-[14px] text-muted-foreground" data-testid="knowledge-graph-order-summary">{order.length} to learn</span>}
           </div>
+          <button
+            type="button"
+            aria-label="How the order is worked out"
+            aria-haspopup="dialog"
+            onClick={() => setAbout(true)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="knowledge-graph-order-info"
+          >
+            <Info className="h-5 w-5" aria-hidden />
+          </button>
+          <span className="flex-1" aria-hidden />
           {wide && (
             <button
               type="button"
@@ -870,6 +891,13 @@ function OrderPanel({
             <X className="h-5 w-5" />
           </button>
         </div>
+        {about && (
+          <OrderAbout
+            metric={metric}
+            example={centrality && order.length > 0 ? { name: nodeName(graph.paths[order[0]]), facts: scoreFacts(metric, centrality, order[0]) } : null}
+            onClose={() => setAbout(false)}
+          />
+        )}
         {measures && (
           <MeasureMenu anchor={measureButton} metric={metric} onPick={m => { onMetric(m); setMeasures(false) }} onClose={() => setMeasures(false)} />
         )}
@@ -991,6 +1019,41 @@ function OrderPanel({
         </div>
       )}
     </section>
+  )
+}
+
+/** How the order is worked out, from the card's info button: the two rules, then the score's
+ *  figures with the numbers of the first concept in the order (`scoreFacts`). */
+function OrderAbout({ metric, example, onClose }: {
+  metric: OrderMetric
+  example: { name: string; facts: ScoreFact[] } | null
+  onClose: () => void
+}) {
+  return (
+    <Popup onClose={onClose} labelledBy="knowledge-graph-order-about-title">
+      <div className="flex items-start gap-3" data-testid="knowledge-graph-order-about">
+        <PopupTitle id="knowledge-graph-order-about-title" className="min-w-0 flex-1">How the order is worked out</PopupTitle>
+        <button type="button" onClick={onClose} aria-label="Close" data-sound="click" className={cn(INFO_CLOSE, '-mt-2')}>
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+      <p className="text-[15px] leading-relaxed">
+        We read the order off the links between the concept pages on this map. Concepts you have learned are left out.
+      </p>
+      <Group label="What comes first">
+        <GroupRow label="Two linked concepts" detail="The one the syllabus lists earlier comes first." />
+        <GroupRow label="Several ready at once" detail="The one with the highest score goes next. A concept is ready when nothing linked to it is still ahead of it." />
+      </Group>
+      <Group
+        label={example ? `${ORDER_ABOUT[metric].label}: ${example.name}\u2019s score` : `${ORDER_ABOUT[metric].label}: the score`}
+        footer={<p>Scores count only the pages on this map, so a concept can score differently for another exam.</p>}
+      >
+        {(example?.facts ?? []).map(f => (
+          <GroupRow key={f.label} label={f.label} detail={f.what} value={f.value} strong={f.score} />
+        ))}
+        <GroupRow label={ORDER_SCORE_MEANS[metric]} />
+      </Group>
+    </Popup>
   )
 }
 

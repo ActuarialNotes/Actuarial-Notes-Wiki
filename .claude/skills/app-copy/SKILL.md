@@ -23,7 +23,8 @@ em-dash hinges in UI strings to a ceiling. When you remove hinges, lower its
 
 ## Before you write
 
-1. **Find out what the thing actually does.** Read the component, the lib module,
+1. **Draft it out loud, then find out what the thing actually does.** Write the one thing the
+   reader needs first, so the code's conditions don't end up in the sentence. Then read the component, the lib module,
    the server function and the doc for the feature. Copy that promises more than
    the code does is the worst kind of copy here: the vault's rule is "nothing
    invented", and that goes for the app's own claims about itself. The review found
@@ -54,10 +55,8 @@ em-dash hinges in UI strings to a ceiling. When you remove hinges, lower its
 
 ## How it should sound
 
-The voice, its tone on each kind of screen, the rules and the table of tells are all in
-`docs/writing-style.md`, and nowhere else: read them there. This skill doesn't repeat
-them, so the two can't drift apart. Check every draft against that table before
-showing it.
+Like the chosen wordings in `docs/writing-style.md`. Read that table before drafting, and read
+your draft beside it before showing it.
 
 ## Glossary
 
@@ -199,9 +198,9 @@ still hold; these are added because persuading is a different job from explainin
 3. For every string you change, grep `quiz/src` tests and `quiz/e2e` for it and
    update them the same way.
 4. When they push back, change the copy **and** add a line to the log below
-   saying what they preferred. Don't just fix the one string; look for the same
-   pattern elsewhere in what you wrote. If it is a rule for all reader-facing
-   text, add it to `docs/writing-style.md` too.
+   saying what they preferred, in their exact words. Don't just fix the one string; look for the same
+   pattern elsewhere in what you wrote. If they
+   reworded a line, add the pair to the examples in `docs/writing-style.md` too.
 
 ## Decisions log
 
@@ -209,11 +208,18 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Everywhere** 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
+
+By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-26 · Everywhere · The maintainer hadn't "quite nailed the directions to get natural
+  sounding language", and picked blind between two wordings of six passages. The conversational one
+  won all five times in the app, on About and in the announcements; the precise one won on a concept
+  page (*Credibility*). The five replaced the old lines there. → `docs/writing-style.md` was rebuilt
+  around the six pairs. In the app, say one thing as you'd say it aloud and leave the conditions out.
 - 2026-12-24 · Analytics, the question that leads · "Why is lognormal what I need to focus
   on?" The card named a concept over the question's own words. Asked for a description of how
   the reader has done on it instead. A first draft gave the record, the span and the marks it

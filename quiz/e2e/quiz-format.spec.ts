@@ -191,6 +191,10 @@ test.describe('practice home', () => {
     // A first visit has no exams: Add an exam.
     await page.goto('/')
     await expect(page.getByTestId('practice-add-exam')).toBeVisible()
+    // Beside it, Browse all exams opens every exam with questions.
+    await page.getByTestId('browse-all-exams').click()
+    await expect(page).toHaveURL(/\/practice\/quiz\?exams=all$/)
+    await expect(page.getByTestId('all-exams')).toBeVisible()
     // An address that names an exam opens it without adding it.
     await page.goto('/?topic=Exam%205')
     await expect(page.getByTestId('practice-exam')).toContainText('Exam 5')

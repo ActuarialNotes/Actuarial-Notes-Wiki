@@ -161,7 +161,7 @@ function Home() {
         <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
 
         {!loading && exams.length === 0 ? (
-          <div className="mt-6"><AddExamPanel testId="practice-add-exam" /></div>
+          <div className="mt-6"><AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} /></div>
         ) : (
           <>
             <div className="-mx-2 mt-5 flex flex-col gap-2.5" data-arrive="cascade">

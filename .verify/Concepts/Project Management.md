@@ -1,0 +1,14 @@
+---
+target: Concepts/Project Management.md
+created: 2026-12-26
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-agent
+- run_id: validate-20261226-dmac2
+- date: 2026-12-26
+- status_set: verified
+- confidence: medium
+- checks_run: Read sentence by sentence against the sources; path lengths, float, planned and earned value and the trap recomputed in code
+- sources_checked: Schedule Assessment Guide, GAO-16-89G (US GAO, 2015), critical path, total float, baseline schedule, sha256:ab3257eb8fe500d286a001c12d74dd074cdbf105003efb072f3370410235bfce — https://www.gao.gov/assets/gao-16-89g.pdf; Cost Estimating and Assessment Guide, GAO-20-195G (US GAO, 2020), PDF pp.219-220, 258-264: earned value, cost and schedule variance, sha256:3da138baff731d39b2962d3ea1e3bba19415fe9b67171807d1a1492feca770a9 — https://www.gao.gov/assets/gao-20-195g.pdf; Watt, Project Management, 2nd ed. (BCcampus), ch. 2, definition; triple constraint, sha256:ab11b4d06a8a1807ae4554b031346d1d46de89cd50e4fa99147ebe7887a654b5 — https://opentextbc.ca/projectmanagement/chapter/chapter-2-what-is-a-project-project-management/; Watt, Project Management, 2nd ed. (BCcampus), ch. 3, risk; responsibilities; closing and handover, sha256:e954ee2e8308092af54d91e1c90db56d5330964569c6a0a891d813a4d89b3d20 — https://opentextbc.ca/projectmanagement/chapter/chapter-3-the-project-life-cycle-phases-project-management/; Watt, Project Management, 2nd ed. (BCcampus), ch. 4, scope, scope creep, authorizing changes, sha256:076026cf87150682b53e099232500b54d18c673ea10e45574236e535240883b8 — https://opentextbc.ca/projectmanagement/chapter/chapter-4-framework-for-project-management; Watt, Project Management, 2nd ed. (BCcampus), ch. 8, parts of the plan, sha256:685a5f045b0c771c10fd77f4faa3b473f8700cd10ca78a6e384d2d3aefc512f1 — https://opentextbc.ca/projectmanagement/chapter/chapter-8-overview-of-project-planning-project-management/; Watt, Project Management, 2nd ed. (BCcampus), ch. 10, milestones, sha256:8433146f9e4bfee85089129f03f08e081f00330fc9de78345d9b493a35b798b8 — https://opentextbc.ca/projectmanagement/chapter/chapter-10-project-schedule-planning-project-management/; Watt, Project Management, 2nd ed. (BCcampus), ch. 18, acceptance; lessons learned, sha256:f477672afa90398a6acc27cf2fc53f634ddbbe5e7c118369bf87ecde4479f7fa — https://opentextbc.ca/projectmanagement/chapter/chapter-18-project-completion-project-management/; Watt, Project Management, 2nd ed. (BCcampus), ch. 19, recognizing the team, sha256:26824b7f218b196807351668affc798654dba27d9b8a9b5e656da3de84898a62 — https://opentextbc.ca/projectmanagement/chapter/chapter-19-celebrate/; DMAC Learning Objectives (Society of Actuaries, 2026), pp.3-4, Implement Decision, sha256:385e9f848ae0dae0f846f7f37a25a836ac807b44c16a2549f10eeb8797ec3c64 — https://www.soa.org/globalassets/assets/files/edu/dmac-objectives.pdf

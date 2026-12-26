@@ -1,17 +1,21 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2f4a1237b1b9e2d1987f1a77c21305e508c10145807465229a9ae8bc075211ae
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-agent
+  content_hash: sha256:08ddfcdb685486d2ee48ec5662e1441b1b9f4e157fa109644c05c00079805045
+  sources:
+    - "SOA, Competency Framework for Actuaries (web page, 2026), the eight competencies; sha256:b6ac6235bf823d0634084d5e1ac19e6eb8a90f9bcb59dd8a014048f74c1fc044 — https://www.soa.org/professional-development/competency-framework/"
+    - "SOA, Decision Making and Communication (DMAC) Module Introduction and Objectives (2026), pp. 2-4; sha256:385e9f848ae0dae0f846f7f37a25a836ac807b44c16a2549f10eeb8797ec3c64 — https://www.soa.org/globalassets/assets/files/edu/dmac-objectives.pdf"
+    - "U.S. Army, FM 6-22 Leader Development (30 June 2015), para. 1-35; sha256:3b9b42655246883c1935e88ef7fd9a6883313916bb5e8562e109dde9714188da — https://www.milsci.ucsb.edu/sites/default/files/sitefiles/fm6_22.pdf"
+    - "An Introduction to Organizational Behavior (open textbook, CC BY-NC-SA, Lumen edition), section 9.3, team diversity; sha256:9773b8050e6b0c4efa8bf2caeca2ac2dae73c0a51fbfe755dbf918639e1c26b6 — https://courses.lumenlearning.com/suny-orgbehavior/chapter/9-3-understanding-team-design-characteristics"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/SOA Competency Framework.md
 ---
 
-The **SOA Competency Framework** is the Society of Actuaries' list of the technical and non-technical skills an actuary needs. It has eight competencies, which the SOA uses to organize its professional development and members can use to plan their own:
+The **SOA Competency Framework** is the Society of Actuaries' set of eight competencies, covering the technical and non-technical skills needed to become a well-rounded actuary. The SOA aligns its professional development with one or more of them, and members can use them as a guide when planning career goals:
 
 | Competency | What it covers |
 | :--- | :--- |
@@ -19,26 +23,26 @@ The **SOA Competency Framework** is the Society of Actuaries' list of the techni
 | Professional values | Knowing the standards of professional conduct, and following them with integrity, honesty and impartiality |
 | External forces and industry knowledge | Taking account of economic, social, regulatory, geopolitical and business change in actuarial solutions |
 | [[Leadership]] | Inspiring and influencing others toward a common goal, at any level or role |
-| Relationship management and interpersonal collaboration | Building relationships that benefit both sides, and ways of working toward a common goal |
-| Technical skills and analytical problem-solving | Applying actuarial knowledge, skill and judgment |
+| Relationship management and interpersonal collaboration | Using communication to reach a common goal, build relationships that benefit both sides, and develop work processes |
+| Technical skills and analytical problem-solving | Applying the actuarial knowledge, skill and judgment needed to provide a useful service |
 | Strategic insight and integration | Anticipating trends, and aligning actuarial work with the organization's goals |
-| Results-oriented solutions | Designing solutions that produce results for specific needs |
+| Results-oriented solutions | Designing solutions that produce results for specific needs or issues |
 
 > [!example]- Which competency does each action show? {Example}
 > (1) An analyst persuades three departments to share one data source. (2) An actuary changes a pricing plan because a new privacy law restricts a rating factor.
 >
 > > [!answer]-
-> > - (1) is leadership, which doesn't depend on rank. It also uses relationship management.
-> > - (2) is external forces and industry knowledge.
+> > - (1) is leadership, which doesn't depend on level or role. It also uses relationship management.
+> > - (2) is external forces and industry knowledge, because a regulatory change is brought into the design.
 
 ## Planning development
 
-The framework can be used as a checklist. Rate yourself on each competency, compare it with what your present or next role needs, and choose activities for the largest gap.
+A framework of this kind gives a person a basis for assessing their strengths and development needs, and for setting goals to improve. One way to use it is to rate yourself on each competency, choose the one you most need to develop, and pick activities that use it.
 
 > [!example]- An actuary rates themselves strong on technical skills and weak on communication. What should next year's plan contain? {Example}
 > - Another technical course adds to a competency that is already strong.
-> - Presenting quarterly results to a non-technical committee, with feedback after each one, works on the gap.
+> - Presenting quarterly results to a non-technical committee, with feedback after each one, works on the weaker one.
 
 ## In decision-making
 
-The DMAC module relates the framework to each stage of the [[Integrated Decision-Making Process#Skills at each stage|Integrated Decision-Making Process]]. Different stages rely on different competencies, so a team needs people whose strengths differ.
+The DMAC module asks candidates to identify the competencies most relevant to each stage of the [[Integrated Decision-Making Process#Skills at each stage|Integrated Decision-Making Process]]. No one member has to be strong in all of them. Teams whose members have complementary skills are often more successful, because one member's strengths can make up for another's weaknesses.

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d81c62866ebb410b66fc72bf91056298b1916f224c2bd60c5b89b438328de78c
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-agent
+  content_hash: sha256:86a132c9c1a215e04cca208fd8115b705032aa5b3dbeb50da51834f0d9aaa354
+  sources:
+    - "Principles of Economics, v. 2.0 (Saylor Academy open edition), budget constraint and marginal decision rule; sha256:a779ac3537b2b58a8a515ca2ef1b33efad68543faded425ed2357104d8d6b668 — https://saylordotorg.github.io/text_principles-of-economics-v2.0/s10-01-the-concept-of-utility.html"
+    - "Principles of Economics, v. 2.0 (Saylor Academy open edition), utility-maximizing condition; sha256:fc7fea5f2872c518a3b84e94714307fc5d0951816f21847d37f3426aeaa6beba — https://saylordotorg.github.io/text_principles-of-economics-v2.0/s10-02-utility-maximization-and-deman.html"
+    - "Principles of Economics, v. 2.0 (Saylor Academy open edition), budget line and its slope; sha256:c787b2d236da241e8b3145f248725c9849cf0ef9c9bd4dd497901c412b6cea5e — https://saylordotorg.github.io/text_principles-of-economics-v2.0/s10-03-indifference-curve-analysis-an.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Utility Maximization.md
@@ -30,7 +33,7 @@ When both goods are bought and can be divided finely, the best choice spends the
 
 - $MU_x$ and $MU_y$ are the marginal utilities, the extra utility from one more unit of each good.
 
-For goods bought one unit at a time, the rule becomes a procedure. Buy the unit with the highest marginal utility per dollar, and repeat until the budget is spent. This works when marginal utility falls with each unit and the budget is used up exactly.
+If the ratios differ, moving a dollar from the good with the lower ratio to the good with the higher one raises total utility. For goods bought one unit at a time, the rule becomes a procedure. Buy the unit with the highest marginal utility per dollar, and repeat until the budget is spent. This gives the best choice when marginal utility falls with each unit and the budget is used up exactly.
 
 > [!example]- What should this person buy with $\$35$? {Example}
 > Good A costs $\$5$ and good B costs $\$10$. The marginal utility of each unit is
@@ -48,7 +51,7 @@ For goods bought one unit at a time, the rule becomes a procedure. Buy the unit 
 
 ## Spending everything on one good
 
-If one good gives more utility per dollar at every quantity the person can afford, the best choice is to buy only that good. The two ratios are then unequal, and no further move is possible because none of the other good is left to give up.
+If one good gives more utility per dollar at every quantity the person can afford, the best choice is to buy only that good. Moving a dollar to it always raises utility, until none of the other good is left to give up. The two ratios are then still unequal.
 
 > [!example]- How much of each good maximizes $U = 2x + y$ with $\$100$, when $x$ costs $\$4$ and $y$ costs $\$1$? {Example}
 > - The marginal utilities are constant at 2 and 1.

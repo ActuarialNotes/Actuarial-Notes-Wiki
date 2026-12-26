@@ -1,54 +1,58 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:50a379fc2c357893530e619e324dd3cb2a8283a06b5d8c7a032e77a47d4404ce
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-agent
+  content_hash: sha256:e824c3fca39455af33de0f6c27b3e2d2d738fb75299c6e12ad12905a53d59f79
+  sources:
+    - "Community Tool Box, Developing a Plan for Communication (University of Kansas), Ch. 6 s.1: purpose, audience, message, channels, evaluation, translation and captioning, sha256:b572ac838ee976d4f36f43e73d4c60187fdb25a0d06ef2b46626221fa03b13ad — https://ctb.ku.edu/node/14"
+    - "6 Tips for Communicating Organizational Change (West Virginia University, 2019), consistency; managers and affected people first; feedback, sha256:8f62780628c7076f2bbeb35802756f76e6632d656dcf2e32d8a3525fc9e517ed — https://marketingcommunications.wvu.edu/professional-development/marketing-communications-today/marketing-communications-today-blog/2019/01/24/6-tips-for-communicating-organizational-change"
+    - "Top 10 Principles for Plain Language (US National Archives), everyday words; explain technical terms, sha256:78da2a397ff4eaccc2d2bc3152eabd441025a32cf3379b7fd05b08e1cbd247b3 — https://www.archives.gov/open/plain-writing/10-principles.html"
+    - "Inclusive Communication for Businesses (Public Health Institute, 2025), define acronyms and jargon, sha256:d1e5f9b3c329a898113c98685c8b1a07901fa5a2e066083768a9041b7d11fd83 — https://www.phi.org/wp-content/uploads/2025/03/Inclusive-Communication-for-Businesses-Plain-Language-Guide.pdf"
+    - "Tips for writing for non-native English speakers (UK Home Office Digital, 2015), tip 6, avoid idioms, sha256:491293e0fa2383f2a0229157d2edfda9aa824c02bc40fdaede8f3f4814efe429 — https://hodigital.blog.gov.uk/2015/12/29/tips-for-writing-for-non-native-english-speakers/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Communication Strategy.md
 ---
 
-A **Communication Strategy** is a plan for who needs to hear what, when, how and from whom, so that a decision or change achieves its purpose. It differs from a single message because it covers every audience, over the whole period of the change.
+A **Communication Strategy** is a plan for who needs to hear what, when, how and from whom, so that a decision or change achieves its purpose. It covers every audience, and it continues throughout the change.
 
 It answers six questions:
 
-1. **Why?** What the audience should know, feel or do afterward.
-2. **Who?** Each audience, with its concerns and what it already knows.
+1. **Why?** The purpose of communicating.
+2. **Who?** Each audience to be reached.
 3. **What?** The main message for that audience.
 4. **How?** The channel, such as a meeting, letter, video or web page.
-5. **When?** The timing and order.
-6. **Who speaks, and how will we know it worked?** The sender, and the way feedback is collected.
+5. **When, and from whom?** The timing, the order and the sender.
+6. **Did it work?** How the results will be checked and the plan adjusted.
 
 > [!example]- What could a strategy for moving a pension plan from defined benefit to defined contribution look like? {Example}
 > | Audience | Main message | Channel | Timing |
 > | :--- | :--- | :--- | :--- |
 > | Managers | What is changing, and how to answer questions | Briefing | First |
 > | Members near retirement | What happens to benefits already earned | Personal letter and meeting | Same week |
-> | Younger members | How contributions and investment choices will work | Video, workshop and web page | Following month |
-> | Pensioners | Your pension isn't affected | Short letter | Same week |
+> | Younger members | How contributions and investment choices will work | Video, workshop and web page | Same week, with workshops later |
+> | Pensioners, if their pensions don't change | Your pension isn't affected | Short letter | Same week |
 >
-> - Managers come first because members will take their questions to them.
+> - Managers come first so that they can pass on accurate information and answer their teams' questions.
 
 ## Audiences with different backgrounds
 
-One version rarely suits everyone. To be clear and inclusive:
+Different groups may need different messages and channels. To be clear to all of them:
 
-- Use plain words, and avoid idioms and unexplained acronyms.
-- Offer more than one format, such as text, a captioned video and a phone number.
-- Provide translations where they are needed.
-- Use examples and pictures in which different people can see themselves.
-- Test the message on a few members of the audience before sending it to all.
+- Use everyday words, explain technical terms and acronyms, and avoid idioms.
+- Choose the channels that each audience uses.
+- Provide translations, interpreters and captions where they are needed.
+- Ask for feedback, and adjust the message.
 
 > [!example]- How would you reword "Heads up, your DC match is going up a notch" for members whose first language isn't English? {Example}
 > - *Heads up* and *a notch* are idioms, and *DC* is an acronym.
-> - "From 1 January, your employer will pay 5% of your salary into your retirement account. It now pays 4%."
+> - If the match rises from 4% to 5%: "From 1 January, your employer will pay up to 5% of your salary into your retirement account, if you pay in the same amount. The limit is now 4%."
 
 ## Consistency and feedback
 
-Different audiences compare notes, so the facts must be the same in every version even though the emphasis differs. Collect the questions that come in, and use them to improve the next message. [[Stakeholder Engagement]] covers involving people before the decision, and [[Communication Skills]] the individual message.
+Contradictory statements cause confusion, so the facts must be the same in every version even when the emphasis differs. Listen to the feedback that comes in, and use it to improve the next message. [[Stakeholder Engagement]] covers involving people in the decision, and [[Communication Skills]] covers the individual message.
 
 > [!trap] Leaving the most affected people to hear it last
-> If staff learn of a change from the news, later messages have to repair trust before they can inform. Tell those most affected first, or at the same time as everyone else.
+> Brief the people who are directly affected before the news is widely shared. Managers can be told first, so that they are ready for questions, but the gap should be short.

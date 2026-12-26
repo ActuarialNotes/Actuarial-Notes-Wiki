@@ -662,6 +662,17 @@ reading names (F-009: a reading's year is the one its document prints). Two thin
   doesn't cite it. The fact checks of 14 older concept pages and 22 DISC questions cite Part 1 of
   the same posting (`INDAP25-Pt-1.pdf`); whether to keep them is the maintainer's call.
 
+**Wave 3's record.** By 26 Dec the wave had 46 pages left for the SOA: VEE-ECON (6), PAF (9), FAP (12)
+and DMAC (19). They are written and fact checked at medium confidence by four other agents (runs
+`validate-20261226-econ-paf`, `-fap`, `-dmac1`, `-dmac2`), so every link on every SOA study guide now
+opens a page. For the maintainer:
+
+- The SOA's public outlines name some things without defining them: the Reflect-Adapt-Relate steps,
+  the working preferences, the six data analysis methods, the letters of the fundamental actuarial
+  formula, and which competencies go with which stage. The pages say so, and label their own reading.
+- OpenStax's pages now say the books may not be ingested into language models without permission.
+  These pages don't cite it. About 78 older logs do; whether to keep them is the maintainer's call.
+
 **The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
 check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.
 

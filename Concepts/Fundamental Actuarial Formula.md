@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ff2596b6c2e58f88a8a259d938d844850d15ac6e90cb5165ab88f3cc9edfbe32
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-agent
+  content_hash: sha256:f9d055bf18edecee196c48eaa9c05a5874637d4ebc46497a707b752af8b2a30c
+  sources:
+    - "SOA, Fundamentals of Actuarial Practice (FAP) Descriptions and Objectives (2020), pp. 8-10 (the three formulas compared as page images); sha256:e855d315b38ae73b89c8d2a4b04698ffaf1e0c45e9f2f7f36d7fc2192a374c11 — https://www.soa.org/globalassets/assets/files/edu/2020/fap-module-objectives.pdf"
+    - "Slud, Actuarial Mathematics and Life-Table Statistics (University of Maryland), §6.2, PDF pp. 164-167; sha256:dccaca6b0e9f58a2f472390538e901660d0a45eb816e2869657718735c2b80bb — https://www.math.umd.edu/~slud/s470/BookChaps/01Book.pdf"
+    - "SOA, Principles Underlying Actuarial Science (2008), pp. 34-35; sha256:aa0b3993136bbec18c43bd2f50d29840b4b94fcc598c0a3b031405921639e31f — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c4-1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fundamental Actuarial Formula.md
@@ -19,14 +22,14 @@ The **Fundamental Actuarial Formula** sets the value of the benefits a [[Financi
 - $B_t$ is the benefit payable at time $t$.
 - $d_t$ is the probability that the benefit is paid at time $t$.
 - $\pi_t$ is the premium or contribution due at time $t$.
-- $\Delta_t$ is the probability that it is paid.
+- $\Delta_t$ is the probability that the premium is paid.
 - $v$ is the one-year discount factor, $1/(1+i)$.
 
-The module's public outline prints the formula without defining its letters. The meanings above are the usual actuarial reading of it.
+The module's public outline prints the formula without defining its letters. The meanings above are this page's reading. They are the ones that turn the formula into the standard definitions of a premium and a reserve.
 
 ## Pricing
 
-Pricing finds the premium that makes $V_0$ zero. This is the [[Equivalence Principle|equivalence principle]]: the expected present value of premiums equals that of benefits. Expenses and profit are added as further benefits or as a loading.
+Pricing finds the premium that makes $V_0$ zero. This is the [[Equivalence Principle|equivalence principle]]: the expected present value of premiums equals that of benefits. A loading for expenses and profit is then added to the premium.
 
 > [!example]- What level annual premium pays for this three-year term insurance? {Example}
 > The benefit is $\$100{,}000$ at the end of the year of death. The chances of dying in years 1, 2 and 3, for someone alive at the start of each, are 1.0%, 1.2% and 1.5%. Interest is 5%, and there are no expenses.
@@ -60,8 +63,9 @@ Funding asks whether the money will be sufficient for the system's future needs.
 > $$V_x = \sum_{t=0}^{x-1} \left( \pi_t \Delta_{t,x} v^{t-x} - B_t d_{x,t} v^{t-x} \right)$$
 
 - $V_x$ is the fund at time $x$.
+- $\Delta_{t,x}$ and $d_{x,t}$ again allow for the chance of each payment. The outline prints their subscripts in different orders and doesn't explain why.
 
-Because $t$ is less than $x$, the factor $v^{t-x}$ is greater than 1. It accumulates past payments with interest instead of discounting them.
+Because $t$ is less than $x$ and interest is positive, the factor $v^{t-x}$ is greater than 1. It accumulates past payments with interest instead of discounting them.
 
 > [!example]- A plan receives $\$1{,}000$ at times 0 and 1 and pays $\$300$ at time 1. With 5% interest and all payments certain, what is the fund at time 2? {Example}
 > - The contributions grow to $1{,}000(1.05)^2 + 1{,}000(1.05) = \$2{,}152.50$.
@@ -69,4 +73,4 @@ Because $t$ is less than $x$, the factor $v^{t-x}$ is greater than 1. It accumul
 > - The fund is $2{,}152.50 - 315 = \$1{,}837.50$.
 
 > [!trap] Changing the order of the two terms
-> Pricing and reserving take benefits less premiums, so a positive value is a liability. Funding takes premiums less benefits, so a positive value is money in hand.
+> Pricing and reserving take benefits less premiums, so a positive value is an amount still owed. Funding takes premiums less benefits, so a positive value is money in hand.

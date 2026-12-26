@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3f0046cad479ed3f51cdef4336697c250eb9ae4a74929190e0ca50835c9d1ea7
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-agent
+  content_hash: sha256:3c8f757578aaec90c51b23a7b6acbdc322b600c9c4ebac01b7e916008b82b467
+  sources:
+    - "Principles Underlying Actuarial Science (SOA, 2008), Sections 2 and 4, printed pp. 23, 38-45; sha256:aa0b3993136bbec18c43bd2f50d29840b4b94fcc598c0a3b031405921639e31f — https://www.soa.org/globalassets/assets/files/edu/edu-2012-c4-1.pdf"
+    - "SOA, Fundamentals of Actuarial Practice objectives, modeling and monitoring sections; sha256:e855d315b38ae73b89c8d2a4b04698ffaf1e0c45e9f2f7f36d7fc2192a374c11 — https://www.soa.org/globalassets/assets/files/edu/2020/fap-module-objectives.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Financial Security System.md
@@ -33,23 +35,23 @@ In a **mandatory** system every member of a specified group must take part. In a
 
 | | Mandatory | Voluntary |
 | :--- | :--- | :--- |
-| Obligations set by | Usually a law, regulation or employment agreement | Usually a contract |
+| Obligations set by | A law, regulation or employment agreement, for example | Usually a contract |
 | Example | [[Social Insurance]] | Private insurance |
-| Exposed to [[Adverse Selection\|adverse selection]] | No, because nobody can opt out | Yes |
+| Exposed to [[Adverse Selection\|adverse selection]] | No, for the risks it covers, because members can't opt out | Yes |
 
 One arrangement can be both. An employer chooses its group insurer in a voluntary market, and its plan is mandatory for the employees if all must join.
 
 > [!example]- Why can a voluntary health plan with one price for all ages lose its younger members? {Example}
 > - Younger members expect lower claims, so the single price costs them more than they expect to receive.
-> - Those who can leave tend to do so, and the average claim of those who remain rises.
+> - If they leave, the average claim of those who remain rises.
 > - A mandatory plan avoids this because the younger members can't leave.
 
 ## Meeting the obligations
 
-A provider can meet its obligations only if its considerations and assets are enough for the benefits and expenses. Actuaries work on the three parts of that problem:
+Some combinations of considerations and assets are not enough to pay the benefits and expenses a provider has taken on. Three kinds of actuarial model address this:
 
-- **[[Insurance Pricing|Pricing]]** sets the cost for an individual to take part.
-- **[[Reserve|Reserving]]** finds the assets needed now for the obligations already taken on.
-- **[[Funding]]** plans the money needed in future.
+- **[[Insurance Pricing|Pricing]]** finds the cost for an individual to take part.
+- **[[Reserve|Reserving]]** finds the assets needed now to meet the system's obligations.
+- **[[Funding]]** finds the capital needed in future, and allocates current and future assets to meet that need.
 
-The existence of a system can change people's behaviour, which is [[Moral Hazard|moral hazard]]. A dental plan that pays checkups in full will see more checkups than its members had before.
+The existence of a system can change people's behaviour, which is [[Moral Hazard|moral hazard]]. If a dental plan pays for checkups in full but only part of other treatment, the number of checkups is very likely to change.

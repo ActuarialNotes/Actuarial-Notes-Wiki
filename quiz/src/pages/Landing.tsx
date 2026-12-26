@@ -49,6 +49,7 @@ import {
 } from '@/lib/quizBuilder'
 import {
   papersCountDetail,
+  QUIZ_SCREEN,
   practiceExamDetail,
   rowDuration,
   settingPills,
@@ -610,7 +611,7 @@ export default function Landing() {
             </div>
           ) : !hasExams ? (
             <div className="mt-6">
-              <AddExamPanel testId="practice-add-exam" />
+              <AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} />
             </div>
           ) : null}
           {GAMES_ENABLED && <div className="mt-8"><QuizGamesPanel /></div>}

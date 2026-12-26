@@ -293,6 +293,17 @@ test.describe('resource page', () => {
 test.describe('learn', () => {
   const EXAM = '/wiki/exam/Exam+P-1+(SOA)'
 
+  test('the row about the exam is above the objectives and unfolds there', async ({ page }) => {
+    await page.goto('/wiki/exam/' + encodeURIComponent('Exam ACIA-CAPSTONE (CIA)').replace(/%20/g, '+'))
+    const row = page.getByTestId('exam-about').getByRole('button', { name: 'About the exam' })
+    await expect(row).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('button', { name: 'About the exam' })).toHaveCount(1)
+    const objective = page.locator('[data-objective]').first()
+    expect((await row.boundingBox())!.y).toBeLessThan((await objective.boundingBox())!.y)
+    await row.click()
+    await expect(page.getByTestId('exam-about').getByText('open-book, six-hour exam')).toBeVisible()
+  })
+
   test('an objective unfolds the syllabus sentences with their concepts as pills', async ({ page }) => {
     await page.goto(EXAM)
     const exam = page.getByTestId('exam-page')

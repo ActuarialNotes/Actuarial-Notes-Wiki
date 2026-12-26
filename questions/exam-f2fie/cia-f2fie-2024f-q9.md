@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Hull-White+Model
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2d6afea951a27f1ae98c01265ca1c55c7d1c196b456ed009068467bef1661520
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ee06a11c4c85c10053fd4e10305adc2347564934d7acc52edf772a5050a61a6a
+  sources:
+    - "CIA FCIA Exam 2-FIE, December 2024, question paper, Question 9, pp.21–22 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051 (sha256 b816daf305d6d05f4f64cb41d11432dffb18fa12a036154e366bac53ae815d17)"
+    - "CIA FCIA Exam 2-FIE, December 2024, Excel files, Question 9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628807&fid=628808 (sha256 4927af6a7f6682175061ad7aabe5476ff02551bf9e5a3960e2494b9d1c4622ca)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2024f-q9.md
@@ -33,7 +35,9 @@ Your manager seeks your opinion on the interest rate model and whether any chang
 
 You are given the following two interest rate models:
 
-Vasicek model dr(t)=k(θ-r(t))dt+σdW(t)
+Vasicek model
+
+dr(t)=k(θ-r(t))dt+σdW(t)
 
 CIR model
 

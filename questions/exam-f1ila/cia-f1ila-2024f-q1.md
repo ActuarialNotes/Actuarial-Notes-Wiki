@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:da52b1494efd180e750e9d9f341d4a4fb82c11f029be8a24d3144ec5427389a6
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-ILA, September 2024, exam paper, Question 1, p.2-3, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616988&fid=616989, sha256 1cf1387a76d13abb594a4b8cf454df34c1d8998fe1c4083d436f765b85981e5d"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2024f-q1.md

@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Fair+Value
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:e62ab858c0366a53a41e328574ed0b3faa2fbc08f3c16a6ddbfefe4301df3423
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-FIE, December 2024, question paper, Question 7, pp.16–18 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051 (sha256 b816daf305d6d05f4f64cb41d11432dffb18fa12a036154e366bac53ae815d17)"
+    - "CIA FCIA Exam 2-FIE, December 2024, Excel files, Question 7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628807&fid=628808 (sha256 4927af6a7f6682175061ad7aabe5476ff02551bf9e5a3960e2494b9d1c4622ca)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2024f-q7.md

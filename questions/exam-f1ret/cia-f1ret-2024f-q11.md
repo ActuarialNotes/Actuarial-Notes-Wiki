@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1b6da9dfec3cf7bc3e279332cf40d42f0ed803246ce6c94e7a31a4891deb7981
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1a3b11ef5b53a048bb1590e4d0d33d3686f701d664c9f64c3ce48373a7e2257a
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 11, p.23-25, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q11.md
@@ -64,9 +65,8 @@ Finally, assume the following:
 
 **Table 5: Monthly annuity due**
 
-| | |
-|---|---|
 | Age (x) | Monthly annuity due (x; 5%) |
+|---|---|
 | 63 | 9.94 |
 | 64 | 9.83 |
 | 65 | 9.71 |
@@ -100,7 +100,9 @@ And:
 
 Finally:
 
-| Table 8: Pre-retirement death benefit | |
+**Table 8: Pre-retirement death benefit**
+
+|  |  |
 |---|---|
 | Pre-retirement death decrement | A lump sum payment of \$10,000 for each year of service, payable at the end of the year of death. A year of service is granted for the year of death regardless of when the participant dies in such year. |
 

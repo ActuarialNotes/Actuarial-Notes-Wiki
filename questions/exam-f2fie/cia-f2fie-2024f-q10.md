@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Volatility
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f9b47786225eef9fb979b61a23de6b3f82c33de5c98f4b7f8f2c9822c47ade38
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-FIE, December 2024, question paper, Question 10, pp.23–24 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051 (sha256 b816daf305d6d05f4f64cb41d11432dffb18fa12a036154e366bac53ae815d17)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2024f-q10.md

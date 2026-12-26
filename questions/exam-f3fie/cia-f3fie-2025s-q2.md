@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Economic+Capital+Model
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3f0d102707e707e0001f9719146dd8fdbd8d5fac2ebd6663485dea90c485ef51
-  sources: []
+  sources:
+    - "CIA FCIA Exam 3-FIE, May 2025, question paper and Excel answer sheet (zip), Question 2, pp.4–5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201 (sha256 b4923e8318829e651fdfc1ee3dbbd38cf210053ad1f77aa70206c955ea51ef2c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3fie/cia-f3fie-2025s-q2.md

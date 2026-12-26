@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/IFRS+17
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:89ca6519b0d3f6f73366f95c0814df2e0c954392ce6e14251285379569ff2020
-  sources: []
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 27, 2024, Past Exam for Practice, Question 10, pp. 15-16, with the Question 8 set-up, pp. 11-12, sha256:c5983736676eccc4b12b97bef8e0ba41f5df6da38da3269117eef0d24193118c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2024f-q10.md

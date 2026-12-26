@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 9.75
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:68cb3b09310eae1f4a930f070c94c5c561deae508a0583bf99f4f97a7452c792
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:038e729f73d2dd310ed120099b97989d13674172b58866852b81e112de41bb89
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 5, p.11-13, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
+    - "CIA FCIA Exam 2-RET, December 2024, Excel files, answer sheet 5, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627994&fid=628051, sha256 c4f8f2db3ff5cc40711ece5030986636297b00ab107f8ca05264d8dcfdf054c6"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q5.md
@@ -30,8 +32,9 @@ This question requires you to re-use an Excel file in multiple parts of the ques
 
 You are responsible for measuring the pension obligation of a DB pension under Financial Accounting Standards Board (FASB) standard 87. You are given the following provisions regarding the pension plan:
 
-| wm | The wage multiplier | 2.50% |
+|  |  |  |
 |---|---|---|
+| wm | The wage multiplier | 2.50% |
 | N | The number of years of service | 12 |
 | S | The current annual wage | \$75,000 |
 | y | The annual discount rate | 4.50% |

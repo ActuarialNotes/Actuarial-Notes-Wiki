@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/IFRS+17
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:05f5040b67c9fc11efe297d31988a2ae88c30d80e9f01770eb97df4519cbdb44
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2975cdd20a6293ffc7470a4d26a7ccd718c4971860d2fa33a71c38ea3163c9cb
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 27, 2024, Past Exam for Practice, Question 7, pp. 9-10, sha256:c5983736676eccc4b12b97bef8e0ba41f5df6da38da3269117eef0d24193118c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045"
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 2024, Excel files, Question 7c workbook, tabs OSFI Form 20.11 and OSFI Form 20.22, sha256:2ba170818f8c6680c4f5666504766e43c5e2691fb5754aff76db8a8091ddb6b2 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628793&fid=628799"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2024f-q7.md
@@ -51,26 +53,6 @@ Assume the following as it pertains to the information given in the table:
 
 You also have access to JHI's 2023 OSFI PC1 submission; forms 20.11 and 20.22 are in the attached Excel file.
 
-## Part a (2 points)
-
-Using the Brightspace textbox to provide your responses, describe four key considerations relevant for choosing a materiality threshold for the purpose of the IFRS 17 analysis.
-
-### Explanation
-
-No answer yet. The CIA published this paper without solutions.
-
-## Part b (2 points)
-
-Using the Brightspace textbox to provide your response, propose a materiality threshold that JKI should use to determine PAA eligibility. Document any underlying assumptions you make in developing your materiality threshold.
-
-### Explanation
-
-No answer yet. The CIA published this paper without solutions.
-
-## Part c (4 points)
-
-Using the results you have proposed in (a) and (b), assess the PAA eligibility of the two groups of contracts presented above. Please use the attached Excel file to perform calculations, as needed. Please use the Brightspace textbox to clearly state whether each of the private personal auto insurance and new home warranty contracts are eligible for measurement under the PAA.
-
 20.11, CONSOLIDATED FINANCIAL STATEMENTS, STATEMENT OF FINANCIAL POSITION, LIABILITIES AND EQUITY, (\$'000)
 
 | Reference Page |  |  | Current Period | Prior Period | Opening Prior Period Restated |
@@ -78,66 +60,66 @@ Using the results you have proposed in (a) and (b), assess the PAA eligibility o
 |  | (55) |  | (01) | (03) | (05) |
 |  | LIABILITIES: |  |  |  |  |
 |  | Provisions, Accruals and Other Liabilities | 030 | 72,228.67 | 83,823.33 |  |
-|  | Liabilities held for sale | 040 | 0.00 | 0.00 |  |
+|  | Liabilities held for sale | 040 | - | - |  |
 |  | Current Tax Liabilities | 050 | 2,788.00 | 2,561.00 |  |
-|  | Encumbrances on Real Estate & Mortgage Loans | 060 | 0.00 | 0.00 |  |
-|  | Financial Instrument Derivative Liabilities | 070 | 0.00 | 0.00 |  |
-|  | Insurance Contract Liabilities |  | 0.00 | 0.00 |  |
-| 20.12/20.14 | Insurance Contract Liabilities – Excluding Segregated Funds | 150 | 0.00 | 0.00 |  |
-| 20.12/20.14 | Insurance Contract Liabilities - Segregated Fund Guarantees | 155 | 0.00 | 0.00 |  |
-| 20.12/20.14 | Insurance Contract Liabilities – Segregated Funds Net Liabilities | 160 | 0.00 | 0.00 |  |
+|  | Encumbrances on Real Estate & Mortgage Loans | 060 | - | - |  |
+|  | Financial Instrument Derivative Liabilities | 070 | - | - |  |
+|  | Insurance Contract Liabilities |  | - | - |  |
+| 20.12/20.14 | Insurance Contract Liabilities – Excluding Segregated Funds | 150 | - | - |  |
+| 20.12/20.14 | Insurance Contract Liabilities - Segregated Fund Guarantees | 155 | - | - |  |
+| 20.12/20.14 | Insurance Contract Liabilities – Segregated Funds Net Liabilities | 160 | - | - |  |
 |  | Total Insurance Contract Liabilities | 169 | 416,287.00 | 508,195.00 |  |
-|  | Reinsurance Contract Held Liabilities |  | 0.00 | 0.00 |  |
-| 20.16/20.18 | Reinsurance Contract Held Liabilities – Excluding Segregated Funds | 170 | 0.00 | 0.00 |  |
-| 20.16/20.18 | Reinsurance Contract Held Liabilities - Segregated Fund Guarantees | 175 | 0.00 | 0.00 |  |
-| 20.16/20.18 | Reinsurance Contract Held Liabilities – Segregated Funds Net Liabilities | 180 | 0.00 | 0.00 |  |
-|  | Total Reinsurance Contract Held Liabilities | 189 | 0.00 | 0.00 |  |
-|  | Trust and Banking Deposits | 080 | 0.00 | 0.00 |  |
-|  | Other Debt | 090 | 0.00 | 0.00 |  |
-|  | Defined Benefit Pension Plan | 110 | 0.00 | 0.00 |  |
-|  | Employment Benefits (not including amounts in line above) | 120 | 0.00 | 0.00 |  |
+|  | Reinsurance Contract Held Liabilities |  | - | - |  |
+| 20.16/20.18 | Reinsurance Contract Held Liabilities – Excluding Segregated Funds | 170 | - | - |  |
+| 20.16/20.18 | Reinsurance Contract Held Liabilities - Segregated Fund Guarantees | 175 | - | - |  |
+| 20.16/20.18 | Reinsurance Contract Held Liabilities – Segregated Funds Net Liabilities | 180 | - | - |  |
+|  | Total Reinsurance Contract Held Liabilities | 189 | - | - |  |
+|  | Trust and Banking Deposits | 080 | - | - |  |
+|  | Other Debt | 090 | - | - |  |
+|  | Defined Benefit Pension Plan | 110 | - | - |  |
+|  | Employment Benefits (not including amounts in line above) | 120 | - | - |  |
 |  | Subordinated Debt | 130 | 2,500.00 | 2,500.00 |  |
-|  | Preferred shares - Debt | 140 | 0.00 | 0.00 |  |
+|  | Preferred shares - Debt | 140 | - | - |  |
 |  | Deferred Tax Liabilities | 100 | 9,708.00 | 4,176.50 |  |
-|  | Investment Contract Liabilities |  | 0.00 | 0.00 |  |
-|  | Investment Contract Liabilities – Excluding Segregated Funds Net Liabilities | 190 | 0.00 | 0.00 |  |
-|  | Investment Contract Liabilities – Segregated Funds Net Liabilities | 195 | 0.00 | 0.00 |  |
-|  | Total Investment Contract Liabilities | 199 | 0.00 | 0.00 |  |
+|  | Investment Contract Liabilities |  | - | - |  |
+|  | Investment Contract Liabilities – Excluding Segregated Funds Net Liabilities | 190 | - | - |  |
+|  | Investment Contract Liabilities – Segregated Funds Net Liabilities | 195 | - | - |  |
+|  | Total Investment Contract Liabilities | 199 | - | - |  |
 |  | Liabilities before Policyholders' Liabilities | 299 | 503,511.67 | 601,255.83 |  |
-|  | Policyholders' Liabilities |  | 0.00 | 0.00 |  |
-| 20.41 | Residual Interest (Non-Stock) | 310 | 0.00 | 0.00 |  |
-|  | Participating Account | 320 | 0.00 | 0.00 |  |
-|  | Non-Participating Account (Non-Stock) | 330 | 0.00 | 0.00 |  |
-|  | Total Policyholders' Liabilities | 359 | 0.00 | 0.00 |  |
+|  | Policyholders' Liabilities |  | - | - |  |
+| 20.41 | Residual Interest (Non-Stock) | 310 | - | - |  |
+|  | Participating Account | 320 | - | - |  |
+|  | Non-Participating Account (Non-Stock) | 330 | - | - |  |
+|  | Total Policyholders' Liabilities | 359 | - | - |  |
 |  | TOTAL LIABILITIES | 399 | 503,511.67 | 601,255.83 |  |
-|  | EQUITY |  | 0.00 | 0.00 |  |
-|  | CANADIAN INSURERS ONLY: |  | 0.00 | 0.00 |  |
-|  | Policyholders' Equity |  | 0.00 | 0.00 |  |
-| 20.41 | Residual Interest (Non-Stock) | 410 | 0.00 | 0.00 |  |
-|  | Participating Account | 420 | 0.00 | 0.00 |  |
-|  | Participating Account - Accumulated OCI (Loss) | 430 | 0.00 | 0.00 |  |
-|  | Non-Participating Account | 440 | 0.00 | 0.00 |  |
-|  | Non-Participating Account - Accumulated OCI (Loss) | 450 | 0.00 | 0.00 |  |
-|  | Total Policyholders' Equity | 499 | 0.00 | 0.00 |  |
-|  | Shareholders' Equity |  | 0.00 | 0.00 |  |
+|  | EQUITY |  | - | - |  |
+|  | CANADIAN INSURERS ONLY: |  | - | - |  |
+|  | Policyholders' Equity |  | - | - |  |
+| 20.41 | Residual Interest (Non-Stock) | 410 | - | - |  |
+|  | Participating Account | 420 | - | - |  |
+|  | Participating Account - Accumulated OCI (Loss) | 430 | - | - |  |
+|  | Non-Participating Account | 440 | - | - |  |
+|  | Non-Participating Account - Accumulated OCI (Loss) | 450 | - | - |  |
+|  | Total Policyholders' Equity | 499 | - | - |  |
+|  | Shareholders' Equity |  | - | - |  |
 |  | Common Shares | 510 | 101,232.33 | 101,232.33 |  |
-|  | Preferred Shares | 520 | 0.00 | 0.00 |  |
+|  | Preferred Shares | 520 | - | - |  |
 |  | Contributed Surplus | 530 | 43,603.50 | 43,603.50 |  |
-|  | Other Capital | 540 | 0.00 | 0.00 |  |
+|  | Other Capital | 540 | - | - |  |
 |  | Retained Earnings | 550 | 37,964.33 | 61,963.00 |  |
-| 20.45 | Nuclear and Other Reserves | 560 | 0.00 | 0.00 |  |
+| 20.45 | Nuclear and Other Reserves | 560 | - | - |  |
 |  | Accumulated Other Comprehensive Income (Loss) | 570 | -3,972.50 | -17,345.50 |  |
 |  | Total Shareholders' Equity | 599 | 178,827.67 | 189,453.33 |  |
-|  | Non-controlling Interests | 620 | 0.00 | 0.00 |  |
+|  | Non-controlling Interests | 620 | - | - |  |
 |  | Total Equity | 699 | 178,827.67 | 189,453.33 |  |
 |  | TOTAL LIABILITIES AND EQUITY | 799 | 682,339.33 | 790,709.17 |  |
-|  | FOREIGN INSURERS ONLY: |  | 0.00 | 0.00 |  |
-|  | Head Office Account, Reserves & AOCI |  | 0.00 | 0.00 |  |
-|  | Head Office Account | 810 | 0.00 | 0.00 |  |
-|  | Reserves | 820 | 0.00 | 0.00 |  |
-|  | (Specify) | 830 | 0.00 | 0.00 |  |
-|  | Accumulated Other Comprehensive Income (Loss) | 840 | 0.00 | 0.00 |  |
-|  | Total Head Office Account, Reserves & AOCI | 899 | 0.00 | 0.00 |  |
+|  | FOREIGN INSURERS ONLY: |  | - | - |  |
+|  | Head Office Account, Reserves & AOCI |  | - | - |  |
+|  | Head Office Account | 810 | - | - |  |
+|  | Reserves | 820 | - | - |  |
+|  | (Specify) | 830 | - | - |  |
+|  | Accumulated Other Comprehensive Income (Loss) | 840 | - | - |  |
+|  | Total Head Office Account, Reserves & AOCI | 899 | - | - |  |
 |  | TOTAL LIABILITIES, EQUITY, HEAD OFFICE ACCOUNT, RESERVES & AOCI | 999 | 660,061.00 | 777,190.33 |  |
 
 20.22, CONSOLIDATED FINANCIAL STATEMENTS, STATEMENT OF PROFIT OR LOSS, (\$'000)
@@ -179,6 +161,26 @@ Using the results you have proposed in (a) and (b), assess the PAA eligibility o
 |  | Non-controlling Interests | 640 | 0 | 0 |
 |  | Equity Holders | 650 | 21,258 | 40,630 |
 |  | (net of Income Taxes on Discontinued Operations) | 520 |  |  |
+
+## Part a (2 points)
+
+Using the Brightspace textbox to provide your responses, describe four key considerations relevant for choosing a materiality threshold for the purpose of the IFRS 17 analysis.
+
+### Explanation
+
+No answer yet. The CIA published this paper without solutions.
+
+## Part b (2 points)
+
+Using the Brightspace textbox to provide your response, propose a materiality threshold that JKI should use to determine PAA eligibility. Document any underlying assumptions you make in developing your materiality threshold.
+
+### Explanation
+
+No answer yet. The CIA published this paper without solutions.
+
+## Part c (4 points)
+
+Using the results you have proposed in (a) and (b), assess the PAA eligibility of the two groups of contracts presented above. Please use the attached Excel file to perform calculations, as needed. Please use the Brightspace textbox to clearly state whether each of the private personal auto insurance and new home warranty contracts are eligible for measurement under the PAA.
 
 ### Explanation
 

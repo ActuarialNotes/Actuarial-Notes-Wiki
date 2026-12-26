@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Public+Equity
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:b52d0405c94850079993c2ad68bbfd945266752573e7b240f100240355fe77fe
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-FIE, December 2024, question paper, Question 2, pp.4–5 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051 (sha256 b816daf305d6d05f4f64cb41d11432dffb18fa12a036154e366bac53ae815d17)"
+    - "CIA FCIA Exam 2-FIE, December 2024, Excel files, Question 2 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628807&fid=628808 (sha256 4927af6a7f6682175061ad7aabe5476ff02551bf9e5a3960e2494b9d1c4622ca)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2024f-q2.md

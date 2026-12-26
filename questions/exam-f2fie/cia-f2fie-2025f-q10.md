@@ -1,7 +1,7 @@
 ---
 id: "cia-f2fie-2025f-q10"
 exam: "Exam F2FIE"
-topic: "IFRS 17 Discount Rates"
+topic: "IFRS 17"
 learning_objective: "Financial reporting"
 difficulty: hard
 type: multi-part
@@ -9,17 +9,18 @@ no_solution: true
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/IFRS+17+Discount+Rates
   - Concepts/IFRS+17
+  - Concepts/IFRS+17+Discount+Rates
   - Concepts/Yield+Curve
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:05f61f4957a30b252893cf78b76bc654199fee71a3a40c1e191deaac5834499f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7c996df51f0e3e35780e92a669260b237c56bf66e7429a4caaa01890b3d0e27a
+  sources:
+    - "CIA FCIA Exam 2-FIE, Fall 2025, question paper, sample solutions and Excel files (zip), Question 10, pp.18–19; sample solutions, p.15 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782 (sha256 f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q10.md

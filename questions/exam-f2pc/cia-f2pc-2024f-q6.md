@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Stochastic+Reserving
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1c67767c37e6aa332f2fa28f86378b6ed03b1d6d84fee143aa699b484cf25840
-  sources: []
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 27, 2024, Past Exam for Practice, Question 6, p. 8, sha256:c5983736676eccc4b12b97bef8e0ba41f5df6da38da3269117eef0d24193118c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2024f-q6.md

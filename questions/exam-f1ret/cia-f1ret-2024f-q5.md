@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Individual+Pension+Plan
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c58b905dfb2a01346ec169e107877ad033e555c112b576197797c0b8f5771eaf
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6cea388ef53ad3b6d54bac77199292c7e0525162f439ca49d4ddbbea5a8db382
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 5, p.10-13, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q5.md
@@ -46,8 +47,9 @@ Also consider the data about Jack:
 
 **Table 2: Employee data**
 
-| Shareholder | No |
+|  |  |
 |---|---|
+| Shareholder | No |
 | Sex | Male |
 | Date of birth | January 1, 1957 |
 | Date of hire | January 1, 2015 |
@@ -98,6 +100,12 @@ Using the attached Excel file to submit your work, perform the following tasks:
 
 **(ii)** (0.5 point) Calculate the annual unadjusted lifetime retirement benefit payable from age 65 for the periods of service before that age. Please use the attached Excel file to provide your answer.
 
+### Explanation
+
+No answer yet. The CIA published this paper without solutions.
+
+## Part b (1 point)
+
 **Table 5: Annual unadjusted LRB for age (x)**
 
 | Age (x) | The annual unadjusted lifetime retirement benefit payable from age (x) for the most recent service year |
@@ -106,12 +114,6 @@ Using the attached Excel file to submit your work, perform the following tasks:
 | 67 | |
 | 68 | |
 | 69 | |
-
-### Explanation
-
-No answer yet. The CIA published this paper without solutions.
-
-## Part b (1 point)
 
 Complete the entries of Table 5 for the annual unadjusted lifetime retirement benefit payable from age (x=66). Please use the attached Excel file to provide your answer.
 

@@ -21,7 +21,10 @@ item here when it is done, and delete the file when none is left.
 
 1. **Exam 6U**: all 14 papers are fact checked, notes stand beside the rules that have changed, and every
    concept has three questions. **In beta** (25 Dec), with U.S. sections added to 14 concept pages.
-2. **The CIA papers with solutions are all in beta.** F3FIE and F3BNK have no published solutions.
+2. **The CIA papers with solutions are all in beta.** F3BNK has published nothing. The twelve
+   papers without solutions (the 2024 ones and F3FIE's May 2025) and nine unsolved questions of solved papers
+   are in the banks as *No answer yet* (26 Dec, `no_solution: true`, 140 questions); F3FIE stays in development.
+   To give one an answer: write or transcribe it, drop the key, have another agent check it.
 
 Promoting a ladder exam (a CAS or SOA one) also gives it Concept Craft boards, whose connections need labels in
 `quiz/src/data/craftRelations.json`: run `conceptCraftVault.test.ts` before the promotion is committed.

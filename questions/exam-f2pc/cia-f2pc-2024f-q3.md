@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Professional+Responsibilities+of+the+Actuary
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:be05ca2a405a54806f872c6597662587a9b65e3d64d1551c3541a34d9100e0e1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:28442a78f41b6a50a4827f8180c527281d156f5611c6eadbf374d05b6b9a3b7c
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 27, 2024, Past Exam for Practice, Question 3, p. 5, with the set-ups of Questions 1 and 2, pp. 2-3, sha256:c5983736676eccc4b12b97bef8e0ba41f5df6da38da3269117eef0d24193118c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2024f-q3.md
@@ -49,6 +50,17 @@ In validating the data, you discover that one claim was missed from the aggregat
 One of your colleagues prepared cumulative paid and reported loss triangles, as well as cumulative closed and reported count triangles for the TPL-BI and COLL coverages based on the original data; these triangles can be found in the attached Excel file.
 
 Furthermore, using the data on the missing claim provided by the claims team in the table above, your colleague adjusted the cumulative triangles to reflect the missing claim; these triangles can be found in the same tabs as the unadjusted cumulative triangles, but are located to the right of the unadjusted triangles and are labelled as "ADJUSTED FOR MISSING CLAIM".
+
+The pricing team also provided you with the following rate-change information for Nova Scotia.
+
+| Coverage | Rate Change | Effective Date |
+|---|---|---|
+| TPL-BI | 15% | 1-Jan-20 |
+| COLL | -5% | 1-Jan-20 |
+| TPL-BI | -12% | 1-Jul-22 |
+| COLL | 2% | 1-Jul-22 |
+| TPL-BI | -5% | 1-Jul-23 |
+| COLL | 3% | 1-Jul-23 |
 
 Your role as a senior member of ABC's reserving team is not to conduct all the quantitative analysis but instead to direct other members of your team, respond to their questions, and then conduct a quality-control review of their work. In this capacity, consider all the data available (including additional data provided for question 2), the characteristics of the coverages, and the investigative testing of the available data.
 

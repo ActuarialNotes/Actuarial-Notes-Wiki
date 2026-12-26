@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Regulatory+Capital
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a708507a7723ccf0de370b89cc74a675d1a7d5947e6ad7c648f273d6a4f5922f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:afa8e323f34f3b89c275613212157338db0b4666105bbabd17f636bc68d2c806
+  sources:
+    - "CIA FCIA Exam 2-GB, November 2024 paper, Question 2, p.4-6, sha256:95e69ba58ee1ab138759855ba448696c8bfe4f502b40bc95c0d34c4f75f167bd — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019"
+    - "CIA FCIA Exam 2-GB, November 2024 Excel answer sheets, Question 2, sha256:74a47ca1fc1e304ed8ed8c58817ec6d09d360967c360a77caca4d9e1189513ef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627981&fid=628061"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2024f-q2.md
@@ -60,19 +62,6 @@ You are also given the following financial information as at December 31, 2023, 
 ## Part a (2 points)
 
 Calculate Alpha's embedded value at December 31, 2023. Please use the attached Excel file to provide your response.
-
-| EHC | Dental | Total |
-|---|---|---|
-| 5,000 | 6,000 |  |
-| \$8,000,000.00 | \$6,000,000.00 | \$14,000,000.00 |
-|  |  | \$700,000.00 |
-|  |  | \$150,000.00 |
-|  |  | \$100,000.00 |
-|  |  | -\$50,000.00 |
-|  |  | -\$100,000.00 |
-|  |  | \$200,000.00 |
-| 6% | 5% |  |
-|  |  | 3% |
 
 ### Explanation
 

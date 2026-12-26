@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Plan+Design
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:91f69681c7df95bb68793f0c802814e6ecf04fbb86708179761673d9ee1f1301
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 3, p.6-7, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q3.md

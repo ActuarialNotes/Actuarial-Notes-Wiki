@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Pension+Accounting
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:adaa74364f701771cc0456003212249b0d3f535b2a603aef90eef73d037f90a1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b9abcb84e57b30bbe5c441c6f8b03ae98bc055423eb4e0ee4a4efe291b8e72ce
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 1, p.2-4, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
+    - "CIA FCIA Exam 2-RET, December 2024, Excel files, answer sheet 1, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627994&fid=628051, sha256 c4f8f2db3ff5cc40711ece5030986636297b00ab107f8ca05264d8dcfdf054c6"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q1.md
@@ -72,9 +74,8 @@ No answer yet. The CIA published this paper without solutions.
 
 You are valuing a final-average pension scheme. You have gathered the following information from the most recent actuarial valuation:
 
-| | |
-|---|---|
 | PV of relevant actuarial terms | (in \$000) |
+|---|---|
 | Present value of the benefits for pensioners and deferred pensioners | 1,650 |
 | Present value of past service benefits for all in-service members allowing for future salary increases | 3,700 |
 | Present value of future service benefits for all in-service members allowing for future salary increases | 8,000 |

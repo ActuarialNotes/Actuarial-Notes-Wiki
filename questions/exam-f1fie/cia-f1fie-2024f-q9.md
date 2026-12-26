@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Expected+Credit+Loss
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:6b8ae60d6f44eac8e13c26faf2d60a1639c38a83150a753c2e56c2e99febf1cf
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0fc71bd9811eb537ed2be37f103454cc164a7f9750f00bc7cc0aced397c9f922
+  sources:
+    - "CIA FCIA Exam 1-FIE, October 2024, question paper, Question 9, pp.15–16 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617000&fid=617001 (sha256 dfe0d448a7811e409ba23965761defdd9d045772c54b49c396f88f41dc4713c6)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2024f-q9.md
@@ -100,8 +101,6 @@ III. The option value (at time 0)
 IV. The bond price (at time 0)
 
 V. The credit spread
-
--(YTM )(T )
 
 ![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1fie-2024f-q9-1.png)
 

@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Hedging
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:f741f22ce642f3d7343d52c83d3b593abaf89db621ac498f8288aea80e3bed00
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-FIE, Spring 2025, question paper, sample solutions and Excel files (zip), Question 5, pp.9–10; sample solutions, p.9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022 (sha256 dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q5.md

@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Investment+Strategy
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6cb7814648232a7ca5115eba9e2814d32abed4c8da4da2a71b6618404bcce206
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 10, p.24-25, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q10.md

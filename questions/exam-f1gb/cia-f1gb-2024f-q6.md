@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Disability+Management
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a472c3c259e9ec8b718ccaa625c54d4371f49955025ee340e296620d687e991e
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-GB, September 2024 paper, Question 6, p.10-11, sha256:76fd23323cbe300f40d15f613ba8fb0a9e3150d87ea51c28e8f54d3738a2f7c1 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2024f-q6.md

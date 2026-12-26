@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Mortality
 points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:23b3a604d78d31059bb4df094e92c15bcdf6aa7f74e00c477281630aef359fd1
-  sources: []
+  sources:
+    - "CIA ACIA Capstone Exam, September 2024 paper, Question 5, p.14, sha256:3f18b295e34b1604533198a9a5321f30f2cc09a7a63616e0ded87acd9ade16ca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616952&fid=616953"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2024f-q5.md

@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Risk+Measure
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:dff4a2699e8fce0761d61482dedda343d8bdfc19ce8da95255299b595d19f8ea
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2ec5b9f54904c956b4d60d10016347ba9c475a0e5a0803d14af232c8b02010b0
+  sources:
+    - "CIA FCIA Exam 3-FIE, May 2025, question paper and Excel answer sheet (zip), Question 1, pp.2–3 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201 (sha256 b4923e8318829e651fdfc1ee3dbbd38cf210053ad1f77aa70206c955ea51ef2c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3fie/cia-f3fie-2025s-q1.md
@@ -101,20 +102,22 @@ The economic capital of credit risk is set as value at risk (VaR) at 99.5% confi
 
 Update the numbers in the above table. Show all work. Please use the "F3FIE 1b" tab in the Excel sheet to provide your answer.
 
-| Scenario | Portfolio Loss | The positive numbers are losses. |
-|---|---|---|
-| 1 | 53 |  |
-| 2 | -501 |  |
-| 3 | -2476 |  |
-| 4 | -1350 |  |
-| 5 | 3441 |  |
-| 6 | 2651 |  |
-| 7 | 3844 |  |
-| 8 | -2855 |  |
-| 9 | -529 |  |
-| 10 | 6 |  |
+| Scenario | Portfolio Loss |
+|---|---|
+| 1 | 53 |
+| 2 | -501 |
+| 3 | -2476 |
+| 4 | -1350 |
+| 5 | 3441 |
+| 6 | 2651 |
+| 7 | 3844 |
+| 8 | -2855 |
+| 9 | -529 |
+| 10 | 6 |
 
 *The first 10 of the 10,000 rows on the CIA's worksheet.*
+
+The positive numbers are losses.
 
 ### Explanation
 

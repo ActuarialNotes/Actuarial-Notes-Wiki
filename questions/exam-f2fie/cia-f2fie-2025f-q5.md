@@ -16,12 +16,13 @@ wiki_link:
   - Concepts/Business+Ethics
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8d88fb1453c058a505869078bf552977041170c282145d20c94770c6b49b169e
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-FIE, Fall 2025, question paper, sample solutions and Excel files (zip), Question 5, p.10; sample solutions, p.10 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782 (sha256 f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q5.md

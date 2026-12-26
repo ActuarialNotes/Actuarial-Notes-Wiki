@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Experience+Rating
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:adc8179834c47e4abddf168f2b3968b4af4e99a6e89596e83f5a73e8a6a10de7
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-GB, November 2024 paper, Question 5, p.12-13, sha256:95e69ba58ee1ab138759855ba448696c8bfe4f502b40bc95c0d34c4f75f167bd — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019"
+    - "CIA FCIA Exam 2-GB, November 2024 Excel answer sheets, Question 5, sha256:74a47ca1fc1e304ed8ed8c58817ec6d09d360967c360a77caca4d9e1189513ef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627981&fid=628061"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2024f-q5.md

@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Credibility
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:921977e720d8006466e1905fce6b1747f1e17553ec03959a03a53edb0b2b91f0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:dae0c68acf525b26f88870f813e2c2eefca8ac79b65bf0133e337f2cfdd5073c
+  sources:
+    - "CIA FCIA Exam 2-GB, November 2024 paper, Question 4, p.10-11, sha256:95e69ba58ee1ab138759855ba448696c8bfe4f502b40bc95c0d34c4f75f167bd — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019"
+    - "CIA FCIA Exam 2-GB, November 2024 Excel answer sheets, Question 4, sha256:74a47ca1fc1e304ed8ed8c58817ec6d09d360967c360a77caca4d9e1189513ef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627981&fid=628061"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2024f-q4.md
@@ -35,7 +37,9 @@ You are given the following information, which is also available in the attached
 | 2021 | 4,200 | 9,000 |
 | 2022 | 4,800 | 10,000 |
 | 2023 | 4,000 | 10,500 |
+
 | Year | Nb of terminations before 24 months | Nb of terminations after 24 months |
+|---|---|---|
 | 2021 | 1,900 | 1,900 |
 | 2022 | 2,200 | 1,850 |
 | 2023 | 1,900 | 2,300 |
@@ -51,6 +55,8 @@ The expected annual termination rates, which are also available in the attached 
 The average age of disabled insureds was 44 in 2021 and 45 in both 2022 and 2023. Half of the disabled insureds and half of the terminations were men.
 
 Separately for men and women, the threshold for full credibility K is 1,000 terminations for disabilities &lt;24 months, and 1,500 terminations for disabilities >24 months.
+
+![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2gb-2024f-q4-1.png)
 
 ## Part a (3 points)
 

@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Disability+Income+Insurance
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e0c0d3915f992b89803460d057826f4b9df722d01c7536efbfde87f4905d0ddc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:25acf3841a9c3b1c385915293fb762f9920499cbf6e1d2af9c4cdd64481ce3e9
+  sources:
+    - "CIA FCIA Exam 2-GB, November 2024 paper, Question 6, p.14-16, sha256:95e69ba58ee1ab138759855ba448696c8bfe4f502b40bc95c0d34c4f75f167bd — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019"
+    - "CIA FCIA Exam 2-GB, November 2024 Excel answer sheets, Question 6, sha256:74a47ca1fc1e304ed8ed8c58817ec6d09d360967c360a77caca4d9e1189513ef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627981&fid=628061"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2024f-q6.md
@@ -72,12 +74,12 @@ Epsilon has also received a request to quote on a new group with one (1) year of
 | Group specifications | Group life | Group long-term disability |
 |---|---|---|
 | Benefit amount | 2 X Salary | 75% of pre-disability monthly salary |
-| Total covered lives | 6,649 | |
-| Female covered lives | 2,089 | |
-| Average salary | \$55,000 | |
-| Age demographics (% covered lives) | Age 37: 50% Age 48: 50% | |
+| Total covered lives | 6,649 | 6,649 |
+| Female covered lives | 2,089 | 2,089 |
+| Average salary | \$55,000 | \$55,000 |
+| Age demographics (% covered lives) | Age 37: 50% Age 48: 50% | Age 37: 50% Age 48: 50% |
 | Expenses (% of manual claim rate) | 10% | 35% |
-| Profit charge | 1.5% | |
+| Profit charge | 1.5% | 1.5% |
 
 Using the attached Excel file to provide your response, calculate the total annual gross premiums as well as the average monthly group life and group long-term disability premium rates (to three decimal places) based on the manual rate table and group specifications provided above. Show your work.
 

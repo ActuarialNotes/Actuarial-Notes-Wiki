@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Investment+Benchmark
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:559043b26a890491009f89653b628b049bd29838b13a547951ce3ef9df144afb
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-FIE, December 2024, question paper, Question 4, pp.10–11 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051 (sha256 b816daf305d6d05f4f64cb41d11432dffb18fa12a036154e366bac53ae815d17)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2024f-q4.md

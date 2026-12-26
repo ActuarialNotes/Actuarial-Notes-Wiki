@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Reinsurance+Contracts+Held
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:62fdf5f3651cf987548d6b6efcbbfd87f54d93c273d32b949553568eaf4fba70
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2ceec003cdb4d5140fad2cf982b228670cdcb47f7c418940b5ca1fe8cbdbe227
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 27, 2024, Past Exam for Practice, Question 9, pp. 13-14, with the Question 8 set-up, pp. 11-12, sha256:c5983736676eccc4b12b97bef8e0ba41f5df6da38da3269117eef0d24193118c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045"
+    - "Canadian Institute of Actuaries, Exam FCIA-2: Property and casualty insurance, November 2024, Excel files, Question 9a workbook, tab F2PC Q9ai Data, sha256:2ba170818f8c6680c4f5666504766e43c5e2691fb5754aff76db8a8091ddb6b2 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628793&fid=628799"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2pc/cia-f2pc-2024f-q9.md
@@ -95,13 +97,6 @@ You decide to use the cost-of-capital approach to calculate the RA. You are give
 **(i)** (3 points) Using the cost-of-capital approach, calculate the RA for the 2023 unit of account of marine reinsurance issued contracts. (Put another way, do not consider RA aggregation at the entity level.) Show all major steps in your work and briefly describe key assumptions and decisions. Use the attached Excel file to provide your response.
 
 **(ii)** (2 points) Using the Brightspace textbox to provide your response, write a memo for the appointed actuary (approximately 200 words) wherein you outline possible steps NEW could follow to aggregate its RA for reporting purposes.
-
-| Esimate of Capital Allocation |  |
-|---|---|
-| Underwriting Risk | 45% |
-| Reserve Risk | 30% |
-| Investment Risk | 20% |
-| Operational Risk | 5% |
 
 ### Explanation
 

@@ -853,7 +853,7 @@ there from what is published.
 | 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | **F1PC, F2PC and F3PC → beta** (24 Dec): 25 concept pages, 91 of the vault's own questions, 250 borrowed. A second agent's check verifies a CIA question carrying our own text (maintainer, 24 Dec). **F1ILA, F2ILA and F3ILA → beta** (24 Dec): 39, 36 and 45 of the vault's own questions, 28, 61 and 90 borrowed. **F1GB → beta** (24 Dec): 45 own and 46 borrowed. **F2GB and F3GB → beta** (24 Dec): 42 and 31 own, 16 and 53 borrowed. **F3RET → beta** (25 Dec): 47 own and 67 borrowed. **F1RET → beta** (25 Dec): 123 own and 58 borrowed. A second agent read each error note. **F2RET → beta** (25 Dec): 68 own and 51 borrowed. **F1FIE → beta** (25 Dec): 50 own and 102 borrowed. **F2FIE → beta** (25 Dec): 83 own and 147 borrowed. **The Capstone → beta** (25 Dec): 223 own and 460 borrowed |
 
 **Staying in development (25):** the SOA's nine non-exam requirements, COP, 6T, the 12 CIA modules,
-F3FIE and F3BNK. They have no published questions with solutions, no exam to sit, or (6T) papers only
+F3FIE and F3BNK. (F3FIE has a bank, its May 2025 paper, all *No answer yet*.) They have no published questions with solutions, no exam to sit, or (6T) papers only
 in Chinese.
 
 The rules in §1.2 and Phase Q hold: nothing a publisher printed is retyped, no question is served

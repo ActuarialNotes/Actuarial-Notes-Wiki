@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Embedded+Option
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9b1849ecfd53921c4117da0a87f8adbad5a85851ca9d443fbc50a93a8a671fc5
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-ILA, November 2024, exam paper, Question 5, p.14-15, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617032&fid=617033, sha256 58651797607049a9d999192f55607e207393d83d11412a12044c3a67d582d3ba"
+    - "CIA FCIA Exam 2-ILA, November 2024, Excel files, answer sheet 5a, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628787&fid=628788, sha256 d5d3edc4c9ff2852990a718fe274fa78ecd007d4ce774be893edc581f7fa052f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2024f-q5.md

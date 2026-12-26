@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Defined+Benefit+Plan
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:be84522f68611bb350c213f1919509f4c92911b9ad8f1ded7aebe0f2ce756d49
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 2, p.4-5, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q2.md

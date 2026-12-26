@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Health+Care+Insurance
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d91fc1014980d7bd35acfe69ea1cec412504a4d105c97e6539337bf243042dd2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:aecba8dc1a0fdafbbd86c7247c3da9a6ca5ede76ce5205cea1197122a35fc7f3
+  sources:
+    - "CIA FCIA Exam 1-GB, September 2024 paper, Question 11, p.19, sha256:76fd23323cbe300f40d15f613ba8fb0a9e3150d87ea51c28e8f54d3738a2f7c1 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2024f-q11.md
@@ -31,11 +32,11 @@ During a virtual roundtable discussion with the leadership team of Company LMN, 
 
 - Statement by the Finance Director:
 
-"I believe both the UK's NHS and Canada's health-care system offer universal health coverage to all residents, with no direct charges at the point of service for hospital inpatient care and physician services."
+  "I believe both the UK's NHS and Canada's health-care system offer universal health coverage to all residents, with no direct charges at the point of service for hospital inpatient care and physician services."
 
 - Statement by the Marketing Manager:
 
-"From what I've read, in both the UK and Canada, prescription drugs are entirely covered by the public health-care system, and residents don't have to pay any copayments for them."
+  "From what I've read, in both the UK and Canada, prescription drugs are entirely covered by the public health-care system, and residents don't have to pay any copayments for them."
 
 ## Part a (2 points)
 

@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Underwriting
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8658afe4d0642c97282ecac78eff477081faeecef380190d6eedbff1e650d417
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-ILA, November 2024, exam paper, Question 11, p.26-27, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617032&fid=617033, sha256 58651797607049a9d999192f55607e207393d83d11412a12044c3a67d582d3ba"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2024f-q11.md

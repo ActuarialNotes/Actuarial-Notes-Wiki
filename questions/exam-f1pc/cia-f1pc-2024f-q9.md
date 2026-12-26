@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Rating+Variable
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f8d6b7997a9df797976263451837aed36938910aaa8cb46f21448ce79c3c0629
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6c9b384766a36fe271fccc8c79a8153e2baff70158a111c8fc81460852892b9b
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-1: Property and casualty insurance, October 2, 2024, Past Exam for Practice, Question 9, pp. 18-19, sha256:48967e5b236a878be19ddb07ce0253a2d253f7c4f909afbd9f5399b7208be404 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616994&fid=616995"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2024f-q9.md
@@ -74,6 +75,12 @@ I remember from the other day that you mentioned to me that I should develop and
 
 Briefly respond to Julie's email, clearly stating whether or not you believe her suggestion is appropriate in this situation and explaining why.
 
+### Explanation
+
+No answer yet. The CIA published this paper without solutions.
+
+## Part e (1 point)
+
 After receiving the data, you build the following two GLMs:
 
 | GLM 1 | GLM 2 |
@@ -83,12 +90,6 @@ After receiving the data, you build the following two GLMs:
 | - Factor 3: The age of the home | |
 
 After you have built both models, you ask Julie to help you evaluate the model fit to choose between the models.
-
-### Explanation
-
-No answer yet. The CIA published this paper without solutions.
-
-## Part e (1 point)
 
 Evaluate each of the following statements with respect to deviance as a measure of model fit. Explain whether the statement is correct or the conditions under which it is correct:
 

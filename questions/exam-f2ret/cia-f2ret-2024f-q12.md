@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/CIA+Rules+of+Professional+Conduct
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a46137914f0d3a9abf8f3f6328bf3c03cfd2f0de9e2e5dc55b79c9daed549651
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 12, p.27-28, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q12.md

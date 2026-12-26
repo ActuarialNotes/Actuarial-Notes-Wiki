@@ -1,7 +1,7 @@
 ---
 id: "cia-f1fie-2024f-q6"
 exam: "Exam F1FIE"
-topic: "Guaranteed Minimum Accumulation Benefit"
+topic: "Equity-Linked Insurance"
 learning_objective: "Guaranteed investment products and annuities"
 difficulty: hard
 type: multi-part
@@ -9,18 +9,20 @@ no_solution: true
 year: 2024
 session: Fall
 wiki_link:
-  - Concepts/Guaranteed+Minimum+Accumulation+Benefit
+  - Concepts/Equity-Linked+Insurance
+  - Concepts/Guaranteed+Minimum+Maturity+Benefit
   - Concepts/Dynamic+Hedging
   - Concepts/Option+Greeks
   - Concepts/Black-Scholes+Model
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9d95065cb83198ac7de24aebf4dde28f3ca8064b995b53919fa1340211c97d28
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:fc633c3086db59dc11e83b229707521a251882ac840ac0deba73e1f16f94ffd5
+  sources:
+    - "CIA FCIA Exam 1-FIE, October 2024, question paper, Question 6, p.10 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617000&fid=617001 (sha256 dfe0d448a7811e409ba23965761defdd9d045772c54b49c396f88f41dc4713c6)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2024f-q6.md

@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Economic+Capital+Model
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7b1fad0967c65527bd366719c0c2646117e0d6490725d722e5d88992ffa715a0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:deb85f80616548fdca05d908af00458d0c830e519b33ced1943da56bb4400341
+  sources:
+    - "CIA FCIA Exam 3-FIE, May 2025, question paper and Excel answer sheet (zip), Question 4, pp.8–9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201 (sha256 b4923e8318829e651fdfc1ee3dbbd38cf210053ad1f77aa70206c955ea51ef2c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3fie/cia-f3fie-2025s-q4.md
@@ -74,20 +75,7 @@ Before allocating the total capital to each product line, you are given the foll
 
 Use the set of simulations in tab "F3FIE 4a" of the Excel sheet to complete this table. Please use the "F3FIE 4a" tab in the Excel sheet to provide your answer.
 
-| Simulation | A | B | C | D | E | Total |
-|---|---|---|---|---|---|---|
-| 1 | 68 | 1 | 0 | 0 | 0 | 69 |
-| 2 | 54 | 2 | 0 | 11 | 0 | 67 |
-| 3 | 104 | 5 | 1 | 22 | 0 | 132 |
-| 4 | 157 | 5 | 1 | 32 | 0 | 195 |
-| 5 | 162 | 6 | 1 | 56 | 0 | 225 |
-| 6 | 217 | 8 | 1 | 95 | 0 | 321 |
-| 7 | 150 | 12 | 2 | 64 | 0 | 228 |
-| 8 | 196 | 15 | 1 | 91 | 0 | 303 |
-| 9 | 255 | 10 | 2 | 161 | 0 | 428 |
-| 10 | 207 | 16 | 2 | 145 | 0 | 370 |
-
-*The first 10 of the 10,000 rows on the CIA's worksheet.*
+*All 10,000 rows are on the CIA's worksheet.*
 
 ### Explanation
 

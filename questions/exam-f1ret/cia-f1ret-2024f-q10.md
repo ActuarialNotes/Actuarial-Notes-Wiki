@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Defined+Benefit+Plan
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b64eae05e927987f40cb319a2bd297cac1bed2b10cd33437a5fd8520fd5ed531
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7d0bef5aa6d12efea81c5d8b34d9fdd95c081cfe205e9be0c99b1c5549ccb975
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 10, p.22, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q10.md
@@ -38,7 +39,7 @@ Your client sponsors a non-contributory pension plan with the following actuaria
 | Pre-retirement deaths or termination | None |
 | Salary increase | None |
 | Actuarial cost method | Entry age normal |
-| | 11.25 |
+| ![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f1ret-2024f-q10-1.png) | 11.25 |
 
 Consider the following participants to the pension plan:
 

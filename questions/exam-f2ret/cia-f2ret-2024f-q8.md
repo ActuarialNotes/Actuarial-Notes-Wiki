@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Performance+Measurement
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ec8f3058c4903674dda77bee2f316662efdd686b962a49bb5e0892672612f20a
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 8, p.20-21, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
+    - "CIA FCIA Exam 2-RET, December 2024, Excel files, answer sheet 8b, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=627994&fid=628051, sha256 c4f8f2db3ff5cc40711ece5030986636297b00ab107f8ca05264d8dcfdf054c6"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q8.md

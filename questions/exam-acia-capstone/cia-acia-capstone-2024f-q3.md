@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Censoring
 points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:2648c53f03ea5eb1fd24f47d7e87912e56103b6a8f809b821f9d43e04b74b298
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f737c9ed93dd691213fae4ee66200d9482d5bc7cac960e7036bb69e3414440ba
+  sources:
+    - "CIA ACIA Capstone Exam, September 2024 paper, Question 3, p.9-10, sha256:3f18b295e34b1604533198a9a5321f30f2cc09a7a63616e0ded87acd9ade16ca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616952&fid=616953"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2024f-q3.md
@@ -64,9 +65,7 @@ If a participant enrolls after the study starts, their maximum follow-up time is
 
 Using this small database, Carlos asks you to calculate the Kaplan-Meier estimator for the survival function. Enter your calculations in the spreadsheet "Kaplan-Meier." You should treat the problem as though it were in discrete time, with events happening only at endpoints of intervals. Then, use this estimator to calculate the single gross premium for the following product:
 
-- Five-year deferred 15-year term annuity due with no select period sold to a 40-
-
-year-old person living in a region where the index is $Q= 120$.
+- Five-year deferred 15-year term annuity due with no select period sold to a 40-year-old person living in a region where the index is $Q= 120$.
 
 - The annuity benefit is \$1,000 per year for the first five years and then increases to \$4,000 per year for the next 10 years.
 

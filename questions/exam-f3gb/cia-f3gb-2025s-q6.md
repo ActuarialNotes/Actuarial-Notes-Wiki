@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Risk+Adjustment+for+Non-Financial+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:234fbea0cb349836eae0f8875dabc6b3d464c6e6844df12623cf32d9774674fb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f19b26ddba14ddc96beb49d5e9d4860b0994931dd37eecc2ab34b0f3569072f0
+  sources:
+    - "CIA FCIA Exam 3-GB, April 2025 download (exam PDF p.12, sample solutions p.12, answer sheet tab \"F3GB Q6 Termination rates\"), sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q6.md
@@ -43,6 +44,8 @@ Historically, Gamma has used its own termination rate table (based on its entire
 | 10 | 0.443% | 0.481% |
 | 11 | 0.419% | 0.455% |
 | 12 | 0.396% | 0.431% |
+
+\*The disability month takes the elimination period into account (i.e., month 1 is the first month after the elimination period)
 
 ## Part a (2 points)
 

@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Scenario+Analysis
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3bf72e74ced7ba9c5ace7824ccd8f14fae84026a61f0ccaa3a2babd6388f3a92
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:57fe7fe06d921856f65aac28a305257049710faf01bd0399159ec39585a6f56b
+  sources:
+    - "CIA FCIA Exam 3-FIE, May 2025, question paper and Excel answer sheet (zip), Question 5, pp.10–11 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201 (sha256 b4923e8318829e651fdfc1ee3dbbd38cf210053ad1f77aa70206c955ea51ef2c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3fie/cia-f3fie-2025s-q5.md
@@ -55,22 +56,6 @@ Key rate durations as of March 31 (last quarter)
 
 Evaluate whether the Redington immunization was implemented in the last quarter. Please use the "F3FIE 5a" tab in the Excel sheet to provide your answer.
 
-| 3 months | 6 months | 1 year | 2 years | 3 years | 5 years | 7 years | 10 years | 20 years | 30 years |
-|---|---|---|---|---|---|---|---|---|---|
-| 3.01% | 3.05% | 3.09% | 3.16% | 3.29% | 3.35% | 3.73% | 4.74% | 5.01% | 5.08% |
-
-Term structure of interest rates as of June 30th (Now)
-
-| 3 months | 6 months | 1 year | 2 years | 3 years | 5 years | 7 years | 10 years | 20 years | 30 years |
-|---|---|---|---|---|---|---|---|---|---|
-| 4.01% | 3.97% | 3.85% | 3.72% | 3.63% | 3.56% | 3.72% | 3.81% | 3.75% | 3.67% |
-
-| Key rate durations as of March 31st (Last Quarter) |  |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|---|
-|  | 3 months | 6 months | 1 year | 2 years | 3 years | 5 years | 7 years | 10 years | 20 years | 30 years |
-| Key Rate Duration (Assets) | 0.05 | 0.35 | 0.82 | 1.67 | 1.84 | 1.42 | 2.85 | 2.81 | 2.24 | -3.21 |
-| Key Rate Duration (Liabilities) | -0.06 | -0.21 | -0.82 | -0.67 | -0.84 | 1.72 | 2.85 | 3.73 | 3.64 | 4.21 |
-
 ### Explanation
 
 No answer yet. The CIA published this paper without solutions.
@@ -94,18 +79,6 @@ To gain a deeper understanding of the dynamics between assets and liabilities, y
 - All the assets are invested in fixed-income securities.
 
 Identify which type of term structure each scenario is and analyze its impact on surplus. Please use the "F3FIE 5c" tab in the Excel sheet to provide your answer.
-
-| 1 | 4.01% | 3.97% | 3.85% | 3.72% | 3.63% | 3.56% | 3.72% | 3.81% | 3.75% | 3.67% |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 4.62% | 4.53% | 4.32% | 4.06% | 3.84% | 3.69% | 3.72% | 3.69% | 3.62% | 3.13% |
-| 3 | 5.17% | 4.92% | 4.74% | 4.54% | 4.20% | 3.51% | 3.70% | 3.22% | 3.15% | 2.73% |
-| 4 | 3.51% | 3.55% | 3.59% | 3.66% | 3.79% | 3.85% | 4.23% | 5.24% | 5.51% | 5.58% |
-| 5 | 4.01% | 4.05% | 4.09% | 4.16% | 4.29% | 4.35% | 4.73% | 5.74% | 6.01% | 6.08% |
-| 6 | 2.51% | 2.55% | 2.59% | 2.66% | 2.79% | 2.85% | 3.23% | 4.24% | 4.51% | 4.58% |
-| 7 | 2.01% | 2.05% | 2.09% | 2.16% | 2.29% | 2.35% | 2.73% | 3.74% | 4.01% | 4.08% |
-| 8 | 3.07% | 3.13% | 3.16% | 3.25% | 3.38% | 3.43% | 3.72% | 4.17% | 4.12% | 3.78% |
-| 9 | 3.10% | 3.13% | 3.17% | 3.25% | 3.38% | 3.41% | 3.72% | 3.87% | 3.51% | 3.01% |
-| 10 | 3.08% | 3.12% | 3.15% | 3.23% | 3.35% | 3.45% | 3.70% | 3.19% | 3.12% | 2.63% |
 
 ### Explanation
 

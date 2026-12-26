@@ -94,12 +94,12 @@
   ]
  },
  "10": {
-  "topic": "IFRS 17 Discount Rates",
+  "topic": "IFRS 17",
   "learning_objective": "Financial reporting",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/IFRS 17 Discount Rates",
    "Concepts/IFRS 17",
+   "Concepts/IFRS 17 Discount Rates",
    "Concepts/Yield Curve"
   ]
  },

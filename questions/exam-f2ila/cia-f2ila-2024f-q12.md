@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Pricing
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:1924f33c6200bbe15b8e1bbcba43cb573b0906f668afb94b1eb2350b9ec86b72
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cf1778095806447d195214f0bc01bb5ef6651bf43060f9214ffd379d9d33c700
+  sources:
+    - "CIA FCIA Exam 2-ILA, November 2024, exam paper, Question 12, p.28-29, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617032&fid=617033, sha256 58651797607049a9d999192f55607e207393d83d11412a12044c3a67d582d3ba"
+    - "CIA FCIA Exam 2-ILA, November 2024, Excel files, answer sheet 12a, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=628787&fid=628788, sha256 d5d3edc4c9ff2852990a718fe274fa78ecd007d4ce774be893edc581f7fa052f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2024f-q12.md
@@ -52,7 +54,9 @@ You are given the quotation offered by Happy Re:
 | 60% | 50% (first year) |
 | | 10% (afterwards) |
 
-Note: The expense allowance is expressed as a percentage of the reinsurance premium. Based on the cash-flow projection, your associate estimates the following reinsurance cash-flow projection:
+Note: The expense allowance is expressed as a percentage of the reinsurance premium.
+
+Based on the cash-flow projection, your associate estimates the following reinsurance cash-flow projection:
 
 | Year | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|

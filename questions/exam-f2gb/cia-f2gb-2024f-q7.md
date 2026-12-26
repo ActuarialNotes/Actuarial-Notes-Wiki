@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Refund+Accounting
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d82c8a44fa4d59163d771dca5319e06a1db2d7a82de38042f29a1b4a85764a73
-  sources: []
+  sources:
+    - "CIA FCIA Exam 2-GB, November 2024 paper, Question 7, p.17-19, sha256:95e69ba58ee1ab138759855ba448696c8bfe4f502b40bc95c0d34c4f75f167bd — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2024f-q7.md

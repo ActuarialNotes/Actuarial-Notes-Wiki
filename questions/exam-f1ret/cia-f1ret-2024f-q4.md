@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Decumulation
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:23de289636aa753f04dcefe9b867e83e3c5d92cf6433192b17f62ce693d6125f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c7421ec83112c74f87f2cd643ab9afa6d3cc7553c8947152f219c40a5b50de91
+  sources:
+    - "CIA FCIA Exam 1-RET, September 2024, exam paper, Question 4, p.8-9, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983, sha256 73019b8f6585fd683b7d4376813da9a523f93315032f237f0e99ac69f03c466f"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2024f-q4.md
@@ -77,8 +78,9 @@ Assume the following financial information:
 
 **Table 1: Financial information**
 
-| The investment strategy of the RRIF | Real estate |
+|  |  |
 |---|---|
+| The investment strategy of the RRIF | Real estate |
 | Fund value at the beginning of 2023 (01/01/2023) | \$500,000.00 |
 | The annual rate of property value appreciation plus income from real estate investment rate (%) | 5% |
 | Factors for the minimum annual withdrawals | Per Income Tax Act |

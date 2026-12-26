@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Data+Quality
 points: 4
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:ed18d189bf13d46d45dd85b140bd959db087bcce41a0e6f6c2151314babf72bc
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-ILA, September 2024, exam paper, Question 11, p.19, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616988&fid=616989, sha256 1cf1387a76d13abb594a4b8cf454df34c1d8998fe1c4083d436f765b85981e5d"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2024f-q11.md

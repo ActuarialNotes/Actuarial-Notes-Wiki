@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Adverse+Selection
 points: 12
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:1ee4564bb9b7183c639ff75f904c010891ec961e6ee182d328dfe0a88a66d227
-  sources: []
+  sources:
+    - "Canadian Institute of Actuaries, Exam FCIA-1: Property and casualty insurance, October 2, 2024, Past Exam for Practice, Question 3, pp. 7-8, with the Question 1 set-up, pp. 2-3, sha256:48967e5b236a878be19ddb07ce0253a2d253f7c4f909afbd9f5399b7208be404 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616994&fid=616995"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2024f-q3.md

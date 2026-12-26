@@ -438,7 +438,7 @@ def _own_and_rest(blocks: list, margin: float) -> tuple[list, list]:
     while cut < len(blocks):
         b, before = blocks[cut], blocks[cut - 1]
         runs_on = not re.search(r"[.?!:]\W*$", before.md) and re.match(r"[a-z(“]", _bare(b))
-        if b.kind == "text" and not b.marker and b.x0 <= margin + 8 and not runs_on:
+        if b.kind == "text" and not b.marker and b.x0 <= margin + 8 and not runs_on and b.alt != "own":
             break
         cut += 1
     cut = min([cut, *(i for i, b in enumerate(blocks) if b.alt == "setup")])
@@ -460,7 +460,8 @@ NEXT_PARTS_RE = re.compile(r"following(?: questions)?:$|^Use the following", re.
 def split_layout_paper(blocks: list, warnings: list[str], carries: dict[int, list[int]] | None = None) -> list[Question]:
     """The paper's questions. A part's letter must be the next one due, so a list
     lettered inside a part can't open another; its points are its own or its sub-parts' sum.
-    `carries` names the questions whose stems another question borrows."""
+    `carries` names the questions whose stems another question borrows, or the line that
+    opens what it borrows of a part."""
     heads = [(i, m) for i, b in enumerate(blocks) if b.kind == "text" and (m := LAYOUT_QUESTION_RE.match(_bare(b)))]
     shared: list[tuple[int, int, list]] = []
     bodies = []
@@ -476,7 +477,8 @@ def split_layout_paper(blocks: list, warnings: list[str], carries: dict[int, lis
         if k:
             bodies.append(body)
     questions: list[Question] = []
-    stems: dict[int, list] = {}
+    lines = {t for ts in (carries or {}).values() for t in ts if isinstance(t, str)}
+    stems: dict = {t: blocks[i:i + 2] for t in lines for i, b in enumerate(blocks) if b.md.startswith(t)}
     for (_, h), body in zip(heads, bodies):
         num = int(h.group(1))
         starts, want = [], "a"
@@ -578,6 +580,12 @@ def key_covers(key: str, num: int) -> bool:
     return bool(re.match(rf"Q{num}(?!\d)", key))
 
 
+def shown_as_dash(value, fmt: str) -> bool:
+    """A zero whose number format shows it as a dash: a triangle's periods still to come."""
+    sections = (fmt or "").split(";")
+    return isinstance(value, (int, float)) and value == 0 and len(sections) > 2 and re.sub(r'_.|\*.|[?" ]', "", sections[2]) == "-"
+
+
 def excel_display(value, fmt: str = "General") -> str:
     """A cell's value as Excel shows it, near enough: its number format, or General."""
     import datetime
@@ -614,11 +622,11 @@ def excel_display(value, fmt: str = "General") -> str:
     return re.sub(r"[ \t]*\n[ \t]*", " ", text).strip()
 
 
-def _cells(ws) -> dict[tuple[int, int], str]:
+def _cells(ws, dashes: bool = False) -> dict[tuple[int, int], str]:
     out = {}
     # the cells the file holds: a tab formatted to its last row has 17 billion places
     for _, c in sorted(ws._cells.items()):
-        shown = excel_display(c.value, c.number_format)
+        shown = "-" if dashes and shown_as_dash(c.value, c.number_format) else excel_display(c.value, c.number_format)
         if shown:
             out[(c.row, c.column)] = shown
     return out
@@ -750,9 +758,9 @@ BANNER_RE = re.compile(
     r"|To be completed by the participant|À (?:être )?complété?e?r? par (?:le|la) .*", re.I)
 
 
-def sheet_split(ws) -> tuple[dict, int | None]:
+def sheet_split(ws, dashes: bool = False) -> tuple[dict, int | None]:
     """A tab's cells without the exam's own banner, and the row of its answer marker (or None)."""
-    cells = {k: v for k, v in _cells(ws).items() if not BANNER_RE.fullmatch(v)}
+    cells = {k: v for k, v in _cells(ws, dashes).items() if not BANNER_RE.fullmatch(v)}
     mark = next((r for (r, _c), v in sorted(cells.items()) if ANSWER_MARK_RE.search(v)), None)
     return cells, mark
 
@@ -824,13 +832,40 @@ def _past_marker(cells: dict, above: dict, mark: int) -> dict:
     return out
 
 
-def open_exhibits(ws, paper_text: str) -> list[str]:
+# Of an unsolved paper's blank workbook: tabs that only repeat what the paper prints, in
+# other words or without its labels (`None`), or whose first rows do, with the rest left on
+# the worksheet (`rows`); and cells that are a note under a table, not part of it.
+REPEATS = {
+    "cia-f2gb-november-2024-paper": {"Q2a": None, "Q2cii": None},
+    "cia-f2pc-november-2024-paper": {"Q9ai data": None},
+    "cia-f3fie-may-2025-paper": {"Q4a": "rows", "Q4b": None, "Q5a": None, "Q5b": None, "Q5c": None, "Q8a": "rows", "Q8c": None}}
+SHEET_NOTES = {"cia-f3gb-april-2025-paper": {"Q6 termination rates": "*The disability month"},
+               "cia-f3fie-may-2025-paper": {"Q1b": "The positive numbers are losses."}}
+# Questions whose worksheets show a zero as a dash.
+DASHES = {"cia-f2pc-november-2024-paper": {1, 2, 4, 5, 7, 8}}
+
+
+def sheet_blocks(ws, key: str, num: int, source: str, paper_text: str) -> list[str]:
+    """What a tab of an unsolved paper's workbook adds to question `num`."""
+    how = REPEATS.get(source, {}).get(key, "")
+    if how is None:
+        return []
+    opens = SHEET_NOTES.get(source, {}).get(key)
+    note = next((v for _, v in sorted(_cells(ws).items()) if opens and v.startswith(opens)), None)
+    out = open_exhibits(ws, paper_text, num in DASHES.get(source, ()), note)
+    if how == "rows":
+        found = [re.search(r"\*The first \d+ of the ([\d,]+) rows", md) for md in out]
+        out = [f"*All {m.group(1)} rows are on the CIA's worksheet.*" for m in found if m]
+    return out + ([note.replace("*", r"\*")] if note else [])
+
+
+def open_exhibits(ws, paper_text: str, dashes: bool = False, note: str | None = None) -> list[str]:
     """`exhibit_blocks` for an unsolved paper's blank workbook, which repeats most of what
     the paper prints with other words or decimals (12.10% for 12.1%): a table is new only
     when more than a tenth of its figures are. A data tab's title stands up to three rows
     over its table, two side by side each over their own; an OSFI form is one table."""
-    cells, mark = sheet_split(ws)
-    given = {k: v for k, v in cells.items() if mark is None or k[0] < mark}
+    cells, mark = sheet_split(ws, dashes)
+    given = {k: v for k, v in cells.items() if (mark is None or k[0] < mark) and v != note}
     if mark is not None:
         given |= _past_marker(cells, given, mark)
     cells = {k: v for k, v in given.items() if not re.search(r"={5}|^F\d[A-Z]+ Question \d", v)}
@@ -1099,9 +1134,11 @@ PART_HEAD_RE = re.compile(r"^(.*?)\s*\bPa(?:rt|ge) ([A-H])$", re.S)
 OPEN_FURNITURE_RE = re.compile(r"^(?:ACIA Capstone Exam.*|EXAM ACIA-C|(?:COMMON|LONG TERM|SHORT TERM) SECTION.*|Question Context)$")
 STEM_NOTE_RE = re.compile(r"^Note: The stem (?:for|from) Question \d+ also applies to Questions? .*\.$")
 # The questions whose context the CIA says others go on using, by the question that borrows it.
+# A line of text is the block that opens with it, and the table after it.
+RATE_CHANGES = "The pricing team also provided you with the following rate-change information"
 CARRIES = {
     "cia-f1pc-october-2024-paper": {2: [1], 3: [1]},
-    "cia-f2pc-november-2024-paper": {2: [1], 3: [1, 2], 4: [1, 2], 5: [1, 2], 9: [8], 10: [8]},
+    "cia-f2pc-november-2024-paper": {2: [1], 3: [1, 2, RATE_CHANGES], 4: [1, 2, RATE_CHANGES], 5: [1, 2, RATE_CHANGES, 4], 9: [8], 10: [8]},
 }
 # Boxes of a page (from 0) kept whole as a picture: a figure whose labels the page
 # sets as text round it, a formula over several lines, a statement ruled by eye.
@@ -1121,6 +1158,7 @@ WHOLE: dict[str, dict[int, list[tuple]]] = {
         20: [(66, 72, 550, 248, [66, 375, 440, 490, 550], 1)]},
     "cia-f1pc-october-2024-paper": {
         6: [(78, 192, 445, 326, [78, 137, 200, 270, 350, 445], 1), (78, 338, 445, 470, [78, 137, 200, 270, 350, 445], 1)]},
+    "cia-f2gb-november-2024-paper": {9: [(262, 650, 350, 710)]},
     "cia-f2fie-december-2024-paper": {22: [(140, 198, 480, 228), (70, 234, 542, 264), (70, 541, 542, 567)]},
     "cia-f3fie-may-2025-paper": {6: [(92, 114, 545, 154)]},
 }
@@ -1128,17 +1166,44 @@ WHOLE: dict[str, dict[int, list[tuple]]] = {
 # them as a lone bullet or inside the part before.
 SETS_UP = {
     "cia-f1gb-september-2024-paper": ["ZYX has offered the OOC plan"],
+    "cia-f1pc-october-2024-paper": ["After receiving the data, you build"],
     "cia-f1ret-september-2024-paper": [
         "Assume the formula for the benefit", "You are the actuary advising the Board", "Marcus has chosen the RRIF.",
         "Also assume the following:", "You are considering the following asset valuation methods:",
-        "Regarding the proposed asset valuation techniques", "For the above participants:"],
+        "Regarding the proposed asset valuation techniques", "For the above participants:", "Table 5: Annual unadjusted LRB"],
 }
+# Lines the page sets at its margin that still belong to the part before them.
+STILL_OWN = {"cia-f1ila-september-2024-paper": ["Please use the Brightspace textbox provided to submit"]}
+# Lines that belong inside the list item before them, on a line of their own there.
+INSIDE = {"cia-f1gb-september-2024-paper": [
+    "a temporary or permanent individual contract", "an individual life insurance contract for one year",
+    "“I believe both the UK", "“From what I’ve read"]}
+# Two paragraphs the reader ran together: what the first ends with, and the second opens with.
+BREAKS = {
+    "cia-f2ila-november-2024-paper": [r"reinsurance premium\.(?= Based on the cash-flow projection)"],
+    "cia-f2ret-december-2024-paper": [r"The asset price at time t(?= and$)"],
+    "cia-f2fie-december-2024-paper": [r"^Vasicek model(?= dr)"]}
+# What a formula's picture already shows, read as a line of text beside it.
+STRAY = {"cia-f1fie-october-2024-paper": ["−(YTM )(T )"]}
+# Tables by their first cell: `none` prints no heading row, `head` prints one that was read
+# as data, `title` has its title in the heading row, `spans` has cells that hold for every
+# column after them, `side` a label set sideways down its rows.
+TABLES = {
+    "cia-f1fie-october-2024-paper": {"Call price": "side", "Put price": "side"},
+    "cia-f1ret-september-2024-paper": {"The investment strategy of the RRIF": "none", "Shareholder": "none",
+                                       "Age (x)": "head", "Table 8: Pre-retirement death benefit": "title"},
+    "cia-f2gb-november-2024-paper": {"Group specifications": "spans", "Year": "apart"},
+    "cia-f2ret-december-2024-paper": {"wm": "none", "PV of relevant actuarial terms": "head"},
+}
+# A cell that holds a symbol as a picture: its row as read, the page (from 0) and the box.
+CELL_PICTURES = {"cia-f1ret-september-2024-paper": [("| | 11.25 |", (21, 218, 243, 250, 263))]}
 SUB_MARK = r"\(?(?:i{1,3}|iv|v|vi{0,3})\)?\.?"
 
 
 def open_blocks(path: Path, source: str, tex: bool = True) -> list:
     """An unsolved paper's blocks in reading order, the English half. `tex` off keeps every
     formula a picture, for a paper that sets them in an older equation editor."""
+    import fsa_extract as X  # noqa: PLC0415
     import fsa_layout as L  # noqa: PLC0415
     import pymupdf  # noqa: PLC0415
 
@@ -1163,7 +1228,71 @@ def open_blocks(path: Path, source: str, tex: bool = True) -> list:
             b.md = re.sub(r"(?<=[^\\$\s])\$\$(?=[^$\s])", " ", b.md)
         if b.kind == "text" and any(b.md.startswith(t) for t in SETS_UP.get(source, [])):
             b.marker, b.alt = "", "setup"
+        if b.kind == "text" and any(b.md.startswith(t) for t in STILL_OWN.get(source, [])):
+            b.alt = "own"
+    blocks = [b for b in blocks if b.md not in STRAY.get(source, [])]
+    blocks = _paragraphs_apart(_tables_set(blocks, TABLES.get(source, {}), doc), BREAKS.get(source, []), INSIDE.get(source, []))
+    for row, (page, *box) in CELL_PICTURES.get(source, []):
+        slot = L.Block("image", "", page, *box[:2], alt="equation", boxes=[(page, *box)])
+        for b in blocks:
+            if b.kind == "table" and b.page == page and row in b.md:
+                b.md = b.md.replace(row, f"| {X.md_of(slot)} {row[2:]}")
     return blocks
+
+
+def _paragraphs_apart(blocks: list, breaks: list[str], inside: list[str]) -> list:
+    """Paragraphs run together, set apart (`BREAKS`), and those of a list item given back to it (`INSIDE`)."""
+    out: list = []
+    for b in blocks:
+        prev = out[-1] if out else None
+        m = next((m for p in breaks if b.kind == "text" and (m := re.search(p, b.md))), None)
+        if prev and b.kind == "text" and any(b.md.startswith(t) for t in inside):
+            prev.md += f"\n   {b.marker} {b.md}" if b.marker else f"\n\n  {b.md}"
+        elif m:
+            out += [_like(b, md=b.md[:m.end()]), _like(b, marker="", md=b.md[m.end():].strip())]
+        else:
+            out.append(b)
+    return out
+
+
+def _row(cells: list[str]) -> str:
+    return "| " + " | ".join(cells) + " |"
+
+
+def _tables_set(blocks: list, how: dict[str, str], doc) -> list:
+    """Tables given the headings, labels and edges the paper prints (`TABLES`)."""
+    out: list = []
+    for b in blocks:
+        out.append(b)
+        if b.kind != "table":
+            continue
+        head, rule, *rows = b.md.split("\n")
+        body = [_row_cells(r) for r in rows]
+        first = next((c for r in [_row_cells(head), *body] for c in r if c), "")
+        kind, blank = how.get(first), _row([""] * len(_row_cells(head)))
+        if kind == "none":
+            b.md = "\n".join([blank, rule, head, *rows])
+        elif kind == "head" and not any(_row_cells(head)):
+            b.md = "\n".join([rows[0], rule, *rows[1:]])
+        elif kind == "title":
+            out.insert(-1, _like(b, kind="text", md=f"**{first}**"))
+            b.md = "\n".join([blank, rule, *rows])
+        elif kind == "spans":
+            for r in body:
+                for i in range(2, len(r)):
+                    r[i] = r[i] or r[i - 1]
+            b.md = "\n".join([head, rule, *map(_row, body)])
+        elif kind == "side":
+            lines = [ln for x in doc[b.page].get_text("dict")["blocks"] for ln in x.get("lines", [])]
+            words = [s["text"] for ln in lines if abs(ln["dir"][0]) < 0.1 and b.x0 - 2 <= ln["bbox"][0] <= b.x1
+                     and b.y0 <= ln["bbox"][1] <= b.y1 for s in ln["spans"]]
+            top, at = _row_cells(head), next(i for i, r in enumerate(body) if r[0])
+            b.md = "\n".join([_row([top[0], "", *top[1:]]), rule + "---|",
+                              *(_row([re.sub(r"\s+", " ", "".join(words)).strip() if i == at else "", *r]) for i, r in enumerate(body))])
+        elif kind == "apart" and (again := next((i for i, r in enumerate(body) if r[0] == first), None)):
+            b.md = "\n".join([head, rule, *rows[:again]])      # the next table's heading, under this one's last row
+            out.append(_like(b, md="\n".join([rows[again], rule, *rows[again + 1:]])))
+    return out
 
 
 def _tables_joined(blocks: list) -> list:
@@ -1223,7 +1352,7 @@ def _carried_on(blocks: list) -> list:
     out: list = []
     for b in blocks:
         prev = out[-1] if out else None
-        if prev and b.kind == prev.kind == "text" and not b.marker and re.search(r"[a-z]-$", prev.md) and re.match(r"[a-z]", b.md):
+        if prev and b.kind == prev.kind == "text" and not b.marker and re.search(r"[a-z\d]-$", prev.md) and re.match(r"[a-z]", b.md):
             prev.md, prev.y1, prev.x1 = prev.md + b.md, b.y1, b.x1       # broken at its own hyphen
             continue
         if prev and b.kind == prev.kind == "text" and not prev.md.startswith("```") and prev.md and not ENDED_RE.search(prev.md):
@@ -1386,12 +1515,12 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         # Held to this question's own words: another question's text says "profit and
         # contingencies" too.
         own = "\n".join([q.stem, *(p.prompt for p in q.parts)])
-        for block in map(money, open_exhibits(ws, own) if unsolved else exhibit_blocks(ws, own)):
+        for block in map(money, sheet_blocks(ws, key, q.num, args.source, own) if unsolved else exhibit_blocks(ws, own)):
             # Two tabs often carry one table: the question shows it once, where first named.
             if block in stem or any(block in p.prompt for p in parts):
                 continue
             home = next((p for p in parts if any(tab_key(t) == key for t in TAB_RE.findall(p.prompt))), None)
-            if home is None and unsolved and (m := re.match(r"Q\d+([a-h])(?!.*\b(?:tpl|coll)\b)", key)):
+            if home is None and unsolved and (m := re.match(r"Q\d+([a-h])(?!.*\b(?:tpl|coll|osfi)\b)", key)):
                 home = next((p for p in parts if p.label == m.group(1)), None)   # its own part's tab
             if home is None or any(tab_key(t) == key for t in TAB_RE.findall(stem)):
                 stem = f"{stem}\n\n{block}"

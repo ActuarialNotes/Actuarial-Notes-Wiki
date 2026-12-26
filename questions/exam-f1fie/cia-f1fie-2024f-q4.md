@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Volatility
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:3138fbf8298f07a509d6efbbb930abf92a5cd91eef52c3a21b9c0a335b290fef
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-FIE, October 2024, question paper, Question 4, p.8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617000&fid=617001 (sha256 dfe0d448a7811e409ba23965761defdd9d045772c54b49c396f88f41dc4713c6)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2024f-q4.md

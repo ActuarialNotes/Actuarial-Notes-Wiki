@@ -15,12 +15,13 @@ wiki_link:
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7bbb75da95ae70c2da329bbab115db16ea3d295a94f6c71f05cb9640b85363ef
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:450d8dddd2becab0e667b284751a25f717030300cb25bf936389a1d443d651e7
+  sources:
+    - "CIA FCIA Exam 3-FIE, May 2025, question paper and Excel answer sheet (zip), Question 8, p.16 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201 (sha256 b4923e8318829e651fdfc1ee3dbbd38cf210053ad1f77aa70206c955ea51ef2c)"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3fie/cia-f3fie-2025s-q8.md
@@ -60,20 +61,7 @@ The modelling team has used an internal model to generate 1,000 simulations on l
 
 Based on the data, calculate the Pearson correlation and the Spearman correlation. Show all work. Please use the "F3FIE 8a" tab in the Excel sheet to provide your answer.
 
-| Scenario | Uniform Marginal (Market Risk) (MR) | Uniform Marginal (Credit Risk) (CR) |
-|---|---|---|
-| 1 | 0.119798 | 0.119378 |
-| 2 | 0.304951 | 0.359176 |
-| 3 | 0.850241 | 0.824696 |
-| 4 | 0.918491 | 0.764825 |
-| 5 | 0.613599 | 0.383800 |
-| 6 | 0.927206 | 0.888058 |
-| 7 | 0.650267 | 0.518592 |
-| 8 | 0.354376 | 0.299015 |
-| 9 | 0.029888 | 0.024056 |
-| 10 | 0.700456 | 0.447095 |
-
-*The first 10 of the 1,000 rows on the CIA's worksheet.*
+*All 1,000 rows are on the CIA's worksheet.*
 
 ### Explanation
 

@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Group+Health+Insurance
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
   content_hash: sha256:203c85618f3f9c1c735f843b8c1c56f2deabefcb99eac764e4a6346aa8cd58da
-  sources: []
+  sources:
+    - "CIA FCIA Exam 1-GB, September 2024 paper, Question 3, p.6-7, sha256:76fd23323cbe300f40d15f613ba8fb0a9e3150d87ea51c28e8f54d3738a2f7c1 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2024f-q3.md

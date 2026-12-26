@@ -533,6 +533,34 @@ class OpenPaperTest(unittest.TestCase):
         out = ce._carried_on([block("text", "(1 point) Explain it.", marker="(ii)"), block("text", "(1 point) Justify it.", marker="(iii)")])
         self.assertEqual(len(out), 2)
 
+    def test_a_digits_hyphen_carries_on_too(self):
+        out = ce._carried_on([block("text", "sold to a 40-", marker="•"), block("text", "year-old person.")])
+        self.assertEqual([b.md for b in out], ["sold to a 40-year-old person."])
+
+    def test_paragraphs_set_apart_or_given_back_to_their_item(self):
+        out = ce._paragraphs_apart([block("text", "It ends here. Then it opens."), block("text", "either:", marker="•"),
+                                    block("text", "one option; or", marker="1."), block("text", "“A quote.”")],
+                                   [r"ends here\.(?= Then)"], ["one option", "“A quote"])
+        self.assertEqual([b.md for b in out], ["It ends here.", "Then it opens.", "either:\n   1. one option; or\n\n  “A quote.”"])
+
+    def test_tables_are_headed_as_the_paper_heads_them(self):
+        def set_as(kind, md, first):
+            return [b.md for b in ce._tables_set([block("table", md)], {first: kind}, None)]
+        self.assertEqual(set_as("none", "| wm | 2% |\n|---|---|\n| r | 3% |", "wm"), ["|  |  |\n|---|---|\n| wm | 2% |\n| r | 3% |"])
+        self.assertEqual(set_as("head", "| | |\n|---|---|\n| Age | a |\n| 63 | 9 |", "Age"), ["| Age | a |\n|---|---|\n| 63 | 9 |"])
+        self.assertEqual(set_as("title", "| Table 8 | |\n|---|---|\n| D | x |", "Table 8"), ["**Table 8**", "|  |  |\n|---|---|\n| D | x |"])
+        self.assertEqual(set_as("spans", "| G | Life | LTD |\n|---|---|---|\n| Lives | 5 | |", "G"),
+                         ["| G | Life | LTD |\n|---|---|---|\n| Lives | 5 | 5 |"])
+        self.assertEqual(set_as("apart", "| Year | In |\n|---|---|\n| 1 | 5 |\n| Year | Out |\n| 1 | 2 |", "Year"),
+                         ["| Year | In |\n|---|---|\n| 1 | 5 |", "| Year | Out |\n|---|---|\n| 1 | 2 |"])
+
+    def test_only_a_zero_shown_as_a_dash_is_one(self):
+        dash = '_-* #,##0_-;\\-* #,##0_-;_-* "-"??_-;_-@_-'
+        self.assertTrue(ce.shown_as_dash(0, dash))
+        self.assertFalse(ce.shown_as_dash(0.06, dash))
+        self.assertFalse(ce.shown_as_dash(0, "#,##0"))
+        self.assertFalse(ce.shown_as_dash(None, dash))
+
     def test_lists_taken_for_tables(self):
         out = ce._lists_apart([block("table", "| • | One |\n|---|---|\n| • | Two |"), block("text", "Third.", marker="III.")])
         self.assertEqual([(b.kind, b.marker, b.md) for b in out],

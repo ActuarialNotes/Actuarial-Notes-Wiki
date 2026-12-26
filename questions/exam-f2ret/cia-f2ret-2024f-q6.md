@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:05f042802c311edbf6476be2d5369169b748522f8fbefcb5fbc41c453eaf12d3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:87bf0c62516158ff630598dc39a5b157c7fac40ceb569baa193b3243d9c0e8e1
+  sources:
+    - "CIA FCIA Exam 2-RET, December 2024, exam paper, Question 6, p.14-17, https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025, sha256 f6999998927a80aa51636d721abc8e89e2010e740834403545d28226b2a080a2"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2024f-q6.md
@@ -123,7 +124,9 @@ No answer yet. The CIA published this paper without solutions.
 
 Let:
 
-$S_{t}$ = The asset price at time t and
+$S_{t}$ = The asset price at time t
+
+and
 
 ![Equation, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2ret-2024f-q6-1.png)
 

@@ -170,6 +170,16 @@ export function navSegments(marks: NavSegmentMark[], total: number): NavSegment[
   }))
 }
 
+/**
+ * Does a move from `from` to `to` cross into another stretch? A drag over a
+ * chapter mark sounds the divider tab (`chapterTab`) in place of that stop's
+ * `ruffle`; a move inside one stretch, or along a bar with none, does not.
+ */
+export function crossesChapter(segments: NavSegment[], from: number, to: number): boolean {
+  if (segments.length === 0) return false
+  return segmentAt(segments, from) !== segmentAt(segments, to)
+}
+
 /** The stretch a position falls in, or `null` if the sequence has none. */
 export function segmentAt(segments: NavSegment[], position: number): NavSegment | null {
   if (!Number.isFinite(position)) return null

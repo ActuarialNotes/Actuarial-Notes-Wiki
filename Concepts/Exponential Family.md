@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:064dc7023747ef4b46d754ef29d071e330cd4ce14387776f72ba2c21e1f1d50b
+  content_hash: sha256:b34df1660ef831ef392ba24b8f571124e607def7a21aa071e3b2fdf22bb8039a
   sources:
     - "Larsen, 'Generalized Linear Models', CAS Study Note (Dec 2015, rev. June 2016; MAS-I reading), pp.1-3 (quasi-likelihood; Tweedie power-variance list; canonical links and exponential-family table), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
     - "Rodriguez, GLM lecture notes (Princeton), App. B secs.B.1.1-B.3.2 (PDF pp.2-7), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -70,8 +70,11 @@ The common members, with their variance functions and canonical links, are:
 
 The canonical link is the [[Link Function|link function]] that sets the linear predictor equal to the canonical parameter, $g(\mu) = \theta$. A constant multiple does not change a link, so the gamma's canonical parameter $\theta = -1/\mu$ gives the inverse link $1/\mu$. The Tweedie distribution with $1 < p < 2$ is a compound Poisson-gamma distribution.
 
-> [!example]- Plotting the variance of a severity data set's groups against their means shows the variance growing with the square of the mean. Which member of the family should model severity? {Example}
-> - A variance proportional to $\mu^2$ is the variance function $V(\mu) = \mu^2$.
-> - That is the variance function of the gamma distribution.
-> - A gamma GLM, usually with a log link, should model severity.
-> - A variance proportional to $\mu$ would have pointed to the Poisson distribution, which is for counts rather than amounts.
+> [!example]- Which member of the family should model severity? {Example}
+> Plotting the variance of a severity data set's groups against their means shows the variance growing with the square of the mean.
+>
+> > [!answer]-
+> > - A variance proportional to $\mu^2$ is the variance function $V(\mu) = \mu^2$.
+> > - That is the variance function of the gamma distribution.
+> > - A gamma GLM, usually with a log link, should model severity.
+> > - A variance proportional to $\mu$ would have pointed to the Poisson distribution, which is for counts rather than amounts.

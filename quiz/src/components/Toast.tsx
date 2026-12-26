@@ -1,10 +1,22 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import { CheckMark } from '@/components/CheckMark'
 import { useToast, TOAST_DURATION_MS } from '@/hooks/useToast'
+import { msSinceSound, playSound } from '@/lib/soundEngine'
 
+/**
+ * A toast is a sticky note slapped on: unless the action it confirms has just
+ * sounded its own cue (a card filed into the deck), which already says it.
+ */
+const TOAST_COVERED_BY = ['addToDeck'] as const
+const COVER_MS = 400
+
+// An outlined pill on the ground, the CheckMark in the text colour: no green
+// and no shadow (style guide §13.1, §10.1). The edge is the text colour so the
+// pill stands off whatever page it floats over.
 const pillClass =
-  'toast-pop-in flex items-center gap-2 rounded-full bg-green-600 dark:bg-green-500 px-4 py-2 text-sm font-medium text-white shadow-lg'
+  'toast-pop-in flex items-center gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 py-2 text-[15px] font-semibold text-foreground'
 
 /**
  * App-wide transient confirmation pill. Mounted once in `App`; anything that
@@ -17,6 +29,13 @@ const pillClass =
 export default function Toast() {
   const toast = useToast(s => s.toast)
   const dismissToast = useToast(s => s.dismissToast)
+
+  const toastId = toast?.id
+  useEffect(() => {
+    if (toastId === undefined) return
+    if (TOAST_COVERED_BY.some(cue => msSinceSound(cue) < COVER_MS)) return
+    playSound('stickyNote')
+  }, [toastId])
 
   useEffect(() => {
     if (!toast) return
@@ -43,15 +62,15 @@ export default function Toast() {
             key={toast.id}
             to={toast.to}
             onClick={() => dismissToast(toast.id)}
-            className={`${pillClass} pointer-events-auto pr-3 hover:bg-green-700 dark:hover:bg-green-400 transition-colors`}
+            className={`${pillClass} pointer-events-auto pr-3 hover:bg-foreground/5 transition-colors`}
           >
-            <Check className="h-4 w-4 shrink-0" />
+            <CheckMark className="h-4 w-4 text-foreground" />
             <span>{toast.message}</span>
-            <ChevronRight className="h-4 w-4 shrink-0 opacity-80" />
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </Link>
         ) : (
           <div key={toast.id} className={pillClass}>
-            <Check className="h-4 w-4 shrink-0" />
+            <CheckMark className="h-4 w-4 text-foreground" />
             <span>{toast.message}</span>
           </div>
         )

@@ -10,7 +10,11 @@ import {
   conceptLevels,
   conceptsFilter,
   conceptsFromStored,
+  drawIdsAtRandom,
   drawSignature,
+  keepsTried,
+  triedCounts,
+  triedFromStored,
   formatTargetDate,
   groupConceptsBySyllabus,
   newQuestionCount,
@@ -91,17 +95,22 @@ describe('the exams', () => {
 
   it("groups one body's exams under its tracks, dropping a track with none", () => {
     const soa = quizTrackGroups('SOA')
-    expect(soa.map(g => g.key)).toEqual(['ASA'])
+    expect(soa.map(g => g.key)).toEqual(['ASA', 'FSA'])
+    expect(soa[1].exams).toHaveLength(23)
     expect(soa[0].exams.map(e => e.value)).toEqual(['Probability', 'Financial Mathematics', 'Exam FAM', 'Exam SRM', 'Exam PA', 'Exam ALTAM', 'Exam ASTAM', 'Exam ATPA'])
     const cas = quizTrackGroups('CAS')
     expect(cas.map(g => g.key)).toEqual(['ACAS', 'FCAS'])
     expect(cas[0].exams.map(e => e.value)).toContain('Probability')
     expect(cas[1].exams.map(e => e.value)).toEqual(['Exam 7', 'Exam 8', 'Exam 9'])
+    const cia = quizTrackGroups('CIA')
+    expect(cia.map(g => g.key)).toEqual(['ACIA', 'FCIA'])
+    expect(cia[0].exams.map(e => e.value)).toEqual(['Exam ACIA-CAPSTONE'])
+    expect(cia[1].exams).toHaveLength(15)
   })
 
   it('finds an exam by its bank label', () => {
     expect(quizExamFor('Probability')?.label).toBe('Exam P-1')
-    expect(quizExamFor('Exam 6I')).toBeUndefined()
+    expect(quizExamFor('Exam 6T')).toBeUndefined()
     expect(quizExamFor('')).toBeUndefined()
   })
 
@@ -112,13 +121,14 @@ describe('the exams', () => {
 
   it('reads the exams being studied, on the variant picked', () => {
     const progress = { P: 'in_progress', 'CAS-5': 'passed', 'CAS-6': 'in_progress' }
-    // No variant picked yet: both Exam 6 banks are the reader's.
-    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C', 'Exam 6U'])
+    // No variant picked yet: every Exam 6 bank is the reader's.
+    expect(activeQuizExamValues(progress, {})).toEqual(['Probability', 'Exam 6C', 'Exam 6U', 'Exam 6I'])
     expect(activeQuizExamValues(progress, { 'CAS-6': 'CA' })).toEqual(['Probability', 'Exam 6C'])
     // The U.S. variant is being studied: its own bank, not the Canadian one.
     expect(activeQuizExamValues(progress, { 'CAS-6': 'US' })).toEqual(['Probability', 'Exam 6U'])
-    // The international one has no bank.
-    expect(activeQuizExamValues(progress, { 'CAS-6': 'INT' })).toEqual(['Probability'])
+    // The international one has the CAS's samples, and the Taiwanese one no bank.
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'INT' })).toEqual(['Probability', 'Exam 6I'])
+    expect(activeQuizExamValues(progress, { 'CAS-6': 'TW' })).toEqual(['Probability'])
   })
 
   it('counts each bank', () => {
@@ -150,6 +160,41 @@ describe('the draw', () => {
     const pool = [q({ id: 'a' }), q({ id: 'b' }), q({ id: 'c' })]
     expect(newQuestionCount(pool, new Set(['b']))).toBe(2)
     expect(newQuestionCount(pool, new Map())).toBe(3)
+  })
+
+  it('keeps the questions tried, not tried, or all of them', () => {
+    const pool = [q({ id: 'a' }), q({ id: 'b' }), q({ id: 'c' })]
+    const tried = new Set(['b'])
+    expect(pool.filter(keepsTried('all', tried)).map(x => x.id)).toEqual(['a', 'b', 'c'])
+    expect(pool.filter(keepsTried('new', tried)).map(x => x.id)).toEqual(['a', 'c'])
+    expect(pool.filter(keepsTried('tried', tried)).map(x => x.id)).toEqual(['b'])
+    expect(triedCounts(pool, tried)).toEqual({ all: 3, new: 2, tried: 1 })
+    expect(triedFromStored('new')).toBe('new')
+    expect(triedFromStored('tried')).toBe('tried')
+    expect(triedFromStored(null)).toBe('all')
+    expect(triedFromStored('junk')).toBe('all')
+  })
+
+  it('draws a random few, none twice, capped at the pool', () => {
+    const pool = Array.from({ length: 20 }, (_, i) => ({ id: `q${i}` }))
+    const ids = drawIdsAtRandom(pool, 5)
+    expect(ids).toHaveLength(5)
+    expect(new Set(ids).size).toBe(5)
+    expect(ids.every(id => pool.some(p => p.id === id))).toBe(true)
+    expect(drawIdsAtRandom(pool.slice(0, 3), 10)).toHaveLength(3)
+    expect(drawIdsAtRandom(pool, 0)).toEqual([])
+    // The random source decides the pick.
+    expect(drawIdsAtRandom(pool.slice(0, 4), 4, () => 0.999)).toEqual(['q3', 'q0', 'q1', 'q2'])
+    expect(drawIdsAtRandom(pool.slice(0, 4), 2, () => 0)).toEqual(['q0', 'q1'])
+  })
+
+  it('draws every question of the pool about as often', () => {
+    const pool = Array.from({ length: 10 }, (_, i) => ({ id: `q${i}` }))
+    const seen = new Map<string, number>()
+    let seed = 7
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    for (let i = 0; i < 5000; i++) for (const id of drawIdsAtRandom(pool, 3, random)) seen.set(id, (seen.get(id) ?? 0) + 1)
+    for (const p of pool) expect(seen.get(p.id)).toBeGreaterThan(1300)
   })
 
   it('filters on the paper or on the concepts', () => {

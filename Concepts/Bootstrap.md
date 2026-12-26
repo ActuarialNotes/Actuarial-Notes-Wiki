@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:55db658825af7f23d1610c969fbba17b3707555c0bcd66331cf9c6a6f95cfb67
+  content_hash: sha256:c7c2e81347c08b2344a8b835cb6d3c9f7859ebc3086de5c66e6d3bb8f74304db
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), Ch 5 intro (PDF p.206), §5.2 eq. 5.8 and Fig. 5.11 (PDF pp.218-221), §5.3.4 (PDF p.227), Ex. 5.4.2 (PDF p.228), §8.2.1 'around two-thirds of the observations' (PDF p.350), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide, CAS Monograph 4 (2016), §3.2 (PDF pp.19-20), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
@@ -24,10 +24,13 @@ A **Bootstrap** is a method of estimating the [[Sampling Distribution|sampling d
 
 The bootstrap needs no assumption about the distribution of the data and no formula for the standard error. It measures how variable an estimate is. [[Cross-Validation|Cross-validation]] instead measures how well a model predicts.
 
-> [!example]- Five bootstrap samples of a claim sample give sample means of 10.2, 11.0, 9.6, 10.8 and 10.4. What is the bootstrap standard error of the sample mean? {Example}
-> - The mean of the five bootstrap estimates is $52/5 = 10.4$.
-> - Their deviations from 10.4 are $-0.2$, $0.6$, $-0.8$, $0.4$ and $0$, whose squares add up to 1.2.
-> - The bootstrap standard error is $\sqrt{1.2/4} = 0.548$.
+> [!example]- What is the bootstrap standard error of the sample mean? {Example}
+> Five bootstrap samples of a claim sample give sample means of 10.2, 11.0, 9.6, 10.8 and 10.4.
+>
+> > [!answer]-
+> > - The mean of the five bootstrap estimates is $52/5 = 10.4$.
+> > - Their deviations from 10.4 are $-0.2$, $0.6$, $-0.8$, $0.4$ and $0$, whose squares add up to 1.2.
+> > - The bootstrap standard error is $\sqrt{1.2/4} = 0.548$.
 
 ## Observations left out of a bootstrap sample
 
@@ -37,9 +40,12 @@ Each draw misses a given observation with probability $1 - 1/n$, so the probabil
 
 For large $n$ this is close to $e^{-1} = 0.368$, so a bootstrap sample holds about 63.2% of the distinct observations. The observations left out are the out-of-bag observations used to estimate the error of [[Bagging|bagging]] ([[Out-of-Bag Error|out-of-bag error]]).
 
-> [!example]- A bootstrap sample of 250 claims is drawn with replacement from 250 claims. What is the probability that a given claim is not in it, and how many distinct claims does it hold on average? {Example}
-> - The probability that a given claim is not drawn is $(1 - 1/250)^{250} = 0.367$.
-> - On average the sample holds $250(1 - 0.367) = 158$ distinct claims.
+> [!example]- What is the probability that a given claim is not in it, and how many distinct claims does it hold on average? {Example}
+> A bootstrap sample of 250 claims is drawn with replacement from 250 claims.
+>
+> > [!answer]-
+> > - The probability that a given claim is not drawn is $(1 - 1/250)^{250} = 0.367$.
+> > - On average the sample holds $250(1 - 0.367) = 158$ distinct claims.
 
 ## The bootstrap in other exams
 

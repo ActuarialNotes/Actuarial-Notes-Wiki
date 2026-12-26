@@ -1,17 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
-  sitting: "OCTOBER 2026"
-  source_sha256: 6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba
-  extracted_at: 2026-10-05
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf"
+  sitting: "APRIL 2027"
+  source_sha256: 6bf19972c707a7496deb95c5beaf5f1aa45c1f3eff506c511ac948bcdd50adba
+  extracted_at: 2026-12-23
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-10-18
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4f6bb9ce92a8b3627d5849f720be9835753495b6c2bd71dcfffa57eaaf91b098
+  content_hash: sha256:30783ed873b16f2e471ecba914a97ef5317b37e43178ca9b3d38f682a211bde8
   sources:
-    - "SOA, OCTOBER 2026 syllabus PDF for ASTAM, all pages, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
+    - "SOA, Exam ASTAM syllabus, Spring 2027, PDF pp.1-6, sha256:6bf19972c707a7496deb95c5beaf5f1aa45c1f3eff506c511ac948bcdd50adba — https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam ASTAM (SOA).md
@@ -26,6 +26,8 @@ The ASTAM Exam is a three-hour exam consisting of six questions, worth a total o
 
 > [!question]- About the exam
 >
+> **Format**
+>
 > The exam will be taken at Prometric testing centers. The questions will be displayed on the computer. Candidates will also be provided with an Excel Workbook. The Excel Workbook will contain one question.
 >
 > Five of the questions are to be answered in pen in exam answer booklets provided by Prometric. For these questions candidates may use Excel for calculations, but only the answers provided in the exam answer booklet will be graded.
@@ -34,15 +36,19 @@ The ASTAM Exam is a three-hour exam consisting of six questions, worth a total o
 >
 > At the end of the exam candidates will upload their Excel Workbook for grading the Excel question and will submit their exam answer booklets to Prometric to forward to the SOA for grading the questions answered in the answer booklets.
 >
+> **What it assumes**
+>
 > Knowledge of the FM, P, and FAM exams, and the Mathematical Statistics VEE material is assumed for the ASTAM Exam.
 >
-> Exam Registration Candidates may register online or with an application.
+> **Registration and updates**
 >
-> Introductory Study Note The Introductory Study Note has a complete listing of all study notes as well as errata and other important information.
+> **Exam Registration.** Candidates may register online or with an application.
 >
-> Past Exams Past STAM and past ASTAM Exams from Spring 2023 through present are available on the SOA website.
+> **Introductory Study Note.** The Introductory Study Note has a complete listing of all study notes as well as errata and other important information.
 >
-> Updates Candidates should be sure to check the Updates page on the exam home page periodically for additional corrections or notices.
+> **Past Exams.** Past STAM and past ASTAM Exams from Spring 2023 through present are available on the SOA website.
+>
+> **Updates.** Candidates should be sure to check the Updates page on the exam home page periodically for additional corrections or notices.
 
 ## Learning Objectives
 

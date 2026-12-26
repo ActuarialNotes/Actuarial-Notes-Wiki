@@ -8,7 +8,15 @@ import type { Question, QuestionFilter } from '@/lib/parser'
 import { useShowFlaggedQuestions } from '@/hooks/useShowFlaggedQuestions'
 import { planConceptTargets } from '@/lib/planCompletion'
 import { selectQuestionsForCoverage } from '@/lib/studyPlan'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadParsedQuestions, loadQuestions } from '@/lib/parsedQuestions'
+
+/** The banks a quiz draws from. A list of ids is taken whole, whatever exam is named beside it. */
+function loadFor(filters: QuestionFilter): Promise<Question[]> {
+  if (filters.ids?.length) return loadQuestions({ ids: filters.ids })
+  if (filters.exam) return loadQuestions({ exam: filters.exam })
+  if (filters.concept) return loadQuestions({ concept: filters.concept })
+  return loadParsedQuestions()
+}
 
 export function useQuestions(filters: QuestionFilter) {
   // Questions carrying an unresolved critical finding are excluded from a
@@ -33,7 +41,7 @@ export function useQuestions(filters: QuestionFilter) {
     setLoading(true)
     setError(null)
 
-    loadParsedQuestions()
+    loadFor(filters)
       .then(parsed => {
         if (cancelled) return
         // Today's plan by link (the daily email's quiz): the plan names a
@@ -84,7 +92,7 @@ export function useQuestions(filters: QuestionFilter) {
 
     return () => { cancelled = true }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters.exam, filters.topic, filters.difficulty, filters.mode, filters.count, filters.difficultyTarget, difficultiesKey, topicsKey, idsKey, filters.concept, conceptsKey, filters.cover, filters.year, filters.session, showFlagged, syllabi])
+  }, [filters.exam, filters.topic, filters.difficulty, filters.mode, filters.count, filters.difficultyTarget, difficultiesKey, topicsKey, idsKey, filters.concept, conceptsKey, filters.cover, filters.year, filters.session, filters.syllabusOnly, showFlagged, syllabi])
 
   return { questions, loading, error }
 }

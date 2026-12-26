@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:29cf25bfce972c9b0b662543bc4e9c7b2522631d9a4a540db8a551dce9d3be76
+  content_hash: sha256:3078efbcbaf5472114fde0a40c6ab24a616ad7976423ea0c985987bbb6dd5bf2
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; CAS-hosted copy; MAS-I reading), §3.3.3 pp.92-99 (PDF 102-109): residual plot e_i = y_i - y-hat_i vs fitted values; U-shape = non-linearity, quadratic term (Fig 3.9); funnel = heteroscedasticity, log Y or sqrt Y remedy (Fig 3.11); outlier vs high leverage (Figs 3.12-3.13), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Weisberg, Applied Linear Regression, 4th ed. (Wiley 2014), Ch.9 'Regression Diagnostics' (course copy), §9.1.5 Fig 9.2 (null plot; megaphones = nonconstant variance; curvature = non-linearity), sha256:7ecdc82a05367d2107915fe0535c8cbf65a9f47d95ee80b8816e0c5903d507af — https://www2.stat.duke.edu/courses/Fall21/sta521.001/papers/Applied_Linear_Regression_CHAPTER_9_Regression_Diagnostics.pdf"
@@ -44,10 +44,13 @@ If the model is right, the residuals scatter randomly in a band of constant widt
 | A spread that grows or shrinks across the plot (a fan) | [[Heteroscedasticity]]: the variance is not constant |
 | Isolated points far from zero | [[Outlier|Outliers]] |
 
-> [!example]- A linear regression of claim severity on vehicle value is fitted. The residuals plotted against the fitted values spread out in a fan as the fitted values increase. What does this show, and what model would remove it? {Example}
-> - A spread that grows with the fitted value shows that the variance of severity increases with its mean.
-> - The constant-variance assumption of the linear regression fails.
-> - A [[Gamma]] GLM with a log link assumes a variance proportional to the square of the mean, which fits this pattern.
+> [!example]- What does this show, and what model would remove it? {Example}
+> A linear regression of claim severity on vehicle value is fitted. The residuals plotted against the fitted values spread out in a fan as the fitted values increase.
+>
+> > [!answer]-
+> > - A spread that grows with the fitted value shows that the variance of severity increases with its mean.
+> > - The constant-variance assumption of the linear regression fails.
+> > - A [[Gamma]] GLM with a log link assumes a variance proportional to the square of the mean, which fits this pattern.
 
 ## Residuals of a generalized linear model
 
@@ -71,10 +74,13 @@ The [[Deviance Residual|deviance residual]] is the signed square root of the obs
 
 The weighted residuals are plotted against $C_{i,k}$, the cumulative loss at the earlier age. Residuals scattered randomly around zero with no trend and no change in spread support the variance assumption and the linear development. A trend, such as residuals decreasing with claim size, or a fan shows that the assumption fails.
 
-> [!example]- An accident year has a cumulative loss of 1,000 at age 12 and 1,250 at age 24, and the age-to-age factor from 12 to 24 is 1.20. What is its weighted residual? {Example}
-> - The fitted loss at age 24 is $1.20 \times 1{,}000 = 1{,}200$.
-> - The residual is $1{,}250 - 1{,}200 = 50$.
-> - The weighted residual is $50/\sqrt{1{,}000} = 1.58$.
+> [!example]- What is its weighted residual? {Example}
+> An accident year has a cumulative loss of 1,000 at age 12 and 1,250 at age 24, and the age-to-age factor from 12 to 24 is 1.20.
+>
+> > [!answer]-
+> > - The fitted loss at age 24 is $1.20 \times 1{,}000 = 1{,}200$.
+> > - The residual is $1{,}250 - 1{,}200 = 50$.
+> > - The weighted residual is $50/\sqrt{1{,}000} = 1.58$.
 
 ## Residuals of a bootstrap reserving model
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:db4d432b5c05b38bc2d2d90f985d3d94787823eb29d75a9f77c21afa98b50b24
+  content_hash: sha256:11dc855e5b0238d89cf68b2201355ddf184e87476d8ac66211e786cdcb0b15c7
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.6.1.1-6.1.2 eqs.15-16 and fn.12 (PDF p.73), sec.6.2.1 eq.17 (PDF p.75), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Rodriguez, GLM lecture notes (Princeton), App. B sec.B.3.2 eqs.B.11-B.13 and Normal examples (PDF pp.6-7), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -58,10 +58,13 @@ When a smaller model is nested in a larger one, the drop in scaled deviance test
 
 This is the [[Likelihood Ratio Test|likelihood ratio test]]. In the same way, the scaled deviance of one model can be compared with a chi-squared distribution with $n - k$ degrees of freedom to test its fit, where $k$ is the number of estimated coefficients.
 
-> [!example]- A Poisson GLM with only an intercept has deviance 45.2 on 49 degrees of freedom. Adding territory, with 3 levels, gives deviance 30.8 on 47 degrees of freedom. Does territory improve the model at the 5% level? {Example}
-> - For a Poisson model $\phi = 1$, so the statistic is $45.2 - 30.8 = 14.4$.
-> - Territory adds $49 - 47 = 2$ parameters, so the statistic is compared with a chi-squared distribution with 2 degrees of freedom.
-> - The 5% critical value is $5.991$, and $14.4 > 5.991$, so territory improves the model.
+> [!example]- Does territory improve the model at the 5% level? {Example}
+> A Poisson GLM with only an intercept has deviance 45.2 on 49 degrees of freedom. Adding territory, with 3 levels, gives deviance 30.8 on 47 degrees of freedom.
+>
+> > [!answer]-
+> > - For a Poisson model $\phi = 1$, so the statistic is $45.2 - 30.8 = 14.4$.
+> > - Territory adds $49 - 47 = 2$ parameters, so the statistic is compared with a chi-squared distribution with 2 degrees of freedom.
+> > - The 5% critical value is $5.991$, and $14.4 > 5.991$, so territory improves the model.
 
 ## The F test when the dispersion is estimated
 
@@ -75,10 +78,13 @@ When $\phi$ is estimated, as for a normal or a gamma response, nested models are
 
 The denominator is the larger model's estimate of $\phi$, which may instead be its Pearson estimate.
 
-> [!example]- A normal linear model has residual sum of squares 520 on 46 degrees of freedom. Adding an interaction with 2 coefficients lowers it to 400 on 44 degrees of freedom. Is the interaction significant at the 5% level? {Example}
-> - For a normal response the deviance is the residual sum of squares, so the drop is $520 - 400 = 120$.
-> - The statistic is $F = \frac{120 / 2}{400 / 44} = \frac{60}{9.091} = 6.6$.
-> - The 5% critical value of $F$ with 2 and 44 degrees of freedom is $3.21$, and $6.6 > 3.21$, so the interaction is significant.
+> [!example]- Is the interaction significant at the 5% level? {Example}
+> A normal linear model has residual sum of squares 520 on 46 degrees of freedom. Adding an interaction with 2 coefficients lowers it to 400 on 44 degrees of freedom.
+>
+> > [!answer]-
+> > - For a normal response the deviance is the residual sum of squares, so the drop is $520 - 400 = 120$.
+> > - The statistic is $F = \frac{120 / 2}{400 / 44} = \frac{60}{9.091} = 6.6$.
+> > - The 5% critical value of $F$ with 2 and 44 degrees of freedom is $3.21$, and $6.6 > 3.21$, so the interaction is significant.
 
 > [!trap] Scaled and unscaled deviance named the other way round
 > Dobson and Barnett call $2[\,l_{\text{sat}} - l(\hat{\boldsymbol{\beta}})\,]$ the deviance, which is the scaled deviance $D^*$ on this page. Check which quantity a question gives before dividing by $\phi$. For the Poisson and the binomial, $\phi = 1$ and the two are equal.

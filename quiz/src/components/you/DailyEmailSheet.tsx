@@ -15,7 +15,7 @@ import { detectTimezone } from '@/lib/dailyEmail'
 import { hourValue } from '@/lib/you'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -39,8 +39,8 @@ export function DailyEmailSheet({
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Daily email</PopupTitle>
       <p className="text-[17px] leading-normal">
-        The concepts in Today’s Study Plan, sent to <strong className="break-all">{email}</strong>. A day with
-        nothing planned sends nothing.
+        You’ll get Today’s Study Plan at <strong className="break-all">{email}</strong>. On a day with nothing
+        planned, you won’t get an email.
       </p>
 
       {loading || subscriptionLoading ? (
@@ -49,7 +49,7 @@ export function DailyEmailSheet({
         </div>
       ) : !isPro ? (
         <>
-          <p className="text-[17px] leading-normal">The study plan comes with Pro, so the email does too.</p>
+          <p className="text-[17px] leading-normal">You get the study plan with Pro, and this email comes with it.</p>
           <Link to={upgradePath('listen')} onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>See Pro</Link>
         </>
       ) : (
@@ -83,7 +83,9 @@ export function DailyEmailSheet({
             </p>
           )}
           {error && <p role="alert" className="text-[15px] font-semibold">The change wasn’t saved. Try again in a minute.</p>}
-          <Button size="main" className="w-full" onClick={onClose}>Done</Button>
+          <PopupFoot>
+            <Button size="main" className="w-full" onClick={onClose}>Done</Button>
+          </PopupFoot>
         </>
       )}
     </Popup>

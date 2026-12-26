@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f96c2a38884e2c46d3da2e0d7a92a0802d5290daac1e6298172ebe66a707e65d
+  content_hash: sha256:642b7ef35be3e6ec2c44d6905e3e7b25112fc11b1b7b2e3e2ce5e28a4c3aebf0
   sources:
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation for the Mixed Model p.5236; Mixed Models Theory pp.5315-5322 (CS vs random intercept, ML/REML log-likelihoods, mixed model equations, BLUP/EBLUP, boundary mixture of chi-squares); Table 63.17 p.5303-5304, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2 (Table 2), 3.4 (eqs. 30-41), 5.2 (anova refit with ML), pp.2-8, 16-17, 24-25, 34, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
@@ -48,9 +48,12 @@ Partial pooling gives each cluster an estimate that borrows strength from the ot
 
 The weight is a credibility factor. Sparsely sampled clusters are shrunk more toward the population mean, so they are not overfit. A smaller $\sigma_u^2$ shrinks every cluster effect further toward zero.
 
-> [!example]- A random intercept model of loss ratio by territory has $\sigma_u^2 = 0.010$ and $\sigma^2 = 0.090$. Territory A has 9 observations averaging $0.15$ above the mean, and territory B has 1 observation $0.15$ above. What are their predicted effects? {Example}
-> - Territory A's weight is $9(0.010)/(9(0.010) + 0.090) = 0.50$, so its predicted effect is $0.50(0.15) = 0.075$.
-> - Territory B's weight is $0.010/(0.010 + 0.090) = 0.10$, so its predicted effect is $0.10(0.15) = 0.015$.
-> - The same raw deviation gives very different predictions. This is [[Bühlmann Credibility|Bühlmann credibility]] in another notation.
+> [!example]- What are their predicted effects? {Example}
+> A random intercept model of loss ratio by territory has $\sigma_u^2 = 0.010$ and $\sigma^2 = 0.090$. Territory A has 9 observations averaging $0.15$ above the mean, and territory B has 1 observation $0.15$ above.
+>
+> > [!answer]-
+> > - Territory A's weight is $9(0.010)/(9(0.010) + 0.090) = 0.50$, so its predicted effect is $0.50(0.15) = 0.075$.
+> > - Territory B's weight is $0.010/(0.010 + 0.090) = 0.10$, so its predicted effect is $0.10(0.15) = 0.015$.
+> > - The same raw deviation gives very different predictions. This is [[Bühlmann Credibility|Bühlmann credibility]] in another notation.
 
 In a Bayesian hierarchical model the random effects get a normal prior with mean zero, and its variance plays the part of $\sigma_u^2$. The prior variances of the global intercept and slope govern only those parameters, not the cluster effects.

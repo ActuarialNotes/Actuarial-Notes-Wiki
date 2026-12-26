@@ -41,9 +41,11 @@ dialog, two steps, so Back is a step and not a second scrim.
 
 The first step lists every brief, grouped by the exam it is a project for. The groups come
 from `data/projects.ts` (`PROJECT_PROGRAMMES`): an exam's key, its published rules as a row of
-facts, where they come from, the next real window, and its briefs. PCPA is the only programme
-yet; another exam's project is an entry there with its briefs authored the way
-`data/pcpaProjects.ts` authors PCPA's. **Each group wears its exam's colour** —
+facts, where they come from, the next real window, and its briefs. Three programmes so far,
+in ladder order: **Exam P** and **Exam FM** (three figures briefs each; see "Exam P projects"
+and "Exam FM projects" below), **MAS-I** (three figures briefs; see "MAS-I projects") and
+**PCPA**; another exam's project is an entry there with its briefs authored the way
+`data/pcpaProjects.ts`, `data/examPProjects.ts` or `data/masIProjects.ts` authors theirs. **Each group wears its exam's colour** —
 `examAccentStyle(programme.examKey)` scopes the group, so the exam logo, the brief tiles
 (`components/project/BriefTile.tsx`, the line-of-business icon on an `--exam-accent-vivid`
 fill) and the hover wash are all that exam's hue. PCPA's hue sits halfway between Exam 5's and
@@ -67,6 +69,16 @@ Choosing one moves the sheet to its second step, which asks only what changes th
   attempt, to redo the analysis on the same sample and compare.
 
 The candidate attestation is made once, at submission, as on the real project.
+
+### The Exams menu on Apply
+
+Apply's Projects card holds an **Exams** row (one per exam with projects, counted: "4 exams", 2026-12-19) for an
+account Projects is open to, in the full card and the Coming soon one alike. It
+opens a popup, *Choose an exam*: every exam with projects, its logo, name and
+number of briefs. A choice goes to `/project?exam=<programme id>`
+(`projectExamRoute` in `lib/apply.ts`), where the page shows only that exam's
+briefs under a line naming it with **All exams** beside it, and **New project**
+offers only its briefs. An id no programme has is ignored (`resolveProjectExam`).
 
 ## An attempt's views
 
@@ -98,19 +110,23 @@ imports nothing from `lib/pcpaAttempt.ts` but a type.
 
 `components/project/BriefView.tsx` is the project portal's materials — the memo, the
 stakeholder notes, the scope, the data sets and their dictionaries, what to submit, the
-attestation. A candidate comes back to it many times, each time for one part, so it is laid out
-for finding rather than for reading straight through:
+attestation — laid out as **papers on a desk** (2026-12-20, chosen from two designs over the
+email thread it had been that morning):
 
-- **Every section starts folded**, as a card that names it and says in one line what is
-  inside (whom the memo is from, how many notes, which files). The card's header is the
-  button; the heading wraps it, so the section names stay headings.
-- **An outline** beside the brief — a row of chips pinned above it below `lg` — lists the
-  sections and marks the one being read (`aria-current="location"`), following the scroll.
-  `lib/scrollSpy.ts` decides which that is (the last section whose top has passed a line near
-  the top of the pane, or the last section once a scrolling pane reaches its end). Choosing a
-  section opens it and brings it into view; *Expand all* / *Collapse all* sits under it.
-- Which sections are open is remembered per attempt for the session, so going to the
-  workspace and back leaves the brief as it was.
+- **The memo** is a sheet with the company's letterhead (its monogram), a To / From / Date / Re
+  block (Date only in an attempt: its start), the body signed by the sender and the data sets
+  as the email attachments it came with: a tile each, previewing its first columns, with Open,
+  Download and its Dictionary (the table opens under the tiles). The body is prose, so its
+  dollar amounts are escaped (`escapeCurrency` in `lib/vaultMath.ts`): unescaped,
+  "$250 … $1,000" was typeset as math.
+- **The colleagues' notes are slips** the reader sorts, Relevant or Doubtful
+  (`lib/briefWeights.ts`, kept in the browser per attempt, or per brief when read before
+  starting). An unsorted slip lies at a slight tilt; a sorted one lies straight and is stamped.
+  They sit beside the papers from `lg`, and right under the memo on a phone.
+- **Scope** is the memo's second page. Under it, a figures brief's **What <sender> needs back**
+  lists its figures as a form still to be filled in; PCPA's brief has **What to submit** and
+  the **attestation** instead. A figures brief's syllabus concepts sit under the slips.
+- Nothing folds and there is no outline: the whole brief is on the page.
 
 ## Sources
 
@@ -205,6 +221,26 @@ paths agree:
 The data sets are the CAS's: **read-only**. A run that overwrites one is told so and the original
 is restored before the next run.
 
+### Tools and workflows in the workspace
+
+The workspace's **+** also adds Apply's own apps beside the files (2026-12-19):
+a **Calculator** or a **Data Source** from Tools, and a saved **Workflow**, each
+offered only to an account that can open it there (`useToolsAccess`,
+`useWorkflowsAccess`). An app opens as a tab in the editor's strip — its path is
+`tool:<slug>` or `workflow:<id>`, which no file can have — and is listed under
+the folders as *apps*, removed from its ✕. A calculator draws the tool's own card
+(`ToolCard`, the same engine as `/tools`); a workflow lists its calculations in
+run order with their figures (`evaluateWorkflow`) and a link to its board.
+
+Nothing an app computes enters the project until the candidate saves it: **Save
+result to output** writes the tool's table (or its headline figures as
+`result,value` rows) to `output/<name>.csv`, and a workflow's figures go one row
+a figure as `step,result,value`, so R's `read.csv` or pandas reads them like any
+other table. The logic is `lib/project/workspaceApps.ts` (pure, tested); the
+panes are `components/project/WorkspaceApps.tsx`. The list of apps is kept per
+attempt in the browser (`pcpa.apps.<attempt>`). A team's Code view is the same
+workspace, so it has them too.
+
 ## Where an attempt is kept
 
 The attempt's *record* — report, answers, ratings, timings — is small and lives in localStorage
@@ -264,12 +300,112 @@ browser made before.
 On submission the code is snapshotted to `submission/` (read-only) and the report locks. A
 rehearsal whose window closes unsubmitted can't be submitted, as on the real project.
 
+## Exam P projects
+
+Built 2026-12-19, from a brainstorm of a hundred Exam P projects cut to three, one per part of
+the syllabus. They are **figures briefs** (`ProjectCase.kind = 'figures'`): the candidate
+works a few figures out of invented data and hands them back with a short note, in place of
+PCPA's GLM and report. They reuse everything an attempt has (the record, the sync, the
+workspace with R, Python and the spreadsheet, the brief's page, Pro to start one); what
+differs is three views instead of four and how it is graded.
+
+| Brief | Company | Syllabus | The figures | Planted in the data |
+|---|---|---|---|---|
+| The Fraud Flag | Northgate Auto Insurance | General probability | P(fraud \| flagged), P(fraud \| cleared), P(fraud \| flagged by the model and the checklist) | Fraud cases written back twice since September; open reviews (mostly flagged claims) with no outcome; an audit that is half fraud by design |
+| The Deductible Menu | Pawsure Pet Insurance | Univariate | Expected payment per bill at a $250 and a $1,000 deductible, and per payment at $250, a year on | Only bills over $250 recorded (truncation); declined bills at $0; 6% inflation |
+| Will the Pool Hold? | Riverbend School District | Multivariate | The 95% fund treating staff as independent, what the couples add to it, P(the largest cost passes the $3,000 stop-loss) | Rehired staff listed twice; each couple listed from both sides; the one-sided 1.645 |
+
+- **The material** is `data/examPProjects.ts` (`EXAM_P_CASES`): memo, colleagues' notes that
+  point at the planted problems (and one that is simply wrong, like the board member who reads
+  "catches 85%" as "85% of what it flags is fraud"), scope, dictionary, the questions (each
+  figure with its `unit` and relative `tolerance`), what a strong answer does, and the concept
+  pages it puts to work, which the brief lists under **On the syllabus**.
+- **The data** is `lib/examPData.ts`, reached through `generateCase` like PCPA's. Each case is
+  drawn per attempt from a known model, seeded, and returns `figures`: per question, the value
+  the data give read the way the scope says (the truth), the model's population value (for the
+  examiner's notes), and **traps**, the value a candidate gets by missing a planted problem
+  (`duplicates`, or two at once, `duplicates+open-reviews`). The truths are computed from the
+  rounded rows actually written. `examPData.test.ts` holds every planted problem to moving some
+  figure by more than twice its tolerance on every seed it tries, so missing one can't still
+  score.
+- **Grading** is `lib/figureGrade.ts`: a figure as typed (`$1,234.50`, `0.247`, `24.7%`, and a
+  probability typed as 24.7 read as a percentage) is right within its tolerance, close within
+  five times it, else wrong; a wrong figure within tolerance of a trap names that problem. The
+  results (`components/project/FiguresResultsView.tsx`) show each figure with what the data
+  give, the trap named in words, the note given back to read against what a strong answer does,
+  then the examiner's notes. There is no fresh assessment draw (`generateAssessment` throws for
+  these cases).
+- **The views** are Brief, Workspace and Submit (then Results): `attemptViews(phase, kind)`
+  drops the report, and the overview (`attemptOverview`, given the brief) has three steps and a
+  checklist of Brief read, Figures n / 3 and Note. Submit is
+  `components/project/FiguresSubmitView.tsx`: the figures, the note, and Hand back once every
+  figure reads as a number and the note says something. An Exam P attempt is always Practice
+  (no window): the start sheet hides the Rehearsal choice.
+
+## Exam FM projects
+
+Built 2026-12-19, from a brainstorm of a hundred Exam FM projects cut to three. They are
+figures briefs on Exam P's framework, everything above applying unchanged, with two differences: the
+data are a client's own records rather than a sample, so a figure's `model` is its `value` and
+the results show **Along the way** (the facts) in place of the model behind the data; and two
+more units, `rate` (typed as `5.812%`, `5.812` or `0.05812`, shown to three decimals of a
+percent) and `years`.
+
+| Brief | Client | Syllabus | The figures | Planted in the data |
+|---|---|---|---|---|
+| The Refinance | Ortega household | Loans, nominal and effective rates | The balance right after the latest payment, the new loan's monthly payment, its effective annual cost with the points and closing costs | One payment carried an extra prepayment of principal; the offer prints an APR that is not the rate charged; the points are paid in cash, so they raise the cost without raising the loan |
+| Fund the Settlement | Halden Life Assurance | Annuities, duration and convexity, immunization | The present value and Macaulay duration of the payments still owed, the face of the shorter zero-coupon bond in a Redington match | The first payment was made at signing; the valuation rate is per half-year; the bond menu's best yield is callable |
+| The Serial Bond Issue | City of Riverton | Yield curves, bonds | The five-year spot rate bootstrapped from the par curve, the one-year forward from year 4 to 5, what a buyer wanting the minimum yield pays for the callable five-year bond | Par yields are not spot rates; the bond is callable at par in year 4, so a premium price is the price to the call |
+
+- **The material** is `data/examFMProjects.ts` (`EXAM_FM_CASES`), written the same way as
+  Exam P's: a memo, colleagues' notes that point at the planted problems (and one that is
+  simply wrong, like the broker reading the APR as the rate), scope, dictionary, questions,
+  a strong answer and the concept pages under **On the syllabus**.
+- **The data** is `lib/examFMData.ts`: each case is drawn per attempt from a seed (loan
+  terms and history, a settlement schedule and bond menu, a par curve and term sheet), with
+  the interest-theory helpers it needs (annuities, a level payment, a rate by bisection, PV
+  with duration and convexity, bootstrapped discount factors, a bond's price). The truths are
+  worked from the rounded values the files print; a trap closer to the truth than twice its
+  tolerance is dropped. `examFMData.test.ts` holds every figure to keeping a trap that grades
+  wrong, the refinance to amortizing to zero, the settlement match to being immunized (value
+  and duration matched, convexity greater) and the callable price to the price to the call.
+
+## MAS-I projects
+
+Built 2026-12-19, on Exam P's figures briefs, from a brainstorm of a hundred MAS-I projects
+cut to three, one per section of the syllabus. Everything above about figures briefs holds:
+the same views, grader, submit and results screens, always Practice. What MAS-I adds is the
+`number` unit (`FigureUnit`: a relativity, a count, an α, read and printed as a plain number)
+beside `probability`, `dollars`, `rate` and `years`.
+
+| Brief | Syllabus | The figures | Planted in the data |
+|---|---|---|---|
+| Auto Rating Plan | C, extended linear models | Relativities for a driver under 25, urban territory and a sports car, from a Poisson GLM | Short policies, mostly young drivers' (no offset reads them as safe); glass claims, mostly urban, in the claims file |
+| Storm-Season Staffing | A, probability models | Expected property claims in a week of the busiest month, its 95th percentile, adjusters at 25 claims each | Auto reports in the same feed (thinning); a week of web reports sent twice; the season (one rate for the year) |
+| The Excess Layer | B, statistics | A single-parameter Pareto α, P(a loss over $50K reaches $1M), the expected $1M xs $1M cost per loss over $50K | Losses seen only above each policy's deductible (truncation); losses stopped at their limit (censoring) |
+
+- **The material** is `data/masIProjects.ts` (`MAS_I_CASES`), written like Exam P's: every
+  company (Northfield Mutual), person and row is invented, and each brief has one colleague
+  who suggests the mistake (claims per policy as frequency, the yearly average, fitting from
+  $10,000 up).
+- **The data** is `lib/masIData.ts`, through `generateCase`. The GLM is fitted in the app
+  (`fitPoissonGlm`, Newton's method on the rating cells, which is the same fit as one row per
+  policy), the busiest month and its Poisson percentile by `stormFigures` and
+  `poissonQuantile`, and the Pareto in closed form (`paretoAlpha`: given X > d, X/d is Pareto
+  with the same α, so α̂ = known losses / Σ ln(x/d)). A trap that doesn't move a figure on that
+  sample by more than three tolerances is left off it (the offset doesn't move the urban
+  relativity, since exposure doesn't depend on territory). `masIData.test.ts` reads every
+  figure again from the CSV rows a candidate is handed, the way the scope says, and holds
+  every planted problem to a trap on every seed it tries.
+
 ## Where things are
 
 | | |
 |---|---|
 | The Projects tab's catalogue | `quiz/src/data/projects.ts` |
-| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` |
+| Authored material & published rules | `quiz/src/data/pcpaProjects.ts` (Exam P's: `examPProjects.ts`; Exam FM's: `examFMProjects.ts`) |
+| Exam P's and FM's data and figures; grading a figure | `quiz/src/lib/examPData.ts`, `quiz/src/lib/examFMData.ts`, `quiz/src/lib/figureGrade.ts` |
+| MAS-I's briefs, data and figures | `quiz/src/data/masIProjects.ts`, `quiz/src/lib/masIData.ts` |
 | Data generator | `quiz/src/lib/pcpaData.ts` |
 | Attempts, modes, windows, paths, who sees what | `quiz/src/lib/pcpaAttempt.ts` |
 | An attempt's views (the top-bar switcher) | `quiz/src/lib/attemptViews.ts` |

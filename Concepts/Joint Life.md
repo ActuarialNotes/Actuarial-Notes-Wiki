@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:db5468a7a43c8d305c71d7f10668105693ebfb3a9ff0a96bb9e1f69fa9987f1c
+  content_hash: sha256:d4d95005337ba20ed9c300a28c596e277995a7e736b4c426850aead373d55ebc
   sources:
     - "Frees, Classic Joint Life Models (Univ. of Wisconsin-Madison course notes, 2013): '1. Joint Life Fundamentals' html sha256:a439240d8baac0131723263bf140fbb1610c5c5c2598fa6f7b0829f3b7950f45 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/1_joint_life_fundamentals.html; 'Joint-Life Probability Functions' sha256:9c3b020b73d2de68ec2f4192628cef570cefe9c5f4a2e1a1d8dba9dc90a4a28d — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/jointlife_probability_functions.html; 'Last-Survivor Probability Functions' sha256:e4c2c9b40e6db153a0c0baed2a029e7c782c646d13e46af046a938da00bda7f3 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/lastsurvivor_probability_functions.html; 'Relating Status Distributions' sha256:ae1e1765770d1a1bff6f7b6ad0ba1f683ac29d8667d55b3486e1aaaa1b7cb8b9 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/relating_status_distributions.html; 'Lifetime Moments' sha256:9e6529ee30e580938858769871654ffb5c8492ce24ed4b9e12e1b46be5eda0c9 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/lifetime_moments.html"
     - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), ch.3 p.6 (double dot = payments at the start of the year), ch.6 pp.11-12 (annuities on joint lives ä_xy until the first death and ä_{xy-bar} until both have died; arbitrage identity ä_x + ä_y = ä_xy + ä_{xy-bar}; exercise), appendix p.13 Ex.3 (independent lives: multiply probabilities) and p.14 (answer 15 + 13 - 20 = 8), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
@@ -45,9 +45,12 @@ The probability that the last survivor status survives $t$ years is
 
 This holds whether or not the lives are independent. A [[System Reliability|parallel system]] works until all of its components have failed, so its lifetime is a last survivor status of the components.
 
-> [!example]- Two independent lives, aged 40 and 50, have ${}_{10}p_{40} = 0.95$ and ${}_{10}p_{50} = 0.88$. What is the probability that both survive 10 years, and what is the probability that at least one of them does? {Example}
-> - The probability that both survive is ${}_{10}p_{40:50} = 0.95 \times 0.88 = 0.836$.
-> - The probability that at least one survives is ${}_{10}p_{\overline{40:50}} = 0.95 + 0.88 - 0.836 = 0.994$.
+> [!example]- What is the probability that both survive 10 years, and what is the probability that at least one of them does? {Example}
+> Two independent lives, aged 40 and 50, have ${}_{10}p_{40} = 0.95$ and ${}_{10}p_{50} = 0.88$.
+>
+> > [!answer]-
+> > - The probability that both survive is ${}_{10}p_{40:50} = 0.95 \times 0.88 = 0.836$.
+> > - The probability that at least one survives is ${}_{10}p_{\overline{40:50}} = 0.95 + 0.88 - 0.836 = 0.994$.
 
 ## Expected future lifetimes
 
@@ -70,9 +73,12 @@ A joint life annuity-due $\ddot{a}_{xy}$ pays 1 at the start of each year while 
 
 - $\ddot{a}_x$ and $\ddot{a}_y$ are the [[Life Annuity|life annuities]]-due on the single lives.
 
-> [!example]- Life annuities-due on $(40)$ and $(50)$ have actuarial present values 15 and 13, and the last survivor annuity-due on the two lives has actuarial present value 20. What is the actuarial present value of the joint life annuity-due? {Example}
-> - The joint life annuity-due is $\ddot{a}_{40:50} = \ddot{a}_{40} + \ddot{a}_{50} - \ddot{a}_{\overline{40:50}}$.
-> - $\ddot{a}_{40:50} = 15 + 13 - 20 = 8$.
+> [!example]- What is the actuarial present value of the joint life annuity-due? {Example}
+> Life annuities-due on $(40)$ and $(50)$ have actuarial present values 15 and 13, and the last survivor annuity-due on the two lives has actuarial present value 20.
+>
+> > [!answer]-
+> > - The joint life annuity-due is $\ddot{a}_{40:50} = \ddot{a}_{40} + \ddot{a}_{50} - \ddot{a}_{\overline{40:50}}$.
+> > - $\ddot{a}_{40:50} = 15 + 13 - 20 = 8$.
 
 > [!trap] Treating the last survivor status as the complement of the joint life status
 > The complement of "both survive" is "at least one dies", not "at least one survives". With ${}_{10}p_{40:50} = 0.836$, the probability that at least one life survives is 0.994, not $1 - 0.836 = 0.164$.

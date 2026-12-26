@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d6fae004c384dc63e3ba7ae3bb3b2f5f7d192ce62a8c6a64e9e7c12af9854c06
+  content_hash: sha256:2d78a4a605c9c54e729769e865b41ca2861abad7562850fca51e7821de7a5ecc
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29, 39-43 (PDF pp.35, 45-49), Ch.4 p.44 (PDF p.50), Ch.5 p.73 (PDF p.79), Ch.13 p.288 (PDF p.294), Ch.14 pp.330-331 (PDF pp.336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -24,11 +24,14 @@ verification:
 
 Accident year 2024, for example, consists of all claims with an occurrence date in 2024, so a claim with an accident date in any other year is excluded from it. Accident year is by far the most common grouping for estimating unpaid claims.
 
-> [!example]- An annual policy is effective $7/1/2024$. A claim under it occurs on $3/15/2025$, is reported on $6/20/2025$, and is paid in 2026. To which year does the claim belong on each basis? {Example}
-> - On the accident year basis it belongs to 2025, the year the accident occurred.
-> - On the policy year basis it belongs to 2024, the year the policy became effective.
-> - On the report year basis it belongs to 2025, the year it was reported.
-> - Its payment is a 2026 calendar year transaction.
+> [!example]- To which year does the claim belong on each basis? {Example}
+> An annual policy is effective $7/1/2024$. A claim under it occurs on $3/15/2025$, is reported on $6/20/2025$, and is paid in 2026.
+>
+> > [!answer]-
+> > - On the accident year basis it belongs to 2025, the year the accident occurred.
+> > - On the policy year basis it belongs to 2024, the year the policy became effective.
+> > - On the report year basis it belongs to 2025, the year it was reported.
+> > - Its payment is a 2026 calendar year transaction.
 
 ## Aggregation by accident, policy and report year
 
@@ -53,11 +56,14 @@ Calendar year data are transactional. Calendar year paid claims are the payments
 
 A calendar year is one diagonal of every [[Development Triangle|development triangle]]. Its values are fixed and do not develop, which is its advantage and its disadvantage: they leave nothing to project future development or IBNR from, so very few techniques use calendar year claims. Calendar year exposures, such as earned premium, are often used with accident year claims. From a cumulative triangle, a calendar year's reported claims are the sum over the accident years of each value on the latest diagonal minus the same accident year's value on the diagonal before, with the newest accident year counted in full.
 
-> [!example]- A cumulative reported claims triangle has, for accident year 2023, $\$700$ at 12 months and $\$900$ at 24 months, and for accident year 2024, $\$750$ at 12 months. What are the calendar year 2024 reported claims of these two accident years? {Example}
-> - The 2024 diagonal holds accident year 2023 at 24 months and accident year 2024 at 12 months.
-> - Accident year 2023's reported claims grew by $900 - 700 = \$200$ during 2024.
-> - Accident year 2024 is in its first year, so all of its $\$750$ was reported in 2024.
-> - The calendar year 2024 reported claims are $200 + 750 = \$950$.
+> [!example]- What are the calendar year 2024 reported claims of these two accident years? {Example}
+> A cumulative reported claims triangle has, for accident year 2023, $\$700$ at 12 months and $\$900$ at 24 months, and for accident year 2024, $\$750$ at 12 months.
+>
+> > [!answer]-
+> > - The 2024 diagonal holds accident year 2023 at 24 months and accident year 2024 at 12 months.
+> > - Accident year 2023's reported claims grew by $900 - 700 = \$200$ during 2024.
+> > - Accident year 2024 is in its first year, so all of its $\$750$ was reported in 2024.
+> > - The calendar year 2024 reported claims are $200 + 750 = \$950$.
 
 ## Homogeneity and credibility
 
@@ -75,11 +81,14 @@ The goal is groups homogeneous enough without compromising the [[Credibility|cre
 
 A segment with a large volume of data is credible on its own and is analyzed separately when its development differs. A thin line may be combined with another for credibility, but only if the two have similar development patterns, growth rates and mix. Segments are compared by their age-to-age factors at each age and by the trends in their earned exposures and ultimate claim counts.
 
-> [!example]- A personal auto insurer writes bodily injury liability, property damage liability, collision and comprehensive. Property damage and physical damage claims close within months, and bodily injury claims run for several years. Should all four be developed in one triangle? {Example}
-> - The coverages have different reporting and settlement patterns, so they are not homogeneous.
-> - Combining them would average a multi-year liability pattern with an essentially immediate property pattern, producing development factors that fit neither.
-> - Bodily injury has the volume to be credible in its own triangle.
-> - Collision and comprehensive have similar patterns, so they may be combined if either is too thin to stand alone.
+> [!example]- Should all four be developed in one triangle? {Example}
+> A personal auto insurer writes bodily injury liability, property damage liability, collision and comprehensive. Property damage and physical damage claims close within months, and bodily injury claims run for several years.
+>
+> > [!answer]-
+> > - The coverages have different reporting and settlement patterns, so they are not homogeneous.
+> > - Combining them would average a multi-year liability pattern with an essentially immediate property pattern, producing development factors that fit neither.
+> > - Bodily injury has the volume to be credible in its own triangle.
+> > - Collision and comprehensive have similar patterns, so they may be combined if either is too thin to stand alone.
 
 ## Other choices in organizing the data
 

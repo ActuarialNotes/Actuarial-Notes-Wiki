@@ -2,19 +2,20 @@
 // percentage, then each learning objective with the reader's percentage, its
 // share of the exam and its concepts as level squares, the ones in today's
 // session outlined. A square names its concept when pointed at and opens it in
-// the reader. On desktop this is drawn on the page; on a phone it is what the
-// Syllabus tile opens (`SyllabusOverlay`), which is also what its heading
-// opens on desktop.
+// the reader. On desktop this is drawn on the page, folded to its bar and one
+// line until the reader unfolds it (progressive disclosure: Today's first
+// glance is the session); on a phone it is what the Syllabus tile opens
+// (`SyllabusOverlay`). Desktop never opens the overlay: it would repeat the page.
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
-import { useEffect, useId, useRef, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, X } from 'lucide-react'
 import { LevelSquareKey } from '@/components/LevelSquare'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup } from '@/components/ui/Popup'
 import type { LevelSquareSize } from '@/lib/levelSquare'
-import type { PlanShare, SyllabusObjective } from '@/lib/syllabusObjectives'
+import { syllabusSummary, type PlanShare, type SyllabusObjective } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
 import { ConceptSquares } from './ConceptSquares'
 import { GainMark, SyllabusBar } from './TodayTiles'
@@ -57,31 +58,105 @@ function barLabel(pct: number): string {
   return `Syllabus: ${pct}% covered`
 }
 
+/**
+ * Which objective opens first when the panel unfolds: the one holding the
+ * concept being read, else the first with a concept in today's session,
+ * else the first with any concepts.
+ */
+function firstOpen(objectives: readonly SyllabusObjective[], current: string | null | undefined): number | null {
+  if (current) {
+    const at = objectives.findIndex(o => o.names.some(n => n.toLowerCase() === current))
+    if (at !== -1) return at
+  }
+  const today = objectives.findIndex(o => o.today.size > 0)
+  if (today !== -1) return today
+  const any = objectives.findIndex(o => o.names.length > 0)
+  return any === -1 ? null : any
+}
+
+/**
+ * The syllabus on Today's wide layout, folded: the bar and one line saying
+ * where today's session is. Unfolded, each learning objective is a row with
+ * its share and the reader's percentage, and one objective at a time opens
+ * to its concepts as level squares.
+ */
 export function SyllabusPanel({
-  pct, gain, plan, objectives, onConcept, current, onOpen, className,
+  pct, gain, plan, objectives, onConcept, current, guideTo, examLabel, className,
 }: SyllabusProps & {
-  /** Opens the syllabus overlay. */
-  onOpen: () => void
+  /** The exam's study guide, linked from the unfolded panel. */
+  guideTo: string
+  examLabel: string
   className?: string
 }) {
+  const [open, setOpen] = useState(false)
+  const [objective, setObjective] = useState<number | null>(() => firstOpen(objectives, current))
+  const bodyId = useId()
+
+  // A concept opened from elsewhere on Today shows in its objective.
+  useEffect(() => {
+    if (!current) return
+    const at = objectives.findIndex(o => o.names.some(n => n.toLowerCase() === current))
+    if (at !== -1) setObjective(at)
+  }, [current, objectives])
+
   return (
-    <section aria-label="Syllabus" className={cn('flex flex-col gap-[22px]', className)}>
+    <section aria-label="Syllabus" className={cn('flex flex-col gap-3', className)}>
       <button
         type="button"
-        onClick={onOpen}
-        aria-haspopup="dialog"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        aria-controls={bodyId}
         aria-label={barLabel(pct)}
         data-testid="today-syllabus"
-        className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <h2 className="text-xl font-bold">Syllabus</h2>
+        <span className="text-xl font-bold">Syllabus</span>
         <SyllabusBar pct={pct} gain={gain} plan={plan} thick />
         <span className="flex items-baseline gap-2 text-xl font-bold tabular-nums">
           <span><AnimatedNumber value={pct} />%</span>
           <GainMark gain={gain} className="text-sm" />
         </span>
+        <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
-      <Objectives objectives={objectives} onConcept={onConcept} current={current} size="md" />
+      {!open && <p className="text-[15px]">{syllabusSummary(objectives)}</p>}
+      <div id={bodyId} hidden={!open} className="flex flex-col">
+        {open && (
+          <>
+            {objectives.map((o, i) => {
+              const shown = objective === i
+              return (
+                <section key={o.name} aria-label={o.name} className="border-t border-border first:border-t-0">
+                  <button
+                    type="button"
+                    onClick={() => setObjective(shown ? null : i)}
+                    aria-expanded={shown}
+                    className="flex min-h-[48px] w-full items-center gap-2.5 text-left"
+                  >
+                    <span className="min-w-0 flex-1 text-base font-semibold">{o.name}</span>
+                    {o.today.size > 0 && <span aria-label="In today's session" className="h-2 w-2 shrink-0 rounded-full bg-tint" />}
+                    {o.weight && <span className="shrink-0 text-sm tabular-nums">{o.weight}</span>}
+                    <span className="w-11 shrink-0 text-right text-base font-bold tabular-nums">{o.pct}%</span>
+                    <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', shown && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                  {shown && (
+                    <div className="flex flex-col gap-3 pb-4">
+                      <ConceptSquares names={o.names} states={o.states} today={o.today} current={current} onConcept={onConcept} size="md" />
+                      <LevelSquareKey />
+                    </div>
+                  )}
+                </section>
+              )
+            })}
+            <Link
+              to={guideTo}
+              className="mt-2 flex min-h-11 items-center gap-1 self-start rounded-lg text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {examLabel} study guide
+              <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+            </Link>
+          </>
+        )}
+      </div>
     </section>
   )
 }

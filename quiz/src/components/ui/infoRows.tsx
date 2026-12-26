@@ -6,10 +6,11 @@ import type { ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-/** The small mark at the start of a row — a document, a verdict, a book. */
+/** The mark at the start of a row — a document, a verdict, a book: a bare 20px icon,
+ *  no tile behind it, as a menu row draws one (style guide §7.0). */
 export function RowTile({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border', className)} aria-hidden>
+    <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5', className)} aria-hidden>
       {children}
     </span>
   )

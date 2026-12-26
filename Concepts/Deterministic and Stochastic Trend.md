@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-ts
-  content_hash: sha256:bc523b0ed11531f4e348cd853d937bda52d95be7482cc17c0161c67199886415
+  content_hash: sha256:b7c18be16d7cb034997264477cbdc94a71a4fe7cfcd17c56415555a3413d6153
   sources:
     - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 10, §10.1 Estimation (ignoring error autocorrelation: tests incorrect, p-values too small), §10.4 Stochastic and deterministic trends (implicit assumption slope won't change; stochastic safer especially for longer horizons; wider intervals), read 2026-10-31, sha256:d593f252a70f4c83982101b306992502d55992de8bc4cfc02e8b27174e9db52c — https://otexts.com/fpp3/regarima.html"
     - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 7, §7.3 Spurious regression, read 2026-10-31, sha256:84b44c855b4aae3d30f8ebcfc93c3c29c7aa43d57b8c4d00147e1bbda41cfbc5 — https://otexts.com/fpp3/regression.html"
@@ -34,10 +34,13 @@ The simplest stochastic trend is a [[Random Walk|random walk]] with drift $\delt
 
 Both have a mean that grows linearly in $t$. They differ in what a shock does. Under a deterministic trend the series returns to the trend line, and under a stochastic trend each shock moves the level for good. High serial correlation with random error is the mark of a stochastic trend.
 
-> [!example]- A trend regression on 60 quarters gives $R^2 = 0.94$, but its residuals have a lag 1 autocorrelation of 0.93 that decays very slowly. The first differences have a lag 1 autocorrelation of 0.11 and nothing else significant. Which kind of trend is it? {Example}
-> - A deterministic trend would leave stationary residuals, and these residuals are not stationary.
-> - The first differences look like white noise.
-> - The trend is stochastic, and the series is a random walk with drift.
+> [!example]- Which kind of trend is it? {Example}
+> A trend regression on 60 quarters gives $R^2 = 0.94$, but its residuals have a lag 1 autocorrelation of 0.93 that decays very slowly. The first differences have a lag 1 autocorrelation of 0.11 and nothing else significant.
+>
+> > [!answer]-
+> > - A deterministic trend would leave stationary residuals, and these residuals are not stationary.
+> > - The first differences look like white noise.
+> > - The trend is stochastic, and the series is a random walk with drift.
 
 ## Fitting a deterministic trend by regression
 

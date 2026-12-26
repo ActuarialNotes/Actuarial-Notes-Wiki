@@ -1,17 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf"
-  sitting: "OCTOBER 2026"
-  source_sha256: 44b64a78219337f43387cb52837c7c2ce590ae2b97321d6e8e4e29ab2cd38c5e
-  extracted_at: 2026-10-05
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf"
+  sitting: "APRIL 2027"
+  source_sha256: 26ab8095adf0a9f040eb40566fe3020b1b80ae76317d0ef3d6bc32f619aa5474
+  extracted_at: 2026-12-23
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-10-19
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3a08748edc87b193659aca3bac39c84bb72644d7c65eded0fc41301238f36653
+  content_hash: sha256:cbea0c406753d9b074ba1e353a3c0439538197a6cd92e05c496d70595aeef01a
   sources:
-    - "SOA, OCTOBER 2026 syllabus PDF for ALTAM, all pages, sha256:44b64a78219337f43387cb52837c7c2ce590ae2b97321d6e8e4e29ab2cd38c5e — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf"
+    - "SOA, Exam ALTAM syllabus, April 2027, PDF pp.1-7, sha256:26ab8095adf0a9f040eb40566fe3020b1b80ae76317d0ef3d6bc32f619aa5474 — https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam ALTAM (SOA).md
@@ -26,6 +26,8 @@ The ALTAM Exam is a three-hour exam consisting of six questions, worth a total o
 
 > [!question]- About the exam
 >
+> **Format**
+>
 > The exam will be taken at Prometric testing centers. The questions will be displayed on the computer. Candidates will also be provided with an Excel Workbook. The Excel Workbook will contain one question. It will also contain tables and formulas that may be used for any of the six questions.
 >
 > Five of the questions are to be answered in pen in exam answer booklets provided by Prometric. For these questions candidates may use the Excel Tables, and may use Excel for calculations, but only the answers provided in the exam answer booklet will be graded.
@@ -34,15 +36,19 @@ The ALTAM Exam is a three-hour exam consisting of six questions, worth a total o
 >
 > At the end of the exam candidates will upload their Excel Workbook for grading the Excel question and will submit their exam answer booklets to Prometric to forward to the SOA for grading the questions answered in the answer booklets.
 >
+> **What it assumes**
+>
 > Knowledge of the FM, P, and FAM exams, and the Mathematical Statistics VEE material is assumed for the ALTAM Exam.
 >
-> Exam Registration Candidates may register online or with an application.
+> **Registration and updates**
 >
-> Introductory Study Note The Introductory Study Note has a complete listing of all study notes as well as errata and other important information.
+> **Exam Registration.** Candidates may register online or with an application.
 >
-> Past Exams Past LTAM Exams from October 2018 through 2022 and past ALTAM Exams from Spring 2023 through present are available on the SOA website.
+> **Introductory Study Note.** The Introductory Study Note has a complete listing of all study notes as well as errata and other important information.
 >
-> Updates Candidates should be sure to check the Updates page on the exam home page periodically for additional corrections or notices.
+> **Past Exams.** Past LTAM Exams from October 2018 through 2022 and past ALTAM Exams from Spring 2023 through present are available on the SOA website.
+>
+> **Updates.** Candidates should be sure to check the Updates page on the exam home page periodically for additional corrections or notices.
 
 ## Learning Objectives
 

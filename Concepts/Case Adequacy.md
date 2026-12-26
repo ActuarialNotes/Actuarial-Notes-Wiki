@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e82e9eaa1d3bce06f8815539865579ed69f114ae48c077711ea40b754c0a9760
+  content_hash: sha256:61c4e6c987ee06237cd7aea88e7973a76921e83938f212e8258a8883e00d0fc2
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.6 Development Triangle as a Diagnostic Tool, PDF pp.78, 82 (printed 72, 76): settlement emphasis, less complicated claims close quickest, average case outstanding vs mix of claims, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 2
@@ -37,11 +37,14 @@ The reported development technique overstates because its historical factors inc
 
 The settlement rate has to be checked before a rise is read as strengthening. Insurers usually close their less complicated, less expensive claims fastest, so faster settlement leaves the more expensive claims open and raises the average case outstanding with no change in adequacy. The ratio of closed to reported counts separates the two. A strengthening also raises the average reported claim, so a spike in average case outstanding with no rise in average reported claims points to slower settlement instead.
 
-> [!example]- The average case outstanding at $12$ months was $\$5{,}200$, $\$5{,}500$, $\$5{,}700$ and $\$9{,}400$ for accident years $2020$ to $2023$, and at $24$ months $\$8{,}000$, $\$8{,}400$ and $\$14{,}000$ for $2020$ to $2022$. Average paid claims grow about $5\%$ a year. What happened? {Example}
-> - Down the $12$-month column the averages grow about $5\%$ a year, then jump $65\%$ for $2023$.
-> - Down the $24$-month column they grow $5\%$, then jump $67\%$ for $2022$.
-> - Both jumps are on the latest diagonal, far above the $5\%$ severity trend, so case reserves were strengthened in the latest calendar year.
-> - A stable ratio of closed to reported counts would rule out faster settlement as the cause.
+> [!example]- What happened? {Example}
+> The average case outstanding at $12$ months was $\$5{,}200$, $\$5{,}500$, $\$5{,}700$ and $\$9{,}400$ for accident years $2020$ to $2023$, and at $24$ months $\$8{,}000$, $\$8{,}400$ and $\$14{,}000$ for $2020$ to $2022$. Average paid claims grow about $5\%$ a year.
+>
+> > [!answer]-
+> > - Down the $12$-month column the averages grow about $5\%$ a year, then jump $65\%$ for $2023$.
+> > - Down the $24$-month column they grow $5\%$, then jump $67\%$ for $2022$.
+> > - Both jumps are on the latest diagonal, far above the $5\%$ severity trend, so case reserves were strengthened in the latest calendar year.
+> > - A stable ratio of closed to reported counts would rule out faster settlement as the cause.
 
 ## The Berquist-Sherman case outstanding adjustment
 
@@ -54,10 +57,13 @@ The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the histori
 
 The adjusted reported claims of each cell are its paid claims plus its adjusted average case outstanding times its open claim counts. The reported development technique is then applied to the adjusted triangle. Its latest diagonal is unchanged, and its factors are no longer distorted. When strengthening caused the gap, the adjusted reported estimates move close to the paid estimates.
 
-> [!example]- At $12$ months, the latest average case outstanding is $\$7{,}000$, for accident year $2024$, and the severity trend is $5\%$. Accident year $2022$ had $\$1{,}000{,}000$ paid and $200$ open claims at $12$ months. What are its adjusted average case outstanding and adjusted reported claims at $12$ months? {Example}
-> - Accident year $2022$ is two years before the latest diagonal in this column, so $n = 2$.
-> - The adjusted average case outstanding is $7{,}000/1.05^{2} = \$6{,}349$.
-> - The adjusted case outstanding is $200 \times 6{,}349 = \$1{,}269{,}800$, so the adjusted reported claims are $\$2{,}269{,}800$.
+> [!example]- What are its adjusted average case outstanding and adjusted reported claims at $12$ months? {Example}
+> At $12$ months, the latest average case outstanding is $\$7{,}000$, for accident year $2024$, and the severity trend is $5\%$. Accident year $2022$ had $\$1{,}000{,}000$ paid and $200$ open claims at $12$ months.
+>
+> > [!answer]-
+> > - Accident year $2022$ is two years before the latest diagonal in this column, so $n = 2$.
+> > - The adjusted average case outstanding is $7{,}000/1.05^{2} = \$6{,}349$.
+> > - The adjusted case outstanding is $200 \times 6{,}349 = \$1{,}269{,}800$, so the adjusted reported claims are $\$2{,}269{,}800$.
 
 The adjustment addresses a change in case reserve strength, not a change in the legal environment. In an excess layer, claims are reported to the reinsurer by the size of their case reserves, so a strengthening also raises the excess reported counts, while ground-up reported counts are unaffected. A merged company that adopts one partner's claims practices makes the other partner's historical patterns unrepresentative of its future development. When a company's paid factors match a benchmark but its reported factors are higher, its case reserving philosophy differs from the benchmark's, with lower case reserves relative to ultimate.
 

@@ -70,26 +70,26 @@ function PanelShell({
     <aside
       aria-label={label}
       className={cn(
-        'flex flex-col bg-card text-card-foreground shadow-2xl',
+        'flex flex-col border-[1.5px] border-foreground bg-ground text-foreground',
         layout === 'drawer'
-          ? cn('craft-drawer-in h-full rounded-xl', wide ? 'w-[30rem] max-w-[calc(100vw-1.5rem)]' : 'w-[22rem]')
-          : 'craft-sheet-in max-h-[75dvh] w-full rounded-t-2xl',
+          ? cn('craft-drawer-in h-full rounded-[22px]', wide ? 'w-[30rem] max-w-[calc(100vw-1.5rem)]' : 'w-[22rem]')
+          : 'craft-sheet-in max-h-[75dvh] w-full rounded-t-[22px] border-b-0',
       )}
       data-testid={testId}
     >
       <div className="flex items-start gap-2 px-4 pb-2 pt-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{kicker}</p>
-          <h2 className="text-lg font-semibold leading-snug">{title}</h2>
+          <p className="text-[13px] font-semibold text-foreground">{kicker}</p>
+          <h2 className="text-[22px] font-bold leading-snug">{title}</h2>
         </div>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mr-1 -mt-1 rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-mr-1 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
         </button>
       </div>
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 [scrollbar-width:thin]" data-math-scope="">
@@ -100,10 +100,10 @@ function PanelShell({
 }
 
 const textArea =
-  'w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const fieldLabel = 'block text-xs font-semibold text-muted-foreground'
+  'w-full resize-y rounded-[14px] border-[1.5px] border-foreground bg-ground px-3.5 py-2.5 text-[15px] text-foreground placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const fieldLabel = 'block text-[15px] font-bold text-foreground'
 const secondaryButton =
-  'inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 py-2 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 function ConnectionList({
   workflow,
@@ -131,10 +131,10 @@ function ConnectionList({
               <button
                 type="button"
                 onClick={() => onSelectEdge(e)}
-                className="flex w-full items-center gap-2 rounded-lg bg-muted/60 px-3 py-2 text-left text-sm transition-colors hover:bg-accent"
+                className="flex w-full items-center gap-2 rounded-[14px] border border-border px-3 py-2 text-left text-[15px] transition-colors hover:bg-foreground/10"
               >
                 <span className="min-w-0 flex-1 truncate">{stepName(other)}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{edgeLabel(edgeKind(workflow, e, resolve))}</span>
+                <span className="shrink-0 text-[13px] text-foreground">{edgeLabel(edgeKind(workflow, e, resolve))}</span>
               </button>
             </li>
           )
@@ -223,13 +223,13 @@ export function StepPanel({
       testId="workflow-step-panel"
       wide={!!spec || !!stepTable(node)}
     >
-      {spec && <p className="text-sm text-muted-foreground">{spec.answers}</p>}
+      {spec && <p className="text-[15px] text-foreground">{spec.answers}</p>}
 
       {node.kind === 'concept' && (
         <button
           type="button"
           onClick={() => onRead(node.ref)}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex w-full items-center justify-center gap-2 h-[52px] rounded-full bg-foreground px-6 text-[17px] font-bold text-ground transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="workflow-read-concept"
         >
           <BookOpen className="h-5 w-5" aria-hidden />
@@ -266,7 +266,7 @@ export function StepPanel({
               onChange={e => onUpdate({ data: e.target.value })}
               rows={6}
               placeholder="Describe the data, or paste the figures: a triangle, a premium history, a table of claims."
-              className={cn(textArea, 'font-mono text-xs')}
+              className={cn(textArea, 'font-mono text-[13px]')}
               data-testid="workflow-data-text"
             />
           </label>
@@ -360,7 +360,7 @@ function LinkNote({
 }) {
   const link = 'font-semibold underline decoration-primary/50 underline-offset-2 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm'
   return (
-    <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm ring-1 ring-primary/20" data-testid="workflow-link-note">
+    <p className="rounded-[14px] px-3 py-2 text-[15px] ring-[1.5px] ring-primary" data-testid="workflow-link-note">
       {fields.map((key, i) => (
         <span key={key}>
           {i > 0 && (i === fields.length - 1 ? ' and ' : ', ')}
@@ -402,16 +402,16 @@ function SubWorkflowView({
   const inner = resolve?.(node.ref)
   const template = node.ref.startsWith(TEMPLATE_PREFIX)
   if (!inner) {
-    return <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">{run?.error ?? 'This workflow is no longer in your library.'}</p>
+    return <p className="rounded-[14px] border-[1.5px] border-foreground px-3.5 py-2.5 text-[15px] text-foreground">{run?.error ?? 'This workflow is no longer in your library.'}</p>
   }
   const link = 'font-semibold underline decoration-primary/50 underline-offset-2 hover:decoration-primary rounded-sm'
   return (
     <div className="space-y-3">
-      {inner.goal && <p className="text-sm text-muted-foreground">{inner.goal}</p>}
+      {inner.goal && <p className="text-[15px] text-foreground">{inner.goal}</p>}
       {run?.piped.map(p => {
         const from = workflow.nodes.find(n => n.id === p.from)
         return from ? (
-          <p key={p.from} className="rounded-lg bg-primary/10 px-3 py-2 text-sm ring-1 ring-primary/20" data-testid="workflow-link-note">
+          <p key={p.from} className="rounded-[14px] px-3 py-2 text-[15px] ring-[1.5px] ring-primary" data-testid="workflow-link-note">
             <span className="font-semibold">{p.fields.join(', ')}</span>
             {' linked to '}
             <button type="button" onClick={() => onSelectStep(from.id)} className={link}>{stepName(from)}</button>
@@ -423,13 +423,13 @@ function SubWorkflowView({
           const r = run?.inner?.runs.get(n.id)
           const tile = r?.exits[0]?.tiles[0]
           return (
-            <li key={n.id} className="flex items-baseline gap-2 rounded-lg bg-muted/60 px-3 py-1.5 text-sm">
-              <span className="w-4 shrink-0 text-xs tabular-nums text-muted-foreground">{i + 1}</span>
+            <li key={n.id} className="flex items-baseline gap-2 rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
+              <span className="w-4 shrink-0 text-[13px] tabular-nums text-foreground">{i + 1}</span>
               <span className="min-w-0 flex-1 truncate">{stepName(n)}</span>
               {r?.error ? (
-                <span className="shrink-0 text-xs text-amber-500">Needs input</span>
+                <span className="shrink-0 text-[13px] font-semibold text-foreground">Needs input</span>
               ) : tile ? (
-                <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                <span className="shrink-0 text-[13px] tabular-nums text-foreground">
                   {tile.symbol} = <span className="font-semibold text-foreground">{formatValue(tile.value, tile.unit)}</span>
                 </span>
               ) : null}
@@ -439,8 +439,11 @@ function SubWorkflowView({
       </ol>
       <button
         type="button"
+        // Into a sub-workflow: a manila folder's flap, standing in for the page move it makes.
         onClick={onOpen}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        data-sound="folderFlap"
+        data-sound-covers
+        className="flex w-full items-center justify-center gap-2 h-[52px] rounded-full bg-foreground px-6 text-[17px] font-bold text-ground transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         data-testid="workflow-open-sub"
       >
         <LogIn className="h-5 w-5" aria-hidden />
@@ -474,7 +477,7 @@ function SourceView({
 }) {
   if (!source) {
     return (
-      <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400">
+      <p className="rounded-[14px] border-[1.5px] border-foreground px-3.5 py-2.5 text-[15px] text-foreground">
         This document is no longer in Data Sources.
       </p>
     )
@@ -487,15 +490,15 @@ function SourceView({
         <button
           type="button"
           onClick={() => onSourcePage?.(entity.id)}
-          className="flex w-full items-center gap-2.5 rounded-lg text-left transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex w-full items-center gap-2.5 rounded-[14px] text-left transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="workflow-source-publisher"
         >
           <EntityLogo entity={entity} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium">{entity.name}</span>
-            <span className="block truncate text-xs text-muted-foreground">{entity.jurisdiction}</span>
+            <span className="block truncate text-[15px] font-medium">{entity.name}</span>
+            <span className="block truncate text-[13px] text-foreground">{entity.jurisdiction}</span>
           </span>
-          <Library className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+          <Library className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
         </button>
       )}
       <div className="flex flex-wrap items-center gap-1">
@@ -504,17 +507,17 @@ function SourceView({
         {resource.sample && (
           <span
             title="A stand-in for this kind of document, not a real one"
-            className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400"
+            className="rounded-full border border-foreground px-2 py-0.5 text-[13px] font-semibold text-foreground"
           >
             Sample
           </span>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">{resource.summary}</p>
+      <p className="text-[15px] text-foreground">{resource.summary}</p>
       <button
         type="button"
         onClick={() => onRead?.(resource)}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-primary-foreground shadow-[var(--shadow-card)] transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex w-full items-center justify-center gap-2 h-[52px] rounded-full bg-foreground px-6 text-[17px] font-bold text-ground transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         data-testid="workflow-read-source"
       >
         <FileText className="h-5 w-5" aria-hidden />
@@ -525,10 +528,10 @@ function SourceView({
           <p className={fieldLabel}>What it supplies</p>
           <ul className="space-y-1">
             {resource.assumptions.map(a => (
-              <li key={a.label} className="rounded-lg bg-muted/60 px-3 py-1.5 text-sm">
+              <li key={a.label} className="rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
                 <span className="font-medium">{a.label}</span>
-                {a.value && <span className="block text-xs">{a.value}</span>}
-                {a.locator && <span className="block text-xs text-muted-foreground">{a.locator}</span>}
+                {a.value && <span className="block text-[13px]">{a.value}</span>}
+                {a.locator && <span className="block text-[13px] text-foreground">{a.locator}</span>}
               </li>
             ))}
           </ul>
@@ -570,13 +573,13 @@ function SourceTableEditor({
   return (
     <div className="space-y-2" data-testid="workflow-source-table">
       <p className={fieldLabel}>{locator}</p>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-[13px] text-foreground">
         {blanks > 0
           ? `Read ${blanks === 1 ? 'the blank figure' : `the ${blanks} blank figures`} off the document, a rate as it is printed (“8.6%”). Then connect this step to a calculation and choose which cells fill it.`
           : 'Connect this step to a calculation, then choose which cells fill its inputs on the connection.'}
       </p>
-      <div className="overflow-x-auto rounded-lg border border-border">
-        <table className="w-full border-collapse text-xs">
+      <div className="overflow-x-auto rounded-[14px] border border-border">
+        <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-border">
               {table.columns.map((c, j) => (
@@ -587,7 +590,7 @@ function SourceTableEditor({
           </thead>
           <tbody>
             {table.rows.map((r, i) => (
-              <tr key={i} className="border-b border-border/60 last:border-0">
+              <tr key={i} className="border-b border-border last:border-0">
                 {r.map((c, j) => (
                   <td key={j} className="p-0.5">
                     <input
@@ -597,8 +600,8 @@ function SourceTableEditor({
                       placeholder={j === 0 ? '' : '—'}
                       className={cn(
                         'h-7 w-full rounded px-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-background',
-                        j > 0 && c.trim() === '' && 'ring-1 ring-amber-500/40',
+                        j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-ground',
+                        j > 0 && c.trim() === '' && 'ring-1 ring-inset ring-foreground',
                       )}
                       data-testid="workflow-source-cell"
                       data-row={i}
@@ -612,7 +615,7 @@ function SourceTableEditor({
                     onClick={() => onChange({ ...table, rows: table.rows.filter((_, ri) => ri !== i) })}
                     disabled={table.rows.length <= 1}
                     aria-label={`Remove ${r[0] || `row ${i + 1}`}`}
-                    className="flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-30"
+                    className="flex h-6 w-6 items-center justify-center rounded text-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-30"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden />
                   </button>
@@ -649,32 +652,32 @@ function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (
   const shown = table.rows.slice(0, 8)
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-[15px] text-foreground">
         {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'} · {table.columns.length} columns. Connect it to a calculation, then choose which columns fill
         which inputs on the connection.
       </p>
-      <div className="overflow-x-auto rounded-lg border border-border" data-testid="workflow-csv-preview">
-        <table className="w-full border-collapse text-xs">
+      <div className="overflow-x-auto rounded-[14px] border border-border" data-testid="workflow-csv-preview">
+        <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-border">
               {table.columns.map((c, j) => (
                 <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">
                   {c}
-                  <span className="block font-normal text-muted-foreground">{KIND_HINT[columnKind(table, j)]}</span>
+                  <span className="block font-normal text-foreground">{KIND_HINT[columnKind(table, j)]}</span>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {shown.map((r, i) => (
-              <tr key={i} className="border-b border-border/60 last:border-0">
+              <tr key={i} className="border-b border-border last:border-0">
                 {r.map((c, j) => <td key={j} className="whitespace-nowrap px-2 py-1 tabular-nums">{c}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {table.rows.length > shown.length && <p className="text-xs text-muted-foreground">and {table.rows.length - shown.length} more rows</p>}
+      {table.rows.length > shown.length && <p className="text-[13px] text-foreground">and {table.rows.length - shown.length} more rows</p>}
       <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
         <FileUp className="h-4 w-4" aria-hidden />
         Replace the file
@@ -699,7 +702,7 @@ function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (
   )
 }
 
-const selectClass = 'h-8 min-w-0 max-w-full rounded-md border border-border bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const selectClass = 'h-11 min-w-0 max-w-full rounded-[10px] border-[1.5px] border-foreground bg-ground px-2 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 /**
  * Which of a CSV's columns fill which of a tool's inputs: for a table, a
@@ -713,6 +716,8 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
     const next = { ...map }
     if (value) next[key] = value
     else delete next[key]
+    // A column mapped onto an input: a card punched. Unmapping is a plain pick.
+    if (value) playSound('cardPunch')
     onChange(next)
   }
   // A table whose first column labels its rows (a source's coverages) offers
@@ -732,12 +737,12 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         if (field.kind === 'table') {
           const cols = current?.kind === 'columns' ? current.columns : {}
           return (
-            <fieldset key={field.key} className={cn('space-y-1.5 rounded-lg px-3 py-2', current ? 'bg-primary/10 ring-1 ring-primary/20' : 'bg-muted/60')}>
+            <fieldset key={field.key} className={cn('space-y-1.5 rounded-[14px] px-3 py-2', current ? 'ring-[1.5px] ring-primary' : 'border border-border')}>
               <legend className="sr-only">{field.label}</legend>
-              <p className="text-sm font-medium">{field.label}</p>
+              <p className="text-[15px] font-medium">{field.label}</p>
               {field.columns.map(c => (
-                <label key={c.key} className="flex items-center justify-between gap-2 text-sm">
-                  <span className="text-muted-foreground">{c.label}{c.optional ? ' (optional)' : ''}</span>
+                <label key={c.key} className="flex items-center justify-between gap-2 text-[15px]">
+                  <span className="text-foreground">{c.label}{c.optional ? ' (optional)' : ''}</span>
                   <select
                     value={cols[c.key] ?? -1}
                     onChange={e => {
@@ -760,7 +765,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         if (field.kind === 'triangle') {
           const shaped = triangleShaped(table)
           return (
-            <label key={field.key} className={cn('flex items-start gap-2 rounded-lg px-3 py-2 text-sm', current ? 'bg-primary/10 ring-1 ring-primary/20' : 'bg-muted/60', !shaped && 'opacity-60')}>
+            <label key={field.key} className={cn('flex items-start gap-2 rounded-[14px] px-3 py-2 text-[15px]', current ? 'ring-[1.5px] ring-primary' : 'border border-border', !shaped && 'opacity-60')}>
               <input
                 type="checkbox"
                 className="mt-0.5"
@@ -771,7 +776,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
               />
               <span>
                 <span className="font-medium">{field.label}</span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="block text-[13px] text-foreground">
                   {shaped ? 'The whole file: origins down the first column, ages across the header.' : 'Needs origins down the first column and ages (numbers) across the header.'}
                 </span>
               </span>
@@ -780,8 +785,8 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         }
         const cell = current?.kind === 'cell' ? current : null
         return (
-          <div key={field.key} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm', cell ? 'bg-primary/10 ring-1 ring-primary/20' : 'bg-muted/60')}>
-            <span className="text-muted-foreground">{field.label}</span>
+          <div key={field.key} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-[14px] px-3 py-2 text-[15px]', cell ? 'ring-[1.5px] ring-primary' : 'border border-border')}>
+            <span className="text-foreground">{field.label}</span>
             <span className="flex min-w-0 items-center gap-1.5">
               <select
                 value={cell?.column ?? -1}
@@ -872,14 +877,14 @@ export function EdgePanel({
       title={(
         <span>
           {stepButton(from.id, a)}
-          <ArrowRight className="mx-1.5 inline h-4 w-4 text-muted-foreground" aria-label="to" />
+          <ArrowRight className="mx-1.5 inline h-4 w-4 text-foreground" aria-label="to" />
           {stepButton(to.id, b)}
         </span>
       )}
       onClose={onClose}
       testId="workflow-edge-panel"
     >
-      <p className="text-sm text-muted-foreground" data-testid="workflow-edge-says">{says}</p>
+      <p className="text-[15px] text-foreground" data-testid="workflow-edge-says">{says}</p>
       {mapping && <CsvMapEditor table={mapping.table} spec={mapping.spec} map={edge.map ?? {}} onChange={onUpdateMap} />}
       <label className="block space-y-1.5">
         <span className={fieldLabel}>What passes along it</span>

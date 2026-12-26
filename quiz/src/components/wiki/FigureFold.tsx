@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
 import { themedFigureSrc } from '@/lib/figureTheme'
@@ -7,80 +7,61 @@ import { themedFigureSrc } from '@/lib/figureTheme'
  * Showing and hiding a concept figure, the same way on the concept page and in
  * the reader (`docs/image-refresh-plan.md`, decision I3).
  *
- * A figure is shown by default. **Hide** sits on the figure's own top-right
- * corner, where a generated figure draws nothing. Hidden, the figure becomes
- * one row: a thumbnail of it, its name, and **Show**. The choice is the
+ * A figure is shown by default. One small text link sits at the top right,
+ * above the figure: **Hide figure**, or **Show figure** once it is hidden. The
+ * link never moves; the figure opens and closes beneath it. The choice is the
  * reader's and is global (`hooks/useFiguresCollapsed`), so it holds from page
  * to page and on both surfaces.
  */
 
-/** The corner control on a shown figure. Its parent must be `relative`. */
-export function FigureHideButton({ label, onHide }: { label: string; onHide: () => void }) {
-  return (
-    <button
-      type="button"
-      data-sound="toggleOff"
-      onClick={onHide}
-      className="absolute right-2 top-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      aria-label={`Hide ${label}`}
-    >
-      Hide
-    </button>
-  )
-}
-
-/** A hidden figure: one row with a thumbnail, the figure's name and Show. */
-export function FigureFoldedRow({
-  src,
+/** The link above a figure. Draw it in the same place shown or hidden. */
+export function FigureToggleLink({
   label,
-  onShow,
+  collapsed,
+  onToggle,
 }: {
-  /** The picture's URL, already themed for the surface. */
-  src: string | undefined
   label: string
-  onShow: () => void
+  collapsed: boolean
+  onToggle: () => void
 }) {
   return (
-    <button
-      type="button"
-      data-sound="toggleOn"
-      onClick={onShow}
-      className="flex w-full items-center gap-3 rounded-xl border border-border px-3 py-2 text-left transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      aria-label={`Show ${label}`}
-    >
-      {src && <img src={src} alt="" aria-hidden className="h-10 w-10 shrink-0 object-contain" />}
-      <span className="min-w-0 flex-1 text-sm font-semibold capitalize">{label}</span>
-      <span className="text-sm font-semibold">Show</span>
-    </button>
+    <span className="flex justify-end">
+      {/* The padding is the touch target; the negative margin keeps it from
+          pushing the page down. */}
+      <button
+        type="button"
+        data-sound={collapsed ? 'figureShow' : 'figureHide'}
+        onClick={onToggle}
+        className="-mx-2 -my-2 rounded-md px-2 py-2 text-[13px] leading-5 text-muted-foreground transition-colors [@media(hover:hover)]:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {collapsed ? 'Show' : 'Hide'} {label}
+      </button>
+    </span>
   )
 }
 
 /**
- * A generated figure inside a page's article (`WikiArticle`): shown with Hide
- * on its corner, or folded to a row. Tapping the picture opens the viewer
- * (`data-zoomable`, `lib/imageFocus.ts`).
+ * A generated figure inside a page's article (`WikiArticle`), under its Show /
+ * Hide link. Tapping the picture opens the viewer (`data-zoomable`,
+ * `lib/imageFocus.ts`).
  */
 export function ArticleFigure({ src, alt }: { src: string; alt: string }): ReactNode {
   const [collapsed, setCollapsed] = useFiguresCollapsed()
   const { theme } = useTheme()
-  const themed = themedFigureSrc(src, theme)
-  if (collapsed) {
-    return (
-      <span className="not-prose my-3 block">
-        <FigureFoldedRow src={themed} label="figure" onShow={() => setCollapsed(false)} />
-      </span>
-    )
-  }
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  if (failedSrc === src) return null
   return (
-    <span className="not-prose relative my-3 block w-full max-w-[360px]">
-      <img
-        src={themed}
-        alt={alt}
-        data-zoomable=""
-        className="block w-full cursor-zoom-in"
-        onError={e => { (e.currentTarget.parentElement as HTMLElement).style.display = 'none' }}
-      />
-      <FigureHideButton label="figure" onHide={() => setCollapsed(true)} />
+    <span className={`not-prose block ${collapsed ? 'mb-2' : 'mb-3'}`}>
+      <FigureToggleLink label="figure" collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+      {!collapsed && (
+        <img
+          src={themedFigureSrc(src, theme)}
+          alt={alt}
+          data-zoomable=""
+          className="mt-2 block w-full max-w-[360px] cursor-zoom-in"
+          onError={() => setFailedSrc(src)}
+        />
+      )}
     </span>
   )
 }

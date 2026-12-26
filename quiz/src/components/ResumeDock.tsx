@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { useLocation } from 'react-router-dom'
 import { QuizResumeButton } from '@/components/QuizResumeButton'
 import { BattleQueueButton } from '@/components/BattleQueueButton'
 import { useBattleQueueVisible, useFollowBattleMatch, useQuizResumeVisible } from '@/hooks/useResumeDock'
+import { usePageLocation } from '@/hooks/usePageLocation'
 import { usePodcast } from '@/stores/podcastStore'
 
 /**
@@ -25,15 +25,16 @@ const PodcastPlayer = lazy(() =>
 )
 
 export function ResumeDock() {
-  const { pathname } = useLocation()
+  const { pathname } = usePageLocation()
   const quiz = useQuizResumeVisible(pathname)
   const battle = useBattleQueueVisible()
-  const podcast = usePodcast(s => s.episode !== null)
+  const podcast = usePodcast(s => s.episode !== null || s.show !== null)
   useFollowBattleMatch()
 
   if (!quiz && !battle && !podcast) return null
   // A class owns the screen and its own player (docs/classes.md §6).
-  if (pathname.startsWith('/class/')) return null
+  // So does a sprint: the keypad and the calculation fill the screen (docs/sprints.md).
+  if (pathname.startsWith('/class/') || pathname === '/sprint') return null
 
   return (
     <div

@@ -71,7 +71,7 @@ test('the history lists each quiz, and a row opens its results again', async ({ 
   await expect(page.getByTestId('past-results-heading')).toContainText('Quiz · Close Year')
   await expect(page.getByTestId('past-results-heading')).toContainText('1 question from this quiz is no longer in the question bank')
   await expect(page.getByRole('heading', { name: '1 of 2' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'To fix' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Questions' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Levelled up' })).toBeVisible()
   await page.screenshot({ path: 'test-results/quiz-history-result.png' })
 
@@ -98,18 +98,31 @@ test('Today has a Quiz history card', async ({ page }) => {
   await tile.scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/today-quiz-history.png' })
   await tile.click()
-  await expect(page).toHaveURL(/\/practice\/history$/)
+  // It opens over Today, as Analytics does, and a row opens its results in place.
+  const overlay = page.getByTestId('quiz-history-overlay')
+  await expect(overlay.locator('[data-testid="quiz-history-entry"]:visible')).toHaveCount(2, { timeout: 30_000 })
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await page.screenshot({ path: 'test-results/today-quiz-history-overlay.png' })
+  await overlay.locator('[data-testid="quiz-history-entry"]:visible').first().click()
+  await expect(overlay.getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
+  await page.screenshot({ path: 'test-results/today-quiz-history-result.png' })
+  await overlay.getByRole('button', { name: 'Back to Quiz history' }).first().click()
+  await expect(overlay.locator('[data-testid="quiz-history-entry"]:visible')).toHaveCount(2)
+  await page.keyboard.press('Escape')
+  await expect(overlay).toHaveCount(0)
 
-  // A wide screen: the last quizzes, each opening its results again.
+  // A wide screen: the same tile under Where you stand, opening the history over Today.
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/dashboard')
-  const panel = page.getByTestId('today-quiz-history-panel')
-  await expect(panel.getByTestId('today-quiz-history-entry')).toHaveCount(2, { timeout: 30_000 })
-  await expect(panel).toContainText('1 of 3')
-  await panel.scrollIntoViewIfNeeded()
+  await expect(page.getByRole('region', { name: 'Where you stand' }).getByTestId('today-quiz-history'))
+    .toHaveAttribute('aria-label', 'Quiz history: 2 quizzes in 30 days, 70% of points kept', { timeout: 30_000 })
+  await tile.scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/today-quiz-history-wide.png' })
-  await panel.getByTestId('today-quiz-history-entry').first().click()
-  await expect(page).toHaveURL(/\/practice\/history\/sess-quiz/)
+  await tile.click()
+  await overlay.getByTestId('quiz-history-table').getByTestId('quiz-history-entry').first().getByRole('button').first().click({ timeout: 30_000 })
+  await expect(overlay.getByTestId('past-results-heading')).toBeVisible({ timeout: 30_000 })
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await page.screenshot({ path: 'test-results/today-quiz-history-wide-result.png' })
 })
 
 test("a free reader's Today row goes to Upgrade", async ({ page }) => {

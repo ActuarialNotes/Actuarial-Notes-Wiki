@@ -112,6 +112,9 @@ jobs:
             echo "::error::Missing secrets: set SUPABASE_PROJECT_REF (or SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY under Settings → Secrets and variables → Actions."
             exit 1
           fi
-          args="--plans --budget-minutes $BUDGET --voice af_heart"
+          # No worked examples: the app reads none (parsePodcastIndex skips `example/`), so
+          # every run recorded the same ones again and pruned them a day later, about 190 MB
+          # each time. Drop --kinds when classes can play them.
+          args="--plans --budget-minutes $BUDGET --voice af_heart --kinds brief,refresher"
           [ "$SCOPE" = "all" ] && args="$args --all"
           node scripts/podcast-segments.mjs sync $args

@@ -17,6 +17,9 @@ import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { dialogOpenOver } from '@/lib/layeredDialog'
+import { PracticeButton } from '@/components/learn/PracticeButton'
+import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -53,12 +56,16 @@ interface PanelProps {
   onLevelChange?: (level: MasteryState | null) => void
   /** The concept is in today's study plan: its current level square wears the plan's outline. */
   inPlan?: boolean
+  /** What the empty state says, in place of the default line. */
+  emptyNote?: string
+  /** The concept: its question list says what a right answer gives it. */
+  conceptName?: string
 }
 
 export function LearningProgressPanel({ conceptName, ...props }: PanelProps & { conceptName: string }) {
   const history = useConceptLearningHistory(conceptName)
   const inPlan = useInTodaysPlan()
-  return <LearningProgressPanelView history={history} inPlan={inPlan(conceptName)} {...props} />
+  return <LearningProgressPanelView history={history} inPlan={inPlan(conceptName)} conceptName={conceptName} {...props} />
 }
 
 // Same panel, driven by an already-loaded history. Callers that need the
@@ -71,6 +78,8 @@ export function LearningProgressPanelView({
   collapsible = false,
   onLevelChange,
   inPlan = false,
+  emptyNote = 'No answers on this concept yet.',
+  conceptName,
 }: PanelProps & { history: ConceptLearningHistory }) {
   const { levelEvents, attemptDots, questions, currentLevel, loading, error } = history
   const [hoveredLevel, setHoveredLevel] = useState<MasteryState | null>(null)
@@ -114,9 +123,7 @@ export function LearningProgressPanelView({
 
       {!isLoading && isEmpty && (
         <div className="py-8 text-center text-[15px] leading-relaxed">
-          No quiz attempts yet for this concept.
-          <br />
-          Complete a quiz to see your progress here.
+          {emptyNote}
         </div>
       )}
 
@@ -158,16 +165,18 @@ export function LearningProgressPanelView({
             <>
               {/* Graph, with its legend */}
               <div className="rounded-[18px] border border-border px-2 pb-2 pt-3">
-                <div className="flex items-center gap-4 px-2 text-[15px]">
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-correct" />
-                    Right
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-incorrect" />
-                    Wrong
-                  </span>
-                </div>
+                {attemptDots.length > 0 && (
+                  <div className="flex items-center gap-4 px-2 text-[15px]">
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-correct" />
+                      Right
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-answer-incorrect" />
+                      Wrong
+                    </span>
+                  </div>
+                )}
                 <ProgressGraph
                   levelEvents={levelEvents}
                   attemptDots={attemptDots}
@@ -184,6 +193,7 @@ export function LearningProgressPanelView({
                 summaries={attemptSummaries}
                 selectedQuestionId={selectedQuestionId}
                 onClearSelection={() => setSelectedQuestionId(null)}
+                conceptName={conceptName}
               />
             </>
           )}
@@ -232,6 +242,9 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
   const attempts = history.attemptDots.length
   const right = history.attemptDots.filter(d => d.isCorrect).length
   const level = shownLevel ? levelFigure(shownLevel) : null
+  // Practice: the concept's questions, opened over the page once this sheet
+  // closes (the practice popup sits below this sheet's layer).
+  const questionCount = useConceptQuestionCount(conceptName)
 
   return (
     <ClosesForConcept.Provider value={onClose}>
@@ -249,18 +262,36 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
         eyebrow={syllabus?.examLabel}
         title={conceptName}
         onClose={onClose}
-        stats={level && attempts > 0 ? [
+        // A level can be known with no answers on file (reached before the
+        // browser kept a visitor's answers): it still leads.
+        stats={level ? [
           <Stat key="level" value={level.value} label={level.label} />,
-          <Stat key="attempts" value={attempts} label={attempts === 1 ? 'attempt' : 'attempts'} />,
-          <Stat key="right" value={`${Math.round((100 * right) / attempts)}%`} label="right" />,
+          ...(attempts > 0 ? [
+            <Stat key="attempts" value={attempts} label={attempts === 1 ? 'attempt' : 'attempts'} />,
+            <Stat key="right" value={`${Math.round((100 * right) / attempts)}%`} label="right" />,
+          ] : []),
         ] : undefined}
       />
       <LearningProgressPanelView
         inPlan={inPlan(conceptName)}
         history={history}
+        conceptName={conceptName}
         showLevelRow={false}
         onLevelChange={setShownLevel}
+        emptyNote={questionCount === 0 ? 'No practice questions on this concept yet.' : undefined}
       />
+      {questionCount ? (
+        <PracticeButton
+          size="foot"
+          to={conceptPracticeUrl(conceptName)}
+          concept={conceptName}
+          aside={questionCountLabel(questionCount)}
+          onClick={onClose}
+          className="w-full shrink-0"
+        >
+          Practice
+        </PracticeButton>
+      ) : null}
     </InfoSheet>
     </ClosesForConcept.Provider>
   )

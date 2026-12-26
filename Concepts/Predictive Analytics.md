@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3201957d6e59114f866f534a6742ea5fba3c4589c41afdbd5897dd1295459183
+  content_hash: sha256:2d552ff249187ff6512e30bb1cacdd7ea62900119f74b1240fbcd681fbeaba4e
   sources:
     - "CAS Exam PCPA Content Outline 2025 (v.8), PDF pp.1-5, sha256:e22ce369f08e1feec88b1ed8a9273c67fd585b1c62193ea3105fe1fe8077189f — https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2 GLM form, Tweedie and frequency/severity PDF pp.5-6, 32-35, 53-54; §4.3 PDF pp.48-52, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -26,11 +26,14 @@ verification:
 
 The target may be a claim count, a claim severity, a pure premium or a yes/no event. **Supervised** methods, such as GLMs and decision trees, learn from a known target. **Unsupervised** methods, such as clustering, find structure with no target. Pricing and claims models are supervised.
 
-> [!example]- A Poisson frequency model with a log link predicts 0.06 claims per car-year for a risk, and a gamma severity model with a log link predicts an average claim of $\$7{,}500$. What is the predicted pure premium? {Example}
-> - The pure premium is the frequency times the severity.
-> - It is $0.06 \times 7{,}500 = \$450$ per car-year.
-> - Splitting the target lets each model use the distribution that suits it, counts for frequency and positive skewed amounts for severity.
-> - A single [[Tweedie Distribution|Tweedie]] pure premium model is the one-model alternative.
+> [!example]- What is the predicted pure premium? {Example}
+> A Poisson frequency model with a log link predicts 0.06 claims per car-year for a risk, and a gamma severity model with a log link predicts an average claim of $\$7{,}500$.
+>
+> > [!answer]-
+> > - The pure premium is the frequency times the severity.
+> > - It is $0.06 \times 7{,}500 = \$450$ per car-year.
+> > - Splitting the target lets each model use the distribution that suits it, counts for frequency and positive skewed amounts for severity.
+> > - A single [[Tweedie Distribution|Tweedie]] pure premium model is the one-model alternative.
 
 ## The modeling workflow
 
@@ -51,3 +54,25 @@ A prediction is only as good as its out-of-sample performance. In-sample fit alw
 > - The **unit of analysis**, which could be the policy, the vehicle or the policy-year.
 > - The **decision** the model feeds, such as a rate change, an underwriting referral or a non-renewal, because it fixes how the output must be presented and which variables may lawfully be used.
 > - The **validation**, the hold-out data that will show the model works.
+
+## Predictive analytics in group insurance
+
+Group insurers hold detailed claims data, and the uses that have grown are those where a prediction changes a decision.
+
+- **Disability claims.** A model scores each new claim on its chance of a long duration, so case managers start with the claims where help can change the outcome.
+- **Reserves.** The Canadian Institute of Actuaries' [[Group Long-Term Disability Termination Study#The predictive model|predictive model]] adjusts termination rates for cause, province and industry.
+- **Drug and health claims.** Models flag unusual billing by a provider, and find members likely to move to a high-cost drug.
+- **Trend.** A model fitted to claims by month, drug class, province and age separates growth caused by an aging or changing membership from growth in price and use.
+- **Renewals.** A model of which groups leave after a rate increase supports the choice of discount.
+
+Compared with traditional tables, a model handles many variables at once and measures each with the others held constant. A table is easier to explain, needs less data and is stable from year to year.
+
+> [!example]- What trend does a model show behind this plan's 8% growth? {Example}
+> A plan's cost per member rose 8%. A model of cost by age, province and drug class shows that the change in the membership's age and location alone would have raised cost by 2.9%.
+>
+> > [!answer]-
+> > - The trend for a fixed membership is $1.08/1.029 - 1 = 5.0\%$.
+> > - The projection uses 5.0%, with a separate assumption for how the membership will change.
+> > - Using 8% would build last year's change in membership into every later year.
+
+A model learns from decisions already made. If claims for one condition were rarely approved or managed, its predictions repeat that. Health information is sensitive, so [[Privacy Law|privacy law]] and human rights law limit the variables and uses.

@@ -2,8 +2,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test, type Page } from './test'
-import { PLACEHOLDER, signIn } from './fixtures/signedIn'
+import { PLACEHOLDER, USER_ID, signIn } from './fixtures/signedIn'
 import { PODCAST_BRIDGES, podcastClipKey, podcastIndexFile, scriptHash, type PodcastClip } from '../src/lib/podcast'
+import { todaySessionKey } from '../src/lib/todayConcepts'
 import { briefScript, refresherScript } from '../src/lib/podcastScripts'
 
 // The daily podcast (docs/daily-podcast.md): a Pro reader with a study plan
@@ -58,6 +59,12 @@ async function setUp(page: Page) {
     route.fulfill({ status: 200, contentType: 'audio/mpeg', body: CLIP }))
   await page.route(`${PLACEHOLDER}/storage/v1/object/public/podcast/bridge/intro-*.json`, route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: INTRO_TIMINGS }))
+  // The read-along asks GitHub for a concept page until the vault's chunk is
+  // in; it is served from the repo, so the test never waits on the network.
+  await page.route('https://raw.githubusercontent.com/**/Concepts/*.md', route => {
+    const file = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()!)
+    return route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(resolve(HERE, '../../Concepts', file), 'utf8') })
+  })
 }
 
 test('Today plays today\'s episode, and it keeps playing across the app', async ({ page }) => {
@@ -100,6 +107,24 @@ test('Today plays today\'s episode, and it keeps playing across the app', async 
   await expect(page.getByTestId('podcast-player')).toBeHidden() // a full load ends playback…
 })
 
+test('Listen reads the concepts on the card, not the plan rebuilt under it', async ({ page }) => {
+  await setUp(page)
+  // Today's session was built earlier in the day, from a plan since replaced.
+  const learn = ['Percentile', 'Variance']
+  await page.addInitScript(({ key, names }) => {
+    localStorage.setItem(key, JSON.stringify({ day: '2026-10-31', choice: 'plan', minutes: 20, fix: [], fixOf: 0, learn: names, review: [] }))
+  }, { key: todaySessionKey(USER_ID, 'P'), names: learn })
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /Today's episode/ })
+  const chapters = panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem')
+  await expect(chapters).toHaveCount(learn.length + 2)
+  for (const [i, name] of learn.entries()) await expect(chapters.nth(i + 1)).toContainText(name)
+  await page.screenshot({ path: 'test-results/podcast-matches-card.png' })
+  await page.keyboard.press('Escape')
+  await page.screenshot({ path: 'test-results/podcast-card.png' })
+})
+
 test('the pill follows the reader around the app', async ({ page }) => {
   await setUp(page)
   await page.goto('/dashboard')
@@ -129,38 +154,117 @@ test('closing the player minimises it, and the episode plays on', async ({ page 
   const player = page.getByTestId('podcast-player')
   await expect(player).toBeVisible()
   await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible()
+  // The pill's own buttons: open the player again, or end the episode outright.
+  await player.getByRole('button', { name: 'Open the player' }).click()
+  await expect(panel).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await player.getByRole('button', { name: 'Stop and close the player' }).click()
+  await expect(player).toBeHidden()
 })
 
-test('the read-along shows the words being read', async ({ page }) => {
+test('the player opens on the read-along, the words being read', async ({ page }) => {
   await setUp(page)
   await page.goto('/dashboard')
   await page.getByTestId('podcast-play').click({ timeout: 30_000 })
   const panel = page.getByRole('dialog', { name: /Today's episode/ })
   await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  // No second screen: the words are in the player itself.
+  const readAlong = panel.getByTestId('podcast-read-along')
+  await expect(readAlong).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Read along' })).toHaveCount(0)
   // The first concept, held still so the test isn't racing three-second clips.
   await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').nth(1).getByRole('button').first().click()
   await panel.getByRole('button', { name: 'Pause' }).click()
-  await panel.getByRole('button', { name: 'Read along' }).click()
-  await expect(panel).toBeHidden()
-  const readAlong = page.getByTestId('podcast-read-along')
-  await expect(readAlong).toBeVisible()
-  const reader = page.getByRole('dialog').filter({ has: readAlong })
-  await expect(reader.locator('h2').first()).not.toHaveText('Intro')
   // The concept's name, its page's words, and the word at the playhead marked.
-  await expect(reader.locator('[data-tok]').first()).toBeVisible({ timeout: 10_000 })
-  await expect(reader.locator('.tts-tok--active')).toHaveCount(1)
-  await expect(reader.getByRole('button', { name: 'Read the whole page' })).toBeVisible()
+  await expect(readAlong.locator('[data-tok]').first()).toBeVisible({ timeout: 10_000 })
+  await expect(readAlong.locator('.tts-tok--active')).toHaveCount(1)
   await page.screenshot({ path: 'test-results/podcast-read-along.png' })
   // Back to the start: the intro's fixed sentence.
-  await readAlong.getByRole('button', { name: 'Chapters' }).click()
   await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').first().getByRole('button').click()
   await panel.getByRole('button', { name: 'Pause' }).click()
-  await panel.getByRole('button', { name: 'Read along' }).click()
-  await expect(reader).toContainText("Welcome to today's study session")
+  await expect(readAlong).toContainText("Welcome to today's study session")
   // The intro has the recorder's timings, and the word marked is the one they name.
-  await expect(reader.locator('.tts-tok--active')).toHaveText('plan.')
+  await expect(readAlong.locator('.tts-tok--active')).toHaveText('plan.')
   // Minimised, the pill stays.
-  await readAlong.getByRole('button', { name: 'Minimise the read-along' }).click()
-  await expect(readAlong).toBeHidden()
+  await panel.getByRole('button', { name: 'Minimise the player' }).click()
+  await expect(panel).toBeHidden()
   await expect(page.getByTestId('podcast-player').getByRole('button', { name: /^(Play|Pause)$/ })).toBeVisible()
+})
+
+test('focus mode lays the read-along alone over the screen, and Esc comes back', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /^Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await panel.getByRole('button', { name: 'Pause' }).click()
+  await panel.getByRole('button', { name: 'Focus mode' }).click()
+  const focus = page.getByTestId('podcast-focus')
+  await expect(focus).toBeVisible()
+  // The words move into focus mode, with the player's controls at its foot.
+  await expect(focus.getByTestId('podcast-read-along')).toBeVisible()
+  await expect(focus.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(panel.getByTestId('podcast-read-along')).toHaveCount(0)
+  await page.screenshot({ path: 'test-results/podcast-focus.png' })
+  // Space plays from anywhere on the page.
+  await focus.click({ position: { x: 5, y: 200 } })
+  await page.keyboard.press(' ')
+  await expect(focus.getByRole('button', { name: 'Pause' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(focus).toBeHidden()
+  // Back in the popup, which Esc didn't close.
+  await expect(panel.getByTestId('podcast-read-along')).toBeVisible()
+  // F opens it again; the X leaves it.
+  await page.keyboard.press('f')
+  await expect(focus).toBeVisible()
+  await focus.getByRole('button', { name: 'Exit focus mode' }).click()
+  await expect(focus).toBeHidden()
+  await expect(panel).toBeVisible()
+})
+
+// The last chapter, played out: the episode ends on its own.
+async function playToEnd(page: Page) {
+  const panel = page.getByRole('dialog', { name: /^Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('podcast-take-quiz')).toHaveCount(0)
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').last().getByRole('button').first().click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toBeVisible({ timeout: 15_000 })
+  return panel
+}
+
+test('at the end of the episode, Take today\'s quiz starts the session', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = await playToEnd(page)
+  await page.screenshot({ path: 'test-results/podcast-end.png' })
+  // Scrubbed back, the episode isn't over: the button goes.
+  await panel.getByRole('button', { name: 'Back 15 seconds' }).click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toHaveCount(0)
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').last().getByRole('button').first().click()
+  await expect(panel.getByTestId('podcast-take-quiz')).toBeVisible({ timeout: 15_000 })
+  // In focus mode it is under the words, and starts the same quiz.
+  await panel.getByRole('button', { name: 'Focus mode' }).click()
+  const focus = page.getByTestId('podcast-focus')
+  await expect(focus.getByTestId('podcast-take-quiz')).toBeVisible()
+  await page.screenshot({ path: 'test-results/podcast-end-focus.png' })
+  await focus.getByTestId('podcast-take-quiz').click()
+  await expect(page.getByTestId('podcast-player')).toHaveCount(0)
+  await expect(page).toHaveURL(/\/quiz\?/, { timeout: 30_000 })
+})
+
+test('Take today\'s quiz starts the session from another page', async ({ page }) => {
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  await expect(page.getByRole('dialog', { name: /^Today's episode/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' }).first().click()
+  await expect(page).toHaveURL(/\/wiki/)
+  await page.getByTestId('podcast-player').getByRole('button', { name: 'Open the player' }).click()
+  await playToEnd(page)
+  await page.getByTestId('podcast-take-quiz').click()
+  await expect(page).toHaveURL(/\/quiz\?/, { timeout: 30_000 })
 })

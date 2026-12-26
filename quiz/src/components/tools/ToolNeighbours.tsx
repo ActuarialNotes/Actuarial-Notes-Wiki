@@ -1,25 +1,22 @@
-// **Takes from** and **Gives to** (docs/tool-template-v2.md §3.3): the tools in
-// front of this one and after it, read off every tool's hand-offs in both
-// directions. Takes from sits above the answer card, Gives to below the
-// inputs; either is hidden when it has no tools. One tool is named with a way
-// to open it; several name the first and "+ N more", and the line opens a
-// list. Gives to's list shows the values each tool would receive, so the
-// reader knows what moves before leaving.
+// **Takes from** and **Use in** (docs/tool-template-v4.md): the tools in front
+// of this one and after it, read off every tool's hand-offs in both
+// directions. Takes from is in the More sheet; Use in is the rows under the
+// inputs. Either is hidden when it has no tools. One tool in front is named
+// with a way to open it; several name the first and "+ N more", and the line
+// opens a list.
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import { formatValue, runTool, toolPath, toolSlug, type NumberField, type ToolInput } from '@/lib/tools'
-import { carried, type Neighbour } from '@/lib/toolTemplate'
-import { fieldQuantities, figureFor, quantityStep, stepBackground } from '@/lib/toolFigures'
+import { toolPath, toolSlug } from '@/lib/tools'
+import type { Neighbour } from '@/lib/toolTemplate'
 import { cn } from '@/lib/utils'
+import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
 
-const LINE = 'flex w-full items-center gap-2 rounded-xl bg-card px-3.5 py-2.5 text-left text-sm'
-
-function Swatch({ step }: { step: ReturnType<typeof quantityStep> | null }) {
-  if (!step) return <span className="h-2.5 w-2.5 shrink-0" aria-hidden />
-  return <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ background: stepBackground(step) }} aria-hidden />
-}
+/** One line: an outlined tile on the ground, its label set lighter by weight, never by colour. */
+const LINE = 'flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-sm text-foreground'
+/** A line standing alone is its own outlined tile. */
+const LINE_TILE = cn(OUTLINE_TILE, LINE, OUTLINE_TILE_PRESSABLE)
 
 export function TakesFrom({ neighbours, linked }: {
   neighbours: Neighbour[]
@@ -33,33 +30,33 @@ export function TakesFrom({ neighbours, linked }: {
   if (list.length === 1) {
     const t = list[0].tool
     return (
-      <Link to={`/tools/${toolSlug(t)}`} className={cn(LINE, 'transition-colors hover:bg-muted/60')} data-testid="tool-takes-from">
-        <span className="text-muted-foreground">Takes from</span>
+      <Link to={`/tools/${toolSlug(t)}`} className={LINE_TILE} data-testid="tool-takes-from">
+        <span className="font-normal">Takes from</span>
         <b className="min-w-0 flex-1 truncate font-semibold">{t.name}</b>
-        <span className="text-muted-foreground">open</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <span className="font-normal">open</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       </Link>
     )
   }
   return (
-    <div className="overflow-hidden rounded-xl bg-card" data-testid="tool-takes-from">
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'rounded-none hover:bg-muted/60')}>
-        <span className="text-muted-foreground">Takes from</span>
+    <div className={cn(OUTLINE_TILE, 'overflow-hidden')} data-testid="tool-takes-from">
+      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'transition-colors hover:bg-foreground/5')}>
+        <span className="font-normal">Takes from</span>
         <span className="min-w-0 flex-1 truncate">
-          <b className="font-semibold">{list[0].tool.name}</b> <span className="text-muted-foreground">+ {list.length - 1} more</span>
+          <b className="font-semibold">{list[0].tool.name}</b> <span className="font-normal">+ {list.length - 1} more</span>
         </span>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('h-4 w-4 shrink-0 text-foreground transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
       {open && (
-        <ul className="divide-y divide-border/60 border-t border-border/60">
+        <ul className="divide-y divide-border border-t border-border">
           {list.map(n => (
             <li key={n.tool.id}>
-              <Link to={toolPath(n.tool)} className="flex items-center gap-2 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/60">
+              <Link to={toolPath(n.tool)} className="flex items-center gap-2 px-3.5 py-2.5 text-sm transition-colors hover:bg-foreground/5">
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{n.tool.name}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{n.tool.answers}</span>
+                  <span className="block truncate text-[13px] font-normal text-foreground">{n.tool.answers}</span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
               </Link>
             </li>
           ))}
@@ -69,100 +66,39 @@ export function TakesFrom({ neighbours, linked }: {
   )
 }
 
-/** One value a hand-off would carry, as Gives to's list prints it: "F 11.0% → Fixed expense ratio". */
-interface CarriedRow {
-  key: string
-  text: string
-  label: string
-  step: ReturnType<typeof quantityStep> | null
-}
-
-function carriedRows(n: Neighbour, built: Partial<ToolInput> | null): CarriedRow[] {
-  if (!built) return []
-  // The arriving tool's own figure says which quantity each field is.
-  let quantities = new Map<string, Parameters<typeof quantityStep>[0]>()
-  try {
-    quantities = fieldQuantities(figureFor(runTool(n.tool, built)))
-  } catch {
-    // A value the arriving tool would refuse: no swatches, the values still listed.
-  }
-  return carried(n.tool, built).map(({ field, value }) => {
-    const shown = field.kind === 'number' && typeof value === 'number'
-      ? formatValue(value, (field as NumberField).unit)
-      : Array.isArray(value) ? `${value.length} rows` : String(value)
-    const q = quantities.get(field.key)
-    return {
-      key: field.key,
-      text: [field.symbol, shown].filter(Boolean).join(' '),
-      label: field.label,
-      step: q ? quantityStep(q) : null,
-    }
-  })
-}
-
-export function GivesTo({ neighbours, build, onSend }: {
+/**
+ * **Use in**: one row per tool that takes this one's result. Opening one
+ * carries the values it takes, which arrive there linked to this tool.
+ */
+export function UseIn({ neighbours, ready, onSend, picked = false }: {
   neighbours: Neighbour[]
-  /** What each hand-off would carry from the current result; null while there is none to send. */
-  build: (n: Neighbour) => Partial<ToolInput> | null
+  /** Whether there is a good result to send to this tool. */
+  ready: (n: Neighbour) => boolean
   onSend: (n: Neighbour) => void
+  /** Age-to-Age Factors has selections: Development to Ultimate takes those, not the averages. */
+  picked?: boolean
 }) {
-  // A few tools are listed open, each with what it would receive (v3 §2.8); more fold away.
-  const [open, setOpen] = useState(neighbours.length <= 3)
-  const rows = useMemo(() => new Map(neighbours.map(n => [n.tool.id, open ? carriedRows(n, build(n)) : []])), [neighbours, build, open])
   if (!neighbours.length) return null
-  if (neighbours.length === 1) {
-    const n = neighbours[0]
-    const ready = build(n) !== null
-    return (
-      <button type="button" onClick={() => onSend(n)} disabled={!ready} className={cn(LINE, 'transition-colors hover:bg-muted/60 disabled:opacity-50')} data-testid="tool-gives-to">
-        <span className="text-muted-foreground">Gives to</span>
-        <b className="min-w-0 flex-1 truncate font-semibold">{n.tool.name}</b>
-        <span className="text-muted-foreground">open</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-      </button>
-    )
-  }
   return (
-    <div className="overflow-hidden rounded-xl bg-card" data-testid="tool-gives-to">
-      <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={cn(LINE, 'rounded-none hover:bg-muted/60')}>
-        <span className="text-muted-foreground">Gives to</span>
-        <b className="min-w-0 flex-1 truncate font-semibold">{neighbours.length} tools</b>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden />
-      </button>
-      {open && (
-        <>
-          <ul className="divide-y divide-border/60 border-t border-border/60">
-            {neighbours.map(n => {
-              const ready = build(n) !== null
-              return (
-                <li key={n.tool.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSend(n)}
-                    disabled={!ready}
-                    aria-label={`Open ${n.tool.name}`}
-                    className="block w-full px-3.5 py-2.5 text-left transition-colors hover:bg-muted/60 disabled:opacity-50"
-                  >
-                    <span className="flex items-center gap-2 text-sm">
-                      <b className="min-w-0 flex-1 font-semibold">{n.tool.name}</b>
-                      <span className="text-muted-foreground">open</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                    </span>
-                    {(rows.get(n.tool.id) ?? []).map(r => (
-                      <span key={r.key} className="mt-1 flex items-center gap-2 text-xs" data-testid="carried-value">
-                        <Swatch step={r.step} />
-                        <span className="tabular-nums">{r.text}</span>
-                        <span className="text-muted-foreground">→ {r.label}</span>
-                      </span>
-                    ))}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-          <p className="border-t border-border/60 px-3.5 py-2 text-xs text-muted-foreground">Opening one carries its values. {neighbours.length === 2 ? 'The other is left as it is.' : 'The others are left as they are.'}</p>
-        </>
-      )}
+    <div className={cn(OUTLINE_TILE, 'divide-y divide-border overflow-hidden')} data-testid="tool-gives-to">
+      {neighbours.map(n => {
+        const selections = picked && n.tool.id === 'reserving.development_to_ultimate'
+        return (
+          <button
+            key={n.tool.id}
+            type="button"
+            onClick={() => onSend(n)}
+            disabled={!ready(n)}
+            aria-label={`Use ${selections ? 'selections ' : ''}in ${n.tool.name}`}
+            className="flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[16px] transition-colors hover:bg-foreground/5 disabled:opacity-50"
+          >
+            <span className="min-w-0 flex-1">
+              Use {selections ? 'selections ' : ''}in <b className="font-semibold">{n.tool.name}</b>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
+          </button>
+        )
+      })}
     </div>
   )
 }

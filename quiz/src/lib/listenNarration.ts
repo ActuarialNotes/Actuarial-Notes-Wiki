@@ -7,7 +7,7 @@
 // `mathSpeech.ts` says it. This module is pure: the script, the character range
 // each token owns in it, and the recording manifest the player reads.
 
-import type { SpeechSegment } from './listenTokens'
+import type { ListenBlock, SpeechSegment } from './listenTokens'
 
 /** One token's place in the script: characters [start, end) of `Narration.text`. */
 export interface NarrationToken {
@@ -81,8 +81,8 @@ export function listenBaseUrl(env: { VITE_LISTEN_BASE_URL?: string; VITE_SUPABAS
 export function recordingManifestFile(slug: string): string {
   return `${slug}.json`
 }
-export function recordingAudioFile(slug: string, hash: string): string {
-  return `${slug}-${hash}.mp3`
+export function recordingAudioFile(slug: string, hash: string, voice = ''): string {
+  return `${slug}-${hash}${voice ? `-${voice}` : ''}.mp3`
 }
 
 /** The recording manifest — `public/listen/<slug>.json`, beside `<slug>.mp3`. */
@@ -132,6 +132,68 @@ export function marksFromCharacterAlignment(
 ): ListenRecording['marks'] {
   const starts = alignment.character_start_times_seconds
   return narration.tokens.map(t => [t.index, starts[Math.min(t.start, starts.length - 1)]] as [number, number])
+}
+
+/**
+ * Per-token start times from the podcast recorder's **line** timings
+ * (scripts/podcast_tts_kokoro.py): for each paragraph of the script, when each
+ * of its words (split on whitespace) starts. A token starts when the word its
+ * text starts in does. Null when the timings aren't this script's.
+ */
+export function marksFromLineTimings(
+  narration: Narration,
+  lines: Array<[number, number[]]>,
+): ListenRecording['marks'] | null {
+  const starts: Array<{ at: number; time: number }> = []
+  let base = 0
+  const paragraphs = narration.text.split('\n\n')
+  if (paragraphs.length !== lines.length) return null
+  for (const [i, paragraph] of paragraphs.entries()) {
+    const words = [...paragraph.matchAll(/\S+/g)]
+    const times = lines[i][1]
+    if (words.length !== times.length) return null
+    words.forEach((w, k) => starts.push({ at: base + w.index, time: times[k] }))
+    base += paragraph.length + 2
+  }
+  let w = 0
+  let last = 0
+  return narration.tokens.map(t => {
+    while (w + 1 < starts.length && starts[w + 1].at <= t.start) w++
+    // Times never go back: the player reads them with a binary search.
+    last = Math.max(last, starts[w]?.time ?? 0)
+    return [t.index, last] as [number, number]
+  })
+}
+
+/**
+ * What the voice is given, a paragraph a line, each marked when it is an
+ * equation on its own — read by the podcast's formula voice.
+ */
+export function narrationLines(blocks: ListenBlock[], narration: Narration): Array<{ text: string; formula: boolean }> {
+  const formulas = new Set(blocks.filter(b => b.kind === 'math').flatMap(b => b.tokens.map(t => t.index)))
+  return narration.text.split('\n\n').map((text, i) => ({ text, formula: formulas.has(narration.segmentStarts[i]) }))
+}
+
+/** One recorded page in the recorder's own list (`_index.json`): its audio, size, and when it was made. */
+export interface RecordedPage {
+  audio: string
+  bytes: number
+  at: string
+}
+
+/**
+ * Which recorded pages to delete so `used` bytes come down to `limit`: the
+ * oldest first, never one in `keep` (a page a Pro reader is about to study).
+ */
+export function pagesToEvict(pages: Record<string, RecordedPage>, keep: Set<string>, used: number, limit: number): string[] {
+  const out: string[] = []
+  const oldest = Object.keys(pages).filter(s => !keep.has(s)).sort((a, b) => pages[a].at.localeCompare(pages[b].at))
+  for (const slug of oldest) {
+    if (used <= limit) break
+    used -= pages[slug].bytes
+    out.push(slug)
+  }
+  return out
 }
 
 const WORD_RE = /[a-z0-9]+/g

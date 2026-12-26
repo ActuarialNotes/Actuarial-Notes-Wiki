@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:34a4f7bd78c0b6f09192ce427f161aacea427626d1cb09acb59e6c55c5b2c902
+  content_hash: sha256:9399c78a09a19bc75027bc28520ffaeac7edef686715d9237ab15b194a8c1134
   sources:
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.1.5 law of iterated expectations (5.7), E[g(X)h(Y)] = E[g(X)]E[h(Y)] for independent, conditional variance, law of total variance (5.10), Var(X) >= E[Var(X|Y)] (5.11), random-sum example (5.12), sha256:1bda829553c761a1ee71ba3210a6510e4780b5bcba0513325b5180b3d4100d82 — https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.7 Conditional Expected Value: var(Y)=E[var(Y|X)]+var[E(Y|X)]; uniform var(Y|X)=l^2(X)/12, sha256:23e328f9ee55e32522905aba62841f2920eef0d32fb68d7fbb1f4e0b0eaf62f6 — https://www.randomservices.org/random/expect/Conditional.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.4 The Poisson Distribution: E(N)=var(N); sum of independent Poisson(a), Poisson(b) is Poisson(a+b), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "SOA Exam P Sample Solutions, Q80 (PDF p.24), Q301 (PDF p.82), Q388 (PDF p.107), sha256:e10d2649bdf708541f87849c85ef6cde195019cfc8a46ee9647f6733d74d04b2 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
-    - "SOA, Probability Exam (Exam P) Syllabus, November 2026, Topic 3 Multivariate Random Variables, learning outcomes a)-i), PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Conditional Expected Value, var(Y|X) = E(Y^2|X) - [E(Y|X)]^2; var(Y) = E[var(Y|X)] + var[E(Y|X)]; E(Y) = E[E(Y|X)]; mixtures E(X_N) = sum p_n mu_n; random sums E(Y_N|N) = N mu, var(Y_N|N) = N sigma^2, var(Y_N) = E(N) sigma^2 + var(N) mu^2, HTML fetched 2026-12-19, sha256:23e328f9ee55e32522905aba62841f2920eef0d32fb68d7fbb1f4e0b0eaf62f6 — https://www.randomservices.org/random/expect/Conditional.html"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.3 Conditioning and Independence, conditional expectation E[X|Y=y] with the conditional PMF, HTML fetched 2026-12-19, sha256:150b7cd11102c665a7cf5bf0086fdcb1aae0fd06d5630615b454ef04d9135b79 — https://www.probabilitycourse.com/chapter5/5_1_3_conditioning_independence.php"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Poisson Distribution, E(N) = var(N) = a, HTML fetched 2026-12-19, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Exponential Distribution, E(X) = 1/r, var(X) = 1/r^2, HTML fetched 2026-12-19, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
+    - "Frees et al., Loss Data Analytics (OpenActTexts), Ch. 5 Aggregate Loss Models, §5.3 S_N = X_1 + ... + X_N; compound Poisson Var(S_N) = lambda E(X^2), HTML fetched 2026-12-19, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
+    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Variance for Conditional and Marginal Distributions.md
@@ -74,12 +75,15 @@ The **law of total variance** gives the marginal variance in two pieces:
 
 When a count $N$ is [[Poisson Distribution|Poisson]] with a mean $\Lambda$ that is itself random, $E[N \mid \Lambda]$ and $\text{Var}(N \mid \Lambda)$ both equal $\Lambda$. So $\text{Var}(N) = E[\Lambda] + \text{Var}(\Lambda)$.
 
-> [!example]- 70% of policies are Type A and 30% are Type B. A policy's number of claims is Poisson with mean 1 for Type A and mean 3 for Type B. What is the variance of the number of claims on a policy chosen at random? {Example}
-> - The Poisson mean $\Lambda$ is 1 with probability 0.7 and 3 with probability 0.3.
-> - $E[\Lambda]$ is $0.7(1) + 0.3(3) = 1.6$.
-> - $E[\Lambda^2]$ is $0.7(1) + 0.3(9) = 3.4$.
-> - $\text{Var}(\Lambda)$ is $3.4 - 1.6^2 = 0.84$.
-> - $\text{Var}(N)$ is $1.6 + 0.84 = 2.44$.
+> [!example]- What is the variance of the number of claims on a policy chosen at random? {Example}
+> 70% of policies are Type A and 30% are Type B. A policy's number of claims is Poisson with mean 1 for Type A and mean 3 for Type B.
+>
+> > [!answer]-
+> > - The Poisson mean $\Lambda$ is 1 with probability 0.7 and 3 with probability 0.3.
+> > - $E[\Lambda]$ is $0.7(1) + 0.3(3) = 1.6$.
+> > - $E[\Lambda^2]$ is $0.7(1) + 0.3(9) = 3.4$.
+> > - $\text{Var}(\Lambda)$ is $3.4 - 1.6^2 = 0.84$.
+> > - $\text{Var}(N)$ is $1.6 + 0.84 = 2.44$.
 
 > [!trap] Stopping at one piece
 > The average of the conditional variances, 1.6 here, is only the spread within each type. The variance of the conditional means, 0.84, is only the spread between the types. The variance of $N$ is their sum, 2.44.
@@ -94,8 +98,11 @@ An aggregate loss $S = X_1 + \cdots + X_N$ adds a random number $N$ of claims, e
 
 When $N$ is Poisson with mean $\lambda$, $E[N] = \text{Var}(N) = \lambda$, so the variance of this [[Compound Poisson Process|compound Poisson]] sum is $\text{Var}(S) = \lambda\,E[X^2]$, where $E[X^2] = \sigma^2 + \mu^2$ is the second moment of a claim.
 
-> [!example]- The number of claims is Poisson with mean 3. Claim sizes are exponential with mean 100, independent of each other and of the number of claims. What is the standard deviation of aggregate claims? {Example}
-> - An exponential claim with mean 100 has $\mu = 100$ and $\sigma^2 = 100^2 = 10{,}000$.
-> - A Poisson count has $E[N] = \text{Var}(N) = 3$.
-> - $\text{Var}(S)$ is $30{,}000 + 30{,}000 = 60{,}000$.
-> - The standard deviation is $\sqrt{60{,}000} \approx 244.9$.
+> [!example]- What is the standard deviation of aggregate claims? {Example}
+> The number of claims is Poisson with mean 3. Claim sizes are exponential with mean 100, independent of each other and of the number of claims.
+>
+> > [!answer]-
+> > - An exponential claim with mean 100 has $\mu = 100$ and $\sigma^2 = 100^2 = 10{,}000$.
+> > - A Poisson count has $E[N] = \text{Var}(N) = 3$.
+> > - $\text{Var}(S)$ is $30{,}000 + 30{,}000 = 60{,}000$.
+> > - The standard deviation is $\sqrt{60{,}000} \approx 244.9$.

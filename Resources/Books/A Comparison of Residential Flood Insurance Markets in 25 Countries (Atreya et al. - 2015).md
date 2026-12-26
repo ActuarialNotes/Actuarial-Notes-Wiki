@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:119f584e2a1ca4d323c629584889341dbdfc2588225aa72d68f6d59666473806
+  content_hash: sha256:5e8fdcd02a7a054d84181e8b1dfaae84ce7fded4b1d04851e940903b8326acfa
   sources: []
   open_findings: 0
   open_critical: 0
@@ -35,6 +35,9 @@ A white paper reviewing homeowners' flood insurance in 25 countries. It compares
 - 2.3 Flood as a Standalone Policy (Single) vs. Bundled Policy
 - 2.4 Pricing and Premiums
 - 2.5 Linkage between Flood Insurance Premiums and Risk Mitigation Efforts
+    - Insurance can limit damage by rewarding well-designed buildings with lower premiums, lower deductibles and higher coverage limits (p. 10).
+    - The authors found limited evidence that governments or insurers link the cost of residential flood insurance to individual efforts. The exception is the U.S. Community Rating System, where communities' flood preparedness earns residents premium rebates of up to 45% (p. 10).
+    - Insurers' loss-reducing practices: warranties or must-do clauses, premium or deductible discounts, and awareness raising or client consulting (p. 10). For flood, the authors found only limited evidence of must-do clauses (p. 11).
 - 2.6 Public Safety Nets and Level of Coordination with Insurance Arrangements (Ex-Post Policy)
     - Ad-hoc aid
     - Disaster relief funds
@@ -70,5 +73,5 @@ A white paper reviewing homeowners' flood insurance in 25 countries. It compares
 ## 4 Conclusion
 
 ## Sources
-- [A Comparison of Residential Flood Insurance Markets in 25 Countries (Atreya, Hanger, Kunreuther, Linnerooth-Bayer and Michel-Kerjan, CAS copy)](https://www.casact.org/sites/default/files/2023-05/6I_Atreya_Comparison_of_Residential_Flood_Insurance_Markets.pdf) — the document: title, authors and their affiliations (Wharton's Center for Risk Management and Decision Processes; IIASA), "Revised version - June 28, 2015", the abstract, the section and sub-section headings, and the text of Section 1 (sha256 db1503b5fcb39fc1…); in the original, sub-section 3.6's heading carries the drafting note "(new system since January 2014 – needs follow up with insurance association)" and 3.21's carries the code "(CZ)", both omitted here
+- [A Comparison of Residential Flood Insurance Markets in 25 Countries (Atreya, Hanger, Kunreuther, Linnerooth-Bayer and Michel-Kerjan, CAS copy)](https://www.casact.org/sites/default/files/2023-05/6I_Atreya_Comparison_of_Residential_Flood_Insurance_Markets.pdf) — the document: title, authors and their affiliations (Wharton's Center for Risk Management and Decision Processes; IIASA), "Revised version - June 28, 2015", the abstract, the section and sub-section headings, and the text of Section 1 and of Sub-section 2.5, pp. 10–11 (sha256 db1503b5fcb39fc1c2bd9a2bd6ec5c58dd0c4cce9feb2e8647f88ed6d830f3a6, read again 2026-12-14 for 2.5); in the original, sub-section 3.6's heading carries the drafting note "(new system since January 2014 – needs follow up with insurance association)" and 3.21's carries the code "(CZ)", both omitted here
 - [CAS Exam 6I Content Outline, Fall 2026](https://www.casact.org/sites/default/files/2026-03/Exam_6I_CO_2026_Fall.pdf) — the citation ("Wharten, University of Pennsylvania, June 2015") and the assignment (objective A2; pp. 1–14)

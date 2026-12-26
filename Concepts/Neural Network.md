@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ba09be6fe4085918be9b6bd64c2552128afa4628c326b8c8c4a45f796515fcf6
+  content_hash: sha256:528890f0af289891ef14a3ef9ddbb39193b972647532002699613323ec96c4cd
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, pp.404-410 (PDF 411-417); §10.7, pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §4.4.2, pp.152-153 (PDF 160-161), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -28,10 +28,13 @@ With one [[Hidden Layer|hidden layer]] of $K$ units and a quantitative response,
 
 The most common activation is the **ReLU** (rectified linear unit), $g(z) = \max(0, z)$. The weights are estimated by [[Backpropagation|backpropagation]], gradient descent on a loss function.
 
-> [!example]- A network has two ReLU hidden units, with weights $w_{10} = 0.5$, $w_{11} = 1.0$, $w_{12} = -1.0$ and $w_{20} = -0.5$, $w_{21} = 0.8$, $w_{22} = 0.6$, and output weights $\beta_0 = 1.0$, $\beta_1 = 2.0$, $\beta_2 = 1.5$. What does it predict for $X_1 = 1$ and $X_2 = 2$? {Example}
-> - Unit 1's input is $0.5 + 1.0(1) - 1.0(2) = -0.5$, so its activation is $\max(0, -0.5) = 0$.
-> - Unit 2's input is $-0.5 + 0.8(1) + 0.6(2) = 1.5$, so its activation is $1.5$.
-> - The prediction is $1.0 + 2.0(0) + 1.5(1.5) = 3.25$.
+> [!example]- What does it predict for $X_1 = 1$ and $X_2 = 2$? {Example}
+> A network has two ReLU hidden units, with weights $w_{10} = 0.5$, $w_{11} = 1.0$, $w_{12} = -1.0$ and $w_{20} = -0.5$, $w_{21} = 0.8$, $w_{22} = 0.6$, and output weights $\beta_0 = 1.0$, $\beta_1 = 2.0$, $\beta_2 = 1.5$.
+>
+> > [!answer]-
+> > - Unit 1's input is $0.5 + 1.0(1) - 1.0(2) = -0.5$, so its activation is $\max(0, -0.5) = 0$.
+> > - Unit 2's input is $-0.5 + 0.8(1) + 0.6(2) = 1.5$, so its activation is $1.5$.
+> > - The prediction is $1.0 + 2.0(0) + 1.5(1.5) = 3.25$.
 
 ## Neural networks for classification
 

@@ -65,15 +65,15 @@ export function DataGrid({ text, label }: { text: string; label: string }) {
       <div
         ref={scroller}
         onScroll={e => setScrollTop(e.currentTarget.scrollTop)}
-        className="min-h-0 flex-1 overflow-auto font-mono text-xs"
+        className="min-h-0 flex-1 overflow-auto font-mono text-[13px]"
         tabIndex={0}
         role="table"
         aria-label={label}
         aria-rowcount={rows.length + 1}
       >
         <div style={{ width: total }} className="relative">
-          <div role="row" className="sticky top-0 z-10 flex bg-muted" style={{ height: ROW_HEIGHT }}>
-            <div className="sticky left-0 z-10 shrink-0 bg-muted" style={{ width: gutter }} />
+          <div role="row" className="sticky top-0 z-10 flex border-b border-border bg-ground" style={{ height: ROW_HEIGHT }}>
+            <div className="sticky left-0 z-10 shrink-0 bg-ground" style={{ width: gutter }} />
             {columns.map((c, i) => (
               <button
                 key={`${c}-${i}`}
@@ -81,7 +81,7 @@ export function DataGrid({ text, label }: { text: string; label: string }) {
                 role="columnheader"
                 aria-sort={sort?.col === i ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}
                 onClick={() => toggle(i)}
-                className="flex shrink-0 items-center gap-1 truncate px-2 text-left font-semibold hover:bg-accent"
+                className="flex shrink-0 items-center gap-1 truncate px-2 text-left font-semibold hover:bg-foreground/5"
                 style={{ width: widths[i] }}
                 title={`Sort by ${c}`}
               >
@@ -97,10 +97,10 @@ export function DataGrid({ text, label }: { text: string; label: string }) {
                 <div
                   key={rowIndex}
                   role="row"
-                  className={cn('absolute left-0 flex', (first + k) % 2 === 1 && 'bg-muted/40')}
+                  className={cn('absolute left-0 flex', (first + k) % 2 === 1 && 'bg-foreground/[0.03]')}
                   style={{ top: (first + k) * ROW_HEIGHT, height: ROW_HEIGHT, width: total }}
                 >
-                  <div className="sticky left-0 shrink-0 bg-card pr-2 text-right leading-[26px] text-muted-foreground" style={{ width: gutter }}>
+                  <div className="sticky left-0 shrink-0 bg-ground pr-2 text-right leading-[26px]" style={{ width: gutter }}>
                     {rowIndex + 1}
                   </div>
                   {columns.map((_, i) => (
@@ -114,7 +114,7 @@ export function DataGrid({ text, label }: { text: string; label: string }) {
           </div>
         </div>
       </div>
-      <div className="shrink-0 border-t border-border px-3 py-1.5 text-xs text-muted-foreground">
+      <div className="shrink-0 border-t border-border px-3 py-1.5 text-[13px]">
         {rows.length.toLocaleString('en-US')} rows × {columns.length} columns
       </div>
     </div>

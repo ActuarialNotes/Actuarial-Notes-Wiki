@@ -106,6 +106,24 @@ export function isPdfSource(meta: ResourceMeta): boolean {
   return meta.getCopyUrl ? /\.pdf$/i.test(meta.getCopyUrl) : false
 }
 
+/**
+ * The site a resource's own (non-PDF) link goes to, named for its button:
+ * "View on ClimateData.ca". The publisher's name when it is the site's own
+ * address written another way (ClimateData.ca for climatedata.ca), else the
+ * address without its "www.".
+ */
+export function copySiteName(meta: ResourceMeta): string | null {
+  if (!meta.getCopyUrl) return null
+  let host: string
+  try {
+    host = new URL(meta.getCopyUrl).hostname.replace(/^www\./i, '')
+  } catch {
+    return null
+  }
+  const publisher = meta.publisher?.trim()
+  return publisher && publisher.toLowerCase() === host.toLowerCase() ? publisher : host
+}
+
 /** One bibliographic fact on a resource page's reference card. */
 export interface ResourceFact {
   label: string

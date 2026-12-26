@@ -5295,7 +5295,15 @@
        "page": "Relational Database",
        "quote": "Aggregate the \"many\" side to the key first, or sum only fields that belong to the many side."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Tidy Data",
+      "quote": "A frequency model is fit at the policy (or policy-term) level, so claim-level data must be **aggregated** (claims counted and losses summed by policy) and then **joined** to the policy data",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",
@@ -5536,7 +5544,15 @@
        "page": "Bias in Actuarial Practice",
        "quote": "In a model with many correlated inputs, a prohibited characteristic can be reconstructed from permitted ones — postal code, occupation, vehicle, credit-adjacent data — so the model reproduces the prohibited effect without ever seeing it."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bias in Actuarial Practice",
+      "quote": "In a model with many correlated inputs, a prohibited characteristic can be reconstructed from permitted ones such as postal code, occupation, vehicle and credit-adjacent data. The model then reproduces the prohibited effect without ever seeing it.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",

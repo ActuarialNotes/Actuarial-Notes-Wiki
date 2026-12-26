@@ -1,0 +1,203 @@
+// An exam's formula sheet (docs/formula-sheet.md): every formula box of the
+// exam's concept pages, in syllabus order. Nothing is authored here and no
+// LaTeX is edited: a formula is a `> $$…$$` box of the page, one equation a
+// box as the page itself draws it (lib/formulaBoxes.ts), under the `##`
+// heading it was written under, since that heading often carries the condition
+// the formula holds on ("Probability of a union of mutually exclusive events").
+//
+// Pure and tested; `formulaSheetVault.test.ts` runs it over the vault.
+
+import { parseExamPage, type ExamObjective } from './examPage'
+import { splitFormulaBoxes } from './formulaBoxes'
+import type { MasteryState } from './mastery'
+import { isSyllabusConcept } from './syllabusChapters'
+import { normalizeVaultMath } from './vaultMath'
+import { cleanWikiLinks } from './wikiParser'
+
+export interface SheetFormula {
+  /** The `##` heading it is under, its links reduced to their words; '' above the first one. */
+  section: string
+  tex: string
+  /** On the Main formulas sheet: see `isMainSection`. */
+  main: boolean
+}
+
+export interface SheetConcept {
+  name: string
+  /** Its page is fact checked and unchanged since. */
+  checked: boolean
+  formulas: SheetFormula[]
+}
+
+export interface SheetObjective {
+  name: string
+  weight: string | null
+  concepts: SheetConcept[]
+}
+
+export interface FormulaSheet {
+  objectives: SheetObjective[]
+  /** Concepts left off because their page has a critical issue open (docs/verification.md). */
+  leftOff: string[]
+}
+
+/** Which concepts' formulas are on it. */
+export type SheetShow = 'all' | 'know' | 'learn'
+/** Main formulas, or all of them. */
+export type SheetLength = 'main' | 'all'
+
+/**
+ * Main formulas are the ones a page opens with, and a mean and variance
+ * ("Mean and variance of the binomial distribution"). A rule about where a
+ * formula sits on its page, so nobody keeps a list.
+ */
+export function isMainSection(section: string): boolean {
+  return section === '' || /^(the )?mean\b.*\bvariance/i.test(section)
+}
+
+const BOX_LINE_RE = /^>\s?\$\$(.+)\$\$\s*$/
+const FENCE_RE = /^>\s*\$\$\s*$/
+const CALLOUT_RE = /^>\s*\[!/
+
+/** The formula boxes of a concept page, in page order. A callout's working (an example, a trap) is not a formula box. */
+export function conceptFormulas(markdown: string): SheetFormula[] {
+  const body = markdown.replace(/^---\n[\s\S]*?\n---\n?/, '')
+  if (!body.includes('$$')) return []
+  const lines = splitFormulaBoxes(normalizeVaultMath(body)).split('\n')
+  const out: SheetFormula[] = []
+  let section = ''
+  let main = true
+  let callout = false
+  const add = (tex: string) => { if (tex.trim()) out.push({ section, tex: tex.trim(), main }) }
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!
+    const heading = /^#{2,}\s+(.*)$/.exec(line)
+    if (heading) {
+      section = cleanWikiLinks(heading[1]!).replace(/\*/g, '').trim()
+      main = isMainSection(section)
+    }
+    if (!line.startsWith('>')) { callout = false; continue }
+    if (CALLOUT_RE.test(line)) callout = true
+    if (callout) continue
+    const box = BOX_LINE_RE.exec(line)
+    if (box) { add(box[1]!); continue }
+    if (!FENCE_RE.test(line)) continue
+    // A box written over several lines, its fences on lines of their own.
+    const block: string[] = []
+    while (++i < lines.length && lines[i]!.startsWith('>') && !FENCE_RE.test(lines[i]!)) block.push(lines[i]!.replace(/^>\s?/, ''))
+    add(block.join('\n'))
+  }
+  return out
+}
+
+/** The one line of the `verification:` block a key is on. Read without the YAML library: this runs over every page of an exam. */
+function verificationValue(markdown: string, key: string): string | null {
+  if (!markdown.startsWith('---')) return null
+  const head = markdown.slice(0, markdown.indexOf('\n---', 3))
+  return new RegExp(`^  ${key}:[ \\t]*(\\S+)`, 'm').exec(head)?.[1] ?? null
+}
+
+/**
+ * The exam's sheet: its objectives in the syllabus's order, each concept once,
+ * under the first objective that names it. A concept with no page yet or no
+ * formula on it is simply not there.
+ */
+export function buildFormulaSheet(
+  objectives: readonly Pick<ExamObjective, 'name' | 'weight' | 'concepts'>[],
+  read: (concept: string) => string | undefined,
+): FormulaSheet {
+  const seen = new Set<string>()
+  const sheet: FormulaSheet = { objectives: [], leftOff: [] }
+  for (const o of objectives) {
+    const concepts: SheetConcept[] = []
+    for (const pill of o.concepts) {
+      const key = pill.name.toLowerCase()
+      if (seen.has(key) || !isSyllabusConcept(pill.ref)) continue
+      seen.add(key)
+      const markdown = read(pill.name)
+      if (!markdown) continue
+      const formulas = conceptFormulas(markdown)
+      if (formulas.length === 0) continue
+      const status = verificationValue(markdown, 'status')
+      if (status === 'disputed' || Number(verificationValue(markdown, 'open_critical') ?? 0) > 0) {
+        sheet.leftOff.push(pill.name)
+        continue
+      }
+      concepts.push({ name: pill.name, checked: status === 'verified', formulas })
+    }
+    if (concepts.length > 0) sheet.objectives.push({ name: o.name, weight: o.weight, concepts })
+  }
+  return sheet
+}
+
+/** A concept is known from Level 2: Level 1 can be a single right answer (decided 2026-12-25). */
+export function knowsConcept(state: MasteryState): boolean {
+  return state === 'level2' || state === 'level3'
+}
+
+/**
+ * What a choice puts on the sheet. A formula written on two pages prints once,
+ * under the first of them that is on *this* sheet, so hiding the concepts a
+ * reader knows never hides a formula of one they don't.
+ */
+export function pickSheet(
+  sheet: Pick<FormulaSheet, 'objectives'>,
+  show: SheetShow,
+  length: SheetLength,
+  levelOf: (concept: string) => MasteryState,
+): SheetObjective[] {
+  const seen = new Set<string>()
+  return sheet.objectives
+    .map(o => ({
+      ...o,
+      concepts: o.concepts
+        .filter(c => show === 'all' || knowsConcept(levelOf(c.name)) === (show === 'know'))
+        .map(c => ({
+          ...c,
+          formulas: c.formulas.filter(f => {
+            if (length === 'main' && !f.main) return false
+            const key = f.tex.replace(/\s/g, '')
+            if (seen.has(key)) return false
+            seen.add(key)
+            return true
+          }),
+        }))
+        .filter(c => c.formulas.length > 0),
+    }))
+    .filter(o => o.concepts.length > 0)
+}
+
+export function countFormulas(objectives: readonly SheetObjective[]): number {
+  return objectives.reduce((n, o) => n + o.concepts.reduce((m, c) => m + c.formulas.length, 0), 0)
+}
+
+/** Every formula of an exam's sheet, from its page: what the study guide's row counts. Run by the build (`virtual:formula-counts`). */
+export function formulaCount(examMarkdown: string, read: (concept: string) => string | undefined): number {
+  return countFormulas(pickSheet(buildFormulaSheet(parseExamPage(examMarkdown).objectives, read), 'all', 'all', () => 'new'))
+}
+
+// ── The choice, remembered in the browser ────────────────────────────────────
+
+const CHOICE_KEY = 'formula-sheet:choice'
+
+export interface SheetChoice { show: SheetShow; length: SheetLength }
+
+/** It opens on every concept's Main formulas (decided 2026-12-25). */
+export const DEFAULT_CHOICE: SheetChoice = { show: 'all', length: 'main' }
+
+export function loadSheetChoice(storage: Pick<Storage, 'getItem'> | undefined): SheetChoice {
+  try {
+    const raw = JSON.parse(storage?.getItem(CHOICE_KEY) ?? 'null') as Partial<SheetChoice> | null
+    return {
+      show: raw?.show === 'know' || raw?.show === 'learn' ? raw.show : DEFAULT_CHOICE.show,
+      length: raw?.length === 'all' ? 'all' : DEFAULT_CHOICE.length,
+    }
+  } catch { return DEFAULT_CHOICE }
+}
+
+export function saveSheetChoice(storage: Pick<Storage, 'setItem'> | undefined, choice: SheetChoice): void {
+  try { storage?.setItem(CHOICE_KEY, JSON.stringify(choice)) } catch { /* private window */ }
+}
+
+/** The page's address, from an exam page's file name slug. */
+export const FORMULA_SHEET_ROUTE = '/wiki/formulas'

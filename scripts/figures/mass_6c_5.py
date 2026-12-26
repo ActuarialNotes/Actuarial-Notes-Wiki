@@ -357,7 +357,7 @@ def liability_for_remaining_coverage():
 @mass("Liability for Incurred Claims", "The running insurer's LIC on a broken "
       "scale: $486M of undiscounted claims with $66M of discount hatched off, then "
       "the LIC as one solid bar of the $420M present value and a $30M risk "
-      "adjustment, with an empty dashed slot where a CSM would be")
+      "adjustment, bracketed as $450M, with an empty dashed slot where a CSM would be")
 def liability_for_incurred_claims():
     f = vcard()
     base, k, lo, bw = 352, 1.2, 290, 84
@@ -387,7 +387,11 @@ def liability_for_incurred_claims():
     f.rect(rx, top - 40, bw, 36, fill="none", stroke=INK, stroke_width="2",
            stroke_dasharray="5 4")
     label(f, rx + bw / 2, top - 17, "no CSM", size=11)
-    label(f, rx + bw + 8, top + 18, "450", anchor="start", size=13)
+    # the whole LIC, bracketed: present value and risk adjustment together
+    bx = rx + bw + 8
+    f.path(f"M{bx:.1f},{top:.1f} h6 V{base:.1f} h-6", cls="", fill="none", stroke=INK,
+           stroke_width="2")
+    label(f, bx + 12, (top + base) / 2 + 5, "450", anchor="start", size=13)
     label(f, rx + bw / 2, base + 24, "LIC", size=12)
     f.line(lx + bw + 4, y(LIC_FCF), rx - 4, y(LIC_FCF), cls="", stroke=INK,
            stroke_width="2", stroke_dasharray="5 4")

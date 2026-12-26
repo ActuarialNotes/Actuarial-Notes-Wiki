@@ -9,7 +9,12 @@ import {
   isQuestionPath,
   reportCategoriesFor,
   reportCategory,
+  REPORT_REVIEW_DAYS,
   reportCreditName,
+  reportProgress,
+  sentReportFromRow,
+  sentReportStatus,
+  withSentReport,
   type ReportDraft,
 } from './reportIssue'
 
@@ -111,7 +116,7 @@ describe('reportCreditName', () => {
 })
 
 describe('canContinue', () => {
-  const empty: ReportDraft = { category: null, body: '', anonymous: true, consent: false }
+  const empty: ReportDraft = { category: null, body: '' }
 
   it('runs the three pages in order', () => {
     expect(REPORT_STEPS).toEqual(['category', 'details', 'send'])
@@ -127,14 +132,73 @@ describe('canContinue', () => {
     expect(canContinue('details', { ...empty, category: 'typo', body: 'teh' })).toBe(true)
   })
 
-  it('never sends without consent', () => {
-    const ready: ReportDraft = { category: 'typo', body: 'teh', anonymous: true, consent: false }
-    expect(canContinue('send', ready)).toBe(false)
-    expect(canContinue('send', { ...ready, consent: true })).toBe(true)
+  it('sends a whole report, with nothing to agree to: it is private until the reader chooses', () => {
+    expect(canContinue('send', { category: 'typo', body: 'teh' })).toBe(true)
   })
 
-  it('never sends a report with a hole in it, whatever the consent', () => {
-    expect(canContinue('send', { ...empty, consent: true })).toBe(false)
-    expect(canContinue('send', { ...empty, body: 'teh', consent: true })).toBe(false)
+  it('never sends a report with a hole in it', () => {
+    expect(canContinue('send', empty)).toBe(false)
+    expect(canContinue('send', { ...empty, body: 'teh' })).toBe(false)
+  })
+})
+
+describe('sent reports', () => {
+  const row = {
+    id: 'r1',
+    content_path: 'questions/exam-pa/pa-an-001.md',
+    severity: 'wrong answer',
+    body: 'C, not B.',
+    reporter_name: null,
+    created_at: '2026-12-14T07:35:00Z',
+    synced_to_log: false,
+  }
+
+  it('reads a row back, and says it is being reviewed until it reaches the log', () => {
+    const report = sentReportFromRow(row)
+    expect(report).toMatchObject({ category: 'wrong answer', inLog: false, reporterName: null })
+    expect(sentReportStatus(report)).toEqual({ label: 'Being reviewed', tone: 'amber' })
+    expect(sentReportStatus({ inLog: true }).label).toBe('In the record')
+  })
+
+  it('reads the reply, and tags a replied report with what was done', () => {
+    const report = sentReportFromRow({
+      ...row, outcome: 'not a mistake', reply: 'B is right.', replied_at: '2026-12-15T00:00:00Z',
+      ask_publish: true, publish_choice: 'anon', reply_seen_at: null,
+    })
+    expect(report).toMatchObject({ outcome: 'not a mistake', reply: 'B is right.', askPublish: true, publishChoice: 'anon', replySeen: false })
+    expect(sentReportStatus(report)).toEqual({ label: 'Not a mistake', tone: 'grey' })
+  })
+
+  it('reads a row from a database without the reply columns as unanswered', () => {
+    expect(sentReportFromRow(row)).toMatchObject({ outcome: null, reply: null, repliedAt: null, askPublish: false, publishChoice: null })
+  })
+
+  it('drops a category the app no longer offers rather than inventing a label', () => {
+    expect(sentReportFromRow({ ...row, severity: 'gibberish' }).category).toBeNull()
+  })
+
+  it('lists the newest first and never twice', () => {
+    const older = sentReportFromRow({ ...row, id: 'r0', created_at: '2026-12-01T00:00:00Z' })
+    const a = sentReportFromRow(row)
+    const list = withSentReport(withSentReport([older], a), a)
+    expect(list.map((r) => r.id)).toEqual(['r1', 'r0'])
+  })
+})
+
+describe('reportProgress', () => {
+  const sent = '2026-12-14T07:00:00Z'
+  const after = (days: number) => new Date(Date.parse(sent) + days * 86_400_000)
+
+  it('counts down the estimate from the moment it is sent', () => {
+    expect(reportProgress(sent, after(0)).label).toBe(`About ${REPORT_REVIEW_DAYS} days left`)
+    expect(reportProgress(sent, after(2)).label).toBe(`About ${REPORT_REVIEW_DAYS - 2} days left`)
+    expect(reportProgress(sent, after(REPORT_REVIEW_DAYS - 0.5)).label).toBe('Expected within a day')
+  })
+
+  it('never fills the bar while the report waits, and says when it is late', () => {
+    const late = reportProgress(sent, after(REPORT_REVIEW_DAYS + 3))
+    expect(late).toMatchObject({ late: true, label: 'Taking longer than usual' })
+    expect(late.fraction).toBeLessThan(1)
+    expect(reportProgress(sent, after(0)).fraction).toBeGreaterThan(0)
   })
 })

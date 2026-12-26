@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
 import { Chevron } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
@@ -23,6 +23,7 @@ import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { upgradePath } from '@/lib/upgradeBenefits'
+import { resolveProjectExam } from '@/lib/apply'
 
 /**
  * The **Projects** page (`docs/pcpa-project.md`, `docs/redesign-spec.md` §7c),
@@ -64,6 +65,26 @@ function PageHeader({ children }: { children?: ReactNode }) {
       <h1 className="min-w-0 flex-1 text-[22px] font-bold">Projects</h1>
       {children}
     </header>
+  )
+}
+
+/**
+ * The exam the page is narrowed to (`?exam=`, from Apply's Exams menu), or
+ * null for every exam's briefs.
+ */
+function useProjectExam(): ProjectProgramme | null {
+  const [params] = useSearchParams()
+  return resolveProjectExam(PROJECT_PROGRAMMES, params.get('exam'))
+}
+
+/** Says which exam the page shows, with the way back to all of them. */
+function ExamScope({ programme }: { programme: ProjectProgramme }) {
+  return (
+    <p className="flex items-center gap-2.5 text-[15px]" data-testid="projects-exam-scope">
+      <ExamLogo examKey={programme.examKey} size="sm" />
+      <span className="min-w-0 flex-1 truncate font-semibold">{programme.label} projects</span>
+      <Link to="/project" replace className={cn('shrink-0 font-semibold underline underline-offset-4', FOCUS)}>All exams</Link>
+    </p>
   )
 }
 
@@ -128,8 +149,14 @@ function ProgrammeRow({ programme }: { programme: ProjectProgramme }) {
             </Group>
           )}
           <p className="text-[13px] leading-relaxed">
-            From the{' '}
-            <a href={programme.source.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">{programme.source.label}</a>.{' '}
+            {programme.source ? (
+              <>
+                From the{' '}
+                <a href={programme.source.url} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">{programme.source.label}</a>.{' '}
+              </>
+            ) : (
+              <>Written for Actuarial Notes. The companies and their data are invented, drawn afresh for each attempt.{' '}</>
+            )}
             <Link to={wikiRoute({ kind: 'exam', name: programme.examPage })} className="font-semibold underline underline-offset-4">Read the {programme.label} study guide</Link>
           </p>
         </Popup>
@@ -184,12 +211,14 @@ const MAIN = cn('mx-auto flex h-[58px] w-full max-w-xl items-center justify-cent
 
 /** The page for a reader without Pro: the briefs, each to be read. */
 function BriefsCatalogue() {
+  const exam = useProjectExam()
   return (
     <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="briefs-catalogue">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-8 pt-6 sm:px-6 lg:pt-10">
         <PageHeader />
-        <p className="text-base leading-normal">Practice for PCPA on a business problem with real-sized data.</p>
-        {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
+        <p className="text-base leading-normal">Work a business problem on real-sized data, with the methods your exam teaches.</p>
+        {exam && <ExamScope programme={exam} />}
+        {(exam ? [exam] : PROJECT_PROGRAMMES).map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
       </div>
       <Foot>
         <Link to={upgradePath('project')} className={MAIN} data-testid="projects-upgrade">Upgrade to Pro</Link>
@@ -200,7 +229,7 @@ function BriefsCatalogue() {
 
 function DeleteButton({ onDelete }: { onDelete: () => void }) {
   return (
-    <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-md', FOCUS)}>
+    <button type="button" aria-label="Delete attempt" onClick={onDelete} className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5', FOCUS)}>
       <Trash2 className="h-[18px] w-[18px]" aria-hidden />
     </button>
   )
@@ -209,7 +238,7 @@ function DeleteButton({ onDelete }: { onDelete: () => void }) {
 /** An attempt still open, as a card: its brief, time left, the four steps, and where it carries on. */
 function OpenAttemptCard({ attempt, now, onDelete }: { attempt: ProjectAttempt; now: number; onDelete: () => void }) {
   const c = findCase(attempt.caseId)
-  const overview = c ? attemptOverview(attempt, c.questions, recordTally(attempt)) : null
+  const overview = c ? attemptOverview(attempt, c, recordTally(attempt)) : null
   const rehearsal = attempt.deadline !== null
   const status = !rehearsal ? null : attemptPhase(attempt, now) === 'closed' ? 'Window closed' : timeLeft(attempt.deadline!, now).label
   return (
@@ -259,6 +288,7 @@ function AttemptsHome() {
   const userId = user?.id ?? null
   const allAttempts = usePcpaAttempts(s => s.attempts)
   const remove = usePcpaAttempts(s => s.remove)
+  const exam = useProjectExam()
   const [creating, setCreating] = useState(false)
   const [deleting, setDeleting] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -295,9 +325,14 @@ function AttemptsHome() {
           </section>
         )}
 
-        {attempts.length === 0 ? (
+        {exam ? (
           <>
-            <p className="text-base leading-normal">Pick a brief, then build and report on a GLM in R or Python.</p>
+            <ExamScope programme={exam} />
+            <ProgrammeBriefs programme={exam} />
+          </>
+        ) : attempts.length === 0 ? (
+          <>
+            <p className="text-base leading-normal">Pick a brief, then work it in R, Python or a spreadsheet.</p>
             {PROJECT_PROGRAMMES.map(p => <ProgrammeBriefs key={p.id} programme={p} />)}
           </>
         ) : (
@@ -323,18 +358,18 @@ function AttemptsHome() {
         </button>
       </Foot>
 
-      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} onClose={() => setCreating(false)} />}
+      {creating && <NewProjectDialog attempts={attempts} owner={userId ?? undefined} programmes={exam ? [exam] : undefined} onClose={() => setCreating(false)} />}
 
       {deleting && (
         <ProjectDialog
           title="Delete this attempt?"
           onClose={() => setDeleting(null)}
           footer={<>
-            <Button variant="outline" size="sm" onClick={() => setDeleting(null)}>Cancel</Button>
+            <Button variant="edge" size="sm" onClick={() => setDeleting(null)}>Cancel</Button>
             <Button variant="destructive" size="sm" onClick={() => { void remove(deleting); setDeleting(null) }}>Delete</Button>
           </>}
         >
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px]">
             Its report, code and output files are removed {userId ? 'from your account and every device' : 'from this browser'}. This can't be undone.
           </p>
         </ProjectDialog>

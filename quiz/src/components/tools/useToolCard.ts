@@ -10,6 +10,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useSettledSound } from '@/hooks/useSettledSound'
 import {
   ToolInputError,
   toolBySlug,
@@ -220,13 +221,30 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     onResult?.(stale ? null : result)
   }, [result, stale, spec.id, onResult])
 
-  const set = (key: string, value: unknown) => setDraft(d => ({ ...d, [key]: value }))
+  // An answer recomputed because the reader changed an input: the adding
+  // machine's crank, once the change settles (a slider drag is one crank).
+  // A run the reader didn't cause (first render, a link arriving) is silent.
+  const readerChanged = useRef(false)
+  const crank = useSettledSound('addingMachine')
+  useEffect(() => {
+    if (!readerChanged.current || !result || stale) return
+    readerChanged.current = false
+    crank()
+  }, [result, stale, crank])
+
+  const set = (key: string, value: unknown) => {
+    readerChanged.current = true
+    setDraft(d => ({ ...d, [key]: value }))
+  }
   /** Back to the example's value: the field leaves the draft, so the run reports it as a default. */
-  const unset = (key: string) => setDraft(d => {
-    const next = { ...d }
-    delete next[key]
-    return next
-  })
+  const unset = (key: string) => {
+    readerChanged.current = true
+    setDraft(d => {
+      const next = { ...d }
+      delete next[key]
+      return next
+    })
+  }
   const valueOf = (f: ToolSpec['fields'][number]) => draft[f.key] ?? (f as { default: unknown }).default
   /**
    * Whether the reader has changed a field from the example. The draft holds
@@ -392,7 +410,7 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     outcome, result, stale, figure, dragTo,
     sourcing, setSourcing, origins, unlink, takeFrom, linkedTool,
     neighbours, buildFor, sendTo,
-    selecting, selections, setSelections,
+    selecting, selections, setSelections, picked,
     drawnFigure, drawnFiling, shownUnderField, bankValue, filedNumber, fillFrom, sourcesFor,
     menu, sends, download,
     grid, triangles, tables, labelled, scalars, errorAt, looseError,

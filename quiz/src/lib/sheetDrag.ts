@@ -139,3 +139,61 @@ export function coastHeight(height: number, velocity: number, min: number, max: 
   const wanted = Math.min(max, Math.max(floor, height - velocity * COAST_MS))
   return max - wanted <= SNAP_PX ? max : Math.round(wanted)
 }
+
+// **A sheet that stays open rests at stops** (hooks/useStopSheet.ts; the Jobs
+// list over its globe). It is never closed: let go, it carries on to the stop
+// it was thrown towards.
+
+/** Its head alone, half the screen, or everything under the page's title row. */
+export type SheetStop = 'peek' | 'half' | 'full'
+export type SheetStops = Readonly<Partial<Record<SheetStop, number>> & Record<'half' | 'full', number>>
+
+/** The least (px) of a list worth stopping for: about two rows. */
+const HALF_ROOM = 150
+
+/**
+ * The heights a sheet rests at in a screen `frame` px tall: `peek` exactly as
+ * tall as its head (so nothing is ever cut through), `half` (`share` of the screen), and `full` up to
+ * `gap` px from the top. A sheet with no head to show alone (`head` null, a
+ * posting being read) has no `peek`.
+ */
+export function sheetStops(frame: number, gap: number, head: number | null, share = 0.5): SheetStops {
+  const full = Math.max(0, frame - gap)
+  const half = Math.min(full, Math.max(Math.round(frame * share), (head ?? 0) + HALF_ROOM))
+  return head === null ? { half, full } : { peek: Math.min(head, half), half, full }
+}
+
+/** The height of a stop; one the sheet doesn't have now reads as `half`. */
+export function stopHeight(stops: SheetStops, stop: SheetStop): number {
+  return stops[stop] ?? stops.half
+}
+
+/** How far ahead (ms) a throw is followed to find the stop it was meant for. */
+const THROW_MS = 180
+/** The speed (px/ms) from which letting go is a flick: it goes on to the next stop however short the pull. */
+const FLICK = 0.35
+
+/**
+ * The stop a sheet settles at when let go at `height` with the finger moving
+ * at `velocity` px/ms (down is positive): the nearest to where the throw would
+ * carry it, and for a flick only among the stops still ahead of it.
+ */
+export function stopOnRelease(height: number, velocity: number, stops: SheetStops): SheetStop {
+  const all = (['peek', 'half', 'full'] as const).filter(s => stops[s] !== undefined)
+  const ahead = Math.abs(velocity) < FLICK ? [] : all.filter(s => (velocity < 0 ? stops[s]! > height : stops[s]! < height))
+  const aim = height - velocity * THROW_MS
+  return (ahead.length > 0 ? ahead : all).reduce((a, b) => (Math.abs(stops[b]! - aim) < Math.abs(stops[a]! - aim) ? b : a))
+}
+
+/** How quickly the settling spring pulls (per ms): about a third of a second to rest. */
+const SPRING = 0.018
+
+/**
+ * Where a settling sheet is `t` ms after it was let go at `from`, moving at
+ * `velocity` px/ms (up, taller, is positive): a critically damped spring, so
+ * it keeps the finger's speed and comes to rest without bouncing.
+ */
+export function springAt(from: number, to: number, velocity: number, t: number): number {
+  const c = from - to
+  return to + (c + (velocity + SPRING * c) * t) * Math.exp(-SPRING * t)
+}

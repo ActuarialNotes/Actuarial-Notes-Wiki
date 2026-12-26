@@ -5,12 +5,13 @@ syllabus:
   source_sha256: 596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b3c7522a76373375ea024ac8bfa0ee88236fdd67033c689c44e8ef55b20ed618
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4c0f74c978569381324b6d2f77b49615e5781c8f6270efae0dd9f05026b4bc48
+  sources:
+    - "FCIA Syllabus - Finance, Investments and ERM Track with Option in Banking, exam format p.3; Exam F2FIE, pp.8-11, sha256:596ac4b5b2e73cdc20410d14652686301c4d219b2bf85fd838751770de91b539 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36225&fid=17007"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F2FIE (CIA).md
@@ -47,16 +48,16 @@ verification:
 > 8. Demonstrate an understanding of the concept of [[Investment Belief|investment beliefs]], including their application, in the following areas: (D5)
 > 9. Establishment of an [[Investment Policy Statement|investment policy]].
 > 10. [[Risk Diversification|Diversification]] and [[Portfolio Rebalancing|rebalancing]].
-> 11. [[Strategic Asset Allocation|Strategic]] vs. [[Tactical Asset Allocation|tactical allocation]].
+> 11. [[Asset Allocation#Strategic and tactical asset allocation|Strategic]] vs. [[Asset Allocation#Strategic and tactical asset allocation|tactical allocation]].
 > 12. Geographic and sector [[Asset Allocation|allocation]].
 > 13. [[Foreign Exchange Risk|Currency management]].
 > 14. [[Liquidity Risk|Liquidity management]].
-> 15. Credit policy.
+> 15. [[Credit Risk#Managing credit risk|Credit policy]].
 > 16. [[Active Management|Active]] vs. [[Passive Management|passive management]].
 > 17. [[Alternative Investment|Alternatives]] and derivatives limits.
 > 18. Demonstrate understanding of regulators’ guidance and context for different approaches to [[Responsible Investment|responsible investment]] and specifically, the integration of [[ESG|environmental, social, and governance (ESG) factors]] in the investment process. (C3)
 > 19. Demonstrate an understanding of and analyze the underlying issues that constitute factors within each of the [[ESG]] areas. (C4)
-> 20. Demonstrate an understanding of and evaluate the [[ESG Market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C5)
+> 20. Demonstrate an understanding of and evaluate the [[Responsible Investment#The ESG market|ESG market]]: relevance, size, scope, key drivers and challenges, and risks and opportunities. (C5)
 
 > [!example]- Asset allocation {15%}
 >
@@ -71,32 +72,32 @@ verification:
 
 > [!example]- Equities {20%}
 >
-> 1. Explain the nature and role of [[Equity Investment|equity investments]] within portfolios that may include other asset classes. (A2)
+> 1. Explain the nature and role of [[Public Equity|equity investments]] within portfolios that may include other asset classes. (A2)
 > 2. Understand and critique the basic concepts surrounding [[Passive Management|passive]], [[Active Management|active]], and [[Enhanced Indexing|semi-active enhanced index equity investing]] as well as [[Factor Investing|factor-based investing]], including managing exposures. (B5)
 > 3. Explain and critique the basic active equity selection strategies including [[Investment Style|value, growth, and combination approaches]]. (B5)
 > 4. Understand and calculate [[Equity Index|equity indices]] and their construction, including distinguishing among the weighting schemes and their biases. (C3)
 > 5. Identify and evaluate methods for [[Passive Management|establishing passive exposure]] to an equity market. (B5)
 > 6. Compare and critique techniques for characterizing the [[Investment Style|investment style]] of an investor. (C5)
 > 7. Recommend and justify, in a [[Risk-Return Trade-Off|risk-return framework]], the optimal portfolio allocations to a group of investment managers. (C5)
-> 8. Describe and critique the [[Core-Satellite Approach|core-satellite approach]] to portfolio construction with a [[Completeness Fund|completeness fund]] to control overall risk exposures. (B5)
-> 9. Explain and critique [[Alpha and Beta Separation|alpha and beta separation]] as an approach to [[Active Management|active management]] and demonstrate the use of [[Portable Alpha|portable alpha]]. (B5)
+> 8. Describe and critique the [[Core-Satellite Approach|core-satellite approach]] to portfolio construction with a [[Core-Satellite Approach#Completeness fund|completeness fund]] to control overall risk exposures. (B5)
+> 9. Explain and critique [[Alpha and Beta Separation|alpha and beta separation]] as an approach to [[Active Management|active management]] and demonstrate the use of [[Alpha and Beta Separation#Portable alpha|portable alpha]]. (B5)
 > 10. Describe and critique the process of [[Investment Manager Selection|identifying, selecting, contracting with, and overseeing equity managers]]. (B5)
-> 11. Distinguish between [[Active Share|active share]] and [[Active Risk|active risk]] and discuss how each measure relates to a manager’s investment strategy. (C5)
+> 11. Distinguish between [[Active Management#Active share and active risk|active share]] and active risk and discuss how each measure relates to a manager’s investment strategy. (C5)
 
 > [!example]- Advanced option pricing {20%}
 >
-> 1. Identify and differentiate the features of the [[Short-Rate Model|classic short-rate models]] including the [[Vasicek Model|Vasicek]] and the [[Cox-Ingersoll-Ross Model|Cox-Ingersoll-Ross]] models. (C4)
-> 2. Understand and explain the terms “time-homogeneous models,” “[[Affine Term Structure Model|affine-term structure models]],” and “affine-coefficient models,” and explain their significance in the context of [[Short-Rate Model|short-rate interest models]]. (D2)
-> 3. Explain the dynamics of and motivation for the [[Hull-White Model|Hull-White extension]] of the [[Vasicek Model|Vasicek model]]. (D5)
+> 1. Identify and differentiate the features of the [[Interest Rate Model|classic short-rate models]] including the [[Interest Rate Model#Vasicek model|Vasicek]] and the [[Interest Rate Model#Cox-Ingersoll-Ross model|Cox-Ingersoll-Ross]] models. (C4)
+> 2. Understand and explain the terms “time-homogeneous models,” “[[Affine Term Structure Model|affine-term structure models]],” and “affine-coefficient models,” and explain their significance in the context of short-rate interest models. (D2)
+> 3. Explain the dynamics of and motivation for the [[Hull-White Model|Hull-White extension]] of the Vasicek model. (D5)
 > 4. Explain the features of the [[Black-Karasinski Model|Black-Karasinski model]]. (B2)
 > 5. Understand and explain the relationship between [[Caplet Volatility|market-quoted caplet volatilities]] and model volatilities. (B2)
-> 6. Explain how [[Deterministic-Shift Extension|deterministic shifts]] can be used to fit any given [[Term Structure|interest rate term structure]] and demonstrate an understanding of the [[CIR++ Model|Cox-Ingersoll-Ross++ model]]. (C2)
-> 7. Understand and explain the features of the [[G2++ Model|G2++ model]], including the motivation for more than one factor, calibration approaches, the pricing of bonds and options, and the model’s relationship to the [[Two-Factor Hull-White Model|two-factor Hull-White model]]. (C3)
-> 8. Describe and apply models that account for [[Negative Interest Rate|negative interest rates]], such as [[Black's Model|Black’s model]] and [[Shifted Lognormal Model|shifted log-normal]]. (C3)
+> 6. Explain how [[Deterministic-Shift Extension|deterministic shifts]] can be used to fit any given [[Yield Curve|interest rate term structure]] and demonstrate an understanding of the [[Deterministic-Shift Extension#The CIR++ model|Cox-Ingersoll-Ross++ model]]. (C2)
+> 7. Understand and explain the features of the [[Two-Factor Gaussian Model|G2++ model]], including the motivation for more than one factor, calibration approaches, the pricing of bonds and options, and the model’s relationship to the [[Two-Factor Gaussian Model#The two-factor Hull-White model|two-factor Hull-White model]]. (C3)
+> 8. Describe and apply models that account for [[Black's Model#Negative interest rates|negative interest rates]], such as [[Black's Model|Black’s model]] and [[Black's Model#Shifted lognormal model|shifted log-normal]]. (C3)
 > 9. Explain the concept of [[Volatility Smile|volatility smile]] and some arguments for its existence. (B5)
-> 10. Calculate the [[Hedge Ratio|hedge ratio]] for a call option given the dependency of the [[Implied Volatility|Black-Scholes volatility]] on the underlying asset. (C3)
+> 10. Calculate the [[Volatility Surface#Hedge ratio under a smile|hedge ratio]] for a call option given the dependency of the [[Volatility#Implied volatility|Black-Scholes volatility]] on the underlying asset. (C3)
 > 11. Compare and contrast “floating” and “sticky” [[Volatility Smile|volatility smiles]]. (C4)
-> 12. Calculate the [[Risk-Neutral Density|risk-neutral density]] given call option prices. (C3)
+> 12. Calculate the [[Volatility Smile#The risk-neutral distribution implied by the smile|risk-neutral density]] given call option prices. (C3)
 > 13. Identify several stylized empirical facts about [[Volatility Smile|smiles]] in a variety of options markets. (B2)
 > 14. Describe and contrast several approaches for modelling smiles, including [[Stochastic Volatility|stochastic volatility]], [[Local Volatility|local volatility]], [[Jump Diffusion|jump diffusions]], [[Variance Gamma Model|variance gamma]], and [[Mixture Distribution|mixture models]]. (C4)
 > 15. Describe and compare various issues and approaches for fitting a [[Volatility Surface|volatility surface]]. (C4)
@@ -105,32 +106,32 @@ verification:
 >
 > 1. Understand and evaluate the types of [[Alternative Investment|alternative investments]] available in each market and their most important differences for an investor, like: (D5)
 >    - a. [[Real Estate|Real estate]] and [[Infrastructure Investment|infrastructure]].
->    - b. Agriculture and timberland.
+>    - b. [[Timberland and Farmland|Agriculture and timberland]].
 >    - c. [[Green Asset|Green assets]].
 >    - d. [[Longevity Bond|Longevity bonds]].
 >    - e. [[Insurance-Linked Securities|Insurance-linked securities]] ([[Contingent Convertible|contingent convertibles]], [[CAT Bonds|catastrophe bonds]]).
 >    - f. [[Hedge Fund|Hedge funds]].
->    - g. [[Venture Capital|Venture capital]].
+>    - g. [[Private Equity#Venture capital, growth equity and buyouts|Venture capital]].
 >    - h. [[Derivative Instrument|Derivative contracts]].
 >    - i. [[Private Equity|Private equity]].
 >    - j. [[Private Debt|Private debt/credit]].
-> 2. Understand and calculate [[Performance Benchmark|benchmarks]] available to evaluate the performance of alternative investment managers. (C3)
-> 3. Describe the limitations of the [[Performance Benchmark|benchmarks]] and evaluate how to circumvent these limitations. (B5)
+> 2. Understand and calculate [[Investment Benchmark#Alternative investments and peer groups|benchmarks]] available to evaluate the performance of alternative investment managers. (C3)
+> 3. Describe the limitations of the [[Investment Benchmark#Alternative investments and peer groups|benchmarks]] and evaluate how to circumvent these limitations. (B5)
 > 4. Understand and evaluate investment strategies and portfolio roles as well as their specific construction/implementation nuances that are characteristic of each [[Alternative Investment|alternative investment]]. (D5)
-> 5. Perform a [[Due Diligence|due diligence]] and oversight processes and the impact of negotiated covenants on the risk-return profile for alternative investments. (C3)
-> 6. Discuss how [[Hedge-Fund Strategy|hedge-fund strategies]] may be classified and evaluate the impact of an allocation to a [[Hedge-Fund Strategy|hedge-fund strategy]] in an investment portfolio. (C5)
+> 5. Perform a [[Investment Manager Selection#Due diligence on alternative funds|due diligence]] and oversight processes and the impact of negotiated covenants on the risk-return profile for alternative investments. (C3)
+> 6. Discuss how [[Hedge Fund#Hedge fund strategies|hedge-fund strategies]] may be classified and evaluate the impact of an allocation to a hedge-fund strategy in an investment portfolio. (C5)
 
 > [!example]- Machine learning, neural networks, application of blockchain on insurance {10%}
 >
 > 1. Understand the defining features of [[Blockchain|blockchain technology]], [[Smart Contract|smart contracts]], and components of blockchain. (B2)
-> 2. Discuss the applications of [[Cryptocurrency|cryptocurrency]] and [[Blockchain|blockchain]] for insurance use cases such as claims processing, reinsurance and swaps, tokenisations of insurance risk, and the decentralized use of data. (B5)
-> 3. Describe and evaluate the stages, risks, and challenges to [[Blockchain|blockchain adoption]]. (C5)
+> 2. Discuss the applications of [[Blockchain#Cryptocurrencies and tokens|cryptocurrency]] and [[Blockchain|blockchain]] for insurance use cases such as claims processing, reinsurance and [[Swap|swaps]], tokenisations of insurance risk, and the decentralized use of data. (B5)
+> 3. Describe and evaluate the stages, risks, and challenges to [[Blockchain#Adoption|blockchain adoption]]. (C5)
 > 4. Discuss examples and understand the characteristics of various [[Supervised Learning|supervised]] and [[Unsupervised Learning|unsupervised machine learning]] methods. (B4)
 > 5. Describe and evaluate various key areas of [[Machine Learning|machine learning]] practice for actuarial tasks - including [[Model Training and Evaluation|model evaluation]], [[Bias-Variance Tradeoff|generalisation error]] and [[Model Validation|model validation]], [[Feature Scaling|feature scaling]], [[Regularization|regularisation]], and [[Feature Engineering|feature engineering]]. (A5)
-> 6. Distinguish between [[Neural Network|neural network]], [[Deep Learning|deep learning]] methods, and [[Reinforcement Learning|reinforcement learning]]. (B4)
+> 6. Distinguish between [[Neural Network|neural network]], [[Neural Network#Deep neural networks|deep learning]] methods, and [[Reinforcement Learning|reinforcement learning]]. (B4)
 > 7. Identify the steps required to process and analyze [[Big Data|big data]] in relation to the [[Actuarial Control Cycle]] (ACC). (C2)
 > 8. Discuss and understand the steps and objectives of data collection, [[Data Preparation|data cleaning]], and [[Model Validation|model validation]]. (C2)
-> 9. Understand the application of [[Data Science|data science]] considerations in the actuarial context. (D4).
+> 9. Understand the application of [[Big Data#Data science and the actuary|data science]] considerations in the actuarial context. (D4).
 > 10. Evaluate the fit of a [[Machine Learning|machine learning algorithm]] and discuss the problem of model [[Overfitting|overfitting]]. (B4)
 
 > [!example]- Financial reporting {15%}

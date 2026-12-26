@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:956a4f253c5b3f485cef502cbe83d7001b7dca6ad9e94e689f20fe508847e0e0
+  content_hash: sha256:370e9bae8a24e8a3ab8d3bc6dc047d05b5658e86068bb0d68f1b435b607a303d
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1, printed pp.327-340 (PDF pp.335-348; printed = PDF - 8), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.3 and 8.2.5, printed pp.340-347, 351-352 (PDF pp.348-355, 359-360), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
@@ -36,12 +36,15 @@ When a split divides a node's $n$ observations into $n_L$ on the left and $n_R$ 
 
 The split with the largest decrease, which is the smallest weighted impurity after the split, is preferred. Splitting is greedy: each split is the best one available now, with no look-ahead.
 
-> [!example]- A node holds 400 claims, 100 of them fraud. A split sends 200 left (80 fraud) and 200 right (20 fraud). What is the decrease in each classification measure? {Example}
-> - The fraud shares are $0.25$ in the parent, $0.40$ on the left and $0.10$ on the right.
-> - The error rate falls by $0.25 - [0.5(0.40) + 0.5(0.10)] = 0$.
-> - The Gini index falls by $0.375 - [0.5(0.48) + 0.5(0.18)] = 0.045$.
-> - The entropy falls by $0.5623 - [0.5(0.6730) + 0.5(0.3251)] = 0.0633$.
-> - Both children still predict legitimate, so the error rate sees no improvement, while the Gini index and the entropy do.
+> [!example]- What is the decrease in each classification measure? {Example}
+> A node holds 400 claims, 100 of them fraud. A split sends 200 left (80 fraud) and 200 right (20 fraud).
+>
+> > [!answer]-
+> > - The fraud shares are $0.25$ in the parent, $0.40$ on the left and $0.10$ on the right.
+> > - The error rate falls by $0.25 - [0.5(0.40) + 0.5(0.10)] = 0$.
+> > - The Gini index falls by $0.375 - [0.5(0.48) + 0.5(0.18)] = 0.045$.
+> > - The entropy falls by $0.5623 - [0.5(0.6730) + 0.5(0.3251)] = 0.0633$.
+> > - Both children still predict legitimate, so the error rate sees no improvement, while the Gini index and the entropy do.
 
 > [!idea] The idea
 > Grow a tree with the Gini index or the entropy, and prune it with the error rate.

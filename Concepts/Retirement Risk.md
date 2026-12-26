@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:681813b98fce8a4fdaca17d85eff55ed0dbbfcdd6b0ae98553d9b2ead2c98b29
+  content_hash: sha256:fc98cbb84f04d65ba6c2362ff312c6bac8ca9c28ec1263d6d65f91437934f747
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,7 +33,7 @@ A traditional [[Defined Benefit Plan|DB plan]] with indexing carries most of the
 | Investment and interest | Sponsor | Member |
 | Annuity price | Sponsor | Member |
 | Inflation | Sponsor | Member |
-| Employer default | Member | — |
+| Employer default | Member | Not applicable |
 
 Hybrid and target benefit plans sit between the two, sharing risks between the sponsor and the members or among the members. Without indexing, a DB member also bears inflation risk.
 

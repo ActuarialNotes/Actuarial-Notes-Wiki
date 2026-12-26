@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase'
 import { segmentFrom, segmentsToSsml, type SpeechSegment } from '@/lib/listenTokens'
 import { segmentStartTime, tokenAt } from '@/lib/listenNarration'
 import type { RecordedVoice } from '@/hooks/useListenRecording'
+import { listenAudio } from '@/lib/listenUnlock'
 
 export type ListenStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'unsupported'
 export type ListenEngine = 'browser' | 'pro' | 'studio'
@@ -22,9 +23,16 @@ export interface ListenSpeech {
   applyRate: () => void
   /** Skip to the start of the next paragraph. */
   skipForward: () => void
+  /** Read from the start of a paragraph. */
+  jumpTo: (segment: number) => void
 }
 
 const MAX_SSML_CHARS = 4000
+// Safari drops a `speak` that follows `cancel` too closely; wait this long first.
+const AFTER_CANCEL_MS = 120
+// A browser voice that hasn't started by now never will (Safari outside a tap):
+// the view shows Play, and that press starts it.
+const START_TIMEOUT_MS = 2500
 
 interface CloudResponse {
   audioContent?: string
@@ -64,7 +72,7 @@ function pickEnglishVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
 /**
  * Controller for the Listen view. Plays the given speech segments and reports
  * the token index currently being spoken. A concept with a recorded voice-over
- * (`recorded`) plays that, the highlight following the audio's clock; otherwise
+ * (`recorded`, which ListenView passes for a Pro reader alone) plays that, the highlight following the audio's clock; otherwise
  * Pro users get Google Cloud TTS (with SSML mark timepoints) and everyone else
  * (and any failure of either) uses the browser's Web Speech API with
  * word-boundary highlighting.
@@ -85,8 +93,14 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   const recordedRef = useRef(recorded)
   const engineRef = useRef<ListenEngine>('browser')
   const frameRef = useRef(0)
-  // A live voice paused through a speed change carries on at the new speed on Resume.
-  const rerateOnResumeRef = useRef(false)
+  // Resume re-reads from the word it stopped on: after a speed change, and always
+  // for the browser voice, whose own pause/resume Safari doesn't honour.
+  const restartOnResumeRef = useRef(false)
+  // Utterances are held here until they end: Safari collects one still being
+  // spoken, and its `onend` (the next paragraph) then never fires.
+  const utterancesRef = useRef(new Set<SpeechSynthesisUtterance>())
+  const busyRef = useRef(false)
+  const watchdogRef = useRef(0)
 
   recordedRef.current = recorded
   segmentsRef.current = segments
@@ -122,15 +136,23 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
       audio.onerror = null
       audio.onplay = null
       audio.onpause = null
+      audio.onloadedmetadata = null
       audio.pause()
-      audio.src = ''
+      // The element is shared and kept (lib/listenUnlock.ts), only emptied.
+      audio.removeAttribute('src')
+      audio.load()
       audioRef.current = null
     }
   }, [])
 
   const hardStop = useCallback(() => {
     runIdRef.current++
-    if (synth) synth.cancel()
+    window.clearTimeout(watchdogRef.current)
+    if (synth) {
+      busyRef.current = busyRef.current || synth.speaking || synth.pending
+      synth.cancel()
+      utterancesRef.current.clear()
+    }
     teardownAudio()
   }, [synth, teardownAudio])
 
@@ -143,7 +165,9 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
       return
     }
     const seg = segs[segIdx]
+    if (synth.paused) synth.resume()
     const utter = new SpeechSynthesisUtterance(seg.text)
+    utterancesRef.current.add(utter)
     utter.rate = rateRef.current
     utter.lang = 'en-US'
     const voice = pickEnglishVoice(synth)
@@ -155,12 +179,38 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
       const fallback = exact ?? [...seg.ranges].reverse().find(r => r.start <= ci)
       if (fallback) setActive(fallback.index)
     }
-    utter.onend = () => speakSegment(segs, segIdx + 1, runId)
-    utter.onerror = () => speakSegment(segs, segIdx + 1, runId)
+    let started = false
+    utter.onstart = () => { started = true }
+    const next = () => {
+      utterancesRef.current.delete(utter)
+      speakSegment(segs, segIdx + 1, runId)
+    }
+    utter.onend = next
+    utter.onerror = e => {
+      // Our own cancel reports itself as an error; the run id already stops it.
+      if (e.error === 'not-allowed') {
+        utterancesRef.current.delete(utter)
+        if (runId === runIdRef.current) { restartOnResumeRef.current = true; setStatus('paused') }
+        return
+      }
+      next()
+    }
     // Highlight the segment's first token immediately so browsers that don't
     // fire boundary events still show progress at segment granularity.
     if (seg.ranges[0]) setActive(seg.ranges[0].index)
     synth.speak(utter)
+    if (segIdx === 0) {
+      window.clearTimeout(watchdogRef.current)
+      watchdogRef.current = window.setTimeout(() => {
+        if (runId !== runIdRef.current || started || synth.speaking) return
+        // Refused without a word: stop, and let a press of Play start it.
+        runIdRef.current++
+        synth.cancel()
+        utterancesRef.current.clear()
+        restartOnResumeRef.current = true
+        setStatus('paused')
+      }, START_TIMEOUT_MS)
+    }
   }, [synth, setActive])
 
   const startBrowser = useCallback((runId: number, queue: SpeechSegment[]) => {
@@ -168,7 +218,12 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
     engineRef.current = 'browser'
     setEngine('browser')
     setStatus('playing')
-    speakSegment(queue, 0, runId)
+    if (busyRef.current) {
+      busyRef.current = false
+      window.setTimeout(() => speakSegment(queue, 0, runId), AFTER_CANCEL_MS)
+    } else {
+      speakSegment(queue, 0, runId)
+    }
   }, [synth, speakSegment])
 
   // --- Pro cloud path ---
@@ -188,7 +243,9 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
       throw error ?? new Error(data?.error || 'Cloud TTS returned no audio')
     }
 
-    const audio = new Audio(`data:audio/mp3;base64,${data.audioContent}`)
+    const audio = listenAudio()
+    audio.src = `data:audio/mp3;base64,${data.audioContent}`
+    audio.playbackRate = 1
     audioRef.current = audio
     const timepoints = (data.timepoints ?? [])
       .map(t => ({ index: Number(t.markName.replace(/^t/, '')), at: t.timeSeconds }))
@@ -238,7 +295,8 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
     setStatus('loading')
 
     const { marks } = voice.recording
-    const audio = new Audio(voice.audioUrl)
+    const audio = listenAudio()
+    audio.src = voice.audioUrl
     audioRef.current = audio
     audio.preload = 'auto'
     audio.defaultPlaybackRate = rateRef.current
@@ -281,8 +339,8 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
         if (runId === runIdRef.current) setStatus('paused')
       })
     }
-    if (audio.readyState >= 1) go()
-    else audio.addEventListener('loadedmetadata', go, { once: true })
+    audio.onloadedmetadata = () => { audio.onloadedmetadata = null; go() }
+    audio.load()
   }, [setActive, teardownAudio])
 
   // --- Public controls ---
@@ -290,7 +348,7 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   // given one of its tokens, from that word.
   const begin = useCallback((fromSeg: number, fromToken: number | null = null) => {
     hardStop()
-    rerateOnResumeRef.current = false
+    restartOnResumeRef.current = false
     const runId = runIdRef.current
     const segs = segmentsRef.current
     if (segs.length === 0) { setActive(null); setStatus('ended'); return }
@@ -311,24 +369,39 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
     // utterance, so it is re-read from the current word — now, or on Resume.
     const audio = audioRef.current
     if (engineRef.current === 'studio' && audio) { audio.playbackRate = rateRef.current; return }
-    if (status === 'paused') { rerateOnResumeRef.current = true; return }
+    if (status === 'paused') { restartOnResumeRef.current = true; return }
     if (status === 'playing' || status === 'loading') continueFromWord()
   }, [status, continueFromWord])
   const rewind = useCallback(() => begin(currentSegmentIndex() - 1), [begin, currentSegmentIndex])
   const skipForward = useCallback(() => begin(currentSegmentIndex() + 1), [begin, currentSegmentIndex])
+  const jumpTo = useCallback((segment: number) => begin(segment), [begin])
 
   const pause = useCallback(() => {
-    if (engine !== 'browser') audioRef.current?.pause()
-    else synth?.pause()
+    if (engine !== 'browser') {
+      audioRef.current?.pause()
+    } else {
+      // Stopped, not paused: Safari's speechSynthesis.resume() often stays silent,
+      // so Resume reads on from the word that was being spoken.
+      runIdRef.current++
+      window.clearTimeout(watchdogRef.current)
+      busyRef.current = !!synth && (synth.speaking || synth.pending)
+      synth?.cancel()
+      utterancesRef.current.clear()
+      restartOnResumeRef.current = true
+    }
     setStatus('paused')
   }, [engine, synth])
 
   const resume = useCallback(() => {
-    if (rerateOnResumeRef.current) { continueFromWord(); return }
-    if (engine !== 'browser') void audioRef.current?.play()
-    else synth?.resume()
+    if (restartOnResumeRef.current || (!audioRef.current && engine !== 'browser')) { continueFromWord(); return }
+    if (engine !== 'browser') {
+      audioRef.current?.play().catch(() => continueFromWord())
+    } else {
+      continueFromWord()
+      return
+    }
     setStatus('playing')
-  }, [engine, synth, continueFromWord])
+  }, [engine, continueFromWord])
 
   const stop = useCallback(() => {
     hardStop()
@@ -339,5 +412,5 @@ export function useListenSpeech(segments: SpeechSegment[], rate: number, recorde
   // Stop any audio when the hook unmounts (popup close / mode exit / navigation).
   useEffect(() => () => { hardStop() }, [hardStop])
 
-  return { status, activeIndex, engine, play, pause, resume, stop, rewind, applyRate, skipForward }
+  return { status, activeIndex, engine, play, pause, resume, stop, rewind, applyRate, skipForward, jumpTo }
 }

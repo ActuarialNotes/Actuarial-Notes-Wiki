@@ -1,19 +1,21 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
 import { backLabel, useBack } from '@/hooks/useBack'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Loader2 } from 'lucide-react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { ChevronLeft, Loader2, X } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { examAccentStyle } from '@/lib/examColors'
-import { benefitApplies, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
+import { benefitApplies, benefitOpen, defaultFocus, upgradeExam, upgradeHeadline, type UpgradeExam } from '@/lib/upgradeExam'
 import { GIFT_BANNER_ID } from '@/lib/banners'
 import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { supabase } from '@/lib/supabase'
 import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
+import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
 import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
@@ -24,8 +26,10 @@ import { cn } from '@/lib/utils'
 
 // The screen is drawn in the redesign's system (docs/style-guide.md §13): the
 // one ground, outlined cards, one text colour, and one filled button, Get Pro,
-// fixed to the foot. It is a sheet over You, so it opens on a back arrow and
-// has no place bar (lib/places.ts).
+// fixed to the foot. Opened from inside the app it is a popup over the page it
+// was opened from (`onClose`; lib/upgradeOver.ts, components/UpgradeOverlay.tsx).
+// Opened by its address it is a page of its own: a sheet over You, so it opens
+// on a back arrow and has no place bar (lib/places.ts).
 
 // What Pro unlocks: each one a thing the app actually gates on `isPro` today,
 // told as what it does for the reader. Keep this list honest: a benefit belongs
@@ -76,7 +80,7 @@ const BENEFITS: Benefit[] = [
   {
     id: 'history',
     title: 'Look Back at Every Quiz',
-    body: 'Every quiz you finish is kept with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
+    body: 'You keep every quiz you finish, with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
     Art: ({ exam }) => <HistoryArt concepts={exam?.concepts} />,
   },
   {
@@ -123,7 +127,8 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
   }
 }
 
-const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
+// The text colour: the exam's hue belongs on its logo only (style guide §13.1).
+const ACCENT_TEXT = 'text-foreground'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
@@ -131,7 +136,7 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 // words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
 const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
 // stripe-create-checkout refuses a second subscription (`already_subscribed`).
-const ALREADY_SUBSCRIBED = 'This account already has a Pro subscription. Manage it from Settings.'
+const ALREADY_SUBSCRIBED = 'You already have Pro on this account. You can manage it in Settings.'
 const BILLING_FAILED = 'The billing page didn’t open. Try again in a minute, or contact us from Help.'
 // A subscription whose retries are over but which wasn't cancelled: there is a
 // bill to pay, not a new checkout to start.
@@ -150,8 +155,11 @@ function betaCodeMessage(raw: string): string {
   return 'That code couldn’t be redeemed just now. Try again in a minute.'
 }
 
-export default function Upgrade() {
+/** `onClose` draws it as a popup over the page it was opened from; without it, it is a page. */
+export default function Upgrade({ onClose }: { onClose?: () => void }) {
+  const titleId = useId()
   const navigate = useNavigate()
+  const location = useLocation()
   const back = useBack({ to: '/you', label: 'You' })
   const { user } = useAuth()
   const { isPro, paymentDue, loading: subLoading } = useSubscription()
@@ -163,8 +171,10 @@ export default function Upgrade() {
   const { targetDates } = useExamProgress()
   const targetDate = activeKey ? targetDates[activeKey] : null
   const exam = useMemo(() => upgradeExam(active, targetDate, new Date()), [active, targetDate])
-  const focus = params.get('for') ?? defaultFocus(exam)
-  const ordered = orderBenefits(BENEFITS.map(b => forExam(b, exam)), focus)
+  const projectsOpen = useProjectsAccess()
+  const asked = params.get('for') ?? defaultFocus(exam)
+  const focus = benefitOpen(asked, projectsOpen) ? asked : null
+  const ordered = orderBenefits(BENEFITS.filter(b => benefitOpen(b.id, projectsOpen)).map(b => forExam(b, exam)), focus)
   const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))
@@ -175,9 +185,14 @@ export default function Upgrade() {
   const [betaError, setBetaError] = useState<string | null>(null)
   const [betaSuccess, setBetaSuccess] = useState(false)
 
+  // Back here once signed in, on the same benefit and over the same page.
+  function signIn() {
+    navigate('/auth', { state: { from: `/upgrade${location.search}`, fromState: location.state } })
+  }
+
   async function handleBetaCode() {
     if (!user) {
-      navigate('/auth', { state: { from: '/upgrade' } })
+      signIn()
       return
     }
     const code = betaCode.trim()
@@ -219,7 +234,7 @@ export default function Upgrade() {
 
   async function handleUpgrade() {
     if (!user) {
-      navigate('/auth', { state: { from: '/upgrade' } })
+      signIn()
       return
     }
     trackUpgradeClicked()
@@ -267,6 +282,172 @@ export default function Upgrade() {
 
   const waiting = subLoading || submitting
 
+  // The page's own title is its `h1`; over another page, which has one, it is an `h2`.
+  const Headline = onClose ? 'h2' : 'h1'
+  const proTag = (
+    <span className={cn('shrink-0 rounded-full border-[1.5px] border-current px-2.5 py-0.5 text-[13px] font-bold', ACCENT_TEXT)}>Pro</span>
+  )
+
+  const content = (
+    <>
+      <div className="flex flex-col gap-3">
+        <Headline
+          id={titleId}
+          className={cn('font-bold leading-[1.1] tracking-[-0.02em] text-balance', onClose ? 'text-[30px]' : 'text-[34px]')}
+          data-testid="upgrade-headline"
+        >
+          {headline.before}
+          {headline.exam && <span className={ACCENT_TEXT}>{headline.exam}</span>}
+          {headline.after}
+        </Headline>
+        <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
+      </div>
+
+      <OutlineCard className="flex flex-col gap-5">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">$10</span>
+          <span className="text-[20px] font-medium">a month</span>
+        </div>
+        <ul className={cn('grid gap-3 text-[15px] leading-snug', onClose && 'md:grid-cols-2')}>
+          {benefits.map(({ id, title }) => (
+            <li key={id} className="flex items-start gap-3">
+              <CheckMark className={cn('mt-px h-[18px] w-[18px]', ACCENT_TEXT)} />
+              <span>{title}</span>
+            </li>
+          ))}
+        </ul>
+        {isPro && !subLoading && (
+          <p className="border-t border-border pt-4 text-[17px] font-semibold" data-testid="upgrade-on-pro">
+            You’re on Pro. Thank you.
+          </p>
+        )}
+      </OutlineCard>
+
+      <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
+        <h2 id="upgrade-what" className="text-[22px] font-bold">What you get</h2>
+        <div className={cn('grid grid-cols-[minmax(0,1fr)] gap-3', onClose ? 'md:grid-cols-2' : 'lg:grid-cols-2')}>
+          {benefits.map(({ id, title, body, Art }) => (
+            <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">
+              <Art exam={exam} />
+              <div className="flex flex-col gap-1.5 px-1 pb-1">
+                <h3 className="text-[17px] font-bold">{title}</h3>
+                <p className="text-[15px] leading-normal">{body}</p>
+              </div>
+            </OutlineCard>
+          ))}
+        </div>
+        {elsewhere.length > 0 && (
+          <div className="flex flex-col gap-2 pt-3" data-testid="upgrade-elsewhere">
+            <h3 className="text-[15px] font-bold">On other exams</h3>
+            <ul className="flex flex-col gap-2 text-[15px] leading-snug">
+              {elsewhere.map(({ id, title }) => (
+                <li key={id} className="flex items-start gap-3">
+                  <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
+                  <span>{title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      {!isPro && !owesPayment && !subLoading && (
+        <section className="flex flex-col gap-2" aria-labelledby="upgrade-code">
+          <h2 id="upgrade-code" className="text-[15px] font-bold">Have a code?</h2>
+          {betaSuccess ? (
+            <p className="text-[17px] font-semibold">That worked. You have Pro now.</p>
+          ) : (
+            <>
+              <div className="flex gap-2">
+                <input
+                  aria-labelledby="upgrade-code"
+                  placeholder="Enter code"
+                  value={betaCode}
+                  onChange={e => setBetaCode(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleBetaCode()}
+                  disabled={betaSubmitting}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  className={cn(
+                    OUTLINE_TILE,
+                    'h-12 min-w-0 flex-1 rounded-full px-5 font-mono text-[15px] placeholder:text-foreground/60',
+                    'focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50',
+                  )}
+                />
+                <Button
+                  variant="edge"
+                  size="lg"
+                  onClick={handleBetaCode}
+                  disabled={betaSubmitting || !betaCode.trim()}
+                >
+                  {betaSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-label="Redeeming" /> : 'Redeem'}
+                </Button>
+              </div>
+              {betaError && <p role="alert" className="text-[15px] text-answer-incorrect">{betaError}</p>}
+            </>
+          )}
+        </section>
+      )}
+    </>
+  )
+
+  // The one thing to do next, held at the foot: pay a bill, get Pro, or nothing with Pro on.
+  const foot: ReactNode = owesPayment ? (
+    <div className="flex flex-col gap-2" data-testid="upgrade-payment-failed">
+      <p className="text-[15px] leading-normal">{PAYMENT_FAILED}</p>
+      {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
+      <Button onClick={() => void handleManage()} disabled={waiting} size="main" className="w-full">
+        {submitting ? 'Opening…' : 'Manage subscription'}
+      </Button>
+    </div>
+  ) : !isPro ? (
+    <div className="flex flex-col gap-2">
+      {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
+      <Button
+        onClick={handleUpgrade}
+        disabled={waiting}
+        size="main"
+        className="w-full"
+        data-testid="upgrade-get-pro"
+      >
+        {submitting ? (
+          <>
+            <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
+            Opening checkout…
+          </>
+        ) : user ? 'Get Pro' : 'Sign in to get Pro'}
+      </Button>
+      <p className="text-center text-[13px]">Secure checkout with Stripe. Cancel anytime.</p>
+    </div>
+  ) : null
+
+  if (onClose) {
+    return (
+      // Over the concept reader (56) and the search (60), under the welcome to Pro (70).
+      <Popup onClose={onClose} labelledBy={titleId} layer="z-[66]" className="sm:max-w-[760px]">
+        <div className="flex flex-col gap-6" style={exam ? examAccentStyle(exam.key) : undefined} data-testid="upgrade">
+          {/* Held at the top under the handle, so the way out never scrolls away. */}
+          <div className="sticky top-3 z-10 -mx-5 -mb-3 flex items-center gap-2.5 bg-ground px-5 pb-1 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-4">
+            <span className="min-w-0 truncate text-[17px] font-semibold">Actuarial Notes</span>
+            {proTag}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              data-testid="upgrade-close"
+              className="-mr-2 ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+            </button>
+          </div>
+          {content}
+          {foot && <PopupFoot className="border-t border-border">{foot}</PopupFoot>}
+        </div>
+      </Popup>
+    )
+  }
+
   return (
     <div className={cn(GROUND, 'min-h-dvh')} style={exam ? examAccentStyle(exam.key) : undefined} data-testid="upgrade">
       <div className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col lg:max-w-[760px] lg:pt-6">
@@ -283,134 +464,14 @@ export default function Upgrade() {
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
           </Link>
           <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">Actuarial Notes</span>
-          <span className={cn('shrink-0 rounded-full border-[1.5px] border-current px-2.5 py-0.5 text-[13px] font-bold', ACCENT_TEXT)}>Pro</span>
+          {proTag}
         </div>
 
-        <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">
-          <div className="flex flex-col gap-3">
-            <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-balance" data-testid="upgrade-headline">
-              {headline.before}
-              {headline.exam && <span className={ACCENT_TEXT}>{headline.exam}</span>}
-              {headline.after}
-            </h1>
-            <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
-          </div>
+        <div className="flex flex-1 flex-col gap-9 px-5 pb-8 pt-5">{content}</div>
 
-          <OutlineCard className="flex flex-col gap-5">
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">$10</span>
-              <span className="text-[20px] font-medium">a month</span>
-            </div>
-            <ul className="flex flex-col gap-3 text-[15px] leading-snug">
-              {benefits.map(({ id, title }) => (
-                <li key={id} className="flex items-start gap-3">
-                  <CheckMark className={cn('mt-px h-[18px] w-[18px]', ACCENT_TEXT)} />
-                  <span>{title}</span>
-                </li>
-              ))}
-            </ul>
-            {isPro && !subLoading && (
-              <p className="border-t border-border pt-4 text-[17px] font-semibold" data-testid="upgrade-on-pro">
-                You’re on Pro. Thank you.
-              </p>
-            )}
-          </OutlineCard>
-
-          <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
-            <h2 id="upgrade-what" className="text-[22px] font-bold">What you get</h2>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">
-              {benefits.map(({ id, title, body, Art }) => (
-                <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">
-                  <Art exam={exam} />
-                  <div className="flex flex-col gap-1.5 px-1 pb-1">
-                    <h3 className="text-[17px] font-bold">{title}</h3>
-                    <p className="text-[15px] leading-normal">{body}</p>
-                  </div>
-                </OutlineCard>
-              ))}
-            </div>
-            {elsewhere.length > 0 && (
-              <div className="flex flex-col gap-2 pt-3" data-testid="upgrade-elsewhere">
-                <h3 className="text-[15px] font-bold">On other exams</h3>
-                <ul className="flex flex-col gap-2 text-[15px] leading-snug">
-                  {elsewhere.map(({ id, title }) => (
-                    <li key={id} className="flex items-start gap-3">
-                      <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
-                      <span>{title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
-
-          {!isPro && !owesPayment && !subLoading && (
-            <section className="flex flex-col gap-2" aria-labelledby="upgrade-code">
-              <h2 id="upgrade-code" className="text-[15px] font-bold">Have a code?</h2>
-              {betaSuccess ? (
-                <p className="text-[17px] font-semibold">That worked. You have Pro now.</p>
-              ) : (
-                <>
-                  <div className="flex gap-2">
-                    <input
-                      aria-labelledby="upgrade-code"
-                      placeholder="Enter code"
-                      value={betaCode}
-                      onChange={e => setBetaCode(e.target.value)}
-                      onKeyDown={e => e.key === 'Enter' && handleBetaCode()}
-                      disabled={betaSubmitting}
-                      autoCapitalize="off"
-                      autoCorrect="off"
-                      spellCheck={false}
-                      className={cn(
-                        OUTLINE_TILE,
-                        'h-12 min-w-0 flex-1 rounded-full px-5 font-mono text-[15px] placeholder:text-foreground/60',
-                        'focus-visible:border-foreground focus-visible:outline-none disabled:opacity-50',
-                      )}
-                    />
-                    <Button
-                      variant="edge"
-                      size="lg"
-                      onClick={handleBetaCode}
-                      disabled={betaSubmitting || !betaCode.trim()}
-                    >
-                      {betaSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-label="Redeeming" /> : 'Redeem'}
-                    </Button>
-                  </div>
-                  {betaError && <p role="alert" className="text-[15px] text-answer-incorrect">{betaError}</p>}
-                </>
-              )}
-            </section>
-          )}
-        </div>
-
-        {owesPayment && (
-          <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3" data-testid="upgrade-payment-failed">
-            <p className="text-[15px] leading-normal">{PAYMENT_FAILED}</p>
-            {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
-            <Button onClick={() => void handleManage()} disabled={waiting} size="main" className="w-full">
-              {submitting ? 'Opening…' : 'Manage subscription'}
-            </Button>
-          </div>
-        )}
-        {!isPro && !owesPayment && (
-          <div className="sticky bottom-0 z-30 flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
-            {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
-            <Button
-              onClick={handleUpgrade}
-              disabled={waiting}
-              size="main"
-              className="w-full"
-              data-testid="upgrade-get-pro"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
-                  Opening checkout…
-                </>
-              ) : user ? 'Get Pro' : 'Sign in to get Pro'}
-            </Button>
-            <p className="text-center text-[13px]">Secure checkout with Stripe. Cancel anytime.</p>
+        {foot && (
+          <div className="sticky bottom-0 z-30 border-t border-border bg-ground px-5 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3">
+            {foot}
           </div>
         )}
       </div>

@@ -15,13 +15,17 @@ import { cn } from '@/lib/utils'
 import { EXAM_SITTINGS } from '@/data/examSittings'
 import { sittingDetailsFor } from '@/data/examSittingDetails'
 import { useExamOutcomes } from '@/hooks/useExamOutcomes'
+import type { SoundEvent } from '@/lib/soundConfig'
 import { outcomeToAsk, resultsDateFor, type ExamOutcome, type OutcomeExamRow, type OutcomeQuestion } from '@/lib/examOutcome'
 
-const ANSWERS: { outcome: ExamOutcome | 'waiting'; label: string }[] = [
-  { outcome: 'passed', label: 'Passed' },
-  { outcome: 'not-passed', label: "Didn't pass" },
+// Each answer's sound (docs/sound-design.md): a pass is a certificate
+// embossed, waiting an envelope set aside, and a fail is silent, as every
+// mistake in the app is. The rest keep the plain press.
+const ANSWERS: { outcome: ExamOutcome | 'waiting'; label: string; sound?: SoundEvent | 'none' }[] = [
+  { outcome: 'passed', label: 'Passed', sound: 'examPassed' },
+  { outcome: 'not-passed', label: "Didn't pass", sound: 'none' },
   { outcome: 'did-not-sit', label: "Didn't sit" },
-  { outcome: 'waiting', label: 'Waiting for results' },
+  { outcome: 'waiting', label: 'Waiting for results', sound: 'resultsWait' },
   { outcome: 'rather-not-say', label: 'Rather not say' },
 ]
 
@@ -123,14 +127,14 @@ export function ExamOutcomeNotice({
       onDismiss={() => askLater(question, today)}
       dismissLabel="Ask me later"
       actions={ANSWERS.map(a => (
-        <button key={a.outcome} type="button" className={NOTICE_ACTION} onClick={() => choose(a.outcome)}>
+        <button key={a.outcome} type="button" className={NOTICE_ACTION} data-sound={a.sound} onClick={() => choose(a.outcome)}>
           {a.label}
         </button>
       ))}
     >
       Your exam date was {monthDay(question.examDate)}.{' '}
       {userId
-        ? 'Your answer is private. It is only counted together with other readers’ answers, to check whether the app helps people pass.'
+        ? 'Your answer is private. We only count it together with other readers’ answers, to check whether the app helps people pass.'
         : 'Your answer stays in this browser.'}
     </Notice>
   )

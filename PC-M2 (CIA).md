@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:cbbc6066bac28545dd36f596613bffac2dacd2ed744652f1d442fe3c88502e72
+  content_hash: sha256:e4cf1ddd87640e19b4225f47bd7c1f19d6578f5a8a4c2b3c91b87fbc5afa3331
   sources: []
   open_findings: 0
   open_critical: 0
@@ -53,7 +53,7 @@ verification:
 > [!example]- Perils and hazards
 >
 > 1. Define “[[Peril|peril]].”
-> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and perils and risk.
+> 2. Explain the scope of [[Property Insurance|property insurance]] including key concepts such as [[Fortuitous Event|fortuitous event]] and [[Peril|perils]] and risk.
 > 3. Identify and describe the [[Named Peril|named perils]] in [[IBC Habitational Forms|Insurance Bureau of Canada Habitational Forms]]: discussion.
 > 4. Identify and describe [[Non-Standard Peril|non-standard perils]].
 > 5. Describe and provide examples of [[Hazard|hazards]].
@@ -95,7 +95,7 @@ verification:
 > [!example]- Commercial property insurance
 >
 > 1. Describe the [[Named Peril|named perils]] and [[Commercial Property Broad Form|broad-form perils]] associated with [[Commercial Property Insurance|commercial property insurance]].
-> 2. Describe exclusions of the [[Commercial Property Broad Form|commercial property broad form]].
+> 2. Describe [[Exclusion|exclusions]] of the [[Commercial Property Broad Form|commercial property broad form]].
 > 3. Explain limits of insurance of the [[Commercial Property Broad Form|commercial property broad form]].
 
 ### Part B – Insurance against liability
@@ -153,7 +153,7 @@ verification:
 
 > [!example]- Standard commercial general liability policy
 >
-> 1. Identify and describe [[Insuring Agreement|insuring agreements]] and their exclusions in [[Commercial General Liability|commercial general liability (CGL)]] policy, including:
+> 1. Identify and describe [[Insuring Agreement|insuring agreements]] and their [[Exclusion|exclusions]] in [[Commercial General Liability|commercial general liability (CGL)]] policy, including:
 >    - a. Section I – Coverages.
 >    - b. Section II – [[CGL Who Is an Insured|Who is insured]].
 >    - c. Section III – [[CGL Limits of Insurance|Limits of insurance]].

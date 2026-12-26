@@ -2,8 +2,8 @@
 // they say it in, and the name the report is credited to.
 //
 // The modal (components/ReportIssueModal.tsx) is three pages — what kind of
-// problem, what's wrong in their own words, then how they're credited and their
-// consent to publish — because a report is only as good as the one thing a
+// problem, what's wrong in their own words, then the report as sent and what
+// happens to it — because a report is only as good as the one thing a
 // reader writes, and a form showing five fields at once buried that under
 // questions nobody needed answering.
 //
@@ -141,7 +141,8 @@ export const REPORT_MAX_LENGTH = 4000
 const REPORTER_NAME_MAX_LENGTH = 60
 
 /**
- * The name a report is credited to when the reader doesn't report anonymously:
+ * The name a report would be credited by if the reader later chooses to publish
+ * it with their name (`lib/reportReplies.ts`):
  * the display name they set in Settings, else the name their sign-in provider
  * gave. Never anything derived from the email address — the log is a public
  * repository, and an email's local part is often the most identifying thing an
@@ -164,20 +165,157 @@ export type ReportStep = (typeof REPORT_STEPS)[number]
 export interface ReportDraft {
   category: ReportCategory | null
   body: string
-  anonymous: boolean
-  /** The reader has agreed to the report being published. */
-  consent: boolean
 }
 
 /**
  * Whether a step is complete enough to leave forwards — for the last step,
  * whether the report can be sent. Each step also requires the ones before it,
- * so no path through the modal reaches Send with a hole in the report.
+ * so no path through the modal reaches Send with a hole in the report. Nothing
+ * is agreed to here: a report is private when sent, and whether it is published
+ * is asked after it has a reply.
  */
 export function canContinue(step: ReportStep, draft: ReportDraft): boolean {
   const hasCategory = draft.category !== null
   if (step === 'category') return hasCategory
   const hasBody = draft.body.trim().length > 0
-  if (step === 'details') return hasCategory && hasBody
-  return hasCategory && hasBody && draft.consent
+  return hasCategory && hasBody
+}
+
+/**
+ * A report the reader sent, as the Fact Check panel lists it back to them. Read
+ * from `content_reports` (the reader may select their own rows), or built from
+ * the draft the moment it is sent, so it shows before any reload.
+ */
+export interface SentReport {
+  id: string
+  contentPath: string
+  category: ReportCategory | null
+  body: string
+  /** The name it would be published under; null when the account has none. */
+  reporterName: string | null
+  /** ISO timestamp. */
+  createdAt: string
+  /** `scripts/sync_reports.py` has copied it into the page's fact-check log. */
+  inLog: boolean
+  /** What was done, once replied to. */
+  outcome: ReportOutcome | null
+  reply: string | null
+  /** ISO timestamp of the reply. */
+  repliedAt: string | null
+  /** The reply asks the reader whether to publish the report. */
+  askPublish: boolean
+  /** The reader's answer: null until they choose. */
+  publishChoice: PublishChoice | null
+  /** The reader has opened the reply. */
+  replySeen: boolean
+}
+
+/** What an admin says was done about a report (`content_reports.outcome`). */
+export type ReportOutcome = 'fixed' | 'not a mistake' | 'need detail' | 'looking into it'
+
+/** In the order the reply screen offers them. */
+export const REPORT_OUTCOMES: readonly { value: ReportOutcome; label: string }[] = [
+  { value: 'fixed', label: 'Fixed' },
+  { value: 'not a mistake', label: 'Not a mistake' },
+  { value: 'need detail', label: 'Need more detail' },
+  { value: 'looking into it', label: 'Looking into it' },
+]
+
+export function outcomeLabel(value: string | null | undefined): string | null {
+  return REPORT_OUTCOMES.find((o) => o.value === value)?.label ?? null
+}
+
+/** The reader's choice (`content_reports.publish_choice`). */
+export type PublishChoice = 'named' | 'anon' | 'private'
+
+export type SentReportStatus = { label: string; tone: 'amber' | 'grey' }
+
+/**
+ * Where a sent report stands: in the page's public record once the sync has
+ * copied it, else what the reply said was done, else waiting for a reply.
+ */
+export function sentReportStatus(
+  report: Pick<SentReport, 'inLog'> & Partial<Pick<SentReport, 'outcome' | 'repliedAt'>>,
+): SentReportStatus {
+  if (report.inLog) return { label: 'In the record', tone: 'grey' }
+  if (report.repliedAt) return { label: outcomeLabel(report.outcome) ?? 'Replied', tone: 'grey' }
+  return { label: 'Being reviewed', tone: 'amber' }
+}
+
+/** A `content_reports` row, as the panel reads it back. */
+export interface ContentReportRow {
+  id: string
+  content_path: string
+  severity: string | null
+  body: string
+  reporter_name: string | null
+  created_at: string
+  synced_to_log: boolean
+  /** The reply's columns; absent on a database without them (read as none). */
+  outcome?: string | null
+  reply?: string | null
+  replied_at?: string | null
+  ask_publish?: boolean | null
+  publish_choice?: string | null
+  reply_seen_at?: string | null
+}
+
+const CHOICES: readonly PublishChoice[] = ['named', 'anon', 'private']
+
+export function sentReportFromRow(row: ContentReportRow): SentReport {
+  const outcome = REPORT_OUTCOMES.find((o) => o.value === row.outcome)?.value ?? null
+  return {
+    id: row.id,
+    contentPath: row.content_path,
+    category: reportCategory(row.severity as ReportCategory)?.value ?? null,
+    body: row.body,
+    reporterName: row.reporter_name,
+    createdAt: row.created_at,
+    inLog: row.synced_to_log,
+    outcome,
+    reply: row.reply ?? null,
+    repliedAt: row.replied_at ?? null,
+    askPublish: row.ask_publish === true,
+    publishChoice: CHOICES.find((c) => c === row.publish_choice) ?? null,
+    replySeen: Boolean(row.reply_seen_at),
+  }
+}
+
+/** Newest first, a report already listed (by id) not listed twice. */
+export function withSentReport(reports: readonly SentReport[], report: SentReport): SentReport[] {
+  return [report, ...reports.filter((r) => r.id !== report.id)]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+/**
+ * How long a report usually waits for the review that reads it — the estimate
+ * the panel prints, not a promise the code keeps. The sweep that syncs and
+ * reads reports runs by hand (roadmap D19); seven days is its old weekly
+ * cadence, the target it is run to. Change it here if that target changes.
+ */
+export const REPORT_REVIEW_DAYS = 7
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export interface ReportProgress {
+  /** Share of the estimate gone by, 0–1; held short of full while waiting. */
+  fraction: number
+  /** "About 5 days left", "Due today", "Taking longer than usual". */
+  label: string
+  late: boolean
+}
+
+/**
+ * Where a report waiting for a reply stands against the estimate. The bar never
+ * reads full while the report waits: full would say it is done.
+ */
+export function reportProgress(createdAt: string, now: Date = new Date()): ReportProgress {
+  const sent = Date.parse(createdAt)
+  const elapsed = Number.isFinite(sent) ? Math.max(0, now.getTime() - sent) : 0
+  const total = REPORT_REVIEW_DAYS * DAY_MS
+  const fraction = Math.min(0.95, Math.max(0.04, elapsed / total))
+  const daysLeft = Math.ceil((total - elapsed) / DAY_MS)
+  if (elapsed >= total) return { fraction, label: 'Taking longer than usual', late: true }
+  if (daysLeft <= 1) return { fraction, label: 'Expected within a day', late: false }
+  return { fraction, label: `About ${daysLeft} days left`, late: false }
 }

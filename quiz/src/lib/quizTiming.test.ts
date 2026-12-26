@@ -104,3 +104,21 @@ describe('the stored choice', () => {
     expect(timedFromStored('{"quiz":"yes"}', 'quiz')).toBe(false)
   })
 })
+
+describe('practiceExamSeconds', () => {
+  it('gives a paper paced by the point its sitting, whatever the draw', async () => {
+    const { practiceExamSeconds } = await import('./quizTiming')
+    expect(practiceExamSeconds('Exam 5', 25)).toBe(4 * 3600)
+    expect(practiceExamSeconds('Exam 5', 22)).toBe(4 * 3600)
+  })
+  it('gives a paper paced by the question its pace per question', async () => {
+    const { practiceExamSeconds, paceForExam, secondsPerUnit } = await import('./quizTiming')
+    const pace = paceForExam('Probability')
+    if (pace) expect(practiceExamSeconds('Probability', 30)).toBe(Math.round(30 * secondsPerUnit(pace)))
+  })
+  it('says nothing with no pace or no questions', async () => {
+    const { practiceExamSeconds } = await import('./quizTiming')
+    expect(practiceExamSeconds('No such exam', 10)).toBeNull()
+    expect(practiceExamSeconds('Exam 5', 0)).toBeNull()
+  })
+})

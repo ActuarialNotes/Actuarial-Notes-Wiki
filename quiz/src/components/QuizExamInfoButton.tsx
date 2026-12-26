@@ -188,7 +188,7 @@ function QuizExamInfoDialog({
       {onBrowse && info.total > 0 && (
         <Group>
           <button type="button" onClick={onBrowse} className={GROUP_ACTION_ROW}>
-            <RowTile><ListChecks className="h-3.5 w-3.5" /></RowTile>
+            <RowTile><ListChecks /></RowTile>
             <span className="min-w-0 flex-1">Browse questions</span>
             <RowChevron />
           </button>
@@ -229,5 +229,6 @@ const MIX_FILL: Record<BankMixPart['key'], string> = {
   samples: 'bg-level-2',
   carried: 'bg-level-1',
   vault: 'bg-ground ring-[1.5px] ring-inset ring-foreground',
+  noSolution: 'bg-border',
   offSyllabus: 'bg-ground ring-[1.5px] ring-inset ring-border',
 }

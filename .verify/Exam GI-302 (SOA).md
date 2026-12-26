@@ -79,3 +79,14 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 7 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [C-008] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T16:25Z/57fe
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Links only: diff against HEAD changes one link target, the COPLFR practice note, now the page for the 2025 note the syllabus cites (PDF p.7), and that page's title page prints 2025. The page was already out of date before this change, so its words were compared again: syllabus_lint 0 errors against the extracted syllabus, and syllabus_write --all --check reports no difference. Syllabus PDF re-fetched: sha256 unchanged
+- sources_checked: SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf
+- note: Words match the Jul 2027 syllabus. Concept links were not judged, and four of them (Commercial Insurance Premium, Securities and Exchange Commission, Surety Bond, Workers Compensation and Employers Liability Insurance Policy) had no page yet at this check.

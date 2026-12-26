@@ -15,6 +15,8 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 import { appendixKind, countBodyImages, reviewReport, type Appendix, type ReportCheck } from '@/lib/pcpaReport'
 import { useWordTally } from './useWordTally'
 import type { ProjectAttempt } from '@/lib/pcpaAttempt'
+import { Notice } from '@/components/ui/Notice'
+import { ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
 
 /**
@@ -55,11 +57,11 @@ export function WordCounter({ attempt, className }: { attempt: ProjectAttempt; c
   const { tally } = useWordTally(attempt)
   const near = tally.total > tally.limit * 0.92
   return (
-    <div className={cn('flex items-baseline gap-2 text-sm', className)} aria-live="polite">
-      <span className={cn('font-semibold tabular-nums', tally.over ? 'text-red-700 dark:text-red-300' : near ? 'text-amber-700 dark:text-amber-300' : '')}>
+    <div className={cn('flex items-baseline gap-2 text-[15px]', className)} aria-live="polite">
+      <span className={cn('font-semibold tabular-nums', tally.over ? ANSWER_TEXT.incorrect : near ? 'font-bold' : '')}>
         {tally.total.toLocaleString('en-US')} / {tally.limit.toLocaleString('en-US')} words
       </span>
-      <span className="text-xs text-muted-foreground">
+      <span className="text-[13px]">
         body {tally.body.toLocaleString('en-US')} · appendices {tally.appendices.toLocaleString('en-US')}
       </span>
     </div>
@@ -72,17 +74,17 @@ function ChecksDialog({ checks, onClose }: { checks: ReportCheck[]; onClose: () 
   const found = checks.filter(c => c.found)
   return (
     <ProjectDialog title="Report checks" wide onClose={onClose}>
-      <p className="text-sm text-muted-foreground">What graders look for, from the mistakes the CAS's post-project summary lists most often.</p>
+      <p className="text-[15px]">What graders look for, from the mistakes the CAS's post-project summary lists most often.</p>
       <ul className="space-y-2">
         {missing.map(c => (
           <li key={c.id} className="flex gap-2 text-sm">
-            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" aria-hidden />
-            <span><span className="font-medium">{c.label}.</span> <span className="text-muted-foreground">{c.missing}</span></span>
+            <XCircle className={cn('mt-0.5 h-4 w-4 shrink-0', ANSWER_TEXT.incorrect)} aria-hidden />
+            <span><span className="font-medium">{c.label}.</span> <span>{c.missing}</span></span>
           </li>
         ))}
         {found.map(c => (
           <li key={c.id} className="flex gap-2 text-sm">
-            <CheckMark className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" label="Found" />
+            <CheckMark className={cn('mt-0.5 h-4 w-4 shrink-0', ANSWER_TEXT.correct)} label="Found" />
             <span>{c.label}</span>
           </li>
         ))}
@@ -164,7 +166,7 @@ export function ReportView({
   }
 
   const docView = (
-    <div className="h-full overflow-y-auto bg-card px-6 py-5">
+    <div className="h-full overflow-y-auto bg-ground px-6 py-5">
       <ReportDocument ref={preview} body={body} appendices={appendices} files={files} />
     </div>
   )
@@ -186,23 +188,26 @@ export function ReportView({
           />
         )}
         {!locked && !body.trim() && (
-          <Button variant="outline" size="sm" onClick={() => setBody(outline(projectCase))} title="Section headings, as a study aid. The CAS provides no template.">
+          <Button variant="edge" size="sm" onClick={() => setBody(outline(projectCase))} title="Section headings, as a study aid. The CAS provides no template.">
             <ListTree className="mr-1.5 h-4 w-4" /> Outline
           </Button>
         )}
         {liveChecks && (
-          <Button variant="outline" size="sm" onClick={() => setChecking(true)} aria-label={`Report checks: ${checksFound} of ${checks.length} found`}>
+          <Button variant="edge" size="sm" onClick={() => setChecking(true)} aria-label={`Report checks: ${checksFound} of ${checks.length} found`}>
             <ListChecks className="mr-1.5 h-4 w-4" /> <span className="tabular-nums">{checksFound} / {checks.length}</span>
           </Button>
         )}
-        <Button variant="outline" size="sm" onClick={print} title="Print view, to save the report as a PDF">
+        <Button variant="edge" size="sm" onClick={print} title="Print view, to save the report as a PDF">
           <Printer className="mr-1.5 h-4 w-4" /> Print / PDF
         </Button>
       </div>
       {bodyImages > 0 && (
-        <p className="shrink-0 border-b border-border bg-amber-50 px-3 py-1.5 text-xs text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          The body embeds {bodyImages === 1 ? 'an image' : `${bodyImages} images`}. Attach graphics as appendices instead. They count toward the limit of {APPENDIX_LIMIT}.
-        </p>
+        <Notice
+          className="mx-3 my-2 shrink-0"
+          title={`The body embeds ${bodyImages === 1 ? 'an image' : `${bodyImages} images`}.`}
+        >
+          Attach graphics as appendices instead. They count toward the limit of {APPENDIX_LIMIT}.
+        </Notice>
       )}
       <div className="flex min-h-0 flex-1">
         {(!narrow || mobileView === 'write') && (
@@ -219,41 +224,41 @@ export function ReportView({
                 ariaLabel="Technical report"
               />
             </div>
-            <div className="shrink-0 space-y-2 border-t border-border bg-card p-3">
+            <div className="shrink-0 space-y-2 border-t border-border bg-ground p-3">
               <div className="flex items-center gap-2">
-                <p className="flex-1 text-sm font-semibold">Appendices <span className="font-normal text-muted-foreground">{appendices.length} / {APPENDIX_LIMIT}</span></p>
+                <p className="flex-1 text-[15px] font-bold">Appendices <span className="font-normal">{appendices.length} / {APPENDIX_LIMIT}</span></p>
                 {!locked && (
-                  <Button variant="outline" size="sm" disabled={appendices.length >= APPENDIX_LIMIT} onClick={() => setPicking(true)}>
+                  <Button variant="edge" size="sm" disabled={appendices.length >= APPENDIX_LIMIT} onClick={() => setPicking(true)}>
                     <Paperclip className="mr-1.5 h-4 w-4" /> Attach
                   </Button>
                 )}
               </div>
               {appendices.length === 0 && (
-                <p className="text-xs text-muted-foreground">Save plots and tables to <span className="font-mono">output/</span> from your code, then attach up to {APPENDIX_LIMIT} of them here.</p>
+                <p className="text-[13px]">Save plots and tables to <span className="font-mono">output/</span> from your code, then attach up to {APPENDIX_LIMIT} of them here.</p>
               )}
               {appendices.map((a, i) => (
                 <div key={a.id} className="flex items-center gap-2">
-                  <span className="w-6 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">{i + 1}.</span>
-                  {a.kind === 'image' ? <FileImage className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden /> : <Table2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />}
+                  <span className="w-6 shrink-0 text-[13px] font-semibold tabular-nums">{i + 1}.</span>
+                  {a.kind === 'image' ? <FileImage className="h-4 w-4 shrink-0" aria-hidden /> : <Table2 className="h-4 w-4 shrink-0" aria-hidden />}
                   <Input
                     value={a.caption}
                     disabled={locked}
                     onChange={e => setAppendices(appendices.map(x => (x.id === a.id ? { ...x, caption: e.target.value } : x)))}
                     placeholder={`Caption for ${a.path.split('/').pop()}`}
                     aria-label={`Caption for appendix ${i + 1}`}
-                    className="h-8 min-w-0 flex-1 text-sm"
+                    className="h-9 min-w-0 flex-1 text-[15px]"
                   />
-                  <span className="w-12 shrink-0 text-right text-xs tabular-nums text-muted-foreground" title="Words this appendix adds">{perAppendix[i] ?? 0}w</span>
+                  <span className="w-12 shrink-0 text-right text-[13px] tabular-nums" title="Words this appendix adds">{perAppendix[i] ?? 0}w</span>
                   {!locked && (
                     <>
-                      <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
-                      <button type="button" aria-label="Move down" disabled={i === appendices.length - 1} onClick={() => move(i, 1)} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
-                      <button type="button" aria-label="Remove appendix" data-sound="discard" onClick={() => setAppendices(appendices.filter(x => x.id !== a.id))} className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-foreground/5 disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
+                      <button type="button" aria-label="Move down" disabled={i === appendices.length - 1} onClick={() => move(i, 1)} className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-foreground/5 disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
+                      <button type="button" aria-label="Remove appendix" data-sound="discard" onClick={() => setAppendices(appendices.filter(x => x.id !== a.id))} className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-foreground/5"><Trash2 className="h-3.5 w-3.5" /></button>
                     </>
                   )}
                 </div>
               ))}
-              <p className="text-xs text-muted-foreground">Text drawn inside a graphic isn't counted here; keep chart labels short.</p>
+              <p className="text-[13px]">Text drawn inside a graphic isn't counted here; keep chart labels short.</p>
             </div>
           </div>
         )}
@@ -265,7 +270,7 @@ export function ReportView({
       {picking && (
         <ProjectDialog title="Attach an appendix" onClose={() => setPicking(false)} wide>
           {candidates.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-[15px]">
               No images or tables in the project yet. Save a plot from the Plots pane, or write one from code, e.g.
               <span className="font-mono"> ggsave("output/lift.png")</span>, <span className="font-mono">plt.savefig("output/lift.png")</span> or
               <span className="font-mono"> write.csv(coefs, "output/coefficients.csv")</span>.
@@ -280,11 +285,12 @@ export function ReportView({
                     type="button"
                     disabled={used}
                     onClick={() => attach(f.path)}
-                    className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-accent disabled:opacity-40"
+                    data-sound="paperclip"
+                    className="flex w-full items-center gap-2 rounded-[14px] px-2 py-2 text-left text-[15px] hover:bg-foreground/5 disabled:opacity-40"
                   >
-                    {appendixKind(f.path) === 'image' ? <FileImage className="h-4 w-4 text-muted-foreground" /> : <Table2 className="h-4 w-4 text-muted-foreground" />}
+                    {appendixKind(f.path) === 'image' ? <FileImage className="h-4 w-4" /> : <Table2 className="h-4 w-4" />}
                     <span className="flex-1 truncate font-mono">{f.path}</span>
-                    {used && <span className="text-xs text-muted-foreground">attached</span>}
+                    {used && <span className="text-[13px] font-semibold">attached</span>}
                   </button>
                 )
               })}

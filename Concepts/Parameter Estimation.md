@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fa680bf0a983bebb01f13deecd29c3f7a60fd21a957499bf859d82fa5ff74ad9
+  content_hash: sha256:da4454eb1f6a3d7be95cb6ed91dfcb9febebfca8e9cfe3d830692be351b28c8a
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §6.1 Estimators (bias, mse = var + bias², mean-square consistency ⇒ consistency, E(M) = μ, var(M) = σ²/n), sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
@@ -35,11 +35,14 @@ The [[Bias|bias]] of an estimator $\hat{\theta}$ is
 
 An estimator is [[Unbiasedness|unbiased]] when its bias is 0 for every value of $\theta$.
 
-> [!example]- A random sample of $n$ losses is drawn from a uniform distribution on $(0, \theta)$. What are the biases of $2\bar{X}$ and of the largest observation $X_{(n)}$ as estimators of $\theta$? {Example}
-> - The mean of a uniform distribution on $(0, \theta)$ is $\theta/2$, so $E[\bar{X}] = \theta/2$.
-> - $E[2\bar{X}] = \theta$, so $2\bar{X}$ is unbiased.
-> - The largest of $n$ uniform observations has $E[X_{(n)}] = \frac{n}{n+1}\theta$.
-> - The bias of $X_{(n)}$ is $\frac{n}{n+1}\theta - \theta = -\frac{\theta}{n+1}$, so $X_{(n)}$ underestimates $\theta$ on average.
+> [!example]- What are the biases of $2\bar{X}$ and of the largest observation $X_{(n)}$ as estimators of $\theta$? {Example}
+> A random sample of $n$ losses is drawn from a uniform distribution on $(0, \theta)$.
+>
+> > [!answer]-
+> > - The mean of a uniform distribution on $(0, \theta)$ is $\theta/2$, so $E[\bar{X}] = \theta/2$.
+> > - $E[2\bar{X}] = \theta$, so $2\bar{X}$ is unbiased.
+> > - The largest of $n$ uniform observations has $E[X_{(n)}] = \frac{n}{n+1}\theta$.
+> > - The bias of $X_{(n)}$ is $\frac{n}{n+1}\theta - \theta = -\frac{\theta}{n+1}$, so $X_{(n)}$ underestimates $\theta$ on average.
 
 ## Mean square error
 
@@ -92,11 +95,14 @@ On Exam 7, the parameters of an [[Unpaid Claim Distribution|unpaid claim distrib
 - $C_{j,k}$ is the cumulative loss of accident year $j$ at age $k$.
 - Both sums run over the accident years that have losses at both ages $k$ and $k+1$.
 
-> [!example]- Accident year 1 has cumulative losses of 100 at age 1 and 150 at age 2. Accident year 2 has 120 at age 1 and 174 at age 2. Accident year 3 has 110 at age 1. What is Mack's estimate of the age-to-age factor from age 1 to age 2? {Example}
-> - Only accident years 1 and 2 have losses at both ages.
-> - The sum of their losses at age 2 is $150 + 174 = 324$.
-> - The sum of their losses at age 1 is $100 + 120 = 220$.
-> - The estimate is $\hat{f}_1 = 324/220 = 1.4727$.
+> [!example]- What is Mack's estimate of the age-to-age factor from age 1 to age 2? {Example}
+> Accident year 1 has cumulative losses of 100 at age 1 and 150 at age 2. Accident year 2 has 120 at age 1 and 174 at age 2. Accident year 3 has 110 at age 1.
+>
+> > [!answer]-
+> > - Only accident years 1 and 2 have losses at both ages.
+> > - The sum of their losses at age 2 is $150 + 174 = 324$.
+> > - The sum of their losses at age 1 is $100 + 120 = 220$.
+> > - The estimate is $\hat{f}_1 = 324/220 = 1.4727$.
 
 In Clark's version of the [[Cape Cod Method|Cape Cod method]], the expected ultimate loss of accident year $j$ is its premium $P_j$ multiplied by the expected loss ratio (ELR), and the expected loss to age $x$ is that amount multiplied by the growth curve $G(x)$. With the growth curve held fixed, the maximum likelihood estimate of the ELR is
 
@@ -105,7 +111,10 @@ In Clark's version of the [[Cape Cod Method|Cape Cod method]], the expected ulti
 - $C_j$ is the cumulative loss of accident year $j$ to date.
 - $x_j$ is the age of accident year $j$.
 
-> [!example]- Premiums for accident years 1 to 3 are 1,000, 1,100 and 1,200. The growth curve gives $G(x_1) = 0.85$, $G(x_2) = 0.70$ and $G(x_3) = 0.40$. Cumulative losses to date are 540, 500 and 325. What is the maximum likelihood estimate of the ELR? {Example}
-> - The sum of the losses to date is $540 + 500 + 325 = 1{,}365$.
-> - The premiums multiplied by the growth curve are $850$, $770$ and $480$, and their sum is $2{,}100$.
-> - The estimate is $\widehat{\text{ELR}} = 1{,}365/2{,}100 = 0.65$.
+> [!example]- What is the maximum likelihood estimate of the ELR? {Example}
+> Premiums for accident years 1 to 3 are 1,000, 1,100 and 1,200. The growth curve gives $G(x_1) = 0.85$, $G(x_2) = 0.70$ and $G(x_3) = 0.40$. Cumulative losses to date are 540, 500 and 325.
+>
+> > [!answer]-
+> > - The sum of the losses to date is $540 + 500 + 325 = 1{,}365$.
+> > - The premiums multiplied by the growth curve are $850$, $770$ and $480$, and their sum is $2{,}100$.
+> > - The estimate is $\widehat{\text{ELR}} = 1{,}365/2{,}100 = 0.65$.

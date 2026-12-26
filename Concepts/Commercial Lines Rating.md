@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:88a82922a081789869e3783d8f106d12d4c0715fd87a63af6f97265f6a9789f8
+  content_hash: sha256:f2f3d2e4970b4b41755d4789f8beb919717ad8b9acbcc7d8813be22a7b4f7b6f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 15 pp.289-311 (PDF pp.301-323), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 1
@@ -31,14 +31,14 @@ verification:
 
 The mechanisms fall into two groups. Those that modify the manual rate are:
 
-1. **[[Experience Rating]]** — a credibility-weighted modification from the insured's own past losses. Prospective.
-2. **[[Schedule Rating]]** — judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing.
+1. **[[Experience Rating]]:** a credibility-weighted modification from the insured's own past losses. Prospective.
+2. **[[Schedule Rating]]:** judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing.
 
 Those that derive a premium for a large commercial risk itself are:
 
-1. **Loss-rated composite rating** — a single, auditable, composite exposure in place of many class exposures, with a rate based entirely on the insured's own prior experience.
-2. **[[Large Deductible Policy|Large deductible policies]]** — the insured funds losses below a substantial deductible, and the insurer provides the excess coverage and usually handles the claims. A [[Self-Insured Retention|self-insured retention]] leaves the claims below the retention to the insured as well.
-3. **[[Retrospective Rating]]** — the current policy's premium recalculated after the period from its own losses, between a minimum and a maximum.
+1. **Loss-rated composite rating:** a single, auditable, composite exposure in place of many class exposures, with a rate based entirely on the insured's own prior experience.
+2. **[[Large Deductible Policy|Large deductible policies]]:** the insured funds losses below a substantial deductible, and the insurer provides the excess coverage and usually handles the claims. A [[Self-Insured Retention|self-insured retention]] leaves the claims below the retention to the insured as well.
+3. **[[Retrospective Rating]]:** the current policy's premium recalculated after the period from its own losses, between a minimum and a maximum.
 
 A risk may be subject to several of them. The [[Rating Algorithm|rating algorithm]] specifies the order: manual premium, then the experience and schedule modifications, giving standard premium, then the premium discount (for size), then any retrospective adjustment or deductible credit. Each later step transfers more risk back to the insured. It also adds credit exposure, because the insured owes money after the loss.
 

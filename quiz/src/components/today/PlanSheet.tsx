@@ -6,15 +6,17 @@
 // plays the plan forming in the sheet's place (PlanRefreshSheet below).
 
 import { useId } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { CalendarDays, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { RowTile } from '@/components/ui/infoRows'
 import { PlanForming } from '@/components/switcher/PlanForming'
 import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
 import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
+import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 import { cn } from '@/lib/utils'
 
@@ -80,20 +82,22 @@ export function PlanSheet({
       </div>
 
       <div className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>
-        <Row label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
+        <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
         <Row
+          leading={<RowTile><Flag strokeWidth={2.25} /></RowTile>}
           label="Ready by"
           value={readyByValue(config.targetReadyDate, examDate, readyDate, today)}
           onClick={onReadyDate}
           testId="plan-ready-date"
         />
         <Row
+          leading={<RowTile><ListOrdered strokeWidth={2.25} /></RowTile>}
           label="Order"
-          value={config.targetStrengthLevel === 'strong_key' ? 'Heaviest topics first' : 'Syllabus order'}
+          value={STRATEGY_LABEL[config.targetStrengthLevel] ?? STRATEGY_LABEL.strong_all}
           onClick={onOrder}
           testId="plan-order"
         />
-        <Row label="Study vacation" value={vacation ?? 'None'} onClick={onVacation} testId="plan-vacation" />
+        <Row leading={<RowTile><Palmtree strokeWidth={2.25} /></RowTile>} label="Study vacation" value={vacation ?? 'None'} onClick={onVacation} testId="plan-vacation" />
       </div>
 
       {restless && (
@@ -107,6 +111,7 @@ export function PlanSheet({
           variant="edge"
           className="w-full gap-2"
           data-testid="plan-refresh"
+          data-sound="planRefresh"
           onClick={onRefresh}
         >
           <RefreshCw className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
@@ -119,9 +124,11 @@ export function PlanSheet({
 
       <RestAdvice />
 
-      <Button size="main" className="w-full" onClick={onClose}>
-        Done
-      </Button>
+      <PopupFoot>
+        <Button size="main" className="w-full" onClick={onClose}>
+          Done
+        </Button>
+      </PopupFoot>
     </Popup>
   )
 }
@@ -182,6 +189,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onReadyDate}
+          later={{ label: 'Set study plan later', onLater: onClose }}
         />
       ) : step === 'order' ? (
         <StrategyStep
@@ -191,6 +199,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onOrder}
+          later={{ label: 'Set study plan later', onLater: onClose }}
         />
       ) : (
         <ExamDateStep
@@ -201,6 +210,7 @@ export function PlanStepSheet({
           onBack={onBack}
           onClose={onClose}
           onConfirm={onExamDate}
+          later={{ label: 'Set exam date later', onLater: onClose }}
         />
       )}
     </Popup>

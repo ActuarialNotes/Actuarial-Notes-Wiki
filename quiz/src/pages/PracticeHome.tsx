@@ -2,7 +2,8 @@
 // focus, the question search, and the ways to practise as cards in Apply's
 // shape (`PlaceCard`): **Quiz** (the Quiz screen, `/practice/quiz`: the quiz
 // card, Practice Exam and Past papers) and **Flashcards** (the deck for the
-// exam in focus). Each card says what the reader last did there. Projects is
+// exam in focus), then **Sprints** (docs/sprints.md) for an exam that has
+// them. Each card says what the reader last did there. Projects is
 // Apply's (pages/Apply.tsx).
 //
 // An old address of this page that asked the quiz builder for something
@@ -12,10 +13,11 @@
 import { useMemo, useState } from 'react'
 import questionCounts from 'virtual:question-counts'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { Copy, ListChecks } from 'lucide-react'
+import { Copy, ListChecks, Timer } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
+import { MarksBar } from '@/components/sprint/MarksBar'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -31,6 +33,7 @@ import { bySyllabus, conceptExamIndex, scopeCards } from '@/lib/flashcardScope'
 import { dayWord, QUIZ_SCREEN, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { finalSegments } from '@/lib/sessionProgress'
+import { lastSprint, loadSprints, SPRINT_EXAMS, SPRINTS_PATH } from '@/lib/sprintStore'
 import { readLastSession } from '@/stores/quizStore'
 import { cn } from '@/lib/utils'
 import { localDayKey } from '@/lib/streak'
@@ -123,6 +126,24 @@ function FlashcardsCard({ examId }: { examId: string | null }) {
   )
 }
 
+function SprintsCard({ examKey }: { examKey: string }) {
+  const last = useMemo(() => lastSprint(loadSprints(examKey)), [examKey])
+  const right = last?.marks.filter(Boolean).length ?? 0
+  return (
+    <PlaceCard to={SPRINTS_PATH} icon={Timer} title="Sprints" count="90 seconds" testId="practice-sprints">
+      {last && (
+        <div className="flex flex-col gap-2" data-testid="practice-last-sprint">
+          <div className="flex justify-between gap-3 text-[15px]">
+            <span className="font-semibold">Last sprint · {dayWord(last.at, new Date())}</span>
+            <span className="tabular-nums">{right} right</span>
+          </div>
+          <MarksBar marks={last.marks} />
+        </div>
+      )}
+    </PlaceCard>
+  )
+}
+
 function Home() {
   const { active, activeKey, exams, loading } = useExamInFocus()
   const { topic } = useQuizExamScreen()
@@ -135,7 +156,7 @@ function Home() {
 
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
-      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8">
+      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8" data-arrive="cascade">
         <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk className={TOP_ROW_EDGES} />
         <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
 
@@ -143,9 +164,10 @@ function Home() {
           <div className="mt-6"><AddExamPanel testId="practice-add-exam" /></div>
         ) : (
           <>
-            <div className="-mx-2 mt-5 flex flex-col gap-2.5">
+            <div className="-mx-2 mt-5 flex flex-col gap-2.5" data-arrive="cascade">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
               <FlashcardsCard examId={active?.examId ?? null} />
+              {exam && SPRINT_EXAMS.includes(exam.progressKey) && <SprintsCard examKey={exam.progressKey} />}
             </div>
           </>
         )}

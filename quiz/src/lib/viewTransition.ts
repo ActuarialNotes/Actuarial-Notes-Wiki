@@ -66,12 +66,16 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/wiki', tab: 1, depth: 0, below: 1 },
   { prefix: '/wiki/exam', tab: 1, depth: 1 },
   { prefix: '/wiki/concept', tab: 1, depth: 2 },
+  // An exam's formula sheet is a row of its study guide: a sheet over it.
+  { prefix: '/wiki/formulas', tab: 1, depth: 2 },
   // A class is opened from an objective on an exam page: a sheet over it.
   { prefix: '/class', tab: 1, depth: 2 },
   { prefix: '/wiki/question', tab: 1, depth: 2 },
   // Resources is a row of Study Guides: the shelf is a sheet over it, and a
   // resource page a sheet over the shelf.
   { prefix: '/wiki/resources', tab: 1, depth: 1 },
+  // The knowledge graph is a row of Study Guides too: a sheet over it.
+  { prefix: '/wiki/graph', tab: 1, depth: 1 },
   { prefix: '/wiki/resource', tab: 1, depth: 2 },
   { prefix: '/research', tab: 1, depth: 1, below: 2 },
   { prefix: '/', tab: 2, depth: 0 },
@@ -80,6 +84,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/practice', tab: 2, depth: 1 },
   // Quiz history, and a quiz's results read back over it.
   { prefix: '/practice/history', tab: 2, depth: 1, below: 2 },
+  // A sprint is laid over the Sprints screen.
+  { prefix: '/sprint', tab: 2, depth: 2 },
   { prefix: '/papers', tab: 2, depth: 1 },
   { prefix: '/flashcards', tab: 2, depth: 1 },
   { prefix: '/search', tab: 2, depth: 1 },
@@ -97,12 +103,21 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/project', tab: 3, depth: 1, below: 2 },
   { prefix: '/tools', tab: 3, depth: 1, below: 2 },
   { prefix: '/workflows', tab: 3, depth: 1, below: 2 },
+  // Team projects: the cohort a sheet over Apply, a project's workspace a
+  // sheet over the cohort (`teamDepth`, by the address's segments).
+  { prefix: '/apply/team', tab: 3, depth: 1, below: 2 },
+  { prefix: '/apply/jobs/resume', tab: 3, depth: 2 },
+  { prefix: '/apply/jobs', tab: 3, depth: 1 },
   { prefix: '/data-sources', tab: 3, depth: 2, below: 3 },
   // You: the profile, with the league, Settings, the Store, Community and
   // Upgrade each a sheet laid over it.
   { prefix: '/you', tab: 4, depth: 0, below: 1 },
   // About, and each of its pages a sheet over it.
   { prefix: '/you/about', tab: 4, depth: 1, below: 2 },
+  // Your reports, and for an admin the Reports inbox under it, a report's
+  // reply screen a sheet over that.
+  { prefix: '/you/reports', tab: 4, depth: 1 },
+  { prefix: '/you/reports/inbox', tab: 4, depth: 2, below: 3 },
   { prefix: '/settings', tab: 4, depth: 1 },
   { prefix: '/store', tab: 4, depth: 1, below: 2 },
   { prefix: '/community', tab: 4, depth: 1, below: 2 },
@@ -116,6 +131,12 @@ function normalizePath(path: string): string {
   const bare = path.split(/[?#]/)[0] || '/'
   const trimmed = bare.length > 1 ? bare.replace(/\/+$/, '') : bare
   return trimmed || '/'
+}
+
+// `/apply/team/<cohort>` is two sheets down, `/apply/team/<cohort>/<project>`
+// three; the join screen sits where a cohort does.
+function teamDepth(p: string): number {
+  return p.split('/').filter(Boolean).length >= 4 ? 3 : 2
 }
 
 /** Where a path lies on the desk. */
@@ -133,6 +154,7 @@ export function deskPlace(path: string): DeskPlace {
     bestBelow = !exact
   }
   if (!best) return { tab: FAR_END, depth: 0 }
+  if (best.prefix === '/apply/team' && bestBelow) return { tab: best.tab, depth: teamDepth(p) }
   return { tab: best.tab, depth: bestBelow ? best.below ?? best.depth : best.depth }
 }
 
@@ -153,6 +175,39 @@ export function effectiveAction(action: HistoryAction, state: unknown): HistoryA
   if (action !== 'REPLACE') return action
   const asPush = typeof state === 'object' && state !== null && (state as { replaceAsPush?: unknown }).replaceAsPush === true
   return asPush ? 'PUSH' : action
+}
+
+/**
+ * Navigation state for a step along a run of pages that sit side by side — a
+ * paper's questions, one page each. The link says which way it steps, so the
+ * next question slides in from the right and the previous one from the left,
+ * rather than both being laid on top like a page deeper in the tab.
+ */
+export const STEP_NEXT = { paperStep: 'next' } as const
+export const STEP_PREV = { paperStep: 'prev' } as const
+
+function stepOf(state: unknown): 'next' | 'prev' | null {
+  const step = typeof state === 'object' && state !== null ? (state as { paperStep?: unknown }).paperStep : null
+  return step === 'next' || step === 'prev' ? step : null
+}
+
+/**
+ * The move a sideways step asks for, or null to let `paperMove` decide. A step
+ * forward (a link, or Forward onto an entry a step made) slides the way the
+ * step went; Back off an entry a step made slides the other way, so going back
+ * along the run reads as going back.
+ */
+export function steppedMove(
+  action: HistoryAction,
+  fromState: unknown,
+  toState: unknown,
+  delta?: number | null,
+): PaperMove | null {
+  if (action === 'PUSH') return stepOf(toState)
+  if (action !== 'POP' || delta == null || delta === 0) return null
+  if (delta > 0) return stepOf(toState)
+  const left = stepOf(fromState)
+  return left === 'next' ? 'prev' : left === 'prev' ? 'next' : null
 }
 
 /**

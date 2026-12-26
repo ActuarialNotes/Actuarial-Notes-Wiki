@@ -213,6 +213,22 @@ A new SOA exam needed, besides its page and catalogue row (`scripts/exam_catalog
 - `lib/knowledgeBase.ts` — `examKeyFromExamId` strips only a one-digit suffix (`P-1`), so
   `CFE-101` and `CFE-201` stay two exams to the AI connector.
 
+## Is each page still on the current syllabus?
+
+`python3 scripts/syllabus_watch.py` opens each exam's own page on the SOA's, CAS's or CIA's site
+and compares every syllabus linked there with the documents the vault has read: `current`,
+`reposted` (same address, new bytes), `newer`, `not-linked` or `unreachable`. `--keep DIR` saves
+the documents. It writes nothing. Things it was built around:
+
+- **CAS overwrites its outlines in place.** The Spring 2027 editions of Exams 5, 6C, 7, 8 and 9
+  sit at addresses named `2026_Fall`, so only the bytes say an edition is new.
+- A reposted document often changes nothing but a date. Once it has been compared with the page
+  and nothing differs, add its sha256 to `.syllabus/seen.json` with what was compared, and it
+  reads `current` from then on. That is a note of what was read, not a fact check: only
+  `verify_record.py` records one of those.
+- APC, FAC and COP publish no document. Their web page is the syllabus, and the script prints its
+  address to be read by eye.
+
 ## Re-running for a new sitting
 
 Update the URL in `SOURCES` and in `examPdfLinks.ts`, delete the cached `source.pdf`, run

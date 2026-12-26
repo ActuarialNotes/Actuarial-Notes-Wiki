@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5cc264e0b2e1c5e12ea8e0a1ba939a55036687e4ab8579df73de024c9e21d044
+  content_hash: sha256:0f2e9796769458a2dfa140aa5dce1117528789efd28f072122ad39dfbf6dd613
   sources:
     - "Larsen, 'Generalized Linear Models', CAS Study Note (Dec 2015, rev. June 2016; MAS-I reading), p.2 'Tweedie Distributions', sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.2.7.3 (eqs.7-9, point mass at 0, p range and choice, PDF pp.33-35), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -51,9 +51,12 @@ The probability that $Y$ is zero is therefore
 
 So $Y$ has a point mass at zero and a continuous, right-skewed density on positive values. This is the shape of pure premium data, where most policies have no claim. The gamma and inverse Gaussian distributions are defined only on positive values, so they cannot model data with exact zeros.
 
-> [!example]- A policy's claims follow a Poisson distribution with mean $0.1$, and each claim amount has a gamma distribution with mean $2{,}000$. What is the probability that the policy's pure premium is zero, and what is its expected pure premium? {Example}
-> - The pure premium is zero when there is no claim, with probability $e^{-0.1} = 0.905$.
-> - The expected pure premium is the expected number of claims times the expected claim amount, $0.1 \times 2{,}000 = 200$.
+> [!example]- What is the probability that the policy's pure premium is zero, and what is its expected pure premium? {Example}
+> A policy's claims follow a Poisson distribution with mean $0.1$, and each claim amount has a gamma distribution with mean $2{,}000$.
+>
+> > [!answer]-
+> > - The pure premium is zero when there is no claim, with probability $e^{-0.1} = 0.905$.
+> > - The expected pure premium is the expected number of claims times the expected claim amount, $0.1 \times 2{,}000 = 200$.
 
 ## Tweedie regression for pure premium
 
@@ -65,10 +68,13 @@ A [[Generalized Linear Model|generalized linear model]] with a Tweedie response,
 
 The fitted value $\mu_i$, the exponential of the linear predictor, is the modelled pure premium, or the modelled loss ratio when the response is a loss ratio. The power is held fixed, chosen from candidate values or estimated with the coefficients.
 
-> [!example]- A Tweedie regression with a log link for pure premium has $\hat\beta_0 = 5.30$ and a coefficient of $0.22$ for a policy with a prior claim. What pure premium does it predict for a policy with a prior claim? {Example}
-> - The linear predictor is $5.30 + 0.22 = 5.52$.
-> - The predicted pure premium is $e^{5.52} = 249.6$.
-> - Equivalently, the base pure premium $e^{5.30} = 200.3$ is multiplied by the prior-claim relativity $e^{0.22} = 1.246$.
+> [!example]- What pure premium does it predict for a policy with a prior claim? {Example}
+> A Tweedie regression with a log link for pure premium has $\hat\beta_0 = 5.30$ and a coefficient of $0.22$ for a policy with a prior claim.
+>
+> > [!answer]-
+> > - The linear predictor is $5.30 + 0.22 = 5.52$.
+> > - The predicted pure premium is $e^{5.52} = 249.6$.
+> > - Equivalently, the base pure premium $e^{5.30} = 200.3$ is multiplied by the prior-claim relativity $e^{0.22} = 1.246$.
 
 > [!trap] Expecting one coefficient to move frequency and severity apart
 > With $\phi$ and $p$ fixed, a Tweedie regression assumes that a predictor moves frequency and severity in the same direction. A higher deductible lowers frequency but raises the average severity of the claims that remain, so a single Tweedie coefficient describes it poorly. Separate frequency and severity models capture both effects.

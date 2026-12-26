@@ -25,6 +25,7 @@
 // questions, so a concept on two syllabi shows one exam at a time.
 
 import type { Question } from './parser'
+import { normalizeSession, sessionRank } from './examSession'
 import { hasCriticalFinding } from './verification'
 import { findConceptMentions } from './conceptMentions'
 import { questionConcepts } from './tutor/items'
@@ -66,10 +67,9 @@ export interface ConceptNote {
   passages: string[]
 }
 
-const SESSION_ORDER: Record<string, number> = { spring: 0, fall: 1 }
-
-function sessionRank(session: string | undefined): number {
-  return SESSION_ORDER[session?.trim().toLowerCase() ?? ''] ?? 0
+/** A sitting's place in time, larger the later. */
+function sittingOrder(q: Pick<Question, 'year' | 'session'>): number {
+  return (q.year ?? 0) * 10 - sessionRank(normalizeSession(q.session))
 }
 
 function sittingLabel(q: Pick<Question, 'year' | 'session'>): string {
@@ -89,7 +89,7 @@ function isAbout(q: Pick<Question, 'wiki_link'>, concept: string): boolean {
 
 /** A question the concept's figures may rest on: served, on a current syllabus, and in the exam's bank. */
 function counts(q: Question, exam?: string | null): boolean {
-  if (exam && q.exam !== exam) return false
+  if (q.shared_from || (exam && q.exam !== exam)) return false
   return !q.off_syllabus && !hasCriticalFinding(q.verification)
 }
 
@@ -129,7 +129,7 @@ export function conceptPaperSeries(questions: readonly Question[], concept: stri
       if (!q.year || paperExam(q) !== exam) continue
       const sitting = sittingLabel(q)
       if (!papers.has(sitting)) {
-        papers.set(sitting, { sitting, year: q.year, questionIds: [], rank: q.year * 2 + sessionRank(q.session) })
+        papers.set(sitting, { sitting, year: q.year, questionIds: [], rank: sittingOrder(q) })
       }
     }
     const mine = hits.filter(q => paperExam(q) === exam)
@@ -179,7 +179,7 @@ export function conceptExaminerNotes(questions: readonly Question[], concept: st
       exam: paperExam(q),
       sitting: q.year ? sittingLabel(q) : null,
       year: q.year ?? 0,
-      rank: (q.year ?? 0) * 2 + sessionRank(q.session),
+      rank: sittingOrder(q),
     }
     const add = (part: string | null, prompt: string, report: string | undefined) => {
       if (!report) return

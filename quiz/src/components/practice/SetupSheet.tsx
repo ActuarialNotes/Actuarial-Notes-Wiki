@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { TickBox } from '@/components/ui/TickBox'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { LevelSquare } from '@/components/LevelSquare'
+import { CheckMark } from '@/components/CheckMark'
 import { useIsReadingPdf } from '@/hooks/usePdfReader'
 import type { MasteryState } from '@/lib/mastery'
 import type { Difficulty } from '@/lib/parser'
@@ -12,6 +13,7 @@ import { DIFFICULTY_LEVELS, toggleDifficultyLevel } from '@/lib/quizDifficulty'
 import type { RevealMode } from '@/lib/revealMode'
 import { topicTick } from '@/lib/practiceHome'
 import { cn } from '@/lib/utils'
+import { usePracticeOverlay } from '@/stores/practiceOverlay'
 
 /**
  * A Practice popup that ends in its own Start (docs/redesign-spec.md §7a.2,
@@ -24,6 +26,8 @@ export function StartPopup({
   startLabel,
   startDisabled,
   onStart,
+  startSound = 'begin',
+  secondary,
   emptyNote,
   focus,
   children,
@@ -34,6 +38,10 @@ export function StartPopup({
   startLabel?: string
   startDisabled?: boolean
   onStart?: () => void
+  /** Start's cue: the quiz launch, or a past paper's seal broken (`paperSeal`). */
+  startSound?: 'begin' | 'paperSeal'
+  /** An outlined button under Start. */
+  secondary?: { label: string; onClick: () => void }
   /** Said above Start when there is nothing to start. */
   emptyNote?: string
   /** The section (`data-sheet-section`) to open scrolled to. */
@@ -50,8 +58,10 @@ export function StartPopup({
   }, [focus])
   // While a document opened from the popup is being read, Esc is the reader's.
   const readingPdf = useIsReadingPdf()
+  // So are the keys of the questions browsed over it (the practice overlay).
+  const browsing = usePracticeOverlay(s => s.target !== null)
   return (
-    <Popup onClose={onClose} suspended={readingPdf} labelledBy={titleId} layer="z-[60]" className="gap-0 !pb-0 sm:max-w-lg">
+    <Popup onClose={onClose} suspended={readingPdf || browsing} labelledBy={titleId} layer="z-[60]" className="gap-0 !pb-0 sm:max-w-lg">
       <div ref={bodyRef} data-quiz-setup-sheet className="flex flex-col gap-[18px] pt-2">
         <div className="flex items-center gap-3">
           <PopupTitle id={titleId} className="min-w-0 flex-1 truncate">{title}</PopupTitle>
@@ -71,11 +81,16 @@ export function StartPopup({
       <div className="sticky bottom-0 mt-[18px] flex flex-col gap-2 bg-ground pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
         {startDisabled && emptyNote && <p className="text-center text-[15px]">{emptyNote}</p>}
         {startLabel && onStart && (
-          <Button size="main" data-sound="begin" onClick={onStart} disabled={startDisabled} className="w-full rounded-full">
+          <Button size="main" data-sound={startSound} onClick={onStart} disabled={startDisabled} className="w-full rounded-full">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
               <path d="M7 4l13 8-13 8z" />
             </svg>
             {startLabel}
+          </Button>
+        )}
+        {secondary && (
+          <Button size="main" variant="edge" onClick={secondary.onClick} className="w-full rounded-full">
+            {secondary.label}
           </Button>
         )}
       </div>
@@ -139,7 +154,8 @@ export function TopicChoices({
                 type="button"
                 role="checkbox"
                 aria-checked={tick === 'all' ? true : tick === 'some' ? 'mixed' : false}
-                data-sound="tick"
+                // A topic ticks every concept under it: the pencil run down the column.
+                data-sound="tickAll"
                 onClick={() => onToggleTopic(group.name)}
                 className={cn('flex min-h-[52px] min-w-0 flex-1 items-center gap-3.5 py-2 text-left', ROW_FOCUS)}
               >
@@ -213,12 +229,17 @@ export function DifficultyButtons({
             data-sound="tick"
             onClick={() => onChange(toggleDifficultyLevel([...levels], level))}
             className={cn(
-              'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-2xl border-[1.5px] border-foreground transition-colors',
+              'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-2xl transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
-              on ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+              // A chosen level is a 2px edge and the CheckMark, never a fill:
+              // Start stays the popup's one filled button (style guide §13.4).
+              on ? 'border-2 border-foreground' : 'border-[1.5px] border-border hover:border-foreground',
             )}
           >
-            <span className="text-[15px] font-bold">{LEVEL_NAME[level]}</span>
+            <span className="flex items-center gap-1 text-[15px] font-bold">
+              {on && <CheckMark className="h-3.5 w-3.5 text-foreground" />}
+              {LEVEL_NAME[level]}
+            </span>
             {counts && <span className="text-[13px] tabular-nums">{counts[level]}</span>}
           </button>
         )

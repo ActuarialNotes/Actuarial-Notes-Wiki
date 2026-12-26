@@ -319,7 +319,15 @@
        "page": "Balance Sheet",
        "quote": "SAP:** loss reserves $\\$700$M and unearned premium $\\$400$M — net."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Balance Sheet",
+      "quote": "SAP:** loss reserves $\\$700$M and unearned premium $\\$400$M, both net.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -340,7 +348,15 @@
        "page": "Balance Sheet",
        "quote": "**GAAP:** liabilities $\\$1{,}000$M and $\\$500$M gross; assets of $\\$300$M reinsurance recoverable (less a credit-loss allowance) and $\\$100$M prepaid reinsurance premium."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Balance Sheet",
+      "quote": "**GAAP:** liabilities $\\$1{,}000$M and $\\$500$M gross. Assets are $\\$300$M reinsurance recoverable (less a credit-loss allowance) and $\\$100$M prepaid reinsurance premium.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -1095,7 +1111,15 @@
        "page": "Accounting Frameworks",
        "quote": "SAP reports the loss reserve net of reinsurance; GAAP reports it gross and shows the recoverable as an asset."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Accounting Frameworks",
+      "quote": "SAP reports the loss reserve net of reinsurance. GAAP reports it gross and shows the recoverable as an asset.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r3",
@@ -3233,7 +3257,15 @@
        "page": "Property Insurance Limits and Deductibles",
        "quote": "$R$ is the coinsurance ratio ($R = 1$ when the limit meets the coinsurance requirement, see [[Coinsurance]])"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Property Insurance Limits and Deductibles",
+      "quote": "$R$ is the [[Coinsurance|coinsurance]] ratio ($R = 1$ when the limit meets the coinsurance requirement)",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -7308,7 +7340,15 @@
        "page": "Solvency Monitoring",
        "quote": "If the exam finds material under-reserving, the regulator can find **hazardous financial condition** and order writings limited or capital added — with RBC still reading \"no action\"."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Solvency Monitoring",
+      "quote": "The analyst therefore escalates on judgement: request the business plan, the MGA agreement and the insurer's controls over it, pricing support, reserving by program, and the reinsurance program. The analyst then schedules a **limited-scope examination** of the program's claims and reserves.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -7451,7 +7491,15 @@
        "page": "Rate Regulation",
        "quote": "In a rising-cost environment lag alone produces inadequacy, which is a [[Solvency Regulation|solvency]] problem the rate regulator does not own."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "State Rating Laws",
+      "quote": "A rate is inadequate if it is clearly insufficient to sustain projected losses, expenses and special assessments, and its use substantially lessens competition or tends to create a monopoly. An optional version ties inadequacy to endangering the insurer's solvency instead.",
+      "note": "Quote re-found on the page that states the definition, after Rate Regulation's lag sentence was corrected.",
+      "date": "2026-12-25",
+      "run": "C2-6u-us2"
+     }
     },
     {
      "id": "r3",
@@ -9525,7 +9573,15 @@
        "page": "HO-3 Property Coverages",
        "quote": "Motor vehicles are property not covered; the car belongs on the [[Auto Physical Damage Coverage|auto policy's physical damage coverage]]."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "HO-3 Property Coverages",
+      "quote": "Motor vehicles are property not covered. The car belongs on the [[Auto Physical Damage Coverage|auto policy's physical damage coverage]].",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -11481,7 +11537,15 @@
        "page": "Building and Personal Property Coverage Form",
        "quote": "Examples are money and securities, which go to crime insurance, land and growing crops, vehicles, property while airborne or waterborne, foundations below the lowest basement floor, underground pipes, and property more specifically insured elsewhere."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "BPP Covered Property",
+      "quote": "personal property while airborne or waterborne",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -11647,7 +11711,15 @@
        "page": "BPP Covered Property",
        "quote": "and, while outside buildings, grain, hay and crops, and fences, antennas, trees, shrubs and plants (other than stock), except as the coverage extensions provide."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "BPP Covered Property",
+      "quote": "while outside buildings, grain, hay and crops, and fences, antennas, trees, shrubs and plants (other than stock), except as the coverage extensions provide",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -13553,7 +13625,15 @@
        "page": "Building and Personal Property Coverage Form",
        "quote": "Examples are money and securities, which go to crime insurance"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "BPP Covered Property",
+      "quote": "accounts, bills, currency, food stamps, evidences of debt, money, notes or securities",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r4",

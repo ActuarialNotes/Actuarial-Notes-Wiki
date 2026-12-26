@@ -1,33 +1,63 @@
-// The concepts a quiz is about to introduce, shown inside the Quiz page before
-// the first question. There is nothing to unlock here — a New concept's card is
-// collected by answering one of its questions right (docs/flashcard-collection.md)
-// — so the screen is a look ahead. The rows are plain text, not links: opening a
+// The concepts a quiz tests, shown inside the Quiz page before the first
+// question: every one, with the points a perfect score would give it and, where
+// that moves it, the level it would reach (a New concept's card is collected at
+// Level 1 — docs/flashcard-collection.md). A concept that wouldn't move ends in an
+// info button that says why (`LevelWhyButton`). The screen is a look ahead. The rows are plain text, not links: opening a
 // concept from here read as leaving the quiz before it had started.
 
-import { X } from 'lucide-react'
+import { useEffect } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { drawSchedule } from '@/lib/drawRun'
+import { msSinceSound, playSound } from '@/lib/soundEngine'
 import { LevelSquare } from '@/components/LevelSquare'
+import { LevelWhyButton } from '@/components/session/LevelWhyButton'
+import { MASTERY_LABEL } from '@/lib/masteryBadge'
+import type { ConceptRow } from '@/lib/sessionResults'
 import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+/** The Start Quiz count-in (`begin`) is let finish before the first card lands. */
+const AFTER_BEGIN_MS = 650
+
 interface Props {
-  /** New-state concept names in this quiz (slug form — matches the mastery key). */
-  concepts: string[]
+  /**
+   * Every concept the quiz tests, as a perfect score would leave it
+   * (`conceptRows(…, { all: true })`): the moves up first, then the most points.
+   */
+  concepts: ConceptRow[]
   /**
    * Lower-cased keys of the concepts today's study plan is asking for
    * (`planConceptKeys`). Their level square is ringed, as in today's session:
    * getting them right is what moves today's plan forward.
    */
   planConcepts?: Set<string>
+  /**
+   * How many questions the quiz holds: one card is dealt per question, so what
+   * is heard is the size of the quiz the reader is about to sit.
+   */
+  questionCount: number
   /** Proceed into the questions. */
   onStart: () => void
   /** Leave the quiz entirely. */
   onQuit: () => void
 }
 
-export function PreQuizConcepts({ concepts, planConcepts, onStart, onQuit }: Props) {
+export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart, onQuit }: Props) {
   const isInPlan = (name: string) => planConcepts?.has(name.toLowerCase()) ?? false
-  const highlightedCount = concepts.filter(isInPlan).length
+
+  // The quiz's questions dealt onto the desk, one card (`conceptDeal`) each, so
+  // what is heard is how many questions are coming, once the count-in that
+  // brought the reader here has finished. A long quiz deals faster, not longer
+  // (`drawSchedule`).
+  useEffect(() => {
+    const wait = Math.max(0, AFTER_BEGIN_MS - msSinceSound('begin'))
+    const timers = drawSchedule(questionCount, wait).map(at =>
+      window.setTimeout(() => playSound('conceptDeal'), at))
+    return () => timers.forEach(t => window.clearTimeout(t))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dealt once, on arrival
+  }, [])
+  const highlightedCount = concepts.filter(c => isInPlan(c.conceptSlug)).length
 
   return (
       <div className={cn(GROUND, 'min-h-dvh')}>
@@ -46,20 +76,34 @@ export function PreQuizConcepts({ concepts, planConcepts, onStart, onQuit }: Pro
             </button>
           </div>
 
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">New concepts</h1>
-          <p className="mt-1 text-[17px] leading-snug">Get one right to collect its card.</p>
+          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
+          <p className="mt-1 text-[17px] leading-snug">What you’ll earn if you get every question right.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>
-            {concepts.map(name => {
+            {concepts.map(({ conceptSlug: name, from, to, gain, fromToward, why }) => {
               const inPlan = isInPlan(name)
+              const moves = to !== from
+              const points = gain ? `${gain} ${/^\+(1|½)$/.test(gain) ? 'pt' : 'pts'}` : ''
               return (
                 <li
                   key={name}
-                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 text-[17px] font-semibold')}
+                  className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3')}
                 >
-                  <LevelSquare state="new" today={inPlan} decorative />
-                  <span className="min-w-0 flex-1 truncate">{name}</span>
+                  <LevelSquare state={from} toward={fromToward} today={inPlan} decorative />
+                  <span className="min-w-0 flex-1 break-words text-[17px] font-semibold leading-snug">{name}</span>
+                  {points && <span className="shrink-0 text-[15px] font-semibold tabular-nums">{points}</span>}
+                  {moves && (
+                    <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      <LevelSquare state={to} size="sm" decorative />
+                      {MASTERY_LABEL[to]}
+                    </span>
+                  )}
+                  <span className="sr-only">
+                    , {MASTERY_LABEL[from]}{moves ? ` to ${MASTERY_LABEL[to]}` : ''}{gain ? `, ${gain} points` : ''}
+                  </span>
                   {inPlan && <span className="sr-only">, in today's study plan</span>}
+                  {why && <LevelWhyButton concept={name} why={why} className="-my-2 -ml-2 -mr-3" />}
                 </li>
               )
             })}

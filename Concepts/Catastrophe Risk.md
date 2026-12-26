@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:391d1b27b3b20a5b71dd30f36e2e0b0a3c3172693a01cb90b3624424d7acf2c2
+  content_hash: sha256:f58b855b435f6c93370791cc9ff8491d951a9af0e090ddc216f8b2984e00e35f
   sources:
     - "Humphreys, Exceedance Probability in Catastrophe Modeling, CAS E-Forum Winter 2021, pp.1-7, 16 (definition and perils incl. terrorism; uses: ratemaking, portfolio management, underwriting, cost of capital, cost of reinsurance and risk transfer, ERM, capital adequacy; EP(x) = P(X > x); AAL = sum p_i X_i; return period = 1/EP; OEP = probability the largest loss in a year exceeds x; AEP the survival function of the annual aggregate S, E[S] = integral of A(x) dx; AEP used for aggregate covers such as stop loss), sha256:c161864d85d35169b8e1f92af664542f05f005772e4cc6607ead0d68f08fdf89 — https://www.casact.org/sites/default/files/2021-03/02_humphreys.pdf"
     - "Ermoliev, Ermolieva, MacDonald & Norkin, Insurability of Catastrophic Risks: The Stochastic Optimization Model, IIASA Research Report RR-00-20 (reprinted from Optimization 47, 2000, with permission), PDF pp.3-4 (catastrophes produce losses highly correlated in space and time, which break the law of large numbers; insurers can reduce ruin only by deliberately selecting the dependent risks they cover; catastrophe modelling used for coverage, premiums and reinsurance), sha256:451edc97fb5e761c971298be1e43e1f43ad5970a850631a559fa93d7b93cb5d0 — https://pure.iiasa.ac.at/id/eprint/6252/1/RR-00-20.pdf"
@@ -25,7 +25,7 @@ verification:
   log: .verify/Concepts/Catastrophe Risk.md
 ---
 
-**Catastrophe Risk** is the risk of a very large loss from a single event — hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism — that damages many insured exposures at once. Its defining feature is **correlation**: one event strikes many policies together, so pooling does not diversify it the way it diversifies independent claims.
+**Catastrophe Risk** is the risk of a very large loss from a single event that damages many insured exposures at once. The event may be a hurricane, earthquake, flood, wildfire, severe convective storm, or a man-made event such as terrorism. Its defining feature is **correlation**: one event strikes many policies together, so pooling does not diversify it the way it diversifies independent claims.
 
 ## The exceedance probability curve
 
@@ -73,6 +73,6 @@ Catastrophes produce losses correlated in space and time, so the [[Law of Large 
 
 ## Transferring catastrophe risk to capital markets
 
-[[Securitization]] moves catastrophe risk to investors through [[CAT Bonds]] and other [[Insurance-Linked Securities]]. A cat bond's principal is held in a collateral trust, largely removing counterparty credit risk. Its trigger — indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss — trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement.
+[[Securitization]] moves catastrophe risk to investors through [[CAT Bonds]] and other [[Insurance-Linked Securities]]. A cat bond's principal is held in a collateral trust, largely removing counterparty credit risk. Its trigger is indemnity (the sponsor's own losses), industry index, parametric (physical event measures) or modelled loss. The choice of trigger trades *basis risk* (the payout not matching the sponsor's loss) against moral hazard, transparency and speed of settlement.
 
 Public mechanisms share part of the risk, for example the [[Florida Hurricane Catastrophe Fund]]. A changing climate alters future catastrophe losses ([[Climate Risk|climate risk]]).

@@ -1,11 +1,12 @@
 import { forwardRef, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { BadgeInfo, ChevronLeft, ChevronRight, FlaskConical, Hammer, Search, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Hammer, Search, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSearchTracking } from '@/hooks/useSearchTracking'
 import { backLabel, type Back } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { inkChip } from '@/components/ui/ink'
+import { BetaMark } from '@/components/BetaMark'
 import type { ExamStatus } from '@/lib/examStatus'
 
 const BetaExamInfo = lazy(() => import('@/components/wiki/BetaExamInfo'))
@@ -85,7 +86,7 @@ export const FloatingSearchBar = forwardRef(function FloatingSearchBar(
     <div
       ref={setRef}
       data-floating-search
-      className={cn('sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md', className)}
+      className={cn('sticky top-0 z-50 border-b border-border bg-ground', className)}
     >
       <div className={cn('mx-auto px-4 sm:px-6', WIDTH_CLASS[width])}>{children}</div>
       {banner}
@@ -160,7 +161,7 @@ export function FloatingSearchInput({
   }
   return (
     <div className="flex h-[calc(3.5rem-1px)] items-center gap-2">
-      <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+      <Search className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       <input
         ref={inputRef}
         // `type="text"`, not `search`: the field is cleared by the button on its
@@ -174,14 +175,14 @@ export function FloatingSearchInput({
         autoComplete="off"
         spellCheck={false}
         // 16px below `sm` is what stops iOS zooming the page on focus.
-        className="min-w-0 flex-1 border-0 bg-transparent text-[16px] text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-sm"
+        className="min-w-0 flex-1 border-0 bg-transparent text-[16px] text-foreground placeholder:text-foreground/60 focus:outline-none sm:text-sm"
       />
       {value && (
         <button
           type="button"
           onClick={() => (onClear ? onClear() : onChange(''))}
           aria-label="Clear search"
-          className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+          className="shrink-0 text-foreground transition-colors hover:opacity-70"
         >
           <X className="h-4 w-4" />
         </button>
@@ -237,9 +238,13 @@ export function FloatingSearchStrip({ title, icon, backLink, children }: Floatin
  * with room draws (the quiz builder); `short` is the banner's, which has to fit
  * on one line beside the title on the narrowest phone.
  */
+function BetaIcon({ className }: { className?: string }) {
+  return <BetaMark size="xs" className={className} />
+}
+
 export const EXAM_STATUS_NOTICE = {
   development: { icon: Hammer, title: 'In Development', line: 'Syllabus outline only. No practice questions yet.', short: 'Syllabus outline only.' },
-  beta: { icon: FlaskConical, title: 'Beta', line: 'Questions and pages are still being added and checked.', short: 'Still being added and checked.' },
+  beta: { icon: BetaIcon, title: 'Beta', line: 'Questions and pages are still being added and checked.', short: 'Still being added and checked.' },
 } as const
 
 /**
@@ -261,10 +266,11 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
           type="button"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          data-sound="tap"
+          data-sound="click"
+          data-dims-in-focus
           className="flex w-full items-center justify-center gap-1.5 border-t border-border px-4 py-2 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
-          <BadgeInfo className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <BetaMark size="xs" />
           This exam is in Beta
           <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </button>
@@ -280,6 +286,7 @@ export function ExamStatusBanner({ status }: { status: ExamStatus }) {
   return (
     <div
       role="status"
+      data-dims-in-focus
       title={line}
       className={cn(
         'truncate whitespace-nowrap border-t border-border px-4 py-2 text-center text-[13px] leading-snug text-foreground',
@@ -314,7 +321,7 @@ export function FloatingSearchBack({
   onClick?: () => void
 }) {
   const className =
-    'not-prose -ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+    'not-prose -ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
   const chevron = <ChevronLeft className="h-6 w-6" aria-hidden />
   if (back) {
     const name = backLabel(back)
@@ -363,7 +370,7 @@ export function SearchScopePill({ active, disabled, onClick, children }: SearchS
 export function SearchBackdrop({ onDismiss }: { onDismiss: () => void }) {
   return (
     <div
-      className="fixed inset-0 z-[44] bg-background/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[44] bg-ground/70"
       onMouseDown={e => {
         e.preventDefault()
         onDismiss()

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeExamReadiness } from './readiness'
-import { planShare } from './syllabusObjectives'
+import { planShare, syllabusSummary } from './syllabusObjectives'
 import type { ConceptMasteryRecord, MasteryState } from './mastery'
 import type { WikiExamSyllabus } from './wikiParser'
 
@@ -47,5 +47,19 @@ describe('planShare', () => {
     const records = [record('Variance', 'level3')]
     const r = computeExamReadiness(SYLLABUS, records, NOW)
     expect(planShare(SYLLABUS, r, records, [{ key: 'variance', achieved: false }], NOW)).toBeNull()
+  })
+})
+
+describe('syllabusSummary', () => {
+  const o = (name: string, today: number[]) => ({ name, today: new Set(today) })
+  it('counts the objectives when nothing is in today\'s session', () => {
+    expect(syllabusSummary([o('A', []), o('B', [])])).toBe('2 learning objectives')
+    expect(syllabusSummary([o('A', [])])).toBe('1 learning objective')
+  })
+  it("names where today's concepts are", () => {
+    expect(syllabusSummary([o('Basics', [0, 1, 2]), o('Trees', [])])).toBe('Today: 3 concepts in Basics')
+    expect(syllabusSummary([o('A', [0]), o('B', [])])).toBe('Today: 1 concept in A')
+    expect(syllabusSummary([o('A', [0]), o('B', [1])])).toBe('Today: 2 concepts in A and B')
+    expect(syllabusSummary([o('A', [0]), o('B', [1]), o('C', [2])])).toBe('Today: 3 concepts in A and 2 more')
   })
 })

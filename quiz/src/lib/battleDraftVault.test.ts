@@ -118,7 +118,8 @@ describe('the draft over the vault', () => {
         used.add(drawn.question.id)
       }
     }
-  })
+    // Reading pairs over the whole bank takes seconds on a slow runner, past the 5 s default.
+  }, 60_000)
 
   // The measurement §4 asked for before the screens were built (recorded in
   // docs/quiz-battle-redesign.md §4). It prints the share of rounds a coin

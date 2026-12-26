@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0b882464ce7199e034e238b4e7f7156fc6eb5f642fdbe0e4c783eef245d9e5a0
+  content_hash: sha256:359b84e8b2566661d28359116af6a4a189af629c95afd43b6d84ce645f7735db
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 1
@@ -58,13 +58,16 @@ Process variance is purely random and should not be charged to the risk. The var
 
 Losses are **capped** at a per-claim limit before entering $A$. A single catastrophic claim should not dominate a mod, so a Maximum Single Loss (MSL) caps individual large losses when they enter the risk's actual experience. A minimum and maximum mod are a final measure to keep the adjustment from being too extreme. The MSL, the minimum and maximum mods and $Z$ itself all vary with the size of the risk. The expected losses are capped on the same basis as the actual losses.
 
-> [!example]- Two insureds each have $\$200{,}000$ of expected losses and a credibility of 0.50. Insured A had 40 claims totalling $\$300{,}000$, the largest $\$25{,}000$. Insured B had 4 claims totalling $\$300{,}000$, one of them $\$250{,}000$. With a $\$50{,}000$ per-claim cap, the capped expected losses are $\$150{,}000$. What are their mods with and without the cap? {Example}
-> - Uncapped, both have $A = \$300{,}000$ and a mod of $0.50 \times 1.50 + 0.50 = 1.25$.
-> - Capped, A's losses are unchanged, and its mod is $0.50 \times 300/150 + 0.50 = 1.50$.
-> - Capped, B's large claim falls to $\$50{,}000$, its losses to $\$100{,}000$, and its mod to $0.50 \times 100/150 + 0.50 = 0.83$.
-> - **A has a frequency problem**, forty claims where the class expects far fewer, which is persistent, controllable and highly predictive of next year.
-> - **B had one bad accident**, which is largely luck and says little about its future.
-> - Capping is what lets the mod respond to the signal (frequency) rather than the noise (one severity outcome).
+> [!example]- What are their mods with and without the cap? {Example}
+> Two insureds each have $\$200{,}000$ of expected losses and a credibility of 0.50. Insured A had 40 claims totalling $\$300{,}000$, the largest $\$25{,}000$. Insured B had 4 claims totalling $\$300{,}000$, one of them $\$250{,}000$. With a $\$50{,}000$ per-claim cap, the capped expected losses are $\$150{,}000$.
+>
+> > [!answer]-
+> > - Uncapped, both have $A = \$300{,}000$ and a mod of $0.50 \times 1.50 + 0.50 = 1.25$.
+> > - Capped, A's losses are unchanged, and its mod is $0.50 \times 300/150 + 0.50 = 1.50$.
+> > - Capped, B's large claim falls to $\$50{,}000$, its losses to $\$100{,}000$, and its mod to $0.50 \times 100/150 + 0.50 = 0.83$.
+> > - **A has a frequency problem**, forty claims where the class expects far fewer, which is persistent, controllable and highly predictive of next year.
+> > - **B had one bad accident**, which is largely luck and says little about its future.
+> > - Capping is what lets the mod respond to the signal (frequency) rather than the noise (one severity outcome).
 
 ## The ISO experience rating plan
 
@@ -86,10 +89,13 @@ A positive result is a debit, which increases premium, and a negative one a cred
 
 Capping every loss at the basic limit makes the ISO plan respond mostly to frequency.
 
-> [!example]- A risk's projected ultimate losses and ALAE, at basic limits and limited by the MSL, are $\$200{,}262$, and its company subject basic limits loss and ALAE costs are $\$181{,}366$. Its expected experience ratio is 0.888 and its credibility 0.44. What is its experience credit or debit? {Example}
-> - The actual experience ratio is $200{,}262/181{,}366 = 1.104$.
-> - The deviation from expected is $(1.104 - 0.888)/0.888 = 0.243$.
-> - The debit is $0.243 \times 0.44 = 0.107$, so **the premium rises 10.7%**.
+> [!example]- What is its experience credit or debit? {Example}
+> A risk's projected ultimate losses and ALAE, at basic limits and limited by the MSL, are $\$200{,}262$, and its company subject basic limits loss and ALAE costs are $\$181{,}366$. Its expected experience ratio is 0.888 and its credibility 0.44.
+>
+> > [!answer]-
+> > - The actual experience ratio is $200{,}262/181{,}366 = 1.104$.
+> > - The deviation from expected is $(1.104 - 0.888)/0.888 = 0.243$.
+> > - The debit is $0.243 \times 0.44 = 0.107$, so **the premium rises 10.7%**.
 
 ## Split loss plans
 
@@ -113,12 +119,15 @@ The expected losses are the actual payroll in hundreds of dollars, by class, for
 
 A split plan is a linear approximation to assigning credibility to the logarithm of the loss amount, which suits heavy-tailed loss distributions. It has been found to produce empirically better results for the NCCI plan than a total or limited loss plan.
 
-> [!example]- A risk has expected primary losses of $\$40{,}000$ and expected excess losses of $\$60{,}000$. The split point is $\$10{,}000$, $B = \$100{,}000$ and $w = 0.4$. Its claims were $\$8{,}000$, $\$4{,}000$, $\$10{,}000$, $\$15{,}000$, $\$25{,}000$ and $\$31{,}000$. What is its mod? {Example}
-> - The primary losses are $8{,}000 + 4{,}000 + 10{,}000 + 3 \times 10{,}000 = \$52{,}000$.
-> - The excess losses are $5{,}000 + 15{,}000 + 21{,}000 = \$41{,}000$.
-> - The numerator is $52{,}000 + 0.4(41{,}000) + 0.6(60{,}000) + 100{,}000 = \$204{,}400$.
-> - The mod is $204{,}400/200{,}000 = 1.022$.
-> - In the credibility form, $Z_p = 0.5$ and $Z_e = 0.2$, and $1 + 0.5(12{,}000/100{,}000) + 0.2(-19{,}000/100{,}000) = 1.022$.
+> [!example]- What is its mod? {Example}
+> A risk has expected primary losses of $\$40{,}000$ and expected excess losses of $\$60{,}000$. The split point is $\$10{,}000$, $B = \$100{,}000$ and $w = 0.4$. Its claims were $\$8{,}000$, $\$4{,}000$, $\$10{,}000$, $\$15{,}000$, $\$25{,}000$ and $\$31{,}000$.
+>
+> > [!answer]-
+> > - The primary losses are $8{,}000 + 4{,}000 + 10{,}000 + 3 \times 10{,}000 = \$52{,}000$.
+> > - The excess losses are $5{,}000 + 15{,}000 + 21{,}000 = \$41{,}000$.
+> > - The numerator is $52{,}000 + 0.4(41{,}000) + 0.6(60{,}000) + 100{,}000 = \$204{,}400$.
+> > - The mod is $204{,}400/200{,}000 = 1.022$.
+> > - In the credibility form, $Z_p = 0.5$ and $Z_e = 0.2$, and $1 + 0.5(12{,}000/100{,}000) + 0.2(-19{,}000/100{,}000) = 1.022$.
 
 ## Evaluating an experience rating plan
 
@@ -127,6 +136,32 @@ An effective plan identifies risk differences among otherwise similar risks and 
 A downward trend in standard loss ratios as the mods increase means the plan gives too much credibility to the risks' own experience, and an upward trend means it gives too little. In the **efficiency test**, the statistic is the variance of the standard loss ratios across the quintiles divided by the variance of the manual loss ratios, and the plan with the lower ratio is better.
 
 Whatever already shows in a risk's past losses is already reflected in its experience mod, so a [[Schedule Rating|schedule rating]] credit for it would count it twice. In a workers compensation rate level indication, historical premium is brought to the mod level expected in the future by the ratio of the average projected mod to each year's historical average mod.
+
+## Group insurance renewals
+
+An insurer that experience rates a group health or dental plan compares the group's own claims with the premium at current rates. The rate change its experience calls for is
+
+> $$\Delta_{\text{exp}} = \frac{C_p - X + K + \Delta V}{P} \times \frac{1 + T}{\text{TLR}} - 1$$
+
+- $P$ is the premium of the experience period restated at current rates.
+- $C_p$ is paid claims, $X$ the amounts above the [[Claim Pooling|pooling point]] and $K$ the pooling charge.
+- $\Delta V$ is the increase in the reserve for unreported claims.
+- $T$ is the trend from the middle of the experience period to the middle of the rating period.
+- $\text{TLR}$ is the target loss ratio, the share of premium left for claims after retention.
+
+The renewal change weights it with the change in the manual rate:
+
+> $$\Delta = Z\,\Delta_{\text{exp}} + (1 - Z)\,\Delta_{\text{manual}}$$
+
+> [!example]- What rate change does this group need? {Example}
+> A group's premium at current rates is $\$800{,}000$. Paid claims are $\$640{,}000$, of which $\$30{,}000$ is above the pooling point. The pooling charge is $\$48{,}000$ and the reserve rose by $\$12{,}000$. Trend to the rating period is 9%, the target loss ratio 85%, the credibility 70%, and the manual rate is rising 4%.
+>
+> > [!answer]-
+> > - Claims are $640{,}000 - 30{,}000 + 48{,}000 + 12{,}000 = \$670{,}000$, a loss ratio of 83.75%.
+> > - The experience change is $0.8375 \times 1.09/0.85 - 1 = +7.4\%$.
+> > - The renewal change is $0.70 \times 7.4\% + 0.30 \times 4\% = +6.4\%$.
+
+A rate guaranteed for 24 months has to cover two years of trend. The middle of its rating period is six months later than for a 12-month rate, so it needs about half a year more trend. When the guarantee ends, the next renewal has to make up any trend it left out.
 
 > [!trap] Capping the actual losses but not the expected
 > The actual and expected losses must be on the same basis. Capping each claim in $A$ while comparing with uncapped expected losses gives every risk a credit, because the capped losses are compared with an expectation that includes the losses above the cap.

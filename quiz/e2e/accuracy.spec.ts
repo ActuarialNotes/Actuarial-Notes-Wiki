@@ -43,8 +43,8 @@ test('the quiz builder carries the same deadline', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?topic=Financial%20Mathematics')
   const nudge = page.getByTestId('registration-nudge')
-  await expect(nudge.getByText('Exam FM registration closes in 4 days')).toBeVisible({ timeout: 20_000 })
-  await expect(nudge.getByText(/For the December 3 sitting/)).toBeVisible()
+  await expect(nudge.getByText('You have 4 days to register for Exam FM')).toBeVisible({ timeout: 20_000 })
+  await expect(nudge.getByText(/for the December 3 sitting/)).toBeVisible()
 })
 
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {
@@ -58,16 +58,17 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   // Ten answers in the week: the fraction, and the way to the rest.
   const headline = overlay.getByTestId('analytics-headline')
   await expect(headline.getByText('7 of 10')).toBeVisible({ timeout: 30_000 })
-  await expect(overlay.getByTestId('analytics-gate')).toContainText('Answer 10 more')
-  await expect(overlay.getByText(/The exam allows/)).toHaveCount(0)
+  await expect(overlay.getByTestId('analytics-gate')).toContainText('10 more answers')
+  await expect(overlay.getByRole('heading', { name: 'Pace' })).toHaveCount(0)
 
   // Twenty in the month: the percentage, the sections and the pace.
   await days.getByRole('button', { name: '30 days', exact: true }).click()
   await expect(headline.getByText('50%')).toBeVisible()
   await expect(overlay.getByTestId('analytics-gate')).toHaveCount(0)
-  await expect(overlay.getByText('3:20 a question. The exam allows 5:00.')).toBeVisible()
+  await expect(overlay.getByText('Exam 5:00 a question')).toBeVisible()
   await expect(overlay.getByRole('heading', { name: 'By section' })).toBeVisible()
-  await expect(overlay.getByRole('heading', { name: 'Days practised' })).toBeVisible()
+  // The calendar is its own overlay now, opened from the debrief's circles.
+  await expect(overlay.getByRole('heading', { name: 'Days practised' })).toHaveCount(0)
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/analytics-screen.png', fullPage: true })
 
@@ -76,7 +77,7 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   await expect(page.getByTestId('today-session')).toBeVisible()
 })
 
-test('every figure opens what is behind it: the biggest win, a day, a section, repeat misses', async ({ page }) => {
+test('Analytics leads with one question, and every figure opens what is behind it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
@@ -84,41 +85,38 @@ test('every figure opens what is behind it: the biggest win, a day, a section, r
   await expect(days).toBeVisible({ timeout: 30_000 })
   await days.getByRole('button', { name: '30 days', exact: true }).click()
 
-  // Over 30 days the spot-rate question was missed four times: that concept leads.
-  const win = overlay.getByTestId('analytics-fix-next')
-  await expect(win.getByText(/You missed \d+ of \d+ on it in the past 30 days/)).toBeVisible({ timeout: 30_000 })
-  await expect(win.getByRole('button', { name: /^Practice \d+$/ })).toBeVisible()
-  await page.screenshot({ path: 'test-results/analytics-insights.png', fullPage: true })
+  // One question leads, above the figures, which are all still here.
+  const focus = overlay.getByTestId('focus-question')
+  await expect(focus.getByRole('button', { name: 'Start' })).toBeVisible()
+  await expect(focus.getByText(/^You missed .*answers?\.$/)).toBeVisible()
+  await expect(overlay.getByTestId('analytics-headline')).toBeVisible()
+  await expect(overlay.getByRole('heading', { name: 'Pace' })).toBeVisible()
+  await page.screenshot({ path: 'test-results/analytics-focus.png' })
 
   // The foot's row opens the questions missed more than once.
   await overlay.getByRole('button', { name: /^Missed more than once/ }).click()
-  await expect(overlay.getByRole('button', { name: /^Fix (this one|these \d+)$/ })).toBeVisible()
+  await expect(overlay.getByRole('button', { name: /^Fix (this|the first) one$/ })).toBeVisible()
   await overlay.getByRole('button', { name: 'Back to Analytics' }).click()
-
-  // A day of the calendar opens that day's questions.
-  await overlay.getByRole('button', { name: /Oct 30: 4 of 5 right/ }).click()
-  const day = overlay.getByTestId('analytics-day')
-  await expect(day.getByText('4 of 5')).toBeVisible()
-  await expect(day.getByRole('button', { name: 'Retry the miss' })).toBeVisible()
-  await day.getByRole('button', { name: 'Missed 1' }).click()
-  await expect(day.getByRole('listitem')).toHaveCount(1)
-  await day.getByRole('button', { name: 'Back to Analytics' }).click()
 
   // A section opens its learning objectives.
   await overlay.getByRole('button', { name: /^Bonds/ }).click()
   const section = overlay.getByTestId('analytics-section')
   await expect(section.getByRole('heading', { name: 'Learning Objectives' })).toBeVisible()
   await expect(section.getByRole('button', { name: /^Bonds: \d+ of \d+ right/ }).first()).toBeVisible()
+  await expect(section.getByRole('button', { name: 'Practice 1 question' })).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-section.png', fullPage: true })
   await section.getByRole('button', { name: 'Back to Analytics' }).click()
-  await expect(overlay.getByTestId('analytics-fix-next')).toBeVisible()
+
+  // Start opens that question on its own.
+  await focus.getByRole('button', { name: 'Start' }).click()
+  await expect(page).toHaveURL(/\/quiz\?.*count=1&.*practise=/)
 })
 
 test('Today\'s Analytics tile carries the accuracy and opens the overlay', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard')
   const tile = page.getByTestId('today-analytics')
-  await expect(tile).toHaveAccessibleName(/Analytics: \d+% accuracy over 30 days/, { timeout: 30_000 })
+  await expect(tile).toHaveAccessibleName(/Analytics: \d+% accuracy over 7 days/, { timeout: 30_000 })
   await tile.click()
   await expect(page.getByRole('dialog', { name: 'Analytics' }).getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)

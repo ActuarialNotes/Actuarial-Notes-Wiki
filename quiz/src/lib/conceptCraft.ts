@@ -39,7 +39,7 @@ import {
   type SyllabusLine,
 } from './conceptGraph'
 import { buildRecipes, recipesByPair, type Recipe } from './conceptRecipes'
-import { examHue } from './examColors'
+import { examHue, isLadderExam } from './examColors'
 import { examPageIdFromFile } from './examMenu'
 import { examStatus } from './examStatus'
 import { isSyllabusPage, wikiExamIdToProgressKey } from './wikiParser'
@@ -134,7 +134,7 @@ export function craftTopics(examPages: Readonly<Record<string, string>>, pageNam
       const examId = examPageIdFromFile(file)
       return { file, examId, exam: wikiExamIdToProgressKey(examId) }
     })
-    .filter(e => examStatus(e.exam, e.examId) !== 'development' && examHue(e.exam) !== undefined)
+    .filter(e => examStatus(e.exam, e.examId) !== 'development' && isLadderExam(e.exam))
     .sort((x, y) => (examHue(x.exam) ?? 0) - (examHue(y.exam) ?? 0) || x.file.localeCompare(y.file))
 
   const topics: CraftTopic[] = []

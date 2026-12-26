@@ -13,6 +13,7 @@
 // computed cell is shaded and bold. The two must never look alike — a grid
 // that is half input and half answer has to say which half is which.
 
+import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { ArrowDownToLine, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ClipboardPaste, Eraser, Minus, Plus, X } from 'lucide-react'
 import { formatValue, readNumber, toolById, type NumberUnit, type ResultTable, type TableField } from '@/lib/tools'
@@ -34,6 +35,9 @@ import { columnNumbers, formulaLine } from '@/lib/toolTemplate'
 import { fromMode, labelledTriangle, parseClipboardBlock, pastedTriangle, toMode, withoutHeader, type TriangleMode } from '@/lib/toolDraft'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { cn } from '@/lib/utils'
+import { PICK } from '@/components/ui/ink'
+import { isSliderDetent } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 export type DraftRow = Record<string, unknown>
 export interface DraftTriangle {
@@ -43,14 +47,14 @@ export interface DraftTriangle {
 }
 
 /** A cell another step fills: drawn on the primary colour, which is what a link is. */
-const LINKED_CELL = 'bg-primary text-primary-foreground'
+const LINKED_CELL = PICK
 
 /** A cell that can be typed into: a well, so it never reads as a printed answer. */
 const cellInput =
-  'w-full min-w-[4.25rem] rounded-md bg-background/80 px-2 py-1.5 text-sm tabular-nums outline-none placeholder:text-muted-foreground/50 ring-1 ring-inset ring-border/60 transition-shadow hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring'
+  'w-full min-w-[4.25rem] rounded-md bg-ground px-2 py-1.5 text-sm tabular-nums outline-none placeholder:text-foreground/40 ring-1 ring-inset ring-border transition-shadow hover:ring-foreground focus:ring-2 focus:ring-ring'
 /** A header a reader can retype (a triangle's ages): plain until pointed at. */
 const headerInput =
-  'w-full min-w-[3rem] rounded-md bg-transparent px-2 py-1 text-right text-xs font-medium text-muted-foreground tabular-nums outline-none hover:ring-1 hover:ring-inset hover:ring-border focus:bg-background focus:text-foreground focus:ring-2 focus:ring-ring'
+  'w-full min-w-[3rem] rounded-md bg-transparent px-2 py-1 text-right text-[13px] font-semibold text-foreground tabular-nums outline-none hover:ring-1 hover:ring-inset hover:ring-border focus:bg-ground focus:ring-2 focus:ring-ring'
 
 const asText = (v: unknown) => (v == null ? '' : String(v))
 
@@ -88,7 +92,7 @@ export function EditableTable({
   const numbers = numbered ? columnNumbers(field.columns, computed) : null
   const numberOf = (key: string) => {
     const n = numbers?.get(key)
-    return n === undefined ? null : <span className="block font-mono text-[10px] font-normal leading-3 text-muted-foreground">({n})</span>
+    return n === undefined ? null : <span className="block font-mono text-[13px] font-normal leading-4 text-foreground">({n})</span>
   }
   const formulas = numbers ? computed.filter(c => c.formula) : []
   const labels = new Map([...field.columns, ...computed].map(c => [c.key, c.label]))
@@ -172,17 +176,17 @@ export function EditableTable({
           <button
             type="button"
             onClick={offscreen.hidden > 0 ? offscreen.next : offscreen.back}
-            className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold ring-1 ring-inset ring-border transition-colors hover:bg-muted"
+            className="inline-flex h-8 items-center gap-1 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold transition-colors hover:bg-foreground/5"
             data-testid="grid-more-columns"
           >
             {offscreen.hidden > 0 ? <>{offscreen.hidden} more {offscreen.hidden === 1 ? 'column' : 'columns'} <ChevronRight className="h-3.5 w-3.5" aria-hidden /></> : <><ChevronLeft className="h-3.5 w-3.5" aria-hidden /> First columns</>}
           </button>
         </div>
       )}
-      <div ref={scroller} className="overflow-x-auto rounded-lg border border-border">
+      <div ref={scroller} className="overflow-x-auto rounded-[18px] border border-border bg-ground">
         <table ref={tableRef} className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-border text-xs text-muted-foreground">
+            <tr className="border-b border-border text-[13px] text-foreground">
               {field.columns.map((c, ci) => (
                 <th
                   key={c.key}
@@ -196,7 +200,7 @@ export function EditableTable({
                       onClick={() => setPanel(p => (p?.kind === 'column' && p.key === c.key ? null : { kind: 'column', key: c.key }))}
                       aria-expanded={panel?.kind === 'column' && panel.key === c.key}
                       aria-label={`${c.label} column`}
-                      className="-mx-1 inline-flex items-center gap-0.5 whitespace-nowrap rounded px-1 py-0.5 hover:bg-accent hover:text-foreground"
+                      className="-mx-1 inline-flex items-center gap-0.5 whitespace-nowrap rounded px-1 py-0.5 hover:bg-foreground/5"
                     >
                       {c.label}
                       {c.judgment && <span title="A judgment: yours to choose" aria-label="a judgment"> ◆</span>}
@@ -218,7 +222,7 @@ export function EditableTable({
           </thead>
           <tbody>
             {rows.map((row, r) => (
-              <tr key={r} className="border-b border-border/60 last:border-0">
+              <tr key={r} className="border-b border-border last:border-0">
                 {field.columns.map((c, ci) => (
                   <td key={c.key} className={cn('p-0.5', ci === 0 && PIN_LEFT)}>
                     <GridCell
@@ -252,7 +256,7 @@ export function EditableTable({
           </tbody>
           {result?.footer && (
             <tfoot>
-              <tr className="border-t border-border font-semibold">
+              <tr className="border-t-[1.5px] border-foreground font-bold">
                 {field.columns.map((c, ci) => {
                   const v = result.footer![c.key]
                   return (
@@ -276,7 +280,7 @@ export function EditableTable({
       </div>
       {formulas.length > 0 && (
         // Every column a formula cites is named as well as numbered, so one off screen still reads (v3 §2.7).
-        <div className="space-y-0.5 px-1 text-xs text-muted-foreground" data-testid="grid-formulas">
+        <div className="space-y-0.5 px-1 text-[13px] text-foreground" data-testid="grid-formulas">
           {formulas.map(c => (
             <p key={c.key}>{formulaLine(c.key, c.formula!, numbers!, labels)}</p>
           ))}
@@ -330,24 +334,12 @@ export function EditableTable({
 type Panel = { kind: 'column'; key: string } | { kind: 'cell'; r: number; key: string } | null
 
 /** The origin column stays at the left edge while the inputs scroll under it. */
-const PIN_LEFT = 'sticky left-0 z-[1] bg-card'
-/** A computed column: shaded, opaque (it is pinned over scrolling cells), at the right edge. */
-const SHADED = 'z-[1] bg-card [background-image:linear-gradient(hsl(var(--muted)/0.6),hsl(var(--muted)/0.6))]'
-/** The first pinned column's edge, so the scrolled cells read as passing under it. */
-const EDGE = 'shadow-[-6px_0_6px_-6px_rgb(0_0_0/0.35)]'
+const PIN_LEFT = 'sticky left-0 z-[1] bg-ground'
+/** A computed column: bold on the ground, opaque (it is pinned over scrolling cells), at the right edge. */
+const SHADED = 'z-[1] bg-ground font-semibold'
+/** The first pinned column's edge, a hairline in the text colour, so the scrolled cells read as passing under it. */
+const EDGE = 'shadow-[inset_1.5px_0_0_hsl(var(--foreground))]'
 
-/** Whether the main pointer is a finger: a number cell then opens the stepper, not the keyboard. */
-function useCoarsePointer(): boolean {
-  const [coarse, setCoarse] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches)
-  useEffect(() => {
-    const mq = window.matchMedia?.('(pointer: coarse)')
-    if (!mq) return
-    const on = () => setCoarse(mq.matches)
-    mq.addEventListener?.('change', on)
-    return () => mq.removeEventListener?.('change', on)
-  }, [])
-  return coarse
-}
 
 /**
  * One cell. While it has focus it shows what was typed; once it loses focus,
@@ -421,7 +413,7 @@ function GridCell({
         }
         onBlur?.()
       }}
-      className={cn(cellInput, className, number && 'text-right', linked && LINKED_CELL, selected && 'bg-background text-foreground ring-2 ring-ring')}
+      className={cn(cellInput, className, number && 'text-right', linked && LINKED_CELL, selected && 'bg-ground text-foreground ring-2 ring-ring')}
     />
   )
 }
@@ -447,10 +439,10 @@ function ColumnPanel({
   const setValue = readNumber(setText, column.unit === 'percent')
   const scale = parseScale(scaleText)
   return (
-    <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-2.5 text-sm" role="region" aria-label={`${column.label} column`} data-testid="column-panel">
+    <div className="space-y-2 rounded-[18px] border border-border bg-ground p-2.5 text-sm" role="region" aria-label={`${column.label} column`} data-testid="column-panel">
       <div className="flex items-center justify-between gap-2">
         <span className="font-semibold">{column.label}</span>
-        <button type="button" onClick={onClose} aria-label="Close" className="inline-flex h-7 w-7 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground">
+        <button type="button" onClick={onClose} aria-label="Close" className="inline-flex h-7 w-7 items-center justify-center rounded text-foreground hover:bg-foreground/5">
           <X className="h-4 w-4" aria-hidden />
         </button>
       </div>
@@ -461,7 +453,7 @@ function ColumnPanel({
               key={s.tool}
               type="button"
               onClick={() => onFillFrom(s)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-semibold hover:bg-foreground/5"
             >
               <ArrowDownToLine className="h-4 w-4" aria-hidden /> From {toolById(s.tool)?.name ?? s.tool}
             </button>
@@ -475,7 +467,7 @@ function ColumnPanel({
           if (setValue !== null) onSet(setValue)
         }}
       >
-        <label className="w-24 shrink-0 text-muted-foreground" htmlFor={`set-${column.key}`}>Every row</label>
+        <label className="w-24 shrink-0 font-semibold text-foreground" htmlFor={`set-${column.key}`}>Every row</label>
         <input id={`set-${column.key}`} inputMode="decimal" value={setText} onChange={e => setSetText(e.target.value)} placeholder={column.unit === 'percent' ? '5%' : '1.05'} className={PANEL_INPUT} />
         <button type="submit" disabled={setValue === null} className={PANEL_BUTTON}>Set</button>
       </form>
@@ -486,7 +478,7 @@ function ColumnPanel({
           if (scale) onScale(scale)
         }}
       >
-        <label className="w-24 shrink-0 text-muted-foreground" htmlFor={`scale-${column.key}`}>Scale by</label>
+        <label className="w-24 shrink-0 font-semibold text-foreground" htmlFor={`scale-${column.key}`}>Scale by</label>
         <input id={`scale-${column.key}`} value={scaleText} onChange={e => setScaleText(e.target.value)} placeholder="×1.05 or +5%" className={PANEL_INPUT} />
         <button type="submit" disabled={!scale} className={PANEL_BUTTON}>Apply</button>
       </form>
@@ -494,8 +486,8 @@ function ColumnPanel({
   )
 }
 
-const PANEL_INPUT = 'h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-[16px] tabular-nums sm:text-sm'
-const PANEL_BUTTON = 'h-9 shrink-0 rounded-md border border-border bg-background px-3 text-sm font-medium hover:bg-accent disabled:opacity-40'
+const PANEL_INPUT = 'h-9 min-w-0 flex-1 rounded-md border border-border bg-ground px-2 text-[16px] tabular-nums sm:text-sm'
+const PANEL_BUTTON = 'h-9 shrink-0 rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm font-semibold hover:bg-foreground/5 disabled:opacity-40'
 
 /**
  * A number cell's stepper (§6.6). On a touch screen it is the way a cell is
@@ -530,11 +522,11 @@ function CellStepper({
   const [range] = useState(() => sliderRange(unit, n ?? 0))
   const keep = (e: { preventDefault: () => void }) => { if (!full) e.preventDefault() }
   return (
-    <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-2.5" role="group" aria-label={`${title} stepper`} data-testid="cell-stepper" onMouseDown={keep}>
+    <div className="space-y-2 rounded-[18px] border border-border bg-ground p-2.5" role="group" aria-label={`${title} stepper`} data-testid="cell-stepper" onMouseDown={keep}>
       {full && (
         <div className="flex items-center gap-1.5">
           <StepButton label="Previous row" disabled={!canMove(-1)} onClick={() => onMove(-1)}><ChevronUp className="h-4 w-4" aria-hidden /></StepButton>
-          <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{title}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">{title}</span>
           <StepButton label="Next row" disabled={!canMove(1)} onClick={() => onMove(1)}><ChevronDown className="h-4 w-4" aria-hidden /></StepButton>
           <StepButton label="Close" onClick={onClose}><X className="h-4 w-4" aria-hidden /></StepButton>
         </div>
@@ -549,8 +541,8 @@ function CellStepper({
               onClick={() => onChange(c.value)}
               aria-pressed={n !== null && Math.abs(n - c.value) < 1e-9}
               className={cn(
-                'rounded-full px-2.5 py-1 text-xs font-medium tabular-nums transition-colors',
-                n !== null && Math.abs(n - c.value) < 1e-9 ? 'bg-primary text-primary-foreground' : 'bg-background text-foreground hover:bg-accent',
+                'rounded-full border-[1.5px] px-2.5 py-1 text-[13px] font-medium tabular-nums transition-colors',
+                n !== null && Math.abs(n - c.value) < 1e-9 ? cn(PICK, 'border-foreground') : 'border-foreground bg-ground text-foreground hover:bg-foreground/5',
               )}
             >
               {c.label} {formatValue(c.value, unit ?? 'plain')}
@@ -567,7 +559,7 @@ function CellStepper({
               inputMode="decimal"
               value={asText(value)}
               onChange={e => onChange(e.target.value)}
-              className="h-10 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-center text-lg font-semibold tabular-nums"
+              className="h-10 min-w-0 flex-1 rounded-md border border-border bg-ground px-2 text-center text-lg font-semibold tabular-nums"
             />
             <StepButton label="Increase" onClick={() => n !== null && onChange(nudge(n, unit, 1))}><Plus className="h-4 w-4" aria-hidden /></StepButton>
           </div>
@@ -578,7 +570,7 @@ function CellStepper({
             max={range.max}
             step={range.step}
             value={n ?? range.min}
-            onChange={e => onChange(Number(e.target.value))}
+            onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); onChange(next) }}
             className="sim-slider"
           />
         </>
@@ -595,7 +587,7 @@ function StepButton({ label, disabled, onClick, children }: { label: string; dis
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-40"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground bg-ground text-foreground hover:bg-foreground/5 disabled:opacity-40"
     >
       {children}
     </button>
@@ -620,11 +612,11 @@ export function ResultTableView({ table, fold = false }: {
   const start = folded ? Math.max(0, Math.min(n - FOLD_SHOWN, mark >= 0 ? mark - FOLD_SHOWN + 2 : 0)) : 0
   const rows = folded ? table.rows.slice(start, start + FOLD_SHOWN) : table.rows
   return (
-    <div className="overflow-hidden rounded-lg border border-border">
+    <div className="overflow-hidden rounded-[18px] border border-border bg-ground">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-border text-xs text-muted-foreground">
+            <tr className="border-b border-border text-[13px] text-foreground">
               {table.columns.map(c => (
                 <th key={c.key} scope="col" className={cn('px-2 py-1.5 font-medium', c.kind === 'number' ? 'text-right' : 'text-left', c.computed && 'text-foreground')}>
                   {c.label}
@@ -636,7 +628,7 @@ export function ResultTableView({ table, fold = false }: {
             {rows.map((row, k) => {
               const r = start + k
               return (
-                <tr key={r} className={cn('border-b border-border/60 last:border-0', r === mark && 'bg-[var(--exam-accent-soft,hsl(var(--muted)))] font-semibold')} data-marked={r === mark || undefined}>
+                <tr key={r} className={cn('border-b border-border last:border-0', r === mark && 'bg-[var(--exam-accent-soft,hsl(var(--muted)))] font-semibold')} data-marked={r === mark || undefined}>
                   {table.columns.map(c => {
                     const v = row[c.key]
                     return (
@@ -651,7 +643,7 @@ export function ResultTableView({ table, fold = false }: {
           </tbody>
           {table.footer && (
             <tfoot>
-              <tr className="border-t border-border bg-muted/50 font-semibold">
+              <tr className="border-t-[1.5px] border-foreground font-bold">
                 {table.columns.map(c => {
                   const v = table.footer![c.key]
                   return (
@@ -670,11 +662,11 @@ export function ResultTableView({ table, fold = false }: {
           type="button"
           onClick={() => setAll(a => !a)}
           aria-expanded={all}
-          className="flex w-full items-center justify-between border-t border-border px-3 py-2.5 text-left text-sm font-semibold transition-colors hover:bg-muted/60"
+          className="flex w-full items-center justify-between border-t border-border px-3 py-2.5 text-left text-sm font-semibold transition-colors hover:bg-foreground/5"
           data-testid="result-fold"
         >
           {all ? 'Fewer rows' : `All ${n} rows`}
-          <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', all && 'rotate-180')} aria-hidden />
+          <ChevronDown className={cn('h-4 w-4 text-foreground transition-transform', all && 'rotate-180')} aria-hidden />
         </button>
       )}
     </div>
@@ -809,10 +801,10 @@ export function TriangleGrid({
           ]}
         />
       </div>
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-[18px] border border-border bg-ground">
         <table ref={tableRef} className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-border text-xs text-muted-foreground">
+            <tr className="border-b border-border text-[13px] text-foreground">
               <th scope="col" className={cn('px-2 py-1.5 text-left font-medium', PIN_LEFT)}>Origin</th>
               {Array.from({ length: width }, (_, c) => (
                 <th key={c} scope="col" className="p-0.5">
@@ -829,7 +821,7 @@ export function TriangleGrid({
           </thead>
           <tbody>
             {display.map((row, r) => (
-              <tr key={r} className="border-b border-border/60 last:border-0">
+              <tr key={r} className="border-b border-border last:border-0">
                 <td className={cn('p-0.5', PIN_LEFT)}>
                   <input
                     aria-label={`Origin ${r + 1}`}
@@ -909,13 +901,13 @@ function GridToolbar({ axes, onPaste, onClear }: { axes: GridAxis[]; onPaste: (b
   }
   return (
     <div className="space-y-1">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground">
         {axes.map(a => (
-          <span key={a.name} className="inline-flex items-center rounded-md border border-border/70" role="group" aria-label={a.name}>
+          <span key={a.name} className="inline-flex items-center rounded-full border border-border" role="group" aria-label={a.name}>
             <GridButton label={`Remove the last ${a.one}`} onClick={a.drop} icon>
               <Minus className="h-3.5 w-3.5" aria-hidden />
             </GridButton>
-            <span className="px-0.5 text-xs font-medium">{a.name}</span>
+            <span className="px-0.5 text-[13px] font-semibold">{a.name}</span>
             <GridButton label={`Add ${/^[aeiou]/.test(a.one) ? 'an' : 'a'} ${a.one}`} onClick={a.add} icon>
               <Plus className="h-3.5 w-3.5" aria-hidden />
             </GridButton>
@@ -930,7 +922,7 @@ function GridToolbar({ axes, onPaste, onClear }: { axes: GridAxis[]; onPaste: (b
           </GridButton>
         </span>
       </div>
-      {note && <p className="px-1 text-xs text-muted-foreground" role="status">{note}</p>}
+      {note && <p className="px-1 text-[13px] text-foreground" role="status">{note}</p>}
     </div>
   )
 }
@@ -944,7 +936,7 @@ function GridButton({ label, onClick, icon = false, children }: { label: string;
       onClick={onClick}
       disabled={!onClick}
       className={cn(
-        'inline-flex h-8 items-center gap-1 rounded-md text-xs font-medium hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-35',
+        'inline-flex h-8 items-center gap-1 rounded-full text-[13px] font-semibold hover:bg-foreground/5 disabled:pointer-events-none disabled:opacity-35',
         icon ? 'w-6 justify-center' : 'px-1.5',
       )}
     >

@@ -32,11 +32,27 @@ function waitsForBoot(page: Page) {
   }
 }
 
+// CI's runner is several times slower than a laptop, and some failures show only
+// there. `E2E_CPU_THROTTLE=6 npx playwright test …` slows every page's CPU by
+// that factor, to see them locally.
+const CPU_THROTTLE = Number(process.env.E2E_CPU_THROTTLE ?? 0)
+
+async function throttled(page: Page) {
+  if (CPU_THROTTLE <= 1) return
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE })
+}
+
+function preparePage(page: Page) {
+  waitsForBoot(page)
+  void throttled(page)
+}
+
 /** `@playwright/test`'s `test`, with every page of the context waiting out the first-load screen. */
 export const test = base.extend({
   context: async ({ context }, use) => {
-    context.pages().forEach(waitsForBoot)
-    context.on('page', waitsForBoot)
+    context.pages().forEach(preparePage)
+    context.on('page', preparePage)
     await use(context)
   },
 })

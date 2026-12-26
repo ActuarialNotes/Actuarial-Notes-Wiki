@@ -10,6 +10,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useDragToClose } from '@/hooks/useDragToClose'
 import { SheetHandle } from '@/components/ui/SheetHandle'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { ChevronLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const FOCUSABLE =
@@ -26,6 +27,7 @@ export function Popup({
   aboveReader = false,
   className,
   sound,
+  back,
 }: {
   onClose: () => void
   label?: string
@@ -52,6 +54,11 @@ export function Popup({
    * sheet (`open`, `close`), a More menu drawn as one is a `menu` (`lift`, `lay`).
    */
   sound?: 'sheet' | 'menu' | 'none'
+  /**
+   * The popup was opened from another one (an event's organiser, a group's next
+   * meeting): a row at its top goes back to it, named by its title.
+   */
+  back?: { label: string; onBack: () => void }
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -70,6 +77,8 @@ export function Popup({
 
     function onKeyDown(e: KeyboardEvent) {
       if (suspendedRef.current) return
+      // A calculator over the popup keeps its own keys, Escape among them.
+      if ((e.target as Element | null)?.closest?.('[data-own-keys]')) return
       if (aboveReader && document.documentElement.dataset.conceptSplitOpen) return
       if (e.key === 'Escape') {
         e.stopPropagation()
@@ -123,7 +132,9 @@ export function Popup({
           tabIndex={-1}
           style={aboveReader ? { maxHeight: 'calc(92dvh - var(--concept-split-height, 0px))' } : undefined}
           className={cn(
-            'relative z-10 flex max-h-[92dvh] w-full flex-col gap-[18px] overflow-y-auto bg-ground text-foreground outline-none',
+            // A scrolling flex column shrinks its children to fit before it scrolls,
+            // which squashed a 58px main button to its text height: nothing shrinks.
+            'relative z-10 flex max-h-[92dvh] w-full flex-col gap-[18px] overflow-y-auto bg-ground text-foreground outline-none [&>*]:shrink-0',
             full
               ? 'h-dvh max-h-dvh px-5 pb-6 pt-3 sm:h-auto sm:max-h-[92dvh]'
               : 'rounded-t-[22px] border-[1.5px] border-b-0 border-foreground px-5 pb-7 pt-2.5',
@@ -134,10 +145,43 @@ export function Popup({
           {/* The handle stays at the top while the sheet scrolls, so the title never
               slides up under the sheet's rounded edge and the handle is always there. */}
           {!full && <SheetHandle className="sticky -top-2.5 z-10 -mx-5 -mb-2 -mt-2.5 bg-ground sm:hidden" />}
+          {back && (
+            <button
+              type="button"
+              onClick={back.onBack}
+              data-testid="popup-back"
+              data-sound="back"
+              className="-ml-1.5 -mb-1.5 inline-flex min-w-0 max-w-full items-center gap-1 self-start rounded-full py-1 pl-0.5 pr-3 text-[15px] font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden />
+              <span className="truncate">{back.label}</span>
+            </button>
+          )}
           {children}
         </div>
       </div>
     </OverlayPortal>
+  )
+}
+
+/**
+ * A popup's foot: its filled button (and an outlined one under it) held at the
+ * bottom of the sheet while the rest scrolls, flush with the sheet's edge and
+ * clear of a phone's home indicator. The last child of a `Popup`, or of the one
+ * column or form that holds everything in it.
+ */
+export function PopupFoot({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      data-popup-foot
+      className={cn(
+        'sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2.5 bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3',
+        'sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6',
+        className,
+      )}
+    >
+      {children}
+    </div>
   )
 }
 

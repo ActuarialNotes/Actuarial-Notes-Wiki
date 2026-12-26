@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:35a2d1df887bffd9d9bc4393f50e68c05b4d5fbaaf4832608963a6761f53dca2
+  content_hash: sha256:8e37b5a6da0c4d19bc5dcd733530091ddc52140cf77c015c2aa43e7e18e0df20
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random Services), Ch.6 §6 'Order Statistics' (five-number summary (x_(1), q1, q2, q3, x_(n)); boxplot draws the five numbers and the outliers; empirical CDF), sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.14 'Histogram' (centre, spread, skewness, outliers, multiple modes), fetched 2026-10-05 (per-request Cloudflare token makes the hash fetch-specific), sha256:65e6e5992ec7900eee386aaa75a674f05da4dfd19a964974182b18d10e39e7ad — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
@@ -28,19 +28,25 @@ A **Univariate Plot** is a plot of the distribution of one variable, its centre,
 
 The [[Histogram]], the [[Box Plot|box plot]] and the [[QQ Plot|QQ plot]] each have their own page.
 
-> [!example]- A data set has claim count per policy (an integer, mostly zero), claim severity (positive and right-skewed) and territory (12 levels). Which univariate plot suits each variable? {Example}
-> - Claim count is a discrete count, so a bar chart with one bar per value shows the share of zeros and the tail.
-> - Severity is continuous and right-skewed, so a histogram of its logarithm shows its shape, and a box plot shows its outliers.
-> - Territory is categorical, so a bar chart of exposure by territory shows which territories have little data.
+> [!example]- Which univariate plot suits each variable? {Example}
+> A data set has claim count per policy (an integer, mostly zero), claim severity (positive and right-skewed) and territory (12 levels).
+>
+> > [!answer]-
+> > - Claim count is a discrete count, so a bar chart with one bar per value shows the share of zeros and the tail.
+> > - Severity is continuous and right-skewed, so a histogram of its logarithm shows its shape, and a box plot shows its outliers.
+> > - Territory is categorical, so a bar chart of exposure by territory shows which territories have little data.
 
 ## Bar chart of exposure by level
 
 A bar chart of exposure by level is the univariate plot of a [[Categorical Predictor|categorical predictor]]. A level with few observations has an imprecisely estimated coefficient, with a large standard error. An apparent difference at such a level should be confirmed, or given [[Credibility|credibility]] weight, before it is fully priced.
 
-> [!example]- A bar chart of exposure by territory shows that territory 12 has 40 car-years, against several thousand in each other territory. A frequency model gives territory 12 the highest relativity. Should that relativity be priced in full? {Example}
-> - Territory 12 has very little exposure, so its coefficient has a large standard error.
-> - Its high relativity may be chance.
-> - It should be confirmed with more data, or credibility-weighted toward the overall level, before it is priced in full.
+> [!example]- Should that relativity be priced in full? {Example}
+> A bar chart of exposure by territory shows that territory 12 has 40 car-years, against several thousand in each other territory. A frequency model gives territory 12 the highest relativity.
+>
+> > [!answer]-
+> > - Territory 12 has very little exposure, so its coefficient has a large standard error.
+> > - Its high relativity may be chance.
+> > - It should be confirmed with more data, or credibility-weighted toward the overall level, before it is priced in full.
 
 ## What a univariate plot cannot show
 

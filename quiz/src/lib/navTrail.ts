@@ -187,6 +187,8 @@ export function backTarget(trail: NavTrail, options: BackOptions = {}): BackTarg
 const STATIC_LABELS: Record<string, string> = {
   '/': 'Practice',
   '/papers': 'Past papers',
+  '/practice/sprints': 'Sprints',
+  '/sprint': 'Sprint',
   '/dashboard': 'Today',
   '/wiki': 'Study Guides',
   '/wiki/resources': 'Resources',
@@ -208,6 +210,8 @@ const STATIC_LABELS: Record<string, string> = {
   '/you': 'You',
   '/you/league': 'League',
   '/you/about': 'About',
+  '/you/reports': 'Your reports',
+  '/you/reports/inbox': 'Reports',
   '/upgrade': 'Upgrade',
   '/research': 'Research',
   '/workflows': 'Workflows',
@@ -228,6 +232,7 @@ export function placeLabel(path: string): string {
     }
   }
   if (pathname.startsWith('/wiki/question/')) return 'Question'
+  if (pathname.startsWith('/wiki/formulas/')) return 'Formula sheet'
   if (pathname.startsWith('/project/')) return 'Project'
   if (pathname.startsWith('/craft/')) return 'Concept Craft'
   if (pathname.startsWith('/workflows/')) return 'Workflow'

@@ -164,30 +164,34 @@ def categorical_predictor():
 
 
 @mass("Interaction", "Frequency across territory for mature and young drivers: without "
-      "an interaction young drivers would follow the dashed line parallel to mature; the "
-      "solid wedge between it and their real line is the interaction")
+      "an interaction young drivers would rise along the dashed line parallel to mature; "
+      "they rise less, and the hatched wedge between the dashed line and their real line "
+      "is the interaction")
 def interaction():
     f = vcard()
-    x0, x1 = 40, 300
+    x0, x1 = 52, 300
     px = lambda t: x0 + (x1 - x0) * t / 10
     py = lambda v: AY - 3.5 * v
     mature = lambda t: 8 + 3.0 * t
-    young = lambda t: 34 - 0.4 * t
+    young = lambda t: 34 + 1.0 * t
     para = lambda t: 34 + 3.0 * t
     f.polygon([(px(0), py(para(0))), (px(10), py(para(10))), (px(10), py(young(10)))],
-              fill=INK)
-    f.line(px(0), py(mature(0)), px(10), py(mature(10)), cls="", stroke=INK,
-           stroke_width="3.5")
-    f.line(px(0), py(young(0)), px(10), py(young(10)), cls="", stroke=INK,
-           stroke_width="3.5")
+              fill=hatch(f), stroke=INK, stroke_width="1.8")
     f.line(px(0), py(para(0)), px(10), py(para(10)), cls="", stroke=INK,
            stroke_width="2", stroke_dasharray="6 5")
+    for fn in (mature, young):
+        f.line(px(0), py(fn(0)), px(10), py(fn(10)), cls="", stroke=INK,
+               stroke_width="4", stroke_linecap="round")
     baseline(f, x0 - 6, x1 + 6, AY)
-    label(f, px(1.6), py(young(1.6)) + 24, "young", size=12)
-    label(f, px(1.6), py(mature(1.6)) + 26, "mature", size=12)
-    label(f, px(4.2), py(para(4.2)) - 12, "parallel", anchor="end", size=12)
-    label(f, px(8.0), py(42) + 6, "interaction", on_ink=True, size=11)
+    f.line(x0 - 6, AY, x0 - 6, py(70), cls="", stroke=INK, stroke_width="2")
+    label(f, px(10) + 6, py(young(10)) + 5, "young", anchor="start", size=12)
+    label(f, px(10) + 6, py(mature(10)) + 5, "mature", anchor="start", size=12)
+    label(f, px(4.6), py(para(4.6)) - 12, "parallel", anchor="end", size=12)
+    # named inside the wedge, on a patch of ground cut out of the hatching
+    f.rect(px(7.9) - 42, py(50.5) - 12, 84, 20, rx=4, fill=SURF)
+    label(f, px(7.9), py(50.5) + 4, "interaction", size=12)
     label(f, BCX, AY + 26, "territory", size=11, bold=False)
+    label(f, x0 - 14, py(70) - 12, "frequency", anchor="start", size=11, bold=False)
     return f
 
 

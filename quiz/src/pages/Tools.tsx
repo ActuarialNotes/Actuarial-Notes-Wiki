@@ -13,9 +13,9 @@
 // file's `ToolPage`. An old `/tools/<table>` or `/tools/assumptions` link is
 // sent there with its run kept.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, X } from 'lucide-react'
 import { AREAS, decodeRunInput, toolBySlug, toolPath, toolSlug, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { searchTools } from '@/lib/toolSearch'
 import { CATALOGUE_AREAS, CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
@@ -28,13 +28,13 @@ import { LevelSquare } from '@/components/LevelSquare'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
-import { useActionBarHeight } from '@/hooks/useActionBarHeight'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
 import { ToolTemplate, type PinnedAnswer } from '@/components/tools/ToolTemplate'
-import { FROM_PARAM } from '@/lib/toolTemplate'
+import { FROM_PARAM, isCrumbPage } from '@/lib/toolTemplate'
 import { examForConcepts, toolConcept, toolsForExam } from '@/lib/toolExam'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import type { MasteryState } from '@/lib/mastery'
@@ -46,6 +46,8 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePageHead } from '@/hooks/usePageHead'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { TOOLS_HEAD, toolHead } from '@/lib/seo'
+import ClipsPage from '@/pages/Clips'
+import { useClips } from '@/stores/clips'
 
 /**
  * Open a tool's method — its concept pages — in the concept popup. The wiki
@@ -66,6 +68,8 @@ export default function Tools() {
   // The Assumptions Bank and the published tables moved to Data Sources; an
   // old link (a share, an agent's app_url) lands there with its run.
   if (slug === 'assumptions') return <Navigate to={`/data-sources${location.search}`} replace />
+  // The clipping tool's saved clips (docs/actuarial-tools.md §20).
+  if (slug === 'clips') return <ClipsPage />
   const spec = slug ? toolBySlug(slug) : undefined
   if (spec && spec.area === 'data') return <Navigate to={`${toolPath(spec)}${location.search}${location.hash}`} replace />
   // One root, as every page has: the popup beside the page in a fragment
@@ -102,6 +106,7 @@ function Catalogue() {
   const results = useMemo(() => searchTools(query, area), [query, area])
   const searching = query.trim().length > 0
   const back = useBack({ to: '/apply', label: 'Apply' })
+  const clipCount = useClips(st => st.clips.length)
 
   // The exam in focus, and the tools its syllabus covers (`lib/toolExam.ts`).
   const { active } = useExamInFocus()
@@ -139,6 +144,21 @@ function Catalogue() {
           </Link>
           <h1 className="text-[22px] font-bold">Tools</h1>
         </header>
+        {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
+        {area && !searching && (
+          <div className="flex flex-wrap gap-2 pt-3" data-testid="tool-area-filter">
+            <button
+              type="button"
+              aria-pressed
+              onClick={() => setParam('area', null)}
+              aria-label={`${CATALOGUE_AREAS.find(a => a.id === area)?.label ?? area}, show every tool`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-pick px-3.5 text-[15px] font-semibold text-pick-foreground"
+            >
+              {CATALOGUE_AREAS.find(a => a.id === area)?.label ?? area}
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        )}
 
         {searching ? (
           <div className="pt-5">
@@ -167,7 +187,13 @@ function Catalogue() {
               )
             })}
             {/* The published tables and figures a calculator reads from are a page of their own. */}
-            {!area && <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />}
+            {/* …and what the reader clipped off any page, to use in a tool (§20). */}
+            {!area && (
+              <div>
+                <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />
+                <ApplyRow to="/tools/clips" label="Clips" value={clipCount ? String(clipCount) : undefined} testId="clips-row" />
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -222,14 +248,13 @@ function ToolRow({ spec, query = '', level }: { spec: ToolSpec; query?: string; 
   )
 }
 
-/** A table's first breadcrumb step: Back when the page left was Data Sources, else a link to it. */
-function dataSourcesCrumb(back: Back): Crumb {
-  return back.fromTrail && /^\/data-sources\/?(\?|$)/.test(back.to) ? { label: 'Data Sources', back } : { label: 'Data Sources', to: '/data-sources' }
-}
-
-/** The breadcrumb's first step: Back when the page left was the catalogue, else a link to it. */
-function toolsCrumb(back: Back): Crumb {
-  return back.fromTrail && /^\/tools\/?(\?|$)/.test(back.to) ? { label: 'Tools', back } : { label: 'Tools', to: '/tools' }
+/**
+ * A breadcrumb step up to `to`: the browser's Back when that is the page the
+ * reader just left, else a move up that replaces this page, so the page it
+ * leads to never has this one behind it to come back to.
+ */
+function crumbTo(label: string, to: string, back: Back): Crumb {
+  return back.fromTrail && isCrumbPage(back.to, to) ? { label, back } : { label, to }
 }
 
 /**
@@ -257,19 +282,15 @@ export function ToolPage({ slug }: { slug: string }) {
   const { levelOf } = useConceptLevels()
   const inPlan = useInTodaysPlan()
   const questionCount = useConceptQuestionCount(concept)
-  const footRef = useRef<HTMLDivElement>(null)
   const hasFoot = !!concept && !!questionCount
-  useActionBarHeight(footRef, hasFoot)
   if (!spec) return <Navigate to={table === false ? '/tools' : '/data-sources'} replace />
   const areaLabel = AREAS.find(a => a.id === spec.area)?.label ?? spec.area
   const senderPath = sender ? toolPath(sender) : null
   const crumbs: Crumb[] = [
     ...(table
-      ? [dataSourcesCrumb(back)]
-      : [toolsCrumb(back), { label: areaLabel, to: `/tools?area=${spec.area}` }]),
-    ...(sender && senderPath
-      ? [back.fromTrail && back.to.split(/[?#]/)[0] === senderPath ? { label: sender.name, back } : { label: sender.name, to: senderPath }]
-      : []),
+      ? [crumbTo('Data Sources', '/data-sources', back)]
+      : [crumbTo('Tools', '/tools', back), crumbTo(areaLabel, `/tools?area=${spec.area}`, back)]),
+    ...(sender && senderPath ? [crumbTo(sender.name, senderPath, back)] : []),
     { label: spec.name },
   ]
   return (
@@ -299,16 +320,11 @@ export function ToolPage({ slug }: { slug: string }) {
       {/* The page's one filled button (docs/redesign-spec.md §7c.3): a quiz on the
           tool's concept. Not drawn for a concept no question is tagged with. */}
       {hasFoot && (
-        <div
-          ref={footRef}
-          className="sticky bottom-[var(--place-bar-height,0px)] z-30 border-t border-border bg-background px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
-        >
-          <div className="mx-auto max-w-2xl">
-            <PracticeButton to={conceptPracticeUrl(concept)} concept={concept} aside={questionCountLabel(questionCount)}>
-              Practice
-            </PracticeButton>
-          </div>
-        </div>
+        <StickyFoot className="bg-background px-4" innerClassName="max-w-2xl">
+          <PracticeButton to={conceptPracticeUrl(concept)} concept={concept} aside={questionCountLabel(questionCount)}>
+            Practice
+          </PracticeButton>
+        </StickyFoot>
       )}
     </>
   )

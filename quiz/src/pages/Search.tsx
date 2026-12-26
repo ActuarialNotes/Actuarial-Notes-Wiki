@@ -17,6 +17,7 @@
 
 import { PRACTICE_EXAM_KEY } from '@/lib/practiceHome'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { ExamLogo } from '@/components/ExamLogo'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Calculator, ChevronRight, GraduationCap, History, LayoutGrid, Play, Search as SearchIcon, X } from 'lucide-react'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
@@ -44,8 +45,10 @@ import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import type { AppPage } from '@/lib/appPages'
-import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { TOOLS_ENABLED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
 import { kindOrder, opensWithoutFocus, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
 import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
@@ -56,8 +59,9 @@ import {
   PRACTICE_LIMIT,
   SEARCH_TABS,
   attemptDot,
-  conceptPlaceLine,
+  conceptExamMark,
   drawIds,
+  drawable,
   examFilterOptions,
   matchQuestions,
   pickedIds,
@@ -81,6 +85,7 @@ import type { MasteryState } from '@/lib/mastery'
 import { loadRecentSearches, saveRecentSearches, withRecentSearch } from '@/lib/recentSearches'
 import { emptyFacets, toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { PRACTISE_PARAM, practisedSet } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -88,8 +93,8 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { FROM_SEARCH, examDisplayName, pathToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 
 /** The filters the Questions tab offers. Results span exams, so Exam is one of them. */
-const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', 'source', 'exam', 'sitting']
-const QUESTION_FACETS_WITH_CONCEPT: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting']
+const QUESTION_FACETS_SHOWN: readonly QuestionFacet[] = ['difficulty', 'type', 'source', 'exam', 'sitting', 'attempt']
+const QUESTION_FACETS_WITH_CONCEPT: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting', 'attempt']
 
 
 /**
@@ -127,11 +132,12 @@ function useSearchFocus(context: SearchContext): { focus: SearchFocus; syllabus:
 }
 
 /**
- * Every tool, as the search reads it. None while the Tools page is off, or
- * while the tools are kept off the app's lists (`TOOLS_LISTED`): the search
- * then has no Tools tab and finds no tool.
+ * Every tool, as the search reads it. None while the Tools page is off; and
+ * for a viewer Tools isn't open to (lib/toolsAccess.ts) the search uses
+ * `NO_TOOLS`, so it has no Tools tab and finds no tool.
  */
-const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED && TOOLS_LISTED
+const NO_TOOLS: readonly SearchTool[] = []
+const ALL_SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
   ? TOOLS.map(t => ({
       id: t.id,
       name: t.name,
@@ -170,6 +176,8 @@ export default function Search() {
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { facets, onExams } = state
+  const toolsAllowed = useToolsAccess()
+  const SEARCH_TOOLS = toolsAllowed ? ALL_SEARCH_TOOLS : NO_TOOLS
   // An old `?tab=tools` link lands on All while the tools are hidden.
   const tab = state.tab === 'tools' && SEARCH_TOOLS.length === 0 ? 'all' : state.tab
   const from = state.from
@@ -227,6 +235,8 @@ export default function Search() {
   const { levelOf } = useConceptLevels()
   const { byQuestionId: attempts, tracked } = useQuestionAttempts()
   const quizSettings = useQuizBuilderSettings('quiz')
+  // The Attempts filter reads the history; a signed-out reader has none.
+  const attemptLookup = tracked ? attempts : undefined
 
   const [index, setIndex] = useState<WikiIndexItem[]>([])
   const [indexLoading, setIndexLoading] = useState(true)
@@ -248,10 +258,14 @@ export default function Search() {
   // The query's questions, unfiltered: what the filters count their options
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
-  const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, onExams, questionPool, focusTools],
-  )
+  // Projects is open to approved accounts alone (lib/projectsAccess.ts): no one else finds it under Go to.
+  const projectsAllowed = useProjectsAccess()
+  const results = useMemo(() => {
+    const found = runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools })
+    // Screens behind a preview gate are found only by the accounts it admits.
+    const hidden = new Set([...(projectsAllowed ? [] : ['/project']), ...(toolsAllowed ? [] : ['/tools', '/data-sources'])])
+    return hidden.size === 0 ? found : { ...found, pages: found.pages.filter(p => !hidden.has(p.to)) }
+  }, [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools, projectsAllowed, toolsAllowed, SEARCH_TOOLS])
   const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
   const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
   // What a question is matched on is read the first time it is searched
@@ -293,6 +307,10 @@ export default function Search() {
   // New results start at their top. Not on arrival: coming Back to the search
   // returns to where it was left (lib/routeScrollMemory.ts).
   const facetKey = searchParamsFromState({ query: '', tab: 'all', facets, onExams }).toString()
+  // Filtered on concepts, each row says what a right answer gives them, as a
+  // quiz started here counts it (practised: a full point from every question).
+  const pointConcepts = useMemo(() => [...facets.concept], [facets.concept])
+  const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
   const arrived = useRef(false)
   useEffect(() => {
     if (!arrived.current) { arrived.current = true; return }
@@ -320,7 +338,7 @@ export default function Search() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results.questions, picked), [results.questions, picked])
-  const found = results.questions.length
+  const found = drawable(results.questions).length
   const count = practiceCount(chosenCount, found)
   const togglePick = useCallback((id: string) => {
     setPicked(prev => {
@@ -353,6 +371,9 @@ export default function Search() {
     )
     // Quitting the quiz comes back here, to this query.
     url.searchParams.set('from', 'search')
+    // The concepts filtered on are the ones being practised: each takes a full
+    // point from every question tagged with it (lib/masteryCredit.ts).
+    for (const concept of facets.concept) url.searchParams.append(PRACTISE_PARAM, concept)
     navigate(`${url.pathname}${url.search}`)
   }
 
@@ -392,6 +413,8 @@ export default function Search() {
       dot={tracked ? attemptDot(attempts.get(r.question.id)) : null}
       picked={picked.has(r.question.id)}
       onTogglePick={togglePick}
+      pointConcepts={pointConcepts}
+      practised={practised}
     />
   )
 
@@ -495,7 +518,7 @@ export default function Search() {
       rows.push({ key: 'tools', label: `All ${SEARCH_TOOLS.length} tools`, next: { tab: 'tools' } })
     }
     return rows
-  }, [context, focus])
+  }, [context, focus, SEARCH_TOOLS.length])
 
   const nothing = (kind: string, filtered = false) => (
     <p className="py-6 text-[16px]">
@@ -599,7 +622,7 @@ export default function Search() {
           id="search-results"
           role="tabpanel"
           aria-labelledby={`search-tab-${tab}`}
-          className="pt-2.5"
+          className={cn('pt-2.5', openKey && 'search-reading')}
           // A search that led somewhere is one to offer again.
           onClickCapture={e => { if ((e.target as HTMLElement).closest?.('[data-result]')) remember() }}
         >
@@ -727,6 +750,7 @@ export default function Search() {
                   selection={facets}
                   onToggle={(facet, value) => update({ facets: toggleFacet(facets, facet, value) })}
                   facets={facets.concept.size > 0 ? QUESTION_FACETS_WITH_CONCEPT : QUESTION_FACETS_SHOWN}
+                  attempts={attemptLookup}
                 />
               </div>
               {questionsLoading ? (
@@ -756,12 +780,13 @@ export default function Search() {
               <>
                 <button
                   type="button"
-                  onClick={() => setPicked(new Set())}
+                  data-sound="untickAll"
+                onClick={() => setPicked(new Set())}
                   className={cn('h-[58px] shrink-0 rounded-full border-[1.5px] border-foreground px-5 text-base font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
                 >
                   Clear
                 </button>
-                <Button size="main" data-sound="begin" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
+                <Button size="main" data-sound="cardsBanded" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
                   <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                   <span className="truncate">Practice {pickedList.length} picked</span>
                 </Button>
@@ -775,7 +800,7 @@ export default function Search() {
                     onChange={setChosenCount}
                   />
                 )}
-                <Button size="main" data-sound="begin" onClick={() => startPractice(drawIds(results.questions, count))} className="min-w-0 flex-1 rounded-full">
+                <Button size="main" data-sound={count < found ? 'diceDraw' : 'begin'} onClick={() => startPractice(drawIds(results.questions, count))} className="min-w-0 flex-1 rounded-full">
                   <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                   <span className="truncate">
                     {found === 1
@@ -824,8 +849,12 @@ function Section({
   )
 }
 
-/** The row being read in the reader, marked like the exam page's open pill. */
-const OPEN_ROW = 'bg-foreground/10'
+/**
+ * The row being read in the reader: shaded and outlined, while every other
+ * result is dimmed (`.search-reading` in index.css), so the eye finds it above
+ * the reader at once.
+ */
+const OPEN_ROW = 'bg-foreground/15 shadow-[inset_0_0_0_1.5px_hsl(var(--foreground))]'
 /** Kept clear of the reader below it when scrolled into sight. */
 const OPEN_SCROLL = { scrollMarginBottom: 'calc(var(--concept-split-height, 0px) + 1rem)' }
 
@@ -844,7 +873,7 @@ function ConceptRow({ result, query, level, open, onOpen }: {
   open: boolean
   onOpen: () => void
 }) {
-  const place = conceptPlaceLine(result)
+  const mark = conceptExamMark(result)
   const inPlan = useInTodaysPlan()
   const ref = pathToEntryRef(result.item.path) ?? { kind: 'concept' as const, name: result.item.name }
   const href = result.place
@@ -863,12 +892,11 @@ function ConceptRow({ result, query, level, open, onOpen }: {
         className={cn('-mx-2 flex min-h-14 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors', open && OPEN_ROW, ROW_FOCUS, ROW_SCROLL)}
       >
         <LevelSquare state={level} size="sm" today={inPlan(result.item.name)} />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[16px] font-semibold leading-snug">
-            {highlightMatch(result.item.title ?? result.item.name, query, INK_MARK)}
-          </span>
-          {place && <span className="truncate text-[14px] leading-snug">{place}</span>}
+        <span className="min-w-0 flex-1 text-[16px] font-semibold leading-snug">
+          {highlightMatch(result.item.title ?? result.item.name, query, INK_MARK)}
+          {mark && <span className="sr-only">, {mark.label}</span>}
         </span>
+        {mark && <ExamLogo examKey={mark.key} size="xs" />}
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </Link>
     </li>
@@ -884,6 +912,7 @@ function ExamRow({ result, query }: { result: ExamResult; query: string }) {
         to={wikiRoute({ kind: 'exam', name: item.name })}
         state={FROM_SEARCH}
         data-result
+        data-sound="resultPull"
         className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}
       >
         <GraduationCap className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
@@ -939,7 +968,7 @@ function ToolRow({ result, query }: { result: ToolResult; query: string }) {
   const { tool } = result
   return (
     <li className={ROW_RULE} data-flip={`tool:${tool.id}`}>
-      <Link to={tool.path} data-result className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+      <Link to={tool.path} data-result data-sound="resultPull" className={cn('flex min-h-14 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
         <Calculator className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">{highlightMatch(tool.name, query, INK_MARK)}</span>
@@ -957,7 +986,7 @@ function PageRow({ page, query }: { page: AppPage; query: string }) {
   const where = place && place !== page.label ? place : null
   return (
     <li className={ROW_RULE} data-flip={`page:${page.to}`}>
-      <Link to={page.to} data-result className={cn('flex min-h-12 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
+      <Link to={page.to} data-result data-sound="resultPull" className={cn('flex min-h-12 items-center gap-3 rounded-lg py-1.5', ROW_FOCUS, ROW_SCROLL)}>
         <LayoutGrid className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[16px] font-semibold leading-snug">{highlightMatch(page.label, query, INK_MARK)}</span>

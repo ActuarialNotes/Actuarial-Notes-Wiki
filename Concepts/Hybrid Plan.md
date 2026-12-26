@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:c54312f8a3041cf45e44e69098d8715a559719d70899c25b7d5b9298a723b47d
-  sources: []
+  sources:
+    - "National Institute on Retirement Security, The Hybrid Handbook, pp. 14-20, sha256:83f74d85e1eb3b7c1f1b4f3fd1bff7bdf981161cb198dfd804a5bc215123b325 — https://www.nirsonline.org/wp-content/uploads/2021/05/Hybrid-Handbook-F8-1.pdf"
+    - "U.S. Code, 26 U.S.C. §411, (b)(5)(B), market rate of return, sha256:0bc6d7bde4d31f70b57181a337eaea6aed64295706ac19d12fab04c582577ed7 — https://www.law.cornell.edu/uscode/text/26/411"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hybrid Plan.md

@@ -1,0 +1,48 @@
+{
+ "q1a": {
+  "source_sha256": "1b18dc547901327549f23336d8eab3946f98758643f628d7976119c0e7565a65",
+  "reviewed": false,
+  "errors": [
+   "The last row (month 120) sets the hedge to zero. At maturity the insurer owes the guarantee less the fund, 549.54 − 487.95 = 61.58 for each unit, so the sum of the hedge is 61.58. The hedge before rebalancing is also 61.58, so the hedging error in month 120 is about 0, not −61.58. Months 0 to 119 are right."
+  ]
+ },
+ "q1b": {
+  "source_sha256": "9b0514b969729b1c41558d841a871752b0e4adbafffc74c995a507f6cbf24ab1",
+  "reviewed": false,
+  "errors": [
+   "The total includes the wrong hedging error of −61.58 in month 120. With an error of 0 in that month, the present value of the hedging errors is 235.55 for each unit, or about 235.5 million dollars, instead of 194.27."
+  ]
+ },
+ "q2b": {
+  "source_sha256": "b29b22ba5dd4179f4723936cdd1f49d3129f39ea48ca6b3516d07aaa5109a149",
+  "reviewed": false,
+  "errors": [
+   "Full credibility needs 7,373 claims, and no cell has more than 465, so none of the credibility factors is 100%. The factor is $\\sqrt{\\text{claims}/7{,}373}$. For products A, B, C and D it is 8.2%, 8.8%, 9.5% and 10.5% (preferred / non-smoker), 11.4%, 10.0%, 11.0% and 11.6% (preferred / smoker), 11.4%, 10.1%, 11.3% and 11.6% (standard / non-smoker), and 25.1%, 22.0%, 23.4% and 21.8% (standard / smoker).",
+   "The weighted mortality ratios in (i) are therefore the company's own ratios. The right ones are 42.8%, 60.3%, 61.9% and 65.2% (preferred / non-smoker), 63.2%, 76.6%, 78.2% and 75.8% (preferred / smoker), 50.8%, 68.0%, 69.3% and 72.6% (standard / non-smoker), and 76.7%, 87.1%, 87.5% and 81.3% (standard / smoker).",
+   "The numbers of claims in (ii) change too. They are 132, 122, 166 and 187 (preferred / non-smoker), 356, 282, 381 and 397 (preferred / smoker), 195, 171, 236 and 263 (standard / non-smoker), and 1,024, 1,029, 1,108 and 852 (standard / smoker)."
+  ]
+ },
+ "q3c": {
+  "source_sha256": "2cbdf6d7848564c6a44e9d4b40f02e23da61dc8686b43a17562275811c8a75bc",
+  "reviewed": false,
+  "errors": [
+   "The answer compares the two methods and leaves out the main result: actual mortality is below expected at every age. The ratios in part (a) run from 72% to 81% by number of lives and from 66% to 72% by amount.",
+   "The ratio by amount is only slightly lower at first. The gap is 1.4 percentage points at age 55 and 15.6 at age 65. By number of lives, the ratio rises from 72.0% to 81.3% between those ages. By amount, it is 70.6% at age 55, 72.2% at age 60 and 65.7% at age 65. The average benefit paid on death falls from \\$1,225 to \\$1,050, which holds the ratio by amount down."
+  ]
+ },
+ "q5d": {
+  "source_sha256": "f108e9113cd701a944d3ec022692a008c90a56cde969d352ddb2b7074f3dfcc7",
+  "reviewed": false,
+  "errors": [
+   "Product C isn't lowest on every metric except MCEV. Its IRR of 11.65% is above product A's 11.52%."
+  ]
+ },
+ "q6d": {
+  "source_sha256": "d90e27f50ff21f005d4e71245b322ca9d341d4bcbc594b3899aabc6e4b4343a9",
+  "reviewed": false,
+  "errors": [
+   "The answer leaves out the recommendation that part (ii) asks for. It doesn't choose a method.",
+   "In (i), the second term of the experience premium method is described the wrong way. It is the gross premium, or a stand-in for it, less the experience premium. The experience premium is itself calculated with experience mortality and expenses and a conservatively low interest rate."
+  ]
+ }
+}

@@ -10,6 +10,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
 import { revealProps } from '@/lib/doneReveal'
+import { playSound } from '@/lib/soundEngine'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
 import type { PlanShare } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
@@ -129,9 +130,14 @@ export function WeekRow({
         data-testid="today-week"
         onScroll={e => {
           const el = e.currentTarget
-          if (el.clientWidth > 0) setShown(Math.round(el.scrollLeft / el.clientWidth))
+          if (el.clientWidth <= 0) return
+          // A week settling into view is a desk calendar's page flipped
+          // (`weekFlip`); the arrows stay silent and let the flip speak.
+          const next = Math.round(el.scrollLeft / el.clientWidth)
+          if (next !== shown) playSound('weekFlip')
+          setShown(next)
         }}
-        className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:w-[340px] lg:flex-none [&::-webkit-scrollbar]:hidden"
+        className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {weeks.map((week, w) => (
           <div key={week[0].day} className="flex w-full shrink-0 snap-start justify-between overflow-hidden px-2.5 py-1.5" data-week={week[0].day}>
@@ -158,6 +164,7 @@ export function WeekRow({
                   type="button"
                   onClick={() => onSelect(d.day)}
                   aria-pressed={d.day === selected}
+                  data-sound="dayPick"
                   aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}${isExam ? ', exam day' : ''}${isReady ? ', ready by' : ''}`}
                   title={isExam ? 'Exam day' : isReady ? 'Ready by' : undefined}
                   data-vacation={off ? '' : undefined}
@@ -223,6 +230,7 @@ function WeekStep({ label, disabled, onClick, children }: { label: string; disab
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
+      data-sound="none"
       className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-30 disabled:hover:bg-transparent"
     >
       {children}
@@ -335,7 +343,7 @@ export function SyllabusTile({
 }
 
 export function AnalyticsTile({
-  onOpen, accuracyPct, days, chart,
+  onOpen, accuracyPct, days, peek,
 }: {
   /** Opens the Analytics overlay. */
   onOpen: () => void
@@ -343,8 +351,8 @@ export function AnalyticsTile({
   accuracyPct: number | null
   /** The span the figure covers, in days. */
   days: number
-  /** The tile's small chart; drawn only when there are answers. */
-  chart?: ReactNode
+  /** The figure and the answers as dots, drawn once the answers are read. */
+  peek?: ReactNode
 }) {
   return (
     <button
@@ -356,10 +364,12 @@ export function AnalyticsTile({
       className={TILE}
     >
       <TileHead>Analytics</TileHead>
-      <span className="text-2xl font-bold leading-none tabular-nums">{accuracyPct !== null ? `${accuracyPct}%` : '–'}</span>
-      {accuracyPct !== null && chart
-        ? chart
-        : <span aria-hidden="true" className="flex h-4 items-end"><span className="h-0.5 flex-1 bg-border" /></span>}
+      {peek ?? (
+        <>
+          <span className="text-2xl font-bold leading-none">–</span>
+          <span aria-hidden="true" className="flex h-4 items-end"><span className="h-0.5 flex-1 bg-border" /></span>
+        </>
+      )}
     </button>
   )
 }
@@ -453,7 +463,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
         </span>
         <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Priority study area</span>
-          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practise on it.</span>
+          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practice on it.</span>
           <span aria-hidden="true" className="flex flex-col gap-2.5">
             {[100, 72, 54].map(w => (
               <span key={w} className="h-2.5 rounded-[5px] bg-border" style={{ width: `${w}%` }} />

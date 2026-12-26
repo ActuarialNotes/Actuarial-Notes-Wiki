@@ -62,19 +62,18 @@ test.describe('tools', () => {
     await card.getByLabel('Latest, row 1').fill('1700')
     await expect(card.getByRole('alert')).toHaveCount(0)
 
-    await card.getByText('Show working').click()
-    await expect(card.getByText('% unreported, 2023')).toBeVisible()
-
-    // The menu says what the tool was tested against: Friedland's Chapter 9 exhibit.
+    // The working is in the More sheet, with what the tool was tested against: Friedland's Chapter 9 exhibit.
     await page.getByRole('button', { name: 'More', exact: true }).click()
+    const sheet = page.getByTestId('tool-more-sheet')
+    await sheet.getByText('Show working').click()
+    await expect(sheet.getByText('% unreported, 2023')).toBeVisible()
     await expect(page.getByText('Tested against', { exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: /Friedland \(2010\), Ch\. 9, Exhibit I, Sheet 1, p\. 162/ })).toBeVisible()
   })
 
   test('sends age-to-age averages on to Development to Ultimate', async ({ page }) => {
     await page.goto('/tools/age-to-age-factors')
-    await page.getByRole('button', { name: 'More', exact: true }).click()
-    await page.getByRole('menuitem', { name: 'Send to Development to Ultimate' }).click()
+    await page.getByRole('button', { name: 'Use in Development to Ultimate' }).click()
     await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
     // The averages arrive as the selected factors: 12–24 is 1,500 + 1,700 + 1,800 over 1,000 + 1,100 + 1,200.
     await expect(page.getByLabel('Factor to next, row 1')).toHaveValue(factor((1500 + 1700 + 1800) / (1000 + 1100 + 1200)))
@@ -105,6 +104,8 @@ test.describe('tools', () => {
     const before = await latest.textContent()
     await card.getByLabel('Change, row 3').fill('0.10')
     await expect(latest).not.toHaveText(before ?? '')
+    // The factors by year are the full table, folded under the answer.
+    await card.locator('[data-testid="tool-full-table"] summary').click()
     await expect(card.getByRole('columnheader', { name: 'OLF' })).toBeVisible()
   })
 
@@ -143,6 +144,26 @@ test.describe('tools', () => {
       expect(box, slug).not.toBeNull()
       expect(box!.y + box!.height, slug).toBeLessThanOrEqual(844)
     }
+  })
+
+  // The simplified page (docs/tool-template-v4.md): the answer, its picture and one line an input; the rest behind More.
+  test('draws a tool as its answer, picture and inputs, with the rest under More', async ({ page }) => {
+    await page.goto('/tools/limited-expected-value')
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByTestId('tool-answer-label')).toHaveText('Limited')
+    await expect(card.getByTestId('tool-tile').first()).toHaveText('864.66')
+    await expect(card.getByTestId('tool-figure')).toBeVisible()
+    await expect(card.getByRole('slider')).toHaveCount(0)
+    await expect(card.getByText('Show working')).toHaveCount(0)
+    await expect(card.getByText('◆')).toHaveCount(0)
+    await card.getByRole('button', { name: /^Limit: / }).click()
+    await expect(card.getByRole('slider')).toHaveCount(1)
+    await card.getByTestId('tool-more').click()
+    const sheet = page.getByTestId('tool-more-sheet')
+    await expect(sheet.getByTestId('tool-learn-method')).toBeVisible()
+    await expect(sheet.getByText('Show working')).toBeVisible()
+    await expect(sheet.getByRole('button', { name: 'Download .xlsx' })).toBeVisible()
+    await expect(sheet.getByRole('button', { name: 'Start again' })).toBeVisible()
   })
 
   test('draws a figure that follows the inputs, and sets an input when its point is dragged', async ({ page }) => {
@@ -211,8 +232,7 @@ test.describe('tools', () => {
     await page.goto('/tools/age-to-age-factors')
     await page.getByRole('button', { name: 'Select Simple all at every age' }).click()
     await expect(page.getByTestId('selected-factor').first()).toContainText('Simple all')
-    await page.getByRole('button', { name: 'More', exact: true }).click()
-    await page.getByRole('menuitem', { name: 'Send selections to Development to Ultimate' }).click()
+    await page.getByRole('button', { name: 'Use selections in Development to Ultimate' }).click()
     await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
     // 12–24, the simple mean: (1.5 + 1700/1100 + 1.5) / 3.
     const simple = (1.5 + 1700 / 1100 + 1.5) / 3
@@ -227,7 +247,8 @@ test.describe('tools', () => {
     await expect(latest).toHaveText('0.5000')
     await page.reload()
     await expect(latest).toHaveText('0.5000')
-    await card.getByRole('button', { name: 'Reset to the example' }).click()
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    await page.getByTestId('tool-start-again').click()
     await expect(latest).toHaveText('0.4167')
     await card.getByTestId('tool-undo-reset').click()
     await expect(latest).toHaveText('0.5000')
@@ -301,16 +322,20 @@ test.describe('tools', () => {
     // Nothing feeds it; the answer leads with the total, the published total under the bar.
     await expect(card.getByTestId('tool-takes-from')).toHaveCount(0)
     await expect(card.getByTestId('tool-tile').first()).toHaveText('28.08%')
-    await expect(card.getByTestId('tool-comparison')).toContainText('27.8%')
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('tool-comparison')).toContainText('27.8%')
+    await page.keyboard.press('Escape')
+    // Two tools take its result: a row each.
     const gives = card.getByTestId('tool-gives-to')
-    // Two tools: listed open, each with what it would receive.
-    await expect(gives.getByTestId('carried-value').first()).toContainText('F 11.03%')
-    await gives.getByRole('button', { name: 'Open Permissible Loss Ratio' }).click()
+    await expect(gives.getByRole('button')).toHaveCount(2)
+    await gives.getByRole('button', { name: 'Use in Permissible Loss Ratio' }).click()
     await expect(page).toHaveURL(/\/tools\/permissible-loss-ratio\?from=expense-ratios#input=/)
 
     const plr = page.getByTestId('tool-card')
     await expect(page.getByTestId('tool-breadcrumb')).toContainText('Expense Ratios')
-    await expect(plr.getByTestId('tool-takes-from')).toContainText('Expense Ratios')
+    await plr.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('tool-takes-from')).toContainText('Expense Ratios')
+    await page.keyboard.press('Escape')
     const fixed = plr.locator('[data-field="fixed"]')
     await expect(fixed.locator('[data-source="linked"]')).toContainText('Expense Ratios')
     await expect(fixed.locator('[data-linked]')).toBeVisible()
@@ -328,7 +353,7 @@ test.describe('tools', () => {
     await expect(card.getByTestId('tool-tile').first()).toHaveText('1.0767')
     // The three tools are alternatives for the one annual trend: offered on that row, not above the card.
     await expect(card.getByTestId('tool-takes-from')).toHaveCount(0)
-    await expect(card.getByTestId('judgment-legend')).toBeVisible()
+    await expect(card.getByTestId('judgment-legend')).toHaveCount(0)
     await expect(card.locator('[data-source="default"]')).toHaveCount(0)
     await card.getByRole('button', { name: /^Annual trend:/ }).click()
     await expect(card.getByTestId('take-from').getByRole('button')).toHaveCount(3)
@@ -393,7 +418,7 @@ test.describe('tools', () => {
 
     // Its lines go on to MCT Ratio as filed values, and the filing's own ratio sits under the answer.
     await expect(card.getByTestId('tool-gives-to')).toContainText('MCT Ratio')
-    await card.getByTestId('tool-gives-to').click()
+    await card.getByRole('button', { name: 'Use in MCT Ratio' }).click()
     await expect(page).toHaveURL(/\/tools\/mct-ratio(\?[^#]*)?#input=/)
     const mct = page.getByTestId('tool-card')
     await expect(mct.getByTestId('tool-tile').first()).toHaveText('191.75%')
@@ -402,12 +427,13 @@ test.describe('tools', () => {
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
-  // The Ledger template (docs/tool-template-v3.md).
   test('solves Bond Price for its yield, the price becoming an input', async ({ page }) => {
     await page.goto('/tools/bond-price')
     const card = page.getByTestId('tool-card')
     await expect(card.getByTestId('tool-tile').first()).toHaveText('1,077.95')
-    await card.getByTestId('tool-solve-for').getByRole('radio', { name: 'Yield' }).click()
+    // The input that becomes the answer offers it, on its own row.
+    await card.getByRole('button', { name: /^Yield, convertible m-thly: / }).click()
+    await card.getByTestId('tool-solve-for').click()
     await expect(card.getByTestId('tool-tile').first()).toHaveText('5.35%')
     await expect(card.locator('[data-field="price"]')).toBeVisible()
     await expect(card.locator('[data-field="yield"]')).toHaveCount(0)
@@ -419,26 +445,32 @@ test.describe('tools', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/tools/bornhuetter-ferguson')
     const card = page.getByTestId('tool-card')
-    await expect(card.getByTestId('tool-chain')).toContainText('Development to Ultimate')
-    await expect(card.getByTestId('grid-formulas')).toContainText('(4) Ultimate = (1) Latest + (5) IBNR')
+    await expect(card.getByTestId('grid-formulas')).toHaveCount(0)
     const more = card.getByTestId('grid-more-columns')
     await expect(more).toContainText('more column')
     // The claims choice comes before the grid it changes the meaning of.
     const claims = (await card.locator('[data-field="basis"]').boundingBox())!
-    const grid = (await card.getByTestId('grid-formulas').boundingBox())!
+    const grid = (await card.locator('[data-field="rows"]').boundingBox())!
     expect(claims.y).toBeLessThan(grid.y)
+    // Its place in the chain is in the More sheet.
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('tool-chain')).toContainText('Development to Ultimate')
   })
 
-  test('asks Insurer Return its question first, and sets capital against the minimum', async ({ page }) => {
+  test('leads Insurer Return with its answer, sets capital against the minimum and folds the return', async ({ page }) => {
     await page.goto('/data-sources/insurer-return')
     const card = page.getByTestId('tool-card')
-    await expect(card.getByTestId('tool-data-source')).toContainText('Open Government Licence')
+    // A Data Source is drawn like every tool: the answer, then what it was asked.
     const insurer = (await card.locator('[data-field="insurer"]').boundingBox())!
     const answer = (await card.getByTestId('tool-answer').boundingBox())!
-    expect(insurer.y).toBeLessThan(answer.y)
+    expect(answer.y).toBeLessThan(insurer.y)
     await expect(card.getByTestId('tool-capital')).toContainText('minimum required (line 130)')
+    await card.getByTestId('tool-full-table').locator('summary').click()
     await expect(card.locator('[data-marked]')).toContainText('140')
     await expect(card.getByTestId('result-fold')).toContainText('All')
+    // Who publishes the filings, and under which licence, is in the More sheet.
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('dataset-sources')).toContainText('Open Government Licence')
   })
 
   // The Ledger's second pass (docs/tool-template-v3.md §7.1).
@@ -455,7 +487,7 @@ test.describe('tools', () => {
     await expect(page.getByTestId('selected-factor').first()).toContainText('Simple all')
     await page.getByRole('button', { name: 'More', exact: true }).click()
     const link = await page.evaluate(async () => {
-      const items = [...document.querySelectorAll('[role="menuitem"]')] as HTMLElement[]
+      const items = [...document.querySelectorAll('[data-testid="tool-more-sheet"] button')] as HTMLElement[]
       items.find(el => el.textContent?.includes('Copy link'))?.click()
       await new Promise(r => setTimeout(r, 200))
       return navigator.clipboard.readText().catch(() => null)
@@ -471,12 +503,14 @@ test.describe('tools', () => {
     await page.goto('/tools/annuity')
     const card = page.getByTestId('tool-card')
     await expect(card.getByTestId('tool-tile').first()).toHaveText('772.17')
-    await card.getByTestId('tool-solve-for').getByRole('radio', { name: 'Periods' }).click()
+    await card.getByRole('button', { name: /^Periods: / }).click()
+    await card.getByTestId('tool-solve-for').click()
     await expect(card.getByTestId('tool-tile').first()).toHaveText('10')
     await expect(card.locator('[data-field="pv"]')).toBeVisible()
     await expect(card.locator('[data-field="n"]')).toHaveCount(0)
     await page.goto('/tools/loan-schedule')
-    await page.getByTestId('tool-solve-for').getByRole('radio', { name: 'Balance' }).click()
+    // No input stands for the balance, so it is a row of its own.
+    await page.getByRole('button', { name: 'Solve for balance instead' }).click()
     await expect(page.getByTestId('tool-tile').first()).toHaveText('0.00')
   })
 
@@ -486,10 +520,8 @@ test.describe('tools', () => {
     await cl.getByLabel('Latest, row 4').fill('1400')
     await cl.getByLabel('Latest, row 4').blur()
     await page.goto('/tools/development-to-ultimate')
-    // Four tools take its CDFs: listed folded, opened by the line.
-    const gives = page.getByTestId('tool-gives-to')
-    await gives.getByRole('button', { name: /Gives to/ }).click()
-    await gives.getByRole('button', { name: 'Open Chain Ladder' }).click()
+    // Four tools take its CDFs: a row each.
+    await page.getByTestId('tool-gives-to').getByRole('button', { name: 'Use in Chain Ladder' }).click()
     await expect(page).toHaveURL(/\/tools\/chain-ladder\?from=development-to-ultimate#input=/)
     await expect(page.getByLabel('Latest, row 4')).toHaveValue('1,400')
     await expect(page.getByLabel('CDF, row 4')).toHaveValue('1.6995')
@@ -497,6 +529,7 @@ test.describe('tools', () => {
 
   test('draws the ratemaking chain on Permissible Loss Ratio', async ({ page }) => {
     await page.goto('/tools/permissible-loss-ratio')
+    await page.getByRole('button', { name: 'More', exact: true }).click()
     await expect(page.getByTestId('tool-chain')).toContainText('Expense Ratios')
   })
 
@@ -504,6 +537,23 @@ test.describe('tools', () => {
     await page.goto('/tools?area=credibility')
     await expect(page.getByTestId('tool-area')).toHaveCount(1)
     await expect(page.getByTestId('tool-row')).toHaveCount(3)
+  })
+
+  test('leads up the breadcrumb without a loop, and unfolds it on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/tools')
+    await page.goto('/tools/present-value')
+    const crumbs = page.getByTestId('tool-breadcrumb')
+    // On a phone the first step folds into "…", which shows the whole path.
+    await expect(crumbs.getByRole('link', { name: 'Tools', exact: true })).toBeHidden()
+    await crumbs.getByTestId('tool-breadcrumb-more').click()
+    await expect(crumbs.getByRole('link', { name: 'Tools', exact: true })).toBeVisible()
+    // The area replaces the tool's page, so its back arrow leads on, not back to the tool.
+    await crumbs.getByRole('link', { name: 'Financial mathematics' }).click()
+    await expect(page).toHaveURL(/\/tools\?area=finance/)
+    await expect(page.getByTestId('tool-area-filter')).toBeVisible()
+    await page.getByTestId('tools-back').click()
+    await expect(page).not.toHaveURL(/present-value/)
   })
 })
 
@@ -536,26 +586,18 @@ test.describe('tools, in Apply', () => {
     await expect(page).toHaveURL(/\/apply$/)
   })
 
-  test('outlines the answer, leads to the method with the reader\'s level, and ends in Practice', async ({ page }) => {
+  test('leads to the method with the reader\'s level from More, and ends in Practice', async ({ page }) => {
     await page.goto('/tools/loss-ratio-method')
     const card = page.getByTestId('tool-card')
-    // An outline in the text colour, with nothing filled behind the answer.
-    const look = await card.getByTestId('tool-answer').evaluate(el => {
-      const cs = getComputedStyle(el)
-      return { fill: cs.backgroundColor, edge: cs.borderTopWidth }
-    })
-    expect(look.fill).toBe('rgba(0, 0, 0, 0)')
-    expect(look.edge).not.toBe('0px')
-
-    const learn = card.getByTestId('tool-learn-method')
-    await expect(learn).toContainText('Learn the method')
-    await expect(learn.getByRole('img', { name: 'New' })).toBeVisible()
-
     // The one filled button: a quiz on the tool's concept.
     const practice = page.getByTestId('practice-button')
     await expect(practice).toContainText(/Practice\s*\d+ questions/, { timeout: 30_000 })
     await expect(practice).toHaveAttribute('href', /concept=Loss(\+|%20)Ratio(\+|%20)Method/)
 
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    const learn = page.getByTestId('tool-learn-method')
+    await expect(learn).toContainText('Learn the method')
+    await expect(learn.getByRole('img', { name: 'New' })).toBeVisible()
     await learn.click()
     await expect(page.locator('.concept-popup-aside')).toContainText('Loss Ratio Method')
   })

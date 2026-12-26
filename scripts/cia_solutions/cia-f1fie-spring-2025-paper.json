@@ -1,0 +1,73 @@
+{
+ "q1b": {
+  "reviewed": false,
+  "solver": "f1fie_2025_q1b",
+  "md": "In the Merton model the issuer defaults when its assets are worth less than the face value of the debt at maturity. With assets $V$, face value $F$, volatility $\\sigma$, risk-free rate $r$ and $T = 1$:\n\n$$d_1 = \\frac{{\\ln(V/F) + r + \\sigma^2/2}}{{\\sigma}}, \\qquad d_2 = d_1 - \\sigma$$\n\n- **EAD** is the face value $F$, which is all owed at the end of the year.\n- **PD** is $N(-d_2)$, the risk-neutral probability that $V$ ends below $F$.\n- **LGD** is $1 - \\dfrac{{V e^{{r}} N(-d_1)}}{{F\\,N(-d_2)}}$, one minus the average share recovered when there is a default.\n- **EL** is EAD × PD × LGD.\n\n{table}\n\nFor Issuer A, $d_1 = {a_d1:.4f}$ and $d_2 = {a_d2:.4f}$, so PD is $N(-{a_d2:.4f}) = {a_pd:.4f}$. In default the bondholders recover {a_rec_amt:.2f} of the {a_k:g} owed on average, so LGD is {a_lgd:.4f} and EL is {a_k:g} × {a_pd:.4f} × {a_lgd:.4f} = {a_el:.3f} million.\n\nThe expected losses add up to {total:.2f} million. They are losses at the end of the year. Discounting one for a year gives today's value of the put option on the issuer's assets, which is {a_pv:.3f} million for Issuer A. The PDs are risk-neutral because the assets grow at the risk-free rate. A real-world PD would use the assets' expected return instead."
+ },
+ "q1c": {
+  "reviewed": false,
+  "md": "**Use the copula approach.** The capital requirement depends on the tail of the total loss, up to the 99.9% level, and a correlation coefficient doesn't describe the tail.\n\n- **What the correlation approach assumes.** It combines the stand-alone capital of each bond with a correlation matrix, as if the losses were jointly normal (or another elliptical distribution). Only then do the correlations and the stand-alone figures determine the VaR of the total.\n- **Why that doesn't fit here.** A bond either pays in full or loses part of its face value, so its loss is zero in most outcomes and large in a few. These losses are far from normal. Two portfolios with the same loss distribution for each bond and the same correlations can have different VaRs at 99.9%.\n- **What a copula adds.** It keeps each bond's own PD and loss distribution, and joins them with a separate model of dependence. Simulating from it gives the full distribution of the portfolio's loss, so the VaR and the conditional tail expectation can be read at all four levels from the same run.\n- **Which copula.** Defaults cluster in a recession, so the model needs tail dependence. A Gaussian copula has none when the correlation is below 1: far enough into the tail, defaults become almost independent. A Student's $t$ copula has tail dependence and gives more capital at the 99% and 99.9% levels.\n\nThe copula approach needs more work and more judgment. There is little data on joint defaults, so the choice of copula and its parameters can't be tested well, and it needs a large number of simulations at 99.9%. FIE Life should test other copulas and stronger dependence. The correlation approach is quicker and easier to explain, and can be kept as a check on the result.",
+  "sources": [
+   {
+    "title": "Embrechts, McNeil and Straumann, Correlation and Dependency in Risk Management: Properties and Pitfalls",
+    "url": "https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf",
+    "locator": "sections 2, 4.4 and 5"
+   }
+  ]
+ },
+ "q2b": {
+  "reviewed": false,
+  "md": "The CDS-bond basis is the CDS spread minus the bond's spread over the risk-free rate, for the same issuer and maturity.\n\n**In theory it is zero.** Both spreads pay for the same risk, a default by Issuer A. An investor who buys the bond and buys protection on it holds a position free of default risk, which should earn the risk-free rate. If the two spreads differed, there would be a profit to make:\n\n- **Negative basis** (CDS spread below the bond spread): buy the bond and buy protection. The bond's spread is more than the cost of the protection.\n- **Positive basis** (CDS spread above the bond spread): sell the bond short and sell protection.\n\nThese trades push the two spreads together.\n\n**In practice the basis is rarely exactly zero.** The bond has to be paid for or financed, while a CDS needs little cash apart from margin. The protection seller may fail. The bond may be hard to sell, or hard to borrow for a short sale. The buyer of protection may also have a choice of which bond to deliver after a default, which raises the CDS spread. When funding is expensive or capital is scarce, arbitrageurs do less and the basis can stay away from zero for a long time.\n\nFor HIJ Life, a negative basis means that protection costs less than the spread the bond earns, so the hedged bond still earns more than the risk-free rate before funding costs.",
+  "sources": [
+   {
+    "title": "Boyarchenko, Gupta, Steele and Yen, Trends in Credit Market Arbitrage, Federal Reserve Bank of New York Staff Report 784",
+    "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf",
+    "locator": "section 2.1"
+   }
+  ]
+ },
+ "q2d": {
+  "reviewed": false,
+  "solver": "f1fie_2025_q2d",
+  "md": "The cross-section approach multiplies the global factor by one factor for each feature of the bond. Issuer A is now rated BB, is a materials company in North America (Canada), and the bond is senior:\n\n$${g:.3f}\\% \\times {bb:.3f} \\times {mat:.3f} \\times {na:.3f} \\times {sen:.3f} = {proxy:.3f}\\%$$\n\n**The proxy CDS spread is {proxy:.2f}%**.\n\n- It is {gap_bp:.0f} basis points above the bond spread of {bond:.2f}%, so the implied CDS-bond basis is slightly positive. Protection would cost a little more than the spread the bond earns.\n- The two are close, which suggests that the bond market has already priced in the downgrade. With the BBB factor the proxy would have been {old:.2f}%, so the downgrade multiplies it by {jump:.2f}.\n- The proxy is an average for issuers of this kind. It doesn't reflect what is particular to Issuer A, such as its exposure to tariffs or its strong balance sheet, so a dealer's quote could be higher or lower.",
+  "sources": [
+   {
+    "title": "ISDA and AFME, response to the EBA consultation on proxy spreads for credit valuation adjustment",
+    "url": "https://www.isda.org/a/HEiDE/industry-response-eba-cva-rts.pdf",
+    "locator": "appendix 2, the cross-section method"
+   }
+  ]
+ },
+ "q10c": {
+  "reviewed": false,
+  "solver": "f1fie_2025_q10c",
+  "md": "Match the bond's sensitivity to the short rate, the factor that moves every price in the Vasicek model. A zero-coupon bond $Z = e^{{A - Br}}$ has a spot rate duration of $B(0,T)$. The duration of a coupon bond is the average of the $B(0,T)$ values, weighted by the present value of each cash flow:\n\n$$D = \\frac{{\\sum CF_T\\,Z(0,T)\\,B(0,T)}}{{\\sum CF_T\\,Z(0,T)}}$$\n\nWith the recalculated values of part a and the bond value of {price:.2f} million from part b, $D = {d:.2f}$.\n\n**Small Bank should short {pick}**, whose duration is {pick_d:.2f}. The value to short is {price:.2f} × {d:.4f} / {pick_d:.2f} = {short:.2f} million, about the value of the bond it holds. If the short rate rises by one basis point, the bond loses about {move:.4f} million and the short position gains the same amount.\n\nThe hedge works for small moves in the short rate. It has to be rebalanced as time passes and rates change, and it doesn't cover changes in the shape of the curve that the one-factor model leaves out. The Macaulay duration is not the right measure here, because it assumes that all yields move by the same amount, while mean reversion makes long yields move less."
+ },
+ "q11a": {
+  "reviewed": false,
+  "md": "None of the four statements is fully correct.\n\n1. **Partly correct.** The dollar amount of a TIPS coupon does vary and a Treasury bond's doesn't. But the coupon rate of a TIPS is fixed. The main difference is the principal: it is adjusted for the CPI, and the coupon varies because the fixed rate is applied to the adjusted principal.\n2. **Incorrect.** This describes the *real* yield, which is the growth in purchasing power from holding the TIPS to maturity. The nominal yield is the growth in dollars and includes inflation. Roughly, (1 + nominal yield) = (1 + real yield) × (1 + inflation).\n3. **Incorrect.** The first sentence is right: principal and coupons rise with the CPI. The second is wrong. TIPS are issued for up to 30 years, so they suit long-term goals that grow with prices, such as indexed pensions or benefits. A holder to maturity knows the real return on the bond, apart from the rate at which the coupons are reinvested. The company should check that its own liabilities follow the U.S. CPI, which TIPS track.\n4. **Partly correct.** If the CPI falls below its base, the adjusted principal falls below the original amount and the coupons fall with it. At maturity, though, the holder is paid the higher of the adjusted principal and the original principal. Deflation can't reduce the final payment below the original amount.",
+  "sources": [
+   {
+    "title": "TreasuryDirect, Treasury Inflation-Protected Securities (TIPS)",
+    "url": "https://www.treasurydirect.gov/marketable-securities/tips/",
+    "locator": "terms of 5, 10 or 30 years; how TIPS protects you against inflation"
+   }
+  ]
+ },
+ "q11d": {
+  "reviewed": false,
+  "solver": "f1fie_2025_q11d",
+  "md": "The TIPS is bought at its principal of \\${face:,.0f}, so its real yield is its coupon rate. Every nominal cash flow is the real one grown at the inflation rate, so\n\n$$1 + \\text{{nominal yield}} = {real:.3f} \\times {infl:.2f} = {check:.3f}$$\n\n**The realized nominal yield is {y:.2f}%.** This is the rate at which the ten nominal cash flows, ending with {last:,.2f}, have a present value of \\${face:,.0f}. Adding the two rates gives {simple:.1f}%, a close approximation that leaves out their product of {cross:.1f}%.\n\nThe yield assumes that the TIPS is held to maturity, that inflation is the same every year, and that coupons are reinvested at the same yield."
+ },
+ "q12a": {
+  "reviewed": false,
+  "md": "**A similarity.** Both are one-factor models with a closed formula for the price of a zero-coupon bond, of the form $Z(0,T) = e^{A(0,T) - B(0,T)\\,r_0}$. Prices of coupon bonds, and the estimates of the parameters, can therefore be calculated without simulation. In both, the drift pulls the rate back to its long-term mean.\n\n**A difference.** The volatility term. In the Vasicek model it is the constant $\\sigma$, whatever the level of the rate. In the CIR model it is $\\sqrt{\\alpha r_t}$, which shrinks as the rate falls. As a result:\n\n- The Vasicek rate is normally distributed and can become negative.\n- The CIR rate can't become negative, and it stays strictly positive when $2\\gamma\\bar{r} \\ge \\alpha$.",
+  "sources": [
+   {
+    "title": "Privault, Short Rates and Bond Pricing (lecture notes)",
+    "url": "https://personal.ntu.edu.sg/nprivault/MA5182/short-rates-bond-pricing.pdf",
+    "locator": "section 17.1, the Vasicek and Cox-Ingersoll-Ross models"
+   }
+  ]
+ }
+}

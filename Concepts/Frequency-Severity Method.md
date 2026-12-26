@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:644845bc333e59e33e5b1f124a0dcdbfae995e7a39c7c2078f6e1a456520bcac
+  content_hash: sha256:308d548f37c715452e20c61568f6682ae23bb9ca1408ca7c31d4edc58fe71306
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.11 Frequency-Severity Techniques, PDF pp.200-203, 207-218 (printed 194-197, 201-212): Approach #2 (pp.202-204), disposal rate technique (pp.205-211), footnote 67 (p.211), When the Techniques Work (p.212), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 1
@@ -23,11 +23,14 @@ The **Frequency-Severity Method** is a family of reserving techniques that estim
 
 Strictly, [[Frequency|frequency]] is claims per unit of exposure, but the name is also used for counts times severity with no exposure in it. The techniques are used for all lines, more often for [[Long Tail Lines|long-tail lines]], whose development factors are unstable for the recent years and whose severities are not known for a long time. Friedland gives three approaches, below. Separating the two components also shows whether a change comes from the rate at which claims are reported and settled or from their average value.
 
-> [!example]- An accident year has 400 reported claims and $\$3{,}200{,}000$ of reported claims at 24 months. Its count CDF is 1.25 and its severity CDF is 1.30. What are its ultimate claims and IBNR? {Example}
-> - The ultimate claim counts are $400 \times 1.25 = 500$.
-> - The reported severity is $3{,}200{,}000/400 = \$8{,}000$, so the ultimate severity is $8{,}000 \times 1.30 = \$10{,}400$.
-> - The ultimate claims are $500 \times 10{,}400 = \$5{,}200{,}000$.
-> - The IBNR is $5{,}200{,}000 - 3{,}200{,}000 = \$2{,}000{,}000$.
+> [!example]- What are its ultimate claims and IBNR? {Example}
+> An accident year has 400 reported claims and $\$3{,}200{,}000$ of reported claims at 24 months. Its count CDF is 1.25 and its severity CDF is 1.30.
+>
+> > [!answer]-
+> > - The ultimate claim counts are $400 \times 1.25 = 500$.
+> > - The reported severity is $3{,}200{,}000/400 = \$8{,}000$, so the ultimate severity is $8{,}000 \times 1.30 = \$10{,}400$.
+> > - The ultimate claims are $500 \times 10{,}400 = \$5{,}200{,}000$.
+> > - The IBNR is $5{,}200{,}000 - 3{,}200{,}000 = \$2{,}000{,}000$.
 
 ## Development of claim counts and severities
 
@@ -51,11 +54,14 @@ Friedland's Approach #2 projects the most recent accident years, whose developme
 
 Putting premium on the current rate level keeps rate changes out of the frequency, and dividing by an exposure keeps growth in the book out of it. Frequency and severity are selected at the latest year's level and moved back one year at a time. A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation.
 
-> [!example]- At the AY 2024 level the selected frequency is 0.0500 claims per car-year and the selected severity is $\$20{,}000$. Claim count trend is $-1\%$ a year and severity trend is $+5\%$. AY 2024 has 12,000 car-years and AY 2023 has 11,500. What are their ultimate claims? {Example}
-> - AY 2024's ultimate claims are $12{,}000 \times 0.0500 \times 20{,}000 = \$12{,}000{,}000$.
-> - For AY 2023 the frequency is $0.0500/0.99 = 0.05051$, since car-years do not inflate.
-> - Its severity is $20{,}000/1.05 = \$19{,}048$.
-> - AY 2023's ultimate claims are $11{,}500 \times 0.05051 \times 19{,}048 = \$11{,}063{,}011$.
+> [!example]- What are their ultimate claims? {Example}
+> At the AY 2024 level the selected frequency is 0.0500 claims per car-year and the selected severity is $\$20{,}000$. Claim count trend is $-1\%$ a year and severity trend is $+5\%$. AY 2024 has 12,000 car-years and AY 2023 has 11,500.
+>
+> > [!answer]-
+> > - AY 2024's ultimate claims are $12{,}000 \times 0.0500 \times 20{,}000 = \$12{,}000{,}000$.
+> > - For AY 2023 the frequency is $0.0500/0.99 = 0.05051$, since car-years do not inflate.
+> > - Its severity is $20{,}000/1.05 = \$19{,}048$.
+> > - AY 2023's ultimate claims are $11{,}500 \times 0.05051 \times 19{,}048 = \$11{,}063{,}011$.
 
 ## The disposal rate technique
 
@@ -73,11 +79,14 @@ A disposal rate is selected for each age. The claims a year still has to close a
 
 The ultimate claims are the paid claims to date plus the unpaid claims. The technique matches paid dollars to closed counts, so it implicitly assumes no significant partial payments. Where they are material, paid claims on closed claims only, or paid claims over the claims open at the start of the interval, can be used. At the oldest ages, where few claims close and one large claim can dominate, the ages are combined into one tail severity: total trended incremental paid over total incremental closed counts at the selected age and older. The age to combine at depends on where the results become erratic, its influence on the total and the share of claims expected to close beyond it. Because it uses only paid claims and closed counts, the technique is unaffected by a change in case reserve adequacy.
 
-> [!example]- An accident year has 1,000 ultimate claims, and 600 have closed by 24 months, its selected disposal rate. The selected disposal rates are 80% at 36 months, 95% at 48 months and 100% after. The selected incremental severities at its cost level are $\$12{,}000$, $\$18{,}000$ and $\$30{,}000$. What are its unpaid claims? {Example}
-> - From 24 to 36 months, $(0.80 - 0.60) \times 1{,}000 = 200$ claims close.
-> - From 36 to 48 months, $(0.95 - 0.80) \times 1{,}000 = 150$ claims close, and the last 50 close after 48 months.
-> - The unpaid claims are $200 \times 12{,}000 + 150 \times 18{,}000 + 50 \times 30{,}000$.
-> - That is $2{,}400{,}000 + 2{,}700{,}000 + 1{,}500{,}000 = \$6{,}600{,}000$.
+> [!example]- What are its unpaid claims? {Example}
+> An accident year has 1,000 ultimate claims, and 600 have closed by 24 months, its selected disposal rate. The selected disposal rates are 80% at 36 months, 95% at 48 months and 100% after. The selected incremental severities at its cost level are $\$12{,}000$, $\$18{,}000$ and $\$30{,}000$.
+>
+> > [!answer]-
+> > - From 24 to 36 months, $(0.80 - 0.60) \times 1{,}000 = 200$ claims close.
+> > - From 36 to 48 months, $(0.95 - 0.80) \times 1{,}000 = 150$ claims close, and the last 50 close after 48 months.
+> > - The unpaid claims are $200 \times 12{,}000 + 150 \times 18{,}000 + 50 \times 30{,}000$.
+> > - That is $2{,}400{,}000 + 2{,}700{,}000 + 1{,}500{,}000 = \$6{,}600{,}000$.
 
 ## When the techniques work
 

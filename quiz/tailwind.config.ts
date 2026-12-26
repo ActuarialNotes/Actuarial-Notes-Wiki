@@ -92,6 +92,13 @@ const config: Config = {
           partial: 'hsl(var(--answer-partial))',
           unanswered: 'hsl(var(--answer-unanswered))',
         },
+        // Where a project's action stands (Community Projects only).
+        status: {
+          active: 'hsl(var(--status-active))',
+          review: 'hsl(var(--status-review))',
+          done: 'hsl(var(--status-done))',
+          late: 'hsl(var(--status-late))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f4797ce5b75b98cd37d818c2253a3449acd404597a47e72d67d8fb7d90b87c07
+  content_hash: sha256:f7808bf5eb0d2801ae12804be162748d8dac67163fcd1a44e5ec1989e39df2d4
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.5 p.55-56 (PDF 61-62) incremental paid triangle by calendar period; Ch.8 p.133 (PDF 139) reform restatement; Ch.9 p.152 (PDF 158) BF uses the development technique's patterns; Ch.11 pp.204, 209-210 (PDF 210, 215-216) reform-adjusted and trended severities; Ch.13 p.283 (PDF 289) report-year data after a legal shift, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
@@ -59,11 +59,14 @@ A Bornhuetter-Ferguson estimate is the claims to date plus the expected claims t
 
 - $\text{Claims to Date}$ and $\text{CDF}$ are both paid or both reported, as in the BF estimate.
 
-> [!example]- The paid BF estimate of an accident year is $\$10{,}000{,}000$, with $\$3{,}000{,}000$ paid and a paid CDF of $1/0.30$. Reported claims are $\$5{,}800{,}000$ and the reported CDF is $2.000$. What is the reported BF estimate? {Example}
-> - The percentage unpaid is $1 - 0.30 = 0.70$.
-> - The BF estimate exceeds the paid claims by $\$7{,}000{,}000$, so the expected claims are $7{,}000{,}000/0.70 = \$10{,}000{,}000$.
-> - The percentage unreported is $1 - 1/2.000 = 0.50$.
-> - The reported BF estimate adds $10{,}000{,}000 \times 0.50$ to the $\$5{,}800{,}000$ reported, for $\$10{,}800{,}000$.
+> [!example]- What is the reported BF estimate? {Example}
+> The paid BF estimate of an accident year is $\$10{,}000{,}000$, with $\$3{,}000{,}000$ paid and a paid CDF of $1/0.30$. Reported claims are $\$5{,}800{,}000$ and the reported CDF is $2.000$.
+>
+> > [!answer]-
+> > - The percentage unpaid is $1 - 0.30 = 0.70$.
+> > - The BF estimate exceeds the paid claims by $\$7{,}000{,}000$, so the expected claims are $7{,}000{,}000/0.70 = \$10{,}000{,}000$.
+> > - The percentage unreported is $1 - 1/2.000 = 0.50$.
+> > - The reported BF estimate adds $10{,}000{,}000 \times 0.50$ to the $\$5{,}800{,}000$ reported, for $\$10{,}800{,}000$.
 
 ## Responding to a change
 
@@ -76,13 +79,19 @@ Berquist and Sherman's responses, as Friedland presents them, are:
 
 After a change in reinsurance terms, the actuary estimates ultimate claims on gross data and applies the new contract, or restates the prior years' net data to the new terms. A change in the per-occurrence retention or limit changes the layer of loss in the data, so mixing retentions in one triangle distorts its age-to-age factors. A legal change that lowers severity on open claims makes historical development factors too high, so the development technique overstates. The Bornhuetter-Ferguson technique uses the same reporting and payment patterns, so its percentage unreported is distorted too. One that raises severity makes it understate, and the development technique recognizes the change only as it emerges in the claims. A change in severity that applies to payments made after a date is restated on the incremental paid triangle, since each incremental cell was paid in one calendar period. The incremental payments made before the date are restated to the new level, and the triangle is cumulated again before factors are selected.
 
-> [!example]- A tort reform cuts the cost of claims by $20\%$ for accidents on or after $1/1/2025$. How are accident years $2022$ to $2025$ restated to the new legal environment? {Example}
-> - Claims from accidents before the reform would cost $20\%$ less if they occurred today, so accident years $2022$ to $2024$ are multiplied by a reform factor of $1 - 0.20 = 0.80$.
-> - Accident year $2025$ occurred entirely after the reform, so its claims are not adjusted.
-> - A reform effective mid-year would affect only the part of that year's claims after the date, so that year's factor is pro rata.
+> [!example]- How are accident years $2022$ to $2025$ restated to the new legal environment? {Example}
+> A tort reform cuts the cost of claims by $20\%$ for accidents on or after $1/1/2025$.
+>
+> > [!answer]-
+> > - Claims from accidents before the reform would cost $20\%$ less if they occurred today, so accident years $2022$ to $2024$ are multiplied by a reform factor of $1 - 0.20 = 0.80$.
+> > - Accident year $2025$ occurred entirely after the reform, so its claims are not adjusted.
+> > - A reform effective mid-year would affect only the part of that year's claims after the date, so that year's factor is pro rata.
 
-> [!example]- An actuary learns that a new claims system opens a file per claimant rather than per accident, that the per-occurrence retention rose from $\$500{,}000$ to $\$1{,}000{,}000$, that a marketing push is growing commercial auto $30\%$ a year inside a personal auto book, and that a reform capped non-economic damages. Which changes are internal, and what does each distort? {Example}
-> - The claimant files are an internal coding change. Reported counts jump with no change in cost, so frequency rises and severity falls.
-> - The retention is an internal reinsurance change. Net factors from years capped at $\$500{,}000$ understate the development of the new net layer.
-> - The marketing push is internal and shifts the mix toward a slower-developing segment. Factors from the old mix understate the recent years, so the triangles are split.
-> - The reform is external. Factors and claim ratios from before it overstate the claims after it, so accident years are split at its date and the expected claim ratio is adjusted.
+> [!example]- Which changes are internal, and what does each distort? {Example}
+> An actuary learns that a new claims system opens a file per claimant rather than per accident, that the per-occurrence retention rose from $\$500{,}000$ to $\$1{,}000{,}000$, that a marketing push is growing commercial auto $30\%$ a year inside a personal auto book, and that a reform capped non-economic damages.
+>
+> > [!answer]-
+> > - The claimant files are an internal coding change. Reported counts jump with no change in cost, so frequency rises and severity falls.
+> > - The retention is an internal reinsurance change. Net factors from years capped at $\$500{,}000$ understate the development of the new net layer.
+> > - The marketing push is internal and shifts the mix toward a slower-developing segment. Factors from the old mix understate the recent years, so the triangles are split.
+> > - The reform is external. Factors and claim ratios from before it overstate the claims after it, so accident years are split at its date and the expected claim ratio is adjusted.

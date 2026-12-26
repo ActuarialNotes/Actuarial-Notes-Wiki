@@ -47,6 +47,26 @@ export const EXAM_PDF_HOSTS = [
   // The Canadian Institute of Actuaries' syllabi — through the one download
   // endpoint below, never any other path on the host.
   'www.cia-ica.ca',
+  // The City of Hamilton's climate and asset-management reports (the
+  // project's own redirect lands on www.).
+  'hamilton.ca',
+  'www.hamilton.ca',
+  // ICLEI Canada's cost-of-climate-change case studies.
+  'icleicanada.org',
+  'www.icleicanada.org',
+  // Insurance Bureau of Canada's reports, served from its Storyblok asset CDN.
+  'a.storyblok.com',
+  // The Intact Centre on Climate Adaptation (University of Waterloo).
+  'www.intactcentreclimateadaptation.ca',
+  // The Municipal Natural Assets Initiative's reports.
+  'naturalassetsinitiative.ca',
+  'www.naturalassetsinitiative.ca',
+  // IPCC report chapters and annexes.
+  'www.ipcc.ch',
+  // The Institute for Catastrophic Loss Reduction's homeowner guides.
+  'www.iclr.org',
+  // The USDA Natural Resources Conservation Service's National Engineering Handbook.
+  'directives.nrcs.usda.gov',
 ]
 
 /**
@@ -103,13 +123,18 @@ export function examPdfEndpoint(): string {
   return import.meta.env.VITE_EXAM_PDF_URL || '/api/exam-pdf'
 }
 
+/** A PDF the app made itself (the formula sheet): already here, so nothing is proxied. */
+const isLocalPdf = (url: string) => url.startsWith('blob:')
+
 /** Where the viewer reads the document's bytes from. */
 export function pdfProxyUrl(sourceUrl: string): string {
+  if (isLocalPdf(sourceUrl)) return sourceUrl
   return `${examPdfEndpoint()}?url=${encodeURIComponent(sourceUrl)}`
 }
 
 /** The same file, served as an attachment so the browser saves it. */
 export function pdfDownloadUrl(sourceUrl: string): string {
+  if (isLocalPdf(sourceUrl)) return sourceUrl
   return `${examPdfEndpoint()}?url=${encodeURIComponent(sourceUrl)}&download=1`
 }
 

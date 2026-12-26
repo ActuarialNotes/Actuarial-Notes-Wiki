@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-12
   last_checked_by: agent:validate-v1
-  content_hash: sha256:91a109101fc499b6a9a7307a3f14883471bdeb16954ec78f717675c74adc22ed
+  content_hash: sha256:51250ef9e05ceeed0e1480e5b86ec1c46a06c48db96febc79fd57b0031d89345
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.2 (PDF p.14) and Ch. 4 pp.51-56 (PDF pp.63-68), incl. Table 4.1 and footnote 8, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
@@ -24,10 +24,13 @@ An **Earned Exposure** is the portion of a policy's written [[Exposure Base|expo
 
 The earned and unearned exposures of a policy add up to its written exposure, and over its life its earned exposures in successive periods add up to its written exposure. Earned exposures are the denominator of the [[Pure Premium|pure premium]] and of [[Frequency|frequency]], so they cover the same period as the losses.
 
-> [!example]- An insurer writes 100 annual auto policies on the first of each month of 2024 and wrote nothing before. How many car-years does it earn in calendar year 2024? {Example}
-> - The January policies are in force for 12 of their 12 months in 2024, the February policies for 11, and so on down to 1 for the December policies.
-> - The earned exposure is $100 \times (12 + 11 + \cdots + 1)/12 = 100 \times 78/12 = 650$ car-years.
-> - The written exposure is 1,200 car-years, so 550 car-years are still unearned at 12/31/2024.
+> [!example]- How many car-years does it earn in calendar year 2024? {Example}
+> An insurer writes 100 annual auto policies on the first of each month of 2024 and wrote nothing before.
+>
+> > [!answer]-
+> > - The January policies are in force for 12 of their 12 months in 2024, the February policies for 11, and so on down to 1 for the December policies.
+> > - The earned exposure is $100 \times (12 + 11 + \cdots + 1)/12 = 100 \times 78/12 = 650$ car-years.
+> > - The written exposure is 1,200 car-years, so 550 car-years are still unearned at 12/31/2024.
 
 ## Calendar year and policy year earned exposures
 
@@ -36,10 +39,13 @@ Written exposure belongs to the period in which the policy is written. A mid-ter
 - **Calendar year** earned exposure is the exposure earned during the year, on every policy in force, whenever it was written.
 - **Policy year** earned exposure is the exposure earned to the evaluation date on the policies written in the year, including what is earned after the year ends.
 
-> [!example]- An insurer writes annual policies evenly through each year: 10,000 car-years in 2023 and 12,000 in 2024. Its accident year 2024 losses are $\$4{,}500{,}000$. What is its 2024 pure premium? {Example}
-> - With annual policies written evenly, a calendar year earns half its own writings and half the prior year's.
-> - The calendar year 2024 earned exposure is $0.5 \times 12{,}000 + 0.5 \times 10{,}000 = 11{,}000$ car-years.
-> - The pure premium is $4{,}500{,}000/11{,}000 = \$409.09$ per car-year.
+> [!example]- What is its 2024 pure premium? {Example}
+> An insurer writes annual policies evenly through each year: 10,000 car-years in 2023 and 12,000 in 2024. Its accident year 2024 losses are $\$4{,}500{,}000$.
+>
+> > [!answer]-
+> > - With annual policies written evenly, a calendar year earns half its own writings and half the prior year's.
+> > - The calendar year 2024 earned exposure is $0.5 \times 12{,}000 + 0.5 \times 10{,}000 = 11{,}000$ car-years.
+> > - The pure premium is $4{,}500{,}000/11{,}000 = \$409.09$ per car-year.
 
 ## Uniform writings and the average written date
 

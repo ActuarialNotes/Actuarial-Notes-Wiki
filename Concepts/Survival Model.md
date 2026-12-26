@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:07464bcf14ef63797c1a360e39f4561815c45aa78593df2d24026f308c3a847f
+  content_hash: sha256:229c9e397e136b0deb4b9ac56597c493fca5f3193ee8a5364ec13e4e7bad08c0
   sources:
     - "Slud, Actuarial Mathematics and Life-Table Statistics (Univ. of Maryland, (c)2001), §1.1 pp.1-2 (S(x) = l_x/l_0, non-increasing, S(0) = 1, f = -S'), §2.2 pp.37-42 (tpx = S(x+t)/S(x), tqx = 1 - tpx, μ = f/S, S = exp(-∫μ), exponential S = e^{-μx}) and §2.5 p.59, sha256:dccaca6b0e9f58a2f472390538e901660d0a45eb816e2869657718735c2b80bb — https://www.math.umd.edu/~slud/s470/BookChaps/01Book.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), 'Distribution and Quantile Functions', Reliability section, html sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
@@ -28,9 +28,12 @@ A **Survival Model** is the distribution of a lifetime $X$, the time from birth 
 
 The probability that the lifetime ends in an interval $(a, b]$ is $P(a < X \le b) = S(a) - S(b)$.
 
-> [!example]- A lifetime has survival function $S(x) = 1 - x/100$ for $0 \le x \le 100$. What is the probability that a newborn survives to age 40, and what is the probability that it dies between ages 60 and 80? {Example}
-> - The probability of surviving to age 40 is $S(40) = 1 - 0.4 = 0.6$.
-> - The probability of dying between ages 60 and 80 is $S(60) - S(80) = 0.4 - 0.2 = 0.2$.
+> [!example]- What is the probability that a newborn survives to age 40, and what is the probability that it dies between ages 60 and 80? {Example}
+> A lifetime has survival function $S(x) = 1 - x/100$ for $0 \le x \le 100$.
+>
+> > [!answer]-
+> > - The probability of surviving to age 40 is $S(40) = 1 - 0.4 = 0.6$.
+> > - The probability of dying between ages 60 and 80 is $S(60) - S(80) = 0.4 - 0.2 = 0.2$.
 
 ## Probabilities for a life aged $x$
 
@@ -50,9 +53,12 @@ Survival probabilities over consecutive periods multiply. The probability that $
 
 > $${}_{s+t}p_x = {}_sp_x \; {}_tp_{x+s}$$
 
-> [!example]- A lifetime has survival function $S(x) = 1 - x/100$ for $0 \le x \le 100$. For a life aged 40, what is the probability of surviving to age 70, and what is the probability of dying between ages 60 and 80? {Example}
-> - The probability of surviving from age 40 to age 70 is ${}_{30}p_{40} = S(70)/S(40) = 0.3/0.6 = 0.5$.
-> - The probability of dying between ages 60 and 80, given survival to age 40, is $\frac{S(60) - S(80)}{S(40)} = \frac{0.4 - 0.2}{0.6} = 0.3333$.
+> [!example]- For a life aged 40, what are the probabilities of surviving to age 70 and of dying between ages 60 and 80? {Example}
+> A lifetime has survival function $S(x) = 1 - x/100$ for $0 \le x \le 100$.
+>
+> > [!answer]-
+> > - The probability of surviving from age 40 to age 70 is ${}_{30}p_{40} = S(70)/S(40) = 0.3/0.6 = 0.5$.
+> > - The probability of dying between ages 60 and 80, given survival to age 40, is $\frac{S(60) - S(80)}{S(40)} = \frac{0.4 - 0.2}{0.6} = 0.3333$.
 
 ## Survival function from the hazard rate
 

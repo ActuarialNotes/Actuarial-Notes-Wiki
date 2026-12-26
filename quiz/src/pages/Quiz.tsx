@@ -3,9 +3,12 @@ import { useBack } from '@/hooks/useBack'
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { Loader2, X, AlertCircle } from 'lucide-react'
 import { Notice } from '@/components/ui/Notice'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useQuestions } from '@/hooks/useQuestions'
 import { useAuth } from '@/hooks/useAuth'
-import { useQuizStore } from '@/stores/quizStore'
+import { useQuizStore, perfectScoreOutcomes } from '@/stores/quizStore'
+import { conceptRows } from '@/lib/sessionResults'
+import { practisedConcepts } from '@/lib/masteryCredit'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { SelfGrade } from '@/components/QuestionCard'
@@ -27,22 +30,22 @@ import { mentionWalk } from '@/lib/conceptMentions'
 import { loadConceptLinks, parseConceptLinksParam } from '@/lib/quizConceptLinks'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, toggleSelection } from '@/lib/parser'
+import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, questionOutcome, toggleSelection } from '@/lib/parser'
 import { partResponses, ungradedWrittenParts, writtenParts } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer } from '@/lib/pendingAnswer'
 import { resumesQuiz } from '@/lib/quizResume'
 import { loadRevealMode, parseRevealMode } from '@/lib/revealMode'
 import { DIFFICULTY_LEVELS, difficultyFromParam, difficultyLevelsFromParam } from '@/lib/quizDifficulty'
-import { timeAllowanceSeconds } from '@/lib/quizTiming'
+import { practiceExamSeconds, timeAllowanceSeconds } from '@/lib/quizTiming'
 import { QuizTimer } from '@/components/QuizTimer'
+import { ExamLogo } from '@/components/ExamLogo'
 import { QuizSettingsDialog, type QuizSettings } from '@/components/QuizSettingsButton'
 import { moveScreen, REPLACE_AS_PUSH } from '@/lib/viewTransition'
 import { SWIPE_EVENT, type SwipeDirection } from '@/lib/swipeNav'
-import type { QuestionFilter, Difficulty, QuizMode } from '@/lib/parser'
+import type { Question, QuestionFilter, Difficulty, QuizMode } from '@/lib/parser'
 import { decayIfStale } from '@/lib/mastery'
 import { useTodayPlanConcepts } from '@/hooks/useTodayPlanConcepts'
 import { TOPIC_TO_EXAM_ID } from '@/hooks/useExamProgress'
-import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { slugForLink } from '@/lib/conceptMatch'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
@@ -51,19 +54,27 @@ import { LoadingMark } from '@/components/LoadingMark'
 import { spreadsheetProfileFor } from '@/data/examSpreadsheets'
 import SpreadsheetProPopup from '@/components/quiz/SpreadsheetProPopup'
 import { useQuestionSheetStore } from '@/stores/questionSheetStore'
+import { QUIZ_CALCULATOR, calculatorShelf, useCalculator } from '@/stores/calculator'
 import { useSubscription } from '@/hooks/useSubscription'
 import { examAccentStyle } from '@/lib/examColors'
 import { lazyRoute } from '@/lib/lazyRoute'
 import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
 import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProgress'
-import { orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { FIX_PARAM, fixCue, isFixAttempt, isFixQuiz, leavesFixStep, orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
+import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
+import { FIX_LEAD_MS } from '@/lib/soundConfig'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
+/** How long a finish's own cue (an envelope sealed, crumbs brushed) runs before the desk bell. */
+const FINISH_LEAD_MS = 330
+
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
 const { Component: QuestionSheet } = lazyRoute(() => import('@/components/quiz/QuestionSheet'))
+// The calculator (docs/calculator.md), fetched when More opens it.
+const { Component: QuizCalculator } = lazyRoute(() => import('@/components/calculator/QuizCalculator'))
 
 // Question info opens from More, and with the Fact Check sheet behind it, it
 // is too much to send every reader before the first question.
@@ -136,6 +147,7 @@ export default function Quiz() {
       concept: searchParams.get('concept') ?? undefined,
       year: yearParam ? Number(yearParam) : undefined,
       session: sessionParam ?? undefined,
+      syllabusOnly: searchParams.get('syllabus') === 'current' || undefined,
     }
   }, [searchParams])  // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -185,6 +197,15 @@ export default function Quiz() {
   const { isPro, loading: subscriptionLoading } = useSubscription()
   const sheetProPrompt = useQuestionSheetStore(s => s.proPrompt)
   const setSheetProPrompt = useQuestionSheetStore(s => s.setProPrompt)
+  const calculatorOpen = useCalculator(s => s.openFor === QUIZ_CALCULATOR)
+  // One of the calculator and the spreadsheet is open at a time.
+  useEffect(() => {
+    if (sheetOpen) useCalculator.getState().close(QUIZ_CALCULATOR)
+  }, [sheetOpen])
+  useEffect(() => () => useCalculator.getState().close(QUIZ_CALCULATOR), [])
+  // A quiz of past mistakes reads the answer history, so a fix on a question
+  // missed more than once before is crossed out twice (`fixCue`).
+  const { byQuestionId: attempts } = useQuestionAttempts(isFixQuiz(steps, searchParams))
 
   // A quiz outlives this page: the reader can go anywhere in the app mid-quiz
   // and the "Return to quiz" pill (components/QuizResumeButton.tsx) brings them
@@ -213,7 +234,9 @@ export default function Quiz() {
       advanceQuestion()
       return
     }
-    playSound('page')
+    // Past the last of the Fix mistakes step, the corrected page is stamped
+    // (`fixStepDone`) in place of the turn.
+    playSound(leavesFixStep(steps, currentIndex) ? 'fixStepDone' : 'page')
     moveScreen('turn', advanceQuestion)
   }
 
@@ -272,7 +295,7 @@ export default function Quiz() {
   const [showQuestionInfo, setShowQuestionInfo] = useState(false)
 
   const essayQuestions = useMemo(
-    () => storeQuestions.filter(q => writtenParts(q).length > 0),
+    () => storeQuestions.filter(q => !q.no_solution && writtenParts(q).length > 0),
     [storeQuestions],
   )
   // Leaving a question whose written parts aren't all graded asks for the
@@ -285,34 +308,42 @@ export default function Quiz() {
   const [isChangingAnswer, setIsChangingAnswer] = useState(false)
 
   // ── Pre-quiz concept list ────────────────────────────────────────────────
-  // The concepts this quiz introduces — those still at New — listed before the
-  // first question, each one openable in the concept popup so the reader can
-  // look it over first. A right answer on one levels it to Level 1 and collects
-  // its card (docs/flashcard-collection.md). Only applies to ordinary quizzes
-  // (never mock exams). Whether it has been read past is the store's
-  // `conceptListDismissed`, so a resumed quiz doesn't show it twice.
+  // Every concept this quiz tests and what a perfect score would give it: the
+  // points it would gain, and the level it would reach where it moves (a New
+  // one to Level 1, which collects its card — docs/flashcard-collection.md).
+  // Read off the store's own simulation (`perfectScoreOutcomes`) through the
+  // results' `conceptRows`, so the list agrees with the results' Your concepts. Only applies to ordinary quizzes (never mock exams).
+  // Whether it has been read past is the store's `conceptListDismissed`, so a
+  // resumed quiz doesn't show it twice.
 
-  const newQuizConcepts = useMemo(() => {
+  // The concepts the quiz practises take a full point from every question
+  // tagged with them (lib/masteryCredit.ts), so the list counts them that way.
+  const practisedKey = searchParams.toString()
+  const practised = useMemo(() => practisedConcepts(practisedKey), [practisedKey])
+
+  const levelUpConcepts = useMemo(() => {
     if (mode !== 'quiz') return []
-    const lookup = new Map<string, ConceptMasteryRecord>()
-    for (const r of masteryRecords) lookup.set(r.concept_slug.toLowerCase(), r)
+    return conceptRows(perfectScoreOutcomes(storeQuestions, masteryRecords, practised), { all: true })
+  }, [storeQuestions, masteryRecords, mode, practised])
+
+  // The quiz's concepts that had decayed to Forgotten when it began: the first
+  // right answer on one blows the dust off its card (`dustOff`) in place of
+  // the arpeggio. Each is revived once a quiz.
+  const forgottenConcepts = useMemo(() => {
     const now = new Date()
-    const seen = new Set<string>()
-    const result: string[] = []
-    for (const q of storeQuestions) {
-      for (const link of q.wiki_link) {
-        const slug = slugForLink(link)
-        if (!slug) continue
-        const key = slug.toLowerCase()
-        if (seen.has(key)) continue
-        seen.add(key)
-        const rec = lookup.get(key)
-        const state = rec ? decayIfStale(rec, now).state : 'new'
-        if (state === 'new') result.push(slug)
-      }
+    const out = new Set<string>()
+    for (const r of masteryRecords) {
+      if (decayIfStale(r, now).state === 'forgotten') out.add(r.concept_slug.toLowerCase())
     }
-    return result
-  }, [storeQuestions, masteryRecords, mode])
+    return out
+  }, [masteryRecords])
+  const revivedConcepts = useRef(new Set<string>())
+  function revives(question: Question): boolean {
+    const keys = question.wiki_link.map(link => slugForLink(link)?.toLowerCase()).filter((k): k is string => !!k)
+    const fresh = keys.filter(k => forgottenConcepts.has(k) && !revivedConcepts.current.has(k))
+    for (const k of fresh) revivedConcepts.current.add(k)
+    return fresh.length > 0
+  }
 
   // Today's study plan for the exam this quiz is drawn from, so the list can
   // mark the concepts that would move the plan forward. The quiz's
@@ -333,7 +364,7 @@ export default function Quiz() {
     !masteryLoading &&
     status === 'active' &&
     Object.keys(responses).length === 0 &&
-    newQuizConcepts.length > 0
+    levelUpConcepts.length > 0
 
   // Whether the list decision is still pending: at the very start of a quiz
   // session, `showConceptList` depends on mastery, so if mastery is still
@@ -353,9 +384,25 @@ export default function Quiz() {
   // list is preparation, not the paper. It lives in the store and keeps
   // running while the reader is elsewhere in the app: time spent looking
   // something up is time spent on the paper.
+  // A Practice Exam drawn to the paper's shape (no sitting, no picked ids)
+  // gets the time the Quiz screen showed for it: on a paper paced by the point
+  // the sitting's own length, since the draw lands near the point total rather
+  // than on it (lib/quizTiming.ts, `practiceExamSeconds`).
+  const drawnPracticeExam =
+    mode === 'mock-exam' && !filters.year && !filters.session && !filters.ids?.length && !!filters.exam
   const timeAllowance = useMemo(
-    () => (timed ? timeAllowanceSeconds(storeQuestions) : null),
-    [timed, storeQuestions],
+    () => {
+      if (!timed) return null
+      if (drawnPracticeExam && storeQuestions.length > 0) {
+        const exam = storeQuestions[0].exam
+        if (storeQuestions.every(q => q.exam === exam)) {
+          const sitting = practiceExamSeconds(exam, storeQuestions.length)
+          if (sitting !== null) return sitting
+        }
+      }
+      return timeAllowanceSeconds(storeQuestions)
+    },
+    [timed, drawnPracticeExam, storeQuestions],
   )
   const questionOnScreen =
     status !== 'idle' && status !== 'complete' && !showConceptList && !awaitingConceptListDecision
@@ -489,7 +536,7 @@ export default function Quiz() {
     },
     'ArrowRight': () => { if (isLocked) handleNextFromAnswer() },
     'ArrowLeft': () => { if (currentIndex > 0) goToPreviousQuestion() },
-    'f': () => { if (currentQuestion) toggleFlag(currentQuestion.id) },
+    'f': () => flagCurrent(),
     // The confirmation is only audible when the toggle just turned sound *on*,
     // which is exactly when the user needs to hear that it worked.
     'm': () => { toggleSound(); playSound('toggleOn') },
@@ -594,8 +641,16 @@ export default function Quiz() {
     // right answer in a row, and this drops it back to where it started.
     // With the answers held back for the review screen the arpeggio would give
     // the verdict away, so it only plays when the answer is revealed anyway.
+    // A past mistake put right is scribbled out first (scritch-scratch), and
+    // the arpeggio lands once the pencil lifts — still climbing the same run.
     if (correct && !isChangingAnswer && reveal === 'during') {
-      playSound('correct')
+      if (isFixAttempt(steps, currentIndex, searchParams)) {
+        // Missed more than once before: crossed out twice (`fixAgain`).
+        playSound(fixCue(attempts.get(currentQuestion.id)))
+        window.setTimeout(() => playSound('correct'), FIX_LEAD_MS)
+      } else {
+        playSound(revives(currentQuestion) ? 'dustOff' : 'correct')
+      }
     } else if (!correct) {
       resetSoundCombo('correct')
     }
@@ -607,10 +662,19 @@ export default function Quiz() {
 
   function handleChangeAnswer() {
     if (!currentQuestion) return
+    // The old mark rubbed out (`eraseAnswer`); the button itself is silent.
+    playSound('eraseAnswer')
     const previous = committedAnswer
     clearAnswer(currentQuestion.id)
     setPending(tagPendingAnswer(currentQuestion, previous))
     setIsChangingAnswer(true)
+  }
+
+  // A flag pressed on the page's edge, or peeled off — from More or the `f` key.
+  function flagCurrent() {
+    if (!currentQuestion) return
+    playSound(flaggedIds.includes(currentQuestion.id) ? 'flagOff' : 'flagOn')
+    toggleFlag(currentQuestion.id)
   }
 
   // Show the explanation inline whenever the reader asked to see answers as they
@@ -640,12 +704,20 @@ export default function Quiz() {
   // After a miss, another question on the same concept to queue next
   // (lib/similarQuestion.ts). None to offer: no button.
   const currentState = segments[currentIndex]?.state
+  // The answer just given, for Question info's Attempts: it is saved only when
+  // the quiz ends. None while its result is held back or a part is ungraded.
+  const currentResponse = currentQuestion ? responses[currentQuestion.id] : undefined
+  const currentAttempt = showExplanation && currentResponse && currentState && currentState !== 'answered' && currentState !== 'pending'
+    ? { at: new Date().toISOString(), state: currentState, seconds: currentResponse.timeSpent || null }
+    : null
   const missed = showExplanation && (currentState === 'incorrect' || currentState === 'partial')
   const quizIds = useMemo(() => storeQuestions.map(q => q.id), [storeQuestions])
   const similar = useSimilarQuestion(missed ? (currentQuestion ?? null) : null, quizIds)
 
   function handleTrySimilar() {
     if (!similar) return
+    // A fresh card slid off the pile, in place of the turn's `page`.
+    playSound('similarCard')
     queueQuestion(similar)
     moveScreen('turn', advanceQuestion)
   }
@@ -661,7 +733,22 @@ export default function Quiz() {
       }).length
       trackQuizCompleted({ mode, exam: storeQuestions[0]?.exam ?? 'Unknown', question_count: storeQuestions.length, correct_count: correctCount })
       trackReminderSession({ exam: storeQuestions[0]?.exam ?? 'Unknown', question_count: storeQuestions.length, correct_count: correctCount })
-      playSound('complete')
+      // A Practice Exam is handed in sealed in its envelope (`examSealed`), and
+      // a Fix these N quiz with nothing left to fix has the crumbs brushed off
+      // the page (`fixesCleared`); then the desk bell, as for every finish.
+      const grades = { ...manualGrades, ...essaySelfGrades }
+      const lead = mode === 'mock-exam'
+        ? 'examSealed'
+        : searchParams.get(FIX_PARAM) === '1' &&
+            storeQuestions.every(q => questionOutcome(q, responses[q.id]?.chosen, grades) === 'correct')
+          ? 'fixesCleared'
+          : null
+      if (lead) {
+        playSound(lead)
+        window.setTimeout(() => playSound('complete'), FINISH_LEAD_MS)
+      } else {
+        playSound('complete')
+      }
       // Persist essay self-grades collected on the reveal='end' self-grade screen
       // into the store (keyed `${id}__${label}`) so they're saved with the session
       // and shown on the /review end screen — otherwise they'd be lost.
@@ -674,7 +761,7 @@ export default function Quiz() {
       navigate(`/review?${searchParams.toString()}`, { replace: true, state: REPLACE_AS_PUSH })
     } catch (err) {
       console.error('quiz: completing the quiz failed:', err)
-      setSubmitError('Your answers couldn’t be saved just now. Check your connection and press Finish again.')
+      setSubmitError('The quiz couldn’t be finished just now. Your answers are kept: press Finish again.')
       setIsSubmitting(false)
     }
   }
@@ -746,8 +833,9 @@ export default function Quiz() {
     return (
       <div className="contents" style={examKey ? examAccentStyle(examKey) : undefined}>
         <PreQuizConcepts
-          concepts={newQuizConcepts}
+          concepts={levelUpConcepts}
           planConcepts={planConcepts}
+          questionCount={storeQuestions.length}
           onStart={dismissConceptList}
           onQuit={handleQuit}
         />
@@ -798,7 +886,24 @@ export default function Quiz() {
       ? { open: sheetOpen, onToggle: () => setSheetOpen(!sheetOpen) }
       : { locked: true as const, onOpen: () => setSheetProPrompt(true) }
 
+  // The DISCs, The Institutes' exams, name no calculator a candidate may bring.
+  const calculatorRow = /^CAS-(DA|RM|IA)$/.test(examLogoKey ?? '')
+    ? undefined
+    : {
+        open: calculatorOpen,
+        onToggle: () => {
+          if (calculatorOpen) { useCalculator.getState().close(QUIZ_CALCULATOR); return }
+          setSheetOpen(false)
+          useCalculator.getState().open(QUIZ_CALCULATOR)
+        },
+      }
+
   const examWord = mode === 'mock-exam' ? 'exam' : 'quiz'
+  // The exam's name for the header's logo: the bank's label where it names the
+  // exam ("Exam 6C"), else the key ("Probability" → "Exam P", CAS-5 → "Exam 5").
+  const examName = currentQuestion.exam.startsWith('Exam ')
+    ? currentQuestion.exam
+    : examLogoKey ? `Exam ${examLogoKey.replace(/^CAS-/, '')}` : currentQuestion.exam
 
   return (
     <>
@@ -821,6 +926,18 @@ export default function Quiz() {
         >
           <X aria-hidden="true" strokeWidth={2.5} className="h-[22px] w-[22px]" />
         </button>
+        {/* The exam this quiz or Practice Exam is on, as its logo. */}
+        {examLogoKey && (
+          <span
+            role="img"
+            aria-label={examName}
+            title={examName}
+            data-testid="session-exam"
+            className="-ml-1 flex shrink-0"
+          >
+            <ExamLogo examKey={examLogoKey} size="sm" />
+          </span>
+        )}
         <SessionProgress
           segments={segments}
           groups={groups}
@@ -848,9 +965,10 @@ export default function Quiz() {
         <SessionMoreMenu
           onClose={() => setShowMore(false)}
           flagged={isFlagged}
-          onFlag={() => toggleFlag(currentQuestion.id)}
+          onFlag={flagCurrent}
           onInfo={() => setShowQuestionInfo(true)}
           spreadsheet={sheetRow}
+          calculator={calculatorRow}
           soundOn={soundEnabled}
           onSound={() => { toggleSound(); playSound('toggleOn') }}
           onSettings={() => setShowSettings(true)}
@@ -867,6 +985,8 @@ export default function Quiz() {
             // they only join the panel once the answer is committed.
             showStudyMeta={isLocked}
             onOpenConcept={openTaggedConcept}
+            practised={practised}
+            currentAttempt={currentAttempt}
             onClose={() => setShowQuestionInfo(false)}
           />
         </Suspense>
@@ -973,8 +1093,14 @@ export default function Quiz() {
 
       {/* The foot: one filled button. Check before the answer is in; after it,
           Next, beside Try a similar one after a miss, or Change Answer while
-          answers are held to the end (design review D-DR4). */}
-      <div className="mt-auto flex gap-2.5 pt-8">
+          answers are held to the end (design review D-DR4). Held at the bottom
+          while the question and its explanation scroll under it. */}
+      <div aria-hidden className="h-8 shrink-0" />
+      <StickyFoot
+        // Below lg a concept read from the question docks as a bottom sheet;
+        // the foot rides above it rather than under it.
+        className={cn('-mx-5 -mb-6 px-5', conceptPopupOpen && 'max-lg:bottom-[var(--concept-split-height,50vh)]')}
+        innerClassName="max-w-none flex-row" testId="quiz-foot">
         {!isLocked && (
           <Button
             onClick={handleConfirmAnswer}
@@ -988,12 +1114,12 @@ export default function Quiz() {
           </Button>
         )}
         {isLocked && showExplanation && missed && similar && (
-          <Button variant="edge" size="main" onClick={handleTrySimilar} className={cn(FOOT_BUTTON, 'rise-in')}>
+          <Button variant="edge" size="main" onClick={handleTrySimilar} data-sound="none" className={cn(FOOT_BUTTON, 'rise-in')}>
             Try a similar one
           </Button>
         )}
         {isLocked && !showExplanation && (
-          <Button variant="edge" size="main" onClick={handleChangeAnswer} className={FOOT_BUTTON}>
+          <Button variant="edge" size="main" onClick={handleChangeAnswer} data-sound="none" className={FOOT_BUTTON}>
             Change Answer
           </Button>
         )}
@@ -1011,7 +1137,7 @@ export default function Quiz() {
             {isLastQuestion ? finishLabel : 'Next'}
           </Button>
         )}
-      </div>
+      </StickyFoot>
     </div>
     </div>
     {sheetOpen && sheetProfile && sheetAllowed && (
@@ -1027,6 +1153,11 @@ export default function Quiz() {
           />
         </Suspense>
       </div>
+    )}
+    {calculatorOpen && (
+      <Suspense fallback={null}>
+        <QuizCalculator shelf={calculatorShelf(examLogoKey)} onClose={() => useCalculator.getState().close(QUIZ_CALCULATOR)} />
+      </Suspense>
     )}
     {sheetProPrompt && sheetProfile && sheetLocked && (
       <SpreadsheetProPopup profile={sheetProfile} onClose={() => setSheetProPrompt(false)} />

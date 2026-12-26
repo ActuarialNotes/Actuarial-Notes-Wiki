@@ -19,12 +19,12 @@ cards it uses read as a set: the violet *idea*, the amber *trap*, and the green
 This shape was set by the maintainer on 2026-11-06 from three Exam P pages
 they wrote themselves — `Concepts/Probability.md`, `Concepts/Combinatorics.md`
 and `Concepts/Permutation.md`. Read those three before writing a page; they
-are the standard, and `references/exemplar.md` annotates one of them. **Exam P,
-MAS-I and Exam 5 are converted** (for Exam 5, `Concepts/Pure Premium.md`,
-`Concepts/Loss Ratio.md` and `Concepts/Exposure Base.md` are the models, the
-last for a qualitative concept). The other exams' pages are still in the older
-shape (a running example, *Try it*, collapsed *Exam traps*); convert one only
-when asked to.
+are the standard, and `references/exemplar.md` annotates one of them. For an
+actuarial page, `Concepts/Pure Premium.md`, `Concepts/Loss Ratio.md` and
+`Concepts/Exposure Base.md` are the models, the last for a qualitative concept.
+**Every concept page is in this shape** (2026-12-18):
+`python3 .claude/skills/actuarial-concept-definitions/shape_check.py` checks the
+parts code can decide, and a page you write or edit must pass it.
 
 Before writing, read **`references/vault-mechanics.md`** — filenames, aliases,
 namesake pages, the LaTeX rules and **the exam's notation table**. Those are
@@ -337,6 +337,7 @@ bullets answer it, each a claim with its reason.
    ```bash
    python3 .claude/skills/actuarial-concept-definitions/validate_links.py \
        --exam "Exam P-1 (SOA)" --questions exam-p
+   python3 .claude/skills/actuarial-concept-definitions/shape_check.py "Concepts/<page>.md"
    python3 scripts/verify_check.py --sync "Concepts/<page>.md"
    python3 scripts/validate_content.py
    ```
@@ -396,7 +397,7 @@ Every sentence a reader sees follows `docs/writing-style.md`: true to its source
 - [ ] Worked numbers recomputed in code
 - [ ] All `[[links]]` resolve, to the right namesake
 - [ ] Frontmatter holds only `aliases:` (if needed) and the synced `verification:`
-- [ ] `validate_links.py`, `verify_check.py --sync` and `validate_content.py` pass
+- [ ] `shape_check.py`, `validate_links.py`, `verify_check.py --sync` and `validate_content.py` pass
 - [ ] Answerability requirements on the page checked (`page_quotes.py`) and re-quoted (`relocate`, then `resolve`)
 
 ## After bulk additions

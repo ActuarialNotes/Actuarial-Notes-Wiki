@@ -71,3 +71,22 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 14 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Nov 2026/Mar 2027 syllabus PDF for CP-312, all pages, sha256:7c62bff559da90773de77ad707816992f3d41dd083df0e96d78aa8b67d34e757 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-312/2026-2027-cp-312-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:41Z/49b2
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: The page now prints the reading as "Ch. 1, 2, 4.1-4.3, 5, 6, 7.1-7.3, 8" with the outcomes 2a. 2b apart, as the syllabus PDF does on p. 4.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:41Z/49b2
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Syllabus fetched again; same file as before. The three topics, their weights (35–50%, 30–45%, 15–25%), every objective, outcome and reading with its outcome codes compared with the PDF. Syllabus lint: no errors.
+- sources_checked: SOA, CP 312 syllabus, Nov 2026/Mar 2027, all pages, sha256:7c62bff559da90773de77ad707816992f3d41dd083df0e96d78aa8b67d34e757 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-312/2026-2027-cp-312-syllabus.pdf

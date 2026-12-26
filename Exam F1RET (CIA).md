@@ -5,13 +5,14 @@ syllabus:
   source_sha256: 346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:063df1cca05db93a736c28cb843c77a8a658143517f0f05f797745cd3782d8b2
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-26
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0af0bace159fe0c0a5d7f5827a70f47f91009bdda7865294d5c9661886129474
+  sources:
+    - "CIA, FCIA Syllabus: Retirement benefits track (2024), pp. 3 and 5-8, sha256:346a3f86d917a2c6fb9561e1b96f92faebcec248d81f3138a0b5f9a8d5214150 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36233&fid=17023"
+  open_findings: 1
   open_critical: 0
   log: .verify/Exam F1RET (CIA).md
 ---
@@ -25,13 +26,15 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main provisions, principles, regulation, professional standards, governance, and techniques of funding and administration applicable to retirement benefits.
->
 > 2. Apply these principles and techniques within the context of pension plans.
->
 > 3. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions and to develop appropriate proposals or recommendations relating to the funding and administration of pension plans.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA’s learning management system. The ranges of weights (expressed in parentheses) attached to the examination topics further below apply to most of exams administered. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 
@@ -66,7 +69,7 @@ verification:
 > 3. Describe and apply applicable [[Agreement Respecting Multi-Jurisdictional Pension Plans|agreements respecting multi-jurisdictional pension plans]] between [[Pension Regulator|provincial regulators]]. (C5)
 > 4. Recognize, define, interpret, apply, calculate, and evaluate [[Pension Minimum Standards|minimum standards]] in respect of the following provisions of [[Registered Pension Plan|registered pension plans]]: (C5)
 >    - a. [[Plan Eligibility|Eligibility requirements]].
->    - b. [[Retirement Benefit Formula|Retirement benefit formula]] ([[Uniform Accrual|uniform accrual]] and [[Integration with Government Benefits|integration with government benefits]]).
+>    - b. [[Retirement Benefit Formula|Retirement benefit formula]] ([[Uniform Accrual|uniform accrual]] and [[Integration with Social Insurance|integration with government benefits]]).
 >    - c. Employer cost ([[Fifty Percent Rule|50 percent cost rule]]).
 >    - d. Interest credited on [[Employee Contribution|member contributions]].
 >    - e. [[Termination Benefit|Termination benefits]] such as [[Commuted Value|commuted values]].
@@ -77,13 +80,13 @@ verification:
 >    - j. Pension credit splitting upon [[Marriage Breakdown|marriage breakdown]].
 >    - k. [[Retirement Age|Retirement age]].
 >    - l. [[Pension Disclosure Requirements|Disclosure requirements]]/privacy/rights to information.
->    - m. [[Annual Benefit Statement|Statement for members]] (annual or at retirement/termination).
->    - n. [[Indexation]] of pensions.
+>    - m. [[Pension Disclosure Requirements#Statements for members|Statement for members]] (annual or at retirement/termination).
+>    - n. [[Pension Indexation|Indexation]] of pensions.
 >    - o. [[Decumulation]].
 >    - p. [[Pension Investment Rules|Pension fund investment requirements]].
 >    - q. Remittance of contributions.
->    - r. Statutory required benefits (such as [[Grow-In Benefit|grow-in benefits]] in Ontario).
-> 5. Produce [[Funding|funding requirements]] under applicable [[Canadian Pension Legislation|provincial and federal minimum standard legislation]] considering: (C6)
+>    - r. Statutory required benefits (such as [[Plan Member Rights#Grow-in|grow-in benefits]] in Ontario).
+> 5. Produce [[Funding|funding requirements]] under applicable [[Pension Minimum Standards|provincial and federal minimum standard legislation]] considering: (C6)
 >    - a. [[Going-Concern Valuation|Going-concern basis]].
 >    - b. [[Solvency Valuation|Solvency/hypothetical wind-up]].
 >    - c. [[Plan Termination|Plan termination]].
@@ -108,11 +111,11 @@ verification:
 >    - i. Use of [[Solvency Reserve Account|solvency reserves account]].
 > 7. Outline the following different [[Pension Regulatory Filings|filing requirements]] and reports, including: (B2)
 >    - a. [[Annual Information Return]] (AIR).
->    - b. [[Actuarial Valuation Report]] and [[Actuarial Information Summary]] (AIS).
+>    - b. [[Actuarial Valuation Report]] and [[Actuarial Valuation Report#Actuarial information summary|Actuarial Information Summary]] (AIS).
 >    - c. [[Pension Benefits Guarantee Fund]] (PBGF) Assessment.
 >    - d. Other provincially legislated forms (e.g., Financial Statement and Form 8 – Investment Information Summary/Form 7 – Summary or Revised Summary of Contributions).
 >    - e. Relevant policies and guidance from [[Pension Regulator|pension regulators]].
->    - f. Member communications, including [[Annual Benefit Statement|annual benefit statements]], termination, and retirement election forms.
+>    - f. Member communications, including [[Pension Disclosure Requirements#Statements for members|annual benefit statements]], termination, and retirement election forms.
 
 > [!example]- Income tax legislation and regulation {30%}
 >
@@ -129,7 +132,7 @@ verification:
 >    - j. [[Plan Registration Rule|Plan registration rules]];
 >    - k. [[Registered Plan Limits|Limits on registered defined benefit plan benefits]];
 >    - l. [[Permissible Distribution|Permissible distributions]] and transfers;
->    - m. Deductibility of contributions;
+>    - m. [[Income Tax Act#Employer contributions|Deductibility of contributions]];
 >    - n. [[Allowable Surplus|Allowable surplus]];
 >    - o. [[Phased Retirement|Phased retirement]];
 >    - p. [[Shared-Risk Pension Plan|Shared-risk plans]];
@@ -150,12 +153,12 @@ verification:
 > 3. Explain and apply relevant [[Qualification Standard|qualification standards]]. (B3)
 > 4. Demonstrate compliance with requirements regarding the actuary’s responsibilities to participants, [[Plan Sponsor|plan sponsors]], etc. (B2)
 > 5. Explain and apply all of the applicable [[Standards of Practice|standards of practice]] related to valuing pension benefits. (C3)
-> 6. Recognize situations and actions that violate or compromise standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (B2)
+> 6. Recognize situations and actions that violate or compromise [[Standards of Practice#Deviation and enforcement|standards]] or professional conduct guidelines. (B2)
 > 7. Recommend a course of action to repair a violation of standards or [[CIA Rules of Professional Conduct|professional conduct guidelines]]. (D6)
 > 8. Outline differences between [[Commuted Value|pension commuted values]] and [[Capitalized Value|capitalized value]] for [[Marriage Breakdown|marriage-breakdown]] purposes. (B2)
 > 9. Consider, assess, and decide on [[Margin for Adverse Deviations|provisions for adverse deviations]] (PfADs) or statutory margins in [[Going-Concern Valuation|going-concern valuations]]. (C5)
 > 10. Describe and apply the techniques used in the development of going-concern [[Actuarial Assumptions|economic and demographic assumptions]]. (C5)
-> 11. Calculate and develop [[Incremental Cost|incremental cost]] on a [[Hypothetical Wind-Up Valuation|hypothetical wind-up]] or [[Solvency Valuation|solvency basis]], [[Sensitivity Analysis|sensitivity analysis]], and [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
+> 11. Calculate and develop [[Solvency Valuation#Incremental cost|incremental cost]] on a [[Hypothetical Wind-Up Valuation|hypothetical wind-up]] or [[Solvency Valuation|solvency basis]], [[Sensitivity Analysis|sensitivity analysis]], and [[Plausible Adverse Scenario|plausible adverse scenarios]]. (C3)
 > 12. Outline and apply CIA Guidance on [[Asset Valuation Method|Asset Valuation Methods]]. (C3)
 > 13. Interpret and apply [[Standards of Practice|CIA Consolidated Standards of Practice]], [[Educational Note|educational notes]], and guidance provided by relevant CIA committees. (C3)
 

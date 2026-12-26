@@ -5,11 +5,14 @@ import {
   eventLists,
   examTopics,
   filterPosts,
+  groupFilterOptions,
   groupLists,
+  inGroupFilter,
   hostName,
   kmLabel,
   nextMeeting,
   postFilterOptions,
+  resolveGroupFilter,
   resolvePostFilter,
   resolveTab,
 } from './screen'
@@ -121,6 +124,15 @@ describe('eventLists', () => {
     expect(l.farther[0].km).toBeGreaterThan(600)
   })
 
+  it('lists the events near the reader soonest first, not nearest first', () => {
+    const near = [
+      event({ id: 'later-here', start: '2027-06-01' }),
+      event({ id: 'sooner-farther', start: '2027-01-15', location: { lat: HOME.lat + 1, lng: HOME.lng } }),
+    ]
+    const l = eventLists(near, '2026-11-30', HOME, 250)
+    expect(l.near.map(n => n.item.id)).toEqual(['sooner-farther', 'later-here'])
+  })
+
   it('puts everything in person under Farther, soonest first, with no city', () => {
     const l = eventLists(events, '2026-11-30', null, 250)
     expect(l.near).toEqual([])
@@ -152,6 +164,47 @@ describe('groupLists', () => {
     expect(l.near).toEqual([])
     expect(l.elsewhere).toHaveLength(5)
   })
+
+  it('puts the national bodies of the reader\'s country under Near, and others elsewhere', () => {
+    const bodies = [
+      place({ id: 'cia', kind: 'society', location: null, country: 'CA' }),
+      place({ id: 'dav', kind: 'society', location: null, country: 'DE' }),
+    ]
+    const l = groupLists(bodies, HOME, 250)
+    expect(l.near.map(n => n.item.id)).toEqual(['cia'])
+    expect(l.elsewhere.map(n => n.item.id)).toEqual(['dav'])
+  })
+})
+
+describe('the Groups kind filter', () => {
+  const places = [
+    place({ id: 'a', kind: 'society', location: null }),
+    place({ id: 'b', kind: 'local-club' }),
+    place({ id: 'c', kind: 'regional-affiliate', location: null, covers: 'Ontario' }),
+    place({ id: 'd', kind: 'webinars', online: true, location: null }),
+    place({ id: 'e', kind: 'media', online: true, location: null }),
+  ]
+
+  it('reads the address, then the last choice, then All', () => {
+    expect(resolveGroupFilter('clubs', 'media')).toBe('clubs')
+    expect(resolveGroupFilter(null, 'media')).toBe('media')
+    expect(resolveGroupFilter('nonsense', 'also nonsense')).toBe('all')
+  })
+
+  it('counts each kind and offers only the kinds the catalogue holds', () => {
+    expect(groupFilterOptions(places).map(o => [o.value, o.count])).toEqual([
+      ['all', 5],
+      ['societies', 1],
+      ['clubs', 2],
+      ['media', 2],
+    ])
+  })
+
+  it('takes local clubs and CAS affiliates together, and webinars with media', () => {
+    expect(places.filter(p => inGroupFilter(p, 'clubs')).map(p => p.id)).toEqual(['b', 'c'])
+    expect(places.filter(p => inGroupFilter(p, 'media')).map(p => p.id)).toEqual(['d', 'e'])
+    expect(places.filter(p => inGroupFilter(p, 'all'))).toHaveLength(5)
+  })
 })
 
 describe('hosts and meetings', () => {
@@ -173,5 +226,26 @@ describe('hosts and meetings', () => {
     expect(kmLabel(null)).toBeNull()
     expect(kmLabel(94.4)).toBe('94 km')
     expect(kmLabel(1236)).toBe('1,240 km')
+  })
+})
+
+describe('kind colours', () => {
+  it('gives every kind of group the colour of its filter, all different', async () => {
+    const { GROUP_FILTER_COLOUR, kindColour } = await import('./screen')
+    const { PLACE_KIND_LABEL } = await import('./places')
+    for (const kind of Object.keys(PLACE_KIND_LABEL) as (keyof typeof PLACE_KIND_LABEL)[]) {
+      expect(Object.values(GROUP_FILTER_COLOUR)).toContain(kindColour(kind))
+    }
+    expect(new Set(Object.values(GROUP_FILTER_COLOUR)).size).toBe(Object.keys(GROUP_FILTER_COLOUR).length)
+  })
+
+  it('colours an event by its organiser, by id or by name, and not one outside the catalogue', async () => {
+    const { eventColour, kindColour } = await import('./screen')
+    const { COMMUNITY_PLACES } = await import('@/data/communityPlaces')
+    const { COMMUNITY_EVENTS } = await import('@/data/communityEvents')
+    const byName = COMMUNITY_EVENTS.find(e => e.host === 'Society of Actuaries')
+    if (byName) expect(eventColour(byName, COMMUNITY_PLACES)?.colour).toBe(kindColour('society'))
+    const stranger = { ...COMMUNITY_EVENTS[0], host: 'Nobody in the catalogue' }
+    expect(eventColour(stranger, COMMUNITY_PLACES)).toBeNull()
   })
 })

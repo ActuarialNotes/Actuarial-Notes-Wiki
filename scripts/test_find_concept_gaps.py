@@ -83,5 +83,11 @@ class Domains(unittest.TestCase):
         self.assertTrue(g.domain_of("gh-101", None).startswith("Health"))
 
 
+class FinishOrder(unittest.TestCase):
+    def test_fewest_new_pages_first(self):
+        order = g.finish_order([("A", ["x", "y"]), ("B", ["y"]), ("C", ["z"]), ("D", ["z"]), ("E", ["z"])])
+        self.assertEqual(order, [("x", ["A"]), ("y", ["B"]), ("z", ["C", "D", "E"])])
+
+
 if __name__ == "__main__":
     unittest.main()

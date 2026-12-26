@@ -1,7 +1,7 @@
 # Concepts Without Review Questions
 
-> Generated 2026-10-19 by `scripts/generate_coverage_report.py` — edit the script, not this page.
-> **1314 of 3349 syllabus concept entries (39%)** have at least one question in their exam's own bank.
+> Generated 2026-12-22 by `scripts/generate_coverage_report.py` — edit the script, not this page.
+> **1895 of 3584 syllabus concept entries (53%)** have at least one question in their exam's own bank.
 
 A concept is a `[[link]]` inside an exam page's learning-objective callouts; it is covered when a question in that exam's bank lists it in `wiki_link:`. Off-syllabus questions and questions withheld for an open critical finding don't count. A concept also tagged in another exam's bank is marked — those are re-tagging gaps rather than missing questions. Generic terms (Insurer, Risk, Claim) will rarely be tagged and can be read past.
 
@@ -9,106 +9,107 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 | Exam | Bank (questions served) | Concepts covered | % | Objectives with no questions |
 |---|---|---|---|---|
-| [[VEE-MS (SOA)]] | none | 0 / 17 | 0% | 1 / 1 |
-| [[VEE-ECON (SOA)]] | none | 0 / 2 | 0% | 1 / 1 |
-| [[VEE-AF (SOA)]] | none | 0 / 9 | 0% | 2 / 2 |
-| [[Exam P-1 (SOA)]] | `exam-p` (716) | 71 / 72 | 99% | 0 / 3 |
-| [[Exam FM-2 (SOA)]] | `exam-fm` (459) | 91 / 91 | 100% | 0 / 5 |
-| [[PAF (SOA)]] | none | 0 / 2 | 0% | 2 / 2 |
+| [[VEE-MS (SOA)]] | none | 0 / 18 | 0% | 1 / 1 |
+| [[VEE-ECON (SOA)]] | none | 0 / 1 | 0% | 1 / 1 |
+| [[VEE-AF (SOA)]] | none | 0 / 8 | 0% | 2 / 2 |
+| [[Exam P-1 (SOA)]] | `exam-p` (724) | 72 / 72 | 100% | 0 / 3 |
+| [[Exam FM-2 (SOA)]] | `exam-fm` (460) | 91 / 91 | 100% | 0 / 5 |
+| [[PAF (SOA)]] | none | 0 / 5 | 0% | 2 / 2 |
 | [[Exam FAM (SOA)]] | `exam-fam` (274) | 84 / 86 | 98% | 0 / 10 |
 | [[Exam SRM (SOA)]] | `exam-srm` (77) | 41 / 41 | 100% | 0 / 5 |
-| [[ASF (SOA)]] | none | 0 / 3 | 0% | 2 / 2 |
-| [[Exam PA (SOA)]] | none | 0 / 27 | 0% | 5 / 5 |
+| [[ASF (SOA)]] | none | 0 / 4 | 0% | 3 / 3 |
+| [[Exam PA (SOA)]] | `exam-pa` (37) | 23 / 27 | 85% | 0 / 5 |
 | [[Exam ALTAM (SOA)]] | `exam-altam` (94) | 62 / 64 | 97% | 0 / 7 |
 | [[Exam ASTAM (SOA)]] | `exam-astam` (62) | 56 / 58 | 97% | 0 / 6 |
-| [[ATPA (SOA)]] | none | 0 / 31 | 0% | 4 / 4 |
-| [[FAP (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
+| [[ATPA (SOA)]] | `exam-atpa` (51) | 30 / 31 | 97% | 0 / 4 |
+| [[FAP (SOA)]] | none | 0 / 27 | 0% | 5 / 5 |
 | [[APC (SOA)]] | none | 0 / 1 | 0% | 2 / 2 |
-| [[Exam CFE-101 (SOA)]] | none | 0 / 31 | 0% | 3 / 3 |
-| [[Exam CFE-201 (SOA)]] | none | 0 / 14 | 0% | 4 / 4 |
-| [[Exam CP-311 (SOA)]] | none | 0 / 13 | 0% | 4 / 4 |
-| [[Exam CP-312 (SOA)]] | none | 0 / 11 | 0% | 3 / 3 |
-| [[Exam CP-321 (SOA)]] | none | 0 / 46 | 0% | 6 / 6 |
-| [[Exam CP-341 (SOA)]] | none | 0 / 25 | 0% | 4 / 4 |
-| [[Exam CP-351 (SOA)]] | none | 0 / 20 | 0% | 3 / 3 |
-| [[Exam GH-101 (SOA)]] | none | 0 / 20 | 0% | 4 / 4 |
-| [[Exam GH-201C (SOA)]] | none | 0 / 21 | 0% | 5 / 5 |
-| [[Exam GH-201U (SOA)]] | none | 0 / 25 | 0% | 5 / 5 |
-| [[Exam GH-301 (SOA)]] | none | 0 / 20 | 0% | 6 / 6 |
-| [[Exam GI-101 (SOA)]] | none | 0 / 46 | 0% | 7 / 7 |
-| [[Exam GI-201 (SOA)]] | none | 0 / 51 | 0% | 7 / 7 |
-| [[Exam GI-301 (SOA)]] | none | 0 / 36 | 0% | 8 / 8 |
-| [[Exam GI-302 (SOA)]] | none | 0 / 39 | 0% | 4 / 4 |
-| [[Exam ILA-101 (SOA)]] | none | 0 / 37 | 0% | 5 / 5 |
-| [[Exam ILA-201I (SOA)]] | none | 0 / 24 | 0% | 4 / 4 |
-| [[Exam ILA-201U (SOA)]] | none | 0 / 29 | 0% | 4 / 4 |
-| [[Exam INV-101 (SOA)]] | none | 0 / 28 | 0% | 3 / 3 |
-| [[Exam INV-201 (SOA)]] | none | 0 / 40 | 0% | 3 / 3 |
-| [[Exam RET-101 (SOA)]] | none | 0 / 30 | 0% | 4 / 4 |
-| [[Exam RET-201 (SOA)]] | none | 0 / 23 | 0% | 5 / 5 |
-| [[Exam RET-301 (SOA)]] | none | 0 / 15 | 0% | 4 / 4 |
-| [[DMAC (SOA)]] | none | 0 / 2 | 0% | 5 / 5 |
-| [[FAC (SOA)]] | none | 0 / 0 | — | 0 / 0 |
-| [[Exam MAS-I (CAS)]] | `exam-mas-i` (281) | 178 / 178 | 100% | 0 / 3 |
-| [[Exam MAS-II (CAS)]] | `exam-mas-ii` (141) | 100 / 102 | 98% | 0 / 4 |
+| [[Exam CFE-101 (SOA)]] | `exam-cfe-101` (47) | 25 / 31 | 81% | 0 / 3 |
+| [[Exam CFE-201 (SOA)]] | `exam-cfe-201` (54) | 11 / 12 | 92% | 0 / 4 |
+| [[Exam CP-311 (SOA)]] | `exam-cp-311` (25) | 12 / 13 | 92% | 0 / 4 |
+| [[Exam CP-312 (SOA)]] | `exam-cp-312` (25) | 7 / 11 | 64% | 0 / 3 |
+| [[Exam CP-321 (SOA)]] | `exam-cp-321` (57) | 29 / 40 | 72% | 0 / 6 |
+| [[Exam CP-341 (SOA)]] | `exam-cp-341` (18) | 11 / 23 | 48% | 0 / 4 |
+| [[Exam CP-351 (SOA)]] | `exam-cp-351` (41) | 15 / 18 | 83% | 0 / 3 |
+| [[Exam GH-101 (SOA)]] | `exam-gh-101` (55) | 16 / 18 | 89% | 0 / 4 |
+| [[Exam GH-201C (SOA)]] | `exam-gh-201c` (61) | 17 / 20 | 85% | 0 / 5 |
+| [[Exam GH-201U (SOA)]] | `exam-gh-201u` (67) | 19 / 23 | 83% | 0 / 5 |
+| [[Exam GH-301 (SOA)]] | `exam-gh-301` (57) | 11 / 17 | 65% | 1 / 6 |
+| [[Exam GI-101 (SOA)]] | `exam-gi-101` (105) | 46 / 51 | 90% | 0 / 7 |
+| [[Exam GI-201 (SOA)]] | `exam-gi-201` (42) | 31 / 49 | 63% | 0 / 7 |
+| [[Exam GI-301 (SOA)]] | `exam-gi-301` (106) | 31 / 34 | 91% | 0 / 8 |
+| [[Exam GI-302 (SOA)]] | `exam-gi-302` (88) | 17 / 38 | 45% | 1 / 4 |
+| [[Exam ILA-101 (SOA)]] | `exam-ila-101` (61) | 26 / 34 | 76% | 0 / 5 |
+| [[Exam ILA-201I (SOA)]] | `exam-ila-201i` (57) | 15 / 19 | 79% | 0 / 4 |
+| [[Exam ILA-201U (SOA)]] | `exam-ila-201u` (46) | 16 / 25 | 64% | 0 / 4 |
+| [[Exam INV-101 (SOA)]] | `exam-inv-101` (94) | 23 / 24 | 96% | 0 / 3 |
+| [[Exam INV-201 (SOA)]] | `exam-inv-201` (50) | 28 / 35 | 80% | 0 / 3 |
+| [[Exam RET-101 (SOA)]] | `exam-ret-101` (44) | 23 / 28 | 82% | 0 / 4 |
+| [[Exam RET-201 (SOA)]] | `exam-ret-201` (70) | 19 / 21 | 90% | 0 / 5 |
+| [[Exam RET-301 (SOA)]] | `exam-ret-301` (45) | 10 / 13 | 77% | 0 / 4 |
+| [[DMAC (SOA)]] | none | 0 / 2 | 0% | 4 / 4 |
+| [[FAC (SOA)]] | none | 0 / 1 | 0% | 1 / 1 |
+| [[Exam MAS-I (CAS)]] | `exam-mas-i` (289) | 178 / 178 | 100% | 0 / 3 |
+| [[Exam MAS-II (CAS)]] | `exam-mas-ii` (134) | 100 / 102 | 98% | 0 / 4 |
 | [[DISC-DA (CAS)]] | `exam-disc-da` (70) | 42 / 42 | 100% | 0 / 10 |
 | [[DISC-RM (CAS)]] | `exam-disc-rm` (144) | 65 / 65 | 100% | 0 / 15 |
 | [[DISC-IA (CAS)]] | `exam-disc-ia` (221) | 97 / 97 | 100% | 0 / 16 |
-| [[Exam 5 (CAS)]] | `exam-5` (357) | 137 / 139 | 99% | 0 / 2 |
+| [[Exam 5 (CAS)]] | `exam-5` (359) | 136 / 138 | 99% | 0 / 2 |
 | [[Exam PCPA (CAS)]] | none | 0 / 30 | 0% | 3 / 3 |
-| [[Exam 6C (CAS)]] | `exam-6c` (343) | 159 / 159 | 100% | 0 / 3 |
-| [[Exam 6U (CAS)]] | none | 0 / 80 | 0% | 4 / 4 |
-| [[Exam 6I (CAS)]] | none | 0 / 32 | 0% | 5 / 5 |
-| [[Exam 6T (CAS)]] | none | 0 / 3 | 0% | 2 / 2 |
+| [[Exam 6C (CAS)]] | `exam-6c` (340) | 159 / 159 | 100% | 0 / 3 |
+| [[Exam 6U (CAS)]] | `exam-6u` (372) | 47 / 79 | 59% | 0 / 4 |
+| [[Exam 6I (CAS)]] | none | 0 / 36 | 0% | 5 / 5 |
+| [[Exam 6T (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
 | [[COP (CAS)]] | none | 0 / 2 | 0% | 2 / 2 |
-| [[Exam 7 (CAS)]] | `exam-7` (126) | 26 / 29 | 90% | 0 / 1 |
-| [[Exam 8 (CAS)]] | `exam-8` (143) | 39 / 39 | 100% | 0 / 2 |
-| [[Exam 9 (CAS)]] | `exam-9` (131) | 66 / 66 | 100% | 0 / 4 |
-| [[ACIA-M1 (CIA)]] | none | 0 / 17 | 0% | 3 / 3 |
-| [[ACIA-M2 (CIA)]] | none | 0 / 16 | 0% | 2 / 2 |
-| [[Exam ACIA-CAPSTONE (CIA)]] | none | 0 / 242 | 0% | 5 / 5 |
-| [[PC-M1 (CIA)]] | none | 0 / 37 | 0% | 19 / 19 |
-| [[PC-M2 (CIA)]] | none | 0 / 17 | 0% | 14 / 14 |
-| [[Exam F1PC (CIA)]] | none | 0 / 38 | 0% | 9 / 9 |
-| [[Exam F2PC (CIA)]] | none | 0 / 53 | 0% | 6 / 6 |
+| [[Exam 7 (CAS)]] | `exam-7` (124) | 26 / 29 | 90% | 0 / 1 |
+| [[Exam 8 (CAS)]] | `exam-8` (136) | 39 / 39 | 100% | 0 / 2 |
+| [[Exam 9 (CAS)]] | `exam-9` (101) | 65 / 66 | 98% | 0 / 4 |
+| [[ACIA-M1 (CIA)]] | none | 0 / 29 | 0% | 3 / 3 |
+| [[ACIA-M2 (CIA)]] | none | 0 / 22 | 0% | 2 / 2 |
+| [[Exam ACIA-CAPSTONE (CIA)]] | none | 0 / 346 | 0% | 5 / 5 |
+| [[PC-M1 (CIA)]] | none | 0 / 45 | 0% | 16 / 16 |
+| [[PC-M2 (CIA)]] | none | 0 / 22 | 0% | 14 / 14 |
+| [[Exam F1PC (CIA)]] | `exam-f1pc` (10) | 24 / 54 | 44% | 1 / 9 |
+| [[Exam F2PC (CIA)]] | none | 0 / 76 | 0% | 6 / 6 |
 | [[Exam F3PC (CIA)]] | none | 0 / 37 | 0% | 7 / 7 |
-| [[ILA-M1 (CIA)]] | none | 0 / 40 | 0% | 10 / 10 |
-| [[ILA-M2 (CIA)]] | none | 0 / 29 | 0% | 6 / 6 |
-| [[Exam F1ILA (CIA)]] | none | 0 / 39 | 0% | 7 / 7 |
-| [[Exam F2ILA (CIA)]] | none | 0 / 30 | 0% | 6 / 6 |
-| [[Exam F3ILA (CIA)]] | none | 0 / 49 | 0% | 8 / 8 |
-| [[GB-M1 (CIA)]] | none | 0 / 31 | 0% | 8 / 8 |
+| [[ILA-M1 (CIA)]] | none | 0 / 55 | 0% | 10 / 10 |
+| [[ILA-M2 (CIA)]] | none | 0 / 34 | 0% | 6 / 6 |
+| [[Exam F1ILA (CIA)]] | none | 0 / 48 | 0% | 7 / 7 |
+| [[Exam F2ILA (CIA)]] | none | 0 / 40 | 0% | 6 / 6 |
+| [[Exam F3ILA (CIA)]] | none | 0 / 48 | 0% | 8 / 8 |
+| [[GB-M1 (CIA)]] | none | 0 / 39 | 0% | 9 / 9 |
 | [[GB-M2 (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
-| [[Exam F1GB (CIA)]] | none | 0 / 21 | 0% | 8 / 8 |
-| [[Exam F2GB (CIA)]] | none | 0 / 19 | 0% | 7 / 7 |
+| [[Exam F1GB (CIA)]] | none | 0 / 23 | 0% | 8 / 8 |
+| [[Exam F2GB (CIA)]] | none | 0 / 20 | 0% | 6 / 6 |
 | [[Exam F3GB (CIA)]] | none | 0 / 30 | 0% | 7 / 7 |
-| [[RET-M1 (CIA)]] | none | 0 / 32 | 0% | 9 / 9 |
-| [[RET-M2 (CIA)]] | none | 0 / 15 | 0% | 5 / 5 |
+| [[RET-M1 (CIA)]] | none | 0 / 37 | 0% | 9 / 9 |
+| [[RET-M2 (CIA)]] | none | 0 / 21 | 0% | 5 / 5 |
 | [[Exam F1RET (CIA)]] | none | 0 / 33 | 0% | 5 / 5 |
-| [[Exam F2RET (CIA)]] | none | 0 / 18 | 0% | 6 / 6 |
-| [[Exam F3RET (CIA)]] | none | 0 / 33 | 0% | 7 / 7 |
-| [[FIE-M1 (CIA)]] | none | 0 / 46 | 0% | 11 / 11 |
-| [[FIE-M2 (CIA)]] | none | 0 / 30 | 0% | 6 / 6 |
-| [[Exam F1FIE (CIA)]] | none | 0 / 43 | 0% | 7 / 7 |
-| [[Exam F2FIE (CIA)]] | none | 0 / 33 | 0% | 8 / 8 |
-| [[Exam F3FIE (CIA)]] | none | 0 / 36 | 0% | 7 / 7 |
-| [[Exam F3BNK (CIA)]] | none | 0 / 26 | 0% | 6 / 6 |
-| **Total** | | **1314 / 3349** | **39%** | |
+| [[Exam F2RET (CIA)]] | none | 0 / 20 | 0% | 5 / 5 |
+| [[Exam F3RET (CIA)]] | none | 0 / 39 | 0% | 7 / 7 |
+| [[FIE-M1 (CIA)]] | none | 0 / 60 | 0% | 11 / 11 |
+| [[FIE-M2 (CIA)]] | none | 0 / 34 | 0% | 6 / 6 |
+| [[Exam F1FIE (CIA)]] | none | 0 / 38 | 0% | 6 / 6 |
+| [[Exam F2FIE (CIA)]] | none | 0 / 40 | 0% | 8 / 8 |
+| [[Exam F3FIE (CIA)]] | none | 0 / 38 | 0% | 7 / 7 |
+| [[Exam F3BNK (CIA)]] | none | 0 / 25 | 0% | 5 / 5 |
+| **Total** | | **1895 / 3584** | **53%** | |
 
-99 concept pages are linked from no exam's learning objectives and are not counted.
+138 concept pages are linked from no exam's learning objectives and are not counted.
 
 ---
 
 ## VEE-MS (SOA)
 
-*No question bank yet — all 17 syllabus concepts are uncovered.*
+*No question bank yet — all 18 syllabus concepts are uncovered.*
 
 ### Mathematical Statistics
 
-*17 of 17 uncovered — **no questions at all***
+*18 of 18 uncovered — **no questions at all***
 
 - [[Random Sample]]
 - [[Sampling Distribution]]
+- [[Parameter Estimation]]
 - [[Estimator]]
 - [[Maximum Likelihood Estimation]]
 - [[Bias]]
@@ -118,56 +119,48 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Efficiency]]
 - [[Minimum Variance]]
 - [[Confidence Interval]]
-- [[Parameter Estimation]]
 - [[Hypothesis Testing]]
 - [[Neyman-Pearson Lemma]]
+- [[Type I Error]]
 - [[Power of a Test]]
 - [[Likelihood Ratio Test]]
 - [[Chi-Square Goodness-of-Fit Test]]
 
 ## VEE-ECON (SOA)
 
-*No question bank yet — all 2 syllabus concepts are uncovered.*
+*No question bank yet — all 1 syllabus concepts are uncovered.*
 
 ### Macroeconomics
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Interest Rate]]
-- [[Inflation]]
 
 ## VEE-AF (SOA)
 
-*No question bank yet — all 9 syllabus concepts are uncovered.*
+*No question bank yet — all 8 syllabus concepts are uncovered.*
 
 ### Accounting
 
-*7 of 7 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Life Insurance Company Taxation]]
 - [[Accounting Standards]]
 - [[Income Statement]]
 - [[Balance Sheet]]
 - [[Cash Flow Statement]]
 - [[Financial Statements]]
-- [[Financial Position]]
 
 ### Corporate Finance
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
+- [[Cost of Capital]]
 - [[Capital Budgeting]]
 - [[Internal Rate of Return]]
 
 ## Exam P-1 (SOA)
 
-*1 of 72 syllabus concepts have no question in `questions/exam-p/`.*
-
-### General Probability {23–30%}
-
-*1 of 19 uncovered*
-
-- [[Discrete Mathematics]]
+*Every syllabus concept has at least one question.*
 
 ## Exam FM-2 (SOA)
 
@@ -175,7 +168,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## PAF (SOA)
 
-*No question bank yet — all 2 syllabus concepts are uncovered.*
+*No question bank yet — all 5 syllabus concepts are uncovered.*
 
 ### Role of the Professional Actuary
 
@@ -185,10 +178,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### What Actuaries Do
 
-*2 of 2 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Actuary]]
 - [[Risk]]
+- [[Stakeholder]]
+- [[Risk Management]]
+- [[Actuarial Communication]]
 
 ## Exam FAM (SOA)
 
@@ -198,7 +194,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *1 of 17 uncovered*
 
-- [[Frequency]] — tagged in another bank (26)
+- [[Frequency]] — tagged in another bank (34)
 
 ### Long-Term Insurance Coverages and Retirement Financial Security Programs {2.5–5%}
 
@@ -212,78 +208,49 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## ASF (SOA)
 
-*No question bank yet — all 3 syllabus concepts are uncovered.*
+*No question bank yet — all 4 syllabus concepts are uncovered.*
+
+### How We Do Our Work
+
+*1 of 1 uncovered — **no questions at all***
+
+- [[Actuarial Communication]]
 
 ### External Forces
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[External Environment]]
 - [[Risk]]
 
 ### Actuarial Solutions
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Actuarial Assumptions]]
 - [[Model Validation]]
 
 ## Exam PA (SOA)
 
-*No question bank yet — all 27 syllabus concepts are uncovered.*
-
-### Predictive Analytics Problem Definition {10–20%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Data Analytics]]
-- [[Predictive Analytics]]
-- [[Bias]]
-- [[Variance]]
-- [[Bias-Variance Tradeoff]]
-- [[Statistics]]
+*4 of 27 syllabus concepts have no question in `questions/exam-pa/`.*
 
 ### Data Exploration and Visualization {20–30%}
 
-*8 of 8 uncovered — **no questions at all***
+*2 of 8 uncovered*
 
-- [[Data Types]]
-- [[Data Design]]
-- [[Data Visualization]]
-- [[Exploratory Data Analysis]]
-- [[Unstructured Data]]
-- [[Predictive Analytics]]
-- [[Univariate Plot]]
-- [[Bivariate Data Exploration]]
+- [[Data Types]] — tagged in another bank (4)
+- [[Exploratory Data Analysis]] — tagged in another bank (7)
 
 ### Data Transformations and Unsupervised Learning Techniques {10–20%}
 
-*5 of 5 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Unsupervised Learning]]
-- [[Predictive Analytics]]
-- [[Feature Engineering]]
-- [[Principal Components Analysis]]
-- [[Hierarchical Clustering]]
-
-### Generalized Linear Models {25–35%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Generalized Linear Model]]
-- [[Offset Variable]]
-- [[Interaction]]
-- [[Hyperparameter]]
-- [[Regularization]]
+- [[Unsupervised Learning]] — tagged in another bank (10)
 
 ### Tree-Based Models {10–20%}
 
-*5 of 5 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Decision Tree]]
-- [[Classification Tree]]
-- [[Bagging]]
-- [[Random Forest]]
-- [[Boosting]]
+- [[Decision Tree]] — tagged in another bank (18)
 
 ## Exam ALTAM (SOA)
 
@@ -293,7 +260,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *1 of 15 uncovered*
 
-- [[Expenses]] — tagged in another bank (41)
+- [[Expenses]] — tagged in another bank (52)
 
 ### Embedded Options in Life Insurance and Annuity Products {10–18%}
 
@@ -309,107 +276,86 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *2 of 19 uncovered*
 
-- [[Reserve]] — tagged in another bank (8)
-- [[Short-Term Insurance Coverage]] — tagged in another bank (2)
+- [[Reserve]] — tagged in another bank (37)
+- [[Short-Term Insurance Coverage]] — tagged in another bank (6)
 
 ## ATPA (SOA)
 
-*No question bank yet — all 31 syllabus concepts are uncovered.*
-
-### Ethical Foundations {5–10%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Data Ethics]]
-- [[Actuarial Standards of Practice]]
+*1 of 31 syllabus concepts have no question in `questions/exam-atpa/`.*
 
 ### Working with Data {20–30%}
 
-*10 of 10 uncovered — **no questions at all***
+*1 of 10 uncovered*
 
-- [[Predictive Analytics]]
-- [[Data Pipeline]]
-- [[Data Quality]]
-- [[Data Warehouse]]
-- [[Tidy Data]]
-- [[Data Validation]]
-- [[Relational Database]]
-- [[Outlier]]
-- [[Missing Data]]
-- [[Data Preparation]]
-
-### Advanced Predictive Analytics Models {30–45%}
-
-*12 of 12 uncovered — **no questions at all***
-
-- [[Predictive Accuracy]]
-- [[Linear Mixed Model]]
-- [[Neural Network]]
-- [[Bayesian]]
-- [[Decision Tree]]
-- [[Stacking]]
-- [[Explainability]]
-- [[Table Importability]]
-- [[Variable Selection]]
-- [[Train-Test Split]]
-- [[Bias]]
-- [[Proxy Discrimination]]
+- [[Predictive Analytics]] — tagged in another bank (10)
 
 ### Model Explainability and Communication {25–35%}
 
-*10 of 10 uncovered — **no questions at all***
+*1 of 10 uncovered*
 
-- [[Predictive Analytics]]
-- [[Explainability]]
-- [[Interpretability]]
-- [[Variable Importance]]
-- [[Partial Dependence Plot]]
-- [[Shapley Value]]
-- [[Lift]]
-- [[Model Governance]]
-- [[Actuarial Communication]]
-- [[Actuarial Standards of Practice]]
+- [[Predictive Analytics]] — tagged in another bank (10)
 
 ## FAP (SOA)
 
-*No question bank yet — all 13 syllabus concepts are uncovered.*
+*No question bank yet — all 27 syllabus concepts are uncovered.*
 
 ### FAP Risk in Actuarial Problems
 
-*7 of 7 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Risk]]
-- [[Actuary]]
+- [[Risk Identification]]
 - [[Risk Management]]
+- [[Risk Transfer]]
 - [[Asset-Liability Management]]
 - [[Risk Measure]]
 - [[Regulatory Capital]]
+- [[Actuarial Communication]]
 - [[Actuarial Standards of Practice]]
 
 ### Designing and Pricing an Actuarial Solution
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Insurance Pricing]]
+- [[Reserve]]
 - [[Funding]]
+- [[Principles-Based Reserving]]
 
 ### Model Selection and Solution Design
 
-*3 of 3 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
+- [[Insurance Pricing]]
+- [[Reserve]]
 - [[Funding]]
-- [[Constraint]]
+- [[Model Selection]]
+- [[Reserve Adequacy]]
+- [[Data Quality]]
+- [[Actuarial Assumptions]]
 - [[Solvency II]]
 
 ### Selection of Initial Assumptions
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Constraint]]
 - [[Actuarial Assumptions]]
+- [[Stakeholder]]
+- [[Risk Management]]
+- [[Principles-Based Regulation]]
+- [[Solvency Regulation]]
 - [[Corporate Governance]]
-- [[Risk]]
+- [[ORSA]]
 - [[Regulatory Reporting]]
+
+### Monitoring Results
+
+*4 of 4 uncovered — **no questions at all***
+
+- [[Data Validation]]
+- [[Experience Study]]
+- [[Actual vs Expected Analysis]]
+- [[Actuarial Communication]]
 
 ## APC (SOA)
 
@@ -429,1374 +375,573 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam CFE-101 (SOA)
 
-*No question bank yet — all 31 syllabus concepts are uncovered.*
+*6 of 31 syllabus concepts have no question in `questions/exam-cfe-101/`.*
 
 ### Enterprise Risk Management Foundations {24–40%}
 
-*5 of 5 uncovered — **no questions at all***
+*1 of 4 uncovered*
 
-- [[Enterprise Risk Management]]
-- [[Corporate Governance]]
-- [[Operational Risk]]
-- [[Market Conduct Regulation]]
-- [[External Environment]]
+- [[Market Conduct Regulation]] — tagged in another bank (4)
 
 ### Risk Analysis and Evaluation {23–39%}
 
-*12 of 12 uncovered — **no questions at all***
+*5 of 14 uncovered*
 
-- [[Risk]]
-- [[Emerging Risk]]
-- [[Key Risk Indicator]]
-- [[Balance Sheet]]
-- [[Income Statement]]
-- [[Risk Measure]]
-- [[Risk Diversification]]
-- [[Stress Testing]]
-- [[Concentration Risk]]
+- [[Risk Taxonomies]] — tagged in another bank (9)
+- [[Balance Sheet]] — tagged in another bank (2)
+- [[Income Statement]] — tagged in another bank (1)
 - [[Compounding Risk]]
-- [[Model Risk]]
 - [[Contagion Risk]]
-
-### Embedding ERM into Decision-Making {28–46%}
-
-*16 of 16 uncovered — **no questions at all***
-
-- [[Risk]]
-- [[Business Strategy]]
-- [[Risk Capital]]
-- [[Risk Measure]]
-- [[Economic Capital]]
-- [[Risk Appetite]]
-- [[Internal Control]]
-- [[Reinsurance]]
-- [[Asset-Liability Management]]
-- [[Risk Mitigation]]
-- [[Non-Financial Risk]]
-- [[Capital]]
-- [[Regulatory Capital]]
-- [[Decision-Making]]
-- [[Business Unit]]
-- [[Risk-Adjusted Performance]]
 
 ## Exam CFE-201 (SOA)
 
-*No question bank yet — all 14 syllabus concepts are uncovered.*
+*1 of 12 syllabus concepts have no question in `questions/exam-cfe-201/`.*
 
 ### Corporate Finance {15–29%}
 
-*6 of 6 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
 - [[Corporate Finance]]
-- [[Capital Structure]]
-- [[Porter's Five Forces]]
-- [[Capital Budgeting]]
-- [[Business Strategy]]
-- [[Reinsurance]]
-
-### Financial Statement Analysis {21–35%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Key Financial Measures]]
-- [[Financial Statements]]
-- [[Foreign Currency Translation]]
-
-### Managerial Accounting and Operational Excellence {9–20%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Managerial Accounting]]
-- [[Operational Excellence]]
-- [[Key Financial Measures]]
-- [[Decision-Making]]
-- [[Best Practice]]
-
-### Evolving Quantitative Methods and Technologies {25–45%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Business Risk]]
 
 ## Exam CP-311 (SOA)
 
-*No question bank yet — all 13 syllabus concepts are uncovered.*
-
-### Introduction to Strategic Management {26–43%}
-
-*8 of 8 uncovered — **no questions at all***
-
-- [[Business Strategy]]
-- [[Porter's Five Forces]]
-- [[Business-Level Strategy]]
-- [[Corporate-Level Strategy]]
-- [[Competitive Dynamics]]
-- [[Risk]]
-- [[External Environment]]
-- [[Mergers and Acquisitions]]
-
-### Strategic Budgeting, Forecasting, and Value Measures {28–47%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Strategic Budgeting]]
-- [[Decision-Making]]
+*1 of 13 syllabus concepts have no question in `questions/exam-cp-311/`.*
 
 ### Decision Modeling and Optimization {13–22%}
 
-*3 of 3 uncovered — **no questions at all***
+*1 of 2 uncovered*
 
-- [[Decision-Making]]
 - [[Constraint]]
-- [[Decision Analysis]]
-
-### Organizational Behavior {8–13%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Decision-Making]]
-- [[Cognitive Bias]]
 
 ## Exam CP-312 (SOA)
 
-*No question bank yet — all 11 syllabus concepts are uncovered.*
+*4 of 11 syllabus concepts have no question in `questions/exam-cp-312/`.*
 
 ### Cash Flow Models for Long-Term Insurance Business {35–50%}
 
-*7 of 7 uncovered — **no questions at all***
+*4 of 7 uncovered*
 
-- [[Cash Flow]]
-- [[Long-Term Insurance Coverage]]
-- [[Insurance Policy]]
-- [[Dynamic Policyholder Behavior]]
-- [[Equity-Linked Insurance]]
-- [[Indexed Annuity]]
-- [[Model Validation]]
-
-### Other types of Models for Financial Business {30–45%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Economic Scenario Generator]]
-- [[Market Risk]]
-- [[Model Validation]]
-
-### Model Governance {15–25%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Model Governance]]
-- [[Risk Management]]
-- [[Model Validation]]
+- [[Cash Flow]] — tagged in another bank (27)
+- [[Long-Term Insurance Coverage]] — tagged in another bank (11)
+- [[Multi-State Model]]
+- [[Indexed Annuity]] — tagged in another bank (4)
 
 ## Exam CP-321 (SOA)
 
-*No question bank yet — all 46 syllabus concepts are uncovered.*
-
-### Plan and Product Provisions {5–15%}
-
-*8 of 8 uncovered — **no questions at all***
-
-- [[Long-Term Insurance Coverage]]
-- [[Disability Income Insurance]]
-- [[Long-Term Care Insurance]]
-- [[Critical Illness Insurance]]
-- [[Medicare Supplement Insurance]]
-- [[Moral Hazard]]
-- [[Operational Risk]]
-- [[Social Security Disability Insurance]]
+*11 of 40 syllabus concepts have no question in `questions/exam-cp-321/`.*
 
 ### Manual Rates {25–35%}
 
-*15 of 15 uncovered — **no questions at all***
+*3 of 12 uncovered*
 
-- [[Data Quality]]
-- [[Manual Rate]]
-- [[Credibility]]
-- [[Actual vs Expected Analysis]]
-- [[Underwriting]]
-- [[Funding]]
-- [[Guaranty Funds]]
-- [[Long-Term Care Rate Increase]]
-- [[Best Practice]]
-- [[Cash Flow]]
-- [[Insurance Premium]]
-- [[Claim]]
-- [[Investment Income]]
-- [[Expenses]]
-- [[Regulatory Capital]]
+- [[Guaranty Funds]] — tagged in another bank (20)
+- [[Investment Income]] — tagged in another bank (2)
+- [[Regulatory Capital]] — tagged in another bank (36)
 
 ### Reserving {15–25%}
 
-*13 of 13 uncovered — **no questions at all***
+*4 of 12 uncovered*
 
-- [[Valuation Principle]]
-- [[Long-Term Insurance Coverage]]
-- [[Reserve]]
-- [[Health Insurance]]
-- [[Policy Value]]
-- [[Unearned Premium]]
-- [[Premium Deficiency]]
-- [[Claim Reserve]]
-- [[IBNR]]
-- [[Trend]]
-- [[Seasonality]]
-- [[Data Quality]]
-- [[Best Practice]]
+- [[Valuation Principle]] — tagged in another bank (4)
+- [[IBNR]] — tagged in another bank (37)
+- [[Seasonality]] — tagged in another bank (13)
+- [[Claims Processing Changes]] — tagged in another bank (13)
 
 ### Insurer Financial Statements {5–15%}
 
-*7 of 7 uncovered — **no questions at all***
+*2 of 6 uncovered*
 
-- [[Financial Statements]]
-- [[Long-Term Insurance Coverage]]
-- [[Valuation Principle]]
-- [[Accounting Standards]]
-- [[GAAP]]
-- [[IFRS 17]]
-- [[Best Practice]]
+- [[IFRS 17]] — tagged in another bank (34)
+- [[Stakeholder]] — tagged in another bank (6)
 
 ### Asset Adequacy {0–10%}
 
-*4 of 4 uncovered — **no questions at all***
+*1 of 3 uncovered*
 
-- [[Asset-Liability Management]]
-- [[Asset Adequacy Analysis]]
-- [[Long-Term Insurance Coverage]]
-- [[Health Insurance]]
+- [[Asset-Liability Management]] — tagged in another bank (18)
 
 ### Retiree Group Benefits {20–30%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Valuation]]
-- [[Retiree Group Benefits]]
-- [[Financial Reporting]]
-- [[Best Practice]]
-- [[Risk]]
-- [[Retirement Plan]]
-- [[Retiree]]
-- [[Plan Sponsor]]
+- [[Valuation]] — tagged in another bank (8)
 
 ## Exam CP-341 (SOA)
 
-*No question bank yet — all 25 syllabus concepts are uncovered.*
+*12 of 23 syllabus concepts have no question in `questions/exam-cp-341/`.*
 
 ### Types of Reinsurance Arrangements and Methods {30–40%}
 
-*11 of 11 uncovered — **no questions at all***
+*4 of 10 uncovered*
 
-- [[Reinsurance Transaction]]
-- [[Life Insurance]]
-- [[Reinsurance]]
-- [[Facultative Reinsurance]]
-- [[Coinsurance]]
-- [[Inforce Reinsurance]]
-- [[Pension Risk Transfer]]
-- [[Types of Reinsurance]]
-- [[Annuity Contract]]
+- [[Life Insurance]] — tagged in another bank (20)
+- [[Facultative Reinsurance]] — tagged in another bank (3)
 - [[Private Equity-Backed Insurer]]
 - [[Offshore Reinsurance]]
 
 ### Transferring Risk {20–35%}
 
-*7 of 7 uncovered — **no questions at all***
+*3 of 6 uncovered*
 
-- [[Risk Transfer]]
-- [[Credit Risk]]
-- [[Treaty Reinsurance]]
-- [[Life Reinsurance Treaty]]
-- [[Solvency]]
-- [[Reinsurance Transaction]]
-- [[Captive Reinsurance]]
+- [[Treaty Reinsurance]] — tagged in another bank (5)
+- [[Solvency]] — tagged in another bank (12)
+- [[Captive Reinsurance]] — tagged in another bank (2)
 
 ### Key Accounting and Regulatory Considerations {25–40%}
 
-*9 of 9 uncovered — **no questions at all***
+*6 of 10 uncovered*
 
-- [[Credit for Reinsurance]]
-- [[Reinsurance Transaction]]
-- [[State and Federal Insurance Regulation]]
-- [[GAAP]]
-- [[Statutory Accounting Principles]]
-- [[Reinsurance]]
-- [[IFRS]]
+- [[State and Federal Insurance Regulation]] — tagged in another bank (22)
+- [[GAAP]] — tagged in another bank (52)
+- [[IFRS]] — tagged in another bank (8)
+- [[OSFI]] — tagged in another bank (23)
 - [[Offshore Reinsurance]]
 - [[Private Equity-Backed Insurer]]
 
 ### Reinsurance Administration and Management {0–10%}
 
-*5 of 5 uncovered — **no questions at all***
+*1 of 3 uncovered*
 
-- [[Reinsurance Transaction]]
 - [[Reinsurance Administration]]
-- [[Reinsurance]]
-- [[Reinsurance Credit Risk]]
-- [[Risk]]
 
 ## Exam CP-351 (SOA)
 
-*No question bank yet — all 20 syllabus concepts are uncovered.*
-
-### Objectives of Asset Liability Management {5–20%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Asset-Liability Management]]
-- [[ALM Failure]]
-- [[ALM Risk]]
-- [[Pension]]
-- [[Embedded Option]]
+*3 of 18 syllabus concepts have no question in `questions/exam-cp-351/`.*
 
 ### Measuring Risks from Assets and Liabilities {25–45%}
 
-*7 of 7 uncovered — **no questions at all***
+*2 of 5 uncovered*
 
-- [[Risk]]
-- [[Risk Identification]]
-- [[Regulatory Capital]]
-- [[Life Insurance Company]]
-- [[Long-Tail Liability]]
-- [[Inflation]]
-- [[Longevity Risk]]
+- [[Regulatory Capital]] — tagged in another bank (36)
+- [[Longevity Risk]] — tagged in another bank (4)
 
 ### Tools and Strategies to Manage ALM Risks {40–60%}
 
-*11 of 11 uncovered — **no questions at all***
+*1 of 11 uncovered*
 
-- [[ALM Risk]]
-- [[Asset Allocation]]
-- [[Asset-Liability Management]]
-- [[Pension Plan]]
-- [[Long-Tail Liability]]
-- [[Interest Rate Risk]]
-- [[Stress Testing]]
-- [[Parameter Risk]]
-- [[Market Risk]]
-- [[Interest Rate Derivative]]
-- [[Risk Transfer]]
+- [[Risk Transfer]] — tagged in another bank (29)
 
 ## Exam GH-101 (SOA)
 
-*No question bank yet — all 20 syllabus concepts are uncovered.*
+*2 of 18 syllabus concepts have no question in `questions/exam-gh-101/`.*
 
 ### Plan and Product Provisions {10–20%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Group Health Insurance]]
-- [[Short-Term Insurance Coverage]]
-- [[Pharmacy Benefit]]
-- [[Group Life Insurance]]
-- [[Moral Hazard]]
-- [[Operational Risk]]
-- [[Product Development Process]]
-- [[Risk]]
-
-### Manual Rates {25–40%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Manual Rate]]
-- [[Data Quality]]
-- [[Medical Cost Trend]]
-- [[Actual vs Expected Analysis]]
-- [[Best Practice]]
+- [[Group Health Insurance]] — tagged in another bank (22)
 
 ### Underwriting and Funding {25–40%}
 
-*7 of 7 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Risk Assessment]]
-- [[Funding]]
-- [[Underwriting]]
-- [[Risk]]
-- [[Health Risk Adjustment]]
-- [[Credibility]]
-- [[Experience Rating]]
-
-### Employee Benefits {15–25%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Employee Benefit Plan]]
+- [[Risk Assessment]] — tagged in another bank (3)
 
 ## Exam GH-201C (SOA)
 
-*No question bank yet — all 21 syllabus concepts are uncovered.*
+*3 of 20 syllabus concepts have no question in `questions/exam-gh-201c/`.*
 
 ### Reserving {15–30%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 8 uncovered*
 
-- [[Valuation Principle]]
-- [[Group Health Insurance]]
-- [[Claim Reserve]]
-- [[Reserve]]
-- [[Trend]]
-- [[Seasonality]]
-- [[Data Quality]]
-- [[Best Practice]]
+- [[Valuation Principle]] — tagged in another bank (4)
 
 ### Financial Statements {20–35%}
 
-*7 of 7 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Financial Statements]]
-- [[IFRS]]
-- [[Key Financial Measures]]
-- [[Insurer]]
-- [[Long-Term Insurance Coverage]]
-- [[Life Insurance Company Taxation]]
-- [[Life Insurance Company]]
+- [[Stakeholder]] — tagged in another bank (6)
 
 ### Regulation & Taxation {15–25%}
 
-*3 of 3 uncovered — **no questions at all***
+*1 of 3 uncovered*
 
-- [[Insurer]]
-- [[Plan Sponsor]]
-- [[Insurance Regulation]]
-
-### Government Programs {20–30%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Social Insurance]]
-- [[Underwriting]]
-- [[Group Health Insurance]]
-
-### Flow of Funds {5–15%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Health Care System]]
-- [[Health Care Insurance]]
+- [[Plan Sponsor]] — tagged in another bank (6)
 
 ## Exam GH-201U (SOA)
 
-*No question bank yet — all 25 syllabus concepts are uncovered.*
+*4 of 23 syllabus concepts have no question in `questions/exam-gh-201u/`.*
 
 ### Reserving {30–40%}
 
-*10 of 10 uncovered — **no questions at all***
+*3 of 9 uncovered*
 
-- [[Valuation Principle]]
-- [[Short-Term Insurance Coverage]]
-- [[Group Health Insurance]]
-- [[Claim Reserve]]
-- [[Reserve]]
-- [[Trend]]
-- [[Seasonality]]
-- [[Claims Processing Changes]]
-- [[Data Quality]]
-- [[Best Practice]]
-
-### Financial Statements {25–35%}
-
-*7 of 7 uncovered — **no questions at all***
-
-- [[Financial Statements]]
-- [[Accounting Standards]]
-- [[GAAP]]
-- [[Regulatory Capital]]
-- [[Risk-Based Capital]]
-- [[Reinsurance]]
-- [[Best Practice]]
+- [[Valuation Principle]] — tagged in another bank (4)
+- [[Short-Term Insurance Coverage]] — tagged in another bank (6)
+- [[Group Health Insurance]] — tagged in another bank (22)
 
 ### Regulation {15–25%}
 
-*3 of 3 uncovered — **no questions at all***
+*1 of 2 uncovered*
 
-- [[Insurer]]
-- [[Plan Sponsor]]
-- [[State and Federal Insurance Regulation]]
-
-### Government Programs {10–20%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Health Care System]]
-- [[Medicare]]
-- [[Rate Regulation]]
-- [[Medicaid]]
-- [[Affordable Care Act]]
-
-### Flow of Funds {5–15%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Health Care System]]
-- [[Health Care Insurance]]
+- [[Plan Sponsor]] — tagged in another bank (6)
 
 ## Exam GH-301 (SOA)
 
-*No question bank yet — all 20 syllabus concepts are uncovered.*
-
-### Provider Contracting and Reimbursement {20–30%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Provider Reimbursement]]
-- [[Accountable Care Organization]]
-- [[Utilization]]
-
-### Disease Management {20–30%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Care Management Program]]
-- [[Utilization]]
-- [[Health Risk Adjustment]]
+*6 of 17 syllabus concepts have no question in `questions/exam-gh-301/`.*
 
 ### Healthcare Risk Adjustment1 {15–25%}
 
-*9 of 9 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Risk]]
-- [[Underwriting]]
-- [[Claim]]
-- [[Care Management Program]]
-- [[Medicare]]
-- [[Medicaid]]
-- [[Affordable Care Act]]
-- [[Health Risk Adjustment]]
-- [[Best Practice]]
+- [[Underwriting]] — tagged in another bank (19)
 
 ### Medical Data {10–20%}
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 5 uncovered*
 
 - [[Medical Coding]]
-- [[Data Quality]]
-- [[Provider Reimbursement]]
 - [[Clinical Policy Bulletin]]
-- [[Healthcare Data]]
 
 ### Social Determinants of Health {5–15%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Social Determinants of Health]]
-- [[Health Care System]]
 
 ### Predictive Analytics {0–10%}
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 4 uncovered*
 
-- [[Predictive Analytics]]
-- [[Healthcare Data]]
-- [[Health Risk Adjustment]]
-- [[Actuary]]
+- [[Predictive Analytics]] — tagged in another bank (10)
+- [[Data Ethics]] — tagged in another bank (5)
 
 ## Exam GI-101 (SOA)
 
-*No question bank yet — all 46 syllabus concepts are uncovered.*
+*5 of 51 syllabus concepts have no question in `questions/exam-gi-101/`.*
 
 ### Introduction and Key Considerations {0–6%}
 
-*10 of 10 uncovered — **no questions at all***
+*2 of 10 uncovered*
 
-- [[Professional Responsibilities of the Actuary]]
-- [[Ultimate Loss]]
-- [[Actuary]]
-- [[Credibility]]
-- [[Trend]]
-- [[Claim]]
-- [[Expenses]]
-- [[Insurance Premium]]
-- [[Actuarial Communication]]
-- [[Professional Judgment]]
-
-### Preparing Claims and Exposure Data for Actuarial Work {8–18%}
-
-*10 of 10 uncovered — **no questions at all***
-
-- [[Claim]]
-- [[Exposure Base]]
-- [[Development Triangle]]
-- [[In-Force]]
-- [[Unearned Premium]]
-- [[Portfolio]]
-- [[Earned Premium]]
-- [[On-Leveling]]
-- [[Premium Trend]]
-- [[Premium Audit]]
-
-### Projecting Ultimate Claims {42–56%}
-
-*14 of 14 uncovered — **no questions at all***
-
-- [[Ultimate Loss]]
-- [[Reserving Data Organization]]
-- [[Large Loss]]
-- [[Development Triangle]]
-- [[Data Diagnostic Analysis]]
-- [[Frequency-Severity Method]]
-- [[Bornhuetter-Ferguson Method]]
-- [[Benktander Method]]
-- [[Cape Cod Method]]
-- [[Generalized Cape Cod Method]]
-- [[Berquist-Sherman Method]]
-- [[Case Reserves]]
-- [[Settlement Rate]]
-- [[Changing Conditions]]
+- [[Professional Responsibilities of the Actuary]] — tagged in another bank (3)
+- [[Actuarial Communication]] — tagged in another bank (6)
 
 ### Financial Reporting {4–12%}
 
-*3 of 3 uncovered — **no questions at all***
+*2 of 3 uncovered*
 
-- [[Financial Reporting]]
-- [[Unpaid Claims]]
-- [[Unallocated Loss Adjustment Expenses ULAE]]
-
-### Trending {6–16%}
-
-*10 of 10 uncovered — **no questions at all***
-
-- [[Trend]]
-- [[Ultimate Loss]]
-- [[Exposure Base]]
-- [[Insurance Premium]]
-- [[Portfolio]]
-- [[Frequency]]
-- [[Severity]]
-- [[Claim]]
-- [[Pure Premium]]
-- [[Exposure Trend]]
-
-### Ratemaking {10–22%}
-
-*10 of 10 uncovered — **no questions at all***
-
-- [[Ratemaking]]
-- [[Expenses]]
-- [[Expense Provisions]]
-- [[Underwriting Profit]]
-- [[Profit and Contingency Provision]]
-- [[Large Loss]]
-- [[Claim]]
-- [[Pure Premium Method]]
-- [[Rate Change]]
-- [[Credibility]]
+- [[Financial Reporting]] — tagged in another bank (8)
+- [[Unpaid Claims]] — tagged in another bank (65)
 
 ### Analyze and Evaluate Real-Life Scenarios (Included in Topics 2, 3, 5 & 6) {0%}
 
-*6 of 6 uncovered — **no questions at all***
+*2 of 12 uncovered*
 
-- [[Financial Reporting]]
-- [[Ratemaking]]
-- [[Self-Insurance Funding]]
-- [[Data Diagnostic Analysis]]
-- [[Ultimate Loss]]
-- [[Reserve]]
+- [[Financial Reporting]] — tagged in another bank (8)
+- [[Self-Insurance Funding]] — tagged in another bank (1)
 
 ## Exam GI-201 (SOA)
 
-*No question bank yet — all 51 syllabus concepts are uncovered.*
+*18 of 49 syllabus concepts have no question in `questions/exam-gi-201/`.*
 
 ### General Insurance Company Operations {5–10%}
 
-*12 of 12 uncovered — **no questions at all***
+*8 of 11 uncovered*
 
-- [[Insurer]]
-- [[Insurance Distribution Systems]]
-- [[Insurance Policy]]
-- [[Underwriting]]
-- [[Ratemaking]]
-- [[Claims Handling]]
-- [[Risk Control]]
-- [[Premium Audit]]
-- [[Insurance Risk]]
-- [[Types of Reinsurance]]
-- [[Insurance-Linked Securities]]
-- [[International Insurance]]
+- [[Insurer]] — tagged in another bank (10)
+- [[Underwriting]] — tagged in another bank (19)
+- [[Ratemaking]] — tagged in another bank (10)
+- [[Claims Handling]] — tagged in another bank (5)
+- [[Risk Control]] — tagged in another bank (6)
+- [[Premium Audit]] — tagged in another bank (12)
+- [[Insurance Risk]] — tagged in another bank (2)
+- [[Types of Reinsurance]] — tagged in another bank (11)
 
 ### Regulatory Environment {20–32%}
 
-*10 of 10 uncovered — **no questions at all***
+*1 of 9 uncovered*
 
-- [[Insurance Regulation]]
-- [[Solvency]]
-- [[Solvency Regulation]]
-- [[Usage-Based Insurance]]
-- [[Personal Auto Policy]]
-- [[Government and Industry Insurance Programs]]
-- [[Credit-Based Insurance Scoring]]
-- [[Insurer]]
-- [[Price Optimization]]
-- [[Reinsurance]]
+- [[Price Optimization]] — tagged in another bank (2)
 
 ### Legal Environment {15–25%}
 
-*10 of 10 uncovered — **no questions at all***
+*2 of 9 uncovered*
 
-- [[Tort Law]]
-- [[Insurance Law]]
-- [[Social Inflation]]
-- [[Tort Reform]]
-- [[Insurance Industry]]
+- [[Social Inflation]] — tagged in another bank (1)
 - [[Transnational Tort Litigation]]
-- [[Mass Tort]]
-- [[No-Fault Insurance]]
-- [[International Legal Environment]]
-- [[Court Case]]
 
 ### Financial Economics {5–8%}
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 4 uncovered*
 
-- [[Financial Economics]]
-- [[Behavioral Finance]]
-- [[Asset-Liability Management]]
-- [[Insurer]]
+- [[Behavioral Finance]] — tagged in another bank (2)
+- [[Asset-Liability Management]] — tagged in another bank (18)
 
 ### Financial Reporting {10–20%}
 
-*6 of 6 uncovered — **no questions at all***
+*2 of 5 uncovered*
 
-- [[Financial Reporting]]
-- [[Insurer]]
-- [[Insurance Contract Liabilities]]
-- [[Reinsurance Accounting]]
-- [[Unpaid Claims]]
-- [[Financial Asset Classification]]
+- [[Insurance Contract Liabilities]] — tagged in another bank (1)
+- [[Unpaid Claims]] — tagged in another bank (65)
 
 ### Financial Health Measurement {15–20%}
 
-*7 of 7 uncovered — **no questions at all***
+*3 of 6 uncovered*
 
-- [[Financial Health]]
-- [[Key Financial Measures]]
-- [[Insurer]]
-- [[Solvency Monitoring]]
-- [[Solvency II]]
-- [[ORSA]]
-- [[Rating Agency]]
-
-### Responsibilities of the Actuary {5–10%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Actuarial Standards of Practice]]
-- [[Actuary]]
-- [[International Actuarial Association]]
-- [[Statement of Actuarial Opinion]]
-- [[Appointed Actuary]]
-- [[Materiality]]
+- [[Financial Health]] — tagged in another bank (23)
+- [[Solvency Monitoring]] — tagged in another bank (6)
+- [[ORSA]] — tagged in another bank (23)
 
 ## Exam GI-301 (SOA)
 
-*No question bank yet — all 36 syllabus concepts are uncovered.*
+*3 of 34 syllabus concepts have no question in `questions/exam-gi-301/`.*
 
 ### Stochastic Reserving {15–25%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 9 uncovered*
 
-- [[Stochastic Reserving]]
-- [[Unpaid Claim Distribution]]
-- [[Chain Ladder Assumptions]]
-- [[Standard Deviation]]
-- [[Mack Chain Ladder Model]]
-- [[Unpaid Claims]]
-- [[Loss Development]]
-- [[Growth Curve]]
-
-### Development Analysis for Excess Limits and Layers {5–10%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Excess Loss Development Factor]]
-- [[Layer of Insurance]]
-- [[Ultimate Loss]]
-- [[Loss Development]]
-- [[Trend]]
-
-### Premium Liabilities {0–5%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Premium Liability]]
-- [[Insurer]]
-
-### Risk Margins for Unpaid Claims {5–10%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Risk Margin]]
-- [[Unpaid Claims]]
-
-### Monitoring Results {0–10%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Claim]]
+- [[Unpaid Claim Distribution]] — tagged in another bank (6)
 
 ### Specialized Ratemaking Topics {25–35%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 8 uncovered*
 
-- [[Ratemaking]]
-- [[Classification Ratemaking]]
-- [[Deductible Rating]]
-- [[Increased Limits]]
-- [[Claims Made Coverage]]
-- [[Individual Risk Rating]]
-- [[Retrospective Premium Reserve]]
-- [[Retrospective Rating]]
+- [[Ratemaking]] — tagged in another bank (10)
 
 ### Reinsurance {15–20%}
 
-*10 of 10 uncovered — **no questions at all***
+*1 of 8 uncovered*
 
-- [[Reinsurance]]
-- [[Reinsurance Reserving]]
-- [[Reinsurance Pricing]]
-- [[Risk Transfer Testing]]
-- [[Types of Reinsurance]]
-- [[Principal]]
-- [[Loss Development]]
-- [[Aggregate Loss Model]]
-- [[Reinstatements]]
-- [[Risk Transfer]]
-
-### Catastrophe Models and Risk Loads {5–10%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Catastrophe Model Output]]
-- [[Catastrophe Risk Load]]
-- [[Model Output]]
+- [[Reinsurance Reserving]] — tagged in another bank (12)
 
 ## Exam GI-302 (SOA)
 
-*No question bank yet — all 39 syllabus concepts are uncovered.*
+*21 of 38 syllabus concepts have no question in `questions/exam-gi-302/`.*
 
 ### U.S. General Insurance Products and Coverages {5–10%}
 
-*20 of 20 uncovered — **no questions at all***
+*18 of 18 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
-- [[Personal Auto Policy]]
-- [[Homeowners Policy]]
-- [[Insurable Interest]]
-- [[Policy Provisions]]
-- [[Insurance to Value]]
+- [[Personal Auto Policy]] — tagged in another bank (13)
+- [[Homeowners Policy]] — tagged in another bank (13)
+- [[Insurable Interest]] — tagged in another bank (3)
+- [[Loss Settlement Provisions]] — tagged in another bank (2)
+- [[Insurance to Value]] — tagged in another bank (10)
 - [[Property Insurance]]
-- [[Commercial Property Insurance]]
+- [[Commercial Property Insurance]] — tagged in another bank (4)
 - [[Loss Exposure]]
-- [[Commercial General Liability]]
-- [[Insurance Premium]]
-- [[Business Auto Coverage]]
-- [[Workers Compensation Insurance]]
+- [[Commercial General Liability]] — tagged in another bank (44)
+- [[Business Auto Coverage]] — tagged in another bank (6)
+- [[Workers Compensation Insurance]] — tagged in another bank (24)
 - [[Employers Liability Insurance]]
-- [[Workers Compensation Classification]]
+- [[Workers Compensation Classification]] — tagged in another bank (5)
 - [[Specialty Insurance Coverage]]
-- [[Umbrella Liability Insurance]]
-- [[Professional Liability Insurance]]
-- [[Cyber Insurance]]
-- [[Terrorism Insurance]]
+- [[Umbrella Liability Insurance]] — tagged in another bank (6)
+- [[Professional Liability Insurance]] — tagged in another bank (1)
+- [[Cyber Insurance]] — tagged in another bank (2)
+- [[Terrorism Insurance]] — tagged in another bank (2)
 
 ### U.S. General Insurance Regulation {5–20%}
 
-*6 of 6 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Insurance Regulation]]
-- [[State and Federal Insurance Regulation]]
-- [[Insurance Regulator]]
-- [[Insurer]]
-- [[Insurance Producer]]
-- [[Solvency]]
+- [[Insurance Producer]] — tagged in another bank (9)
 
 ### U.S. GI Financial Reporting and Financial Health Measurement {35–50%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 9 uncovered*
 
-- [[Financial Reporting]]
-- [[Insurer]]
-- [[NAIC Annual Statement]]
-- [[Financial Health]]
-- [[GAAP]]
-- [[Annual Statement Schedules]]
-- [[Risk-Based Capital]]
-- [[IRIS Ratios]]
+- [[Financial Reporting]] — tagged in another bank (8)
 
 ### Responsibilities of a U.S. Signing General Insurance Actuary {30–45%}
 
-*6 of 6 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Actuarial Standards of Practice]]
-- [[Appointed Actuary Responsibilities]]
 - [[American Academy of Actuaries]]
-- [[Materiality]]
-- [[Statement of Actuarial Opinion]]
-- [[Actuarial Report]]
 
 ## Exam ILA-101 (SOA)
 
-*No question bank yet — all 37 syllabus concepts are uncovered.*
-
-### Individual Life and Annuity Product Design and Pricing {15–25%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Life Insurance]]
-- [[Annuity Contract]]
-- [[Risk]]
-- [[Profit Testing]]
-- [[Embedded Value]]
-- [[Nonforfeiture Benefit]]
+*8 of 34 syllabus concepts have no question in `questions/exam-ila-101/`.*
 
 ### Assumption Development and Experience Studies {15–25%}
 
-*9 of 9 uncovered — **no questions at all***
+*1 of 10 uncovered*
 
-- [[Experience Study]]
-- [[Life Insurance]]
-- [[Mortality]]
-- [[Lapse]]
-- [[Premium Persistency]]
-- [[Term Conversion]]
-- [[Credibility]]
-- [[Mortality Table Construction]]
 - [[Life Insurance Company]]
 
 ### Product Management {15–25%}
 
-*7 of 7 uncovered — **no questions at all***
+*1 of 6 uncovered*
 
-- [[Life Insurance Distribution]]
-- [[Underwriting]]
-- [[Policyholder Taxation]]
-- [[Life Insurance]]
-- [[Annuity Contract]]
-- [[Insurer]]
-- [[Interest Rate Risk]]
+- [[Policyholder Taxation]] — tagged in another bank (4)
 
 ### Introduction to Life and Annuity Valuation Concepts {15–25%}
 
-*11 of 11 uncovered — **no questions at all***
+*6 of 9 uncovered*
 
-- [[Valuation Principle]]
-- [[Capital]]
-- [[Regulatory Capital]]
-- [[Statutory Accounting Principles]]
-- [[Principles-Based Reserving]]
-- [[Commissioners Reserve Valuation Method]]
-- [[GAAP]]
+- [[Valuation]] — tagged in another bank (8)
+- [[Commissioners Reserve Valuation Method]] — tagged in another bank (8)
 - [[Liability for Future Policy Benefits]]
-- [[Deferred Acquisition Cost]]
-- [[IFRS]]
-- [[Reserve]]
-
-### Introduction to Assets and Risk Management {15–25%}
-
-*10 of 10 uncovered — **no questions at all***
-
-- [[Risk]]
-- [[Life Insurance]]
-- [[Annuity Contract]]
-- [[Asset-Liability Management]]
-- [[Cash Flow Matching]]
-- [[Immunization]]
-- [[Redington Immunization]]
-- [[Embedded Option]]
-- [[Reinsurance Transaction]]
-- [[Coinsurance]]
+- [[Deferred Acquisition Cost]] — tagged in another bank (7)
+- [[IFRS 17]] — tagged in another bank (34)
+- [[Reserve]] — tagged in another bank (37)
 
 ## Exam ILA-201I (SOA)
 
-*No question bank yet — all 24 syllabus concepts are uncovered.*
+*4 of 19 syllabus concepts have no question in `questions/exam-ila-201i/`.*
 
 ### International Financial Reporting Requirements {40–50%}
 
-*5 of 5 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Valuation Principle]]
-- [[Life Insurance]]
-- [[Annuity Contract]]
 - [[Life Insurance Company]]
-- [[IFRS 17]]
 
 ### Capital Management {20–30%}
 
-*6 of 6 uncovered — **no questions at all***
+*1 of 3 uncovered*
 
-- [[Regulatory Capital]]
 - [[Life Insurance Company]]
-- [[Policyholder]]
-- [[Insurer]]
-- [[Capital]]
-- [[Economic Capital]]
 
 ### Management and Evaluation of Life Insurance Risks {10–15%}
 
-*8 of 8 uncovered — **no questions at all***
+*2 of 6 uncovered*
 
-- [[Insurance Risk]]
-- [[Risk Diversification]]
-- [[Offset Variable]]
-- [[Mortality]]
-- [[Longevity Risk]]
-- [[Rating Agency]]
+- [[Insurance Risk]] — tagged in another bank (2)
 - [[Life Insurance Company]]
-- [[ORSA]]
 
 ### Advanced Product Management {20–30%}
 
-*8 of 8 uncovered — **no questions at all***
+*2 of 8 uncovered*
 
 - [[In-Force Management]]
-- [[Annuity Contract]]
-- [[Economic Value]]
-- [[Policyholder Dividend]]
-- [[Life Insurance Company Taxation]]
-- [[Policyholder Taxation]]
-- [[Investment Income Tax]]
-- [[Embedded Value]]
+- [[Economic Value]] — tagged in another bank (5)
 
 ## Exam ILA-201U (SOA)
 
-*No question bank yet — all 29 syllabus concepts are uncovered.*
+*9 of 25 syllabus concepts have no question in `questions/exam-ila-201u/`.*
 
 ### U.S. Financial Reporting Requirements {50–60%}
 
-*10 of 10 uncovered — **no questions at all***
+*4 of 11 uncovered*
 
-- [[Valuation Principle]]
-- [[Life Insurance]]
-- [[Annuity Contract]]
+- [[Valuation Principle]] — tagged in another bank (4)
+- [[Life Insurance]] — tagged in another bank (20)
+- [[Annuity Contract]] — tagged in another bank (26)
 - [[Life Insurance Company]]
-- [[Valuation]]
-- [[Statutory Accounting Principles]]
-- [[Principles-Based Reserving]]
-- [[Commissioners Reserve Valuation Method]]
-- [[GAAP]]
-- [[Reserve]]
 
 ### Capital Management {5–20%}
 
-*7 of 7 uncovered — **no questions at all***
+*1 of 4 uncovered*
 
-- [[Regulatory Capital]]
 - [[Life Insurance Company]]
-- [[State and Federal Insurance Regulation]]
-- [[Economic Capital]]
-- [[Policyholder]]
-- [[Insurer]]
-- [[Capital]]
 
 ### Management and Evaluation of Life Insurance Risks {5–20%}
 
-*9 of 9 uncovered — **no questions at all***
+*3 of 7 uncovered*
 
-- [[Insurance Risk]]
-- [[Rating Agency]]
-- [[Risk Management]]
-- [[Risk Diversification]]
-- [[Offset Variable]]
-- [[Mortality]]
-- [[Longevity Risk]]
+- [[Insurance Risk]] — tagged in another bank (2)
+- [[Risk Management]] — tagged in another bank (30)
 - [[Life Insurance Company]]
-- [[ORSA]]
 
 ### Advanced Product Management {15–25%}
 
-*7 of 7 uncovered — **no questions at all***
+*4 of 6 uncovered*
 
 - [[In-Force Management]]
-- [[Annuity Contract]]
-- [[Policyholder Dividend]]
-- [[Economic Value]]
-- [[Embedded Value]]
-- [[Reserve]]
-- [[Life Insurance Company Taxation]]
+- [[Annuity Contract]] — tagged in another bank (26)
+- [[Policyholder Dividend]] — tagged in another bank (2)
+- [[Economic Value]] — tagged in another bank (5)
 
 ## Exam INV-101 (SOA)
 
-*No question bank yet — all 28 syllabus concepts are uncovered.*
+*1 of 24 syllabus concepts have no question in `questions/exam-inv-101/`.*
 
 ### Asset Classes {25–40%}
 
-*15 of 15 uncovered — **no questions at all***
+*1 of 11 uncovered*
 
 - [[Asset Class]]
-- [[Portfolio]]
-- [[Cash Flow]]
-- [[Risk]]
-- [[Fixed Income Portfolio]]
-- [[Corporate Bond]]
-- [[Leveraged Loan]]
-- [[Mortgage Loan]]
-- [[Mortgage-Backed Security]]
-- [[Structured Finance]]
-- [[Private Debt]]
-- [[Public Equity]]
-- [[Private Equity]]
-- [[Real Estate]]
-- [[Hedge Fund]]
-
-### Portfolio Construction, Management, and Assessment {35–50%}
-
-*12 of 12 uncovered — **no questions at all***
-
-- [[Portfolio]]
-- [[Portfolio Management Process]]
-- [[Investment Policy Statement]]
-- [[Institutional Investor]]
-- [[Asset Allocation]]
-- [[Portfolio Rebalancing]]
-- [[Fixed Income Portfolio]]
-- [[Passive Management]]
-- [[Immunization]]
-- [[Active Management]]
-- [[Performance Measurement]]
-- [[Bias]]
-
-### Credit Risk Management {20–35%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Best Practice]]
-- [[Credit Risk]]
-- [[Credit Risk Modeling]]
 
 ## Exam INV-201 (SOA)
 
-*No question bank yet — all 40 syllabus concepts are uncovered.*
+*7 of 35 syllabus concepts have no question in `questions/exam-inv-201/`.*
 
 ### Key Types of Derivatives {5–15%}
 
-*8 of 8 uncovered — **no questions at all***
+*5 of 8 uncovered*
 
-- [[Payoff]]
-- [[Derivative Instrument]]
+- [[Payoff]] — tagged in another bank (4)
 - [[Swaption]]
-- [[Credit]]
-- [[Exotic Option]]
 - [[Central Clearing]]
 - [[Daily Settlement]]
-- [[Option Trading Strategy]]
-
-### Valuation of Derivatives {40–60%}
-
-*16 of 16 uncovered — **no questions at all***
-
-- [[Valuation]]
-- [[Risk-Neutral Valuation]]
-- [[Arrow-Debreu Security]]
-- [[Put-Call Parity]]
-- [[Itō Calculus]]
-- [[Stochastic Differential Equation]]
-- [[Martingale]]
-- [[Numeraire]]
-- [[Girsanov's Theorem]]
-- [[Risk]]
-- [[Black-Scholes Model]]
-- [[Euler-Maruyama Discretization]]
-- [[Model Calibration]]
-- [[Yield Curve]]
-- [[Volatility Smile]]
-- [[Stochastic Volatility]]
+- [[Option Trading Strategy]] — tagged in another bank (1)
 
 ### Applications and Risks of Derivatives {30–50%}
 
-*17 of 17 uncovered — **no questions at all***
+*2 of 12 uncovered*
 
-- [[Risk]]
-- [[Hedging]]
-- [[Delta Hedging]]
-- [[Volatility]]
-- [[Embedded Option]]
-- [[Indexed Annuity]]
-- [[Structured Product]]
-- [[Equity-Linked Insurance]]
-- [[Interest Rate]]
-- [[Option Greeks]]
-- [[Policyholder]]
-- [[Mortality]]
-- [[Credit Risk]]
-- [[Correlation]]
-- [[Operational Risk]]
-- [[Target Volatility Fund]]
-- [[Risk Control]]
+- [[Dynamic Policyholder Behavior]] — tagged in another bank (2)
+- [[Operational Risk]] — tagged in another bank (13)
 
 ## Exam RET-101 (SOA)
 
-*No question bank yet — all 30 syllabus concepts are uncovered.*
+*5 of 28 syllabus concepts have no question in `questions/exam-ret-101/`.*
 
 ### Benefit Plan Structure, Features and Investments {30–50%}
 
-*17 of 17 uncovered — **no questions at all***
+*3 of 15 uncovered*
 
-- [[Retirement Plan]]
-- [[Investment Policy Statement]]
-- [[Defined Benefit Plan]]
-- [[Defined Contribution Plan]]
-- [[Hybrid Plan]]
-- [[Executive Retirement Plan]]
-- [[Target Benefit Plan]]
-- [[Plan Design]]
-- [[Vesting]]
-- [[Social Insurance]]
-- [[Optional Form of Payment]]
+- [[Retirement Plan]] — tagged in another bank (2)
 - [[Ancillary Benefit]]
-- [[Early Retirement]]
-- [[Employee Contribution]]
 - [[Postponed Retirement]]
-- [[Investment Vehicle]]
-- [[Pension Plan]]
 
 ### Participant Risks {15–25%}
 
-*8 of 8 uncovered — **no questions at all***
+*1 of 7 uncovered*
 
-- [[Risk]]
-- [[Retiree]]
-- [[Retirement Plan]]
-- [[Public Sector Pension Plan]]
-- [[Multi-Employer Plan]]
-- [[Social Insurance]]
-- [[Replacement Ratio]]
-- [[Plan Design]]
+- [[Retirement Plan]] — tagged in another bank (2)
 
 ### Sponsor Risks {15–25%}
 
-*12 of 12 uncovered — **no questions at all***
+*2 of 9 uncovered*
 
-- [[Risk]]
-- [[Retirement Plan]]
-- [[Plan Design]]
-- [[Plan Sponsor]]
+- [[Retirement Plan]] — tagged in another bank (2)
 - [[Postponed Retirement]]
-- [[Early Retirement]]
-- [[Optional Form of Payment]]
-- [[Payment]]
-- [[Embedded Option]]
-- [[Commuted Value]]
-- [[Defined Contribution Plan]]
-- [[Decumulation]]
 
 ### Benefit Plan Design Recommendation {15–25%}
 
-*11 of 11 uncovered — **no questions at all***
+*3 of 8 uncovered*
 
-- [[Retirement Plan]]
-- [[Plan Design]]
-- [[Retirement Risk]]
-- [[Retiree]]
+- [[Retirement Plan]] — tagged in another bank (2)
+- [[Investment Policy Statement]] — tagged in another bank (12)
 - [[Tax Treatment of Retirement Plans]]
-- [[Defined Benefit Plan]]
-- [[Social Insurance]]
-- [[Pension Plan]]
-- [[Investment Policy Statement]]
-- [[Market Risk]]
-- [[Plan Sponsor]]
 
 ## Exam RET-201 (SOA)
 
-*No question bank yet — all 23 syllabus concepts are uncovered.*
-
-### Methods {10–20%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Pension Plan]]
-- [[Going-Concern Valuation]]
-- [[Normal Cost]]
-- [[Actuarial Accrued Liability]]
-- [[Actuarial Cost Method]]
-- [[Asset Valuation Method]]
-
-### Actuarial Assumptions {15–25%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Pension Plan]]
-- [[Financial Economics]]
+*2 of 21 syllabus concepts have no question in `questions/exam-ret-201/`.*
 
 ### Accounting Standards {35–45%}
 
-*7 of 7 uncovered — **no questions at all***
+*1 of 5 uncovered*
 
-- [[Valuation]]
-- [[Retirement Plan]]
-- [[Accounting Standards]]
-- [[Plan Curtailment]]
-- [[Plan Merger and Spin-Off]]
-- [[Plan Sponsor]]
-- [[Plan Design]]
-
-### Retirement Plan Investment and Risk Management {10–20%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Investment Policy Statement]]
-- [[Plan Sponsor]]
-- [[Valuation]]
-- [[Plan Design]]
-- [[Asset-Liability Management]]
-- [[Market Risk]]
+- [[Retirement Plan]] — tagged in another bank (2)
 
 ### Valuations for the Purpose of Funding {5–15%}
 
-*8 of 8 uncovered — **no questions at all***
+*2 of 6 uncovered*
 
-- [[Funding]]
-- [[Retirement Plan]]
-- [[Funding Policy]]
-- [[Plan Sponsor]]
-- [[Insurance Regulation]]
-- [[Asset Allocation]]
-- [[Multi-Employer Plan]]
-- [[Public Sector Pension Plan]]
+- [[Retirement Plan]] — tagged in another bank (2)
+- [[Multi-Employer Plan]] — tagged in another bank (4)
 
 ## Exam RET-301 (SOA)
 
-*No question bank yet — all 15 syllabus concepts are uncovered.*
+*3 of 13 syllabus concepts have no question in `questions/exam-ret-301/`.*
 
 ### Assumptions {20–30%}
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 6 uncovered*
 
-- [[Funding]]
-- [[Retirement Plan]]
-- [[Canadian Pension Legislation]]
-- [[Actuarial Standards of Practice]]
+- [[Retirement Plan]] — tagged in another bank (2)
+- [[Actuarial Standards of Practice]] — tagged in another bank (15)
 
 ### Methods {20–30%}
 
-*10 of 10 uncovered — **no questions at all***
+*2 of 7 uncovered*
 
-- [[Valuation]]
-- [[Funding]]
-- [[Canadian Pension Legislation]]
-- [[Actuarial Standards of Practice]]
-- [[Pension Plan]]
-- [[Going-Concern Valuation]]
-- [[Solvency]]
-- [[Plan Termination]]
-- [[Asset Valuation Method]]
-- [[Plan Merger and Spin-Off]]
-
-### Regulations: Evaluation and Application {20–30%}
-
-*5 of 5 uncovered — **no questions at all***
-
-- [[Canadian Pension Legislation]]
-- [[Plan Design]]
-- [[Plan Termination]]
-- [[Plan Merger and Spin-Off]]
-- [[Registered Retirement Savings Plan]]
-
-### Regulations: Plan Funding {20–30%}
-
-*4 of 4 uncovered — **no questions at all***
-
-- [[Canadian Pension Legislation]]
-- [[Funding]]
-- [[Executive Retirement Plan]]
-- [[Plan Sponsor]]
+- [[Actuarial Standards of Practice]] — tagged in another bank (15)
+- [[Pension Plan]] — tagged in another bank (7)
 
 ## DMAC (SOA)
 
@@ -1804,9 +949,8 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Integrated Decision-Making Process
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Actuary]]
 - [[Decision-Making]]
 
 ### Build Team
@@ -1817,27 +961,25 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Investigate Options
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Decision-Making]]
-- [[Actuary]]
 
 ### Make Decision
 
-*2 of 2 uncovered — **no questions at all***
-
-- [[Decision-Making]]
-- [[Actuary]]
-
-### Implement Decision
-
 *1 of 1 uncovered — **no questions at all***
 
-- [[Actuary]]
+- [[Stakeholder]]
 
 ## FAC (SOA)
 
-*No question bank yet — all 0 syllabus concepts are uncovered.*
+*No question bank yet — all 1 syllabus concepts are uncovered.*
+
+### Synchronous Meeting
+
+*1 of 1 uncovered — **no questions at all***
+
+- [[Stakeholder]]
 
 ## Exam MAS-I (CAS)
 
@@ -1851,8 +993,8 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *2 of 26 uncovered*
 
-- [[Variance]] — tagged in another bank (86)
-- [[Expected Value]] — tagged in another bank (111)
+- [[Variance]] — tagged in another bank (88)
+- [[Expected Value]] — tagged in another bank (112)
 
 ## DISC-DA (CAS)
 
@@ -1868,11 +1010,11 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 5 (CAS)
 
-*2 of 139 syllabus concepts have no question in `questions/exam-5/`.*
+*2 of 138 syllabus concepts have no question in `questions/exam-5/`.*
 
 ### B. Estimating Claim Liabilities (Reserving) {45–55%}
 
-*2 of 77 uncovered*
+*2 of 76 uncovered*
 
 - [[Insurer]] — tagged in another bank (10)
 - [[Risk]] — tagged in another bank (4)
@@ -1935,121 +1077,71 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 6U (CAS)
 
-*No question bank yet — all 80 syllabus concepts are uncovered.*
+*32 of 79 syllabus concepts have no question in `questions/exam-6u/`.*
 
 ### A. United States Laws and Regulations {10–20%}
 
-*30 of 30 uncovered — **no questions at all***
+*15 of 30 uncovered*
 
-- [[Insurance Regulation]]
-- [[Insurance Regulator]]
-- [[State and Federal Insurance Regulation]]
-- [[Rate Regulation]]
-- [[Solvency Regulation]]
-- [[Antitrust Law]]
-- [[Risk-Based Capital]]
-- [[Tort Law]]
-- [[History of Insurance Regulation]]
-- [[Insurance Governance]]
+- [[Insurance Regulator]] — tagged in another bank (10)
+- [[Tort Law]] — tagged in another bank (17)
 - [[History of Solvency Regulation]]
-- [[Solvency Monitoring]]
 - [[Sarbanes-Oxley]]
-- [[Dodd-Frank]]
 - [[Specialized Insurance Topics]]
-- [[Excess and Surplus Lines]]
-- [[Credit-Based Insurance Scoring]]
-- [[Risk Retention Groups]]
 - [[Emerging Regulatory Issues]]
-- [[Price Optimization]]
-- [[Predictive Analytics]]
-- [[Tort Litigation]]
-- [[Tort Reform]]
-- [[Nuclear Verdicts]]
-- [[Class Action]]
+- [[Predictive Analytics]] — tagged in another bank (10)
+- [[Tort Litigation]] — tagged in another bank (23)
+- [[Tort Reform]] — tagged in another bank (25)
+- [[Nuclear Verdicts]] — tagged in another bank (1)
+- [[Class Action]] — tagged in another bank (5)
 - [[Litigation Costs]]
 - [[Latent Liability]]
-- [[Mass Tort]]
-- [[Asbestos]]
-- [[Insurance Industry]]
+- [[Mass Tort]] — tagged in another bank (6)
+- [[Insurance Industry]] — tagged in another bank (1)
 
 ### B. Government Programs {5–15%}
 
-*11 of 11 uncovered — **no questions at all***
+*2 of 11 uncovered*
 
-- [[Government and Industry Insurance Programs]]
-- [[Automobile Plans]]
-- [[Crop Insurance]]
-- [[Flood Insurance]]
-- [[TRIA]]
 - [[Florida Hurricane Catastrophe Fund]]
-- [[Guaranty Funds]]
-- [[Residual Market]]
-- [[Workers Compensation Insurance]]
-- [[Risk Transfer]]
-- [[Voluntary Private Insurance Market]]
+- [[Voluntary Private Insurance Market]] — tagged in another bank (4)
 
 ### C. Financial Reporting and Professional Responsibilities of the Actuary {60–75%}
 
-*32 of 32 uncovered — **no questions at all***
+*13 of 32 uncovered*
 
-- [[NAIC Annual Statement]]
-- [[Insurance Expense Exhibit]]
-- [[Statutory Accounting Principles]]
-- [[GAAP]]
-- [[IFRS]]
-- [[Appointed Actuary Responsibilities]]
-- [[Appointed Actuary]]
-- [[Actuarial Standards of Practice]]
+- [[Appointed Actuary Responsibilities]] — tagged in another bank (13)
 - [[American Academy of Actuaries]]
-- [[Financial Statements]]
-- [[Balance Sheet]]
-- [[Income Statement]]
+- [[Financial Statements]] — tagged in another bank (43)
 - [[Cash Flow Statement]]
-- [[Capital and Surplus]]
-- [[Notes to Financial Statements]]
-- [[Annual Statement Schedules]]
-- [[Risk-Based Capital]]
-- [[IRIS Ratios]]
-- [[Statement of Actuarial Opinion]]
-- [[Financial Health]]
-- [[Insurer]]
-- [[Accounting Standards]]
-- [[Professional Responsibilities of the Actuary]]
-- [[Insurance Regulator]]
-- [[Insurance Legislation]]
-- [[Financial Reporting]]
-- [[Actuarial Opinion Summary]]
-- [[Actuarial Report]]
+- [[Annual Statement Schedules]] — tagged in another bank (16)
+- [[Financial Health]] — tagged in another bank (23)
+- [[Insurer]] — tagged in another bank (10)
+- [[Accounting Standards]] — tagged in another bank (2)
+- [[Professional Responsibilities of the Actuary]] — tagged in another bank (3)
+- [[Insurance Regulator]] — tagged in another bank (10)
+- [[Insurance Legislation]] — tagged in another bank (9)
+- [[Financial Reporting]] — tagged in another bank (8)
 - [[SAO Language]]
-- [[Schedule P]]
-- [[Insurance Income Tax]]
-- [[Loss Reserve Discounting]]
 
 ### D. Reinsurance Accounting Principles {5–10%}
 
-*13 of 13 uncovered — **no questions at all***
+*6 of 12 uncovered*
 
-- [[Reinsurance Accounting]]
-- [[Risk Transfer]]
-- [[Commutations]]
-- [[Financial Statements]]
+- [[Financial Statements]] — tagged in another bank (43)
 - [[Reinsurance Strategy]]
-- [[Reinsurance]]
-- [[Insurance Accounting]]
-- [[Deposit Accounting]]
-- [[Tax Treatment of Reinsurance]]
-- [[Key Financial Measures]]
-- [[Financial Health]]
-- [[Insurer]]
-- [[Schedule F]]
+- [[Insurance Accounting]] — tagged in another bank (1)
+- [[Key Financial Measures]] — tagged in another bank (37)
+- [[Financial Health]] — tagged in another bank (23)
+- [[Insurer]] — tagged in another bank (10)
 
 ## Exam 6I (CAS)
 
-*No question bank yet — all 32 syllabus concepts are uncovered.*
+*No question bank yet — all 36 syllabus concepts are uncovered.*
 
 ### A. Regulation of Insurance {15–20%}
 
-*10 of 10 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[Insurance Industry]]
 - [[Market Conduct Regulation]]
@@ -2059,7 +1151,9 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Voluntary Private Insurance Market]]
 - [[Health Insurance]]
 - [[Terrorism Insurance]]
+- [[Agricultural Insurance]]
 - [[Financial Reporting]]
+- [[Policy Form Regulation]]
 - [[Rate Regulation]]
 
 ### B. Solvency {15–25%}
@@ -2070,13 +1164,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Solvency Regulation]]
 - [[ORSA]]
 - [[Enterprise Risk Management]]
-- [[Capital]]
-- [[Regulatory Capital]]
+- [[Capital Available]]
+- [[Capital Required]]
 - [[Financial Reporting]]
 
 ### C. Financial Reporting {35–40%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[IFRS 17]]
 - [[Risk-Based Capital]]
@@ -2084,6 +1178,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Accounting Frameworks]]
 - [[GAAP]]
 - [[Financial Health]]
+- [[Insurer]]
 
 ### D. International Reinsurance {5–15%}
 
@@ -2093,7 +1188,7 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Reinsurance]]
 - [[Risk Transfer]]
 - [[Financial Health]]
-- [[Capital]]
+- [[Capital and Surplus]]
 - [[Insurer]]
 - [[Reinsurance Credit Risk]]
 - [[Commutations]]
@@ -2103,24 +1198,24 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### E. Professional Responsibilities of the Actuary in Financial Reporting {10–20%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Professional Responsibilities of the Actuary]]
 - [[Insurance Law]]
 - [[Financial Reporting]]
+- [[Risk Management]]
 - [[Insurer]]
 - [[Statement of Actuarial Opinion]]
 - [[Financial Statements]]
 
 ## Exam 6T (CAS)
 
-*No question bank yet — all 3 syllabus concepts are uncovered.*
+*No question bank yet — all 2 syllabus concepts are uncovered.*
 
 ### AICT Exam 6GA3 — Actuarial Standard of Practice and Accounting
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Actuarial Standards of Practice]]
 - [[Insurance Accounting]]
 
 ### AICT Exam 6GB3 — Insurance Regulations and Discipline
@@ -2154,8 +1249,8 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 *3 of 29 uncovered*
 
 - [[Actuarial Principles]]
-- [[Actuarial Standards of Practice]] — tagged in another bank (1)
-- [[Risk Transfer]] — tagged in another bank (16)
+- [[Actuarial Standards of Practice]] — tagged in another bank (15)
+- [[Risk Transfer]] — tagged in another bank (29)
 
 ## Exam 8 (CAS)
 
@@ -2163,129 +1258,173 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ## Exam 9 (CAS)
 
-*Every syllabus concept has at least one question.*
+*1 of 66 syllabus concepts have no question in `questions/exam-9/`.*
+
+### A. Catastrophe and Reinsurance {25–35%}
+
+*1 of 24 uncovered*
+
+- [[Insurance Portfolio]] — tagged in another bank (1)
 
 ## ACIA-M1 (CIA)
 
-*No question bank yet — all 17 syllabus concepts are uncovered.*
+*No question bank yet — all 29 syllabus concepts are uncovered.*
 
 ### A. Introduction and actuarial communications
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
+- [[Actuarial Communication]]
 - [[Actuary]]
-- [[Event]]
+- [[Data Visualization]]
 
 ### B. The actuarial environment
 
-*10 of 10 uncovered — **no questions at all***
+*17 of 17 uncovered — **no questions at all***
 
 - [[Risk Management]]
+- [[Risk Transfer]]
 - [[Emerging Risk]]
-- [[Risk]]
-- [[Capital]]
+- [[Risk Management Process]]
+- [[Risk Identification]]
+- [[Risk Assessment]]
+- [[Risk Mitigation]]
+- [[Corporate Governance]]
+- [[Regulatory Capital]]
 - [[Insurer]]
 - [[Interest Rate]]
+- [[Risk Taxonomies]]
 - [[Hedging]]
 - [[Reinsurance]]
 - [[Climate Change]]
-- [[Cyber Insurance]]
+- [[Insurance Regulation]]
+- [[International Actuarial Association]]
 
 ### C. Actuarial work
 
-*7 of 7 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
-- [[Actuary]]
 - [[Decision-Making]]
-- [[Risk]]
+- [[Actuary]]
+- [[Insurance Pricing]]
+- [[Model Selection]]
+- [[Actuarial Assumptions]]
+- [[Stakeholder]]
 - [[Business Strategy]]
 - [[Peer Review]]
-- [[Actuarial Standards of Practice]]
+- [[Standards of Practice]]
 - [[Data Quality]]
 
 ## ACIA-M2 (CIA)
 
-*No question bank yet — all 16 syllabus concepts are uncovered.*
+*No question bank yet — all 22 syllabus concepts are uncovered.*
 
 ### D. Traditional actuarial solutions
 
-*6 of 6 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
-- [[Pension]]
+- [[Pension Plan]]
 - [[Life Insurance]]
-- [[Cash Flow]]
+- [[Insurance Pricing]]
+- [[Reserve]]
+- [[Profit Testing]]
 - [[Expenses]]
+- [[Pension]]
+- [[Loss Reserving]]
+- [[Insurance Profitability]]
 - [[Short-Term Insurance Coverage]]
-- [[Model Output]]
+- [[Actuarial Communication]]
 
 ### E. Advanced actuarial models and predictive analytics applications
 
-*10 of 10 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Predictive Analytics]]
-- [[Constraint]]
-- [[Correlation]]
+- [[Model Validation]]
 - [[Overfitting]]
 - [[Data Quality]]
 - [[Missing Data]]
-- [[Tidy Data]]
-- [[Risk]]
-- [[Operational Excellence]]
+- [[Structured Data]]
+- [[Data Ethics]]
+- [[Model Selection]]
+- [[Model Implementation]]
+- [[Model Training and Evaluation]]
 - [[Data Visualization]]
 
 ## Exam ACIA-CAPSTONE (CIA)
 
-*No question bank yet — all 242 syllabus concepts are uncovered.*
+*No question bank yet — all 346 syllabus concepts are uncovered.*
 
 ### A1. Probability
 
-*27 of 27 uncovered — **no questions at all***
+*42 of 42 uncovered — **no questions at all***
 
+- [[Set Function]]
 - [[Sample Space]]
 - [[Event]]
 - [[Probability]]
 - [[Axioms of Probability]]
 - [[Mutually Exclusive Events]]
+- [[Probability Addition Rule]]
+- [[Probability Multiplication Rule]]
 - [[Independent Events]]
 - [[Combinatorics]]
+- [[Combination]]
 - [[Permutation]]
 - [[Conditional Probability]]
+- [[Bayes Theorem]]
 - [[Random Variable]]
 - [[Probability Density Function (PDF)]]
 - [[Cumulative Distribution Function (CDF)]]
+- [[Expected Value]]
 - [[Mode]]
 - [[Median]]
 - [[Percentile]]
+- [[Moment]]
 - [[Variance]]
 - [[Standard Deviation]]
 - [[Coefficient of Variation]]
-- [[Moment]]
+- [[Convolution]]
 - [[Independent Random Variables]]
-- [[Variance and Standard Deviation]]
+- [[Poisson Distribution]]
+- [[Normal Distribution]]
+- [[Joint Probability Function]]
+- [[Joint Probability Density Function]]
+- [[Joint Cumulative Distribution Function]]
+- [[Conditional and Marginal Probability Functions]]
+- [[Moments for Joint Distributions]]
+- [[Variance for Conditional and Marginal Distributions]]
 - [[Covariance]]
 - [[Correlation Coefficient]]
-- [[Probability Distributions]]
+- [[Transformations of Random Variables]]
 - [[Order Statistics]]
+- [[Probabilities for Linear Combinations]]
 - [[Moments for Linear Combinations]]
 - [[Central Limit Theorem]]
 
 ### A2. Financial mathematics
 
-*64 of 64 uncovered — **no questions at all***
+*84 of 84 uncovered — **no questions at all***
 
 - [[Interest Rate]]
 - [[Simple Interest]]
 - [[Compound Interest]]
 - [[Accumulation Function]]
 - [[Future Value]]
+- [[Current Value]]
+- [[Present Value]]
+- [[Net Present Value]]
 - [[Discount Factor]]
 - [[Discount Rate]]
 - [[Convertible m-thly]]
+- [[Nominal Interest Rate]]
 - [[Effective Rate]]
 - [[Inflation]]
 - [[Real Rate of Interest]]
 - [[Force of Interest]]
 - [[Equation of Value]]
+- [[Number of Periods]]
+- [[Time Value of Money Equations]]
 - [[Variable Force of Interest]]
 - [[Nominal Interest Rate Convertible m-thly]]
 - [[Effective Discount Rate]]
@@ -2295,11 +1434,16 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Annuity Due]]
 - [[Perpetuity]]
 - [[Payable m-thly]]
+- [[Payable Continuously]]
 - [[Level Payment Annuity]]
+- [[Arithmetic Increasing Annuity]]
+- [[Geometric Increasing Annuity]]
 - [[Term of Annuity]]
+- [[Annuities]]
 - [[Payment Amount]]
 - [[Level Annuity]]
 - [[Level Perpetuity]]
+- [[Non-level Annuities]]
 - [[Arithmetic Progression]]
 - [[Geometric Progression]]
 - [[Principal]]
@@ -2312,186 +1456,242 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Amortization]]
 - [[Payment Period]]
 - [[Refinancing]]
-- [[Payment]]
+- [[Amortization Schedule]]
+- [[Bond Price]]
 - [[Redemption Value]]
+- [[Face Value]]
 - [[Coupon]]
 - [[Coupon Rate]]
 - [[Term of Bond]]
 - [[Yield Rate]]
+- [[Callable Bond]]
+- [[Non-Callable Bond]]
 - [[Book Value]]
 - [[Accumulation of Discount]]
 - [[Amortization of Premium]]
+- [[Rate of Return]]
 - [[Duration]]
+- [[Macaulay Duration]]
+- [[Modified Duration]]
 - [[Convexity]]
 - [[Portfolio]]
 - [[Spot Rate]]
 - [[Forward Rate]]
 - [[Yield Curve]]
-- [[Modified Duration]]
+- [[1st-Order Linear Approximation]]
+- [[Asset Class]]
 - [[Cash Flow Matching]]
 - [[Immunization]]
 - [[Full Immunization]]
 - [[Redington Immunization]]
-- [[Asset Adequacy Analysis]]
-- [[Risk]]
+- [[Duration Matching]]
+- [[Asset-Liability Management]]
+- [[Asset Allocation]]
 - [[Market Value]]
-- [[Credit Risk]]
+- [[Mortgage Loan]]
 - [[Bonds]]
 
 ### A3. Business, economics, and finance
 
-*36 of 36 uncovered — **no questions at all***
+*42 of 42 uncovered — **no questions at all***
 
-- [[Life Insurance Company Taxation]]
-- [[Key Financial Measures]]
+- [[Accounting Standards]]
+- [[Income Statement]]
 - [[Financial Position]]
 - [[Cash Flow Statement]]
-- [[Capital]]
+- [[Financial Reporting]]
+- [[Financial Statements]]
 - [[Capital Budgeting]]
-- [[Payment]]
+- [[Internal Rate of Return]]
 - [[Interest Rate]]
 - [[Inflation]]
-- [[Risk]]
-- [[Portfolio]]
 - [[Volatility]]
+- [[Portfolio]]
 - [[Correlation]]
-- [[Market Risk]]
-- [[Variance]]
+- [[Risk Diversification]]
+- [[Behavioral Finance]]
 - [[Risk Measure]]
-- [[Decision Tree]]
+- [[Variance]]
+- [[Decision Analysis]]
 - [[Capital Structure]]
-- [[Valuation]]
+- [[Portfolio Management Process]]
+- [[Asset Valuation Method]]
+- [[Derivative Instrument]]
 - [[Payoff]]
-- [[Cash Flow]]
+- [[Replicating Portfolio]]
+- [[Daily Settlement]]
 - [[Exotic Option]]
-- [[Financial Risk]]
 - [[Option Trading Strategy]]
+- [[Financial Risk]]
 - [[Put-Call Parity]]
 - [[European Option]]
 - [[Risk-Neutral Valuation]]
 - [[Binomial Option Pricing Model]]
+- [[Lognormal Distribution]]
 - [[Percentile]]
+- [[Black-Scholes Model]]
 - [[Option Greeks]]
-- [[Delta Method]]
-- [[Gamma]]
 - [[Delta Hedging]]
-- [[Insurer]]
+- [[Hedging]]
 - [[Equity-Linked Insurance]]
-- [[Annuities]]
+- [[Annuity Contract]]
+- [[Funding]]
+- [[Asset-Liability Management]]
 
 ### A4. Actuarial mathematics
 
-*85 of 85 uncovered — **no questions at all***
+*120 of 120 uncovered — **no questions at all***
 
-- [[Annuities]]
+- [[Long-Term Insurance Coverage]]
+- [[Life Insurance]]
+- [[Health Insurance]]
+- [[Annuity Contract]]
+- [[Retirement Plan]]
 - [[Pension Plan]]
-- [[Pension]]
+- [[Retiree Group Benefits]]
 - [[Present Value]]
 - [[Insurance Premium]]
-- [[Reserve]]
+- [[Policy Value]]
 - [[Survival Model]]
 - [[Mortality]]
+- [[Hazard Rate]]
+- [[Kernel Density Estimation]]
 - [[Grouped Data]]
 - [[Maximum Likelihood Estimation]]
+- [[Multiple State Model]]
+- [[Transition Intensity]]
 - [[Variance]]
 - [[Confidence Interval]]
 - [[Estimator]]
-- [[Transition Intensity]]
-- [[Multiple State Model]]
-- [[Random Variable]]
-- [[Conditional Probability]]
+- [[Joint Life]]
 - [[Markov Chain]]
-- [[Probability]]
 - [[Fractional Age Assumption]]
 - [[Percentile]]
-- [[Interest]]
-- [[Expenses]]
-- [[Policy Value]]
+- [[Moment]]
+- [[Life Annuity]]
+- [[Future Lifetime Random Variable]]
+- [[Interest Rate]]
+- [[Woolhouse's Formula]]
 - [[Future Loss Random Variable]]
+- [[Equivalence Principle]]
+- [[Expenses]]
+- [[Policyholder Dividend]]
+- [[Universal Life Insurance]]
+- [[Modified Net Premium Policy Value]]
+- [[Profit Testing]]
+- [[Profit Vector]]
 - [[Analysis of Surplus]]
 - [[Internal Rate of Return]]
 - [[Profit Margin]]
+- [[Discounted Payback Period]]
 - [[Defined Benefit Plan]]
 - [[Defined Contribution Plan]]
-- [[Group Health Insurance]]
-- [[Valuation]]
+- [[Multiple Decrement Model]]
+- [[Service Table]]
 - [[Replacement Ratio]]
 - [[Accrued Benefit]]
-- [[Expected Value]]
+- [[Early Retirement]]
 - [[Actuarial Accrued Liability]]
 - [[Normal Cost]]
 - [[Projected Unit Credit Method]]
 - [[Traditional Unit Credit Method]]
-- [[Moment]]
-- [[Probability Distributions]]
+- [[Actuarial Cost Method]]
+- [[Salary Scale]]
+- [[Scale and Shape Parameters]]
+- [[Severity Distribution]]
 - [[Generalized Extreme Value Distribution]]
-- [[Severity]]
-- [[Hazard Rate]]
+- [[Creating New Distributions]]
+- [[Mixture Distribution]]
+- [[Tail Weight]]
 - [[Mean Excess Loss]]
+- [[Frequency Distribution]]
+- [[Poisson Distribution]]
+- [[Binomial Distribution]]
+- [[Negative Binomial Distribution]]
+- [[Geometric Distribution]]
+- [[Mixing Distribution]]
+- [[Aggregate Loss Model]]
 - [[Individual Risk Model]]
 - [[Normal Distribution]]
-- [[Aggregate Loss Model]]
-- [[Payment]]
-- [[Deductible]]
+- [[Panjer Recursion]]
+- [[Stop-Loss Reinsurance]]
 - [[Coverage Modifications]]
-- [[Gamma]]
+- [[Convolution]]
 - [[Exponential Distribution]]
+- [[Gamma]]
+- [[Deductible]]
+- [[Policy Limit]]
+- [[Coinsurance]]
 - [[Loss Elimination Ratio]]
 - [[Increased Limits]]
 - [[Inflation]]
-- [[Risk]]
 - [[Risk Measure]]
-- [[Frequency]]
+- [[Truncation]]
 - [[Censoring]]
 - [[Delta Method]]
 - [[Bayesian Estimation]]
+- [[Model Selection]]
 - [[Hypothesis Testing]]
 - [[Chi-Square Goodness-of-Fit Test]]
 - [[Likelihood Ratio Test]]
 - [[BIC]]
 - [[AIC]]
 - [[Limited Fluctuation Credibility]]
-- [[Credibility]]
+- [[Full Credibility Standard]]
 - [[Partial Credibility]]
-- [[Bayesian]]
+- [[Bayesian Credibility]]
 - [[Bühlmann Credibility]]
+- [[Bühlmann-Straub Credibility]]
 - [[Conjugate Prior]]
+- [[Empirical Bayes Credibility]]
 - [[Short-Term Insurance Coverage]]
-- [[Policy Limit]]
+- [[Homeowners Policy]]
+- [[Liability Insurance]]
+- [[Disability Income Insurance]]
+- [[Pro Rata Reinsurance]]
 - [[Excess of Loss]]
-- [[Claim]]
-- [[Insurer]]
-- [[Reinsurance]]
+- [[Types of Reinsurance]]
 - [[Rating Factors]]
 - [[Exposure Base]]
 - [[Experience Rating]]
+- [[Unpaid Claims]]
+- [[Development Triangle]]
 - [[Chain Ladder Method]]
-- [[Pure Premium]]
+- [[Frequency-Severity Method]]
+- [[Bornhuetter-Ferguson Method]]
+- [[Stochastic Reserving]]
+- [[Pure Premium Method]]
 - [[Loss Ratio Method]]
 
 ### A5. Predictive analytics
 
-*64 of 64 uncovered — **no questions at all***
+*83 of 83 uncovered — **no questions at all***
 
+- [[Supervised Learning]]
 - [[Unsupervised Learning]]
+- [[Statistical Learning]]
+- [[Predictive Accuracy]]
 - [[Exploratory Data Analysis]]
-- [[Model Validation]]
+- [[Data Validation]]
 - [[Exponential Family]]
-- [[Probability Distributions]]
 - [[Link Function]]
+- [[Ordinary Least Squares]]
 - [[Maximum Likelihood Estimation]]
 - [[Model Diagnostics]]
 - [[Variable Transformation]]
+- [[Interaction]]
+- [[Pearson Residual]]
 - [[Likelihood Ratio Test]]
 - [[AIC]]
 - [[BIC]]
 - [[Fitted Values]]
 - [[Confidence Interval]]
 - [[Prediction Interval]]
-- [[Ordinary Least Squares]]
 - [[Regularization]]
 - [[K-Nearest Neighbors]]
+- [[Statistical Software]]
 - [[Generalized Linear Model]]
+- [[Feature Engineering]]
 - [[Offset Variable]]
 - [[Bias]]
 - [[Variance]]
@@ -2502,19 +1702,26 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Generalized Additive Model]]
 - [[Local Regression]]
 - [[Partial Least Squares]]
-- [[Principal Components Analysis]]
-- [[Statistical Software]]
+- [[Principal Components Regression]]
 - [[Model Structure]]
 - [[Linear Mixed Model]]
+- [[Restricted Maximum Likelihood]]
 - [[Variable Selection]]
 - [[Summary Statistics]]
-- [[Bayesian]]
+- [[Response Variable]]
+- [[Predictor Variable]]
+- [[Bayesian Estimation]]
+- [[Markov Chain Monte Carlo]]
 - [[Time Series]]
 - [[Stationarity]]
 - [[Autocorrelation Function]]
 - [[Random Walk]]
 - [[Exponential Smoothing]]
+- [[Autoregressive Model]]
 - [[ARCH Model]]
+- [[Time Series Forecast]]
+- [[Principal Components Analysis]]
+- [[Loading Vector]]
 - [[Proportion of Variance Explained]]
 - [[Decision Tree]]
 - [[Regression Tree]]
@@ -2528,19 +1735,25 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[K-Means Clustering]]
 - [[Hierarchical Clustering]]
 - [[Predictive Analytics]]
-- [[Statistics]]
+- [[Structured Data]]
+- [[Unstructured Data]]
+- [[Data Types]]
 - [[Missing Data]]
 - [[Data Design]]
+- [[Univariate Plot]]
 - [[Bivariate Data Exploration]]
+- [[Visualization Design Principles]]
 - [[Data Visualization]]
 - [[Data Quality]]
 - [[Outlier]]
 - [[Data Issues]]
+- [[Data Ethics]]
 - [[Actuarial Communication]]
+- [[Standards of Practice]]
 
 ## PC-M1 (CIA)
 
-*No question bank yet — all 37 syllabus concepts are uncovered.*
+*No question bank yet — all 45 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
@@ -2548,31 +1761,25 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Risk]]
 - [[Insurable Risk]]
-- [[Risk Management]]
+- [[Risk Management Objectives]]
 - [[Risk Management Process]]
-- [[Exposure Base]]
-
-### Insurance categories and functions
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Risk]]
-- [[Credit]]
-- [[Capital]]
+- [[Loss Exposure]]
 
 ### Regulatory framework
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Regulation]]
+- [[Federal-Provincial Jurisdiction]]
 - [[PACICC]]
 - [[Insurance Companies Act]]
 
 ### Insurance as a contract: The insurance policy
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Insurable Interest]]
+- [[Duty of Good Faith]]
 - [[Excess Insurance]]
 
 ### Insurance documents and processes
@@ -2584,11 +1791,15 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Insurance companies
 
-*5 of 5 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
+- [[Types of Insurers]]
+- [[Solvency]]
 - [[Insurer]]
+- [[Insurance Operations]]
+- [[Insurance Marketing]]
 - [[Underwriting]]
-- [[Claim]]
+- [[Claims Handling]]
 - [[Reinsurance]]
 - [[Types of Reinsurance]]
 
@@ -2597,105 +1808,95 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 *2 of 2 uncovered — **no questions at all***
 
 - [[Claim]]
-- [[Coinsurance]]
+- [[Limitation Period]]
 
 ### Industry organizations: The customer
 
-*3 of 3 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Insurance Bureau of Canada]]
-- [[Insurance Operations]]
 - [[Facility Association]]
 
 ### Introduction to automobile insurance
 
 *1 of 1 uncovered — **no questions at all***
 
-- [[Personal Auto Policy]]
+- [[Federal-Provincial Jurisdiction]]
 
 ### Third-party liability coverage; direct compensation-property damage coverage
 
-*3 of 3 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
+- [[Tort Law]]
+- [[No-Fault Insurance]]
+- [[Exclusion]]
 - [[Policy Limit]]
 - [[Direct Compensation Property Damage]]
 - [[Deductible]]
+- [[Fault Determination Rules]]
 
 ### Accident benefits
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
-- [[Payment]]
-- [[Expenses]]
+- [[Statutory Accident Benefits]]
+- [[Exclusion]]
 - [[Collateral Benefits]]
+- [[Workers Compensation Insurance]]
 
 ### Uninsured automobile coverage
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Claim]]
+- [[Uninsured Automobile Coverage]]
+- [[Exclusion]]
 
 ### Loss or damage coverages
 
-*3 of 3 uncovered — **no questions at all***
-
-- [[Deductible]]
-- [[Payment]]
-- [[Data Analytics]]
-
-### Statutory conditions
-
 *1 of 1 uncovered — **no questions at all***
 
-- [[Personal Auto Policy]]
+- [[Exclusion]]
 
 ### General provisions, definitions, and exclusions
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Personal Auto Policy]]
-
-### Endorsements for use with the owner’s policy, the driver’s policy
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Endorsement]]
+- [[Exclusion]]
+- [[Transportation Network Company Insurance]]
 
 ### Automobile insurance consumer protection
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Insurance Companies Act]]
 - [[Facility Association]]
 - [[Risk Sharing Pool]]
+- [[Plan de Répartition des Risques]]
 
 ### Automobile insurance across Canada
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Personal Auto Policy]]
-- [[Probability Distributions]]
+- [[Insurance Distribution Systems]]
+- [[Public Auto Insurance]]
+- [[No-Fault Insurance]]
 
 ### Principles of actuarial evidence
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Valuation]]
-- [[Interest]]
-- [[Actuarial Standards of Practice]]
-- [[Pension]]
+- [[Standards of Practice]]
+- [[Structured Settlement]]
 
 ## PC-M2 (CIA)
 
-*No question bank yet — all 17 syllabus concepts are uncovered.*
+*No question bank yet — all 22 syllabus concepts are uncovered.*
 
 ### Introduction to property insurance
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Property Insurance]]
-- [[Claim]]
 
 ### Legislation and general principles in common-law provinces and territories and Québec
 
@@ -2705,14 +1906,6 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Perils and hazards
 
-*3 of 3 uncovered — **no questions at all***
-
-- [[Property Insurance]]
-- [[Risk]]
-- [[Insurance Bureau of Canada]]
-
-### Anatomy of a property policy: Overview
-
 *1 of 1 uncovered — **no questions at all***
 
 - [[Property Insurance]]
@@ -2721,26 +1914,27 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *1 of 1 uncovered — **no questions at all***
 
-- [[Property Insurance]]
+- [[Homeowners Policy]]
 
 ### Endorsements and floaters
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Endorsement]]
-- [[Property Insurance]]
 
 ### Commercial property insurance
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Commercial Property Insurance]]
+- [[Exclusion]]
 
 ### Negligence: The ABC rule (common Law)
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Negligence]]
+- [[Tort Law]]
 
 ### Defenses against negligence in common law
 
@@ -2751,19 +1945,20 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Québec: Defenses against extra-contractual liability
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Products Liability]]
 - [[Limitation Period]]
 
 ### General legal principles
 
 *5 of 5 uncovered — **no questions at all***
 
-- [[Principal]]
-- [[Agent]]
+- [[Vicarious Liability]]
 - [[Negligence]]
 - [[Class Action]]
 - [[Limitation Period]]
+- [[Prejudgment Interest]]
 
 ### Products liability and its effects
 
@@ -2773,215 +1968,242 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Standard commercial general liability policy
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Exclusion]]
 - [[Commercial General Liability]]
+- [[CGL Who Is an Insured]]
+- [[CGL Limits of Insurance]]
 
-### Emerging trends in liability insurance
+### Declarations page, other employer’s liability coverages
 
 *2 of 2 uncovered — **no questions at all***
 
+- [[Workers Compensation Insurance]]
+- [[Employers Liability Insurance]]
+
+### Emerging trends in liability insurance
+
+*3 of 3 uncovered — **no questions at all***
+
+- [[Emerging Risk]]
 - [[Liability Insurance]]
 - [[Cyber Insurance]]
 
 ## Exam F1PC (CIA)
 
-*No question bank yet — all 38 syllabus concepts are uncovered.*
+*30 of 54 syllabus concepts have no question in `questions/exam-f1pc/`.*
 
 ### Principal terms {0%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Principal]]
-- [[Insurance Policy]]
-
-### Regulations and applicable standards {15%}
 
 *1 of 1 uncovered — **no questions at all***
 
-- [[Professional Responsibilities of the Actuary]]
-
-### Data {10%}
-
-*6 of 6 uncovered — **no questions at all***
-
-- [[Claim]]
-- [[Expenses]]
-- [[On-Leveling]]
-- [[Homogeneity]]
-- [[Credibility]]
-- [[External Environment]]
-
-### Catastrophe modelling {5%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Catastrophe Modelling]]
-- [[Exposure Base]]
-- [[Overall Rate Level Indication]]
-
-### Pricing – overall rate level indication {25%}
-
-*16 of 16 uncovered — **no questions at all***
-
-- [[Overall Rate Level Indication]]
-- [[Loss Ratio]]
-- [[Pure Premium]]
-- [[Credibility]]
-- [[Data Quality]]
-- [[Claim]]
-- [[Expenses]]
-- [[Profit Margin]]
-- [[Regulatory Capital]]
-- [[Return on Capital]]
-- [[Seasonality]]
-- [[Large Loss]]
-- [[Frequency]]
-- [[Severity Distribution]]
-- [[Claims Made Coverage]]
-- [[Insurance Pricing]]
-
-### Pricing – segmentation {25%}
-
-*11 of 11 uncovered — **no questions at all***
-
-- [[Adverse Selection]]
-- [[Risk]]
-- [[Generalized Linear Model]]
-- [[Neural Network]]
-- [[Credibility]]
-- [[Link Function]]
-- [[Model Output]]
-- [[Deductible]]
-- [[Linkage]]
-- [[Unpaid Claims]]
-- [[Exposure Base]]
-
-### Pricing – large account pricing {5%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Credibility]]
-- [[Deductible]]
-- [[Self-Insured Retention]]
-
-### Pricing – reinsurance {10%}
-
-*2 of 2 uncovered — **no questions at all***
-
-- [[Insurance Premium]]
-- [[Types of Reinsurance]]
-
-### Portfolio analytics {5%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Insurer]]
-- [[Exposure Base]]
-- [[Mix of Business]]
-
-## Exam F2PC (CIA)
-
-*No question bank yet — all 53 syllabus concepts are uncovered.*
-
-### Principal terms {0%}
-
-*3 of 3 uncovered — **no questions at all***
-
-- [[Principal]]
-- [[Unpaid Claims]]
-- [[Insurer]]
+- [[Ratemaking]] — tagged in another bank (10)
 
 ### Regulations and applicable standards {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*1 of 3 uncovered*
 
-- [[Insurance Companies Act]]
-- [[Financial Reporting]]
-- [[Professional Responsibilities of the Actuary]]
-- [[Unpaid Claims]]
+- [[Professional Responsibilities of the Actuary]] — tagged in another bank (3)
 
 ### Data {10%}
 
-*13 of 13 uncovered — **no questions at all***
+*4 of 10 uncovered*
 
-- [[Claim]]
+- [[Long Tail Lines]] — tagged in another bank (6)
+- [[Short Tail Insurance]] — tagged in another bank (3)
+- [[External Environment]] — tagged in another bank (2)
+- [[Data Validation]] — tagged in another bank (6)
+
+### Catastrophe modelling {5%}
+
+*1 of 3 uncovered*
+
+- [[Catastrophe Model Output]] — tagged in another bank (7)
+
+### Pricing – overall rate level indication {25%}
+
+*15 of 24 uncovered*
+
+- [[Frequency-Severity Models]] — tagged in another bank (2)
+- [[Loss and Loss Adjustment Expense]] — tagged in another bank (5)
+- [[Investment Income]] — tagged in another bank (2)
+- [[Regulatory Capital]] — tagged in another bank (36)
+- [[Return on Capital]] — tagged in another bank (12)
+- [[Exposure Base]] — tagged in another bank (31)
+- [[Seasonality]] — tagged in another bank (13)
+- [[Large Loss]] — tagged in another bank (33)
+- [[Frequency Distribution]] — tagged in another bank (10)
+- [[Severity Distribution]] — tagged in another bank (18)
+- [[Short Tail Insurance]] — tagged in another bank (3)
+- [[Long Tail Lines]] — tagged in another bank (6)
+- [[Occurrence Coverage]] — tagged in another bank (12)
+- [[Claims Made Coverage]] — tagged in another bank (23)
+- [[Ratemaking Constraints]] — tagged in another bank (6)
+
+### Pricing – segmentation {25%}
+
+*7 of 17 uncovered*
+
+- [[Exponential Family]] — tagged in another bank (7)
+- [[Residual Plot]] — tagged in another bank (13)
+- [[Deductible Rating]] — tagged in another bank (18)
+- [[Territorial Rating]] — tagged in another bank (9)
+- [[Long Tail Lines]] — tagged in another bank (6)
+- [[Unpaid Claims]] — tagged in another bank (65)
+- [[Exposure Base]] — tagged in another bank (31)
+
+### Pricing – large account pricing {5%}
+
+*1 of 3 uncovered*
+
+- [[Loss Sensitive Rating]] — tagged in another bank (36)
+
+### Pricing – reinsurance {10%}
+
+*3 of 5 uncovered*
+
+- [[Types of Reinsurance]] — tagged in another bank (11)
+- [[Pro Rata Reinsurance]] — tagged in another bank (5)
+- [[Stop-Loss Reinsurance]] — tagged in another bank (10)
+
+### Portfolio analytics {5%}
+
+*1 of 2 uncovered*
+
+- [[Catastrophe Exposure Management]] — tagged in another bank (8)
+
+## Exam F2PC (CIA)
+
+*No question bank yet — all 76 syllabus concepts are uncovered.*
+
+### Principal terms {0%}
+
+*2 of 2 uncovered — **no questions at all***
+
+- [[Unpaid Claims]]
+- [[IFRS 17]]
+
+### Regulations and applicable standards {15%}
+
+*6 of 6 uncovered — **no questions at all***
+
+- [[Insurance Companies Act]]
+- [[OSFI]]
+- [[Appointed Actuary]]
+- [[Professional Responsibilities of the Actuary]]
+- [[Unpaid Claims]]
+- [[IFRS 17]]
+
+### Data {10%}
+
+*17 of 17 uncovered — **no questions at all***
+
 - [[Exposure Base]]
 - [[Unpaid Claims]]
 - [[Development Triangle]]
+- [[IFRS 17]]
 - [[Homogeneity]]
 - [[Credibility]]
+- [[Long Tail Lines]]
+- [[Short Tail Insurance]]
 - [[Calendar Year]]
 - [[Accident Year]]
 - [[Policy Year]]
 - [[Underwriting Year]]
 - [[Report Year]]
-- [[IFRS]]
 - [[External Environment]]
+- [[Data Issues]]
+- [[Data Quality]]
+- [[Data Validation]]
 
 ### Estimating unpaid claims – basic topics {25%}
 
-*17 of 17 uncovered — **no questions at all***
+*27 of 27 uncovered — **no questions at all***
 
 - [[Unpaid Claims]]
-- [[Insurer]]
-- [[Financial Reporting]]
-- [[Interest]]
+- [[Stakeholder]]
 - [[Development Triangle]]
-- [[Claim]]
 - [[Allocated Loss Adjustment Expense]]
+- [[Data Diagnostic Analysis]]
+- [[Chain Ladder Method]]
+- [[Expected Loss Method]]
 - [[Bornhuetter-Ferguson Method]]
+- [[Cape Cod Method]]
+- [[Benktander Method]]
+- [[Frequency-Severity Method]]
+- [[Berquist-Sherman Method]]
 - [[Data Quality]]
+- [[Underwriting Year]]
+- [[Accident Year]]
+- [[Report Year]]
+- [[IBNR]]
 - [[Earned Premium]]
 - [[Exposure Base]]
 - [[Seasonality]]
+- [[Inflation]]
+- [[Claims Processing Changes]]
 - [[Mix of Business]]
 - [[External Environment]]
-- [[Risk]]
-- [[Discount]]
-- [[Investment Income]]
+- [[Risk Adjustment for Non-Financial Risk]]
+- [[Loss Reserve Discounting]]
+- [[Margin for Adverse Deviations]]
 
 ### Estimation of unpaid claims – advanced topics {20%}
 
-*15 of 15 uncovered — **no questions at all***
+*26 of 26 uncovered — **no questions at all***
 
 - [[Unpaid Claims]]
+- [[Salvage and Subrogation]]
+- [[Allocated Loss Adjustment Expense]]
 - [[Unallocated Loss Adjustment Expenses ULAE]]
-- [[Reinsurance]]
+- [[Latent Liability]]
+- [[Loss Reserve Discounting]]
+- [[Statutory Accident Benefits]]
+- [[Reinsurance Reserving]]
+- [[Losses-Occurring-During and Risks-Attaching]]
 - [[Reinsurance Contracts Held]]
-- [[Claim]]
-- [[Earned Premium]]
-- [[Insurance Premium]]
+- [[Net of Reinsurance]]
 - [[Reinstatements]]
+- [[Loss Sensitive Rating]]
 - [[Layer of Insurance]]
 - [[Credibility]]
-- [[Stochastic Processes]]
+- [[Stochastic Reserving]]
+- [[Mack Chain Ladder Model]]
+- [[ODP Bootstrap Model]]
 - [[Markov Chain Monte Carlo]]
-- [[Aggregate Loss Model]]
+- [[Unpaid Claim Distribution]]
 - [[Correlation]]
-- [[Actuary]]
+- [[Risk Diversification]]
+- [[Frequency-Severity Method]]
+- [[Case Reserves]]
+- [[Reasonableness Testing]]
+- [[Range of Indications]]
 
 ### IFRS17 financial reporting {30%}
 
-*17 of 17 uncovered — **no questions at all***
+*20 of 20 uncovered — **no questions at all***
 
 - [[IFRS 17]]
 - [[Contract Boundary]]
+- [[General Measurement Model]]
 - [[Premium Allocation Approach]]
 - [[Level of Aggregation]]
-- [[Portfolio]]
+- [[Fulfilment Cash Flows]]
+- [[Liability for Remaining Coverage]]
 - [[Liability for Incurred Claims]]
-- [[Discount Rate]]
-- [[IFRS]]
-- [[Risk]]
-- [[Non-Financial Risk]]
+- [[IFRS 17 Discount Rates]]
+- [[Risk Adjustment for Non-Financial Risk]]
 - [[Cost of Capital]]
+- [[Risk Diversification]]
 - [[Reinsurance Contracts Held]]
 - [[Contractual Service Margin]]
 - [[Onerous Contract]]
 - [[Loss Component]]
 - [[Financial Statements]]
+- [[Canadian Annual Return]]
 - [[Key Financial Measures]]
+- [[Appointed Actuary]]
 
 ## Exam F3PC (CIA)
 
@@ -2991,8 +2213,8 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *2 of 2 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Enterprise Risk Management]]
+- [[Stress Testing]]
 
 ### ERM concept, framework, and process {10%}
 
@@ -3000,7 +2222,6 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Enterprise Risk Management]]
 - [[Risk Management]]
-- [[Insurer]]
 - [[ORSA]]
 - [[Rating Agency]]
 - [[Data Issues]]
@@ -3008,48 +2229,45 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk Identification]]
 - [[Risk Assessment]]
 - [[Risk Mitigation]]
-- [[Risk]]
+- [[Risk Management Objectives]]
+- [[Risk Management Process]]
 - [[Emerging Risk]]
 
 ### Risk categories and risk identification {10%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Risk]]
-- [[Individual Risk Model]]
-- [[Insurer]]
+- [[Risk Taxonomies]]
 - [[Insurance Risk]]
 - [[Credit Risk]]
 - [[Market Risk]]
 - [[Operational Risk]]
+- [[Climate Risk]]
+- [[Concentration Risk]]
 
 ### Economic capital modelling and aggregation of risks {25%}
 
-*10 of 10 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Risk]]
 - [[Correlation]]
-- [[Probability Distributions]]
+- [[Copula]]
 - [[Model Risk]]
 - [[Parameter Risk]]
 - [[Economic Capital]]
-- [[Decision-Making]]
 - [[Enterprise Risk Management]]
+- [[Risk Appetite]]
 - [[Corporate Governance]]
 - [[Stress Testing]]
 
 ### Risk measurement and assessment {30%}
 
-*8 of 8 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Risk Measure]]
-- [[Probability]]
 - [[Model Validation]]
 - [[Regulatory Capital]]
-- [[Risk]]
-- [[Underwriting]]
-- [[Credit]]
-- [[Corporate Governance]]
+- [[MCT]]
 
 ### Stress and scenario testing {10%}
 
@@ -3057,27 +2275,29 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Stress Testing]]
 - [[Reverse Stress Testing]]
+- [[Appointed Actuary]]
 - [[FCT]]
-- [[Risk]]
-- [[Climate Change]]
+- [[Climate Risk]]
 
 ### Capital management {15%}
 
-*9 of 9 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[ORSA]]
 - [[FCT]]
 - [[Risk Identification]]
-- [[Risk]]
 - [[Regulatory Capital]]
+- [[Appointed Actuary]]
+- [[Corporate Governance]]
 - [[Internal Control]]
-- [[Capital]]
-- [[Risk Measure]]
+- [[Risk Capital]]
+- [[Economic Value]]
 - [[Economic Capital]]
+- [[Risk Measure]]
 
 ## ILA-M1 (CIA)
 
-*No question bank yet — all 40 syllabus concepts are uncovered.*
+*No question bank yet — all 55 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
@@ -3086,124 +2306,129 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
-- [[Risk Management]]
+- [[Risk Management Objectives]]
 - [[Risk Management Process]]
-- [[Exposure Base]]
+- [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Risk]]
-- [[Credit]]
-- [[Capital]]
+- [[Retirement Plan]]
+- [[Types of Insurers]]
 - [[Insurer]]
 
 ### Regulatory framework
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Regulation]]
+- [[Federal-Provincial Jurisdiction]]
 - [[Insurance Companies Act]]
 - [[Life Insurance]]
+- [[Market Conduct Regulation]]
 
 ### Insurance company operations
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Operations]]
+- [[Insurance Marketing]]
 - [[Underwriting]]
-- [[Claim]]
+- [[Claims Handling]]
 - [[Reinsurance]]
 - [[Risk Management]]
-- [[Actuary]]
-- [[Risk]]
 - [[Types of Reinsurance]]
+- [[Reinsurance Contract Provisions]]
+- [[Actuary]]
 
 ### Insurance documents and processes
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
+- [[Insurance Contract Characteristics]]
+- [[Insurance Policy Structure]]
 - [[Endorsement]]
+- [[Stakeholder]]
 - [[Policyholder]]
 
 ### The insurance marketplace
 
-*5 of 5 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
 - [[Life Insurance]]
-- [[Annuities]]
+- [[Annuity Contract]]
+- [[Health Insurance]]
+- [[Social Insurance]]
 - [[Employment Insurance]]
-- [[Pension Plan]]
+- [[Workers Compensation Insurance]]
+- [[Health Care Insurance]]
 
 ### Consulting firm operations
 
-*10 of 10 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Pension Plan]]
-- [[Rate Regulation]]
 - [[Valuation]]
 - [[Financial Reporting]]
-- [[Defined Benefit Plan]]
+- [[Plan Design]]
 - [[Peer Review]]
 - [[Appointed Actuary]]
-- [[Probability Distributions]]
+- [[Life Insurance Distribution]]
 - [[Risk Management]]
 - [[Actuary]]
 
 ### Life insurance product development process
 
-*8 of 8 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Life Insurance]]
 - [[Annuity Contract]]
-- [[Insurer]]
-- [[Insurance Policy]]
-- [[Annuities]]
+- [[Embedded Option]]
+- [[Whole Life Insurance]]
+- [[Term Life Insurance]]
+- [[Universal Life Insurance]]
+- [[Homeowners Policy]]
+- [[Liability Insurance]]
+- [[Health Insurance]]
 - [[Critical Illness Insurance]]
-- [[Actuary]]
-- [[Product Development Process]]
+- [[Stakeholder]]
 
 ### Actuarial models
 
-*8 of 8 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Best Practice]]
+- [[Replicating Portfolio]]
+- [[Clustering]]
 - [[Model Governance]]
-- [[Risk Management]]
 - [[Model Validation]]
-- [[Corporate Governance]]
-- [[Actuarial Standards of Practice]]
+- [[Standards of Practice]]
 - [[Discount Rate]]
 - [[Inflation]]
 
 ### Principles of actuarial evidence
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Valuation]]
-- [[Interest]]
-- [[Actuarial Standards of Practice]]
-- [[Pension]]
+- [[Standards of Practice]]
+- [[Structured Settlement]]
 
 ## ILA-M2 (CIA)
 
-*No question bank yet — all 29 syllabus concepts are uncovered.*
+*No question bank yet — all 34 syllabus concepts are uncovered.*
 
 ### Professional considerations
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Appointed Actuary]]
 - [[Actuary]]
 - [[Life Insurance Company]]
 - [[Valuation]]
 - [[Enterprise Risk Management]]
+- [[Professional Responsibilities of the Actuary]]
 - [[Life Insurance]]
-- [[Actuarial Standards of Practice]]
+- [[Standards of Practice]]
 - [[Financial Reporting]]
 - [[FCT]]
 
@@ -3211,243 +2436,269 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 *3 of 3 uncovered — **no questions at all***
 
+- [[Insurance Regulation]]
 - [[Insurance Regulator]]
-- [[Insurance Policy]]
-- [[Insurer]]
+- [[Reasons for Insurance Regulation]]
 
 ### Regulation and taxation of insurance
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Solvency Regulation]]
 - [[Solvency]]
 - [[Financial Reporting]]
-- [[Constraint]]
+- [[Policyholder Taxation]]
+- [[Life Insurance Company Taxation]]
 
 ### Canadian financial reporting
 
-*3 of 3 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
-- [[Annuities]]
-- [[IFRS 17]]
+- [[Regulatory Capital]]
 - [[Annuity Contract]]
+- [[Reserve]]
+- [[IFRS 17]]
+- [[Reinsurance Contracts Held]]
+- [[Insurance Contract Liabilities]]
 
 ### Asset and portfolio management
 
-*12 of 12 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Portfolio Management Process]]
-- [[Insurer]]
 - [[Investment Policy Statement]]
-- [[Constraint]]
-- [[Portfolio]]
 - [[Asset Allocation]]
+- [[Fixed Income Portfolio]]
 - [[Immunization]]
+- [[Cash Flow Matching]]
 - [[Convexity]]
-- [[Investment Income]]
+- [[Performance Measurement]]
+- [[Analysis of Surplus]]
 - [[Hedging]]
-- [[Forward Rate]]
-- [[Risk]]
 
 ### Communication and organizational behaviour
 
 *2 of 2 uncovered — **no questions at all***
 
 - [[Cognitive Bias]]
-- [[Risk]]
+- [[Standards of Practice]]
 
 ## Exam F1ILA (CIA)
 
-*No question bank yet — all 39 syllabus concepts are uncovered.*
+*No question bank yet — all 48 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
 *3 of 3 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Valuation]]
 - [[Reserve]]
+- [[IFRS 17]]
 
 ### Regulations and applicable standards {15%}
 
-*5 of 5 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Insurance Companies Act]]
+- [[OSFI]]
+- [[Appointed Actuary]]
 - [[Financial Reporting]]
 - [[Professional Responsibilities of the Actuary]]
 - [[Valuation]]
 - [[Reserve]]
+- [[IFRS 17]]
 
 ### Data {10%}
 
-*6 of 6 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Valuation]]
 - [[Reserve]]
+- [[IFRS 17]]
+- [[Term Life Insurance]]
 - [[Whole Life Insurance]]
-- [[Annuities]]
-- [[External Environment]]
-- [[IFRS]]
+- [[Universal Life Insurance]]
+- [[Annuity Contract]]
+- [[Data Quality]]
+- [[Data Validation]]
 
 ### Principles of valuation - basic topics {15%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Reserve]]
 - [[Financial Reporting]]
-- [[Interest]]
+- [[Stakeholder]]
 - [[Data Quality]]
 - [[Valuation]]
+- [[Margin for Adverse Deviations]]
 
 ### Principles of valuation – advanced topics {25%}
 
-*15 of 15 uncovered — **no questions at all***
+*18 of 18 uncovered — **no questions at all***
 
 - [[Reserve]]
+- [[Allocated Loss Adjustment Expense]]
 - [[Unallocated Loss Adjustment Expenses ULAE]]
+- [[IBNR]]
+- [[Margin for Adverse Deviations]]
 - [[Reinsurance]]
 - [[Reinsurance Contracts Held]]
-- [[Claim]]
+- [[Net of Reinsurance]]
 - [[Layer of Insurance]]
 - [[Risk Transfer]]
 - [[Regulatory Capital]]
 - [[Cash Flow]]
 - [[Financial Statements]]
-- [[Stochastic Processes]]
+- [[Credit for Reinsurance]]
+- [[Stochastic Reserving]]
 - [[Unpaid Claims]]
 - [[Correlation]]
-- [[Actuary]]
 - [[Valuation]]
 
 ### IFRS 17 financial reporting {25%}
 
-*14 of 14 uncovered — **no questions at all***
+*17 of 17 uncovered — **no questions at all***
 
-- [[IFRS]]
+- [[IFRS 17]]
 - [[Contract Boundary]]
+- [[General Measurement Model]]
 - [[Premium Allocation Approach]]
 - [[Level of Aggregation]]
-- [[Portfolio]]
+- [[Fulfilment Cash Flows]]
+- [[Liability for Remaining Coverage]]
 - [[Liability for Incurred Claims]]
-- [[Risk]]
-- [[Non-Financial Risk]]
+- [[IFRS 17 Discount Rates]]
+- [[Risk Adjustment for Non-Financial Risk]]
 - [[Cost of Capital]]
 - [[Reinsurance Contracts Held]]
 - [[Contractual Service Margin]]
 - [[Loss Component]]
 - [[Onerous Contract]]
 - [[Key Financial Measures]]
+- [[Appointed Actuary]]
 
 ### Financial management {10%}
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Key Financial Measures]]
-- [[Valuation]]
+- [[Mergers and Acquisitions]]
 - [[Embedded Value]]
 - [[Financial Economics]]
+- [[Regulatory Capital]]
 
 ## Exam F2ILA (CIA)
 
-*No question bank yet — all 30 syllabus concepts are uncovered.*
+*No question bank yet — all 40 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
 *1 of 1 uncovered — **no questions at all***
 
-- [[Principal]]
+- [[Life Insurance]]
 
 ### Data {10%}
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
 - [[Homogeneity]]
 - [[Credibility]]
-- [[External Environment]]
+- [[Data Quality]]
+- [[Data Validation]]
 
 ### Drivers of product design {25%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Claim]]
+- [[Claims Handling]]
 - [[Underwriting]]
+- [[Insurance Marketing]]
 
 ### Design and purpose of various product types, benefits, and features {25%}
 
 *4 of 4 uncovered — **no questions at all***
 
+- [[Life Insurance]]
 - [[Annuity Contract]]
-- [[Constraint]]
+- [[Risk Diversification]]
 - [[Insurance Risk]]
-- [[Volatility]]
 
 ### Relationship between the product features, risks, assumptions, and modelling {25%}
 
-*16 of 16 uncovered — **no questions at all***
+*25 of 25 uncovered — **no questions at all***
 
 - [[Policyholder Dividend]]
+- [[Equity-Linked Insurance]]
 - [[Embedded Option]]
-- [[Insurance Premium]]
 - [[Lapse]]
-- [[Risk]]
+- [[No-Lapse Guarantee]]
 - [[Mortality]]
 - [[Underwriting]]
+- [[Mix of Business]]
 - [[Reinsurance]]
 - [[Expenses]]
+- [[Life Insurance Company Taxation]]
 - [[IFRS 17]]
 - [[Rate of Return]]
+- [[Internal Rate of Return]]
+- [[Risk-Adjusted Performance]]
+- [[Embedded Value]]
 - [[Regulatory Capital]]
 - [[Securitization]]
+- [[Generalized Linear Model]]
 - [[Multi-State Model]]
 - [[Hedging]]
-- [[Decision-Making]]
+- [[Guaranteed Minimum Maturity Benefit]]
+- [[Guaranteed Minimum Death Benefit]]
+- [[Analysis of Surplus]]
+- [[Standards of Practice]]
 
 ### Actuarial requirements of product implementation and monitoring {15%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Policy Form Regulation]]
+- [[Mix of Business]]
 - [[Mortality]]
 - [[Expenses]]
-- [[Policyholder]]
+- [[Dynamic Policyholder Behavior]]
 - [[Premium Persistency]]
 - [[Experience Study]]
-- [[Actuary]]
+- [[Actuarial Communication]]
 
 ## Exam F3ILA (CIA)
 
-*No question bank yet — all 49 syllabus concepts are uncovered.*
+*No question bank yet — all 48 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Enterprise Risk Management]]
+- [[Economic Capital]]
+- [[Stress Testing]]
 
 ### ERM concept, framework, and process {10%}
 
-*12 of 12 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Enterprise Risk Management]]
-- [[Risk Management]]
-- [[Insurer]]
 - [[ORSA]]
 - [[Rating Agency]]
-- [[Data Issues]]
 - [[Risk Appetite]]
 - [[Risk Identification]]
 - [[Risk Assessment]]
 - [[Risk Mitigation]]
-- [[Risk]]
+- [[Risk Management Process]]
 - [[Emerging Risk]]
 
 ### Risk categories and risk identification {10%}
 
-*11 of 11 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
 - [[Risk]]
-- [[Individual Risk Model]]
+- [[Risk Taxonomies]]
 - [[Market Risk]]
 - [[Interest Rate Risk]]
 - [[Credit Risk]]
@@ -3455,45 +2706,47 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Operational Risk]]
 - [[Moral Hazard]]
 - [[Emerging Risk]]
+- [[Concentration Risk]]
 - [[Mortality]]
 - [[Lapse]]
 
 ### Economic capital modelling and aggregation of risks {25%}
 
-*10 of 10 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Risk]]
 - [[Correlation]]
-- [[Probability Distributions]]
+- [[Copula]]
 - [[Model Risk]]
 - [[Parameter Risk]]
 - [[Economic Capital]]
-- [[Decision-Making]]
 - [[Enterprise Risk Management]]
+- [[Risk Appetite]]
 - [[Corporate Governance]]
 - [[Stress Testing]]
 
 ### Risk measurement and assessment {20%}
 
-*8 of 8 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Risk Measure]]
-- [[Probability]]
+- [[Economic Capital]]
+- [[Model Selection]]
 - [[Model Validation]]
-- [[Regulatory Capital]]
-- [[Risk]]
+- [[Catastrophe Risk]]
 - [[Underwriting]]
-- [[Credit]]
-- [[Corporate Governance]]
+- [[Credit Risk]]
+- [[Climate Risk]]
+- [[Operational Risk]]
+- [[Regulatory Capital]]
 
 ### Stress and scenario testing {15%}
 
 *4 of 4 uncovered — **no questions at all***
 
 - [[Stress Testing]]
+- [[Appointed Actuary]]
 - [[FCT]]
-- [[Risk]]
-- [[Climate Change]]
+- [[Climate Risk]]
 
 ### Capital management {10%}
 
@@ -3502,30 +2755,31 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[ORSA]]
 - [[FCT]]
 - [[Risk Identification]]
-- [[Risk]]
 - [[Regulatory Capital]]
 - [[Internal Control]]
 - [[Capital]]
-- [[Risk Measure]]
+- [[Economic Value]]
 - [[Economic Capital]]
+- [[Risk Measure]]
 
 ### Asset/liability management {10%}
 
-*9 of 9 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Asset-Liability Management]]
+- [[Life Insurance]]
 - [[Annuity Contract]]
-- [[Portfolio]]
+- [[Dynamic Policyholder Behavior]]
+- [[Risk Mitigation]]
 - [[Hedging]]
 - [[Immunization]]
 - [[Investment Policy Statement]]
 - [[Asset Allocation]]
 - [[Performance Measurement]]
-- [[Constraint]]
 
 ## GB-M1 (CIA)
 
-*No question bank yet — all 31 syllabus concepts are uncovered.*
+*No question bank yet — all 39 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
@@ -3534,82 +2788,85 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
-- [[Risk Management]]
+- [[Risk Management Objectives]]
 - [[Risk Management Process]]
-- [[Exposure Base]]
+- [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Risk]]
-- [[Credit]]
-- [[Capital]]
-- [[Insurer]]
+- [[Retirement Plan]]
+- [[Types of Insurers]]
 
 ### Regulatory framework
 
 *3 of 3 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Regulation]]
 - [[Insurance Companies Act]]
-- [[Life Insurance]]
+- [[Market Conduct Regulation]]
 
 ### Insurance company operations
 
 *8 of 8 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Operations]]
+- [[Insurance Marketing]]
 - [[Underwriting]]
-- [[Claim]]
+- [[Claims Handling]]
 - [[Reinsurance]]
 - [[Risk Management]]
-- [[Actuary]]
-- [[Risk]]
 - [[Types of Reinsurance]]
+- [[Reinsurance Contract Provisions]]
 
 ### Insurance documents and processes
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
+- [[Insurance Contract Characteristics]]
+- [[Insurance Policy Structure]]
 - [[Endorsement]]
+- [[Stakeholder]]
 - [[Policyholder]]
 
 ### The insurance marketplace
 
-*5 of 5 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
 - [[Life Insurance]]
-- [[Annuities]]
+- [[Annuity Contract]]
+- [[Social Insurance]]
 - [[Employment Insurance]]
+- [[Workers Compensation Insurance]]
+- [[Health Care Insurance]]
 - [[Pension Plan]]
 
 ### Consulting firm operations
 
-*10 of 10 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Pension Plan]]
-- [[Rate Regulation]]
 - [[Valuation]]
 - [[Financial Reporting]]
-- [[Defined Benefit Plan]]
+- [[Plan Design]]
 - [[Peer Review]]
 - [[Appointed Actuary]]
-- [[Probability Distributions]]
+- [[Insurance Distribution Systems]]
 - [[Risk Management]]
-- [[Actuary]]
+
+### Introduction to employee benefits
+
+*1 of 1 uncovered — **no questions at all***
+
+- [[Employee Benefit Plan]]
 
 ### Principles of actuarial evidence
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Valuation]]
-- [[Interest]]
-- [[Actuarial Standards of Practice]]
-- [[Pension]]
+- [[Standards of Practice]]
+- [[Structured Settlement]]
 
 ## GB-M2 (CIA)
 
@@ -3617,193 +2874,189 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Professional considerations
 
-*9 of 9 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Appointed Actuary]]
-- [[Actuary]]
-- [[Life Insurance Company]]
 - [[Valuation]]
 - [[Enterprise Risk Management]]
-- [[Life Insurance]]
-- [[Actuarial Standards of Practice]]
+- [[Professional Responsibilities of the Actuary]]
+- [[Standards of Practice]]
 - [[Financial Reporting]]
 - [[FCT]]
 
 ### Benefit law and regulation
 
-*4 of 4 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Insurer]]
-- [[Corporate Governance]]
-- [[Risk]]
-- [[Data Issues]]
+- [[Health Care Insurance]]
 
 ### Regulation and taxation of insurance
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Solvency Regulation]]
 - [[Solvency]]
-- [[Constraint]]
+- [[Financial Reporting]]
+- [[Policyholder Taxation]]
+- [[Life Insurance Company Taxation]]
 
 ### Canadian financial reporting
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
-- [[Annuities]]
-- [[IFRS 17]]
+- [[Regulatory Capital]]
 - [[Annuity Contract]]
+- [[IFRS 17]]
+- [[Reinsurance Contracts Held]]
 
 ### Risk management and mitigation
 
 *10 of 10 uncovered — **no questions at all***
 
 - [[Rating Agency]]
-- [[Insurer]]
 - [[FCT]]
 - [[Stress Testing]]
 - [[ORSA]]
-- [[Actuarial Standards of Practice]]
-- [[Risk]]
+- [[Standards of Practice]]
+- [[Operational Risk]]
 - [[Mortality]]
 - [[Lapse]]
 - [[Credit Risk]]
+- [[Asset-Liability Management]]
 
 ### Risk management and reinsurance
 
-*8 of 8 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Reinsurance]]
 - [[Risk Appetite]]
 - [[Risk Identification]]
 - [[Risk Assessment]]
 - [[Risk Mitigation]]
-- [[Risk]]
+- [[Types of Reinsurance]]
 - [[Underwriting Guidelines]]
-- [[Underwriting]]
 
 ### Communication and organizational behaviour
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Cognitive Bias]]
-- [[Risk]]
+- [[Decision-Making]]
+- [[Standards of Practice]]
 
 ## Exam F1GB (CIA)
 
-*No question bank yet — all 21 syllabus concepts are uncovered.*
+*No question bank yet — all 23 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Principal]]
-- [[Health Insurance]]
+- [[Plan Design]]
 
 ### Product design {25%}
 
-*3 of 3 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
+- [[Group Life Insurance]]
+- [[Disability Income Insurance]]
+- [[Group Health Insurance]]
+- [[Pharmacy Benefit]]
 - [[Critical Illness Insurance]]
 - [[Long-Term Care Insurance]]
+- [[Adverse Selection]]
 - [[Employee Benefit Plan]]
 
 ### Benefit law and regulation {20%}
 
 *3 of 3 uncovered — **no questions at all***
 
-- [[Defined Benefit Plan]]
-- [[Claim]]
-- [[Insurer]]
+- [[Exclusion]]
+- [[Plan Design]]
+- [[Claims Handling]]
 
 ### Insurance company law and regulation {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[OSFI]]
 - [[Insurance Companies Act]]
-- [[Probability Distributions]]
-- [[Insurance Policy]]
+- [[Insurance Distribution Systems]]
 
 ### Workers’ compensation {5%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Social Insurance]]
+- [[Workers Compensation Insurance]]
 
 ### Public and other benefit programs {15%}
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
-- [[Employment Insurance]]
-- [[Group Health Insurance]]
+- [[Social Insurance]]
 - [[Health Care Insurance]]
+- [[Employment Insurance]]
+- [[Health Care System]]
 
 ### The U.S. healthcare model {10%}
 
-*6 of 6 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Group Health Insurance]]
 - [[Affordable Care Act]]
 - [[Medicare]]
 - [[Medicaid]]
-- [[Insurer]]
-- [[Actuary]]
+- [[Social Insurance]]
 
 ### Other healthcare models {10%}
 
-*3 of 3 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Interest]]
-- [[Insurer]]
-- [[Actuary]]
+- [[Health Care System]]
+- [[Stakeholder]]
 
 ## Exam F2GB (CIA)
 
-*No question bank yet — all 19 syllabus concepts are uncovered.*
-
-### Principal terms {0%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Principal]]
+*No question bank yet — all 20 syllabus concepts are uncovered.*
 
 ### Experience studies and predictive modelling {20%}
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Experience Study]]
-- [[Insurance Premium]]
+- [[Mortality]]
+- [[Disability Income Insurance]]
 - [[Pharmacy Benefit]]
 - [[Trend]]
-- [[Claim]]
+- [[Medical Cost Trend]]
+- [[Expenses]]
 - [[Predictive Analytics]]
 
 ### Credibility {10%}
 
-*3 of 3 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Credibility]]
-- [[Utilization]]
 - [[Predictive Analytics]]
 
 ### Capital requirements {15%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
 - [[Regulatory Capital]]
-- [[Capital]]
 
 ### Product pricing {25%}
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Underwriting Process]]
+- [[Underwriting]]
 - [[Predictive Analytics]]
 - [[Trend]]
-- [[Insurer]]
-- [[Actuarial Standards of Practice]]
+- [[Rating Variable]]
+- [[Standards of Practice]]
 - [[Medical Cost Trend]]
+- [[Actuarial Assumptions]]
 - [[Manual Rate]]
 - [[Actual vs Expected Analysis]]
 
@@ -3812,12 +3065,13 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 *2 of 2 uncovered — **no questions at all***
 
 - [[Return on Capital]]
-- [[Insurance Premium]]
+- [[Embedded Value]]
 
 ### Insurance company taxation {10%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
+- [[Life Insurance Company Taxation]]
 - [[Investment Income Tax]]
 
 ## Exam F3GB (CIA)
@@ -3826,78 +3080,78 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principal terms {0%}
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Valuation]]
 - [[Reserve]]
 - [[Financial Reporting]]
 
 ### Reserving and claim liabilities {35%}
 
-*11 of 11 uncovered — **no questions at all***
+*14 of 14 uncovered — **no questions at all***
 
+- [[Financial Reporting]]
 - [[IFRS 17]]
-- [[Actuarial Standards of Practice]]
-- [[Educational Note]]
-- [[Valuation]]
-- [[Insurance Premium]]
-- [[IBNR]]
-- [[Reserve]]
-- [[Chain Ladder Method]]
-- [[Claim]]
 - [[Claim Reserve]]
+- [[Standards of Practice]]
+- [[Educational Note]]
+- [[Margin for Adverse Deviations]]
+- [[Valuation]]
+- [[Disability Income Insurance]]
+- [[IBNR]]
+- [[Chain Ladder Method]]
+- [[Reserve]]
+- [[Stochastic Reserving]]
 - [[Data Quality]]
+- [[Appointed Actuary]]
 
 ### Benefit taxation {15%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Claim]]
 - [[Plan Design]]
 
 ### Employee benefits accounting {15%}
 
-*1 of 1 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Retiree Group Benefits]]
+- [[Standards of Practice]]
+- [[Medical Cost Trend]]
 
 ### Insurance company financial reporting {10%}
 
 *7 of 7 uncovered — **no questions at all***
 
-- [[IFRS]]
-- [[NAIC Annual Statement]]
-- [[Life Insurance Company Taxation]]
-- [[Accounting Standards]]
-- [[Reserve]]
+- [[Financial Statements]]
 - [[IFRS 17]]
+- [[Life Insurance Company Taxation]]
+- [[IFRS]]
+- [[Peer Review]]
+- [[General Measurement Model]]
 - [[Premium Allocation Approach]]
 
 ### Financial and capital management {10%}
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Financial Economics]]
 - [[Economic Capital]]
 - [[Reinsurance]]
-- [[Capital]]
 
 ### Asset and liability management {15%}
 
-*7 of 7 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Asset Allocation]]
-- [[Insurer]]
 - [[Asset-Liability Management]]
-- [[Embedded Value]]
 - [[Valuation]]
 - [[Risk Margin]]
 - [[Rate of Return]]
 
 ## RET-M1 (CIA)
 
-*No question bank yet — all 32 syllabus concepts are uncovered.*
+*No question bank yet — all 37 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
@@ -3906,18 +3160,16 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
-- [[Risk Management]]
+- [[Risk Management Objectives]]
 - [[Risk Management Process]]
-- [[Exposure Base]]
+- [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Risk]]
-- [[Credit]]
-- [[Capital]]
-- [[Insurer]]
+- [[Retirement Plan]]
+- [[Types of Insurers]]
 
 ### Insurance company operations
 
@@ -3929,115 +3181,121 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Reinsurance]]
 - [[Risk Management]]
 - [[Actuary]]
-- [[Risk]]
 - [[Types of Reinsurance]]
+- [[Reinsurance Contract Provisions]]
 
 ### Consulting firm operations
 
 *10 of 10 uncovered — **no questions at all***
 
 - [[Pension Plan]]
-- [[Rate Regulation]]
 - [[Valuation]]
 - [[Financial Reporting]]
-- [[Defined Benefit Plan]]
+- [[Plan Design]]
 - [[Peer Review]]
 - [[Appointed Actuary]]
-- [[Probability Distributions]]
+- [[Insurance Premium]]
+- [[Insurance Distribution Systems]]
 - [[Risk Management]]
 - [[Actuary]]
 
 ### The insurance marketplace
 
-*5 of 5 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Insurance Policy]]
 - [[Life Insurance]]
-- [[Annuities]]
+- [[Annuity Contract]]
+- [[Social Insurance]]
 - [[Employment Insurance]]
-- [[Pension Plan]]
+- [[Workers Compensation Insurance]]
+- [[Health Care Insurance]]
 
 ### Actuaries in corporations
 
-*3 of 3 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Pension Plan]]
-- [[Actuary]]
-- [[Valuation]]
+- [[Employee Benefit Plan]]
 
 ### The Canadian retirement environment and professionalism
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
-- [[Utilization]]
-- [[Replacement Ratio]]
-- [[Pension Plan]]
+- [[Retirement Plan]]
+- [[Registered Retirement Savings Plan]]
 - [[Longevity Risk]]
+- [[Canadian Pension Legislation]]
 - [[Actuary]]
+- [[Standards of Practice]]
 
 ### The U.S. retirement environment and professionalism
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
+- [[Retirement Plan]]
 - [[Social Insurance]]
 - [[Actuarial Standards of Practice]]
 
 ### Principles of actuarial evidence
 
-*5 of 5 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Actuary]]
-- [[Valuation]]
-- [[Interest]]
-- [[Actuarial Standards of Practice]]
-- [[Pension]]
+- [[Standards of Practice]]
+- [[Structured Settlement]]
 
 ## RET-M2 (CIA)
 
-*No question bank yet — all 15 syllabus concepts are uncovered.*
+*No question bank yet — all 21 syllabus concepts are uncovered.*
 
 ### Canadian pension legislation
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Canadian Pension Legislation]]
+- [[Retirement Plan]]
 - [[Plan Sponsor]]
 - [[Funding]]
-- [[Rate Regulation]]
 
 ### Pension plan projections
 
 *4 of 4 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Pension Plan]]
-- [[Risk]]
-- [[Actuarial Standards of Practice]]
+- [[Actuarial Assumptions]]
+- [[Asset-Liability Management]]
+- [[Pension Risk Transfer]]
+- [[Standards of Practice]]
 
 ### Pension plan de-risking
 
-*1 of 1 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Group Health Insurance]]
+- [[Margin for Adverse Deviations]]
+- [[Plan Design]]
+- [[Target Benefit Plan]]
+- [[Ancillary Benefit]]
+- [[Plan Termination]]
 
 ### Reporting, valuation, and management of benefit arrangements
 
-*8 of 8 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Funding]]
-- [[Solvency]]
-- [[Plan Termination]]
+- [[Going-Concern Valuation]]
 - [[Valuation]]
 - [[Plan Merger and Spin-Off]]
-- [[Interest]]
+- [[Commuted Value]]
+- [[Actuarial Assumptions]]
+- [[Climate Risk]]
 - [[Normal Cost]]
-- [[Pension Plan]]
 
 ### Communication and organizational behaviour
 
-*2 of 2 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
 - [[Cognitive Bias]]
-- [[Risk]]
+- [[Decision-Making]]
+- [[Standards of Practice]]
 
 ## Exam F1RET (CIA)
 
@@ -4045,140 +3303,136 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 ### Principal terms {0%}
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Funding]]
-- [[Insurance Regulation]]
+- [[Canadian Pension Legislation]]
 - [[Pension Plan]]
 
 ### Retirement benefits and pension mathematics {30%}
 
-*9 of 9 uncovered — **no questions at all***
+*13 of 13 uncovered — **no questions at all***
 
 - [[Defined Benefit Plan]]
 - [[Defined Contribution Plan]]
 - [[Hybrid Plan]]
-- [[Retirement Plan]]
+- [[Multi-Employer Plan]]
 - [[Target Benefit Plan]]
 - [[Going-Concern Valuation]]
 - [[Normal Cost]]
+- [[Actuarial Accrued Liability]]
+- [[Actuarial Cost Method]]
+- [[Traditional Unit Credit Method]]
 - [[Projected Unit Credit Method]]
+- [[Plan Sponsor]]
 - [[Ancillary Benefit]]
 
 ### Pension legislation {30%}
 
-*14 of 14 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
+- [[Canadian Pension Legislation]]
+- [[Retirement Plan]]
 - [[Plan Sponsor]]
-- [[Underwriting]]
-- [[Interest]]
+- [[Employee Contribution]]
 - [[Commuted Value]]
 - [[Vesting]]
-- [[Pension]]
 - [[Decumulation]]
+- [[Funding]]
+- [[Going-Concern Valuation]]
 - [[Plan Termination]]
 - [[Plan Merger and Spin-Off]]
-- [[Credit]]
-- [[Canadian Pension Legislation]]
-- [[Frequency]]
-- [[Valuation]]
-- [[Rate Regulation]]
+- [[Asset Valuation Method]]
 
 ### Income tax legislation and regulation {30%}
 
-*7 of 7 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Registered Retirement Savings Plan]]
-- [[Pension Plan]]
-- [[Pension]]
-- [[Target Benefit Plan]]
+- [[Defined Benefit Plan]]
+- [[Defined Contribution Plan]]
+- [[Hybrid Plan]]
 - [[Multi-Employer Plan]]
-- [[Rate Regulation]]
-- [[Canadian Pension Legislation]]
+- [[Executive Retirement Plan]]
+- [[Plan Design]]
+- [[Tax Treatment of Retirement Plans]]
 
 ### Professionalism and standards of practice relative to plan funding {10%}
 
 *9 of 9 uncovered — **no questions at all***
 
-- [[Plan Sponsor]]
-- [[Interest]]
 - [[Actuarial Communication]]
-- [[Actuarial Standards of Practice]]
-- [[Pension Plan]]
+- [[Plan Sponsor]]
+- [[Standards of Practice]]
+- [[Commuted Value]]
+- [[Margin for Adverse Deviations]]
 - [[Going-Concern Valuation]]
-- [[Plan Termination]]
+- [[Actuarial Assumptions]]
 - [[Asset Valuation Method]]
 - [[Educational Note]]
 
 ## Exam F2RET (CIA)
 
-*No question bank yet — all 18 syllabus concepts are uncovered.*
+*No question bank yet — all 20 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Pension Plan]]
 
 ### Accounting standards {30%}
 
-*8 of 8 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
-- [[Financial Statements]]
+- [[Balance Sheet]]
+- [[Income Statement]]
+- [[Notes to Financial Statements]]
 - [[Accounting Standards]]
 - [[Actuarial Cost Method]]
-- [[Pension]]
+- [[Actuarial Assumptions]]
 - [[Retiree Group Benefits]]
 - [[Vesting]]
-- [[Amortization]]
-- [[Defined Benefit Plan]]
-
-### Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes {25%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Pension]]
+- [[Plan Curtailment]]
+- [[Multi-Employer Plan]]
 
 ### Investments and asset allocation {20%}
 
 *4 of 4 uncovered — **no questions at all***
 
 - [[Investment Vehicle]]
-- [[Pension Plan]]
 - [[Investment Policy Statement]]
-- [[Corporate Governance]]
+- [[Stakeholder]]
+- [[Performance Measurement]]
 
 ### Pension governance and fiduciary duties {15%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Risk]]
+- [[Funding]]
+- [[Climate Risk]]
 
 ### Professionalism and standards of practice relative to plan accounting {10%}
 
-*4 of 4 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Plan Sponsor]]
-- [[Interest]]
 - [[Actuarial Communication]]
-- [[Actuarial Standards of Practice]]
+- [[Plan Sponsor]]
+- [[Standards of Practice]]
 
 ## Exam F3RET (CIA)
 
-*No question bank yet — all 33 syllabus concepts are uncovered.*
+*No question bank yet — all 39 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
-*2 of 2 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Enterprise Risk Management]]
 
 ### ERM concept, framework, and process {15%}
 
-*10 of 10 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Enterprise Risk Management]]
 - [[Risk Management]]
@@ -4188,66 +3442,75 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk Identification]]
 - [[Risk Assessment]]
 - [[Risk Mitigation]]
-- [[Risk]]
+- [[Risk Management Objectives]]
+- [[Risk Management Process]]
 - [[Emerging Risk]]
 
 ### Risk categories and risk identification {15%}
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Risk]]
-- [[Individual Risk Model]]
+- [[Risk Taxonomies]]
 - [[Interest Rate Risk]]
 - [[Credit Risk]]
 - [[Market Risk]]
 - [[Operational Risk]]
+- [[Climate Risk]]
+- [[Concentration Risk]]
 
 ### Investment risk management {25%}
 
-*7 of 7 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
 - [[Market Risk]]
-- [[Investment Policy Statement]]
 - [[Plan Design]]
 - [[Valuation]]
 - [[Funding]]
+- [[Actuarial Assumptions]]
+- [[Asset-Liability Management]]
 - [[Plan Sponsor]]
+- [[Investment Policy Statement]]
 - [[Funding Policy]]
 
 ### Risk management and financial economics {10%}
 
-*6 of 6 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Interest]]
 - [[Plan Sponsor]]
+- [[Stakeholder]]
 - [[Retirement Plan]]
-- [[Risk]]
+- [[Risk Management]]
 - [[Financial Economics]]
+- [[Actuarial Assumptions]]
 - [[Valuation]]
 
 ### Mathematics of financial risks {10%}
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Predictive Analytics]]
+- [[Stochastic Processes]]
 - [[Duration]]
 - [[Convexity]]
 - [[Immunization]]
 
 ### Pension plan de-risking {25%}
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
+- [[Immunization]]
 - [[Duration]]
 - [[Convexity]]
 - [[Longevity Risk]]
-- [[Pension Plan]]
-- [[Group Health Insurance]]
+- [[Margin for Adverse Deviations]]
+- [[Plan Design]]
+- [[Target Benefit Plan]]
 - [[Ancillary Benefit]]
 
 ## FIE-M1 (CIA)
 
-*No question bank yet — all 46 syllabus concepts are uncovered.*
+*No question bank yet — all 60 syllabus concepts are uncovered.*
 
 ### Introduction to risk and insurance
 
@@ -4256,67 +3519,68 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Risk]]
 - [[Insurable Risk]]
 - [[Life Insurance]]
-- [[Risk Management]]
+- [[Risk Management Objectives]]
 - [[Risk Management Process]]
-- [[Exposure Base]]
+- [[Loss Exposure]]
 
 ### Insurance categories and functions
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Risk]]
-- [[Credit]]
-- [[Capital]]
 - [[Retirement Plan]]
-- [[Insurer]]
+- [[Types of Insurers]]
 
 ### Regulatory framework
 
-*3 of 3 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Regulation]]
+- [[Federal-Provincial Jurisdiction]]
 - [[Insurance Companies Act]]
-- [[Life Insurance]]
+- [[Market Conduct Regulation]]
 
 ### Insurance company operations
 
-*8 of 8 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Insurer]]
+- [[Insurance Operations]]
+- [[Insurance Marketing]]
 - [[Underwriting]]
-- [[Claim]]
+- [[Claims Handling]]
 - [[Reinsurance]]
 - [[Risk Management]]
-- [[Actuary]]
-- [[Risk]]
 - [[Types of Reinsurance]]
+- [[Reinsurance Contract Provisions]]
+- [[Actuary]]
 
 ### Insurance documents and processes
 
-*3 of 3 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
+- [[Insurance Contract Characteristics]]
+- [[Insurance Policy Structure]]
 - [[Endorsement]]
+- [[Stakeholder]]
 - [[Policyholder]]
 
 ### The insurance marketplace
 
-*5 of 5 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Insurance Policy]]
 - [[Life Insurance]]
 - [[Annuities]]
+- [[Health Insurance]]
+- [[Social Insurance]]
 - [[Employment Insurance]]
-- [[Pension Plan]]
+- [[Workers Compensation Insurance]]
+- [[Health Care Insurance]]
 
 ### Introduction to enterprise risk management (ERM)
 
-*8 of 8 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
 - [[Risk Taxonomies]]
 - [[Risk Management]]
-- [[Insurer]]
-- [[Pension Plan]]
 - [[Rating Agency]]
 - [[Risk]]
 - [[Insurance Regulation]]
@@ -4328,155 +3592,147 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 
 - [[Capital Budgeting]]
 - [[Business Strategy]]
+- [[Mergers and Acquisitions]]
 - [[Decision Tree]]
-- [[Risk]]
 
 ### Quantitative techniques
 
-*4 of 4 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Bootstrap]]
-- [[Yield Curve]]
+- [[ARCH Model]]
 - [[Principal Components Analysis]]
+- [[Linear Regression]]
 - [[R-Squared]]
+- [[Supervised Learning]]
+- [[Unsupervised Learning]]
+- [[Data Quality]]
 
 ### Actuarial models
 
-*13 of 13 uncovered — **no questions at all***
+*12 of 12 uncovered — **no questions at all***
 
-- [[Financial Risk]]
 - [[Risk-Neutral Valuation]]
-- [[Equity-Linked Insurance]]
-- [[Risk]]
-- [[Risk Management]]
-- [[Accounting Standards]]
-- [[Event]]
+- [[Economic Scenario Generator]]
+- [[Embedded Option]]
+- [[Derivative Instrument]]
+- [[Statutory Accounting Principles]]
+- [[GAAP]]
+- [[Deferred Acquisition Cost]]
+- [[Reserve]]
 - [[Asset Adequacy Analysis]]
-- [[Cash Flow]]
-- [[Insurance Policy]]
-- [[Pension]]
+- [[Pension Risk Transfer]]
 - [[Target Volatility Fund]]
-- [[Risk Control]]
+- [[Equity-Linked Insurance]]
 
 ### Principles of actuarial evidence
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Actuary]]
-- [[Valuation]]
-- [[Interest]]
-- [[Actuarial Standards of Practice]]
-- [[Pension]]
+- [[Standards of Practice]]
+- [[Structured Settlement]]
 
 ## FIE-M2 (CIA)
 
-*No question bank yet — all 30 syllabus concepts are uncovered.*
+*No question bank yet — all 34 syllabus concepts are uncovered.*
 
 ### Overview of the regulatory framework in Canada
 
-*1 of 1 uncovered — **no questions at all***
+*4 of 4 uncovered — **no questions at all***
 
+- [[Insurance Regulation]]
+- [[Canadian Pension Legislation]]
 - [[Insurance Regulator]]
+- [[Reasons for Insurance Regulation]]
 
 ### Canadian financial reporting
 
-*11 of 11 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[IFRS 17]]
 - [[General Measurement Model]]
 - [[Insurance Contract Liabilities]]
-- [[IFRS]]
-- [[Amortization]]
 - [[Contractual Service Margin]]
 - [[Insurance Cash Flows]]
-- [[Discount Rate]]
+- [[IFRS 17 Discount Rates]]
 - [[Yield Curve]]
-- [[Valuation]]
+- [[Climate Risk]]
 - [[Key Financial Measures]]
+- [[Appointed Actuary Responsibilities]]
 
 ### Considerations in Canadian practice
 
-*3 of 3 uncovered — **no questions at all***
+*1 of 1 uncovered — **no questions at all***
 
-- [[Corporate Governance]]
 - [[Insurtech]]
-- [[Actuary]]
 
 ### Strategic decision-making
 
-*4 of 4 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
+- [[External Environment]]
 - [[Porter's Five Forces]]
 - [[Business-Level Strategy]]
 - [[Competitive Dynamics]]
+- [[Strategic Management Process]]
 - [[Corporate Governance]]
+- [[Financial Statements]]
 
 ### Asset and portfolio management
 
-*11 of 11 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Portfolio Management Process]]
 - [[Investment Policy Statement]]
-- [[Constraint]]
-- [[Portfolio]]
 - [[Asset Allocation]]
+- [[Fixed Income Portfolio]]
 - [[Immunization]]
+- [[Cash Flow Matching]]
 - [[Convexity]]
-- [[Investment Income]]
+- [[Performance Measurement]]
+- [[Risk-Adjusted Performance]]
 - [[Hedging]]
-- [[Forward Rate]]
-- [[Risk]]
 
 ### Communication and organizational behaviour
 
 *2 of 2 uncovered — **no questions at all***
 
 - [[Cognitive Bias]]
-- [[Risk]]
+- [[Standards of Practice]]
 
 ## Exam F1FIE (CIA)
 
-*No question bank yet — all 43 syllabus concepts are uncovered.*
-
-### Principal terms {0%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Principal]]
+*No question bank yet — all 38 syllabus concepts are uncovered.*
 
 ### Mathematics, statistics and stochastic calculus {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
 - [[Probability]]
-- [[Risk-Neutral Valuation]]
+- [[Statistics]]
 - [[Martingale]]
+- [[Itō Calculus]]
 - [[Stochastic Differential Equation]]
 
 ### Introduction to option pricing theory {20%}
 
-*5 of 5 uncovered — **no questions at all***
+*6 of 6 uncovered — **no questions at all***
 
+- [[ARCH Model]]
 - [[Risk-Neutral Valuation]]
 - [[Interest Rate Derivative]]
 - [[Girsanov's Theorem]]
 - [[Black-Scholes Model]]
-- [[Interest Rate]]
+- [[Model Calibration]]
 
 ### Introduction to credit and liquidity risk {20%}
 
-*10 of 10 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Event]]
 - [[Mortgage-Backed Security]]
-- [[Probability]]
-- [[Exposure Base]]
-- [[Expected Loss]]
+- [[Credit Risk Modeling]]
 - [[Credit Risk]]
-- [[Valuation]]
-- [[Risk]]
 - [[Structured Finance]]
-- [[Portfolio]]
+- [[Rating Agency]]
 
 ### Derivatives and hedging {10%}
 
@@ -4485,283 +3741,270 @@ A concept is a `[[link]]` inside an exam page's learning-objective callouts; it 
 - [[Volatility]]
 - [[Hedging]]
 - [[Delta Hedging]]
-- [[Portfolio]]
+- [[Interest Rate Risk]]
 
 ### Fixed-income securities {20%}
 
-*16 of 16 uncovered — **no questions at all***
+*14 of 14 uncovered — **no questions at all***
 
-- [[Cash Flow]]
+- [[Spot Rate]]
+- [[Forward Rate]]
 - [[Rating Agency]]
 - [[Corporate Bond]]
-- [[Risk]]
-- [[Interest Rate]]
-- [[Credit]]
+- [[Interest Rate Risk]]
+- [[Credit Risk]]
 - [[Mortgage-Backed Security]]
-- [[Portfolio]]
+- [[Fixed Income Portfolio]]
 - [[Immunization]]
 - [[Yield Curve]]
 - [[Modified Duration]]
 - [[Convexity]]
 - [[Callable Bond]]
-- [[Cap on Non-Pecuniary Damages]]
-- [[Payoff]]
 - [[Swaption]]
 
 ### Guaranteed investment products and annuities {15%}
 
-*15 of 15 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Embedded Option]]
 - [[Guaranteed Minimum Death Benefit]]
 - [[Guaranteed Minimum Withdrawal Benefit]]
 - [[Guaranteed Minimum Income Benefit]]
-- [[Risk]]
-- [[Policyholder]]
-- [[Credit]]
-- [[Risk Management]]
-- [[Hedging]]
-- [[Interest Rate]]
-- [[Volatility]]
+- [[Dynamic Policyholder Behavior]]
 - [[Option Greeks]]
 - [[Mortality]]
 - [[Lapse]]
-- [[Correlation]]
 
 ## Exam F2FIE (CIA)
 
-*No question bank yet — all 33 syllabus concepts are uncovered.*
+*No question bank yet — all 40 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
 *1 of 1 uncovered — **no questions at all***
 
-- [[Principal]]
+- [[Financial Reporting]]
 
 ### Investment policy and governance {10%}
 
 *8 of 8 uncovered — **no questions at all***
 
-- [[Interest]]
-- [[Principal]]
+- [[Stakeholder]]
 - [[Corporate Governance]]
-- [[Efficiency]]
 - [[Investment Policy Statement]]
+- [[Risk Diversification]]
 - [[Portfolio Rebalancing]]
+- [[Asset Allocation]]
+- [[Active Management]]
 - [[Passive Management]]
-- [[Risk]]
 
 ### Asset allocation {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Constraint]]
-- [[Asset Class]]
 - [[Asset Allocation]]
+- [[Asset Class]]
+- [[Asset-Liability Management]]
 - [[Investment Policy Statement]]
+- [[Portfolio Rebalancing]]
 
 ### Equities {20%}
 
-*5 of 5 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Portfolio]]
-- [[Asset Class]]
-- [[Exposure Base]]
-- [[Asset Allocation]]
+- [[Passive Management]]
 - [[Active Management]]
 
 ### Advanced option pricing {20%}
 
-*5 of 5 uncovered — **no questions at all***
+*3 of 3 uncovered — **no questions at all***
 
-- [[Volatility]]
-- [[Bonds]]
 - [[Volatility Smile]]
-- [[Hedging]]
 - [[Stochastic Volatility]]
+- [[Mixture Distribution]]
 
 ### Alternative assets {10%}
 
-*5 of 5 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
 - [[Real Estate]]
 - [[Insurance-Linked Securities]]
+- [[CAT Bonds]]
 - [[Hedge Fund]]
+- [[Derivative Instrument]]
 - [[Private Equity]]
-- [[Portfolio]]
+- [[Private Debt]]
 
 ### Machine learning, neural networks, application of blockchain on insurance {10%}
 
-*7 of 7 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
-- [[Reinsurance]]
-- [[Insurance Risk]]
-- [[Risk]]
+- [[Supervised Learning]]
+- [[Unsupervised Learning]]
+- [[Model Training and Evaluation]]
+- [[Bias-Variance Tradeoff]]
 - [[Model Validation]]
+- [[Regularization]]
 - [[Feature Engineering]]
 - [[Neural Network]]
+- [[Data Preparation]]
 - [[Overfitting]]
 
 ### Financial reporting {15%}
 
-*4 of 4 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[IFRS]]
-- [[Accounting Standards]]
 - [[IFRS 17]]
+- [[GAAP]]
+- [[Deferred Acquisition Cost]]
+- [[General Measurement Model]]
 - [[Premium Allocation Approach]]
+- [[Liability for Remaining Coverage]]
+- [[Liability for Incurred Claims]]
+- [[Statutory Accounting Principles]]
+- [[Risk-Based Capital]]
 
 ## Exam F3FIE (CIA)
 
-*No question bank yet — all 36 syllabus concepts are uncovered.*
+*No question bank yet — all 38 syllabus concepts are uncovered.*
 
 ### Principal terms {0%}
 
 *2 of 2 uncovered — **no questions at all***
 
-- [[Principal]]
 - [[Enterprise Risk Management]]
+- [[Stress Testing]]
 
 ### ERM concept, framework, and process {10%}
 
-*12 of 12 uncovered — **no questions at all***
+*11 of 11 uncovered — **no questions at all***
 
 - [[Enterprise Risk Management]]
-- [[Risk Management]]
-- [[Insurer]]
 - [[ORSA]]
 - [[Rating Agency]]
-- [[Data Issues]]
+- [[Data Quality]]
 - [[Risk Appetite]]
 - [[Risk Identification]]
 - [[Risk Assessment]]
 - [[Risk Mitigation]]
-- [[Risk]]
+- [[Risk Management Objectives]]
+- [[Risk Management Process]]
 - [[Emerging Risk]]
 
 ### Risk categories and risk identification {10%}
 
-*7 of 7 uncovered — **no questions at all***
+*10 of 10 uncovered — **no questions at all***
 
 - [[Risk]]
-- [[Individual Risk Model]]
+- [[Risk Taxonomies]]
 - [[Market Risk]]
 - [[Credit Risk]]
 - [[Interest Rate Risk]]
 - [[Prepayment Risk]]
 - [[Reinvestment Risk]]
+- [[Insurance Risk]]
+- [[Climate Risk]]
+- [[Concentration Risk]]
 
 ### Economic capital modelling and aggregation of risks {25%}
 
-*10 of 10 uncovered — **no questions at all***
+*9 of 9 uncovered — **no questions at all***
 
-- [[Risk]]
 - [[Correlation]]
-- [[Probability Distributions]]
+- [[Copula]]
+- [[Tail Weight]]
 - [[Model Risk]]
 - [[Parameter Risk]]
-- [[Economic Capital]]
-- [[Decision-Making]]
 - [[Enterprise Risk Management]]
+- [[Risk Appetite]]
 - [[Corporate Governance]]
 - [[Stress Testing]]
 
 ### Risk measurement and assessment {25%}
 
-*6 of 6 uncovered — **no questions at all***
+*8 of 8 uncovered — **no questions at all***
 
 - [[Risk Measure]]
-- [[Probability]]
 - [[Model Validation]]
 - [[Regulatory Capital]]
-- [[Risk]]
-- [[Credit]]
+- [[Market Risk]]
+- [[Credit Risk]]
+- [[Operational Risk]]
+- [[Climate Risk]]
+- [[Option Greeks]]
 
 ### Stress and scenario testing {15%}
 
 *4 of 4 uncovered — **no questions at all***
 
 - [[Stress Testing]]
+- [[Appointed Actuary Responsibilities]]
 - [[FCT]]
-- [[Risk]]
-- [[Climate Change]]
+- [[Climate Risk]]
 
 ### Economic capital and ORSA {15%}
 
-*9 of 9 uncovered — **no questions at all***
+*7 of 7 uncovered — **no questions at all***
 
-- [[Risk Management]]
+- [[Economic Value]]
 - [[ORSA]]
 - [[FCT]]
 - [[Risk Identification]]
-- [[Risk]]
-- [[Capital]]
 - [[Internal Control]]
 - [[Risk Measure]]
 - [[Economic Capital]]
 
 ## Exam F3BNK (CIA)
 
-*No question bank yet — all 26 syllabus concepts are uncovered.*
-
-### Principal terms {0%}
-
-*1 of 1 uncovered — **no questions at all***
-
-- [[Principal]]
+*No question bank yet — all 25 syllabus concepts are uncovered.*
 
 ### Operations of a banking institution {15%}
 
-*9 of 9 uncovered — **no questions at all***
+*5 of 5 uncovered — **no questions at all***
 
-- [[Credit]]
 - [[Cost of Capital]]
-- [[Balance Sheet]]
-- [[Capital]]
+- [[Financial Statements]]
 - [[Regulatory Capital]]
 - [[Economic Capital]]
 - [[Non-Financial Risk]]
-- [[Pension]]
-- [[Actuary]]
 
 ### The banking regulatory framework {20%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Accounting Standards]]
+- [[Corporate Governance]]
+- [[IFRS]]
 
 ### Risk management in a banking operation {25%}
 
-*16 of 16 uncovered — **no questions at all***
+*15 of 15 uncovered — **no questions at all***
 
-- [[Risk]]
+- [[Risk Management]]
+- [[Risk Diversification]]
+- [[Concentration Risk]]
 - [[Correlation]]
-- [[Pension]]
 - [[Risk Appetite]]
-- [[Risk-Based Capital]]
+- [[Risk Modeling]]
 - [[Frequency]]
 - [[Severity]]
-- [[Credit]]
-- [[Operational Risk]]
-- [[Portfolio]]
-- [[Survival Model]]
 - [[Credit Risk]]
-- [[Balance Sheet]]
-- [[Cash Flow]]
+- [[Operational Risk]]
+- [[Survival Model]]
+- [[Asset-Liability Management]]
 - [[Market Risk]]
+- [[Climate Risk]]
 - [[Securitization]]
 
 ### Bank capital management framework {25%}
 
-*4 of 4 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
-- [[Capital]]
-- [[IFRS]]
 - [[Regulatory Capital]]
-- [[Risk]]
+- [[Reverse Stress Testing]]
 
 ### Banking strategies and problem solving {15%}
 
-*1 of 1 uncovered — **no questions at all***
+*2 of 2 uncovered — **no questions at all***
 
 - [[Business Strategy]]
+- [[Mergers and Acquisitions]]

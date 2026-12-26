@@ -14,6 +14,12 @@ export const MAX_POINTS_PER_QUESTION = 10
 /** The most one quiz can pay. */
 export const MAX_SESSION_GEMS = 1000
 
+/**
+ * What hearing today's podcast to the end pays, once a day per exam
+ * (`claim_podcast_gems`, supabase/migrations/20261214_podcast_gems.sql).
+ */
+export const PODCAST_GEMS = 20
+
 /** A streak freeze's price, and how many can be held. */
 export const STREAK_FREEZE_PRICE = 500
 export const MAX_STREAK_FREEZES = 2

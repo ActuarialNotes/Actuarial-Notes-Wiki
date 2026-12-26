@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4d2d2f6fd44bdc22fe529b59e742a35689edef1decf6bd053e61396bac339506
+  content_hash: sha256:ae7a32fd2409511f80057c1ba4ec5bd89fb844882947a2ecc474ac0d064433e1
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 44-47; Ch. 6 pp. 75-76; Ch. 7 p. 96; Ch. 11 p. 206 (disposal rate definition); Ch. 13 pp. 291-293 (B-S paid adjustment), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 1
@@ -29,11 +29,14 @@ The paid [[Chain Ladder Method|development technique]] assumes that the payment 
 
 When payments slow, the historical paid factors and the percentage unpaid derived from them are too low, and the paid claims to date are lower too. Unadjusted paid development and paid BF both understate the unpaid claims, paid development by more.
 
-> [!example]- The disposal rates at $24$ months were $45\%$, $47\%$, $52\%$, $58\%$ and $63\%$ for accident years $2018$ to $2022$. What does that mean for the paid development technique? {Example}
-> - Claims at $24$ months are closing steadily faster, since the disposal rate rises down the column.
-> - Accident year $2022$ has closed $63\%$ of its claims by $24$ months, so more of its ultimate is already paid than in the older years.
-> - The historical $24$-month paid factors were built when only about $45\%$ to $52\%$ had closed, so applying them to $2022$ overstates its ultimate claims.
-> - The actuary restates the paid triangle to the current settlement rate, or relies on the reported development technique, which this change does not distort.
+> [!example]- What does that mean for the paid development technique? {Example}
+> The disposal rates at $24$ months were $45\%$, $47\%$, $52\%$, $58\%$ and $63\%$ for accident years $2018$ to $2022$.
+>
+> > [!answer]-
+> > - Claims at $24$ months are closing steadily faster, since the disposal rate rises down the column.
+> > - Accident year $2022$ has closed $63\%$ of its claims by $24$ months, so more of its ultimate is already paid than in the older years.
+> > - The historical $24$-month paid factors were built when only about $45\%$ to $52\%$ had closed, so applying them to $2022$ overstates its ultimate claims.
+> > - The actuary restates the paid triangle to the current settlement rate, or relies on the reported development technique, which this change does not distort.
 
 ## The Berquist-Sherman paid adjustment
 
@@ -45,10 +48,13 @@ The [[Berquist-Sherman Method|Berquist-Sherman]] paid adjustment restates the hi
 
 A year whose disposal rate is above the selected rate settled faster than current practice, so its closed counts are adjusted down. A year below it is adjusted up, and a year at it is not adjusted, so the latest diagonal is unchanged. The adjusted paid claims are found from each accident year's own relationship between cumulative closed counts and cumulative paid claims, at the adjusted closed counts. The relationship is linear interpolation between the actual points, including zero paid at zero closed, or the two-point exponential fits $Y = ae^{bX}$ that Berquist and Sherman used. The paid development technique is then applied to the adjusted triangle. When disposal rates are stable across accident years, the adjusted estimate is close to the unadjusted paid development estimate.
 
-> [!example]- An accident year with $1{,}000$ ultimate claims had $520$ closed claims and $\$4{,}000{,}000$ paid at $24$ months, and $700$ closed and $\$5{,}600{,}000$ paid at $36$ months. The latest diagonal's disposal rate at $24$ months is $63\%$. What are its adjusted paid claims at $24$ months? {Example}
-> - The adjusted closed counts are $0.63 \times 1{,}000 = 630$, between the $520$ and $700$ actually closed at $24$ and $36$ months.
-> - Between those points the paid claims rise $\$1{,}600{,}000$ over $180$ closed claims, and $630$ is $110$ claims past $520$.
-> - Interpolating linearly, the adjusted paid claims are $\$4{,}000{,}000$ plus $110/180$ of $\$1{,}600{,}000$, or $\$4{,}977{,}778$.
+> [!example]- What are its adjusted paid claims at $24$ months? {Example}
+> An accident year with $1{,}000$ ultimate claims had $520$ closed claims and $\$4{,}000{,}000$ paid at $24$ months, and $700$ closed and $\$5{,}600{,}000$ paid at $36$ months. The latest diagonal's disposal rate at $24$ months is $63\%$.
+>
+> > [!answer]-
+> > - The adjusted closed counts are $0.63 \times 1{,}000 = 630$, between the $520$ and $700$ actually closed at $24$ and $36$ months.
+> > - Between those points the paid claims rise $\$1{,}600{,}000$ over $180$ closed claims, and $630$ is $110$ claims past $520$.
+> > - Interpolating linearly, the adjusted paid claims are $\$4{,}000{,}000$ plus $110/180$ of $\$1{,}600{,}000$, or $\$4{,}977{,}778$.
 
 The adjustment assumes that paid dollars move with closed counts. If settlement shifts by claim size, such as small claims closing faster while large claims close later, the assumption fails and the adjustment can make the misstatement worse. Splitting the data by size of claim is the response.
 

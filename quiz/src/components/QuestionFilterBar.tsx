@@ -5,6 +5,7 @@ import {
   facetOptions,
   ticksFor,
   toggleLevel,
+  type AttemptLookup,
   type FacetOption,
   type FacetSelection,
   type QuestionFacet,
@@ -23,6 +24,11 @@ interface QuestionFilterBarProps {
    * questions these are. Offering it as a Concepts option would narrow nothing.
    */
   omitConcept?: string
+  /**
+   * The reader's attempt history. Given, the row offers Attempts (Not attempted
+   * / Attempted); a signed-out reader has none, and no Attempts filter.
+   */
+  attempts?: AttemptLookup
   /** A surface's own controls, drawn at the end of the row. */
   children?: ReactNode
 }
@@ -33,6 +39,7 @@ const DROPDOWN_LABEL: Record<Exclude<QuestionFacet, 'difficulty'>, string> = {
   source: 'Source',
   exam: 'Exam',
   sitting: 'Sitting',
+  attempt: 'Attempts',
 }
 
 const EMPTY_TITLE: Record<Exclude<QuestionFacet, 'difficulty'>, string> = {
@@ -41,12 +48,13 @@ const EMPTY_TITLE: Record<Exclude<QuestionFacet, 'difficulty'>, string> = {
   source: 'No questions to filter by source',
   exam: 'No questions to filter by exam',
   sitting: 'None of these questions names the sitting it was set on',
+  attempt: 'No questions to filter by attempts',
 }
 
 /**
  * The filter row every list of questions carries: the Difficulty dropdown (all
  * three levels ticked until one is unticked), then the Type, Concepts, Source,
- * Exam and Sitting dropdowns. What each filter
+ * Exam and Sitting dropdowns, and Attempts for a reader with a history. What each filter
  * means — and the counts beside every option — is `lib/questionFilters.ts`;
  * this only draws it, so a list can't offer a different set of filters from
  * the next.
@@ -62,11 +70,12 @@ export function QuestionFilterBar({
   onToggle,
   facets = QUESTION_FACETS,
   omitConcept,
+  attempts,
   children,
 }: QuestionFilterBarProps) {
   const options = useMemo(() => {
     const byFacet = {} as Record<QuestionFacet, FacetOption[]>
-    for (const facet of facets) byFacet[facet] = facetOptions(pool, facet, selection)
+    for (const facet of facets) byFacet[facet] = facetOptions(pool, facet, selection, attempts)
     if (byFacet.concept && omitConcept) {
       // A label is rebuilt from a link (hyphens read as spaces), so compare
       // loosely: "Bühlmann-Straub Credibility" is the same concept either way.
@@ -75,7 +84,7 @@ export function QuestionFilterBar({
       byFacet.concept = byFacet.concept.filter(o => loose(o.value) !== omit)
     }
     return byFacet
-  }, [pool, selection, facets, omitConcept])
+  }, [pool, selection, facets, omitConcept, attempts])
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
@@ -110,6 +119,8 @@ export function QuestionFilterBar({
         // Concepts is a refinement, not a filter every list must show: a
         // concept's own questions often carry no other concept to pick.
         if (facet === 'concept' && opts.length === 0) return null
+        // No history to read (signed out): no Attempts filter at all.
+        if (facet === 'attempt' && !attempts) return null
         const counts = new Map(opts.map(o => [o.value, o.count]))
         return (
           <MultiSelectDropdown

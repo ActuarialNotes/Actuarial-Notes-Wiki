@@ -1,17 +1,24 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BarChart3, Eye, EyeOff, List, Minus, Plus, Timer, TimerOff } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { ChevronRight, List, Minus, Plus, Shuffle, SlidersHorizontal } from 'lucide-react'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { PICK } from '@/components/ui/ink'
+import { TRIED_FILTERS, type TriedFilter } from '@/lib/quizBuilder'
+import type { Difficulty } from '@/lib/parser'
 import { questionsWord } from '@/lib/quizSetup'
 import type { PillSection, SettingPill } from '@/lib/practiceHome'
+import { drawSchedule } from '@/lib/drawRun'
+import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
 /**
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
  * reader's own quiz as an outline. The count between a minus and a plus, the
- * time it should take under it, the four settings as pills that each say
- * their current value (R16), and Start, the page's one filled button. A pill
- * opens the setup sheet at its section; the count itself can be typed.
+ * time it should take under it, two buttons — **Topics**, saying the topics
+ * picked, and **Settings** — Shuffle, and Start, the page's one filled button. Each button opens its own
+ * popup; the count itself can be typed. Shuffle draws the questions now and
+ * lists them, and Start then sits that draw.
  */
 export function QuizCard({
   count,
@@ -21,6 +28,8 @@ export function QuizCard({
   onCountChange,
   onOpen,
   onStart,
+  onShuffle,
+  drawn,
   emptyNote,
 }: {
   /** How many questions Start launches. */
@@ -31,9 +40,13 @@ export function QuizCard({
   estimate: string | null
   pills: readonly SettingPill[]
   onCountChange: (next: number) => void
-  /** Open the setup sheet at a section. */
+  /** Open the topics or the settings popup. */
   onOpen: (section: PillSection) => void
   onStart: () => void
+  /** Draw the questions at random now. */
+  onShuffle: () => void
+  /** The questions Shuffle drew, in order; null before a shuffle. */
+  drawn: readonly DrawnQuestion[] | null
   /** Said in place of the time when nothing matches. */
   emptyNote?: string
 }) {
@@ -43,7 +56,7 @@ export function QuizCard({
   return (
     <section aria-label="Your quiz" className={cn(OUTLINE_CARD, 'flex flex-col gap-[18px] p-5')}>
       <div className="flex items-center justify-between gap-2">
-        <StepButton label="One question fewer" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
+        <StepButton label="One question fewer" sound="countDown" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
           <Minus className="h-6 w-6" aria-hidden="true" />
         </StepButton>
         <div className="flex min-w-0 flex-col items-center gap-0.5">
@@ -52,12 +65,12 @@ export function QuizCard({
             ? <span className="text-center text-[15px]">{emptyNote}</span>
             : estimate && <span className="text-[15px] tabular-nums">{estimate}</span>}
         </div>
-        <StepButton label="One question more" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
+        <StepButton label="One question more" sound="countUp" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
           <Plus className="h-6 w-6" aria-hidden="true" />
         </StepButton>
       </div>
 
-      <div role="group" aria-label="Settings" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Settings" className="grid grid-cols-2 gap-2">
         {pills.map(pill => (
           <button
             key={pill.id}
@@ -66,13 +79,34 @@ export function QuizCard({
             aria-label={`${pill.name}. Change`}
             aria-haspopup="dialog"
             onClick={() => onOpen(pill.section)}
-            className="flex h-11 max-w-full items-center gap-[7px] rounded-full border-[1.5px] border-foreground px-[13px] text-sm font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+            className="flex h-12 min-w-0 items-center justify-center gap-[7px] rounded-full border-[1.5px] border-foreground px-[13px] text-[15px] font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
           >
-            <PillIcon pill={pill} />
+            {pill.id === 'topics'
+              ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+              : <SlidersHorizontal className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />}
             <span className="truncate">{pill.value}</span>
           </button>
         ))}
       </div>
+
+      {drawn && drawn.length > 0 ? (
+        // The draw takes the Shuffle button's own row, at its height, so
+        // nothing below it moves: the questions open in a popup.
+        <DrawnRow drawn={drawn} onShuffle={onShuffle} onStart={onStart} />
+      ) : (
+        <Button
+          variant="edge"
+          size="main"
+          data-testid="quiz-shuffle"
+          data-sound="shuffle"
+          onClick={onShuffle}
+          disabled={empty}
+          className="w-full rounded-full"
+        >
+          <Shuffle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          Shuffle
+        </Button>
+      )}
 
       <Button
         size="main"
@@ -92,25 +126,188 @@ export function QuizCard({
   )
 }
 
-function PillIcon({ pill }: { pill: SettingPill }) {
-  const cls = 'h-[17px] w-[17px] shrink-0'
-  if (pill.id === 'topics') return <List className={cls} aria-hidden="true" />
-  if (pill.id === 'levels') return <BarChart3 className={cls} aria-hidden="true" />
-  if (pill.id === 'timed') {
-    return pill.value === 'Timed'
-      ? <Timer className={cls} aria-hidden="true" />
-      : <TimerOff className={cls} aria-hidden="true" />
-  }
-  return pill.value === 'As you go'
-    ? <Eye className={cls} aria-hidden="true" />
-    : <EyeOff className={cls} aria-hidden="true" />
+/**
+ * The reader's record as a filter — All / Not tried / Tried, each with its
+ * count — in the Settings popup. Not drawn for a visitor, who has no record.
+ */
+export function TriedChoices({
+  value, counts, onChange,
+}: {
+  value: TriedFilter
+  counts: Record<TriedFilter, number>
+  onChange: (next: TriedFilter) => void
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Questions you have tried"
+      data-testid="quiz-tried"
+      className="mt-2 grid grid-cols-3 gap-1 rounded-2xl border-[1.5px] border-border p-1"
+    >
+      {TRIED_FILTERS.map(option => {
+        const on = option.id === value
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            data-sound="tick"
+            onClick={() => onChange(option.id)}
+            className={cn(
+              'flex min-h-11 flex-col items-center justify-center rounded-xl px-1 py-1 text-sm font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              on ? PICK : 'hover:bg-foreground/10',
+            )}
+          >
+            <span className="whitespace-nowrap">{option.label}</span>
+            <span className="text-xs font-medium tabular-nums opacity-80">{counts[option.id]}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** One question Shuffle drew. */
+export interface DrawnQuestion {
+  id: string
+  preview: string
+  difficulty: Difficulty
+}
+
+const DIFFICULTY_WORD: Record<Difficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
+/**
+ * The draw, in the Shuffle button's place: how many were drawn, which opens
+ * the list, and a round button to shuffle again. Each question is dealt in
+ * with its own `draw` cue, so what is heard is the size of the draw, and the
+ * count climbs with it (`lib/drawRun.ts`).
+ */
+function DrawnRow({
+  drawn, onShuffle, onStart,
+}: {
+  drawn: readonly DrawnQuestion[]
+  onShuffle: () => void
+  onStart: () => void
+}) {
+  const key = drawn.map(d => d.id).join(',')
+  const dealt = useDealt(key, drawn.length)
+  const [open, setOpen] = useState(false)
+  return (
+    <div data-testid="quiz-drawn" aria-live="polite" aria-busy={dealt < drawn.length} className="flex gap-2">
+      <Button
+        variant="edge"
+        size="main"
+        data-testid="quiz-drawn-open"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+        className="min-w-0 flex-1 justify-between rounded-full !px-6"
+      >
+        <span className="sr-only">{dealt} {questionsWord(dealt)} drawn: {difficultyTally(drawn.slice(0, dealt))}</span>
+        <span aria-hidden="true" className="flex min-w-0 items-center gap-[5px]">
+          {drawn.slice(0, Math.min(dealt, MARKS_SHOWN)).map(d => <DifficultyMark key={d.id} difficulty={d.difficulty} />)}
+          {dealt > MARKS_SHOWN && <span className="pl-0.5 text-sm font-semibold leading-none tabular-nums">+{dealt - MARKS_SHOWN}</span>}
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+      </Button>
+      <button
+        type="button"
+        data-testid="quiz-shuffle"
+        data-sound="shuffle"
+        aria-label="Shuffle again"
+        onClick={onShuffle}
+        className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+      >
+        <Shuffle className="h-5 w-5" aria-hidden="true" />
+      </button>
+      {open && (
+        <Popup onClose={() => setOpen(false)} labelledBy="quiz-drawn-title" className="sm:max-w-lg">
+          <PopupTitle id="quiz-drawn-title">Your {drawn.length} {questionsWord(drawn.length)}</PopupTitle>
+          <ol data-testid="quiz-drawn-list" className="flex flex-col divide-y divide-border">
+            {drawn.map((d, i) => (
+              <li key={d.id} className="flex items-start gap-3 py-2.5">
+                <span className="w-6 shrink-0 pt-px text-sm font-semibold tabular-nums">{i + 1}</span>
+                <span className="min-w-0 flex-1 text-[15px] leading-snug line-clamp-2">{d.preview || d.id}</span>
+                <span className="shrink-0 pt-px text-xs font-medium">{DIFFICULTY_WORD[d.difficulty]}</span>
+              </li>
+            ))}
+          </ol>
+          <Button
+            size="main"
+            data-sound="begin"
+            onClick={() => { setOpen(false); onStart() }}
+            className="w-full shrink-0 rounded-full"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
+              <path d="M7 4l13 8-13 8z" />
+            </svg>
+            Start
+          </Button>
+        </Popup>
+      )}
+    </div>
+  )
+}
+
+/** How many marks fit the row on a phone before the rest is a count. */
+const MARKS_SHOWN = 10
+/** A difficulty's share of the card, in thirds. */
+const BARS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
+
+/** "3 easy, 4 medium, 1 hard", what the row of marks says aloud. */
+function difficultyTally(drawn: readonly DrawnQuestion[]): string {
+  return (['easy', 'medium', 'hard'] as const)
+    .map(level => [drawn.filter(d => d.difficulty === level).length, level] as const)
+    .filter(([n]) => n > 0)
+    .map(([n, level]) => `${n} ${level}`)
+    .join(', ')
+}
+
+/**
+ * One question of the draw, as a small card filled to its difficulty: a third
+ * for Easy, two thirds for Medium, the whole card for Hard. A row of them reads
+ * as the draw's mix at a glance, the solid cards the hard ones.
+ */
+function DifficultyMark({ difficulty }: { difficulty: Difficulty }) {
+  const fill = (BARS[difficulty] / 3) * 18
+  const id = useId()
+  return (
+    <svg viewBox="0 0 16 22" className="h-[22px] w-4 shrink-0" data-difficulty={difficulty}>
+      <clipPath id={id}><rect x="2" y="2" width="12" height="18" rx="2" /></clipPath>
+      <rect x="2" y={20 - fill} width="12" height={fill} clipPath={`url(#${id})`} className="fill-current" />
+      <rect x="0.75" y="0.75" width="14.5" height="20.5" rx="3.25" strokeWidth="1.5" className="fill-none stroke-current" />
+    </svg>
+  )
+}
+
+/**
+ * How many of a new draw have been dealt: one `draw` cue per question, on the
+ * schedule `drawSchedule` sets. With reduced motion the whole draw is there at
+ * once, unheard, as the session intro does.
+ */
+function useDealt(key: string, count: number): number {
+  const reduce = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [dealt, setDealt] = useState(reduce ? count : 0)
+  useEffect(() => {
+    if (reduce) { setDealt(count); return }
+    setDealt(0)
+    // One timer a card, each against the press rather than the one before, so
+    // every question drawn is heard once and a late timer doesn't drag the rest.
+    const timers = drawSchedule(count).map((at, i) => window.setTimeout(() => {
+      playSound('draw')
+      setDealt(d => Math.max(d, i + 1))
+    }, at))
+    return () => timers.forEach(t => window.clearTimeout(t))
+  }, [key, count, reduce])
+  return dealt
 }
 
 /** The round minus and plus either side of the count. */
 function StepButton({
-  label, disabled, onClick, children,
+  label, sound, disabled, onClick, children,
 }: {
   label: string
+  /** The tally counter's click: up for the plus, back for the minus. */
+  sound: 'countUp' | 'countDown'
   disabled: boolean
   onClick: () => void
   children: ReactNode
@@ -119,6 +316,7 @@ function StepButton({
     <button
       type="button"
       aria-label={label}
+      data-sound={sound}
       disabled={disabled}
       onClick={onClick}
       className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground transition-colors enabled:hover:bg-foreground/10 disabled:border-border disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"

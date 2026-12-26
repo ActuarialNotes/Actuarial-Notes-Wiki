@@ -3,19 +3,21 @@
 sync_reports.py — carry in-app reader reports into the append-only sidecar logs.
 
 A student working a question line by line is the best-placed error detector this
-project has. `content_reports` is where the app puts what they say; this script
-appends each report to the target page's `.verify/` log as a `comment` entry and
-marks the row synced. It runs before every sweep, so a report filed on Tuesday is
-in the agent's context on Wednesday.
+project has. `content_reports` is where the app puts what they say. A report is
+private when sent; an admin replies (You › Reader reports), and the reply may ask
+the reader whether to publish it. This script appends **only the reports the
+reader chose to publish** (`publish_choice` `named` or `anon`) to the target
+page's `.verify/` log as a `comment` entry, with the reply, and marks the row
+synced. It runs before every sweep.
 
 Reports are an inbox. The record is the log in git.
 
-**A report's body ends up in a public repository.** The account identity never
-does: an entry is authored as `human:<reporter_name>` or `human:anon`. On top of
-that, `redact()` strips the things a reader might paste in without thinking —
-email addresses, and anything shaped like a key or token. That is a backstop, not
-a promise; the modal tells the reporter their words will be public before they
-send them.
+**A published report's body ends up in a public repository.** The account
+identity never does: an entry is authored as `human:<reporter_name>` when the
+reader chose to publish with their name, `human:anon` otherwise. On top of that,
+`redact()` strips the things a reader might paste in without thinking — email
+addresses, and anything shaped like a key or token. That is a backstop, not a
+promise; the reader is asked before anything is published.
 
 Requires the service role (RLS has no UPDATE policy, deliberately):
 
@@ -78,6 +80,11 @@ class Report:
     body: str
     severity: str | None
     created_at: str
+    # The reader's choice: `named`, `anon` or `private`. None on a row read from
+    # before the reply columns, which was sent with consent to publish as shown.
+    publish_choice: str | None = None
+    outcome: str | None = None
+    reply: str | None = None
 
 
 # ─── Redaction ────────────────────────────────────────────────────────────────
@@ -132,8 +139,9 @@ def _request(method: str, path: str, key: str, base: str, body: object = None) -
 
 def fetch_unsynced(base: str, key: str, limit: int) -> list[Report]:
     query = urllib.parse.urlencode({
-        "select": "id,content_path,reporter_name,locus,body,severity,created_at",
+        "select": "id,content_path,reporter_name,locus,body,severity,created_at,publish_choice,outcome,reply",
         "synced_to_log": "is.false",
+        "publish_choice": "in.(named,anon)",
         "order": "created_at.asc",
         "limit": str(limit),
     })
@@ -154,6 +162,14 @@ def mark_synced(base: str, key: str, ids: list[str], commit: str) -> None:
 
 
 # ─── Appending ────────────────────────────────────────────────────────────────
+
+PUBLISHED = ("named", "anon")
+
+
+def credit(report: Report) -> str:
+    """The entry's author: the reader's name only if they chose to publish with it."""
+    return actor(None if report.publish_choice == "anon" else report.reporter_name)
+
 
 def next_report_id(log: V.VerificationLog | None) -> str:
     highest = 0
@@ -183,19 +199,22 @@ def append_report(report: Report) -> str | None:
     entry_id = next_report_id(log)
     hint = SEVERITY_HINT.get((report.severity or "").lower(), "reader report")
     title = f"Reader report: {report.severity}" if report.severity else "Reader report"
-    entry_text = V.render_entry(entry_id, title, [
+    fields = [
         ("entry_type", "comment"),
-        ("author", actor(report.reporter_name)),
+        ("author", credit(report)),
         ("date", (report.created_at or "")[:10] or date.today().isoformat()),
         ("locus", redact(report.locus or "").strip()),
         ("reported_severity", report.severity or ""),
         ("note", body),
         ("triage", hint),
-        ("report_id", report.id),
-    ])
+    ]
+    if report.reply:
+        fields += [("reply_outcome", report.outcome or ""), ("reply", flatten(report.reply))]
+    fields.append(("report_id", report.id))
+    entry_text = V.render_entry(entry_id, title, fields)
     V.append_entry(rel, entry_text, V.REPO_ROOT)
     C.sync_file(target)
-    print(f"  + {rel}: {entry_id} ({actor(report.reporter_name)})")
+    print(f"  + {rel}: {entry_id} ({credit(report)})")
     return entry_id
 
 
@@ -215,7 +234,9 @@ def main() -> int:
 
     if args.from_json:
         rows = json.loads(Path(args.from_json).read_text(encoding="utf-8"))
-        reports = [Report(**{k: row.get(k) for k in Report.__annotations__}) for row in rows]
+        # The same rule as the query: only what the reader chose to publish.
+        reports = [Report(**{k: row.get(k) for k in Report.__annotations__}) for row in rows
+                   if row.get("publish_choice") in PUBLISHED]
         base = key = ""
     else:
         base = os.environ.get("SUPABASE_URL", "")
@@ -228,13 +249,13 @@ def main() -> int:
         reports = fetch_unsynced(base, key, args.limit)
 
     if not reports:
-        print("No unsynced reports.")
+        print("No reports chosen for publishing are waiting.")
         return 0
 
     print(f"{len(reports)} unsynced report(s):")
     if args.dry_run:
         for report in reports:
-            print(f"  {report.content_path} · {actor(report.reporter_name)} · "
+            print(f"  {report.content_path} · {credit(report)} · "
                   f"{report.severity or 'unclassified'}")
             print(f"      {flatten(report.body)[:160]}")
         return 0

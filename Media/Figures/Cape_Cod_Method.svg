@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Earned premium stacked by accident year with its used-up share solid, beside the five years' reported claims standing inside a dashed outline as tall as the used-up premium, filling 66.2% of it: the one expected claim ratio</title>
+  <title>Earned premium stacked by accident year 2020 to 2024 with its used-up share solid, beside the five years' reported claims standing inside a dashed outline as tall as the used-up premium, filling 66.2% of it: reported over used-up premium, the one expected claim ratio</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -64,7 +64,17 @@ text {
     <line x1="214" y1="248.2" x2="290" y2="248.2" stroke="var(--surf)" stroke-width="2"/>
     <line x1="154" y1="150.04" x2="210" y2="150.04" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="252.00" y="194.55" text-anchor="middle" class="bold" style="font-size:18.0px">66.2%</text>
-    <text x="252.00" y="140.04" text-anchor="middle" class="bold" style="font-size:14.4px">reported</text>
+    <text x="252.00" y="140.04" text-anchor="middle" class="bold" style="font-size:14.4px">reported ÷ used up</text>
     <line x1="60" y1="372" x2="304" y2="372" stroke="var(--s1)" stroke-width="2"/>
+    <text x="68.00" y="354.09" text-anchor="end" style="font-size:13.2px">2020</text>
+    <text x="296.00" y="362.48" text-anchor="start" style="font-size:13.2px">2020</text>
+    <text x="68.00" y="307.21" text-anchor="end" style="font-size:13.2px">2021</text>
+    <text x="296.00" y="332.31" text-anchor="start" style="font-size:13.2px">2021</text>
+    <text x="68.00" y="258.52" text-anchor="end" style="font-size:13.2px">2022</text>
+    <text x="296.00" y="300.55" text-anchor="start" style="font-size:13.2px">2022</text>
+    <text x="68.00" y="210.66" text-anchor="end" style="font-size:13.2px">2023</text>
+    <text x="296.00" y="268.82" text-anchor="start" style="font-size:13.2px">2023</text>
+    <text x="68.00" y="171.28" text-anchor="end" style="font-size:13.2px">2024</text>
+    <text x="296.00" y="241.63" text-anchor="start" style="font-size:13.2px">2024</text>
   </g>
 </svg>

@@ -99,11 +99,15 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
   },
 
   // ── CAS Exam 6C — Exam 6-Canada; exam + Examiner's Report ────────────────
-  // Transcribed from casact.org's Past Exams & Pass Marks page, with one
-  // exception: that page's "Fall 2016" link
+  // Transcribed from casact.org's Past Exams & Pass Marks page, with two
+  // exceptions: Fall 2012 is linked only from the Examiners' Reports page, and that page's "Fall 2016" link
   // (`2021-02/admissions_studytools_exam6c_f16-6c.pdf`) serves the *Spring*
   // 2016 paper — its every page is headed SPRING 2016 — so Fall 2016 is the
   // `f16-6c.pdf` the Examiners' Reports page links, headed FALL 2016.
+  'Exam 6C|2012|fall': {
+    url: 'https://www.casact.org/sites/default/files/2021-03/f12-6c.pdf?utm_source=ExaminersReports',
+    label: "Examiner's Report",
+  },
   'Exam 6C|2013|fall': {
     url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam6c_13-6c.pdf',
     label: "Examiner's Report",
@@ -361,6 +365,71 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: 'Model Solutions',
   },
 
+  // ── SOA fellowship courses, November 2025 on — the model solutions print each
+  //    question before its answer; read off the SOA's Past Exams page ─────────
+  'Exam CFE-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cfe101-solutions.pdf', label: 'Model Solutions' },
+  'Exam CFE-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cfe101-solution.pdf', label: 'Model Solutions' },
+  'Exam CFE-101|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cfe101-solutions.pdf', label: 'Model Solutions' },
+  'Exam CFE-201|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cfe201-solutions.pdf', label: 'Model Solutions' },
+  'Exam CFE-201|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cfe201-solution.pdf', label: 'Model Solutions' },
+  'Exam CFE-201|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cfe201-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-311|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp311-solution.pdf', label: 'Model Solutions' },
+  'Exam CP-311|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp311-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-312|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp312-solution.pdf', label: 'Model Solutions' },
+  'Exam CP-312|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp312-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-321|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp321-solution.pdf', label: 'Model Solutions' },
+  'Exam CP-321|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp321-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-341|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp341-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-341|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp341-solution.pdf', label: 'Model Solutions' },
+  'Exam CP-341|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp341-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-351|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-cp351-solutions.pdf', label: 'Model Solutions' },
+  'Exam CP-351|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-cp351-solution.pdf', label: 'Model Solutions' },
+  'Exam CP-351|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-cp351-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh101-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh101-solution.pdf', label: 'Model Solutions' },
+  'Exam GH-101|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh101-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-201C|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh201c-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-201C|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh201c-solution.pdf', label: 'Model Solutions' },
+  'Exam GH-201C|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh201c-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-201U|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh201u-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-201U|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh201u-solution.pdf', label: 'Model Solutions' },
+  'Exam GH-201U|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh201u-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-301|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gh301-solutions.pdf', label: 'Model Solutions' },
+  'Exam GH-301|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gh301-solution.pdf', label: 'Model Solutions' },
+  'Exam GH-301|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gh301-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi101-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi101-solution.pdf', label: 'Model Solutions' },
+  'Exam GI-201|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi201-solution.pdf', label: 'Model Solutions' },
+  'Exam GI-201|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gi201-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-301|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi301-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-301|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi301-solution.pdf', label: 'Model Solutions' },
+  'Exam GI-301|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-gi301-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-302|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-gi302-solutions.pdf', label: 'Model Solutions' },
+  'Exam GI-302|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-gi302-solution.pdf', label: 'Model Solutions' },
+  'Exam ILA-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila101-solutions.pdf', label: 'Model Solutions' },
+  'Exam ILA-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila101-solution.pdf', label: 'Model Solutions' },
+  'Exam ILA-101|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ila101-solutions.pdf', label: 'Model Solutions' },
+  'Exam ILA-201I|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila201i-solutions.pdf', label: 'Model Solutions' },
+  'Exam ILA-201I|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila201i-solution.pdf', label: 'Model Solutions' },
+  'Exam ILA-201I|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ila201i-solutions.pdf', label: 'Model Solutions' },
+  'Exam ILA-201U|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-ila201u-solutions.pdf', label: 'Model Solutions' },
+  'Exam ILA-201U|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ila201u-solution.pdf', label: 'Model Solutions' },
+  'Exam ILA-201U|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ila201u-solutions.pdf', label: 'Model Solutions' },
+  'Exam INV-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-inv101-solutions.pdf', label: 'Model Solutions' },
+  'Exam INV-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-inv101-solution.pdf', label: 'Model Solutions' },
+  'Exam INV-101|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-inv101-solutions.pdf', label: 'Model Solutions' },
+  'Exam INV-201|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-inv201-solutions.pdf', label: 'Model Solutions' },
+  'Exam INV-201|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-inv201-solution.pdf', label: 'Model Solutions' },
+  'Exam INV-201|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-inv201-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-101|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret101-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-101|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret101-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-101|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret101-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-201|2026|july': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/solutions/2026-07-ret201-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-201|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret201-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-201|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret201-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-301|2026|march': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-03-ret301-solutions.pdf', label: 'Model Solutions' },
+  'Exam RET-301|2025|november': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2025-11-ret301-solutions.pdf', label: 'Model Solutions' },
+
   // ── SOA Exam ALTAM — as ASTAM: the model solutions, from the same page ─────
   'Exam ALTAM|2023|spring': {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2023/spring/solutions/spring-2023-solutions-altam.pdf',
@@ -422,6 +491,62 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf',
     label: 'Exam & Answer Key',
   },
+
+  // ── CIA Exam F1PC — FCIA Exam 1, property and casualty ────────────────────
+  // From scripts/question_sources.json (docs/question-sources.md, Appendix C),
+  // transcribed from the paper's cia-ica.ca publication page. The October 2024
+  // paper is a PDF of the questions alone. June 2025 is a zip of the paper, its
+  // workbooks and the sample solutions, which the reader can't open, so it has
+  // no entry here (scripts/verify_paper.py finds it in the manifest).
+  'Exam F1PC|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616994&fid=616995',
+    label: 'Exam',
+  },
+  // The other CIA exams' 2024 papers, the same way.
+  'Exam ACIA-CAPSTONE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616952&fid=616953',
+    label: 'Exam',
+  },
+  'Exam F2PC|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617044&fid=617045',
+    label: 'Exam',
+  },
+  'Exam F1FIE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617000&fid=617001',
+    label: 'Exam',
+  },
+  'Exam F2FIE|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051',
+    label: 'Exam',
+  },
+  'Exam F3FIE|2025|spring': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201',
+    label: 'Exam',
+  },
+  'Exam F1GB|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967',
+    label: 'Exam',
+  },
+  'Exam F2GB|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617018&fid=617019',
+    label: 'Exam',
+  },
+  'Exam F1ILA|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616988&fid=616989',
+    label: 'Exam',
+  },
+  'Exam F2ILA|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617032&fid=617033',
+    label: 'Exam',
+  },
+  'Exam F1RET|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616982&fid=616983',
+    label: 'Exam',
+  },
+  'Exam F2RET|2024|fall': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617024&fid=617025',
+    label: 'Exam',
+  },
 }
 
 // Exam-level source PDFs, for exams with no dated papers to browse: the SOA
@@ -449,6 +574,31 @@ const EXAM_LEVEL_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-questions.pdf',
     label: 'Sample Questions',
   },
+  // The FSA courses that replaced the old written-answer exams: the SOA's curated
+  // set of those exams' questions for each, from scripts/question_sources.json.
+  'Exam CFE-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CFE-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cfe-201-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GH-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GH-201U': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201u-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GH-201C': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-201c-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GH-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gh-301-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GI-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GI-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-201-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GI-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-301-questions.pdf', label: 'Curated Past Questions' },
+  'Exam GI-302': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-gi-302-questions.pdf', label: 'Curated Past Questions' },
+  'Exam ILA-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam ILA-201U': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201u-questions.pdf', label: 'Curated Past Questions' },
+  'Exam ILA-201I': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ila-201i-questions.pdf', label: 'Curated Past Questions' },
+  'Exam INV-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam INV-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-inv-201-questions.pdf', label: 'Curated Past Questions' },
+  'Exam RET-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-101-questions.pdf', label: 'Curated Past Questions' },
+  'Exam RET-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-201-questions.pdf', label: 'Curated Past Questions' },
+  'Exam RET-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CP-311': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-311-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CP-312': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-312-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CP-321': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-321-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CP-341': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-341-questions.pdf', label: 'Curated Past Questions' },
+  'Exam CP-351': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-cp-351-questions.pdf', label: 'Curated Past Questions' },
 }
 
 // The solutions half of the same sample sets. Transcribed like everything else
@@ -477,6 +627,29 @@ const EXAM_LEVEL_SOLUTION_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-01-altam-solutions.pdf',
     label: 'Sample Solutions',
   },
+  'Exam CFE-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CFE-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cfe-201-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GH-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GH-201U': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201u-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GH-201C': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-201c-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GH-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GI-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GI-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-201-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GI-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-301-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam GI-302': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-302-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam ILA-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam ILA-201U': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201u-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam ILA-201I': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ila-201i-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam INV-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-inv-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam INV-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2026/spring/solutions/2026-02-inv-201-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam RET-101': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-101-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam RET-201': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-201-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam RET-301': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CP-311': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-311-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CP-312': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-312-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CP-321': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-321-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CP-341': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-341-questions-solutions.pdf', label: 'Curated Past Solutions' },
+  'Exam CP-351': { url: 'https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-cp-351-solutions.pdf', label: 'Curated Past Solutions' },
 }
 
 // The exam's own **syllabus**: the examining body's statement of what the exam
@@ -505,14 +678,14 @@ const EXAM_LEVEL_SOLUTION_LINKS: Record<string, ExamPdfLink> = {
 //     "Syllabus of Basic Education" extracts are no longer reissued.
 const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   // ── SOA ───────────────────────────────────────────────────────────────────
-  // July 2026 sitting.
+  // March 2027 sitting.
   'p-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/july/syllabi/2026-07-p-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-03-exam-p-syllabus.pdf',
     label: 'Syllabus',
   },
-  // June 2026 sitting.
+  // February 2027 sitting.
   'fm-2': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/syllabi/2026-06-exam-fm-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-02-exam-fm-syllabus.pdf',
     label: 'Syllabus',
   },
 
@@ -530,17 +703,17 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: 'Syllabus',
   }, // January 2027
   'pa-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf',
     label: 'Syllabus',
-  }, // October 2026
+  }, // April 2027
   'altam-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf',
     label: 'Syllabus',
-  }, // OCTOBER 2026
+  }, // April 2027
   'astam-1': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf',
     label: 'Syllabus',
-  }, // OCTOBER 2026
+  }, // April 2027
   'atpa-1': {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2022/2022-01-atpa-learning-objectives.pdf',
     label: 'Syllabus',
@@ -628,9 +801,9 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     label: 'Syllabus',
   }, // Nov 2026/Mar 2027/Jul 2027
   'gi-201': {
-    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf',
+    url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf',
     label: 'Syllabus',
-  }, // Nov 2026/Mar 2027
+  }, // Mar 2027
   'gi-301': {
     url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf',
     label: 'Syllabus',
@@ -673,11 +846,14 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   }, // Nov 2026/Jul 2027
 
   // ── CAS ───────────────────────────────────────────────────────────────────
+  // April/May 2027 administration — v.1 of 1 Dec 2026. CAS replaced the file at
+  // its Fall 2026 address, as it did for Exams 6C, 7, 8 and 9 below.
   '5-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration — CAS names the newer outlines
+  // Spring 2027 administration — v01 of 3 Dec 2026 (`Exam_6C_ CO_2027_S`), at
+  // the Fall 2026 address. CAS names the newer outlines
   // `Exam_<id>_CO_<year>_<season>.pdf` rather than the older
   // `Exam<id>_Content_Outline.pdf`, which is exactly why neither name may be
   // extrapolated to the exams below.
@@ -685,9 +861,7 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v04 of 16 Sep 2026, the
-  // "October 2026 Content Outline" the CAS Exam 7 page links. Replaces the
-  // 2023 `Exam7_Content_Outline.pdf`.
+  // April/May 2027 administration — v.1 of 1 Dec 2026.
   '7-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf',
     label: 'Content Outline',
@@ -704,20 +878,18 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf',
     label: 'Content Outline',
   },
-  // v.8, updated 9 Sep 2026 and effective September 2026 — the document the
+  // v.9, updated 28 Oct 2026 — the document the
   // CAS PCPA page links as its content outline, despite the `2025_F` filename.
   'pcpa-1': {
     url: 'https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v03 of 22 Jun 2026, the
-  // "October 2026 Content Outline" the CAS Exam 8 page links.
+  // Spring 2027 administration — v01 of 27 Oct 2026 (`Exam_8_CO_2027_S`).
   '8-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf',
     label: 'Content Outline',
   },
-  // Fall 2026 administration (October 2026 window) — v01 of 18 Mar 2026, the
-  // "October 2026 Content Outline" the CAS Exam 9 page links.
+  // April/May 2027 administration — v.1 of 1 Dec 2026.
   '9-1': {
     url: 'https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf',
     label: 'Content Outline',
@@ -750,8 +922,12 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.casact.org/sites/default/files/2021-11/Exam6T_Syllabus.pdf',
     label: 'Syllabus',
   },
-  // Exam 6U has no entry: its current document hasn't been located on
-  // casact.org. Adding a guess is the one thing this file forbids.
+  // Spring 2027 administration — v01 of 27 Oct 2026 (`Exam_6U_CO_2027_S`),
+  // which the CAS Exam 6U page links here despite the `2026_Spring` filename.
+  '6u-1': {
+    url: 'https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf',
+    label: 'Content Outline',
+  },
 
   // ── CIA ───────────────────────────────────────────────────────────────────
   // The CIA publishes one syllabus per FCIA track — the track's three exams and
@@ -761,17 +937,19 @@ const SYLLABUS_PDF_LINKS: Record<string, ExamPdfLink> = {
   // Each URL is the download link on the document's cia-ica.ca publication page
   // (read 2026-10-19), and is what scripts/syllabus_extract.py read the pages
   // from; the CIA serves it through a script, not a `.pdf` path, which is why
-  // `PDF_DOWNLOAD_ENDPOINTS` in lib/examPdf.ts names it.
+  // `PDF_DOWNLOAD_ENDPOINTS` in lib/examPdf.ts names it. The ILA track's PDF
+  // was reposted on 6 Nov 2026 under a new id (read 2026-12-15: the same file,
+  // sha256 ff0543bc…); the old link, p=36227&fid=17011, answers 500.
   'f1pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'f2pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'f3pc-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'pc-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
   'pc-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019', label: 'Syllabus' },
-  'f1ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'f2ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'f3ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'ila-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
-  'ila-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011', label: 'Syllabus' },
+  'f1ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'f2ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'f3ila-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'ila-m1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
+  'ila-m2': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064', label: 'Syllabus' },
   'f1gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },
   'f2gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },
   'f3gb-1': { url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36229&fid=17015', label: 'Syllabus' },

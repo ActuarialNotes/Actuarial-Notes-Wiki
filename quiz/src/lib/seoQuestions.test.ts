@@ -73,9 +73,10 @@ describe('question pages', () => {
   it('links each question to the ones either side of it on its paper, in paper order', () => {
     const paper = ['cas5-2013f-010', 'cas5-2013f-002', 'cas5-2013f-001'].map(id => question({ id, exam: 'Exam 5', year: 2013, session: 'Fall' }))
     const runs = questionRuns([...paper, question({ id: 'cas5-2014s-001', exam: 'Exam 5', year: 2014, session: 'Spring' })])
-    const { previous, next } = questionNeighbours(runs, paper[1]!)
+    const { previous, next, position, total } = questionNeighbours(runs, paper[1]!)
     expect(previous?.id).toBe('cas5-2013f-001')
     expect(next?.id).toBe('cas5-2013f-010')
+    expect([position, total]).toEqual([2, 3])
     expect(questionNeighbours(runs, paper[2]!).previous).toBeUndefined()
   })
 
@@ -103,7 +104,7 @@ describe('question pages', () => {
     expect(paths.size).toBe(pages.length)
     // Withheld questions have no page, as they have no quiz.
     for (const q of questions.filter(q => hasCriticalFinding(q.verification))) expect(hasQuestionPage(q)).toBe(false)
-  })
+  }, 30_000) // it reads the whole bank, which outgrew the default 5 seconds
 
   it('opens every paper and set in an exam\'s bank, newest paper first', () => {
     const qs = [

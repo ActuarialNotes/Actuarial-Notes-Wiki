@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:220bd785fca7a8d85321e838e878ddfaf276cd04f2cdd2871984b9619dff4f76
+  content_hash: sha256:f89c028cd325bf99dcf188da14af3a3dd66ebe4ed257c414e36a891953a47575
   sources:
     - "CAS Exam MAS-I Sample Questions (as of 11/21/2017), Q1 and official solution: inversion method, exponential draws -ln(0.2) - ln(0.8) = 1.833; item note 'when simulating exponential random variables using either U or (1-U) as values is valid (example 11.3)'; text reference Ross 11.2.1, PDF pp.1-2, sha256:6f146ad2b2d0fd72746c551376572045246c317ae0ca8e189e3ffeffa79670de - https://www.casact.org/sites/default/files/2021-04/MASI_Sample_Questions.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06): Ross Sections 11.1, 11.2.1, 11.2.2 assigned (Domain A), PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed - https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -71,10 +71,13 @@ The time of the $n$th event of a [[Poisson Process|Poisson process]] with rate $
 
 The time $S_n$ has a [[Gamma|gamma distribution]] with shape $n$ and mean $n/\lambda$, so the same sum simulates a gamma random variable whose shape is a whole number.
 
-> [!example]- Claims arrive as a Poisson process at a rate of 2 per month. Using the random numbers $u_1 = 0.40$ and $u_2 = 0.80$ for the first two interarrival times, what is the simulated time of the second claim? {Example}
-> - The first interarrival time is $-\ln(0.60)/2 = 0.2554$ months.
-> - The second interarrival time is $-\ln(0.20)/2 = 0.8047$ months.
-> - The simulated time of the second claim is $S_2 = 0.2554 + 0.8047 = 1.0601$ months.
+> [!example]- Using the random numbers $u_1 = 0.40$ and $u_2 = 0.80$ for the first two interarrival times, what is the simulated time of the second claim? {Example}
+> Claims arrive as a Poisson process at a rate of 2 per month.
+>
+> > [!answer]-
+> > - The first interarrival time is $-\ln(0.60)/2 = 0.2554$ months.
+> > - The second interarrival time is $-\ln(0.20)/2 = 0.8047$ months.
+> > - The simulated time of the second claim is $S_2 = 0.2554 + 0.8047 = 1.0601$ months.
 
 > [!trap] Using $U$ where the question uses $1 - U$
 > Both $-\theta \ln(1 - U)$ and $-\theta \ln U$ simulate the same distribution, but not the same value. For losses with mean 1,000 and $u = 0.70$, the first gives 1,203.97 and the second gives 356.67. Use the form the question gives.

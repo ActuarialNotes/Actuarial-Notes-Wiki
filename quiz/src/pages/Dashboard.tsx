@@ -36,7 +36,7 @@ import { winConcept } from '@/lib/analyticsInsights'
 import { ANALYTICS_SPAN_KEY, spanFromStored } from '@/lib/todayAnalytics'
 import { useWrittenGrades } from '@/hooks/useWrittenGrades'
 import { hasWrittenFeedback } from '@/lib/writtenGrades'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useExamQuestions } from '@/hooks/useAllQuestions'
 import { useAuth } from '@/hooks/useAuth'
 import { canUseClasses } from '@/lib/classAccess'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
@@ -56,8 +56,10 @@ import { learnConcepts } from '@/lib/readingRoutes'
 import { accuracyPercent } from '@/lib/accuracyTrend'
 import { dailyCorrectFor, getDailyQuizStats, LEVELUP_EVENT } from '@/lib/dailyProgressStore'
 import { useDoneReveal } from '@/hooks/useDoneReveal'
+import { revealDelay, REVEAL_LAND_MS } from '@/lib/doneReveal'
+import { SessionCelebration } from '@/components/today/SessionCelebration'
 import { questionExamLabel } from '@/lib/examIds'
-import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
+import { CLASSES_ENABLED, CLASSES_OPEN_TO_ALL, COMMUNITY_TODAY_CARD, DAILY_PLAN_EMAIL_ENABLED, PODCAST_ENABLED } from '@/lib/featureFlags'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -75,10 +77,13 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { ExamOutcomeNotice } from '@/components/today/ExamOutcomeNotice'
+import { NotificationNotice } from '@/components/today/NotificationNotice'
 import { examRowName } from '@/components/switcher/AddExamFlow'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
+import { planPreview, showsPlanPreview } from '@/lib/planPreview'
+import { PlanPreviewCard } from '@/components/today/PlanPreviewCard'
 
 // The concept reader (the wiki's article renderer, math, Listen, the PDF reader
 // behind it) is its own chunk: Today draws without it, and it arrives just
@@ -90,15 +95,22 @@ const ConceptPopup = lazy(() => import('@/components/wiki/ConceptPopup').then(m 
 const AnalyticsTilePeek = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsTilePeek })))
 const AnalyticsPanel = lazy(() => import('@/components/today/AnalyticsPeek').then(m => ({ default: m.AnalyticsPanel })))
 const QuizHistoryTile = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryTile })))
-const QuizHistoryPanel = lazy(() => import('@/components/today/QuizHistoryCard').then(m => ({ default: m.QuizHistoryPanel })))
+const QuizHistoryOverlay = lazy(() => import('@/components/today/QuizHistoryOverlay').then(m => ({ default: m.QuizHistoryOverlay })))
+const DaysOverlay = lazy(() => import('@/components/today/DaysOverlay').then(m => ({ default: m.DaysOverlay })))
 const AnalyticsOverlay = lazy(() => import('@/components/today/AnalyticsScreen').then(m => ({ default: m.AnalyticsOverlay })))
 const PodcastButton = lazy(() => import('@/components/podcast/PodcastButton').then(m => ({ default: m.PodcastButton })))
 const ClassTodayRow = lazy(() => import('@/components/today/ClassTodayRow').then(m => ({ default: m.ClassTodayRow })))
+const CommunityTodayRow = lazy(() => import('@/components/today/CommunityTodayRow').then(m => ({ default: m.CommunityTodayRow })))
 const SessionIntro = lazy(() => import('@/components/today/SessionIntro'))
+const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
 const DailyEmailSheet = lazy(() => import('@/components/you/DailyEmailSheet').then(m => ({ default: m.DailyEmailSheet })))
 
 /** The span the Analytics tile's figure covers, in days. */
 const TILE_SPAN = 30
+/** The span the phone's Analytics tile covers: the past week. */
+const WEEK_SPAN = 7
+/** Whether the reader left the week row unfolded on Today's card. */
+const WEEK_OPEN_KEY = 'actuarial_today_week_open'
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -108,7 +120,6 @@ export default function Dashboard() {
   const { targetDates, progress: examProgress, updateTargetDate, examRows, saveExamRows } = useExamProgress()
   const { records: masteryRecords, loading: masteryLoading, refresh: refreshMastery } = useConceptMastery()
   const { isPro, loading: subscriptionLoading, refresh: refreshSubscription } = useSubscription()
-  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const exam = useExamInFocus()
   const wide = !useIsMobile(1023)
   const openAddExam = useExamSwitcher(st => st.openAdd)
@@ -122,7 +133,10 @@ export default function Dashboard() {
   const readingConcept = useConceptPopup(s => (s.open ? (s.list[s.index]?.name.toLowerCase() ?? null) : null))
 
   const [lengthOpen, setLengthOpen] = useState(false)
-  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | null>(null)
+  const [overlay, setOverlay] = useState<'syllabus' | 'analytics' | 'days' | 'history' | null>(null)
+  // Quiz history over Today: the quiz it opens on, when a recent row was tapped.
+  const [historyEntry, setHistoryEntry] = useState<string | null>(null)
+  const openHistory = (id: string | null = null) => { setHistoryEntry(id); setOverlay('history') }
   /** The day the session card shows: today, until a day in the week row is picked. */
   const [pickedDay, setPickedDay] = useState<string | null>(null)
   // /dashboard/analytics, the address Analytics had as a screen, lands here as
@@ -137,6 +151,9 @@ export default function Dashboard() {
   const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
   // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
   const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
+  const [weekOpen, setWeekOpen] = useState(() => {
+    try { return localStorage.getItem(WEEK_OPEN_KEY) === '1' } catch { return false }
+  })
   /** Today is a study vacation day and the reader chose to study anyway. */
   const [studyAnyway, setStudyAnyway] = useState(false)
   // The daily email's footer links to /dashboard?reminders=1. The email's
@@ -185,6 +202,7 @@ export default function Dashboard() {
   const activeSyllabus = exam.active
   const activeKey = exam.activeKey
   const examLabel = activeSyllabus ? questionExamLabel(activeSyllabus) : null
+  const { questions: examBank, loading: questionsLoading } = useExamQuestions(examLabel)
   const targetDate = activeKey ? (targetDates[activeKey] ?? null) : null
 
   // A different exam closes the reader: its walk was the other exam's session.
@@ -214,15 +232,19 @@ export default function Dashboard() {
   }, [popupConcept])
 
   // The daily email's Listen button links to /dashboard?episode=<exam key>:
-  // show that exam and ask for its episode (stores/podcastStore.ts).
+  // show that exam and ask for its episode (stores/podcastStore.ts). The exam
+  // countdown email links to /dashboard?exam=<exam key>: show that exam.
   const episodeParamRef = useRef(new URLSearchParams(location.search).get('episode'))
+  const examParamRef = useRef(new URLSearchParams(location.search).get('exam'))
   const { exams, selectByKey } = exam
   useEffect(() => {
-    const key = episodeParamRef.current
+    const episode = episodeParamRef.current
+    const key = episode ?? examParamRef.current
     if (!key || exams.length === 0) return
     episodeParamRef.current = null
+    examParamRef.current = null
     selectByKey(key)
-    usePodcast.getState().request(key)
+    if (episode) usePodcast.getState().request(episode)
     navigate('/dashboard', { replace: true })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exams])
@@ -249,14 +271,14 @@ export default function Dashboard() {
 
   // Analytics (Pro): no one else's answers are read for it. Its Biggest win
   // goes first in the session's Fix mistakes, over the span last chosen there.
-  const { trends, rows: answerRows, loading: answersLoading } = useAccuracyTrend(isPro ? examLabel : null, allQuestions)
+  const { trends, rows: answerRows, loading: answersLoading } = useAccuracyTrend(isPro ? examLabel : null, examBank)
   const focusConcept = useMemo(() => {
     if (!answerRows || !activeSyllabus || !examLabel) return null
     let stored: string | null = null
     try { stored = localStorage.getItem(ANALYTICS_SPAN_KEY) } catch { /* ignore */ }
-    const bank = allQuestions.filter(q => q.exam === examLabel)
+    const bank = examBank.filter(q => q.exam === examLabel)
     return winConcept(answerRows, bank, activeSyllabus, todayISO(), spanFromStored(stored))
-  }, [answerRows, activeSyllabus, examLabel, allQuestions])
+  }, [answerRows, activeSyllabus, examLabel, examBank])
 
   const startOrigin = useRef<DOMRect | null>(null)
   const session = useTodaySession({
@@ -268,7 +290,8 @@ export default function Dashboard() {
     examRecords,
     plan,
     planDone,
-    questions: allQuestions,
+    levelUps: completedToday,
+    questions: examBank,
     todayAnsweredIds,
     loading: masteryLoading || questionsLoading || subscriptionLoading || (isPro && (planLoading || answersLoading)),
     focusConcept,
@@ -276,10 +299,18 @@ export default function Dashboard() {
 
   // A link that asks the Dashboard for an exam's plan ("Today's Study Plan" on
   // an exam's menu) shows that exam; the session card is the plan now.
+  // The podcast's "Take today's quiz" (`startSession`) starts it as well.
+  const [startFor, setStartFor] = useState<string | null>(null)
   useEffect(() => {
     const st = location.state as Record<string, unknown> | null
-    const key = (st?.openConceptsFor ?? st?.autoStartQuiz) as string | undefined
+    const start = st?.startSession as string | undefined
+    const key = start ?? ((st?.openConceptsFor ?? st?.autoStartQuiz) as string | undefined)
     if (!key) return
+    if (start) {
+      setStartFor(start)
+      setOverlay(null)
+      setPickedDay(null)
+    }
     selectByKey(key)
     navigate(location.pathname, { state: null, replace: true })
   }, [location.state, location.pathname, navigate, selectByKey])
@@ -366,6 +397,17 @@ export default function Dashboard() {
   }, [session.view, studiedToday])
   const reveal = useDoneReveal(activeKey ? `${user?.id ?? 'guest'}:${activeKey}` : null, today, doneNow)
 
+  // Today's session newly done: once the concepts' ticks have landed, the
+  // celebration (confetti, the desk bell and a popup). Once a day and exam,
+  // because the `session` key is only new once.
+  const [celebrate, setCelebrate] = useState(false)
+  const sessionReveal = reveal.get('session')
+  useEffect(() => {
+    if (sessionReveal === undefined) return
+    const id = window.setTimeout(() => setCelebrate(true), revealDelay(sessionReveal) + REVEAL_LAND_MS + 250)
+    return () => window.clearTimeout(id)
+  }, [sessionReveal])
+
   // ── Another day in the card ───────────────────────────────────────────────
   const shownDay = pickedDay ?? today
   const otherDay = shownDay !== today
@@ -396,6 +438,11 @@ export default function Dashboard() {
 
   // ── Days left ─────────────────────────────────────────────────────────────
   const daysLeft = targetDate ? daysBetween(today, targetDate) : null
+  const [dateAskFor, setDateAskFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (exam.loading || !activeKey || targetDate || examProgress[activeKey] === 'completed') return
+    setDateAskFor(activeKey)
+  }, [exam.loading, activeKey, targetDate, examProgress])
   const examDay = targetDate ? new Date(`${targetDate}T00:00:00`) : null
   const dateLabel = examDay ? examDay.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : null
   const shortDate = examDay ? examDay.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : null
@@ -427,6 +474,7 @@ export default function Dashboard() {
 
   // ── Analytics (Pro): read above, with the session ─────────────────────────
   const accuracyPct = trends ? accuracyPercent(trends[TILE_SPAN].total) : null
+  const weekPct = trends ? accuracyPercent(trends[WEEK_SPAN].total) : null
   // Written answers (Pro, the CAS's written papers): read once Analytics is open.
   const writtenRows = useWrittenGrades(
     isPro && overlay === 'analytics' && hasWrittenFeedback(examLabel) ? examLabel : null,
@@ -444,7 +492,7 @@ export default function Dashboard() {
     userId: user?.id ?? null,
     examKey: activeKey,
     examLabel: examLabel ?? null,
-    planDone: planConcepts.length > 0 && planConcepts.every(c => planDone.has(c.toLowerCase())),
+    planDone: planConcepts.length > 0 && (session.planCredited || planConcepts.every(c => planDone.has(c.toLowerCase()))),
     quizzesToday,
   })
 
@@ -456,6 +504,25 @@ export default function Dashboard() {
       .filter(([key, status]) => status === 'in_progress' && !covered.has(key))
       .map(([key]) => EXAM_ID_TO_TRACK_NAME[key] ?? key)
   }, [exam.syllabi, examProgress])
+
+  // Start: the intro grows out of the card, so note where the card is.
+  const startSession = () => {
+    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
+    session.start()
+  }
+
+  // Started from the podcast: once this exam's session is on the card. The
+  // timer lets a switch of exam settle, as each render on the way clears it. A
+  // session already finished is left on its card.
+  useEffect(() => {
+    if (!startFor || activeKey !== startFor || !session.ready || !(session.view || session.empty)) return
+    const id = window.setTimeout(() => {
+      setStartFor(null)
+      if (session.view && !session.view.finished) startSession()
+    }, 0)
+    return () => window.clearTimeout(id)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startFor, activeKey, session.ready, session.view, session.empty])
 
   if (authLoading) {
     return (
@@ -471,18 +538,46 @@ export default function Dashboard() {
   const reading = popupConcept !== null
   const dim = cn('transition-opacity', reading && 'opacity-30')
 
-  // Start: the intro grows out of the card, so note where the card is.
-  const startSession = () => {
-    startOrigin.current = document.querySelector('[data-testid="today-start"]')?.closest('section')?.getBoundingClientRect() ?? null
-    session.start()
-  }
+  // A reader without Pro whose exam is close sees the plan they would follow,
+  // in place of the "Pace my plan" row (lib/planPreview.ts).
+  const preview = !subscriptionLoading && showsPlanPreview(isPro, daysLeft) && !otherDay
+    ? planPreview(computedPlan, today)
+    : null
+  const previewShown = preview !== null && session.view !== null
+  const planPreviewCard = previewShown && preview && examLabel && daysLeft !== null ? (
+    <PlanPreviewCard
+      preview={preview}
+      exam={examLabel}
+      daysLeft={daysLeft}
+      to={upgradePath('plan')}
+      className={cn('mt-2.5', dim)}
+    />
+  ) : null
 
-  // The daily podcast (Pro): today's plan read aloud, the session card's secondary button.
-  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && planConcepts.length > 0 ? (
+  // The daily podcast (Pro), the session card's secondary button: it reads the
+  // concepts the card lists, so the two never name different ones.
+  const listenConcepts = sessionPlanItems(session.view).map(item => item.key)
+  const podcast = PODCAST_ENABLED && isPro && activeSyllabus && activeKey && listenConcepts.length > 0 ? (
     <Suspense fallback={null}>
-      <PodcastButton plan={plan} examKey={activeKey} examLabel={activeSyllabus.examLabel} />
+      <PodcastButton plan={plan} concepts={listenConcepts} examKey={activeKey} examLabel={activeSyllabus.examLabel} />
     </Suspense>
   ) : null
+
+  // The week row lives in the day's card, under its title (the days to pick
+  // a plan from); only the empty and loading cards leave it under them.
+  const weekRow = (
+    <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-2.5 -my-1.5', dim)} />
+  )
+  // On today's card the week is folded at its foot (progressive disclosure:
+  // the first glance is the session). It unfolds by itself while today's
+  // circle has a tick landing, and the reader's choice is remembered.
+  const weekUnfolded = weekOpen || reveal.get('week') !== undefined
+  const toggleWeek = () => setWeekOpen(o => {
+    try { localStorage.setItem(WEEK_OPEN_KEY, o ? '0' : '1') } catch { /* private mode */ }
+    return !o
+  })
+  const weekInCard = !!(otherDay || vacationToday || session.view)
+  const weekOutside = weekInCard ? null : <div className={cn('pt-4', dim)}>{weekRow}</div>
 
   const sessionCard = otherDay && dayView ? (
     <SessionCard
@@ -494,9 +589,9 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={0}
       onFixMissed={() => {}}
-      expanded={wide}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
+      week={weekRow}
     />
   ) : otherDay ? (
     <DayNoteCard
@@ -510,10 +605,11 @@ export default function Dashboard() {
         isVacation(shownDay),
       )}
       onToday={backToToday}
+      week={weekRow}
       upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
   ) : vacationToday ? (
-    <VacationTodayCard onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
+    <VacationTodayCard week={weekRow} onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
   ) : session.view ? (
     <SessionCard
       view={session.view}
@@ -525,16 +621,18 @@ export default function Dashboard() {
       currentConcept={popupConcept ? popupConcept.toLowerCase() : null}
       missedToday={session.missedToday.length}
       onFixMissed={session.fixMissed}
-      expanded={wide}
       reading={todayReading}
       reveal={reveal}
       listen={podcast}
-      pace={!isPro && !subscriptionLoading ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
+      week={weekRow}
+      onWeek={toggleWeek}
+      weekOpen={weekUnfolded}
+      pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
     <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
       <h1 className="text-xl font-bold lg:text-[26px]">Today</h1>
-      <p className="text-[17px] leading-normal">Nothing is waiting: no mistakes to fix, and every concept is learned and fresh.</p>
+      <p className="text-[17px] leading-normal">You’re done for now. You have no mistakes to fix and nothing to learn or review.</p>
     </section>
   ) : (
     <section aria-label="Today's session" aria-busy="true" className={cn(OUTLINE_CARD, 'flex min-h-[260px] items-center justify-center p-5 lg:rounded-3xl')}>
@@ -547,36 +645,53 @@ export default function Dashboard() {
   ) : (
     <AnalyticsTile
       onOpen={() => setOverlay('analytics')}
-      accuracyPct={accuracyPct}
-      days={TILE_SPAN}
-      chart={trends ? <Suspense fallback={<span className="h-4" />}><AnalyticsTilePeek trends={trends} /></Suspense> : undefined}
+      accuracyPct={weekPct}
+      days={WEEK_SPAN}
+      peek={trends && answerRows && examLabel ? (
+        <Suspense fallback={<span className="h-10" />}>
+          <AnalyticsTilePeek trends={trends} rows={answerRows} examLabel={examLabel} questions={examBank} />
+        </Suspense>
+      ) : undefined}
     />
   )
 
 
   // Quiz history (Pro, docs/quiz-history.md): the exam in focus's last 30 days,
   // read only for Pro; a free reader gets one row to Upgrade.
-  const historyCard = (layout: 'tile' | 'panel') => {
+  const historyCard = () => {
     if (subscriptionLoading) return null
     if (!isPro || !user) return <QuizHistoryLockedRow to={upgradePath('history')} />
     if (!examLabel) return null
-    const Card = layout === 'tile' ? QuizHistoryTile : QuizHistoryPanel
     return (
-      <Suspense fallback={<div className={layout === 'tile' ? 'h-[92px]' : 'h-[160px]'} />}>
-        <Card userId={user.id} examLabel={examLabel} />
+      <Suspense fallback={<div className="h-[92px]" />}>
+        <QuizHistoryTile userId={user.id} examLabel={examLabel} onOpen={() => openHistory()} />
       </Suspense>
     )
   }
 
+  // When is your exam (lib/examDateAsk.ts): asked above the session while the
+  // exam in focus has no date, each day until it has one. Remembered by exam
+  // once asked, so saving the date doesn't take the card away before it says
+  // what it saved.
+  const dateAsk = dateAskFor && dateAskFor === activeKey && activeSyllabus ? (
+    <Suspense fallback={null}>
+      <ExamDateAsk key={activeKey} page={activeSyllabus} surface="today" className={cn('mb-2.5', dim)} />
+    </Suspense>
+  ) : null
+
   // The exam's class with Ami (docs/classes.md): one per exam, on demand, under the podcast.
   // How did the exam go (roadmap L18): asked once an exam date has gone by.
   const examPageFor = (key: string) => exam.exams.find(e => wikiExamIdToProgressKey(e.examId) === key)
+  const examNameOf = (key: string) => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }
+  // The newest notification not yet read (docs/notifications.md): a change to
+  // the app, or Pro extended by hand. Shown until put away or read.
+  const notificationNotice = <NotificationNotice className={cn('mb-2.5', dim)} />
   const outcomeNotice = (
     <ExamOutcomeNotice
       userId={user?.id ?? null}
       rows={examRows}
       today={today}
-      nameOf={key => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }}
+      nameOf={examNameOf}
       onMarkPassed={key => saveExamRows([{ exam_id: key, status: 'completed', target_date: null }])}
       onNewDate={key => {
         const page = examPageFor(key)
@@ -591,6 +706,12 @@ export default function Dashboard() {
       <ClassTodayRow syllabus={activeSyllabus} examKey={activeKey} pro={isPro} className={cn('mt-2.5', dim)} />
     </Suspense>
   ) : null
+  // Community's card: only once Community is out of Preview (COMMUNITY_TODAY_CARD).
+  const communityRow = COMMUNITY_TODAY_CARD ? (
+    <Suspense fallback={null}>
+      <CommunityTodayRow className={cn('mt-2.5', dim)} />
+    </Suspense>
+  ) : null
 
   return (
     <>
@@ -600,6 +721,7 @@ export default function Dashboard() {
           className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           data-testid="today"
+          data-arrive="cascade"
         >
           {/* The exam showing, and the reader. On a wide screen the rail
               carries both, so this row is the phone's alone. */}
@@ -629,11 +751,15 @@ export default function Dashboard() {
             // Desktop: the session on the left with its concepts listed, where
             // the reader stands on the right.
             <div className="flex items-start gap-10">
-              <div className="w-full max-w-[460px] flex-1 basis-[380px]">{outcomeNotice}{sessionCard}{classRow}</div>
-              <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)}>
+              <div className="w-full max-w-[460px] flex-1 basis-[380px]" data-arrive="cascade">
+                {notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}
+                {weekOutside}
+                {classRow}
+                {communityRow}
+              </div>
+              <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)} data-arrive="cascade">
                 <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} />
-                <div className="border-t border-border pt-7">
+                <div className="border-t border-border pt-7" data-arrive="cascade">
                   <SyllabusPanel
                     pct={syllabusPct}
                     gain={gain}
@@ -641,33 +767,37 @@ export default function Dashboard() {
                     objectives={objectives}
                     onConcept={openSyllabusConcept}
                     current={readingConcept}
-                    onOpen={() => setOverlay('syllabus')}
+                    guideTo={syllabusRoute}
+                    examLabel={activeSyllabus?.examLabel ?? 'Exam'}
                   />
                 </div>
-                <div className="border-t border-border pt-7">
+                <div className="border-t border-border pt-7" data-arrive="cascade">
                   {subscriptionLoading ? null : !isPro ? (
                     <AnalyticsLockedPanel to={upgradePath('analytics')} />
                   ) : trends && answerRows && accuracyPct !== null && examLabel ? (
-                    <div className="flex flex-col gap-4" data-testid="today-analytics-panel">
-                      <button
-                        type="button"
-                        onClick={() => setOverlay('analytics')}
-                        aria-haspopup="dialog"
-                        aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
-                        data-testid="today-analytics"
-                        className="flex items-center gap-2 self-start rounded-lg text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        Analytics
-                        <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                      </button>
-                      <Suspense fallback={<div className="h-[220px]" />}>
+                    <div className="flex flex-col gap-3" data-testid="today-analytics-panel">
+                      <div className="flex items-center justify-between gap-4">
+                        <h2 className="text-xl font-bold">Your next question</h2>
+                        <button
+                          type="button"
+                          onClick={() => setOverlay('analytics')}
+                          aria-haspopup="dialog"
+                          aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
+                          data-testid="today-analytics"
+                          className="flex min-h-11 items-center gap-1.5 rounded-lg text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          <span className="tabular-nums">{accuracyPct}% right, past {TILE_SPAN} days</span>
+                          <span aria-hidden="true">·</span>
+                          Analytics
+                          <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                        </button>
+                      </div>
+                      <Suspense fallback={<div className="h-[96px]" />}>
                         <AnalyticsPanel
-                          trends={trends}
                           rows={answerRows}
                           examLabel={examLabel}
                           syllabus={activeSyllabus}
-                          questions={allQuestions}
-                          onOpen={() => setOverlay('analytics')}
+                          questions={examBank}
                           onConcept={openSyllabusConcept}
                         />
                       </Suspense>
@@ -676,20 +806,22 @@ export default function Dashboard() {
                     <div className="max-w-[240px]">{analyticsTile}</div>
                   )}
                 </div>
-                <div className="border-t border-border pt-7">{historyCard('panel')}</div>
+                <div className="border-t border-border pt-7" data-arrive="cascade">{historyCard()}</div>
               </section>
             </div>
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
               <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-0.5 pt-4', dim)} />
-              <div className="pt-4">{outcomeNotice}{sessionCard}{classRow}</div>
-              <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)}>
+              <div className="pt-4" data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
+              {weekOutside}
+              {classRow}
+              {communityRow}
+              <div className={cn('mt-2.5 grid grid-cols-2 gap-2.5', dim)} data-arrive="cascade">
                 <SyllabusTile onOpen={() => setOverlay('syllabus')} pct={syllabusPct} gain={gain} plan={planPart} />
                 {subscriptionLoading ? <span /> : analyticsTile}
               </div>
-              <div className={cn('mt-2.5', dim)}>{historyCard('tile')}</div>
+              <div className={cn('mt-2.5', dim)} data-arrive="cascade">{historyCard()}</div>
             </>
           )}
 
@@ -701,7 +833,7 @@ export default function Dashboard() {
       <ConceptPopup />
     </Suspense>
 
-    {overlay === 'syllabus' && activeSyllabus && (
+    {overlay === 'syllabus' && !wide && activeSyllabus && (
       <SyllabusOverlay
         accent={activeKey ? examAccentStyle(activeKey) : undefined}
         pct={syllabusPct}
@@ -715,6 +847,19 @@ export default function Dashboard() {
         onClose={() => setOverlay(null)}
       />
     )}
+    {overlay === 'days' && isPro && activeKey && examLabel && (
+      <Suspense fallback={null}>
+        <DaysOverlay
+          accent={examAccentStyle(activeKey)}
+          trends={trends}
+          rows={answerRows}
+          examLabel={examLabel}
+          examKey={activeKey}
+          questions={examBank}
+          onClose={() => setOverlay(null)}
+        />
+      </Suspense>
+    )}
     {overlay === 'analytics' && isPro && activeSyllabus && activeKey && examLabel && (
       <Suspense fallback={null}>
         <AnalyticsOverlay
@@ -724,13 +869,30 @@ export default function Dashboard() {
           examLabel={examLabel}
           examKey={activeKey}
           syllabus={activeSyllabus}
-          questions={allQuestions}
+          questions={examBank}
           examRecords={examRecords}
           writtenRows={writtenRows}
           onConcept={openSyllabusConcept}
           onClose={() => setOverlay(null)}
         />
       </Suspense>
+    )}
+    {overlay === 'history' && isPro && user && (
+      <Suspense fallback={null}>
+        <QuizHistoryOverlay
+          entryId={historyEntry}
+          accent={activeKey ? examAccentStyle(activeKey) : undefined}
+          onClose={() => { setOverlay(null); setHistoryEntry(null) }}
+        />
+      </Suspense>
+    )}
+    {celebrate && session.view?.finished && (
+      <SessionCelebration
+        view={session.view}
+        missed={session.missedToday.length}
+        onClose={() => setCelebrate(false)}
+        onFixMissed={session.fixMissed}
+      />
     )}
     {lengthOpen && (
       <SessionLengthSheet

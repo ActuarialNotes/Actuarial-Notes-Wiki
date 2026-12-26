@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:checker-west-lmm
-  content_hash: sha256:8eacb9e339573ab0c26b4fffc04d05dcdd725f73f0c248e475335829f210b21a
+  content_hash: sha256:29af7d0ca225ffec7b9c39cc0b6b3c528075f837fca5fb163e55cce24d8442a8
   sources:
     - "SAS/STAT 13.1 User's Guide, Ch.63 The MIXED Procedure, Mixed Models Theory and ODS Table Names, printed pp.5276-5277 (DDFM=KENWARDROGER: inflates the estimated variance-covariance matrix, then Satterthwaite-type df), 5318-5319 (GLS; ML and REML), 5320 (beta-hat = (X'V-hat^-1 X)^- X'V-hat^-1 y), 5321 (BLUE if G and R known; C-hat11 the estimated GLS formula; C-hat underestimates, no account made for the uncertainty in estimating G and R; inflation factors small for fairly well balanced data), 5322-5323 (Wald Z unreliable for small samples and variance components; LRT, mixture of chi-squares on the boundary; ML not REML for fixed-effects LRTs; t for single-row L, exact only for certain balance; F for rank L > 1), 5340-5341 (Type 1/Type 3 tests; CHISQ Wald chi-square tests, more liberal, infinite denominator df), 5357 (Example 63.1: REML corrects the downward bias of ML variance-component estimates), sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Kenward & Roger (1997), 'Small sample inference for fixed effects from restricted maximum likelihood', Biometrics 53:983-997, abstract (REML for mixed linear models; asymptotic inference inadequate for small samples; scaled Wald statistic with F approximation; adjusted covariance estimator with reduced small-sample bias) — https://pubmed.ncbi.nlm.nih.gov/9333350/"
@@ -30,11 +30,14 @@ A **Linear Mixed Model (LMM)** is a linear regression model for [[Clustered Data
 
 A fixed-effect coefficient is the same for every cluster. A random effect is a cluster's departure from it, with mean zero. The residual $\boldsymbol{\varepsilon}_i$ is unobservable and has mean zero, so it does not appear in a fitted value.
 
-> [!example]- Claims from 50 policyholders are observed over 4 years, and the model is $Y_{ti} = \beta_0 + \beta_1 \text{age}_i + u_i + \varepsilon_{ti}$ with $u_i \sim N(0, \sigma_u^2)$ and $\varepsilon_{ti} \sim N(0, \sigma^2)$. What are the fixed effects and the random effect, and what does $\sigma_u^2$ measure? {Example}
-> - $\beta_0$ and $\beta_1$ are fixed effects: the intercept and the age effect shared by every policyholder.
-> - $u_i$ is a random intercept: policyholder $i$'s departure from the shared intercept.
-> - $\sigma_u^2$ is the between-policyholder variance, how much policyholders differ in their baseline claim level after age.
-> - $\sigma^2$ is the within-policyholder variance, how much one policyholder's years differ from each other.
+> [!example]- What are the fixed effects and the random effect, and what does $\sigma_u^2$ measure? {Example}
+> Claims from 50 policyholders are observed over 4 years, and the model is $Y_{ti} = \beta_0 + \beta_1 \text{age}_i + u_i + \varepsilon_{ti}$ with $u_i \sim N(0, \sigma_u^2)$ and $\varepsilon_{ti} \sim N(0, \sigma^2)$.
+>
+> > [!answer]-
+> > - $\beta_0$ and $\beta_1$ are fixed effects: the intercept and the age effect shared by every policyholder.
+> > - $u_i$ is a random intercept: policyholder $i$'s departure from the shared intercept.
+> > - $\sigma_u^2$ is the between-policyholder variance, how much policyholders differ in their baseline claim level after age.
+> > - $\sigma^2$ is the within-policyholder variance, how much one policyholder's years differ from each other.
 
 ## The implied marginal model
 
@@ -46,10 +49,13 @@ Integrating the random effects out of the model gives the implied marginal model
 
 The marginal model still describes the population mean $\mathbf{X}_i\boldsymbol{\beta}$, but it no longer gives each cluster its own effect. It yields only marginal (population-averaged) predictions, while the mixed model also yields the conditional predictions of the [[Best Linear Unbiased Predictor|BLUP]].
 
-> [!example]- In a random intercept model, $\sigma_u^2 = 0.04$ and $\sigma^2 = 0.16$. What are the marginal variance of one observation and the covariance of two observations of the same cluster? {Example}
-> - With a random intercept, $\mathbf{Z}_i$ is a column of ones and $\mathbf{D} = \sigma_u^2$, so every entry of $\mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^T$ is $0.04$.
-> - With $\mathbf{R}_i = \sigma^2\mathbf{I}$, the diagonal of $\mathbf{V}_i$ is $0.04 + 0.16 = 0.20$.
-> - The off-diagonal entries of $\mathbf{V}_i$ are $0.04$, the covariance of two observations of one cluster.
+> [!example]- What are the marginal variance of one observation and the covariance of two observations of the same cluster? {Example}
+> In a random intercept model, $\sigma_u^2 = 0.04$ and $\sigma^2 = 0.16$.
+>
+> > [!answer]-
+> > - With a random intercept, $\mathbf{Z}_i$ is a column of ones and $\mathbf{D} = \sigma_u^2$, so every entry of $\mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^T$ is $0.04$.
+> > - With $\mathbf{R}_i = \sigma^2\mathbf{I}$, the diagonal of $\mathbf{V}_i$ is $0.04 + 0.16 = 0.20$.
+> > - The off-diagonal entries of $\mathbf{V}_i$ are $0.04$, the covariance of two observations of one cluster.
 
 ## Estimating the fixed effects
 
@@ -76,10 +82,13 @@ Likelihood ratio tests can test both fixed-effect parameters and covariance para
 
 The Wald $Z$ statistic for a covariance parameter (the estimate divided by its asymptotic standard error) is valid for large samples. It can be unreliable for small data sets and for variance components, whose sampling distributions are skewed or bounded. A likelihood ratio test is the better choice. When the null value, such as a variance of 0, is on the boundary of the parameter space, its statistic is referred to a mixture of $\chi^2$ distributions.
 
-> [!example]- Removing a random intercept raises $-2\,l$ from $812.4$ to $818.0$ under REML, with the fixed effects unchanged. Is the random intercept needed at the 5% level? {Example}
-> - The statistic is $818.0 - 812.4 = 5.6$.
-> - The null value $\sigma_u^2 = 0$ is on the boundary, so the statistic is referred to a 50:50 mixture of $\chi^2_0$ and $\chi^2_1$.
-> - The p-value is half the $\chi^2_1$ p-value: $0.5 \times P(\chi^2_1 > 5.6) = 0.5 \times 0.018 = 0.009$.
-> - The p-value is below $0.05$, so the random intercept is kept.
+> [!example]- Is the random intercept needed at the 5% level? {Example}
+> Removing a random intercept raises $-2\,l$ from $812.4$ to $818.0$ under REML, with the fixed effects unchanged.
+>
+> > [!answer]-
+> > - The statistic is $818.0 - 812.4 = 5.6$.
+> > - The null value $\sigma_u^2 = 0$ is on the boundary, so the statistic is referred to a 50:50 mixture of $\chi^2_0$ and $\chi^2_1$.
+> > - The p-value is half the $\chi^2_1$ p-value: $0.5 \times P(\chi^2_1 > 5.6) = 0.5 \times 0.018 = 0.009$.
+> > - The p-value is below $0.05$, so the random intercept is kept.
 
 The model connects to credibility: the BLUP of a random intercept is a [[Bühlmann-Straub Credibility|Bühlmann-Straub]] credibility estimate.

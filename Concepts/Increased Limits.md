@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d17937a0c7ead0ec365871cc9d5d6ee6db209f6c88eb4ddf890f71eaa451b49a
+  content_hash: sha256:928d9faf9299baf006f815f92a8fe087e19fc6fc535f7151d034734440748e2b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 pp.193-198 (PDF pp.205-210), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.2-4, 13, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf"
@@ -24,12 +24,15 @@ An **Increased Limits Factor** (ILF) is the multiplicative factor that converts 
 
 The limited expected value at a limit is also called the limited average severity, $\text{LAS}(L)$. It is the severity with every loss capped at $L$, whatever the actual policy limit. Actuaries may vary the profit provision by limit for the volatility of high limits, which departs from the assumption above.
 
-> [!example]- 5,000 uncensored claims have these losses: 2,324 claims of at most $\$100{,}000$ total $\$117{,}629{,}223$, 1,923 claims between $\$100{,}000$ and $\$250{,}000$ total $\$307{,}599{,}929$, and 753 claims exceed $\$250{,}000$. What is the ILF for a $\$250{,}000$ limit over a $\$100{,}000$ basic limit? {Example}
-> - Capped at $\$100{,}000$, the 2,676 claims above it contribute $2{,}676 \times 100{,}000 = \$267{,}600{,}000$.
-> - $\text{LAS}(\$100\text{K}) = (117{,}629{,}223 + 267{,}600{,}000)/5{,}000 = \$77{,}046$.
-> - Capped at $\$250{,}000$, the 753 claims above it contribute $753 \times 250{,}000 = \$188{,}250{,}000$.
-> - $\text{LAS}(\$250\text{K}) = (117{,}629{,}223 + 307{,}599{,}929 + 188{,}250{,}000)/5{,}000 = \$122{,}696$.
-> - The ILF is $122{,}696/77{,}046 = 1.59$.
+> [!example]- What is the ILF for a $\$250{,}000$ limit over a $\$100{,}000$ basic limit? {Example}
+> 5,000 uncensored claims have these losses: 2,324 claims of at most $\$100{,}000$ total $\$117{,}629{,}223$, 1,923 claims between $\$100{,}000$ and $\$250{,}000$ total $\$307{,}599{,}929$, and 753 claims exceed $\$250{,}000$.
+>
+> > [!answer]-
+> > - Capped at $\$100{,}000$, the 2,676 claims above it contribute $2{,}676 \times 100{,}000 = \$267{,}600{,}000$.
+> > - $\text{LAS}(\$100\text{K}) = (117{,}629{,}223 + 267{,}600{,}000)/5{,}000 = \$77{,}046$.
+> > - Capped at $\$250{,}000$, the 753 claims above it contribute $753 \times 250{,}000 = \$188{,}250{,}000$.
+> > - $\text{LAS}(\$250\text{K}) = (117{,}629{,}223 + 307{,}599{,}929 + 188{,}250{,}000)/5{,}000 = \$122{,}696$.
+> > - The ILF is $122{,}696/77{,}046 = 1.59$.
 
 ## Pricing a layer of coverage
 

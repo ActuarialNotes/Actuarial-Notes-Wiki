@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:fa250a0c235072b75d1284f6b7a081ec50cc4cea8e4b092842dd9dd6e6f2ac20
+  content_hash: sha256:7f947b74e4a19a6e4bef4c8a67667fc4ae384a3efafac59bbea91541c6be2b4e
   sources: []
   open_findings: 0
   open_critical: 0
@@ -164,7 +164,7 @@ verification:
 > [!example]- Third-party liability coverage; direct compensation-property damage coverage
 >
 > 1. Differentiate between [[Tort Law|tort]] and [[No-Fault Insurance|direct compensation systems]].
-> 2. Describe [[Third-Party Liability Coverage|third-party liability coverage]] and exclusions under third-party liability coverage.
+> 2. Describe [[Third-Party Liability Coverage|third-party liability coverage]] and [[Exclusion|exclusions]] under third-party liability coverage.
 > 3. Identify and explain additional coverage available under third-party liability coverage, including:
 >    - a. Amounts exceeding the [[Policy Limit|policy limit]].
 >    - b. Rented or leased automobiles.
@@ -186,7 +186,7 @@ verification:
 >    - e. Payment of other expenses.
 >    - f. [[Death and Funeral Benefits|Death and funeral benefits]].
 >    - g. [[Optional Accident Benefit|Optional benefits]].
-> 3. Identify and explain exclusions to [[Statutory Accident Benefits|accident benefits]] coverage.
+> 3. Identify and explain [[Exclusion|exclusions]] to [[Statutory Accident Benefits|accident benefits]] coverage.
 > 4. Describe the interaction of accident benefits coverage with other systems, including:
 >    - a. Accidents arising out of province.
 >    - b. Social-assistance payments.
@@ -203,18 +203,18 @@ verification:
 >    - a. What and who are covered.
 >    - b. Interpretation of “struck.”
 >    - c. Claims procedures.
->    - d. Limitations and exclusions.
+>    - d. Limitations and [[Exclusion|exclusions]].
 > 2. Explain coverage for damage caused by inadequately insured motorists, including the [[Family Protection Endorsement|family protection endorsement]].
 > 3. Identify and explain the operations of [[Motor Vehicle Accident Claims Fund|motor vehicle accident claims funds]].
 
 > [!example]- Loss or damage coverages
 >
 > 1. Describe the different types of [[Loss or Damage Coverage|loss or damage coverages]], including:
->    - a. Specified perils.
+>    - a. Specified [[Peril|perils]].
 >    - b. Comprehensive.
 >    - c. Collision or upset.
->    - d. All perils.
-> 2. Describe exclusions under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
+>    - d. All [[Peril|perils]].
+> 2. Describe [[Exclusion|exclusions]] under loss or damage coverages, including consequences of [[Impaired Driving|impaired driving]] and cannabis use.
 > 3. Describe the [[Deductible Clause|deductible clause]] and deductible under loss or damage coverages.
 > 4. Identify and explain additional benefits under [[Loss or Damage Coverage|loss or damage coverages]], including:
 >    - a. Payment of charges.
@@ -239,12 +239,12 @@ verification:
 > 1. In the context of [[Canadian Automobile Insurance|automobile insurance]], define:
 >    - a. Occupant.
 >    - b. Automobile.
-> 2. Describe the following general provisions and exclusions of [[Canadian Automobile Insurance|automobile insurance]]:
+> 2. Describe the following general provisions and [[Exclusion|exclusions]] of [[Canadian Automobile Insurance|automobile insurance]]:
 >    - a. Territory.
 >    - b. Two or more automobiles insured.
 >    - c. Trailers and towing.
 >    - d. Inspection.
->    - e. General exclusions.
+>    - e. General [[Exclusion|exclusions]].
 > 3. Describe the environment for automobile and [[Transportation Network Company Insurance|transportation sharing]] and implications for automobile insurance.
 
 > [!example]- Endorsements for use with the owner’s policy, the driver’s policy
@@ -286,7 +286,7 @@ verification:
 > 3. Describe the role conferred to actuaries by the [[Criminal Code]] of Canada in calculating the [[Criminal Rate of Interest|criminal rate of interest]].
 > 4. Describe and distinguish the roles of a [[Fact Witness|fact witness]], an [[Expert Witness|expert witness]], and a provider of [[Litigation Advice|litigation advice]].
 > 5. Describe the context provided by the common law, legislation, and the [[Rules of Civil Procedure|rules of civil procedure]] on [[Actuarial Evidence|actuarial evidence]] practice.
-> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the professionalism of actuarial evidence practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
+> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the [[Professionalism|professionalism]] of actuarial evidence practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
 > 7. Describe the functions fulfilled by other professionals in the litigation area, such as [[Life-Care Planner|life-care planners]], vocational experts, accountants, economists, engineers, personal financial planners, business valuators, appraisers and [[Structured Settlement|structured settlement]] brokers, and how these professionals complement and compete with the function of actuaries in actuarial evidence.
 
 ## Source Material

@@ -1,12 +1,13 @@
 // The filled Practice button (docs/redesign-spec.md §7): "Practice" at
 // the foot of a concept and at the end of an opened objective. A link, so it can be opened in a new tab like any other. Given
-// a `concept`, a plain click opens the concept's questions over the page
-// (components/practice/PracticeOverlay.tsx) instead of going to the search.
+// a `concept` (or a `target`: an exam's or an objective's questions), a plain
+// click opens those questions over the page
+// (components/practice/PracticeOverlay.tsx) instead of following the link.
 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import { usePracticeOverlay } from '@/stores/practiceOverlay'
+import { conceptTarget, usePracticeOverlay, type PracticeTarget } from '@/stores/practiceOverlay'
 
 function PlayMark({ className }: { className?: string }) {
   return (
@@ -23,11 +24,14 @@ export function PracticeButton({
   size = 'main',
   onClick,
   concept,
+  target,
   className,
 }: {
   to: string
   /** The concept whose questions a plain click opens over the page. */
   concept?: string
+  /** The questions a plain click opens over the page, when not one concept's. */
+  target?: PracticeTarget
   children: ReactNode
   /** Set lighter after the label: "152 questions". */
   aside?: ReactNode
@@ -36,15 +40,16 @@ export function PracticeButton({
   onClick?: () => void
   className?: string
 }) {
-  const openPractice = usePracticeOverlay(s => s.open)
+  const openPractice = usePracticeOverlay(s => s.openTarget)
   return (
     <Link
       to={to}
       onClick={e => {
         onClick?.()
-        if (!concept || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        const opens = target ?? (concept ? conceptTarget(concept) : null)
+        if (!opens || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
-        openPractice(concept)
+        openPractice(opens)
       }}
       data-testid="practice-button"
       className={cn(

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:20a80b5a40480e3c9a71e0e0cb9c5833f9ecbb71fef8ef5da44e82e0788c12a3
+  content_hash: sha256:f19d9233b121fbd8ca6c3f89decc539f1f710efa1c1b626d9db0b15d1d88fa57
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.1.2 SE(b1) shrinks as x is more spread out, printed p.66; §3.3.1 dummy variables, one fewer than the number of levels, baseline, printed pp.83-86 (PDF pp.93-96); §3.3.2 interaction and x² columns, eq (3.36), printed pp.87-92; §6.5 lab model.matrix() printed pp.272-274 (PDF pp.280-282), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Penn State STAT 501 Regression Methods (online course notes), Lesson 5 §5.4 X with a column of 1's, b = (X'X)^-1 X'Y, hat matrix, linear dependence makes X'X non-invertible, sha256:c7eb1ac675fffa3493ca7644a47f8a36e96fa53d301d2f8191c7ac4ca82edec6 — https://online.stat.psu.edu/stat501/Lesson05.html"
@@ -25,13 +25,16 @@ A **Design Matrix** is the matrix $\mathbf{X}$ that holds the values of a regres
 
 The model for all $n$ observations is $\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon$, and the linear predictor of a [[Generalized Linear Model|generalized linear model]] is $\boldsymbol\eta = \mathbf{X}\boldsymbol\beta$. The intercept is an estimated coefficient, so the number of parameters is the number of columns of $\mathbf{X}$, $p + 1$. The [[Ordinary Least Squares#Matrix form of the estimates|least squares estimate]] $\hat{\boldsymbol\beta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$ has one entry for each column of $\mathbf{X}$.
 
-> [!example]- Five policies have vehicle ages 2, 5, 8, 1 and 4 and territories A, B, C, B and A. What is the design matrix of a model with an intercept, vehicle age and territory, with territory A as the base level? {Example}
-> - The columns are the intercept, vehicle age, an indicator for territory B and an indicator for territory C.
-> - Each row holds 1, the policy's vehicle age, and a 1 in the indicator of its territory, if that territory is not A.
+> [!example]- What is the design matrix of a model with an intercept, vehicle age and territory, with territory A as the base level? {Example}
+> Five policies have vehicle ages 2, 5, 8, 1 and 4 and territories A, B, C, B and A.
 >
-> $$\mathbf{X} = \begin{bmatrix} 1 & 2 & 0 & 0 \\ 1 & 5 & 1 & 0 \\ 1 & 8 & 0 & 1 \\ 1 & 1 & 1 & 0 \\ 1 & 4 & 0 & 0 \end{bmatrix}$$
->
-> - The matrix is $5 \times 4$, so the model has 4 parameters from 2 predictors.
+> > [!answer]-
+> > - The columns are the intercept, vehicle age, an indicator for territory B and an indicator for territory C.
+> > - Each row holds 1, the policy's vehicle age, and a 1 in the indicator of its territory, if that territory is not A.
+> >
+> > $$\mathbf{X} = \begin{bmatrix} 1 & 2 & 0 & 0 \\ 1 & 5 & 1 & 0 \\ 1 & 8 & 0 & 1 \\ 1 & 1 & 1 & 0 \\ 1 & 4 & 0 & 0 \end{bmatrix}$$
+> >
+> > - The matrix is $5 \times 4$, so the model has 4 parameters from 2 predictors.
 
 ## Indicator columns for a categorical predictor
 

@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9255f3b8c3d024571c8d7a12baf87827e8fbea59d689770e6a8e4fae2cf96749
+  content_hash: sha256:c347fdf15d1132a4bd0d9ebc75b049c6ebff335afd4858dca9b58a8542dd186d
   sources:
-    - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), Ch.1 pp.8-11, Ch.2 p.12, p.25 (printed 7-11, 24), Ch.22 pp.302-306, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
-    - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶17-20, ¶30-31, ¶36 (PDF pp.34-37), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
-    - "FASB, Concepts Statement No. 8, Conceptual Framework for Financial Reporting (as amended), OB2, OB5, OB9, OB10 (PDF pp.11-13), sha256:30fc0735a3362490d5708953fbbb78ee9e6baf2e05fa02efd1e753d5aa2effae — https://storage.fasb.org/Concepts_Statement_No._8_(As_Amended).pdf"
-    - "IFRS Foundation, IFRS 17 Insurance Contracts standard page (fetched 2026-10-10), sha256:ed3f063f8346f9f29d379aa4eaa2a0c56d1df5bf5d82e05e2a175305c14ebac9 — https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/"
+    - "IFRS 17 as adopted by Regulation (EU) 2021/2036, ¶55, 59, 78, 86 and Appendix A, sha256:c3fd00c0bff726d1886fffc0404815217cba23a84d155d681cfbf9fa631ec315 — https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2036"
+    - "EFRAG, Summary of US GAAP requirements for insurance and comparison with IFRS 17 (TEG paper 05-06, March 2020), ¶12-41, sha256:aa5b2e0698b924ac1adaa27f17e814bd897313006af02edc6a81406d1e7c87e5 — https://efrag.org/system/files/sites/webpublishing/Meeting%20Documents/1912072022590542/05-06%20-%20US%20GAAP%20updated%20March%202020%20-%20EFRAG%20TEG%2020-03-05.pdf"
+    - "Odomirok et al., Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), printed pp.8-11, 302-306, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
+    - "NAIC, Accounting Practices and Procedures Manual, March 2025, Part 1 (Indiana DOI copy), Preamble ¶17-31, SSAP 65 ¶10, SSAP 71 ¶2, sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Accounting Frameworks.md
@@ -61,7 +61,7 @@ Acquisition costs are deferred and amortised, and reinsurance is shown gross, wi
 > At year end an insurer's gross unpaid losses are $\$500$ million, and $\$120$ million of that is recoverable from reinsurers. It holds $\$900$ million of other admitted assets.
 >
 > > [!answer]-
-> > - SAP reports the loss reserve net of reinsurance; GAAP reports it gross and shows the recoverable as an asset.
+> > - SAP reports the loss reserve net of reinsurance. GAAP reports it gross and shows the recoverable as an asset.
 > > - Under SAP the liability is $500 - 120 = \$380$ million, and total assets stay at $\$900$ million.
 > > - Under GAAP the liability is the gross $\$500$ million, and total assets are $900 + 120 = \$1{,}020$ million.
 > > - Equity is $\$520$ million on both bases, but the GAAP balance sheet is larger on both sides.
@@ -83,6 +83,28 @@ The adjustments specific to insurers mostly accelerate income, chiefly through d
 ## Management reporting
 
 Management does not have to rely on general purpose reports, because it can obtain the information it needs internally. Internal reporting is shaped by management's own decisions rather than by an outside user. Capital needs, for example, can be judged on bases beyond the statutory one, including an economic basis.
+
+## IFRS 17 compared with U.S. GAAP
+
+Most property-casualty contracts are short-duration contracts under U.S. GAAP and can use the [[Premium Allocation Approach|premium allocation approach]] under IFRS 17. Both then recognise premium over the coverage period. The main differences are:
+
+| Item | U.S. GAAP | IFRS 17 |
+| :--- | :--- | :--- |
+| Discounting of unpaid claims | Only in limited cases | Required, except that claims due within a year of being incurred may be left undiscounted |
+| Margin for uncertainty | No explicit margin | An explicit risk adjustment |
+| Acquisition costs | A separate asset, limited to costs of successful sales | Deducted from the liability for remaining coverage, and may include costs of unsuccessful sales |
+| Unprofitable business | Premium deficiency test, which writes off deferred acquisition costs first | Loss recognised for each onerous group |
+| Reinsurance | Recoverable shown as an asset | Reinsurance held shown as an asset, with ceding commissions that don't depend on claims deducted from the premium |
+
+> [!example]- How much would this insurer's equity change on moving from U.S. GAAP to IFRS 17? {Example}
+> Unpaid claims are 500 undiscounted and 460 at present value, and the risk adjustment is 25. Unearned premium is 300 and deferred acquisition costs are 60. All premium has been received, there is no reinsurance or tax, and both frameworks defer the same costs.
+>
+> > [!answer]-
+> > - Under U.S. GAAP the liabilities are $500 + 300 = 800$, and the deferred costs are an asset of 60. The net liability is 740.
+> > - Under IFRS 17 the liability for incurred claims is $460 + 25 = 485$.
+> > - The liability for remaining coverage is $300 - 60 = 240$, so the total is 725.
+> > - Equity is 15 higher under IFRS 17. Discounting adds 40 and the risk adjustment takes away 25.
+> > - Total assets are 60 lower, because the deferred costs are now inside the liability.
 
 > [!trap] Mixing net and gross reserves
 > SAP nets ceded reserves against the liability, and GAAP shows them gross with a recoverable asset. An estimate of unpaid claims compared with the booked reserve must be prepared net for SAP and gross for GAAP.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b3adbde7b771c3644fab4024ba4c78f0438e29a1549a47a978be71e415fbf3b9
+  content_hash: sha256:c21a71159caa77df8f6e914a535c8eab065ad535ea46bafba2081e46a116f82d
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4, pp.516-531 (PDF 523-538), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
@@ -36,7 +36,10 @@ Hierarchical clustering has no random start. Given the data, the dissimilarity m
 
 The nesting is an assumption. If the best two clusters and the best three clusters are not nested, cutting the dendrogram gives worse clusters than [[K-Means Clustering|K-means]], which finds the clusters afresh for each $K$.
 
-> [!example]- A group of people splits best into two clusters by sex and into three clusters by nationality. Why can hierarchical clustering do worse here than K-means? {Example}
-> - The three nationality clusters are not obtained by splitting one of the two sex clusters.
-> - Hierarchical clustering forces the three-cluster solution to nest inside the two-cluster one, so it cannot find the nationality clusters.
-> - K-means with $K = 3$ starts afresh and is not tied to the two-cluster solution.
+> [!example]- Why can hierarchical clustering do worse here than K-means? {Example}
+> A group of people splits best into two clusters by sex and into three clusters by nationality.
+>
+> > [!answer]-
+> > - The three nationality clusters are not obtained by splitting one of the two sex clusters.
+> > - Hierarchical clustering forces the three-cluster solution to nest inside the two-cluster one, so it cannot find the nationality clusters.
+> > - K-means with $K = 3$ starts afresh and is not tied to the two-cluster solution.

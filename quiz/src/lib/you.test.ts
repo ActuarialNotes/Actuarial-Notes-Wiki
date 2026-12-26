@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { TOP_TIER_INDEX, demoteCount, promoteCount } from './leagues'
 import {
+  monthsBetween,
+  readerInitials,
+  proLength,
+  proThanks,
   dailyEmailValue,
   examDateValue,
   hourValue,
@@ -11,6 +15,7 @@ import {
   leagueTable,
   ordinal,
   proRowValue,
+  proRowText,
   proSheetText,
   readerName,
   signInProvider,
@@ -150,6 +155,10 @@ describe('the values on the Settings rows', () => {
     expect(gift.manage).toBe(false)
     expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
     expect(proSheetText({ ...base, hasBilling: false, date: null }).lines).toHaveLength(1)
+    expect(proSheetText({ ...base, hasBilling: false, extended: 'We extended it.' })).toEqual({
+      lines: ['Expires March 3, 2027.', 'We extended it.'],
+      manage: false,
+    })
   })
   it('names who signs in an account that has no password', () => {
     expect(signInProvider({ app_metadata: { provider: 'google' } })).toBe('Google')
@@ -162,5 +171,55 @@ describe('isYouRoute', () => {
   it('is the three screens and nothing under them', () => {
     expect(['/you', '/you/league', '/you/stickers', '/settings'].every(isYouRoute)).toBe(true)
     expect(['/', '/dashboard', '/you/league/x', '/store'].some(isYouRoute)).toBe(false)
+  })
+})
+
+describe('proRowText', () => {
+  it('shows when Pro from a code ends', () => {
+    expect(proRowText('From a code', 'Feb 15, 2027')).toBe('Until Feb 15, 2027')
+    expect(proRowText('From a code', null)).toBe('From a code')
+    expect(proRowText('Manage', 'Feb 15, 2027')).toBe('Manage')
+    expect(proRowText('Beta tester', 'Dec 31, 2099')).toBe('Beta tester')
+  })
+})
+
+describe('the Pro tag\'s thanks', () => {
+  const now = new Date(2026, 11, 19)
+  it('counts whole calendar months', () => {
+    expect(monthsBetween(new Date(2026, 8, 19).toISOString(), now)).toBe(3)
+    expect(monthsBetween(new Date(2026, 8, 20).toISOString(), now)).toBe(2)
+    expect(monthsBetween(new Date(2026, 11, 1).toISOString(), now)).toBe(0)
+    expect(monthsBetween(null, now)).toBeNull()
+    expect(monthsBetween('nonsense', now)).toBeNull()
+    expect(monthsBetween(new Date(2027, 0, 1).toISOString(), now)).toBeNull()
+  })
+  it('says months and years', () => {
+    expect(proLength(1)).toBe('1 month')
+    expect(proLength(11)).toBe('11 months')
+    expect(proLength(12)).toBe('1 year')
+    expect(proLength(14)).toBe('1 year and 2 months')
+    expect(proLength(25)).toBe('2 years and 1 month')
+    expect(proLength(36)).toBe('3 years')
+  })
+  it('thanks for the length when it is known', () => {
+    expect(proThanks(new Date(2025, 9, 2).toISOString(), now).thanks).toBe('Thank you for having Pro for 1 year and 2 months.')
+    expect(proThanks(new Date(2026, 9, 2).toISOString(), now).since).toBe('Pro since October 2, 2026')
+    expect(proThanks(new Date(2026, 11, 10).toISOString(), now).thanks).toBe('Thank you for having Pro.')
+    expect(proThanks(null, now)).toEqual({ thanks: 'Thank you for having Pro.', since: null })
+  })
+})
+
+describe('readerInitials', () => {
+  it('takes the first and last words of a name', () => {
+    expect(readerInitials('Jordan Thiessen')).toBe('JT')
+    expect(readerInitials('ana maria de souza')).toBe('AS')
+  })
+  it('splits an email’s first part at dots, dashes and underscores', () => {
+    expect(readerInitials('jordan.thiessen')).toBe('JT')
+    expect(readerInitials('jordan_thiessen-2')).toBe('J2')
+  })
+  it('gives one letter for one word, and ? for none', () => {
+    expect(readerInitials('jordan')).toBe('J')
+    expect(readerInitials('  ')).toBe('?')
   })
 })

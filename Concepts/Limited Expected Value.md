@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f90ce910e2cf132487fc10b013371b4b70a3edc5c9456ae843ad155e081b45b0
+  content_hash: sha256:d9b0dca9c05bd38f0884762763aeecbd8b2cfa89f6588fa9ecbdd4050426d548
   sources:
     - "Frees & Johnson (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 Policy Limits (X ^ u definition; X = (X-u)+ + X ^ u; Y^L = (X^u) - (X^d)), §3.4.3 Y^L = alpha[(X^u) - (X^d)], piecewise in X, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
     - "SOA Exam FAM-S sample solutions (Oct 2024), Q14 p.7, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
@@ -59,10 +59,13 @@ A loss splits into the part below a point $d$ and the part above it, $X = (X \we
 
 The expected payment on the layer of losses between $d$ and $u$ is $E[X \wedge u] - E[X \wedge d]$. The [[Mean Excess Loss|mean excess loss]] at $d$ is $e(d) = \frac{E[X] - E[X \wedge d]}{S(d)}$. A shortfall below a target $d$ is $(d - X)_+ = d - (X \wedge d)$.
 
-> [!example]- Losses are exponential with mean 1,000. A policy has a deductible of 500 and a limit of 2,000 on the loss. What is the expected payment per loss? {Example}
-> - The payment is the layer of the loss between 500 and 2,000.
-> - $E[X \wedge 500] = 1{,}000\left(1 - e^{-0.5}\right) = 393.47$.
-> - $E[X \wedge 2{,}000] = 864.66$, so the expected payment per loss is $864.66 - 393.47 = 471.19$.
+> [!example]- What is the expected payment per loss? {Example}
+> Losses are exponential with mean 1,000. A policy has a deductible of 500 and a limit of 2,000 on the loss.
+>
+> > [!answer]-
+> > - The payment is the layer of the loss between 500 and 2,000.
+> > - $E[X \wedge 500] = 1{,}000\left(1 - e^{-0.5}\right) = 393.47$.
+> > - $E[X \wedge 2{,}000] = 864.66$, so the expected payment per loss is $864.66 - 393.47 = 471.19$.
 
 ## Increased limits factors
 

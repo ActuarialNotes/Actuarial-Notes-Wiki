@@ -17,10 +17,27 @@ import { PUBLISHER_ORDER, questionPublisher } from './questionPublisher'
 // `"Actuarial Notes"` — `lib/questionPublisher.ts`), the bank's `exam:` label
 // and a sitting's display label (`"Spring 2019"`).
 
-export type QuestionFacet = 'difficulty' | 'type' | 'concept' | 'source' | 'exam' | 'sitting'
+export type QuestionFacet = 'difficulty' | 'type' | 'concept' | 'source' | 'exam' | 'sitting' | 'attempt'
 
-/** Source before Exam before Sitting: each narrows the one after it. */
-export const QUESTION_FACETS: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting']
+/** Source before Exam before Sitting: each narrows the one after it. Attempts is the reader's own record, last. */
+export const QUESTION_FACETS: readonly QuestionFacet[] = ['difficulty', 'type', 'concept', 'source', 'exam', 'sitting', 'attempt']
+
+/**
+ * The reader's attempt history, as the Attempts filter reads it: whether a
+ * question has been answered at all. It lives server-side
+ * (`hooks/useQuestionAttempts`), so a surface without it (a signed-out reader)
+ * passes none and the Attempts filter narrows nothing.
+ */
+export interface AttemptLookup { has(id: string): boolean }
+
+/** The Attempts filter's two values, in the order offered. */
+export const ATTEMPT_VALUES = ['untried', 'tried'] as const
+
+/** Named as the question's dot names it (the app-copy glossary). */
+export const ATTEMPT_LABELS: Readonly<Record<(typeof ATTEMPT_VALUES)[number], string>> = {
+  untried: 'Not attempted',
+  tried: 'Attempted',
+}
 
 export type FacetSelection = Readonly<Record<QuestionFacet, ReadonlySet<string>>>
 
@@ -55,7 +72,7 @@ const TYPE_ORDER = Object.keys(QUESTION_TYPE_LABELS)
 const EXAM_ORDER = Object.keys(EXAM_LABEL_TO_ID)
 
 export function emptyFacets(): FacetSelection {
-  return { difficulty: new Set(), type: new Set(), concept: new Set(), source: new Set(), exam: new Set(), sitting: new Set() }
+  return { difficulty: new Set(), type: new Set(), concept: new Set(), source: new Set(), exam: new Set(), sitting: new Set(), attempt: new Set() }
 }
 
 /** The selection with `value` flipped in or out of `facet`. */
@@ -141,7 +158,7 @@ function sittingOf(q: Question, examNarrowed: boolean): string | null {
 }
 
 /** The values a question has for a facet — several concepts, at most one of the rest. */
-export function questionFacetValues(q: Question, facet: QuestionFacet, examNarrowed = false): string[] {
+export function questionFacetValues(q: Question, facet: QuestionFacet, examNarrowed = false, attempts?: AttemptLookup): string[] {
   switch (facet) {
     case 'difficulty': return [q.difficulty]
     case 'type': return [q.type]
@@ -155,6 +172,9 @@ export function questionFacetValues(q: Question, facet: QuestionFacet, examNarro
       const sitting = sittingOf(q, examNarrowed)
       return sitting ? [sitting] : []
     }
+    case 'attempt':
+      if (!attempts) return []
+      return [attempts.has(q.id) ? 'tried' : 'untried']
   }
 }
 
@@ -163,13 +183,23 @@ export function questionFacetValues(q: Question, facet: QuestionFacet, examNarro
  * how an option's count is taken — and leaving out Exam means counting as if
  * an exam were about to be chosen, so the sitting rule above applies.
  */
-export function matchesFacets(q: Question, selection: FacetSelection, except?: QuestionFacet): boolean {
+export function matchesFacets(
+  q: Question,
+  selection: FacetSelection,
+  except?: QuestionFacet,
+  attempts?: AttemptLookup,
+): boolean {
   const examNarrowed = selection.exam.size > 0 || except === 'exam'
+  // A question shared with a second exam is listed for that exam alone, and
+  // not beside the question it is a copy of.
+  if (q.shared_from && (!examNarrowed || selection.exam.has(q.shared_from))) return false
   return QUESTION_FACETS.every(facet => {
     if (facet === except) return true
     const chosen = selection[facet]
     if (chosen.size === 0) return true
-    return questionFacetValues(q, facet, examNarrowed).some(value => chosen.has(value))
+    // With no history to read, a stored Attempts choice narrows nothing.
+    if (facet === 'attempt' && !attempts) return true
+    return questionFacetValues(q, facet, examNarrowed, attempts).some(value => chosen.has(value))
   })
 }
 
@@ -183,12 +213,18 @@ export function matchesFacets(q: Question, selection: FacetSelection, except?: Q
  * written, concepts A → Z, publishers and
  * exams up the ladder, sittings newest first.
  */
-export function facetOptions(pool: Question[], facet: QuestionFacet, selection: FacetSelection): FacetOption[] {
+export function facetOptions(
+  pool: Question[],
+  facet: QuestionFacet,
+  selection: FacetSelection,
+  attempts?: AttemptLookup,
+): FacetOption[] {
+  if (facet === 'attempt' && !attempts) return []
   const examNarrowed = selection.exam.size > 0
-  const counted = pool.filter(q => matchesFacets(q, selection, facet))
+  const counted = pool.filter(q => matchesFacets(q, selection, facet, attempts))
   const counts = new Map<string, number>()
   for (const q of counted) {
-    for (const value of questionFacetValues(q, facet, examNarrowed)) {
+    for (const value of questionFacetValues(q, facet, examNarrowed, attempts)) {
       counts.set(value, (counts.get(value) ?? 0) + 1)
     }
   }
@@ -218,6 +254,9 @@ export function facetOptions(pool: Question[], facet: QuestionFacet, selection: 
     case 'sitting':
       values = sittingLabels(counted.filter(q => sittingOf(q, examNarrowed) !== null))
       break
+    case 'attempt':
+      values = [...ATTEMPT_VALUES]
+      break
   }
   for (const value of selection[facet]) {
     if (!values.includes(value)) values.push(value)
@@ -228,6 +267,7 @@ export function facetOptions(pool: Question[], facet: QuestionFacet, selection: 
     label: facet === 'exam' ? examFilterLabel(value)
       : facet === 'difficulty' ? value.charAt(0).toUpperCase() + value.slice(1)
       : facet === 'type' ? QUESTION_TYPE_LABELS[value as QuestionType] ?? value
+      : facet === 'attempt' ? ATTEMPT_LABELS[value as keyof typeof ATTEMPT_LABELS] ?? value
       : value,
     count: counts.get(value) ?? 0,
   }))

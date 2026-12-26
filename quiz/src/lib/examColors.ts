@@ -7,16 +7,21 @@
 // each other on the ladder are next to each other on the wheel, and how far
 // round the wheel a card is says how far along the course of study it is.
 //
-// Only *exams* get an accent. The VEE credits, the online courses (DISC), the
-// SOA's projects (FAP, ATPA) and the professionalism courses are requirements
-// rather than rungs of the exam ladder, so `examHue` returns undefined for
-// them and a surface falls back to its neutral treatment.
+// Every exam that can be studied (ready or beta, `lib/examStatus.ts`) has a hue
+// of its own; the test fails on one that doesn't. Off the ladder there are two
+// ways to get one, and neither moves the ladder's own hues:
 //
-// PCPA is the one requirement with a hue. It is sat — an exam and a project —
-// at a fixed point of the ACAS track, after Exam 5 and before Exam 6, and it is
-// the exam the Projects tab colours its briefs by, so it takes the hue halfway
-// between those two rungs (`BETWEEN_RUNGS`). It is placed *between* rungs rather
-// than made one so the ladder's own hues don't move to make room for it.
+//   * **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs, between MAS-II
+//     and Exam 5, and PCPA, between Exam 5 and Exam 6.
+//   * **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through
+//     orange, yellow, green and teal, back round to blue, for ATPA, the SOA's
+//     fellowship exams by practice area, then the CIA's. Their hues are kept
+//     above 360 so that a larger hue still means further along
+//     (`compareExams`); the CSS wraps them.
+//
+// What can't be studied yet and isn't a rung (the VEE credits, the modules, the
+// professionalism courses, the CIA's unfinished exams) has none, so `examHue`
+// returns undefined and a surface falls back to its neutral treatment.
 //
 // ## Using it as an exam's feature colour
 //
@@ -97,20 +102,40 @@ function ladderHues(ladder: readonly Rung[]): Record<string, number> {
 }
 
 /**
- * Requirements sat alongside the ladder at a fixed point of it, and the two
- * rungs either side of that point on their track (`data/tracks.ts` — the test
- * holds the two in step). Each takes the hue halfway between its rungs.
+ * Requirements sat between two rungs of the ladder, in the order the FCAS track
+ * lists them (`data/tracks.ts` — the test holds the two in step). They divide
+ * the hues between their rungs evenly.
  */
-export const BETWEEN_RUNGS: Readonly<Record<string, readonly [string, string]>> = {
-  'CAS-PCPA': ['CAS-5', 'CAS-6'],
+export const BETWEEN_RUNGS: readonly { before: string; keys: readonly string[]; after: string }[] = [
+  { before: 'MAS-II', keys: ['CAS-IA', 'CAS-DA', 'CAS-RM'], after: 'CAS-5' },
+  { before: 'CAS-5', keys: ['CAS-PCPA'], after: 'CAS-6' },
+]
+
+/**
+ * The exams past the end of the ladder and their hues, by practice area in the
+ * order of the SOA's track, so one practice area's exams sit together on the wheel.
+ *
+ * Authored rather than stepped: equal steps of hue look unequal here (ten of
+ * them land on the same green), so these are spaced to look equally far apart
+ * as the tiles are filled. A new exam goes in its area, between its neighbours:
+ * a CIA fellowship exam beside the SOA's courses in the same area.
+ */
+export const PAST_LADDER: Readonly<Record<string, number>> = {
+  'CIA-ACIA-CAPSTONE': 9,
+  ATPA: 11,
+  'FSA-CP311': 18, 'FSA-CP312': 23, 'FSA-CP321': 29, 'FSA-CP341': 35, 'FSA-CP351': 42,
+  'FSA-CFE101': 49, 'FSA-CFE201': 56,
+  'FSA-GH101': 64, 'CIA-F1GB': 68, 'FSA-GH201': 73, 'CIA-F2GB': 78, 'FSA-GH301': 83, 'CIA-F3GB': 89,
+  'FSA-GI101': 95, 'FSA-GI201': 116, 'FSA-GI301': 140, 'FSA-GI302': 152,
+  'CIA-F1ILA': 157, 'FSA-ILA101': 162, 'CIA-F2ILA': 167, 'FSA-ILA201': 172, 'CIA-F3ILA': 176,
+  'FSA-INV101': 181, 'CIA-F1FIE': 184.5, 'FSA-INV201': 188, 'CIA-F2FIE': 191.5,
+  'FSA-RET101': 195, 'CIA-F1RET': 197.5, 'FSA-RET201': 200, 'CIA-F2RET': 202.5, 'FSA-RET301': 205, 'CIA-F3RET': 207.5,
+  'CIA-F1PC': 210, 'CIA-F2PC': 213, 'CIA-F3PC': 217,
 }
 
-function betweenHues(ladder: Readonly<Record<string, number>>): Record<string, number> {
-  const out: Record<string, number> = {}
-  for (const [key, [before, after]] of Object.entries(BETWEEN_RUNGS)) {
-    out[key] = (ladder[before] + ladder[after]) / 2
-  }
-  return out
+/** `keys` spaced evenly between two hues, touching neither. */
+function huesBetween(from: number, keys: readonly string[], to: number): Record<string, number> {
+  return Object.fromEntries(keys.map((key, i) => [key, from + ((to - from) * (i + 1)) / (keys.length + 1)]))
 }
 
 const LADDER_HUES: Readonly<Record<string, number>> = {
@@ -127,38 +152,84 @@ const LADDER_HUES: Readonly<Record<string, number>> = {
  */
 export const EXAM_HUES: Readonly<Record<string, number>> = {
   ...LADDER_HUES,
-  ...betweenHues(LADDER_HUES),
+  ...Object.assign({}, ...BETWEEN_RUNGS.map(b => huesBetween(LADDER_HUES[b.before], b.keys, LADDER_HUES[b.after]))),
+  ...Object.fromEntries(Object.entries(PAST_LADDER).map(([key, hue]) => [key, hue + 360])),
 }
 
-/** The exam's hue in degrees, or undefined for anything that isn't an exam. */
+/** Whether the exam is on the ladder itself, or sat between two of its exams as PCPA is. The DISCs are not. */
+export function isLadderExam(examKey: string): boolean {
+  return examKey in LADDER_HUES || examKey === 'CAS-PCPA'
+}
+
+/**
+ * Sorts exam keys earliest first: up the ladder by hue, then the exams off it.
+ * The ladder comes first so that what an exam on it teaches keeps that exam's
+ * colour when a DISC or a fellowship exam names it too.
+ */
+export function compareExams(a: string, b: string): number {
+  return Number(isLadderExam(b)) - Number(isLadderExam(a))
+    || (EXAM_HUES[a] ?? Infinity) - (EXAM_HUES[b] ?? Infinity)
+    || a.localeCompare(b)
+}
+
+/**
+ * The exam's hue in degrees, or undefined for a requirement with none. Larger
+ * is further along, so an exam past the ladder has one above 360.
+ */
 export function examHue(examKey: string): number | undefined {
   return EXAM_HUES[examKey]
 }
 
+/** WCAG contrast of white on an HSL colour. */
+export function contrastWithWhite(hue: number, saturation: number, lightness: number): number {
+  const l = lightness / 100
+  const a = (saturation / 100) * Math.min(l, 1 - l)
+  const linear = (n: number) => {
+    const k = (n + hue / 30) % 12
+    const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  return 1.05 / (0.2126 * linear(0) + 0.7152 * linear(8) + 0.0722 * linear(4) + 0.05)
+}
+
+/**
+ * The lightness a hue is drawn at. One value does from blue to red; past red
+ * the yellows and greens are far brighter at the same lightness, so theirs
+ * comes down until white reads on them (and they read on white).
+ */
+function lightnessFor(hue: number, saturation: number, lightness: number, contrast: number): number {
+  if (hue <= HUE_END) return lightness
+  let l = lightness
+  while (contrastWithWhite(hue, saturation, l) < contrast) l--
+  return l
+}
+
 /**
  * The exam's accent as a CSS colour, at a given alpha (1 by default).
- * Undefined for a key with no rung on either ladder.
+ * Undefined for a requirement with no hue.
  */
 export function examAccent(examKey: string, alpha = 1): string | undefined {
   const hue = examHue(examKey)
   if (hue === undefined) return undefined
-  const base = `${round(hue)} ${ACCENT_SATURATION}% ${ACCENT_LIGHTNESS}%`
+  const lightness = lightnessFor(hue, ACCENT_SATURATION, ACCENT_LIGHTNESS, 3)
+  const base = `${cssHue(hue)} ${ACCENT_SATURATION}% ${lightness}%`
   return alpha >= 1 ? `hsl(${base})` : `hsl(${base} / ${alpha})`
 }
 
 /**
  * The exam's accent at full strength — saturated and dark enough to be filled
- * behind white text. Undefined for anything that isn't an exam.
+ * behind white text. Undefined for a requirement with no hue.
  */
 export function examAccentVivid(examKey: string): string | undefined {
   const hue = examHue(examKey)
   if (hue === undefined) return undefined
-  return `hsl(${round(hue)} ${VIVID_SATURATION}% ${VIVID_LIGHTNESS}%)`
+  const lightness = lightnessFor(hue, VIVID_SATURATION, VIVID_LIGHTNESS, 4.5)
+  return `hsl(${cssHue(hue)} ${VIVID_SATURATION}% ${lightness}%)`
 }
 
 /**
  * The accent custom properties, to be spread onto the element that
- * scopes an exam. Returns undefined for a non-exam so the caller can spread it
+ * scopes an exam. Returns undefined for a requirement with no hue so the caller can spread it
  * unconditionally and get no vars (and so no accent) rather than a wrong one.
  */
 export function examAccentStyle(examKey: string): CSSProperties | undefined {
@@ -175,6 +246,7 @@ export function examAccentStyle(examKey: string): CSSProperties | undefined {
   } as CSSProperties
 }
 
-function round(n: number): number {
-  return Math.round(n * 10) / 10
+/** To a tenth of a degree, wrapped back onto the wheel. Red stays 360. */
+function cssHue(hue: number): number {
+  return Math.round((hue > HUE_END ? hue - 360 : hue) * 10) / 10
 }

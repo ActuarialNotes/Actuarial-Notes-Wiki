@@ -19,6 +19,9 @@ a little dry, never selling harder than the thing deserves. Short, ordinary word
 not "leverage"); contractions are fine; vary the rhythm, since three sentences of one length
 and shape read as generated; and it is allowed to be modest.
 
+It speaks to the reader directly: "you" is the subject wherever it can be, and "we" is what
+Actuarial Notes did.
+
 The voice never changes. The **tone** moves with what the reader is doing, as Mailchimp's
 and Material's guides set it ([Sources](#sources)):
 
@@ -66,6 +69,18 @@ and Material's guides set it ([Sources](#sources)):
     as most often written in Canada: **practice**, with a *c* as noun and verb (practice,
     practiced, practicing; decided 2026-11-15), and **analyze** (analyze, analyzed,
     analyzing; decided 2026-11-29).
+14. **When you explain a rule, tell the reader what they can do.** Make "you" the subject, not
+    the rule, the score or "it". "You can only go up one level a day" beats "a concept moves up
+    one level a day at most". The same goes for news and status: "You have 30 days until Exam P"
+    beats "Exam P is 30 days away" (the maintainer, 2026-12-22; `docs/communications.md` §4.3).
+15. **Answer first, then the reason.** The title or first sentence is what the reader wanted to
+    know ("Ratemaking can reach Level 2 tomorrow"). A title that repeats their question ("Why
+    Ratemaking won't level up") makes them read on for it.
+16. **One condition a sentence.** Being exact (rule 1) doesn't mean fitting every exception in.
+    Say what is true for this reader now, leave the rest to the page that explains it in full,
+    and link there. Leaving a detail out is fine; getting it wrong isn't.
+17. **Read it aloud.** If you wouldn't say it to a candidate across the desk, rewrite it. Text can
+    pass every row of the table below and still sound like a rulebook.
 
 ## Tells to cut
 
@@ -89,6 +104,8 @@ These patterns make text read as model-written. Check every draft against them.
 | A clever word for a plain fact | "Its twin on the lists", "Vintage", "sorted" | "Also allowed", "Syllabus edition", "done" |
 | Packed fragments | "of 40 · retry 60% of 12" | One fact, with its unit visible |
 | Personification | "This quiz only lives in this browser", "it comes with you" | What is stored, where, and what to do |
+| A rulebook sentence: a rule or a number as the subject, "it" doing the work | "A perfect score gives it enough points for Level 2, but a concept moves up one level a day at most." | "You can only go up one level a day." |
+| Stacked qualifiers | "tomorrow or later", "one level a day at most", "mainly tests … most others on it" | The case this reader is in |
 | A status word on its own | "Beta" | "Beta · Questions and pages are still being added and checked." |
 
 One em dash on a page is not a crime. A page where every other sentence hinges on one is.
@@ -108,6 +125,9 @@ it has, as Wikipedia's editors judge suspected AI text.
 - **Button:** a verb and its object ("Get Pro", "Start the review"). In-world words never sit
   on a button without a plain verb.
 - **Tooltip and aria-label:** a noun phrase. No dash, no list of three, no "click", "hover" or "tap".
+- **Info popup** (what an ⓘ opens): the title is the answer, about this reader's own case; the
+  body is one or two short sentences, the reason and what to do next; the general rules are a
+  link, never a paragraph here.
 - **Success:** what happened, in the past tense. No exclamation mark.
 - **Completion screen:** what happened and what it earned. No praise.
 - **Error:** what went wrong and what to do. Never `err.message` raw, and never a server's

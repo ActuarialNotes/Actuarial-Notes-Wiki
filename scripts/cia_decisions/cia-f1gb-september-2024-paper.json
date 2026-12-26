@@ -1,0 +1,124 @@
+{
+ "1": {
+  "topic": "Disability Income Insurance",
+  "learning_objective": "Product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Disability Income Insurance",
+   "Concepts/Underwriting Risk Classification",
+   "Concepts/Privacy Law"
+  ]
+ },
+ "2": {
+  "topic": "Privacy Law",
+  "learning_objective": "Benefit law and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Privacy Law",
+   "Concepts/OSFI",
+   "Concepts/Canada Pension Plan"
+  ]
+ },
+ "3": {
+  "topic": "Affordable Care Act",
+  "learning_objective": "The U.S. healthcare model",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Affordable Care Act",
+   "Concepts/Health Care System",
+   "Concepts/Group Health Insurance"
+  ]
+ },
+ "4": {
+  "topic": "Dental Benefit",
+  "learning_objective": "Product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Dental Benefit",
+   "Concepts/Dental Fee Guide",
+   "Concepts/Coordination of Benefits",
+   "Concepts/Group Health Insurance"
+  ]
+ },
+ "5": {
+  "topic": "Québec Parental Insurance Plan",
+  "learning_objective": "Public and other benefit programs",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Québec Parental Insurance Plan",
+   "Concepts/Employment Insurance"
+  ]
+ },
+ "6": {
+  "topic": "Workers Compensation Insurance",
+  "learning_objective": "Workers’ compensation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Workers Compensation Insurance",
+   "Concepts/Association of Workers' Compensation Boards of Canada",
+   "Concepts/Disability Management"
+  ]
+ },
+ "7": {
+  "topic": "Pharmacy Benefit",
+  "learning_objective": "Product design",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Pharmacy Benefit",
+   "Concepts/Drug Substitution",
+   "Concepts/Health Care Spending Account"
+  ]
+ },
+ "8": {
+  "topic": "OSFI",
+  "learning_objective": "Insurance company law and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/OSFI",
+   "Concepts/Beneficiary Designation",
+   "Concepts/Insurance Companies Act"
+  ]
+ },
+ "9": {
+  "topic": "Exclusion",
+  "learning_objective": "Benefit law and regulation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Exclusion",
+   "Concepts/Claims Handling",
+   "Concepts/Coordination of Benefits",
+   "Concepts/Court Case"
+  ]
+ },
+ "10": {
+  "topic": "Employee Benefit Plan",
+  "learning_objective": "Product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Employee Benefit Plan",
+   "Concepts/Self-Insurance",
+   "Concepts/Underwriting Risk Classification"
+  ]
+ },
+ "11": {
+  "topic": "Health Care System",
+  "learning_objective": "Other healthcare models",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Health Care System",
+   "Concepts/Provincial Health Plan",
+   "Concepts/Health Care Insurance"
+  ]
+ },
+ "12": {
+  "topic": "National Pharmacare",
+  "learning_objective": "Public and other benefit programs",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/National Pharmacare",
+   "Concepts/Pharmacy Benefit",
+   "Concepts/Provincial Drug Plan",
+   "Concepts/Health Care System"
+  ]
+ }
+}

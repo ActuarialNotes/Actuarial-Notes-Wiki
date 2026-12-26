@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04572b117381c1a21f7ba69f8a0f576430168c72295be2f5c7d8428e66ceb78f
+  content_hash: sha256:2f4c4d139e50ba5a00e9c8339e7fba556428aaec29e1566bd8104f94f7fb9874
   sources:
     - "NIST/SEMATECH e-Handbook of Statistical Methods §7.1.3.1 Critical values and p values: critical values are cut-offs exceeded with probability alpha under H0, bounding the rejection region; rejecting when the statistic exceeds the critical value is analogous to rejecting when the p-value is below alpha, sha256:1de003010ccb462a50f87f25eb777a581442a61423c97e884266d8e89b0ff797 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
     - "NIST/SEMATECH e-Handbook §1.3.5.8 Chi-Square Test for the Variance: T = (N-1)(s/sigma0)^2, upper, lower and two-tailed critical regions with two different chi-square points on N-1 df, sha256:479a6c6d7f68671d8a61d0daa073e5884a428b477d7b0308c50863c7f164d467 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
@@ -42,10 +42,13 @@ For a random sample from a normal distribution, the test statistic for $H_0: \si
 
 Under $H_0$, this statistic has a chi-squared distribution with $n - 1$ degrees of freedom. Against $H_1: \sigma^2 > \sigma_0^2$ the test rejects when $\chi^2 \ge \chi^2_{\alpha,n-1}$, and against $H_1: \sigma^2 < \sigma_0^2$ it rejects when $\chi^2 \le \chi^2_{1-\alpha,n-1}$. The chi-squared distribution is not symmetric, so the two critical values of a two-sided test are not the same distance from the centre.
 
-> [!example]- Claim severities are normal. A sample of 25 claims has sample standard deviation 1,300. Does a test of $H_0: \sigma^2 = 1{,}000^2$ against $H_1: \sigma^2 > 1{,}000^2$ reject $H_0$ at significance level 0.05, and at 0.01? {Example}
-> - The test statistic is $\chi^2 = \frac{24 \times 1{,}300^2}{1{,}000^2} = 40.56$, with 24 degrees of freedom.
-> - At 0.05 the critical value is $\chi^2_{0.05,24} = 36.415$. Because $40.56 > 36.415$, the test rejects $H_0$.
-> - At 0.01 the critical value is $\chi^2_{0.01,24} = 42.980$. Because $40.56 < 42.980$, the test does not reject $H_0$.
+> [!example]- Does a test of $H_0: \sigma^2 = 1{,}000^2$ against $H_1: \sigma^2 > 1{,}000^2$ reject $H_0$ at significance level 0.05, and at 0.01? {Example}
+> Claim severities are normal. A sample of 25 claims has sample standard deviation 1,300.
+>
+> > [!answer]-
+> > - The test statistic is $\chi^2 = \frac{24 \times 1{,}300^2}{1{,}000^2} = 40.56$, with 24 degrees of freedom.
+> > - At 0.05 the critical value is $\chi^2_{0.05,24} = 36.415$. Because $40.56 > 36.415$, the test rejects $H_0$.
+> > - At 0.01 the critical value is $\chi^2_{0.01,24} = 42.980$. Because $40.56 < 42.980$, the test does not reject $H_0$.
 
 ## Critical values for a test on two variances
 
@@ -61,11 +64,14 @@ Under $H_0$, $F$ has an $F$ distribution with $n_1 - 1$ and $n_2 - 1$ degrees of
 
 - $\nu_1 = n_1 - 1$ and $\nu_2 = n_2 - 1$.
 
-> [!example]- Independent normal samples of sizes 6 and 11 are used to test $H_0: \sigma_1^2 = \sigma_2^2$ against $H_1: \sigma_1^2 < \sigma_2^2$ at significance level 0.05. What is the critical value of $S_1^2 / S_2^2$? {Example}
-> - Under $H_0$, $S_1^2 / S_2^2$ has an $F$ distribution with 5 and 10 degrees of freedom.
-> - The alternative is lower-tailed, so the critical value is the lower 0.05 point, $F_{0.95,5,10}$.
-> - With the degrees of freedom reversed, the table gives $F_{0.05,10,5} = 4.735$.
-> - The critical value is $\frac{1}{4.735} = 0.211$, and the test rejects $H_0$ when $S_1^2 / S_2^2 \le 0.211$.
+> [!example]- What is the critical value of $S_1^2 / S_2^2$? {Example}
+> Independent normal samples of sizes 6 and 11 are used to test $H_0: \sigma_1^2 = \sigma_2^2$ against $H_1: \sigma_1^2 < \sigma_2^2$ at significance level 0.05.
+>
+> > [!answer]-
+> > - Under $H_0$, $S_1^2 / S_2^2$ has an $F$ distribution with 5 and 10 degrees of freedom.
+> > - The alternative is lower-tailed, so the critical value is the lower 0.05 point, $F_{0.95,5,10}$.
+> > - With the degrees of freedom reversed, the table gives $F_{0.05,10,5} = 4.735$.
+> > - The critical value is $\frac{1}{4.735} = 0.211$, and the test rejects $H_0$ when $S_1^2 / S_2^2 \le 0.211$.
 
 ## Critical values for a discrete test statistic
 
@@ -75,11 +81,14 @@ When the test statistic is discrete, only certain significance levels are possib
 
 The upper-tail probabilities are added from the largest possible value of $W$ downward until the total would exceed $\alpha$.
 
-> [!example]- In 10 independent trials with success probability $q$, a test of $H_0: q = 0.5$ against $H_1: q > 0.5$ rejects $H_0$ when the number of successes $S$ is at least $k$. What is the smallest $k$ for a significance level of at most 0.05? {Example}
-> - Under $H_0$, $S$ is binomial with 10 trials and $q = 0.5$.
-> - $P(S \ge 10) = 1/1{,}024 = 0.0010$ and $P(S \ge 9) = 11/1{,}024 = 0.0107$.
-> - $P(S \ge 8) = 56/1{,}024 = 0.0547$, which exceeds 0.05.
-> - The smallest critical value is $k = 9$, and the significance level of the test is 0.0107.
+> [!example]- What is the smallest $k$ for a significance level of at most 0.05? {Example}
+> In 10 independent trials with success probability $q$, a test of $H_0: q = 0.5$ against $H_1: q > 0.5$ rejects $H_0$ when the number of successes $S$ is at least $k$.
+>
+> > [!answer]-
+> > - Under $H_0$, $S$ is binomial with 10 trials and $q = 0.5$.
+> > - $P(S \ge 10) = 1/1{,}024 = 0.0010$ and $P(S \ge 9) = 11/1{,}024 = 0.0107$.
+> > - $P(S \ge 8) = 56/1{,}024 = 0.0547$, which exceeds 0.05.
+> > - The smallest critical value is $k = 9$, and the significance level of the test is 0.0107.
 
 > [!trap] Using a two-sided critical value for a one-sided test
 > An upper-tailed $z$ test at significance level 0.05 rejects when $Z \ge z_{0.05} = 1.645$. Using $z_{0.025} = 1.960$, the two-sided value, gives a test whose significance level is 0.025, not 0.05, and whose power is lower.

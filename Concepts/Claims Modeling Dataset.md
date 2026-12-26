@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:163a89c15bb57b1fecb581f0dcae5871cc36fa6429ae62471833610802ce545f
+  content_hash: sha256:2d2331f46475bbe2abd6da2ce4875aa708272dfc1a312c7feef92f5f583e6f30
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2.8 PDF p.35; §4.1 PDF pp.45-46; §4.3.1 PDF p.50; §5.1.3 PDF p.55, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS 2010), ch.3 PDF pp.43, 45 (reopened claims, valuation date), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -39,12 +39,12 @@ A model that scores a claim at first report can only use what is known then: the
 > [!example]- Which of these candidate features may a model scoring claims at first report use? {Example}
 > An analyst proposes these features, all available in the claims data warehouse:
 >
-> - (a) cause of loss coded at first notice;
-> - (b) whether an attorney was involved, taken from the claim's current record;
-> - (c) days from accident to report;
-> - (d) total paid to date;
-> - (e) the policy's liability limit;
-> - (f) the date the claim closed.
+> - (a) cause of loss coded at first notice
+> - (b) whether an attorney was involved, taken from the claim's current record
+> - (c) days from accident to report
+> - (d) total paid to date
+> - (e) the policy's liability limit
+> - (f) the date the claim closed
 >
 > > [!answer]-
 > > - **(a), (c) and (e) may be used.** Each is known when the claim is first reported: the coded cause, the reporting lag, and the policy limit from the policy record.
@@ -66,7 +66,7 @@ Claims of different ages are not comparable at the valuation date: a three-year-
 > | :--- | :--- | ---: | ---: |
 > | C1 | 2022-03-15 | 180,000 | 210,000 |
 > | C2 | 2023-06-01 | 40,000 | 40,000 |
-> | C3 | 2024-02-10 | — | 150,000 |
+> | C3 | 2024-02-10 | Not reached | 150,000 |
 > | C4 | 2023-11-20 | 95,000 | 130,000 |
 >
 > > [!answer]-

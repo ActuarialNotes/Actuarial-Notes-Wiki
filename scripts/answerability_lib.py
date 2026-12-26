@@ -327,12 +327,12 @@ def question_id(text: str) -> str | None:
 
 
 def is_served(text: str) -> bool:
-    """What a quiz can draw (`generate_coverage_report.question_concepts`): not off-syllabus, no open critical."""
+    """What a quiz can draw (`generate_coverage_report.question_concepts`): not off-syllabus, with a solution, no open critical."""
     m = re.match(r"^---\s*\n(.*?)\n---\s*$", text, re.S | re.M)
     if not m:
         return False
     fm = m.group(1)
-    return not (re.search(r"^off_syllabus:\s*true\s*$", fm, re.M)
+    return not (re.search(r"^(?:off_syllabus|no_solution):\s*true\s*$", fm, re.M)
                 or re.search(r"^\s+open_critical:\s*[1-9]", fm, re.M))
 
 

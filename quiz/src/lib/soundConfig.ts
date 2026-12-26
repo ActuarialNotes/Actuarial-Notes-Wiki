@@ -27,7 +27,11 @@
  *   • Nothing plays the same twice (`playVariation`).
  */
 
+import { DESK_RECIPES, type DeskSound } from './soundDesk'
+
 export type SoundEvent =
+  // — the desk's small sounds, one per moment (lib/soundDesk.ts) —
+  | DeskSound
   // — interface —
   /** Generic press: any button, link or menu item. Light — no low body. */
   | 'click'
@@ -39,6 +43,12 @@ export type SoundEvent =
   | 'select'
   /** Ticking an item in a list of choices — a topic, a concept, a question. */
   | 'tick'
+  /** …and unticking it: the tick rubbed out with the pencil's eraser. */
+  | 'untick'
+  /** Ticking a whole group at once (a topic of many questions): the pencil run down a column. */
+  | 'tickAll'
+  /** …and clearing a group or every pick: the eraser swept across the column. */
+  | 'untickAll'
   | 'toggleOn'
   | 'toggleOff'
   /** Moving to a page deeper in: a sheet laid over the one being read. */
@@ -108,9 +118,16 @@ export type SoundEvent =
   | 'shuffle'
   /** A finished card sliding off the deck during "Clear Completed Flashcards". */
   | 'fileAway'
+  /** One question dealt off the deck by Shuffle: one per question drawn. */
+  | 'draw'
   // — reward —
   /** The friendly two-note arpeggio: a right answer, anywhere. */
   | 'correct'
+  /**
+   * A past mistake answered right (Fix mistakes, Fix these N): the old answer
+   * scribbled out in pencil, scritch-scratch, before `correct` marks the new one.
+   */
+  | 'fix'
   /** A card is filed into the study deck (no ceremony — that's `collect`). */
   | 'addToDeck'
   /** A flashcard lands in the deck via the collect ceremony. */
@@ -128,6 +145,21 @@ export type SoundEvent =
    * counter's wheel clicking over. Climbs a rung per point — see `combo`.
    */
   | 'syllabusTick'
+  /**
+   * One tooth of a crank turned as a level square fills on the results (Your
+   * concepts): the pawl snapping over a wooden ratchet. No note.
+   */
+  | 'crank'
+  /**
+   * A level square's new level landing on the results (Your concepts): a
+   * mechanism snapping home. Sharper and louder than the switch latch.
+   */
+  | 'levelClick'
+  /**
+   * One of Today's ticks landing (`hooks/useDoneReveal.ts`): a snap and a
+   * wooden note a rung higher per tick, so a run of them climbs.
+   */
+  | 'checkOff'
   /** Gems / quest rewards paid out. */
   | 'reward'
   /** The daily streak grows. */
@@ -801,6 +833,44 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.045, dur: 0.09, from: 2200, to: 4200, type: 'bandpass', q: 1.4, gain: 0.31, swell: 0.2 },
     ],
   },
+  untick: {
+    // Unticking a row: the tick rubbed out with the eraser on the pencil's
+    // end. Two short rubs, back and forth, lower and duller than the lead,
+    // the second falling as the eraser lifts, so it is heard as the tick
+    // undone. No tone in it, like the tick.
+    gain: 0.6,
+    throttleMs: 30,
+    lowpass: 6000,
+    noise: [
+      { at: 0, dur: 0.035, from: 1700, to: 1400, type: 'bandpass', q: 1.1, gain: 0.24, swell: 0.3 },
+      { at: 0.04, dur: 0.05, from: 1500, to: 1000, type: 'bandpass', q: 1.1, gain: 0.22, swell: 0.3 },
+    ],
+  },
+  tickAll: {
+    // Ticking a group (a topic and every question under it): the pencil run
+    // down a column, three quick marks and the lift off the last, each a
+    // little higher, so it is the tick, several times over.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 9000,
+    noise: [
+      { at: 0, dur: 0.025, from: 2800, to: 2400, type: 'bandpass', q: 1.4, gain: 0.2, swell: 0.2 },
+      { at: 0.04, dur: 0.025, from: 3000, to: 2600, type: 'bandpass', q: 1.4, gain: 0.22, swell: 0.2 },
+      { at: 0.08, dur: 0.025, from: 3200, to: 2800, type: 'bandpass', q: 1.4, gain: 0.24, swell: 0.2 },
+      { at: 0.115, dur: 0.08, from: 2400, to: 4400, type: 'bandpass', q: 1.4, gain: 0.3, swell: 0.2 },
+    ],
+  },
+  untickAll: {
+    // Clearing a group or every pick: the eraser swept down the column, one
+    // long rub that falls and fades, then the crumbs brushed off.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 6000,
+    noise: [
+      { at: 0, dur: 0.14, from: 1800, to: 1000, type: 'bandpass', q: 1, gain: 0.26, swell: 0.4 },
+      { at: 0.15, dur: 0.06, from: 3200, to: 2400, type: 'bandpass', q: 0.8, gain: 0.1, swell: 0.3 },
+    ],
+  },
   toggleOn: {
     // A brass latch, closed: the snap, then the tongue clicking home a note
     // higher. Off is the same latch opened, so its second click falls.
@@ -1190,6 +1260,21 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       { at: 0.16, dur: 0.04, from: 700, type: 'lowpass', gain: 0.3, swell: 0 },
     ],
   },
+  draw: {
+    // One question dealt off the riffled deck onto the quiz card. Shuffle
+    // plays one per question drawn, so the run is as long as the draw: a short
+    // flick of paper and a soft knock, no note (sixty of them would be a tune
+    // that means nothing), and quieter than `deal` because it comes in runs.
+    gain: 0.2,
+    // Unthrottled: the run's own schedule paces it (`lib/drawRun.ts`), and a
+    // dropped play would make the run shorter than the draw.
+    throttleMs: 0,
+    lowpass: 4200,
+    noise: [
+      { at: 0, dur: 0.035, from: 1300, to: 2600, type: 'bandpass', q: 0.9, gain: 0.2, swell: 0.3 },
+      { at: 0.03, dur: 0.015, from: 900, to: 600, type: 'bandpass', q: 2, gain: 0.28, swell: 0 },
+    ],
+  },
   fileAway: {
     // One finished card slid into the tray, during "Clear Completed
     // Flashcards": a slide and a small wooden note, a rung higher per card so
@@ -1234,6 +1319,25 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0.1, 0.22),
     ],
     tones: [...bar(G4, { at: 0.1, dur: 0.4, gain: 0.5 })],
+  },
+  fix: {
+    // A mistake put right: the old answer scribbled out in pencil before the
+    // new one is ticked. Scritch — three quick strokes back and forth, the
+    // lead rising as it is pushed and falling as it is pulled — then scratch,
+    // one longer stroke across the lot. All paper and graphite, no note: the
+    // note is `correct`'s, which follows it (`FIX_LEAD_MS`) and keeps the
+    // run's climb going. Never played for a miss — a mistake is still silent.
+    gain: 0.55,
+    throttleMs: 300,
+    lowpass: 8000,
+    noise: [
+      { at: 0, dur: 0.035, from: 2400, to: 3600, type: 'bandpass', q: 1.5, gain: 0.3, swell: 0.15 },
+      { at: 0.045, dur: 0.035, from: 3600, to: 2300, type: 'bandpass', q: 1.5, gain: 0.27, swell: 0.15 },
+      { at: 0.09, dur: 0.035, from: 2500, to: 3800, type: 'bandpass', q: 1.5, gain: 0.29, swell: 0.15 },
+      // The grain of the paper under the lead: a dry rasp riding the strokes.
+      { at: 0, dur: 0.13, from: 5200, type: 'highpass', gain: 0.07, swell: 0.1 },
+      { at: 0.16, dur: 0.11, from: 3900, to: 1900, type: 'bandpass', q: 1.2, gain: 0.34, swell: 0.25 },
+    ],
   },
   addToDeck: {
     // A card filed into the study deck: the card set down on the pile and one
@@ -1294,6 +1398,25 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
     noise: [mallet(0, 0.24)],
     tones: [...bar(C5, { at: 0, dur: 0.4, gain: 0.5, hold: 0.02 })],
   },
+  checkOff: {
+    // Today's ticks landing, one after another: a box ticked with a crisp
+    // snap, like a wooden checkbox clicking shut. A bright, very short snap
+    // of the catch, a dry knock of the box under it, and a short wooden note
+    // a rung up the pentatonic per tick, so a session's concepts ticking off
+    // are heard as a run that climbs. The climb outlasts the stagger between
+    // ticks (REVEAL_STEP_MS) and is back at its root by the next visit.
+    gain: 0.5,
+    throttleMs: 40,
+    lowpass: 6000,
+    space: 0.12,
+    combo: { steps: [0, 2, 4, 7, 9], resetMs: 1500, bloom: 1.4 },
+    noise: [
+      { at: 0, dur: 0.004, from: 3600, type: 'highpass', gain: 0.34, swell: 0 },
+      { at: 0, dur: 0.022, from: 1600, type: 'bandpass', q: 7, gain: 0.4, swell: 0 },
+      mallet(0.006, 0.22),
+    ],
+    tones: [...bar(G4, { at: 0.008, dur: 0.22, gain: 0.44 })],
+  },
   syllabusTick: {
     // The syllabus counted up on the results, one point at a time: the wheel
     // of a wooden tally counter clicking over. A dry knock of the wheel and a
@@ -1310,6 +1433,36 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
       mallet(0, 0.2),
     ],
     tones: [...bar(C5, { at: 0.004, dur: 0.18, gain: 0.42 })],
+  },
+  crank: {
+    // A level square filling on the results, turned like a crank: each tooth
+    // of a wooden ratchet passing under the pawl, a dry snap and a small
+    // knock, played a tooth at a time on the fill's own curve. No note, and
+    // quieter than the latch that ends a level up.
+    gain: 0.38,
+    throttleMs: 12,
+    lowpass: 7000,
+    noise: [
+      { at: 0, dur: 0.004, from: 3600, type: 'highpass', gain: 0.24, swell: 0 },
+      { at: 0.001, dur: 0.014, from: 1500, type: 'bandpass', q: 5, gain: 0.4, swell: 0 },
+    ],
+  },
+  levelClick: {
+    // The crank's ratchet reaching its stop as a new level lands: a hard
+    // snap with no note. Two strikes close together, the trigger and the
+    // part it releases, each a hard edge (highpass) over a narrow, bright
+    // knock, and a dry low body under the first so a phone speaker still
+    // hears the weight.
+    gain: 0.6,
+    throttleMs: 60,
+    lowpass: 12000,
+    noise: [
+      { at: 0, dur: 0.003, from: 5000, type: 'highpass', gain: 0.55, swell: 0 },
+      { at: 0, dur: 0.012, from: 2400, type: 'bandpass', q: 9, gain: 0.6, swell: 0 },
+      { at: 0.018, dur: 0.002, from: 6000, type: 'highpass', gain: 0.45, swell: 0 },
+      { at: 0.018, dur: 0.01, from: 3200, type: 'bandpass', q: 10, gain: 0.5, swell: 0 },
+    ],
+    tones: [{ at: 0, dur: 0.03, freq: E3, glide: A2, type: 'sine', gain: 0.12, attack: 0.001 }],
   },
   reward: {
     // Gems paid out: glass beads dropped into a dish. Six of them, uneven, in
@@ -1452,6 +1605,9 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
 
   // ---- Quiz Battle --------------------------------------------------------
   ...BATTLE_RECIPES,
+
+  // ---- the desk's small sounds (docs/sound-ideas.md) ----------------------
+  ...DESK_RECIPES,
 }
 
 /**
@@ -1461,6 +1617,12 @@ export const SOUND_RECIPES: Record<SoundEvent, SoundRecipe> = {
  * Anything left out uses the synthesized recipe above.
  */
 export const SOUND_PATHS: Partial<Record<SoundEvent, string>> = {}
+
+/**
+ * How long `fix`'s scribble runs before `correct` lands on it, in ms: the
+ * scratch is a slip of paper, and the right answer is ticked once it is done.
+ */
+export const FIX_LEAD_MS = 250
 
 /** Default master volume (0–1) before the user touches the slider. */
 export const DEFAULT_VOLUME = 0.6

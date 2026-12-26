@@ -78,7 +78,7 @@ export function AttemptOverviewView({
   const back = useBack({ to: '/project', label: 'Projects' })
   usePageLabel(projectCase.title)
   const { tally } = useWordTally(attempt)
-  const overview = attemptOverview(attempt, projectCase.questions, tally)
+  const overview = attemptOverview(attempt, projectCase, tally)
   const action = overviewAction(overview, phase, stepLabel)
   const programme = programmeOf(projectCase.id)
   const left = attempt.deadline !== null ? timeLeft(attempt.deadline, now) : null

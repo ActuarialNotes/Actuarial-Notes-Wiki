@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a9c14fc5063b945a384b419837af6b0ed045e42b5180af8ec4c8c5526fb33bbb
+  content_hash: sha256:ddeae3a334a682e8d78fc1b08885e0228282935d334250bd8afdedcd9815f4a1
   sources:
     - "AF Group / Accident Fund, Premium Audit Process (web page, read 2026-10-10): estimate vs actual exposures and classifications, online/mail/phone/virtual/physical audits, audit noncompliance charge varies by state, sha256:bb3f82a60aebdb65467e3bf0144b0406cce6742e2713a6ea2c3df00b3f096259 — https://accidentfund.com/ph/premium-audit-process"
     - "Fla. Admin. Code R. 69O-189.003(4)(b) and (f) (via Cornell LII), voluntary-market minimum audit requirements, records examined, classification audits, sha256:a361d22c0e135409ed917b6df625d654dda03db24afd8fbd17602e93d6fff80f — https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-69O-189-003"
@@ -57,11 +57,14 @@ Policy year premium is brought to ultimate with premium development factors, rea
 
 Because the final premium follows the audited payroll, an auditable line's premium rises with wage inflation at an unchanged rate. That is its [[Exposure Trend|exposure trend]].
 
-> [!example]- A workers compensation carrier writes one policy a month in 2011, each booked at $\$500{,}000$. Every policy develops upward by 8% at its audit, six months after it expires. What is the Policy Year 2011 premium development factor from 24 to 36 months? {Example}
-> - At December 31, 2012, the six policies written in the first half of 2011 have been audited, and the other six have not.
-> - The premium at 24 months is $6 \times 500{,}000 \times 1.08 + 6 \times 500{,}000 = \$6{,}240{,}000$.
-> - At December 31, 2013, all twelve have been audited, so the premium at 36 months is $12 \times 500{,}000 \times 1.08 = \$6{,}480{,}000$.
-> - The development factor is $6{,}480{,}000/6{,}240{,}000 = 1.0385$.
+> [!example]- What is the Policy Year 2011 premium development factor from 24 to 36 months? {Example}
+> A workers compensation carrier writes one policy a month in 2011, each booked at $\$500{,}000$. Every policy develops upward by 8% at its audit, six months after it expires.
+>
+> > [!answer]-
+> > - At December 31, 2012, the six policies written in the first half of 2011 have been audited, and the other six have not.
+> > - The premium at 24 months is $6 \times 500{,}000 \times 1.08 + 6 \times 500{,}000 = \$6{,}240{,}000$.
+> > - At December 31, 2013, all twelve have been audited, so the premium at 36 months is $12 \times 500{,}000 \times 1.08 = \$6{,}480{,}000$.
+> > - The development factor is $6{,}480{,}000/6{,}240{,}000 = 1.0385$.
 
 > [!trap] Developing the losses but not the premium
 > A policy year loss ratio with ultimate losses over premium still awaiting audits is overstated. In the example, Policy Year 2011's premium at 24 months is $\$6{,}240{,}000$, so its loss ratio is $1.0385$ times what it is on the ultimate $\$6{,}480{,}000$. Develop the premium to ultimate too.

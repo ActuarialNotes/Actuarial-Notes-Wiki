@@ -66,23 +66,25 @@ export function practiceTopic(input: {
   return ''
 }
 
-// ── The quiz card's pills ────────────────────────────────────────────────────
+// ── The quiz card's two buttons ─────────────────────────────────────────────
 
-/** A setting pill's section of the setup sheet. */
-export type PillSection = 'topics' | 'difficulty' | 'sitting'
+/** Which popup a card button opens: the topics, or the rest of the setup. */
+export type PillSection = 'topics' | 'settings'
 
 export interface SettingPill {
-  id: 'topics' | 'levels' | 'timed' | 'reveal'
-  /** What the pill says: the setting's current value. */
+  id: 'topics' | 'settings'
+  /** What the button says: the topics picked, or "Settings". */
   value: string
-  /** The setting's name, for a screen reader: "Topics: All topics". */
+  /** What a screen reader hears: "Topics: All topics", "Settings: All levels, untimed, …". */
   name: string
   section: PillSection
 }
 
 /**
- * The card's four pills, each the current value of one setting (R16): the
- * topics, the difficulty levels, the timer and when the answers show.
+ * The card's two buttons (R16, simplified 2026-12-14): **Topics**, saying the
+ * topics picked, and **Settings**, for the difficulty, the reader's record,
+ * the timer and when the answers show (named in full in its accessible label;
+ * no count on the button, 2026-12-19).
  */
 export function settingPills(input: {
   /** `topicPills`' labels and overflow, or one concept's name. */
@@ -94,16 +96,15 @@ export function settingPills(input: {
   const { topics, levels, timed, revealDuring } = input
   const picked = topics.labels.length + topics.more
   const topicValue = picked === 1 ? topics.labels[0] : `${picked} topics`
+  const levelsValue = difficultySummary(levels)
+  const summary = [
+    levelsValue,
+    timed ? 'timed' : 'untimed',
+    revealDuring ? 'answers as you go' : 'answers at the end',
+  ].join(', ')
   return [
     { id: 'topics', value: topicValue, name: `Topics: ${topicValue}`, section: 'topics' },
-    { id: 'levels', value: difficultySummary(levels), name: `Difficulty: ${difficultySummary(levels)}`, section: 'difficulty' },
-    { id: 'timed', value: timed ? 'Timed' : 'Untimed', name: timed ? 'Timed' : 'Untimed', section: 'sitting' },
-    {
-      id: 'reveal',
-      value: revealDuring ? 'As you go' : 'At the end',
-      name: revealDuring ? 'Answers shown as you go' : 'Answers shown at the end',
-      section: 'sitting',
-    },
+    { id: 'settings', value: 'Settings', name: `Settings: ${summary}`, section: 'settings' },
   ]
 }
 

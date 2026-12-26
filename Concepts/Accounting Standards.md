@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e6c4ef7a74e19e49f7cc7ad605ac6e8b741eb0af6a3058b62aa3906b4391f608
+  content_hash: sha256:34868056ae1e078aba588fcc3b3bd4340578f8cc2dc9cb056dc822df8a741a66
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶20, ¶27, ¶30-38, ¶54 (PDF pp.35-41); SSAP No. 1 ¶7 (PDF p.48); SSAP No. 41 ¶3-6 (PDF pp.266-267); SSAP No. 62R ¶31, ¶77, ¶85 (PDF pp.441-442, 450-451); SSAP No. 65 ¶10-15 (PDF pp.493-494); SSAP No. 6 ¶9 (PDF p.83), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), Ch.1 pp.8-10; p.22; pp.66-67; Ch.22 pp.302-306, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
@@ -49,7 +49,7 @@ GAAP serves investors in a going concern, so it matches costs to the revenue the
 >
 > > [!answer]-
 > > - The overdue premium is a recognition difference. SAP nonadmits the balance, because it is not reliably available to pay claims, and charges it to surplus. GAAP carries it net of an allowance for credit losses, and IFRS 17 folds it into the measurement of the insurance contract itself.
-> > - The commissions are a recognition (timing) difference. SAP expenses acquisition costs as incurred; GAAP defers them as DAC; IFRS 17 nets them in the liability for remaining coverage or, for one-year coverage, may expense them.
+> > - The commissions are a recognition (timing) difference. SAP expenses acquisition costs as incurred. GAAP defers them as DAC. IFRS 17 nets them in the liability for remaining coverage or, for one-year coverage, may expense them.
 > > - The recoverable is a presentation difference. SAP nets it against the loss reserve, with a provision for reinsurance where it is unsecured or overdue. GAAP and IFRS 17 gross it up as an asset.
 > > - The unpaid claims are a measurement difference. SAP and GAAP carry the undiscounted estimate. IFRS 17 discounts and adds a risk adjustment, and the tax return discounts at IRS-prescribed rates and patterns ([[Loss Reserve Discounting]]).
 > > - The surplus notes are a classification difference. SAP counts them as surplus, because interest and principal need the regulator's approval, so they stand behind policyholders like equity. GAAP reports them as debt.

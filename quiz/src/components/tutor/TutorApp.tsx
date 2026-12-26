@@ -20,6 +20,7 @@ import { afterReadingLine, reasonOf, tutorSays, type TutorAct, type TutorLine } 
 import { pickItem } from '@/lib/tutor/scheduler'
 import { elapsedDays, type Confidence } from '@/lib/tutor/memory'
 import { tutorCharacter } from '@/lib/tutor/character'
+import { playSound } from '@/lib/soundEngine'
 
 // The Tutor, running (docs/tutor.md): the reader's own character in the
 // corner — the one they dress in the Gem Shop. Tapped, it says one thing about
@@ -127,6 +128,9 @@ export default function TutorApp() {
     })
     if (!offer) return
     useTutorStore.getState().showBubble(offer)
+    // Speaking unasked: two light taps on the shoulder. `nextOffer` has already
+    // kept the quiet rules, so this sounds only when the bubble is drawn.
+    playSound('shoulderTap')
     trackTutorOffer({ kind: offer.kind, exam: exam.label, response: 'shown' })
     setLeftPage(null)
   }, [tick, leftPage, engine.ready, engine.model, engine.phase, settings.quiet, settings.hidden, quietSurface, panelOpen, bubble, servable, exam.label])
@@ -273,6 +277,16 @@ export default function TutorApp() {
     if (step.reason === 'relearn' && grade === 'correct') setPleased(true)
   }
 
+  // What sits in the same corner (the project Files pane's +) stands clear of
+  // the character while it is drawn.
+  const drawn = place.surface !== 'quiz' && place.surface !== 'battle' && !settings.hidden
+  useEffect(() => {
+    if (!drawn) return
+    const root = document.documentElement
+    root.style.setProperty('--tutor-clear', '4.5rem')
+    return () => { root.style.removeProperty('--tutor-clear') }
+  }, [drawn])
+
   // A quiz or a battle has the whole screen and its own clock: the Tutor isn't there.
   if (place.surface === 'quiz' || place.surface === 'battle') return null
 
@@ -283,7 +297,7 @@ export default function TutorApp() {
         onClick={() => useTutorStore.getState().setSettings({ hidden: false })}
         aria-label="Show the Tutor"
         title="Show the Tutor"
-        className="paper-chrome-tutor tutor-dock fixed right-0 z-[45] flex h-12 w-5 items-center justify-center rounded-l-xl bg-card shadow-md ring-1 ring-border transition-colors hover:bg-accent"
+        className="paper-chrome-tutor tutor-dock fixed right-0 z-[45] flex h-12 w-5 items-center justify-center rounded-l-xl border-[1.5px] border-r-0 border-foreground bg-ground transition-colors hover:bg-foreground/5"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-foreground" aria-hidden="true" />
       </button>
@@ -308,16 +322,16 @@ export default function TutorApp() {
               if (bubble) declineBubble()
               else close()
             }}
-            className="tutor-bubble pointer-events-auto mb-1 w-[min(18rem,calc(100vw-6rem))] space-y-3 rounded-2xl rounded-br-md bg-popover p-4 text-popover-foreground shadow-lg ring-1 ring-border"
+            className="tutor-bubble pointer-events-auto mb-1 w-[min(18rem,calc(100vw-6rem))] space-y-3 rounded-[22px] rounded-br-md border-[1.5px] border-foreground bg-ground p-4 text-foreground"
           >
-            <p className="text-sm leading-relaxed">{line.text}</p>
+            <p className="text-[15px] leading-relaxed">{line.text}</p>
             {(line.act || bubble) && (
               <div className="flex flex-wrap gap-2">
                 {line.act && (
                   <button
                     type="button"
                     onClick={() => doAct(line.act!)}
-                    className="h-9 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-11 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold text-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {line.act.label}
                   </button>
@@ -326,7 +340,7 @@ export default function TutorApp() {
                   <button
                     type="button"
                     onClick={declineBubble}
-                    className="h-9 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-11 rounded-full px-3.5 text-[15px] font-semibold text-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Not now
                   </button>
@@ -342,7 +356,7 @@ export default function TutorApp() {
           aria-expanded={panelOpen}
           aria-label="Tutor"
           title="Tutor"
-          className="pointer-events-auto relative flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-card shadow-lg ring-1 ring-border transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:hover:scale-100"
+          className="pointer-events-auto relative flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full border-[1.5px] border-foreground bg-ground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:hover:scale-100"
         >
           <TutorCharacter avatarUrl={character.avatarUrl} size={44} mood={mood} />
         </button>

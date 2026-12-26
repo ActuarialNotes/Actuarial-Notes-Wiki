@@ -1,19 +1,22 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:7fcd0de3925d628174f0d040ee42bce1a49f908de04d2751b3bc5a65273d000b
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:6cce84ba8257ec4941b39e3dfe1ef88de24063953ac63a5adfbd107fd55ec874
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.3, printed p.37 (PDF p.43): paid claims cumulative/incremental, with or without expenses, net or gross of recoveries; claim counting per claimant/occurrence, reopened claims; verification of the data (four components, no formal audit); default values, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, May 2016), Ch.3 Data Aggregation, printed pp.42-43 (PDF pp.54-55): calendar year paid = all payments in the year, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide (CAS Monograph 4, 2016), §4.1 negative incremental values (modified log link; column sums negative -> shift; model salvage/subrogation separately), §4.4 missing values, §4.5 outliers, §4.6 heteroscedasticity (stratified sampling, hetero-adjustment), §4.7 heteroecthesious data, §4.8 exposure adjustment, PDF pp.28-37, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
-    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.10 'Exploratory data analysis', §10.3.2 outliers (entry error, extreme, discovery; repeat with and without; disclose); zero-coded missing; §10.4 replace unusual values with NA rather than drop the row, sha256:ab13c323616810e786eb9f6298ed5d4b9bc50d1cebfb753d2725f91684553432 — https://r4ds.hadley.nz/EDA.html"
-    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.3 'Data transformation', §3.2.4 distinct()/count() to find duplicates, sha256:7ecfc380d9ba22575657e2e0ea5b16d9a2c7a235f5cfd2a3ad860bf6bbf745de — https://r4ds.hadley.nz/data-transform.html"
-    - "CAS Exam 5 Content Outline, Fall 2026, Domain A task 4 and the reading list (ASOPs 12, 13 and 43 only), PDF pp.2-6, sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-    - "CAS Exam 7 Content Outline, Fall 2026, Shapland listed among the readings, PDF pp.4-5, sha256:be1833c4f35a9344e33b1c48336dca9724d6556890997b3d8715f9de709ca5ed — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf"
-    - "The Institutes, CAS DISC DA – Introduction to Data and Analytics Course Syllabus (© 2023), Course Syllabus, PDF pp.2-3 (topics 1-10 and their lettered sections), sha256:d4d823238bd55da3339a9a1ad682029c9a7aa9d4bcb0c18b319d499a00f6ba16 — https://www.casact.org/sites/default/files/2022-12/DISC_DA.pdf"
+    - "CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
+    - "OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "OSFI, Life Insurance Capital Adequacy Test (2025), chapter 6, sections 6.2.2.1, 6.2.4 and 6.2.5 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-6-insurance-risk"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, operational risk, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "OSFI, Preparation of Actuarial Reports for Defined Benefit Pension Plans, section 2.5 Membership Data, pp. 10-12, sha256:666119c19415cf15724f6cbd8a8ad85ffac2f582a5025f786ba5e8751e6192cc — https://www.osfi-bsif.gc.ca/en/print/pdf/node/1432"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques, ch. 3, printed p. 37, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Shapland, Using the ODP Bootstrap Model, sections 4.1, 4.4, 4.5 and 4.8, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "ASOP No. 23, Data Quality, sections 3.4 and 4.1, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — http://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "R for Data Science (2e), ch. 10, sections 10.3.2 and 10.4, sha256:1edf5006ba82f2930a7b32b68561e4ae7b4461b8ad6de8164a196b340e90a3bd — https://r4ds.hadley.nz/EDA.html"
+    - "R for Data Science (2e), Missing values, sha256:0db025e8dc9fa9f2a9e38fc896f3336b1f055b1064e464c1fc957b477a535aa6 — https://r4ds.hadley.nz/missing-values.html"
+    - "R for Data Science (2e), Joins, sha256:dc4e0029ab4bc98d86d20fa803cd06efbef366d884b5c65175a951dcbea9c0ef — https://r4ds.hadley.nz/joins.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Data Issues.md
@@ -56,11 +59,63 @@ An unusual value may be a data entry error, a genuine extreme value or a real di
 
 ASOP No. 23 permits the use of data with defects after appropriate adjustment, with the adjustments disclosed.
 
-> [!example]- Paid 12-to-24-month factors for five accident years are 1.62, 1.66, 2.945, 1.67 and 1.63. The 2.945 accident year had $\$4{,}000$k paid at 12 months, and a $\$580$k payment in its second year was keyed as $\$5{,}800$k. What is the effect on the average factor? {Example}
-> - The keyed value at 24 months is $4{,}000 \times 2.945 = \$11{,}780$k, and the error is $5{,}800 - 580 = \$5{,}220$k.
-> - The corrected value is $11{,}780 - 5{,}220 = \$6{,}560$k, a factor of $6{,}560/4{,}000 = 1.640$.
-> - The average factor falls from $9.525/5 = 1.905$ to $8.220/5 = 1.644$.
-> - Correcting the record is better than excluding the cell, which would lose a genuine observation.
+> [!example]- What is the effect on the average factor? {Example}
+> Paid 12-to-24-month factors for five accident years are 1.62, 1.66, 2.945, 1.67 and 1.63. The 2.945 accident year had $\$4{,}000$k paid at 12 months, and a $\$580$k payment in its second year was keyed as $\$5{,}800$k.
+>
+> > [!answer]-
+> > - The keyed value at 24 months is $4{,}000 \times 2.945 = \$11{,}780$k, and the error is $5{,}800 - 580 = \$5{,}220$k.
+> > - The corrected value is $11{,}780 - 5{,}220 = \$6{,}560$k, a factor of $6{,}560/4{,}000 = 1.640$.
+> > - The average factor falls from $9.525/5 = 1.905$ to $8.220/5 = 1.644$.
+> > - Correcting the record is better than excluding the cell, which would lose a genuine observation.
+
+## Life insurance data in risk models
+
+An [[Enterprise Risk Management|ERM]] model draws on policy, claim and asset files from across the insurer. For a life insurer's policy file, the CIA's educational note *Use of Models* suggests that the actuary:
+
+1. check that the data meet the model's specification and keep the same format each time
+2. reconcile totals, such as benefits, premiums and number of records, to the financial records
+3. compare the file with earlier periods, including its size
+4. investigate outliers, such as an age of 115, a zero benefit or a zero premium
+5. find out how missing values are filled, and whether they are flagged.
+
+Risk models bring further problems of their own:
+
+- **Few extreme events.** The capital depends on the tail, and the insurer's own data may hold no pandemic or mass lapse. Industry data, scenarios and judgment fill the gap.
+- **Data that doesn't line up.** Correlations between risks need data for the same dates and the same business, and two departments may store them differently.
+- **New risks.** Little data exists on cyber or climate risk. OSFI's Guideline B-15 allows other sources or reasonable proxies where climate data has gaps.
+- **Old experience.** Lapses recorded while interest rates were steady say little about lapses after a sharp rise.
+
+> [!example]- How much does one missing field change this capital figure? {Example}
+> A term insurance block has 100,000 policies of $\$200{,}000$ and 500 policies of $\$2$ million. The insurer keeps $\$500{,}000$ of each large policy and reinsures the rest, but the reinsurance field is blank in the file. Every policy has a probability of death of 0.003. The capital for random fluctuation is 2.7 times the standard deviation of a year's net claims, $\sqrt{\sum q(1-q)b^2}$, where $b$ is the net benefit.
+>
+> > [!answer]-
+> > - With the blank field, the large policies count at $\$2$ million. The standard deviation is $\$4.24$ million and the capital is $\$11.4$ million.
+> > - With the correct $\$500{,}000$, they are $\$3.51$ million and $\$9.5$ million.
+> > - The capital was overstated by 21%, because of 0.5% of the records.
+> > - A comparison of net benefits with the reinsurance records would have found it.
+
+## Pension plan data
+
+A pension plan keeps records for each member over decades, often through several employers and computer systems. CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) lists inaccurate member data on service, salary, hours worked and beneficiaries among a plan's operational risks, with errors in calculating contributions and benefits.
+
+[OSFI's guide](https://www.osfi-bsif.gc.ca/en/print/pdf/node/1432) for the actuarial reports of federal plans makes the actuary responsible for data that are sufficient and reliable. Section 2.5 asks the report for two things:
+
+1. a reconciliation of the members, by category, with those of the last report
+2. the tests done on the accuracy of the data.
+
+It leaves the choice of tests to the actuary. Examples are:
+
+- comparing contributions and pensions paid with the fund's financial statements
+- searching for impossible or unlikely values, such as a date of hire before a date of birth
+- comparing each member's birth date, service and salary with the previous file.
+
+> [!example]- What does a default birth date do to this liability? {Example}
+> A plan with liabilities of $\$230$ million has 60 pensioners with no birth date. The system fills in 1 January 1900. Their pensions average $\$6{,}000$ a year, and an annuity of 1 for pensioners like them is worth 11.5.
+>
+> > [!answer]-
+> > - The model treats them as more than 120 years old and values their pensions at close to zero.
+> > - The missing liability is $60 \times 6{,}000 \times 11.5 = \$4.14$ million, or 1.8% of the total.
+> > - A search for one date that appears many times would find it.
 
 ## Data issues in a bootstrap model
 

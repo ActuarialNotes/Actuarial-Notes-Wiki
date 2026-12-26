@@ -65,6 +65,13 @@
     --answer-incorrect: 4 80% 44%;
     --answer-partial: 32 95% 35%;
     --answer-unanswered: 0 0% 46%;
+    /* Where a project's action stands (Community Projects, lib/teamProjects.ts
+       `StatusTone`): blue under way, amber waiting on a review, green done,
+       red overdue. To do stays ink. */
+    --status-active: 217 85% 45%;
+    --status-review: 32 95% 35%;
+    --status-done: 147 75% 28%;
+    --status-late: 4 80% 44%;
   }
 
   .dark {
@@ -99,6 +106,10 @@
     --answer-incorrect: 4 100% 64%;
     --answer-partial: 39 100% 57%;
     --answer-unanswered: 0 0% 54%;
+    --status-active: 214 95% 66%;
+    --status-review: 39 100% 57%;
+    --status-done: 147 69% 55%;
+    --status-late: 4 100% 64%;
   }
 }
 
@@ -174,6 +185,13 @@
   border-radius: var(--radius);
 }
 
+/* The source-material card is an outlined tile (style guide §13.1): the ring
+   follows its 18px corners. */
+.wiki-link--active.source-card,
+.dark .wiki-link--active.source-card {
+  border-radius: 18px;
+}
+
 /* A concept row under a quiz answer (components/session/AnswerFeedback.tsx):
    ringed like the rows above, keeping its own rounded corners. */
 .wiki-link--active.concept-row-card,
@@ -208,19 +226,35 @@
   scroll-margin-top: 4rem;
   scroll-margin-bottom: 6rem;
 }
-.tts-tok--active {
-  background: hsl(var(--primary) / 0.18);
-  color: hsl(var(--primary));
-  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.18);
-}
-/* A class's board, and the podcast's read-along drawn like it, mark the spoken
-   word in the ink itself, inverted, so it reads from across a room and in
-   daylight (docs/classes.md §11.3). */
-.class-board .tts-tok--active,
-.class-board .tts-tok--active .katex {
+/* The spoken word is marked in the ink itself, inverted (white on black on the
+   light theme, black on white on the dark), in Listen, the podcast's
+   read-along and a class's board alike (docs/classes.md §11.3). */
+.tts-tok--active,
+.tts-tok--active .katex {
   background: hsl(var(--foreground));
   color: hsl(var(--background));
   box-shadow: 0 0 0 3px hsl(var(--foreground));
+}
+/* An equation is filled as one unit, by its .katex alone: the span around it
+   would add a sliver of its own. A display equation is a block as wide as the
+   page, so its fill is cut to its own width; its scroll container would clip
+   the fill's edge, so it takes 4px from its margin (KaTeX's 1em) as padding
+   and nothing on the page moves. */
+.tts-tok--active:has(.katex) {
+  background: none;
+  box-shadow: none;
+}
+.tts-tok--active .katex {
+  border-radius: 3px;
+}
+.tts-tok--active .katex-display {
+  margin-block: calc(1em - 4px);
+  padding-block: 4px calc(0.25rem + 4px);
+}
+.tts-tok--active .katex-display > .katex {
+  width: max-content;
+  min-width: 0;
+  margin-inline: auto;
 }
 /* A sticker unlocked (components/stickers/StickerToast.tsx): the pill drops in
    and the sticker is slapped down onto it. */
@@ -233,6 +267,27 @@
 .sticker-toast { animation: sticker-toast-in 260ms var(--paper-ease, ease) both; }
 .sticker-slap { display: inline-flex; animation: sticker-slap 420ms 120ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
 @media (prefers-reduced-motion: reduce) { .sticker-toast, .sticker-slap { animation: none; } }
+/* A sprint's right answer (pages/Sprint.tsx): the green popup rises over the keypad. */
+@keyframes sprint-right-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sprint-right-in { animation: sprint-right-in 180ms var(--paper-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .sprint-right-in { animation: none; } }
+/* A report waiting for review (FactCheckPanel's Your reports): the bar grows in
+   to the time gone by, then a faint sheen runs along it every few seconds. */
+@keyframes report-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes report-progress-sheen { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(250%); } }
+.report-progress-fill {
+  position: relative; overflow: hidden; transform-origin: left;
+  animation: report-progress-grow 700ms var(--paper-ease, ease) both;
+}
+.report-progress-fill::after {
+  content: ''; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.55), transparent);
+  animation: report-progress-sheen 2.8s 700ms ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .report-progress-fill, .report-progress-fill::after { animation: none; }
+  .report-progress-fill::after { display: none; }
+}
 /* Ami's canvas: a piece arrives as it is said, and the newest is underlined in ink. */
 @keyframes class-canvas-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .class-canvas-in { animation: class-canvas-in 320ms var(--paper-ease, ease) both; }
@@ -266,15 +321,18 @@
   [class*="project-demo-"] { animation: none !important; }
   .project-demo-send { opacity: 0.35; }
 }
-/* Highlight KaTeX equations as a single unit when their token is active.
-   Target .katex directly (inline-block) so background fills the equation area. */
-.tts-tok--active .katex {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.18);
-  border-radius: 2px;
-  padding: 0 2px;
+/* A Community Project's photos (ProjectPhotoReel): each drifts slowly while it is up. */
+@keyframes team-photo-drift {
+  from { transform: scale(1.02) translate3d(-1%, 0.5%, 0); }
+  to { transform: scale(1.12) translate3d(1.5%, -1.5%, 0); }
 }
-
+@keyframes team-photo-credit-in { from { opacity: 0; } to { opacity: 1; } }
+.team-photo-drift { animation: team-photo-drift 16s ease-in-out infinite alternate; will-change: transform; }
+.team-photo-drift-back { animation-direction: alternate-reverse; }
+.team-photo-credit { animation: team-photo-credit-in 600ms ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-drift, .team-photo-credit { animation: none; }
+}
 /* "How do you want to study?": the strategy picture's bars hop when they
    change place and fill in the order they will be studied (StrategyPicture).
    Two copies of each keyframe so swapping the name replays it. */
@@ -509,12 +567,17 @@
 .concept-popup-aside {
   animation: concept-popup-in 260ms var(--paper-ease);
 }
+/* The learning order's sheet over the knowledge graph rises the same way. */
+.kg-sheet-in {
+  animation: concept-popup-in 260ms var(--paper-ease);
+}
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concept-popup-aside {
+  .concept-popup-aside,
+  .kg-sheet-in {
     animation: concept-popup-fade-in 120ms ease-out;
   }
 }
@@ -754,63 +817,6 @@ html:has(.concept-popup-aside[data-focus="true"]) [data-above-reader] {
   --foil-border-width: 1.5px;
 }
 
-/* Designation-credential rainbow foil — ACAS/ASA/FCAS/FSA share one "earned
-   achievement" material (Sidebar profile chip + Store banner preview) instead
-   of a flat colour per designation: the same sky→fuchsia→gold foil ring as
-   collected flashcards, plus a soft glow of the same colours. The rainbow is
-   only ever the edge and its glow — the fill is the page's own background, so
-   the label stays as legible as any other text. The base class is a calm,
-   static ring for persistent chrome (the Sidebar chip); the --hero modifier
-   sets the ring travelling for the Store's purchase-moment preview. */
-.designation-foil {
-  position: relative;
-  isolation: isolate;
-  background: hsl(var(--background));
-  --designation-glow-blur: 5px;
-  --designation-glow-opacity: 0.4;
-}
-.dark .designation-foil {
-  --designation-glow-opacity: 0.55;
-}
-.designation-foil::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  filter: blur(var(--designation-glow-blur));
-  opacity: var(--designation-glow-opacity);
-  pointer-events: none;
-}
-.designation-foil::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(115deg, rgb(56 189 248), rgb(232 121 249), rgb(250 204 21), rgb(56 189 248));
-  background-size: 300% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-.designation-foil--hero {
-  --designation-glow-blur: 12px;
-}
-.designation-foil--hero::before {
-  padding: 1.5px;
-  animation: flashcard-foil-shift 4.5s linear infinite;
-}
-.designation-foil--hero::after {
-  animation: flashcard-foil-shift 4.5s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .designation-foil--hero::before,
-  .designation-foil--hero::after { animation: none; }
-}
 
 /* ── The Gem Shop (pages/GemShop.tsx) ────────────────────────────────────────
    The character on the stage breathes; a thing not yet owned is its shape
@@ -1272,7 +1278,9 @@ summary .katex-display,
   to { stroke-dashoffset: 0; }
 }
 /* A card arriving in the grid, and a square or day filling: grown to its size
-   on the smear, never past it. */
+   on the smear, never past it. The rise must stay under the grid's bottom
+   padding (pb-3, 12px, in ConceptLevelUpCeremony.tsx), or the last row pokes
+   out of the scroll box while it moves. */
 .ceremony-card-in {
   animation: ceremony-card-in var(--paper-duration) var(--paper-ease) both;
 }
@@ -1671,6 +1679,34 @@ summary .katex-display,
   .battle-confetti { display: none; }
 }
 
+/* ── Today's session done ──────────────────────────────────────────────────────
+   Confetti over the whole screen and the check popping into its halo
+   (components/today/SessionCelebration.tsx). Each piece sets its own delay and
+   duration; the fall is the screen's height and a little more. */
+@keyframes today-confetti {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  6%   { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 0px), 105vh) rotate(var(--spin, 540deg)); }
+}
+.today-confetti {
+  animation-name: today-confetti;
+  animation-timing-function: cubic-bezier(0.3, 0.5, 0.45, 1);
+  animation-fill-mode: both;
+}
+@keyframes session-done-pop {
+  0%   { opacity: 0; transform: scale(0.4); }
+  60%  { opacity: 1; transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.session-done-pop {
+  animation: session-done-pop 520ms 80ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-confetti { display: none; }
+  .session-done-pop { animation: none; }
+}
+
 /* ── Concept Craft ────────────────────────────────────────────────────────────
    The board (docs/concept-craft.md). Its floor is a dot grid, drawn here and
    sized and offset from the board's own camera inline, so the dots travel and
@@ -1900,6 +1936,22 @@ summary .katex-display,
   .sim-slider:active::-webkit-slider-thumb { transform: none; }
 }
 
+/* The simple tool's sliders (components/tools/SimpleTool.tsx): a thick bar,
+   filled up to the knob, and a big knob on a 56px row, so a thumb finds it at
+   once on a phone. */
+.sim-slider.sim-slider-thick { height: 56px; }
+.sim-slider.sim-slider-thick::-webkit-slider-runnable-track { height: 14px; }
+.sim-slider.sim-slider-thick::-webkit-slider-thumb {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+  /* Centre the 40px knob on the 14px track. */
+  margin-top: -13px;
+}
+.sim-slider.sim-slider-thick::-moz-range-track,
+.sim-slider.sim-slider-thick::-moz-range-progress { height: 14px; }
+.sim-slider.sim-slider-thick::-moz-range-thumb { width: 32px; height: 32px; border-width: 4px; }
+
 /* The distribution simulator's moments strip: three figures across, whose
    type is sized by the strip's own width (it sits in a page, the reader and the
    full-screen gallery), so a narrow phone shrinks the type before a figure has
@@ -2118,6 +2170,11 @@ summary .katex-display,
 /* The Tutor (docs/tutor.md §9) is chrome the same way: it sits in the corner
    of every page and belongs to none of them. */
 .paper-chrome-tutor { view-transition-name: paper-tutor; }
+/* A question page's foot (‹ Check ›, pages/wiki/WikiQuestion.tsx) is chrome
+   for a step along its paper: the questions slide under it while it stays
+   where the reader's thumb is. Only named for a step, so going into or out of
+   the question still carries the foot with its page. */
+:root:is([data-paper="next"], [data-paper="prev"]) .paper-chrome-foot { view-transition-name: paper-foot; }
 /* A phone's top row is chrome too where it doesn't change: the profile button
    (or a visitor's Sign in) and the exam at the left stand in the same place on
    every page (PlaceTopRow, Learn's search bar), so they stay put while the page
@@ -2135,7 +2192,8 @@ summary .katex-display,
 ::view-transition-group(paper-rail),
 ::view-transition-group(paper-bar),
 ::view-transition-group(paper-resume),
-::view-transition-group(paper-tutor) {
+::view-transition-group(paper-tutor),
+::view-transition-group(paper-foot) {
   z-index: 10;
   animation: none;
 }
@@ -2147,6 +2205,8 @@ summary .katex-display,
 ::view-transition-new(paper-resume),
 ::view-transition-old(paper-tutor),
 ::view-transition-new(paper-tutor),
+::view-transition-old(paper-foot),
+::view-transition-new(paper-foot),
 ::view-transition-old(paper-profile),
 ::view-transition-new(paper-profile),
 ::view-transition-old(paper-search),
@@ -2412,6 +2472,20 @@ summary .katex-display,
 /* The keypad (SheetKeypad) stands in for the grid's toolbar, formula bar and
    sheet tabs. */
 .question-sheet-keypad :is(.fortune-toolbar, .fortune-fx-editor, .luckysheet-sheet-area) { display: none !important; }
+/* On a phone the desktop toolbar (paint format, currency, decimals…) is gone:
+   undo, redo and the number formats are on the keypad and in the footer. Hidden,
+   not unmounted, for the same reason as above. */
+.question-sheet-phone .fortune-toolbar { display: none !important; }
+/* The add-rows control under the last row, cut to one button: "Add 5 more
+   rows" (the count is the Workbook's addRows). Its count field would raise the
+   phone's keyboard, and "Back to the top" is a flick away. */
+.question-sheet-phone .luckysheet-bottom-controll-row { left: 0 !important; }
+.question-sheet-phone .luckysheet-bottom-controll-row :is(input, span) { display: none !important; }
+.question-sheet-phone .luckysheet-bottom-controll-row .fortune-add-row-button:first-child {
+  margin: 6px 0 0 8px; padding: 6px 14px; border: 1px solid #d4d4d4; border-radius: 999px;
+  font-weight: 600; font-size: 15px; color: #111; background: #fff;
+}
+.question-sheet-phone .luckysheet-bottom-controll-row .fortune-add-row-button:first-child::after { content: ' 5 more rows'; white-space: pre; }
 /* A phone zooms in on a field it focuses whose type is under 16px. The grid's
    own cell editor, formula bar and name box are smaller, so a tap into one
    zoomed the page; on a touch screen they are 16px. */
@@ -2472,6 +2546,16 @@ summary .katex-display,
    too little room above; on a phone the panel is a sheet. */
 .tutor-dock {
   bottom: calc(max(var(--concept-split-height, 0px), var(--action-bar-height, 0px), var(--place-bar-height, 0px)) + 1rem);
+}
+/* A pane's + that sits in the bottom corner (the project Files pane) stands to
+   the left of the Tutor while the Tutor is on screen: the Tutor sets
+   --tutor-clear on the root to the room its character takes. On a wide screen
+   the Files pane is a sidebar on the left, nowhere near it. */
+.file-add {
+  right: calc(1rem + var(--tutor-clear, 0px));
+}
+@media (min-width: 1024px) {
+  .file-add { right: 0.75rem; }
 }
 .tutor-panel-frame {
   bottom: 0;
@@ -2737,12 +2821,12 @@ summary .katex-display,
    session row unfolds and pushes what is below it down, and a concept a
    question covers pulses. */
 @keyframes session-intro-fold { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
-.session-intro-fold { display: grid; grid-template-rows: 1fr; animation: session-intro-fold 357ms var(--paper-ease) backwards; }
+.session-intro-fold { display: grid; grid-template-rows: 1fr; animation: session-intro-fold 214ms var(--paper-ease) backwards; }
 .session-intro-fold > * { overflow: hidden; min-height: 0; }
 @keyframes session-intro-deal { from { transform: translateY(-10px) rotate(-3deg) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .session-intro-deal { animation: session-intro-deal 179ms var(--paper-ease) backwards; }
 @keyframes session-intro-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
-.session-intro-pulse { animation: session-intro-pulse 357ms var(--paper-ease); }
+.session-intro-pulse { animation: session-intro-pulse 250ms var(--paper-ease); }
 .session-intro-overflow { mask-image: linear-gradient(transparent, #000 24px); }
 @media (prefers-reduced-motion: reduce) {
   .session-intro-fold, .session-intro-deal, .session-intro-pulse { animation: none; }
@@ -2776,4 +2860,241 @@ summary .katex-display,
   .done-reveal .done-mark,
   .done-reveal .done-strike.line-through { animation: none; }
   .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
+}
+
+/* ── Your concepts, played ───────────────────────────────────────────────
+   The results' Your concepts (pages/Review.tsx, `conceptFillPlan`): each
+   row's square fills from `--fill-from` to `--fill-to` at `--fill-delay`, its
+   gain popping in as it starts; a level up's arrow, new square and tick pop
+   in at `--land-delay`. Waiting (popups still open, or off screen), a row
+   shows where it stood before the quiz. */
+.concept-fill { height: var(--fill-to); }
+.concept-fill-wait .concept-fill { height: var(--fill-from); }
+.concept-fill-wait .concept-fill-gain,
+.concept-fill-wait .concept-fill-land,
+.concept-fill-wait .concept-fill-tick { opacity: 0; transform: scale(0); }
+@keyframes concept-fill {
+  from { height: var(--fill-from); }
+  to { height: var(--fill-to); }
+}
+.concept-fill-play .concept-fill {
+  animation: concept-fill var(--fill-ms, 520ms) var(--fill-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-gain {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-land {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--land-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-tick {
+  animation: done-pop 340ms var(--paper-ease, ease-out) calc(var(--land-delay, 0ms) + var(--tick-after, 140ms)) both;
+}
+
+/* ── Feedback, read ──────────────────────────────────────────────────────
+   The feedback confirmation's mark (components/feedback/ReadMark.tsx): an
+   ink stroke runs along each line of the sheet in turn (`--read-delay`),
+   then the checkmark pops onto its corner. */
+@keyframes read-ink {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.read-mark .read-mark-ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: read-ink 260ms var(--paper-ease, ease-out) var(--read-delay, 0ms) forwards;
+}
+.read-mark .read-mark-check {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--read-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-mark .read-mark-ink { animation: none; stroke-dashoffset: 0; }
+  .read-mark .read-mark-check { animation: none; }
+}
+
+/* ── Fact Check on the page ────────────────────────────────────────────────
+   The article's text marked by its fact-check record (lib/factCheckMarks.ts,
+   components/wiki/FactCheckLayer.tsx): green checked, yellow not checked since
+   it was written, red under an open issue. A highlighter's stroke, so the text
+   reads in its own colour; green the faintest, since the eye should go to what
+   still needs a check. */
+.fact-check-marks .fc-mark {
+  color: inherit;
+  border-radius: 2px;
+  padding: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+}
+.fc-checked { background: rgb(34 197 94 / 0.13); }
+.fc-changed { background: rgb(234 179 8 / 0.38); }
+.fc-issue {
+  background: rgb(239 68 68 / 0.30);
+  text-decoration: underline wavy rgb(239 68 68);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.dark .fc-checked { background: rgb(34 197 94 / 0.16); }
+.dark .fc-changed { background: rgb(234 179 8 / 0.42); }
+.dark .fc-issue { background: rgb(239 68 68 / 0.34); }
+div.fc-mark { display: block; padding: 0.25em 0; }
+.fc-swatch { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 3px; }
+/* One colour picked in the legend: the others go quiet, and the paragraph the
+   arrows are on is outlined. */
+[data-fc-show="checked"] .fc-mark:not(.fc-checked),
+[data-fc-show="changed"] .fc-mark:not(.fc-changed),
+[data-fc-show="issue"] .fc-mark:not(.fc-issue) { background: transparent; text-decoration: none; }
+.fc-current {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 4px;
+  border-radius: 4px;
+  scroll-margin: 6rem;
+}
+tr.fc-current { outline-offset: -2px; }
+
+/* A concept from the exam page in the reader (pages/wiki/WikiExam.tsx): the
+   exam's status line above the page fades with the rest of it. */
+[data-dims-in-focus] { transition: opacity 200ms; }
+:root[data-concept-focus] [data-dims-in-focus] { opacity: 0.3; }
+
+/* Search, while the reader walks its results: every row but the one being
+   read is dimmed (pages/Search.tsx, OPEN_ROW marks that one). */
+.search-reading [data-result] { transition: opacity 180ms var(--paper-ease, ease); }
+.search-reading [data-result]:not([data-search-open]) { opacity: 0.4; }
+.search-reading [data-result]:not([data-search-open]):hover,
+.search-reading [data-result]:not([data-search-open]):focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .search-reading [data-result] { transition: none; } }
+
+/* ── Spotlight (lib/spotlight.ts, hooks/useSpotlight.ts) ─────────────────
+   The block being read at full contrast, the rest at --spotlight-dim, the
+   section heading and a picture above it halfway between. A heading is dimmed
+   by its colour, not its opacity: a pinned heading has a background, and an
+   opacity would let the text under it show through. Scrolling never lifts it.
+   Only `.article-section` wraps blocks: a trap or idea card is a <section> too. */
+.spotlight > *,
+.spotlight > .article-section > * {
+  transition: opacity 220ms var(--paper-ease), color 220ms var(--paper-ease);
+}
+.spotlight > :not(.article-section):not(h1, h2, h3, h4):not([data-spotlight]),
+.spotlight > .article-section > :not(h1, h2, h3, h4):not([data-spotlight]) {
+  opacity: var(--spotlight-dim, 0.16);
+}
+.spotlight > :not(.article-section):not(h1, h2, h3, h4)[data-spotlight='near'],
+.spotlight > .article-section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
+  opacity: min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3));
+}
+.spotlight :is(h1, h2, h3, h4):not([data-spotlight]) {
+  color: hsl(var(--foreground) / var(--spotlight-dim, 0.16));
+}
+.spotlight :is(h1, h2, h3, h4)[data-spotlight='near'] {
+  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight > *,
+  .spotlight > .article-section > * {
+    transition: none;
+  }
+}
+
+/* ── The knowledge graph's analysis, worked out on screen ──
+   (pages/wiki/KnowledgeGraph.tsx, lib/analysisReveal.ts): the working line
+   folds open while the analysis runs and shut when it is done; each step's
+   words rise in; each row of the ranking slides in as it is written and its
+   bar fills. */
+.kg-working {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -0.75rem;
+  transition: grid-template-rows 260ms var(--paper-ease, ease), opacity 200ms ease, margin-top 260ms var(--paper-ease, ease);
+}
+.kg-working-on {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+}
+.kg-working-line {
+  animation: kg-line-in 220ms ease-out both;
+}
+.kg-working-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.kg-working-dots > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: kg-dot 900ms ease-in-out infinite;
+}
+.kg-working-dots > span:nth-child(2) { animation-delay: 150ms; }
+.kg-working-dots > span:nth-child(3) { animation-delay: 300ms; }
+.kg-row-in {
+  animation: kg-row-in 260ms var(--paper-ease, ease-out) both;
+}
+.kg-row-in .kg-bar-fill {
+  animation: kg-bar-fill 480ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes kg-line-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes kg-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes kg-row-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes kg-bar-fill {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kg-working, .kg-working-line, .kg-working-dots > span, .kg-row-in, .kg-row-in .kg-bar-fill {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The resume builder (pages/Resume.tsx): printing shows the sheet alone. */
+@media print {
+  body.printing-resume * { visibility: hidden; }
+  body.printing-resume [data-resume-sheet],
+  body.printing-resume [data-resume-sheet] * { visibility: visible; }
+  body.printing-resume [data-resume-sheet] { position: absolute; inset: 0 auto auto 0; width: 100%; background: #fff; color: #000; }
+}
+
+/* The formula sheet (components/learn/FormulaPrintSheet.tsx): what the Formula
+   sheet page prints, on its own, black on white. On screen it waits off the
+   page one column wide, where its wide formulas are measured and its PDF is
+   read from it (lib/formulaPdf.ts). There a point (`--fp`) is ten, since a
+   browser rounds a rule or a font's height to whole pixels. The columns
+   are on an inner box: on the body itself, Chromium prints one page and drops
+   the rest. */
+.formula-print {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  --fp: 10pt; /* SCREEN_SCALE in lib/formulaPdf.ts */
+  width: calc(58 * 2.834646 * var(--fp));
+  visibility: hidden;
+  color: #000;
+  font-family: Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: calc(8.5 * var(--fp));
+  line-height: 1.3;
+}
+.formula-print-title { display: flex; justify-content: space-between; align-items: baseline; border-bottom: calc(1.2 * var(--fp)) solid #000; padding-bottom: calc(3 * var(--fp)); margin-bottom: calc(7 * var(--fp)); }
+.formula-print-title b { font-size: calc(13 * var(--fp)); }
+.formula-print h2 { font-size: calc(10.5 * var(--fp)); font-weight: 700; border-bottom: calc(0.7 * var(--fp)) solid #000; padding: calc(4 * var(--fp)) 0 calc(2 * var(--fp)); break-after: avoid; }
+.formula-print h2 span { font-weight: 400; white-space: nowrap; }
+.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; margin-top: calc(6 * var(--fp)); break-after: avoid; }
+.formula-print p { margin-top: calc(2 * var(--fp)); break-after: avoid; }
+.formula-print-tex { padding: calc(1.8 * var(--fp)) 0; break-inside: avoid; }
+.formula-print .katex { font-size: 1.05em; }
+@media print {
+  @page formulas { margin: 12mm 12mm 14mm; }
+  body.prints-formula-sheet { background: #fff; }
+  body.prints-formula-sheet > *:not(.formula-print) { display: none !important; }
+  .formula-print { --fp: 1pt; position: static; width: auto; visibility: visible; page: formulas; background: #fff; color-scheme: light; }
+  .formula-print-columns { columns: 3; column-gap: 6mm; column-rule: 0.5pt solid #bbb; }
 }

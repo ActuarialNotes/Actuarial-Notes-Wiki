@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { COMMUNITY_EVENTS } from './communityEvents'
 import { COMMUNITY_PLACES } from './communityPlaces'
@@ -17,6 +19,14 @@ const isHttps = (u: string) => {
 }
 
 describe('community places', () => {
+  it('draws each logo from a local copy that exists', () => {
+    for (const p of COMMUNITY_PLACES) {
+      if (!p.logo) continue
+      expect(p.logo, p.id).toMatch(/^\/[\w/.-]+\.png$/)
+      expect(existsSync(resolve(__dirname, '../../public', p.logo.slice(1))), p.id).toBe(true)
+    }
+  })
+
   it('has unique ids', () => {
     const ids = COMMUNITY_PLACES.map(p => p.id)
     expect(new Set(ids).size).toBe(ids.length)
@@ -37,6 +47,14 @@ describe('community places', () => {
     }
     // An affiliate serves a territory, and says which.
     if (p.kind === 'regional-affiliate') expect(p.covers).toBeTruthy()
+    // A country is for a body with no city of its own.
+    if (p.country) {
+      expect(p.country).toMatch(/^[A-Z]{2}$/)
+      expect(p.location).toBeNull()
+    }
+    for (const fact of [p.audience, p.cost, p.cadence, p.join]) {
+      if (fact !== undefined) expect(fact.trim().length).toBeGreaterThan(1)
+    }
   })
 })
 
@@ -62,5 +80,14 @@ describe('community events', () => {
     // An online-only event has no city; an in-person one has one.
     if (e.virtual) expect(e.location).toBeNull()
     else expect(e.location).not.toBeNull()
+    // Signing up: the page's words, its own link and its own dates.
+    for (const t of [e.time, e.audience, e.cost, e.credits]) if (t !== undefined) expect(t.trim()).not.toBe('')
+    if (e.registration) {
+      expect(e.registration.how.trim()).not.toBe('')
+      if (e.registration.url) expect(isHttps(e.registration.url)).toBe(true)
+      if (e.registration.opens) expect(e.registration.opens).toMatch(DAY)
+      if (e.registration.closes) expect(e.registration.closes).toMatch(DAY)
+      if (e.registration.opens && e.registration.closes) expect(e.registration.closes >= e.registration.opens).toBe(true)
+    }
   })
 })

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:10b83f41c02f8cd81d3abe2767991f9aba1a6d3c1ce5ad98aeb5d21f32bd6c07
+  content_hash: sha256:bd2447e43b78df36c20a597177c40757ba6e0353b74a31ca3b1e4faf737c1ddb
   sources:
     - "Friedland, Reserving for Reinsurance (CAS Study Note — Exam 7), PDF pp.74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -25,11 +25,14 @@ verification:
 
 Equivalently, $\text{Gross} = \text{Net} + \text{Ceded}$. With several covers, the ceded amount is the sum of what each cover pays, applied in the order the covers inure, and the insurer's net loss is the retention plus any share of a layer it keeps plus any loss above the top layer.
 
-> [!example]- An insurer has a per-risk excess of loss treaty covering $\$750{,}000$ excess of $\$250{,}000$, of which the reinsurer takes 90%. A single risk has a gross loss of $\$1{,}200{,}000$. What is the insurer's net loss? {Example}
-> - The layer from $\$250{,}000$ to $\$1{,}000{,}000$ is fully used, $\$750{,}000$ of loss.
-> - The reinsurer pays 90% of it, $0.90 \times 750{,}000 = \$675{,}000$, which is the ceded loss.
-> - The net loss is $1{,}200{,}000 - 675{,}000 = \$525{,}000$.
-> - That is the $\$250{,}000$ retention, the insurer's 10% of the layer, $\$75{,}000$, and the $\$200{,}000$ above the layer.
+> [!example]- What is the insurer's net loss? {Example}
+> An insurer has a per-risk excess of loss treaty covering $\$750{,}000$ excess of $\$250{,}000$, of which the reinsurer takes 90%. A single risk has a gross loss of $\$1{,}200{,}000$.
+>
+> > [!answer]-
+> > - The layer from $\$250{,}000$ to $\$1{,}000{,}000$ is fully used, $\$750{,}000$ of loss.
+> > - The reinsurer pays 90% of it, $0.90 \times 750{,}000 = \$675{,}000$, which is the ceded loss.
+> > - The net loss is $1{,}200{,}000 - 675{,}000 = \$525{,}000$.
+> > - That is the $\$250{,}000$ retention, the insurer's 10% of the layer, $\$75{,}000$, and the $\$200{,}000$ above the layer.
 
 ## Net loss ratio
 
@@ -39,11 +42,14 @@ Net losses belong over net premium, so the net loss ratio is
 
 Under proportional reinsurance, such as a quota share, the same proportion of premium and losses is ceded, so the net loss ratio equals the gross loss ratio.
 
-> [!example]- An insurer earns $\$2{,}000{,}000$ of gross premium and cedes $\$200{,}000$ under an excess of loss treaty. Its gross losses are $\$1{,}300{,}000$, of which $\$150{,}000$ is recovered. What are its gross, ceded and net loss ratios? {Example}
-> - The gross loss ratio is $1{,}300{,}000/2{,}000{,}000 = 65.0\%$.
-> - The ceded loss ratio is $150{,}000/200{,}000 = 75.0\%$.
-> - The net loss ratio is $1{,}150{,}000/1{,}800{,}000 = 63.9\%$.
-> - The net ratio is below the gross because the ceded slice ran worse than the book.
+> [!example]- What are its gross, ceded and net loss ratios? {Example}
+> An insurer earns $\$2{,}000{,}000$ of gross premium and cedes $\$200{,}000$ under an excess of loss treaty. Its gross losses are $\$1{,}300{,}000$, of which $\$150{,}000$ is recovered.
+>
+> > [!answer]-
+> > - The gross loss ratio is $1{,}300{,}000/2{,}000{,}000 = 65.0\%$.
+> > - The ceded loss ratio is $150{,}000/200{,}000 = 75.0\%$.
+> > - The net loss ratio is $1{,}150{,}000/1{,}800{,}000 = 63.9\%$.
+> > - The net ratio is below the gross because the ceded slice ran worse than the book.
 
 ## Reinsurance in ratemaking
 
@@ -54,10 +60,13 @@ Historically, ratemaking for primary insurance was done on a direct basis, witho
 - $\text{Ceded Premium}$ is the cost of the reinsurance.
 - $\text{Expected Recoveries}$ are the expected ceded losses.
 
-> [!example]- A property indication built gross has a projected loss and LAE ratio of 58%, a fixed expense ratio of 6%, variable expenses of 22% and a 5% target profit. The insurer cedes $\$3{,}000{,}000$ of premium against $\$2{,}100{,}000$ of expected recoveries, on $\$40{,}000{,}000$ of gross premium. What is the indicated change with and without the net cost of reinsurance? {Example}
-> - Without it, the indicated change is $(0.58 + 0.06)/(1 - 0.22 - 0.05) - 1 = -12.3\%$.
-> - The net cost of reinsurance is $3{,}000{,}000 - 2{,}100{,}000 = \$900{,}000$, which is $900{,}000/40{,}000{,}000 = 2.25\%$ of premium.
-> - As a fixed expense, it raises the indicated change to $(0.58 + 0.06 + 0.0225)/0.73 - 1 = -9.2\%$.
+> [!example]- What is the indicated change with and without the net cost of reinsurance? {Example}
+> A property indication built gross has a projected loss and LAE ratio of 58%, a fixed expense ratio of 6%, variable expenses of 22% and a 5% target profit. The insurer cedes $\$3{,}000{,}000$ of premium against $\$2{,}100{,}000$ of expected recoveries, on $\$40{,}000{,}000$ of gross premium.
+>
+> > [!answer]-
+> > - Without it, the indicated change is $(0.58 + 0.06)/(1 - 0.22 - 0.05) - 1 = -12.3\%$.
+> > - The net cost of reinsurance is $3{,}000{,}000 - 2{,}100{,}000 = \$900{,}000$, which is $900{,}000/40{,}000{,}000 = 2.25\%$ of premium.
+> > - As a fixed expense, it raises the indicated change to $(0.58 + 0.06 + 0.0225)/0.73 - 1 = -9.2\%$.
 
 ## Net underwriting profit
 
@@ -69,11 +78,14 @@ On a net basis, premium is net of ceded premium, losses are net of recoveries, a
 
 The net underwriting profit is the gross underwriting profit less the net cost of the reinsurance, which here is the ceded premium less the ceding commission and the recoveries.
 
-> [!example]- An insurer writes $\$1{,}000{,}000$ of premium with $\$600{,}000$ of losses and $\$250{,}000$ of expenses. It cedes 30% under a quota share with a 30% ceding commission. What are its gross and net underwriting profits? {Example}
-> - The gross underwriting profit is $1{,}000{,}000 - 600{,}000 - 250{,}000 = \$150{,}000$.
-> - It cedes $\$300{,}000$ of premium and $\$180{,}000$ of losses, and receives $0.30 \times 300{,}000 = \$90{,}000$ of commission.
-> - The net underwriting profit is $700{,}000 - 420{,}000 - 160{,}000 = \$120{,}000$.
-> - The difference, $\$30{,}000$, is the ceded premium less the commission and recoveries, $300{,}000 - 90{,}000 - 180{,}000$.
+> [!example]- What are its gross and net underwriting profits? {Example}
+> An insurer writes $\$1{,}000{,}000$ of premium with $\$600{,}000$ of losses and $\$250{,}000$ of expenses. It cedes 30% under a quota share with a 30% ceding commission.
+>
+> > [!answer]-
+> > - The gross underwriting profit is $1{,}000{,}000 - 600{,}000 - 250{,}000 = \$150{,}000$.
+> > - It cedes $\$300{,}000$ of premium and $\$180{,}000$ of losses, and receives $0.30 \times 300{,}000 = \$90{,}000$ of commission.
+> > - The net underwriting profit is $700{,}000 - 420{,}000 - 160{,}000 = \$120{,}000$.
+> > - The difference, $\$30{,}000$, is the ceded premium less the commission and recoveries, $300{,}000 - 90{,}000 - 180{,}000$.
 
 ## Net unpaid claims
 

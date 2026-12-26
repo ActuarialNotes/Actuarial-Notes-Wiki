@@ -36,8 +36,10 @@ paper not added yet is dimmed and says so.
 no screen for it): the questions the bank holds for the sitting and the time they take at the
 exam's pace; the pass ratio under its own label ("Effective pass rate" is a CAS measure, so an
 SOA sitting only ever shows "Pass rate"); **Last sat**; the examiner's report (or the sample
-set's two PDFs), read in the app; the switches; **Start Practice Exam**. A paper not added yet
-has no Start.
+set's two PDFs), read in the app; the switches; **Start Practice Exam**; and, outlined under it,
+**Browse questions**, which lists the questions Start would sit (on the syllabus, or all of them)
+in the paper's order over the popup, to read or to pick a few to practice (the practice overlay,
+`questionIds` in `stores/practiceOverlay.ts`). A paper not added yet has neither button.
 
 **The last result** (`lib/paperResults.ts`) is written when a quiz launched as a sitting
 (`year=` in its address) is finished in the practice-exam format: how many of its questions were
@@ -134,7 +136,12 @@ sitting row holds its reserving and valuation questions; the valuation ones carr
 not out of their paper. Exam 9's shelf is its own seven Spring papers, **2013 to 2019** —
 casact.org lists none earlier. They are filed in the Exam 9 bank under their own sittings,
 and since today's Exam 9 kept only four of their readings, 149 of their 172 questions are
-`off_syllabus`: the shelf still holds every paper whole. Exam P and Exam FM have
+`off_syllabus`: the shelf still holds every paper whole. A question its publisher released
+without a solution carries `no_solution: true` (the CIA's 2024 papers and May 2025's F3FIE): the
+shelf holds it, the paper's popup says how many have no answer yet, its solution's place says
+*No answer yet*, and it asks for no grade. It is out of the score, the bar's counts, *To fix*, the
+paper's kept result, every mastery and attempt record, and every quiz draw
+(`lib/noSolution.test.ts`). Exam P and Exam FM have
 **no** sittings — the SOA publishes a rolling sample-question set rather than dated papers —
 so they have no shelf: Practice offers **Sample questions**, a popup with the sample set's PDFs.
 

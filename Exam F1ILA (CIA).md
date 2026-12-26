@@ -1,16 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011"
+  source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   sitting: ""
   source_sha256: ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:5ab0330b1e0c653a656c5d80e380ea03c15efd81c60a2cab8d57e14d56a80d1e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2e1ec19c5bd4f5641aab3829542f0964479b4be1f9d8f77cd4bc32c57a659167
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, whole document, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F1ILA (CIA).md
@@ -25,21 +26,19 @@ verification:
 
 > [!question]- About the exam
 >
+> **Aims**
+>
 > The aim of this exam is for candidates to develop the following skills:
 >
 > 1. Understand the main principles and techniques for estimating reserves and claims-related expenses (hereafter referred to simply as “claims”) that are relevant to life insurance.
->
 > 2. Apply these principles and techniques within the context of life insurance.
->
 > 3. Evaluate the considerations involved in selecting a best estimate reserve.
->
 > 4. Understand how estimating reserves links to wider business processes (e.g., business planning, pricing, financial reporting, and capital setting).
->
 > 5. Describe International Financial Reporting Standard 17 - Insurance Contracts (hereafter referred to as IFRS 17) and calculate actuarial values for financial reporting under IFRS 17.
->
 > 6. Create appropriate proposals and recommendations related to reserves and IFRS 17 financial reporting in the life insurance business.
->
 > 7. Evaluate hypothetical scenarios, including using judgment to assess the implications of possible actions.
+>
+> **Format**
 >
 > Exams are administered as an open-book, four-hour exam requiring analysis in the context of a problem and submission of written responses to specific questions. Candidates will complete the exam through the CIA learning management system. The ranges of weights (in parentheses) attached to the examination topics further below apply to most of the administered exams. Candidates should also recognize that questions often cover multiple learning objectives, including communication.
 
@@ -90,7 +89,7 @@ verification:
 >
 > 1. Describe, calculate, and evaluate approaches to allow for various other items in an actuary’s estimation of [[Reserve|reserves]], including: (C5)
 >    - a. Claims-management expenses (including [[Allocated Loss Adjustment Expense|allocated]] and [[Unallocated Loss Adjustment Expenses ULAE|unallocated loss-adjustment expenses]]) and other costs.
->    - b. [[Latent Claim|Latent claims]] and potential claims features that have not manifested in the reported claims data.
+>    - b. [[Latent Liability|Latent claims]] and potential claims features that have not manifested in the reported claims data.
 >    - c. [[IBNR|Late reported claims]] and potential claims features that have not manifested in the reported claims data.
 > 2. Critique [[Margin for Adverse Deviations|margins for adverse deviations]], including their purpose, how they are set, and the financial consequences of setting them inappropriately. (B5)
 > 3. Calculate estimates of [[Reserve|reserves]] for [[Reinsurance|reinsurance]].
@@ -110,18 +109,19 @@ verification:
 >       - ii. Simulation-based.
 >    - d. Evaluate the issues, advantages, and disadvantages of each of the techniques, including sensitivity to assumptions. (C5)
 >    - e. Evaluate the approach to aggregating the results of stochastic estimates of [[Unpaid Claims|unpaid claims]] across multiple lines of business and discuss methods of [[Correlation|correlation]]. (C5)
+>    - *Key concepts:* [[Guaranteed Minimum Death Benefit]], [[Hedging]]
 > 5. Evaluate the results of [[Reserve|reserves]] for adequacy and reasonableness. (D5)
 > 6. Generate alternative estimates of [[Reserve|reserves]] and highlight some of the professional issues in resolving them. (D6)
 > 7. Describe the factors an actuary should consider and the typical diagnostics used in assessing the reasonableness of the results of estimates of [[Unpaid Claims|unpaid claims]]. (D2)
 > 8. Critique the reasonableness of changes in the results of [[Reserve|reserves]] over time by describing the factors an actuary should consider. (D5)
-> 9. Analyze current experience to monitor performance and recommend [[Reserve|reserves]] for [[Interim Valuation|interim valuations]]. (D4)
+> 9. Analyze current experience to monitor performance and recommend [[Reserve|reserves]] for interim valuations. (D4)
 > 10. Communicate an estimate of [[Unpaid Claims|unpaid claims]]:
 >     - a. Describe what is meant by a [[Best-Estimate Reserve|best-estimate reserve]]. (B2)
->     - b. Describe the uses, advantages, and disadvantages of estimating [[Reserve Range|ranges]] of [[Reserve|reserves]] using the following approaches: (B2)
+>     - b. Describe the uses, advantages, and disadvantages of estimating [[Range of Indications|ranges]] of [[Reserve|reserves]] using the following approaches: (B2)
 >        - i. Stochastic models.
->        - ii. [[Scenario Testing|Scenario tests]]; and
+>        - ii. [[Scenario Analysis|Scenario tests]]; and
 >        - iii. Use of alternative sets of assumptions.
->     - c. Understand the issues to be considered when communicating [[Reserve Range|ranges]] in estimates of [[Reserve|reserves]] and uncertainties. (D2)
+>     - c. Understand the issues to be considered when communicating [[Range of Indications|ranges]] in estimates of [[Reserve|reserves]] and uncertainties. (D2)
 > 11. Compare and analyze [[Valuation|valuation]] methods in Canada and the United States. (B4)
 
 > [!example]- IFRS 17 financial reporting {25%}
@@ -159,6 +159,7 @@ verification:
 >
 > 1. Describe and calculate [[Key Financial Measures|financial performance]] measures. (C3)
 > 2. Perform financial analysis by product line and total company. (C4)
+>    - *Key concepts:* [[Key Financial Measures]]
 > 3. Apply methods of [[Business Valuation|valuation]] to business and asset [[Mergers and Acquisitions|acquisitions]] and divestitures, including [[Embedded Value|embedded-value]] methodologies. (C3)
 > 4. Explain and apply methods of [[Capital Management|surplus management]] and financial management. (C3)
 > 5. Describe and apply the principle of creation of value from a [[Financial Economics|financial economics]] perspective. (C3)

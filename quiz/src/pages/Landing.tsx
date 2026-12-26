@@ -2,13 +2,12 @@ import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, type
 import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
-import { EXAM_STATUS_NOTICE } from '@/components/FloatingSearchBar'
-import { Notice } from '@/components/ui/Notice'
+import { ExamStatusBanner } from '@/components/FloatingSearchBar'
 import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useConcepts } from '@/hooks/useConcepts'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useScopedQuestions } from '@/hooks/useAllQuestions'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useDashboardAutostart } from '@/hooks/useDashboardAutostart'
@@ -22,11 +21,17 @@ import { buildPastExamRows, examSourceLabel, PRACTICE_EXAM_LABEL, practiceExamQu
 import { PUBLISHER_ORDER, questionPublisher } from '@/lib/questionPublisher'
 import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
-import { formatPace, paceForExam } from '@/lib/quizTiming'
+import { formatPace, paceForExam, practiceExamSeconds } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
 import {
   conceptLevels,
+  drawIdsAtRandom,
   groupConceptsBySyllabus,
+  keepsTried,
+  TRIED_FILTER_KEY,
+  triedCounts,
+  triedFromStored,
+  type TriedFilter,
   loadSavedConcepts,
   orderConceptsBySyllabus,
   quizExamFor,
@@ -45,6 +50,7 @@ import {
 import {
   papersCountDetail,
   practiceExamDetail,
+  rowDuration,
   settingPills,
   toggleTopic,
   toggleTopicConcept,
@@ -60,11 +66,13 @@ import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { SearchTile } from '@/components/nav/HeaderSearch'
 import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { QuizCard } from '@/components/practice/QuizCard'
+import { questionPreview } from '@/lib/questionPreview'
+import { QuizCard, TriedChoices } from '@/components/practice/QuizCard'
 import { PaperPopup } from '@/components/practice/PaperPopup'
 import {
   DifficultyButtons,
@@ -93,7 +101,7 @@ const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 const RegistrationNudge = lazy(() => import('@/components/RegistrationNudge'))
 
 /** Which popup is open. */
-type Sheet = 'quiz' | 'practice' | 'samples'
+type Sheet = 'topics' | 'settings' | 'practice' | 'samples'
 
 /** Who published an exam's undated questions: "SOA", "SOA, Actuarial Notes". */
 function sourceDetail(questions: readonly Question[]): string {
@@ -124,13 +132,27 @@ export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { progress: examProgress, targetDates } = useExamProgress()
-  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts()
-  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
   const { isPro, loading: subLoading } = useSubscription()
   // Attempt history, for the pools' counts of questions not yet tried.
-  const { byQuestionId: attemptsByQuestionId } = useQuestionAttempts()
+  const { byQuestionId: attemptsByQuestionId, tracked: attemptsTracked } = useQuestionAttempts()
+
+  // All / Not tried / Tried: which questions the card's quiz draws from by the
+  // reader's own record. Attempt history is an account's, so a visitor has
+  // no choice and draws from every question.
+  const [triedChoice, setTriedChoice] = useState<TriedFilter>(() => {
+    try { return triedFromStored(localStorage.getItem(TRIED_FILTER_KEY)) } catch { return 'all' }
+  })
+  const tried: TriedFilter = attemptsTracked ? triedChoice : 'all'
+  const changeTried = (next: TriedFilter) => {
+    setTriedChoice(next)
+    try { localStorage.setItem(TRIED_FILTER_KEY, next) } catch { /* ignore */ }
+  }
+  const keepTried = useMemo(
+    () => (tried === 'all' ? undefined : keepsTried(tried, attemptsByQuestionId)),
+    [tried, attemptsByQuestionId],
+  )
 
   // A link with `mode=mock-exam` (the old Past Papers tab's) goes on to the
   // Past papers screen.
@@ -141,18 +163,20 @@ export default function Landing() {
   const { topic, visiting, focusWithoutBank, hasExams, focusLoading } = useQuizExamScreen()
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
+  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts(topic)
+  // The exam's bank, and those of a concept a link opened the quiz on: a
+  // concept's quiz draws from every exam that tests it.
+  const { questions: allQuestions, loading: questionsLoading } = useScopedQuestions(
+    topic || selectedConcept ? { exam: topic, concept: selectedConcept } : null,
+  )
   // Empty is every topic; `null` is none, after the reader unticks them all.
   const [selectedConcepts, setSelectedConcepts] = useState<string[] | null>([])
   const noTopics = selectedConcepts === null && !selectedConcept
   const [count, setCount] = useState<number>(3)
   const [sheet, setSheet] = useState<Sheet | null>(null)
   const closeSheet = useCallback(() => setSheet(null), [])
-  // Where the quiz's popup opens: the section of the pill that was pressed.
-  const [sheetFocus, setSheetFocus] = useState<PillSection | undefined>()
-  const openQuizSheet = (section: PillSection) => {
-    setSheetFocus(section)
-    setSheet('quiz')
-  }
+  // The card's two buttons each open their own popup.
+  const openQuizSheet = (section: PillSection) => setSheet(section)
 
   // The settings each format remembers apart: the card's quiz, and a whole
   // paper, which is sat as a Practice Exam.
@@ -372,7 +396,7 @@ export default function Landing() {
   const timedPace = topicPace ? formatPace(topicPace) : undefined
 
   // ── The three pools: the card's quiz, a practice exam, the past papers ──
-  const { pool: quizPool, difficultyCounts } = useBuilderPool({
+  const { pool: quizPool, difficultyCounts, beforeKeep: quizPoolEveryRecord } = useBuilderPool({
     questions: allQuestions,
     topic,
     source: 'custom',
@@ -383,7 +407,12 @@ export default function Landing() {
     inLevels,
     attempted: attemptsByQuestionId,
     mode: 'quiz',
+    keep: keepTried,
   })
+  const triedCountsNow = useMemo(
+    () => triedCounts(quizPoolEveryRecord, attemptsByQuestionId),
+    [quizPoolEveryRecord, attemptsByQuestionId],
+  )
   const { pool: practicePool } = useBuilderPool({
     questions: allQuestions,
     topic,
@@ -409,9 +438,10 @@ export default function Landing() {
     return s === null ? null : formatEstimate(s)
   }
   const quizEstimate = estimateFor(quizPool, quizCount)
-  const practiceSeconds = estimateSeconds(practicePool, practiceCount)
+  // The row, its popup and the clock say one time (lib/quizTiming.ts).
+  const practiceSeconds = practiceExamSeconds(practicePool[0]?.exam, practiceCount)
 
-  // The card's four pills: each setting's current value.
+  // The card's two buttons: the topics picked, and Settings.
   const pills = useMemo(
     () => settingPills({
       topics: selectedConcept
@@ -428,12 +458,44 @@ export default function Landing() {
 
   // Each topic's questions under the levels picked, for the popup's counts.
   const examPool = useMemo(
-    () => (topic ? filterQuestions(allQuestions, { exam: topic }).filter(inLevels) : []),
-    [allQuestions, topic, inLevels],
+    () => {
+      if (!topic) return []
+      const pool = filterQuestions(allQuestions, { exam: topic }).filter(inLevels)
+      return keepTried ? pool.filter(keepTried) : pool
+    },
+    [allQuestions, topic, inLevels, keepTried],
   )
   const topicCounts = useMemo(() => topicQuestionCounts(groupedConcepts, examPool), [groupedConcepts, examPool])
 
+  // The **Shuffle** button's draw: the very questions Start will launch, picked
+  // at random from the pool the card describes. Anything that changes the
+  // pool or the count clears it, so Start never launches a draw that no
+  // longer matches what is on screen.
+  const drawKey = [topic, selectedConcept, (selectedConcepts ?? ['∅']).join(','), levelsParam ?? '', tried, quizCount].join('§')
+  const [draw, setDraw] = useState<{ key: string; ids: string[] } | null>(null)
+  const heldDraw = draw && draw.key === drawKey ? draw.ids : null
+  const quizById = useMemo(() => new Map(quizPool.map(q => [q.id, q])), [quizPool])
+  const drawn = useMemo(
+    () => (heldDraw ?? []).flatMap(id => {
+      const q = quizById.get(id)
+      return q ? [{ id, preview: plainPreview(questionPreview(q, '', 110)), difficulty: q.difficulty }] : []
+    }),
+    [heldDraw, quizById],
+  )
+  function shuffleDraw() {
+    if (quizCount === 0) return
+    setDraw({ key: drawKey, ids: drawIdsAtRandom(quizPool, quizCount) })
+  }
+  function launchDraw(ids: string[]) {
+    storeSelectedIds(ids)
+    navigate(quizLaunchUrl({ kind: 'draw', count: ids.length }, quizLaunch))
+  }
+
   function startQuiz() {
+    // A held shuffle is sat as drawn. A pool narrowed by the reader's record
+    // is drawn here, since the quiz page knows nothing of attempts.
+    if (heldDraw && heldDraw.length > 0) return launchDraw(heldDraw)
+    if (keepTried) return launchDraw(drawIdsAtRandom(quizPool, quizCount))
     if (selectedConcept) {
       navigate(quizLaunchUrl({
         kind: 'concept',
@@ -474,6 +536,8 @@ export default function Landing() {
     () => (topic ? filterQuestions(allQuestions, { exam: topic, includeOffSyllabus: true }) : []),
     [allQuestions, topic],
   )
+  // Every question in the bank was published without a solution: nothing to draw a quiz from.
+  const noneAnswered = examBank.length > 0 && examBank.every(q => q.no_solution)
   const status = examStatus(currentExam?.progressKey, currentExam?.examId)
 
   if (hasTopic && initialMode === 'mock-exam' && !searchParams.get('autostart') && pastExamRows.length > 0) {
@@ -576,6 +640,7 @@ export default function Landing() {
             className={TOP_ROW_EDGES}
             desk
           >
+            <SearchTile />
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -585,17 +650,14 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-          </PlaceTopRow>} />
-
-          {status !== 'ready' && (
-            <Notice
-              className="mt-3"
-              icon={EXAM_STATUS_NOTICE[status].icon}
-              title={EXAM_STATUS_NOTICE[status].title}
-            >
-              {EXAM_STATUS_NOTICE[status].line}
-            </Notice>
-          )}
+          </PlaceTopRow>} banner={status !== 'ready' && (
+            // The study guide's line, as it stands there: full width under the
+            // top row, held at the top of the screen as the page scrolls, and
+            // Beta opening what it means over the page.
+            <div data-testid="exam-status-line" className={cn('sticky top-0 z-40 mt-2 bg-ground', TOP_ROW_EDGES, 'max-lg:px-0')}>
+              <ExamStatusBanner status={status} />
+            </div>
+          )} />
 
           {currentExam?.progressKey && (
             <Suspense fallback={null}>
@@ -612,7 +674,9 @@ export default function Landing() {
               onCountChange={handleCountChange}
               onOpen={openQuizSheet}
               onStart={startQuiz}
-              emptyNote={allQuestions.length > 0 ? 'No questions match.' : undefined}
+              onShuffle={shuffleDraw}
+              drawn={heldDraw ? drawn : null}
+              emptyNote={allQuestions.length === 0 ? undefined : noneAnswered ? 'No answers yet. The questions are in Past papers.' : 'No questions match.'}
             />
           </div>
 
@@ -646,19 +710,18 @@ export default function Landing() {
         </div>
       </div>
 
-      {sheet === 'quiz' && (
+      {sheet === 'topics' && (
         <StartPopup
-          title="Your quiz"
+          title="Topics"
           onClose={closeSheet}
           startLabel={`Start ${quizCount} ${questionsWord(quizCount)}`}
           startDisabled={quizCount === 0}
-          emptyNote={noTopics ? undefined : 'No questions match. Pick other topics or levels.'}
+          emptyNote={noTopics ? undefined : 'No questions match. Pick other topics.'}
           onStart={startQuiz}
-          focus={sheetFocus}
         >
           <PopupSection
             section="topics"
-            title="Topics"
+            title="Learning objectives"
             aside={(selectedConcept || selectedConcepts === null || selectedConcepts.length > 0) && (
               <button
                 type="button"
@@ -680,9 +743,26 @@ export default function Landing() {
               onToggleConcept={concept => changeTopics(current => toggleTopicConcept(groupedConcepts, current, concept))}
             />
           </PopupSection>
+        </StartPopup>
+      )}
+
+      {sheet === 'settings' && (
+        <StartPopup
+          title="Settings"
+          onClose={closeSheet}
+          startLabel={`Start ${quizCount} ${questionsWord(quizCount)}`}
+          startDisabled={quizCount === 0}
+          emptyNote={noTopics ? undefined : 'No questions match. Pick other levels.'}
+          onStart={startQuiz}
+        >
           <PopupSection section="difficulty" title="Difficulty">
             <DifficultyButtons levels={difficulties} counts={difficultyCounts} onChange={quizSettings.onDifficultiesChange} />
           </PopupSection>
+          {attemptsTracked && (
+            <PopupSection section="tried" title="Questions">
+              <TriedChoices value={tried} counts={triedCountsNow} onChange={changeTried} />
+            </PopupSection>
+          )}
           <SittingSwitches
             reveal={quizSettings.reveal}
             onRevealChange={quizSettings.onRevealChange}
@@ -699,7 +779,7 @@ export default function Landing() {
         <PaperPopup
           title={PRACTICE_EXAM_LABEL}
           questionCount={practiceCount}
-          duration={practiceSeconds === null ? null : formatEstimate(practiceSeconds).replace('~', '')}
+          duration={practiceSeconds === null ? null : rowDuration(practiceSeconds)}
           note={practiceCount > 0
             ? `Drawn from the whole ${examLabel} bank, in the real paper's shape and mix of difficulty.`
             : 'This exam has no questions to draw a Practice Exam from yet.'}
@@ -715,7 +795,7 @@ export default function Landing() {
         <PaperPopup
           title={examSourceName}
           questionCount={practiceCount}
-          duration={practiceSeconds === null ? null : formatEstimate(practiceSeconds).replace('~', '')}
+          duration={practiceSeconds === null ? null : rowDuration(practiceSeconds)}
           note={`A Practice Exam drawn from the ${examLabel} bank. The published questions and solutions open here to read.`}
           documents={sampleLinks}
           documentSubtitle={examLabel}
@@ -731,3 +811,7 @@ export default function Landing() {
   )
 }
 
+/** A preview line with the vault's markdown escapes taken out, for a one-line list. */
+function plainPreview(text: string): string {
+  return text.replace(/\\[*_]/g, '').replace(/\\([\\[\]`#])/g, '$1')
+}

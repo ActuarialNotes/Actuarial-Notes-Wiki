@@ -22,7 +22,7 @@ import { SheetHandle } from '@/components/ui/SheetHandle'
 import { PopupTitle } from '@/components/ui/Popup'
 import { TickBox } from '@/components/ui/TickBox'
 import { Button } from '@/components/ui/button'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 
 // Matches a raw wiki_link value against a concept name. Handles two formats:
 //   "Concepts/Fund+Accumulation"  (hrefToEntryRef resolves the name directly)
@@ -46,6 +46,8 @@ interface ConceptQuestionsModalProps {
 
 export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: ConceptQuestionsModalProps) {
   const { byQuestionId: attemptsByQuestionId, tracked: attemptsTracked } = useQuestionAttempts()
+  // The Attempts filter reads the history; a signed-out reader has none.
+  const attemptLookup = attemptsTracked ? attemptsByQuestionId : undefined
   const [questions, setQuestions] = useState<Question[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -56,7 +58,7 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
     let cancelled = false
     setLoading(true)
     setError(null)
-    loadParsedQuestions()
+    loadQuestions({ concept: conceptName })
       .then(all => {
         if (cancelled) return
         const filtered = all.filter(q =>
@@ -93,8 +95,8 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
   const navigate = useNavigate()
 
   const visibleQuestions = useMemo(
-    () => questions.filter(q => matchesFacets(q, facets)),
-    [questions, facets],
+    () => questions.filter(q => matchesFacets(q, facets, undefined, attemptLookup)),
+    [questions, facets, attemptLookup],
   )
 
   const filteredOutQuestions = useMemo(() => {
@@ -214,6 +216,7 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
                 selection={facets}
                 onToggle={(facet, value) => setFacets(prev => toggleFacet(prev, facet, value))}
                 omitConcept={conceptName}
+                attempts={attemptLookup}
               />
 
               {/* Toolbar: select-all + count */}

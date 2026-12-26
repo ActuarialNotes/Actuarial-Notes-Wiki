@@ -95,13 +95,16 @@ test.describe('store', () => {
 
   test('filters to what is free, and back', async ({ page }) => {
     await page.goto('/store?exam=FM&aisle=study')
-    await page.getByRole('button', { name: 'Free', exact: true }).click()
+    // The filter row is the one every list carries: Free is the Price filter's first option.
+    await page.getByTestId('store-filters').getByRole('button', { name: /^Price/ }).click()
+    await page.getByTestId('store-filters').getByRole('button', { name: /^Free/ }).click()
     await expect(page).toHaveURL(/free=1/)
     // TIA's FM course is free; ACTEX's manual is not.
     await expect(page.getByTestId('store-item-tia-fm-video')).toBeVisible()
     await expect(page.getByTestId('store-item-actex-fm-manual')).toHaveCount(0)
 
-    await page.getByRole('button', { name: 'Clear' }).click()
+    await page.getByTestId('store-filters').getByRole('button', { name: /^Free/ }).click()
+    await expect(page).not.toHaveURL(/free=1/)
     await expect(page.getByTestId('store-item-actex-fm-manual')).toBeVisible()
   })
 
@@ -133,7 +136,7 @@ test.describe('store', () => {
     // A choice is cleared from its chooser.
     await page.getByTestId('store-kit-step-calculator').click()
     await page.getByTestId('store-kit-chooser').getByRole('button', { name: 'Clear choice' }).click()
-    await expect(page.getByTestId('store-kit-step-calculator')).toContainText('Choose')
+    await expect(page.getByTestId('store-kit-step-calculator')).not.toContainText('BA II Plus')
   })
 
   test('compares a step’s study materials, question by question', async ({ page }) => {

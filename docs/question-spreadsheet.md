@@ -59,17 +59,40 @@ syllabi). Those two banks open the same pane under a profile of their own (below
   keys act on a tap, never on a swipe along it. A formula cell shows its formula in the entry
   line even when it evaluates to an error. Values are entered through Fortune-sheet's own API, so the exam-day rules and
   recalculation apply as if typed. The keyboard button raises the phone’s keyboard for a label (the pane then
-  sits on top of it). The grid's toolbar and formula bar are hidden while the keypad is open.
+  sits on top of it). The grid's toolbar and formula bar are hidden while the keypad is open. Above the
+  functions are **undo and redo** and the **number formats** (General, 0, 0.00, % and $), which apply
+  to the selected cells (`KEYPAD_FORMATS` in `lib/sheetKeypad.ts`); the one the cells share is filled.
+  A figure typed as the question prints them, `$1,200` or `15%`, goes in as a number in that format
+  (`parseCell`, the same reader as the question's tables). ↵ on the last row adds rows.
+- **A phone's sheet is cut to fit** (2026-12-14). The grid's desktop toolbar is hidden on a phone (its
+  undo, redo and number formats are on the keypad, undo and redo in the footer too). The sheet opens
+  with the question's rows and four spare, at least eight (`phoneRowCount`), not a hundred, and the
+  row under the last one is one button, **Add 5 more rows**. A finger on the grid scrolls it, so the
+  selected cells carry a **handle** at their bottom-right corner, dragged to stretch the range
+  (`components/quiz/SelectionHandle.tsx`, `cellAt`). The footer doesn't repeat the cell the formula
+  bar already names.
+- **Copy formula, beside the highlight** (2026-12-24). Highlight a formula and the empty cells after it, on
+  any screen, and a button comes up by the range once the finger or mouse lifts: **Copy formula down** for a
+  column, **Copy formula across** for a row, **Copy formula to all** for a block with only its first cell
+  filled (`fillDirection` in `lib/formulaFill.ts`, `components/quiz/CopyFormulaButton.tsx`). A block whose top row
+  is all formulas copies down; one whose left column is, across. Relative references move and `$` holds them
+  (`shiftFormula`), the number format goes with the formula, and one Undo takes the copy back. It is not
+  offered where the range holds a typed figure, so it never replaces the question's numbers, nor once
+  the cells already hold the copy.
+- **Sum, Average and Count.** A range selected, on any screen, shows what it adds up to in the footer
+  (or above the keypad), as a desktop spreadsheet's status bar does (`selectionStats`).
 - **A second tap edits.** Tapping the selected cell again opens it for editing: in the keypad on a
   phone, in the grid's own editor on a wider touch screen.
 - **No zoom.** A phone zooms in on a field under 16px when it is focused, so the entry line is
   18px and, on a touch screen, the grid's cell editor, formula bar and name box are 16px
   (`index.css`).
-- **The header** is the concept reader's: *Spreadsheet* in its title size, the exam-day rules as a
-  dropdown, then three 44px round buttons. **More** (⋯) holds Pop out or Dock beside the question,
+- **The header** is the concept reader's: *Spreadsheet* in its title size (left out on a phone under
+  400px wide, where there is no room for it), the exam-day rules as a dropdown that says what it is,
+  **Exam rules: Warn**, then three 44px round buttons. **More** (⋯) holds Pop out or Dock beside the question,
   Download as .xlsx and Reset sheet (Reset asks first, inside the menu). **Full screen** spreads the
   sheet over the whole screen, docked or popped, on a phone too, until it is pressed again or Esc;
-  the page reads `data-question-sheet="full"` meanwhile. **Close** is last.
+  the page reads `data-question-sheet="full"` meanwhile. In full screen a strip under the header keeps
+  the question in reach: its points and opening words on one line, the whole question when tapped. **Close** is last.
 - **Pop out.** On a wide screen More's Pop out lifts the sheet into a window of its own,
   over the question, moved by its title bar and sized by its corner, kept on screen
   (`clampWindowRect`). The window's place is remembered. More's Dock beside the question puts it
@@ -77,7 +100,14 @@ syllabi). Those two banks open the same pane under a profile of their own (below
 - **The question's tables, already in.** Every markdown table in the stem and the parts is laid down
   column A under its caption (the bold line the bank writes above it), a blank row between tables,
   numbers as numbers in the format they were printed in: `\$1,709,000` is 1709000 shown as
-  `$1,709,000` (`questionWorkbook` in `lib/questionSheet.ts`). The cells are read off the question
+  `$1,709,000` (`questionWorkbook` in `lib/questionSheet.ts`). A lead-in that names nothing ("Given the
+  following information:") isn't a caption. A cell can't typeset math, so TeX is read out as the
+  symbols it draws, `${}_{10}p_x^{00}$` as ₁₀pₓ⁰⁰ (`plainText` over `latexToText` in
+  `lib/latexText.ts`, which the page descriptions use too), and a figure keeps its printed decimals
+  (6.5690). A heading longer than 16 characters wraps onto more lines
+  rather than widening its column past 130px (`columnWidths`, `rowHeights`). The cells are set in the
+  app's own face: Fortune-sheet drew a cell with no font in Times New Roman, the first of its list,
+  which `lib/sheetFont.ts` replaces with the system face (for the Projects workspace's sheet too). The cells are read off the question
   mechanically, so nothing is retyped. A question with no table opens a blank sheet. **Reset** puts
   the question's tables back after a confirm, as the test driver's Reset does. **Download** saves
   the sheet as `.xlsx`.
@@ -167,6 +197,7 @@ Sources for the Excel profile, read 2026-11-29:
 | The pane: docked / popped, header, grid, footer (lazy chunk) | `quiz/src/components/quiz/QuestionSheet.tsx` |
 | The phone keypad's entry rules: ready / edit, pointing, brackets, values as formulas (pure, tested) | `quiz/src/lib/sheetKeypad.ts` |
 | The phone keypad | `quiz/src/components/quiz/SheetKeypad.tsx` |
+| Copying a formula over a range: when it is offered, and the formulas (pure, tested); its button | `quiz/src/lib/formulaFill.ts`, `quiz/src/components/quiz/CopyFormulaButton.tsx` |
 | Touch scrolling, and touches kept off the page (pure maths tested) | `quiz/src/hooks/useSheetTouchScroll.ts`, `quiz/src/lib/touchScroll.ts` |
 | A formula's references and their colours, and its text out of Fortune-sheet's HTML (pure, tested) | `quiz/src/lib/formulaRefs.ts` |
 | The references outlined on the grid | `quiz/src/components/quiz/FormulaRefBoxes.tsx` |

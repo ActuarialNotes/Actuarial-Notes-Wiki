@@ -2,7 +2,8 @@
 // the keys done now, in the order they should tick; it hands back each new
 // one's place in the run. A key keeps its place for the life of the page, so
 // the class that plays its animation stays on and the tick plays once. Each
-// mark is heard as it lands: the pencil `tick` (docs/sound-design.md).
+// mark is heard as it lands: the pencil `tick`, a concept's line the
+// ruler's `strikeThrough` (docs/sound-design.md).
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { newlyDone, revealDelay, REVEAL_LAND_MS, seenFor, withSeen } from '@/lib/doneReveal'
@@ -40,8 +41,13 @@ export function useDoneReveal(scope: string | null, day: string, done: readonly 
     try { localStorage.setItem(KEY, JSON.stringify(withSeen(store, scope, fresh))) } catch { /* private window */ }
     const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!still) {
-      fresh.forEach((_, i) => {
-        timers.current.push(window.setTimeout(() => playSound('tick'), revealDelay(i) + REVEAL_LAND_MS))
+      fresh.forEach((key, i) => {
+        // A concept's line is struck through as its mark pops in: the ruler
+        // stroke under it, then the tick (`step:concept` keys; the card's
+        // check and today's circle are ticks alone).
+        if (key.includes(':')) timers.current.push(window.setTimeout(() => playSound('strikeThrough'), revealDelay(i)))
+        // The session's own key draws no mark: the celebration's bell is its sound.
+        if (key !== 'session') timers.current.push(window.setTimeout(() => playSound('checkOff'), revealDelay(i) + REVEAL_LAND_MS))
       })
     }
     setReveal(prev => {

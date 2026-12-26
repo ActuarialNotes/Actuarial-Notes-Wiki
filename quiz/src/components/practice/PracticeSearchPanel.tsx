@@ -17,6 +17,7 @@ import {
   PRACTICE_LIMIT,
   attemptDot,
   drawIds,
+  drawable,
   matchQuestions,
   pickedIds,
   practiceCount,
@@ -25,10 +26,11 @@ import {
 import type { Question } from '@/lib/parser'
 import { QUESTION_FACETS, emptyFacets, toggleFacet, type FacetSelection, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { practiseQuery, practisedSet } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { useFlipList } from '@/hooks/useFlipList'
 
-const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting']
+const FACETS_SHOWN: readonly QuestionFacet[] = ['exam', 'difficulty', 'type', 'source', 'sitting', 'attempt']
 
 /** The filters as they were left , or the exam the page shows. */
 function startingFacets(exam: string, stored: Record<string, string[]> | undefined): FacetSelection {
@@ -42,7 +44,7 @@ function startingFacets(exam: string, stored: Record<string, string[]> | undefin
   return exam ? toggleFacet(emptyFacets(), 'exam', exam) : emptyFacets()
 }
 
-export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN, onStart }: {
+export default function PracticeSearchPanel({ query: typed, exam, questions, initialFacets, onFacets, facetsShown = FACETS_SHOWN, practise = true, onStart }: {
   query: string
   exam: string
   questions: Question[]
@@ -52,12 +54,19 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   onFacets?: (facets: Record<string, string[]>) => void
   /** The filters drawn, when not the usual ones (a concept's practice adds Concepts). */
   facetsShown?: readonly QuestionFacet[]
+  /**
+   * Whether the concepts filtered on are being practised, each taking a full
+   * point (a concept's Practice), or only narrow the list (an objective's).
+   */
+  practise?: boolean
   /** Told when a quiz is started, before the page changes (an overlay closes). */
   onStart?: () => void
 }) {
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
   const { byQuestionId: attempts, tracked } = useQuestionAttempts()
+  // The Attempts filter reads the history; a signed-out reader has none.
+  const attemptLookup = tracked ? attempts : undefined
   // The field is drawn at once; the results follow when the browser has a moment.
   const query = useDeferredValue(typed)
 
@@ -69,6 +78,11 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
     // `facetKey` is the filters' content.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [facetKey, onFacets])
+
+  // Filtered on concepts (a concept's Practice), each row says what a right
+  // answer gives them, as the quiz started here counts it.
+  const pointConcepts = useMemo(() => (practise ? [...facets.concept] : []), [practise, facets.concept])
+  const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
 
   const pool = useMemo(() => matchQuestions(questions, query), [questions, query])
   // The questions that stay through a change of query or filter slide to their new places.
@@ -82,8 +96,9 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
       focus: exam ? { examId: '', bank: exam, resourceLabel: '' } : null,
       facets,
       matched: pool,
+      attempts: attemptLookup,
     }).questions,
-    [query, questions, exam, facets, pool],
+    [query, questions, exam, facets, pool, attemptLookup],
   )
   const paged = usePagedList(results, `practice-search:${query}:${facetKey}`)
 
@@ -94,7 +109,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results, picked), [results, picked])
-  const found = results.length
+  const found = drawable(results).length
   const count = practiceCount(chosenCount, found)
   const togglePick = useCallback((id: string) => {
     setPicked(prev => {
@@ -121,7 +136,9 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
         timed: quizSettings.timed,
       },
     )
-    navigate(`${url}&run=${Date.now().toString(36)}`)
+    // The concepts filtered on are the ones being practised: each takes a full
+    // point from every question tagged with it (lib/masteryCredit.ts).
+    navigate(`${url}${practiseQuery(pointConcepts)}&run=${Date.now().toString(36)}`)
   }
 
   return (
@@ -132,6 +149,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
           selection={facets}
           onToggle={(facet, value) => setFacets(prev => toggleFacet(prev, facet, value))}
           facets={facetsShown}
+          attempts={attemptLookup}
         />
       </div>
 
@@ -153,6 +171,8 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
                   dot={tracked ? attemptDot(attempts.get(r.question.id)) : null}
                   picked={picked.has(r.question.id)}
                   onTogglePick={togglePick}
+                  pointConcepts={pointConcepts}
+                  practised={practised}
                 />
               ))}
             </ul>
@@ -167,12 +187,13 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
             <>
               <button
                 type="button"
+                data-sound="untickAll"
                 onClick={() => setPicked(new Set())}
                 className={cn('h-[58px] shrink-0 rounded-full border-[1.5px] border-foreground px-5 text-base font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
               >
                 Clear
               </button>
-              <Button size="main" data-sound="begin" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
+              <Button size="main" data-sound="cardsBanded" onClick={() => startPractice(pickedList)} className="min-w-0 flex-1 rounded-full">
                 <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                 <span className="truncate">Practice {pickedList.length} picked</span>
               </Button>
@@ -182,7 +203,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
               {found > 1 && (
                 <PracticeCount count={count} most={Math.min(found, PRACTICE_LIMIT)} onChange={setChosenCount} />
               )}
-              <Button size="main" data-sound="begin" onClick={() => startPractice(drawIds(results, count))} className="min-w-0 flex-1 rounded-full">
+              <Button size="main" data-sound={count < found ? 'diceDraw' : 'begin'} onClick={() => startPractice(drawIds(results, count))} className="min-w-0 flex-1 rounded-full">
                 <Play className="h-[18px] w-[18px] shrink-0 fill-current" aria-hidden="true" />
                 <span className="truncate">
                   {found === 1

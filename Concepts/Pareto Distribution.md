@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:140b059acbfc0639b715f74e29cc523dc61152b010f7aed6394dbc73cf4f5b22
+  content_hash: sha256:bccf643a142caa4807dc2a99bcda916cb6126b0f0eb30db2f22cf8a97244bf61
   sources:
     - "CAS Exam MAS-I Tables, Appendix A.2.4.1 Pareto (alpha, theta): f(x) = alpha theta^alpha/(x+theta)^(alpha+1), F(x) = 1 - (theta/(x+theta))^alpha, E[X^k] general (-1<k<alpha) and integer-k forms, E[X^x] = theta/(alpha-1)[1 - (theta/(x+theta))^(alpha-1)] for alpha != 1 and -theta ln(theta/(x+theta)) for alpha = 1, mode 0, PDF p.10, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch 3 'Modeling Loss Severity': §3.2.2 Pareto Distribution (pdf eq. 3.1, CDF, k-th moment exists iff alpha > k, integer-k moment, mean theta/(alpha-1) for alpha>1, variance alpha theta^2/((alpha-1)^2(alpha-2)) for alpha>2, decreasing hazard) and §3.4.1 Policy Deductibles (if X is Pareto(alpha, theta) then Y^P is Pareto(alpha, theta + d)), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -65,10 +65,13 @@ Given $X > d$, the excess $X - d$ has survival function $S(y + d)/S(d)$. For the
 
 The mean excess loss increases in a straight line as $d$ increases.
 
-> [!example]- Losses follow a Pareto distribution with $\alpha = 3$ and $\theta = 2{,}000$. A policy has an ordinary deductible of 1,000. What is the expected payment per payment, and what is the probability that a payment exceeds 1,000? {Example}
-> - The payment per payment is Pareto with $\alpha = 3$ and scale $2{,}000 + 1{,}000 = 3{,}000$.
-> - The expected payment per payment is $e(1{,}000) = \frac{3{,}000}{2} = 1{,}500$.
-> - The probability that a payment exceeds 1,000 is $\left(\frac{3{,}000}{4{,}000}\right)^3 = 0.4219$.
+> [!example]- What is the expected payment per payment, and what is the probability that a payment exceeds 1,000? {Example}
+> Losses follow a Pareto distribution with $\alpha = 3$ and $\theta = 2{,}000$. A policy has an ordinary deductible of 1,000.
+>
+> > [!answer]-
+> > - The payment per payment is Pareto with $\alpha = 3$ and scale $2{,}000 + 1{,}000 = 3{,}000$.
+> > - The expected payment per payment is $e(1{,}000) = \frac{3{,}000}{2} = 1{,}500$.
+> > - The probability that a payment exceeds 1,000 is $\left(\frac{3{,}000}{4{,}000}\right)^3 = 0.4219$.
 
 ## Single-parameter Pareto distribution
 

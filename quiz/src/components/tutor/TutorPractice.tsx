@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { ANSWER_SOLID } from '@/lib/answerState'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { MarkdownText, READING_MD_CLASS } from '@/components/MarkdownText'
 import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
 import { SelfGradeButtons } from '@/components/SelfGradeButtons'
@@ -11,6 +14,7 @@ import { PART_KIND_LABEL, type TutorItem } from '@/lib/tutor/items'
 import { conceptNotes } from '@/lib/tutor/examinerNotes'
 import { REASON_LABEL, REASON_LINE, formatMinutes } from '@/lib/tutor/copy'
 import type { StepReason } from '@/lib/tutor/scheduler'
+import { FIX_LEAD_MS } from '@/lib/soundConfig'
 
 // The practice card (docs/tutor.md §5.3): the quiz's own furniture, so a part
 // looks the same wherever it is answered. Write it, say how sure you are —
@@ -60,9 +64,14 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
   }
   useEffect(() => () => record.current(), [])
 
-  function mark(g: SelfGrade) {
-    // The right-answer chime; a miss stays silent (docs/sound-design.md).
-    if (g === 'correct' && grade !== 'correct') play('correct')
+  // The right-answer chime; a miss stays silent (docs/sound-design.md). A Full
+  // pressed by hand rings the answer in red pen first (SelfGradeButtons'
+  // `gradeFull`), so the chime waits for the pen to lift, as after `fix`.
+  function mark(g: SelfGrade, pressed = false) {
+    if (g === 'correct' && grade !== 'correct') {
+      if (pressed) window.setTimeout(() => play('correct'), FIX_LEAD_MS)
+      else play('correct')
+    }
     setGrade(g)
   }
 
@@ -81,19 +90,19 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
   return (
     <article className="space-y-4" aria-label={`Practice: ${concept}`}>
       <header className="space-y-1">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="rounded-full bg-muted px-2 py-0.5 font-medium text-foreground">{REASON_LABEL[reason]}</span>
-          <span className="text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
+          <span className="rounded-full border border-foreground px-2 py-0.5 font-semibold text-foreground">{REASON_LABEL[reason]}</span>
+          <span className="text-foreground">
             {PART_KIND_LABEL[item.kind]} · {item.points} {item.points === 1 ? 'point' : 'points'} · {formatMinutes(item.minutes)}
             {item.sitting ? ` · ${item.sitting}${item.partLabel ? `, part ${item.partLabel}` : ''}` : ''}
           </span>
         </div>
-        <h3 className="text-base font-semibold leading-snug">{concept}</h3>
-        <p className="text-xs text-muted-foreground">{REASON_LINE[reason]}</p>
+        <h3 className="text-[17px] font-bold leading-snug">{concept}</h3>
+        <p className="text-[15px] text-foreground">{REASON_LINE[reason]}</p>
       </header>
 
       {item.preamble && (
-        <div className="rounded-xl bg-muted/60 p-3 text-sm overflow-x-auto">
+        <div className={cn(OUTLINE_TILE, 'p-3 text-[15px] overflow-x-auto')}>
           <MarkdownText className={READING_MD_CLASS}>{item.preamble}</MarkdownText>
         </div>
       )}
@@ -113,13 +122,14 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
                 aria-checked={picked}
                 disabled={revealed}
                 onClick={() => setChoice(o.key)}
-                className={[
-                  'flex w-full items-start gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+                className={cn(
+                  'flex min-h-12 w-full items-start gap-2.5 rounded-[14px] border-[1.5px] px-3.5 py-2.5 text-left text-[15px] transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  right ? 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300'
-                    : wrong ? 'bg-red-100 text-red-800 dark:bg-red-950/50 dark:text-red-300'
-                      : picked ? 'bg-accent ring-1 ring-primary' : 'bg-muted/60 hover:bg-accent',
-                ].join(' ')}
+                  right ? cn('border-transparent font-semibold', ANSWER_SOLID.correct)
+                    : wrong ? 'border-answer-incorrect'
+                      : picked ? 'border-foreground bg-foreground font-semibold text-ground'
+                        : revealed ? 'border-border' : 'border-border hover:border-foreground',
+                )}
               >
                 <span className="font-semibold">{o.key}</span>
                 <MarkdownText inline>{o.text}</MarkdownText>
@@ -129,7 +139,7 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
         </div>
       ) : (
         <div className="space-y-1.5">
-          <label htmlFor={`tutor-scratch-${item.id}`} className="text-xs font-medium text-muted-foreground">
+          <label htmlFor={`tutor-scratch-${item.id}`} className="text-[15px] font-medium text-foreground">
             Type your answer, or work it on paper. Nothing reads it but you.
           </label>
           <textarea
@@ -138,15 +148,15 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
             onChange={e => setScratch(e.target.value)}
             disabled={revealed}
             rows={4}
-            className="w-full resize-y rounded-xl border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-70"
+            className="w-full resize-y rounded-[14px] border-[1.5px] border-foreground bg-ground px-3 py-2 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-70"
           />
         </div>
       )}
 
       {!revealed && (
         <div className="space-y-2">
-          <p className="text-sm font-medium">How sure are you?</p>
-          <div role="radiogroup" aria-label="How sure are you?" className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-muted/50 p-0.5">
+          <p className="text-[15px] font-semibold">How sure are you?</p>
+          <div role="radiogroup" aria-label="How sure are you?" className="grid grid-cols-3 gap-1 rounded-full border-[1.5px] border-foreground p-1">
             {CONFIDENCE.map(c => (
               <button
                 key={c.value}
@@ -154,17 +164,17 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
                 role="radio"
                 aria-checked={confidence === c.value}
                 onClick={() => setConfidence(c.value)}
-                className={[
-                  'h-10 rounded-md text-sm font-medium transition-colors',
+                className={cn(
+                  'h-10 rounded-full text-[15px] font-semibold transition-colors',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  confidence === c.value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
-                ].join(' ')}
+                  confidence === c.value ? 'bg-foreground text-ground' : 'text-foreground hover:bg-foreground/5',
+                )}
               >
                 {c.label}
               </button>
             ))}
           </div>
-          <Button className="w-full" disabled={!canReveal} onClick={reveal}>
+          <Button size="main" className="w-full" disabled={!canReveal} onClick={reveal}>
             {choosing ? 'Check' : 'Reveal the answer'}
           </Button>
         </div>
@@ -173,7 +183,7 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
       {revealed && (
         <div className="space-y-3">
           {!choosing && item.answerKey && (
-            <p className="text-sm"><span className="font-semibold">Answer: </span><MarkdownText inline>{item.answerKey}</MarkdownText></p>
+            <p className="text-[15px]"><span className="font-semibold">Answer: </span><MarkdownText inline>{item.answerKey}</MarkdownText></p>
           )}
           {item.sampleAnswer && <SampleAnswerCards markdown={item.sampleAnswer} />}
           {item.examinerReport && <ExaminerReportCard markdown={item.examinerReport} />}
@@ -181,20 +191,20 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
           {!choosing && (
             <SelfGradeButtons
               value={grade}
-              onChange={mark}
+              onChange={g => mark(g, true)}
               prompt={grade ? 'Marked. You can change it until you go on.' : 'Mark it against the sample answer'}
             />
           )}
 
           {grade && grade !== 'correct' && notes.length > 0 && (
-            <section className="space-y-2 rounded-xl bg-muted/60 p-3" aria-label="Where candidates lose points">
-              <h4 className="text-sm font-semibold">Where candidates lose points on {concept}</h4>
+            <section className={cn(OUTLINE_TILE, 'space-y-2 p-3')} aria-label="Where candidates lose points">
+              <h4 className="text-[15px] font-bold">Where candidates lose points on {concept}</h4>
               <ul className="space-y-2">
                 {notes.map(n => (
-                  <li key={`${n.itemId}:${n.text.slice(0, 24)}`} className="text-sm">
-                    <MarkdownText className="text-sm leading-relaxed text-foreground">{n.text}</MarkdownText>
+                  <li key={`${n.itemId}:${n.text.slice(0, 24)}`} className="text-[15px]">
+                    <MarkdownText className="text-[15px] leading-relaxed text-foreground">{n.text}</MarkdownText>
                     {n.sitting && (
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-[13px] text-foreground">
                         Examiners’ report, {n.sitting}{n.partLabel ? `, part ${n.partLabel}` : ''}
                       </span>
                     )}
@@ -207,7 +217,7 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
           {grade && (
             <div className="flex gap-2">
               {grade !== 'correct' && (
-                <Button variant="outline" className="flex-1" onClick={() => onRead(concept)}>
+                <Button variant="edge" className="flex-1" onClick={() => onRead(concept)}>
                   <BookOpen className="h-4 w-4" /> Read the page
                 </Button>
               )}

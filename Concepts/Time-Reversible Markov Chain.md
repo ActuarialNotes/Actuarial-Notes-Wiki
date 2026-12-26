@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:de2b225f9d51988684349b7445ccdb7f102f502ab68ef350d16f3ecb1b74ee32
+  content_hash: sha256:5535f79d2639d204f2836a55ade81a698c2b1bf4f7ba45a754c4071710051452
   sources:
     - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, printed pp.185-280, PDF p.n = printed p.184+n), §4.8 Time Reversible Markov Chains pp.236-242 (PDF pp.52-58): stationary ergodic chain traced backward, Q_ij = pi_j P_ji / pi_i, time reversible iff Q_ij = P_ij, Eq. (4.21) pi_i P_ij = pi_j P_ji and its rate interpretation p.237; Eq. (4.22) nonnegative x_i summing to 1 with x_i P_ij = x_j P_ji => reversible and x_i = pi_i p.237; Example 4.31 nearest-neighbour chain on 0..M reversible (moves i -> i+1 and back alternate) pp.238-239; Example 4.32 random walk on a connected graph with symmetric arc weights, pi_i = sum_j w_ij / sum_i sum_j w_ij, pp.240-241; 'usually no solution' and Eq. (4.25) P_ik P_kj P_ji = P_ij P_jk P_ki, Theorem 4.2 cycle criterion p.242; Theorem 4.1 Eq. (4.7) p.205, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
     - "Siegrist, Random (randomservices.org), Ch 15 §7 'Time Reversal in Discrete-Time Chains': reversibility via the balance equation; solving the reversibility condition 'is often easier than using the definition of invariance directly'; Kolmogorov cycle condition — an irreducible positive recurrent chain is reversible iff every cycle has the probability of its reversal, sha256:9aa4f030ec3b7f9225284b497d4fd8b4c114088e999509049b9bf829b7d4a62f — https://www.randomservices.org/random/markov/TimeReversal.html"
@@ -50,20 +50,23 @@ A chain whose states are $0, 1, 2, \ldots$ and that moves at most one state up o
 
 A [[Bonus-Malus System|bonus-malus system]] whose levels move one step a year is a chain of this kind.
 
-> [!example]- A bonus-malus system has levels 1 (best) to 4 (worst), with premiums 100, 120, 150 and 200. A policyholder moves down one level after a claim-free year and up one level after a year with a claim, staying put at the ends. Each year has a claim with probability 0.2. What is the long-run average premium? {Example}
-> - Moving up needs a claim, with probability 0.2, and moving down needs a claim-free year, with probability 0.8.
-> - The detailed balance equations are $\pi_i (0.2) = \pi_{i+1} (0.8)$, so $\pi_{i+1} = \frac14\pi_i$.
-> - The stationary probabilities are proportional to $1, \frac14, \frac{1}{16}, \frac{1}{64}$, which sum to $\frac{85}{64}$.
-> - Making them sum to 1 gives $\pi_1 = \frac{64}{85}$, $\pi_2 = \frac{16}{85}$, $\pi_3 = \frac{4}{85}$ and $\pi_4 = \frac{1}{85}$.
-> - The long-run average premium, with $b_i$ the premium at level $i$, is
+> [!example]- What is the long-run average premium? {Example}
+> A bonus-malus system has levels 1 (best) to 4 (worst), with premiums 100, 120, 150 and 200. A policyholder moves down one level after a claim-free year and up one level after a year with a claim, staying put at the ends. Each year has a claim with probability 0.2.
 >
-> $$
-> \begin{aligned}
-> \sum_i \pi_i b_i &= \frac{64(100) + 16(120) + 4(150) + 1(200)}{85} \\
-> &= \frac{9{,}120}{85} \\
-> &= 107.29
-> \end{aligned}
-> $$
+> > [!answer]-
+> > - Moving up needs a claim, with probability 0.2, and moving down needs a claim-free year, with probability 0.8.
+> > - The detailed balance equations are $\pi_i (0.2) = \pi_{i+1} (0.8)$, so $\pi_{i+1} = \frac14\pi_i$.
+> > - The stationary probabilities are proportional to $1, \frac14, \frac{1}{16}, \frac{1}{64}$, which sum to $\frac{85}{64}$.
+> > - Making them sum to 1 gives $\pi_1 = \frac{64}{85}$, $\pi_2 = \frac{16}{85}$, $\pi_3 = \frac{4}{85}$ and $\pi_4 = \frac{1}{85}$.
+> > - The long-run average premium, with $b_i$ the premium at level $i$, is
+> >
+> > $$
+> > \begin{aligned}
+> > \sum_i \pi_i b_i &= \frac{64(100) + 16(120) + 4(150) + 1(200)}{85} \\
+> > &= \frac{9{,}120}{85} \\
+> > &= 107.29
+> > \end{aligned}
+> > $$
 
 ## Kolmogorov's criterion
 

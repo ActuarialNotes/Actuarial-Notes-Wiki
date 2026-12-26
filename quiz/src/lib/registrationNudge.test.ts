@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { closesIn, monthDay, registrationNudge } from './registrationNudge'
+import { timeToRegister, monthDay, registrationNudge } from './registrationNudge'
 import { registrationStatus, type RegistrationStatus } from './store'
 
 const sitting = { examId: 'FM', format: 'CBT' as const, startDate: '2026-12-03', endDate: '2026-12-13', registrationDeadline: '2026-11-04' }
@@ -29,11 +29,11 @@ describe('registrationNudge', () => {
   })
 })
 
-describe('closesIn / monthDay', () => {
+describe('timeToRegister / monthDay', () => {
   it('says when', () => {
-    expect(closesIn(0)).toBe('today')
-    expect(closesIn(1)).toBe('tomorrow')
-    expect(closesIn(4)).toBe('in 4 days')
+    expect(timeToRegister(0)).toBe('Today is your last day to register')
+    expect(timeToRegister(1)).toBe('You have until tomorrow to register')
+    expect(timeToRegister(4)).toBe('You have 4 days to register')
     expect(monthDay('2026-12-03')).toBe('December 3')
   })
 })

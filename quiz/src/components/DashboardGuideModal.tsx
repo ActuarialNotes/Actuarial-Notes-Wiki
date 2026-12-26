@@ -5,38 +5,40 @@ import {
   ChevronRight,
   Compass,
   Layers,
+  ListChecks,
   CalendarDays,
-  Gauge,
-  TrendingUp,
+  BookOpen,
 } from 'lucide-react'
 import {
   HowItWorksSlide,
   ConceptLevelsSlide,
+  SessionSlide,
   StudyPlanSlide,
-  ExamReadinessSlide,
+  SyllabusSlide,
 } from '@/components/DashboardGuideSlides'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { ReadinessProjectionSlide } from '@/components/HeatmapInfoPanel'
+import { computeExamReadiness } from '@/lib/readiness'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { StudyPlan } from '@/lib/studyPlan'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
 
-// The single place the Dashboard explains itself. The per-card info buttons
-// that used to open their own panels are gone — everything instructional now
-// lives here, behind the "?" icon in the Dashboard header: how the app works
-// as a whole, the concept levels, the study plan, the readiness score, and
-// where the plan projects your readiness to land (last, since it's the
-// data-driven payoff of the rest).
+// The guide to Today, opened from Help on You: how the app works as a whole,
+// the concept levels, the session, Today's Study Plan and the Syllabus figure.
+// Every sentence is about what Today shows now (pages/Dashboard.tsx,
+// components/today/). The readiness projection that used to end it is gone
+// with the old Dashboard: Today draws no projection.
 
 interface Props {
   open: boolean
   onClose: () => void
-  /** Active exam data — enables the data-driven readiness-projection slide. */
+  /** The exam in focus: the Syllabus slide prints the reader's own figure for it. */
   syllabus?: WikiExamSyllabus | null
   masteryRecords?: ConceptMasteryRecord[]
+  /** Kept for the caller; no slide reads it since the projection was removed. */
   examDate?: string | null
+  /** Kept for the caller; no slide reads it since the projection was removed. */
   plan?: StudyPlan | null
 }
 
@@ -46,35 +48,23 @@ interface GuideSlide {
   Content: ComponentType
 }
 
-export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords, examDate, plan }: Props) {
+export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords }: Props) {
   const [slide, setSlide] = useState(0)
   const [touchStart, setTouchStart] = useState(0)
 
-  // The readiness projection needs an active exam to compute against, so it's
-  // appended only when there is one.
-  const slides = useMemo<GuideSlide[]>(() => {
-    const list: GuideSlide[] = [
-      { Icon: Compass, title: 'How It Works', Content: HowItWorksSlide },
-      { Icon: Layers, title: 'Concept Levels', Content: ConceptLevelsSlide },
-      { Icon: CalendarDays, title: "Today's Study Plan", Content: StudyPlanSlide },
-      { Icon: Gauge, title: 'Exam Readiness', Content: ExamReadinessSlide },
-    ]
-    if (syllabus) {
-      list.push({
-        Icon: TrendingUp,
-        title: 'Projected Readiness',
-        Content: () => (
-          <ReadinessProjectionSlide
-            syllabus={syllabus}
-            masteryRecords={masteryRecords ?? []}
-            examDate={examDate ?? null}
-            plan={plan ?? null}
-          />
-        ),
-      })
-    }
-    return list
-  }, [syllabus, masteryRecords, examDate, plan])
+  // The reader's own Syllabus figure, the one Today's tile prints.
+  const syllabusPct = useMemo(
+    () => (syllabus ? Math.round(computeExamReadiness(syllabus, masteryRecords ?? [], new Date()).overallPct) : null),
+    [syllabus, masteryRecords],
+  )
+
+  const slides = useMemo<GuideSlide[]>(() => [
+    { Icon: Compass, title: 'How It Works', Content: HowItWorksSlide },
+    { Icon: Layers, title: 'Concept Levels', Content: ConceptLevelsSlide },
+    { Icon: ListChecks, title: "Today's Session", Content: SessionSlide },
+    { Icon: CalendarDays, title: "Today's Study Plan", Content: StudyPlanSlide },
+    { Icon: BookOpen, title: 'Syllabus', Content: () => <SyllabusSlide pct={syllabusPct} /> },
+  ], [syllabusPct])
 
   if (!open) return null
 
@@ -85,7 +75,7 @@ export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords, e
   const next = () => setSlide(s => Math.min(total - 1, s + 1))
 
   return (
-    <Popup onClose={onClose} label="Dashboard help" layer="z-[70]" className="sm:max-w-lg">
+    <Popup onClose={onClose} label="Guide to Today" layer="z-[70]" className="sm:max-w-lg">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Icon className="h-[22px] w-[22px] shrink-0" />
@@ -124,15 +114,23 @@ export function DashboardGuideModal({ open, onClose, syllabus, masteryRecords, e
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <div className="flex gap-1.5 items-center">
+        <div className="flex gap-1 items-center">
           {Array.from({ length: total }).map((_, i) => (
             <button
               key={i}
               type="button"
               onClick={() => setSlide(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={cn('rounded-full transition-all duration-200', i === safe ? 'w-4 h-1.5 bg-foreground' : 'w-1.5 h-1.5 bg-foreground/25 hover:bg-foreground/50')}
-            />
+              aria-current={i === safe ? 'step' : undefined}
+              className="group flex h-11 w-4 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+            >
+              <span
+                className={cn(
+                  'block h-2 rounded-full transition-all duration-200',
+                  i === safe ? 'w-4 bg-foreground' : 'w-2 border-[1.5px] border-foreground group-hover:bg-foreground/40',
+                )}
+              />
+            </button>
           ))}
         </div>
         {safe < total - 1 ? (

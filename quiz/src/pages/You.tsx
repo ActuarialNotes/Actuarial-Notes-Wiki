@@ -1,7 +1,7 @@
 // You, the profile (docs/redesign-spec.md §7b.1): the reader's character, name
 // and level; the streak and gems; the daily goal; and the rows that lead on to
-// Stickers, League, Quiz history, Settings, Store, Community (for the accounts that have it)
-// and Help.
+// Stickers, League, Quiz history, Your path, Your reports (once one is sent),
+// Settings, Store, Community (for the accounts that have it) and Help.
 //
 // A visitor's level, streak, goal and stickers are kept in the browser, so the
 // screen works without an account; what an account holds (a name, the Pro
@@ -15,12 +15,17 @@ import { useSettings } from '@/hooks/useSettings'
 import { useXp } from '@/hooks/useXp'
 import { useStreak } from '@/hooks/useStreak'
 import { useGems } from '@/hooks/useGems'
+import { useOpenStickers } from '@/hooks/useOpenStickers'
 import { useStickers } from '@/hooks/useStickers'
 import { ComingSoonTag } from '@/components/practice/ProjectPreview'
 import { useLeague } from '@/hooks/useLeague'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
+import { useMyReports } from '@/hooks/useContentReports'
+import { useIsReportAdmin } from '@/hooks/useReportInbox'
+import { REPORT_INBOX_PATH, REPORTS_PATH, reportsRowValue } from '@/lib/reportReplies'
 import { useSubscription } from '@/hooks/useSubscription'
+import { ProTag } from '@/components/you/ProTag'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { ExamProgressContext } from '@/contexts/examProgress'
@@ -28,10 +33,9 @@ import { useYourPath } from '@/stores/yourPath'
 import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
 import { usePageLabel } from '@/hooks/useBack'
 import { LEAGUES_ENABLED, LEAGUES_OPEN, STICKERS_ENABLED, STREAK_ENABLED, XP_ENABLED } from '@/lib/featureFlags'
-import { serializeAvatar } from '@/lib/avatar'
 import { STICKERS } from '@/data/stickers'
 import { unlockedCount } from '@/lib/stickers'
-import { ABOUT_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerName } from '@/lib/you'
+import { ABOUT_PATH, NOTIFICATIONS_PATH, SETTINGS_PATH, STICKERS_PATH, leaguePath, leagueRowValue, readerInitials, readerName } from '@/lib/you'
 import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { CharacterSkinSelector } from '@/components/MascotWidget'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -40,6 +44,7 @@ import { GoalSheet, HelpSheet } from '@/components/you/YouSheets'
 import { Sticker } from '@/components/stickers/Sticker'
 import { TextFieldSheet } from '@/components/you/SettingsSheets'
 import { Meter, Row, YouScreen } from '@/components/you/rows'
+import { useNotifications } from '@/hooks/useNotifications'
 import { cn } from '@/lib/utils'
 
 const TILE = cn(OUTLINE_TILE, 'flex min-w-0 flex-1 basis-0 items-center gap-3 px-4 py-3.5')
@@ -54,7 +59,9 @@ export default function You() {
   const exam = useExamInFocus()
   const league = useLeague(user && LEAGUES_ENABLED && LEAGUES_OPEN ? exam.activeKey : null)
   const showCommunity = useCommunityAccess()
+  const notifications = useNotifications()
   const stickers = useStickers()
+  const openStickers = useOpenStickers(stickers)
   // Your path: the credential, and how much of it is done (passed or by credit).
   const credits = useExamCredits()
   const progressCtx = useContext(ExamProgressContext)
@@ -65,21 +72,21 @@ export default function You() {
     [trackKey, credits.record, progressCtx],
   )
   const { updateProfile } = useSettings()
+  const myReports = useMyReports()
+  const reportAdmin = useIsReportAdmin()
 
   const [sheet, setSheet] = useState<'goal' | 'help' | 'character' | 'name' | null>(null)
 
   const name = readerName(user)
-  // A visitor is drawn as the first free character, the fox.
-  const avatarUrl = user
-    ? ((user.user_metadata?.avatar_url as string | undefined) ?? '')
-    : serializeAvatar({ type: 'animal', value: 'fox' })
+  // An account with no character is drawn as its initials; a visitor, as an empty ring.
+  const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined) ?? ''
   const levelRatio = xp.xpForLevel > 0 ? xp.xpIntoLevel / xp.xpForLevel : 0
   // The sticker unlocked last leads the Stickers row.
   const latestSticker = STICKERS
     .filter(st => stickers.unlocked[st.id])
     .reduce<(typeof STICKERS)[number] | null>((a, b) => (!a || stickers.unlocked[b.id] >= stickers.unlocked[a.id] ? b : a), null)
 
-  const character = <AvatarDisplay avatarUrl={avatarUrl} initials={name.slice(0, 2).toUpperCase()} size={64} />
+  const character = <AvatarDisplay avatarUrl={avatarUrl} initials={readerInitials(name)} size={64} />
   const frame = 'flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-foreground'
 
   return (
@@ -98,7 +105,7 @@ export default function You() {
               {character}
             </button>
           ) : (
-            <span className={frame} aria-hidden="true">{character}</span>
+            <span className={cn(frame, 'border-dashed')} aria-hidden="true" data-testid="you-visitor-ring" />
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             {user ? (
@@ -115,7 +122,7 @@ export default function You() {
                   <Pencil className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 {isPro && (
-                  <span className="shrink-0 rounded-[10px] bg-foreground px-[9px] py-0.5 text-[13px] font-bold text-ground">Pro</span>
+                  <ProTag className="shrink-0 rounded-[10px] bg-foreground px-[9px] py-0.5 text-[13px] font-bold text-ground" />
                 )}
               </span>
             ) : !authLoading ? (
@@ -188,9 +195,10 @@ export default function You() {
             <Row
               label="Stickers"
               leading={latestSticker ? <Sticker sticker={latestSticker} unlocked size={32} /> : undefined}
-              value={`${unlockedCount(stickers)} of ${STICKERS.length}`}
+              value={`${unlockedCount(stickers)} of ${openStickers.length}`}
               to={STICKERS_PATH}
               testId="you-stickers"
+              sound="albumPage"
             />
           )}
           {/* Coming soon to everyone until leagues open (roadmap X14). */}
@@ -213,8 +221,21 @@ export default function You() {
               <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
             )}
           />
+          {/* What the app has told the reader (docs/notifications.md). */}
+          <Row
+            label="Notifications"
+            value={notifications.unread > 0 ? `${notifications.unread} new` : null}
+            to={NOTIFICATIONS_PATH}
+            testId="you-notifications"
+          />
           {/* Your path: the credential, what is done and what is left (roadmap L36). */}
           <Row label="Your path" value={pathRow} onClick={() => showPath()} testId="you-path" />
+          {/* Reports sent from a page's Fact Check, and the replies to them. */}
+          {user && (myReports.reports.length > 0 || reportAdmin) && (
+            <Row label="Your reports" value={reportsRowValue(myReports.reports)} to={REPORTS_PATH} testId="you-reports" />
+          )}
+          {/* Every reader's report, to reply to: admins only (report_admins). */}
+          {reportAdmin && <Row label="Reader reports" to={REPORT_INBOX_PATH} testId="you-report-inbox" />}
           <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
           <Row label="Store" to="/store" testId="you-store" />
           {/* Preview, approved accounts (docs/community.md). */}

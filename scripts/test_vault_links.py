@@ -98,5 +98,12 @@ class CatalogTest(unittest.TestCase):
                 self.assertTrue(os.path.isdir(os.path.join(vl.REPO_ROOT, "questions", e["bank"])), e["bank"])
 
 
+class TableLinks(unittest.TestCase):
+    def test_an_escaped_pipe_is_not_part_of_the_name(self):
+        links = list(vl.iter_links(r"| [[Neural Network\|Neural network]] | [[Tail Factor#Curve\|curve]] |"))
+        self.assertEqual([(l.target, l.display) for l in links],
+                         [("Neural Network", "Neural network"), ("Tail Factor#Curve", "curve")])
+
+
 if __name__ == "__main__":
     unittest.main()

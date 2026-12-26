@@ -57,6 +57,7 @@ import { PRACTICE_SIZE, objectivePracticeUrl } from '@/lib/practiceLaunch'
 import { trackClassChat, trackClassCheck, trackClassStart, trackClassVote } from '@/lib/analytics'
 import { fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 import { classBands, classTrackTime, playAside, prefetchClips, useClassStore } from '@/stores/classStore'
 import { recordReviewAnswers } from '@/stores/quizStore'
 import { canvasCues } from '@/lib/classCanvas'
@@ -342,6 +343,24 @@ function ClassScreen({
     prefetchClips(keys)
   }, [openVote, planFor, room.path])
 
+  // The room's news is heard only between Ami's words. A vote decided grows the
+  // path by one: the gavel (a joiner adopting a longer path hears nothing). A
+  // message from someone else is a folded note slid across the desk, kept quiet
+  // while Ami is teaching; the reader's own Send makes that sound on its press.
+  const pathLength = room.path.length
+  const heardPath = useRef(pathLength)
+  useEffect(() => {
+    if (joined && heardPath.current > 0 && pathLength === heardPath.current + 1) playSound('gavel')
+    heardPath.current = pathLength
+  }, [pathLength, joined])
+  const lastMessage = visibleMessages[visibleMessages.length - 1]
+  const heardMessage = useRef(lastMessage?.id)
+  useEffect(() => {
+    if (!lastMessage || lastMessage.id === heardMessage.current) return
+    heardMessage.current = lastMessage.id
+    if (lastMessage.from !== room.me && moment !== 'teaching') playSound('noteSlide')
+  }, [lastMessage, room.me, moment])
+
   // The words follow Ami until the reader scrolls them; Follow along takes them back.
   const [followWords, setFollowWords] = useState(true)
   const onWords = boardCard === 'words' && !choosing
@@ -590,7 +609,7 @@ function JoinCard({
   const on = plan.concepts[plan.concepts.length - 1]
   const where = !ready ? 'Finding the room'
     : others <= 0 && resumed === 'paused' && on ? `The class paused on ${on} when everyone left. Join to pick it up there.`
-    : others <= 0 && resumed === 'lingering' && on ? `No one's here, but the class kept going. It's on ${on}.`
+    : others <= 0 && resumed === 'lingering' && on ? `No one's here right now. The class is on ${on}.`
     : others <= 0 ? "No one's in the class. Start it, and choose where it begins."
     : under ? `${others} ${others === 1 ? 'other is' : 'others are'} starting now`
     : on ? `${others} ${others === 1 ? 'other is' : 'others are'} in it, on ${on}`
@@ -679,6 +698,8 @@ function VoteCard({
               role="radio"
               aria-checked={picked}
               disabled={!open}
+              // A ballot dropped in the box.
+              data-sound="ballot"
               onClick={() => vote(o.id)}
               className={cn(
                 'flex min-h-[60px] items-center gap-3 rounded-2xl border px-4 py-3.5 text-left disabled:cursor-default',
@@ -920,7 +941,7 @@ function CheckCard({
 function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: string | undefined; examRoute: string }) {
   // Back to the Today the class was opened from, not a new Today on top of it.
   const back = useBack({ to: '/dashboard', label: 'Today' }, { only: path => path.split(/[?#]/)[0] === '/dashboard' })
-  const bank = useQuestionBank(!!bankLabel)
+  const bank = useQuestionBank(bankLabel ? { exam: bankLabel } : null)
   const available = (bankLabel ? countQuestions(bank, { exam: bankLabel, concepts: plan.concepts }) : 0) ?? 0
   return (
     <div className="flex flex-col gap-5 py-4">
@@ -1043,7 +1064,7 @@ function ChatPanel({ room, examKey, lines, replies, onClose, className }: { room
           aria-label="Message the class"
           className="h-12 min-w-0 flex-1 rounded-full border border-border bg-transparent px-4 text-[16px] focus:outline-none focus:ring-2 focus:ring-ring"
         />
-        <Button type="submit" variant="edge" size="icon" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
+        <Button type="submit" variant="edge" size="icon" data-sound="noteSlide" className="h-12 w-12 shrink-0" aria-label="Send" disabled={!text.trim() || room.status === 'solo'}>
           <Send className="h-4 w-4" aria-hidden />
         </Button>
       </form>

@@ -1,32 +1,23 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  ChevronDown,
-  ChevronsDownUp,
-  ChevronsUpDown,
-  Crosshair,
-  Database,
-  Download,
-  ExternalLink,
-  FileText,
-  FolderOpen,
-  Send,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
-import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { useEffect, useState } from 'react'
+import { ChevronDown, Download, ExternalLink, FolderOpen, Paperclip } from 'lucide-react'
 import { MarkdownText } from '@/components/MarkdownText'
+import { escapeCurrency } from '@/lib/vaultMath'
 import {
   APPENDIX_LIMIT,
   ATTESTATION,
   CONTENT_OUTLINE_URL,
   FINAL_CHECKLIST,
   WORD_LIMIT,
+  projectKind,
   type ProjectCase,
+  type SubmissionQuestion,
 } from '@/data/pcpaProjects'
+import { wikiRoute } from '@/lib/wikiRoutes'
+import { Link } from 'react-router-dom'
+import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { usePcpaWorkspace } from '@/hooks/usePcpaWorkspace'
 import type { ProjectAttempt } from '@/lib/pcpaAttempt'
-import { activeSectionIndex } from '@/lib/scrollSpy'
+import { loadWeights, saveWeights, toggleWeight, weightTally, type Weight, type Weights } from '@/lib/briefWeights'
 import { downloadWorkspaceFile } from './projectFiles'
 import { cn } from '@/lib/utils'
 
@@ -36,106 +27,46 @@ import { cn } from '@/lib/utils'
  * sets, scope parameters for the project, and guidelines as to what should be
  * submitted" (Content Outline).
  *
- * A candidate comes back to the brief many times, each time for one part of
- * it — the scope, a column of the dictionary — so it is laid out for finding
- * rather than for reading straight through:
+ * Laid out as papers on a desk (decided 2026-12-20, "Memo on the desk"):
  *
- * - **Every section starts folded**, as a card that names it and says in a
- *   line what is inside (whom the memo is from, how many notes, which files).
- *   Opening one is a click on the card; the rest stay out of the way.
- * - **An outline** beside the brief (a row of chips above it on a phone) lists
- *   the sections and marks the one being read, following the scroll
- *   (`lib/scrollSpy.ts`). Choosing one opens it and brings it into view.
- *
- * Which sections are open is remembered per attempt for the session, so going
- * to the workspace and back leaves the brief as it was.
+ * - **The memo** is a sheet with the company's letterhead, a To / From / Date /
+ *   Re block, the body signed by its sender, and the data sets as the email
+ *   attachments it came with: a tile each, with a preview of its columns, Open,
+ *   Download and its Dictionary. The body is prose, so a dollar amount is
+ *   escaped (`escapeCurrency`) rather than read as the start of math.
+ * - **Scope** is the memo's second page, and **what to hand back** (a figures
+ *   brief's figures, or PCPA's report rules and attestation) a sheet under it.
+ * - **The colleagues' notes** are slips beside the memo (under it on a phone),
+ *   each sorted Relevant or Doubtful by the reader (`lib/briefWeights.ts`,
+ *   kept in the browser per attempt). A sorted slip lies straight and is
+ *   stamped.
  */
 
-type SectionId = 'problem' | 'stakeholders' | 'scope' | 'data' | 'submit' | 'attestation'
+/** A sheet of paper on the desk. */
+const SHEET = 'rounded-[4px] border border-border bg-ground shadow-[0_1px_0_hsl(var(--border)),0_18px_40px_rgba(0,0,0,0.07)]'
 
-interface SectionSpec {
-  id: SectionId
-  title: string
-  /** The outline's name for it. */
-  short: string
-  icon: LucideIcon
-  /** One line of what the folded card holds. */
-  summary: string
-  /** A count the outline shows beside the name. */
-  count?: number
+const CHIP = 'inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10'
+
+/** The slips' resting tilts, in turn; a sorted slip lies straight. */
+const TILTS = ['-rotate-[1.2deg]', 'rotate-[0.9deg]', '-rotate-[0.6deg]', 'rotate-[1.3deg]']
+
+/** "Priya Natarajan, Manager, Special Investigations" → name and role. */
+function splitSender(from: string): { name: string; role: string } {
+  const at = from.indexOf(', ')
+  return at < 0 ? { name: from, role: '' } : { name: from.slice(0, at), role: from.slice(at + 2) }
 }
 
-function sectionsFor(projectCase: ProjectCase): SectionSpec[] {
-  const { memo, stakeholders, scope, dictionary } = projectCase
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
-  return [
-    { id: 'problem', title: 'Statement of the business problem', short: 'Business problem', icon: FileText, summary: `${memo.subject}, from ${memo.from.split(',')[0]}` },
-    { id: 'stakeholders', title: 'Information from stakeholders', short: 'Stakeholders', icon: Users, summary: `${plural(stakeholders.length, 'note', 'notes')} from colleagues, to weigh for relevance`, count: stakeholders.length },
-    { id: 'scope', title: 'Scope parameters', short: 'Scope', icon: Crosshair, summary: `${plural(scope.length, 'parameter', 'parameters')} the analysis must keep to`, count: scope.length },
-    { id: 'data', title: 'Data sets', short: 'Data sets', icon: Database, summary: dictionary.map(d => d.file).join(' · '), count: dictionary.length },
-    { id: 'submit', title: 'What to submit', short: 'What to submit', icon: Send, summary: `A technical report of at most ${WORD_LIMIT.toLocaleString('en-US')} words and ${APPENDIX_LIMIT} appendices, with your code` },
-    { id: 'attestation', title: 'Candidate attestation and AI use', short: 'Attestation', icon: ShieldCheck, summary: `${plural(ATTESTATION.length, 'affirmation', 'affirmations')} you make at submission` },
-  ]
+/** The company's monogram for the letterhead: its first two words' initials. */
+function monogram(company: string): string {
+  return company.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase()
 }
 
-/** Open sections per attempt, for the session: switching views keeps the brief as it was. */
-const openByAttempt = new Map<string, Set<SectionId>>()
-
-/** The nearest ancestor that scrolls — the attempt page's view pane. */
-function scrollParent(el: HTMLElement | null): HTMLElement | null {
-  for (let node = el?.parentElement ?? null; node; node = node.parentElement) {
-    const { overflowY } = getComputedStyle(node)
-    if (overflowY === 'auto' || overflowY === 'scroll') return node
-  }
-  return null
+function formatDate(ms: number): string {
+  return new Date(ms).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
 }
 
 function formatDeadline(ms: number): string {
   return new Date(ms).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })
-}
-
-function BriefSection({
-  spec,
-  open,
-  onToggle,
-  sectionRef,
-  children,
-}: {
-  spec: SectionSpec
-  open: boolean
-  onToggle: () => void
-  sectionRef: (el: HTMLElement | null) => void
-  children: ReactNode
-}) {
-  const Icon = spec.icon
-  const bodyId = `brief-${spec.id}-body`
-  return (
-    <section ref={sectionRef} id={`brief-${spec.id}`} className="scroll-mt-16 lg:scroll-mt-6">
-      <div className={cn(OUTLINE_TILE, 'overflow-hidden')}>
-        <h2>
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={open}
-            aria-controls={bodyId}
-            className="group flex min-h-14 w-full items-center gap-3.5 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          >
-            <Icon className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[17px] font-semibold">{spec.title}</span>
-              {!open && <span className="mt-0.5 block truncate text-sm font-normal">{spec.summary}</span>}
-            </span>
-            <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', open && 'rotate-180')} strokeWidth={2.5} aria-hidden />
-          </button>
-        </h2>
-        {open && (
-          <div id={bodyId} className="space-y-3 border-t border-border p-4 text-base leading-normal sm:p-5">
-            {children}
-          </div>
-        )}
-      </div>
-    </section>
-  )
 }
 
 export function BriefView({
@@ -143,141 +74,29 @@ export function BriefView({
   projectCase,
   onOpenFile,
 }: {
-  /** The attempt whose brief this is. Absent, the brief is only being read: no deadline, and no files to open. */
+  /** The attempt whose brief this is. Absent, the brief is only being read: no date, no deadline, and no files to open. */
   attempt?: ProjectAttempt | null
   projectCase: ProjectCase
   onOpenFile?: (path: string) => void
 }) {
-  // What the open sections are remembered under: the attempt, or the brief itself.
-  const memoryKey = attempt?.id ?? `brief:${projectCase.id}`
-  const files = usePcpaWorkspace(s => s.files)
-  const [openDict, setOpenDict] = useState<string | null>(null)
-  const sections = sectionsFor(projectCase)
-  const [open, setOpen] = useState<Set<SectionId>>(() => new Set(openByAttempt.get(memoryKey) ?? []))
-  const [active, setActive] = useState<SectionId>(sections[0].id)
-  const { memo } = projectCase
+  const key = attempt?.id ?? `brief:${projectCase.id}`
+  const { memo, stakeholders } = projectCase
+  const figures = projectKind(projectCase) === 'figures'
+  const sender = splitSender(memo.from)
+  const [weights, setWeights] = useState<Weights>(() => loadWeights(key, stakeholders.length))
 
-  const rootRef = useRef<HTMLDivElement>(null)
-  const chipsRef = useRef<HTMLElement>(null)
-  const sectionEls = useRef(new Map<SectionId, HTMLElement>())
-  /** Where to scroll once the section just opened has rendered. */
-  const pendingScroll = useRef<SectionId | null>(null)
-  /** Until when a chosen section holds the outline while the scroll to it plays. */
-  const holdUntil = useRef(0)
+  useEffect(() => { setWeights(loadWeights(key, stakeholders.length)) }, [key, stakeholders.length])
 
-  useEffect(() => { openByAttempt.set(memoryKey, open) }, [memoryKey, open])
-
-  // Follow the scroll: the outline marks the section being read.
-  useEffect(() => {
-    const scroller = scrollParent(rootRef.current)
-    if (!scroller) return
-    let frame = 0
-    const measure = () => {
-      frame = 0
-      if (Date.now() < holdUntil.current) return
-      const top = scroller.getBoundingClientRect().top
-      const ids = sections.map(s => s.id)
-      const tops = ids.map(id => (sectionEls.current.get(id)?.getBoundingClientRect().top ?? Infinity) - top)
-      const index = activeSectionIndex({
-        tops,
-        anchor: Math.min(140, scroller.clientHeight * 0.25),
-        scrollTop: scroller.scrollTop,
-        clientHeight: scroller.clientHeight,
-        scrollHeight: scroller.scrollHeight,
-      })
-      if (index >= 0) setActive(ids[index])
-    }
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure) }
-    scroller.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      scroller.removeEventListener('scroll', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
-    // The sections are fixed for a brief.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projectCase.id])
-
-  // Bring a section chosen from the outline into view once it has opened.
-  useLayoutEffect(() => {
-    const id = pendingScroll.current
-    if (!id) return
-    pendingScroll.current = null
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    sectionEls.current.get(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-  }, [open, active])
-
-  // Keep the phone outline's current chip in view.
-  useEffect(() => {
-    const row = chipsRef.current
-    const chip = row?.querySelector<HTMLElement>(`[data-section="${active}"]`)
-    if (!row || !chip || row.offsetParent === null) return
-    row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
-  }, [active])
-
-  const goTo = useCallback((id: SectionId) => {
-    holdUntil.current = Date.now() + 700
-    pendingScroll.current = id
-    setActive(id)
-    setOpen(prev => (prev.has(id) ? new Set(prev) : new Set(prev).add(id)))
-  }, [])
-
-  const toggle = useCallback((id: SectionId) => {
-    setOpen(prev => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-    setActive(id)
-  }, [])
-
-  const allOpen = open.size === sections.length
-  const toggleAll = () => setOpen(allOpen ? new Set() : new Set(sections.map(s => s.id)))
-  const setRef = (id: SectionId) => (el: HTMLElement | null) => {
-    if (el) sectionEls.current.set(id, el)
-    else sectionEls.current.delete(id)
+  const weigh = (index: number, weight: Weight) => {
+    const next = toggleWeight(weights, index, weight)
+    setWeights(next)
+    saveWeights(key, next)
   }
-  const spec = (id: SectionId) => sections.find(s => s.id === id)!
 
   return (
-    <div ref={rootRef} className={cn(GROUND, 'mx-auto max-w-5xl px-5 py-6 pb-24 lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10')}>
-      <aside className="hidden lg:block">
-        <nav aria-label="Brief outline" className="sticky top-6 space-y-3">
-          <p className="text-[13px] font-bold">In this brief</p>
-          <ol className="border-l border-border">
-            {sections.map(s => {
-              const current = s.id === active
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => goTo(s.id)}
-                    aria-current={current ? 'location' : undefined}
-                    className={cn(
-                      '-ml-px flex w-full items-center gap-2 border-l-2 py-1.5 pl-3 pr-1 text-left text-sm transition-colors',
-                      current ? 'border-foreground font-bold' : 'border-transparent hover:border-foreground/50',
-                    )}
-                  >
-                    <span className="min-w-0 flex-1 truncate">{s.short}</span>
-                    {s.count !== undefined && <span className="text-[13px] tabular-nums">{s.count}</span>}
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-          <button
-            type="button"
-            onClick={toggleAll}
-            className="inline-flex items-center gap-1.5 rounded-md px-1 text-[13px] font-medium underline-offset-4 hover:underline"
-          >
-            {allOpen ? <ChevronsDownUp className="h-3.5 w-3.5" aria-hidden /> : <ChevronsUpDown className="h-3.5 w-3.5" aria-hidden />}
-            {allOpen ? 'Collapse all' : 'Expand all'}
-          </button>
-        </nav>
-      </aside>
-
-      <div className="min-w-0 space-y-4">
-        <header className="space-y-2 pb-2">
+    <div className="min-h-full bg-muted/50">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6">
+        <header className="space-y-1 pb-6">
           <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
           <p className="text-base">
             {[projectCase.line, projectCase.company].join(' · ')}
@@ -285,161 +104,291 @@ export function BriefView({
           </p>
         </header>
 
-        <nav
-          ref={chipsRef}
-          aria-label="Brief outline"
-          className="sticky top-0 z-10 -mx-5 flex gap-2 overflow-x-auto bg-ground px-5 py-2 [scrollbar-width:none] lg:hidden"
-        >
-          {sections.map(s => {
-            const current = s.id === active
-            return (
-              <button
-                key={s.id}
-                type="button"
-                data-section={s.id}
-                onClick={() => goTo(s.id)}
-                aria-current={current ? 'location' : undefined}
-                className={cn(
-                  'inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-bold transition-colors',
-                  current ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
-                )}
-              >
-                {s.short}
-              </button>
-            )
-          })}
-          <button
-            type="button"
-            onClick={toggleAll}
-            aria-label={allOpen ? 'Collapse all sections' : 'Expand all sections'}
-            className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-          >
-            {allOpen ? <ChevronsDownUp className="h-4 w-4" aria-hidden /> : <ChevronsUpDown className="h-4 w-4" aria-hidden />}
-          </button>
-        </nav>
-
-        <BriefSection spec={spec('problem')} open={open.has('problem')} onToggle={() => toggle('problem')} sectionRef={setRef('problem')}>
-          <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1 text-[15px] [&_dt]:font-bold">
-            <dt>From</dt><dd>{memo.from}</dd>
-            <dt>To</dt><dd>{memo.to}</dd>
-            <dt>Subject</dt><dd className="font-medium">{memo.subject}</dd>
-          </dl>
-          <div className="border-t border-border pt-4">
-            <MarkdownText className="prose max-w-none text-foreground dark:prose-invert">{memo.body}</MarkdownText>
-          </div>
-        </BriefSection>
-
-        <BriefSection spec={spec('stakeholders')} open={open.has('stakeholders')} onToggle={() => toggle('stakeholders')} sectionRef={setRef('stakeholders')}>
-          <p>Weigh each note for its relevance to the problem. Not everything a stakeholder expects is true.</p>
-          <div className="space-y-2">
-            {projectCase.stakeholders.map((s, i) => (
-              <div key={i} className="border-l-2 border-foreground py-1 pl-4">
-                <p>{s.note}</p>
-                <p className="mt-1.5 text-sm font-semibold">{s.from}, {s.role}</p>
-              </div>
-            ))}
-          </div>
-        </BriefSection>
-
-        <BriefSection spec={spec('scope')} open={open.has('scope')} onToggle={() => toggle('scope')} sectionRef={setRef('scope')}>
-          <ul className="list-disc space-y-1.5 pl-5">
-            {projectCase.scope.map(s => <li key={s}>{s}</li>)}
-          </ul>
-        </BriefSection>
-
-        <BriefSection spec={spec('data')} open={open.has('data')} onToggle={() => toggle('data')} sectionRef={setRef('data')}>
-          <p>
-            In the workspace's <span className="font-mono">data/</span> folder, read-only. Missing values are blank fields.
-            The data are the property of the CAS: they are not submitted, and may not be shared.
-          </p>
-          <div className="space-y-2">
-            {projectCase.dictionary.map(d => {
-              const path = `data/${d.file}`
-              const file = files[path]
-              const expanded = openDict === d.file
-              return (
-                <div key={d.file} className="overflow-hidden rounded-xl border border-border">
-                  <div className="flex flex-wrap items-center gap-2 p-3">
-                    {/* Wide enough to read; on a phone the buttons wrap below it instead. */}
-                    <div className="min-w-[min(100%,14rem)] flex-1">
-                      <p className="font-mono text-sm font-medium">{d.file}</p>
-                      <p className="text-sm">{d.description} {d.rows} rows, {d.entries.length} columns.</p>
-                    </div>
-                    {onOpenFile && (
-                      <button type="button" onClick={() => onOpenFile(path)} className="flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10">
-                        <FolderOpen className="h-3.5 w-3.5" /> Open
-                      </button>
-                    )}
-                    {file && (
-                      <button type="button" onClick={() => downloadWorkspaceFile(file)} className="flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10">
-                        <Download className="h-3.5 w-3.5" /> CSV
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setOpenDict(expanded ? null : d.file)}
-                      aria-expanded={expanded}
-                      className="flex h-9 items-center gap-1 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10"
-                    >
-                      Dictionary <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-180')} />
-                    </button>
-                  </div>
-                  {expanded && (
-                    <div className="overflow-x-auto border-t border-border">
-                      <table className="w-full text-sm">
-                        <thead className="border-b border-border text-left text-[13px]">
-                          <tr>
-                            <th className="px-4 py-2 font-semibold">Column</th>
-                            <th className="px-4 py-2 font-semibold">Type</th>
-                            <th className="px-4 py-2 font-semibold">Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {d.entries.map(e => (
-                            <tr key={e.column} className="border-t border-border align-top">
-                              <td className="whitespace-nowrap px-4 py-1.5 font-mono text-[13px]">{e.column}</td>
-                              <td className="whitespace-nowrap px-4 py-1.5 text-[13px]">{e.type}</td>
-                              <td className="px-4 py-1.5">{e.description}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
+        {/* One column on a phone, in reading order: the memo, the slips, then the rest. From lg
+            the slips move beside the papers. */}
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-10">
+            <article
+              id="brief-problem"
+              aria-labelledby="brief-subject"
+              className={cn(SHEET, 'p-5 sm:p-10 lg:p-12')}
+              data-testid="brief-email"
+              style={{ gridColumnStart: 1 }}
+            >
+              <h2 className="sr-only">{figures ? 'The problem' : 'Statement of the business problem'}</h2>
+              <div className="flex items-center gap-3 border-b-2 border-foreground pb-4">
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-2 border-foreground text-sm font-extrabold">
+                  {monogram(projectCase.company)}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[17px] font-extrabold">{projectCase.company}</p>
+                  <p className="text-[13px]">Internal memo</p>
                 </div>
-              )
-            })}
-          </div>
-        </BriefSection>
+              </div>
+              <dl className="mt-4 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[15px] [&_dt]:font-bold">
+                <dt>To</dt><dd>{memo.to}</dd>
+                <dt>From</dt><dd>{memo.from}</dd>
+                {attempt && <><dt>Date</dt><dd>{formatDate(attempt.startedAt)}</dd></>}
+                <dt>Re</dt><dd id="brief-subject" className="font-semibold">{memo.subject}</dd>
+              </dl>
+              <div className="mt-5 max-w-[64ch] border-t border-border pt-5">
+                <MarkdownText className="prose max-w-none text-[17px] leading-[1.7] text-foreground dark:prose-invert">{escapeCurrency(memo.body)}</MarkdownText>
+                <p className="mt-5 font-semibold">{sender.name}</p>
+              </div>
+              <Attachments projectCase={projectCase} onOpenFile={onOpenFile} figures={figures} />
+            </article>
 
-        <BriefSection spec={spec('submit')} open={open.has('submit')} onToggle={() => toggle('submit')} sectionRef={setRef('submit')}>
-          <p>
-            A brief technical report that describes how you explored the data and managed its problems, how you built,
-            evaluated and improved a GLM to address the business problem, and what the model means, both technically and
-            for the business decision to be made.
-          </p>
-          <div className="border-l-2 border-foreground py-1 pl-4">
-            <p className="mb-2 font-bold">Final checklist</p>
-            <ul className="list-disc space-y-1.5 pl-5">
-              {FINAL_CHECKLIST.map(item => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-          <p className="text-sm">
-            A report over {WORD_LIMIT.toLocaleString('en-US')} words, more than {APPENDIX_LIMIT} appendices, or files not in the required
-            format is an automatic fail on the real project.
-          </p>
-        </BriefSection>
+          <aside id="brief-stakeholders" aria-labelledby="brief-notes-title" className="min-w-0 space-y-5 lg:col-start-2 lg:row-span-4 lg:row-start-1">
+            <div>
+              <h2 id="brief-notes-title" className="text-xl font-extrabold">{figures ? 'Notes from colleagues' : 'Information from stakeholders'}</h2>
+              <p className="mt-1 text-sm">Sort each slip. Not everything a colleague expects is true.</p>
+              <p className="mt-2 text-[13px] font-bold" data-testid="brief-tally">{weightTally(weights, stakeholders.length)}</p>
+            </div>
+            <ol className="space-y-5">
+              {stakeholders.map((s, i) => (
+                <Slip key={i} index={i} from={s.from} role={s.role} note={s.note} weight={weights[i]} onWeigh={w => weigh(i, w)} />
+              ))}
+            </ol>
+            {figures && (projectCase.concepts ?? []).length > 0 && (
+              <section aria-labelledby="brief-syllabus-title" className="pt-2">
+                <h2 id="brief-syllabus-title" className="mb-2 text-[13px] font-bold">On the syllabus</h2>
+                <ul className="flex flex-wrap gap-1.5">
+                  {(projectCase.concepts ?? []).map((name, i, names) => (
+                    <li key={name}>
+                      <Link
+                        to={wikiRoute({ kind: 'concept', name })}
+                        onClick={e => {
+                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                          e.preventDefault()
+                          openConceptOverlay(names, i)
+                        }}
+                        className="inline-flex h-8 items-center rounded-full border-[1.5px] border-foreground bg-ground px-3 text-[13px] font-semibold hover:bg-foreground/10"
+                      >
+                        {name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
 
-        <BriefSection spec={spec('attestation')} open={open.has('attestation')} onToggle={() => toggle('attestation')} sectionRef={setRef('attestation')}>
-          <p>At submission you will affirm that:</p>
-          <ul className="list-disc space-y-1.5 pl-5">
-            {ATTESTATION.map(a => <li key={a}>{a}</li>)}
-          </ul>
-          <a href={CONTENT_OUTLINE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
-            The full policy, in the CAS PCPA Content Outline <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </BriefSection>
+            <section id="brief-scope" style={{ gridColumnStart: 1 }} aria-labelledby="brief-scope-title" className={cn(SHEET, 'p-5 sm:p-10')}>
+              <h2 id="brief-scope-title" className="text-xl font-extrabold">{figures ? 'Scope' : 'Scope parameters'}</h2>
+              <p className="mb-4 text-sm">Page 2 of the memo</p>
+              <ol className="list-decimal space-y-2 pl-5">
+                {projectCase.scope.map(s => <li key={s}>{s}</li>)}
+              </ol>
+            </section>
+
+            {figures ? (
+              <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="rounded-[18px] border-2 border-foreground bg-ground p-5 sm:p-8">
+                <h2 id="brief-submit-title" className="text-xl font-extrabold">What {sender.name.split(' ')[0]} needs back</h2>
+                <p className="mb-3 mt-1 text-sm">
+                  Each figure is checked against what this attempt's data give. Close counts as right, and a figure that
+                  matches a known slip (a problem in the data left in) is named as that slip in your results.
+                </p>
+                <ol>
+                  {projectCase.questions.map((q, i) => <HandBackRow key={q.id} n={i + 1} question={q} />)}
+                </ol>
+              </section>
+            ) : (
+              <>
+                <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="rounded-[18px] border-2 border-foreground bg-ground p-5 sm:p-8">
+                  <h2 id="brief-submit-title" className="text-xl font-extrabold">What to submit</h2>
+                  <p className="mt-2">
+                    A brief technical report that describes how you explored the data and managed its problems, how you built,
+                    evaluated and improved a GLM to address the business problem, and what the model means, both technically and
+                    for the business decision to be made.
+                  </p>
+                  <p className="mb-2 mt-4 font-bold">Final checklist</p>
+                  <ul className="list-disc space-y-1.5 pl-5">
+                    {FINAL_CHECKLIST.map(item => <li key={item}>{item}</li>)}
+                  </ul>
+                  <p className="mt-4 text-sm">
+                    A report over {WORD_LIMIT.toLocaleString('en-US')} words, more than {APPENDIX_LIMIT} appendices, or files not in the required
+                    format is an automatic fail on the real project.
+                  </p>
+                </section>
+                <section id="brief-attestation" style={{ gridColumnStart: 1 }} aria-labelledby="brief-attestation-title" className={cn(SHEET, 'p-5 sm:p-10')}>
+                  <h2 id="brief-attestation-title" className="text-xl font-extrabold">Candidate attestation and AI use</h2>
+                  <p className="mb-2 mt-1">At submission you will affirm that:</p>
+                  <ul className="list-disc space-y-1.5 pl-5">
+                    {ATTESTATION.map(a => <li key={a}>{a}</li>)}
+                  </ul>
+                  <a href={CONTENT_OUTLINE_URL} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 font-semibold underline underline-offset-4">
+                    The full policy, in the CAS PCPA Content Outline <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </section>
+              </>
+            )}
+        </div>
       </div>
     </div>
+  )
+}
+
+/** The memo's data sets, drawn as an email's attachments. */
+function Attachments({ projectCase, onOpenFile, figures }: { projectCase: ProjectCase; onOpenFile?: (path: string) => void; figures: boolean }) {
+  const files = usePcpaWorkspace(s => s.files)
+  const [openDict, setOpenDict] = useState<string | null>(null)
+  const { dictionary } = projectCase
+  const shown = dictionary.find(d => d.file === openDict)
+  return (
+    <section id="brief-data" aria-labelledby="brief-attachments" className="mt-8 border-t border-border pt-5">
+      <h2 id="brief-attachments" className="flex items-center gap-1.5 text-sm font-semibold">
+        <Paperclip className="h-4 w-4" aria-hidden />
+        {dictionary.length === 1 ? '1 attachment' : `${dictionary.length} attachments`}
+      </h2>
+      <p className="mt-1 max-w-[64ch] text-sm">
+        In the workspace's <span className="font-mono">data/</span> folder, read-only. Missing values are blank fields.
+        {figures
+          ? ' The company and its data are invented for this project, drawn for this attempt alone.'
+          : ' The data are the property of the CAS: they are not submitted, and may not be shared.'}
+      </p>
+      <ul className="mt-4 flex flex-wrap gap-3">
+        {dictionary.map(d => {
+          const path = `data/${d.file}`
+          const file = files[path]
+          const expanded = openDict === d.file
+          return (
+            <li key={d.file} className="w-full max-w-[17rem] overflow-hidden rounded-xl border border-border bg-ground" data-testid="brief-attachment">
+              {/* The file's first look, as a mail client previews an attachment: its header row over blank rows. */}
+              <div aria-hidden className="h-24 overflow-hidden border-b border-border bg-muted/40 px-3 pt-3">
+                <div className="overflow-hidden rounded-t-md border border-b-0 border-border bg-ground">
+                  <div className="flex border-b border-border">
+                    {d.entries.slice(0, 4).map(e => (
+                      <span key={e.column} className="min-w-0 flex-1 truncate border-r border-border px-1.5 py-1 font-mono text-[10px] font-semibold last:border-r-0">{e.column}</span>
+                    ))}
+                  </div>
+                  {[0, 1, 2].map(r => (
+                    <div key={r} className="flex border-b border-border last:border-b-0">
+                      {d.entries.slice(0, 4).map(e => <span key={e.column} className="h-4 flex-1 border-r border-border last:border-r-0" />)}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 px-3 py-2.5">
+                <span aria-hidden className="flex h-7 shrink-0 items-center rounded-[5px] bg-foreground px-1.5 text-[10px] font-extrabold text-ground">CSV</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-mono text-[13px] font-semibold" title={d.file}>{d.file}</p>
+                  <p className="text-[12px]">{d.rows} rows · {d.entries.length} columns</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 px-3 pb-3">
+                {onOpenFile && (
+                  <button type="button" onClick={() => onOpenFile(path)} className={CHIP}>
+                    <FolderOpen className="h-3.5 w-3.5" aria-hidden /> Open
+                  </button>
+                )}
+                {file && (
+                  <button type="button" onClick={() => downloadWorkspaceFile(file)} className={CHIP} aria-label={`Download ${d.file}`}>
+                    <Download className="h-3.5 w-3.5" aria-hidden /> Download
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpenDict(expanded ? null : d.file)}
+                  aria-expanded={expanded}
+                  className={cn(CHIP, expanded && 'bg-foreground text-ground hover:bg-foreground')}
+                >
+                  Dictionary <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-180')} aria-hidden />
+                </button>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      {shown && (
+        <div className="mt-4 overflow-hidden rounded-xl border border-border">
+          <p className="border-b border-border px-4 py-2.5 text-sm">
+            <span className="font-mono font-semibold">{shown.file}</span> · {shown.description}
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="border-b border-border text-left text-[13px]">
+                <tr>
+                  <th className="px-4 py-2 font-semibold">Column</th>
+                  <th className="px-4 py-2 font-semibold">Type</th>
+                  <th className="px-4 py-2 font-semibold">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.entries.map(e => (
+                  <tr key={e.column} className="border-t border-border align-top">
+                    <td className="whitespace-nowrap px-4 py-1.5 font-mono text-[13px]">{e.column}</td>
+                    <td className="whitespace-nowrap px-4 py-1.5 text-[13px]">{e.type}</td>
+                    <td className="px-4 py-1.5">{e.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** One colleague's note, as a slip the reader sorts. */
+function Slip({ index, from, role, note, weight, onWeigh }: {
+  index: number
+  from: string
+  role: string
+  note: string
+  weight: Weight | undefined
+  onWeigh: (weight: Weight) => void
+}) {
+  const button = (w: Weight, label: string) => (
+    <button
+      type="button"
+      onClick={() => onWeigh(w)}
+      aria-pressed={weight === w}
+      className={cn(
+        'h-9 rounded-full border-[1.5px] border-foreground px-3.5 text-[13px] font-bold transition-colors',
+        weight === w ? 'bg-foreground text-ground' : 'hover:bg-foreground/10',
+      )}
+    >
+      {label}
+    </button>
+  )
+  return (
+    <li
+      className={cn(
+        'relative rounded-[3px] border border-border bg-ground p-4 shadow-[0_8px_18px_rgba(0,0,0,0.06)] transition-transform duration-200 motion-reduce:transition-none',
+        !weight && TILTS[index % TILTS.length],
+      )}
+      data-testid="brief-slip"
+    >
+      {weight && (
+        <span className="absolute right-3 top-3 -rotate-6 rounded-md border-2 border-foreground px-2 text-[13px] font-extrabold">
+          {weight === 'relevant' ? 'Relevant' : 'Doubtful'}
+        </span>
+      )}
+      <p className="pr-24 font-bold">{from}</p>
+      <p className="mb-2 text-[13px]">{role}</p>
+      <p className="mb-3 text-[15px]">{note}</p>
+      <div className="flex gap-2">
+        {button('relevant', 'Relevant')}
+        {button('doubtful', 'Doubtful')}
+      </div>
+    </li>
+  )
+}
+
+/** One thing to hand back, as a line of a form still to be filled in. */
+function HandBackRow({ n, question }: { n: number; question: SubmissionQuestion }) {
+  const unit = question.figure?.unit
+  return (
+    <li className="flex flex-wrap items-end gap-x-3 gap-y-1 border-t border-border py-3">
+      <span className="w-5 font-extrabold tabular-nums">{n}</span>
+      <span className="min-w-0 flex-[1_1_16rem]">{question.prompt}</span>
+      {question.kind === 'number' && (
+        <span aria-hidden className="flex basis-full items-end gap-1 pl-8 font-bold sm:basis-auto sm:pl-0">
+          {unit === 'dollars' && '$'}
+          <span className="inline-block h-6 w-28 border-b-2 border-foreground" />
+          {unit === 'years' && <span className="text-sm font-normal">years</span>}
+        </span>
+      )}
+    </li>
   )
 }

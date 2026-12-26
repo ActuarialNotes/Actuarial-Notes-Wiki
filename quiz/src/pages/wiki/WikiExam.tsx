@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
 import { holdInPlace } from '@/lib/scrollAnchor'
+import { sessionStore, takeConceptReturn } from '@/lib/conceptReturn'
 import { fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
 import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -29,11 +30,14 @@ import { ExamSyllabusButton } from '@/components/wiki/ExamSyllabusButton'
 import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
-import { ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
+import { FOCUS_DIM, ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useAuth } from '@/hooks/useAuth'
+import { useCommunityAccess } from '@/hooks/useCommunityAccess'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { EXAM_GROUPS_PATH } from '@/lib/community/hub'
 import { daysBetween, todayISO } from '@/lib/studyPlan'
 import CreditWays from '@/components/credits/CreditWays'
 import { hasCreditWays } from '@/lib/examCreditClaims'
@@ -41,9 +45,14 @@ import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
+import { FORMULA_SHEET_ROUTE } from '@/lib/formulaSheet'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
-import { objectivePracticeUrl } from '@/lib/practiceLaunch'
+import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
+import { quizScreenPath } from '@/lib/practiceHome'
+import { StickyFoot } from '@/components/ui/StickyFoot'
+import questionCounts from 'virtual:question-counts'
+import formulaCounts from 'virtual:formula-counts'
 import { formatExamLength, formatExamUnits } from '@/lib/quizBankInfo'
 import { paceForExam } from '@/lib/quizTiming'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -67,6 +76,12 @@ const EXAM_LIST_ONLY: BackOptions = { only: path => path.split(/[?#]/)[0] === '/
 
 /** Which objective was open on an exam's page, so Back from a concept returns to it. */
 const OPEN_OBJECTIVE_KEY = 'wiki:exam-objective:'
+
+/** Two names that say the same thing, case, spacing and punctuation aside. */
+function sameWords(a: string, b: string): boolean {
+  const fold = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  return fold(a) !== '' && fold(a) === fold(b)
+}
 
 function readOpenObjective(file: string): number | null {
   try {
@@ -140,6 +155,8 @@ function WikiExamPage() {
   const progressKey = useMemo(() => examProgressKeyFromFile(examFileName), [examFileName])
   const showPath = useYourPath(s => s.show)
   const { user } = useAuth()
+  const community = useCommunityAccess()
+  const projects = useProjectsAccess()
   const { progress, targetDates, focusId, setFocusId } = useExamProgress()
   // The page's own id (`P-1`, `6C`). An address that names one of the reader's
   // exams puts it in focus; any other exam is a visit, and the focus stays
@@ -147,8 +164,14 @@ function WikiExamPage() {
   const pageId = useMemo(() => examPageIdFromFile(examFileName), [examFileName])
   const { exams: myExams, loading: examsLoading } = useExamInFocus()
   const isMine = addressFocus(pageId, myExams) !== null
+  // Once per arrival: an exam added or chosen while this page is open (the
+  // switcher's Add an exam) is the focus from then on, so the page must not
+  // put its own exam straight back when the focus moves.
+  const claimedRef = useRef<string | null>(null)
   useEffect(() => {
-    if (!examsLoading && isMine && focusId !== pageId) setFocusId(pageId)
+    if (examsLoading || !isMine || claimedRef.current === pageId) return
+    claimedRef.current = pageId
+    if (focusId !== pageId) setFocusId(pageId)
   }, [examsLoading, isMine, focusId, pageId, setFocusId])
 
   // The wiki exam id (`p-1`, `5-1`, `mas-i`) — how the syllabus link is keyed.
@@ -174,6 +197,9 @@ function WikiExamPage() {
   }, [examFileName])
 
   const page = useMemo(() => (content ? parseExamPage(content) : null), [content])
+
+  // The Formula sheet row, and no row for an exam with no formulas.
+  const formulas = formulaCounts[examFileName] ?? 0
 
   // The page's own `# ` heading, with the examining-body suffix the vault
   // filenames carry stripped off — "Exam MAS-I", never "Exam MAS-I (CAS)".
@@ -211,7 +237,10 @@ function WikiExamPage() {
   // 3 hours") where the pace table holds it.
   const bankLabel = examQuizTopic(examFileName)
   const pace = paceForExam(bankLabel)
-  const subjectLine = syllabus?.examTopic ?? ''
+  // A requirement that isn't an exam (ACIA Module 1, a VEE) often has no topic
+  // of its own: its "topic" is its name again, which the title already says.
+  const topic = syllabus?.examTopic ?? ''
+  const subjectLine = sameWords(topic, title) || sameWords(topic, examFileName) ? '' : topic
   const sizeLine = pace ? [formatExamUnits(pace), formatExamLength(pace.minutes)].join(' · ') : ''
 
   // ── The objectives ────────────────────────────────────────────────────────
@@ -276,19 +305,41 @@ function WikiExamPage() {
 
   // The bank, for the open objective's Practice button: fetched once an
   // objective is opened, never for a reader who only looks.
-  const questions = useQuestionBank(openObjective !== null && !!bankLabel)
+  const questions = useQuestionBank(openObjective !== null && bankLabel ? { exam: bankLabel } : null)
 
+  // The page's one filled button, held at its foot (StickyFoot): it opens the
+  // practice overlay on the open objective's questions once the bank has
+  // counted them, else on the whole exam's; its link (a new tab) is still a
+  // quiz on the objective, or the exam's Quiz screen. An exam with no bank has no foot.
+  const examCount = bankLabel ? questionCounts[bankLabel.toLowerCase()] ?? 0 : 0
   const practice = useMemo(() => {
-    if (!openObjective || !bankLabel) return null
-    const concepts = openObjective.concepts.map(p => p.name)
-    const available = countQuestions(questions, { exam: bankLabel, concepts })
-    if (!available) return null
+    if (!bankLabel) return null
+    if (openObjective) {
+      const concepts = openObjective.concepts.map(p => p.name)
+      const available = countQuestions(questions, { exam: bankLabel, concepts })
+      if (available) {
+        return (
+          <PracticeButton
+            to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}
+            target={{ title: openObjective.name, exam: bankLabel, concepts, practise: false }}
+            aside={questionCountLabel(available)}
+          >
+            Practice
+          </PracticeButton>
+        )
+      }
+    }
+    if (!examCount) return null
     return (
-      <PracticeButton to={objectivePracticeUrl(bankLabel, concepts, available, practiceSettings())}>
+      <PracticeButton
+        to={quizScreenPath(bankLabel)}
+        target={{ title, exam: bankLabel, concepts: [], practise: false }}
+        aside={questionCountLabel(examCount)}
+      >
         Practice
       </PracticeButton>
     )
-  }, [openObjective, bankLabel, questions])
+  }, [openObjective, bankLabel, questions, examCount, title])
 
   // ── The reader over this page: readings, and old `?concept=` links ────────
   const pageRefs = useMemo(
@@ -422,10 +473,25 @@ function WikiExamPage() {
     let frame = 0
     let tries = 0
     const look = () => {
-      const pill = document.querySelector(`[data-pill="${CSS.escape(reading)}"]`)
+      const pill = document.querySelector<HTMLElement>(`[data-pill="${CSS.escape(reading)}"]`)
       if (pill) {
         scrolledTo.current = target
         pill.scrollIntoView({ block: 'start', behavior: 'smooth' })
+        // A smooth scroll's end is fixed when it starts, at most the page's
+        // height then; on arrival the page is still growing (the objective
+        // opening, the reader's room at the foot), so it stopped short. Once
+        // the page has settled, the pill is checked and scrolled to again.
+        // The check outlives a re-run of this effect (the objective opening is
+        // one), and stands down once another concept is being shown.
+        for (const ms of [450, 1000]) {
+          window.setTimeout(() => {
+            if (!pill.isConnected || scrolledTo.current !== target) return
+            const margin = parseFloat(getComputedStyle(pill).scrollMarginTop) || 0
+            if (Math.abs(pill.getBoundingClientRect().top - margin) > 24) {
+              pill.scrollIntoView({ block: 'start', behavior: 'smooth' })
+            }
+          }, ms)
+        }
       } else if (++tries < 60) {
         frame = requestAnimationFrame(look)
       }
@@ -451,6 +517,23 @@ function WikiExamPage() {
     }
     openConcept({ kind: 'concept', name: conceptParam }, at >= 0 ? at : null)
   }, [conceptParam, page, examFileName, openConcept])
+
+  // Back from a concept's own page: the concept goes back in the reader over
+  // this page, its objective open and its pill lit (lib/conceptReturn.ts).
+  const { pathname, key: entryKey } = useLocation()
+  const returnTaken = useRef<string | null>(null)
+  useEffect(() => {
+    if (!page || returnTaken.current === entryKey) return
+    returnTaken.current = entryKey
+    const concept = takeConceptReturn(sessionStore(), pathname)
+    if (!concept || conceptParam) return
+    const at = objectiveOf(page.objectives, concept)
+    if (at < 0) return
+    popupOpenedRef.current = true
+    setOpenIndex(at)
+    saveOpenObjective(examFileName, at)
+    openConcept({ kind: 'concept', name: concept }, at)
+  }, [page, pathname, entryKey, conceptParam, examFileName, openConcept])
 
   // Likewise with `?resource=`: the reading opens in the reader over its study guide.
   useEffect(() => {
@@ -503,6 +586,17 @@ function WikiExamPage() {
   useConceptHighlight(shelfRef, `${examFileName}.md`)
 
   const partOf = (i: number) => page?.objectives[i]?.part ?? null
+  // A pill of the open objective in the reader: everything but it and the
+  // line that names it dims, the exam's status line above the page too.
+  const focusing = !!reading && openIndex !== null
+    && !!page?.objectives[openIndex]?.concepts.some(p => p.name.toLowerCase() === reading.toLowerCase())
+  useEffect(() => {
+    if (!focusing) return
+    const root = document.documentElement
+    root.setAttribute('data-concept-focus', '')
+    return () => root.removeAttribute('data-concept-focus')
+  }, [focusing])
+  const dimmed = cn('transition-opacity', focusing && FOCUS_DIM)
   // Today's plan in this exam's colour, even for an exam visited out of focus
   // (the root's tint is the exam in focus's — components/PlanTint.tsx).
   const planColour = progressKey ? examAccentVivid(progressKey) : undefined
@@ -519,7 +613,7 @@ function WikiExamPage() {
 
       {page && (
         <>
-          <header className="flex flex-col gap-[18px] px-1">
+          <header className={cn('flex flex-col gap-[18px] px-1', dimmed)}>
             <div className="flex flex-col gap-1.5">
               <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
               {subjectLine && <p className="text-base">{subjectLine}</p>}
@@ -556,10 +650,12 @@ function WikiExamPage() {
             {page.objectives.map((objective, i) => (
               <div key={`${objective.name}-${i}`} className="contents">
                 {objective.part && objective.part !== partOf(i - 1) && (
-                  <h2 className="px-2 pt-3 text-base font-bold">{objective.part}</h2>
+                  <h2 className={cn('px-2 pt-3 text-base font-bold', dimmed)}>{objective.part}</h2>
                 )}
+                <div className={cn('flex flex-col', focusing && openIndex !== i && dimmed)}>
                 <ObjectiveCard
                   objective={objective}
+                  focusing={focusing && openIndex === i}
                   figures={figures?.[i] ?? null}
                   open={openIndex === i}
                   onToggle={e => {
@@ -572,13 +668,13 @@ function WikiExamPage() {
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}
-                  practice={openIndex === i ? practice : null}
                 />
+                </div>
               </div>
             ))}
           </div>
 
-          <div className={cn('mt-4 flex flex-col px-1', page.objectives.length === 0 && 'mt-6')}>
+          <div className={cn('mt-4 flex flex-col px-1', page.objectives.length === 0 && 'mt-6', dimmed)}>
             {sourceMaterial && sourceMaterial.entries.length > 0 && (
               <FootRow
                 label="Readings"
@@ -599,6 +695,13 @@ function WikiExamPage() {
                 </div>
               </FootRow>
             )}
+            {formulas > 0 && (
+              <Link to={`${FORMULA_SHEET_ROUTE}/${slug}`} className={FOOT_LINK} data-testid="exam-formula-sheet">
+                <span className="min-w-0 flex-1">Formula sheet</span>
+                <span className="font-bold tabular-nums">{formulas}</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            )}
             {notes.map(note => (
               <FootRow key={note.title} label={note.title} open={openRow === note.title} onToggle={() => toggleRow(note.title)}>
                 <WikiArticle markdown={note.markdown} onWikiLink={onWikiLink} className="text-foreground" />
@@ -616,9 +719,16 @@ function WikiExamPage() {
               </FootRow>
             )}
             {/* PCPA's second part: the project, which the syllabus page can't be. */}
-            {progressKey === 'CAS-PCPA' && (
+            {projects && progressKey === 'CAS-PCPA' && (
               <Link to="/project" className={FOOT_LINK}>
                 <span className="min-w-0 flex-1">Project</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            )}
+            {/* Where the people sitting it meet: Community's Nearby, groups and the readers on the sitting. */}
+            {community && (
+              <Link to={EXAM_GROUPS_PATH} className={FOOT_LINK} data-testid="exam-community-groups">
+                <span className="min-w-0 flex-1">Actuarial groups near you</span>
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </Link>
             )}
@@ -630,6 +740,12 @@ function WikiExamPage() {
               </button>
             )}
           </div>
+
+          {practice && (
+            <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none" testId="exam-foot">
+              {practice}
+            </StickyFoot>
+          )}
 
           <FactCheckDialog
             open={showFactCheck}

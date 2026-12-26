@@ -21,6 +21,8 @@ import { type BankFigure, type ChoiceField, type NumberField } from '@/lib/tools
 import { fromDisplay } from '@/lib/tools/format'
 import { keypadValue, pressKey, type KeypadKey, type ValueSource } from '@/lib/toolTemplate'
 import { useDragToClose } from '@/hooks/useDragToClose'
+import { useClips } from '@/stores/clips'
+import { clipFigures, type ClipFigure } from '@/lib/clipStore'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { SheetHandle } from '@/components/ui/SheetHandle'
 import { Button } from '@/components/ui/button'
@@ -90,7 +92,7 @@ export function BottomSheet({ title, symbol, value, onClose, style, children }: 
 /** An input's symbol in its small square — the same square its row leads with. */
 export function Symbol({ children, className }: { children: string; className?: string }) {
   return (
-    <span className={cn('flex h-8 min-w-8 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-muted px-1.5 font-serif text-sm font-semibold italic', className)} aria-hidden>
+    <span className={cn('flex h-8 min-w-8 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-border px-1.5 font-serif text-sm font-semibold italic', className)} aria-hidden>
       {/* An underscore starts a subscript ("t_f"), never printed raw. */}
       {children.split(/_([A-Za-z0-9]+)/).map((run, k) => (k % 2 ? <sub key={k} className="text-[0.75em]">{run}</sub> : run))}
     </span>
@@ -107,13 +109,15 @@ function SheetGroup({ label, children }: { label: string; children: ReactNode })
 }
 
 /** One option of a sheet: the radio, what it is, and its value. */
-function OptionRow({ on, onPick, label, detail, value, testId }: {
+function OptionRow({ on, onPick, label, detail, value, testId, sound }: {
   on: boolean
   onPick: () => void
   label: ReactNode
   detail?: ReactNode
   value?: ReactNode
   testId?: string
+  /** A cue in place of the radio's own, as `data-sound`. */
+  sound?: string
 }) {
   return (
     <button
@@ -121,6 +125,7 @@ function OptionRow({ on, onPick, label, detail, value, testId }: {
       role="radio"
       aria-checked={on}
       onClick={onPick}
+      data-sound={sound}
       className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-foreground/5"
       data-testid={testId}
     >
@@ -232,6 +237,8 @@ export function NumberSheet({
         </SheetGroup>
       )}
 
+      <ClipFigures field={field} onPick={v => { setText(''); onChange(v) }} format={format} value={value} />
+
       <SheetGroup label="Your own">
         <div role="radiogroup" aria-label={`${field.label}: yours or the default`}>
           <OptionRow
@@ -248,6 +255,7 @@ export function NumberSheet({
           <OptionRow
             on={source.kind === 'default' && !typing}
             onPick={() => { setText(''); onDefault() }}
+            sound="keypadClear"
             label="Back to the default"
             value={format(field.default)}
           />
@@ -258,6 +266,7 @@ export function NumberSheet({
               key={k}
               type="button"
               onClick={() => press(k)}
+              data-sound="keypadKey"
               disabled={(k === '.' && field.integer) || false}
               aria-label={k === '⌫' ? 'Delete' : k === '.' ? 'Point' : k}
               className="flex h-11 items-center justify-center rounded-[14px] border border-border text-lg font-semibold tabular-nums transition-colors hover:bg-foreground/5 active:bg-foreground/10 disabled:opacity-30"
@@ -269,6 +278,7 @@ export function NumberSheet({
             <button
               type="button"
               onClick={() => press('±')}
+              data-sound="keypadKey"
               aria-label="Change sign"
               className="col-span-3 flex h-10 items-center justify-center rounded-[14px] border border-border text-[15px] font-semibold transition-colors hover:bg-foreground/5 active:bg-foreground/10"
             >
@@ -282,6 +292,52 @@ export function NumberSheet({
         Done
       </Button>
     </BottomSheet>
+  )
+}
+
+/**
+ * The figures the reader clipped (docs/actuarial-tools.md §20), newest clip
+ * first, each with the words before it and the clip it came from. A rate is
+ * offered only the percents; a percent goes into any other field as its
+ * decimal (5% as 0.05); a figure outside the field's range isn't offered.
+ */
+function ClipFigures({ field, onPick, format, value }: {
+  field: NumberField
+  onPick: (v: number) => void
+  format: (v: number) => string
+  value: number
+}) {
+  const clips = useClips(s => s.clips)
+  const percent = field.unit === 'percent'
+  const stored = (f: ClipFigure) => fromDisplay(percent ? f.value : f.percent ? f.value / 100 : f.value, field.unit)
+  // Only what the field can take: a percent for a rate, and nothing out of its range.
+  const figures = clipFigures(clips, { percent, max: 40 })
+    .filter(f => (!percent || f.percent) && (!field.integer || Number.isInteger(f.value)))
+    .filter(f => {
+      const v = stored(f)
+      return v >= field.min && v <= field.max
+    })
+    .slice(0, 8)
+  if (!figures.length) return null
+  return (
+    <SheetGroup label="From your clips">
+      <div role="radiogroup" aria-label={`${field.label}: from your clips`} data-testid="clip-figures-sheet">
+        {figures.map((f, i) => {
+          const v = stored(f)
+          return (
+            <OptionRow
+              key={`${f.clipId}-${i}`}
+              on={v === value}
+              onPick={() => onPick(v)}
+              label={f.label || f.shown}
+              detail={f.clipName}
+              value={format(v)}
+              testId="clip-figure"
+            />
+          )
+        })}
+      </div>
+    </SheetGroup>
   )
 }
 

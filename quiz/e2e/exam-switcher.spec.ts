@@ -21,7 +21,8 @@ test('a visitor\'s Today is Add an exam, and adding one lands on Today', async (
   await expect(add.getByRole('button', { name: 'SOA' })).toHaveAttribute('aria-pressed', 'true')
   await expect(add.getByRole('button', { name: /^Exam FAM/ })).toBeVisible()
   await expect(add.getByRole('link', { name: /PAF/ })).toHaveCount(0)
-  await add.getByRole('button', { name: /^In development/ }).click()
+  // The ASA's fold; the fellowship section below has one of its own.
+  await add.getByRole('button', { name: /^In development/ }).first().click()
   await expect(add.getByRole('link', { name: /PAF/ })).toBeVisible()
 
   await add.getByRole('button', { name: /^Exam P\b/ }).click()
@@ -238,8 +239,43 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   await sheet.getByRole('button', { name: 'Add Exam MAS-I' }).click()
   await expect(page.getByTestId('exam-date').getByRole('heading', { name: 'When is your exam?' })).toBeVisible()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam MAS-I' }).click()
+  await page.getByTestId('exam-added').getByRole('button', { name: 'Go to Today' }).click()
   await expect(page).toHaveURL(/\/dashboard$/)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam MAS-I', { timeout: 30_000 })
+})
+
+test('an exam added while reading another of the reader\'s exam pages is the one Today opens on', async ({ page }) => {
+  await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+  await page.goto('/wiki/exam/Exam+P-1+(SOA)')
+  const control = page.getByTestId('exam-switcher')
+  await expect(control).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await control.click()
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+  await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
+  // Added away from Today, the reader is asked where to go.
+  await page.getByTestId('exam-added').getByRole('button', { name: 'Go to Today' }).click()
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam FM', { timeout: 30_000 })
+  expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
+})
+
+test('an exam added away from Today can be added without leaving the page', async ({ page }) => {
+  await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+  await page.goto('/wiki/exam/Exam+P-1+(SOA)')
+  const control = page.getByTestId('exam-switcher')
+  await expect(control).toHaveAccessibleName('Switch exam, Exam P-1', { timeout: 30_000 })
+  await control.click()
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+  await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
+  const added = page.getByTestId('exam-added')
+  await expect(added.getByRole('heading', { name: 'Exam FM is added' })).toBeVisible()
+  await added.getByRole('button', { name: 'Stay here' }).click()
+  await expect(added).toHaveCount(0)
+  await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+P-1/)
+  await control.click()
+  await expect(page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ })).toBeVisible()
 })
 
 test('the Quiz screen opens on the exam in focus, and the switcher changes it', async ({ page }) => {
@@ -299,7 +335,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
 
   await page.evaluate(() => localStorage.setItem('quiz.browserExams', JSON.stringify([
-    { exam_id: 'CAS-PCPA', status: 'in_progress', target_date: null },
+    { exam_id: 'CIA-F3BNK', status: 'in_progress', target_date: null },
   ])))
   await page.reload()
   const none = page.getByTestId('quiz-no-bank')
@@ -344,3 +380,22 @@ test('with Pro, adding an exam asks for its day, the ready date and the order, t
   await forming.getByRole('button', { name: 'Go to Today' }).click()
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
+
+// A page's Exam filter follows the switcher, whether it said All exams or
+// named the exam being left; the page's other filters stay.
+for (const from of ['exam=all', 'exam=Exam+P-1']) {
+  test(`choosing an exam moves the Resources filter off ?${from}`, async ({ page }) => {
+    await studying(page, [{ exam_id: 'P' }, { exam_id: 'FM' }])
+    await page.goto(`/wiki/resources?${from}&changes=dropped`)
+    const filters = page.getByTestId('resource-filters')
+    await expect(filters).toBeVisible({ timeout: 30_000 })
+    await page.getByRole('button', { name: /^Switch exam/ }).click()
+    await page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ }).click()
+    await expect(filters.getByRole('button', { name: 'Exam: Exam FM-2' })).toBeVisible()
+    await expect(page).toHaveURL(/\/wiki\/resources\?changes=dropped$/)
+    await expect(page.getByRole('button', { name: 'Switch exam, Exam FM' })).toBeVisible()
+    await expect(page.getByTestId('resource-shelf').getByRole('button').first()).toBeVisible()
+    // The same page: its way back is still in the top row.
+    await expect(page.getByRole('link', { name: 'Study Guides', exact: true })).toBeVisible()
+  })
+}

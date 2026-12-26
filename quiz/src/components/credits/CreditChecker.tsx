@@ -40,8 +40,10 @@ import {
   FIELDS,
   finderStart,
   questionSteps,
+  reachableSteps,
   REGIONS,
   routeReason,
+  STEP_LABELS,
   stepsLeft,
   suggestRoutes,
   type FinderStep,
@@ -304,6 +306,13 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
     setHistory(h => h.slice(0, -1))
     setStep(history[history.length - 1] ?? flow[0])
   }
+  /** A bar at the top: straight to that screen, Back then walking the questions before it. */
+  function jump(target: FinderStep) {
+    if (target === step) return
+    const i = flow.indexOf(target)
+    setHistory(target === 'result' ? [...flow] : flow.slice(0, Math.max(i, 0)))
+    setStep(target)
+  }
   function next() {
     if (!canNext[step]) return
     const i = flow.indexOf(step)
@@ -339,6 +348,14 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
 
   const bars = step === 'all' ? [] : [...flow, 'result' as const]
   const at = bars.indexOf(step)
+  const reachable = reachableSteps(flow, q => canNext[q] === true)
+  // The result's answers, each a way back to its question.
+  const answers = flow.map(q => ({
+    step: q,
+    text: q === 'field' ? FIELDS.find(f => f.id === field)?.label
+      : q === 'region' ? REGIONS.find(r => r.id === region)?.label
+        : accredited === null ? undefined : accredited ? 'Accredited university' : 'Not at an accredited university',
+  })).filter((a): a is { step: FinderStep; text: string } => !!a.text)
   const openVees = best ? best.steps.filter(s => !s.done && s.id && VEE_IDS.includes(s.id)).map(s => s.id as VeeId) : []
   const lastQuestion = flow[flow.length - 1] === step
   const footLabel = step === 'result' && best ? `Make ${best.designation} my credential` : lastQuestion ? 'Show my route' : 'Next'
@@ -353,11 +370,28 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
             <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
           </button>
         ) : null}
-        <div className="flex flex-1 gap-1.5" aria-hidden="true">
-          {bars.map((b, i) => (
-            <span key={`${b}-${i}`} className={cn('h-1 flex-1 rounded-full', i <= at ? 'bg-foreground' : 'bg-border')} />
-          ))}
-        </div>
+        <nav aria-label="Steps" className="flex flex-1 gap-1.5" data-testid="finder-bars">
+          {bars.map((b, i) => {
+            const open = reachable.has(b)
+            return (
+              <button
+                key={`${b}-${i}`}
+                type="button"
+                disabled={!open}
+                onClick={() => jump(b)}
+                aria-current={b === step ? 'step' : undefined}
+                aria-label={`${STEP_LABELS[b]}, step ${i + 1} of ${bars.length}`}
+                className={cn('group flex min-w-0 flex-1 flex-col gap-1.5 rounded-md py-2 text-left disabled:cursor-default', FOCUS)}
+                data-testid={`finder-bar-${b}`}
+              >
+                <span className={cn('h-1 w-full rounded-full transition-colors', i <= at ? 'bg-foreground' : open ? 'bg-muted-foreground group-hover:bg-foreground/70' : 'bg-border')} />
+                <span className={cn('truncate text-xs font-semibold', b === step ? 'text-foreground' : open ? 'text-muted-foreground group-hover:text-foreground' : 'text-muted-foreground/50')}>
+                  {STEP_LABELS[b]}
+                </span>
+              </button>
+            )
+          })}
+        </nav>
         <button type="button" onClick={onClose} aria-label="Close" className={cn('-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full', FOCUS)}>
           <X className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
         </button>
@@ -429,6 +463,17 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                 <p className="text-[15px] font-bold" data-testid="route-best-left">{stepsLeft(best.left)}</p>
                 <p className="text-[15px] leading-snug text-muted-foreground">{routeReason(best, 0, best, field)}</p>
               </div>
+              {answers.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5" data-testid="finder-answers">
+                  <span className="sr-only">Your answers. Tap one to change it.</span>
+                  {answers.map(a => (
+                    <button key={a.step} type="button" onClick={() => jump(a.step)} className={chip(false)} data-testid={`finder-answer-${a.step}`}>
+                      {a.text}
+                      <span className="sr-only">: change</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className={cn(OUTLINE_TILE, 'border-foreground px-4 py-1.5')}>
                 <StepList route={best} courses={best.rule?.id === 'p1-acia' ? tally : null} />
                 {best.rule && (
@@ -457,7 +502,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                       </span>
                     </button>
                     {secondOpen && <div className="mt-2"><StepList route={second} courses={second.rule?.id === 'p1-acia' ? tally : null} /></div>}
-                    <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose">
+                    <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose" data-sound="mapPin">
                       Make {second.designation} my credential
                     </Button>
                   </div>
@@ -518,7 +563,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
 
         {step === 'all' && (
           <>
-            <Heading id={titleId} title="Every pathway" sub="Fits you is from Your path and your answers. Tap one for what it still needs." />
+            <Heading id={titleId} title="Every pathway" sub="“Fits you” is based on Your path and your answers. Tap a pathway to see what you still need." />
             <div className="flex flex-wrap gap-1.5">
               {(['All', 'SOA', 'CAS', 'CIA'] as const).map(f => (
                 <button key={f} type="button" aria-pressed={filter === f} className={chip(filter === f)} onClick={() => setFilter(f)}>{f}</button>
@@ -566,6 +611,8 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
             disabled={step === 'result' ? busy : !canNext[step]}
             onClick={() => (step === 'result' && best ? void choose(best) : next())}
             data-testid={step === 'result' ? 'save-credits' : 'finder-next'}
+            // Choosing the route is a pin in the map (`mapPin`).
+            data-sound={step === 'result' && best ? 'mapPin' : undefined}
           >
             {footLabel}
           </Button>

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:78645957e7111d8b6682c00511eec07f62ce753cab5b61f5e6388a8e28f8ab91
+  content_hash: sha256:b99f159b581fc1ec136c5785d411ce744828c67fe33822c4ac217059646a415a
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 p.64 (PDF p.76); Ch. 6 p.94 (PDF p.106); Ch. 7 pp.137, 139 (PDF pp.149, 151); Ch. 8 pp.141-148 (PDF pp.153-160), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "ASOP No. 13, Trending Procedures in Property/Casualty Insurance (ASB, 2009), Section 3.8, p.4 (PDF p.8), sha256:5d985e9cbf666cda56b67bb6489e2f1430313278145e87816c7b2297dcd59acd — https://www.casact.org/sites/default/files/2021-03/5_ASOP_13.pdf"
@@ -31,20 +31,22 @@ The projected loss and LAE ratio puts the losses and the premium of the experien
 
 Werner & Modlin prescribe no single order for the adjustments. A catastrophe model's provision is already at ultimate and at the future cost level, so it is added after the non-catastrophe losses have been developed and trended.
 
-> [!example]- Two accident years have the premium and losses below. Loss trend is $6\%$ a year, with trend periods of 3 and 2 years, and LAE is $10\%$ of loss. Variable expenses are $23\%$, the fixed expense ratio is $6\%$ and the target profit provision is $5\%$. What is the indicated change? {Example}
+> [!example]- What is the indicated change? {Example}
+> Two accident years have the premium and losses below. Loss trend is $6\%$ a year, with trend periods of 3 and 2 years, and LAE is $10\%$ of loss. Variable expenses are $23\%$, the fixed expense ratio is $6\%$ and the target profit provision is $5\%$.
 >
 > | Accident year | Earned premium | On-level factor | Reported loss | CDF |
 > | --- | --- | --- | --- | --- |
 > | 2023 | $\$12{,}000{,}000$ | 1.085 | $\$7{,}100{,}000$ | 1.16 |
 > | 2024 | $\$13{,}500{,}000$ | 1.030 | $\$6{,}200{,}000$ | 1.38 |
 >
-> - The 2023 losses and LAE are $7{,}100{,}000 \times 1.16 \times 1.06^{3} \times 1.10 = \$10{,}790{,}000$.
-> - The 2024 losses and LAE are $6{,}200{,}000 \times 1.38 \times 1.06^{2} \times 1.10 = \$10{,}575{,}000$.
-> - The premiums at current rate level are $12{,}000{,}000 \times 1.085 = \$13{,}020{,}000$ and $13{,}500{,}000 \times 1.030 = \$13{,}905{,}000$.
-> - Summed over both years, the projected loss and LAE ratio is $21{,}365{,}000/26{,}925{,}000 = 79.35\%$.
-> - The numerator is $0.7935 + 0.06 = 0.8535$, and the denominator is $1 - 0.23 - 0.05 = 0.72$.
-> - The indicated change factor is $0.8535/0.72 = 1.1854$.
-> - The indicated change is $+18.5\%$.
+> > [!answer]-
+> > - The 2023 losses and LAE are $7{,}100{,}000 \times 1.16 \times 1.06^{3} \times 1.10 = \$10{,}790{,}000$.
+> > - The 2024 losses and LAE are $6{,}200{,}000 \times 1.38 \times 1.06^{2} \times 1.10 = \$10{,}575{,}000$.
+> > - The premiums at current rate level are $12{,}000{,}000 \times 1.085 = \$13{,}020{,}000$ and $13{,}500{,}000 \times 1.030 = \$13{,}905{,}000$.
+> > - Summed over both years, the projected loss and LAE ratio is $21{,}365{,}000/26{,}925{,}000 = 79.35\%$.
+> > - The numerator is $0.7935 + 0.06 = 0.8535$, and the denominator is $1 - 0.23 - 0.05 = 0.72$.
+> > - The indicated change factor is $0.8535/0.72 = 1.1854$.
+> > - The indicated change is $+18.5\%$.
 
 ## Indicated change from an indicated rate
 
@@ -72,9 +74,12 @@ Each year's projected loss ratio is calculated, and the years are combined into 
 
 Others select weights for each year, often giving more weight to the most recent years. Equal weights on a shrinking book weight the older years too heavily. An outlier year may be excluded, and the reason for the selection is documented. A pure premium indication combines the years' pure premiums the same way, weighted by exposures.
 
-> [!example]- The two years' projected loss and LAE ratios are $82.9\%$ on $\$13{,}020{,}000$ of premium and $76.1\%$ on $\$13{,}905{,}000$. What combined ratio do premium weights give, and what do weights of $40\%$ and $60\%$ give? {Example}
-> - The premium-weighted ratio is the total losses over the total premium, $79.35\%$.
-> - Weighting the recent year more, $0.40 \times 82.9\% + 0.60 \times 76.1\%$, which is $78.8\%$.
+> [!example]- What combined ratio do premium weights give, and what do weights of $40\%$ and $60\%$ give? {Example}
+> The two years' projected loss and LAE ratios are $82.9\%$ on $\$13{,}020{,}000$ of premium and $76.1\%$ on $\$13{,}905{,}000$.
+>
+> > [!answer]-
+> > - The premium-weighted ratio is the total losses over the total premium, $79.35\%$.
+> > - Weighting the recent year more, $0.40 \times 82.9\% + 0.60 \times 76.1\%$, which is $78.8\%$.
 
 ## Credibility weighting the indication
 

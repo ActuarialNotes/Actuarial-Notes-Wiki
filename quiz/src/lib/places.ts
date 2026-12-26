@@ -30,7 +30,7 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/sprint', '/games', '/battle', '/craft']
 const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
 
 /**
@@ -53,7 +53,8 @@ export function placeOf(pathname: string): PlaceId | null {
  */
 export function isSessionRoute(pathname: string): boolean {
   // A class (docs/classes.md §6) is a session too: its own top row, its own foot.
-  return pathname === '/quiz' || pathname === '/review' || pathname.startsWith('/class/')
+  // A sprint (docs/sprints.md) too: its keypad owns the foot of the screen.
+  return pathname === '/quiz' || pathname === '/review' || pathname === '/sprint' || pathname.startsWith('/class/')
 }
 
 /**
@@ -62,7 +63,7 @@ export function isSessionRoute(pathname: string): boolean {
  * It is on every page a reader moves between places from. It is off a screen
  * that owns the bottom edge or the whole screen, each of which has its own way
  * back: the session, a game's board, You's three screens (a cross or a back
- * arrow), Upgrade (a back arrow, and Get Pro at its foot), a past quiz's results, a concept or a question being read and a tool being used (their
+ * arrow), Upgrade (a back arrow, and Get Pro at its foot), a past quiz's results, a concept being read and a tool being used (their
  * foot is Practice this), a resource being read (its foot is Read PDF or Get a
  * copy), the flashcards and the search (sheets over
  * Practice), a project being worked and a workflow's board.
@@ -75,12 +76,21 @@ export function showsPlaceBar(pathname: string): boolean {
   if (pathname === '/flashcards' || pathname === '/search') return false
   // A quiz read back from Quiz history: the results screen, with its own way back.
   if (pathname.startsWith('/practice/history/')) return false
-  if (pathname.startsWith('/wiki/concept/') || pathname.startsWith('/wiki/question/')) return false
+  // A question's page keeps the bar: its Check foot rides above it.
+  if (pathname.startsWith('/wiki/concept/')) return false
   // A resource page ends in its Read PDF / Get a copy, as a concept ends in Practice.
   if (pathname.startsWith('/wiki/resource/')) return false
+  // The knowledge graph's map owns the screen, with its own way back.
+  if (pathname === '/wiki/graph') return false
+  // The formula sheet ends in its own foot: Open PDF.
+  if (pathname.startsWith('/wiki/formulas/')) return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false
+  // A team project's workspace, like an attempt; the cohort page keeps the bar.
+  if (/^\/apply\/team\/[^/]+\/[^/]+/.test(pathname)) return false
   if (pathname.startsWith('/workflows/')) return false
+  // The resume builder ends in its own foot: print and copy.
+  if (pathname === '/apply/jobs/resume') return false
   return true
 }
 
@@ -103,6 +113,10 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (isUnder(pathname, '/practice')) return true
   // A project attempt and a brief (their top bars). The list of projects is a plain page.
   if (pathname.startsWith('/project/')) return true
+  // Team projects: the cohort page, a workspace and the join screen (their top bars).
+  if (isUnder(pathname, '/apply/team')) return true
+  // Jobs: a back arrow to Apply.
+  if (pathname === '/apply/jobs' || pathname === '/apply/jobs/resume') return true
   // The Concept Craft board, and the topic links that open it.
   if (isUnder(pathname, '/craft')) return true
   // The Store's search bar, and the Gem Shop's back arrow, title and balance.
@@ -140,4 +154,26 @@ export function learnTarget(pathname: string, lastPath: string | null, home: str
   }
   if (lastPath && placeOf(bare(lastPath)) === 'learn') return lastPath
   return home ?? '/wiki'
+}
+
+export type LearnSubplaceId = 'exams' | 'resources' | 'graph'
+
+/**
+ * Learn's pages, listed under it in the wide screen's rail: the exams (Study
+ * Guides' home, every exam and concept page), the Resources shelf and the
+ * knowledge graph. The phone reaches the same pages from Study Guides' home.
+ */
+export const LEARN_SUBPLACES: readonly { id: LearnSubplaceId; label: string; to: string }[] = [
+  { id: 'exams', label: 'Exams', to: '/wiki' },
+  { id: 'resources', label: 'Resources', to: '/wiki/resources' },
+  { id: 'graph', label: 'Knowledge graph', to: '/wiki/graph' },
+]
+
+/** Which of Learn's pages a path is on, or null outside Learn. */
+export function learnSubplace(pathname: string): LearnSubplaceId | null {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (isUnder(path, '/wiki/graph')) return 'graph'
+  if (path === '/wiki/resources' || path.startsWith('/wiki/resource/')) return 'resources'
+  if (isUnder(path, '/wiki')) return 'exams'
+  return null
 }

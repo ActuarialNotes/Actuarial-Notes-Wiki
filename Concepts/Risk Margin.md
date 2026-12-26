@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-16
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0c34894d33f1dce55a9b514ab794cc3280ebce312acb91294654e0944087b418
+  content_hash: sha256:4d58390742262680281b0c1c570d38e03b33ed9aec462228924098823b519d0c
   sources:
     - "Marshall et al., A Framework for Assessing Risk Margins (2008), Sections 1.2, 2.2, 2.5-2.7 (pp.4-27), Figure 3 p.21, Section 4.1 pp.31-36, sha256:534ad0edf3b2294d2d1421b1d17df1fc0837f1fe3a4e430db347a6abbcc8c774 — https://www.casact.org/sites/default/files/2021-03/7_Marshall_et_al.pdf"
     - "OSFI, Minimum Capital Test Guideline (effective January 1, 2024), §1.1.1, §1.1.2, §1.1.5, Chapter 4 intro, §4.2.1, §7.1, §7.2.4, §8.1, sha256:73dfe0b0df117d4a5899005f6d5be9dc7930b013a7ca4c81c9f4cfaa28ac758f — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
@@ -30,7 +30,7 @@ Marshall et al. set the margin over the central estimate from three sources of u
 
 - **[[Independent Risk|Independent risk]]** is the random part of process and parameter risk. It is measured with Mack, bootstrap, GLM or Bayesian models.
 - **[[Internal Systemic Risk|Internal systemic risk]]** is specification error, parameter selection error and data error. It is scored against best practice on a **balanced scorecard**, with each indicator rated 1 to 5, and the weighted score is mapped to a CoV.
-- **[[External Systemic Risk|External systemic risk]]** covers seven categories: economic and social; legislative, political and claims inflation; claim management process change; expense; event; latent claim; and recovery. Each is assessed directly.
+- **[[External Systemic Risk|External systemic risk]]** covers seven categories: (1) economic and social, (2) legislative, political and claims inflation, (3) claim management process change, (4) expense, (5) event, (6) latent claim, and (7) recovery. Each is assessed directly.
 
 Stochastic models capture independent risk well but systemic risk poorly. That is why a bootstrap percentile alone understates the margin ([[Stochastic Reserving|stochastic reserving]], [[Parameter Risk|parameter risk]]).
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3715528034cb766f024b3b0126e83834a76e6e075f1a6bfadc21848e510a293c
+  content_hash: sha256:42443c6795b3e7cb1c259123d1634c9ea6ab67a7ec42b5b66bd5f440a8e30400
   sources:
     - "Siegrist, Random, ch.6 §6 Sufficient, Complete and Ancillary Statistics: Rao-Blackwell theorem (E(V|U) a statistic because U is sufficient, unbiased, uniformly better); completeness definition (E_theta[r(U)] = 0 for all theta implies P_theta[r(U) = 0] = 1); Lehmann-Scheffe theorem and its proof via Rao-Blackwell; Poisson: Y = sum X_i complete and sufficient, UMVUE of P(X = 0) = e^-theta is ((n-1)/n)^Y; gamma with known shape: Y complete for the scale; exponential families: natural statistic sufficient and complete, sha256:4d7402f2a960ea2b4232e57e4ee5992ac29801b9269f300f17f8e83074d5a0e4 — https://www.randomservices.org/random/point/Sufficient.html"
     - "Siegrist, Random, ch.6 §5 Best Unbiased Estimators: UMVUE definition; an unbiased estimator attaining the Cramer-Rao lower bound must be a UMVUE, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
@@ -55,16 +55,19 @@ If $T$ is a complete sufficient statistic for $\theta$, the unique [[Minimum Var
 
 It can be found by finding a function of $T$ that is unbiased, or by conditioning any unbiased estimator on $T$. Both lead to the same $\varphi(T)$. Without completeness, conditioning improves an estimator but does not guarantee the minimum variance unbiased estimator. The whole sample is always sufficient, and conditioning on it returns $W$ unchanged.
 
-> [!example]- Claim counts on five policies are Poisson with mean $\lambda$: 0, 2, 1, 0 and 1. Starting from $W = \mathbf{1}\{X_1 = 0\}$, an unbiased estimator of $e^{-\lambda}$, what is the minimum variance unbiased estimate of $e^{-\lambda}$? {Example}
-> - The total $T = \sum X_i$ is complete and sufficient, with $T$ Poisson with mean $5\lambda$.
-> - The sum of the other four counts is Poisson with mean $4\lambda$ and independent of $X_1$.
-> - Conditioning $W$ on $T = t$ gives
+> [!example]- Starting from $W = \mathbf{1}\{X_1 = 0\}$, an unbiased estimator of $e^{-\lambda}$, what is the minimum variance unbiased estimate of $e^{-\lambda}$? {Example}
+> Claim counts on five policies are Poisson with mean $\lambda$: 0, 2, 1, 0 and 1.
 >
-> $$
-> \begin{aligned}
-> E[W \mid T = t] &= \frac{e^{-\lambda} \cdot e^{-4\lambda}(4\lambda)^t/t!}{e^{-5\lambda}(5\lambda)^t/t!} \\
-> &= \left(\frac{4}{5}\right)^t
-> \end{aligned}
-> $$
->
-> - Here $t = 4$, so the estimate is $0.8^4 = 0.4096$.
+> > [!answer]-
+> > - The total $T = \sum X_i$ is complete and sufficient, with $T$ Poisson with mean $5\lambda$.
+> > - The sum of the other four counts is Poisson with mean $4\lambda$ and independent of $X_1$.
+> > - Conditioning $W$ on $T = t$ gives
+> >
+> > $$
+> > \begin{aligned}
+> > E[W \mid T = t] &= \frac{e^{-\lambda} \cdot e^{-4\lambda}(4\lambda)^t/t!}{e^{-5\lambda}(5\lambda)^t/t!} \\
+> > &= \left(\frac{4}{5}\right)^t
+> > \end{aligned}
+> > $$
+> >
+> > - Here $t = 4$, so the estimate is $0.8^4 = 0.4096$.

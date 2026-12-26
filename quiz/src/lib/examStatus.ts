@@ -8,26 +8,29 @@ import type { ItemStatus } from '@/data/tracks'
 //   'ready'       — a mature syllabus page plus a full question bank, all of it
 //                   fact checked and every question answerable from its pages:
 //                   every gate of `scripts/publication_readiness.py` passes.
-//                   None today. The twelve that were (P, FM, FAM, SRM, MAS-I,
-//                   MAS-II, the three DISCs and Exams 5, 7 and 9) went back to
-//                   beta on 2026-12-07: the concept pages rewritten since
-//                   2026-11-06 lost their fact checks (G4) and the quotes the
-//                   answerability record leans on (G8).
-//   'beta'        — usable, still being filled out (the twelve above, Exams
-//                   6C and 8 — their banks converted from the released
-//                   papers — FAM and SRM, from the SOA's sample sets, ALTAM and
-//                   ASTAM from their sample sets and released papers, and
-//                   PCPA, which has no paper to convert)
+//                   Exam P, since 2026-12-19. The twelve that were (P, FM, FAM,
+//                   SRM, MAS-I, MAS-II, the three DISCs and Exams 5, 7 and 9)
+//                   went back to beta on 2026-12-07: the concept pages
+//                   rewritten since 2026-11-06 lost their fact checks (G4) and
+//                   the quotes the answerability record leans on (G8).
+//   'beta'        — usable, still being filled out (the rest: Exams
+//                   6C, 6U and 8 — their banks converted from the released
+//                   papers — 6I, from the CAS's sample workbooks and borrowed
+//                   questions, FAM and SRM, from the SOA's sample sets, ALTAM and
+//                   ASTAM from their sample sets and released papers,
+//                   PA, ATPA and PCPA, and twenty-one fellowship exams:
+//                   CFE 101, CFE 201, CP 311, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
+//                   GI 301, GI 302, ILA 101, ILA 201, INV 101, INV 201, RET 101, RET 201 and RET 301)
 //   'development' — syllabus scaffolding only: no question bank, concept
 //                   pages mostly unwritten. Not something a candidate can
-//                   study from yet (Exams 6U, 6I and 6T, the SOA exams past
-//                   FM, the CIA's ACIA and FCIA exams and modules, and the
+//                   study from yet (Exam 6T, the other fellowship
+//                   exams, the CIA's ACIA and FCIA exams and modules, and the
 //                   non-exam requirements — VEE, the modules and the
 //                   professionalism courses).
 //
 // An exam moves up when `scripts/publication_readiness.py --check` says so:
-// development → beta once every objective links a written, specific page and
-// every concept has a question; beta → ready once all of it is fact checked
+// development → beta on the beta bar (`--check-beta`: every objective covered,
+// three questions a concept, page and bank fact checked); beta → ready once all of it is fact checked
 // and every question is answerable from its pages (docs/content-plan.md).
 //
 // Surfaces read this rather than re-deriving "not P and not FM" locally: the
@@ -37,18 +40,16 @@ import type { ItemStatus } from '@/data/tracks'
 export type ExamStatus = 'ready' | 'beta' | 'development'
 
 /** Exams whose material is finished enough to carry no status label at all: each passes all eight
- * gates of `publication_readiness.py --check`. Empty since 2026-12-07, when the twelve ready exams went
- * back to beta on G4 and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again. */
-const READY_EXAMS = new Set<string>([])
+ * gates of `publication_readiness.py --check`. The twelve ready exams went back to beta on 2026-12-07 on G4
+ * and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again, Exam P first on 2026-12-19. */
+const READY_EXAMS = new Set<string>(['P'])
 
 /**
  * Exams that exist only as a syllabus outline so far. Greyed out wherever they
  * are listed — they are visible so candidates can see what is coming, not
  * because they are usable.
  */
-// (PCPA has no bank — CAS releases no PCPA paper or sample questions to
-// convert — but it is beta: its page and the Projects tab's simulator are
-// material to study from. The three DISCs left this set once their pages were
+// (The three DISCs left this set once their pages were
 // written section by section and their banks — the vault's own questions,
 // since The Institutes publishes none — covered every concept.)
 // SRM left this set once the SOA's sample set was converted into its bank and
@@ -60,9 +61,12 @@ const READY_EXAMS = new Set<string>([])
 // PA and the ATPA assessment left it once their banks, the vault's own
 // questions (the SOA publishes their practice as projects), covered every
 // concept on their syllabi.
-// The FSA pathway's fellowship exams have pages transcribed from their
-// syllabi by the syllabus pipeline (docs/syllabus-pipeline.md), and nothing else
-// yet: no question bank, concept pages mostly unwritten.
+// The FSA courses have pages transcribed from their syllabi by the syllabus
+// pipeline (docs/syllabus-pipeline.md) and banks of the SOA's curated questions
+// and released papers. Each leaves this set when it passes the beta bar
+// (`publication_readiness.py --check-beta`), as
+// CFE 101, CFE 201, CP 311, CP 312, CP 321, CP 341, CP 351, GH 101, GH 201, GH 301, GI 101, GI 201,
+// GI 301, GI 302, ILA 101, ILA 201, INV 101, INV 201, RET 101, RET 201 and RET 301 have.
 // The non-exam requirements — the three VEEs, the SOA's e-learning modules
 // (PAF, ASF, FAP, DMAC), and the professionalism courses (the SOA's APC and FAC,
 // the CAS's Course on Professionalism, keyed `CAS-APC`) — have pages transcribed
@@ -71,38 +75,33 @@ const READY_EXAMS = new Set<string>([])
 const IN_DEVELOPMENT_EXAMS = new Set([
   'VEE-MS', 'VEE-ECON', 'VEE-AF',
   'PAF', 'ASF', 'FAP', 'APC', 'FSA-DMAC', 'FSA-FAC', 'CAS-APC',
-  'FSA-CFE101', 'FSA-CFE201',
-  'FSA-CP311', 'FSA-CP312', 'FSA-CP321', 'FSA-CP341', 'FSA-CP351',
-  'FSA-GH101', 'FSA-GH201', 'FSA-GH301',
-  'FSA-GI101', 'FSA-GI201', 'FSA-GI301', 'FSA-GI302',
-  'FSA-ILA101', 'FSA-ILA201',
-  'FSA-INV101', 'FSA-INV201',
-  'FSA-RET101', 'FSA-RET201', 'FSA-RET301',
+
   // The CIA's own pathway: the ACIA modules and Capstone Exam, and each FCIA track's two modules
   // and three exams (F3BNK the banking option for F3FIE) — pages transcribed
-  // from the CIA's syllabi by the same pipeline, and nothing else yet.
-  'CIA-ACIA-M1', 'CIA-ACIA-M2', 'CIA-ACIA-CAPSTONE',
-  'CIA-PC-M1', 'CIA-PC-M2', 'CIA-F1PC', 'CIA-F2PC', 'CIA-F3PC',
-  'CIA-ILA-M1', 'CIA-ILA-M2', 'CIA-F1ILA', 'CIA-F2ILA', 'CIA-F3ILA',
-  'CIA-GB-M1', 'CIA-GB-M2', 'CIA-F1GB', 'CIA-F2GB', 'CIA-F3GB',
-  'CIA-RET-M1', 'CIA-RET-M2', 'CIA-F1RET', 'CIA-F2RET', 'CIA-F3RET',
-  'CIA-FIE-M1', 'CIA-FIE-M2', 'CIA-F1FIE', 'CIA-F2FIE', 'CIA-F3FIE', 'CIA-F3BNK',
+  // from the CIA's syllabi by the same pipeline. F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the Capstone have left
+  // it, each with a solved paper, the vault's own questions and shared ones.
+  'CIA-ACIA-M1', 'CIA-ACIA-M2',
+  'CIA-PC-M1', 'CIA-PC-M2',
+  'CIA-ILA-M1', 'CIA-ILA-M2',
+  'CIA-GB-M1', 'CIA-GB-M2',
+  'CIA-RET-M1', 'CIA-RET-M2',
+  'CIA-FIE-M1', 'CIA-FIE-M2', 'CIA-F3FIE', 'CIA-F3BNK',
 ])
 
 /**
  * Variants of a shared progress key whose material lags the rest of the key.
  * Exam 6 is sat in regional variants that share `CAS-6`: 6C has its bank (the
- * Fall 2013–Fall 2019 Exam 6-Canada papers) and is beta; 6U, 6I
- * (International) and 6T (Taipei, credited from the AICT's own exams) have none
- * and are still a syllabus outline. Keyed by the page's own exam id — the ids
+ * Fall 2013–Fall 2019 Exam 6-Canada papers) and is beta, and so is 6I
+ * (International) and 6U (United States). 6T (Taipei, credited
+ * from the AICT's own exams) is still a syllabus outline. Keyed by the page's own exam id — the ids
  * `bankLabelFor` in `lib/examIds.ts` and `LOCALIZED_EXAM_VARIANT_IDS` use.
  */
 const IN_DEVELOPMENT_VARIANTS: Record<string, ReadonlySet<string>> = {
-  'CAS-6': new Set(['6U', '6I', '6T']),
+  'CAS-6': new Set(['6T']),
 }
 
 /**
- * `examId` is the exam page's own id (`6C`, `6U`) where a surface knows which
+ * `examId` is the exam page's own id (`6C`, `6T`) where a surface knows which
  * page it is drawing. Without one a shared key reads as its furthest-along
  * variant — `CAS-6` is beta, since 6C can be studied.
  */
@@ -114,7 +113,7 @@ export function examStatus(progressKey: string | null | undefined, examId?: stri
   return 'beta'
 }
 
-/** True for the exams that are still scaffolding (Exams 6U/6I/6T, the SOA exams past FM, the non-exam requirements). */
+/** True for the exams that are still scaffolding (Exam 6T, the CIA's modules, the non-exam requirements). */
 export function isExamInDevelopment(progressKey: string | null | undefined, examId?: string | null): boolean {
   return examStatus(progressKey, examId) === 'development'
 }
@@ -129,6 +128,23 @@ export const EXAM_STATUS_LABEL: Record<ExamStatus, string | null> = {
   ready: null,
   beta: 'Beta',
   development: 'In Development',
+}
+
+/**
+ * What a status means, point by point: the Quiz screen's status line unfolds
+ * them and the study guide's Beta sheet lists them (`BetaExamInfo`).
+ */
+export const EXAM_STATUS_POINTS: Record<Exclude<ExamStatus, 'ready'>, readonly { label: string; detail: string }[]> = {
+  beta: [
+    { label: 'Not everything is fact checked yet', detail: 'Each page and question has a Fact Check that says whether it has been checked against its source.' },
+    { label: 'More is on the way', detail: 'Concept pages, readings and questions are still being written for parts of the syllabus.' },
+    { label: 'When it leaves Beta', detail: 'When every page is written and checked, and every concept has a question.' },
+    { label: 'Found a mistake?', detail: 'Open Fact Check on the page or question and press Report.' },
+  ],
+  development: [
+    { label: 'Syllabus outline only', detail: 'The learning objectives and readings are listed. Concept pages are still being written.' },
+    { label: 'No practice questions yet', detail: 'Questions are added once the concept pages they are tagged with exist.' },
+  ],
 }
 
 /**

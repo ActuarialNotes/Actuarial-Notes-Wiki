@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  crossesChapter,
   navProgressPercent,
   MAX_NAV_SEGMENTS,
   navSegments,
@@ -230,5 +231,17 @@ describe('segmentFillPercent', () => {
     expect(segmentFillPercent(segments[0], 6)).toBe(100)
     expect(navProgressPercent(6, total)).toBe(50)
     expect(segments[0].end / total).toBe(0.5)
+  })
+})
+
+describe('crossesChapter', () => {
+  const segments = navSegments([{ start: 1 }, { start: 5 }, { start: 9 }], 12)
+  it('is a move into another stretch', () => {
+    expect(crossesChapter(segments, 4, 5)).toBe(true)
+    expect(crossesChapter(segments, 2, 10)).toBe(true)
+  })
+  it('is not a move inside one, or along a bar with none', () => {
+    expect(crossesChapter(segments, 5, 8)).toBe(false)
+    expect(crossesChapter([], 1, 12)).toBe(false)
   })
 })

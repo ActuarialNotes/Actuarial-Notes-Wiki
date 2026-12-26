@@ -2,14 +2,14 @@
 syllabus:
   source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=608114&fid=627235"
   sitting: ""
-  source_sha256: 2a0fb1facb47c97a76ac956d86f0514bcb9e5459ecdc0a973bd3f6f155e3d291
-  extracted_at: 2026-10-19
+  source_sha256: e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559
+  extracted_at: 2026-12-23
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:97e2289c77bc2d1a82e2cc486a311f2edec3c0bb1b0975eed63bb092851689f2
+  content_hash: sha256:021ff174de9c5695c46a43bdbd740d23e902e718e5eddc79bb505876b808c910
   sources: []
   open_findings: 0
   open_critical: 0
@@ -25,15 +25,23 @@ verification:
 
 > [!question]- About the module
 >
+> **Purpose**
+>
 > The ACIA modules are a core educational requirement toward ACIA designation. They are intended to bridge accredited university education or education obtained via other actuarial organizations with the work environment.
+>
+> **Format**
 >
 > They are administered online via the CIA learning management system.
 >
-> The modules assume some knowledge of the topics acquired via a recognized university degree or through other Associate-level education. Outcomes that participants are expected to achieve often cover multiple learning objectives, with an emphasis on communications in most tasks.
->
 > The modules contain recordings, short readings, and/or quizzes. Each module includes a case study that includes various deliverables such as emails, reports, memorandums, recorded presentations, or spreadsheets. These case studies apply theoretical topics covered in the participant’s university degree or other recognized Associate-level education to practical actuarial scenarios; the content should not be new to the participant, but the application may be.
 >
+> **What it assumes**
+>
+> The modules assume some knowledge of the topics acquired via a recognized university degree or through other Associate-level education. Outcomes that participants are expected to achieve often cover multiple learning objectives, with an emphasis on communications in most tasks.
+>
 > There is no formal prerequisite for the ACIA modules. Participants in an accredited university will be expected to have completed some actuarial courses prior to completing the first ACIA module, likely in their second year of university.
+>
+> **When to take the second module**
 >
 > The second module should be completed when a participant has nearly completed all courses relevant to the ACIA Capstone Exam. It is expected that these participants undertake the second module in the last year of their university program. Participants are responsible for ensuring they have the appropriate knowledge.
 

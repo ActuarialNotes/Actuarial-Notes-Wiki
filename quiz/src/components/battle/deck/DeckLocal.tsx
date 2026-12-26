@@ -574,7 +574,7 @@ export function DeckLocalBattle({
         questionsById={questionsById}
         me={0}
         topicsOf={topicsOf}
-        primary={{ label: 'Rematch', onClick: rematch, testid: 'battle-rematch' }}
+        primary={{ label: 'Rematch', onClick: rematch, testid: 'battle-rematch', sound: 'regather' }}
         secondary={{ label: 'Change settings', onClick: onSettings }}
         onLeave={onExit}
       />

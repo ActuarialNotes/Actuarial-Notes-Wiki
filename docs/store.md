@@ -69,20 +69,21 @@ From the top:
 - **The sitting**: its date and how far off it is.
 - **Your kit costs**: the registration fee, which counts before anything is chosen, plus the
   lowest price of each product the reader has chosen, as one total ("from" when any of them
-  is sold at more than one price) with a bar of each part's share (`kitCost`). A step ticked
+  is sold at more than one price), with the bar of each part's share folded under it, opened
+  by a tap on the total (`kitCost`). A step ticked
   with no product named, or a product with no printed price, adds nothing; a choice priced in
   another currency is left out of the total and the card says so, never converted.
-- **Registration**, a status rather than a button: open (closes when, how many days),
-  opens (when), closed, or not published yet, from `registrationStatus`; the fee; **Dates
+- **Registration**, a status rather than a button, in a few words: open until when,
+  opens when, closed, or dates not out yet, from `registrationStatus`; the fee; **Dates
   and fee**, which opens the registration's sheet (its timeline, and the button out to the
   body); and **I’ve registered**. An exam whose registration is several course packages (the
   DISCs) gets a row in the list below instead.
 - **What you’ll use**: one row per step (Calculator, Study guide or course, Practice
   questions, Review with flashcards), never reordered. A row says what the reader chose,
   **Included** where the app already gives it (the exam's question bank in Practice and the
-  flashcard deck, for an exam in `QUIZ_EXAMS`), or **Choose** with the step's count and price
-  range. A step with no products and nothing included is left out.
-- **Browse**: the aisles as rows, with their counts, then Pro. The aisle pills are drawn only
+  flashcard deck, for an exam in `QUIZ_EXAMS`), or, for a step not yet chosen, the price tag of
+  its cheapest product ("from $13.49", or **Free option**); the count of options is in the chooser. A step with no products and nothing included is left out.
+- **Browse**: the aisles as rows, with their counts, then Pro with its price tag. The aisle pills are drawn only
   off the kit; their first pill, **Your kit**, comes back to it.
 - **One filled button** at the foot, for the next decision the reader can act on: register
   while registration is open, then the first step with neither a choice nor anything included.
@@ -108,7 +109,7 @@ An aisle, a search, a refinement or **All** shows the shelves.
 
 | Aisle | Built from | What a card is |
 |---|---|---|
-| **Registration** | `data/examFees.ts` (the fee table, also the study guide info panel's "Fee" row) and the sittings tables (`data/examSittings.ts`, `data/examSittingDetails.ts`) — plus the DISC course packages, which include the exam | a **ticket**: the exam's logo and fee above a perforation, the window and the deadline on the stub |
+| **Registration** | `data/examFees.ts` (the fee table, also the study guide info panel's "Fee" row) and the sittings tables (`data/examSittings.ts`, `data/examSittingDetails.ts`) — plus the DISC course packages, which include the exam | an outlined row: the exam's logo, its name, one line on where registration stands, and the fee; the sitting's dates are on its sheet |
 | **Study materials** | `STUDY_PRODUCTS` in `data/storeCatalog.ts` | a product card: the drawing, the kind, the name, the seller, the price ("From" when the page offers choices) |
 | **Calculators** | `CALCULATORS` and `CALCULATOR_POLICIES` in `data/storeCatalog.ts` | a product card with the bodies whose lists carry it |
 | **Textbooks** | `virtual:store-books` (`lib/storeBooks.ts`) | the book's cover |
@@ -143,19 +144,24 @@ ones open now, soonest deadline first (`registrationUrgency`); the aisle itself 
 ladder order. Study materials stand exam by exam, and within an exam like with like —
 manuals, courses, practice, flashcards, bundles — cheapest first.
 
-Below the pills, three **refinements** narrow every aisle at once, each in the URL too
-(`?free=1&price=under-100&by=ACTEX+Learning`, repeated for several): **Free** (every price
-nothing, or a textbook its publisher puts online), **Price** (bands on the lowest price an item
-is sold at — under $100, $100–$299, $300–$599, $600 and up; an item with no printed price is in
-none) and **Publisher / author** (the seller, the examining body or a book's publisher, and the
+Below the pills is the filter row every list in the app carries (Resources, the question
+search): two dropdowns, always on screen, that narrow every aisle at once, each choice in the URL
+too (`?free=1&price=under-100&by=ACTEX+Learning`, repeated for several). **Price** offers Free
+(every price nothing, or a textbook its publisher puts online) and then bands on the lowest price
+an item is sold at (under $100, $100–$299, $300–$599, $600+), each with how many items it would
+leave (`priceOptions`); an item with no printed price is in
+none of the bands. Then **Publisher / author** (the seller, the examining body or a book's publisher, and the
 people a product's "By" line or a book's Authors names — `splitPeople` drops credentials, roles
 and team names, and `canonicalAuthors` joins "Weishaus" to "Abraham Weishaus" when the shelf
 has exactly one such full name). OR within a filter, AND across them; with any refinement on,
 the aisles show every match rather than a preview.
 
-A card leads with its picture, the exam's tile in the picture's top-left corner (a
-calculator's SOA / CAS verdicts there instead), and ends on one line: the seller on the left,
-the price on the right.
+Every card is an outlined tile on the ground (style guide §13.1): no shadow, no wash behind the picture, the exam's colour only on its logo and in the Store's own book. A card leads with its picture, the exam's tile in the picture's top-left corner (a
+calculator's SOA / CAS verdicts there instead), then its name, and ends on one line: the seller on the left,
+the price on the right as a **price tag** (`PriceTag` in `components/store/StoreCards.tsx`: 17px bold on a light
+highlight, "from" small before it), the one thing on a card with a highlight behind it. A card says no more
+than that: the kind, the reviews, an edition and a sitting's dates are on the sheet it opens. Every price
+the kit and its chooser print is the same tag.
 
 ### Comparing study materials
 
@@ -195,7 +201,7 @@ Every listing ends in the same legal notice (`storeDisclaimer` in `lib/store.ts`
 seller and the date its page was read: independent of the seller and the examining bodies, marks
 used only to identify, details transcribed and governed by the seller's page, nothing sold here,
 reviews their authors' opinions, provided "as is" with no advice and no paid placement. The
-Store's footer and the comparison table carry it too. Change the wording there, once.
+Store's footer carries it folded under "Nothing is sold here. Disclaimer", and the comparison table carries it too. Change the wording there, once.
 
 ### Registration
 
@@ -248,7 +254,7 @@ each exam's assigned chapters. It is the study guides' own reading list, so a bo
 to an exam's sources is on the shelf at the next build. A book's sheet offers a library
 (WorldCat), The Actuarial Bookstore (for a book it stocks) and Amazon — the same places as
 the resource page's "Get a copy" menu — and links back to its page in the study guide. A book the publisher puts
-online free wears a **Free online** sticker.
+online free says **Free online** where a card prints its price.
 
 ## Files
 

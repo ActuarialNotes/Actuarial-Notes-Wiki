@@ -11,13 +11,17 @@ import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { ExamLogo } from '@/components/ExamLogo'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
-import { FACT_CHECK_TONE_CLASSES, FACT_CHECK_ICONS } from '@/lib/factCheckTone'
+import { FactCheckMark } from '@/components/FactCheckMark'
 import { factCheckBadge, formatCheckedDate } from '@/lib/verification'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import type { Question } from '@/lib/parser'
+import { playSound } from '@/lib/soundEngine'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { ConceptPageIcon } from '@/components/ConceptPageIcon'
+import { QuestionHistoryRow } from '@/components/QuestionHistoryRow'
+import type { QuestionAttempt } from '@/lib/questionHistory'
+import { conceptCredits, creditShort, creditWords } from '@/lib/masteryCredit'
 
 /**
  * **Question info** — where the question on screen came from.
@@ -45,6 +49,10 @@ export interface QuestionInfoDialogProps {
   question: Question
   showStudyMeta?: boolean
   onOpenConcept?: (links: string[], index: number) => void
+  /** The concepts the quiz was started to practise (`practisedConcepts`): each gets a full point. */
+  practised?: ReadonlySet<string>
+  /** The answer just given in a quiz that isn't saved yet, once its result shows. */
+  currentAttempt?: QuestionAttempt | null
   onClose: () => void
 }
 
@@ -52,10 +60,20 @@ export function QuestionInfoDialog({
   question,
   showStudyMeta = false,
   onOpenConcept,
+  practised,
+  currentAttempt,
   onClose,
 }: QuestionInfoDialogProps) {
   const [showFactCheck, setShowFactCheck] = useState(false)
   const closeHost = useContext(ClosesForConcept)
+  // The sheet arrives as a library card pulled from its pocket (`infoCard`)
+  // rather than the overlay observer's plain `open`, so it opts out of that
+  // observer and sounds both ends itself.
+  useEffect(() => {
+    playSound('infoCard')
+    return () => playSound('close')
+  }, [])
+
   useEffect(() => {
     // The fact-check sheet opens on top of this one and binds Esc itself, so
     // this panel hands the keys over while it is up — otherwise one Esc closed
@@ -73,7 +91,6 @@ export function QuestionInfoDialog({
 
   const source = questionSource(question)
   const factCheck = factCheckBadge(question.verification)
-  const FactCheckIcon = FACT_CHECK_ICONS[factCheck.kind]
   // The record is addressed by the question's own vault path, which only the
   // `verification:` block carries (`contentPathFromVerification`). With no
   // block there is nothing to open and nothing to report against.
@@ -86,6 +103,7 @@ export function QuestionInfoDialog({
     <InfoSheet
       onClose={onClose}
       label="Question info"
+      sound="none"
       // z-[130], the record sheets' layer: a question list that opens this
       // can itself be a z-[130] modal (the concept questions modal, the
       // learning-progress modal), and a later sibling at the same layer
@@ -114,29 +132,37 @@ export function QuestionInfoDialog({
       >
         {/* Where the question came from: the paper it was sat on, the
             publisher's sample set, or the vault's own. */}
-        <GroupRow label="Source" detail={source.origin} />
-        {source.document && (
-          // The publisher's own paper, read in the app like every other PDF.
-          // This panel closes as it hands over: once the document is up, the
-          // only thing behind it worth returning to is the question.
+        {source.document ? (
+          // The row is the link: a tap reads the publisher's own paper in the
+          // app, like every other PDF. This panel closes as it hands over:
+          // once the document is up, the only thing behind it worth returning
+          // to is the question.
           <PdfLinkButton
             variant="row"
             url={source.document.url}
             label={source.document.label}
             subtitle={source.label}
+            rowText={
+              <>
+                <span className="block">Source</span>
+                <span className="mt-0.5 block text-[13px] leading-relaxed">{source.origin}</span>
+              </>
+            }
             onOpen={onClose}
           />
+        ) : (
+          <GroupRow label="Source" detail={source.origin} />
         )}
         {showFactCheckRow && (
           <button
             type="button"
             onClick={() => setShowFactCheck(true)}
-            data-sound="tap"
+            data-sound="click"
             aria-label={`Fact check: ${factCheck.label}. ${factCheck.detail}`}
             className={GROUP_ACTION_ROW}
           >
-            <RowTile className={FACT_CHECK_TONE_CLASSES[factCheck.tone]}>
-              <FactCheckIcon className="h-3.5 w-3.5" />
+            <RowTile>
+              <FactCheckMark badge={factCheck} />
             </RowTile>
             <span className="min-w-0 flex-1">{factCheckRowLabel(factCheck.label)}</span>
             {factCheckDate(question) && (
@@ -147,6 +173,7 @@ export function QuestionInfoDialog({
         )}
         <QuestionConcepts
           links={question.wiki_link}
+          credits={conceptCredits(question, practised)}
           exam={examKey}
           // A concept opens in the reader, over the page: the quiz walks the
           // question's concepts its own way, any other surface the plain way.
@@ -157,6 +184,7 @@ export function QuestionInfoDialog({
             openConceptOverlay(question.wiki_link.map(link => slugForLink(link) ?? conceptLabel(link)), i, { raised: true })
           }}
         />
+        <QuestionHistoryRow key={question.id} questionId={question.id} current={currentAttempt} />
       </Group>
 
       {showStudyMeta && (
@@ -216,10 +244,13 @@ function factCheckDate(question: Question): string | null {
  */
 function QuestionConcepts({
   links,
+  credits,
   exam,
   onRead,
 }: {
   links: string[]
+  /** What a right answer is worth to each concept (`conceptCredits`). */
+  credits: { link: string; credit: number }[]
   /** The question's exam (progress key): each concept's icon is its colour. */
   exam?: string
   /** Read the concept at this index in the reader. */
@@ -228,16 +259,17 @@ function QuestionConcepts({
   const [open, setOpen] = useState(false)
   if (links.length === 0) return null
   const names = links.map(conceptLabel)
+  const creditOf = new Map(credits.map(c => [c.link, c.credit]))
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={GROUP_ACTION_ROW}
       >
-        <RowTile><BookOpen className="h-3.5 w-3.5" /></RowTile>
+        <RowTile><BookOpen /></RowTile>
         <span className="min-w-0 flex-1">Concepts</span>
         <span className="shrink-0 tabular-nums">{links.length}</span>
         <ChevronDown
@@ -245,17 +277,35 @@ function QuestionConcepts({
           aria-hidden
         />
       </button>
+      {open && (
+        <p className="px-4 pb-1 pl-6 pt-2 text-xs text-muted-foreground">
+          Level points a right answer gives each concept
+        </p>
+      )}
       {open && links.map((link, i) => {
         const name = names[i]
+        const credit = creditOf.get(link)
         const body = (
           <>
             <ConceptPageIcon concept={link} exam={exam} />
             <span className="min-w-0 flex-1 truncate">{name}</span>
+            {credit !== undefined && (
+              <span className="shrink-0 tabular-nums" aria-label={creditWords(credit)}>
+                {creditShort(credit)}
+              </span>
+            )}
             <RowChevron />
           </>
         )
         return (
-          <button key={link} type="button" data-sound="tap" onClick={() => onRead(i)} className={cn(GROUP_ACTION_ROW, 'pl-6')}>
+          <button
+            key={link}
+            type="button"
+            data-sound="click"
+            onClick={() => onRead(i)}
+            title={credit !== undefined ? `A right answer gives ${name} ${creditWords(credit)}` : undefined}
+            className={cn(GROUP_ACTION_ROW, 'pl-6')}
+          >
             {body}
           </button>
         )
@@ -263,3 +313,4 @@ function QuestionConcepts({
     </>
   )
 }
+

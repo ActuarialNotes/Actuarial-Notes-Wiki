@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>A four-by-four map of territories, each holding a solid square whose area is its relativity: 1.45 in the city centre, shrinking smoothly to 0.72 at the edge</title>
+  <title>A five-by-five map of territories, each holding a solid square whose side is its relativity: 1.45 in the city centre, shrinking toward 0.72 at the edge</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -48,39 +48,57 @@ text {
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="28" y="81" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="44.16" y="97.16" width="43.69" height="43.69" fill="var(--s1)"/>
-    <text x="66.00" y="124.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">0.72</text>
-    <rect x="104" y="81" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="119.26" y="96.26" width="45.47" height="45.47" fill="var(--s1)"/>
-    <rect x="180" y="81" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="193.85" y="94.85" width="48.3" height="48.3" fill="var(--s1)"/>
-    <rect x="256" y="81" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="268.91" y="93.91" width="50.18" height="50.18" fill="var(--s1)"/>
-    <rect x="28" y="157" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="42.97" y="171.97" width="46.05" height="46.05" fill="var(--s1)"/>
-    <rect x="104" y="157" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="116.91" y="169.91" width="50.18" height="50.18" fill="var(--s1)"/>
-    <rect x="180" y="157" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="190.39" y="167.39" width="55.21" height="55.21" fill="var(--s1)"/>
-    <rect x="256" y="157" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="267" y="168" width="54" height="54" fill="var(--s1)"/>
-    <rect x="28" y="233" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="41.58" y="246.58" width="48.85" height="48.85" fill="var(--s1)"/>
-    <rect x="104" y="233" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="113.8" y="242.8" width="56.4" height="56.4" fill="var(--s1)"/>
-    <rect x="180" y="233" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="187" y="240" width="62" height="62" fill="var(--s1)"/>
-    <text x="218.00" y="276.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">1.45</text>
-    <rect x="256" y="233" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="265.56" y="242.56" width="56.87" height="56.87" fill="var(--s1)"/>
-    <rect x="28" y="309" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="42.27" y="323.27" width="47.47" height="47.47" fill="var(--s1)"/>
-    <rect x="104" y="309" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="115.62" y="320.62" width="52.76" height="52.76" fill="var(--s1)"/>
-    <rect x="180" y="309" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="190.03" y="319.03" width="55.93" height="55.93" fill="var(--s1)"/>
-    <rect x="256" y="309" width="76" height="76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="268.26" y="321.26" width="51.49" height="51.49" fill="var(--s1)"/>
+    <rect x="30" y="83" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <text x="60.00" y="97.00" text-anchor="middle" class="bold" style="font-size:12.0px">0.72</text>
+    <rect x="48.08" y="109.08" width="23.83" height="23.83" fill="var(--s1)"/>
+    <rect x="90" y="83" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="106.76" y="99.76" width="26.48" height="26.48" fill="var(--s1)"/>
+    <rect x="150" y="83" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="165.77" y="98.77" width="28.47" height="28.47" fill="var(--s1)"/>
+    <rect x="210" y="83" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="226.43" y="99.43" width="27.14" height="27.14" fill="var(--s1)"/>
+    <rect x="270" y="83" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="287.59" y="100.59" width="24.83" height="24.83" fill="var(--s1)"/>
+    <rect x="30" y="143" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="46.1" y="159.1" width="27.81" height="27.81" fill="var(--s1)"/>
+    <rect x="90" y="143" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="103.12" y="156.12" width="33.77" height="33.77" fill="var(--s1)"/>
+    <rect x="150" y="143" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="161.46" y="154.46" width="37.08" height="37.08" fill="var(--s1)"/>
+    <rect x="210" y="143" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="222.62" y="155.62" width="34.76" height="34.76" fill="var(--s1)"/>
+    <rect x="270" y="143" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="285.43" y="158.43" width="29.13" height="29.13" fill="var(--s1)"/>
+    <rect x="30" y="203" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="45.1" y="218.1" width="29.79" height="29.79" fill="var(--s1)"/>
+    <rect x="90" y="203" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="100.97" y="213.97" width="38.07" height="38.07" fill="var(--s1)"/>
+    <rect x="150" y="203" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="156" y="209" width="48" height="48" fill="var(--s1)"/>
+    <text x="180.00" y="238.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">1.45</text>
+    <rect x="210" y="203" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="220.14" y="213.14" width="39.72" height="39.72" fill="var(--s1)"/>
+    <rect x="270" y="203" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="284.77" y="217.77" width="30.46" height="30.46" fill="var(--s1)"/>
+    <rect x="30" y="263" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="46.43" y="279.43" width="27.14" height="27.14" fill="var(--s1)"/>
+    <rect x="90" y="263" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="103.45" y="276.45" width="33.1" height="33.1" fill="var(--s1)"/>
+    <rect x="150" y="263" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="161.79" y="274.79" width="36.41" height="36.41" fill="var(--s1)"/>
+    <rect x="210" y="263" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="222.79" y="275.79" width="34.43" height="34.43" fill="var(--s1)"/>
+    <rect x="270" y="263" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="285.77" y="278.77" width="28.47" height="28.47" fill="var(--s1)"/>
+    <rect x="30" y="323" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="47.75" y="340.75" width="24.5" height="24.5" fill="var(--s1)"/>
+    <rect x="90" y="323" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="106.76" y="339.76" width="26.48" height="26.48" fill="var(--s1)"/>
+    <rect x="150" y="323" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="165.43" y="338.43" width="29.13" height="29.13" fill="var(--s1)"/>
+    <rect x="210" y="323" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="226.26" y="339.26" width="27.48" height="27.48" fill="var(--s1)"/>
+    <rect x="270" y="323" width="60" height="60" fill="none" stroke="var(--s1)" stroke-width="2"/>
+    <rect x="287.09" y="340.09" width="25.82" height="25.82" fill="var(--s1)"/>
   </g>
 </svg>

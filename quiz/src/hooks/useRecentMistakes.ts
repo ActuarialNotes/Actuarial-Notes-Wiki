@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from './useAuth'
-import { useAllQuestions } from './useAllQuestions'
+import { useExamQuestions } from './useAllQuestions'
 import {
   buildRecentMistakes,
   countCorrectedMistakes,
@@ -34,7 +34,7 @@ export function useRecentMistakes(
   limit = 4,
 ): UseRecentMistakesResult {
   const { user } = useAuth()
-  const { questions, loading: questionsLoading } = useAllQuestions()
+  const { questions, loading: questionsLoading } = useExamQuestions(examTopic)
   const [rows, setRows] = useState<MistakeResponseRow[]>([])
   const [loading, setLoading] = useState(false)
 
@@ -82,7 +82,7 @@ export function useRecentMistakes(
   // it as a mistake would leave a miss that can never be fixed.
   const examQuestions = useMemo<Question[]>(
     () => questions.filter(q =>
-      (!examTopic || q.exam === examTopic) && !q.off_syllabus && !hasCriticalFinding(q.verification)),
+      q.exam === examTopic && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)),
     [questions, examTopic],
   )
 

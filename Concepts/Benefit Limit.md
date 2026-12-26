@@ -1,17 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8bf4e73edb13d43d704f1dbab819996e63b605e354588a6ea5ee8d4439db89ff
+  content_hash: sha256:7643e734578338a327efd9b6a3c9dd13f4466d912f024b0942fcee6d28de09d3
   sources:
-    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), §VI Benefit limits: upper bound on how much the insurer will pay for any loss; losses in excess of 1 million are rare (PDF p.8); health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF p.9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
-    - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.2 X^u right censored, Pr(Y = u) = 1 - F(u), E[(X^u)^k] = int_0^u x^k f + u^k(1 - F(u)) = int_0^u k x^(k-1) S(x) dx; §3.4.3 coinsurance with limit, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.4 workers compensation minimum and maximum indemnity benefit as % of SAWW PDF pp.113-114; Ch.6 Leveraged Effect of Limits on Severity Trend, 10% dampened to 3.5% PDF pp.129-130, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "SOA Exam P Sample Questions (2026-05 edition), Q50 (benefit limit of 10, PDF p.23), Q243 (benefit subject to a limit of 100, PDF p.102), sha256:24980e6de9cc0a68f13ac33b0ab4b18ad8ebb54d42d1afe08eed8bebb212cf06 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
-    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome on deductibles, coinsurance, benefit limits, PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-    - "SOA, Tables for Exam C (Fall 2009), A.3.3.1 exponential E[X^x] PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
+    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
+    - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible, moral hazard, Y^L=(X-d)+, Y^P, F_YL, E(Y^L)=int_d^inf S, E(Y^P)=E(Y^L)/(1-F(d)), LER, exponential memoryless per payment; §3.4.2 X^u, Pr(Y=u)=1-F(u), E[(X^u)^k]=int_0^u x^k f + u^k(1-F(u)) = int_0^u k x^(k-1) S; §3.4.3 coinsurance alpha after deductible and limit, Y^L=alpha[(X^u)-(X^d)], maximum payment alpha(u-d) with u the maximum covered loss; inflation (1+r)X with d and u unchanged; exercise 'maximum covered loss of 25 (policy limit 20)' with deductible 5, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "SOA Exam P Sample Questions (2026-05 file, re-issued; sha256 differs from earlier log entries), Q50 'reimburses a loss up to a benefit limit of 10' (PDF p.23); deductible of 20, 100% of costs between 20 and 120, 50% above 120 (PDF p.40), sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: amount an insurer pays given policy information incl. deductibles, coinsurance percentages, benefit limits, inflation (PDF p.3); Topic 3 Multivariate Random Variables outcomes (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "SOA, Tables for Exam C (Fall 2009), A.3.3.1 exponential E[X^x]=theta(1-e^{-x/theta}) (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Benefit Limit.md
@@ -27,9 +26,12 @@ A **Benefit Limit** is the maximum amount an [[Insurer|insurer]] will pay on a s
 
 The insured keeps the part of the loss above the limit, $(X - u)_+$. The two parts always add back to the loss: $X = (X \wedge u) + (X - u)_+$.
 
-> [!example]- A policy pays each loss up to a limit of 600. On a loss of 900, what does the insurer pay and what does the insured keep? {Example}
-> - The loss is above the limit, so the insurer pays $900 \wedge 600 = 600$.
-> - The insured keeps the rest, $900 - 600 = 300$.
+> [!example]- On a loss of 900, what does the insurer pay and what does the insured keep? {Example}
+> A policy pays each loss up to a limit of 600.
+>
+> > [!answer]-
+> > - The loss is above the limit, so the insurer pays $900 \wedge 600 = 600$.
+> > - The insured keeps the rest, $900 - 600 = 300$.
 
 ## The point mass at the limit
 
@@ -105,11 +107,14 @@ The deductible comes off first, the coinsurance percentage applies to the rest, 
 
 A policy can instead cap the covered loss before the coinsurance, as [[Payment Random Variable]] shows. The policy wording decides the order.
 
-> [!example]- A loss is uniform on $(0, 4000)$. A policy has a deductible of 200, pays 50% of the excess and caps its payment at 1,000. What is the expected payment? {Example}
-> - The cap is reached at the loss $200 + 1000/0.5 = 2200$.
-> - For this loss, $E[X \wedge a] = a - a^2/8000$.
-> - So $E[X \wedge 2200] = 1595$ and $E[X \wedge 200] = 195$.
-> - The expected payment is $0.5 \times 1400 = 700$.
+> [!example]- What is the expected payment? {Example}
+> A loss is uniform on $(0, 4000)$. A policy has a deductible of 200, pays 50% of the excess and caps its payment at 1,000.
+>
+> > [!answer]-
+> > - The cap is reached at the loss $200 + 1000/0.5 = 2200$.
+> > - For this loss, $E[X \wedge a] = a - a^2/8000$.
+> > - So $E[X \wedge 2200] = 1595$ and $E[X \wedge 200] = 195$.
+> > - The expected payment is $0.5 \times 1400 = 700$.
 
 > [!trap] Where the cap binds with coinsurance
 > With coinsurance, the payment reaches $u$ at the loss $d + u/\alpha$, not $d + u$. With $d = 200$, $\alpha = 0.5$ and $u = 1000$, that is 2,200, not 1,200.

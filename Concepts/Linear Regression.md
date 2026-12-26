@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:00059405eb5d05b268c0a1b0f662cf29f36971fbb882e172aa064ddd577aaba2
+  content_hash: sha256:66fa4dee5ca1eb5c879c97d57105c3bd66b482a7e97fec1abb0502aa9396bd00
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §3.1.2 eq (3.5), Fig. 3.3, pp.63-65 (PDF 73-75), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
@@ -57,10 +57,13 @@ A [[Residual Plot|residual plot]] checks the first and third assumptions, and a 
 
 A normal response can take negative values and has a variance that does not depend on its mean. Claim counts and claim severities are non-negative, and their variance grows with their mean, so they are usually modelled with a generalized linear model instead.
 
-> [!example]- An actuary fits claim counts, mostly 0, 1 or 2, by linear regression on territory and exposure. The residual plot fans out and some fitted values are negative. Which assumptions fail, and what model is better? {Example}
-> - The variance of a count grows with its mean, so the constant-variance assumption fails, which is why the residuals fan out.
-> - The identity link lets the fitted mean fall below zero, which is impossible for a count.
-> - A [[Poisson Regression|Poisson regression]] with a log link fits better: its variance equals its mean, and its fitted means $e^{\hat\eta}$ are always positive.
+> [!example]- Which assumptions fail, and what model is better? {Example}
+> An actuary fits claim counts, mostly 0, 1 or 2, by linear regression on territory and exposure. The residual plot fans out and some fitted values are negative.
+>
+> > [!answer]-
+> > - The variance of a count grows with its mean, so the constant-variance assumption fails, which is why the residuals fan out.
+> > - The identity link lets the fitted mean fall below zero, which is impossible for a count.
+> > - A [[Poisson Regression|Poisson regression]] with a log link fits better: its variance equals its mean, and its fitted means $e^{\hat\eta}$ are always positive.
 
 ## Coefficients of transformed predictors
 

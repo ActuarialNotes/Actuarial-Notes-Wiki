@@ -13,7 +13,7 @@ import {
   type ExamPdfLink,
 } from '@/data/examPdfLinks'
 import { matchesSelectedVariant } from '@/data/examSittings'
-import type { ExamBody } from '@/lib/bodyFilter'
+import type { GuideBody } from '@/lib/bodyFilter'
 import { decayIfStale, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { filterQuestions, type Question, type QuestionFilter, type QuizMode } from '@/lib/parser'
 import { planConceptsToday } from '@/lib/planCompletion'
@@ -25,7 +25,7 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 
 // ─── The exams ────────────────────────────────────────────────────────────────
 
-export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA'
+export type QuizTrack = 'ASA' | 'ACAS' | 'FCAS' | 'FSA' | 'ACIA' | 'FCIA'
 
 export interface QuizExam {
   /** The bank label a question's `exam` carries — what `?topic=` holds. */
@@ -60,19 +60,61 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam DISC-RM', label: 'DISC-RM', tracks: ['ACAS'], progressKey: 'CAS-RM' },
   { value: 'Exam DISC-IA', label: 'DISC-IA', tracks: ['ACAS'], progressKey: 'CAS-IA' },
   { value: 'Exam 5', label: 'Exam 5', tracks: ['ACAS'], progressKey: 'CAS-5' },
+  { value: 'Exam PCPA', label: 'Exam PCPA', tracks: ['ACAS'], progressKey: 'CAS-PCPA' },
   // Exam 6 is sat in regional variants sharing `CAS-6`; each card is one
   // variant's, so `examId` says which syllabus it answers to.
   { value: 'Exam 6C', label: 'Exam 6C', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6C' },
   { value: 'Exam 6U', label: 'Exam 6U', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6U' },
+  { value: 'Exam 6I', label: 'Exam 6I', tracks: ['ACAS'], progressKey: 'CAS-6', examId: '6I' },
   { value: 'Exam 7', label: 'Exam 7', tracks: ['FCAS'], progressKey: 'CAS-7' },
   { value: 'Exam 8', label: 'Exam 8', tracks: ['FCAS'], progressKey: 'CAS-8' },
   { value: 'Exam 9', label: 'Exam 9', tracks: ['FCAS'], progressKey: 'CAS-9' },
+  // The FSA courses. GH 201 and ILA 201 are sat in regional variants, as Exam 6 is.
+  { value: 'Exam CFE-101', label: 'Exam CFE-101', tracks: ['FSA'], progressKey: 'FSA-CFE101' },
+  { value: 'Exam CFE-201', label: 'Exam CFE-201', tracks: ['FSA'], progressKey: 'FSA-CFE201' },
+  { value: 'Exam CP-311', label: 'Exam CP-311', tracks: ['FSA'], progressKey: 'FSA-CP311' },
+  { value: 'Exam CP-312', label: 'Exam CP-312', tracks: ['FSA'], progressKey: 'FSA-CP312' },
+  { value: 'Exam CP-321', label: 'Exam CP-321', tracks: ['FSA'], progressKey: 'FSA-CP321' },
+  { value: 'Exam CP-341', label: 'Exam CP-341', tracks: ['FSA'], progressKey: 'FSA-CP341' },
+  { value: 'Exam CP-351', label: 'Exam CP-351', tracks: ['FSA'], progressKey: 'FSA-CP351' },
+  { value: 'Exam GH-101', label: 'Exam GH-101', tracks: ['FSA'], progressKey: 'FSA-GH101' },
+  { value: 'Exam GH-201C', label: 'Exam GH-201C', tracks: ['FSA'], progressKey: 'FSA-GH201', examId: 'GH-201C' },
+  { value: 'Exam GH-201U', label: 'Exam GH-201U', tracks: ['FSA'], progressKey: 'FSA-GH201', examId: 'GH-201U' },
+  { value: 'Exam GH-301', label: 'Exam GH-301', tracks: ['FSA'], progressKey: 'FSA-GH301' },
+  { value: 'Exam GI-101', label: 'Exam GI-101', tracks: ['FSA'], progressKey: 'FSA-GI101' },
+  { value: 'Exam GI-201', label: 'Exam GI-201', tracks: ['FSA'], progressKey: 'FSA-GI201' },
+  { value: 'Exam GI-301', label: 'Exam GI-301', tracks: ['FSA'], progressKey: 'FSA-GI301' },
+  { value: 'Exam GI-302', label: 'Exam GI-302', tracks: ['FSA'], progressKey: 'FSA-GI302' },
+  { value: 'Exam ILA-101', label: 'Exam ILA-101', tracks: ['FSA'], progressKey: 'FSA-ILA101' },
+  { value: 'Exam ILA-201I', label: 'Exam ILA-201I', tracks: ['FSA'], progressKey: 'FSA-ILA201', examId: 'ILA-201I' },
+  { value: 'Exam ILA-201U', label: 'Exam ILA-201U', tracks: ['FSA'], progressKey: 'FSA-ILA201', examId: 'ILA-201U' },
+  { value: 'Exam INV-101', label: 'Exam INV-101', tracks: ['FSA'], progressKey: 'FSA-INV101' },
+  { value: 'Exam INV-201', label: 'Exam INV-201', tracks: ['FSA'], progressKey: 'FSA-INV201' },
+  { value: 'Exam RET-101', label: 'Exam RET-101', tracks: ['FSA'], progressKey: 'FSA-RET101' },
+  { value: 'Exam RET-201', label: 'Exam RET-201', tracks: ['FSA'], progressKey: 'FSA-RET201' },
+  { value: 'Exam RET-301', label: 'Exam RET-301', tracks: ['FSA'], progressKey: 'FSA-RET301' },
+  { value: 'Exam ACIA-CAPSTONE', label: 'ACIA Capstone Exam', tracks: ['ACIA'], progressKey: 'CIA-ACIA-CAPSTONE' },
+  { value: 'Exam F1PC', label: 'Exam F1PC', tracks: ['FCIA'], progressKey: 'CIA-F1PC' },
+  { value: 'Exam F2PC', label: 'Exam F2PC', tracks: ['FCIA'], progressKey: 'CIA-F2PC' },
+  { value: 'Exam F3PC', label: 'Exam F3PC', tracks: ['FCIA'], progressKey: 'CIA-F3PC' },
+  { value: 'Exam F1FIE', label: 'Exam F1FIE', tracks: ['FCIA'], progressKey: 'CIA-F1FIE' },
+  { value: 'Exam F2FIE', label: 'Exam F2FIE', tracks: ['FCIA'], progressKey: 'CIA-F2FIE' },
+  { value: 'Exam F3FIE', label: 'Exam F3FIE', tracks: ['FCIA'], progressKey: 'CIA-F3FIE' },
+  { value: 'Exam F1GB', label: 'Exam F1GB', tracks: ['FCIA'], progressKey: 'CIA-F1GB' },
+  { value: 'Exam F2GB', label: 'Exam F2GB', tracks: ['FCIA'], progressKey: 'CIA-F2GB' },
+  { value: 'Exam F3GB', label: 'Exam F3GB', tracks: ['FCIA'], progressKey: 'CIA-F3GB' },
+  { value: 'Exam F1ILA', label: 'Exam F1ILA', tracks: ['FCIA'], progressKey: 'CIA-F1ILA' },
+  { value: 'Exam F2ILA', label: 'Exam F2ILA', tracks: ['FCIA'], progressKey: 'CIA-F2ILA' },
+  { value: 'Exam F3ILA', label: 'Exam F3ILA', tracks: ['FCIA'], progressKey: 'CIA-F3ILA' },
+  { value: 'Exam F1RET', label: 'Exam F1RET', tracks: ['FCIA'], progressKey: 'CIA-F1RET' },
+  { value: 'Exam F2RET', label: 'Exam F2RET', tracks: ['FCIA'], progressKey: 'CIA-F2RET' },
+  { value: 'Exam F3RET', label: 'Exam F3RET', tracks: ['FCIA'], progressKey: 'CIA-F3RET' },
 ]
 
 export interface QuizTrackGroup {
   key: QuizTrack
   name: string
-  org: ExamBody
+  org: GuideBody
 }
 
 /** The exam list's headings, in the order the list draws them. */
@@ -81,11 +123,13 @@ export const QUIZ_TRACK_GROUPS: readonly QuizTrackGroup[] = [
   { key: 'FCAS', name: 'FCAS | Fellow of the Casualty Actuarial Society', org: 'CAS' },
   { key: 'ASA',  name: 'ASA | Associate of the Society of Actuaries', org: 'SOA' },
   { key: 'FSA',  name: 'FSA | Fellow of the Society of Actuaries', org: 'SOA' },
+  { key: 'ACIA', name: 'ACIA | Associate of the Canadian Institute of Actuaries', org: 'CIA' },
+  { key: 'FCIA', name: 'FCIA | Fellow of the Canadian Institute of Actuaries', org: 'CIA' },
 ]
 
 /** One body's tracks, each with its exams; a track with none is left out. */
 export function quizTrackGroups(
-  body: ExamBody,
+  body: GuideBody,
   exams: readonly QuizExam[] = QUIZ_EXAMS,
 ): (QuizTrackGroup & { exams: QuizExam[] })[] {
   return QUIZ_TRACK_GROUPS
@@ -135,6 +179,66 @@ export function quizQuestionCounts(
 export function formatTargetDate(dateStr: string): string {
   const d = new Date(dateStr)
   return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+}
+
+/**
+ * Which questions the card's quiz draws from by the reader's own record: every
+ * question, only those never answered, or only those answered before. Read
+ * off the same attempt history as `newQuestionCount`, which is server-side,
+ * so a reader who isn't signed in has no choice but `all`.
+ */
+export type TriedFilter = 'all' | 'new' | 'tried'
+
+export const TRIED_FILTERS: readonly { id: TriedFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'new', label: 'Not tried' },
+  { id: 'tried', label: 'Tried' },
+]
+
+/** Whether a question stays in a pool under `filter`. */
+export function keepsTried(
+  filter: TriedFilter,
+  attempted: { has(id: string): boolean },
+): (q: { id: string }) => boolean {
+  if (filter === 'new') return q => !attempted.has(q.id)
+  if (filter === 'tried') return q => attempted.has(q.id)
+  return () => true
+}
+
+/** How many of a pool each choice of `TriedFilter` leaves. */
+export function triedCounts(
+  pool: readonly { id: string }[],
+  attempted: { has(id: string): boolean },
+): Record<TriedFilter, number> {
+  const tried = pool.reduce((n, q) => n + (attempted.has(q.id) ? 1 : 0), 0)
+  return { all: pool.length, new: pool.length - tried, tried }
+}
+
+/** Where the card's choice is remembered. */
+export const TRIED_FILTER_KEY = 'actuarial_quiz_tried_v1'
+
+/** A stored choice, or `all` for anything that isn't one. */
+export function triedFromStored(raw: string | null): TriedFilter {
+  return raw === 'new' || raw === 'tried' ? raw : 'all'
+}
+
+/**
+ * `count` questions picked at random from `pool`, every question equally
+ * likely and none twice (a partial Fisher–Yates). The **Shuffle** button's
+ * draw: the ids the quiz is then sat on, in the order drawn.
+ */
+export function drawIdsAtRandom(
+  pool: readonly { id: string }[],
+  count: number,
+  random: () => number = Math.random,
+): string[] {
+  const ids = pool.map(q => q.id)
+  const n = Math.max(0, Math.min(count, ids.length))
+  for (let i = 0; i < n; i++) {
+    const j = i + Math.floor(random() * (ids.length - i))
+    ;[ids[i], ids[j]] = [ids[j], ids[i]]
+  }
+  return ids.slice(0, n)
 }
 
 // ─── The builder's choices ────────────────────────────────────────────────────
@@ -493,6 +597,8 @@ export type QuizLaunch =
       kind: 'exam'
       exam: string
       sitting?: QuizSitting
+      /** A sitting's questions still on the syllabus only (`syllabus=current`). */
+      syllabusOnly?: boolean
       concepts?: readonly string[]
       levels: string | null
       count: number
@@ -532,6 +638,7 @@ export function quizLaunchUrl(launch: QuizLaunch, s: LaunchSettings): string {
           params.set('year', String(launch.sitting.year))
           if (launch.sitting.session) params.set('session', launch.sitting.session)
         }
+        if (launch.syllabusOnly) params.set('syllabus', 'current')
       } else if (launch.concepts && launch.concepts.length > 0) {
         params.set('concepts', launch.concepts.join(','))
       }

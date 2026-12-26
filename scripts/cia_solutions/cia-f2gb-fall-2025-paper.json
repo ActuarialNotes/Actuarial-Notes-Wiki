@@ -1,0 +1,15 @@
+{
+ "q10d": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f2gb_2025_q10d",
+  "md": "**The tax shown isn't correct.**\n\n1. **Only the life business is taxed.** Part XII.3 applies to the income of life insurance policies in Canada. Phi's health business has none, yet the statement charges it {health_shown:,.0f}.\n2. **The rate is 15%.** The statement charges {rate_shown:.0%} of investment income on both lines: {total_shown:,.0f} on {total_income:,.0f}.\n\nThe tax, in '000s:\n\n{table}\n\nThe tax falls from {total_shown:,.0f} to {iit:,.0f}. The statement overstates it by {over:,.0f}, so net income before other taxes rises by the same amount.\n\n**What this assumes.** The Act doesn't tax the investment income the insurer earned. Its base is a prescribed interest rate times the average of the policy reserves at the start and end of the year, adjusted for refund reserves and less amounts reported to policyholders and losses carried forward. The question gives no prescribed rate and no opening reserves, so the {life_income:,.0f} of life investment income stands in for that base. The refund adjustment is 0, as stated. The reserves of {mtar:,.0f} that the published answer ends on add the health reserves to the life ones and count refund reserves, so they aren't the base either.",
+  "sources": [
+   {
+    "title": "Income Tax Act (Canada), Part XII.3",
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-211.1.html",
+    "locator": "sections 211 and 211.1 (15% tax on taxable Canadian life investment income)"
+   }
+  ]
+ }
+}

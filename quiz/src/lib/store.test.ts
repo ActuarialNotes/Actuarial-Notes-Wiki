@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  examFilterOptions,
+  parseSocieties,
+  societyOptions,
   coverTitle,
   STORE_AISLES,
   STORE_EXAMS,
@@ -32,6 +35,7 @@ import {
   hasRefinement,
   isFreeItem,
   makerOptions,
+  priceOptions,
   parsePriceBands,
   priceBandOf,
   reviewTally,
@@ -40,6 +44,7 @@ import {
   storeDisclaimer,
   type ShelfFilter,
   type StoreReview,
+  formatWholePrice,
 } from './store'
 import { EXAM_FEES } from '../data/examFees'
 import { EXAM_HUES } from './examColors'
@@ -357,6 +362,32 @@ describe('body, region and search', () => {
     expect(cas).not.toContain('register-FAM')
   })
 
+  it('filters by any of several societies, offering only those with something on the shelf', () => {
+    const cas = shown({ exam: null, aisle: null, bodies: ['CAS'] })
+    expect(cas).toContain('register-CAS-5')
+    expect(cas).not.toContain('register-FAM')
+    const both = shown({ exam: null, aisle: null, bodies: ['SOA', 'CAS'] })
+    expect(both).toContain('register-CAS-5')
+    expect(both).toContain('register-FAM')
+    expect(hasRefinement({ exam: null, aisle: null, bodies: ['SOA'] })).toBe(true)
+    // The CIA sets no exam the Store carries: no choice for it.
+    expect(societyOptions(items, { exam: null, aisle: null }).map(o => o.value)).toEqual(['SOA', 'CAS'])
+    expect(parseSocieties(['CIA', 'XYZ', 'SOA'])).toEqual(['SOA', 'CIA'])
+  })
+
+  it('lists the exams with something in the aisle, under the chosen societies', () => {
+    const all = examFilterOptions(items, { exam: null, aisle: 'registration' })
+    expect(all.find(o => o.value === 'P')).toMatchObject({ group: 'SOA', count: 1 })
+    expect(all.find(o => o.value === 'CAS-6')?.group).toBe('CAS')
+    const groups = all.map(o => o.group)
+    expect(groups).toEqual([...groups].sort((a, b) => ['SOA', 'CAS', 'CIA'].indexOf(a) - ['SOA', 'CAS', 'CIA'].indexOf(b)))
+    const cas = examFilterOptions(items, { exam: null, aisle: 'registration', bodies: ['CAS'] })
+    expect(cas.map(o => o.value)).toContain('P')
+    expect(cas.map(o => o.value)).not.toContain('FAM')
+    expect(cas.every(o => o.group === 'CAS')).toBe(true)
+    expect(examFilterOptions(items, { exam: null, aisle: 'textbooks' }).map(o => o.value).sort()).toEqual(['CAS-6', 'FAM'])
+  })
+
   it('searches names, exams and sellers, and counts as a refinement', () => {
     expect(shown({ exam: null, aisle: null, query: 'manual us' })).toEqual(['us'])
     expect(shown({ exam: null, aisle: null, query: 'actex' })).toHaveLength(3)
@@ -446,6 +477,16 @@ describe('the filters', () => {
     expect(ids({ prices: ['under-100'] })).toEqual(['free-course', 'cheap'])
     expect(ids({ prices: ['100-299', '600-plus'] })).toEqual(['mid', 'dear'])
     expect(parsePriceBands(['600-plus', 'nonsense', 'under-100'])).toEqual(['under-100', '600-plus'])
+  })
+
+  it('offers Free and the bands as one Price filter, each counted under the other filters', () => {
+    const options = priceOptions(items, { exam: null, aisle: 'study', prices: ['600-plus'] })
+    expect(options.map(o => o.value)).toEqual(['free', 'under-100', '100-299', '300-599', '600-plus'])
+    // A band's count ignores the bands already chosen: it is what choosing it would show.
+    expect(options.map(o => o.count)).toEqual([
+      ids({ free: true }).length,
+      ...(['under-100', '100-299', '300-599', '600-plus'] as const).map(b => ids({ prices: [b] }).length),
+    ])
   })
 
   it('matches a publisher or an author, any of them', () => {
@@ -548,5 +589,13 @@ describe('coverTitle', () => {
     const { size, lines } = coverTitle(Array.from({ length: 40 }, () => 'Reserving').join(' '))
     expect(size).toBe(9)
     expect(lines[lines.length - 1]).toMatch(/…$/)
+  })
+})
+
+describe('formatWholePrice', () => {
+  it('rounds to the whole dollar and prints the bare symbol', () => {
+    expect(formatWholePrice({ amount: 1069.19, currency: 'USD' })).toBe('$1,069')
+    expect(formatWholePrice({ amount: 60.5, currency: 'USD' })).toBe('$61')
+    expect(formatWholePrice({ amount: 850, currency: 'CAD' })).toBe('$850')
   })
 })

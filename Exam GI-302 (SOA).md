@@ -5,13 +5,14 @@ syllabus:
   source_sha256: 4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1abdda4ff4739d46d930d6fbe8fdd6dad95ebf0c9673d0580e5b9525ec51275e
+  content_hash: sha256:aae16f4084c90b3aeed3a99ede18a8573784dd9e91e202d2baeae9a0dff9ab56
   sources:
     - "SOA, Jul 2027 syllabus PDF for GI-302, all pages, sha256:4b007f27cdfa4e554dca8638841ef73fddfcf1d0d1e3a954be6244f334c3a284 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-302/2027-07-gi-302-syllabus.pdf"
+    - "SOA, GI 302 exam page, links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-302/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam GI-302 (SOA).md
@@ -22,7 +23,7 @@ verification:
 </div>
 
 # Exam GI-302
-**GI 302 – General Insurance in the U.S.** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Jul 2027 sittings.
+**GI 302 – General Insurance in the U.S.** is an exam of the Society of Actuaries' Fellowship (FSA) pathway. Its syllabus covers the Jul 2027 sitting.
 
 ## Learning Objectives
 
@@ -184,5 +185,5 @@ verification:
 >      - No. 41: Actuarial Communications (4b)
 >      - No. 43: Property/Casualty Unpaid Claim Estimates (4b)
 >      - No. 56: Modeling (4b)
-> - [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2024)|Statements of Actuarial Opinion on Property and Casualty Loss Reserves, Practice Note, AAA, Committee on Property and Liability Financial Reporting, 2025 (excluding Appendix I‒Section I.3, Appendix II‒Section IV, and Appendix IV)]]
+> - [[Statements of Actuarial Opinion on Property and Casualty Loss Reserves Practice Note (COPLFR - 2025)|Statements of Actuarial Opinion on Property and Casualty Loss Reserves, Practice Note, AAA, Committee on Property and Liability Financial Reporting, 2025 (excluding Appendix I‒Section I.3, Appendix II‒Section IV, and Appendix IV)]]
 >      - Outcomes 4c

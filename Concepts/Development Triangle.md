@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cae8af410201baad2b83c9ac147635bf26f5c9c48fdc135fb7c9abc8e6670696
+  content_hash: sha256:bb5be6f05d5de0b6948d9f23dd2c835dc31e7702faf0032b6b0d9eb849f07315
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.5 pp.54-57, 61 (PDF 60-63, 67); Ch.7 pp.96-97 (PDF 102-103); Ch.13 p.283 (PDF 289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 1
@@ -47,11 +47,14 @@ Each of the three directions says something different:
 2. **A column** is one age, so reading down a column compares successive cohorts at the *same* maturity. A change down a column is a change in cost level, [[Mix of Business|mix]] or volume.
 3. **A diagonal** is one valuation date, so the change from one diagonal to the next shows everything that happened in one calendar period. A change in [[Case Adequacy|case adequacy]], in [[Settlement Rate|settlement speed]] or in [[Inflation|inflation]] shows on the diagonals and reaches every accident year at once.
 
-> [!example]- In a reported triangle, the age-to-age factors on the latest diagonal are 1.67 at 12 to 24 months, 1.29 at 24 to 36 months and 1.19 at 36 to 48 months. The averages of the earlier factors in those columns are 1.49, 1.16 and 1.06. What should the actuary conclude? {Example}
-> - Each latest factor is about 12% above its column's history: $1.67/1.49 = 1.121$, $1.29/1.16 = 1.112$ and $1.19/1.06 = 1.123$.
-> - A lift of the same size at every age on one diagonal is a calendar year effect, not a change in any one accident year.
-> - The likely causes are a strengthening of case outstanding, an inflation or legal shock, or a change in claims handling, and the average case outstanding, paid and closed count triangles decide among them.
-> - Averaging the elevated factors into the selections would be wrong. That applies a one-time level shift as though it were an ongoing pattern, and over-states every future year's development.
+> [!example]- What should the actuary conclude? {Example}
+> In a reported triangle, the age-to-age factors on the latest diagonal are 1.67 at 12 to 24 months, 1.29 at 24 to 36 months and 1.19 at 36 to 48 months. The averages of the earlier factors in those columns are 1.49, 1.16 and 1.06.
+>
+> > [!answer]-
+> > - Each latest factor is about 12% above its column's history: $1.67/1.49 = 1.121$, $1.29/1.16 = 1.112$ and $1.19/1.06 = 1.123$.
+> > - A lift of the same size at every age on one diagonal is a calendar year effect, not a change in any one accident year.
+> > - The likely causes are a strengthening of case outstanding, an inflation or legal shock, or a change in claims handling, and the average case outstanding, paid and closed count triangles decide among them.
+> > - Averaging the elevated factors into the selections would be wrong. That applies a one-time level shift as though it were an ongoing pattern, and over-states every future year's development.
 
 ## Incremental and cumulative triangles
 

@@ -39,13 +39,15 @@ function loadLook(count: number, peak: number): string {
 }
 
 export function PlanForming({
-  plan, examDate, examKey, examName, onDone, doneLabel = 'Done', onVacation,
+  plan, examDate, examKey, examName, onDone, onStay, doneLabel = 'Done', onVacation,
 }: {
   plan: StudyPlan
   examDate: string | null
   examKey: string
   examName: string
   onDone: () => void
+  /** Leaves the reader on the page the exam was added from. */
+  onStay?: () => void
   doneLabel?: string
   /** Once the plan is drawn, a second way on: the days off it should keep free. */
   onVacation?: () => void
@@ -177,6 +179,9 @@ export function PlanForming({
         {done
           ? <Button size="main" className="w-full" onClick={onDone}>{doneLabel}</Button>
           : <Button size="main" variant="edge" className="w-full" onClick={skip}>Skip</Button>}
+        {done && onStay && (
+          <Button size="main" variant="edge" className="w-full" onClick={onStay}>Stay here</Button>
+        )}
       </div>
     </div>
   )

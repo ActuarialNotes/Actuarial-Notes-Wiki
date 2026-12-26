@@ -1,26 +1,30 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
+  Calculator,
   ChevronDown,
+  Database,
   ChevronRight,
   Download,
   File,
   FileCode,
   FileImage,
-  FilePlus,
   FileSpreadsheet,
   FileText,
   Folder,
   Lock,
   MoreHorizontal,
   Pencil,
+  Plus,
   Sheet,
   Table2,
   Trash2,
   Upload,
+  Workflow,
 } from 'lucide-react'
 import { fileKind, type FileKind } from '@/lib/pcpaAttempt'
 import type { WorkspaceFile } from '@/hooks/usePcpaWorkspace'
 import { PopMenu, type MenuItem } from './shared'
+import { INK_MENU, INK_MENU_ICON, PICK, inkMenuItem } from '@/components/ui/ink'
 import { cn } from '@/lib/utils'
 
 const KIND_ICON: Record<FileKind, typeof File> = {
@@ -49,9 +53,14 @@ interface FileTreeProps {
   onDelete: (path: string) => void
   onDownload: (path: string) => void
   onOpenInSheet: (path: string) => void
+  /** Adds one of Apply's calculators, Data Sources or workflows beside the files. */
+  onAddApp?: (kind: 'tool' | 'data' | 'workflow') => void
+  appKinds?: { tools: boolean; workflows: boolean }
+  /** The apps already added, drawn under the folders. */
+  apps?: ReactNode
 }
 
-export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename, onDelete, onDownload, onOpenInSheet }: FileTreeProps) {
+export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename, onDelete, onDownload, onOpenInSheet, onAddApp, appKinds, apps }: FileTreeProps) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
   const upload = useRef<HTMLInputElement>(null)
 
@@ -66,11 +75,19 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
     return { folders, byFolder, root: byFolder.get('') ?? [] }
   }, [files])
 
-  const newItems: MenuItem[] = [
+  const addItems: MenuItem[] = [
+    { label: 'Upload files or data', icon: <Upload className="h-4 w-4" />, onSelect: () => upload.current?.click() },
     { label: 'R script', icon: <FileCode className="h-4 w-4" />, onSelect: () => onNew('r') },
     { label: 'Python script', icon: <FileCode className="h-4 w-4" />, onSelect: () => onNew('python') },
     { label: 'Spreadsheet', icon: <Sheet className="h-4 w-4" />, onSelect: () => onNew('sheet') },
     { label: 'Markdown note', icon: <FileText className="h-4 w-4" />, onSelect: () => onNew('markdown') },
+    ...(onAddApp && appKinds?.tools ? [
+      { label: 'Calculator', icon: <Calculator className="h-4 w-4" />, onSelect: () => onAddApp('tool') },
+      { label: 'Data Source', icon: <Database className="h-4 w-4" />, onSelect: () => onAddApp('data') },
+    ] : []),
+    ...(onAddApp && appKinds?.workflows ? [
+      { label: 'Workflow', icon: <Workflow className="h-4 w-4" />, onSelect: () => onAddApp('workflow') },
+    ] : []),
   ]
 
   function row(f: WorkspaceFile, depth: number) {
@@ -89,8 +106,9 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
       <div
         key={f.path}
         className={cn(
-          'group flex items-center rounded-md pr-1 text-sm',
-          activePath === f.path ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
+          'group flex items-center rounded-[10px] pr-1 text-[15px]',
+          // The open file: its name in bold beside a bar in the text colour.
+          activePath === f.path ? 'font-semibold shadow-[inset_2px_0_0_hsl(var(--foreground))]' : 'hover:bg-foreground/5',
         )}
       >
         <button
@@ -112,30 +130,21 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center gap-1 border-b border-border px-2 py-1">
-        <span className="flex-1 px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Files</span>
-        <PopMenu label="New file" trigger={<><FilePlus className="h-4 w-4" /> New</>} items={newItems} align="right" />
-        <button
-          type="button"
-          onClick={() => upload.current?.click()}
-          className="flex h-8 items-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-          title="Upload files into the project"
-        >
-          <Upload className="h-4 w-4" />
-        </button>
-        <input
-          ref={upload}
-          type="file"
-          multiple
-          className="hidden"
-          onChange={e => {
-            if (e.target.files?.length) onUpload(e.target.files)
-            e.target.value = ''
-          }}
-        />
+    <div className="relative flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 items-center border-b border-border px-2 py-2.5">
+        <span className="flex-1 px-1 text-[15px] font-bold">Files</span>
       </div>
-      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5" aria-label="Project files">
+      <input
+        ref={upload}
+        type="file"
+        multiple
+        className="hidden"
+        onChange={e => {
+          if (e.target.files?.length) onUpload(e.target.files)
+          e.target.value = ''
+        }}
+      />
+      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-1.5 pb-24" aria-label="Project files">
         {groups.folders.map(folder => {
           const list = groups.byFolder.get(folder) ?? []
           const closed = collapsed[folder]
@@ -144,22 +153,76 @@ export function FileTree({ files, activePath, onOpen, onNew, onUpload, onRename,
               <button
                 type="button"
                 onClick={() => setCollapsed(c => ({ ...c, [folder]: !closed }))}
-                className="flex w-full items-center gap-1.5 rounded-md px-1.5 py-1.5 text-left text-sm font-medium hover:bg-accent/60"
+                className="flex w-full items-center gap-1.5 rounded-[10px] px-1.5 py-1.5 text-left text-[15px] font-semibold hover:bg-foreground/5"
                 aria-expanded={!closed}
               >
-                {closed ? <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />}
-                <Folder className="h-4 w-4 text-muted-foreground" aria-hidden />
+                {closed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                <Folder className="h-4 w-4" aria-hidden />
                 {folder}
-                {folder === 'data' && <Lock className="h-3 w-3 text-muted-foreground" aria-label="read-only" />}
+                {folder === 'data' && <Lock className="h-3 w-3" aria-label="read-only" />}
               </button>
               {!closed && (list.length ? list.map(f => row(f, 1)) : (
-                <p className="py-1 pl-9 text-xs text-muted-foreground">Empty</p>
+                <p className="py-1 pl-9 text-[13px]">Empty</p>
               ))}
             </div>
           )
         })}
         {groups.root.map(f => row(f, 0))}
+        {apps}
       </nav>
+      <AddButton items={addItems} />
+    </div>
+  )
+}
+
+/**
+ * The pane's one filled button: a large + in its bottom corner that opens
+ * everything a file can come from — an upload, or a new script, spreadsheet or
+ * note. On a phone it stands to the left of the Tutor (`--tutor-clear`).
+ */
+function AddButton({ items }: { items: MenuItem[] }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <div ref={ref} className="file-add absolute bottom-4 z-30">
+      {open && (
+        <div role="menu" className={cn(INK_MENU, 'absolute bottom-full right-0 mb-2 min-w-[14rem]')}>
+          {items.map(item => (
+            <button
+              key={item.label}
+              type="button"
+              role="menuitem"
+              onClick={() => { setOpen(false); item.onSelect() }}
+              className={inkMenuItem()}
+            >
+              {item.icon && <span className={INK_MENU_ICON}>{item.icon}</span>}
+              <span className="whitespace-nowrap">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        aria-label="Add a file"
+        title="Add a file"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className={cn(PICK, 'flex h-14 w-14 items-center justify-center rounded-full shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2')}
+      >
+        <Plus className={cn('h-7 w-7 transition-transform', open && 'rotate-45')} strokeWidth={2.25} aria-hidden />
+      </button>
     </div>
   )
 }

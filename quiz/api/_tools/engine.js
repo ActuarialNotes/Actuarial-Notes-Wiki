@@ -2738,6 +2738,15 @@ function readMarks(raw, row2) {
 }
 var pct = (v) => formatValue(v, "percent");
 var pText = (p2) => p2 < 1e-3 ? "< 0.001" : `= ${p2.toFixed(3)}`;
+function pointsAYear(points) {
+  const counts = /* @__PURE__ */ new Map();
+  for (const r of points) {
+    const year = /(?<!\d)(?:19|20)\d{2}(?!\d)/.exec(String(r.period ?? ""))?.[0];
+    if (!year) return null;
+    counts.set(year, (counts.get(year) ?? 0) + 1);
+  }
+  return counts.size ? Math.max(...counts.values()) : null;
+}
 function designRow(k, end, m, d) {
   const t = k - end;
   return [
@@ -2750,7 +2759,7 @@ function designRow(k, end, m, d) {
 }
 var trendFit = {
   id: "ratemaking.trend_fit",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Trend Fit",
   area: "ratemaking",
   answers: "What annual trend do these data show?",
@@ -2772,7 +2781,7 @@ var trendFit = {
       options: [{ value: "exponential", label: "Exponential" }, { value: "linear", label: "Linear" }],
       default: "exponential"
     },
-    { kind: "number", key: "per_year", label: "Points a year", symbol: "m", unit: "count", integer: true, min: 1, max: 365, sliderMax: 12, step: 1, default: 4, description: "How many points make a year: 4 for quarters (year-ending quarterly figures), 2 for half-years, 1 for years." },
+    { kind: "number", key: "per_year", label: "Points a year", symbol: "m", unit: "count", integer: true, min: 0, max: 365, sliderMax: 12, step: 1, default: 0, zeroLabel: "From the periods", description: "How many points make a year: 4 for quarters (year-ending quarterly figures), 2 for half-years, 1 for years. 0 reads it from the period labels, as the most points any one labelled year holds, and takes 4 when a label names no year." },
     {
       kind: "number",
       key: "latest",
@@ -2823,10 +2832,12 @@ var trendFit = {
   grid: "points",
   compute: (input) => {
     const points = input.points;
-    const m = Number(input.per_year);
+    const read = Number(input.per_year) ? null : pointsAYear(points);
+    const m = Number(input.per_year) || read || 4;
     const exponential2 = input.model !== "linear";
     const marks = points.map((r, k) => readMarks(r.mark, k));
     const warnings = [];
+    if (!Number(input.per_year) && read === null) warnings.push("The period labels do not all name a year, so the fit took 4 points a year. Set Points a year if that is wrong.");
     const starts = marks.flatMap((s, k) => s.has("start") ? [k] : []);
     const ends = marks.flatMap((s, k) => s.has("end") ? [k] : []);
     if (starts.length > 1) throw new ToolInputError("points", 'Mark one point "start", not several.');

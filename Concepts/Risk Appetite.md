@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3c744312c8d811e2ed086a805b0a04041aaa808ef7f4ce463e9f1e29f96a8bb8
+  content_hash: sha256:6e3b93db450a97acee8b8a7a58506498cd08a996d9e1a7e50d79750888d4f0ea
   sources: []
   open_findings: 0
   open_critical: 0
@@ -17,7 +17,7 @@ verification:
 
 A risk appetite framework has four parts:
 
-1. **Risk appetite statement** — the board's qualitative articulation of what risks the insurer takes and why.
+1. **Risk appetite statement**, the board's qualitative articulation of what risks the insurer takes and why.
 2. **Risk limits**, the quantitative boundaries. Examples are a catastrophe [[Probable Maximum Loss|PML]] as a percentage of capital, a maximum single-risk exposure, the [[Internal Target Capital Ratio|internal capital target]], counterparty concentration limits and asset allocation ranges.
 3. **Tolerances and triggers**, the point at which a breach requires escalation, and to whom.
 4. **Monitoring and reporting**, the regular measurement against limits, with breaches reported to the board.

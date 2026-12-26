@@ -38,3 +38,34 @@ export function sourceRows<S extends { label: string; url: string }>(sources: re
   const fold = !expanded && rows.length > SOURCES_SHOWN + 1
   return { shown: fold ? rows.slice(0, SOURCES_SHOWN) : rows, hidden: fold ? rows.length - SOURCES_SHOWN : 0 }
 }
+
+/** The kind of fact a row states, which picks its icon. */
+export type FactKind =
+  | 'fee' | 'questions' | 'length' | 'format' | 'delivery' | 'course' | 'window'
+  | 'results' | 'access' | 'eligibility' | 'credit' | 'apply' | 'project' | 'places' | 'other'
+
+/**
+ * Which kind of fact a label names. Read off the label's words, first match
+ * wins, so "Exam result" is a result before it is an exam and "Test window" a
+ * window. A label none of them names is `other`.
+ */
+const FACT_KINDS: readonly [FactKind, RegExp][] = [
+  ['fee', /\bfees?\b/i],
+  ['results', /\b(results?|grades?|transcripts?|passing)\b/i],
+  ['window', /\b(window|offered|deadline|opens)\b/i],
+  ['delivery', /\bdelivery\b/i],
+  ['questions', /\b(questions?|exam)\b/i],
+  ['length', /\b(length|time)\b/i],
+  ['format', /\b(format|sat as)\b/i],
+  ['course', /\bcourse\b/i],
+  ['access', /\baccess\b/i],
+  ['eligibility', /\beligibility\b/i],
+  ['credit', /\bcredit\b/i],
+  ['apply', /\bapply\b/i],
+  ['project', /\bproject\b/i],
+  ['places', /\bplaces\b/i],
+]
+
+export function factKind(label: string): FactKind {
+  return FACT_KINDS.find(([, re]) => re.test(label))?.[0] ?? 'other'
+}

@@ -2,12 +2,13 @@
 // with its name, the reader's percentage and its share of the exam. Folded, it
 // shows its concepts as level squares; opened, the squares stay (each one now
 // opens its concept, the one the reader is showing ringed), then the
-// syllabus's own sentences, each with the concepts it names as pills, ending in
-// the page's one filled button, Practice.
+// syllabus's own sentences, each with the concepts it names as pills. Its
+// Practice is the page's held foot (pages/wiki/WikiExam.tsx), not the card's.
+// While a pill is in the reader, the card dims all but that pill and the line
+// that names it (`focusing`).
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { usePresence } from '@/hooks/usePresence'
 import { Link } from 'react-router-dom'
 import { LevelSquare, LevelSquares } from '@/components/LevelSquare'
@@ -21,6 +22,9 @@ import { cn } from '@/lib/utils'
 import { wikiRoute } from '@/lib/wikiRoutes'
 
 // The margin keeps a pill scrolled to clear of the header strip, above the reader.
+/** What the reader isn't on while a concept is in focus: faded, still pressable. */
+export const FOCUS_DIM = 'opacity-30'
+
 const PILL =
   'scroll-mt-44 inline-flex min-h-10 max-w-full items-center gap-2 rounded-full px-3.5 py-1.5 text-[15px] font-medium leading-tight text-foreground'
 
@@ -39,9 +43,12 @@ function ConceptPill({
   look,
   from,
   onOpen,
+  dim = false,
 }: {
   pill: ObjectivePill
   look: PillState
+  /** Another pill is in focus. */
+  dim?: boolean
   /** The exam the concept is being read for: `?from=` on its page, for a new tab. */
   from: string
   /** Opens the pill in the reader over the page. */
@@ -58,7 +65,7 @@ function ConceptPill({
   )
   if (look.missing) {
     return (
-      <span className={cn(PILL, edge, 'opacity-60')} title="No page yet" data-pill={pill.name}>
+      <span className={cn(PILL, edge, dim ? FOCUS_DIM : 'opacity-60', 'transition-opacity')} title="No page yet" data-pill={pill.name}>
         {body}
       </span>
     )
@@ -73,7 +80,8 @@ function ConceptPill({
       className={cn(
         PILL,
         edge,
-        'transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        dim && FOCUS_DIM,
+        'transition-[color,background-color,border-color,opacity] hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
       )}
     >
       {body}
@@ -97,9 +105,11 @@ function OpenSquares({
   pillState,
   from,
   onOpen,
+  dim,
 }: {
   objective: ExamObjective
   figures: SyllabusObjective
+  dim: boolean
   pillState: (name: string) => PillState
   from: string
   onOpen: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
@@ -109,7 +119,7 @@ function OpenSquares({
     <div
       role="img"
       aria-label={levelSquaresSummary(figures.states, figures.today.size)}
-      className="-mx-0.5 mt-3 flex flex-wrap"
+      className={cn('-mx-0.5 mt-3 flex flex-wrap transition-opacity', dim && FOCUS_DIM)}
     >
       {figures.names.map((name, i) => {
         const state = figures.states[i]!
@@ -157,9 +167,12 @@ function Line({
   pillState,
   from,
   onOpen,
+  focus,
 }: {
   line: ObjectiveLine
   first: boolean
+  /** null: nothing in focus; true: this line names the pill in focus; false: another does. */
+  focus: boolean | null
   pillState: (name: string) => PillState
   from: string
   onOpen: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
@@ -167,7 +180,8 @@ function Line({
   return (
     <div
       className={cn(
-        'flex flex-col gap-2.5',
+        'flex flex-col gap-2.5 transition-opacity',
+        focus === false && FOCUS_DIM,
         // A top-level line opens a new stretch under a hairline; a nested one sits under its parent.
         line.depth === 0 ? cn('pt-4', !first && 'border-t border-border') : 'pt-1',
         line.depth === 1 && 'pl-5',
@@ -183,7 +197,14 @@ function Line({
       {line.pills.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {line.pills.map(pill => (
-            <ConceptPill key={pill.name} pill={pill} look={pillState(pill.name)} from={from} onOpen={onOpen} />
+            <ConceptPill
+              key={pill.name}
+              pill={pill}
+              look={pillState(pill.name)}
+              from={from}
+              onOpen={onOpen}
+              dim={focus === true && !pillState(pill.name).active}
+            />
           ))}
         </div>
       )}
@@ -199,9 +220,11 @@ export function ObjectiveCard({
   pillState,
   from,
   onOpenPill,
-  practice,
+  focusing = false,
 }: {
   objective: ExamObjective
+  /** A pill of this card is in the reader: all but it and its line dim. */
+  focusing?: boolean
   /** The reader's standing on it; null while the syllabus is loading. */
   figures: SyllabusObjective | null
   open: boolean
@@ -209,12 +232,14 @@ export function ObjectiveCard({
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
-  /** The Practice button, when the bank has questions on this objective. */
-  practice: ReactNode
 }) {
   const Chevron = open ? ChevronUp : ChevronDown
   // The lines stay for a moment after the card is closed, so it folds shut rather than snapping.
   const { mounted, leaving } = usePresence(open, 200)
+  const focusLine = focusing
+    ? objective.lines.findIndex(l => l.pills.some(p => pillState(p.name).active))
+    : -1
+  const dim = focusLine >= 0
   return (
     <section
       className={cn(OUTLINE_CARD, 'flex flex-col px-5 pt-[18px]', mounted ? 'pb-5' : 'pb-[18px]')}
@@ -224,7 +249,10 @@ export function ObjectiveCard({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex flex-col gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-ground"
+        className={cn(
+          'flex flex-col gap-3 rounded-lg text-left transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-ground',
+          dim && FOCUS_DIM,
+        )}
       >
         <span className="flex w-full items-baseline gap-2.5">
           <span className="min-w-0 flex-1 text-[19px] font-bold leading-snug">{objective.name}</span>
@@ -238,10 +266,10 @@ export function ObjectiveCard({
       </button>
       {/* Opened, the squares stay, outside the toggle so each can be pressed. */}
       {open && figures && figures.states.length > 0 && (
-        <OpenSquares objective={objective} figures={figures} pillState={pillState} from={from} onOpen={onOpenPill} />
+        <OpenSquares objective={objective} figures={figures} dim={dim} pillState={pillState} from={from} onOpen={onOpenPill} />
       )}
       {open && objective.weight && (
-        <button type="button" onClick={onToggle} tabIndex={-1} className="mt-3 self-start text-left text-sm">
+        <button type="button" onClick={onToggle} tabIndex={-1} className={cn('mt-3 self-start text-left text-sm transition-opacity', dim && FOCUS_DIM)}>
           {objective.weight} of the exam
         </button>
       )}
@@ -251,10 +279,9 @@ export function ObjectiveCard({
         <div className="flex flex-col gap-[18px] pt-[18px]">
           <div className="flex flex-col gap-4 border-t border-border">
             {objective.lines.map((line, i) => (
-              <Line key={i} line={line} first={i === 0} pillState={pillState} from={from} onOpen={onOpenPill} />
+              <Line key={i} line={line} first={i === 0} focus={dim ? i === focusLine : null} pillState={pillState} from={from} onOpen={onOpenPill} />
             ))}
           </div>
-          {practice}
         </div>
         </div>
       )}

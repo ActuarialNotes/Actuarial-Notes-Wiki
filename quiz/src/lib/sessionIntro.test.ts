@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { hasIntro, planSessionQuiz, questionShortName, type SessionQuizInput } from './sessionIntro'
+import { hasIntro, planSessionQuiz, questionSeen, questionShortName, type SessionQuizInput } from './sessionIntro'
 
 function q(id: string, concepts: string[], extra: Partial<Question> = {}): Question {
   return {
@@ -55,11 +55,12 @@ describe('planSessionQuiz', () => {
   it('covers every concept with the fewest questions, then tops up to the count', () => {
     const plan = planSessionQuiz(input())
     const cover = plan.picks.filter(p => p.phase === 'cover')
-    expect(cover.map(p => p.id)).toEqual(['q1', 'q2'])
-    // The miss covers Alpha, so q1 covers the other two it tests.
+    expect(cover.map(p => p.id)).toEqual(['q1', 'q2', 'q5'])
+    // The miss covers Alpha. q1 covers Gamma, which no question mainly tests,
+    // but not Beta, which q5 mainly tests.
     expect(plan.fix[0].covered.map(i => plan.concepts[i].name)).toEqual(['Alpha'])
-    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma', 'Beta'])
-    expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q5', 'q6'])
+    expect(cover[0].covered.map(i => plan.concepts[i].name)).toEqual(['Gamma'])
+    expect(plan.picks.filter(p => p.phase === 'fill').map(p => p.id)).toEqual(['q6'])
     // Fix first, then Learn (tagged with a Learn concept), then Review.
     expect(plan.ids).toEqual(['m1', 'q1', 'q2', 'q5', 'q6'])
     expect(plan.steps).toEqual({ m1: 'fix', q1: 'learn', q2: 'learn', q5: 'review', q6: 'review' })
@@ -87,7 +88,7 @@ describe('planSessionQuiz', () => {
   it('tops up with a held-back question only once nothing else is left', () => {
     const plan = planSessionQuiz(input({ count: 6 }))
     const fills = plan.picks.filter(p => p.phase === 'fill')
-    expect(fills.map(p => [p.id, p.overCap])).toEqual([['q5', false], ['q6', false], ['q3', true], ['q4', true]])
+    expect(fills.map(p => [p.id, p.overCap])).toEqual([['q6', false], ['q3', true], ['q4', true]])
   })
 
   it('draws fresh questions before ones answered today', () => {
@@ -117,6 +118,35 @@ describe('planSessionQuiz', () => {
       fix: [{ id: 'm1', concept: 'Alpha' }, { id: 'm2', concept: 'Beta' }],
       learn: [], review: ['Alpha', 'Beta'], fill: false,
     })))).toBe(true)
+  })
+})
+
+describe('new and seen questions', () => {
+  const history = new Map([
+    ['q2', { lastCorrect: false, lastAnsweredAt: '2026-12-01T00:00:00Z' }],
+    ['q5', { lastCorrect: true, lastAnsweredAt: '2026-12-01T00:00:00Z' }],
+  ])
+
+  it('marks each question new, missed, right or seen today', () => {
+    expect(questionSeen('q1', new Set(), history, true)).toBe('new')
+    expect(questionSeen('q2', new Set(), history, true)).toBe('missed')
+    expect(questionSeen('q5', new Set(), history, true)).toBe('right')
+    expect(questionSeen('q5', new Set(['q5']), history, true)).toBe('today')
+  })
+
+  it('marks nothing for a reader whose answers are not kept', () => {
+    expect(questionSeen('q1', new Set(), new Map(), false)).toBeNull()
+    const plan = planSessionQuiz(input({ tracked: false, history: new Map() }))
+    expect(plan.picks.every(p => p.seen === null)).toBe(true)
+    expect(plan.fix.every(f => f.seen === null)).toBe(true)
+  })
+
+  it('marks a miss to fix as missed, whatever its last answer', () => {
+    const plan = planSessionQuiz(input({ history, tracked: true }))
+    expect(plan.fix[0].seen).toBe('missed')
+    const byId = new Map(plan.picks.map(p => [p.id, p.seen]))
+    expect(byId.get('q1')).toBe('new')
+    expect(byId.get('q2')).toBe('missed')
   })
 })
 

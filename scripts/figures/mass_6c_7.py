@@ -334,7 +334,7 @@ def unregistered_reinsurance():
 @mass("Finite Reinsurance", "The reinsurer's result against how bad the cedant's "
       "losses turn out: a real treaty's dashed line falls below zero into a "
       "hatched loss, while a finite contract is a thin solid band just above "
-      "zero whatever happens")
+      "zero whatever happens; the height is the reinsurer's result, zero marked")
 def finite_reinsurance():
     f = vcard()
     x0, x1, y0 = 44, 318, 226
@@ -348,6 +348,12 @@ def finite_reinsurance():
     label(f, x0 + 6, 96, "real treaty", anchor="start", size=12)
     label(f, x0 + 6, y0 - 28, "finite", anchor="start", size=12)
     label(f, x1, yb + 26, "reinsurer loses", anchor="end", size=11)
+    # what the height means, and where its zero is
+    label(f, x0 - 14, y0 + 5, "0", anchor="end", size=12)
+    xv, yv = BX0 + 8, y0 + 64
+    f.raw(f'<g transform="rotate(-90 {xv:.1f} {yv:.1f})">')
+    label(f, xv, yv, "reinsurer's result", size=11)
+    f.raw("</g>")
     f.arrow(x0, 374, x0 + 120, 374, colour=INK, width=2)
     label(f, x0, 362, "cedant's losses", anchor="start", size=11)
     return f
@@ -393,23 +399,32 @@ def earthquake_exposure_risk_margin():
 
 @mass("Earthquake Reserves", "A 385 countrywide 1-in-500 PML as one bar, met from "
       "the bottom by 200 of reinsurance and 40 of capital in outline, then the 25 "
-      "premium reserve and 120 reserve component solid, bracketed × 1.25")
+      "premium reserve and 120 reserve component solid, bracketed × 1.25 into capital "
+      "required")
 def earthquake_reserves():
     f = vcard()
-    base, s, x, w = 364, 0.66, 150, 90
+    base, s, x, w = 364, 0.66, 138, 90
     y = base
     spans = {}
+    # each label level with its piece, the two thin ones pulled apart and
+    # joined to their pieces by a short leader
+    shift = {"capital 40": 10, "EPR 25": -10}
     for name, v, solid in (("reinsurance 200", 200, False), ("capital 40", 40, False),
                            ("EPR 25", 25, True), ("ERC 120", 120, True)):
         h = v * s
         _box(f, x, y - h, w, h, solid=solid)
         spans[name] = (y - h, y)
-        label(f, x - 12, y - h / 2 + 5, name, anchor="end", size=12)
+        ym = y - h / 2
+        yl = ym + shift.get(name, 0)
+        if name in shift:
+            f.line(x - 30, yl, x - 4, ym, cls="", stroke=INK, stroke_width="2")
+        label(f, x - (34 if name in shift else 12), yl + 5, name, anchor="end", size=12)
         y -= h
     knockout_lines(f, ys=[spans["ERC 120"][1]], box=(x, 0, x + w, 0), width=2.5)
     _bracket(f, x + w + 12, spans["ERC 120"][0], spans["EPR 25"][1], side=1)
     mid = (spans["ERC 120"][0] + spans["EPR 25"][1]) / 2
-    label(f, x + w + 24, mid + 5, "× 1.25", anchor="start", size=14)
+    label(f, x + w + 24, mid - 4, "× 1.25", anchor="start", size=14)
+    label(f, x + w + 24, mid + 16, "capital req.", anchor="start", size=11)
     label(f, x + w / 2, y - 12, "PML 385", size=12)
     baseline(f, BX0 + 14, BX1 - 14, base)
     return f

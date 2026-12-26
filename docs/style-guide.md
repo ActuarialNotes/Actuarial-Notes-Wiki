@@ -92,12 +92,21 @@ One exception to "neutral by default": every exam has a **hue of its own**, and 
 carries information. `lib/examColors.ts` steps chromatically around the wheel from **blue at
 Exam P** to **red at Exam 9** — two exams next to each other on the ladder are next to each
 other on the wheel, and how far round the wheel a surface is says how far along the course of
-study it is. Only exams get one: VEE credits, the DISC courses and the professionalism
-courses are requirements rather than rungs, so they take the neutral treatment. **PCPA** is the
-one requirement with a hue: it is sat — an exam and a project — at a fixed point of the ACAS
-track, after Exam 5 and before Exam 6, so it takes the hue halfway between those two rungs
-(`BETWEEN_RUNGS`) without moving the ladder. That is the colour the Projects tab paints its
-briefs in — the tile on a brief's card (`components/project/BriefTile.tsx`), the exam's group
+study it is.
+
+**Every exam that is ready or in beta has a hue** (`examColors.test.ts` fails on one without).
+Off the ladder there are two ways to get one, and neither moves the ladder's own:
+
+- **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
+  between Exam 5 and Exam 6.
+- **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
+  green and teal, back round to blue: ATPA, then the fellowship exams by practice area, each CIA
+  exam beside the SOA's courses in the same area, and the CIA's property and casualty exams last. The hues are spaced to look equally far apart, and the yellows and greens are drawn
+  darker so white text reads on them.
+
+What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
+unfinished exams) takes the neutral treatment until it is promoted. PCPA's is the colour the
+Projects tab paints its briefs in — the tile on a brief's card (`components/project/BriefTile.tsx`), the exam's group
 in the new-project sheet, and the brief's section icons and outline marker.
 
 Nothing in that module paints anything. `examAccentStyle(examKey)` returns three custom
@@ -123,8 +132,8 @@ surface is under it and works in both modes without a per-exam light and dark va
 *subject* rather than a highlight: mid-lightness is too pale to fill a shape that has to carry
 white text, so the vivid variant turns the saturation up and the lightness down. Add any of
 them wherever an exam needs a feature colour rather than deriving a second palette.
-**`examAccentStyle` returns `undefined` for a non-exam** — spread it unconditionally and
-branch on it, so a requirement with no rung keeps the neutral treatment instead of inheriting
+**`examAccentStyle` returns `undefined` for a requirement with no hue** — spread it unconditionally and
+branch on it, so a requirement with no hue keeps the neutral treatment instead of inheriting
 the wrong colour from an ancestor.
 
 #### The exam logo
@@ -145,7 +154,8 @@ it wherever exams are listed, at one of its three sizes, rather than drawing a s
 
 `muted` holds the colour back to `--exam-accent-soft` rather than draining it: an exam whose
 material is still in development keeps its place on the ladder, it just stops looking like
-something to study from. A non-exam key has no accent and falls back to a neutral tile.
+something to study from. A key with no hue has no accent and falls back to a neutral tile: an
+outline in the line colour, its monogram in the text colour, never a grey fill.
 
 The tile's **shape** — the three edge lengths and the radius that tracks them — is
 `components/LogoTile.tsx`, one level down, because an exam is not the only thing that leads a
@@ -199,8 +209,10 @@ fallback for Obsidian and GitHub.
 - Focus ring is standardized: `focus-visible:ring-2 focus-visible:ring-ring
   focus-visible:ring-offset-2`. Never remove focus outlines without an equivalent replacement.
 - The "active/selected" signal across wiki links, highlights, and rings is `--primary`
-  (e.g. `.wiki-link--active`, `.tts-tok--active`, onboarding spotlight). Keep new
+  (e.g. `.wiki-link--active`, onboarding spotlight). Keep new
   selection states in the primary family so they read consistently.
+- The word being read aloud (`.tts-tok--active`: Listen, the podcast's read-along, a class's board)
+  is the exception: solid `--foreground` with `--background` text, so it can be followed at a glance.
 
 ### 2.7 Concept Craft's board
 
@@ -541,6 +553,14 @@ An exam's header strip draws its tools as **labelled tiles** (`inkToolTile`: an 
 an 11px word — Info, Syllabus, Quiz, Project, Study Guide), solid while the panel each opens
 is open (`aria-expanded`).
 
+### 7.0a Parameters are underlined
+
+A control that **sets a value** this screen runs on (Today's session length, a span of days) is a
+*parameter*, not a way somewhere. It is drawn as the value itself, underlined (`PARAMETER` in
+`components/ui/ink.ts`): no outline, no fill, no chevron. An outlined or chevroned control goes to
+another place or opens more information; an underlined value is changed where it stands. Today's
+`45 min` is the first (2026-12-19).
+
 ### 7.1 Buttons (`button.tsx`)
 
 Variants: `default` (inverted solid), `destructive`, `outline`, `secondary`, `ghost`, `link`.
@@ -583,6 +603,11 @@ The exam lists on the Quiz and Study Guides tabs are the main use — `component
 is **the** exam row, shared by both. The exam's colour is on its logo and nowhere else on the
 row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
 
+**A series is joined.** On Add an exam and Browse all exams, a fellowship's practice area (GH 101,
+201, 301) has its name over it and a 2px line in the text colour from each logo to the next
+(`components/switcher/SeriesList.tsx`); the hairlines between its rows start under the text, clear
+of the line. The line says the exams belong together, not that one must be passed before the next.
+
 ### 7.2b Note cards — the Examiner's report shape
 
 A **note card** is a tinted aside read in place: no side rule, `rounded-xl`, `p-4`, a small
@@ -616,10 +641,14 @@ guide's sitting panel (`ExamSittingInfoButton`):
 - **A header** leads (`InfoBanner`): a tile (the exam logo, a verdict mark), a small line
   naming what the title belongs to, the title, and close (`INFO_CLOSE`, a 44px target). Under
   it, a **stat strip** (`Stat`) of the two to four figures that matter, outlined. Nothing is
-  tinted and no figure takes the exam's colour; the one hue is Fact Check's verdict tile. A
+  tinted and no figure takes the exam's colour; the one hue is Fact Check's verdict. A
   figure that isn't known is left out, never estimated: the strip has fewer columns.
-- **Rows** below, in grouped lists: a link or button row is `GROUP_ACTION_ROW` with a small
-  `RowTile` or `PublisherChip` and a `RowChevron`; a fact is a `GroupRow`. A group gets a
+- **Rows** below, in grouped lists: a link or button row is `GROUP_ACTION_ROW` with a
+  `RowTile` (a bare 20px icon with no tile behind it, as a menu row draws one — the lists are
+  already outlines, and a box inside them was a third) or a `PublisherChip` (initials, which
+  keep their outline), and a `RowChevron`; a fact is a `GroupRow`. A Fact Check row's verdict
+  is the `CheckMark` in its tone's colour (§10.1), or the verdict's own icon when it isn't a
+  check. A group gets a
   label only when it has a neighbour to be told apart from.
 - **Fine print** last (`InfoFinePrint`): an id, a link to the file, a secondary action.
 - **No captions.** A heading over a list that says what the list plainly is, a line repeating
@@ -965,6 +994,7 @@ motion.
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |
 | **A swipe moves the desk** | On a phone, a sideways swipe on a page with the place bar goes to the place beside it; in a quiz it turns the question (forward only once answered, never to finish). | `components/SwipeNav.tsx` over `lib/swipeNav.ts`. It reads the swipe when the finger lifts and then draws the ordinary move; the page does not follow the finger. Anything that uses a sideways drag itself is left alone, and `data-no-swipe` opts a subtree out. |
 | **Something new at the foot** | The button that follows Check settles in from just below. | `.rise-in`. |
+| **What loads late arrives** | A page is never ready in one piece: the session is built, the subscription is read, a lazy card lands. Each piece that comes after the page was drawn fades and rises into place in its own turn, top to bottom, 70 ms apart (held back at most 420 ms; nothing off screen waits). What is there as a page slides in rides its sheet instead; the app's first draw, after the start-up screen, has no sheet to ride and arrives the same way. Today, Practice and Apply use it: a place card's lower half (the last quiz, the flashcard squares, recent tools, the attempt in progress) carries it in `PlaceCard`. | `data-arrive` on the element, or `data-arrive="cascade"` on a frame: the frame fades and each child rises, whenever it is added, so a placeholder swapped for its card arrives. `components/ArriveIn.tsx` (mounted once in `App`) over `lib/arrive.ts`. An empty placeholder takes no turn. |
 
 Routes are also warmed for the links on screen once a page is idle (`PaperRouter`), since a
 phone has no pointer over a link before the tap.
@@ -985,8 +1015,10 @@ phone has no pointer over a link before the tap.
 The one exception to "lucide only": a check is not decoration, it is a verdict — *this is
 done*, or *this is picked* — and the app draws exactly one of them, `components/CheckMark.tsx`.
 It is a **filled disc with the tick cut out of it**, not lucide's `Check` / `CheckCircle2`
-(whose tick is a drawn stroke). The tick is genuinely void: the disc is masked, so whatever
-the mark sits on shows through it. That is what lets the same mark ride a card, a tinted
+(whose tick is a drawn stroke). The tick is genuinely void: the disc and the tick's outline
+are one path filled even-odd, so whatever the mark sits on shows through it. It is geometry,
+not a mask: a mask image is rasterised at the mark's small size in Safari and blurs when
+scaled (the results' level-up tick, zoomed in, read as a smudge). That is what lets the same mark ride a card, a tinted
 row, a pill or an overhung corner without carrying a background of its own — and it is why
 the old "green circle, white tick" pattern is gone, since a white tick is only invisible
 against one surface.
@@ -1136,6 +1168,14 @@ closes on Escape and a press outside, keeps Tab inside itself and gives focus ba
 closes. `PopupTitle` is its heading. An info popup (`InfoSheet`, §7.2c) is drawn in the same
 shape since 2026-11-24 and keeps its own shell for its keys.
 
+**Upgrade is a popup over the page it was opened from** (since 2026-12-19), up to 760px wide, its
+title row and Get Pro held in place while the rest scrolls. Its address is still `/upgrade?for=…`:
+the browser's Back closes it, and a shared link or a new tab opens the whole page. A link to
+Upgrade does nothing special: `PaperRouter` puts the page it was pressed on into the history
+entry's state (`lib/upgradeOver.ts`), as the header's search does. A link to it inside another
+popup closes that popup (`onClick={onClose}`), so one popup is up at a time. Chrome outside the
+routes reads `hooks/usePageLocation.ts`, never the address, or it changes behind the popup.
+
 ### 13.6 The session
 
 The quiz's question screen and its results (`pages/Quiz.tsx`, `pages/Review.tsx`,
@@ -1187,18 +1227,20 @@ verdict, so it takes no answer colour.
 colour with a chevron at the right. On the results, a question under To fix is a row parted
 from the next by a hairline, led by its answer dot, that opens its solution in place.
 
-**Before the first question** (`components/PreQuizConcepts.tsx`): the quiz's New concepts on the
-ground under the question screen's ✕, as one `OutlineCard` of rows parted by hairlines, each an
-empty `LevelSquare` (ringed, `today`, when today's study plan asks for it), the name and a
-chevron, opening the concept reader. The open row is ringed inside in the text colour. Start
+**Before the first question** (`components/PreQuizConcepts.tsx`): every concept the quiz tests, on
+the ground under the question screen's ✕, as one `OutlineCard` of rows parted by hairlines, each a
+`LevelSquare` (ringed, `today`, when today's study plan asks for it), the name, the points a perfect
+score gives and the level it reaches. A concept that won't level up has no line of explanation: its
+row ends in an info button (`components/session/LevelWhyButton.tsx`, the results' Your concepts
+too) whose popup says why and links to how levels work. Start
 Quiz is the one `main` button, held to the foot where Check sits on the next screen.
 
 **After the quiz**, over the results and one at a time (`pages/Review.tsx`): the level-up
 ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. Each is a
 `Popup` with one `main` button; anything else is `edge` or the ✕. None carries a hue.
 
-- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), only for a card
-  collected for the first time or a concept reaching Level 3: each concept a card outlined in the
+- **The ceremony** (`ConceptLevelUpCeremony`, timed by `lib/levelUpCeremony.ts`), for every
+  concept the quiz levelled up: each concept a card outlined in the
   line colour, its edge traced in the text colour (`.ceremony-trace`), then its level square fills
   and "Collected" or its level shows under it. Several cards arrive a beat apart in a grid. Then
   the title names the run and Continue appears under the cards. No summary list: the results
@@ -1307,7 +1349,7 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
   (`mythicalOpen` in `lib/gemShop.ts`). Until then they are the one filled card on the page, three
   shapes behind a padlock with the count of animals left; the first time it is seen open the lock
   shakes and springs off and each shape lights up (`.myth-lock-break`, `.myth-ghost-reveal`).
-- **Items** (`lib/accessories.ts`, drawn by `components/AccessoryArt.tsx`): hats, glasses and
+- **Items** (`lib/accessories.ts`, drawn by `components/AnimalIcon.tsx` from the shapes in `lib/cosmeticArt.ts`): hats, glasses and
   necklaces, one of each worn at a time by whichever character the reader wears, kept in the
   avatar (`avatar_url`'s `hat`, `glasses`, `necklace`). The Items tab draws each on the reader's
   own character, as its silhouette until it is owned; a hat makes room for itself by drawing the
@@ -1361,7 +1403,7 @@ with grey text and underlined links, and the Beta strip an amber band at 11px).
 - **An outlined tile** (`OUTLINE_TILE`) on the ground. No tinted fill: amber, green and red are
   for answers (§13.3).
 - **One text colour.** An optional 20px icon, then the headline at 17px semibold, then any detail
-  at 15px. Lead with the fact ("Exam P registration closes in 8 days") and put the particulars
+  at 15px. Lead with the fact ("You have 8 days to register for Exam P") and put the particulars
   under it.
 - **Actions are outlined pills** (`NOTICE_ACTION`, 44px) in a row across the tile's whole width
   under the words, so two fit on a phone. None is filled: the screen's one filled button is its
@@ -1376,3 +1418,35 @@ Beside a page's own strip (the exam page's floating bar) the status is the same 
 scale, `ExamStatusBanner`: 13px in the text colour under a hairline, dashed while the exam is in
 development. The toasts that rise from the foot (`Toast`, the sticker toast, the kit's Undo) are
 a different piece and are not notices.
+
+### 13.12 The held foot
+
+A screen whose one filled button is what the reader came for holds it at the bottom while the
+rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
+
+- **On a page, `StickyFoot`** (`components/ui/StickyFoot.tsx`): a hairline on top, the ground
+  behind, 12px above and below the buttons (a phone's home indicator below where it is the
+  screen's last thing). It sits on the place bar where the bar is drawn and publishes its height
+  as `--action-bar-height`, so the resume dock, the toast and the Tutor ride above it. Pass the
+  page's padding as negative margins (`className`) so it bleeds to the page's edges, and the
+  buttons' width as `innerClassName`.
+- **In a popup, `PopupFoot`** (`components/ui/Popup.tsx`): the last child of the popup (or of the
+  one column or form holding everything in it), flush with the sheet's lower edge, no hairline.
+  `StartPopup` is the same shape.
+
+What goes in it: the filled button, then at most one outlined one under it (a source sheet's
+Cancel). Nothing else but a line of 13–15px text that belongs to the button
+(the Analytics "…first" line).
+
+Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
+page the open objective's questions, else the whole exam's on the Quiz screen); a resource page
+(*Read PDF* / *Get a copy*); the results (**Fix these N**, or the way back when there is nothing to fix); the league
+(**Join the league**); Search's *Practice these N*, Flashcards' walk, a brief, Projects and
+Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice over a list
+(Your plan, Study vacation, Session length, Daily goal, Daily email, Send feedback, a source
+sheet, the project preview, Analytics' views).
+
+Where it is not: a screen whose filled button is already in view on arrival and owns its card
+(Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
+account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
+followed by their own provenance (a Data Sources row).

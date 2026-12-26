@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { extractImages, extractMathBlockquotes, splitDefinition, stripFrontmatter } from './wikiMarkdown'
+import { extractImages, extractMathBlockquotes, rewriteWikilinks, splitDefinition, stripFrontmatter } from './wikiMarkdown'
 
 const CONCEPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../Concepts')
 
@@ -68,5 +68,13 @@ describe('extractImages', () => {
     const [img] = extractImages(PAGE)
     expect(img.src).toContain('Axioms_of_Probability.svg')
     expect(img.alt).toBe('Axioms_of_Probability.svg')
+  })
+})
+
+describe('rewriteWikilinks', () => {
+  it('reads a link in a table, whose pipe is escaped, as the page it names', () => {
+    expect(rewriteWikilinks('| [[Neural Network\\|Neural network]] | x |'))
+      .toBe('| [Neural network](/wiki/concept/Neural+Network) | x |')
+    expect(rewriteWikilinks('[[Neural Network|Neural network]]')).toBe('[Neural network](/wiki/concept/Neural+Network)')
   })
 })

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { CheckMark } from '@/components/CheckMark'
+import { ANSWER_SOLID } from '@/lib/answerState'
+import { INK_MARK } from '@/components/SearchHighlight'
 import type { Question } from '@/lib/parser'
 import type { AttemptCounts } from '@/lib/questionAttempts'
 import { questionPreview } from '@/lib/questionPreview'
@@ -15,7 +17,7 @@ import { readingStem } from '@/lib/fillBlanks'
 // quiz uses, so data-heavy stems (development triangles, etc.) render as tables
 // rather than raw pipe text.
 const STEM_MD_CLASS =
-  `leading-relaxed [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_table]:text-xs [&_th]:text-left [&_td]:pr-4 [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_th]:border [&_th]:border-border [&_th]:px-2 [&_td]:px-2 [&_th]:py-1 [&_td]:py-1 ${MARKDOWN_LIST_CLASS}`
+  `leading-relaxed [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_table]:text-[13px] [&_th]:text-left [&_td]:pr-4 [&_table]:border-collapse [&_td]:border [&_td]:border-border [&_th]:border [&_th]:border-border [&_th]:px-2 [&_td]:px-2 [&_th]:py-1 [&_td]:py-1 ${MARKDOWN_LIST_CLASS}`
 
 interface QuestionSearchRowProps {
   question: Question
@@ -46,7 +48,7 @@ function StemPreview({ question, query }: { question: Question; query: string })
   return (
     <>
       <MarkdownText inline>{text.slice(0, idx)}</MarkdownText>
-      <mark className="bg-primary/20 text-foreground rounded px-0.5">
+      <mark className={INK_MARK}>
         {text.slice(idx, idx + q.length)}
       </mark>
       <MarkdownText inline>{text.slice(idx + q.length)}</MarkdownText>
@@ -65,7 +67,7 @@ export function DifficultyDots({ difficulty }: { difficulty: string }) {
       {[0, 1, 2].map(i => (
         <span
           key={i}
-          className={`h-2 w-2 rounded-full ${i < count ? 'bg-red-500' : 'bg-muted-foreground/20'}`}
+          className={`h-2 w-2 rounded-full ${i < count ? 'bg-foreground' : 'bg-border'}`}
         />
       ))}
     </span>
@@ -83,9 +85,10 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
       // The whole row toggles selection, so the whole row ticks — not just the
       // checkbox inside it.
       data-sound={selectable ? 'tick' : undefined}
+      data-checked={selectable ? String(!!selected) : undefined}
       className={`rounded-lg p-3 space-y-2 transition-colors ${
         selectable ? 'cursor-pointer' : ''
-      } ${selected ? 'bg-primary/5' : selectable ? 'hover:bg-accent/30' : ''}`}
+      } ${selected ? 'ring-2 ring-inset ring-foreground' : selectable ? 'hover:bg-foreground/5' : ''}`}
       onClick={selectable ? () => onToggleSelect(question.id) : undefined}
     >
       <div className="flex items-center gap-3">
@@ -97,7 +100,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
               aria-checked={selected}
               aria-label={`Select question ${question.id}`}
               className={`h-5 w-5 shrink-0 rounded-full flex items-center justify-center transition-colors ${
-                selected ? '' : 'border-2 border-input'
+                selected ? '' : 'border-2 border-foreground'
               }`}
             >
               {selected && <CheckMark className="h-5 w-5" />}
@@ -107,13 +110,13 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
               scrolls horizontally, and this is the one chip that must never be
               the part scrolled out of sight. */}
           <QuestionAttemptBadge summary={attemptSummary} showNew={attemptsTracked} />
-          <span className="text-xs px-2 py-0.5 rounded-full border border-input text-muted-foreground bg-background shrink-0">
+          <span className="text-[13px] px-2 py-0.5 rounded-full border border-border text-foreground bg-ground shrink-0">
             {question.exam}
           </span>
           {question.wiki_link.map(link => (
             <span
               key={link}
-              className="text-xs px-2 py-0.5 rounded-full border border-input text-muted-foreground bg-background shrink-0"
+              className="text-[13px] px-2 py-0.5 rounded-full border border-border text-foreground bg-ground shrink-0"
             >
               {conceptLabel(link)}
             </span>
@@ -136,7 +139,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
         <button
           type="button"
           onClick={e => { e.stopPropagation(); setExpanded(v => !v) }}
-          className="text-sm px-3 py-1.5 rounded-md hover:bg-accent transition-colors shrink-0"
+          className="text-sm px-3 py-1.5 rounded-md hover:bg-foreground/5 transition-colors shrink-0"
         >
           {expanded ? 'Collapse' : 'Expand'}
         </button>
@@ -144,7 +147,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
 
       {/* Collapsed: a few lines of the stem, clamped so a long one can't push
           the next row off screen. Expanded: the whole thing. */}
-      <div className="text-sm text-muted-foreground leading-relaxed">
+      <div className="text-sm text-foreground leading-relaxed">
         {expanded ? (
           <MarkdownText className={STEM_MD_CLASS}>{readingStem(question.stem, question.items)}</MarkdownText>
         ) : (
@@ -162,10 +165,10 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
               <div
                 key={opt.key}
                 className={`flex gap-2 text-sm rounded px-2 py-1 ${
-                  isCorrect ? 'bg-green-100 dark:bg-green-950 text-green-900 dark:text-green-200' : ''
+                  isCorrect ? ANSWER_SOLID.correct : ''
                 }`}
               >
-                <span className="font-medium text-muted-foreground shrink-0">{opt.key})</span>
+                <span className="font-semibold shrink-0">{opt.key})</span>
                 <span><MarkdownText inline>{opt.text}</MarkdownText></span>
               </div>
             )
@@ -175,7 +178,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
             <button
               type="button"
               onClick={() => setShowAnswer(v => !v)}
-              className="text-sm px-4 py-2 rounded-md hover:bg-accent transition-colors"
+              className="text-sm px-4 py-2 rounded-md hover:bg-foreground/5 transition-colors"
             >
               {showAnswer ? 'Hide answer' : 'Show answer'}
             </button>

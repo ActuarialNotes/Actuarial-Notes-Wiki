@@ -23,6 +23,8 @@ export interface DeckAction {
   onClick: () => void
   disabled?: boolean
   testid?: string
+  /** A cue in place of the press's own, as `data-sound`. */
+  sound?: string
 }
 
 function WinnerCard({ battle, seat }: { battle: BattleState; seat: Seat }) {
@@ -163,7 +165,7 @@ export function DeckResults({
 
       <div className="mt-auto flex w-full flex-col gap-2.5 pt-4">
         {primary && (
-          <DeckPrimaryButton onClick={primary.onClick} disabled={primary.disabled} data-testid={primary.testid}>{primary.label}</DeckPrimaryButton>
+          <DeckPrimaryButton onClick={primary.onClick} disabled={primary.disabled} data-testid={primary.testid} data-sound={primary.sound}>{primary.label}</DeckPrimaryButton>
         )}
         <div className={cn('grid gap-2.5', secondary ? 'grid-cols-2' : 'grid-cols-1')}>
           {secondary && (

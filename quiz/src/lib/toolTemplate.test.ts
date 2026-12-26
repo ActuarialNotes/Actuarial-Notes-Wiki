@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS, runTool, toolById } from './tools'
 import {
+  isCrumbPage,
   columnNumbers,
   columnSource,
   formulaLine,
@@ -26,6 +27,7 @@ import {
   pressKey,
   readingLabel,
   scalarSource,
+  solveChoices,
 } from './toolTemplate'
 
 describe('inputGroups (the Ledger template)', () => {
@@ -212,5 +214,45 @@ describe('the keypad', () => {
     expect(keypadValue('-')).toBeNull()
     expect(keypadValue('0.')).toBe(0)
     expect(keypadValue('-2.5')).toBe(-2.5)
+  })
+})
+
+describe('solveChoices', () => {
+  it('is null for a tool that solves for nothing', () => {
+    expect(solveChoices(toolById('reserving.chain_ladder')!)).toBeNull()
+  })
+
+  it('puts each answer on the input it replaces', () => {
+    for (const spec of TOOLS.filter(t => t.solveFor)) {
+      const c = solveChoices(spec)!
+      const field = spec.fields.find(f => f.key === c.key)!
+      expect(field.kind).toBe('choice')
+      if (field.kind !== 'choice') continue
+      // Every option is reachable: on an input's row, or as a row of its own.
+      const reachable = new Set([...Object.values(c.byField), ...c.loose.map(o => o.value)])
+      expect([...reachable].sort()).toEqual(field.options.map(o => o.value).sort())
+      // The input an option is offered on is hidden once that option is chosen.
+      for (const [key, value] of Object.entries(c.byField)) {
+        const hidden = spec.fields.find(f => f.key === key)!
+        expect(hidden.showWhen?.in).not.toContain(value)
+      }
+    }
+  })
+
+  it("leaves a loan's balance, which no input stands for, as a row of its own", () => {
+    const c = solveChoices(toolById('finance.loan_schedule')!)!
+    expect(c.loose.map(o => o.value)).toContain('balance')
+  })
+})
+
+describe('isCrumbPage', () => {
+  it('matches the page left by path and practice area', () => {
+    expect(isCrumbPage('/tools', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?tab=all', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools?area=finance')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools')).toBe(false)
+    expect(isCrumbPage('/tools', '/tools?area=finance')).toBe(false)
+    expect(isCrumbPage('/tools/present-value?from=x#input=1', '/tools/present-value')).toBe(true)
+    expect(isCrumbPage('/data-sources/', '/data-sources')).toBe(true)
   })
 })

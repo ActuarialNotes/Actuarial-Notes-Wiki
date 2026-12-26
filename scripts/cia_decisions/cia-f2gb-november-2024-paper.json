@@ -1,0 +1,119 @@
+{
+ "1": {
+  "topic": "Financial Arrangement",
+  "learning_objective": "Financial arrangements in a group insurance plan",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Financial Arrangement",
+   "Concepts/Hold-Harmless Agreement",
+   "Concepts/Claims Fluctuation Reserve",
+   "Concepts/Sources of Earnings"
+  ]
+ },
+ "2": {
+  "topic": "Embedded Value",
+  "learning_objective": "Profitability measures",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Embedded Value",
+   "Concepts/Premium Tax",
+   "Concepts/Hold-Harmless Agreement",
+   "Concepts/Regulatory Capital"
+  ]
+ },
+ "3": {
+  "topic": "Manual Rate",
+  "learning_objective": "Product pricing",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Manual Rate",
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Sources of Earnings",
+   "Concepts/Rating Variable"
+  ]
+ },
+ "4": {
+  "topic": "Group Long-Term Disability Termination Study",
+  "learning_objective": "Experience studies and predictive modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Group Long-Term Disability Termination Study",
+   "Concepts/Experience Study",
+   "Concepts/Actual vs Expected Analysis",
+   "Concepts/Credibility"
+  ]
+ },
+ "5": {
+  "topic": "Waiver of Premium",
+  "learning_objective": "Experience studies and predictive modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Waiver of Premium",
+   "Concepts/Experience Study",
+   "Concepts/Experience Rating"
+  ]
+ },
+ "6": {
+  "topic": "Manual Rate",
+  "learning_objective": "Product pricing",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Manual Rate",
+   "Concepts/Credibility",
+   "Concepts/Experience Rating",
+   "Concepts/Disability Income Insurance"
+  ]
+ },
+ "7": {
+  "topic": "Financial Arrangement",
+  "learning_objective": "Financial arrangements in a group insurance plan",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Financial Arrangement",
+   "Concepts/Stop-Loss Insurance",
+   "Concepts/Claim Pooling",
+   "Concepts/Refund Accounting"
+  ]
+ },
+ "8": {
+  "topic": "Investment Income Tax",
+  "learning_objective": "Insurance company taxation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Investment Income Tax",
+   "Concepts/Life Insurance Company Taxation",
+   "Concepts/Premium Tax"
+  ]
+ },
+ "9": {
+  "topic": "Dental Benefit",
+  "learning_objective": "Product pricing",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Dental Benefit",
+   "Concepts/Manual Rate",
+   "Concepts/Trend",
+   "Concepts/Premium Tax"
+  ]
+ },
+ "10": {
+  "topic": "Regulatory Capital",
+  "learning_objective": "Capital requirements",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Regulatory Capital",
+   "Concepts/LICAT",
+   "Concepts/Waiver of Premium"
+  ]
+ },
+ "11": {
+  "topic": "Drug Trend",
+  "learning_objective": "Experience studies and predictive modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Drug Trend",
+   "Concepts/Pharmacy Benefit",
+   "Concepts/Trend"
+  ]
+ }
+}

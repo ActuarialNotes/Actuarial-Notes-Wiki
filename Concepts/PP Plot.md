@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:750d66961ba767699366abd7b5346d5a2175d1f444a8375108e752619beb5c94
+  content_hash: sha256:a4edc7a05e1af2f96dabc09c4471b2e8b0350d23aa46709d651a7cf2f08c6ed6
   sources: []
   open_findings: 0
   open_critical: 0
@@ -33,7 +33,7 @@ For a model with a simulated predictive distribution, such as an [[Markov Chain 
 > > - $\mu = \ln 38{,}914 - \tfrac{1}{2}(0.000738) = 10.56874$.
 > > - $z = (\ln 40{,}061 - 10.56874)/0.02716 = 1.083$, and $\Phi(1.083) = 0.861$. The outcome is at the $86$th percentile. Meyers reports $86.03$.
 > > - On the horizontal axis, $e_{172} = 100 \cdot 172/201 = 85.57$.
-> > - The point plots at $(85.6,\ 86.0)$, on the $45^\circ$ line. One outcome is never evidence against a model; only the pattern of all $200$ is.
+> > - The point plots at $(85.6,\ 86.0)$, on the $45^\circ$ line. One outcome is never evidence against a model. Only the pattern of all $200$ is.
 
 ## Kolmogorov-Smirnov test
 

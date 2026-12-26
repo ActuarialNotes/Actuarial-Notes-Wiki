@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:853e277fefbf1b89af106ce23e8cfdfbe54c28638202abc170e7afda56056201
+  content_hash: sha256:036b457880b72b75ed14a38fb003148e5953113aaf089d8a661951443e50c3f3
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4, pp.516-531 (PDF 523-538), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
@@ -20,10 +20,13 @@ A **Dendrogram** is the upside-down tree that records a [[Hierarchical Clusterin
 2. Horizontal position means nothing. The same tree can be drawn in $2^{n-1}$ ways by swapping the two branches at each fusion.
 3. Cutting the tree at a height gives the clusters joined below that height.
 
-> [!example]- On a dendrogram, leaves A and B sit next to each other but fuse at height 9, while leaves A and C are drawn far apart but fuse at height 3. Which pair is more similar? {Example}
-> - The height of the fusion is what measures dissimilarity.
-> - A and C fuse at height 3, while A and B fuse only at height 9.
-> - A and C are more similar. A and B being side by side is only how the branches happened to be drawn.
+> [!example]- Which pair is more similar? {Example}
+> On a dendrogram, leaves A and B sit next to each other but fuse at height 9, while leaves A and C are drawn far apart but fuse at height 3.
+>
+> > [!answer]-
+> > - The height of the fusion is what measures dissimilarity.
+> > - A and C fuse at height 3, while A and B fuse only at height 9.
+> > - A and C are more similar. A and B being side by side is only how the branches happened to be drawn.
 
 ## Cutting the dendrogram
 

@@ -1,0 +1,817 @@
+{
+ "ila101-ilalpm-2020f-q1": {
+  "topic": "Profit Testing",
+  "concepts": [
+   "Profit Testing",
+   "Mortality",
+   "Internal Rate of Return",
+   "GAAP"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2020f-q2": {
+  "topic": "Term Conversion",
+  "concepts": [
+   "Term Conversion",
+   "Lapse"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2020f-q4": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Annuity Contract",
+   "Utilization",
+   "Guaranteed Minimum Withdrawal Benefit",
+   "Embedded Option"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2020f-q6": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2020f-q9": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Asset Allocation"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2020f-q10": {
+  "topic": "Lapse",
+  "concepts": [
+   "Lapse",
+   "Credibility"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021s-q1": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Annuity Contract",
+   "Profit Testing"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021s-q2": {
+  "topic": "Profit Testing",
+  "concepts": [
+   "Profit Testing",
+   "Principles-Based Reserving"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q3": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Annuity Contract",
+   "Guaranteed Minimum Death Benefit"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q4": {
+  "topic": "Internal Rate of Return",
+  "concepts": [
+   "Internal Rate of Return",
+   "Profit Testing",
+   "Underwriting"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q5": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Capital Management",
+   "Reinsurance Transaction"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q7": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Redington Immunization",
+   "Cash Flow Matching",
+   "Interest Rate Risk",
+   "Annuity Contract"
+  ],
+  "code": "5b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q8": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Asset Allocation"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021s-q9": {
+  "topic": "Internal Rate of Return",
+  "concepts": [
+   "Internal Rate of Return"
+  ],
+  "code": "5d",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021s-q10": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Lapse"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021f-q1": {
+  "topic": "Mortality Table Construction",
+  "concepts": [
+   "Mortality Table Construction",
+   "Mortality",
+   "Life Insurance Distribution",
+   "Credibility",
+   "Experience Study"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021f-q2": {
+  "topic": "Premium Persistency",
+  "concepts": [
+   "Premium Persistency",
+   "Underwriting"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2021f-q4": {
+  "topic": "Lapse",
+  "concepts": [
+   "Lapse",
+   "Profit Testing",
+   "Term Life Insurance"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2021f-q8": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Annuity Contract",
+   "Spot Rates and Forward Rates"
+  ],
+  "code": "5b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022s-q1": {
+  "topic": "Experience Study",
+  "concepts": [
+   "Experience Study",
+   "Mortality"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022s-q2": {
+  "topic": "Term Conversion",
+  "concepts": [
+   "Term Conversion"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022s-q3": {
+  "topic": "Life Insurance",
+  "concepts": [
+   "Life Insurance",
+   "Actuarial Assumptions",
+   "Lapse",
+   "Universal Life Insurance",
+   "Profit Testing"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022s-q4": {
+  "topic": "Life Insurance Distribution",
+  "concepts": [
+   "Life Insurance Distribution",
+   "Term Life Insurance"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022s-q5": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Cash Flow Matching",
+   "Redington Immunization",
+   "Interest Rate Risk"
+  ],
+  "code": "5b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022s-q6": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Capital Management"
+  ],
+  "code": "5e",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022s-q7": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Capital Management"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022s-q8": {
+  "topic": "Embedded Option",
+  "concepts": [
+   "Embedded Option",
+   "Annuity Contract",
+   "Guaranteed Minimum Withdrawal Benefit",
+   "Interest Rate Risk"
+  ],
+  "code": "5c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022s-q10": {
+  "topic": "Non-Guaranteed Element",
+  "concepts": [
+   "Non-Guaranteed Element",
+   "Life Insurance",
+   "Universal Life Insurance",
+   "Interest Rate Risk"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022f-q1": {
+  "topic": "Premium Persistency",
+  "concepts": [
+   "Premium Persistency",
+   "Profit Testing"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022f-q2": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting"
+  ],
+  "code": "3a",
+  "difficulty": "easy"
+ },
+ "ila101-ilalpm-2022f-q3": {
+  "topic": "Lapse",
+  "concepts": [
+   "Lapse",
+   "Profit Testing"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022f-q4": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Life Insurance",
+   "Lapse",
+   "Universal Life Insurance"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022f-q9": {
+  "topic": "Life Insurance",
+  "concepts": [
+   "Life Insurance",
+   "Universal Life Insurance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2022f-q10": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Cash Flow Matching",
+   "Duration",
+   "Asset-Liability Management"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2023s-q1": {
+  "topic": "Mortality Table Construction",
+  "concepts": [
+   "Mortality Table Construction",
+   "Mortality",
+   "Experience Study"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2023s-q2": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Profit Testing",
+   "Utilization",
+   "Actuarial Assumptions",
+   "Guaranteed Minimum Withdrawal Benefit"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023s-q3": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Mortality",
+   "Pension Risk Transfer"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023s-q4": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Statutory Accounting Principles",
+   "Cash Flow Matching",
+   "Nonforfeiture Benefit",
+   "Interest Rate Risk"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023s-q5": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Return on Equity",
+   "Profit Testing",
+   "Reinsurance Transaction"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024s-q7": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Profit Testing",
+   "Lapse",
+   "Term Conversion"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024f-q5": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Statutory Accounting Principles"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2020f-q8": {
+  "topic": "Lapse",
+  "concepts": [
+   "Lapse",
+   "GAAP",
+   "Statutory Accounting Principles",
+   "Mortality"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2022f-q11": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2023s-q6": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023f-q1": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Mortality",
+   "Experience Study",
+   "Annuity Contract"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023f-q2": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Profit Testing",
+   "Embedded Option"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023f-q3": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2023f-q4": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Profit Testing",
+   "Statutory Accounting Principles"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023f-q5": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2023f-q6": {
+  "topic": "Embedded Value",
+  "concepts": [
+   "Embedded Value",
+   "Internal Rate of Return",
+   "Profit Testing",
+   "Lapse"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2023f-q7": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Life Insurance",
+   "Annuity Contract",
+   "Interest Rate Risk"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024s-q1": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Interest Rate Risk",
+   "Actuarial Assumptions"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024s-q2": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024s-q5": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Actuarial Assumptions"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2024s-q6": {
+  "topic": "Term Conversion",
+  "concepts": [
+   "Term Conversion",
+   "Mortality"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2024f-q1": {
+  "topic": "Life Insurance",
+  "concepts": [
+   "Life Insurance",
+   "Non-Guaranteed Element"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024f-q2": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Embedded Option"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024f-q3": {
+  "topic": "Experience Study",
+  "concepts": [
+   "Experience Study",
+   "Underwriting"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2024f-q4": {
+  "topic": "Return on Equity",
+  "concepts": [
+   "Return on Equity"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "ila101-ilalpm-2024f-q6": {
+  "topic": "Life Insurance",
+  "concepts": [
+   "Life Insurance",
+   "Non-Guaranteed Element",
+   "Mortality",
+   "Lapse"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ila101-ilalpm-2024f-q7": {
+  "topic": "Underwriting",
+  "concepts": [
+   "Underwriting",
+   "Experience Study"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ila101-2025nov-q1": {
+  "topic": "Term Conversion",
+  "concepts": [
+   "Term Conversion",
+   "Profit Testing",
+   "Return on Equity",
+   "Internal Rate of Return",
+   "Embedded Value"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ila101-2025nov-q2": {
+  "topic": "Premium Persistency",
+  "concepts": [
+   "Premium Persistency",
+   "Lapse",
+   "Actuarial Assumptions",
+   "Annuity Contract"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ila101-2025nov-q3": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Indexed Annuity",
+   "Hedging",
+   "Embedded Option"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila101-2025nov-q4": {
+  "topic": "Policyholder Taxation",
+  "concepts": [
+   "Policyholder Taxation",
+   "Life Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ila101-2025nov-q5": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Statutory Accounting Principles"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-2025nov-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Immunization",
+   "Asset Allocation",
+   "Credit Risk"
+  ],
+  "code": "5a",
+  "difficulty": "hard"
+ },
+ "ila101-2025nov-q7": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Reserve",
+   "Commissioners Reserve Valuation Method",
+   "Statutory Accounting Principles"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "ila101-2026mar-q1": {
+  "topic": "Liability for Future Policy Benefits",
+  "concepts": [
+   "Liability for Future Policy Benefits",
+   "Deferred Acquisition Cost",
+   "GAAP"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ila101-2026mar-q2": {
+  "topic": "IFRS 17",
+  "concepts": [
+   "IFRS 17",
+   "Life Insurance",
+   "Universal Life Insurance",
+   "No-Lapse Guarantee",
+   "Contractual Service Margin"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "ila101-2026mar-q3": {
+  "topic": "Policyholder Taxation",
+  "concepts": [
+   "Policyholder Taxation",
+   "Life Insurance"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ila101-2026mar-q4": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Mortality",
+   "Utilization",
+   "Guaranteed Minimum Withdrawal Benefit",
+   "Annuity Contract"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ila101-2026mar-q5": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Capital Management"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "ila101-2026mar-q6": {
+  "topic": "Embedded Option",
+  "concepts": [
+   "Embedded Option",
+   "Annuity Contract",
+   "Profit Testing",
+   "Hedging"
+  ],
+  "code": "5c",
+  "difficulty": "hard"
+ },
+ "ila101-2026mar-q7": {
+  "topic": "Return on Equity",
+  "concepts": [
+   "Return on Equity",
+   "Profit Testing",
+   "GAAP"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ila101-2026jul-q1": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Asset-Liability Management",
+   "Macaulay Duration",
+   "Interest Rate Risk"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ila101-2026jul-q2": {
+  "topic": "Annuity Contract",
+  "concepts": [
+   "Annuity Contract",
+   "Reserve",
+   "Indexed Annuity",
+   "Interest Rate Risk"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "ila101-2026jul-q3": {
+  "topic": "Credibility",
+  "concepts": [
+   "Credibility",
+   "Mortality",
+   "Mortality Table Construction",
+   "Actuarial Assumptions"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ila101-2026jul-q4": {
+  "topic": "Non-Guaranteed Element",
+  "concepts": [
+   "Non-Guaranteed Element",
+   "Life Insurance Distribution",
+   "Interest Rate Risk",
+   "Universal Life Insurance"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ila101-2026jul-q5": {
+  "topic": "Capital Management",
+  "concepts": [
+   "Capital Management",
+   "Risk-Based Capital",
+   "Regulatory Capital"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ila101-2026jul-q6": {
+  "topic": "Principles-Based Reserving",
+  "concepts": [
+   "Principles-Based Reserving",
+   "Life Insurance",
+   "Universal Life Insurance",
+   "No-Lapse Guarantee"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "ila101-2026jul-q7": {
+  "topic": "Reinsurance Transaction",
+  "concepts": [
+   "Reinsurance Transaction",
+   "Capital Management"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ }
+}

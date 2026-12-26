@@ -9,12 +9,13 @@
 // saved or sent. They are drawn the way the redesigned screens are (style
 // guide §13): outlines on the one ground, one text colour, a chosen option a
 // 2px outline with the CheckMark, and the answer colours only where answers
-// are counted (Analytics). Each frame carries a "Try it" tag until it is first
-// touched. Inside the exam in focus (the Upgrade page spreads
-// `examAccentStyle`) the fills and marks take the exam's colour, and each demo
-// can be handed the exam's own concepts and sections; without them it draws
-// the defaults below. ListenArt and CoworkArt, at the foot, are for benefits
-// not on the page yet and stay still pictures.
+// are counted (Analytics). There is no "Try it" tag: every control in a demo
+// looks pressable on its own (TAP: a pointer, a hover wash, a press), and an
+// unticked row shows the empty ring it will tick. Fills and marks are the text colour; the exam's hue is on the
+// project's logo alone. Each demo can be handed the exam's own concepts and
+// sections; without them it draws the defaults below. Nothing in a demo is set
+// under 13px. ListenArt and CoworkArt, at the foot, are for benefits not on
+// the page yet and stay still pictures, drawn as wireframes.
 
 import { useEffect, useMemo, useState } from 'react'
 import { Car, ChevronLeft, ChevronRight, FileSpreadsheet, Headphones, Pause, Play, RotateCcw } from 'lucide-react'
@@ -34,14 +35,16 @@ import {
 import { useFlipList } from '@/hooks/useFlipList'
 import { cn } from '@/lib/utils'
 
-/** The exam's colour where one is in scope, else the text colour. */
-const ACCENT_FILL = { background: 'var(--exam-accent-vivid, hsl(var(--foreground)))' }
-const ACCENT_TEXT = 'text-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
-const ACCENT_OUTLINE = 'outline outline-2 -outline-offset-2 outline-[color:var(--exam-accent-vivid,hsl(var(--foreground)))]'
+/** A demo's fills and marks: the text colour (style guide §13.1). */
+const ACCENT_FILL = { background: 'hsl(var(--foreground))' }
+const ACCENT_TEXT = 'text-foreground'
+const ACCENT_OUTLINE = 'outline outline-2 -outline-offset-2 outline-foreground'
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const EASE = 'duration-300 ease-[var(--paper-ease)] motion-reduce:transition-none'
+/** What every control in a demo wears, so it reads as pressable: a pointer, a wash on hover, a press. */
+const TAP = 'cursor-pointer transition-colors hover:bg-foreground/[0.07] active:bg-foreground/[0.12] disabled:cursor-default disabled:hover:bg-transparent'
 /** A small outlined control inside a demo. */
-const CHIP = cn('rounded-full border border-border px-2.5 py-1 text-[12px] font-semibold', FOCUS)
+const CHIP = cn('inline-flex min-h-8 items-center rounded-full border border-foreground/40 px-3 py-1 text-[13px] font-semibold hover:border-foreground', TAP, FOCUS)
 
 /**
  * The frame every demo sits in, so they read as one set. A demo is a group of
@@ -54,7 +57,6 @@ function ArtFrame({ children, className, label, still = false }: {
   label?: string
   still?: boolean
 }) {
-  const [tried, setTried] = useState(false)
   if (still) {
     return (
       <div aria-hidden="true" className={cn('pointer-events-none min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}>
@@ -65,22 +67,10 @@ function ArtFrame({ children, className, label, still = false }: {
   return (
     <div
       role="group"
-      aria-label={label ? `Try it: ${label}` : 'Try it'}
-      onPointerDownCapture={() => setTried(true)}
-      onKeyDownCapture={() => setTried(true)}
+      aria-label={label}
       data-pro-demo
-      className={cn('relative min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight', className)}
+      className={cn('relative min-w-0 select-none rounded-[14px] border border-border p-4 text-[13px] leading-tight transition-colors hover:border-foreground/40', className)}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute -top-2.5 right-3 rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background transition-opacity',
-          EASE,
-          tried ? 'opacity-0' : 'animate-pulse motion-reduce:animate-none',
-        )}
-      >
-        Try it
-      </span>
       {children}
     </div>
   )
@@ -150,11 +140,14 @@ export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; days
                 type="button"
                 aria-pressed={done}
                 onClick={() => setPlan(p => toggleConcept(p, name))}
-                className={cn('-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-[8px] px-1.5 py-0.5 text-left', FOCUS)}
+                className={cn('-mx-2 flex min-h-9 w-[calc(100%+1rem)] items-center gap-2.5 rounded-[10px] px-2 py-1.5 text-left', TAP, FOCUS)}
               >
                 <LevelSquare state={done ? 'level1' : 'new'} size="sm" decorative />
                 <span className="min-w-0 flex-1 truncate">{name}</span>
-                <CheckMark className={cn('h-4 w-4 transition-opacity', EASE, ACCENT_TEXT, done ? 'opacity-100' : 'opacity-0')} />
+                <span className="relative grid h-5 w-5 shrink-0 place-items-center">
+                  <span aria-hidden="true" className={cn('absolute inset-0 rounded-full border-[1.5px] border-foreground/50 transition-opacity', EASE, done ? 'opacity-0' : 'opacity-100')} />
+                  <CheckMark className={cn('h-5 w-5 transition-opacity', EASE, ACCENT_TEXT, done ? 'opacity-100' : 'opacity-0')} />
+                </span>
               </button>
             </li>
           )
@@ -168,14 +161,14 @@ export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; days
         </div>
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-        <span className="min-w-0 text-[12px]">
+        <span className="min-w-0">
           {plan.daysLeft > 1 ? `Then ${daily} a day` : 'Exam tomorrow'}
         </span>
         <span className="flex shrink-0 gap-1.5">
-          <button type="button" onClick={() => setPlan(start)} aria-label="Start over" className={cn(CHIP, 'px-2')}>
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+          <button type="button" onClick={() => setPlan(start)} aria-label="Start over" className={cn(CHIP, 'px-2.5')}>
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => setPlan(p => nextDay(p, pool))} disabled={plan.daysLeft <= 1} className={cn(CHIP, 'disabled:opacity-40')}>
+          <button type="button" onClick={() => setPlan(p => nextDay(p, pool))} disabled={plan.daysLeft <= 1} className={cn(CHIP, 'border-foreground disabled:opacity-40')}>
             Next day
           </button>
         </span>
@@ -209,7 +202,8 @@ export function StrategyArt({ sections }: { sections?: DemoSection[] }) {
         onClick={() => setOrder(value)}
         className={cn(
           'flex items-center gap-2 rounded-[12px] px-3 py-2.5 text-left font-semibold',
-          on ? 'border-2 border-foreground' : 'border border-border',
+          on ? 'border-2 border-foreground' : 'border border-foreground/40 hover:border-foreground',
+          TAP,
           FOCUS,
         )}
       >
@@ -224,10 +218,10 @@ export function StrategyArt({ sections }: { sections?: DemoSection[] }) {
         {option('syllabus', 'Syllabus order')}
         {option('heaviest', 'Heaviest topics first')}
       </div>
-      <ol ref={listRef} className="flex flex-col gap-1.5 text-[12px]" aria-label="The plan takes">
+      <ol ref={listRef} className="flex flex-col gap-1.5" aria-label="The plan takes">
         {rows.map((s, i) => (
           <li key={s.name} data-flip={s.name} className="flex items-center gap-2">
-            <span className="w-3 shrink-0 font-bold tabular-nums">{i + 1}</span>
+            <span className="w-3.5 shrink-0 font-bold tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate">{s.name}</span>
             {weighted && (
               <span className="flex w-16 shrink-0 items-center gap-1.5">
@@ -267,14 +261,14 @@ export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean;
           type="button"
           onClick={() => setMode(m => (m === 'Rehearsal' ? 'Practice' : 'Rehearsal'))}
           aria-label={`${mode}. Switch to ${mode === 'Rehearsal' ? 'Practice' : 'Rehearsal'}`}
-          className={cn('shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold', FOCUS)}
+          className={cn('inline-flex min-h-8 shrink-0 items-center rounded-full border border-foreground px-3 py-1 text-[13px] font-semibold', TAP, FOCUS)}
         >
           {mode}
         </button>
       </div>
-      <p className="-mt-1.5 text-[12px]">{mode === 'Rehearsal' ? '16 days to submit. Feedback after you submit.' : 'No deadline. The report is checked as you write.'}</p>
+      <p className="-mt-1.5">{mode === 'Rehearsal' ? '16 days to submit. Feedback after you submit.' : 'No deadline. The report is checked as you write.'}</p>
       <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1 truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[12px]">
+        <div className="min-w-0 flex-1 truncate rounded-[8px] border border-border px-2.5 py-2 font-mono text-[13px]">
           fit &lt;- glm(severity ~ ., family = Gamma(link = &quot;log&quot;))
         </div>
         <button
@@ -282,12 +276,12 @@ export function ProjectArt({ inExam = false, limit = 1250 }: { inExam?: boolean;
           onClick={() => setRun('running')}
           disabled={run === 'running'}
           aria-label="Run the code"
-          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground', FOCUS)}
+          className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground', TAP, FOCUS)}
         >
           <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
         </button>
       </div>
-      <p className="-mt-1.5 font-mono text-[12px]" aria-live="polite">
+      <p className="-mt-1.5 font-mono text-[13px]" aria-live="polite">
         {run === 'running' ? 'Running…' : run === 'done' ? '> Model fitted. Submit to score it on new data.' : ' '}
       </p>
       <div className="flex flex-col gap-2">
@@ -357,7 +351,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
   return (
     <ArtFrame label="Practice in the spreadsheet" className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">
-        <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-[8px] border border-border px-2.5 py-1.5 font-mono text-[12px] focus-within:border-foreground">
+        <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-[8px] border border-border px-2.5 py-1.5 font-mono text-[13px] focus-within:border-foreground">
           <span className="shrink-0 font-bold">{cellName(...selected)}</span>
           <input
             value={formula}
@@ -371,7 +365,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
           />
         </label>
         <button type="button" onClick={commit} className={cn(CHIP, 'shrink-0 border-foreground')}>Enter</button>
-        {name && <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[12px] font-semibold">{name}</span>}
+        {name && <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-[13px] font-semibold">{name}</span>}
       </div>
       <div className="grid grid-cols-4 overflow-hidden rounded-[8px] border border-border tabular-nums">
         {SHEET.flatMap((row, r) => row.map((cell, c) => {
@@ -388,7 +382,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
               aria-label={`${key}${shown ? `, ${shown}` : ', empty'}`}
               className={cn(
                 'border-b border-r border-border px-2 py-1.5 text-right [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0',
-                head && 'font-bold',
+                head ? 'font-bold' : TAP,
                 !cell && key in filled && cn('font-semibold', ACCENT_TEXT),
                 isSel && ACCENT_OUTLINE,
                 FOCUS,
@@ -399,13 +393,13 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
           )
         }))}
       </div>
-      <div className="flex min-h-[1.25rem] items-start justify-between gap-2 text-[12px]" aria-live="polite">
+      <div className="flex min-h-[1.25rem] items-start justify-between gap-2" aria-live="polite">
         <span className={cn('min-w-0', message && 'text-answer-incorrect')}>
           {message ?? (Object.keys(filled).length ? 'Filled in by your formula.' : 'Tap an empty cell, then Enter.')}
         </span>
         {Object.keys(filled).length > 0 && (
-          <button type="button" onClick={() => { setFilled({}); pick(2, 3) }} aria-label="Start over" className={cn(CHIP, 'shrink-0 px-2')}>
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+          <button type="button" onClick={() => { setFilled({}); pick(2, 3) }} aria-label="Start over" className={cn(CHIP, 'shrink-0 px-2.5')}>
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -435,9 +429,9 @@ export function DebriefArt({ sitting, sections }: { sitting?: string | null; sec
         value={share}
         onChange={e => setShare(Number(e.target.value))}
         aria-label="Your score, as a share of the pass mark"
-        className="w-full accent-[var(--exam-accent-vivid,hsl(var(--foreground)))]"
+        className="w-full cursor-pointer accent-foreground"
       />
-      <ul className="flex flex-col text-[12px]">
+      <ul className="flex flex-col">
         {names.map((name, i) => [name, DEBRIEF_LINES[i]]).map(([name, line]) => (
           <li key={name} className="border-b border-border py-1 last:border-b-0">
             <span className="block truncate font-bold">{name}</span>
@@ -475,7 +469,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
               role="radio"
               aria-checked={span === s}
               onClick={() => { setSpan(s); setPicked(null) }}
-              className={cn('rounded-full px-1.5 py-0.5 text-[12px] font-semibold tabular-nums', span === s ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+              className={cn('inline-flex min-h-8 items-center rounded-full border px-2.5 py-1 text-[13px] font-semibold tabular-nums', span === s ? 'border-transparent bg-pick text-pick-foreground' : cn('border-foreground/40 hover:border-foreground', TAP), FOCUS)}
             >
               {s}d
             </button>
@@ -491,7 +485,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
             aria-pressed={picked === i}
             onClick={() => setPicked(p => (p === i ? null : i))}
             className={cn(
-              'flex h-full flex-1 flex-col justify-end gap-0.5 rounded-sm transition-opacity',
+              'flex h-full flex-1 cursor-pointer flex-col justify-end gap-0.5 rounded-sm transition-opacity hover:opacity-80',
               EASE,
               picked !== null && picked !== i && 'opacity-35',
               FOCUS,
@@ -506,10 +500,11 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
         type="button"
         onClick={() => setLossAt(i => i + 1)}
         aria-label={loss ? `Marks lost: ${loss.name}, ${loss.marks}. Show the next section` : 'Marks lost'}
-        className={cn('-mx-1 flex items-baseline justify-between rounded-[8px] border-t border-border px-1 pt-3 text-left', FOCUS)}
+        className={cn('-mx-2 flex min-h-10 items-center justify-between rounded-[10px] border border-foreground/40 px-2.5 py-2 text-left hover:border-foreground', TAP, FOCUS)}
       >
         <span className="shrink-0 font-semibold">Marks lost</span>
         <span className="min-w-0 truncate pl-3 tabular-nums">{loss ? `${loss.name} ${loss.marks}` : '0'}</span>
+        <ChevronRight aria-hidden="true" className="ml-1 h-4 w-4 shrink-0" />
       </button>
     </ArtFrame>
   )
@@ -538,7 +533,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
     const score = historyScore(open)
     return (
       <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
-        <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1 flex items-center gap-0.5 self-start rounded-[8px] px-1 font-semibold', FOCUS)}>
+        <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1.5 flex min-h-8 items-center gap-0.5 self-start rounded-[8px] px-1.5 font-semibold', TAP, FOCUS)}>
           <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           Quiz history
         </button>
@@ -549,7 +544,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
         <AnswerBar answers={open.answers} />
         <div className="border-t border-border pt-2">
           <span className="font-semibold">To fix</span>
-          <ul className="mt-1 flex flex-col gap-0.5 text-[12px]">
+          <ul className="mt-1 flex flex-col gap-0.5">
             {open.missed.slice(0, 3).map((name, i) => (
               <li key={`${name}-${i}`} className="flex items-center gap-1.5 truncate">
                 <span aria-hidden="true" className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ANSWER_FILL.incorrect)} />
@@ -576,7 +571,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
             role="radio"
             aria-checked={kind === k}
             onClick={() => setKind(k)}
-            className={cn('rounded-full px-2 py-0.5 text-[12px] font-semibold', kind === k ? 'bg-pick text-pick-foreground' : '', FOCUS)}
+            className={cn('inline-flex min-h-8 items-center rounded-full border px-2.5 py-1 text-[13px] font-semibold', kind === k ? 'border-transparent bg-pick text-pick-foreground' : cn('border-foreground/40 hover:border-foreground', TAP), FOCUS)}
           >
             {k}
           </button>
@@ -591,14 +586,14 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
                 type="button"
                 onClick={() => setOpen(q)}
                 aria-label={`${q.kind}, ${q.day}: ${score.label}. Open its results`}
-                className={cn('flex w-full items-center gap-2 py-1.5 text-left', FOCUS)}
+                className={cn('-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2 rounded-[8px] px-1.5 py-2 text-left', TAP, FOCUS)}
               >
-                <span className="flex w-[6.5rem] shrink-0 flex-col text-[12px] leading-tight">
+                <span className="flex w-[7rem] shrink-0 flex-col leading-tight">
                   <span className="truncate font-semibold">{q.day}</span>
                   <span className="truncate">{q.kind}</span>
                 </span>
                 <AnswerBar answers={q.answers} />
-                <span className="shrink-0 whitespace-nowrap text-right text-[12px] tabular-nums">{score.label}</span>
+                <span className="shrink-0 whitespace-nowrap text-right tabular-nums">{score.label}</span>
                 <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               </button>
             </li>
@@ -635,7 +630,7 @@ export function PodcastArt({ concept, concepts }: { concept?: string | null; con
           onClick={() => { if (at >= EPISODE_SECONDS) setAt(0); setPlaying(p => !p) }}
           aria-label={playing ? 'Pause' : 'Play'}
           aria-pressed={playing}
-          className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT, FOCUS)}
+          className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current', ACCENT_TEXT, TAP, FOCUS)}
         >
           {playing
             ? <Pause className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />
@@ -655,65 +650,60 @@ export function PodcastArt({ concept, concepts }: { concept?: string | null; con
   )
 }
 
-const OLD_FRAME = 'rounded-lg border-0 bg-muted/50 p-3 ring-1 ring-border/60'
-
 // Bar heights for the waveform, as a fraction of the track.
 const WAVE = [0.35, 0.6, 0.9, 0.5, 0.75, 1, 0.65, 0.4, 0.8, 0.55, 0.95, 0.7, 0.45, 0.6, 0.3, 0.5, 0.25, 0.35, 0.2, 0.3]
 const PLAYED = 11
 
-/** Listen — a page read aloud, the sentence being spoken highlighted. */
+/** Listen: a page read aloud, the sentence being spoken marked. */
 export function ListenArt() {
   return (
-    <ArtFrame still className={OLD_FRAME}>
-      <div className="rounded-md bg-card p-3 shadow-sm">
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          The chain ladder method projects{' '}
-          <span className="rounded-sm bg-primary/15 px-0.5 text-foreground">
-            ultimate losses from historical development patterns
-          </span>
-          , assuming future development will follow the past.
-        </p>
-        <div className="mt-3 flex items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
-            <Pause className="h-3.5 w-3.5" fill="currentColor" />
-          </span>
-          <div className="flex h-7 flex-1 items-center gap-[3px]">
-            {WAVE.map((h, i) => (
-              <span
-                key={i}
-                className={cn('w-full rounded-full', i < PLAYED ? 'bg-foreground' : 'bg-muted-foreground/30')}
-                style={{ height: `${h * 100}%` }}
-              />
-            ))}
-          </div>
+    <ArtFrame still>
+      <p className="leading-relaxed">
+        The chain ladder method projects{' '}
+        <span className="rounded-sm bg-foreground px-0.5 text-ground">
+          ultimate losses from historical development patterns
+        </span>
+        , assuming future development will follow the past.
+      </p>
+      <div className="mt-3 flex items-center gap-2.5">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground">
+          <Pause className="h-3.5 w-3.5" fill="currentColor" />
+        </span>
+        <div className="flex h-7 flex-1 items-center gap-[3px]">
+          {WAVE.map((h, i) => (
+            <span
+              key={i}
+              className={cn('w-full rounded-full', i < PLAYED ? 'bg-foreground' : 'bg-border')}
+              style={{ height: `${h * 100}%` }}
+            />
+          ))}
         </div>
       </div>
     </ArtFrame>
   )
 }
 
-/** Cowork — a deliverable's exhibit, columns laid out and ready for Excel. */
+/**
+ * Cowork: a deliverable's exhibit, columns laid out and ready for Excel. The
+ * grid is too small for its words at 13px, so it is drawn as a wireframe:
+ * the header row in bold bars, the cells as lines.
+ */
 export function CoworkArt() {
   return (
-    <ArtFrame still className={cn(OLD_FRAME, 'bg-violet-500/5 ring-violet-500/20')}>
-      <div className="rounded-md bg-card p-2.5 shadow-sm">
-        <div className="mb-2 flex items-center gap-1.5">
-          <FileSpreadsheet className="h-3.5 w-3.5 text-violet-500" />
-          <span className="text-[11px] font-medium">Rate indication.xlsx</span>
-        </div>
-        <div className="grid grid-cols-4 gap-px overflow-hidden rounded-sm bg-border text-[9px]">
-          {['Year', 'Premium', 'Losses', 'Ratio'].map(h => (
-            <div key={h} className="bg-muted px-1.5 py-1 font-semibold">{h}</div>
-          ))}
-          {[2022, 2023, 2024].map(yr => (
-            <div key={yr} className="contents">
-              <div className="bg-card px-1.5 py-1 text-muted-foreground">{yr}</div>
-              <div className="bg-card px-1.5 py-1" />
-              <div className="bg-card px-1.5 py-1" />
-              <div className="bg-card px-1.5 py-1" />
-            </div>
-          ))}
-        </div>
+    <ArtFrame still>
+      <div className="mb-2.5 flex items-center gap-1.5">
+        <FileSpreadsheet className="h-4 w-4" />
+        <span className="font-semibold">Rate indication.xlsx</span>
+      </div>
+      <div className="grid grid-cols-4 overflow-hidden rounded-[8px] border border-border">
+        {Array.from({ length: 16 }, (_, i) => (
+          <div
+            key={i}
+            className="flex h-6 items-center border-b border-r border-border px-1.5 [&:nth-child(4n)]:border-r-0 [&:nth-last-child(-n+4)]:border-b-0"
+          >
+            <span className={cn('block h-1.5 rounded-full', i < 4 ? 'w-3/4 bg-foreground' : i % 4 === 0 ? 'w-2/3 bg-border' : 'w-0')} />
+          </div>
+        ))}
       </div>
     </ArtFrame>
   )

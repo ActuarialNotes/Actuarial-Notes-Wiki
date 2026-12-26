@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 360 366" width="360" height="366" role="img">
-  <title>Frequency across territory for mature and young drivers: without an interaction young drivers would follow the dashed line parallel to mature; the solid wedge between it and their real line is the interaction</title>
+  <title>Frequency across territory for mature and young drivers: without an interaction young drivers would rise along the dashed line parallel to mature; they rise less, and the hatched wedge between the dashed line and their real line is the interaction</title>
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
@@ -46,17 +46,23 @@ text {
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
   <g id="light"/><g id="dark"/>
+  <defs>
+    <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
+  </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="40,225 300,120 300,239" fill="var(--s1)"/>
-    <line x1="40" y1="316" x2="300" y2="211" stroke="var(--s1)" stroke-width="3.5"/>
-    <line x1="40" y1="225" x2="300" y2="239" stroke="var(--s1)" stroke-width="3.5"/>
-    <line x1="40" y1="225" x2="300" y2="120" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
-    <line x1="34" y1="344" x2="306" y2="344" stroke="var(--s1)" stroke-width="2"/>
-    <text x="81.60" y="251.24" text-anchor="middle" class="bold" style="font-size:14.4px">young</text>
-    <text x="81.60" y="325.20" text-anchor="middle" class="bold" style="font-size:14.4px">mature</text>
-    <text x="149.20" y="168.90" text-anchor="end" class="bold" style="font-size:14.4px">parallel</text>
-    <text x="248.00" y="203.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">interaction</text>
+    <polygon points="52,225 300,120 300,190" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="1.8"/>
+    <line x1="52" y1="225" x2="300" y2="120" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
+    <line x1="52" y1="316" x2="300" y2="211" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="52" y1="225" x2="300" y2="190" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="46" y1="344" x2="306" y2="344" stroke="var(--s1)" stroke-width="2"/>
+    <line x1="46" y1="344" x2="46" y2="99" stroke="var(--s1)" stroke-width="2"/>
+    <text x="306.00" y="195.00" text-anchor="start" class="bold" style="font-size:14.4px">young</text>
+    <text x="306.00" y="216.00" text-anchor="start" class="bold" style="font-size:14.4px">mature</text>
+    <text x="166.08" y="164.70" text-anchor="end" class="bold" style="font-size:14.4px">parallel</text>
+    <rect x="205.92" y="155.25" width="84" height="20" rx="4" fill="var(--surf)"/>
+    <text x="247.92" y="171.25" text-anchor="middle" class="bold" style="font-size:14.4px">interaction</text>
     <text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">territory</text>
+    <text x="38.00" y="87.00" text-anchor="start" style="font-size:13.2px">frequency</text>
   </g>
 </svg>

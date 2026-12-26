@@ -1,0 +1,68 @@
+{
+ "q2b": {
+  "reviewed": false,
+  "md": "An ESG has a set of parameters, and calibrating it means choosing them to meet a target. The two calibrations use different targets, so they answer different questions. The SOA's guide calls them *market-consistent* and *real-world*. A real-world calibration built around long-term steady-state levels is what the vendor calls the equilibrium calibration.\n\n| | Market calibration | Equilibrium calibration |\n|---|---|---|\n| Target | Prices seen in the market on the calibration date, such as the yield curve and traded derivatives | Long-term steady-state levels, volatilities and correlations, set from history and judgment |\n| Question it answers | What is this cash flow or guarantee worth today? | How might the economy and the plan's deficit develop over the coming years? |\n| Expected returns | Risk-neutral, so there is no reward for risk | Include risk premiums, such as the extra return expected on equity |\n| Judgment | Less: the model is checked by how well it reproduces market prices | More: someone must choose the long-term levels and how fast the variables return to them |\n| Changes over time | Changes with the date and with the instruments chosen | More stable from one valuation to the next |\n| Weakness | Its scenarios don't give realistic probabilities, and prices may be scarce or distorted | It may not reproduce today's prices, and it can rest on a wrong long-term view |\n\n**What they share.** Both use the same types of model for interest rates, credit spreads, equity and inflation. Both need the variables to move together in a sensible way, and both must be validated against their own targets.\n\n**For this client.** Projecting the pension deficit is a real-world question, so the equilibrium calibration fits it. The derivatives need a market calibration to be valued. If the projection has to revalue them in future years, the ESG must be able to do both.",
+  "sources": [
+   {
+    "title": "Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016)",
+    "url": "https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf",
+    "locator": "section 1.1 (p. 19) and section 5.1 (pp. 55-56)"
+   }
+  ]
+ },
+ "q4e": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f1ret_2025_q4e",
+  "md": "**Entry age normal method**, in \\$ million, taking {entry:.0f} as the age at which members join.\n\nThe normal cost is the level percentage of pay that funds a new entrant's benefits.\n\n- Members contribute {rate100:.0f}% of pay, so a new entrant's future pay is worth {ee_entry:,.0f} / {rate:.2f} = {pay_entry:,.0f}.\n- Normal cost = {fsb_entry:,.0f} / {pay_entry:,.0f} = {nc100:.1f}% of pay.\n- **Employer's normal cost** = {nc100:.1f}% - {rate100:.0f}% = **{er100:.1f}% of pay**.\n\nThe liability is the value of all benefits less the value of the normal costs still to be paid.\n\n- All benefits: {pens:,.0f} + {past:,.0f} + {future:,.0f} = {pvb:,.0f}.\n- All members' future pay: {ee_all:,.0f} / {rate:.2f} = {pay_all:,.0f}.\n- Future normal costs: {nc100:.1f}% x {pay_all:,.0f} = {pvnc:,.1f}.\n- **Accrued liability** = {pvb:,.0f} - {pvnc:,.1f} = **{al:,.1f}**.\n\n**Compared with PUC.** The PUC figures above are right: a liability of {al_puc:,.0f} and an employer's normal cost of {er_puc100:.2f}% of pay. EAN charges more for this group and holds a slightly larger liability."
+ },
+ "q5b": {
+  "reviewed": false,
+  "solver": "f1ret_2025_q5b",
+  "md": "Each annuity-due pays 1 now and then the same annuity a year later if the life survives, for example\n\n$$\\ddot{{a}}_x = 1 + v\\,p_x\\,\\ddot{{a}}_{{x+1}}$$\n\nSolve each of these for the missing term, with a growth factor of {g:.3f}.\n\n- **i.** $p_x = ({ax} - 1)({g:.3f}) / {ax1}$, or **{px:.5f}**\n- **ii.** $p_y = ({ay} - 1)({g:.3f}) / {ay1}$, or **{py:.5f}**\n- **iii.** With independent lives, the joint annuity needs both to survive: $\\ddot{{a}}_{{x+1:y+1}} = ({axy} - 1)({g:.3f}) / ({px:.5f} \\times {py:.5f})$, or **{axy1:.4f}**\n\nThe pension pays {pension:,.0f} while the retiree is alive. After the retiree's death it pays {share100:.0f}% of that while the spouse is alive, which is the spouse's annuity less the joint annuity.\n\n- **iv.** $\\mathrm{{PVFB}}_0 = {pension_tex}\\,[{ax} + {share:.2f}({ay} - {axy})]$, or **\\${pvfb0:,.0f}**"
+ },
+ "q5c": {
+  "reviewed": false,
+  "solver": "f1ret_2025_q5c",
+  "md": "**PVFB at time 1.** Both lives have survived, so use the annuities one year on from part (b).\n\n$$\\mathrm{{PVFB}}_1 = {pension_tex}\\,[{ax1} + {share:.2f}({ay1} - {axy1:.4f})] = \\${pvfb1_t}$$\n\n**Expected value at time 1.** The plan pays {pension:,.0f} at time 0, and the rest earns {i100:.1f}%.\n\n$$({pvfb0_t} - {pension_tex})({g:.3f}) = \\${expected_t}$$\n\n**Mortality loss.** The actual liability is larger than the expected one, because the expected one allowed for one or both lives to die during the year.\n\n$${pvfb1_t} - {expected_t} = \\${loss_t}$$\n\nThere is a **mortality loss of about \\${loss:,.0f}**. It assumes that interest is earned as expected, so mortality is the only source of the difference."
+ },
+ "q5d": {
+  "reviewed": false,
+  "md": "**How the guarantee works.** A member who leaves early receives the larger of two amounts:\n\n- the account, which is the contributions with the investment returns they earned\n- the floor, which is the contributions indexed to inflation from the date each was paid.\n\nThe plan pays the shortfall, so its cost on withdrawal is\n\n$$\\max(\\text{floor} - \\text{account},\\ 0)$$\n\nThis is a put option on the account whose strike price rises with inflation. The member keeps the investment gains and the sponsor covers the losses in real terms. The cost is zero when returns beat inflation and can be large after a fall in the market.\n\n**How I would value it.** The payoff isn't linear, so one set of average assumptions would miss most of the cost. An average return above inflation gives a cost of zero. I would use a stochastic model.\n\n1. Simulate inflation, bond returns and equity returns together, with an economic scenario generator calibrated to market prices, because a guarantee is being valued.\n2. In each scenario, project each member's contributions, account and floor to each possible date of withdrawal.\n3. Multiply the shortfall at each date by the probability of leaving then.\n4. Discount at the scenario's risk-free rate, and average over the scenarios.\n\nI would run the model again with a real-world calibration, to show the sponsor how often the guarantee pays and how large the payments are in a bad year.\n\n**Assumptions**\n\n- Withdrawal rates by age and service, and whether more members leave when the guarantee is worth something\n- Retirement and death, if the guarantee also applies then\n- Salary growth and the contribution rates of the member and the employer\n- The members' investment choices, since a riskier fund makes the guarantee dearer\n- Inflation, its volatility and its correlation with the returns\n- Expenses, and a margin for the risk that can't be hedged\n\n**Advice.** The guarantee puts investment and inflation risk back on the sponsor of a defined contribution plan, and it rewards members who take more risk. It also turns the plan into a hybrid. The sponsor could limit the cost with a cap on the indexation, a minimum period of membership, a limit on the investment choices, or a guarantee of the contributions without inflation.",
+  "sources": [
+   {
+    "title": "Society of Actuaries, Economic Scenario Generators: A Practical Guide (2016)",
+    "url": "https://www.soa.org/globalassets/assets/Files/Research/Projects/research-2016-economic-scenario-generators.pdf",
+    "locator": "section 5.1 (p. 56), on market-consistent scenarios for valuing an investment guarantee"
+   }
+  ]
+ },
+ "q8c": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii)** The four statements aren't enough. They tell members what they have earned and how the plan is invested, but they don't cover the times when a member has to make a choice or when the plan's promise is at risk. Ontario's rules suggest these additions.\n\n1. **A termination statement.** A member who leaves needs the amount of the deferred pension, its commuted value, the transfer options and the deadline for choosing. In Ontario it also gives the terms of any indexation, bridge and death benefits.\n\n2. **A retirement statement, given before the pension starts.** The member in part (a) can retire at 61 with a reduction of 6% for each year before 65. That choice, like the choice of a survivor's pension, can't usually be undone. Ontario requires the statement at least sixty days before the retirement date.\n\n3. **The plan's funded status, in plain words.** The full actuarial report is long and technical. Ontario's annual statement shows the transfer ratio and explains what it means for the member's benefits. This matters most where no guarantee fund would make up a shortfall.\n\n4. **A notice of amendments.** Members should hear about a change that reduces future benefits before it takes effect, so that they can object or plan for it.\n\n5. **The right to inspect documents.** Members should be able to read the plan text, the actuarial reports and the investment policy on request. The yearly statement then stays short, and anyone who wants the detail can have it.\n\nEach extra statement costs the administrator time and money. A developing country could start with the first three, because they are tied to decisions that can't be reversed.",
+  "sources": [
+   {
+    "title": "Ontario, R.R.O. 1990, Regulation 909: General",
+    "url": "https://www.ontario.ca/laws/regulation/900909",
+    "locator": "sections 40, 41 and 44"
+   },
+   {
+    "title": "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8",
+    "url": "https://www.ontario.ca/laws/statute/90p08",
+    "locator": "sections 26 to 29"
+   }
+  ]
+ },
+ "q10a": {
+  "reviewed": false,
+  "md": "**A. Accurate.** Under paragraph 8515(7)(a) of the Income Tax Regulations, a maximum funding valuation uses the projected accrued benefit method for both the actuarial liabilities and the current service costs.\n\n**B. Not accurate.** The maximum funding valuation takes assets at fair market value on the valuation date (paragraph 8515(7)(h)). A going concern valuation may use market value or a smoothed value. If it uses market value, the two are the same, so \"never\" is wrong.\n\n**C. Not accurate.** For a restricted-funding member, the mortality rate at each age is 80% of the average of the male and female rates in the 1983 Group Annuity Mortality Table (subparagraph 8515(7)(f)(i)). It isn't 100% of the table. For any other member, it is 80% of the rate for the member's own sex. The rules set no separate mortality rate for a spouse. They assume that the member will be married, when the pension starts, to a person of the same age (subparagraph 8515(7)(e)(iv)).\n\n**D. Not accurate.** The two conditions are right, but they are joined by \"or\" (subsection 8515(4)). Meeting either one is enough:\n\n- the individual was connected with a participating employer at any time in the year, or\n- the individual's remuneration for the year from participating employers, and from employers that don't deal at arm's length with them, was more than 2.5 times the YMPE.\n\nAn owner with a small salary is therefore a specified individual, and so is a highly paid employee who owns no shares.",
+  "sources": [
+   {
+    "title": "Income Tax Regulations, C.R.C., c. 945",
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml",
+    "locator": "subsections 8515(4) and 8515(7)"
+   }
+  ]
+ }
+}

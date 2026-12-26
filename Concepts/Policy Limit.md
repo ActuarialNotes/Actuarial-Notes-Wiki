@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:eb2bacf6ce3be2d1e9168b603cc2af9df49a47be0a39e3220be0c259d3afe91d
+  content_hash: sha256:80daf5c5e8ea6d7aed2a9ee3d6ec29776f7dec9343fb043ef158ff2b4bfa2053
   sources: []
   open_findings: 0
   open_critical: 0
@@ -77,7 +77,7 @@ A fixed limit damps [[Inflation|inflation]], because the part of the growth that
 
 ## Censored data
 
-A limit right-censors the loss. The variable $X \wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$ (see [[Censoring]]).
+A limit [[Censoring|right-censors]] the loss. The variable $X \wedge u$ has a point mass of $S(u)$ at $u$, and a claim recorded at the limit says only that the loss was at least $u$, which is why such a claim enters a likelihood as $S(u)$.
 
 > [!trap] Limit read as a maximum covered loss
 > With a deductible, a policy limit of $L$ caps the payment, so the loss is capped at $d + L$. In the example above, capping the loss at $u = 10{,}000$ instead gives $E[Y^L] = 2{,}307.69 - 750.00 = 1{,}557.69$, which is too small.

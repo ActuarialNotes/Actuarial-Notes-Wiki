@@ -15,9 +15,13 @@ quiz's results and the free reader's popup).
 - **Today** has a Quiz history card for the exam in focus, over the last 30 days
   (`components/today/QuizHistoryCard.tsx`, lazy, what it says is `todayHistory` in
   `lib/quizHistory.ts`): on a phone a tile under Syllabus and Analytics, the quiz count, the share
-  of points kept and each quiz's score as a column, opening the history; on a wide screen a
-  section of *Where you stand* under Analytics, the same figure and the last three quizzes, each
-  opening its results. A free reader gets one locked row to `/upgrade?for=history`
+  of points kept and each quiz's score as a column, opening the history; on a wide screen the same
+  tile at the foot of *Where you stand*. **The history opens over Today**, as Analytics does, never by navigating
+  (`components/today/QuizHistoryOverlay.tsx`, lazy): the history's own body
+  (`QuizHistoryBody` in `pages/QuizHistory.tsx`, its filters kept by the overlay rather than the
+  address) and a quiz's results in place over it (`PastQuizResults` in
+  `pages/QuizHistoryResult.tsx`, `Review`'s `past` mode with `onLeave`: no reader of its own, the
+  popup's foot), whose back arrow returns to the list. A free reader gets one locked row to `/upgrade?for=history`
   (`QuizHistoryLockedRow` in `components/today/TodayTiles.tsx`), and nothing is read for them.
 
 ## Who sees it
@@ -61,6 +65,16 @@ history**. Leaving a past quiz never clears the last quiz's `/review`.
 A question since removed from the bank is left out and said so under the heading. Written parts
 are read back with the grades the reader gave them (`written_part_grades.session_id`, keyed as the
 quiz keyed them, `gradesFrom`).
+
+## One question's attempts
+
+**Free, signed in.** Question info has an **Attempts** row: folded, the latest attempt (a dot in the
+answer colours, the day, the time it took); open, every attempt, newest first. It reads that one
+question's `question_responses` when the panel opens (`hooks/useQuestionHistory.ts`), so answers
+banked one at a time (`kind = 'review'`) count here although the list below leaves them out. In a
+quiz, the answer just given leads the list once its result shows (`currentAttempt` in
+`pages/Quiz.tsx`): it isn't saved until the quiz ends. Logic `lib/questionHistory.ts`, drawing
+`components/QuestionHistoryRow.tsx`.
 
 ## What is listed
 

@@ -160,6 +160,14 @@ test.describe('Exam credits', () => {
     await expect(checker.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 1')
     await expect(checker.getByTestId('course-tally')).toContainText(/^1 of \d+ mandatory courses ticked$/)
 
+    // An answer under the route opens its question, and the bars at the top go anywhere answered.
+    await checker.getByTestId('finder-answer-region').click()
+    await expect(checker.getByTestId('finder-region')).toBeVisible()
+    await checker.getByTestId('finder-bar-field').click()
+    await expect(checker.getByTestId('finder-field')).toBeVisible()
+    await checker.getByTestId('finder-bar-result').click()
+    await expect(checker.getByTestId('route-best-title')).toHaveText('ACIA by CIA Pathway 1')
+
     // The second option can be chosen instead.
     await checker.getByTestId('route-second-choose').click()
     await expect(page.getByRole('dialog', { name: 'Your path' })).toBeVisible()

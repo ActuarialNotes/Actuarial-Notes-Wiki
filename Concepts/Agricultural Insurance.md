@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8ee21f2ea472502d5a24f65ee56de2cb2400cc6aaf0579bef43d1434575b3f46
+  content_hash: sha256:f4ebdd211e8600a53b13b8e9a7bc9cc64ccc09b21cc21886a01eaab39838d79d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -13,7 +13,7 @@ verification:
 
 ![[Media/Figures/Agricultural_Insurance.svg|340]]
 
-**Agricultural Insurance** in Canada is a suite of cost-shared federal-provincial programs protecting farm income against production and market risk. Premiums are heavily subsidised, and the programs are delivered by provincial crown agencies rather than by private insurers.
+**Agricultural Insurance** protects a farm's income against the loss of crops or livestock and, in some programs, against falling prices. In Canada it is a suite of cost-shared federal-provincial programs. Premiums are heavily subsidised, and the programs are delivered by provincial crown agencies rather than by private insurers.
 
 The suite has four programs:
 
@@ -53,3 +53,17 @@ An individual-yield policy uses the producer's own probable and actual yields. A
 
 > [!trap] Treating an index payout as an indemnity
 > An area-yield or weather-index policy pays on the index, not on the farm's loss. A producer can suffer a loss the index does not show, as in the example, where the area policy paid $\$40$ of the producer's $\$160$ per acre loss.
+
+## Livestock insurance in microfinance
+
+In developing countries, farmers often reach insurance through a microfinance institution that lends them money to buy animals. Insuring the animals itself is hard for the institution:
+
+- Its staff rarely have the skills to design a policy or judge a claim.
+- Its members live close together, so one epidemic or storm can hit most of them.
+- Checking which animal died and why is expensive, and more so in the rainy season.
+
+Under a **partner arrangement**, a specialist insurer designs the policy and bears the risk. The institution sells and administers it, and keeps a part of the premium for the work.
+
+An **index policy** pays when a public measurement, such as rainfall or winter temperature, passes a set level. No one inspects a farm, so the trigger is transparent and claims are settled faster. The farmer keeps the basis risk, because the index may not move with the farm's own loss. The World Bank tested an index policy for livestock in Mongolia against winter blizzards.
+
+In many countries crop cover is affordable only with a government subsidy, and the government may also reinsure private insurers. The levels at which governments take part are on [[Insurance Industry#Governments as insurers|the insurance industry page]].

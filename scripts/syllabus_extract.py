@@ -65,9 +65,9 @@ SOA = "https://www.soa.org/globalassets/assets/files/edu"
 SOURCES: dict[str, str] = {
     "fam-1": f"{SOA}/2027/spring/syllabi/2027-2-fam-syllabus.pdf",
     "srm-1": f"{SOA}/2027/spring/syllabi/2027-01-exam-srm-syllabus.pdf",
-    "pa-1": f"{SOA}/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf",
-    "altam-1": f"{SOA}/2026/fall/syllabi/2026-10-altam-syllabus.pdf",
-    "astam-1": f"{SOA}/2026/astam/2026-fall-exam-astam-syllabus.pdf",
+    "pa-1": f"{SOA}/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf",
+    "altam-1": f"{SOA}/2027/altam/2027-4-altam-syllabus.pdf",
+    "astam-1": f"{SOA}/2027/astam/2027-spring-exam-astam-syllabus.pdf",
     "atpa-1": f"{SOA}/2022/2022-01-atpa-learning-objectives.pdf",
     "cfe-101": f"{SOA}/2026/cfe-101/2026-11-cfe-101-syllabus.pdf",
     "cfe-201": f"{SOA}/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf",
@@ -81,7 +81,7 @@ SOURCES: dict[str, str] = {
     "gh-201u": f"{SOA}/2026/gh-201u/2026-2027-gh-201u-syllabus.pdf",
     "gh-301": f"{SOA}/2026/gh-301/2026-2027-gh-301-syllabus.pdf",
     "gi-101": f"{SOA}/2026/gi-101/2026-2027-gi-101-syllabus.pdf",
-    "gi-201": f"{SOA}/2026/gi-201/2026-2027-gi-201-syllabus.pdf",
+    "gi-201": f"{SOA}/2026/gi-201/2027-gi-201-syllabus.pdf",
     "gi-301": f"{SOA}/2026/gi-301/2027-03-gi-301-syllabus.pdf",
     "gi-302": f"{SOA}/2026/gi-302/2027-07-gi-302-syllabus.pdf",
     "ila-101": f"{SOA}/2026/ila-101/2026-2027-ila-101-syllabus.pdf",
@@ -596,6 +596,9 @@ MODULE_LABEL_RE = re.compile(r"^(Description|Objectives?):\s*(.*)$")
 MODULE_LEAD_IN_RE = re.compile(r"\bwill be able to(?: \w+)?:\s*$")
 
 
+MODULE_SECTION_RE = re.compile(r"^Section \d+: \S[^.]*$")
+
+
 def module_headings(pdf_path: str) -> tuple[str, list[tuple[int, str]]]:
     """The document's title, and every heading in reading order with its level
     (1 the outermost)."""
@@ -620,6 +623,14 @@ def module_headings(pdf_path: str) -> tuple[str, list[tuple[int, str]]]:
     levels = sorted({s for s in uses if body[0] < s[0] < title_style[0] and uses[s] >= 3},
                     key=lambda s: -s[0])
     title = norm(" ".join(t for s, t in styled if s == title_style))
+    if len(levels) == 1:
+        # The October 2026 edition of FAP's document sets its section headings
+        # in the body's type: "Section 2: Why Define the Problem", on a line of
+        # its own, is still a heading, one level in.
+        inner = [(s, MODULE_SECTION_RE.match(t)) for s, t in styled if s not in levels]
+        if any(s == body and m for s, m in inner):
+            return title, [(1 if s in levels else 2, t) for s, t in styled
+                           if s in levels or (s == body and MODULE_SECTION_RE.match(t))]
     return title, [(levels.index(s) + 1, t) for s, t in styled if s in levels]
 
 
@@ -674,7 +685,15 @@ def module_tokens(lines: list[str]) -> list[tuple[str, str]]:
         t[1] = norm(t[1])
         if t[0] == "para" and MODULE_LEAD_IN_RE.search(t[1]):
             t[0] = "lead"
-    return [(k, v) for k, v in out]
+    # A lead-in run on to the end of its paragraph leaves the paragraph.
+    split: list[tuple[str, str]] = []
+    for k, v in out:
+        at = max(v.rfind(". "), v.rfind(".) ")) if k == "lead" else -1
+        if at > 0:
+            split.append(("para", v[: at + 1]))
+            v = v[at + 1:].strip()
+        split.append((k, v))
+    return split
 
 
 def _bullet_block(tokens: list[tuple[str, str]]) -> str:
@@ -857,19 +876,21 @@ CIA_TRACKS: dict[str, dict[str, str]] = {
     # `date` is the version's: the PC syllabus was reposted on 30 Oct 2025; the
     # other four are the PDFs created in January 2024 (printed © 2024), which
     # their publication pages still date to their first posting, 3 Feb 2023.
+    # The ILA file was reposted on 6 Nov 2026 under a new id (same bytes, same
+    # sha256); its old link, p=36227&fid=17011, now answers 500.
     "PC": {"name": "Property and casualty track", "page": f"{CIA}/publications/223037e/",
            "url": f"{CIA_DL}?p=36231&fid=17019", "date": "2025-10-30"},
     "ILA": {"name": "Individual life and annuities track", "page": f"{CIA}/publications/223035e/",
-            "url": f"{CIA_DL}?p=36227&fid=17011", "date": "2024-01-29"},
+            "url": f"{CIA_DL}?p=848063&fid=848064", "date": "2024-01-29"},
     "GB": {"name": "Group benefits track", "page": f"{CIA}/publications/223036e/",
-           "url": f"{CIA_DL}?p=36229&fid=17015", "date": "2024-01-30"},
+           "url": f"{CIA_DL}?p=36229&fid=17015", "date": "2026-11-05"},
     "RET": {"name": "Retirement benefits track", "page": f"{CIA}/publications/223038e/",
             "url": f"{CIA_DL}?p=36233&fid=17023", "date": "2024-02-02"},
     "FIE": {"name": "Finance, investments and ERM with option in Banking",
             "page": f"{CIA}/publications/223034e/", "url": f"{CIA_DL}?p=36225&fid=17007", "date": "2024-01-30"},
 }
 CIA_ACIA = {"name": "ACIA Capstone Exam and Modules", "page": f"{CIA}/publications/997001e/",
-            "url": f"{CIA_DL}?p=608114&fid=627235", "date": "2026-01-19"}
+            "url": f"{CIA_DL}?p=608114&fid=627235", "date": "2026-11-10"}
 
 CIA_EXAM_RE = re.compile(r"^Exam (F[123](?:PC|ILA|GB|RET|FIE|BNK)):\s*(.+)$")
 CIA_MODULE_RE = re.compile(r"^(PC|ILA|GB|RET|FIE|ACIA) Module ([12])(?::\s*(.*))?$")

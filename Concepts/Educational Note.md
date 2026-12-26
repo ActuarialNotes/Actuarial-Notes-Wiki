@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f555a0756747c8168d64272ce5a2be6990d4d0fc5e81ac175bfede19ca764258
-  sources: []
+  sources:
+    - "CIA, Educational Note, Setting the Accounting Discount Rate Assumption (December 2020), covering statement, that notes are not binding, sha256:12b0446427564068f323022ae99bf37f14c86b40e35b3826b13e68ece8577cca — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35779&fid=15959"
+    - "CIA, Rules of Professional Conduct (January 2024, document 223164), Rule 3 and the list of other guidance, sha256:dd0493d6eee5c5ffdd9300cced40dc61cab40dcd855d59ea9e69f393a36ee424 — https://www.cia-ica.ca/publications/223164e/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Educational Note.md

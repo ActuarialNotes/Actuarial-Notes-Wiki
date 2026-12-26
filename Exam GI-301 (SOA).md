@@ -5,13 +5,14 @@ syllabus:
   source_sha256: 491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cf0a7ac64f07cd86b58405a312ced7043d1ebd287057215e9266e7dd86a9ea41
+  content_hash: sha256:4aef877fba9b0b32e8c6662d990e106ad6d770cfe0ed4fcfcc03853aed9ba8e9
   sources:
     - "SOA, Mar 2027/Jul 2027 syllabus PDF for GI-301, all pages, sha256:491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e — https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf"
+    - "SOA course page for GI-301, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-301/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam GI-301 (SOA).md
@@ -32,6 +33,7 @@ verification:
 > 1. Identify the [[Chain Ladder Assumptions|assumptions]] underlying the [[Chain Ladder Method|chain ladder estimation method]].
 > 2. Test for the validity of these [[Chain Ladder Assumptions|assumptions]].
 > 3. Identify alternative models that should be considered depending on the results of the tests.
+>    - *Key concepts:* [[Chain Ladder Assumptions]]
 > 4. Estimate the standard deviation of a [[Mack Chain Ladder Model|chain ladder estimator]] of [[Unpaid Claims|unpaid claims]].
 > 5. Apply a [[Growth Curve|parametric model]] of [[Loss Development|loss development]].
 > 6. Estimate the standard deviation of a [[Growth Curve|parametric estimator]] of [[Unpaid Claims|unpaid claims]].

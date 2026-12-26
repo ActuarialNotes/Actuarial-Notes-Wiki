@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04c475c1280e22e3ec3a6d62c0f616de80b22025f56cb559c98b44121f7286a1
+  content_hash: sha256:9da8f435312cf4fbdda84bed52f655196d27e9f071ad31d6aac6b4997dcec93c
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶6-8, 17-18 (PDF pp.348-350); SSAP No. 55 ¶4, 6 (PDF p.362), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), pp.34, 36-37 (printed 33, 35-36), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
@@ -40,9 +40,12 @@ The change in the unearned premium reserve is the bridge between written and ear
 
 For annual policies written evenly through a year, the average policy is half expired at year end, so the reserve is half of the year's written premium. A rising reserve means the book is growing, and a falling one that it is shrinking. For exposures, the unearned exposures at a date are the cumulative written exposures less the cumulative earned exposures.
 
-> [!example]- An insurer writes annual policies evenly through each year: $\$24{,}000{,}000$ in 2023 and $\$30{,}000{,}000$ in 2024. What is its unearned premium reserve at each year end, and its calendar year 2024 earned premium? {Example}
-> - Half of each year's writings are unearned at its end: $0.5 \times 24{,}000{,}000 = \$12{,}000{,}000$ at 12/31/2023 and $0.5 \times 30{,}000{,}000 = \$15{,}000{,}000$ at 12/31/2024.
-> - The calendar year 2024 earned premium is $30{,}000{,}000 + 12{,}000{,}000 - 15{,}000{,}000 = \$27{,}000{,}000$.
+> [!example]- What is its unearned premium reserve at each year end, and its calendar year 2024 earned premium? {Example}
+> An insurer writes annual policies evenly through each year: $\$24{,}000{,}000$ in 2023 and $\$30{,}000{,}000$ in 2024.
+>
+> > [!answer]-
+> > - Half of each year's writings are unearned at its end: $0.5 \times 24{,}000{,}000 = \$12{,}000{,}000$ at 12/31/2023 and $0.5 \times 30{,}000{,}000 = \$15{,}000{,}000$ at 12/31/2024.
+> > - The calendar year 2024 earned premium is $30{,}000{,}000 + 12{,}000{,}000 - 15{,}000{,}000 = \$27{,}000{,}000$.
 
 ## Cancellations and endorsements
 
@@ -71,11 +74,14 @@ When the unearned premium will not cover the costs still to come on the in-force
 
 Acquisition costs already expensed are left out. Policies are grouped consistently with how they are marketed, serviced and measured, and a deficiency in one group may not be offset by profits expected in another. The insurer discloses whether it counted anticipated investment income.
 
-> [!example]- A homeowners book has $\$10{,}000{,}000$ of unearned premium and no installments due. For its remaining coverage the insurer expects $\$8{,}700{,}000$ of losses, $\$1{,}100{,}000$ of LAE and $\$1{,}000{,}000$ of maintenance costs. Its commissions were expensed when written, and its auto book is expected to be profitable. What premium deficiency reserve is needed? {Example}
-> - The commissions are already expensed, so they are left out of the anticipated costs.
-> - The anticipated costs are $8{,}700{,}000 + 1{,}100{,}000 + 1{,}000{,}000 = \$10{,}800{,}000$.
-> - The reserve is $10{,}800{,}000 - 10{,}000{,}000 = \$800{,}000$.
-> - The auto book's expected profit cannot offset it, because the two books are separate groups.
+> [!example]- What premium deficiency reserve is needed? {Example}
+> A homeowners book has $\$10{,}000{,}000$ of unearned premium and no installments due. For its remaining coverage the insurer expects $\$8{,}700{,}000$ of losses, $\$1{,}100{,}000$ of LAE and $\$1{,}000{,}000$ of maintenance costs. Its commissions were expensed when written, and its auto book is expected to be profitable.
+>
+> > [!answer]-
+> > - The commissions are already expensed, so they are left out of the anticipated costs.
+> > - The anticipated costs are $8{,}700{,}000 + 1{,}100{,}000 + 1{,}000{,}000 = \$10{,}800{,}000$.
+> > - The reserve is $10{,}800{,}000 - 10{,}000{,}000 = \$800{,}000$.
+> > - The auto book's expected profit cannot offset it, because the two books are separate groups.
 
 > [!trap] Charging a claim against the unearned premium
 > A claim that has occurred is a loss reserve, and the policy's unearned premium keeps earning with time. A $\$10{,}000$ claim in the third month of a $\$1{,}200$ annual policy leaves its unearned premium at $\$900$ at the end of that month, not $\$0$.

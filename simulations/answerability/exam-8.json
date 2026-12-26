@@ -1684,7 +1684,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Operational** — objective, inexpensive to obtain and verify, not manipulable by the insured."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r6",
@@ -1715,7 +1723,15 @@
        "page": "Classification Ratemaking",
        "quote": "**Social** — privacy, causality, controllability and affordability; these are where public and regulatory objections arise."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -2019,7 +2035,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Flood Insurance",
+      "quote": "Flood loss distributions are extremely heavy-tailed and correlated, so pricing depends on catastrophe models rather than experience. The [[Probable Maximum Loss|PML]] drives reinsurance and capital, and [[Concentration Risk|concentration]] in one area raises it.",
+      "note": "Quote re-found after the page dropped an unsourced clause about OSFI.",
+      "date": "2026-12-25",
+      "run": "C2-6u-us2"
+     }
     },
     {
      "id": "r5",
@@ -2053,7 +2077,15 @@
        "page": "Rating Variable",
        "quote": "It must be statistically related to expected losses; a causal story strengthens the case, but ASOP No. 12 does not require one."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Social:** privacy, causality, controllability and affordability. These are where public and regulatory objections arise.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r7",
@@ -3103,7 +3135,15 @@
        "page": "Frequency-Severity Models",
        "quote": "With log links on both, relativities multiply and coefficients add."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Frequency-Severity Models",
+      "quote": "A log link makes each model multiplicative, the structure most insurance rating plans use, where an identity link would make the effects additive.",
+      "note": "Sentence added from Goldburd et al. sec. 2.1; it teaches the contrast with the identity link",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     }
    ]
   },
@@ -8998,7 +9038,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Statistical:** statistical significance, [[Homogeneity|homogeneity]] within levels, and [[Credibility|credibility]].",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r2",
@@ -9213,7 +9261,15 @@
        "page": "Frequency-Severity Models",
        "quote": "Fourth, the Tweedie *implicitly assumes frequency and severity move in the same direction*."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Frequency-Severity Models",
+      "quote": "The Tweedie model implicitly assumes that frequency and severity move in the same direction. A higher deductible breaks that assumption, because it lowers frequency and raises average severity.",
+      "note": "Now covers the deductible half of the requirement",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     },
     {
      "id": "r6",
@@ -10013,9 +10069,9 @@
       "kind": "taught",
       "page": "Schedule Rating",
       "quote": "**Schedule Rating** applies underwriter-assigned debits and credits to the manual premium for characteristics of the individual risk that the classification system does not capture, such as the physical condition of premises, management quality, safety programs, employee selection and training, and loss-control practices.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "note": "Restored the Schedule Rating quote (a re-quote on Commercial Lines Rating had replaced it, out of the question's reach)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
      }
     },
     {
@@ -10119,7 +10175,15 @@
        "page": "Commercial Lines Rating",
        "quote": "**[[Schedule Rating]]** — judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Commercial Lines Rating",
+      "quote": "**[[Schedule Rating]]:** judgmental debits and credits for risk characteristics the classification system misses. Prospective, and capped by filing.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     }
    ]
   },
@@ -12750,7 +12814,15 @@
        "page": "Model Implementation",
        "quote": "It should be **refreshed** (recalibrated on newer data) between full rebuilds, and monitored after launch with [[Actual vs Expected Analysis|actual vs. expected]] results by segment."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Classification Ratemaking",
+      "quote": "**Operational:** objective, inexpensive to obtain and verify, not manipulable by the insured.",
+      "note": "Re-quoted after a sentence on the page was split (writing rules)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",

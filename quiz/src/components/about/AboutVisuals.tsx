@@ -1,9 +1,16 @@
-// The pictures on About's pages (lib/about.ts), one a page. Ink and ground
+// The pictures on About's pages (lib/about.ts): a flowchart over each page,
+// and on How it works a small symbol beside each section (below). Ink and ground
 // only, as every figure in the app is drawn; the level squares wear the
 // levels' own shades (style guide §13.2). Each picture is decorative: its page
 // says everything it shows, so it is hidden from a screen reader.
 
 import type { ReactElement, ReactNode } from 'react'
+import type { PlaceId } from '@/lib/places'
+import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
+import { PlaceIcon } from '@/components/nav/Places'
+import { ProfileRing } from '@/components/nav/ProfileButton'
+import { LevelSquare } from '@/components/LevelSquare'
+import { BookOpen, FileSearch, GitPullRequest, Layers, Wrench, type LucideIcon } from 'lucide-react'
 import type { AboutSectionId } from '@/lib/about'
 
 const INK = 'currentColor'
@@ -23,14 +30,32 @@ function Figure({ viewBox, children }: { viewBox: string; children: ReactNode })
   )
 }
 
-/** A rounded box with its label in the middle; `solid` fills it with ink. */
-function Box({ x, y, w, h, label, solid = false, dashed = false }: {
-  x: number; y: number; w: number; h: number; label: string; solid?: boolean; dashed?: boolean
+/** The size of an icon inside a box, and the room it takes on the box's left. */
+const ICON = 14
+const ICON_ROOM = 34
+
+/**
+ * A rounded box with its label in the middle; `solid` fills it with ink. An
+ * `icon` sits at the box's left and the label is centred in the room after it.
+ */
+function Box({ x, y, w, h, label, solid = false, dashed = false, icon: Icon }: {
+  x: number; y: number; w: number; h: number; label: string; solid?: boolean; dashed?: boolean; icon?: LucideIcon
 }) {
+  const textX = Icon ? x + (ICON_ROOM + w - 10) / 2 : x + w / 2
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={h / 2.5} fill={solid ? INK : 'none'} strokeDasharray={dashed ? '4 3' : undefined} />
-      <text x={x + w / 2} y={y + h / 2} {...LABEL} stroke="none" className={solid ? 'fill-ground' : undefined}>{label}</text>
+      {Icon && (
+        <Icon
+          x={x + 14}
+          y={y + (h - ICON) / 2}
+          width={ICON}
+          height={ICON}
+          strokeWidth={2}
+          className={solid ? 'text-ground' : 'text-foreground'}
+        />
+      )}
+      <text x={textX} y={y + h / 2} {...LABEL} stroke="none" className={solid ? 'fill-ground' : undefined}>{label}</text>
     </g>
   )
 }
@@ -103,9 +128,9 @@ function HowItWorksVisual() {
       <Arrow d={down(4, 3, 26)} dashed />
       <Arrow d={down(3, 2, 26)} dashed />
       <Arrow d={down(2, 0, 50)} dashed />
-      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">30 days</text>
-      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">14 days</text>
-      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">7 days</text>
+      <text x={(mid(4) + mid(3)) / 2} y={220} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL3} days</text>
+      <text x={(mid(3) + mid(2)) / 2} y={220} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL2} days</text>
+      <text x={(mid(2) + mid(0)) / 2} y={232} {...SMALL} stroke="none">{DECAY_DAYS_LEVEL1} days</text>
     </Figure>
   )
 }
@@ -119,7 +144,7 @@ function HowItsMadeVisual() {
   const steps = ['Official PDFs', 'The notes on GitHub', 'The app']
   const sides: { y: number; label: string; to: number }[] = [
     { y: 104, label: 'Written with AI', to: 136 },
-    { y: 152, label: 'An agent reviews', to: 154 },
+    { y: 152, label: 'An agent checks', to: 154 },
     { y: 250, label: 'Tests run', to: 264 },
   ]
   const arrowLabel = { ...SMALL, textAnchor: 'start' as const }
@@ -171,21 +196,27 @@ function HowItsCheckedVisual() {
 
 /** One run of the fact-check agent, top to bottom, with the two checks beside it. */
 function FactCheckAgentVisual() {
-  const steps = ['Pick the batch', 'Read the page and record', 'Check against the source', 'Fix, or record an issue', 'Pull request']
+  const steps: [string, LucideIcon][] = [
+    ['Pick the pages', Layers],
+    ['Read page and record', BookOpen],
+    ['Check against the source', FileSearch],
+    ['Fix, or record an issue', Wrench],
+    ['Pull request', GitPullRequest],
+  ]
   return (
-    <Figure viewBox="0 0 350 300">
-      {steps.map((label, i) => (
+    <Figure viewBox="0 0 352 300">
+      {steps.map(([label, icon], i) => (
         <g key={label}>
           <circle cx={18} cy={22 + i * 62} r={14} fill={i === 4 ? INK : 'none'} />
           <text x={18} y={22 + i * 62} {...LABEL} stroke="none" className={i === 4 ? 'fill-ground' : undefined}>{i + 1}</text>
-          <Box x={42} y={4 + i * 62} w={186} h={36} label={label} solid={i === 4} />
-          {i < 4 && <Arrow d={`M135 ${40 + i * 62}V${64 + i * 62}`} />}
+          <Box x={42} y={4 + i * 62} w={196} h={36} label={label} icon={icon} solid={i === 4} />
+          {i < 4 && <Arrow d={`M140 ${40 + i * 62}V${64 + i * 62}`} />}
         </g>
       ))}
-      <path d="M228 146H250" strokeDasharray="3 3" />
-      <Box x={250} y={132} w={96} h={28} label="Solve it first" dashed />
-      <path d="M228 270H250" strokeDasharray="3 3" />
-      <Box x={250} y={256} w={96} h={28} label="Checked again" dashed />
+      <path d="M238 146H252" strokeDasharray="3 3" />
+      <Box x={252} y={132} w={98} h={28} label="Solve it first" dashed />
+      <path d="M238 270H252" strokeDasharray="3 3" />
+      <Box x={252} y={256} w={98} h={28} label="Checked again" dashed />
     </Figure>
   )
 }
@@ -201,4 +232,40 @@ const VISUALS: Record<AboutSectionId, () => ReactElement> = {
 export function AboutVisual({ id }: { id: AboutSectionId }) {
   const Visual = VISUALS[id]
   return <Visual />
+}
+
+// ── How it works: the app's own symbols ─────────────────────────────────────
+// Each section of How it works is marked with the symbol the app already uses
+// for it, so the page teaches the marks the reader will meet: the place bar's
+// icons, the level squares and the profile ring. Only the AI connector has no
+// mark in the app, and gets a chat bubble on the bar icons' grid and weight.
+
+/** The sections of How it works that carry a symbol, in the page's order. */
+export type HowItWorksPart = PlaceId | 'levels' | 'account' | 'ai'
+
+function AiSymbol({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-4 3v-3a2 2 0 0 1-2-2z" />
+    </svg>
+  )
+}
+
+/** The symbol beside one section of How it works, in a 40px column so the words line up. */
+export function HowItWorksIcon({ part }: { part: HowItWorksPart }) {
+  const symbol =
+    part === 'levels' ? (
+      <span aria-hidden="true" className="grid grid-cols-2 gap-1">
+        {(['new', 'level1', 'level2', 'level3'] as const).map(state => (
+          <LevelSquare key={state} state={state} size="sm" decorative />
+        ))}
+      </span>
+    ) : part === 'account' ? (
+      <ProfileRing size={32} />
+    ) : part === 'ai' ? (
+      <AiSymbol className="h-8 w-8" />
+    ) : (
+      <PlaceIcon place={part} className="h-8 w-8" />
+    )
+  return <span className="flex h-10 w-10 shrink-0 items-center justify-center text-foreground">{symbol}</span>
 }

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1ff26b40d1cbaf35e525fe792d48a6691ef12db7f5bcd2092c20b6b4adf1c281
+  content_hash: sha256:3778cb4a5fd7d2bd8aa0e7ad657958ba8cfc6eaeb12926136450633830fefec7
   sources:
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.7 'Box Plot' (basic box plot to min/max; 'Box plots with fences' L1/U1 = 1.5 IQ, L2/U2 = 3.0 IQ), fetched 2026-10-05 (page carries a per-request Cloudflare token, so its hash differs per fetch), sha256:67a9ab2a3aa2c1cb4abee07ce91609e67053ef2b835dd70ffae07e513305bbdd — https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.1.6 'What are outliers in the data?' (inner/outer fences; mild/extreme outliers; quartiles at the .25(N+1)th/.75(N+1)th ordered points), fetched 2026-10-05, sha256:9e80560e583c4042385b7fd9ce0dff91b8b4903487d3f65db517e5e231bd66b4 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm"
@@ -30,11 +30,14 @@ An observation outside a fence, more than $1.5\,\text{IQR}$ beyond the box, is a
 
 The quartiles are found here by the median of halves. Order the $n$ observations and find the median. $Q_1$ is the median of the values below the median, and $Q_3$ is the median of the values above it. When $n$ is odd, the median itself is left out of both halves. Software uses several other quartile definitions, which can give slightly different quartiles and fences.
 
-> [!example]- Eleven claim amounts, in thousands, are 2, 3, 4, 5, 6, 7, 8, 9, 11, 14 and 40. What are the quartiles, the fences and the outliers of their box plot? {Example}
-> - With $n = 11$, the median is the 6th value, 7.
-> - The lower half is 2, 3, 4, 5, 6, so $Q_1 = 4$. The upper half is 8, 9, 11, 14, 40, so $Q_3 = 11$.
-> - $\text{IQR} = 11 - 4 = 7$, so the fences are $4 - 10.5 = -6.5$ and $11 + 10.5 = 21.5$.
-> - 40 is above 21.5, so it is the one outlier, and the upper whisker ends at 14.
+> [!example]- What are the quartiles, the fences and the outliers of their box plot? {Example}
+> Eleven claim amounts, in thousands, are 2, 3, 4, 5, 6, 7, 8, 9, 11, 14 and 40.
+>
+> > [!answer]-
+> > - With $n = 11$, the median is the 6th value, 7.
+> > - The lower half is 2, 3, 4, 5, 6, so $Q_1 = 4$. The upper half is 8, 9, 11, 14, 40, so $Q_3 = 11$.
+> > - $\text{IQR} = 11 - 4 = 7$, so the fences are $4 - 10.5 = -6.5$ and $11 + 10.5 = 21.5$.
+> > - 40 is above 21.5, so it is the one outlier, and the upper whisker ends at 14.
 
 ## Comparing groups with side-by-side box plots
 
@@ -45,10 +48,13 @@ Side-by-side box plots, one for each level of a [[Categorical Predictor|categori
 3. A few outliers are individual extreme observations, so they are weak evidence that a level's typical response differs.
 4. For a [[Gamma]] severity response, the standard deviation grows with the mean, so levels with larger medians also show larger spreads.
 
-> [!example]- Box plots of severity for three vehicle classes have medians of 3.1, 3.3 and 6.8 thousand. The first two boxes overlap almost completely, and the third is higher and wider, with a few high outliers. What do they show? {Example}
-> - The first two classes have nearly the same box and median, so they can be grouped into one level.
-> - The third class's box is clearly shifted upward, so it needs its own level.
-> - Its wider box is consistent with a Gamma response, whose spread grows with its mean.
+> [!example]- What do they show? {Example}
+> Box plots of severity for three vehicle classes have medians of 3.1, 3.3 and 6.8 thousand. The first two boxes overlap almost completely, and the third is higher and wider, with a few high outliers.
+>
+> > [!answer]-
+> > - The first two classes have nearly the same box and median, so they can be grouped into one level.
+> > - The third class's box is clearly shifted upward, so it needs its own level.
+> > - Its wider box is consistent with a Gamma response, whose spread grows with its mean.
 
 ## What a box plot does not show
 

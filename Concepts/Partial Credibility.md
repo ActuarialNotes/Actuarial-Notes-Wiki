@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f6e7a9924ed1742b387f37deb3b82f1e21b439ec04b05fe20aee4c7eb285492a
+  content_hash: sha256:58382adeec57a0fd534d4a44853a012a553ecda6fae2675fdba370d3162c6eb6
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
@@ -25,9 +25,12 @@ verification:
 
 $Z$ multiplies the observed experience, and $1 - Z$ goes to the [[Complement of Credibility|complement of credibility]].
 
-> [!example]- A rating class produced 300 claims against a full credibility standard of 1,082 claims. Its observed pure premium is 420, and the complement is 380. What is the credibility-weighted pure premium? {Example}
-> - The class is below the standard, so $Z = \sqrt{300/1{,}082} = \sqrt{0.2773} = 0.527$.
-> - The estimate is $0.527(420) + 0.473(380) = 221.2 + 179.9 = 401.1$.
+> [!example]- What is the credibility-weighted pure premium? {Example}
+> A rating class produced 300 claims against a full credibility standard of 1,082 claims. Its observed pure premium is 420, and the complement is 380.
+>
+> > [!answer]-
+> > - The class is below the standard, so $Z = \sqrt{300/1{,}082} = \sqrt{0.2773} = 0.527$.
+> > - The estimate is $0.527(420) + 0.473(380) = 221.2 + 179.9 = 401.1$.
 
 ## Derivation of the square-root rule
 

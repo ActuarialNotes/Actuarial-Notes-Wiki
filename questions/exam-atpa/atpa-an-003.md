@@ -11,12 +11,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:31e4976f11ce7f62ad02010437700b2513750158fa916c6dadf331f8f155444d
-  sources: []
+  sources:
+    - "Office of the Privacy Commissioner of Canada, PIPEDA fair information principles, Principles 2, 3, 4 and 5, sha256:ff5b8e128ac150661050eacc824f51e51dc8627eb2f6cfcf36dfd09874be163f — https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/"
+    - "DrivenData, Deon data science ethics checklist, items A.1 Informed consent and A.3 Limit PII exposure, sha256:d1d2681923bba6f52c2900bae79d61e4ebe1a5ae8c1d19274b69a915277e4631 — https://raw.githubusercontent.com/drivendataorg/deon/main/deon/assets/checklist.yml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-atpa/atpa-an-003.md

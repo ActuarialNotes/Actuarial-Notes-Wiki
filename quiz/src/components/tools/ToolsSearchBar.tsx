@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import {
@@ -14,6 +14,7 @@ import { AREAS, toolPath, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { areaCounts, searchTools } from '@/lib/toolSearch'
 import type { Back } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { REPLACE_AS_PUSH } from '@/lib/viewTransition'
 import { cn } from '@/lib/utils'
 
 /**
@@ -171,38 +172,61 @@ function ToolPageBar({ title, back, pinned, crumbs }: { title: string; back: Bac
   )
 }
 
+/** A step up replaces the page it leaves (see `useBack`'s `UP_STATE`). */
+const UP_STATE = { ...RESTORE_SCROLL, ...REPLACE_AS_PUSH }
+
 /**
- * The breadcrumb. Every step but the last is a link up the stack; on a phone
- * only the last two show, the rest folded into "…".
+ * The breadcrumb. Every step but the last is a link up the stack: Back to the
+ * page left, or up in place of this page, so two pages can't lead to each other.
+ * On a phone only the last two show at first; the "…" before them unfolds the rest.
  */
 function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
-  const folded = crumbs.length > 2
+  const navigate = useNavigate()
+  const [unfolded, setUnfolded] = useState(false)
+  const folded = crumbs.length > 2 && !unfolded
+  const up = (to: string) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    navigate(to, { replace: true, state: UP_STATE })
+  }
   return (
-    <nav aria-label="Breadcrumb" className="min-w-0 flex-1" data-testid="tool-breadcrumb">
+    <nav aria-label="Breadcrumb" className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="tool-breadcrumb">
       <ol className="flex min-w-0 items-center gap-1 text-sm">
         {folded && (
-          <li className="flex shrink-0 items-center gap-1 text-muted-foreground sm:hidden" aria-hidden>
-            … <ChevronRight className="h-3.5 w-3.5" />
+          <li className="flex shrink-0 items-center gap-1 sm:hidden">
+            <button
+              type="button"
+              onClick={() => setUnfolded(true)}
+              aria-label="Show the whole path"
+              className="-mx-1.5 rounded-md px-1.5 py-1 font-semibold text-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="tool-breadcrumb-more"
+            >
+              …
+            </button>
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </li>
         )}
         {crumbs.map((c, k) => {
           const last = k === crumbs.length - 1
           const hidden = folded && k < crumbs.length - 2
           return (
-            <li key={`${k}-${c.label}`} className={cn('flex min-w-0 items-center gap-1', hidden && 'hidden sm:flex', last ? 'shrink' : 'shrink-0')}>
+            <li
+              key={`${k}-${c.label}`}
+              className={cn('flex items-center gap-1', hidden && 'hidden sm:flex', last ? 'min-w-0 shrink' : unfolded ? 'shrink-0' : 'min-w-0 shrink-0')}
+            >
               {last ? (
-                <span className="truncate font-semibold" aria-current="page">{c.label}</span>
+                <span className={cn('font-semibold', unfolded ? 'whitespace-nowrap' : 'truncate')} aria-current="page">{c.label}</span>
               ) : (
                 <>
                   <Link
                     to={c.back?.to ?? c.to ?? '/tools'}
                     state={RESTORE_SCROLL}
-                    onClick={c.back?.onLinkClick}
-                    className="truncate text-muted-foreground transition-colors hover:text-foreground"
+                    onClick={c.back?.onLinkClick ?? up(c.to ?? '/tools')}
+                    className={cn('text-foreground underline-offset-2 hover:underline', unfolded ? 'whitespace-nowrap' : 'truncate')}
                   >
                     {c.label}
                   </Link>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden />
                 </>
               )}
             </li>
@@ -215,7 +239,7 @@ function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
 
 /** The dropdown's rows: a tool's name and its question, the matched run marked. */
 function ToolResults({ tools, query, onOpen }: { tools: ToolSpec[]; query: string; onOpen: (t: ToolSpec) => void }) {
-  if (!tools.length) return <p className="px-2 py-2 text-xs text-muted-foreground">No tools match.</p>
+  if (!tools.length) return <p className="px-2 py-2 text-[13px] text-foreground">No tools match.</p>
   return (
     <ul className="max-h-[50vh] space-y-0.5 overflow-y-auto" data-testid="tool-search-results">
       {tools.map(t => (
@@ -223,13 +247,13 @@ function ToolResults({ tools, query, onOpen }: { tools: ToolSpec[]; query: strin
           <button
             type="button"
             onClick={() => onOpen(t)}
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent/60"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-foreground/5"
           >
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{highlightMatch(t.name, query)}</span>
-              <span className="block truncate text-xs text-muted-foreground">{highlightMatch(t.answers, query)}</span>
+              <span className="block truncate text-[13px] text-foreground">{highlightMatch(t.answers, query)}</span>
             </span>
-            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
           </button>
         </li>
       ))}

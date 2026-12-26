@@ -83,7 +83,8 @@ function mentionElement(text: string, name: string): Element {
       className: [CONCEPT_MENTION_CLASS],
       dataWikiref: `concept:${name.toLowerCase()}`,
       dataConceptMention: name,
-      dataSound: 'tap',
+      // An index tab lifted (`mentionTab`).
+      dataSound: 'mentionTab',
       ariaLabel: `Read ${name}`,
     },
     children: [{ type: 'text', value: text }],

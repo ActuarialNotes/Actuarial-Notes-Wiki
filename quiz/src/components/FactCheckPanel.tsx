@@ -16,6 +16,10 @@ import { Button } from '@/components/ui/button'
 import { CheckMark } from '@/components/CheckMark'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { ReportIssueModal } from '@/components/ReportIssueModal'
+import { useSentReports } from '@/hooks/useContentReports'
+import { reportCategory, reportProgress, sentReportStatus, type SentReport } from '@/lib/reportIssue'
+import { reportPath } from '@/lib/reportReplies'
+import { Link } from 'react-router-dom'
 import { FactCheckSection } from '@/components/FactCheckSection'
 import { FactCheckSources } from '@/components/FactCheckSources'
 import { FactCheckEdits } from '@/components/FactCheckEdits'
@@ -110,6 +114,7 @@ export function FactCheckPanel({
 }: FactCheckPanelProps) {
   const [state, setState] = useState<LogState>({ kind: 'loading' })
   const [reporting, setReporting] = useState(false)
+  const sent = useSentReports(contentPath)
 
   const logPath = verification?.log || verificationLogPath(contentPath)
   const everChecked = Boolean(verification && verification.status !== 'unverified')
@@ -135,6 +140,10 @@ export function FactCheckPanel({
       {/* The verdict leads the sheet (`FactCheckBadge`'s banner); the record
           is one grouped surface of folding rows under it. */}
       <div className="overflow-hidden rounded-[18px] border border-border divide-y divide-border empty:hidden">
+        {/* What this reader sent, first: it shows the moment it is sent, with
+            where it stands, so a report never seems to vanish. */}
+        <SentReports reports={sent.reports} />
+
         {/* Why a stale page needs a re-check: what was edited after it. */}
         {verification?.status === 'stale' && verification.lastChecked && (
           <FactCheckEdits contentPath={contentPath} lastChecked={verification.lastChecked} />
@@ -190,7 +199,7 @@ export function FactCheckPanel({
             Full record
           </a>
         ) : <span />}
-        <Button size="sm" variant="outline" onClick={() => setReporting(true)} data-sound="tap">
+        <Button size="sm" variant="outline" onClick={() => setReporting(true)} data-sound="click">
           <Flag className="mr-2 h-4 w-4" />
           Report
         </Button>
@@ -201,8 +210,89 @@ export function FactCheckPanel({
         onClose={() => setReporting(false)}
         contentPath={contentPath}
         contentName={contentName}
+        onSent={sent.add}
       />
     </div>
+  )
+}
+
+/**
+ * **Your reports**: the reports this reader sent about the page, each tagged
+ * with where it stands — *Being reviewed* until it has a reply, then what the
+ * reply said was done, *In the record* once published. Only the reader sees
+ * their own; each opens on You › Your reports.
+ */
+export function SentReports({ reports, now }: { reports: SentReport[]; now?: Date }) {
+  if (reports.length === 0) return null
+  const waiting = reports.filter((r) => !r.inLog && !r.repliedAt).length
+  return (
+    <FactCheckSection
+      title="Your reports"
+      count={reports.length}
+      detail={waiting > 0 ? `${waiting} being reviewed` : null}
+      tone={waiting > 0 ? 'amber' : 'grey'}
+      icon={<Flag className="h-4 w-4" aria-hidden />}
+      defaultOpen
+    >
+      <ul className="divide-y divide-border">
+        {reports.map((report) => <SentReportRow key={report.id} report={report} now={now} />)}
+      </ul>
+    </FactCheckSection>
+  )
+}
+
+function SentReportRow({ report, now }: { report: SentReport; now?: Date }) {
+  const status = sentReportStatus(report)
+  const progress = report.inLog || report.repliedAt ? null : reportProgress(report.createdAt, now)
+  const category = reportCategory(report.category)
+  const date = formatCheckedDate(report.createdAt.slice(0, 10))
+  return (
+    <li className="space-y-1.5 px-3.5 py-3">
+      <div className="flex items-center gap-2">
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+          {category?.label ?? 'Report'}
+        </span>
+        <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold',
+          FACT_CHECK_TONE_CLASSES[status.tone])}>
+          {status.label}
+        </span>
+      </div>
+      <p className="line-clamp-3 whitespace-pre-wrap break-words text-sm leading-relaxed">{report.body}</p>
+      {report.reply && (
+        <p className="line-clamp-3 whitespace-pre-wrap break-words border-l-2 border-foreground pl-2.5 text-sm leading-relaxed">
+          {report.reply}
+        </p>
+      )}
+      <p className="flex items-center justify-between gap-2 text-[13px] tabular-nums">
+        <span>{date}</span>
+        {!report.id.startsWith('local-') && (
+          <Link to={reportPath(report.id)} className="font-semibold underline underline-offset-4">
+            {report.repliedAt ? 'Open the reply' : 'Your reports'}
+          </Link>
+        )}
+      </p>
+      {progress && (
+        <div className="pt-1">
+          {/* The estimate as a bar: it grows in to the time gone by, and a
+              slow sheen runs along it while the report waits. */}
+          <div
+            role="progressbar"
+            aria-label="Estimated time to review"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress.fraction * 100)}
+            aria-valuetext={progress.label}
+            className="h-1 overflow-hidden rounded-full bg-foreground/10"
+          >
+            <div
+              className="report-progress-fill h-full rounded-full bg-amber-500/70 dark:bg-amber-400/70"
+              style={{ width: `${progress.fraction * 100}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-[13px] tabular-nums">Estimated · {progress.label}</p>
+        </div>
+      )}
+    </li>
   )
 }
 
@@ -251,7 +341,8 @@ export function RecordSections({ summary }: { summary: LogSummary }) {
           title="Fixed"
           count={summary.resolved.length}
           tone="green"
-          icon={<CheckMark className="h-5 w-5" />}
+          bare
+          icon={<CheckMark className="text-answer-correct" />}
         >
           <EntryList groups={summary.resolved} />
         </FactCheckSection>
@@ -301,7 +392,7 @@ function CheckRow({ entry }: { entry: LogEntry }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-center gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         <span className={cn('min-w-0 flex-1 text-sm tabular-nums', open && 'font-medium')}>{date}</span>
@@ -326,7 +417,7 @@ function CheckRow({ entry }: { entry: LogEntry }) {
                 type="button"
                 onClick={() => setShowChecks((v) => !v)}
                 aria-expanded={showChecks}
-                data-sound="tap"
+                data-sound="click"
                 className={cn('inline-flex items-center gap-1 rounded-md text-[13px] font-medium underline-offset-2 hover:underline', ROW_FOCUS)}
               >
                 What was compared
@@ -370,10 +461,10 @@ function EntryRow({ group }: { group: LogEntryGroup }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-start gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
-        {applied && <CheckMark className="mt-0.5 h-4 w-4" />}
+        {applied && <CheckMark className="mt-0.5 h-4 w-4 text-answer-correct" />}
         <span className={cn('min-w-0 flex-1 break-words text-sm', open && 'font-medium')}>
           {entry.title || entry.id}
           {applied && <span className="sr-only">, already corrected on the page</span>}
@@ -528,7 +619,7 @@ function Outcome({ outcome }: { outcome: FindingOutcome }) {
   return (
     <div className="flex gap-2.5">
       {done
-        ? <CheckMark className="mt-0.5 h-4 w-4" />
+        ? <CheckMark className="mt-0.5 h-4 w-4 text-answer-correct" />
         : <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium leading-5">

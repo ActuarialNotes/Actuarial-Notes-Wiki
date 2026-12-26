@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { benefitApplies, defaultFocus, sectionName, upgradeExam, upgradeExamLabel, upgradeHeadline, type UpgradeHeadline } from './upgradeExam'
+import { benefitApplies, benefitOpen, defaultFocus, sectionName, upgradeExam, upgradeExamLabel, upgradeHeadline, type UpgradeHeadline } from './upgradeExam'
 import type { WikiExamSyllabus } from './wikiParser'
 
 const TODAY = new Date('2026-11-29T12:00:00')
@@ -41,6 +41,13 @@ describe('upgradeExam', () => {
     expect(benefitApplies('spreadsheet', fam)).toBe(false)
     expect(benefitApplies('project', fam)).toBe(true)
     expect(benefitApplies('grade', null)).toBe(true)
+  })
+
+  it('sells Projects only to a reader who can open it', () => {
+    expect(benefitOpen('project', false)).toBe(false)
+    expect(benefitOpen('project', true)).toBe(true)
+    expect(benefitOpen('plan', false)).toBe(true)
+    expect(benefitOpen(null, false)).toBe(true)
   })
 
   it('leads PCPA with its project', () => {
@@ -89,8 +96,8 @@ describe('upgradeHeadline', () => {
     expect(said(upgradeHeadline('spreadsheet', exam5))).toBe('Practice Exam 5 in the Pearson VUE spreadsheet.')
     expect(upgradeHeadline('spreadsheet', fam).exam).toBeNull()
     expect(upgradeHeadline('grade', fam).exam).toBeNull()
-    expect(said(upgradeHeadline('project', exam5))).toBe('Simulate using Exam 5 on the Job.')
-    expect(said(upgradeHeadline('project', null))).toBe('Simulate using your exam on the Job.')
+    expect(said(upgradeHeadline('project', exam5))).toBe('Use Exam 5 on a work project.')
+    expect(said(upgradeHeadline('project', null))).toBe('Use your exam on a work project.')
     expect(upgradeHeadline('project', upgradeExam(syllabus('PCPA', 'Exam PCPA (CAS)', []), null, TODAY)).exam).toBe('Exam PCPA')
   })
 })

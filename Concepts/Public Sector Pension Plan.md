@@ -7,7 +7,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:13e626bed2639e3838970eaea3e59b092ba47a77ccff5ff61131440098a7e6ca
+  content_hash: sha256:969c3b2aa657bff14b9c65eaee89637509c6767956c7810db390c161350c325d
   sources: []
   open_findings: 0
   open_critical: 0
@@ -86,7 +86,7 @@ A public plan differs from a private [[Defined Benefit Plan|single-employer plan
 | | Public sector plan | Private single-employer plan | Social insurance |
 | :--- | :--- | :--- | :--- |
 | Who is covered | The government's own workforce | One employer's workforce | Universal |
-| Main risk to members | Political change to benefits | Sponsor insolvency | — |
+| Main risk to members | Political change to benefits | Sponsor insolvency | Not applicable |
 | Funding discipline | The plan's own funding policy, usually outside the guarantee programs and private funding rules | Minimum funding rules, often a guarantee fund | Set by statute |
 | Funding | Normally prefunded | Prefunded | Largely pay-as-you-go |
-| Sponsor's aim for contributions | Stable as a share of the budget | Low and stable, for shareholders | — |
+| Sponsor's aim for contributions | Stable as a share of the budget | Low and stable, for shareholders | Not applicable |

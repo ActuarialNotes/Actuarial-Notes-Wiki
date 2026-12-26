@@ -5,13 +5,13 @@ syllabus:
   source_sha256: cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1b19fb9a9dc544c7be218907088d98ef335a08e29cdade08eeb917ca9801214d
+  content_hash: sha256:ec66e813ffdea8688cf373403d001425fb7daf7ca212656169bdfbd7dc40df10
   sources:
-    - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for INV-101, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf"
+    - "SOA, INV 101 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam INV-101 (SOA).md
@@ -75,7 +75,7 @@ verification:
 > [!example]- Portfolio Construction, Management, and Assessment {35–50%}
 > The candidate will understand [[Portfolio Construction|portfolio construction]], management, and assessment.
 >
-> 1. Describe the [[Portfolio Management Process|portfolio management process]] and recommend [[Investment Governance|investment governance]] structure
+> 1. Describe the [[Portfolio Management Process|portfolio management process]] and recommend [[Portfolio Management Process|investment governance]] structure
 > 2. Develop an [[Investment Policy Statement|investment policy statement]] ([[Investment Policy Statement|IPS]]) for an [[Institutional Investor|institutional investor]]
 > 3. Demonstrate an understanding of [[Portfolio Construction|portfolio construction]] approaches and techniques for [[Asset Allocation|asset allocation]], [[Passive Management|passive]]/[[Active Management|active management]] and [[Portfolio Rebalancing|rebalancing]]
 > 4. Recommend and justify an [[Asset Allocation|optimal portfolio allocation]] in a risk-return framework

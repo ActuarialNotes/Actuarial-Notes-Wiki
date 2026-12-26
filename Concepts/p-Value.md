@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c7767b19c24f2a00b499696f5ee3a91c8994b504b701ea490c4602bd6410812f
+  content_hash: sha256:5e60b29c785b889e1a013dc9750385278b8ea5291b58651fa2a52252665b9ee2
   sources:
     - "James, Witten, Hastie & Tibshirani, ISLR 2nd ed. (Springer 2021, CAS-hosted copy): §3.1.2 p.67 (PDF p.77) p-value of the coefficient t-statistic; §3.2.2 p.77 (PDF p.87) each coefficient's p-value is 'the partial effect of adding that variable to the model' and with p = 100 null predictors about 5% of p-values fall below 0.05 by chance; §13.1.1 pp.556-558 (PDF pp.562-564) p-value definition, it is NOT the probability that H0 holds, it maps the statistic onto a number between 0 and 1, one- vs two-sided p-values (footnote 8), failing to reject may only reflect a small sample; §13.1.2 p.560 reject when p is below alpha, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Siegrist, Random, ch.8 §1 Introduction (P-value = smallest alpha for which H0 is rejected) and §2 Tests in the Normal Model (P-values 2[1 - Phi(|Z|)], 1 - Phi(Z), Phi(Z)), sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html ; sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
@@ -24,9 +24,12 @@ A **p-Value** is the probability, computed under the null hypothesis $H_0$, that
 
 The p-value is the smallest significance level at which $H_0$ would be rejected. A test at significance level $\alpha$ rejects $H_0$ when $p \le \alpha$, which is exactly when $w$ is beyond the [[Critical Value|critical value]].
 
-> [!example]- A $z$ test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ gives $z = 2.50$. What is the p-value, and does the test reject $H_0$ at significance level 0.05, and at 0.01? {Example}
-> - The alternative is upper-tailed, so the p-value is $P(Z \ge 2.50) = 0.0062$.
-> - Because $0.0062 < 0.05$ and $0.0062 < 0.01$, the test rejects $H_0$ at both levels.
+> [!example]- What is the p-value, and does the test reject $H_0$ at significance level 0.05, and at 0.01? {Example}
+> A $z$ test of $H_0: \mu = 5{,}000$ against $H_1: \mu > 5{,}000$ gives $z = 2.50$.
+>
+> > [!answer]-
+> > - The alternative is upper-tailed, so the p-value is $P(Z \ge 2.50) = 0.0062$.
+> > - Because $0.0062 < 0.05$ and $0.0062 < 0.01$, the test rejects $H_0$ at both levels.
 
 ## p-value of a two-sided test
 

@@ -1,10 +1,13 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react'
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import bank from 'virtual:assumption-bank'
-import { Check, ChevronLeft, ChevronRight, ExternalLink, Plus, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, Plus, X } from 'lucide-react'
+import { CheckMark } from '@/components/CheckMark'
+import { GROUND, OUTLINE_CARD, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
+import { HeaderBack } from '@/components/nav/Places'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
@@ -31,6 +34,7 @@ import {
   itemSubtitle,
   needOptions,
   publisherOptions,
+  publisherShelf,
   readCatalogueFilters,
   regionOptions,
   setsOfResource,
@@ -95,6 +99,14 @@ async function openVaultResource(name: string) {
 
 /** How many of the documents filed under no need the full list shows before folding the rest. */
 const FOLD_AT = 6
+
+/**
+ * A filter chip in the redesign's shape (style guide §13.8, the Tools tabs):
+ * 38px, outlined in the text colour, solid when on, words in the one text colour.
+ */
+function chip(on: boolean, className?: string): string {
+  return inkChip(on, cn('h-[38px] text-[15px] border-[1.5px] border-foreground', !on && 'text-foreground enabled:hover:bg-foreground/5', className))
+}
 
 const WIDE = '(min-width: 1024px)'
 
@@ -169,8 +181,9 @@ function Catalogue({ entityId }: { entityId: string | null }) {
 
   // A publisher's way back leads to the page the reader came from (a
   // workflow's source step, a search), and up to the catalogue for one who
-  // landed here — `hooks/useBack.ts`.
-  const back = useBack({ to: DATA_SOURCES_ROUTE, label: 'Data Sources' })
+  // landed here — `hooks/useBack.ts`. The catalogue's own leads back to the
+  // page left, and up to Tools, whose foot row opens it.
+  const back = useBack(entity ? { to: DATA_SOURCES_ROUTE, label: 'Data Sources' } : { to: '/tools', label: 'Tools' })
   usePageLabel(entity?.name ?? 'Data Sources')
 
   const libraryOnly = params.get('library') === '1'
@@ -189,6 +202,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
   const types = useMemo(() => typeOptions(ITEMS, filters), [filters])
   const regions = useMemo(() => regionOptions(ITEMS, filters), [filters])
   const publishers = useMemo(() => publisherOptions(ITEMS, filters), [filters])
+  const shelf = useMemo(() => (entity ? [] : publisherShelf(ITEMS, filters)), [entity, filters])
   const everything = useMemo(() => filterCatalogue(ITEMS, filters, 'need').length, [filters])
 
   const choose = useCallback(
@@ -245,14 +259,14 @@ function Catalogue({ entityId }: { entityId: string | null }) {
       onClick={back.onLinkClick}
       aria-label={backLabel(back)}
       title={backLabel(back)}
-      className="-ml-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      className="-ml-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5"
     >
       <ChevronLeft className="h-5 w-5" />
     </Link>
   ) : null
 
   return (
-    <div className="min-h-screen">
+    <div className={cn('min-h-screen', GROUND)}>
       <CoworkTopBar
         placeholder="Search values, tables and documents"
         pageTitle={entity?.name ?? null}
@@ -271,18 +285,21 @@ function Catalogue({ entityId }: { entityId: string | null }) {
           <PublisherHeader entity={entity} />
         ) : (
           <header className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight">Data Sources</h1>
-            <p className="max-w-xl text-sm text-muted-foreground">
+            <div className="flex items-center gap-1">
+              <HeaderBack back={back} restoreScroll testId="data-sources-back" />
+              <h1 className="text-[28px] font-bold tracking-tight">Data Sources</h1>
+            </div>
+            <p className="max-w-xl text-[15px] text-foreground">
               Published values and tables to put in a model, each with the page it was read from.
             </p>
           </header>
         )}
 
         <section aria-label="What the model needs" className="space-y-2">
-          <h2 className="text-xs font-medium text-muted-foreground">What does the model need?</h2>
+          <h2 className="text-[15px] font-bold text-foreground">What does the model need?</h2>
           <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" data-testid="catalogue-needs">
-            <button type="button" onClick={() => choose('need', null)} aria-pressed={!filters.need} className={inkChip(!filters.need, 'ring-1 ring-inset ring-border')}>
-              Everything <span className="font-normal tabular-nums opacity-70">{everything}</span>
+            <button type="button" onClick={() => choose('need', null)} aria-pressed={!filters.need} className={chip(!filters.need)}>
+              Everything <span className="font-normal tabular-nums">{everything}</span>
             </button>
             {needs.map(n => (
               <button
@@ -291,18 +308,20 @@ function Catalogue({ entityId }: { entityId: string | null }) {
                 disabled={n.count === 0 && filters.need !== n.value}
                 onClick={() => choose('need', filters.need === n.value ? null : n.value)}
                 aria-pressed={filters.need === n.value}
-                className={inkChip(filters.need === n.value, 'ring-1 ring-inset ring-border')}
+                className={chip(filters.need === n.value)}
                 data-testid={`catalogue-need-${n.value}`}
               >
-                {n.label} <span className="font-normal tabular-nums opacity-70">{n.count}</span>
+                {n.label} <span className="font-normal tabular-nums">{n.count}</span>
               </button>
             ))}
           </div>
         </section>
 
-        <div className="flex flex-wrap items-center gap-2 border-y py-2" data-testid="catalogue-filters">
-          <div role="group" aria-label="Type" className="inline-flex gap-0.5 rounded-full bg-muted p-1">
-            <button type="button" onClick={() => choose('type', null)} aria-pressed={!filters.type} className={cn(inkChip(!filters.type), 'h-8 px-3', filters.type && 'text-foreground/80')}>
+        {shelf.length > 0 && <PublisherShelf shelf={shelf} onChoose={choosePublisher} />}
+
+        <div className="flex flex-wrap items-center gap-2 border-y border-border py-2" data-testid="catalogue-filters">
+          <div role="group" aria-label="Type" className="inline-flex gap-0.5 rounded-full border-[1.5px] border-foreground p-0.5">
+            <button type="button" onClick={() => choose('type', null)} aria-pressed={!filters.type} className={cn(inkChip(!filters.type), 'h-9 px-3.5 text-[15px]', filters.type && 'text-foreground enabled:hover:bg-foreground/5')}>
               All
             </button>
             {types.map(t => (
@@ -311,7 +330,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
                 type="button"
                 onClick={() => choose('type', t.value)}
                 aria-pressed={filters.type === t.value}
-                className={cn(inkChip(filters.type === t.value), 'h-8 px-3', filters.type !== t.value && 'text-foreground/80')}
+                className={cn(inkChip(filters.type === t.value), 'h-9 px-3.5 text-[15px]', filters.type !== t.value && 'text-foreground enabled:hover:bg-foreground/5')}
                 data-testid={`catalogue-type-${t.value}`}
               >
                 {t.label}
@@ -334,7 +353,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
             getCount={v => publishers.find(p => p.value === v)?.count ?? 0}
             single
           />
-          <button type="button" onClick={() => choose('ready', !filters.ready)} aria-pressed={filters.ready} className={inkChip(filters.ready)} data-testid="catalogue-ready">
+          <button type="button" onClick={() => choose('ready', !filters.ready)} aria-pressed={filters.ready} className={chip(filters.ready)} data-testid="catalogue-ready">
             Ready to use
           </button>
           {(libraryCount > 0 || libraryOnly) && (
@@ -349,14 +368,14 @@ function Catalogue({ entityId }: { entityId: string | null }) {
             <button
               type="button"
               onClick={() => choose('set', null)}
-              className="inline-flex h-9 max-w-full items-center gap-1 rounded-full border px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-[38px] max-w-full items-center gap-1 rounded-full border-[1.5px] border-foreground px-3.5 text-[15px] font-medium text-foreground transition-colors hover:bg-foreground/5"
               data-testid="catalogue-set-filter"
             >
               <span className="truncate">{setTitle}</span>
-              <X className="h-3.5 w-3.5 shrink-0" aria-label="Show every document" />
+              <X className="h-4 w-4 shrink-0" aria-label="Show every document" />
             </button>
           )}
-          <p className="ml-auto text-xs tabular-nums text-muted-foreground" data-testid="catalogue-count">
+          <p className="ml-auto text-[13px] tabular-nums text-foreground" data-testid="catalogue-count">
             {shown.length} of {ITEMS.length}
           </p>
         </div>
@@ -364,14 +383,14 @@ function Catalogue({ entityId }: { entityId: string | null }) {
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-6">
           <div ref={listRef} className="space-y-5">
             {groups.length === 0 && (
-              <p className="rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">
+              <p className={cn(OUTLINE_TILE, 'border-dashed px-4 py-10 text-center text-[15px]')}>
                 Nothing matches these filters.
               </p>
             )}
             {groups.map(group => (
               <section key={group.label} aria-label={group.label} className="space-y-1.5" data-testid="catalogue-group">
-                <h2 data-flip={`group:${group.label}`} className="px-1 text-xs font-medium text-muted-foreground">{group.label}</h2>
-                <ul className="divide-y divide-border/60 overflow-hidden rounded-2xl bg-card">
+                <h2 data-flip={`group:${group.label}`} className="px-1 text-[15px] font-bold text-foreground">{group.label}</h2>
+                <ul className={cn(OUTLINE_TILE, 'divide-y divide-border overflow-hidden')}>
                   {(folded(group) ? group.items.slice(0, FOLD_AT) : group.items).map(item => (
                     <CatalogueRow
                       key={item.id}
@@ -385,7 +404,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
                       <button
                         type="button"
                         onClick={() => choose('type', 'document')}
-                        className="flex min-h-11 w-full items-center justify-between px-3.5 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+                        className="flex min-h-12 w-full items-center justify-between px-4 py-2.5 text-left text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/5"
                         data-testid="catalogue-all-documents"
                       >
                         All {types.find(t => t.value === 'document')?.count} documents
@@ -401,15 +420,15 @@ function Catalogue({ entityId }: { entityId: string | null }) {
           {wide && selected && (
             <aside
               aria-label={selected.name}
-              className="sticky top-20 max-h-[calc(100dvh-6rem)] space-y-4 overflow-y-auto rounded-2xl bg-card p-5"
+              className={cn(OUTLINE_CARD, 'sticky top-20 max-h-[calc(100dvh-6rem)] space-y-4 overflow-y-auto p-5')}
               data-testid="catalogue-panel"
             >
               <header className="space-y-1.5">
-                <p className="text-xs font-medium text-muted-foreground">{detailKicker(selected)}</p>
+                <p className="text-[13px] font-medium text-foreground">{detailKicker(selected)}</p>
                 {detailValue(selected) && (
                   <p className="text-4xl font-bold leading-none tracking-tight tabular-nums" data-testid="catalogue-value">{detailValue(selected)}</p>
                 )}
-                <h2 className="text-lg font-semibold leading-snug">{selected.name}</h2>
+                <h2 className="text-[17px] font-semibold leading-snug">{selected.name}</h2>
               </header>
               {detail}
             </aside>
@@ -421,8 +440,8 @@ function Catalogue({ entityId }: { entityId: string | null }) {
         <BottomSheet title={named.typeLabel} value={detailValue(named) ?? undefined} onClose={() => choose('item', null)}>
           <div className="space-y-1 px-1">
             {/* The sheet's own title is one line, so the name is written out in full here. */}
-            <h3 className="text-lg font-semibold leading-snug">{named.name}</h3>
-            <p className="text-xs font-medium text-muted-foreground">{detailKicker(named)}</p>
+            <h3 className="text-[17px] font-semibold leading-snug">{named.name}</h3>
+            <p className="text-[13px] font-medium text-foreground">{detailKicker(named)}</p>
           </div>
           <div className="px-1">{detail}</div>
         </BottomSheet>
@@ -441,7 +460,7 @@ function withoutItem(params: URLSearchParams): string {
   return rest.toString()
 }
 
-/** One item: its type, its name over who published it, where and when, and its value. */
+/** One item: its publisher's logo, its name over its type, who published it, where and when, and its value. */
 function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selected: boolean; onOpen: () => void }) {
   const subtitle = itemSubtitle(item)
   return (
@@ -452,28 +471,87 @@ function CatalogueRow({ item, selected, onOpen }: { item: CatalogueItem; selecte
         aria-pressed={selected}
         data-sound="open"
         className={cn(
-          'flex min-h-[3.75rem] w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-          selected ? 'bg-muted lg:ring-1 lg:ring-inset lg:ring-foreground' : 'hover:bg-muted/50',
+          'flex min-h-[3.75rem] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+          selected ? 'ring-[1.5px] ring-inset ring-foreground' : 'hover:bg-foreground/5',
         )}
         data-testid="catalogue-row"
         data-type={item.type}
       >
-        <span className="hidden w-20 shrink-0 text-xs font-medium text-muted-foreground sm:block">{item.typeLabel}</span>
+        {item.entity ? (
+          <EntityLogo entity={item.entity} size="md" />
+        ) : (
+          <span aria-hidden className="h-[34px] w-[34px] shrink-0" />
+        )}
         <span className="min-w-0 flex-1">
-          <span className={cn('block text-sm font-semibold', item.type !== 'document' && !item.ready && 'text-foreground/75')}>{item.name}</span>
-          <span className="block text-xs text-muted-foreground">
-            <span className="sm:hidden">{item.typeLabel}{subtitle ? ' · ' : ''}</span>
+          <span className={cn('block text-[15px] font-semibold', item.type !== 'document' && !item.ready && 'font-medium')}>{item.name}</span>
+          <span className="block text-[13px] text-foreground">
+            {item.typeLabel}
+            {subtitle ? ' · ' : ''}
             {subtitle}
           </span>
         </span>
         {item.value && (
-          <span className={cn('shrink-0 text-right text-sm tabular-nums', item.type === 'value' && item.ready ? 'font-bold' : 'text-muted-foreground')}>
+          <span className={cn('shrink-0 text-right text-[15px] tabular-nums', item.type === 'value' && item.ready ? 'font-bold' : 'font-normal')}>
             {item.value}
           </span>
         )}
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
       </button>
     </li>
+  )
+}
+
+/** How many publishers the shelf shows before a row opens the rest. */
+const SHELF_AT = 8
+const SHELF_AT_PHONE = 4
+
+/**
+ * Browse by source: every publisher with something under the other filters,
+ * as its logo, its short name and how many items it has, most first. A tile
+ * opens the publisher's page, the catalogue narrowed to it.
+ */
+function PublisherShelf({ shelf, onChoose }: { shelf: { entity: SourceEntity; count: number }[]; onChoose: (id: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const shown = open ? shelf : shelf.slice(0, SHELF_AT)
+  return (
+    <section aria-label="Publishers" className="space-y-2" data-testid="catalogue-publishers">
+      <h2 className="text-[15px] font-bold text-foreground">Who published it?</h2>
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {shown.map(({ entity, count }, i) => (
+          // A phone shows the first four until the rest are opened, so the list isn't pushed off the screen.
+          <li key={entity.id} className={cn(!open && i >= SHELF_AT_PHONE && 'max-sm:hidden')}>
+            <button
+              type="button"
+              onClick={() => onChoose(entity.id)}
+              title={entity.name}
+              data-sound="open"
+              className={cn(OUTLINE_TILE, 'flex w-full items-center gap-2.5 px-2.5 py-2 text-left transition-colors hover:bg-foreground/5')}
+              data-testid={`catalogue-publisher-${entity.id}`}
+            >
+              <EntityLogo entity={entity} size="md" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold">{entity.short}</span>
+                <span className="block text-[13px] tabular-nums text-foreground">
+                  {count} {count === 1 ? 'item' : 'items'}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {shelf.length > SHELF_AT_PHONE && (
+        <button
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          className={cn('inline-flex h-9 items-center gap-1 px-1 text-[15px] font-semibold text-foreground hover:underline', shelf.length <= SHELF_AT && 'sm:hidden')}
+          data-testid="catalogue-publishers-more"
+        >
+          {open ? 'Fewer publishers' : `All ${shelf.length} publishers`}
+          <ChevronRight className={cn('h-4 w-4 transition-transform', open && '-rotate-90', !open && 'rotate-90')} aria-hidden />
+        </button>
+      )}
+    </section>
   )
 }
 
@@ -486,11 +564,11 @@ function PublisherHeader({ entity }: { entity: SourceEntity }) {
       <div className="flex items-center gap-4">
         <EntityLogo entity={entity} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold leading-tight tracking-tight">{entity.name}</h1>
-          <p className="mt-0.5 text-xs font-medium text-muted-foreground">{entity.jurisdiction}</p>
+          <h1 className="text-[28px] font-bold leading-tight tracking-tight">{entity.name}</h1>
+          <p className="mt-0.5 text-[15px] font-medium text-foreground">{entity.jurisdiction}</p>
         </div>
       </div>
-      <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{entity.about}</p>
+      <p className="max-w-2xl text-[15px] leading-relaxed text-foreground">{entity.about}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -499,14 +577,9 @@ function PublisherHeader({ entity }: { entity: SourceEntity }) {
           onClick={() => library.toggleEntity(entity.id, COWORK_RESOURCES)}
           aria-pressed={followed}
           data-sound="press"
-          className={cn(
-            'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors',
-            followed
-              ? 'bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300'
-              : 'border text-muted-foreground hover:bg-accent hover:text-foreground',
-          )}
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/5"
         >
-          {followed ? <Check className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
+          {followed ? <CheckMark className="h-4 w-4 text-foreground" /> : <Plus className="h-4 w-4" aria-hidden />}
           {followed ? 'Following' : 'Follow publisher'}
         </button>
         {entity.site && (
@@ -514,9 +587,9 @@ function PublisherHeader({ entity }: { entity: SourceEntity }) {
             href={entity.site}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/5"
           >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            <ExternalLink className="h-4 w-4" aria-hidden />
             Publisher’s site
           </a>
         )}

@@ -2,7 +2,8 @@
 // length, one progress bar, up to three steps that unfold their
 // concepts in place, and Start, the screen's one filled button. Once
 // everything has been got right it is the Done state: the bar full and the
-// steps as Fixed / Learned / Reviewed. Once everything has been tried, "Wrap up
+// steps as Fixed / Learned / Reviewed (the header has no check: the first
+// time Done is reached Today plays `SessionCelebration`). Once everything has been tried, "Wrap up
 // today" under Start reaches Done with misses left, shown as "Fixed 1 of 2".
 // Either way, "Fix the N you missed" when something was missed today.
 //
@@ -13,12 +14,13 @@
 // (`lib/readingRoutes.ts`). Reading is no part of the session's count or its
 // Done state; a row opens the reading's page and carries a tick of its own.
 
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Play, Plus, Repeat, RotateCcw, type LucideIcon } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
+import { PARAMETER } from '@/components/ui/ink'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import {
@@ -29,6 +31,7 @@ import {
 } from '@/lib/todaySession'
 import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { revealProps } from '@/lib/doneReveal'
+import { highlightOrder, highlightStepMs, highlightTotalMs } from '@/lib/startHighlight'
 import { cn } from '@/lib/utils'
 import { PaceMyPlanRow } from './TodayTiles'
 
@@ -72,6 +75,15 @@ export interface SessionCardProps {
   pace?: { to: string; dateLabel: string | null }
   /** The daily podcast's button, the secondary action under Start. Not on another day's plan. */
   listen?: ReactNode
+  /** The week row, drawn under the card's title: the days to pick a plan from. */
+  week?: ReactNode
+  /**
+   * With this, the week row is folded under the card's actions behind a
+   * "This week" button (Today's first glance is the session, not the
+   * calendar); `weekOpen` says whether it is unfolded.
+   */
+  onWeek?: () => void
+  weekOpen?: boolean
   /**
    * Ticks new since Today was last on screen (`hooks/useDoneReveal.ts`), each
    * key's place in the run: `<step kind>:<item key>`, and `session` for the
@@ -91,7 +103,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, onWrapUp, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, reveal, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, onWeek, weekOpen = false, reveal, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -105,32 +117,53 @@ export function SessionCard({
   }, [landing])
   const dim = currentConcept !== null
 
+  // Start lights each concept about to be tested in the exam's tint, one after
+  // another, then opens the intro (lib/startHighlight.ts). With reduced motion,
+  // or nothing to light, it starts at once.
+  const [lit, setLit] = useState<ReadonlySet<string> | null>(null)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(t => window.clearTimeout(t)), [])
+  const start = () => {
+    if (lit) return
+    const order = highlightOrder(view.steps)
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (order.length === 0 || reduce) { onStart(); return }
+    const gap = highlightStepMs(order.length)
+    setLit(new Set())
+    order.forEach((key, i) => {
+      timers.current.push(window.setTimeout(() => setLit(prev => new Set(prev).add(key)), i * gap))
+    })
+    timers.current.push(window.setTimeout(() => { onStart(); setLit(null) }, highlightTotalMs(order.length)))
+  }
+  const priming = lit !== null
+
   return (
     <section
       aria-label={otherDay ? `Plan for ${otherDay.title}` : "Today's session"}
       data-testid="today-session"
+      data-arrive="cascade"
       className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <div className={cn('flex min-h-9 items-center justify-between transition-opacity lg:min-h-10', dim && 'opacity-30')}>
         <h1 className="text-xl font-bold lg:text-[26px]">{otherDay ? otherDay.title : 'Today'}</h1>
-        {otherDay ? null : view.finished ? (
-          <span className="flex" {...revealProps(reveal?.get('session'))}>
-            <CheckMark className="done-mark h-8 w-8 text-foreground" label="Today's session is done" />
-          </span>
-        ) : (
-          <Button
-            variant="edge"
-            size="sm"
+        {/* Done is said by the celebration and the struck steps, not a check here. */}
+        {otherDay || view.finished ? null : (
+          // A parameter, not a place or more information: the value itself,
+          // underlined (style guide §7.0a).
+          <button
+            type="button"
             onClick={onLength}
             aria-haspopup="dialog"
             aria-label={`Session length, ${view.minutes} minutes. Change`}
-            className="gap-1.5 px-3 text-[15px] lg:h-10 lg:px-3.5 lg:text-base"
+            data-testid="today-length"
+            className={cn(PARAMETER, 'min-h-11 text-[17px] lg:text-lg')}
           >
-            <span className="tabular-nums">{view.minutes} min</span>
-            <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+            {view.minutes} min
+          </button>
         )}
       </div>
+
+      {!onWeek && week}
 
       {/* One bar for the whole session, filling as its items are got right. */}
       <div aria-hidden="true" className={cn('h-2 overflow-hidden rounded bg-border transition-opacity', dim && 'opacity-30')}>
@@ -148,7 +181,7 @@ export function SessionCard({
         />
       )}
 
-      <div className="flex flex-col">
+      <div className="flex flex-col" data-arrive="cascade">
         {reading && reading.rows.length > 0 && (
           <ReadStep
             reading={reading}
@@ -164,12 +197,13 @@ export function SessionCard({
             step={step}
             finished={view.finished}
             last={i === view.steps.length - 1}
-            open={expanded || alone || open === step.kind}
+            open={expanded || alone || priming || open === step.kind}
             fixed={expanded || alone}
             onToggle={() => setOpen(o => (o === step.kind ? null : step.kind))}
             onConcept={onConcept}
             currentConcept={currentConcept}
             reveal={reveal}
+            lit={lit}
           />
         ))}
       </div>
@@ -193,8 +227,8 @@ export function SessionCard({
           size="main"
           data-sound="begin"
           data-testid="today-start"
-          onClick={onStart}
-          disabled={launching}
+          onClick={start}
+          disabled={launching || priming}
           className={cn('w-full transition-opacity lg:h-[60px]', dim && 'opacity-30')}
         >
           <Play className="h-[18px] w-[18px] fill-current" aria-hidden="true" />
@@ -230,7 +264,32 @@ export function SessionCard({
       {listen && !otherDay && (
         <div className={cn('-mt-1.5 transition-opacity lg:-mt-2', dim && 'opacity-30')}>{listen}</div>
       )}
+
+      {week && onWeek && (
+        <WeekFold open={weekOpen} onToggle={onWeek} dim={dim}>{week}</WeekFold>
+      )}
     </section>
+  )
+}
+
+/** The week row, folded behind one quiet button at the foot of the card. */
+function WeekFold({ open, onToggle, dim, children }: { open: boolean; onToggle: () => void; dim: boolean; children: ReactNode }) {
+  const id = useId()
+  return (
+    <div className={cn('-mt-1 flex flex-col gap-2 transition-opacity', dim && 'opacity-30')}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        data-testid="today-week-toggle"
+        className="mx-auto flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        This week
+        <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      <div id={id} hidden={!open}>{open && children}</div>
+    </div>
   )
 }
 
@@ -276,8 +335,8 @@ function BackToToday({ onToday, className }: { onToday: () => void; className?: 
  * what fills a day before it comes (`upgradeTo`).
  */
 export function DayNoteCard({
-  title, note, onToday, upgradeTo, className,
-}: { title: string; note: string; onToday: () => void; upgradeTo?: string; className?: string }) {
+  title, note, onToday, upgradeTo, week, className,
+}: { title: string; note: string; onToday: () => void; upgradeTo?: string; week?: ReactNode; className?: string }) {
   return (
     <section
       aria-label={title}
@@ -285,6 +344,7 @@ export function DayNoteCard({
       className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">{title}</h1>
+      {week}
       <p className="text-[17px] leading-normal">{note}</p>
       {upgradeTo && (
         <Link to={upgradeTo} data-testid="today-plan-ahead" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
@@ -297,7 +357,7 @@ export function DayNoteCard({
 }
 
 function Step({
-  step, finished, last, open, fixed, onToggle, onConcept, currentConcept, reveal,
+  step, finished, last, open, fixed, onToggle, onConcept, currentConcept, reveal, lit,
 }: {
   step: SessionStep
   finished: boolean
@@ -309,6 +369,8 @@ function Step({
   onConcept: (name: string) => void
   currentConcept: string | null
   reveal?: ReadonlyMap<string, number>
+  /** Start's highlight: the rows lit so far, `<step kind>:<item key>`. */
+  lit?: ReadonlySet<string> | null
 }) {
   const Icon = STEP_ICON[step.kind]
   const label = SESSION_STEP_LABEL[step.kind]
@@ -364,6 +426,7 @@ function Step({
           {rows.map(item => {
             const current = currentConcept !== null && item.concept!.toLowerCase() === currentConcept
             const landing = item.achieved ? revealProps(reveal?.get(`${step.kind}:${item.key}`)) : {}
+            const on = lit?.has(`${step.kind}:${item.key}`) ?? false
             return (
               <li key={item.key} className={landing.className} style={landing.style}>
                 <button
@@ -371,11 +434,14 @@ function Step({
                   onClick={() => onConcept(item.concept!)}
                   aria-current={current || undefined}
                   data-study-concept={item.concept!.toLowerCase()}
+                  data-lit={on || undefined}
                   className={cn(
-                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pl-11 pr-3 text-left text-base transition-[opacity,background-color]',
+                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pl-11 pr-3 text-left text-base transition-[opacity,background-color,box-shadow] duration-200',
                     current
                       ? 'bg-foreground font-semibold text-ground'
-                      : cn('hover:bg-foreground/10', dim && 'opacity-30'),
+                      : on
+                        ? 'session-intro-pulse bg-[color-mix(in_srgb,var(--tint)_16%,transparent)] font-semibold shadow-[inset_0_0_0_1.5px_var(--tint)]'
+                        : cn('hover:bg-foreground/10', dim && 'opacity-30'),
                   )}
                 >
                   <span className="min-w-0 flex-1">
@@ -451,6 +517,8 @@ function ReadStep({
                   type="button"
                   aria-pressed={row.read}
                   aria-label={`${row.title}: read`}
+                  // A reading marked read is a ribbon bookmark laid in.
+                  data-sound={row.read ? undefined : 'readingTick'}
                   onClick={() => onRead(row, !row.read)}
                   className="-mr-2 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-foreground/10"
                 >

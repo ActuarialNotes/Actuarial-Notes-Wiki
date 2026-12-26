@@ -2,12 +2,15 @@
 aliases:
   - Medical Cost Trend Experience
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:220132991206c6140b614e75b4417500168ff67f356035a56d574c0d0d4e3334
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7aa7a58d6fe8cdfc9ed9e00f22dede05ece6c1a8e8aafe5b7abbe7782c3763a7
+  sources:
+    - "CIA, Health Care Trend Rate (212031, May 2012), section 3, sha256:e557a763e0ed2f0908d045517f2a7a7bfb4671cc5629cbd2e07068ff8bfbac14 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=37527&fid=33343"
+    - "C.D. Howe Institute, Commentary 690, pharmacy benefit managers, sha256:03196a0d3843ee5d17ce30b418d88ce9554099490dd65af29cd90484be3b84d1 — https://cdhowe.org/wp-content/uploads/2025/08/Commentary_690-3.pdf"
+    - "SOA GH 301 curated solutions, cost per member re-weighted to a fixed membership, sha256:f8ed5ce5ff882414ca8abd0e350cf3509853d6a6dc9bea62818699d10e9d5ef1 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gh-301-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Medical Cost Trend.md
@@ -84,6 +87,28 @@ The trend is applied from midpoint to midpoint, as in [[Trend|property-casualty 
 > > - The midpoints are July 1, 2025 and July 1, 2027, so the trend period is 24 months.
 > > - The projected allowed PMPM is $500 \times 1.07^{24/12} = 500 \times 1.1449 = \$572.45$.
 > > - The paid PMPM is then found by applying the rating period's plan design to the projected allowed cost, which picks up the leveraging of any fixed cost sharing.
+
+## Trend for Canadian health plans
+
+Provincial plans pay for physicians and hospitals, so a private plan's trend comes mostly from drugs, dental care, paramedical services such as physiotherapy, and private or semi-private rooms. The Canadian Institute of Actuaries' guidance on health care trend splits it into general inflation, extra inflation in health care prices, and changes in use.
+
+What the plan covers depends on what the province covers. When a province stops paying for a service or tightens a drug program, the cost moves to private plans. This **cost shifting** is a jump in the level and is best projected as its own step, not as part of the yearly rate.
+
+An employer's trend also depends on its plan:
+
+- fixed dollar maximums, which slow the plan's trend because the plan pays nothing above them
+- coinsurance, deductibles and dispensing fee caps
+- changes in who chooses the plan, and in the age of its members
+- location, since provinces' public plans and dental fee guides differ
+
+> [!example]- What is this plan's trend by benefit and in total? {Example}
+> Last year a plan's claims were 60% drugs, 25% dental and 15% paramedical. The expected trends are 8%, 5% and 6%. A province also ends cover for a drug, which will add 2% to the plan's drug claims.
+>
+> > [!answer]-
+> > - The trend before cost shifting is $0.60 \times 8\% + 0.25 \times 5\% + 0.15 \times 6\% = 6.95\%$.
+> > - Drugs grow $1.08 \times 1.02 - 1 = 10.16\%$ with the shift.
+> > - The total becomes $0.60 \times 10.16\% + 1.25\% + 0.90\% = 8.25\%$.
+> > - The extra 1.3 points happens once, so next year's projection goes back to 6.95%.
 
 > [!trap] Adding the trend components
 > Trend components combine by multiplication. Adding a 2.5% utilization trend to a 4.39% unit cost trend gives 6.89%, but $1.025 \times 1.0439 = 1.07$, so the total is 7.00%. The gap grows as the components get larger.

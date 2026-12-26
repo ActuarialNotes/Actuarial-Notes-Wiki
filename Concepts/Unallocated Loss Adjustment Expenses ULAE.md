@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3065d29f680f2e73ef9ecd6c1541c0a3367ad6e2b26f9f660b7c282da0bc00ec
+  content_hash: sha256:100d7d76d8a84775c657afa9ac2c0082866c9c5c9476c57894fcfc16f63ce96d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.17 pp.386-391, 402-404 (PDF 392-397, 408-410); Errata (PDF 451), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 3
@@ -26,10 +26,13 @@ The ratio is computed for each calendar year and reviewed for trends, and a rati
 
 Its other key assumptions are that the ratio of ULAE to claims is in a steady state, so the paid-to-paid ratio approximates the ratio of ultimate ULAE to ultimate claims, and that future ULAE on unreported and open claims is proportional to IBNR and case outstanding. Selecting the ratio is a judgment, not a blind average of the years. With no trend, the variation is random and an average is used. With a steady trend, the selection reflects it, such as the latest ratio. Outlier years, such as early years with very small claim volume, are excluded. A known change in expenses means the ratios before it are not averaged with those after.
 
-> [!example]- An insurer selects a ULAE ratio of $0.045$. Its case outstanding is $\$603$ million and its IBNR $\$316$ million, of which $\$19$ million is pure IBNR and $\$297$ million development on known claims. What is its unpaid ULAE by the classical technique, with and without the split of IBNR? {Example}
-> - With total IBNR, the unpaid ULAE is $0.045 \times (0.5 \times 603 + 316) = \$27.8$ million.
-> - Theoretically the full ratio applies only to pure IBNR (IBNYR), and half of it to case outstanding plus development on known claims (IBNER).
-> - With the split, the unpaid ULAE is $0.045 \times (0.5 \times 900 + 19) = \$21.1$ million.
+> [!example]- What is its unpaid ULAE by the classical technique, with and without the split of IBNR? {Example}
+> An insurer selects a ULAE ratio of $0.045$. Its case outstanding is $\$603$ million and its IBNR $\$316$ million, of which $\$19$ million is pure IBNR and $\$297$ million development on known claims.
+>
+> > [!answer]-
+> > - With total IBNR, the unpaid ULAE is $0.045 \times (0.5 \times 603 + 316) = \$27.8$ million.
+> > - Theoretically the full ratio applies only to pure IBNR (IBNYR), and half of it to case outstanding plus development on known claims (IBNER).
+> > - With the split, the unpaid ULAE is $0.045 \times (0.5 \times 900 + 19) = \$21.1$ million.
 
 ## When the classical technique fails
 

@@ -1,0 +1,22 @@
+{
+ "1": {"topic": "Data for Pricing", "learning_objective": "Data", "difficulty": "medium",
+       "wiki_link": ["Concepts/Data Quality", "Concepts/Homogeneity", "Concepts/Credibility", "Concepts/Mix of Business", "Concepts/Quota Share", "Concepts/Reinsurance Pricing"]},
+ "2": {"topic": "Pure Premium Method", "learning_objective": "Pricing – overall rate level indication", "difficulty": "medium",
+       "wiki_link": ["Concepts/Pure Premium Method", "Concepts/Loss Trend", "Concepts/Credibility", "Concepts/Data Issues"]},
+ "3": {"topic": "On-Leveling", "learning_objective": "Pricing – overall rate level indication", "difficulty": "hard",
+       "wiki_link": ["Concepts/On-Leveling", "Concepts/Parallelogram Method", "Concepts/Overall Rate Level Indication", "Concepts/Rate Change"]},
+ "4": {"topic": "Generalized Linear Model", "learning_objective": "Pricing – segmentation", "difficulty": "medium",
+       "wiki_link": ["Concepts/Generalized Linear Model", "Concepts/Link Function", "Concepts/Rating Variable", "Concepts/Classification Ratemaking", "Concepts/Adverse Selection"]},
+ "5": {"topic": "Loss Ratio Method", "learning_objective": "Pricing – overall rate level indication", "difficulty": "hard",
+       "wiki_link": ["Concepts/Loss Ratio Method", "Concepts/Pure Premium Method", "Concepts/Profit and Contingency Provision", "Concepts/Excess of Loss", "Concepts/Catastrophe Loss"]},
+ "6": {"topic": "Risk Classification Restrictions", "learning_objective": "Regulations and applicable standards", "difficulty": "medium",
+       "wiki_link": ["Concepts/Risk Classification Restrictions", "Concepts/Rate Regulation", "Concepts/Residual Market", "Concepts/Unfair Discrimination", "Concepts/Proxy Discrimination"]},
+ "7": {"topic": "Self-Insured Retention", "learning_objective": "Pricing – large account pricing", "difficulty": "hard",
+       "wiki_link": ["Concepts/Self-Insured Retention", "Concepts/Limited Expected Value", "Concepts/Loss Trend", "Concepts/Expense Provisions"]},
+ "8": {"topic": "Catastrophe Modelling", "learning_objective": "Catastrophe modelling", "difficulty": "hard",
+       "wiki_link": ["Concepts/Catastrophe Modelling", "Concepts/Logistic Regression", "Concepts/Increased Limits", "Concepts/Adverse Selection"]},
+ "9": {"topic": "Classification Ratemaking", "learning_objective": "Pricing – segmentation", "difficulty": "medium",
+       "wiki_link": ["Concepts/Classification Ratemaking", "Concepts/Risk Classification Restrictions", "Concepts/Rating Variable"]},
+ "10": {"topic": "Generalized Linear Model", "learning_objective": "Pricing – segmentation", "difficulty": "medium",
+       "wiki_link": ["Concepts/Generalized Linear Model", "Concepts/Tweedie Distribution", "Concepts/Expense Provisions", "Concepts/Fixed Expenses", "Concepts/Adverse Selection", "Concepts/Neural Network"]}
+}

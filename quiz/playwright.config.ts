@@ -28,6 +28,9 @@ const buildEnv = {
   // signed out (e2e/data-sources.spec.ts, e2e/workflow.spec.ts,
   // `COWORK_OPEN_TO_ALL`).
   VITE_COWORK_PREVIEW: 'on',
+  // Projects are open to one approved account; the suite opens them to everyone
+  // (e2e/apply.spec.ts, e2e/pcpa-project.spec.ts, `PROJECTS_OPEN_TO_ALL`).
+  VITE_PROJECTS_PREVIEW: 'on',
   // The Tutor is open to one approved account; the suite's build lets a page
   // that asks for it (localStorage `actuarial_tutor_preview`) meet it signed
   // out, so e2e/tutor.spec.ts walks it and no other spec ever sees the owl.
@@ -43,6 +46,8 @@ const buildEnv = {
   VITE_TOOLS_PREVIEW: 'on',
   // Classes with Ami are open to one approved account; the suite opens them (`CLASSES_OPEN_TO_ALL`).
   VITE_CLASSES_PREVIEW: 'on',
+  // The resume builder is hidden from Jobs for now (`RESUME_ENABLED`); the suite opens it.
+  VITE_RESUME_PREVIEW: 'on',
 }
 
 export default defineConfig({
@@ -51,7 +56,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: process.env.CI ? [['github'], ['list']] : [['list']],
+  // On CI, the HTML report too: CI uploads it (playwright-report/), and it holds
+  // the trace of every first retry, which is how a click that hangs only on
+  // the runner can be read afterwards.
+  reporter: process.env.CI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL,
     trace: 'on-first-retry',

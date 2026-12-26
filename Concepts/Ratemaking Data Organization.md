@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:504010e905ef1cd39904d16b8f3d81434659d4e527c17774a46756f9c213d606
+  content_hash: sha256:e299f612b0cfc97418afbb7a38ba3b08de3776c7007760262702a24ccf7a6764
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 pp.42-44 (PDF pp.54-56); Ch. 5 p.71 (PDF p.83); Ch. 6 p.99 (PDF p.111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.40-42 (PDF pp.46-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -30,19 +30,22 @@ The four common methods are [[Calendar Year|calendar year]], [[Accident Year|acc
 | Policy year | Policy effective date | Best | Neither |
 | Report year | Report date | Better | Premium and claim counts |
 
-> [!example]- A 12-month policy is written on 7/1/2024 for $\$1{,}200$. A loss occurs on 11/15/2024 and is reported on 12/20/2024 with a case reserve of $\$8{,}000$. It closes on 3/15/2025 with a payment of $\$9{,}500$. Where do the premium and the loss fall under each method? {Example}
-> The premium is earned evenly over the policy term, half in each calendar year:
+> [!example]- Where do the premium and the loss fall under each method? {Example}
+> A 12-month policy is written on 7/1/2024 for $\$1{,}200$. A loss occurs on 11/15/2024 and is reported on 12/20/2024 with a case reserve of $\$8{,}000$. It closes on 3/15/2025 with a payment of $\$9{,}500$.
 >
-> | Method | Premium | Reported loss |
-> | --- | --- | --- |
-> | Calendar year | $\$600$ in 2024, $\$600$ in 2025 | $\$8{,}000$ in 2024, $\$1{,}500$ in 2025 |
-> | Accident year | $\$600$ in 2024, $\$600$ in 2025 | $\$9{,}500$ in 2024 |
-> | Policy year | $\$1{,}200$ in 2024 | $\$9{,}500$ in 2024 |
-> | Report year | $\$600$ in 2024, $\$600$ in 2025 | $\$9{,}500$ in 2024 |
->
-> - Calendar year 2025's reported loss is the payment of $\$9{,}500$ less the release of the $\$8{,}000$ case reserve, $\$1{,}500$.
-> - Accident year and report year losses stay with 2024, and their premium is calendar year premium.
-> - Only policy year keeps the whole premium and the whole loss of the policy together.
+> > [!answer]-
+> > The premium is earned evenly over the policy term, half in each calendar year:
+> >
+> > | Method | Premium | Reported loss |
+> > | --- | --- | --- |
+> > | Calendar year | $\$600$ in 2024, $\$600$ in 2025 | $\$8{,}000$ in 2024, $\$1{,}500$ in 2025 |
+> > | Accident year | $\$600$ in 2024, $\$600$ in 2025 | $\$9{,}500$ in 2024 |
+> > | Policy year | $\$1{,}200$ in 2024 | $\$9{,}500$ in 2024 |
+> > | Report year | $\$600$ in 2024, $\$600$ in 2025 | $\$9{,}500$ in 2024 |
+> >
+> > - Calendar year 2025's reported loss is the payment of $\$9{,}500$ less the release of the $\$8{,}000$ case reserve, $\$1{,}500$.
+> > - Accident year and report year losses stay with 2024, and their premium is calendar year premium.
+> > - Only policy year keeps the whole premium and the whole loss of the policy together.
 
 ## Calendar year aggregation
 

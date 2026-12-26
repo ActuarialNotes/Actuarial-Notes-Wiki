@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e32702e5b1c88d057d6c7b9ed3abb4b7928e525d5af6f1c6cd0330c5bd19578a
+  content_hash: sha256:3d58a6210334a312e27d491e197ff3e3f658cd88e1ed5d5b964fccf1c2e18763
   sources: []
   open_findings: 0
   open_critical: 0
@@ -60,8 +60,8 @@ The Model Audit Rule was revised on the [[Sarbanes-Oxley]] pattern, effective 20
 
 From 2008 the Solvency Modernization Initiative reviewed capital, governance and risk management, group supervision, statutory accounting and reinsurance in the light of the crisis and international standards. Its outputs include:
 
-- the ORSA model, adopted 2012 and effective 2015;
-- the Form F enterprise risk report, from the 2010 holding-company amendments;
-- the Corporate Governance Annual Disclosure (2014);
-- a group capital calculation;
-- reinsurance collateral reform ([[Insurance Governance]]).
+- the ORSA model, adopted 2012 and effective 2015
+- the Form F enterprise risk report, from the 2010 holding-company amendments
+- the Corporate Governance Annual Disclosure (2014)
+- a group capital calculation
+- reinsurance collateral reform ([[Insurance Governance]])

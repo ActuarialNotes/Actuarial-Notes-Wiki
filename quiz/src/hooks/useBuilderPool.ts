@@ -20,6 +20,7 @@ export function useBuilderPool({
   inLevels,
   attempted,
   mode,
+  keep,
 }: {
   questions: Question[]
   topic: string
@@ -34,13 +35,25 @@ export function useBuilderPool({
   attempted: { has(id: string): boolean }
   /** The format — a practice exam holds only the formats its paper sets. */
   mode: QuizMode
+  /**
+   * The reader's own narrowing, applied before the difficulty choice (the
+   * card's All / Not tried / Tried, `keepsTried`); none keeps every question.
+   */
+  keep?: (q: Question) => boolean
 }) {
   // The questions the current configuration covers before the difficulty
   // choice — what the menu's per-level counts are read from.
-  const unleveledPool = useMemo(
+  const everyQuestion = useMemo(
     () => builderPool({ questions, topic, source, sitting, concept, concepts, todaysPlanPool, mode }),
     [source, topic, questions, sitting, concept, todaysPlanPool, concepts, mode],
   )
+  const unleveledPool = useMemo(
+    () => (keep ? everyQuestion.filter(keep) : everyQuestion),
+    [everyQuestion, keep],
+  )
+  // Before `keep`, at the levels picked: what the All / Not tried / Tried
+  // choice counts.
+  const levelledEveryQuestion = useMemo(() => everyQuestion.filter(inLevels), [everyQuestion, inLevels])
 
   // How many questions each level holds there, said under each level's name.
   const difficultyCounts = useMemo(() => difficultyLevelCounts(unleveledPool), [unleveledPool])
@@ -56,5 +69,5 @@ export function useBuilderPool({
   // only, so `tracked` is false for guests and the line is simply omitted.
   const newCount = useMemo(() => newQuestionCount(pool, attempted), [pool, attempted])
 
-  return { pool, difficultyCounts, newCount }
+  return { pool, difficultyCounts, newCount, beforeKeep: levelledEveryQuestion }
 }

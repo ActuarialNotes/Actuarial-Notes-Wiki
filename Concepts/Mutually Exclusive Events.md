@@ -1,16 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b26d019b41c7b4b42813cfc0d911ec375d7d0c0877b593b93ec53e949719136e
+  content_hash: sha256:4c79ae3b8708db09c01037110170ab43f12831bf6fd1bccee14ff338cfd4d7fc
   sources:
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Thm 1.1 property 4, Thm 1.2 (pairwise disjoint), Thm 1.3 (P(E)=Σ P(E∩A_i) over a partition), Thm 1.4 with proof 'added twice … subtracted once' (pp.22-24, PDF pp.30-32), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Def. 4.1 independence (either event probability 0 counts as independent), Thm 4.1 independent iff P(E∩F)=P(E)P(F) (pp.139-140, PDF pp.147-148); Def. 4.2 mutual independence over every subset, pairwise does not imply mutual (p.141, PDF p.149); Exercise 7: A heads on first toss, B heads on second, C tosses match are pairwise independent but not independent (PDF p.159), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Probability Spaces > Independence (disjoint events with positive probability are dependent; probability 0 or 1 events independent of every event; pairwise vs mutual independence; Reliability: series reliability p1…pn, parallel 1−∏(1−pi), k out of n system works iff at least k components work), read 2026-11-06, sha256:5f47788c1c3a1a7a6b7b916b9d339bb59184c723dc6d2ccd05fd1a11639054c9 — https://www.randomservices.org/random/prob/Independence.html"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.1 Independence (complements of independent events independent; P(∪A_i)=1−∏(1−P(A_i)); warning not to confuse independence with disjointness), read 2026-11-06, sha256:fcf1aacf872ba059ed46a7a386f0e4725016d0ae10db09bd5d4f77d9883c35a7 — https://www.probabilitycourse.com/chapter1/1_4_1_independence.php"
-    - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability learning outcomes a-g (PDF p.2), Topic 2 outcome b (PDF p.3), read 2026-11-06, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2.2 Set Operations: union, intersection, complement, difference A−B=A∩B^c, mutually exclusive = disjoint, partition, De Morgan's law, read 2026-12-19, sha256:f21652f4149e6fa0fcf85327cb70c6b407f645b4184c093697656d2bc56f953a — https://www.probabilitycourse.com/chapter1/1_2_2_set_operations.php"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §2 Events: disjoint iff mutually exclusive; pairwise disjoint = at most one occurs on a run, read 2026-12-19, sha256:510418f107a11631155faaf9854f524c0e241b1319a4bc335ace7a769ee0aec3 — https://www.randomservices.org/random/prob/Events.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §5 Independence: P(A∩B)=P(A)P(B), equivalent to P(A|B)=P(A) when both positive; disjoint events with positive probability are dependent; complements of independent events independent; collection independent if product holds for every finite subcollection, stronger than pairwise; reliability: series p1p2…pn, parallel 1−(1−p1)…(1−pn), read 2026-12-19, sha256:5f47788c1c3a1a7a6b7b916b9d339bb59184c723dc6d2ccd05fd1a11639054c9 — https://www.randomservices.org/random/prob/Independence.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: Kolmogorov axioms (a)-(c), countable additivity finite or countably infinite; discrete case P(A)=Σf(x), Σf=1; complement, difference and proper difference rules, increasing property and P(A)≤1; Boole and Bonferroni inequalities, two-event bounds; partition rule; inclusion-exclusion for two, three and n events, general Bonferroni inequalities for truncated sums, read 2026-12-19, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.1 A Counting Technique N=n1·n2·…·nr (p.76, PDF p.84); §3.2 Ex. 3.5 subsets of {a,b,c} and Cor. 3.5 a set of n elements has 2^n subsets (pp.93, 104, PDF pp.101, 112); Thm 3.8 Inclusion-Exclusion Principle with sign pattern (p.104, PDF p.112), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mutually Exclusive Events.md
@@ -46,10 +48,13 @@ For events $E_1, E_2, \ldots, E_n$ that are mutually exclusive in pairs, the pro
 
 An event such as "at least 3" or "at most 1" is split into the mutually exclusive values it contains, and their probabilities are added.
 
-> [!example]- An urn holds 3 red balls and 2 blue balls. Two are drawn at random without replacement. What is the probability that they are the same colour? {Example}
-> - "The same colour" is the union of "both red" and "both blue", which are mutually exclusive.
-> - There are $\binom{5}{2} = 10$ equally likely pairs, so $P(\text{both red}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}$ and $P(\text{both blue}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}$.
-> - The probability that they are the same colour is $\frac{3}{10} + \frac{1}{10} = 0.4$.
+> [!example]- What is the probability that they are the same colour? {Example}
+> An urn holds 3 red balls and 2 blue balls. Two are drawn at random without replacement.
+>
+> > [!answer]-
+> > - "The same colour" is the union of "both red" and "both blue", which are mutually exclusive.
+> > - There are $\binom{5}{2} = 10$ equally likely pairs, so $P(\text{both red}) = \frac{\binom{3}{2}}{10} = \frac{3}{10}$ and $P(\text{both blue}) = \frac{\binom{2}{2}}{10} = \frac{1}{10}$.
+> > - The probability that they are the same colour is $\frac{3}{10} + \frac{1}{10} = 0.4$.
 
 ## Mutually exclusive and exhaustive events
 
@@ -62,9 +67,12 @@ Events that are mutually exclusive and together cover every outcome form a [[Set
 > \end{aligned}
 > $$
 
-> [!example]- Each claim is classified as exactly one of property damage, bodily injury or other. 60% are property damage and 35% are bodily injury. What is the probability that a claim is property damage or bodily injury, and that it is other? {Example}
-> - The classes are mutually exclusive, so property damage or bodily injury has probability $0.60 + 0.35 = 0.95$.
-> - The classes are also exhaustive, so $P(\text{other}) = 1 - 0.95 = 0.05$.
+> [!example]- What is the probability that a claim is property damage or bodily injury, and that it is other? {Example}
+> Each claim is classified as exactly one of property damage, bodily injury or other. 60% are property damage and 35% are bodily injury.
+>
+> > [!answer]-
+> > - The classes are mutually exclusive, so property damage or bodily injury has probability $0.60 + 0.35 = 0.95$.
+> > - The classes are also exhaustive, so $P(\text{other}) = 1 - 0.95 = 0.05$.
 
 ## Intersections of three or more events
 

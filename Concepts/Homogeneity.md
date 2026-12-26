@@ -1,14 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:630af785e190345c7bad46fcb4f222b7ae3590e1abbbc52deb5b5061f3f5a8f1
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:f88477800d9a271894b61b500ce45fb50cce467a9b37e29717a32c34fe6ffd04
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.155-158 (PDF pp.167-170), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29-30 (PDF pp.35-36), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Section III p.3, Homogeneity and Credibility, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
+    - "CIA Standards of Practice (April 2026), 1440.05-.06 and 1620.21, PDF pp. 37-38, 66, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "Werner & Modlin, Basic Ratemaking (5th ed. 2016), Ch. 1 pp. 9-11, Ch. 5 premium trend, Ch. 9 pp. 153-158, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques, Ch. 3 pp. 29-30, Ch. 7 pp. 103-105, Ch. 8 p. 139, Ch. 15 table of IBNR, Ch. 16, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "ASOP No. 12, Risk Classification, section 3 (adverse selection, credibility), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
+    - "CAS Exam 7 Spring 2019, Q14, sample answers and examiner report p. 76, sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Homogeneity.md
@@ -62,11 +64,36 @@ Friedland subdivides claims into groups with similar characteristics on:
 
 Development techniques assume the historical pattern applies to the immature years. Data that blends segments with different patterns, such as short-tailed and long-tailed coverages, gives development factors that describe neither, and they become biased when the mix between the segments shifts. Splitting the data restores homogeneity but reduces the volume in each segment and makes its link ratios more variable. Reinsurance data, with its varied treaties and retentions, is especially hard: split into homogeneous groups it loses credibility.
 
-> [!example]- A commercial package book is reserved with one triangle. Property claims develop by a 12-to-24 factor of 1.05 and liability claims by 1.60, and liability is 42% of the losses at 12 months, giving a combined factor of 1.28. What happens if liability grows to 55% of the losses at 12 months? {Example}
-> - The combined factor is a weighted average of the two coverages' factors, by their share of the losses at 12 months.
-> - At a 55% liability share, the true combined factor is $0.45 \times 1.05 + 0.55 \times 1.60 = 1.35$.
-> - The historical triangle still shows 1.28, so it understates the development on the latest years.
-> - Separate property and liability triangles are each homogeneous, and the combined estimate is their sum.
+> [!example]- What happens if liability grows to 55% of the losses at 12 months? {Example}
+> A commercial package book is reserved with one triangle. Property claims develop by a 12-to-24 factor of 1.05 and liability claims by 1.60, and liability is 42% of the losses at 12 months, giving a combined factor of 1.28.
+>
+> > [!answer]-
+> > - The combined factor is a weighted average of the two coverages' factors, by their share of the losses at 12 months.
+> > - At a 55% liability share, the true combined factor is $0.45 \times 1.05 + 0.55 \times 1.60 = 1.35$.
+> > - The historical triangle still shows 1.28, so it understates the development on the latest years.
+> > - Separate property and liability triangles are each homogeneous, and the combined estimate is their sum.
+
+## Homogeneity in life insurance data
+
+Life pricing data is grouped by whatever changes the rate being studied. For [[Mortality|mortality]] that is age, sex, smoking status, risk class and the time since [[Underwriting|underwriting]]. For [[Lapse|lapse]] it is the product, the policy year and the channel.
+
+The [CIA's Standards of Practice](https://www.cia-ica.ca/publications/226011e/) (section 1440) say that splitting a data set can improve its predictive value when parts of it aren't representative of the whole, and that the actuary weighs homogeneity against the size of the data.
+
+> [!example]- Can one mortality rate be used for this block's new sales? {Example}
+> A block of term insurance has this experience at ages 45 to 49:
+>
+> | Group | Policy-years | Deaths |
+> | :--- | ---: | ---: |
+> | Non-smokers | 40,000 | 60 |
+> | Smokers | 10,000 | 45 |
+>
+> New sales are expected to be 10% smokers.
+>
+> > [!answer]-
+> > - The rates per 1,000 are $60/40 = 1.50$ for non-smokers and $45/10 = 4.50$ for smokers, so the block isn't homogeneous.
+> > - The combined rate is $105/50 = 2.10$, which reflects the 20% of the block who smoke.
+> > - For new sales, the rate is $0.90 \times 1.50 + 0.10 \times 4.50 = 1.80$. Using 2.10 would overstate mortality by 16.7%.
+> > - Each group should have its own rate. With 60 and 45 deaths, neither is fully [[Credibility|credible]], so each rate is blended with an industry table for that group.
 
 > [!trap] Combining segments because their frequencies match
 > Two segments with the same claim frequency can still report and settle at different speeds. Homogeneity for reserving is about development and settlement patterns, so compare the segments' development factors and diagnostics, not their frequencies.

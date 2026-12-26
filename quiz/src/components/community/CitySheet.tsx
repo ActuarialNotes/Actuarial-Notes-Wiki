@@ -12,6 +12,7 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { foldText } from '@/lib/appSearch'
 import { nearestCity, RADIUS_OPTIONS, type Home } from '@/lib/community/places'
+import { SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
 
 export function CitySheet({
@@ -20,12 +21,20 @@ export function CitySheet({
   radiusKm,
   onHome,
   onRadius,
+  counted,
   onClose,
 }: {
+  /**
+   * "Count me on the map": the reader counted among the readers on their exam
+   * and sitting in this city (`community_presence`). Absent for a visitor or a
+   * reader with no exam; `on` null while it is read.
+   */
+  counted?: { on: boolean; examName: string; onChange: (on: boolean) => void }
   cities: readonly Home[]
   home: Home | null
   radiusKm: number | null
-  onHome: (home: Home) => void
+  /** `keepReach`: the reader chose the reach in this popup, so it stands. */
+  onHome: (home: Home, opts?: { keepReach?: boolean }) => void
   onRadius: (km: number | null) => void
   onClose: () => void
 }) {
@@ -33,6 +42,7 @@ export function CitySheet({
   const [query, setQuery] = useState('')
   const [locating, setLocating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [reachChosen, setReachChosen] = useState(false)
   const canLocate = typeof navigator !== 'undefined' && 'geolocation' in navigator
   const shown = useMemo(() => {
     const q = foldText(query.trim())
@@ -40,7 +50,7 @@ export function CitySheet({
   }, [cities, query])
 
   const pick = (city: Home) => {
-    onHome(city)
+    onHome(city, { keepReach: reachChosen })
     onClose()
   }
 
@@ -94,7 +104,10 @@ export function CitySheet({
               type="button"
               role="radio"
               aria-checked={on}
-              onClick={() => onRadius(o.km)}
+              onClick={() => {
+                setReachChosen(true)
+                onRadius(o.km)
+              }}
               className={cn(
                 'h-10 whitespace-nowrap rounded-full border-[1.5px] px-1 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 on ? 'border-foreground bg-foreground text-ground' : 'border-border',
@@ -105,6 +118,17 @@ export function CitySheet({
           )
         })}
       </div>
+
+      {counted && home && (
+        <div className="flex flex-col gap-1.5" data-testid="community-count-me">
+          <ListPanel>
+            <SwitchRow label="Count me on the map" on={counted.on} onChange={counted.onChange} testId="community-count-me-switch" />
+          </ListPanel>
+          <p className="text-sm leading-normal">
+            Adds one to the readers on {counted.examName} in {home.label.split(',')[0]}. No one sees who: a city shows from five readers up.
+          </p>
+        </div>
+      )}
 
       {shown.length > 0 ? (
         <ListPanel>

@@ -59,7 +59,7 @@ export interface ExamPageInput {
   /** File name without `.md`. */
   name: string
   markdown: string
-  /** Readings the newest syllabus edition dropped, which the page keeps for the record. */
+  /** Readings the syllabus has retired (`retiredReadings`), which the page keeps for the record. */
   dropped?: readonly string[]
 }
 
@@ -77,7 +77,7 @@ export interface ConceptPageInput {
   sources: readonly string[]
 }
 
-const LINK_RE = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g
+const LINK_RE = /\[\[([^\]|#]+?)(?:#[^\]|]*?)?(?:\\?\|[^\]]*)?\]\]/g
 
 /** Every wiki-link target in a piece of markdown, as a bare page name, in order. */
 export function linkedNames(md: string): string[] {

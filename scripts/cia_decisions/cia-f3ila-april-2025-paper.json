@@ -1,0 +1,112 @@
+{
+ "1": {
+  "topic": "Risk Measure",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Measure",
+   "Concepts/Correlation",
+   "Concepts/Risk Appetite",
+   "Concepts/Concentration Risk",
+   "Concepts/Asset Allocation"
+  ]
+ },
+ "2": {
+  "topic": "Climate Risk",
+  "learning_objective": "Stress and scenario testing",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Climate Risk",
+   "Concepts/Physical Risk",
+   "Concepts/Transition Risk",
+   "Concepts/Scenario Analysis",
+   "Concepts/Stress Testing"
+  ]
+ },
+ "3": {
+  "topic": "Risk Capital",
+  "learning_objective": "Capital management",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Capital",
+   "Concepts/Economic Capital",
+   "Concepts/Risk-Adjusted Performance"
+  ]
+ },
+ "4": {
+  "topic": "Risk Measure",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Measure",
+   "Concepts/Risk Capital",
+   "Concepts/Economic Capital",
+   "Concepts/Risk-Adjusted Performance"
+  ]
+ },
+ "5": {
+  "topic": "Extreme Value Theory",
+  "learning_objective": "Economic capital modelling and aggregation of risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Extreme Value Theory",
+   "Concepts/Economic Capital",
+   "Concepts/Risk Measure",
+   "Concepts/Parameter Risk"
+  ]
+ },
+ "6": {
+  "topic": "Performance Measurement",
+  "learning_objective": "Asset/liability management",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Performance Measurement",
+   "Concepts/Asset-Liability Management",
+   "Concepts/Asset Allocation"
+  ]
+ },
+ "7": {
+  "topic": "Asset-Liability Management",
+  "learning_objective": "Asset/liability management",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Asset-Liability Management",
+   "Concepts/Asset Allocation",
+   "Concepts/Risk Appetite"
+  ]
+ },
+ "8": {
+  "topic": "Risk Identification",
+  "learning_objective": "ERM concept, framework, and process",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Risk Identification",
+   "Concepts/Risk Assessment",
+   "Concepts/Risk Mitigation",
+   "Concepts/Risk Profile",
+   "Concepts/Lapse"
+  ]
+ },
+ "9": {
+  "topic": "Credit Risk",
+  "learning_objective": "Risk categories and risk identification",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Credit Risk",
+   "Concepts/Counterparty Risk",
+   "Concepts/Market Risk",
+   "Concepts/Risk Mitigation",
+   "Concepts/Risk Measure"
+  ]
+ },
+ "10": {
+  "topic": "Copula",
+  "learning_objective": "Economic capital modelling and aggregation of risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Copula",
+   "Concepts/Risk Measure",
+   "Concepts/Risk Tolerance"
+  ]
+ }
+}

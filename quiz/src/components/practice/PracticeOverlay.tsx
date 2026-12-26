@@ -1,26 +1,53 @@
-// A concept's questions, over the page the reader is on
-// (stores/practiceOverlay.ts): a search field, the filters with Concepts
-// ticked on the concept, a box on each question to pick it, and the button
+// Questions to practise, over the page the reader is on
+// (stores/practiceOverlay.ts): a search field, the filters starting on the
+// exam and concepts the Practice button was for, a box on each question to pick it, and the button
 // that starts a quiz on the picked ones or on so many drawn at random. The
 // list is Practice's search panel (PracticeSearchPanel).
 
-import { useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import PracticeSearchPanel from '@/components/practice/PracticeSearchPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { handleResultKeys } from '@/components/search/resultKeys'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useScopedQuestions } from '@/hooks/useAllQuestions'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { conceptLabel, type QuestionFacet } from '@/lib/questionFilters'
+import type { PracticeTarget } from '@/stores/practiceOverlay'
 
-const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting']
+const FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'source', 'exam', 'sitting', 'attempt']
+/** A past paper's questions are one exam's and one sitting's, so those filters have nothing to choose. */
+const PAPER_FACETS: readonly QuestionFacet[] = ['concept', 'difficulty', 'type', 'attempt']
 
-export default function PracticeOverlay({ concept, onClose }: { concept: string; onClose: () => void }) {
-  const { questions, error } = useAllQuestions()
+export default function PracticeOverlay({ target, onClose }: { target: PracticeTarget; onClose: () => void }) {
+  const { questionIds, exam } = target
+  const starting = useMemo(() => new Set(target.concepts.map(conceptLabel)), [target.concepts])
+  // It opens on the banks the button was for: a paper's, an exam's, or those of
+  // the exams that test a concept. Every bank is several megabytes, so the rest
+  // come only once the reader's filters look past that.
+  const [widened, setWidened] = useState(false)
+  const near = useScopedQuestions(
+    questionIds ? { ids: questionIds } : exam ? { exam } : { concept: target.concepts[0] },
+  )
+  const whole = useScopedQuestions(widened ? 'all' : null)
+  const { questions, error } = whole.questions.length > 0 ? whole : near
+  const onFacets = useCallback((facets: Record<string, string[]>) => {
+    if (questionIds) return
+    const past = exam
+      ? facets.exam.length !== 1 || facets.exam[0] !== exam
+      : facets.concept.length === 0 || facets.concept.some(c => !starting.has(c))
+    if (past) setWidened(true)
+  }, [questionIds, exam, starting])
+  const listed = useMemo(() => {
+    if (!questionIds) return questions
+    const byId = new Map(questions.map(q => [q.id, q]))
+    return questionIds.flatMap(id => byId.get(id) ?? [])
+  }, [questions, questionIds])
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
-  const [facets] = useState(() => ({ concept: [conceptLabel(concept)] }))
-  const label = conceptLabel(concept)
+  const [facets] = useState(() => ({
+    concept: [...new Set(target.concepts.map(conceptLabel))],
+    exam: target.exam ? [target.exam] : [],
+  }))
 
   return (
     <Popup
@@ -31,7 +58,9 @@ export default function PracticeOverlay({ concept, onClose }: { concept: string;
     >
       <div data-testid="practice-overlay" className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)] sm:pb-0" onKeyDown={e => handleResultKeys(e, inputRef.current)}>
         <div className="flex shrink-0 items-center gap-2 px-5 pt-1 sm:pt-5">
-          <PopupTitle id="practice-overlay-title" className="min-w-0 flex-1 truncate">Practice {label}</PopupTitle>
+          <PopupTitle id="practice-overlay-title" className="min-w-0 flex-1 truncate">
+            {questionIds ? `${target.title} questions` : `Practice ${target.title}`}
+          </PopupTitle>
           <button
             type="button"
             aria-label="Close"
@@ -62,9 +91,11 @@ export default function PracticeOverlay({ concept, onClose }: { concept: string;
           <PracticeSearchPanel
             query={query}
             exam=""
-            questions={questions}
+            practise={target.practise}
+            questions={listed}
             initialFacets={facets}
-            facetsShown={FACETS}
+            onFacets={onFacets}
+            facetsShown={questionIds ? PAPER_FACETS : FACETS}
             onStart={() => {
               // Started from over a quiz, the address stays /quiz, so neither
               // this nor the reader under it is closed by the page change.

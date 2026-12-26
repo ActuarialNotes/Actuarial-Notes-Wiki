@@ -9,6 +9,7 @@ import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
+import { playSound } from '@/lib/soundEngine'
 import { ANY_EXAM, MATCH_ROUNDS, compatible } from '@/lib/battleLobby'
 import { MatchmakingSession, type LobbySnapshot } from '@/lib/battleMatchmaking'
 import { lobbyOwnerKey, waitedClock } from '@/lib/battleQueue'
@@ -118,6 +119,18 @@ export function DeckLobby({
   const elsewhere = me ? others.filter(o => !compatible(me, o)) : []
   const popupOpen = useConceptPopup(s => s.open)
 
+  // Someone walking into the lobby: a chair pulled up to the table. Those
+  // already there when this screen opens are the room as found, and silent.
+  const seen = useRef<Set<string> | null>(null)
+  const arrivals = others.map(o => o.id).join('|')
+  useEffect(() => {
+    if (!snapshot || connecting) return
+    const ids = arrivals ? arrivals.split('|') : []
+    const before = seen.current
+    if (before && ids.some(id => !before.has(id))) playSound('chairUp')
+    seen.current = new Set(ids)
+  }, [arrivals, connecting, snapshot])
+
   return (
     <div
       className="flex min-h-[calc(100dvh-3.5rem)] flex-col pb-7 pt-3 lg:min-h-screen"
@@ -211,7 +224,7 @@ export function DeckLobby({
 
       {trouble && (
         <p className="mt-4 flex items-center gap-2 px-6 text-sm text-amber-400">
-          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the lobby — retrying…
+          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the lobby. Retrying…
         </p>
       )}
 

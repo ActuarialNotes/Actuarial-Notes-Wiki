@@ -15,6 +15,7 @@ import type { ReactNode } from 'react'
 import { Hammer } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ListRow } from '@/components/ui/ListPanel'
+import { BetaMark } from '@/components/BetaMark'
 import { EXAM_STATUS_LABEL, type ExamStatus } from '@/lib/examStatus'
 
 export function ExamRow({
@@ -64,9 +65,9 @@ export function ExamRow({
 }
 
 /**
- * The material's status, as a tag beside the exam's name: an outlined word, as
- * the exam switcher draws it, and dashed for In Development, the "nothing here
- * yet" material. A finished exam (P, FM) carries none.
+ * The material's status, as a tag beside the exam's name: Beta is the one B
+ * mark (`BetaMark`), In Development a dashed word, the "nothing here yet"
+ * material. A finished exam (P, FM) carries none.
  */
 function ExamStatusTag({ status }: { status: ExamStatus }) {
   const label = EXAM_STATUS_LABEL[status]
@@ -77,9 +78,7 @@ function ExamStatusTag({ status }: { status: ExamStatus }) {
       {label}
     </span>
   ) : (
-    <span className="inline-flex shrink-0 items-center rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-[13px] font-bold">
-      {label}
-    </span>
+    <BetaMark />
   )
 }
 

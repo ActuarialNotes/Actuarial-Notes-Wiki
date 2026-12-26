@@ -27,17 +27,20 @@ import type { Question } from './parser'
 //    P4) — the first Exam P set by a list, everything since by an `-an-` id.
 //    `questionPublisher.test.ts` holds both to the vault.
 
-export type QuestionPublisher = ExamBody | 'Actuarial Notes'
+/** The examining bodies whose papers are in the bank: the SOA, the CAS and the CIA. */
+export type PaperBody = ExamBody | 'CIA'
+
+export type QuestionPublisher = PaperBody | 'Actuarial Notes'
 
 /** The order the Source filter lists publishers in: up the ladder, then the vault's own. */
-export const PUBLISHER_ORDER: readonly QuestionPublisher[] = ['SOA', 'CAS', 'Actuarial Notes']
+export const PUBLISHER_ORDER: readonly QuestionPublisher[] = ['SOA', 'CAS', 'CIA', 'Actuarial Notes']
 
 /**
  * The body that sets each exam with a question bank, by progress key — the
  * `body` column of `scripts/exam_catalog.json`, which `examCatalog.test.ts`
  * holds this to.
  */
-export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
+export const EXAM_BODIES: Readonly<Record<string, PaperBody>> = {
   'P': 'SOA',
   'FM': 'SOA',
   'FAM': 'SOA',
@@ -52,10 +55,48 @@ export const EXAM_BODIES: Readonly<Record<string, ExamBody>> = {
   'CAS-RM': 'CAS',
   'CAS-IA': 'CAS',
   'CAS-5': 'CAS',
+  'CAS-PCPA': 'CAS',
   'CAS-6': 'CAS',
   'CAS-7': 'CAS',
   'CAS-8': 'CAS',
   'CAS-9': 'CAS',
+  'CIA-F1PC': 'CIA',
+  'CIA-F2PC': 'CIA',
+  'CIA-F3PC': 'CIA',
+  'CIA-F1FIE': 'CIA',
+  'CIA-F2FIE': 'CIA',
+  'CIA-F3FIE': 'CIA',
+  'CIA-F1GB': 'CIA',
+  'CIA-F2GB': 'CIA',
+  'CIA-F3GB': 'CIA',
+  'CIA-F1ILA': 'CIA',
+  'CIA-F2ILA': 'CIA',
+  'CIA-F3ILA': 'CIA',
+  'CIA-F1RET': 'CIA',
+  'CIA-F2RET': 'CIA',
+  'CIA-F3RET': 'CIA',
+  'CIA-ACIA-CAPSTONE': 'CIA',
+  'FSA-CFE101': 'SOA',
+  'FSA-CFE201': 'SOA',
+  'FSA-CP311': 'SOA',
+  'FSA-CP312': 'SOA',
+  'FSA-CP321': 'SOA',
+  'FSA-CP341': 'SOA',
+  'FSA-CP351': 'SOA',
+  'FSA-GH101': 'SOA',
+  'FSA-GH201': 'SOA',
+  'FSA-GH301': 'SOA',
+  'FSA-GI101': 'SOA',
+  'FSA-GI201': 'SOA',
+  'FSA-GI301': 'SOA',
+  'FSA-GI302': 'SOA',
+  'FSA-ILA101': 'SOA',
+  'FSA-ILA201': 'SOA',
+  'FSA-INV101': 'SOA',
+  'FSA-INV201': 'SOA',
+  'FSA-RET101': 'SOA',
+  'FSA-RET201': 'SOA',
+  'FSA-RET301': 'SOA',
 }
 
 /**
@@ -84,6 +125,8 @@ export function questionPublisher(
 ): QuestionPublisher | null {
   if (isVaultQuestionId(q.id)) return 'Actuarial Notes'
   const paperExam = q.originally_exam?.trim() || q.exam
-  const examId = EXAM_LABEL_TO_ID[paperExam]
+  // An exam the SOA has retired (GIRR, ILA LAM) has no key of its own: its
+  // questions are in the bank of the course that replaced it, the same body's.
+  const examId = EXAM_LABEL_TO_ID[paperExam] ?? EXAM_LABEL_TO_ID[q.exam]
   return (examId && EXAM_BODIES[examId]) || null
 }

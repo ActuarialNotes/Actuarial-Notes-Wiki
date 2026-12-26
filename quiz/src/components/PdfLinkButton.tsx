@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { SoundEvent } from '@/lib/soundConfig'
 import { opensInReader } from '@/lib/examPdf'
 import { openPdfReader, type PdfReaderDoc } from '@/hooks/usePdfReader'
 import { GROUP_ACTION_ROW, RowChevron, RowTile } from '@/components/ui/infoRows'
@@ -72,10 +74,22 @@ interface PdfLinkButtonProps {
    */
   shortLabel?: string
   /**
+   * What a `row` draws in place of its label, when the row says more than the
+   * document's name — the Question info sheet's **Source** row, whose words
+   * are where the question came from and whose tap opens that paper.
+   */
+  rowText?: ReactNode
+  /**
    * `row` draws it as a row of an info popup's grouped list (`InfoSheet`): a
    * small tile, the label, "PDF" and a chevron, the row's full width.
    */
   variant?: 'button' | 'row'
+  /**
+   * The press's own cue, standing for the reader's arrival too (an exam's
+   * syllabus is a binder snapped open, `binderOpen`). Left out, the press
+   * clicks and the reader slides in with `open`.
+   */
+  sound?: SoundEvent
 }
 
 /** An unmodified left click — what the aria-label is written for. */
@@ -110,6 +124,8 @@ export function PdfLinkButton({
   className,
   shortLabel,
   variant = 'button',
+  rowText,
+  sound,
 }: PdfLinkButtonProps) {
   // Whether *a* plain click would open here, for the label a screen reader
   // hears. The click itself re-decides with the modifiers it actually carries.
@@ -120,6 +136,8 @@ export function PdfLinkButton({
       target="_blank"
       rel="noreferrer"
       title={tooltip}
+      data-sound={sound}
+      data-sound-covers={sound ? '' : undefined}
       aria-label={ariaLabel ?? (readsHere ? `View ${label} (PDF)` : `Open ${label} (PDF)`)}
       onClick={e => {
         if (!opensInReader(url, e, linkOnly)) return
@@ -133,8 +151,8 @@ export function PdfLinkButton({
     >
       {variant === 'row' ? (
         <>
-          <RowTile><Icon className="h-3.5 w-3.5" /></RowTile>
-          <span className="min-w-0 flex-1">{shortLabel ?? label}</span>
+          <RowTile><Icon /></RowTile>
+          <span className="min-w-0 flex-1">{rowText ?? shortLabel ?? label}</span>
           {chip && <span className="shrink-0 text-xs text-muted-foreground">PDF</span>}
           <RowChevron />
         </>

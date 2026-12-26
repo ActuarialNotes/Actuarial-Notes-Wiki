@@ -1,0 +1,54 @@
+---
+id: "capstone-an-104"
+exam: "Exam ACIA-CAPSTONE"
+topic: "Current Value"
+learning_objective: "A2. Financial mathematics"
+difficulty: easy
+type: multiple-choice
+bloom: apply
+wiki_link:
+  - Concepts/Current+Value
+  - Concepts/Time+Value+of+Money+Equations
+answer: "B"
+points: 2
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
+  content_hash: sha256:6e1de384323f3676602e124ef31d66aed990fbac8f9f42a4894bbebc3c375e6d
+  sources:
+    - "SOA, Exam FM Sample Solutions (October 2018), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/questions/exam-acia-capstone/capstone-an-104.md
+---
+
+An investor receives \$200 at time 1 and \$300 at time 3, and pays \$400 at time 6. Time is in years and the annual effective interest rate is 5%.
+
+Calculate the current value of these cash flows at time 4.
+
+- A) \$100.00
+- B) \$183.71
+- C) \$151.14
+- D) \$202.54
+- E) \$105.53
+
+## Explanation
+
+The current value at time 4 accumulates the earlier cash flows and discounts the later one:
+
+$$
+200(1.05)^3 + 300(1.05) - \frac{400}{1.05^2} = 231.53 + 315.00 - 362.81 = 183.71
+$$
+
+The answer is **B**.
+
+**Why not the others**
+
+- **A** adds the amounts and ignores interest.
+- **C** is the present value at time 0, not the value at time 4.
+- **D** is the accumulated value at time 6.
+- **E** accumulates the two receipts correctly but multiplies the payment by ${}1.05^2$ instead of dividing by it.
+
+Source: Society of Actuaries, [*Exam FM Sample Solutions*](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) (2018), solutions 6 and 36, on equations of value.

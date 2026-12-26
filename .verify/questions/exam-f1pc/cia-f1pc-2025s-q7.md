@@ -1,0 +1,48 @@
+---
+target: questions/exam-f1pc/cia-f1pc-2025s-q7.md
+created: 2026-12-13
+---
+
+## [C-001] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate
+- run_id: 2026-12-13T21:23Z/61bb
+- date: 2026-12-13
+- status_set: in_review
+- checks_run: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py
+- sources_checked: CIA Exam F1PC Spring 2025 paper, Q7, pp. 11-13, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC Spring 2025 sample solutions, Q7, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC Spring 2025 answer workbook, Q7 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx; CIA Exam F1PC Spring 2025 sample solutions workbook, Q7 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
+- note: Transcription checked against the CIA's own files: stem diffed both ways against the booklet's English pages and the answer workbook's tabs (verify_paper.py); published answers compared line by line with the sample solutions PDF and workbook; calculation solutions recomputed from the question's tables by scripts/cia_solve.py. The file also carries Actuarial Notes' additions (English translations, notes on errors in the published answers, or solutions to parts the CIA left unanswered), labelled in the file as not yet checked by a person; the status stays in_review until a person reviews them.
+
+## [F-001] The extra growth over the retention is left out
+- entry_type: finding
+- author: agent:validate-chk-pc-cia
+- run_id: 2026-12-23T23:21Z/5bb8
+- date: 2026-12-23
+- severity: minor
+- status: open
+- locus: Part d, explanation
+- claim: The claims that were already over the threshold, which will increase by 10%, make the total increase a little over 10%.
+- evidence: From the question's claims, losses over the retention go from 289,373.11 to 323,366.87 with the 10% trend, a rise of 11.7%, because the retention doesn't move: the part of an existing claim above the retention grows faster than the claim itself.
+- proposed_action: Keep the participant's words and list this under "Errors in this answer".
+- applied: false
+- fingerprint: a6dda3ae747f
+
+## [C-002] Validation pass — in_review
+- entry_type: comment
+- author: agent:validate-chk-pc-cia
+- run_id: 2026-12-23T23:21Z/5bb8
+- date: 2026-12-23
+- status_set: in_review
+- checks_run: questions, points, tables and figures compared with the paper and answer workbook; answers compared with the sample solutions and their workbook; every calculation redone in code; objective and concept tags read against the CIA's syllabus; English translation read against the French; error notes and Actuarial Notes' own solutions recomputed or read against their sources
+- sources_checked: CIA Exam F1PC June 2025 paper, Q7, pp. 11-13, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC June 2025 sample solutions, Q7, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC June 2025 sample solutions workbook, Q7 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-pc-cia2
+- run_id: 2026-12-24T00:19Z/602c
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: second agent's check of the text Actuarial Notes wrote: calculated solutions reproduced in code from the question's tables. The CIA's own text, figures and tags were checked in the pass before this one.
+- sources_checked: CIA Exam F1PC June 2025 paper, Q7, pp. 11-13, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf; CIA Exam F1PC June 2025 sample solutions, Q7, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf; CIA Exam F1PC June 2025 sample solutions workbook, Q7 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx
+- note: A second agent, which did not write this text, has checked it, which is enough to verify it (maintainer's decision, 24 Dec 2026). No person has read it yet, so its label stays.

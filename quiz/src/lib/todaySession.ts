@@ -279,6 +279,28 @@ export interface StoredSession {
    * Done though some of it is still wrong.
    */
   wrapped?: boolean
+  /** What was got right before the session was built (`SessionCredit`). */
+  credit?: SessionCredit
+}
+
+/**
+ * Work done on the exam today before its session was built: a reader who
+ * practices an exam and then adds it has already done some of the day. It takes
+ * the place of that much of the session, whatever the session would have asked.
+ */
+export interface SessionCredit {
+  /** Concepts got right that were New this morning. */
+  learn: string[]
+  /** Concepts got right that had been studied before. */
+  review: string[]
+  /** Questions got right: several can be on one concept. */
+  questions: number
+}
+
+/** How much of a session a credit fills. Nothing without a concept to show for it. */
+function creditSize(credit: SessionCredit | null | undefined): number {
+  const concepts = (credit?.learn.length ?? 0) + (credit?.review.length ?? 0)
+  return concepts === 0 ? 0 : Math.max(concepts, credit?.questions ?? 0)
 }
 
 function unique(names: readonly string[]): string[] {
@@ -387,8 +409,44 @@ export function buildSession(day: string, choice: SessionChoice, minutes: number
   }
 }
 
+/**
+ * `buildSession`, with work done before it was built (`credit`) counted: the
+ * concepts got right fill the session first, already done, and only what is
+ * left of `n` is drawn from the supply.
+ */
+export function buildCreditedSession(
+  day: string, choice: SessionChoice, minutes: number, n: number, supply: SessionSupply, credit: SessionCredit | null,
+): StoredSession {
+  const filled = Math.min(Math.max(0, Math.floor(n)), creditSize(credit))
+  if (!credit || filled === 0) return buildSession(day, choice, minutes, n, supply)
+  const learn = credit.learn.slice(0, filled)
+  const review = credit.review.slice(0, filled - learn.length)
+  const done = new Set([...credit.learn, ...credit.review].map(c => c.toLowerCase()))
+  const open = (names: readonly string[]) => names.filter(c => !done.has(c.toLowerCase()))
+  const rest = buildSession(day, choice, minutes, n - filled, {
+    mistakes: supply.mistakes,
+    learn: open(supply.learn),
+    review: open(supply.review),
+    ...(supply.more ? { more: { learn: open(supply.more.learn), review: open(supply.more.review) } } : {}),
+  })
+  return { ...rest, learn: [...learn, ...rest.learn], review: [...review, ...rest.review], credit }
+}
+
 export function sessionIsEmpty(session: StoredSession): boolean {
   return session.fix.length + session.learn.length + session.review.length === 0
+}
+
+/**
+ * A kept session without the concepts no question can ask, or the session
+ * itself when there are none. Such a concept can never be got right, so it
+ * would hold the day open for good. It gets in when the session was built
+ * while the question bank couldn't be loaded.
+ */
+export function askableSession(session: StoredSession, askable: (name: string) => boolean): StoredSession {
+  const learn = session.learn.filter(askable)
+  const review = session.review.filter(askable)
+  if (learn.length === session.learn.length && review.length === session.review.length) return session
+  return { ...session, learn, review }
 }
 
 export function sessionFromStored(raw: unknown): StoredSession | null {
@@ -405,6 +463,10 @@ export function sessionFromStored(raw: unknown): StoredSession | null {
   if (typeof v.questions === 'number' && v.questions >= 0) out.questions = v.questions
   if (v.unsized === true) out.unsized = true
   if (v.wrapped === true) out.wrapped = true
+  const c = v.credit
+  if (c && typeof c === 'object' && strings(c.learn) && strings(c.review) && typeof c.questions === 'number') {
+    out.credit = { learn: c.learn, review: c.review, questions: c.questions }
+  }
   return out
 }
 
@@ -623,6 +685,24 @@ export function countsSummary(counts: SessionCounts): string {
   return line[0].toUpperCase() + line.slice(1)
 }
 
+/**
+ * "You fixed 1 mistake, learned 1 concept and reviewed 2.": what the session
+ * got done, for the popup that marks it done. Counts what was got right, so a
+ * day wrapped up with misses left says only what was fixed.
+ */
+export function finishedSummary(steps: readonly SessionStep[]): string {
+  const parts: string[] = []
+  for (const step of steps) {
+    if (step.achieved === 0) continue
+    if (step.kind === 'fix') parts.push(`fixed ${plural(step.achieved, 'mistake')}`)
+    else if (step.kind === 'learn') parts.push(`learned ${plural(step.achieved, 'concept')}`)
+    else parts.push(`reviewed ${plural(step.achieved, 'concept')}`)
+  }
+  if (parts.length === 0) return "You worked through today's plan."
+  const line = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
+  return `You ${line}.`
+}
+
 // ── The week ─────────────────────────────────────────────────────────────────
 
 export type WeekDayState = 'studied' | 'today' | 'open'
@@ -786,13 +866,13 @@ export function dayNote(
   /** The day is one the plan keeps free (lib/studyVacation.ts). */
   vacation = false,
 ): string {
-  if (day >= today && paced && vacation) return 'A study vacation day. Nothing is planned for it.'
+  if (day >= today && paced && vacation) return 'You have this day off. It’s in your study vacation.'
   if (day < today) {
     if (practice.answered === 0) return `No practice on ${examName} this day.`
     const q = practice.answered === 1 ? '1 question' : `${practice.answered} questions`
     return `${q} answered, ${practice.correct} right.`
   }
-  return paced ? 'Nothing is planned for this day.' : "This day's session is built when the day comes."
+  return paced ? 'You have nothing planned for this day.' : "You'll get this day's session when the day comes."
 }
 
 /** "This week: three days studied, today not yet". */

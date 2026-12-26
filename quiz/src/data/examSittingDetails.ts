@@ -307,7 +307,7 @@ const CIA_ACIA_PAGE: SittingSource = {
 const CIA_DL = 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php'
 const CIA_TRACK_SYLLABI: Record<string, SittingSource> = {
   pc: { label: 'CIA — FCIA syllabus, property and casualty track', url: `${CIA_DL}?p=36231&fid=17019` },
-  ila: { label: 'CIA — FCIA syllabus, individual life and annuities track', url: `${CIA_DL}?p=36227&fid=17011` },
+  ila: { label: 'CIA — FCIA syllabus, individual life and annuities track', url: `${CIA_DL}?p=848063&fid=848064` },
   gb: { label: 'CIA — FCIA syllabus, group benefits track', url: `${CIA_DL}?p=36229&fid=17015` },
   ret: { label: 'CIA — FCIA syllabus, retirement benefits track', url: `${CIA_DL}?p=36233&fid=17023` },
   fie: { label: 'CIA — FCIA syllabus, finance, investments and ERM track', url: `${CIA_DL}?p=36225&fid=17007` },
@@ -427,19 +427,19 @@ const GUIDE_ABOUT: Record<string, ExamAbout> = {
   'pa-1': {
     facts: [{ label: 'Length', value: '3.5 hours, no scheduled break' }, { label: 'Format', value: 'Written responses to tasks on a business problem, in Microsoft Word' }],
     source: { label: 'SOA — Exam PA', url: `${SOA_EXAM}edu-exam-pa-detail/` },
-    factSources: [{ label: 'SOA — Exam PA syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf' }],
+    factSources: [{ label: 'SOA — Exam PA syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf' }],
     noSittings: SOA_NO_SITTINGS,
   },
   'altam-1': {
     facts: [{ label: 'Length', value: '3 hours' }, { label: 'Questions', value: 'Six questions, 60 points; one in an Excel workbook' }, { label: 'Delivery', value: 'Prometric test centre' }],
     source: { label: 'SOA — Exam ALTAM', url: `${SOA_EXAM}edu-exam-altam/` },
-    factSources: [{ label: 'SOA — Exam ALTAM syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf' }],
+    factSources: [{ label: 'SOA — Exam ALTAM syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf' }],
     noSittings: SOA_NO_SITTINGS,
   },
   'astam-1': {
     facts: [{ label: 'Length', value: '3 hours' }, { label: 'Questions', value: 'Six questions, 60 points; one in an Excel workbook' }, { label: 'Delivery', value: 'Prometric test centre' }],
     source: { label: 'SOA — Exam ASTAM', url: `${SOA_EXAM}edu-exam-astam/` },
-    factSources: [{ label: 'SOA — Exam ASTAM syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf' }],
+    factSources: [{ label: 'SOA — Exam ASTAM syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf' }],
     noSittings: SOA_NO_SITTINGS,
   },
   'atpa-1': {
@@ -523,7 +523,7 @@ const GUIDE_ABOUT: Record<string, ExamAbout> = {
   'gi-201': {
     facts: [],
     source: { label: 'SOA — GI 201', url: `${SOA_EXAM}fsa2025/gi-201/` },
-    factSources: [{ label: 'SOA — GI 201 syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf' }],
+    factSources: [{ label: 'SOA — GI 201 syllabus', url: 'https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf' }],
     noSittings: SOA_NO_SITTINGS,
   },
   'gi-301': {

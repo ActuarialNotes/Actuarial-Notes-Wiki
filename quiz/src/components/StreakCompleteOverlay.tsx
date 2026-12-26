@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Popup } from '@/components/ui/Popup'
 import { useProgress } from '@/hooks/useProgress'
 import { useSoundOnMount } from '@/hooks/useSoundEffects'
+import { playSound } from '@/lib/soundEngine'
 import { localDayKey } from '@/lib/streak'
 import { dayTitle, weekOf } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
@@ -19,6 +20,8 @@ import {
 // in flight for signed-in users when /review mounts) before we give up and hand
 // off to the quest overlay, so a slow/failed streak write can never block it.
 const SETTLE_TIMEOUT_MS = 4000
+/** How long `freezeUsed` waits for the match (`streak`) to catch. */
+const FREEZE_CUE_DELAY_MS = 700
 
 /**
  * The popup shown right after a quiz whose correct answer(s) extended today's
@@ -46,6 +49,14 @@ export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }
   // The flame catching. Keyed to the streak arriving, not to mount: the
   // overlay mounts on every /review visit and usually has nothing to show.
   useSoundOnMount('streak', streak !== null)
+  // A freeze spent on a missed day: the paperweight set on it, once the match
+  // has caught.
+  const [froze, setFroze] = useState(() => !!initial?.increased && !!initial.froze)
+  useEffect(() => {
+    if (streak === null || !froze) return
+    const id = window.setTimeout(() => playSound('freezeUsed'), FREEZE_CUE_DELAY_MS)
+    return () => window.clearTimeout(id)
+  }, [streak, froze])
 
   // Fire onResolved exactly once, when we transition into the resolved state.
   const onResolvedRef = useRef(onResolved)
@@ -60,8 +71,11 @@ export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }
   useEffect(() => {
     if (streak !== null || resolved) return
     const onCelebration = (e: Event) => {
-      const detail = (e as CustomEvent<{ increased: boolean; streak: number }>).detail
-      if (detail?.increased) setStreak(detail.streak)
+      const detail = (e as CustomEvent<{ increased: boolean; streak: number; froze?: boolean }>).detail
+      if (detail?.increased) {
+        setFroze(!!detail.froze)
+        setStreak(detail.streak)
+      }
       else setResolved(true)
     }
     window.addEventListener(STREAK_CELEBRATION_EVENT, onCelebration)

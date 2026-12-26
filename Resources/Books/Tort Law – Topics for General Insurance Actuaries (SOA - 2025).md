@@ -11,7 +11,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ca619b6d5d43e6ff5ca5df2e0df8ccbff1d64fda13a24e41c5d8c62868a734de
+  content_hash: sha256:444ca98edab8202149436b846c52fd732dc53519d293a17a6989aff7867f74a9
   sources: []
   open_findings: 0
   open_critical: 0
@@ -20,9 +20,6 @@ verification:
 ![[Tort Law – Topics for General Insurance Actuaries (SOA - 2025) - Cover.svg]]
 
 A Society of Actuaries study note, revised May 2025, on tort law for general insurance actuaries. Torts are civil wrongs, and tort law compensates a not-at-fault claimant and makes the at-fault defendant financially responsible; the note presents an overview of tort cost trends, tort reform, and mass torts and toxic torts.
-
-> [!info] On the syllabus
-> - [[Exam GI-201 (SOA)|Exam GI-201]] — outcomes 3b-d and 3i; sections 1-5, excluding 5.1 and 5.5; of the table in 5.4 (pp. 35-37), candidates are only expected to be familiar with the cases BMW of North America v. Gore and State Farm Mutual Auto. v. Campbell
 
 ## 1 Introduction
 

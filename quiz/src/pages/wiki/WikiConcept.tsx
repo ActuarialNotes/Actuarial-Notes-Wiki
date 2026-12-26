@@ -8,7 +8,7 @@
 // is being read for is `?from=`, else the first exam, in ladder order, whose
 // syllabus names it.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Headphones, Loader2 } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
@@ -19,16 +19,22 @@ import { findSyllabiForConcept } from '@/lib/conceptMatch'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
+import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { ListenView } from '@/components/wiki/ListenView'
+import { unlockListen } from '@/lib/listenUnlock'
 import { LevelSquare } from '@/components/LevelSquare'
-import { ConceptLevelButton, useConceptLevel } from '@/components/learn/ConceptLevelButton'
+import { ConceptLevelButton } from '@/components/learn/ConceptLevelButton'
+import { useConceptLevel } from '@/hooks/useConceptStanding'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
+import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
-import { useActionBarHeight } from '@/hooks/useActionBarHeight'
-import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
+import { StickyFoot } from '@/components/ui/StickyFoot'
+import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
+import { markConceptReturn, sessionStore } from '@/lib/conceptReturn'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { nextInObjective, parseExamPage, type ObjectivePill } from '@/lib/examPage'
 import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
@@ -144,7 +150,20 @@ export default function WikiConcept() {
   }, [pageRefs, fromExam, setExamId, setPageRefs, setGround])
 
   // Back to the page the reader came from; from outside the app, up to the exam.
-  const back = useBack({ to: guideRoute, label: guide?.label ?? 'Study Guides' })
+  // Going back to an exam's study guide puts this concept back in the reader
+  // over it, its pill scrolled to and lit (lib/conceptReturn.ts).
+  const trailBack = useBack({ to: guideRoute, label: guide?.label ?? 'Study Guides' })
+  const back = useMemo<Back>(() => {
+    const mark = () => markConceptReturn(sessionStore(), trailBack.to, conceptName)
+    return {
+      ...trailBack,
+      go: () => { mark(); trailBack.go() },
+      onLinkClick: e => {
+        if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) mark()
+        trailBack.onLinkClick(e)
+      },
+    }
+  }, [trailBack, conceptName])
   // On a phone it stands in the top row; on a wide screen, above the title.
   useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
 
@@ -152,12 +171,18 @@ export default function WikiConcept() {
   const questionCount = useConceptQuestionCount(status === 'ready' ? conceptName : null)
   // How often the past papers tested it and what the examiners said: a row of More.
   const pastPapers = usePastPapers(status === 'ready' ? conceptName : null, guide?.syllabus.fileName)
-  const footRef = useRef<HTMLDivElement>(null)
+  // Fact Check on the page: the article's text marked by its record, the strip
+  // held above the fixed foot (components/wiki/FactCheckLayer.tsx).
+  const factCheck = useFactCheckLayer({
+    content: FACT_CHECK_UI_ENABLED ? content : null,
+    contentPath: `Concepts/${conceptName}.md`,
+    contentName: conceptName,
+    className: 'sticky mt-4 border-t bottom-[var(--action-bar-height,0px)] bg-[hsl(var(--ground))]',
+  })
   const hasFoot = !!questionCount
-  useActionBarHeight(footRef, hasFoot)
 
   return (
-    <div className="flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
+    <div className="calculator-page flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
       <div className="-mx-2 -mt-3 flex items-center gap-1">
         <Link
           to={back.to}
@@ -176,12 +201,14 @@ export default function WikiConcept() {
             <ConceptMoreButton
               entry={conceptEntry}
               content={content}
+              factCheckInPage
               rows={close => (
                 <>
-                  <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { setListen(v => !v); close() }}>
+                  <MoreRow icon={<Headphones />} pressed={listen} onClick={() => { if (!listen) unlockListen(); setListen(v => !v); close() }}>
                     {listen ? 'Stop listening' : 'Listen'}
                   </MoreRow>
                   {pastPapers.row(close)}
+                  <SpotlightRows />
                 </>
               )}
             />
@@ -221,16 +248,21 @@ export default function WikiConcept() {
       {content !== null && (
         <div className="mt-4">
           {listen ? (
-            <ListenView markdown={content} recordingFor={conceptName} />
+            <ListenView markdown={content} recordingFor={conceptName} spotlight />
           ) : (
-            <WikiArticle
-              markdown={content}
-              sourcePath={`Concepts/${conceptName}.md`}
-              // Section headings pin just under the floating search bar.
-              stickyHeadings
-              onWikiLink={standalonePage.onWikiLink}
-              className="[--sticky-heading-bg:hsl(var(--ground))] [--sticky-heading-top:var(--floating-search-height,0px)]"
-            />
+            <div data-fact-check-page={`Concepts/${conceptName}.md`}>
+              <WikiArticle
+                markdown={content}
+                sourcePath={`Concepts/${conceptName}.md`}
+                // Section headings pin just under the floating search bar.
+                stickyHeadings
+                onWikiLink={standalonePage.onWikiLink}
+                className="[--sticky-heading-bg:hsl(var(--ground))] [--sticky-heading-top:var(--floating-search-height,0px)]"
+                factCheckMarks={factCheck.marks}
+                spotlight
+              />
+              {factCheck.strip}
+            </div>
           )}
         </div>
       )}
@@ -238,10 +270,7 @@ export default function WikiConcept() {
       {content !== null && next && guide && <NextConcept objective={next.objective} next={next.next} from={guide.id} />}
 
       {hasFoot && (
-        <div
-          ref={footRef}
-          className="sticky bottom-0 z-30 -mx-4 -mb-8 mt-6 border-t border-border bg-ground px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:mx-0 sm:px-0"
-        >
+        <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none">
           <PracticeButton
             to={conceptPracticeUrl(conceptName)}
             concept={conceptName}
@@ -249,7 +278,7 @@ export default function WikiConcept() {
           >
             Practice
           </PracticeButton>
-        </div>
+        </StickyFoot>
       )}
     </div>
   )

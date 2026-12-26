@@ -4,7 +4,7 @@ import { TRACKS } from '../data/tracks'
 import {
   addExamBody, addExamSections, addressFocus, browserExamsToMerge, daysAwayLabel, daysLeftLabel, daysUntil,
   focusOnLoad, isUsableExamDate, nearestSittingExam, offeredSittings, parseBrowserExams, parseStoredFocus,
-  passedExams, readerExams, variantForBankLabel, groupRegionalExams, regionLabel, resolveFocus, switchDestination, switcherRows, variantForPage, type ExamPage,
+  passedExams, readerExams, variantForBankLabel, groupRegionalExams, regionLabel, resolveFocus, seriesRuns, switchDestination, switcherRows, variantForPage, type ExamPage,
 } from './examFocus'
 
 const page = (examId: string, examLabel = `Exam ${examId}`, examTopic = 'Topic'): ExamPage =>
@@ -221,7 +221,7 @@ describe('Add an exam', () => {
   const name = (p: ExamPage) => p.examLabel
   const pages: ExamPage[] = [
     page('P-1'), page('FM-2'), page('FAM'), page('SRM'), page('PA'), page('MAS-I'), page('5'),
-    page('6C'), page('6U'), page('GH-101'), page('F1PC'),
+    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'), page('F3BNK'),
   ]
 
   it('lists a body\'s studiable exams by credential and folds the ones in development', () => {
@@ -232,8 +232,21 @@ describe('Add an exam', () => {
     expect(asa.rows[1].passed).toBe(true)
     expect(asa.development).toEqual([])
     const fsa = sections.find(s => s.track === 'FSA')!
-    expect(fsa.rows).toEqual([])
-    expect(fsa.development.map(r => r.examId)).toEqual(['GH-101'])
+    expect(fsa.rows.map(r => r.examId)).toEqual(['GH-101'])
+    expect(fsa.development.map(r => r.examId)).toEqual(['DMAC'])
+  })
+
+  it('names the series a fellowship exam belongs to, and none for an associateship\'s', () => {
+    const fsaPages = ['P-1', 'CP-311', 'CP-312', 'CFE-101', 'CFE-201', 'GH-101'].map(id => page(id))
+    const sections = addExamSections('SOA', TRACKS, fsaPages, {}, {}, name)
+    const runs = (track: string) => seriesRuns(sections.find(s => s.track === track)!.rows, r => r.series)
+      .map(run => [run.series, run.items.map(r => r.examId)])
+    expect(runs('ASA')).toEqual([[null, ['P-1']]])
+    expect(runs('FSA')).toEqual([
+      ['Cross Practice', ['CP-311', 'CP-312']],
+      ['Corporate Finance and ERM', ['CFE-101', 'CFE-201']],
+      ['Group and Health Insurance', ['GH-101']],
+    ])
   })
 
   it('lists an exam once per body, and a regional exam by page', () => {
@@ -243,9 +256,9 @@ describe('Add an exam', () => {
     const acas = sections.find(s => s.track === 'ACAS')!
     expect(acas.rows.map(r => r.examId)).toEqual(expect.arrayContaining(['P-1', 'FM-2', 'MAS-I', '5', '6C']))
     expect(acas.rows.find(r => r.examId === '6C')!.added).toBe(true)
-    const us = acas.development.find(r => r.examId === '6U')!
+    const us = acas.rows.find(r => r.examId === '6U')!
     expect(us.added).toBe(false)
-    expect(us.status).toBe('development')
+    expect(us.status).toBe('beta')
   })
 
   it('draws a regional exam as one row holding every region, where its first studiable region stood', () => {
@@ -275,8 +288,8 @@ describe('Add an exam', () => {
 
   it('shows the CIA\'s own requirements under the CIA', () => {
     const sections = addExamSections('CIA', TRACKS, pages, {}, {}, name)
-    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F1PC'])
-    expect(sections.flatMap(s => s.rows)).toEqual([])
+    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F3BNK'])
+    expect(sections.flatMap(s => s.rows).map(r => r.examId)).toEqual(['F1PC'])
   })
 
   it('opens on the stored body, else the reader\'s track\'s', () => {
@@ -333,6 +346,17 @@ describe('switchDestination', () => {
     expect(switchDestination(at('/practice/quiz', '?topic=Probability'), null)).toEqual({ to: '/practice/quiz', replace: true })
     expect(switchDestination(at('/practice/quiz', '?topic=Exam+5&mode=quiz'), null)).toEqual({ to: '/practice/quiz?mode=quiz', replace: true })
     expect(switchDestination(at('/papers', '?topic=Exam+5'), null)).toEqual({ to: '/papers', replace: true })
+  })
+
+  it('drops a page\'s Exam filter and what belonged to that exam, keeping its other filters', () => {
+    expect(switchDestination(at('/wiki/resources', '?exam=all'), null)).toEqual({ to: '/wiki/resources', replace: true })
+    expect(switchDestination(at('/wiki/resources', '?exam=Exam+7&exam=Exam+8&vintage=Fall+2025&year=2019&q=reserving'), null))
+      .toEqual({ to: '/wiki/resources?year=2019&q=reserving', replace: true })
+    // The exam in focus on an older sitting: the next exam opens on its newest.
+    expect(switchDestination(at('/wiki/resources', '?vintage=Fall+2025'), null)).toEqual({ to: '/wiki/resources', replace: true })
+    expect(switchDestination(at('/store', '?exam=CAS-6&region=6U&aisle=study'), null)).toEqual({ to: '/store?aisle=study', replace: true })
+    expect(switchDestination(at('/practice/history', '?exams=all&span=90'), null)).toEqual({ to: '/practice/history?span=90', replace: true })
+    expect(switchDestination(at('/wiki/resources', '?year=2019'), null)).toBeNull()
   })
 
   it('is null wherever the page follows the focus by itself', () => {

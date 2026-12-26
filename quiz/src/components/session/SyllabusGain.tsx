@@ -2,11 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { GainMark, SyllabusBar } from '@/components/today/TodayTiles'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
-import { syllabusTickMs } from '@/lib/sessionResults'
+import { SYLLABUS_LEAD_IN_MS as LEAD_IN_MS, syllabusTickMs } from '@/lib/sessionResults'
 import { motionAllowed } from '@/lib/viewTransition'
 
 /** A pause after the row comes into view, so the eye lands before the count starts. */
-const LEAD_IN_MS = 300
 
 /**
  * The syllabus on the results screen: how much of it is covered, as one big

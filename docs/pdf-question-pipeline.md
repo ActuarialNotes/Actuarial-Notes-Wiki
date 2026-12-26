@@ -578,6 +578,16 @@ PDF-reading cases when PyMuPDF is absent).
 | `∑VVVVVV(XXii)`, `R12 + R22`, `(…)1/2`, `√22 + 52` | the text layer of a Word equation | flagged in `report.md` and by `question_lint.py`: rebuild the expression from the page image |
 | a question's last part swallows the point chart and the normal table | the final booklet pages (a point-value chart, a normal table) follow the last question with no question marker between them | transcribe the last question into `--prompts`; the chart and table are not part of it |
 
+## The SOA's curated FSA sets
+
+These have a pipeline of their own, since one PDF holds many old exams' questions and another their
+solutions: `fsa_layout.py` (pages into labelled blocks, tables and pictures), `fsa_extract.py`
+(headings, parts, and which block of a solution is the question printed again, the answer or the
+commentary) and `fsa_write.py` (files, pictures, workbook tabs and case study links, from a JSON
+of tags per course). `python3 scripts/fsa_extract.py --help` and `scripts/test_fsa_extract.py` are the
+way in. Read a random sample of the output against the PDF after any change: the courses' sets are
+laid out differently, and a rule that mends one can break another.
+
 ## The rules this pipeline does not bend
 
 - **Transcribed, never constructed.** An answer letter comes from the solutions

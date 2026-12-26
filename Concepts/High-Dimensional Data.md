@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:10d50a2911d5aae991fa9ad96748e7191e6b5038c878ee365aacbe4eb2437df7
+  content_hash: sha256:11eb2c7f262c6dd7550bbf39d57d0fed859c571cfefc11f0e1ae7b65ebec19aa
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, sec.6.4 Considerations in High Dimensions, 6.4.1-6.4.4 (definition p>n and 'p slightly smaller than n'; perfect fit when p >= n; Fig.6.22 n=2 line; Fig.6.23 R2->1, training MSE->0, test MSE up; Cp/AIC/BIC unusable because sigma-hat^2 = 0, adjusted R2 of 1; forward stepwise, ridge, lasso, PCR; tuning crucial; curse of dimensionality; extreme multicollinearity, one of many models, report test-set or CV error) (printed pp.261-267, PDF pp.269-275)"
   open_findings: 0
@@ -20,11 +20,14 @@ verification:
 
 The RSS never increases and $R^2$ never decreases as predictors are added, so on high-dimensional data they are no evidence of a good model. Adding predictors unrelated to the response drives the training MSE to 0 while the test MSE grows.
 
-> [!example]- A least squares line $y = \beta_0 + \beta_1 x$ is fitted to two vehicles, with ages and loss costs $(2, 300)$ and $(5, 150)$. What are the fit and its $R^2$, and what does it predict for a 10-year-old vehicle? {Example}
-> - Two coefficients and two observations give an exact fit through both points.
-> - The slope is $(150 - 300)/(5 - 2) = -50$, and the intercept is $300 + 50(2) = 400$.
-> - Both residuals are 0, so $\text{RSS} = 0$ and $R^2 = 1$.
-> - The prediction for a 10-year-old vehicle is $400 - 50(10) = -100$, a negative loss cost.
+> [!example]- What are the fit and its $R^2$, and what does it predict for a 10-year-old vehicle? {Example}
+> A least squares line $y = \beta_0 + \beta_1 x$ is fitted to two vehicles, with ages and loss costs $(2, 300)$ and $(5, 150)$.
+>
+> > [!answer]-
+> > - Two coefficients and two observations give an exact fit through both points.
+> > - The slope is $(150 - 300)/(5 - 2) = -50$, and the intercept is $300 + 50(2) = 400$.
+> > - Both residuals are 0, so $\text{RSS} = 0$ and $R^2 = 1$.
+> > - The prediction for a 10-year-old vehicle is $400 - 50(10) = -100$, a negative loss cost.
 
 ## Estimating the error variance
 

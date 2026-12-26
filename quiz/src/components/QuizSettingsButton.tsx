@@ -71,7 +71,7 @@ export function QuizSettingsDialog({
           marker={timed ? <Timer className={marker} aria-hidden /> : <TimerOff className={marker} aria-hidden />}
           label="Timer"
           detail={timed
-            ? 'The clock counts down from the time the real exam allows for these questions, and keeps counting once it runs out.'
+            ? 'You get the time the real exam allows for these questions. You can keep going after it runs out.'
             : 'No clock.'}
           value={timed ? 'On' : 'Off'}
         />
@@ -79,8 +79,8 @@ export function QuizSettingsDialog({
           marker={revealDuring ? <Eye className={marker} aria-hidden /> : <EyeOff className={marker} aria-hidden />}
           label="Answers"
           detail={revealDuring
-            ? 'Each answer is marked and explained as soon as you confirm it.'
-            : 'Answers are marked together on the review, once you finish.'}
+            ? 'You’ll see each answer marked and explained as soon as you check it.'
+            : 'You’ll see your answers marked together once you finish.'}
           value={revealDuring ? 'After each' : 'At the end'}
         />
         <GroupRow

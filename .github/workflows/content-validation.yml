@@ -117,8 +117,19 @@ jobs:
       # question. The fact-check gates print as warnings — an edit makes a page
       # stale by design, and verify-check.yml repairs the record — and so does
       # G8, answerability, re-read in code from simulations/answerability/.
-      - name: Ready exams hold their gates
-        run: python3 scripts/publication_readiness.py --hold
+      # An exam leaving development in this PR must pass the whole beta bar
+      # (docs/content-plan.md §1.1a), so the base branch's catalogue is fetched
+      # to see which exams those are.
+      - name: Ready and beta exams hold their gates
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            git fetch --depth=1 origin "$BASE_REF"
+            python3 scripts/publication_readiness.py --hold --base FETCH_HEAD
+          else
+            python3 scripts/publication_readiness.py --hold
+          fi
 
       # The quote guard (docs/content-plan.md, Phase R step 2; §1.2 rule 13): a
       # change that takes a quoted passage off a study page fails unless the

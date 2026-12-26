@@ -117,6 +117,9 @@ generously.
 
 ### 4.1 Partial credit is recorded as a wrong answer
 
+**Fixed 2026-12-24** (roadmap L34): a partly right answer now earns its share of a concept's points,
+to the nearest half (`pointsEarned`). What follows is the app as it was.
+
 **What happens.** `questionCredit` (`lib/parser.ts`) weights each written part by its points, and
 `effectiveIsCorrect` (`stores/quizStore.ts`) calls a question right only at credit 1. Everything
 downstream reads that one boolean: `upsertMasteryFromResponses` writes a wrong answer to every

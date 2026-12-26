@@ -1,4 +1,4 @@
-import { getSittingPdfLink, type ExamPdfLink } from '@/data/examPdfLinks'
+import { getExamPdfLink, getSittingPdfLink, type ExamPdfLink } from '@/data/examPdfLinks'
 import passMarkData from '@/data/casPassMarks.json'
 import { EXAM_LABEL_TO_ID } from './examIds'
 import { normalizeSession, paperQuestionNumber, sittingLabel } from './pastExams'
@@ -21,9 +21,11 @@ import type { Question } from './parser'
  *  - A sitting is *read off the frontmatter*, never inferred. A question with
  *    no `year` says so rather than being attributed to a paper.
  *  - The published paper is only offered for a sitting the link table actually
- *    holds. An exam-level document (the SOA sample set) is deliberately **not**
- *    offered as a fallback: it would read as "this question came from here",
- *    which nothing in the file says.
+ *    holds, or, for an SOA sample question (no sitting, numbered by the set —
+ *    `questionPublisher`), the exam's sample set that the id numbers it in.
+ *    Nothing else falls back to the exam-level document: a question of the
+ *    vault's own, or another publisher's undated one, would read as "this
+ *    question came from here", which nothing in the file says.
  *  - A question re-tagged onto another exam's syllabus (`originally_exam`)
  *    keeps its own paper. It was sat on the *original* exam — see
  *    `isFromAnotherExamsPaper` in `parser.ts`.
@@ -130,7 +132,11 @@ export function questionSource(question: Question): QuestionSource {
     // `Spring`, and the table only holds the spelled-out form.
     document: question.year
       ? getSittingPdfLink(paperExamLabel, question.year, normalizeSession(question.session))
-      : null,
+        // An old FSA exam's question comes out of its new course's curated set.
+        ?? (publisher === 'SOA' && movedTo ? getExamPdfLink(question.exam) : null)
+      : publisher === 'SOA'
+        ? getExamPdfLink(paperExamLabel)
+        : null,
   }
 }
 

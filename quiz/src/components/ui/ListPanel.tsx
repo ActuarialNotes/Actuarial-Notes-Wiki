@@ -74,6 +74,8 @@ export interface ListRowProps {
   className?: string
   'data-tour'?: string
   'data-testid'?: string
+  /** The row's own press cue, as any control's `data-sound`. */
+  'data-sound'?: string
 }
 
 export function ListRow({

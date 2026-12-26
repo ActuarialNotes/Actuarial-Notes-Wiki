@@ -1,13 +1,16 @@
-import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, type ReactNode, type RefObject } from 'react'
+import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, type ComponentProps, type ReactNode, type RefObject } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import type { PluggableList } from 'unified'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import { remarkDisplayFormulaBoxes } from '@/lib/displayMath'
 import rehypeKatex from 'rehype-katex'
 import type { Components } from 'react-markdown'
 import { calloutComponents } from '@/components/calloutComponents'
+import { ExampleFootContext, type ExampleFoot } from '@/components/exampleFoot'
+import { lazyRoute } from '@/lib/lazyRoute'
 import { codeComponents } from '@/components/codeComponents'
 import { ProseLink } from '@/components/PdfLinkButton'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
@@ -21,20 +24,26 @@ import { isCredentialMapMarker, isCreditCheckerMarker, readCredentialPathMarker 
 // the page that places them rather than riding in the first page's bundle.
 const CredentialPath = lazy(() => import('@/components/wiki/CredentialPath').then(m => ({ default: m.CredentialPath })))
 const CredentialMap = lazy(() => import('@/components/wiki/CredentialMap').then(m => ({ default: m.CredentialMap })))
+// The calculators and their keys (docs/calculator.md), for a concept's worked examples.
+const { Component: ExampleCalculator } = lazyRoute<ComponentProps<typeof import('@/components/calculator/ExampleCalculator').default>>(
+  // An example whose calculator can't be fetched is an example without the button.
+  () => import('@/components/calculator/ExampleCalculator').catch(() => ({ default: () => null })),
+)
 const CreditCheckerRow = lazy(() => import('@/components/credits/CreditCheckerRow'))
-import { extractSourceMaterial, parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
+import { parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
 import { headingSlug, hrefToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { isInWikiIndex } from '@/lib/wikiIndex'
 import { distributionForImage } from '@/lib/distributions'
-import { normalizeVaultMath } from '@/lib/vaultMath'
 import { rehypeOutlineItems } from '@/lib/resourceMeta'
 import { rehypeResourceContents } from '@/lib/resourceContents'
 import { rehypeArticleSections } from '@/lib/articleSections'
 import { isThemedFigure } from '@/lib/figureTheme'
 import { ArticleFigure } from '@/components/wiki/FigureFold'
 import { refKey, useConceptHighlight } from '@/hooks/useConceptHighlight'
-import { BREADCRUMB_RE, rewriteWikilinks, stripFrontmatter } from '@/lib/wikiMarkdown'
+import { useSpotlight } from '@/hooks/useSpotlight'
+import { prepareArticle } from '@/lib/articleSource'
 import { isSyllabusPage } from '@/lib/wikiParser'
+import { remarkFactCheckMarks, type FactCheckMarks } from '@/lib/factCheckMarks'
 
 export interface WikiArticleProps {
   markdown: string
@@ -76,6 +85,19 @@ export interface WikiArticleProps {
    * its fill `--sticky-heading-bg` (a colour), both set by the host.
    */
   stickyHeadings?: boolean
+  /**
+   * Fact Check on the page: the text marked checked, changed or under an open
+   * issue (`lib/factCheckMarks.ts`). The marks are offsets into
+   * `articleSource(markdown)`, which is what the parser reads.
+   */
+  factCheckMarks?: FactCheckMarks | null
+  /**
+   * Spotlight (lib/spotlight.ts), when the reader has it on: the block being
+   * read at full contrast, the rest dimmed. `spotlightScroll` is the element
+   * that scrolls the article; without it, the window.
+   */
+  spotlight?: boolean
+  spotlightScroll?: RefObject<HTMLElement | null>
 }
 
 export interface WikiTitleAction {
@@ -133,45 +155,28 @@ function ArticleTitle({ children }: { children: ReactNode }) {
   )
 }
 
-// Insert a blank blockquote line before a numbered-list item that immediately
-// follows a paragraph line in the same blockquote, so remark-gfm creates <ol>
-// instead of treating the number as continuation text.
-function fixBlockquoteOrderedLists(md: string): string {
-  return md.replace(
-    /^(> *(?!\d+\. )[^\n]+)\n(> *\d+\. )/gm,
-    '$1\n>\n$2',
-  )
-}
-
-// Strip block-level HTML divs that publish.js embeds for metadata / layout.
-// react-markdown renders them as literal text without rehype-raw, so they must
-// be removed before parsing.
-function stripHtmlBlocks(md: string): string {
-  return md
-    // Multi-line block divs at line start (exam-nav, concept-nav, SVG wrappers …)
-    .replace(/^<div\b[\s\S]*?<\/div> *\n?/gm, '')
-    // Single-line divs inside blockquote lines (highlight-upcoming)
-    .replace(/^> *<div\b.*?<\/div> *\n?/gm, '')
-}
-
-export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings }: WikiArticleProps) {
+export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, className, titleBadge, titleAction, outlineItems, onReadPdf, stickyHeadings, factCheckMarks, spotlight, spotlightScroll }: WikiArticleProps) {
   const navigate = useNavigate()
   const articleRef = useRef<HTMLDivElement | null>(null)
   const { processed, sourceMaterial, objectives } = useMemo(() => {
-    // Math delimiters first: the vault is written for Obsidian, whose parser is
-    // looser than remark-math's. See lib/vaultMath.ts.
-    const stripped = normalizeVaultMath(stripFrontmatter(markdown).replace(BREADCRUMB_RE, ''))
-    // An exam page's source-material callout becomes a gallery of resource
-    // cards; lift its entries out before the wikilinks are rewritten.
-    const { markdown: body, entries, objectiveFilter } = extractSourceMaterial(stripped)
+    const { processed, sourceMaterial, body, objectiveFilter } = prepareArticle(markdown)
     return {
-      processed: stripHtmlBlocks(fixBlockquoteOrderedLists(rewriteWikilinks(body))),
-      sourceMaterial: entries,
+      processed,
+      sourceMaterial,
       // The learning objectives name the shelf's filter — read only where
       // there is a shelf to filter, and the page hasn't switched it off.
-      objectives: entries.length > 0 && objectiveFilter ? parseSyllabusObjectives(body) : [],
+      objectives: sourceMaterial.length > 0 && objectiveFilter ? parseSyllabusObjectives(body) : [],
     }
   }, [markdown])
+
+  // Fact Check's marks ride one more remark plugin, last, so every earlier
+  // plugin sees the tree it always has.
+  const remarkPlugins = useMemo<PluggableList>(
+    () => factCheckMarks
+      ? [...REMARK_PLUGINS, [remarkFactCheckMarks, { marks: factCheckMarks, source: processed }]]
+      : REMARK_PLUGINS,
+    [factCheckMarks, processed],
+  )
 
   // The exam a study guide is for, as a resource's `exams` name it — what
   // the shelf's Vintage filter looks the syllabus editions up by.
@@ -277,8 +282,8 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       // The vault's distribution plots are static snapshots of four parameter
       // choices; swap them for the live thing.
       if (distribution) return <DistributionSimulator spec={distribution} className="my-3" />
-      // A generated concept figure is shown with Hide on its corner, folds to a
-      // row, and opens the viewer on tap (`FigureFold.tsx`).
+      // A generated concept figure sits under its Show / Hide link and opens
+      // the viewer on tap (`FigureFold.tsx`).
       if (src && isThemedFigure(src)) return <ArticleFigure src={src} alt={alt ?? ''} />
       return <img src={src} alt={alt ?? ''} className="max-w-full" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} />
     },
@@ -310,10 +315,23 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
     },
   }), [openRef, hideImages, titleBadge, sourceMaterial, objectives, sourceExam, onReadPdf])
 
+  // The calculator's button at the foot of a concept's worked example, drawn
+  // while the example is unfolded.
+  const exampleFoot = useMemo<ExampleFoot | null>(() => {
+    if (!sourcePath?.startsWith('Concepts/') || !processed.includes('{Example}')) return null
+    const concept = sourcePath.slice('Concepts/'.length).replace(/\.md$/, '')
+    return offset => (
+      <Suspense fallback={null}>
+        <ExampleCalculator concept={concept} markdown={processed} offset={offset} />
+      </Suspense>
+    )
+  }, [sourcePath, processed])
+
   // Active-concept highlight: when the popup is open and its sourcePath
   // matches this article's sourcePath, the matching wikilink is flagged and
   // scrolled into view (hooks/useConceptHighlight.ts).
   useConceptHighlight(articleRef, sourcePath)
+  useSpotlight(articleRef, spotlightScroll, !!spotlight)
 
   return (
     <div
@@ -333,17 +351,20 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         'prose-strong:font-semibold ' +
         '[&_li::marker]:text-muted-foreground ' +
         (stickyHeadings ? 'sticky-headings ' : '') +
+        (factCheckMarks ? 'fact-check-marks ' : '') +
         (className ?? '')
       }
     >
       <TitleActionContext.Provider value={titleAction ?? null}>
+        <ExampleFootContext.Provider value={exampleFoot}>
         <ReactMarkdown
-          remarkPlugins={REMARK_PLUGINS}
+          remarkPlugins={remarkPlugins}
           rehypePlugins={outlineItems ? OUTLINE_REHYPE_PLUGINS : stickyHeadings ? SECTION_REHYPE_PLUGINS : REHYPE_PLUGINS}
           components={components}
         >
           {processed}
         </ReactMarkdown>
+        </ExampleFootContext.Provider>
       </TitleActionContext.Provider>
     </div>
   )

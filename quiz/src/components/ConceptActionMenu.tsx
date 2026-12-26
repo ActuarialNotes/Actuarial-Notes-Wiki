@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, CheckCheck, Play, Plus, TrendingUp } from 'lucide-react'
+import { CheckCheck, Network, Play, Plus, TrendingUp } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
-import { entryRefToRepoPath, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { filterQuestions } from '@/lib/parser'
+import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useFlashcards } from '@/hooks/useFlashcards'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -19,6 +18,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { INK_MENU, INK_MENU_HOVER, INK_MENU_ICON, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { factCheckBadge } from '@/lib/verification'
+import { useFactCheckMarksSwitch } from '@/stores/factCheckMarks'
 import { parseVerification } from '@/lib/verificationParse'
 import { placeMenu, type MenuPlacement } from '@/lib/menuPlacement'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
@@ -26,8 +26,11 @@ import { AddToProjectMenuItem } from '@/components/wiki/AddToProjectMenuItem'
 import { ConceptQuestionsModal } from '@/components/wiki/ConceptQuestionsModal'
 import { LearningProgressModal } from '@/components/wiki/LearningProgressModal'
 import { FACT_CHECK_UI_ENABLED, RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
-import { studyGuidesForResource } from '@/lib/examMenu'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { studyGuideChoices, type StudyGuideChoice } from '@/lib/examMenu'
+import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { ExamLogo } from '@/components/ExamLogo'
+import { loadConceptQuestionCount } from '@/lib/parsedQuestions'
+import { conceptGraphHref } from '@/lib/knowledgeGraph'
 
 /**
  * The concept action menu — the one menu a concept's actions live on, wherever
@@ -91,6 +94,12 @@ export interface ConceptActionMenuProps {
    * (the concept popup).
    */
   levelRow?: boolean
+  /**
+   * The host marks its article's text by Fact Check (`components/wiki/FactCheckLayer.tsx`):
+   * the Fact Check row turns the marks on and off instead of opening the record,
+   * which the strip's ⓘ opens.
+   */
+  factCheckInPage?: boolean
 }
 
 export function ConceptActionMenu({
@@ -104,7 +113,10 @@ export function ConceptActionMenu({
   trailing,
   rows = 'all',
   levelRow = false,
+  factCheckInPage = false,
 }: ConceptActionMenuProps) {
+  const marksOn = useFactCheckMarksSwitch(s => s.on)
+  const setMarksOn = useFactCheckMarksSwitch(s => s.setOn)
   const inPlan = useInTodaysPlan()
   const more = rows === 'more'
   const [showQuestionsModal, setShowQuestionsModal] = useState(false)
@@ -122,19 +134,18 @@ export function ConceptActionMenu({
   const { records: masteryRecords } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
 
-  const isOnWiki = location.pathname.startsWith('/wiki/')
-  // Where a resource opens in its study guide: the exams whose Source Material
-  // lists it. The one already open wins, so the row never moves a reader between
-  // guides; none greys the row out.
-  const resourceGuide = useMemo(() => {
-    if (entry.kind !== 'resource') return null
-    const guides = studyGuidesForResource(syllabi, entry.name)
-    const routes = guides.map(s => wikiRoute({ kind: 'exam', name: s.fileName! }))
-    const open = routes.indexOf(location.pathname)
-    if (routes.length === 0) return null
-    // Opened at the reading, not the top of the guide (`?resource=`, WikiExam).
-    return `${routes[open >= 0 ? open : 0]!}?resource=${encodeURIComponent(entry.name)}`
-  }, [syllabi, entry.kind, entry.name, location.pathname])
+  const { active: focusExam, exams: readerExams } = useExamInFocus()
+  // Where the page opens in a study guide, the likeliest first (lib/examMenu.ts):
+  // the guide already open, the exam it is being read for (`?from=`), the exam
+  // in focus, then the reader's other exams.
+  const guideChoices = useMemo(() => studyGuideChoices(syllabi, entry, {
+    path: location.pathname,
+    preferred: [
+      new URLSearchParams(location.search).get('from'),
+      focusExam?.examId,
+      ...readerExams.map(e => e.examId),
+    ],
+  }), [syllabi, entry, location.pathname, location.search, focusExam, readerExams])
   const markdown = content ?? fetchedContent
   // The exam menu leads with a readiness bar and a countdown, so it is given a
   // little more width than the concept menu's list of short rows.
@@ -205,15 +216,12 @@ export function ConceptActionMenu({
   }, [open, content, fetchedContent, entry.kind, entry.name])
 
   // How many questions are tagged to this concept (the Start Quiz count), from
-  // the bank every surface shares (parsed once per session).
+  // the build's index: no question is downloaded for it.
   useEffect(() => {
     if (!open || more || entry.kind !== 'concept') return
     let cancelled = false
-    loadParsedQuestions()
-      .then(all => {
-        if (cancelled) return
-        setQuestionCount(filterQuestions(all, { concept: entry.name }).length)
-      })
+    loadConceptQuestionCount(entry.name)
+      .then(count => { if (!cancelled) setQuestionCount(count) })
       .catch(() => {})
     return () => { cancelled = true }
   }, [open, more, entry.kind, entry.name])
@@ -276,35 +284,14 @@ export function ConceptActionMenu({
               <span className={`${ACTION_MENU_VALUE} tabular-nums`}>{questionCount}</span>
             )}
           </button>
-          {entry.kind === 'concept' && (
-            <button
-              type="button"
-              disabled={isOnWiki}
-              onClick={() => { routerNavigate(wikiRoute(entry)); onClose() }}
-              className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
-            >
-              <span className={ACTION_MENU_ICON}><BookOpen /></span>
-              Open in Study Guide
-            </button>
-          )}
-          {entry.kind === 'resource' && (
-            <button
-              type="button"
-              disabled={!resourceGuide}
-              title={resourceGuide ? undefined : 'Not a reading in any study guide'}
-              onClick={() => {
-                if (!resourceGuide) return
-                onClose()
-                closePopup()
-                routerNavigate(resourceGuide)
-              }}
-              className={`${ACTION_MENU_ROW_CLASS} disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent`}
-            >
-              <span className={ACTION_MENU_ICON}><BookOpen /></span>
-              Open in Study Guide
-            </button>
-          )}
 </>)}
+          {guideChoices.length > 0 && (
+            <StudyGuideRow
+              choices={guideChoices}
+              graphHref={entry.kind === 'concept' ? conceptGraphHref(entry.name, guideChoices[0]?.examKey) : null}
+              onOpen={href => { onClose(); closePopup(); routerNavigate(href) }}
+            />
+          )}
           {/* One row: adding is the row, and once added its end is a way to the deck. */}
           <div className={`flex items-center transition-colors ${INK_MENU_HOVER}`}>
             <button
@@ -355,11 +342,18 @@ export function ConceptActionMenu({
       {FACT_CHECK_UI_ENABLED && markdown !== null && (
         <button
           type="button"
-          onClick={() => { setShowFactCheck(true); onClose() }}
+          onClick={() => {
+            if (factCheckInPage) setMarksOn(!marksOn)
+            else setShowFactCheck(true)
+            onClose()
+          }}
+          aria-pressed={factCheckInPage ? marksOn : undefined}
           className={ACTION_MENU_ROW_CLASS}
         >
           <span className={ACTION_MENU_ICON}><CheckCheck /></span>
-          <span className="flex-1 text-left whitespace-nowrap">Fact Check</span>
+          <span className="flex-1 text-left whitespace-nowrap">
+            {factCheckInPage && marksOn ? 'Hide Fact Check' : 'Fact Check'}
+          </span>
           {/* The verdict in words, in the text colour: hue is for answers alone. */}
           <span className={ACTION_MENU_VALUE}>{factCheck.short}</span>
         </button>
@@ -415,3 +409,78 @@ export const ACTION_MENU_ICON = INK_MENU_ICON
 
 /** A setting or verdict at the end of a row, as plain text. */
 const ACTION_MENU_VALUE = INK_MENU_VALUE
+
+/** "Exam MAS-I" → "MAS-I", as a chip or a row's value names it; "Exam 5" stays whole. */
+function shortExam(label: string): string {
+  const rest = label.replace(/^Exam\s+/i, '')
+  return /^\d/.test(rest) ? label : rest
+}
+
+/** A pill under Open in Study Guide: another exam's guide, or the knowledge graph. */
+const GUIDE_PILL = 'inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-foreground/25 pl-1.5 pr-3 text-[15px] font-semibold transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/**
+ * Open in Study Guide: the row opens the likeliest guide, its logo the row's
+ * icon and its name the row's value; a page on more than one exam lists the
+ * others under it, each opening its own guide, and a concept's last pill
+ * opens it on the knowledge graph.
+ */
+function StudyGuideRow({
+  choices,
+  graphHref,
+  onOpen,
+}: {
+  choices: StudyGuideChoice[]
+  graphHref: string | null
+  onOpen: (href: string) => void
+}) {
+  const [first, ...rest] = choices
+  if (!first) return null
+  const pills = rest.length > 0 || graphHref !== null
+  return (
+    <div role="group" aria-label="Open in Study Guide">
+      <button
+        type="button"
+        role="menuitem"
+        data-testid="open-in-study-guide"
+        aria-label={`Open in Study Guide: ${first.label}`}
+        onClick={() => onOpen(first.href)}
+        className={ACTION_MENU_ROW_CLASS}
+      >
+        <span className={ACTION_MENU_ICON}><ExamLogo examKey={first.examKey} size="xs" /></span>
+        <span className="flex-1 whitespace-nowrap text-left">Open in Study Guide</span>
+        {pills && <span className={ACTION_MENU_VALUE}>{shortExam(first.label)}</span>}
+      </button>
+      {pills && (
+        <div className="-mt-1 flex flex-wrap gap-2 pb-3 pl-12 pr-4">
+          {rest.map(c => (
+            <button
+              key={c.fileName}
+              type="button"
+              role="menuitem"
+              aria-label={`Open in Study Guide: ${c.label}`}
+              onClick={() => onOpen(c.href)}
+              className={GUIDE_PILL}
+            >
+              <ExamLogo examKey={c.examKey} size="xs" />
+              {shortExam(c.label)}
+            </button>
+          ))}
+          {graphHref && (
+            <button
+              type="button"
+              role="menuitem"
+              data-testid="open-in-knowledge-graph"
+              aria-label="Open in Knowledge graph"
+              onClick={() => onOpen(graphHref)}
+              className={GUIDE_PILL}
+            >
+              <Network className="h-4 w-4" aria-hidden="true" />
+              Knowledge graph
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}

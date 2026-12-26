@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
+import { formulaCount } from './src/lib/formulaSheet'
 import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
@@ -12,8 +13,11 @@ import { buildStoreBooks, type BookPageSource } from './src/lib/storeBooks'
 import { buildReadingRoutes, type ConceptPageInput, type ResourcePageInput } from './src/lib/readingRoutes'
 import { examPillLabel } from './src/lib/resourceExams'
 import { syllabusEditions } from './src/data/syllabusVintages'
+import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
+import { parseKeystrokes, type ExampleKeys } from './src/lib/calculator/keySequence'
+import { parseQuestionKeys } from './src/lib/calculator/questionKeys'
 import { parseAssumptionSet, type AssumptionSet } from './src/lib/assumptionBank'
 import { examDisplayName, examIdFromFile } from './src/lib/wikiRoutes'
 import { resourcePdfUrl } from './src/lib/examPdf'
@@ -29,13 +33,21 @@ import { buildZip } from './src/lib/xlsx'
 import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
 import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
-import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, questionMarkdown, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
+import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
 import { filterQuestions, type Question } from './src/lib/parser'
-import { parseAllQuestions } from './src/lib/questionParser'
+import { parseAllQuestions, parseQuestion } from './src/lib/questionParser'
+import { buildQuestionIndex } from './src/lib/questionIndex'
+import { sourceQuestionId, type SharedList } from './src/lib/sharedQuestions'
 import { contentPathFromVerification } from './src/lib/verification'
 import { buildFormulaSlugs, buildScriptHashes } from './src/lib/podcastScripts'
 import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/wikiParser'
+import { askableSyllabus } from './src/lib/bankConcepts'
+import { buildPlanData } from './src/lib/planData'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
+import { buildTeamMedia } from './src/lib/teamMedia'
+import { buildLearningPaths } from './src/lib/learningPathBuild'
+import { attachQuestions, buildKnowledgeGraph, layoutGraph, type GraphPage, type GraphQuestion } from './src/lib/knowledgeGraph'
+import { buildCoverage, verificationStatusOf } from './src/lib/factCheckCoverage'
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 
@@ -294,7 +306,7 @@ async function collectReadingRoutes() {
   const examFiles = await collectExamPages()
   const exams = Object.entries(examFiles).map(([file, markdown]) => {
     const name = file.replace(/\.md$/i, '')
-    return { name, markdown, dropped: syllabusEditions(examPillLabel(name))[0]?.dropped ?? [] }
+    return { name, markdown, dropped: Array.from(retiredReadings(syllabusEditions(examPillLabel(name)))) }
   })
   const resources: ResourcePageInput[] = []
   const resourceFiles = await readdir(path.join(REPO_ROOT, 'Resources'), { recursive: true }).catch(() => [] as string[])
@@ -390,6 +402,61 @@ function assumptionBankPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectAssumptionBank())}`
+    },
+  }
+}
+
+// ── Calculator keys ──────────────────────────────────────────────────────────
+// The keys beside a concept's worked examples (`Keystrokes/<Concept>.md`,
+// docs/calculator.md), parsed here and read by the calculator's own lazy chunk.
+// A file that can't be read fails the build.
+async function collectCalculatorKeys() {
+  const folder = path.join(REPO_ROOT, 'Keystrokes')
+  const keys: Record<string, ExampleKeys[]> = {}
+  for (const name of (await readdir(folder)).sort()) {
+    if (name.endsWith('.md')) keys[name.replace(/\.md$/, '')] = parseKeystrokes(await readFile(path.join(folder, name), 'utf-8'))
+  }
+  return keys
+}
+
+function calculatorKeysPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:calculator-keys'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'calculator-keys',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectCalculatorKeys()))})`
+    },
+  }
+}
+
+// The same for practice questions (`Keystrokes/questions/<bank>/<id>.md`), a
+// chunk per bank behind a manifest of which questions have keys, as the
+// question banks themselves are.
+function calculatorQuestionKeysPlugin(): Plugin {
+  const MANIFEST = 'virtual:calculator-question-keys'
+  const BANK = `${MANIFEST}/`
+  const root = path.join(REPO_ROOT, 'Keystrokes', 'questions')
+  const idsIn = async (bank: string) => (await readdir(path.join(root, bank))).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)).sort()
+  return {
+    name: 'calculator-question-keys',
+    resolveId: (id) => id === MANIFEST || id.startsWith(BANK) ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id === '\0' + MANIFEST) {
+        const banks = await Promise.all((await readdir(root)).sort().map(async bank => (
+          `{ ids: ${JSON.stringify(await idsIn(bank))}, load: () => import(${JSON.stringify(BANK + bank)}) }`
+        )))
+        return `export default [${banks.join(', ')}]`
+      }
+      if (!id.startsWith('\0' + BANK)) return
+      const bank = id.slice(BANK.length + 1)
+      const keys: Record<string, ReturnType<typeof parseQuestionKeys>> = {}
+      for (const question of await idsIn(bank)) {
+        keys[question] = parseQuestionKeys(await readFile(path.join(root, bank, `${question}.md`), 'utf-8'))
+      }
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(keys))})`
     },
   }
 }
@@ -595,26 +662,36 @@ function resourceTimelinePlugin(): Plugin {
   }
 }
 
-async function collectQuestions(): Promise<string[]> {
-  const rawFiles: string[] = []
+/** Every question file, by its bank's folder under `questions/`. */
+async function collectQuestionBanks(): Promise<{ dir: string; files: string[] }[]> {
+  const banks: { dir: string; files: string[] }[] = []
   const questionsDir = path.join(REPO_ROOT, 'questions')
   const examDirs = await readdir(questionsDir).catch(() => [] as string[])
-  for (const examDir of examDirs) {
-    const examPath = path.join(questionsDir, examDir)
-    const files = await readdir(examPath).catch(() => [] as string[])
-    for (const name of files) {
+  for (const dir of examDirs) {
+    const examPath = path.join(questionsDir, dir)
+    const names = await readdir(examPath).catch(() => [] as string[])
+    const files: string[] = []
+    for (const name of names) {
       if (!name.endsWith('.md')) continue
       const text = await readFile(path.join(examPath, name), 'utf-8').catch(() => null)
-      if (text != null) rawFiles.push(text)
+      if (text != null) files.push(text)
     }
+    if (files.length > 0) banks.push({ dir, files })
   }
-  return rawFiles
+  return banks
+}
+
+async function collectQuestions(): Promise<string[]> {
+  return (await collectQuestionBanks()).flatMap(b => b.files)
 }
 
 // The bank parsed once per build, for the modules below that read it.
 let parsedBank: Promise<Question[]> | null = null
 function parseBankOnce(): Promise<Question[]> {
-  parsedBank ??= collectQuestions().then(parseAllQuestions)
+  parsedBank ??= Promise.all([
+    collectQuestions(),
+    readFile(path.join(REPO_ROOT, 'scripts/shared_questions.json'), 'utf8'),
+  ]).then(([raw, shared]) => parseAllQuestions(raw, (JSON.parse(shared) as { exams: SharedList }).exams))
   return parsedBank
 }
 
@@ -644,6 +721,167 @@ function questionCountsPlugin(): Plugin {
   }
 }
 
+// How many formulas each exam's sheet holds (docs/formula-sheet.md), for the
+// row on its study guide: reading every concept page of the exam to print one
+// number is the build's work, not a phone's.
+async function collectFormulaCounts() {
+  const counts: Record<string, number> = {}
+  const pages = new Map<string, string>()
+  for (const name of await readdir(path.join(REPO_ROOT, 'Concepts'))) {
+    if (name.endsWith('.md')) pages.set(name.slice(0, -3), await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8'))
+  }
+  for (const name of await readdir(REPO_ROOT)) {
+    if (!isSyllabusPage(name)) continue
+    const count = formulaCount(await readFile(path.join(REPO_ROOT, name), 'utf8'), concept => pages.get(concept))
+    if (count > 0) counts[name.slice(0, -3)] = count
+  }
+  return counts
+}
+
+function formulaCountsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:formula-counts'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'formula-counts',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectFormulaCounts())}`
+    },
+  }
+}
+
+// How much of the vault has been fact checked (lib/factCheckCoverage.ts): every
+// content file VERIFY covers — the root syllabus pages, questions/, Concepts/,
+// Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
+// counted by kind and status. A few hundred bytes, for About › How it's checked.
+async function collectFactCheckCoverage() {
+  const files: { path: string; status: ReturnType<typeof verificationStatusOf> }[] = []
+  for (const name of await readdir(REPO_ROOT)) {
+    if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
+    files.push({ path: name, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, name), 'utf8')) })
+  }
+  for (const dir of ['questions', 'Concepts', 'Resources', 'Assumptions']) {
+    const names = await readdir(path.join(REPO_ROOT, dir), { recursive: true }).catch(() => [] as string[])
+    for (const name of names) {
+      if (!name.endsWith('.md')) continue
+      const rel = `${dir}/${name.split(path.sep).join('/')}`
+      files.push({ path: rel, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, rel), 'utf8')) })
+    }
+  }
+  return buildCoverage(files)
+}
+
+function factCheckCoveragePlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:fact-check-coverage'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'fact-check-coverage',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectFactCheckCoverage())}`
+    },
+  }
+}
+
+// The pictures a Community Project can show (lib/teamMedia.ts): the generated
+// concept figures by file name, and each resource page's first picture. A few
+// tens of KB, read only by the project screens' lazy chunk.
+async function collectTeamMedia() {
+  const figures = await readdir(path.join(REPO_ROOT, VAULT_MEDIA_DIR, 'Figures')).catch(() => [] as string[])
+  const pages: { path: string; markdown: string }[] = []
+  for (const folder of RESOURCE_FOLDERS) {
+    const dir = path.join(REPO_ROOT, 'Resources', folder)
+    const names = await readdir(dir).catch(() => [] as string[])
+    for (const name of names) {
+      if (!name.endsWith('.md')) continue
+      pages.push({ path: `Resources/${folder}/${name}`, markdown: await readFile(path.join(dir, name), 'utf8') })
+    }
+  }
+  return buildTeamMedia(figures, pages)
+}
+
+// The knowledge graph (docs/knowledge-graph.md): every concept page and every
+// resource page, the links between them, and the whole vault laid out once from
+// a fixed seed, so the map is the same on every visit. Read only by the graph's
+// lazy page.
+async function collectVaultLinks() {
+  const pages: GraphPage[] = []
+  const conceptDir = path.join(REPO_ROOT, 'Concepts')
+  for (const name of await readdir(conceptDir).catch(() => [] as string[])) {
+    if (!name.endsWith('.md')) continue
+    pages.push({ path: `Concepts/${name}`, markdown: await readFile(path.join(conceptDir, name), 'utf8') })
+  }
+  for (const folder of RESOURCE_FOLDERS) {
+    const dir = path.join(REPO_ROOT, 'Resources', folder)
+    for (const name of await readdir(dir).catch(() => [] as string[])) {
+      if (!name.endsWith('.md')) continue
+      const repoPath = `Resources/${folder}/${name}`
+      const markdown = await readFile(path.join(dir, name), 'utf8')
+      if (isResourcePage(repoPath, markdown)) pages.push({ path: repoPath, markdown })
+    }
+  }
+  return buildKnowledgeGraph(pages)
+}
+
+// What the study plan needs of the map's Recommended path (lib/learningPath.ts):
+// each exam's concepts, their scores and the links between them.
+async function collectLearningPaths() {
+  return buildLearningPaths(await collectExamSyllabi(), await collectVaultLinks())
+}
+
+function learningPathsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:learning-paths'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'learning-paths',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectLearningPaths()))})`
+    },
+  }
+}
+
+async function collectKnowledgeGraph() {
+  const { paths, links, dir } = await collectVaultLinks()
+  const { x, y } = layoutGraph(paths.length, links)
+  // The practice questions join after the layout, each beside its concepts, so the
+  // pages' map is the same with them or without. A question no quiz may serve
+  // (an open critical finding) or no syllabus covers is left off.
+  const questions: GraphQuestion[] = (await parseBankOnce())
+    .filter(q => hasQuestionPage(q) && !q.off_syllabus)
+    .map(q => ({ path: `questions/${q.id}.md`, title: questionName(q), exam: q.exam, concepts: questionConcepts(q) }))
+  return attachQuestions({ paths, x, y, links, dir }, questions)
+}
+
+function knowledgeGraphPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:concept-graph'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'concept-graph',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectKnowledgeGraph()))})`
+    },
+  }
+}
+
+function teamMediaPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:team-media'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'team-media',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectTeamMedia()))})`
+    },
+  }
+}
+
 // The syllabus concepts each exam's bank can't ask, by wiki exam id
 // (lib/bankConcepts.ts): a few names, so the study plan books only what a quiz
 // can ask without waiting for the question bank's chunk.
@@ -668,16 +906,98 @@ function unaskableConceptsPlugin(): Plugin {
   }
 }
 
-function questionsContentPlugin(): Plugin {
-  const VIRTUAL_ID = 'virtual:questions-content'
-  const RESOLVED_ID = '\0' + VIRTUAL_ID
+// What the study planner reads of the vault, a file per exam at
+// `/study-plan/<exam key>.json`: the daily email's function builds the day's
+// plan with it before the reader opens the app (lib/planForDay.ts).
+async function collectPlanData() {
+  const unaskable = await collectUnaskableConcepts()
+  return buildPlanData((await collectExamSyllabi()).map(s => askableSyllabus(s, unaskable)), await collectLearningPaths())
+}
+
+const planDataJson = (data: unknown) => JSON.stringify(data, (key, value) => key === 'excerpt' ? undefined : value)
+
+function studyPlanDataPlugin(): Plugin {
   return {
-    name: 'questions-content',
-    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
-    load: async (id) => {
-      if (id !== RESOLVED_ID) return
-      const questions = await collectQuestions()
-      return `export default ${JSON.stringify(questions)}`
+    name: 'study-plan-data',
+    configureServer(server) {
+      server.middlewares.use('/study-plan/', async (req, res, next) => {
+        try {
+          const key = decodeURIComponent((req.url ?? '').split(/[?#]/)[0].replace(/^\//, '').replace(/\.json$/, ''))
+          const data = (await collectPlanData())[key]
+          if (!data) return next()
+          res.setHeader('Content-Type', 'application/json')
+          res.end(planDataJson(data))
+        } catch (err) {
+          next(err)
+        }
+      })
+    },
+    async generateBundle() {
+      for (const [key, data] of Object.entries(await collectPlanData())) {
+        this.emitFile({ type: 'asset', fileName: `study-plan/${key}.json`, source: planDataJson(data) })
+      }
+    },
+  }
+}
+
+// The question files, a chunk per exam (lib/questionBanks.ts). The manifest,
+// `virtual:question-banks`, is the index (lib/questionIndex.ts) and a loader per
+// bank; `virtual:question-bank/<folder>` is a bank's own files, and
+// `virtual:question-borrowed/<folder>` the other exams' files it borrows
+// (scripts/shared_questions.json), so opening an exam never downloads the banks
+// it borrows from.
+async function collectQuestionBankModules() {
+  const banks = await collectQuestionBanks()
+  const parsed = await parseBankOnce()
+  const byId = new Map(parsed.map(q => [q.id, q]))
+  const rawById = new Map<string, string>()
+  const labels = banks.map(({ dir, files }) => {
+    let label: string | undefined
+    for (const raw of files) {
+      const id = parseQuestion(raw)?.id
+      const q = id ? byId.get(id) : undefined
+      if (!q) continue
+      rawById.set(q.id, raw)
+      label ??= q.exam
+      // A bank is found by its exam's label, so a folder holds one exam's questions.
+      if (q.exam !== label) throw new Error(`questions/${dir} holds both ${label} and ${q.exam} (${q.id})`)
+    }
+    return label ?? ''
+  })
+  const twice = labels.find((l, i) => labels.indexOf(l) !== i)
+  if (twice !== undefined) throw new Error(`Two folders of questions/ hold ${twice || 'no'} questions`)
+  const index = buildQuestionIndex(banks.map(({ dir }, i) => ({
+    dir, label: labels[i], questions: parsed.filter(q => q.exam === labels[i]),
+  })))
+  const borrowed = labels.map(label => parsed
+    .filter(q => q.shared_from && q.exam === label)
+    .map(q => rawById.get(sourceQuestionId(q.id))!))
+  return { index, banks: banks.map((b, i) => ({ ...b, borrowed: borrowed[i] })) }
+}
+
+function questionBanksPlugin(): Plugin {
+  const MANIFEST = 'virtual:question-banks'
+  const OWN = 'virtual:question-bank/'
+  const BORROWED = 'virtual:question-borrowed/'
+  let modules: ReturnType<typeof collectQuestionBankModules> | null = null
+  return {
+    name: 'question-banks',
+    resolveId: (id) => id === MANIFEST || id.startsWith(OWN) || id.startsWith(BORROWED) ? '\0' + id : undefined,
+    load: async (resolved) => {
+      if (!resolved.startsWith('\0virtual:question-b')) return
+      const id = resolved.slice(1)
+      const { index, banks } = await (modules ??= collectQuestionBankModules())
+      if (id === MANIFEST) {
+        const loaders = banks.map(b => {
+          const load = (prefix: string) => `() => import(${JSON.stringify(prefix + b.dir)})`
+          return `{ own: ${load(OWN)}, borrowed: ${b.borrowed.length > 0 ? load(BORROWED) : 'null'} }`
+        })
+        return `export const index = JSON.parse(${JSON.stringify(JSON.stringify(index))})\nexport const loaders = [${loaders.join(',\n')}]`
+      }
+      const own = banks.find(b => id === OWN + b.dir)
+      if (own) return `export default ${JSON.stringify(own.files)}`
+      const lent = banks.find(b => id === BORROWED + b.dir)
+      if (lent) return `export default ${JSON.stringify(lent.borrowed)}`
     },
   }
 }
@@ -1168,7 +1488,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionsContentPlugin(), questionCountsPlugin(), unaskableConceptsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

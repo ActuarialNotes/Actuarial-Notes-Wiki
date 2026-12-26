@@ -8,39 +8,43 @@ import { signIn } from './fixtures/signedIn'
 // guide's link is.
 
 test.describe('practice home', () => {
-  test('a pill opens the setup popup, with topics, difficulty and the switches', async ({ page }) => {
+  test('Topics and Settings each open their own popup', async ({ page }) => {
     await page.goto('/?topic=Exam%205')
     const card = page.getByRole('region', { name: 'Your quiz' })
-    await expect(card.getByRole('group', { name: 'Settings' }).getByRole('button')).toHaveCount(4)
+    await expect(card.getByRole('group', { name: 'Settings' }).getByRole('button')).toHaveCount(2)
     await expect(card).toContainText('All topics')
-    await expect(card).toContainText('All levels')
 
     await page.getByTestId('quiz-pill').click()
-    const sheet = page.getByRole('dialog', { name: 'Your quiz' })
-    await expect(sheet).toBeVisible()
-    await expect(sheet.getByRole('heading', { name: 'Topics' })).toBeVisible()
-    await expect(sheet.getByRole('switch')).toHaveCount(3)
+    const topics = page.getByRole('dialog', { name: 'Topics' })
+    await expect(topics).toBeVisible()
+    await expect(topics.getByRole('switch')).toHaveCount(0)
 
     // Unticking one topic leaves the others, and the card says how many.
-    const topics = sheet.locator('[data-sheet-section="topics"]').getByRole('checkbox')
-    await expect(topics.first()).toHaveAttribute('aria-checked', 'true')
-    await topics.first().click()
-    await expect(topics.first()).toHaveAttribute('aria-checked', 'false')
+    const boxes = topics.locator('[data-sheet-section="topics"]').getByRole('checkbox')
+    await expect(boxes.first()).toHaveAttribute('aria-checked', 'true')
+    await boxes.first().click()
+    await expect(boxes.first()).toHaveAttribute('aria-checked', 'false')
+    await topics.getByRole('button', { name: 'Close' }).click()
+    await expect(topics).toBeHidden()
+    await expect(card).not.toContainText('All topics')
 
-    // Difficulty is a filter: Hard out changes the pill.
-    const hard = sheet.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
+    const settingsButton = page.getByTestId('quiz-pill-settings')
+    await settingsButton.click()
+    const settings = page.getByRole('dialog', { name: 'Settings' })
+    await expect(settings.getByRole('switch')).toHaveCount(3)
+
+    // Difficulty is a filter; the button's label names each change.
+    const hard = settings.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
     await hard.click()
     await expect(hard).toHaveAttribute('aria-checked', 'false')
-
-    const timed = sheet.getByRole('switch', { name: 'Timed' })
+    const timed = settings.getByRole('switch', { name: 'Timed' })
     await timed.click()
     await expect(timed).toHaveAttribute('aria-checked', 'true')
 
-    await sheet.getByRole('button', { name: 'Close' }).click()
-    await expect(sheet).toBeHidden()
-    await expect(card).toContainText('Easy + Medium')
-    await expect(card).toContainText('Timed')
-    await expect(card).not.toContainText('All topics')
+    await settings.getByRole('button', { name: 'Close' }).click()
+    await expect(settings).toBeHidden()
+    await expect(settingsButton).toHaveAccessibleName(/Easy \+ Medium, timed/)
+    await expect(settingsButton).toHaveText('Settings')
   })
 
   test('the minus and plus step the count, and the count takes any number', async ({ page }) => {
@@ -82,6 +86,27 @@ test.describe('practice home', () => {
     await paper.getByRole('button', { name: 'Start Practice Exam' }).click()
     await expect(page).toHaveURL(/mode=mock-exam/)
     await expect(page).toHaveURL(/year=2019/)
+  })
+
+  test("a past paper's questions are browsed over its popup", async ({ page }) => {
+    await page.goto('/papers?topic=Exam%209&paper=2015%7CSpring')
+    const paper = page.getByRole('dialog', { name: 'Spring 2015', exact: true })
+    await paper.getByRole('radio', { name: /On the syllabus/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    const list = page.getByRole('dialog', { name: 'Spring 2015 questions' })
+    await expect(list.getByRole('checkbox')).toHaveCount(3)
+
+    // Escape closes the list and leaves the paper's popup.
+    await page.keyboard.press('Escape')
+    await expect(list).toHaveCount(0)
+    await expect(paper).toBeVisible()
+
+    await paper.getByRole('radio', { name: /All questions/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    await expect.poll(() => list.getByRole('checkbox').count()).toBeGreaterThan(20)
+    await list.getByRole('checkbox').first().click()
+    await list.getByRole('button', { name: 'Practice 1 picked' }).click()
+    await expect(page).toHaveURL(/\/quiz\?/)
   })
 
   test('a paper already sat shows its last result as a bar', async ({ page }) => {
@@ -156,6 +181,10 @@ test.describe('practice home', () => {
     await expect(overlay).toHaveCount(0)
     await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5$/)
     await expect(page.getByTestId('practice')).toBeVisible()
+    // The Search tool beside Info opens the same search.
+    await page.getByTestId('header-search-tile').click()
+    await expect(page.getByTestId('search-overlay')).toBeVisible()
+    await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam(\+|%20)5/)
   })
 
   test('the page opens on the exam in focus, and an address that names another exam is a visit', async ({ page }) => {

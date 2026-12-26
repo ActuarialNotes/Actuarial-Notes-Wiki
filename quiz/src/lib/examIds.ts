@@ -45,13 +45,18 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   'Exam DISC-RM': 'CAS-RM',
   'Exam DISC-IA': 'CAS-IA',
   'Exam 5': 'CAS-5',
+  // The CAS publishes no PCPA questions: its bank is other exams' questions on
+  // its concepts (lib/sharedQuestions.ts) and the vault's own (`pcpa-an-001`, …).
+  'Exam PCPA': 'CAS-PCPA',
   // Exam 6 is sat in regional variants that share the `CAS-6` progress key,
-  // and two of them have banks: the U.S. one (the CAS's 2012–2019 Exam 6-US
+  // and three of them have banks: the international one (the CAS's
+  // sample questions, `cas6i-sample-*`), the U.S. one (the CAS's 2012–2019 Exam 6-US
   // papers, `cas6u-*`, converted from Spring 2017 on) and the Canadian one
-  // (the 2013–2019 Exam 6-Canada papers). Either label's answers level the
+  // (the 2013–2019 Exam 6-Canada papers). Any label's answers level the
   // shared key. `bankLabelFor` binds each syllabus to its own bank. Exam 6C
   // comes last: `EXAM_ID_TO_LABEL` keeps the last label for a key, and every
   // reader of it that predates 6U's bank expects `CAS-6` → `Exam 6C`.
+  'Exam 6I': 'CAS-6',
   'Exam 6U': 'CAS-6',
   'Exam 6C': 'CAS-6',
   'Exam 7': 'CAS-7',
@@ -61,6 +66,52 @@ export const EXAM_LABEL_TO_ID: Record<string, string> = {
   // Exam 9) and the reinsurance and catastrophe questions of the 2012–2019
   // Exam 8 papers, each carrying `originally_exam`.
   'Exam 9': 'CAS-9',
+  // The CIA's FCIA exams, from the papers the CIA publishes with its
+  // participants' sample solutions (`cia-f1pc-2025s-q1`, …).
+  'Exam F1PC': 'CIA-F1PC',
+  'Exam F2PC': 'CIA-F2PC',
+  'Exam F3PC': 'CIA-F3PC',
+  'Exam F1FIE': 'CIA-F1FIE',
+  'Exam F2FIE': 'CIA-F2FIE',
+  'Exam F3FIE': 'CIA-F3FIE',
+  'Exam F1GB': 'CIA-F1GB',
+  'Exam F2GB': 'CIA-F2GB',
+  'Exam F3GB': 'CIA-F3GB',
+  'Exam F1ILA': 'CIA-F1ILA',
+  'Exam F2ILA': 'CIA-F2ILA',
+  'Exam F3ILA': 'CIA-F3ILA',
+  'Exam F1RET': 'CIA-F1RET',
+  'Exam F2RET': 'CIA-F2RET',
+  'Exam F3RET': 'CIA-F3RET',
+  'Exam ACIA-CAPSTONE': 'CIA-ACIA-CAPSTONE',
+  // The SOA's fellowship courses, from its curated past exam items: old
+  // fellowship questions the SOA filed under each new course's objectives
+  // (`gi101-girr-2021f-q6`, …), each carrying `originally_exam`. GH 201 and
+  // ILA 201 are sat in regional variants that share a key, bound to their own
+  // banks by `bankLabelFor`; the U.S. one comes last, as Exam 6C does.
+  'Exam CFE-101': 'FSA-CFE101',
+  'Exam CFE-201': 'FSA-CFE201',
+  'Exam CP-311': 'FSA-CP311',
+  'Exam CP-312': 'FSA-CP312',
+  'Exam CP-321': 'FSA-CP321',
+  'Exam CP-341': 'FSA-CP341',
+  'Exam CP-351': 'FSA-CP351',
+  'Exam GH-101': 'FSA-GH101',
+  'Exam GH-201C': 'FSA-GH201',
+  'Exam GH-201U': 'FSA-GH201',
+  'Exam GH-301': 'FSA-GH301',
+  'Exam GI-101': 'FSA-GI101',
+  'Exam GI-201': 'FSA-GI201',
+  'Exam GI-301': 'FSA-GI301',
+  'Exam GI-302': 'FSA-GI302',
+  'Exam ILA-101': 'FSA-ILA101',
+  'Exam ILA-201I': 'FSA-ILA201',
+  'Exam ILA-201U': 'FSA-ILA201',
+  'Exam INV-101': 'FSA-INV101',
+  'Exam INV-201': 'FSA-INV201',
+  'Exam RET-101': 'FSA-RET101',
+  'Exam RET-201': 'FSA-RET201',
+  'Exam RET-301': 'FSA-RET301',
 }
 
 export const EXAM_ID_TO_LABEL: Record<string, string> = Object.fromEntries(
@@ -98,10 +149,12 @@ export function questionExamLabel(syllabus: { examId: string; examTopic: string 
 
 // A bank belongs to one syllabus, and a progress key can be shared by several:
 // Exam 6's regional variants are all `CAS-6`, and each bank was sat on one of
-// them. Keyed by progress key, then wiki exam id; a variant not listed (6I,
-// 6T) has no bank, whatever its key maps to.
+// them. Keyed by progress key, then wiki exam id; a variant not listed (6T)
+// has no bank, whatever its key maps to.
 const VARIANT_BANK_LABELS: Record<string, Record<string, string>> = {
-  'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U' },
+  'CAS-6': { '6C': 'Exam 6C', '6U': 'Exam 6U', '6I': 'Exam 6I' },
+  'FSA-GH201': { 'GH-201C': 'Exam GH-201C', 'GH-201U': 'Exam GH-201U' },
+  'FSA-ILA201': { 'ILA-201I': 'Exam ILA-201I', 'ILA-201U': 'Exam ILA-201U' },
 }
 
 /** The bank label a syllabus's questions carry, or undefined when it has no bank. */

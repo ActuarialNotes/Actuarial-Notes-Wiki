@@ -4,7 +4,8 @@ import {
   decayIfStale,
   aggregateForTopic,
   emptyRecord,
-  latestMasteryStates,
+  bestMasteryStates,
+  pointsOf,
   FORGET_AFTER_DAYS,
   DECAY_DAYS_LEVEL1,
   DECAY_DAYS_LEVEL2,
@@ -109,10 +110,11 @@ describe('level1 state', () => {
     return rec({ state: 'level1', correct_count: 1, last_correct_at: RECENT, ...overrides })
   }
 
-  it('stays level1 on correct below level2 threshold', () => {
-    // correct_count 0 → 1 after correct, still below LEVEL2_CORRECT_THRESHOLD (2)
+  it('stays level1 on half a point', () => {
     const r = level1Rec({ correct_count: 0 })
-    expect(correct(r).state).toBe('level1')
+    const next = applyAnswer(r, { isCorrect: true, isHard: false, at: NOW, credit: 0.5 })
+    expect(next.state).toBe('level1')
+    expect(next.points).toBe(1.5)
   })
 
   it('transitions to level2 when correct_count reaches LEVEL2_CORRECT_THRESHOLD', () => {
@@ -150,9 +152,9 @@ describe('level2 state', () => {
     })
   }
 
-  it('stays level2 when count below threshold', () => {
+  it('stays level2 on half a point', () => {
     const r = level2Rec({ correct_count: 1, hard_correct_count: 1 })
-    expect(correct(r, true).state).toBe('level2')
+    expect(applyAnswer(r, { isCorrect: true, isHard: true, at: NOW, credit: 0.5 }).state).toBe('level2')
   })
 
   it('transitions to level3 when count reaches LEVEL3_CORRECT_THRESHOLD', () => {
@@ -400,9 +402,9 @@ describe('aggregateForTopic', () => {
   })
 })
 
-describe('latestMasteryStates', () => {
-  it('reads each concept off its most recently attempted record, decayed, by lower-cased name', () => {
-    const states = latestMasteryStates([
+describe('bestMasteryStates', () => {
+  it('reads each concept off its best record across exams, decayed, by lower-cased name', () => {
+    const states = bestMasteryStates([
       rec({ exam_id: 'P', state: 'level3', last_attempted_at: RECENT, last_correct_at: RECENT }),
       // The same concept on another exam, attempted longer ago: not the one shown.
       rec({ exam_id: 'FM', state: 'level1', last_attempted_at: STALE_L1, last_correct_at: STALE_L1 }),
@@ -437,5 +439,131 @@ describe('one level per local calendar day', () => {
     process.env.TZ = 'America/Chicago'
     const r = applyAnswer(level1At('2026-08-29T01:00:00Z'), { isCorrect: true, isHard: false, at: new Date('2026-08-29T14:00:00Z') })
     expect(r.state).toBe('level2')
+  })
+})
+
+describe('points (half credit, carry-over, drops)', () => {
+  const daysAgo = (d: number) => new Date(NOW.getTime() - d * 24 * 60 * 60 * 1000).toISOString()
+  const half = (prev: ConceptMasteryRecord, isCorrect = true, at = NOW) =>
+    applyAnswer(prev, { isCorrect, isHard: false, at, credit: 0.5 })
+
+  it('reaches Level 1 from New on two half points', () => {
+    const once = half(rec())
+    expect(once.state).toBe('new')
+    expect(once.points).toBe(0.5)
+    const twice = half(once)
+    expect(twice.state).toBe('level1')
+    expect(twice.points).toBe(1)
+  })
+
+  it('moves up on two half points', () => {
+    const start = rec({ state: 'level1', points: 1, last_correct_at: daysAgo(2), level_up_at: daysAgo(2) })
+    const once = half(start)
+    expect(once.state).toBe('level1')
+    expect(once.points).toBe(1.5)
+    const twice = half(once)
+    expect(twice.state).toBe('level2')
+    expect(twice.points).toBe(2)
+  })
+
+  it('counts a question answered again (no waiting time)', () => {
+    const r = rec({ state: 'level1', points: 1, last_correct_at: daysAgo(1), level_up_at: daysAgo(1) })
+    expect(correct(r).state).toBe('level2')
+  })
+
+  it('keeps one level a day and carries the points to the next', () => {
+    let r = correct(rec())
+    expect(r.state).toBe('level1')
+    r = correct(r)
+    expect(r.state).toBe('level1')
+    expect(r.points).toBe(2)
+    const tomorrow = new Date(NOW.getTime() + 24 * 60 * 60 * 1000)
+    // The next day a half point is enough: the carried point moves it.
+    const next = applyAnswer(r, { isCorrect: true, isHard: false, at: tomorrow, credit: 0.5 })
+    expect(next.state).toBe('level2')
+    expect(next.points).toBe(2.5)
+  })
+
+  it('caps points at 3', () => {
+    expect(correct(rec({ state: 'level3', points: 3, last_correct_at: daysAgo(2) })).points).toBe(3)
+  })
+
+  it('reads a record with no points from its level and right answers', () => {
+    expect(pointsOf(rec({ state: 'level2', correct_count: 1, points: undefined }))).toBe(2)
+    expect(pointsOf(rec({ state: 'level1', correct_count: 5, points: undefined }))).toBe(3)
+    expect(pointsOf(rec({ state: 'forgotten', correct_count: 5, points: undefined }))).toBe(0)
+  })
+
+  it('does not count a half-credit miss', () => {
+    const prev = rec({ state: 'level3', points: 3, last_correct_at: daysAgo(5), incorrect_streak: 1 })
+    const next = half(prev, false)
+    expect(next.state).toBe('level3')
+    expect(next.incorrect_streak).toBe(1)
+  })
+
+  it('does not block a later full point on a legacy record a half point touched today', () => {
+    const legacy = rec({ state: 'level1', correct_count: 1, last_correct_at: daysAgo(2) })
+    const afterHalf = half(legacy)
+    expect(afterHalf.state).toBe('level1')
+    expect(correct(afterHalf).state).toBe('level2')
+  })
+
+  it('does not drop on one miss', () => {
+    expect(wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) })).state).toBe('level3')
+  })
+
+  it('drops Level 3 to Level 2 on a second miss in a row, and its points to the floor', () => {
+    const prev = rec({ state: 'level3', points: 3, last_correct_at: daysAgo(5), incorrect_streak: 1 })
+    const next = wrong(prev)
+    expect(next.state).toBe('level2')
+    expect(next.points).toBe(2)
+  })
+
+  it('drops Level 2 to Level 1 on a second miss within a week of the last right answer', () => {
+    expect(wrong(rec({ state: 'level2', correct_count: 2, last_correct_at: daysAgo(3), incorrect_streak: 1 })).state).toBe('level1')
+  })
+
+  it('never drops Level 1 on a run of two', () => {
+    expect(wrong(rec({ state: 'level1', correct_count: 1, last_correct_at: daysAgo(3), incorrect_streak: 1 })).state).toBe('level1')
+  })
+
+  it('drops once per run of misses, then forgets on the third', () => {
+    let r = rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5) })
+    r = wrong(r)
+    expect(r.state).toBe('level3')
+    r = wrong(r)
+    expect(r.state).toBe('level2')
+    r = wrong(r)
+    expect(r.state).toBe('forgotten')
+    expect(r.points).toBe(0)
+  })
+
+  it('does not drop a concept learned today, or one decay would drop again', () => {
+    expect(wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: NOW.toISOString(), incorrect_streak: 1 })).state).toBe('level3')
+    // Level 3 twenty days on: Level 2's window has passed, so a drop would show as Level 1.
+    expect(wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(20), incorrect_streak: 1 })).state).toBe('level3')
+  })
+
+  it('earns the level back with the next right answer', () => {
+    const dropped = wrong(rec({ state: 'level3', correct_count: 3, last_correct_at: daysAgo(5), incorrect_streak: 1 }))
+    expect(dropped.state).toBe('level2')
+    expect(correct(dropped).state).toBe('level3')
+  })
+})
+
+describe('a partly right answer', () => {
+  const at = new Date('2026-12-24T15:00:00Z')
+  const held: ConceptMasteryRecord = {
+    ...emptyRecord('u', 'CAS-5', 'x'), state: 'level2', points: 2, correct_count: 2, incorrect_streak: 1,
+    last_correct_at: '2026-12-21T15:00:00Z', level_up_at: '2026-12-21T15:00:00Z',
+  }
+
+  it('that earns points ends a run of misses and drops nothing', () => {
+    expect(applyAnswer(held, { isCorrect: false, isHard: false, at, score: 0.5 }))
+      .toMatchObject({ state: 'level2', points: 2.5, incorrect_streak: 0, last_correct_at: at.toISOString() })
+  })
+
+  it('that earns none is a miss', () => {
+    expect(applyAnswer(held, { isCorrect: false, isHard: false, at, score: 0.2 })).toMatchObject({ state: 'level1', points: 1 })
   })
 })

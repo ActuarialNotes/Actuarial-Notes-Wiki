@@ -553,6 +553,81 @@ def cia_sources(data: dict, ident: dict, vault: vl.Vault) -> list[str]:
     return L + [f"> - [[{cia_source_page(data)}]]", f">      - {unit} ({pages})"]
 
 
+# ── About the exam ───────────────────────────────────────────────────────────
+
+ABOUT_LAYOUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "syllabus_about.json")
+LIST_ITEM_RE = re.compile(r"^(?:\d+\.|-) ")
+
+
+def about_layout(wiki_id: str) -> dict | None:
+    """The sections `syllabus_about.json` gives this page's About note, or None."""
+    if not os.path.exists(ABOUT_LAYOUTS):
+        return None
+    with open(ABOUT_LAYOUTS, encoding="utf-8") as fh:
+        layouts = json.load(fh)
+    for key, layout in layouts.items():
+        if not key.startswith("_") and wiki_id in key.split():
+            return layout
+    return None
+
+
+def mend_about(paras: list[str], layout: dict | None) -> list[str]:
+    """Repair what the PDF's text layer broke, never the words: a paragraph cut
+    mid-sentence joined to its rest, a bullet that opens on a number kept from
+    reading as a list inside a list, and the layout's `fix` and `runin`."""
+    out: list[str] = []
+    for p in paras:
+        if out and not re.search(r"[.:;?!)\"”’]$", out[-1]) and re.match(r"[a-z]", p) \
+                and not LIST_ITEM_RE.match(out[-1]):
+            out[-1] = f"{out[-1]} {p}"
+            continue
+        out.append(re.sub(r"^- (\d+)\. ", r"- \1\\. ", p))
+    for old, new in (layout or {}).get("fix", []):
+        out = [new + p[len(old):] if p.startswith(old) else p for p in out]
+    for head in (layout or {}).get("runin", []):
+        out = [f"**{head}.** {p[len(head) + 1:]}" if p.startswith(head + " ") else p for p in out]
+    return out
+
+
+def about_blocks(paras: list[str], layout: dict | None, wiki_id: str) -> list[str]:
+    """The About note's paragraphs, under the layout's bold labels. List items
+    that follow one another are one tight list."""
+    blocks = list(paras)
+    if layout:
+        claimed: dict[int, int] = {}
+        sections = layout["sections"]
+        for si, sec in enumerate(sections):
+            for prefix in sec["starts"]:
+                hits = [i for i, p in enumerate(paras)
+                        if i not in claimed and re.sub(r"^\*\*(.+?)\.\*\* ", r"\1 ", p).startswith(prefix)]
+                if hits:
+                    i = hits[0]
+                    claimed[i] = si
+                    j = i + 1
+                    while j < len(paras) and j not in claimed and LIST_ITEM_RE.match(paras[j]) \
+                            and not any(paras[j].startswith(x) for s in sections for x in s["starts"]):
+                        claimed[j] = si
+                        j += 1
+        if len(claimed) == len(paras):
+            blocks = []
+            for si, sec in enumerate(sections):
+                mine = [p for i, p in enumerate(paras) if claimed[i] == si]
+                if mine:
+                    blocks += [f"**{sec['label']}**"] + mine
+        else:
+            missed = [paras[i][:40] for i in range(len(paras)) if i not in claimed]
+            print(f"warning: {wiki_id}: syllabus_about.json leaves {missed} unclaimed; About written without sections",
+                  file=sys.stderr)
+    # Join a run of list items into one block, so they read as one list.
+    out: list[str] = []
+    for b in blocks:
+        if out and LIST_ITEM_RE.match(b) and LIST_ITEM_RE.match(out[-1].split("\n")[-1].lstrip()):
+            out[-1] += "\n" + b
+        else:
+            out.append(b)
+    return out
+
+
 def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
     """The page for `data`. `chosen` is the Source Material links the page on
     disk already carries (see `Chosen`); without it every reading is matched
@@ -584,7 +659,7 @@ def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
     if cia:
         L.append(cia_lead(data, ident))
     elif ident["fellowship"]:
-        when = f" Its syllabus covers the {sittings} sittings." if sittings else ""
+        when = f" Its syllabus covers the {sittings} sitting{'s' if '/' in sittings else ''}." if sittings else ""
         L.append(f"**{ident['code']} – {ident['name']}** is an exam of the Society of Actuaries' "
                  f"Fellowship (FSA) pathway.{when}")
     else:
@@ -598,6 +673,8 @@ def render(data: dict, vault: vl.Vault, chosen: Chosen | None = None) -> str:
     while module and about and about[0].startswith("- "):
         L += about.pop(0).split("\n") + [""]
     if not ident["fellowship"] and about:
+        layout = about_layout(data["wiki_id"])
+        about = about_blocks(mend_about(about, layout), layout, data["wiki_id"])
         L += [f"> [!question]- About the {'module' if module else 'exam'}", ">"]
         for p in about:
             L += [f"> {line}" for line in p.split("\n")] + [">"]

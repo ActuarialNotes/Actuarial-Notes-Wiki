@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 import {
+  crossesChapter,
   navProgressPercent,
   navSegments,
   scrubKeyTarget,
@@ -89,6 +90,14 @@ export interface NavProgressBarProps {
    * pieces are spaced out as separate steps rather than hairline-cut chapters.
    */
   segmentClassName?: string
+  /**
+   * Draw the scrubber's handle at rest too, not only once it is reached for:
+   * for a bar whose being draggable is its point (the Listen player's), on a
+   * phone, which has no hover to show it.
+   */
+  showHandle?: boolean
+  /** A heavier bar (8px at rest rather than 4px), for a screen where the bar is the main readout. */
+  thick?: boolean
 }
 
 /** The fill itself, shared by the readout and the scrubber. */
@@ -132,7 +141,7 @@ function Track({
 }) {
   if (segments.length === 0) {
     return (
-      <div className={cn('h-full w-full overflow-hidden bg-muted', trackClassName)}>
+      <div className={cn('h-full w-full overflow-hidden bg-border', trackClassName)}>
         <Fill percentage={percentage} fillClassName={fillClassName} />
       </div>
     )
@@ -148,7 +157,7 @@ function Track({
           style={{ flexGrow: segment.end - segment.start + 1, flexBasis: 0 }}
           className={cn(
             'h-full min-w-px overflow-hidden rounded-[1px] transition-colors duration-150',
-            highlight && highlight.start === segment.start ? 'bg-muted-foreground/30' : 'bg-muted',
+            highlight && highlight.start === segment.start ? 'bg-foreground/40' : 'bg-border',
             segmentClassName,
           )}
         >
@@ -170,6 +179,8 @@ export function NavProgressBar({
   formatValue,
   segments,
   segmentClassName,
+  showHandle = false,
+  thick = false,
 }: NavProgressBarProps) {
   const percentage = navProgressPercent(current, total)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -197,7 +208,7 @@ export function NavProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percentage)}
-        className={cn('h-1 w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-muted', className)}
+        className={cn(thick ? 'h-2' : 'h-1', 'w-full shrink-0 overflow-hidden', chapters.length === 0 && 'bg-border', className)}
       >
         <Track
           segments={chapters}
@@ -225,7 +236,8 @@ export function NavProgressBar({
    */
   function moveTo(next: number) {
     if (next === position) return
-    playSound('ruffle')
+    // Over a chapter mark, the divider tab is brushed instead of a page.
+    playSound(crossesChapter(chapters, position, next) ? 'chapterTab' : 'ruffle')
     onScrub!(next)
   }
 
@@ -327,7 +339,7 @@ export function NavProgressBar({
       {preview !== null && (
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-popover px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-popover-foreground shadow-md"
+          className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-semibold tabular-nums text-foreground"
           // Clamped away from both edges so the bubble can't hang off the panel
           // at either end of the drag.
           style={{ left: `clamp(2rem, ${navProgressPercent(preview, total)}%, calc(100% - 2rem))` }}
@@ -346,7 +358,9 @@ export function NavProgressBar({
       <div
         className={cn(
           'w-full transition-[height] duration-150 ease-paper',
-          scrubbing ? 'h-2' : 'h-1 group-hover:h-1.5 group-focus-visible:h-1.5',
+          thick
+            ? (scrubbing ? 'h-3' : 'h-2 group-hover:h-2.5 group-focus-visible:h-2.5')
+            : (scrubbing ? 'h-2' : 'h-1 group-hover:h-1.5 group-focus-visible:h-1.5'),
         )}
       >
         <Track
@@ -368,6 +382,8 @@ export function NavProgressBar({
           'transition-transform duration-150 ease-paper',
           scrubbing
             ? 'scale-110'
+            : showHandle
+            ? 'scale-100 group-focus-visible:ring-ring'
             : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100 group-focus-visible:ring-ring',
           fillClassName,
         )}

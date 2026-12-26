@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { ChevronRight } from 'lucide-react'
+import { playSound } from '@/lib/soundEngine'
 import { useNavigate } from 'react-router-dom'
 import type { Question, SelfGrade } from '@/lib/parser'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
@@ -59,7 +61,36 @@ function basisLine(e: Estimate): string {
  * spent. Pro's; a reader without Pro gets one row to Upgrade, and only for an
  * exam the estimate covers.
  */
-export function PracticeExamDebrief({ questions, responses, manualGrades, syllabus, isPro, onPractice }: {
+/**
+ * The grade's envelope torn open (`gradeReveal`), the first time the grade
+ * comes into view: arriving on the results the desk bell is still ringing.
+ */
+function useRevealSound(quiet: boolean) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (quiet || !el || typeof IntersectionObserver === 'undefined') return
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return
+      seen.disconnect()
+      playSound('gradeReveal')
+    }, { threshold: 1 })
+    seen.observe(el)
+    return () => seen.disconnect()
+  }, [quiet])
+  return ref
+}
+
+function GradeValue({ children, quiet }: { children: string; quiet: boolean }) {
+  const ref = useRevealSound(quiet)
+  return (
+    <span ref={ref} className="text-[44px] font-bold leading-none tabular-nums" data-testid="debrief-grade-value">
+      {children}
+    </span>
+  )
+}
+
+export function PracticeExamDebrief({ questions, responses, manualGrades, syllabus, isPro, onPractice, quiet = false }: {
   questions: Question[]
   responses: Responses
   manualGrades: Record<string, SelfGrade>
@@ -67,6 +98,8 @@ export function PracticeExamDebrief({ questions, responses, manualGrades, syllab
   isPro: boolean
   /** Start a quiz on these questions. */
   onPractice: (ids: string[]) => void
+  /** A past result read back: the grade's reveal makes no sound. */
+  quiet?: boolean
 }) {
   const navigate = useNavigate()
   const exam = questions[0]?.exam
@@ -108,9 +141,9 @@ export function PracticeExamDebrief({ questions, responses, manualGrades, syllab
           ) : estimate ? (
             <>
               <p className="flex items-baseline gap-3">
-                <span className="text-[44px] font-bold leading-none tabular-nums" data-testid="debrief-grade-value">
+                <GradeValue quiet={quiet}>
                   {gradeLabel(estimate.kind === 'sitting' ? estimate.grade : estimate.median.grade)}
-                </span>
+                </GradeValue>
                 <span className="text-base">{againstLine(estimate)}</span>
               </p>
               {estimate.kind === 'sitting' && estimate.percentile && (

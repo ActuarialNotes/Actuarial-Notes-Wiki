@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:59c2ab34b6533411a43d80050a39d98de15c7b3fe33e36130a8370c7c3bacce6
+  content_hash: sha256:87b37980836cfbaa72973c7b6db17d3f39345d01fb3b44525fb5d2a5b26a6858
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §8.2.3 Algorithm 8.2, eqs (8.10)-(8.12), and the tuning parameters, p.347 (PDF 355), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
@@ -43,10 +43,13 @@ The update after tree $b$ is
 
 There is no bootstrap sampling: each tree is fitted to the full data with the updated residuals as the response.
 
-> [!example]- An observation has $y = 20$. With $\lambda = 0.1$, the first tree predicts $18$ for it and the second, fitted to the residuals, predicts $15$. What is its residual after two trees? {Example}
-> - The first residual is $r = 20$.
-> - After the first tree, $r = 20 - 0.1(18) = 18.2$.
-> - After the second, $r = 18.2 - 0.1(15) = 16.7$.
+> [!example]- What is its residual after two trees? {Example}
+> An observation has $y = 20$. With $\lambda = 0.1$, the first tree predicts $18$ for it and the second, fitted to the residuals, predicts $15$.
+>
+> > [!answer]-
+> > - The first residual is $r = 20$.
+> > - After the first tree, $r = 20 - 0.1(18) = 18.2$.
+> > - After the second, $r = 18.2 - 0.1(15) = 16.7$.
 
 ## Tuning parameters
 
@@ -58,6 +61,9 @@ There is no bootstrap sampling: each tree is fitted to the full data with the up
 
 With $d = 1$ each tree is a stump, and the model is additive. A depth of $d$ allows interactions of up to $d$ predictors. Unlike bagging and [[Random Forest|random forests]], boosting can overfit if $B$ is too large, because each added tree keeps fitting the residuals. Because it learns slowly, its test error can keep falling over many trees and end below that of bagging and random forests.
 
-> [!example]- A boosted model with $\lambda = 0.01$ and $d = 2$ has training error still falling at $B = 5{,}000$, but cross-validation error lowest at $B = 1{,}200$ and rising after. How many trees should be used? {Example}
-> - Beyond $1{,}200$ trees, the added trees fit noise in the residuals.
-> - The model should use $B = 1{,}200$, the minimum of the cross-validation error.
+> [!example]- How many trees should be used? {Example}
+> A boosted model with $\lambda = 0.01$ and $d = 2$ has training error still falling at $B = 5{,}000$, but cross-validation error lowest at $B = 1{,}200$ and rising after.
+>
+> > [!answer]-
+> > - Beyond $1{,}200$ trees, the added trees fit noise in the residuals.
+> > - The model should use $B = 1{,}200$, the minimum of the cross-validation error.

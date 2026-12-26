@@ -2808,7 +2808,15 @@
        "page": "Markov Chain Monte Carlo",
        "quote": "- Draw a candidate $y^*$ from $J(\\,\\cdot \\mid y_{t-1})$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Markov Chain Monte Carlo",
+      "quote": "a candidate $y^*$ is drawn from a proposal distribution and accepted with probability $\\min(1, R)$",
+      "note": "Reworded so one sentence states the proposal and the acceptance probability",
+      "date": "2026-12-23",
+      "run": "chk-pc-new2"
+     }
     },
     {
      "id": "r3",
@@ -9520,7 +9528,15 @@
        "page": "Gini Index",
        "quote": "Estimate the Gini index using the trapezoid rule."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Gini Index",
+      "quote": "Each trapezoid's area is its width times the average of its two heights",
+      "note": "Re-quoted after the example's title was reworded to a question (long example titles split to the skill's shape)",
+      "date": "2026-12-18",
+      "run": "claude/intelligent-hypatia-q98afb"
+     }
     },
     {
      "id": "r5",

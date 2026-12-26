@@ -1,6 +1,6 @@
 ---
 syllabus:
-  source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36227&fid=17011"
+  source_url: "https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   sitting: ""
   source_sha256: ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097
   extracted_at: 2026-10-19
@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:772ceaa0db1a14bdc891561e7020985cddda21eabf24da38126ff3e261cccf08
+  content_hash: sha256:3c786de0071cb5cfaff3a8db9eb03c5b979a0e48c6a5abee5847d9d43018c968
   sources: []
   open_findings: 0
   open_critical: 0
@@ -184,7 +184,7 @@ verification:
 > 3. Describe the role conferred to actuaries by the [[Criminal Code]] of Canada in calculating the [[Criminal Rate of Interest|criminal rate of interest]].
 > 4. Describe and distinguish the roles of a [[Fact Witness|fact witness]], an [[Expert Witness|expert witness]], and a provider of [[Litigation Advice|litigation advice]].
 > 5. Describe the context provided by the common law, legislation, and the [[Rules of Civil Procedure|rules of civil procedure]] on [[Actuarial Evidence|actuarial evidence]] practice.
-> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] and (Part 1000, general, and Part 4000, actuarial evidence) in guiding the professionalism of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of professionalism for actuaries whose [[Actuarial Evidence|actuarial evidence]] practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
+> 6. Describe the role of [[CIA Rules of Professional Conduct|CIA Rules of Professional Conduct]] and the [[Standards of Practice]] and (Part 1000, general, and Part 4000, actuarial evidence) in guiding the [[Professionalism|professionalism]] of [[Actuarial Evidence|actuarial evidence]] practice. Show awareness of the importance of professionalism for actuaries whose [[Actuarial Evidence|actuarial evidence]] practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
 > 7. Describe the functions fulfilled by other professionals in the litigation area, such as [[Life-Care Planner|life-care planners]], vocational experts, accountants, economists, engineers, personal financial planners, business valuators, appraisers, and [[Structured Settlement|structured settlement]] brokers, and how these professionals complement and compete with the function of actuaries in actuarial evidence.
 
 ## Source Material

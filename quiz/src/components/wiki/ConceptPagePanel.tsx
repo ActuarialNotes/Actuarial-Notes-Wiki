@@ -2,18 +2,24 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Headphones, Loader2, X } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { readerRef } from '@/lib/readerRef'
+import { installWikiBundle } from '@/lib/wikiBundle'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
+import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { extractImages } from '@/lib/wikiMarkdown'
 import { ResourceReferenceCard } from '@/components/wiki/ResourceReferenceCard'
 import { openAncestorDetails } from '@/lib/resourceContents'
 import { extractSyllabusAssignments, parseResourceMeta, type ResourceMeta, RESOURCE_ARTICLE_CLASS, preprocessResourceMarkdown } from '@/lib/resourceMeta'
 import { ListenView } from '@/components/wiki/ListenView'
+import { unlockListen } from '@/lib/listenUnlock'
 import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
+import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 
 // The Assumptions Bank's card for a resource page (docs/assumptions-bank.md),
@@ -58,6 +64,8 @@ export interface ConceptPagePanelProps {
   focusMode: boolean
   /** Called when a link on this page is followed, to stack the target on top. */
   onOpenLink: (ref: WikiEntryRef) => void
+  /** The page is a reading that was linked as a concept: `ref` is what to open. */
+  onResolved: (ref: WikiEntryRef) => void
   /**
    * Called when a document this page offers is opened (a resource card's Read
    * PDF), to stack it on top the same way — rather than covering the popup with
@@ -91,6 +99,7 @@ export function ConceptPagePanel({
   entry,
   focusMode,
   onOpenLink,
+  onResolved,
   onOpenPdf,
   onClose,
   trailing,
@@ -117,8 +126,19 @@ export function ConceptPagePanel({
     let cancelled = false
     setStatus('loading')
     fetchWikiFile(entryRefToRepoPath(entry))
+      .catch(async (error: unknown) => {
+        // Not where the link said, or GitHub is out of reach: the app's own
+        // copy of the vault knows every page and where it lives.
+        const { default: bundle } = await import('virtual:wiki-content')
+        installWikiBundle(bundle)
+        const ref = readerRef(entry)
+        if (ref.kind === entry.kind) return fetchWikiFile(entryRefToRepoPath(entry))
+        if (cancelled) throw error
+        onResolved(ref)
+        return null
+      })
       .then(raw => {
-        if (cancelled) return
+        if (cancelled || raw === null) return
         // A resource page's first embed is its cover, and the cover is already
         // the jacket on the metadata card — it is not one of the page's
         // figures. Reading the images off the same cover-stripped markdown the
@@ -230,6 +250,16 @@ export function ConceptPagePanel({
   }, [content, entry.kind])
 
   const sourcePath = entryRefToRepoPath(entry)
+  // Fact Check on the page: the article's text marked by its record, with the
+  // strip a row of its own under the header, outside the scroller, so a pane
+  // at half height still shows it (components/wiki/FactCheckLayer.tsx).
+  const factCheck = useFactCheckLayer({
+    content: entry.kind !== 'guide' && FACT_CHECK_UI_ENABLED ? content : null,
+    contentPath: sourcePath,
+    contentName: entry.name,
+    prepare: entry.kind === 'resource' ? preprocessResourceMarkdown : undefined,
+    className: `relative mt-0 shrink-0 border-b border-t-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-4 sm:px-6'}`,
+  })
   // A resource's header names the document by its own title, not the vault's
   // file name ("A First Course in Probability (Ross - 2019)" was cut off at the
   // bracket on a phone).
@@ -257,6 +287,7 @@ export function ConceptPagePanel({
             entry={entry}
             content={content}
             levelRow={entry.kind === 'concept'}
+            factCheckInPage
             rows={close => (
               <>
                 <MoreRow
@@ -264,6 +295,7 @@ export function ConceptPagePanel({
                   pressed={listenView}
                   onClick={() => {
                     if (listenView) setListenReading(false)
+                    else unlockListen()
                     setListenView(!listenView)
                     close()
                   }}
@@ -271,6 +303,7 @@ export function ConceptPagePanel({
                   {listenView ? 'Stop listening' : 'Listen'}
                 </MoreRow>
                 {pastPapers.row(close)}
+                {entry.kind === 'concept' && <SpotlightRows />}
               </>
             )}
           />
@@ -299,6 +332,7 @@ export function ConceptPagePanel({
           type="button"
           onClick={() => {
             if (listenView) setListenReading(false)
+            else unlockListen()
             setListenView(!listenView)
           }}
           aria-pressed={listenView}
@@ -324,6 +358,8 @@ export function ConceptPagePanel({
       </div>
       )}
 
+      {!listenView && content !== null && factCheck.strip}
+
       {/* Body — overflow-y:scroll (not auto) keeps this a scroll container even when
           content is short, so overscroll-contain traps wheel events and the dashboard
           behind never scrolls. Scrollbar is hidden via CSS. */}
@@ -333,7 +369,8 @@ export function ConceptPagePanel({
         // The body is one math-focus scope: tapping any equation on the page
         // steps through all of them. See lib/mathFocus.ts.
         data-math-scope=""
-        className={`flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
+        data-fact-check-page={sourcePath}
+        className={`calculator-host flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
       >
         {status === 'loading' && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -347,7 +384,7 @@ export function ConceptPagePanel({
         )}
         {content !== null && (
           listenView ? (
-            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} />
+            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} spotlight={entry.kind === 'concept'} />
           ) : (
             <>
               {/* The concept's figure leads the page — see ConceptImageBanner. */}
@@ -390,6 +427,9 @@ export function ConceptPagePanel({
                   onOpenLink(ref)
                   return true
                 }}
+                factCheckMarks={factCheck.marks}
+                spotlight={entry.kind === 'concept'}
+                spotlightScroll={bodyRef}
               />
             </>
           )

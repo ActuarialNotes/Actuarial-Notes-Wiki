@@ -2,6 +2,7 @@
 // would be, saying the day is off. Studying anyway is a choice, not a
 // correction: the session it opens is today's, as on any other day.
 
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
@@ -9,10 +10,13 @@ import { cn } from '@/lib/utils'
 export function VacationTodayCard({
   onStudyAnyway,
   onEditPlan,
+  week,
   className,
 }: {
   onStudyAnyway: () => void
   onEditPlan: () => void
+  /** The week row, under the title, as on the session card. */
+  week?: ReactNode
   className?: string
 }) {
   return (
@@ -22,6 +26,7 @@ export function VacationTodayCard({
       className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">Study vacation</h1>
+      {week}
       <p className="text-[17px] leading-normal">
         Today is a day off in your plan. Nothing is scheduled, and the plan picks up on your next study day.
       </p>

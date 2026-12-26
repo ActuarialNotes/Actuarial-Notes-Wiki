@@ -28,16 +28,12 @@
 import { supabase } from '@/lib/supabase'
 import { isDataPath, normalizeAttempt, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import type { StoredFile } from './fileStore'
+import { MAX_SYNCED_CHARS, teamProjectOf } from './syncLimits'
 
 /** The file that records which workspace paths are read-only. Local bookkeeping. */
 export const READ_ONLY_MARKER = '.readonly'
 
-/**
- * The most a synced file may hold, in characters of its stored form (text as
- * is, anything else as base64). A plot is a few hundred KB; a file past this is
- * kept in the browser that made it rather than refused.
- */
-export const MAX_SYNCED_CHARS = 2_000_000
+export { MAX_SYNCED_CHARS, TEAM_WORKSPACE_PREFIX, teamProjectOf } from './syncLimits'
 
 /** Whether a workspace path is kept with the account. */
 export function isSyncedPath(path: string): boolean {
@@ -251,13 +247,13 @@ export async function fetchRemoteAttempts(userId: string): Promise<RemoteAttempt
  */
 export async function fetchRemoteFiles(attemptId: string): Promise<SyncFile[] | null> {
   const userId = await currentUserId()
-  if (!userId || ownerOf(attemptId) !== userId) return null
+  const teamProject = teamProjectOf(attemptId)
+  if (!userId || (!teamProject && ownerOf(attemptId) !== userId)) return null
   try {
-    const { data, error } = await supabase
-      .from('user_project_files')
-      .select('path, content, encoding, read_only, size, deleted, updated_at')
-      .eq('user_id', userId)
-      .eq('attempt_id', attemptId)
+    const columns = 'path, content, encoding, read_only, size, deleted, updated_at'
+    const { data, error } = teamProject
+      ? await supabase.from('team_files').select(columns).eq('project_id', teamProject)
+      : await supabase.from('user_project_files').select(columns).eq('user_id', userId).eq('attempt_id', attemptId)
     if (error) throw new Error(error.message)
     return ((data ?? []) as FileRow[]).map(r => ({
       path: r.path,
@@ -381,18 +377,33 @@ async function sendQueued(): Promise<void> {
   }
 
   const fileRows = files
-    .filter(({ attemptId }) => ownerOf(attemptId) === userId)
+    .filter(({ attemptId }) => !teamProjectOf(attemptId) && ownerOf(attemptId) === userId)
     .map(({ attemptId, file }) => fileRow(userId, attemptId, file))
-  let batch: typeof fileRows = []
+  await upsertInBatches('user_project_files', fileRows, 'user_id,attempt_id,path')
+
+  // A team's files: whoever is signed in writes them, and the policies refuse
+  // anyone who can't edit the project.
+  const teamRows = files.flatMap(({ attemptId, file }) => {
+    const projectId = teamProjectOf(attemptId)
+    if (!projectId) return []
+    const { user_id: _user, attempt_id: _attempt, ...row } = fileRow(userId, attemptId, file)
+    void _user; void _attempt
+    return [{ ...row, project_id: projectId, updated_by: userId }]
+  })
+  await upsertInBatches('team_files', teamRows, 'project_id,path')
+}
+
+async function upsertInBatches<T extends { content: string | null }>(table: string, rows: T[], onConflict: string): Promise<void> {
+  let batch: T[] = []
   let chars = 0
   const send = async () => {
     if (batch.length === 0) return
-    const { error } = await supabase.from('user_project_files').upsert(batch, { onConflict: 'user_id,attempt_id,path' })
+    const { error } = await supabase.from(table).upsert(batch, { onConflict })
     batch = []
     chars = 0
     if (error) throw new Error(error.message)
   }
-  for (const row of fileRows) {
+  for (const row of rows) {
     const length = row.content?.length ?? 0
     if (batch.length >= FILE_BATCH_ROWS || (batch.length > 0 && chars + length > FILE_BATCH_CHARS)) await send()
     batch.push(row)

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:cab7b634f5750127b687c1a8a0fc1347073f6647207b2c0b025c283d8d7d5a18
+  content_hash: sha256:4df4e6bf44d2d919198ab7fad5fd5590c0f42dc63acbe4a699e6f1f8acab94ca
   sources:
     - "ASB, ASOP No. 23 Data Quality (Doc. No. 185, Dec. 2016), §2.1 appropriate data, §2.2 audit, §2.5 review, §2.6 sufficient, §3.1-3.6, §3.8(c), §4.1, PDF pp.6-11, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.3 \"Verification of the Data\", printed p.37 (PDF p.43), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -26,21 +26,27 @@ verification:
 
 A review is not an audit. ASOP No. 23 defines a review as an examination of the obvious characteristics of the data for reasonableness and consistency, which is less detailed than an audit of their accuracy and completeness. The standards require procedures to verify that the data are reliable and sufficient, and documentation of the review, but not a formal audit. Poor-quality data are a source of [[Model Risk|model risk]], because a model fits whatever it is given.
 
-> [!example]- Reviewing a personal auto file, an actuary finds 312 policies with a driver age of 0 and 41 with a driver age above 110. What should the actuary do? {Example}
-> - The actuary first learns the field's definition from the data owner, and why these values occur.
-> - An age of 0 is often a default written when the field was left blank, so it is [[Missing Data|missing data]] in disguise, not a real age.
-> - Ages above 110 are more likely keying errors, such as dates of birth entered in the wrong format.
-> - The values are corrected from the source where practical. Otherwise they are treated as missing, so that a model does not fit a relativity to "age 0".
-> - The questionable values found and the steps taken are disclosed in summary form.
+> [!example]- What should the actuary do? {Example}
+> Reviewing a personal auto file, an actuary finds 312 policies with a driver age of 0 and 41 with a driver age above 110.
+>
+> > [!answer]-
+> > - The actuary first learns the field's definition from the data owner, and why these values occur.
+> > - An age of 0 is often a default written when the field was left blank, so it is [[Missing Data|missing data]] in disguise, not a real age.
+> > - Ages above 110 are more likely keying errors, such as dates of birth entered in the wrong format.
+> > - The values are corrected from the source where practical. Otherwise they are treated as missing, so that a model does not fit a relativity to "age 0".
+> > - The questionable values found and the steps taken are disclosed in summary form.
 
 ## Reconciliation
 
 Reconciliation compares control totals of the data, such as premium, exposures, paid losses or claim counts, with an independent source such as the financial statements. It tests the data in total, not record by record. A difference is not automatically an error, but it has to be explained, such as a missing month, an excluded line or a timing difference.
 
-> [!example]- A homeowners modelling extract totals $\$41{,}600{,}000$ of written premium for the year, and the annual statement shows $\$43{,}200{,}000$ for the line. The data owner explains that $\$1{,}500{,}000$ of premium written through a program administrator is booked outside the policy system. What remains unexplained? {Example}
-> - The extract is $41{,}600{,}000 - 43{,}200{,}000 = -\$1{,}600{,}000$ short of the statement.
-> - The program business explains $\$1{,}500{,}000$ of it, leaving $\$100{,}000$, about 0.2% of premium, unexplained.
-> - The real finding is that the program policies are missing from the model data. The actuary decides whether their absence biases the analysis, and discloses it.
+> [!example]- What remains unexplained? {Example}
+> A homeowners modelling extract totals $\$41{,}600{,}000$ of written premium for the year, and the annual statement shows $\$43{,}200{,}000$ for the line. The data owner explains that $\$1{,}500{,}000$ of premium written through a program administrator is booked outside the policy system.
+>
+> > [!answer]-
+> > - The extract is $41{,}600{,}000 - 43{,}200{,}000 = -\$1{,}600{,}000$ short of the statement.
+> > - The program business explains $\$1{,}500{,}000$ of it, leaving $\$100{,}000$, about 0.2% of premium, unexplained.
+> > - The real finding is that the program policies are missing from the model data. The actuary decides whether their absence biases the analysis, and discloses it.
 
 ## Using imperfect data
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-09-13
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c3b0f2fe2e3fefffbb1f4b655454d24719d8810e1357d1326fa3a19f842fc666
+  content_hash: sha256:0791afa6132e2c54c1a402c4a0990383e9bae8d2a786943d574377b3c031ec47
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 p.43 (PDF p.55), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.41-42 (PDF pp.47-48), and Ch. 13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
@@ -54,10 +54,13 @@ At early maturities a policy year is only partly earned, so its age-to-age facto
 
 When annual policies are written evenly through the year, the average written date of a policy year is mid-year, 7/1. Each policy is exposed for a year from its written date, so the average accident date is one year after the start of the policy year, 1/1 of the next year. That is six months later than the average accident date of the accident year with the same number. The same reasoning applies to any written date and term: the average accident date is the average written date plus half the policy term.
 
-> [!example]- Annual policies are written evenly through policy year 2024. What are its average written date and average accident date, and how much of its premium is earned in calendar year 2024? {Example}
-> - The average written date is the middle of the year, 7/1/2024.
-> - The average policy covers 7/1/2024 to 6/30/2025, so the average accident date is half a term later, 1/1/2025.
-> - The average policy has half its term in 2024, so half the policy year's premium is earned in calendar year 2024 and half in 2025.
+> [!example]- What are its average written date and average accident date, and how much of its premium is earned in calendar year 2024? {Example}
+> Annual policies are written evenly through policy year 2024.
+>
+> > [!answer]-
+> > - The average written date is the middle of the year, 7/1/2024.
+> > - The average policy covers 7/1/2024 to 6/30/2025, so the average accident date is half a term later, 1/1/2025.
+> > - The average policy has half its term in 2024, so half the policy year's premium is earned in calendar year 2024 and half in 2025.
 
 > [!trap] Comparing a policy year and an accident year at the same age
 > At 12/31/2025, policy year 2024 and accident year 2024 are both 24 months old, but the policy year's average accident date is six months later. Its losses are less developed, so it needs larger development factors than the accident year at the same age.

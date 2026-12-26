@@ -1,21 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:3088613a1b335f3f90710880b44631fbb28cf403a794806b3fcace74dd45f3b9
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1gb
+  content_hash: sha256:0fc837d92360c6107337d518e64e86ca7fd43b426020a409d9977a4099a8c6aa
   sources:
-    - "Thompson, Insurance Operations – Claim Procedures and the Claim Adjustment Process (University of Northern Iowa course handout), pp.1–6: two goals of the claim function, users of claim information, regulators and market conduct, centralized/decentralized structure, settlement authority, staff/independent/public adjusters, producers, sha256:5ed85a349071117ddd86bbc495947689c0893f562bc2ada8c6e3db160fd42663 — https://sites.uni.edu/thompsona/Claims%20Settlement.pdf"
-    - "Baranoff, Brockett & Kahane, Risk Management for Enterprises and Individuals (Saylor, CC BY-NC-SA), §7.3 'Claims Adjusting', sha256:85078f2f0eb5eeae7a77d336f6f5ff14be25519272bfc27d528e037c21424877 — https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s11-03-insurance-operations-reinsuran.html"
-    - "NAIC Unfair Claims Settlement Practices Act, Model #900 (Jan 1997 printing), §§1, 3, 4A–N, 5, 6A–B, 7, prefatory note, pp.1–4, sha256:ba1d03c3819ae83500abaa0d6f50bba07a896d4be0ba26b84405095c131f6ba2 — https://content.naic.org/sites/default/files/model-law-900.pdf"
-    - "NAIC Unfair Property/Casualty Claims Settlement Practices Model Regulation, Model #902 (Jul 1997 printing), §§2–9, pp.1–9, sha256:f33578860a5603a165819316747c996514340f371ca42f77f00621e3b3d41f55 — https://content.naic.org/sites/default/files/model-law-902.pdf"
-    - "IRMI glossary, 'public adjuster', sha256:6934eb75ad50a658e817742bdf8d2aa93c6639db79c1b978efeeeede59f5fe9b — https://www.irmi.com/term/insurance-definitions/public-adjuster"
-    - "IRMI glossary, 'independent adjuster', sha256:387b879559e3a86f84b47d427855060a9b79408697bdd304ce0ec924e92e04b7 — https://www.irmi.com/term/insurance-definitions/independent-adjuster"
-    - "IRMI glossary, 'third party administrator', sha256:e4af3726554996be51cc3d5c9be30579346c584daa43e4438b5ade6f01d735e5 — https://www.irmi.com/term/insurance-definitions/third-party-administrator"
-    - "IRMI glossary, 'claims adjuster', sha256:0b5580c20339c7bd76af212b03d797d9c496612b5c0512835156ccd294e9f1cb — https://www.irmi.com/term/insurance-definitions/claims-adjuster"
-    - "IRMI glossary, 'claims audit', sha256:1196943c53782d496a35da951b9cd866034dad145f6360543813ce6f5466957d — https://www.irmi.com/term/insurance-definitions/claims-audit"
-    - "IRMI glossary, 'reservation of rights', sha256:ada48198a157a8c1c8d24b80c061118d4ac01e8fdc21df0f28d2cba0746333b4 — https://www.irmi.com/term/insurance-definitions/reservation-of-rights"
+    - "British Columbia Public Service, Long Term Disability guide and application package, definition of total disability, sha256:df4594d904b77060feff144c6de6f0503248a4f5bf96f546de74c2b15cf76321 — https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf"
+    - "Québec, 2021, chapter 25, section 102 and following, amending the private-sector privacy act, sha256:d334679d66bc7dc2bc85b0053adba4820410c7de7350ae53335684747518f2e9 — https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2021/2021C25A.PDF"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2005-293, sha256:3cd2a30f8d71cabcbd06c3fd0d8d52509a272c866ef06ba94acd0350e197c0d6 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2006-348, sha256:c7ed177dc303496a7af0900deb992147142bfb2a8d8b8f10b3053f6a1663ac56 — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/"
+    - "Privacy Commissioner of Canada, PIPEDA Case Summary 2007-383, sha256:31bb32bfffa64b88f15ea258ad0ad847775e619b70622b928adda969d0cb04be — https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Handling.md
@@ -84,6 +79,70 @@ The closure rate and LAE ratio are two of the measures used to judge a claims de
 ## Regulatory compliance
 
 Most U.S. states have unfair claims settlement practices laws, based on an NAIC model act, that prohibit acts such as misrepresenting policy provisions, failing to acknowledge and act promptly on claim communications, refusing to pay without a reasonable investigation, and failing to settle in good faith once liability is reasonably clear ([[Unfair Claims Settlement Practices]]). Claims departments track timeliness, documentation and complaints against these standards, and regulators review files in market conduct examinations ([[State Market Conduct Regulation|market conduct regulation]]). Conduct that breaches the duty of good faith can also expose the insurer to bad faith damages beyond the policy limits.
+
+## Life and disability claims
+
+A death claim has a known amount, so there is usually no loss to measure. The work is to confirm that the death happened while the policy was in force, that the application was truthful, and who should be paid. A disability claim has to be proved again as it goes on, because the benefit stops when the insured recovers.
+
+Ontario's *[Insurance Act](https://www.ontario.ca/laws/statute/90i08)* sets these rules for policies that aren't group insurance:
+
+| | Death claim on a life policy | Claim on a disability policy |
+| --- | --- | --- |
+| What has to be shown | The death, the age of the life insured, the claimant's right to the money, and the beneficiary's name and age (section 203) | The start of the sickness or disability, the loss it caused, the claimant's right to payment and age (section 300) |
+| Time limits for the claimant | Not set by section 203 | Written notice within 30 days and proof within 90 days, or as soon as reasonably possible up to one year |
+| Time to pay | Within 30 days of receiving sufficient evidence | First income benefit within 30 days of proof, then at least every 60 days while the disability lasts |
+| Checks by the insurer | The application, if the death is in the first two years ([[Policy Form Regulation#Life policies in Canada|contestable period]]) | Medical examinations as often as reasonably needed, and proof that the disability continues |
+
+[Canadian regulators](https://www.ccir-ccrra.org/Documents/View/3450) also expect an insurer to have written claims procedures, tell claimants how long each step usually takes and how their claim stands, and explain a denial in plain language.
+
+The claims department's experience goes back into pricing. A faster or slower approval of claims, or a change in how often disability claims are reviewed, changes the data that the next price is based on.
+
+> [!example]- How should the insurer handle these two claims? {Example}
+> 1. A life insured in Ontario dies of a heart attack 14 months after a $\$400{,}000$ policy was issued. The application asked about heart disease and the answer was no. The medical records show treatment for it two years before the application.
+> 2. An insured on an individual disability policy stops work on March 1 and sends written notice on March 20. The insurer has the proof of claim on May 10.
+>
+> > [!answer]-
+> > - **Claim 1.** The policy hadn't been in effect for two years during the insured's lifetime, so the insurer can still contest it. If the undisclosed treatment was material to its decision to insure, it can void the contract.
+> > - Had the insured died after 30 months, the insurer would have had to prove fraud.
+> > - The insurer should tell the beneficiary what it is investigating, and explain any denial in writing.
+> > - **Claim 2.** The notice came within 30 days, and the proof within 90 days. If the claim is approved, the first benefit is due within 30 days of May 10, which is by June 9.
+> > - The insurer can then ask for proof that the disability continues before each payment.
+
+## Group disability claims
+
+In a group plan the insurer or administrator decides each claim, using evidence from three people. The member describes the condition and the work, the employer confirms the job and earnings, and the physician reports the diagnosis, the treatment and what the member can't do. The adjudicator compares those limits with the plan's **definition of disability**. A diagnosis alone doesn't settle the claim, because two people with the same illness can have different limits and different jobs.
+
+Many long-term plans use two definitions in turn:
+
+| Period | Question for the adjudicator | Main evidence |
+| --- | --- | --- |
+| Own occupation, often the first two years | Can the member do the duties of their own job? | Medical limits against the duties of the job |
+| Any occupation, after that | Can the member do other work that suits their education, training and experience? | Medical limits, a review of other jobs, and what those jobs pay |
+
+A plan may add an earnings test to the second definition. British Columbia's [plan for its public service](https://www2.gov.bc.ca/assets/gov/careers/forms-tools/all-employees/complete_ltd_guide_and_application_package.pdf) asks whether the member could do a job that pays at least 75% of what their old job pays now.
+
+While a claim is open, the adjudicator asks for new medical reports as the condition changes, supports a return to work, and reduces the benefit by income the plan offsets. If the claim is denied or ended, the member is told why and how to appeal.
+
+> [!example]- Does this member still qualify when the definition changes? {Example}
+> A plan covers a member's own occupation for 24 months. After that, a member is disabled only if they can't do any suitable job that pays at least 75% of the current pay of their old job. A warehouse worker with a permanent back injury has been paid for 24 months. The old job now pays $\$5{,}200$ a month. A vocational review finds two suitable jobs within the worker's limits, paying $\$3{,}700$ and $\$4{,}100$.
+>
+> > [!answer]-
+> > - The worker still can't do the old job, but that is no longer the question.
+> > - The test is $0.75 \times 5{,}200 = \$3{,}900$ a month.
+> > - The first job pays less than that, so it doesn't end the claim.
+> > - The second pays more. If the worker's education, training and experience fit it, the worker no longer meets the definition and benefits stop.
+> > - The insurer should explain the decision and the way to appeal it.
+
+### Claimants' privacy
+
+A disability file holds medical records, which [[Privacy Law|privacy law]] treats as sensitive. The [federal act](https://laws-lois.justice.gc.ca/eng/acts/P-8.6/) and [Québec's private-sector act](https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1) both limit what may be collected to what the purpose needs. In Québec, consent to share sensitive information must be express, given for a specific purpose and requested separately from other information.
+
+- **Collection.** Ask for records about the condition claimed, and not the member's whole medical history.
+- **The employer.** What it may be told depends on the member's consent. In [a 2005 case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2005/pipeda-2005-293/), the member had agreed that the insurer could share its assessment of the claim, his fitness to work and his functional abilities, and sharing them was allowed. In [a 2006 case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2006/pipeda-2006-348/), an insurer's employee mentioned a diagnosis to the employer's benefits administrator, and the disclosure was found inappropriate.
+- **Benefits administrators.** The federal act also applies to a company that administers claims, as the case below shows.
+- **Keeping records.** Restrict access to the people who work on the claim, and destroy the file when it is no longer needed.
+
+In [one case](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/pipeda-2007-383/), an administrator's rehabilitation officer sent the employer's health consultant quotations from a specialist's report. The member had signed a consent that didn't allow it. The Privacy Commissioner found the disclosure inappropriate, although it was made to arrange the member's return to work.
 
 > [!trap] Confusing public and independent adjusters
 > Independent adjusters and third-party administrators work for the insurer or self-insurer, while a public adjuster is hired by the insured. Confusing them reverses whose interest the adjuster represents.

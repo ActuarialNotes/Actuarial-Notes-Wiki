@@ -30,6 +30,13 @@ const INTERACTIVE_SELECTOR = 'a, button, summary, input, textarea, select, [role
 const LAUNCH_COVERS_NAVIGATION_MS = 1400
 
 /**
+ * The cues that launch a quiz: `begin`, and the desk's own launches that
+ * stand in for it — a past paper's seal broken, questions drawn at random,
+ * the hand-picked ones squared and banded. Each covers the move it causes.
+ */
+const LAUNCH_CUES = ['begin', 'paperSeal', 'diceDraw', 'cardsBanded'] as const
+
+/**
  * How long after a touch press the click it produces is ignored. The pointer
  * pass already sounded that press; browsers disagree about the `detail` on a
  * click synthesised from a tap, so the keyboard path is closed for a moment
@@ -56,9 +63,37 @@ let lastSoundedPath: string | null = null
  */
 const PICTURE_ROLES = new Set(['img', 'presentation', 'none', 'status', 'progressbar', 'meter', 'note', 'tooltip', 'separator'])
 
-/** The nearest element around `node` that is worth a cue. */
-function findTarget(node: EventTarget | null): HTMLElement | null {
-  if (!(node instanceof Element)) return null
+/** How far up from a press to look for the element drawn as pressable. */
+const POINTER_DEPTH = 6
+
+/**
+ * Whether the pressed element is drawn as something to press: the pointer
+ * cursor, which the stylesheet gives every button and which a row with its
+ * own click handler sets for itself. The cursor is inherited, so anything
+ * inside such a row reports it too.
+ */
+function drawnPressable(node: Element): boolean {
+  try { return getComputedStyle(node).cursor === 'pointer' } catch { return false }
+}
+
+/** The nearest element up from `node` that sets the pointer cursor itself. */
+function pointerHost(node: Element): HTMLElement | null {
+  let el: Element | null = node
+  let host: HTMLElement | null = null
+  for (let i = 0; el && el !== document.body && i < POINTER_DEPTH; i++, el = el.parentElement) {
+    if (!drawnPressable(el)) break
+    if (el instanceof HTMLElement) host = el
+  }
+  return host
+}
+
+/**
+ * The nearest element around `node` that is worth a cue, and whether it was
+ * reached through a `<label>` (whose press the browser repeats as a click on
+ * its control).
+ */
+function findTarget(node: EventTarget | null): { el: HTMLElement | null; viaLabel: boolean } {
+  if (!(node instanceof Element)) return { el: null, viaLabel: false }
   // Nearest wins: the selector matches both real controls and `data-sound`
   // wrappers, so a button inside a `data-sound="none"` card still clicks, while
   // a press on the card itself takes the card's cue. A picture inside a
@@ -67,7 +102,23 @@ function findTarget(node: EventTarget | null): HTMLElement | null {
   while (el && el.dataset.sound === undefined && PICTURE_ROLES.has(el.getAttribute('role') ?? '')) {
     el = el.parentElement?.closest<HTMLElement>(INTERACTIVE_SELECTOR) ?? null
   }
-  return el
+  // A label's text is its control: a press on it ticks the box it names.
+  const label = node.closest('label')
+  const control = label?.control
+  if (label && control instanceof HTMLElement && (!el || label.contains(el)) && !(el && el.dataset.sound !== undefined)) {
+    return { el: control, viaLabel: true }
+  }
+  // Nothing that is a control by its tag or role: a row that is pressable
+  // only by its own click handler still clicks, found by its cursor.
+  if (!el) el = pointerHost(node)
+  return { el, viaLabel: false }
+}
+
+/** Ticked or pressed in, read before the press changes it; `null` for a control that is neither. */
+function checkedState(target: HTMLElement): boolean | null {
+  if (target instanceof HTMLInputElement && (target.type === 'checkbox' || target.type === 'radio')) return target.checked
+  const state = target.getAttribute('aria-checked') ?? target.getAttribute('aria-pressed') ?? target.dataset.checked
+  return state === 'true' ? true : state === 'false' ? false : null
 }
 
 /**
@@ -84,10 +135,11 @@ function expandedState(target: HTMLElement): boolean | null {
   return expanded === null ? null : expanded === 'true'
 }
 
-function describe(target: HTMLElement | null): InteractionTarget | null {
+function describe(target: HTMLElement | null, pressed?: EventTarget | null): InteractionTarget | null {
   if (!target) return null
 
   const input = target instanceof HTMLInputElement ? target : null
+  const from = pressed instanceof Element ? pressed : target
   return {
     tag: target.tagName,
     explicit: target.dataset.sound,
@@ -96,10 +148,11 @@ function describe(target: HTMLElement | null): InteractionTarget | null {
     disabled:
       (target as HTMLButtonElement).disabled === true ||
       target.getAttribute('aria-disabled') === 'true',
-    checked: input?.checked ?? (target.getAttribute('aria-checked') === 'true' ? true : null),
+    checked: checkedState(target),
     expanded: expandedState(target),
     closesOverlay: /^close\b/i.test(target.getAttribute('aria-label') ?? '') && !!target.closest(OVERLAY_SELECTOR),
     popup: !!target.getAttribute('aria-haspopup') && target.getAttribute('aria-haspopup') !== 'false',
+    pointer: drawnPressable(from),
   }
 }
 
@@ -109,36 +162,43 @@ export default function SoundEffects() {
   useEffect(() => {
     // A touch press in flight: where it started and what it landed on. Only one
     // is tracked — a second finger during a press isn't a press of its own.
-    let pending: { id: number; x: number; y: number; target: HTMLElement } | null = null
+    let pending: { id: number; x: number; y: number; target: HTMLElement; area: Element; node: EventTarget | null } | null = null
     let clickEchoUntil = 0
 
-    function sound(target: HTMLElement | null) {
-      const event = resolveInteractionSound(describe(target))
+    function sound(target: HTMLElement | null, pressed?: EventTarget | null) {
+      const event = resolveInteractionSound(describe(target, pressed))
       if (event) playSound(event)
       // Removing something is the moment: the menu or sheet it closes and the
       // page it leaves don't need a cue of their own.
       if (event === 'discard') holdFollowUps(MOMENT_COVERS_MS)
+      // So is a press marked `data-sound-covers`: its own cue stands for the
+      // sheet or reader it opens (a binder opened, a ledger laid open), so
+      // that overlay's arrival stays quiet.
+      else if (event && target?.closest('[data-sound-covers]')) holdFollowUps(MOMENT_COVERS_MS)
       return event !== null
     }
 
     function onPointerDown(e: PointerEvent) {
       unlockSound()
       if (e.button !== 0 && e.pointerType === 'mouse') return
-      const target = findTarget(e.target)
+      const { el: target, viaLabel } = findTarget(e.target)
 
       // A mouse press is a press: there is nothing else a button-down on a
       // control can turn into, so the cue lands the instant it happens, which
       // is what makes it feel like a physical button.
       if (e.pointerType === 'mouse') {
         pending = null
-        sound(target)
+        // A label's press comes back as a click on its control: heard once.
+        if (sound(target, e.target) && viaLabel) clickEchoUntil = performance.now() + CLICK_ECHO_MS
         return
       }
 
       // A finger is different. The same touch-down starts a scroll, and the
       // control it happened to land on is never activated — so hold the cue
       // until the release says the press was really a press.
-      pending = target ? { id: e.pointerId, x: e.clientX, y: e.clientY, target } : null
+      // A press through a label counts where the label is drawn.
+      const area = (viaLabel && e.target instanceof Element ? e.target.closest('label') : null) ?? target
+      pending = target && area ? { id: e.pointerId, x: e.clientX, y: e.clientY, target, area, node: e.target } : null
     }
 
     function onPointerUp(e: PointerEvent) {
@@ -149,14 +209,14 @@ export default function SoundEffects() {
       const released = document.elementFromPoint(e.clientX, e.clientY)
       const activated = pressActivates({
         movedPx: Math.hypot(e.clientX - press.x, e.clientY - press.y),
-        onTarget: released instanceof Node && press.target.contains(released),
+        onTarget: released instanceof Node && press.area.contains(released),
       })
       if (!activated) return
 
       // `checked` is still the pre-press state here — the browser applies the
       // change on click, which comes after — so a switch's cue keeps describing
       // the state being entered.
-      if (sound(press.target)) clickEchoUntil = performance.now() + CLICK_ECHO_MS
+      if (sound(press.target, press.node)) clickEchoUntil = performance.now() + CLICK_ECHO_MS
     }
 
     // The browser takes the gesture over — a scroll, a pull-to-refresh, a
@@ -169,7 +229,7 @@ export default function SoundEffects() {
     function onClick(e: MouseEvent) {
       if (e.detail !== 0) return
       if (performance.now() < clickEchoUntil) return
-      sound(findTarget(e.target))
+      sound(findTarget(e.target).el, e.target)
     }
 
     function onKeyDown() { unlockSound() }
@@ -208,7 +268,7 @@ export default function SoundEffects() {
     const from = lastSoundedPath
     lastSoundedPath = path
     if (from === null) return
-    if (msSinceSound('begin') < LAUNCH_COVERS_NAVIGATION_MS) return
+    if (LAUNCH_CUES.some(cue => msSinceSound(cue) < LAUNCH_COVERS_NAVIGATION_MS)) return
     if (followUpsHeld()) return
     const cue = routeCue(paperMove(from, path, effectiveAction(action, location.state)))
     if (cue) playSound(cue)

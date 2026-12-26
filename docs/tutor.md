@@ -1,6 +1,6 @@
 # Tutor
 
-_Status: **Preview** — built for Exam 5, open to one approved account (`TUTOR_APPROVED_EMAILS`
+_Status: **Preview** — built for Exam 5, open to no account since 2026-12-15 (the list was emptied; `TUTOR_APPROVED_EMAILS`
 in `quiz/src/lib/tutor/access.ts`). The next stage is **Beta** for Pro subscribers, which is a
 one-line change of `TUTOR_STAGE`. Roadmap item **L8**._
 

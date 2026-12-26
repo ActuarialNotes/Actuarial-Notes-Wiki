@@ -40,20 +40,17 @@ import type { StoreBook } from '@/lib/storeBooks'
 import { cn } from '@/lib/utils'
 
 /**
- * The stage a picture stands on: the exam's soft wash, a light falling from
- * the top left, and the object lifted on hover. `children` is the picture,
- * centred — a drawn scene is a 160×100 SVG box.
+ * The stage a picture stands on: the ground, the picture centred. `examKey`
+ * sets the exam's accent for what is drawn in the exam's colour (the Store's
+ * own book). A drawn scene is a 160×100 SVG box.
  */
 export function ArtStage({
   examKey,
-  neutral,
   className,
   children,
   overlay,
 }: {
   examKey?: string
-  /** A plain stage — for a calculator or a textbook, which bring their own colour. */
-  neutral?: boolean
   className?: string
   children: ReactNode
   /** Drawn over the stage, outside the picture — the price sticker. */
@@ -65,15 +62,13 @@ export function ArtStage({
       style={artAccentStyle(examKey)}
       className={cn(
         // A size container, so a picture can fit both of the stage's sides (`BOOK_HEIGHT`).
-        'relative isolate overflow-hidden [container-type:size]',
-        neutral ? 'bg-muted/70' : 'bg-[var(--exam-accent-soft)]',
+        // The one ground (style guide §13.1): no wash behind the picture, the exam's
+        // colour only on what is drawn in it.
+        'relative isolate overflow-hidden bg-ground [container-type:size]',
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_15%_0%,hsl(var(--background)/0.55),transparent_60%)]" />
-      <div className="flex h-full w-full items-center justify-center transition-transform duration-300 ease-paper motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.04]">
-        {children}
-      </div>
+      <div className="flex h-full w-full items-center justify-center">{children}</div>
       {overlay}
     </div>
   )

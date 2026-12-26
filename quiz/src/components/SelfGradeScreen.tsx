@@ -98,19 +98,19 @@ export function SelfGradeScreen({
           Sticky under the nav chrome (the fixed top bar below lg), so where
           you are and what is left stay on screen however long a sample
           answer runs. */}
-      <div className="sticky top-14 lg:top-0 z-20 border-b border-border/60 bg-background/95 backdrop-blur-md">
+      <div className="sticky top-14 lg:top-0 z-20 border-b border-border/60 bg-ground">
         <div className="container max-w-4xl mx-auto px-4 sm:px-6 pt-3 pb-2 space-y-2">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onBack}
               aria-label="Back to quiz"
-              className="-ml-1 rounded-full p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="-ml-1 rounded-full p-1 text-foreground hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <h2 className="flex-1 min-w-0 truncate text-base font-semibold">Self-grade</h2>
-            <span className="shrink-0 text-sm tabular-nums text-muted-foreground" aria-live="polite">
+            <span className="shrink-0 text-sm tabular-nums text-foreground" aria-live="polite">
               {gradedParts}/{totalParts} parts graded
             </span>
           </div>
@@ -135,16 +135,16 @@ export function SelfGradeScreen({
                   className={cn(
                     'relative flex h-9 min-w-[2.75rem] shrink-0 items-center justify-center gap-1 rounded-full px-2.5 text-sm font-semibold tabular-nums transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    p.state === 'done' && 'bg-green-600/15 text-green-700 dark:text-green-400',
-                    p.state === 'partial' && 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-400',
-                    p.state === 'none' && 'bg-muted text-muted-foreground',
+                    p.state === 'done' && 'border-2 border-foreground',
+                    p.state === 'partial' && 'border-2 border-dashed border-foreground',
+                    p.state === 'none' && 'border-[1.5px] border-border',
                     active && 'ring-2 ring-foreground ring-offset-2 ring-offset-background',
                   )}
                 >
                   {p.state === 'done' && <CheckMark className="h-3.5 w-3.5" />}
                   Q{n}
                   {p.state === 'partial' && (
-                    <span className="text-[11px] font-medium opacity-80">{p.graded}/{p.total}</span>
+                    <span className="text-[13px] font-medium">{p.graded}/{p.total}</span>
                   )}
                 </button>
               )
@@ -161,7 +161,7 @@ export function SelfGradeScreen({
       </div>
 
       <div className="container max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-        <p className="text-sm font-medium text-muted-foreground">
+        <p className="text-sm font-medium text-foreground">
           Question {numbers[current.id] ?? index + 1}
           <span className="ml-2 tabular-nums">({index + 1} of {questions.length} to grade)</span>
         </p>
@@ -219,7 +219,7 @@ export function SelfGradeScreen({
           {ungradedQuestions > 0 && (
             <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm">
               {isLast && (
-                <span className="text-muted-foreground">
+                <span className="text-foreground">
                   {ungradedQuestions} question{ungradedQuestions !== 1 ? 's' : ''} not fully graded
                 </span>
               )}
@@ -240,7 +240,7 @@ export function SelfGradeScreen({
                 type="button"
                 onClick={onSubmit}
                 disabled={isSubmitting}
-                className="text-sm text-muted-foreground hover:text-foreground hover:underline disabled:opacity-50"
+                className="text-sm text-foreground hover:opacity-70 hover:underline disabled:opacity-50"
               >
                 {submitLabel} now
               </button>

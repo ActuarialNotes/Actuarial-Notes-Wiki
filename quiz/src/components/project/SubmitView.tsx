@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { AlertTriangle, Download, Loader2, PlayCircle, Send, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { PICK } from '@/components/ui/ink'
 import { Input } from '@/components/ui/input'
 import { CheckMark } from '@/components/CheckMark'
 import { ProjectDialog } from './shared'
@@ -16,7 +17,9 @@ import { attemptPhase, fileKind, type ProjectAttempt } from '@/lib/pcpaAttempt'
 import { countBodyImages, submissionIssues } from '@/lib/pcpaReport'
 import type { ConsoleKind, RuntimeLanguage } from '@/lib/project/runtimeTypes'
 import { buildZip, downloadBlob } from '@/lib/xlsx'
+import { ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
 
 /**
  * Submission, as the CAS project portal runs it: the final checklist, the
@@ -115,6 +118,8 @@ export function SubmitView({
     const appendixPaths = attempt.report.appendices.map(a => a.path)
     // Kept with the attempt, so its overview can say whether the code runs clean.
     update(attempt.id, { cleanRun: { at: Date.now(), ok } })
+    // The carriage returned on a clean run; a failed one is silent, like every miss.
+    if (ok) playSound('carriageReturn')
     setCheck({
       status: 'done',
       lines: [...lines],
@@ -164,8 +169,8 @@ export function SubmitView({
   return (
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 pb-24">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Submit</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">Submit</h1>
+        <p className="text-[15px]">
           {phase === 'submitted' ? `Submitted ${new Date(attempt.submittedAt!).toLocaleString()}. Submissions are final.`
             : phase === 'closed' ? 'The window has closed. A project can no longer be submitted after its deadline.'
               : 'Submit stays off until every item in this checklist passes. Once submitted, the report and code are final.'}
@@ -174,28 +179,28 @@ export function SubmitView({
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">Final checklist</h2>
-        <Card className="divide-y divide-border">
+        <div className={cn(OUTLINE_CARD, 'divide-y divide-border overflow-hidden')}>
           {checklist.map(item => (
-            <div key={item.label} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-              {item.ok ? <CheckMark className="h-5 w-5" /> : <XCircle className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" aria-hidden />}
+            <div key={item.label} className="flex items-center gap-3 px-4 py-2.5 text-[15px]">
+              {item.ok ? <CheckMark className={cn('h-5 w-5', ANSWER_TEXT.correct)} /> : <XCircle className={cn('h-5 w-5 shrink-0', ANSWER_TEXT.incorrect)} aria-hidden />}
               <span className="flex-1">{item.label}</span>
-              <span className="text-xs text-muted-foreground">{item.detail}</span>
+              <span className="text-[13px]">{item.detail}</span>
             </div>
           ))}
-        </Card>
+        </div>
         {issues.filter(i => !i.fatal).map(i => (
-          <p key={i.id} className="flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {i.message}</p>
+          <p key={i.id} className="flex items-start gap-2 text-[15px] font-medium"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {i.message}</p>
         ))}
       </section>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">Code</h2>
         {codeFiles.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No R or Python files in the project.</p>
+          <p className="text-[15px]">No R or Python files in the project.</p>
         ) : (
-          <Card className="divide-y divide-border">
+          <div className={cn(OUTLINE_CARD, 'divide-y divide-border overflow-hidden')}>
             {codeFiles.map(p => (
-              <label key={p} className="flex cursor-pointer items-center gap-3 px-4 py-2 text-sm">
+              <label key={p} className="flex cursor-pointer items-center gap-3 px-4 py-2 text-[15px]">
                 <input
                   type="checkbox"
                   checked={chosen.includes(p)}
@@ -204,18 +209,18 @@ export function SubmitView({
                   className="h-4 w-4 accent-current"
                 />
                 <span className="flex-1 font-mono">{p}</span>
-                <span className="text-xs text-muted-foreground">{fileText(files[p]).split('\n').length} lines</span>
+                <span className="text-[13px]">{fileText(files[p]).split('\n').length} lines</span>
               </label>
             ))}
-          </Card>
+          </div>
         )}
-        <Card className="space-y-3 p-4">
+        <div className={cn(OUTLINE_CARD, 'space-y-3 p-4')}>
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">Clean run</p>
-              <p className="text-xs text-muted-foreground">Runs the selected scripts in a fresh session with only the data, as a grader would, and checks they rebuild your appendices.</p>
+              <p className="text-[15px] font-medium">Clean run</p>
+              <p className="text-[13px]">Runs the selected scripts in a fresh session with only the data, as a grader would, and checks they rebuild your appendices.</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => void runCheck()} disabled={check?.status === 'running' || chosen.length === 0}>
+            <Button variant="edge" size="sm" onClick={() => void runCheck()} disabled={check?.status === 'running' || chosen.length === 0}>
               {check?.status === 'running' ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <PlayCircle className="mr-1.5 h-4 w-4" />}
               {check?.status === 'running' ? 'Running…' : 'Run check'}
             </Button>
@@ -223,37 +228,37 @@ export function SubmitView({
           {check && (
             <>
               {check.status === 'done' && (
-                <div className="space-y-1 text-sm">
+                <div className="space-y-1 text-[15px]">
                   <p className="flex items-center gap-2">
-                    {check.ok ? <CheckMark className="h-4 w-4" /> : <XCircle className="h-4 w-4 text-red-600 dark:text-red-400" />}
+                    {check.ok ? <CheckMark className={cn('h-4 w-4', ANSWER_TEXT.correct)} /> : <XCircle className={cn('h-4 w-4', ANSWER_TEXT.incorrect)} />}
                     {check.ok ? 'Every script ran to the end without an error.' : 'A script stopped with an error. A grader running it would see the same.'}
                   </p>
-                  {check.reproduced.length > 0 && <p className="text-xs text-muted-foreground">Rebuilt: {check.reproduced.join(', ')}</p>}
+                  {check.reproduced.length > 0 && <p className="text-[13px]">Rebuilt: {check.reproduced.join(', ')}</p>}
                   {check.missing.length > 0 && (
-                    <p className="text-xs text-amber-800 dark:text-amber-200">Not produced by the code: {check.missing.join(', ')}. An appendix should be something your submitted code creates.</p>
+                    <p className="text-[13px] font-semibold">Not produced by the code: {check.missing.join(', ')}. An appendix should be something your submitted code creates.</p>
                   )}
                 </div>
               )}
-              <pre className="max-h-56 overflow-auto rounded-lg bg-muted p-3 font-mono text-xs">
+              <pre className="max-h-56 overflow-auto rounded-[14px] border border-border bg-foreground/[0.04] p-3 font-mono text-[13px]">
                 {check.lines.map((l, i) => (
-                  <div key={i} className={cn(l.kind === 'error' && 'text-red-700 dark:text-red-300', l.kind === 'info' && 'italic text-muted-foreground')}>{l.text}</div>
+                  <div key={i} className={cn(l.kind === 'error' && ANSWER_TEXT.incorrect, l.kind === 'info' && 'italic')}>{l.text}</div>
                 ))}
               </pre>
             </>
           )}
-        </Card>
+        </div>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">Questions about your analysis</h2>
-        <p className="text-sm text-muted-foreground">Answer from your final model. Your answers are compared with your report.</p>
+        <p className="text-[15px]">Answer from your final model. Your answers are compared with your report.</p>
         <div className="space-y-4">
           {projectCase.questions.map((q, i) => {
             const value = attempt.answers[q.id] ?? ''
             const set = (v: string) => update(attempt.id, a => ({ answers: { ...a.answers, [q.id]: v } }))
             return (
               <div key={q.id} className="space-y-2">
-                <p className="text-sm font-medium">{i + 1}. {q.prompt}{q.id === 'power' && <span className="font-normal text-muted-foreground"> (optional)</span>}</p>
+                <p className="text-[15px] font-medium">{i + 1}. {q.prompt}{q.id === 'power' && <span className="font-normal"> (optional)</span>}</p>
                 {q.kind === 'choice' ? (
                   <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={q.prompt}>
                     {q.options!.map(o => (
@@ -264,7 +269,7 @@ export function SubmitView({
                         aria-checked={value === o}
                         disabled={locked}
                         onClick={() => set(o)}
-                        className={cn('rounded-full px-3 py-1.5 text-sm transition-colors', value === o ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-accent')}
+                        className={cn('rounded-full px-3.5 py-2 text-[15px] transition-colors', value === o ? cn(PICK, 'font-semibold') : 'border border-border hover:bg-foreground/5')}
                       >
                         {o}
                       </button>
@@ -279,7 +284,7 @@ export function SubmitView({
                     onChange={e => set(e.target.value)}
                     rows={2}
                     aria-label={q.prompt}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full rounded-[14px] border-[1.5px] border-foreground bg-ground px-3 py-2 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 )}
               </div>
@@ -290,15 +295,15 @@ export function SubmitView({
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold tracking-tight">Attestation</h2>
-        <Card className="space-y-3 p-4">
-          <ul className="list-disc space-y-1.5 pl-5 text-sm">
+        <div className={cn(OUTLINE_CARD, 'space-y-3 p-4')}>
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px]">
             {ATTESTATION.map(a => <li key={a}>{a}</li>)}
           </ul>
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+          <label className="flex cursor-pointer items-center gap-2 text-[15px] font-medium">
             <input type="checkbox" checked={attempt.attested} disabled={locked} onChange={e => update(attempt.id, { attested: e.target.checked })} className="h-4 w-4" />
             I attest that the statements above are true of this submission.
           </label>
-        </Card>
+        </div>
       </section>
 
       <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6">
@@ -307,11 +312,11 @@ export function SubmitView({
             <Send className="mr-2 h-4 w-4" /> Submit project
           </Button>
         )}
-        <Button variant="outline" onClick={downloadPackage}>
+        <Button variant="edge" onClick={downloadPackage}>
           <Download className="mr-2 h-4 w-4" /> Download package (.zip)
         </Button>
         {phase === 'open' && fatal.length > 0 && (
-          <ul className="w-full space-y-1 text-sm text-red-700 dark:text-red-300">
+          <ul className={cn('w-full space-y-1 text-[15px] font-medium', ANSWER_TEXT.incorrect)}>
             {fatal.map(i => <li key={i.id}>{i.message}</li>)}
           </ul>
         )}
@@ -327,11 +332,11 @@ export function SubmitView({
           title="Submit your project?"
           onClose={() => setConfirming(false)}
           footer={<>
-            <Button variant="outline" size="sm" onClick={() => setConfirming(false)}>Keep working</Button>
-            <Button size="sm" onClick={submit}>Submit</Button>
+            <Button variant="edge" size="sm" onClick={() => setConfirming(false)}>Keep working</Button>
+            <Button size="sm" onClick={submit} data-sound="mailSlot" data-sound-covers>Submit</Button>
           </>}
         >
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px]">
             Submissions are final: the report locks and your code is saved as submitted. The CAS releases project
             results 6–8 weeks after the window closes; here, the results page opens now with the grading tools.
           </p>

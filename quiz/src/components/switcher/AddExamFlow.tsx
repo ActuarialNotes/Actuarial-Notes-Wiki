@@ -3,18 +3,22 @@
 // a reader with no exams opens it from the Add an exam row (ExamScope.tsx).
 // What each lists is lib/examFocus.ts.
 
+import { BetaMark } from '@/components/BetaMark'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Route, Sparkles, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
+import { PopupFoot } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useLearningPath } from '@/hooks/useLearningPath'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
+import { SeriesList } from '@/components/switcher/SeriesList'
 import { StrategyPicture } from '@/components/switcher/StrategyPicture'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
@@ -32,6 +36,8 @@ import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { useYourPath } from '@/stores/yourPath'
 import { cn } from '@/lib/utils'
 import unaskable from 'virtual:unaskable-concepts'
+import { ORDER_ABOUT } from '@/lib/learningOrder'
+import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import { askableSyllabus } from '@/lib/bankConcepts'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { requirementDisplayName, wikiRoute } from '@/lib/wikiRoutes'
@@ -113,7 +119,7 @@ const OPTION = cn(
 )
 
 export function ExamDateStep({
-  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel,
+  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel, later,
 }: {
   exam: ExamChoice
   /** Closes the popup the step is drawn in. */
@@ -126,6 +132,8 @@ export function ExamDateStep({
   error?: string | null
   /** The button's words, when the flow goes on past this screen. */
   confirmLabel?: string
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const today = useMemo(() => new Date(), [])
@@ -246,10 +254,29 @@ export function ExamDateStep({
 
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={!ready || saving} onClick={confirm}>
-        {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
-      </Button>
+      <PopupFoot>
+        <Button
+          size="main"
+          className="w-full shrink-0"
+          disabled={!ready || saving}
+          onClick={confirm}
+          // A date set is a pin pushed into the calendar; "Not sure yet" is a plain press.
+          data-sound={date ? 'examDatePin' : undefined}
+        >
+          {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
+      </PopupFoot>
     </div>
+  )
+}
+
+/** The footer's second button: leave the question for later without answering it. */
+function LaterButton({ label, onLater, disabled }: { label: string; onLater: () => void | Promise<void>; disabled?: boolean }) {
+  return (
+    <Button variant="edge" size="main" className="w-full shrink-0" disabled={disabled} onClick={() => void onLater()} data-testid="set-later">
+      {label}
+    </Button>
   )
 }
 
@@ -331,7 +358,7 @@ type ReadyChoice = { kind: 'preset'; preset: ReadyPreset } | { kind: 'other' }
 // ── When do you want to be ready? ────────────────────────────────────────────
 
 export function ReadyDateStep({
-  exam, examDate, initial, onBack, onClose, onConfirm, confirmLabel = 'Next',
+  exam, examDate, initial, onBack, onClose, onConfirm, confirmLabel = 'Next', later,
 }: {
   exam: ExamChoice
   examDate: string
@@ -341,6 +368,8 @@ export function ReadyDateStep({
   onBack?: () => void
   onClose?: () => void
   onConfirm: (readyDate: string) => void
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const today = todayISO()
@@ -407,9 +436,12 @@ export function ReadyDateStep({
           </label>
         )}
       </div>
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
-        {confirmLabel}
-      </Button>
+      <PopupFoot>
+        <Button size="main" className="w-full shrink-0" disabled={!ok} onClick={() => onConfirm(readyDate)}>
+          {confirmLabel}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} />}
+      </PopupFoot>
     </div>
   )
 }
@@ -423,12 +455,13 @@ function addDayISO(iso: string, n: number): string {
 // ── How do you want to study? ────────────────────────────────────────────────
 
 const STRATEGIES = [
-  { value: 'strong_all', label: 'Syllabus order', desc: 'The concepts in the order the syllabus lists them.', icon: BookOpen },
-  { value: 'strong_key', label: 'Heaviest topics first', desc: 'The topics worth the most on the exam first.', icon: Sparkles },
+  { value: 'strong_path', label: STRATEGY_LABEL.strong_path, desc: ORDER_ABOUT.torque.what, icon: Route },
+  { value: 'strong_all', label: STRATEGY_LABEL.strong_all, desc: 'The concepts in the order the syllabus lists them.', icon: BookOpen },
+  { value: 'strong_key', label: STRATEGY_LABEL.strong_key, desc: 'The topics worth the most on the exam first.', icon: Sparkles },
 ] as const
 
 export function StrategyStep({
-  exam, initial, onBack, onClose, onConfirm, error, confirmLabel,
+  exam, initial, onBack, onClose, onConfirm, error, confirmLabel, later,
 }: {
   exam: ExamChoice
   initial: TargetStrengthLevel
@@ -438,10 +471,16 @@ export function StrategyStep({
   onClose?: () => void
   onConfirm: (strategy: TargetStrengthLevel) => void | Promise<void>
   error?: string | null
+  /** The footer's second button, which leaves this question for later. */
+  later?: { label: string; onLater: () => void | Promise<void> }
 }) {
   const titleId = useId()
   const [strategy, setStrategy] = useState<TargetStrengthLevel>(initial)
   const [saving, setSaving] = useState(false)
+  // An exam whose concepts have no pages, or no links between them, has no path to offer.
+  const { path, loading, failed } = useLearningPath(exam.examId, true)
+  const noPath = !path && !loading && !failed
+  const choices = noPath ? STRATEGIES.filter(o => o.value !== 'strong_path') : STRATEGIES
 
   async function confirm() {
     if (saving) return
@@ -453,9 +492,9 @@ export function StrategyStep({
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
       <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
-      <StrategyPicture strategy={strategy} />
+      <StrategyPicture strategy={strategy} examId={exam.examId} path={path} />
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
-        {STRATEGIES.map(o => {
+        {choices.map(o => {
           const on = strategy === o.value
           const Icon = o.icon
           return (
@@ -478,9 +517,12 @@ export function StrategyStep({
         })}
       </div>
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
-      <Button size="main" className="mt-auto w-full shrink-0" disabled={saving} onClick={confirm}>
-        {confirmLabel ?? `Add ${exam.name}`}
-      </Button>
+      <PopupFoot>
+        <Button size="main" className="w-full shrink-0" disabled={saving} onClick={confirm}>
+          {confirmLabel ?? `Add ${exam.name}`}
+        </Button>
+        {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
+      </PopupFoot>
     </div>
   )
 }
@@ -489,11 +531,12 @@ export function StrategyStep({
 
 /** Builds the new exam's plan the way Today will, keeps it as today's, and plays it forming. */
 function PlanFormingStep({
-  exam, examDate, onDone, doneLabel,
+  exam, examDate, onDone, onStay, doneLabel,
 }: {
   exam: ExamChoice
   examDate: string | null
   onDone: () => void
+  onStay?: () => void
   doneLabel: string
 }) {
   const { syllabi } = useWikiSyllabus()
@@ -502,6 +545,8 @@ function PlanFormingStep({
   const [plan, setPlan] = useState<StudyPlan | null>(null)
   const built = useRef(false)
   const syllabus = syllabi.find(s => s.examId === exam.examId) ?? null
+  const [onPath] = useState(() => loadStudyPlanConfig(exam.key).targetStrengthLevel === 'strong_path')
+  const learning = useLearningPath(exam.examId, onPath)
 
   // Study vacation, offered once the plan is drawn: saving it builds the plan
   // again and plays it forming once more.
@@ -509,7 +554,7 @@ function PlanFormingStep({
   const [build, setBuild] = useState(0)
 
   useEffect(() => {
-    if (built.current || loading || !syllabus) return
+    if (built.current || loading || learning.loading || !syllabus) return
     built.current = true
     // The plan as set up just now (a new date, or days kept free) starts its line today.
     const saved = loadStudyPlanConfig(exam.key)
@@ -525,13 +570,17 @@ function PlanFormingStep({
       masteryRecords: records,
       config,
       examDate,
+      path: learning.path,
       todaysLevelUps: readTodayLevelUps().map(lu => lu.conceptSlug),
     })
     // Today reads this plan as today's, so what the reader watched forming is what it shows.
-    saveCachedStudyPlan(fresh)
-    updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
+    // (Not when its path couldn't be fetched: Today tries again.)
+    if (!learning.failed) {
+      saveCachedStudyPlan(fresh)
+      updateStudyPlanCache(exam.key, fresh).catch(() => { /* best-effort */ })
+    }
     setPlan(fresh)
-  }, [loading, syllabus, records, exam.key, examDate, updateStudyPlanCache, updateStudyPlanConfig, build])
+  }, [loading, learning.loading, learning.path, learning.failed, syllabus, records, exam.key, examDate, updateStudyPlanCache, updateStudyPlanConfig, build])
 
   // With nothing to build from (no syllabus bundled), the flow simply ends.
   useEffect(() => {
@@ -551,6 +600,7 @@ function PlanFormingStep({
         examKey={exam.key}
         examName={exam.name}
         onDone={onDone}
+        onStay={onStay}
         doneLabel={doneLabel}
         onVacation={() => setVacationOpen(true)}
       />
@@ -582,7 +632,7 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
       <span className="flex items-center gap-2 text-[17px] font-semibold">
         <span className="truncate">{row.name}</span>
         {row.status === 'beta' && (
-          <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+          <BetaMark />
         )}
       </span>
       <span className="truncate text-sm">{row.passed ? `Passed · ${row.topic}` : row.topic}</span>
@@ -632,8 +682,8 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSect
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={listId} className="flex flex-col">
-          {section.development.map(row => (
+        <SeriesList id={listId} items={section.development} seriesOf={row => row.series}>
+          {row => (
             <li key={row.examId} className="border-b border-border">
               <Link
                 to={wikiRoute({ kind: 'exam', name: row.fileName })}
@@ -648,8 +698,8 @@ function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSect
                 <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
               </Link>
             </li>
-          ))}
-        </ul>
+          )}
+        </SeriesList>
       )}
     </>
   )
@@ -673,7 +723,7 @@ function RegionalExamRow({ group, onOpen }: { group: RegionalExamGroup; onOpen: 
           <span className="flex items-center gap-2 text-[17px] font-semibold">
             <span className="truncate">{group.name}</span>
             {status === 'beta' && (
-              <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+              <BetaMark />
             )}
           </span>
           <span className="truncate text-sm">
@@ -727,7 +777,7 @@ function RegionStep({
               <span className="flex items-center gap-2 text-[17px] font-semibold">
                 <span className="truncate">{region}</span>
                 {row.status === 'beta' && (
-                  <span className="shrink-0 rounded-lg border-[1.5px] border-foreground px-[7px] py-px text-xs font-bold">Beta</span>
+                  <BetaMark />
                 )}
               </span>
               <span className="truncate text-sm">
@@ -860,8 +910,8 @@ export function AddExamList({
             <section key={section.track} aria-label={section.track} className="flex flex-col">
               {!alone && <h3 className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
               {!alone && (
-                <ul className="flex flex-col">
-                  {section.items.map(item => item.kind === 'regional' ? (
+                <SeriesList items={section.items} seriesOf={item => item.kind === 'exam' ? item.row.series : null}>
+                  {item => item.kind === 'regional' ? (
                     <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
                   ) : (
                     <ExamListRow
@@ -869,8 +919,8 @@ export function AddExamList({
                       row={item.row}
                       onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
                     />
-                  ))}
-                </ul>
+                  )}
+                </SeriesList>
               )}
               {section.development.length > 0 && <DevelopmentFold section={section} alone={alone} onLeave={onLeave} />}
             </section>
@@ -909,11 +959,12 @@ export function AddExamFlow({
   titleId?: string
 }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const addExam = useAddExam()
   // The study plan's questions are Pro's: a free reader's session has no plan to pace.
   const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
-  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
+  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming' | 'added'>('date')
   const [date, setDate] = useState<string | null>(null)
   const [readyDate, setReadyDate] = useState<string | null>(null)
   const [planChoice, setPlanChoice] = useState<PlanChoice | null>(null)
@@ -927,6 +978,10 @@ export function AddExamFlow({
     onDone?.()
     navigate(to, { replace: to === QUIZ_SCREEN })
   }
+  // Added from a page other than Today, the reader is asked whether to go there
+  // or stay where they are. Practice goes on to its own quiz setup without asking.
+  const asks = to !== QUIZ_SCREEN && location.pathname !== to
+  const stay = () => { (onClose ?? onDone)?.() }
 
   async function add(exam: ExamChoice, examDate: string | null, choice: PlanChoice | null) {
     if (!await addExam(exam, examDate, choice)) {
@@ -936,6 +991,8 @@ export function AddExamFlow({
     if (choice) {
       setPlanChoice(choice)
       setStep('forming')
+    } else if (asks) {
+      setStep('added')
     } else {
       finish()
     }
@@ -944,15 +1001,23 @@ export function AddExamFlow({
   const today = todayISO()
   const hasReadyStep = (d: string | null) => !!d && defaultReadyPreset(d, today) !== null
 
+  // Leaving the plan's questions for later adds the exam with its date and no plan settings.
+  const planLater = { label: 'Set study plan later', onLater: () => add(picked, date, null) }
+
   if (step === 'forming' && planChoice) {
     return (
       <PlanFormingStep
         exam={picked}
         examDate={date}
         onDone={finish}
+        onStay={asks ? stay : undefined}
         doneLabel={to === QUIZ_SCREEN ? 'Go to Practice' : 'Go to Today'}
       />
     )
+  }
+
+  if (step === 'added') {
+    return <AddedStep exam={picked} onClose={onClose} onGo={finish} onStay={stay} />
   }
 
   if (step === 'ready' && date) {
@@ -964,6 +1029,7 @@ export function AddExamFlow({
         onBack={() => setStep('date')}
         onClose={onClose}
         onConfirm={r => { setReadyDate(r); setStep('strategy') }}
+        later={planLater}
       />
     )
   }
@@ -977,6 +1043,7 @@ export function AddExamFlow({
         onBack={() => setStep(hasReadyStep(date) ? 'ready' : 'date')}
         onClose={onClose}
         onConfirm={strategy => add(picked, date, { readyDate: hasReadyStep(date) ? readyDate : null, strategy })}
+        later={planLater}
       />
     )
   }
@@ -988,6 +1055,7 @@ export function AddExamFlow({
       current={date ?? undefined}
       error={error}
       confirmLabel={isPro ? 'Next' : undefined}
+      later={{ label: 'Set exam date later', onLater: () => { setError(null); return add(picked, null, null) } }}
       onBack={initial ? onBack : () => setPicked(null)}
       onClose={onClose}
       onConfirm={async d => {
@@ -1000,6 +1068,34 @@ export function AddExamFlow({
         setStep(hasReadyStep(d) ? 'ready' : 'strategy')
       }}
     />
+  )
+}
+
+/** The exam is added: go to Today, or stay on the page it was added from. */
+function AddedStep({
+  exam, onClose, onGo, onStay,
+}: {
+  exam: ExamChoice
+  onClose?: () => void
+  onGo: () => void
+  onStay: () => void
+}) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="exam-added">
+      <div className="flex items-center gap-3">
+        <ExamLogo examKey={exam.key} size="md" />
+        <span className="truncate text-[17px] font-semibold">{exam.name}</span>
+        {onClose && <CloseButton onClose={onClose} />}
+      </div>
+      <div className="flex items-center gap-3">
+        <CheckMark className="h-8 w-8 shrink-0 text-foreground" />
+        <h2 className="text-[28px] font-bold leading-tight tracking-tight">{exam.name} is added</h2>
+      </div>
+      <PopupFoot>
+        <Button size="main" className="w-full shrink-0" onClick={onGo} autoFocus>Go to Today</Button>
+        <Button variant="edge" size="main" className="w-full shrink-0" onClick={onStay}>Stay here</Button>
+      </PopupFoot>
+    </div>
   )
 }
 

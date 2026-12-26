@@ -1,0 +1,132 @@
+{
+ "q1a": {
+  "source_sha256": "6b543b531a31da5a4992f57a31e75e0999bd7cf3a7677affd06e33051dd05716",
+  "reviewed": false,
+  "en": "| Term | Rate of return of the reference portfolio (A) | Credit risk of the portfolio (B) | Risk-Free Rate ( C ) | Spread of the reference portfolio (A-B-C) |\n|---|---|---|---|---|\n| 1 | 3.361% | 0.089% | 3.010% | 0.262% |\n| 2 | 3.476% | 0.116% | 2.910% | 0.450% |\n| 3 | 3.567% | 0.150% | 2.910% | 0.507% |\n| 5 | 3.805% | 0.195% | 3.010% | 0.600% |\n| 7 | 4.037% | 0.253% | 3.130% | 0.654% |\n| 10 | 4.310% | 0.320% | 3.240% | 0.750% |\n| 30 | 4.585% | 0.386% | 3.350% | 0.849% |\n\nTo calculate A and B: Use the weighting that is given and multiply by the corresponding spread rates"
+ },
+ "q1b": {
+  "source_sha256": "9cb87312f0a0320138c3a08022d3bff83cd0a0fe6a31229ee9cc25cf11a0dd6f",
+  "reviewed": false,
+  "en": "Illiquidity premium that varies with the reference portfolio\n\nMultiplied the portfolio's return calculated in A * r%\n\n| Illiquidity premium | r |  |  |\n|---|---|---|---|\n| Term | 0.2 | 0.7 | 0.9 |\n| 1 | 0.05% | 0.18% | 0.24% |\n| 2 | 0.09% | 0.32% | 0.41% |\n| 3 | 0.10% | 0.35% | 0.46% |\n| 5 | 0.12% | 0.42% | 0.54% |\n| 7 | 0.13% | 0.46% | 0.59% |\n| 10 | 0.15% | 0.53% | 0.68% |\n| 30 | 0.17% | 0.59% | 0.76% |\n\nIlliquidity premium for each option =  r*spread of the reference portfolio + constant illiquidity premium\n\n| Option 1: No constant illiquidity premium |  |  |  |\n|---|---|---|---|\n| Illiquidity premium | r |  |  |\n| Term | 0.2 | 0.7 | 0.9 |\n| 1 | 0.05% | 0.18% | 0.24% |\n| 2 | 0.09% | 0.32% | 0.41% |\n| 3 | 0.10% | 0.35% | 0.46% |\n| 5 | 0.12% | 0.42% | 0.54% |\n| 7 | 0.13% | 0.46% | 0.59% |\n| 10 | 0.15% | 0.53% | 0.68% |\n| 30 | 0.17% | 0.59% | 0.76% |\n\n| Option 2: Illiquidity premium of 40 bps |  |  |  |\n|---|---|---|---|\n| Illiquidity premium | r |  |  |\n| Term | 0.2 | 0.7 | 0.9 |\n| 1 | 0.45% | 0.58% | 0.64% |\n| 2 | 0.49% | 0.72% | 0.81% |\n| 3 | 0.50% | 0.75% | 0.86% |\n| 5 | 0.52% | 0.82% | 0.94% |\n| 7 | 0.53% | 0.86% | 0.99% |\n| 10 | 0.55% | 0.93% | 1.08% |\n| 30 | 0.57% | 0.99% | 1.16% |\n\nOption  1: Interest rate curve\n\nInterest rate curve (Added the risk-free rate to the illiquidity premium)\n\n|  | r |  |  |\n|---|---|---|---|\n| Term | 0.2 | 0.7 | 0.9 |\n| 1 | 3.06% | 3.19% | 3.25% |\n| 2 | 3.00% | 3.23% | 3.32% |\n| 3 | 3.01% | 3.26% | 3.37% |\n| 5 | 3.13% | 3.43% | 3.55% |\n| 7 | 3.26% | 3.59% | 3.72% |\n| 10 | 3.39% | 3.77% | 3.92% |\n| 30 | 3.52% | 3.94% | 4.11% |\n\nOption  2: Interest rate curve\n\nInterest rate curve (Added the risk-free rate to the illiquidity premium)\n\n|  | r |  |  |\n|---|---|---|---|\n| Term | 0.2 | 0.7 | 0.9 |\n| 1 | 3.46% | 3.59% | 3.65% |\n| 2 | 3.40% | 3.63% | 3.72% |\n| 3 | 3.41% | 3.66% | 3.77% |\n| 5 | 3.53% | 3.83% | 3.95% |\n| 7 | 3.66% | 3.99% | 4.12% |\n| 10 | 3.79% | 4.17% | 4.32% |\n| 30 | 3.92% | 4.34% | 4.51% |"
+ },
+ "q1c": {
+  "source_sha256": "dadec75b03e0709aead5740fc3bb233395da0fa2e59594074350f1caec3ecefc",
+  "reviewed": false,
+  "en": "Since market conditions are normal, I propose using a multiple of the portfolio's return of 70%. In Canada, this is the percentage used in normal market activity. In addition, the T100 is an illiquid product and the bonds in the market would be considered more liquid (the market bonds that make up the reference portfolio). I therefore propose using the constant liquidity premium of 40 bps to represent the different liquidity characteristics of the T100 product and the reference portfolio. I would therefore use a curve that corresponds to the equation: Risk-free rate + 70% of the return portfolio's spread + Constant liquidity premium of 40 bps."
+ },
+ "q2a": {
+  "source_sha256": "f637ca85367e05b25c63397af1287a4345581cde36c8f2f36af417704c022748",
+  "reviewed": false,
+  "en": "| Initial fund = | 50000000 | margin offset | 1% |\n|---|---|---|---|\n| S0 | 300 | other expense | 2% |\n|  |  | G | 50000000 |\n| Death | 4% |  |  |\n| Lapse | 0.50% |  |  |\n| End of the period |  |  |  |\n| Management charge at the beginning of the period |  |  |  |\n\n| T | tpx | t^1\\|qx | Ft | St | Mt | Death guarantee | CFt |\n|---|---|---|---|---|---|---|---|\n| 0 | 1 |  | 50000000 | 1 | 250000 |  | -250000 |\n| 1 | 0.9552 | 0.04 | 63046666.67 | 1.286666667 | 315233.3333 | 0 | -301110.88 |\n| 2 | 0.91240704 | 0.038208 | 82594400 | 1.72 | 412972 | 0 | -376798.5601 |\n| 3 | 0.8715312046 | 0.0364962816 | 39059468 | 0.83 | 195297.34 | 10940532 | 229081.0107 |\n| 4 | 0.8324866066 | 0.03486124818 | 47963144.32 | 1.04 | 239815.7216 | 2036855.68 | -128636.0449 |\n| 5 | 0.7951912067 | 0.03329946427 | 71259089.48 | 1.576666667 | 356295.4474 | 0 | -283323.0068 |\n| 6 | 0.7595666406 | 0.03180764827 | 84007385.79 | 1.896666667 | 420036.9289 | 0 | -319046.039 |\n| 7 | 0.7255380551 | 0.03038266562 | 78710048.35 | 1.813333333 | 393550.2417 | 0 | -285535.677 |\n| 8 | 0.6930339502 | 0.0290215222 | 74583558.31 | 1.753333333 | 372917.7916 | 0 | -258444.6902 |\n| 9 | 0.6619860293 | 0.02772135801 | 60863586.64 | 1.46 | 304317.9332 | 0 | -201454.2202 |\n| 10 | 0.6323290552 | 0.02647944117 | 73672731.42 | 1.803333333 |  | 0 | 0 |\n\nPresent value of the liability for the guarantee is the discounted value of the CFs\n\n-19043.3542"
+ },
+ "q2c": {
+  "source_sha256": "b83c23ba291549296df9cd4ca7743a2538a10fbf764e5ed53506e41a4ccb29ad",
+  "reviewed": false,
+  "en": "| Initial fund = | 50000000 | margin offset | 1% |\n|---|---|---|---|\n| S0 | 300 | other expense | 2% |\n|  |  | G | 50000000 |\n| Death | 4% |  |  |\n| Lapse | 0.50% |  |  |\n| End of the period |  |  |  |\n| Management charge at the beginning of the period |  |  |  |\n\n| T | tpx | t^1\\|qx | Ft | St | Mt | Amount of the guarantee | Death guarantee | CFt |\n|---|---|---|---|---|---|---|---|---|\n| 0 | 1 |  | 50000000 | 1 | 250000 |  |  | -250000 |\n| 1 | 0.9552 | 0.04 | 63046666.67 | 1.286666667 | 315233.3333 | 64,333,333.3 | 1,286,666.7 | -249644.2133 |\n| 2 | 0.91240704 | 0.038208 | 82594400 | 1.72 | 412972 | 86,000,000.0 | 3,405,600.0 | -246677.3953 |\n| 3 | 0.8715312046 | 0.0364962816 | 39059468 | 0.83 | 195297.34 | 87,720,000.0 | 48,660,532.0 | 1605720.753 |\n| 4 | 0.8324866066 | 0.03486124818 | 47963144.32 | 1.04 | 239815.7216 | 109,914,216.9 | 61,951,072.5 | 1960048.339 |\n| 5 | 0.7951912067 | 0.03329946427 | 71259089.48 | 1.576666667 | 356295.4474 | 166,632,771.1 | 95,373,681.6 | 2892569.496 |\n| 6 | 0.7595666406 | 0.03180764827 | 84007385.79 | 1.896666667 | 420036.9289 | 200,452,530.1 | 116,445,144.3 | 3384800.154 |\n| 7 | 0.7255380551 | 0.03038266562 | 78710048.35 | 1.813333333 | 393550.2417 | 204,461,580.7 | 125,751,532.4 | 3535131.083 |\n| 8 | 0.6930339502 | 0.0290215222 | 74583558.31 | 1.753333333 | 372917.7916 | 208,550,812.3 | 133,967,254.0 | 3629488.947 |\n| 9 | 0.6619860293 | 0.02772135801 | 60863586.64 | 1.46 | 304317.9332 | 212,721,828.6 | 151,858,241.9 | 4008262.472 |\n| 10 | 0.6323290552 | 0.02647944117 | 73672731.42 | 1.803333333 |  | 262,745,454.9 | 189,072,723.5 | 5006540.059 |\n\nPresent value of the liability for the guarantee is the discounted value of the CFs\n\n203527.9467"
+ },
+ "q3c": {
+  "source_sha256": "2b4ec09edcdba9b79b17ad9f27cdf39aeee5353b4aa6598ed0ccbda2bdfd9ca8",
+  "reviewed": false,
+  "en": "I propose using the effective EV rate to measure the performance of the various products, since it removes the movements from new business, which is often a major component of EV. Removing this piece makes it more possible to draw conclusions on which product is working least well for the company and which one performs best. With the measure of the effective rate of return of EV, we can see that the experience variations/assumption adjustments produced a net decrease in value for product B (since the rate is lower than the discount rate). This product is the only one in this situation and is therefore the product the company should divest from. Conversely, the company would do well to invest more in product C, since it is the one with the highest effective rate."
+ },
+ "q4a": {
+  "source_sha256": "f75f12aec8dcb6f519b03e839f44ad7c7959837c280dfe8e6131884be1dfa2d5",
+  "reviewed": false,
+  "en": "**(i)**\n\nRisk exposure:\n\nWith coinsurance: The exposure to mortality risk is reduced by using coinsurance. As soon as there is a claim, the reinsurer will cover 50% of the mortality benefit.\n\nWith stop-loss reinsurance: The exposure to mortality risk is also reduced by using this type of reinsurance. The mortality risk exposure that remains with this type of reinsurance is more than with coinsurance, since if mortality experience is as expected, the insurer will pay all the benefits. The same 50% is reinsured as under coinsurance, so coinsurance reduces the risk exposure more. In addition, there are maximums per insured under stop-loss reinsurance, which does not apply to coinsurance here.\n\n**(ii)**\n\nProfitability:\n\nCoinsurance: Costs much more, 8x more, so it reduces the profitability of the product.\n\nStop-loss reinsurance: Much less expensive and still reduces mortality risk while protecting the surplus. The coverage is closely aligned with management's needs: protection of the surplus and of profits against claims fluctuations."
+ },
+ "q4b": {
+  "source_sha256": "5b2a8170c0be8bf6c50ec4ad9763c1d6f8dd3125e12144d7ca46ee2cdde5d56f",
+  "reviewed": false,
+  "en": "1) Coinsurance would reduce all claims by 50%. The graph would therefore have a similar shape but more concentrated on the left of the graph, since 50% of all claims would be ceded.\n\n2)"
+ },
+ "q4c": {
+  "source_sha256": "c17b0c393fe07dbbb11324d2cd910dbe0bf150b9a0f5216bdfe5a354e5c824c9",
+  "reviewed": false,
+  "en": "Coinsurance: GHI wants to manage all the assets and reserves of this block of business. This condition is not met with coinsurance; GHI would have a reserve credit and its assets would be reduced.\n\nStop-loss reinsurance: In general, it is difficult to buy sufficient Stop Loss coverage each year to ensure an adequate distribution of risks and to balance premiums against claims. Must be renegotiated each year. Specific to our situation: The capital requirements will be reduced less than with coinsurance, since only the excess is reinsured."
+ },
+ "q5a": {
+  "source_sha256": "233b508d3c1dc39e0aa4c17dbcb911b83219c51eb1a04a48cd9bd1645c8ba40d",
+  "reviewed": false,
+  "en": "| Year | 1 | 2 | 3 | 4 | 5 |  |\n|---|---|---|---|---|---|---|\n| Premiums | 825,000 | 799,590 | 774,963 | 751,094 | 727,960 | BOY |\n| Acquisition commission | -660,000 |  |  |  |  | BOY |\n| Renewal commission | 0 | -39,980 | -38,748 | -37,555 | -36,398 | BOY |\n| Attr. acquisition expenses | -125,000 | 0 | 0 | 0 | 0 | BOY |\n| Non-attr. acquisition expenses | -75,000 | 0 | 0 | 0 | 0 | BOY |\n| Attributable maintenance expenses | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |\n| Non-attributable maintenance expenses | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |\n| Claims | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |\n| RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |\n\n| PV premium | 3,600,316 |\n|---|---|\n| PV Acq Comm | -660,000 |\n| PV Renewal comm. | -138,766 |\n| PV Attr. acq. expenses | -125,000 |\n| PV Attr. maintenance expenses | -209,808 |\n| PV Claims | -1,258,852 |\n| PV RA | -125,885 |\n| CSM | 1,082,004 |\n\nThe associate's calculation is not right. They should arrive at 1 082 004\\$ as the initial CSM"
+ },
+ "q5b": {
+  "source_sha256": "1315cb2a2695daaebc5a1da3fd729a4595a7b3982df703dea4c078787cef9839",
+  "reviewed": false,
+  "en": "| Year | 1 | 2 | 3 | 4 | 5 |  |\n|---|---|---|---|---|---|---|\n| Premiums | 825,000 | 799,590 | 774,963 | 751,094 | 727,960 | BOY |\n| Acquisition commission | -660,000 |  |  |  |  | BOY |\n| Renewal commission | 0 | -39,980 | -38,748 | -37,555 | -36,398 | BOY |\n| Attr. acquisition expenses | -125,000 | 0 | 0 | 0 | 0 | BOY |\n| Non-attr. acquisition expenses | -75,000 | 0 | 0 | 0 | 0 | BOY |\n| Attributable maintenance expenses | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |\n| Non-attributable maintenance expenses | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |\n| Claims | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |\n| RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |\n\n| PV premium | 3,600,316 |\n|---|---|\n| PV Acq Comm | -660,000 |\n| PV Renewal comm. | -138,766 |\n| PV Attr. acq. expenses | -125,000 |\n| PV Attr. maintenance expenses | -209,808 |\n| PV Claims | -1,258,852 |\n| PV RA | -125,885 |\n| CSM | 1,082,004 |\n\nI assume that it amortizes linearly, since it looks like the pattern in the table above\n\n| Future service | 1500 | 1000 | 600 | 300 | 100 |\n|---|---|---|---|---|---|\n| Current service | 500 | 400 | 300 | 200 | 100 |\n| Amort % | 33% | 40% | 50% | 67% | 100% |\n\n|  | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| BOY CSM | 0 | 750,190 | 468,118 | 243,422 | 84,386 |\n| NB | 1,082,004 | 0 | 0 | 0 | 0 |\n| Interest | 43,280 | 30,008 | 18,725 | 9,737 | 3,375 |\n| Amort | -375,095 | -312,079 | -243,422 | -168,772 | -87,762 |\n| EOY CSM | 750,190 | 468,118 | 243,422 | 84,386 | 0 |\n\nIncome statement using the data in the table above. I disregard my CSM calculations, since it is not specified to take the corrected CSM.\n\n|  | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Release of CSM | 250,415 | 252,410 | 254,422 | 256,449 | 258,492 |\n| Release of Risk Adjustment | 30,000 | 29,076 | 28,181 | 27,313 | 26,472 |\n| Expected Claims | 300,000 | 290,760 | 281,805 | 273,125 | 264,713 |\n| Expected Expenses | 50,000 | 48,460 | 46,967 | 45,521 | 44,118 |\n| Recovery of Acquisition Cash Flows | 162,592 | 163,888 | 165,194 | 166,510 | 167,837 |\n| Insurance Service Revenue | 793,007 | 784,594 | 776,569 | 768,918 | 761,632 |\n\n| Claims Incurred | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 |\n|---|---|---|---|---|---|\n| Expenses Incurred | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 |\n| Amortization of Acquisition Cash Flows | -162,592 | -163,888 | -165,194 | -166,510 | -167,837 |\n| Insurance Service Expense | -512,592 | -503,108 | -493,966 | -485,156 | -476,668 |\n\nTotal Insurance service · 280,415 · 281,486 · 282,603 · 283,762 · 284,964\n\nOther Expense · -87,500 · -12,115 · -11,742 · -11,380 · -11,030\n\n| Investment Income | 4,500 | 11,140 | 17,361 | 23,164 | 28,548 |\n|---|---|---|---|---|---|\n| Insurance Finance Expense | -3,600 | -8,912 | -13,889 | -18,531 | -22,839 |\n| Financial Gain/Loss | 900 | 2,228 | 3,472 | 4,633 | 5,709 |\n\nProfit or Loss · 193,815 · 271,599 · 274,333 · 277,015 · 279,643"
+ },
+ "q5c": {
+  "source_sha256": "c44c9eb82df447df845e86e1bea769edf1a9cefe278084e61e2bd0f529989e17",
+  "reviewed": false,
+  "en": "An update to the mortality assumption changes future service, so the CSM would be affected. For example, if the update is an increase of 100\\$ in the reserve, then there would be a decrease of 100\\$ in the CSM (here we take into account that there is a remaining CSM of at least 100\\$). The impact on the P&L would be a decrease in the CSM amortization following the reduction in the CSM. The impact on the amortization would be visible from the period of the update. If the update also has an impact on the current period's service, it could also have a P&L impact of that amount."
+ },
+ "q5d": {
+  "source_sha256": "c00100a61a1ee189c50b0ca22209d74b1e17f7302352068b45cc05f72f375f69",
+  "reviewed": false,
+  "en": "There are data missing from the associate's table. The table should include:\n\n1. Total company expenses during the financial reporting period as shown in the annual statement\n\n2. Total expenses related to other applicable IFRS standards such as:\n\na. IFRS 9 Investment contracts\n\nb. IFRS 15 Service contracts\n\nc. Other IFRS standards (expenses that are not within the scope of IFRS 17)\n\n3. Residual expenses potentially related to IFRS 17 ((1) - (2))\n\n4. IFRS 17 directly attributable expenses during the financial reporting period\n\n5. Percentage of directly attributable expenses (4/3)\n\nThe associate should therefore add a row for the directly attributable expenses of 420M and a row for the % of directly attributable expenses, which is 420/500 = 84%.\n\nThe AAR would also include qualitative comments on whether the expense items in the grey area are considered directly attributable expenses or not."
+ },
+ "q6a": {
+  "source_sha256": "a608651b9272bd7721525534cd04b130c9e60403de2f4611069c05c084a2419e",
+  "reviewed": false,
+  "en": "Coinsurance is one of the simplest methods to manage and the one that raises the fewest regulatory concerns. Coinsurance is a method that allows several risks to be ceded by always applying the same proportion of reinsurance to each risk. Modified coinsurance is more complicated, since it involves the use of a modified coinsurance adjustment and the fact that no reserve is credited to the reinsurer, so it is the insurer that must keep the reserve and the assets supporting that reserve."
+ },
+ "q6b": {
+  "source_sha256": "7b915bb617807c7f4493652e6fb50e4c6b9dd9414d989d4270a70628cc8b90ce",
+  "reviewed": false,
+  "en": "| 1) Calculate the risk adjustment |  |  |\n|---|---|---|\n| z_ra (normal distribution) | 0.5244005127 |  |\n| RA (zi*standard deviation) | 26.22002564 | in millions |\n\nPremium = Present value of claims + RA + profit charge\n\n416.2200256 · in millions · Corresponds to the present value of premiums\n\n| Present Value of claims is | 360 | in millions |\n|---|---|---|\n| BEL | -56.22002564 | in millions |\n| RA | 26.22002564 | in millions |\n| Fulfilment cash flows | -30 | in millions |\n| CSM | 30 | in millions |"
+ },
+ "q6c": {
+  "source_sha256": "f4560821bcd653cad3842662d639d65182b261e1a68563dc85abe8affee22778",
+  "reviewed": false,
+  "en": "Option 1: Since the cost of coinsurance is proportional to the direct, we will consider that the adjustment for claims risk is also proportional\n\n| Option 1: Coinsurance | Direct | Ceded | Net |\n|---|---|---|---|\n| PV(premium) | -416.2200256 | 249.7320154 | -166.4880103 |\n| PV(claims) | 360 | -216 | 144 |\n| BEL | -56.22002564 | 33.73201538 | -22.48801025 |\n| RA | 26.22002564 | -15.73201538 | 10.48801025 |\n| CSM | 30 | -18 | 12 |\n\nOption 2: Since the cost of coinsurance is not proportional to the direct, we cannot consider that the reinsurance RA is proportional in this case; we can estimate the RA as the cost of reinsurance\n\n| Option 2: Coinsurance | Direct | Ceded | Net |\n|---|---|---|---|\n| PV(premium) | -416.2200256 | 249.7320154 | -166.4880103 |\n| PV(claims) | 360 | -216 | 144 |\n| BEL | -56.22002564 | 33.73201538 | -22.48801025 |\n| RA | 26.22002564 | -33.73201538 | -7.511989746 |\n| CSM | 30 | 0 | 30 |"
+ },
+ "q6d": {
+  "source_sha256": "02df98cded3f27a1408e48364041d6448cb8c8693ef3357b567768ce7895c84e",
+  "reviewed": false,
+  "en": "Reinsurance option #2 seems to be the best option, since the net CSM created by the contract is higher than the CSM created by option 1, that is, 30 M versus 18 M."
+ },
+ "q7c": {
+  "source_sha256": "c375fdb2ed26ae7dc83ce29eb0632e90d633b3d697d7719fac6a1fbbc7f212ed",
+  "reviewed": false,
+  "en": "| 1) Calculate the VaR at 99% |  |\n|---|---|\n| VaR 99% | 154.1021 |\n| 2) Calculate the CTE 99% |  |\n| 162.901 |  |\n| RA | 162.901 |\n\nThe RA obtained with the quantile method is practically identical to the one obtained by the quantile method"
+ },
+ "q7d": {
+  "source_sha256": "074b53004b40b67e8c9c8dbe125e360524e2aab47e6c9b6c145bdf82bdda2f4e",
+  "reviewed": false,
+  "en": "I would opt for the quantile method, because the main advantage of quantile techniques is that they directly satisfy the IFRS 17 disclosure requirements on the confidence level corresponding to the RA."
+ },
+ "q7e": {
+  "source_sha256": "6b4b135888d00febb036c629a970416d443e72d2fefc4a91c3e3b589b5b90ccb",
+  "reviewed": false,
+  "en": "No matter which of the 2 methods we choose, we can use the margin method to allocate the aggregate RA to the level of groups of contracts. The margins will be calibrated to obtain the aggregate RA. The margin approach applies \"margins\" to the best estimate assumptions. We could also allocate the RA using other allocation mechanisms, such as allocation proportional to principal component analysis to assign weights to the main risk factors."
+ },
+ "q8a": {
+  "source_sha256": "389aacbb0d5f42ea3ab5757933ad3f650289a724650bed763b72900bd4def88e",
+  "reviewed": false,
+  "en": "For suggestion 1: If the company introduces a stricter underwriting policy, more people in poor health will be \"disqualified\". That said, this will have a downward impact on sales, so the level of premiums will be affected downward. However, mortality rates will improve because the \"pool\" of participants will on average be in better health. Death claims will therefore be lower. In addition, there will be an increase in underwriting costs.\n\nFor suggestion 2: If the company increases premiums to offset the effect of the higher mortality, this could have a downward impact on sales because premiums will be higher. However, people in poor health will still have access to the product, which will increase death claims. The \"pool\" of participants will be in worse health than for suggestion 1."
+ },
+ "q8b": {
+  "source_sha256": "27bc2131efb4e1aa6b38c4121f8e12835d724d9655b4fd2d82eeb54c26b8b093",
+  "reviewed": false,
+  "en": "This approach is based on a hybrid method that uses historical data as much as observable market data. Using only historical data may not be applicable to the future, but it can still give very relevant information. Using the hybrid approach gives the best view between the prospective approach and the retrospective approach. In addition, no particular method is prescribed for determining the ultimate risk-free rate (URFR), but the following key principles apply:\n\n- Maximize the use of observable market data\n- The estimated discount curve and the inputs cannot contradict relevant market variables\n- Reflect current market conditions from the perspective of a market participant\n- Develop unobservable inputs using the best information available\n- Reflect greater stability for the URFR than for short-term rates\n\nThe hybrid method is the one that best meets the key principles."
+ },
+ "q8c": {
+  "source_sha256": "bc9809e4a6d3faad05fe545130ac70dfc9f40982729027fcaf81d9643f791590",
+  "reviewed": false,
+  "en": "For this whole life insurance product, there is the surrender value, which increases the liquidity of the product. However, the surrender charges over 10 years decrease the liquidity. The premium payments, which are level, reduce the liquidity of the contract."
+ },
+ "q9a": {
+  "source_sha256": "a878d4725b3df841625959be556e14e83e33fbe67f6fa7c27ceb1d2985ba9c94",
+  "reviewed": false,
+  "en": "Comment 1: Indeed, the 3% AR guarantee should represent a higher risk than the guarantee with return of premium, since the amount of the guarantee increases by 3% each year. It therefore costs more than if the guarantee stays at 100% of the premium. This can be proved by looking at the figures: the 99% quantile of the ROP (Act) = -0.0160 vs the 99% quantile of the 3% AR (Act) = 2.6817. The value of 2.6817 > -0.0160, which proves that the tail risk is higher. Similar observations can be made by comparing the CTE of the 2 products.\n\nComment 2: This is not accurate. When we compare the CTE 0% (which represents the mean of the scenarios), both for the actuarial method and for dynamic hedging, the CTE 0% is smaller for the 3% AR guarantee than for the ROP guarantee. It is therefore the 3 % AR guarantee that would on average be more profitable.\n\nComment 3: This is not accurate. When we compare the CTE 0% (which represents the mean of the scenarios) for the ROP, the actuarial method is smaller than dynamic hedging, so on average more profitable. The same observation can be made for the 3% AR guarantee, CTE 0% ACT &lt; CTE 0% Dynamic hedging.\n\nComment 4: This is not accurate. For the ROP guarantee, if we compare CTE 99% Act = 0.9144 > CTE\n\n99% Dyn. Hedg. = -0.0125. The capital for the actuarial method would therefore be higher than for the dynamic hedging approach.\n\nThe same observation can be made for the 3% AR guarantee."
+ },
+ "q9b": {
+  "source_sha256": "a10444bbb3ce917162daae741fdfe8889a46c3cd869caa58da599d31e6b7abc5",
+  "reviewed": false,
+  "en": "1. I would use data over a period longer than 10 years to calibrate the parameters, to make sure that several economic cycles are covered.\n\n2. I would run more than 1000 simulations, since with only 1000 simulations there is a non-negligible risk of random sampling error.\n\n3. I would use a blend of the industry mortality tables and the company's experience, according to the credibility of the company's data. Would give an assumption more representative of future mortality experience"
+ },
+ "q10a": {
+  "source_sha256": "022709906cbd21adbf289f4859842d05325afd6ac0049ef78e42a56a91339ca1",
+  "reviewed": false,
+  "en": "The Appointed Actuary must provide an opinion annually on the appropriateness of the regulatory capital calculations, in accordance with the law, and on the appropriateness of the internal models used to determine the capital required for segregated fund guarantees in accordance with the regulator's requirements.\n\nAppropriateness of the regulatory capital calculations\n\nTo support their opinion on the appropriateness of the regulatory capital calculations, the Appointed Actuary should prepare a report that describes the situations in which they exercised discretionary judgment or performed significant technical calculations, together with a description of the methods and the elements of judgment they used.\n\nAppropriateness of the internal models used to determine the capital required for segregated fund guarantees\n\nTo support their opinion on the appropriateness of the internal models used to determine the capital required for segregated fund guarantees, the Appointed Actuary should prepare a report that describes how the models meet the regulator's applicable requirements."
+ }
+}

@@ -18,6 +18,7 @@ import {
   conceptLabel,
   emptyFacets,
   matchesFacets,
+  type AttemptLookup,
   type FacetOption,
   type FacetSelection,
   type QuestionFacet,
@@ -25,7 +26,7 @@ import {
 import type { AttemptCounts } from './questionAttempts'
 import type { AnswerState } from './answerState'
 import type { WikiIndexItem } from './wikiIndex'
-import type { WikiExamSyllabus } from './wikiParser'
+import { wikiExamIdToProgressKey, type WikiExamSyllabus } from './wikiParser'
 import { compareExamLabels } from './resourceExams'
 import { examDisplayName } from './wikiRoutes'
 
@@ -123,8 +124,11 @@ export interface SearchFocus {
 
 export interface ConceptResult {
   item: WikiIndexItem
-  /** Where it sits on a syllabus: the exam, the learning objective under it, and the exam page's name. */
-  place: { exam: string; topic: string; examFile: string } | null
+  /**
+   * Where it sits on a syllabus: the exam, its progress key (what its logo is
+   * drawn from), the learning objective under it, and the exam page's name.
+   */
+  place: { exam: string; examKey: string; topic: string; examFile: string } | null
   /** The exam it belongs to, when that isn't the exam in focus. */
   otherExam: string | null
   /** Every exam whose syllabus names it, as the Exam filter spells them ("Exam P-1"). */
@@ -194,6 +198,8 @@ export interface SearchInput {
    * filters count their options over the same list), so it is not found twice.
    */
   matched?: readonly Question[]
+  /** The reader's attempt history, for the Attempts filter; none narrows nothing by it. */
+  attempts?: AttemptLookup
   /** The tools to search. None are found without them. */
   tools?: readonly SearchTool[]
   /** The ids of the tools on the exam in focus's syllabus, listed first. */
@@ -259,7 +265,7 @@ function conceptPlace(
   const mine = focus ? on.find(p => p.syllabus.examId === focus.examId) : undefined
   const at = mine ?? on[0]!
   return {
-    place: { exam: at.syllabus.examLabel, topic: at.topic, examFile: at.syllabus.fileName ?? at.syllabus.examLabel },
+    place: { exam: at.syllabus.examLabel, examKey: wikiExamIdToProgressKey(at.syllabus.examId), topic: at.topic, examFile: at.syllabus.fileName ?? at.syllabus.examLabel },
     inFocus: !!mine,
     exams,
   }
@@ -427,7 +433,7 @@ export function runSearch(input: SearchInput): SearchResults {
   const conceptPool = focusFirst(concepts, c => !!focus && c.place !== null && c.otherExam === null)
   const resourcePool = focusFirst(resources, r => !!focus && r.otherExam === null && (r.item.exams?.length ?? 0) > 0)
 
-  const matched = (input.matched ?? matchQuestions(questions, q)).filter(question => matchesFacets(question, facets))
+  const matched = (input.matched ?? matchQuestions(questions, q)).filter(question => matchesFacets(question, facets, undefined, input.attempts))
   const questionResults: QuestionResult[] = matched.map(question => ({
     question,
     otherExam: focus?.bank && question.exam !== focus.bank ? question.exam : null,
@@ -495,6 +501,7 @@ export const ATTEMPT_DOT_LABEL: Record<AnswerState | 'untried', string> = {
   incorrect: 'Answered incorrectly',
   partial: 'Answered both correctly and incorrectly',
   unanswered: 'Not attempted',
+  ungraded: 'No answer yet',
   untried: 'Not attempted',
 }
 
@@ -504,13 +511,12 @@ const DIFFICULTY_WORD: Record<string, string> = { easy: 'Easy', medium: 'Medium'
 export function questionMetaLine(result: QuestionResult): string {
   const { question, otherExam } = result
   const concept = question.wiki_link.length > 0 ? conceptLabel(question.wiki_link[0]!) : question.topic
-  return [concept, DIFFICULTY_WORD[question.difficulty] ?? '', otherExam ?? ''].filter(Boolean).join(' · ')
+  return [concept, DIFFICULTY_WORD[question.difficulty] ?? '', question.no_solution ? 'No answer yet' : '', otherExam ?? ''].filter(Boolean).join(' · ')
 }
 
-/** A concept row's second line: "Exam P · Univariate Random Variables". */
-export function conceptPlaceLine(result: ConceptResult): string {
-  if (!result.place) return ''
-  return [result.place.exam, result.place.topic].filter(Boolean).join(' · ')
+/** The exam a concept row's logo names: its progress key and its label, or null for a concept on no syllabus. */
+export function conceptExamMark(result: ConceptResult): { key: string; label: string } | null {
+  return result.place ? { key: result.place.examKey, label: result.place.exam } : null
 }
 
 /** A resource row's second line: "Ross · 2019", and its exam when that is another exam's. */
@@ -543,6 +549,16 @@ export function practiceCount(chosen: number | null, found: number): number {
 }
 
 /**
+ * The results a practice draws from: the ones with an answer, since nobody can
+ * mark the rest. A list with none that has one (a paper published without
+ * solutions) is drawn from whole.
+ */
+export function drawable(results: readonly QuestionResult[]): readonly QuestionResult[] {
+  const answered = results.filter(r => !r.question.no_solution)
+  return answered.length > 0 ? answered : results
+}
+
+/**
  * `count` of the results, drawn at random, for a practice of so many: each
  * question equally likely, none twice. The quiz shuffles a pinned list, so
  * the order here does not matter.
@@ -552,7 +568,7 @@ export function drawIds(
   count: number,
   random: () => number = Math.random,
 ): string[] {
-  const ids = results.map(r => r.question.id)
+  const ids = drawable(results).map(r => r.question.id)
   const n = Math.max(0, Math.min(count, ids.length, PRACTICE_LIMIT))
   // A partial Fisher-Yates: the first n places are the draw.
   for (let i = 0; i < n; i++) {

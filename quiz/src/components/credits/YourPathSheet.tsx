@@ -58,6 +58,8 @@ import { retiredOutcome } from '@/lib/routeFinder'
 import { useCreditChecker } from '@/stores/creditChecker'
 import type { YourPathView } from '@/stores/yourPath'
 import { cn } from '@/lib/utils'
+import { playSound } from '@/lib/soundEngine'
+import type { SoundEvent } from '@/lib/soundConfig'
 import { SourceLine } from './CreditWays'
 
 type View =
@@ -144,11 +146,14 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
   }
   const home = () => { setError(null); setStack([]); setView({ kind: 'path' }); setQuery('') }
 
-  async function run(name: string, change: () => Promise<boolean>) {
+  // `sound` is heard once the change is saved: a credit recorded is the
+  // transcript date-stamped (`dateStamp`).
+  async function run(name: string, change: () => Promise<boolean>, sound?: SoundEvent) {
     setBusy(true)
     setError(null)
     const ok = await change()
     setBusy(false)
+    if (ok && sound) playSound(sound)
     if (ok) home()
     else setError(`${name} wasn't saved. Check your connection and try again.`)
   }
@@ -311,7 +316,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                 designations: record.designations,
                 passed: [],
                 claims: plan.claims,
-              }))}
+              }), 'dateStamp')}
             >
               Save
             </Button>
@@ -336,7 +341,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
           <SourceLine source={route.source} />
           {failure}
           <Button size="main" className="w-full" disabled={busy} data-testid="path-save"
-            onClick={() => void run(completedName(route.requirement), () => claim([route.requirement], route.id))}>
+            onClick={() => void run(completedName(route.requirement), () => claim([route.requirement], route.id), 'dateStamp')}>
             I have this credit
           </Button>
         </Popup>
@@ -410,7 +415,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
             <Group title={isVee(id) ? 'Already have it' : 'Pass it'}>
               <ul className={LIST}>
                 {isVee(id)
-                  ? row('own', 'I hold this credit', 'Recorded without naming how', () => void run(completedName(id), () => claim([id], 'own')), 'ways-own')
+                  ? row('own', 'I hold this credit', 'Recorded without naming how', () => void run(completedName(id), () => claim([id], 'own'), 'dateStamp'), 'ways-own')
                   : row('passed', 'I passed it', where(id), () => void markPassed(id), 'ways-passed')}
               </ul>
             </Group>
@@ -485,6 +490,8 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                   aria-checked={on}
                   disabled={busy}
                   onClick={() => void choosePathway(rule.id)}
+                  // A route chosen is a pin in the map; the chosen one a plain press.
+                  data-sound={on ? undefined : 'mapPin'}
                   className={cn('flex w-full flex-col gap-1.5 text-left', FOCUS)}
                   data-testid={`pathway-${rule.id}`}
                 >
@@ -525,6 +532,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
                 type="button"
                 role="radio"
                 aria-checked={on}
+                data-sound={on ? undefined : 'mapPin'}
                 onClick={() => {
                   setSelectedTrack(t.key)
                   // The ACIA is counted by a pathway: choose it next, the first time.
@@ -584,7 +592,6 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
       >
         <span className="flex items-center gap-2">
           <span className="flex-1 text-[28px] font-extrabold leading-none tracking-[-0.01em]">{credential}</span>
-          <span className={cn(TAG, 'border-border')}>Change</span>
         </span>
         <span className="text-[15px]">{track.fullName ?? 'Every exam the app covers'}</span>
         <Squares steps={steps} />
@@ -642,11 +649,6 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         </Group>
       )}
 
-      <Button size="main" className="my-3 w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
-        <Plus className="h-5 w-5" aria-hidden="true" />
-        Add
-      </Button>
-
       {(left.length > 0 || notes.length > 0) && (
         <Group title="What's left" count={left.length + notes.length} testId="path-left">
           <ul className={LIST}>
@@ -667,6 +669,17 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
           </ul>
         </Group>
       )}
+
+      {/* Add and Change path stay on screen while the lists scroll, clear of a phone's browser toolbar. */}
+      <div className="sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3 sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6">
+        <Button size="main" className="w-full" onClick={() => { setQuery(''); go({ kind: 'add' }) }} data-testid="completed-add">
+          <Plus className="h-5 w-5" aria-hidden="true" />
+          Add
+        </Button>
+        <Button variant="edge" className="h-12 w-full text-base" onClick={() => go({ kind: 'credential' })} data-testid="path-change">
+          Change path
+        </Button>
+      </div>
     </Popup>
   )
 }

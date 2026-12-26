@@ -1,6 +1,6 @@
 # Classes, taught by Ami
 
-_Status: **built** (2026-11-30; v2, §11, 2026-12-01), Pro only, behind `CLASSES_ENABLED`; in **Preview** since 2026-11-30, open to one approved account (`CLASSES_APPROVED_EMAILS` in `quiz/src/lib/classAccess.ts`; the e2e build opens it with `VITE_CLASSES_PREVIEW=on`). Roadmap item **L31**.
+_Status: **built** (2026-11-30; v2, §11, 2026-12-01), Pro only, behind `CLASSES_ENABLED`; in **Preview** since 2026-11-30, open to no account since 2026-12-15 (the list was emptied; `CLASSES_APPROVED_EMAILS` in `quiz/src/lib/classAccess.ts`; the e2e build opens it with `VITE_CLASSES_PREVIEW=on`). Roadmap item **L31**.
 Reworked the same day: one class per exam, on demand, opened from Today, steered by the room's
 votes (C10 to C12). Ami answering the room is planned, not built (§7). The first sketch of Ami's
 look is `docs/classes-ami-prototype.html` (open it in a browser; it needs no build)._
@@ -466,8 +466,8 @@ behind the room keeps Play / Pause and Back to live, C15).
 ### 11.3 The spoken word, in solid ink
 
 The board marks the word being said inverted, the text colour behind it and the ground in front
-(`.class-board .tts-tok--active` in `index.css`), instead of the Listen view's pale tint, so it
-reads in daylight and from across a desk.
+(`.tts-tok--active` in `index.css`, the one mark the Listen view and the podcast's read-along use
+too), so it reads in daylight and from across a desk.
 
 ### 11.4 It sounds like a class
 

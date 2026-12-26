@@ -31,7 +31,7 @@ Open the study plan configuration panel and set two things:
 | Setting | What it does |
 |---|---|
 | **Target ready date** | The date by which you want to have mastered all concepts. The plan uses this as its deadline. If the date passes, the plan falls back to your exam date; if that has also passed, it uses 30 days from today. A ready date after the exam date (an exam date moved earlier than a saved ready date) is never used: the plan is built to the exam date. |
-| **Study strategy** | **All concepts equally** works through the syllabus in the order it teaches it. **Heaviest topics first** starts with the topics that carry the most weight on the exam, so the parts worth the most marks are learned first. |
+| **Study strategy** | **All concepts equally** works through the syllabus in the order it teaches it. **Heaviest topics first** starts with the topics that carry the most weight on the exam, so the parts worth the most marks are learned first. **Recommended path** follows the knowledge graph's learning order: what is quick to learn and many pages rely on, never before a linked concept the syllabus lists earlier. |
 
 Quick-set presets (1 day, 1 week, 1 month, … 8 months before the exam) let you pick a target relative to the exam date without calculating it yourself.
 
@@ -128,6 +128,17 @@ identity ordering — the plan's concept list is already built by walking the sy
 of the topic that owns it (the `{23-30%}` tag on its learning objective, taken at its midpoint),
 so the topics worth the most on the exam are introduced first. Concepts of equal weight keep
 syllabus order — the sort is stable — so within a topic the teaching order still holds.
+
+**Recommended path → the knowledge graph's learning order** (`strong_path`; `docs/knowledge-graph.md`
+§2b). The plan runs the map's own `learningOrder` on the concepts still to learn, so it introduces
+new concepts in the order the map numbers them. The build writes what that needs per exam, the concepts,
+their torque ranks and the links between them (`virtual:learning-paths`, `lib/learningPathBuild.ts`,
+`lib/learningPath.ts`), as a chunk fetched only for a plan on this order or on the step that asks
+(`hooks/useLearningPath.ts`). Forgotten concepts still come before new ones, and a concept no
+question asks is on the map but never booked. Exam 6's regions share one map and have a path each.
+If the chunk can't be fetched, the plan shown is in syllabus order and isn't kept as today's.
+`learningPath.test.ts` holds every exam's path to its map. While it is chosen, the picture over
+*How do you want to study?* is the first six concepts as a numbered route in place of the bars.
 
 ### Step 3 — Schedule each concept
 
@@ -247,6 +258,26 @@ and on 2026-12-09 the badge's last pieces — `lib/todayPlanCount.ts`,
 `hooks/useTodayQuizCount.ts` and `components/TodayQuizBadge.tsx` — were deleted unused.
 Today's session card now says how many questions the plan's quiz holds
 (`lib/todaySession.ts`).
+
+## What a question covers
+
+Since 2026-12-16 a question covers only the concepts an answer on it would move a level of:
+its main concept and the tagged concepts fewer than five questions in its bank mainly test
+(`Question.credited`, `lib/masteryCredit.ts`), never every concept it is tagged with. The cover
+therefore takes more questions than it did, and a plan session sized to cover its concepts is
+longer by the same amount. Today's session also counts a question as covering a concept only if
+it is fresh for the concept's level (`isFreshFor`: a day at New, 3 days at Level 1, 7 at Level 2,
+14 at Level 3), and offers as Learn and Review only the concepts some question would move today
+(`movableConcepts` in `lib/sessionDraw.ts`). Without that, a concept whose few questions were all
+answered recently stayed first in Learn and held up every concept after it. See
+[Concept Learning Progression](concept-learning-progression.md), "What an answer counts for".
+
+Since 2026-12-19 the session covers a concept with a question that **mainly tests it** whenever one
+would move it today, a miss included; a question that only tags the concept (a side credit) covers
+it only when none does (`coverLinks` in `drawSessionQuiz`). Present Value is tagged on 106 FM
+questions and the topic of one: before this, a Learn step on Present Value was often "covered" by a
+duration or annuity question, or by an old miss on one, which a reader learning Present Value had
+no way to answer, so the concept never moved.
 
 ## Fresh questions on a re-launch
 
@@ -389,6 +420,9 @@ The plan is automatically rebuilt when:
 - You change the exam date (a plan records the date it was built against, `StudyPlan.examDate`, and a cached plan for another date is not reused).
 - You change your study vacation days.
 - You tap **Refresh plan** on Your plan to force a fresh rebuild.
+
+For a reader who gets the daily email, the email's function builds the new day's plan at the send hour
+and stores the cloud copy, so the app opens on the plan that was mailed ([daily-plan-email.md](daily-plan-email.md)).
 
 Whether a stored plan (the server's or the local one) stands in for a fresh one is one pure
 check, `cachedPlanFits` in `lib/studyPlan.ts`: the current plan version, built today, from the

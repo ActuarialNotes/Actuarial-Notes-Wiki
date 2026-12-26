@@ -3,7 +3,7 @@ import { ExternalLink, FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PdfLinkButton } from '@/components/PdfLinkButton'
 import { GetCopyMenu } from '@/components/wiki/GetCopyMenu'
-import { isPdfSource, type ResourceMeta } from '@/lib/resourceMeta'
+import { copySiteName, isPdfSource, type ResourceMeta } from '@/lib/resourceMeta'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 import type { WikiTitleAction } from '@/components/wiki/WikiArticle'
 
@@ -75,15 +75,14 @@ export function ResourceMetaCard({
       className={cn(
         // Three shape decisions worth keeping:
         //
-        // `border` — the popup this can sit in is itself `bg-card`, so the fill
-        // alone leaves no edge; the hairline is what makes it a card there
-        // (style-guide §6.2: an inset region takes the border, not a shadow).
+        // An outline on the ground, never a fill (style guide §13.1): the
+        // hairline is the card.
         // `w-full` — the card spans its column, the same width as the syllabus
         // card under it and the text below. Sized to its content, it stopped
         // short of the pane's edge at an arbitrary place and read as a bug.
         // `items-center` — the jacket is usually the taller column, so anchoring
         // the text to the top of it left the card bottom-heavy with dead space.
-        'not-prose flex w-full items-center gap-4 rounded-lg border border-border bg-card',
+        'not-prose flex w-full items-center gap-4 rounded-[18px] border border-border bg-ground text-foreground',
         compact ? 'mb-3 p-3' : 'mb-4 p-4',
         className,
       )}
@@ -104,7 +103,7 @@ export function ResourceMetaCard({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {meta.type && (
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="mb-1 text-[13px] font-semibold">
             {meta.type}
           </p>
         )}
@@ -127,7 +126,7 @@ export function ResourceMetaCard({
           </h2>
         )}
         {meta.author && (
-          <p className="mt-0.5 text-sm leading-snug text-muted-foreground">{meta.author}</p>
+          <p className="mt-0.5 text-sm leading-snug">{meta.author}</p>
         )}
 
         {facts.length > 0 && (
@@ -135,7 +134,7 @@ export function ResourceMetaCard({
             {facts.map(fact => (
               <li
                 key={fact}
-                className="rounded-md border border-border px-2 py-0.5 text-xs leading-5 text-muted-foreground"
+                className="rounded-full border border-border px-2 py-0.5 text-[13px] leading-5"
               >
                 {fact}
               </li>
@@ -144,7 +143,7 @@ export function ResourceMetaCard({
         )}
 
         {note && (
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</p>
+          <p className="mt-2 text-[13px] leading-relaxed">{note}</p>
         )}
 
         <ResourceCopyAction meta={meta} onReadPdf={onReadPdf} className="mt-3 self-start" />
@@ -183,7 +182,9 @@ export function ResourceCopyAction({
   if (!meta.getCopyUrl) return null
   const className = main ? cn(MAIN_ACTION, given) : given
   const isPdf = isPdfSource(meta)
-  const copyLabel = isPdf ? 'Read PDF' : 'Get a copy'
+  // A link to a web page says where it goes: "View on ClimateData.ca".
+  const site = copySiteName(meta)
+  const copyLabel = isPdf ? 'Read PDF' : site ? `View on ${site}` : 'Get a copy'
   return (
     // A control, not fine print: getting hold of the source is the one
     // action this card offers, so it takes the same shape as every other
@@ -205,7 +206,7 @@ export function ResourceCopyAction({
         // The label already says PDF — a chip saying it again reads "Read PDF PDF".
         chip={false}
         ariaLabel={`Read ${meta.title ?? 'this resource'} (PDF)`}
-        className={main ? className : cn('bg-muted', className)}
+        className={main ? className : cn('border-[1.5px] border-foreground bg-ground', className)}
       />
     ) : meta.copySources && meta.copySources.length > 0 ? (
       <GetCopyMenu
@@ -219,11 +220,15 @@ export function ResourceCopyAction({
         href={meta.getCopyUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Get a copy of ${meta.title ?? 'this resource'}`}
-        className={cn('inline-flex min-h-[36px] items-center gap-2 rounded-md border border-border bg-muted px-3 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
+        aria-label={site ? `View ${meta.title ?? 'this resource'} on ${site}` : `Get a copy of ${meta.title ?? 'this resource'}`}
+        title={copyLabel}
+        // One line, whatever the address: a host like ccir-ccrra.org broke at
+        // its hyphen and stood the button two lines tall. Too long for the
+        // width, it ends in an ellipsis and the title holds the whole name.
+        className={cn('inline-flex min-h-[44px] min-w-0 max-w-full items-center whitespace-nowrap gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
       >
-        <ExternalLink className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-        {copyLabel}
+        <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+        <span className="min-w-0 truncate">{copyLabel}</span>
       </a>
     )
   )

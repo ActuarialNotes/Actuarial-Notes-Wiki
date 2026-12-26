@@ -2,10 +2,10 @@
   "wiki_id": "gi-201",
   "body": "SOA",
   "title": "GI 201 – Operational, Financial, Regulatory and Legal",
-  "sitting": "Nov 2026/Mar 2027",
-  "source_url": "https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2026-2027-gi-201-syllabus.pdf",
-  "source_sha256": "4dbbf9122436567ff8e22809f250e5be00e12897cd6b67c6ed52e3f53e05dcc9",
-  "extracted_at": "2026-10-09",
+  "sitting": "Mar 2027",
+  "source_url": "https://www.soa.org/globalassets/assets/files/edu/2026/gi-201/2027-gi-201-syllabus.pdf",
+  "source_sha256": "fc53e9f750a790647125e4ef749431ea5bb4fbe35148bf13525eccd4a2a1a1ab",
+  "extracted_at": "2026-12-23",
   "intro": [],
   "topics": [
     {
@@ -81,12 +81,12 @@
       ],
       "resources": [
         {
-          "citation": "General Insurance Company Operations, SOA, May 2025",
-          "codes": "1a-g",
+          "citation": "General Insurance Company Operations, SOA, available January 2027",
+          "codes": "1a-g, 1j",
           "parts": []
         },
         {
-          "citation": "Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022",
+          "citation": "Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022",
           "codes": "1d",
           "parts": [
             {
@@ -103,11 +103,6 @@
         {
           "citation": "IAA Risk Book: Reinsurance, Insurance Regulation Committee, International Actuarial Association, May 2023, sections 2-4, 7 and 11",
           "codes": "1i",
-          "parts": []
-        },
-        {
-          "citation": "Excerpts from Business Law for Insurance Professionals, Assignment 3, pp. 3.29-3.39 (begin on pp. 3.29 with “Financial Considerations in International Business”)",
-          "codes": "1j",
           "parts": []
         }
       ]
@@ -184,7 +179,7 @@
           "parts": []
         },
         {
-          "citation": "Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022",
+          "citation": "Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022",
           "codes": "2a",
           "parts": [
             {
@@ -199,7 +194,7 @@
           "parts": []
         },
         {
-          "citation": "Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4-",
+          "citation": "Insurance and the Discrimination Laws: Motor and Travel Insurance, Edmunds, T., House of Commons Library Standard Note SN04601, Mar 2013 (report dated Oct 2015), pp. 4-11",
           "codes": "2c",
           "parts": []
         },
@@ -312,18 +307,18 @@
       ],
       "resources": [
         {
-          "citation": "Excerpts from Business Law for Insurance Professionals, Assignments 1 & 2",
-          "codes": "3a, 3i",
-          "parts": []
-        },
-        {
           "citation": "IAA Risk Book: Non-Life Perils and Coverages, Insurance Regulation Committee, International Actuarial Association, May 2023, section 8.10",
           "codes": "3a",
           "parts": []
         },
         {
-          "citation": "Tort Law – Topics for General Insurance Actuaries, SOA, May 2025, sections 1-5 (excluding 5.1 & 5.5) Note: Regarding the table in 5.4 (pp. 35-37), candidates are only expected to be familiar with the cases BMW of North America v. Gore and State Farm Mutual Auto. v. Campbell.",
-          "codes": "3b-d, 3i",
+          "citation": "Insurance Law for General Insurance Contracts, SOA, available January 2027",
+          "codes": "3a 3f",
+          "parts": []
+        },
+        {
+          "citation": "Understanding Tort Law: A Review for General Insurance Actuaries, SOA, available January, 2027",
+          "codes": "3a-d, 3f-g, 3i",
           "parts": []
         },
         {
@@ -332,17 +327,7 @@
           "parts": []
         },
         {
-          "citation": "Excerpts from Business Law for Insurance Professionals, Assignment 3, 3.11-3.29 (begin on pp. 3.11 with “Legal Systems”, end before “Financial Considerations…” on pp. 3.29)",
-          "codes": "3f",
-          "parts": []
-        },
-        {
-          "citation": "Tort Law – Topics for General Insurance Actuaries, SOA, May 2025, section 6 (excluding 6.2.1-6.2.9)",
-          "codes": "3i",
-          "parts": []
-        },
-        {
-          "citation": "Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34 & 36-38)",
+          "citation": "Social Inflation: Navigating the Evolving Claims Environment, The Geneva Association, Dec 2020 (pp. 6-17, 19-34, and 36-38)",
           "codes": "3h-i",
           "parts": []
         }
@@ -389,7 +374,7 @@
           "parts": []
         },
         {
-          "citation": "Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4 & 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading.",
+          "citation": "Ratemaking: A Financial Economics Approach, D’Arcy, S. and Dyer, M., 1997 Proceedings of the Casualty Actuarial Society, Volume LXXXIV, sections 1, 2, 4, and 6 Note: Sections 3 and 5 are not required reading but may be beneficial as background reading.",
           "codes": "4c",
           "parts": []
         }
@@ -451,17 +436,17 @@
               "codes": ""
             },
             {
-              "text": "Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4 & 2.8 after the Insight box on pp. 36)",
+              "text": "Ch. 2: Accounting for Insurance Contracts (excluding 2.3.3-2.3.4, 2.5.1-2.5.2.1, 2.7.2-2.7.4, and 2.8 after the Insight box on pg. 36)",
               "codes": ""
             },
             {
-              "text": "Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3 & 4.9)",
+              "text": "Ch. 4: Accounting for Reinsurance Contracts (excluding 4.4.2, 4.6.3-4.6.5, 4.8.3, and 4.9)",
               "codes": ""
             }
           ]
         },
         {
-          "citation": "Fundamentals of General Insurance Actuarial Analysis, Friedland, J., 2nd Edition, 2022",
+          "citation": "Fundamentals of General Insurance Actuarial Analysis, J. Friedland, 2nd Edition, 2022",
           "codes": "5d",
           "parts": [
             {
@@ -494,25 +479,25 @@
       "outcomes": [
         {
           "letter": "a",
-          "text": "Understand the various considerations for performance measurement of a general insurer.",
+          "text": "Demonstrate knowledge of the various considerations for performance measurement of a general insurer.",
           "bullets": [],
           "group": null
         },
         {
           "letter": "b",
-          "text": "Understand and apply financial health ratios.",
+          "text": "Understand the use of financial health ratios.",
           "bullets": [],
           "group": null
         },
         {
           "letter": "c",
-          "text": "Demonstrate knowledge of solvency monitoring for general insurance companies.",
+          "text": "Understand solvency monitoring for general insurance companies.",
           "bullets": [],
           "group": null
         },
         {
           "letter": "d",
-          "text": "Understand and apply the EU Solvency II capital requirement.",
+          "text": "Demonstrate knowledge of the EU Solvency II capital requirement.",
           "bullets": [],
           "group": null
         },
@@ -554,12 +539,12 @@
           "parts": []
         },
         {
-          "citation": "IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 & 11)",
+          "citation": "IAA Risk Book: Own Risk Solvency Assessment, Insurance Regulation Committee, International Actuarial Association, May 2023, pp. 3-19 (excluding sections 10.1 and 11)",
           "codes": "6e",
           "parts": []
         },
         {
-          "citation": "NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5 & 7-16",
+          "citation": "NAIC Own Risk and Solvency Assessment (ORSA) Guidance Manual, NAIC, as of Dec 2022, pp. 1-5, 7-16",
           "codes": "6e",
           "parts": []
         },
@@ -592,13 +577,13 @@
       "outcomes": [
         {
           "letter": "a",
-          "text": "Describe, interpret and apply professionalism principles as defined by the International Actuarial Association (IAA).",
+          "text": "Describe, interpret and apply the IAA’s professionalism principles.",
           "bullets": [],
           "group": null
         },
         {
           "letter": "b",
-          "text": "Describe, interpret and apply Standards of Practice as defined by the IAA.",
+          "text": "Describe, interpret and apply Standards of Practice as defined by the International Actuarial Association (IAA).",
           "bullets": [],
           "group": null
         },
@@ -617,17 +602,17 @@
       ],
       "resources": [
         {
-          "citation": "IAA Risk Book: Professional Standards, Insurance Regulation Committee, IAA, May 2023, pp. 2-7",
+          "citation": "IAA Risk Book: Professional Standards, Insurance Regulation Committee, International Actuarial Association May 2023, pp. 2-7",
           "codes": "7a",
           "parts": []
         },
         {
-          "citation": "International Standard of Actuarial Practice 1, General Actuarial Practice, IAA, Revision adopted Dec 2018",
+          "citation": "International Standard of Actuarial Practice 1, General Actuarial Practice, International Actuarial Association, Revision adopted Dec 2018",
           "codes": "7b",
           "parts": []
         },
         {
-          "citation": "International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, IAA, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10)",
+          "citation": "International Standard of Actuarial Practice 4, IFRS 17 Insurance Contracts, International Actuarial Association, Nov 2019, pp. 1-9 (excluding sections 2.8 and 2.10)",
           "codes": "7c",
           "parts": []
         },
@@ -636,13 +621,13 @@
           "codes": "7c",
           "parts": [
             {
-              "text": "Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4 & 14.6-14.8)",
+              "text": "Ch. 14: The General Insurance Actuarial Opinion (excluding 14.2.6.1-14.3.6, 14.4, and 14.6-14.8)",
               "codes": ""
             }
           ]
         },
         {
-          "citation": "IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, IAA, Apr 2023, pp. 2-10",
+          "citation": "IAA Risk Book: Materiality, Proportionality and Similar Terms, Insurance Regulation Committee, International Actuarial Association, Apr 2023, pp. 2-10",
           "codes": "7d",
           "parts": []
         }

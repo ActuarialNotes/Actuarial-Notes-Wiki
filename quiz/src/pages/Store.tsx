@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { BookMarked, Calculator, ChevronRight, Columns3, Layers, ShoppingBag, Ticket, X, type LucideIcon } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import booksBundle from 'virtual:store-books'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -8,8 +8,11 @@ import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StoreSearchBar } from '@/components/store/StoreSearchBar'
 import { LogoTile } from '@/components/LogoTile'
+import { Button } from '@/components/ui/button'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { inkChip } from '@/components/ui/ink'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
-import { BookCard, ProductCard, RegistrationTicket } from '@/components/store/StoreCards'
+import { BookCard, PriceTag, ProductCard, RegistrationTicket } from '@/components/store/StoreCards'
 import { ProductSheet } from '@/components/store/ProductSheet'
 import { CompareSheet } from '@/components/store/CompareSheet'
 import { ExamKit } from '@/components/store/ExamKit'
@@ -18,24 +21,29 @@ import { examKit } from '@/lib/storeKit'
 import { QUIZ_EXAMS } from '@/lib/quizBuilder'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
-import { STORE_REVIEWS } from '@/data/storeReviews'
 import { CALCULATORS, STUDY_PRODUCTS } from '@/data/storeCatalog'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useSubscription } from '@/hooks/useSubscription'
 import { ProBadge } from '@/components/ProBadge'
 import { usePageHead } from '@/hooks/usePageHead'
+import { useBack } from '@/hooks/useBack'
+import { HeaderBack } from '@/components/nav/Places'
 import { STORE_HEAD } from '@/lib/seoHead'
 import {
   AISLE_LABEL,
-  PRICE_BANDS,
   STORE_AISLES,
   aisleCounts,
   buildStoreItems,
+  examFilterOptions,
+  parseSocieties,
+  societyOptions,
+  type StoreBody,
   comparableExams,
   hasRefinement,
   makerOptions,
+  priceOptions,
+  FREE_PRICE,
   parsePriceBands,
-  reviewsFor,
   type PriceBand,
   type ShelfFilter,
   isoDay,
@@ -55,13 +63,6 @@ import { cn } from '@/lib/utils'
 
 /** The gem shop's tabs, which used to live at `/store?tab=…` — sent on to `/store/gems`. */
 const GEM_SHOP_TABS = new Set(['characters', 'skins', 'banners'])
-
-const AISLE_ICON: Record<StoreAisle, LucideIcon> = {
-  registration: Ticket,
-  study: Layers,
-  calculators: Calculator,
-  textbooks: BookMarked,
-}
 
 /** How many of an aisle the "everything" view shows before "See all". */
 const SHELF_PREVIEW = 6
@@ -87,6 +88,9 @@ const SHELF_PREVIEW = 6
  */
 export default function Store() {
   usePageHead(STORE_HEAD)
+  // The Store is a row of You (and of the account menu): back to the page
+  // left, else up to You.
+  const back = useBack({ to: '/you', label: 'You' })
   const [params, setParams] = useSearchParams()
   // What stays on the shelf through a change of exam, aisle or filter slides to its new place.
   const shelfRef = useFlipList<HTMLDivElement>(params.toString())
@@ -99,6 +103,7 @@ export default function Store() {
   const free = params.get('free') === '1'
   const prices = useMemo(() => parsePriceBands(params.getAll('price')), [params])
   const makers = useMemo(() => params.getAll('by'), [params])
+  const societies = useMemo(() => parseSocieties(params.getAll('society')), [params])
   const [comparing, setComparing] = useState<{ exam: string; kinds: StudyKind[] | null; title: string | null } | null>(null)
   const kitTicks = useStoreKit()
   const [today] = useState(() => isoDay(new Date()))
@@ -131,19 +136,15 @@ export default function Store() {
   const variant = variants && regionParam && variants.includes(regionParam)
     ? regionParam
     : variants && focusRegion && variants.includes(focusRegion) ? focusRegion : null
+  // The Society filter narrows the whole ladder; one exam chosen already names its society.
   const filter: ShelfFilter = useMemo(
-    () => ({ exam, aisle, free, prices, makers, variant, query }),
-    [exam, aisle, free, prices, makers, variant, query],
+    () => ({ exam, aisle, free, prices, makers, variant, query, bodies: exam ? [] : societies }),
+    [exam, aisle, free, prices, makers, variant, query, societies],
   )
   const refined = hasRefinement(filter)
   const shelf = useMemo(() => storeShelf(items, filter), [items, filter])
   const counts = useMemo(() => aisleCounts(items, { ...filter, aisle: null }), [items, filter])
   const comparable = useMemo(() => comparableExams(items), [items])
-  const reviewCounts = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const item of items) counts.set(item.id, reviewsFor(item.id, STORE_REVIEWS).length)
-    return counts
-  }, [items])
   // The kit is one exam's shelf as steps; any aisle, search or refinement
   // is browsing instead, and shows the shelves.
   const kitMode = !!exam && !aisle && !refined
@@ -170,6 +171,8 @@ export default function Store() {
     else p.delete('exam')
     // A region is one exam's: another exam starts on all of its own.
     if (nextExam !== exam) p.delete('region')
+    // An exam names its society, so choosing one lets the Society filter go.
+    if (nextExam) p.delete('society')
     if (nextAisle) p.set('aisle', nextAisle)
     else p.delete('aisle')
     setParams(p, { replace: true })
@@ -177,9 +180,13 @@ export default function Store() {
 
   // The refinements: free, price bands and makers, each its own param
   // (`?free=1&price=under-100&by=ACTEX+Learning`), repeated for several.
-  function refine(next: { free?: boolean; prices?: readonly PriceBand[]; makers?: readonly string[]; query?: string }) {
+  function refine(next: { free?: boolean; prices?: readonly PriceBand[]; makers?: readonly string[]; query?: string; societies?: readonly StoreBody[] }) {
     const p = new URLSearchParams(params)
     if (next.query === '') p.delete('q')
+    if (next.societies) {
+      p.delete('society')
+      for (const body of next.societies) p.append('society', body)
+    }
     if (next.free !== undefined) {
       if (next.free) p.set('free', '1')
       else p.delete('free')
@@ -204,6 +211,9 @@ export default function Store() {
 
   const toggle = <T,>(list: readonly T[], value: T) => (list.includes(value) ? list.filter(v => v !== value) : [...list, value])
   const options = makerOptions(items, filter)
+  const priceChoices = priceOptions(items, filter)
+  const societyChoices = societyOptions(items, filter)
+  const examChoices = examFilterOptions(items, filter)
   function openCompare() {
     const start = exam && comparable.some(e => e.key === exam) ? exam : [...studying].find(k => comparable.some(e => e.key === k)) ?? comparable[0]?.key ?? null
     if (start) setComparing({ exam: start, kinds: null, title: null })
@@ -238,12 +248,7 @@ export default function Store() {
           </LogoTile>
         }
         title="Actuarial Notes Pro"
-        subtitle="A daily study plan paced to your exam date"
-        trailing={
-          isPro
-            ? <span className="text-sm font-semibold text-green-700 dark:text-green-400">Active</span>
-            : <span className="text-sm font-semibold tabular-nums">$10 / month</span>
-        }
+        trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>$10 / month</PriceTag>}
       />
     </ListPanel>
   )
@@ -254,7 +259,8 @@ export default function Store() {
       <div className="container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
         {/* The Resources page's title row: this exam, or every exam. */}
         <header className="flex items-center gap-2">
-          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>
+          <HeaderBack back={back} restoreScroll testId="store-back" />
+          <h1 className="-ml-1 min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>
           {(exam || homeExam) && (
             <SegmentedControl
               label="Exams shown"
@@ -294,33 +300,42 @@ export default function Store() {
           />
         ) : (
           <>
-            {/* The refinements, one row of pills under the aisles. Registration is
-                one fee per exam — nothing to narrow by price or maker — so it has none. */}
-            {aisle !== 'registration' && (
-              <div className="-mt-3 flex flex-wrap items-center gap-2" data-testid="store-filters">
-                <button
-                  type="button"
-                  aria-pressed={free}
-                  onClick={() => refine({ free: !free })}
-                  data-sound="select"
-                  className={cn(
-                    'inline-flex items-center rounded-full border px-3 py-1.5 text-sm font-medium transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    free ? 'border-primary/40 bg-primary/10 text-primary' : 'bg-card hover:bg-accent',
-                  )}
-                >
-                  Free
-                </button>
+            {/* The refinements: the filter row every list in the app carries
+                (Resources, the question search): Society, Exam, Price, Publisher. */}
+            <div className="-mt-2 flex flex-wrap items-center gap-2" data-testid="store-filters">
+              {/* Society and Exam narrow every aisle, registration included. Society
+                  is offered only while no exam is chosen, and only the societies
+                  something on the shelf is for. */}
+              {!exam && (
+                <MultiSelectDropdown
+                  label="Society"
+                  options={societyChoices.map(o => ({ value: o.value, label: o.value }))}
+                  selected={new Set(societies)}
+                  onToggle={v => refine({ societies: toggle(societies, v as StoreBody) })}
+                  getCount={v => societyChoices.find(o => o.value === v)?.count ?? 0}
+                  emptyTitle="Nothing on this shelf is for a society's exams"
+                />
+              )}
+              <MultiSelectDropdown
+                label="Exam"
+                single
+                options={examChoices.map(o => ({ value: o.value, label: o.label, group: o.group }))}
+                selected={new Set(exam ? [exam] : [])}
+                onToggle={v => choose({ exam: v === exam ? null : v })}
+                getCount={v => examChoices.find(o => o.value === v)?.count ?? 0}
+                emptyTitle="Nothing on this shelf is for an exam"
+              />
+              {/* Registration is one fee per exam, nothing to narrow by price or maker. */}
+              {aisle !== 'registration' && (<>
                 <MultiSelectDropdown
                   label="Price"
-                  shape="pill"
-                  options={PRICE_BANDS.map(b => ({ value: b.id, label: b.label }))}
-                  selected={new Set(prices)}
-                  onToggle={v => refine({ prices: toggle(prices, v as PriceBand) })}
+                  options={priceChoices}
+                  selected={new Set([...(free ? [FREE_PRICE] : []), ...prices])}
+                  onToggle={v => (v === FREE_PRICE ? refine({ free: !free }) : refine({ prices: toggle(prices, v as PriceBand) }))}
+                  getCount={v => priceChoices.find(o => o.value === v)?.count ?? 0}
                 />
                 <MultiSelectDropdown
                   label="Publisher"
-                  shape="pill"
                   options={[
                     ...options.publishers.map(([name]) => ({ value: name, label: name, group: 'Publishers' })),
                     ...options.authors.filter(([name]) => !options.publishers.some(([p]) => p === name)).map(([name]) => ({ value: name, label: name, group: 'Authors' })),
@@ -330,25 +345,15 @@ export default function Store() {
                   getCount={v => (options.publishers.find(([n]) => n === v) ?? options.authors.find(([n]) => n === v))?.[1] ?? 0}
                   emptyTitle="Nothing on this shelf names a publisher or author"
                 />
-                {refined && (
-                  <button
-                    type="button"
-                    onClick={() => refine({ free: false, prices: [], makers: [], query: '' })}
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden />
-                    Clear
-                  </button>
-                )}
-              </div>
-            )}
+              </>)}
+            </div>
 
             {shelf.length === 0 ? (
               <EmptyAisle
                 examName={examName ?? null}
                 aisle={aisle}
                 refined={refined}
-                onReset={() => (refined ? refine({ free: false, prices: [], makers: [], query: '' }) : choose({ aisle: null }))}
+                onReset={() => (refined ? refine({ free: false, prices: [], makers: [], query: '', societies: [] }) : choose({ aisle: null }))}
               />
             ) : (
               <div ref={shelfRef} className="space-y-10">
@@ -365,27 +370,25 @@ export default function Store() {
                         ? registrationUrgency(group.items, today).slice(0, SHELF_PREVIEW)
                         : showcase(group.items, SHELF_PREVIEW)
                   // Comparing is a study-materials question, so it lives in that
-                  // aisle's heading rather than in the filter row. It is the
-                  // heading's one action, so it is drawn as a button — filled,
-                  // labelled at every width, and a full touch target tall.
+                  // aisle's heading rather than in the filter row, outlined: the
+                  // Store has no main action of its own.
                   const compare = group.aisle === 'study' && comparable.length > 0 ? (
-                    <button
-                      type="button"
+                    <Button
+                      variant="edge"
+                      size="sm"
                       onClick={openCompare}
                       data-testid="store-compare"
                       aria-label="Compare study materials"
                       title="Compare study materials"
-                      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
-                      <Columns3 className="h-4 w-4" aria-hidden />
                       Compare
-                    </button>
+                    </Button>
                   ) : null
                   const more = preview ? (
                     <button
                       type="button"
                       onClick={() => seeAll(group.aisle)}
-                      className="inline-flex items-center gap-0.5 whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex h-9 items-center gap-0.5 whitespace-nowrap text-[15px] font-semibold"
                     >
                       See all
                       <ChevronRight className="h-4 w-4" aria-hidden />
@@ -408,7 +411,7 @@ export default function Store() {
                         ) : item.type === 'book' ? (
                           <BookCard key={item.id} item={item} onOpen={() => setOpen(item)} />
                         ) : (
-                          <ProductCard key={item.id} item={item} reviewCount={reviewCounts.get(item.id) ?? 0} onOpen={() => setOpen(item)} />
+                          <ProductCard key={item.id} item={item} onOpen={() => setOpen(item)} />
                         ),
                       )}
                     </Aisle>
@@ -420,9 +423,16 @@ export default function Store() {
           </>
         )}
 
-        <footer className="mx-auto max-w-2xl space-y-1.5 text-[11px] leading-relaxed text-muted-foreground" data-testid="store-disclaimer">
-          <h2 className="font-semibold uppercase tracking-wider">Disclaimer</h2>
-          {storeDisclaimer(null, null).map(p => <p key={p}>{p}</p>)}
+        <footer className="mx-auto max-w-2xl border-t border-border pt-4 text-[13px] leading-relaxed" data-testid="store-disclaimer">
+          <details className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 font-semibold [&::-webkit-details-marker]:hidden">
+              Nothing is sold here. Disclaimer
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="space-y-2 pt-1">
+              {storeDisclaimer(null, null).map(p => <p key={p}>{p}</p>)}
+            </div>
+          </details>
         </footer>
 
         {open && <ProductSheet item={open} today={today} onClose={() => setOpen(null)} />}
@@ -463,24 +473,21 @@ function AisleNav({
   return (
     <nav
       aria-label="Aisles"
-      className="sticky top-14 z-20 -mx-4 flex gap-2 overflow-x-auto bg-background/95 px-4 py-2 backdrop-blur-sm [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
+      className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
     >
       <AislePill active={value === null} onClick={() => onChange(null)} count={kit ? null : total}>
         {kit ? 'Your kit' : 'Everything'}
       </AislePill>
-      {STORE_AISLES.map(a => {
-        const Icon = AISLE_ICON[a]
-        return (
-          <AislePill key={a} active={value === a} disabled={counts[a] === 0} onClick={() => onChange(value === a ? null : a)} count={counts[a]}>
-            <Icon className="h-3.5 w-3.5" aria-hidden />
-            {AISLE_LABEL[a]}
-          </AislePill>
-        )
-      })}
+      {STORE_AISLES.map(a => (
+        <AislePill key={a} active={value === a} disabled={counts[a] === 0} onClick={() => onChange(value === a ? null : a)} count={counts[a]}>
+          {AISLE_LABEL[a]}
+        </AislePill>
+      ))}
     </nav>
   )
 }
 
+/** One aisle: words at rest, solid in the pick when chosen (Ink, style guide §7.0). */
 function AislePill({
   active,
   disabled,
@@ -495,38 +502,21 @@ function AislePill({
   children: ReactNode
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={active}
-      data-sound="select"
-      className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40',
-        active ? 'bg-primary text-primary-foreground' : 'bg-accent text-foreground hover:bg-accent/80',
-      )}
-    >
+    <button type="button" onClick={onClick} disabled={disabled} aria-pressed={active} data-sound="select" className={inkChip(active)}>
       {children}
-      {count !== null && (
-        <span className={cn('text-xs tabular-nums', active ? 'text-primary-foreground/70' : 'text-muted-foreground')}>{count}</span>
-      )}
+      {count !== null && <span className="tabular-nums opacity-70">{count}</span>}
     </button>
   )
 }
 
 function Aisle({ aisle, count, heading = true, action, lead, children }: { aisle: StoreAisle; count: number; heading?: boolean; action?: ReactNode; lead?: ReactNode; children: ReactNode }) {
-  const Icon = AISLE_ICON[aisle]
   return (
     <section aria-labelledby={`aisle-${aisle}`} aria-label={heading ? undefined : AISLE_LABEL[aisle]} className="space-y-3" data-testid={`aisle-${aisle}`}>
-      <div data-flip={`aisle:${aisle}`} className={cn('flex items-center gap-2.5', !heading && 'sr-only')}>
-        <LogoTile size="sm" className="bg-muted text-foreground">
-          <Icon className="h-4 w-4" />
-        </LogoTile>
-        <h2 id={`aisle-${aisle}`} className="min-w-0 truncate text-lg font-semibold tracking-tight">
+      <div data-flip={`aisle:${aisle}`} className={cn('flex min-h-10 items-center gap-2', !heading && 'sr-only')}>
+        <h2 id={`aisle-${aisle}`} className="min-w-0 truncate text-[20px] font-bold">
           {AISLE_LABEL[aisle]}
         </h2>
-        <span className="text-sm tabular-nums text-muted-foreground">{count}</span>
+        <span className="text-[15px] tabular-nums">{count}</span>
         {action && <span className="ml-auto shrink-0">{action}</span>}
       </div>
       {lead}
@@ -537,23 +527,16 @@ function Aisle({ aisle, count, heading = true, action, lead, children }: { aisle
 
 function EmptyAisle({ examName, aisle, refined, onReset }: { examName: string | null; aisle: StoreAisle | null; refined: boolean; onReset: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-12 text-center">
-      <LogoTile size="lg" className="bg-primary/10 text-foreground">
-        <ShoppingBag className="h-6 w-6" />
-      </LogoTile>
-      <p className="text-sm font-medium">
+    <div className={cn(OUTLINE_CARD, 'flex flex-col items-center gap-4 px-4 py-12 text-center')}>
+      <p className="text-[15px] font-semibold">
         Nothing in {aisle ? AISLE_LABEL[aisle].toLowerCase() : 'the Store'}
         {examName ? ` for ${examName}` : ''}
         {refined ? ' matches these filters.' : ' yet.'}
       </p>
       {(aisle || refined) && (
-        <button
-          type="button"
-          onClick={onReset}
-          className="rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent"
-        >
+        <Button variant="edge" size="sm" onClick={onReset}>
           {refined ? 'Clear the filters' : 'Show every aisle'}
-        </button>
+        </Button>
       )}
     </div>
   )

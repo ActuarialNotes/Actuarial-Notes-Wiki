@@ -120,7 +120,7 @@ function EditRow({ edit, contentPath }: { edit: PageEdit; contentPath: string })
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        data-sound="tap"
+        data-sound="click"
         className={cn('flex w-full items-start gap-2.5 px-3 py-3 text-left transition-colors hover:bg-foreground/10', ROW_FOCUS)}
       >
         <span className="min-w-0 flex-1">

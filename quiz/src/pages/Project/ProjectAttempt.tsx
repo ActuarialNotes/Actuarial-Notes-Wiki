@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { Notice } from '@/components/ui/Notice'
 import { BriefView } from '@/components/project/BriefView'
 import { WorkspaceView } from '@/components/project/WorkspaceView'
 import { ReportView } from '@/components/project/ReportView'
@@ -10,7 +11,10 @@ import { ResultsView } from '@/components/project/ResultsView'
 import { AttemptOverviewView } from '@/components/project/AttemptOverviewView'
 import { ProjectTopBar, WindowPill } from '@/components/project/ProjectTopBar'
 import { queueOpenFile } from '@/components/project/workspaceTabs'
-import { projectCase as findCase } from '@/data/pcpaProjects'
+import { FiguresSubmitView } from '@/components/project/FiguresSubmitView'
+import { FiguresResultsView } from '@/components/project/FiguresResultsView'
+import { projectCase as findCase, projectKind } from '@/data/pcpaProjects'
+import { programmeOf } from '@/data/projects'
 import { useAuth } from '@/hooks/useAuth'
 import { useAttempt, usePcpaAttempts } from '@/hooks/usePcpaAttempts'
 import { usePcpaWorkspace, type SeedFile } from '@/hooks/usePcpaWorkspace'
@@ -66,7 +70,9 @@ export default function ProjectAttemptPage() {
   const [now, setNow] = useState(() => Date.now())
 
   const phase = attempt ? attemptPhase(attempt, now) : 'open'
-  const view = resolveAttemptView(params.get('view'), phase)
+  const briefCase = attempt ? findCase(attempt.caseId) : undefined
+  const kind = briefCase ? projectKind(briefCase) : 'model'
+  const view = resolveAttemptView(params.get('view'), phase, kind)
   const tab = attemptViewTab(view, phase)
 
   const setView = useCallback((next: AttemptView) => {
@@ -126,7 +132,9 @@ export default function ProjectAttemptPage() {
   const locked = phase !== 'open'
   const fullHeight = view === 'workspace' || view === 'report'
 
-  const tabs = attemptViews(phase).map(value => {
+  const figures = kind === 'figures'
+  const programme = programmeOf(projectCase.id)
+  const tabs = attemptViews(phase, kind).map(value => {
     const Icon = ATTEMPT_VIEW_ICON[value]
     const name = ATTEMPT_VIEW_LABEL[value]
     return { value, label: <><Icon className="h-4 w-4" /><span className="hidden sm:inline">{name}</span></>, ariaLabel: name }
@@ -147,7 +155,7 @@ export default function ProjectAttemptPage() {
         backTo="/project"
         backLabel="Projects"
         title={projectCase.title}
-        subtitle={`PCPA Project · ${projectCase.company}`}
+        subtitle={`${programme?.label ?? 'PCPA'} Project · ${projectCase.company}`}
         right={<WindowPill attempt={attempt} now={now} compact />}
       >
         <SegmentedControl<AttemptView>
@@ -157,17 +165,18 @@ export default function ProjectAttemptPage() {
           value={tab}
           onChange={setView}
           options={tabs}
-          className="w-full max-w-md"
+          className={figures ? 'w-full max-w-sm' : 'w-full max-w-md'}
         />
       </ProjectTopBar>
       {!persistent && (
-        <p className="shrink-0 bg-amber-50 px-4 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
-          This browser isn't letting the app store files, so the project's files last only while this tab is open.
-        </p>
+        <Notice
+          className="mx-3 mt-2 shrink-0"
+          title="This browser isn't letting the app store files, so the project's files last only while this tab is open."
+        />
       )}
       <div className={fullHeight ? 'min-h-0 flex-1' : 'min-h-0 flex-1 overflow-y-auto'}>
         {status !== 'ready' ? (
-          <div className="flex items-center gap-2 p-8 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 p-8 text-[15px]">
             <Loader2 className="h-4 w-4 animate-spin" /> Preparing the project files…
           </div>
         ) : view === 'brief' ? (
@@ -177,7 +186,11 @@ export default function ProjectAttemptPage() {
         ) : view === 'report' ? (
           <ReportView attempt={attempt} projectCase={projectCase} locked={locked} />
         ) : view === 'submit' ? (
-          <SubmitView attempt={attempt} projectCase={projectCase} onSubmitted={() => setView('results')} />
+          figures
+            ? <FiguresSubmitView attempt={attempt} projectCase={projectCase} onSubmitted={() => setView('results')} />
+            : <SubmitView attempt={attempt} projectCase={projectCase} onSubmitted={() => setView('results')} />
+        ) : figures ? (
+          <FiguresResultsView attempt={attempt} projectCase={projectCase} onOpenWorkspace={() => setView('workspace')} />
         ) : (
           <ResultsView attempt={attempt} projectCase={projectCase} onOpenWorkspace={() => setView('workspace')} />
         )}

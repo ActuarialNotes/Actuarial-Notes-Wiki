@@ -10,6 +10,9 @@ export const LEAGUE_PATH = '/you/league'
 export const STICKERS_PATH = '/you/stickers'
 export const SETTINGS_PATH = '/settings'
 export const ABOUT_PATH = '/you/about'
+/** Your reports and, for an admin, the Reports inbox under it (lib/reportReplies.ts). */
+export const REPORTS_PATH = '/you/reports'
+export const NOTIFICATIONS_PATH = '/you/notifications'
 
 /** The league's address for one exam (an exam_progress key). */
 export function leaguePath(examKey?: string | null): string {
@@ -21,10 +24,17 @@ export function stickerPath(id?: string | null): string {
   return id ? `${STICKERS_PATH}?sticker=${encodeURIComponent(id)}` : STICKERS_PATH
 }
 
+/** The notifications, opened on one item when given its id. */
+export function notificationPath(id?: string | null): string {
+  return id ? `${NOTIFICATIONS_PATH}?item=${encodeURIComponent(id)}` : NOTIFICATIONS_PATH
+}
+
 /** Whether a path is one of You's screens, which draw their own top row. */
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
+    || pathname === NOTIFICATIONS_PATH
     || pathname === ABOUT_PATH || pathname.startsWith(`${ABOUT_PATH}/`)
+    || pathname === REPORTS_PATH || pathname.startsWith(`${REPORTS_PATH}/`)
 }
 
 /** 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st. */
@@ -41,6 +51,20 @@ export function readerName(user: { email?: string | null; user_metadata?: Record
   const named = user?.user_metadata?.display_name
   if (typeof named === 'string' && named.trim()) return named.trim()
   return user?.email?.split('@')[0] || 'You'
+}
+
+/**
+ * The initials a reader with no character is drawn as: the first letter of the
+ * first and last words of their name ("Jordan Thiessen" → "JT"), one letter for
+ * a one-word name. An email's first part splits at dots, dashes and underscores
+ * too ("jordan.thiessen" → "JT").
+ */
+export function readerInitials(name: string): string {
+  const words = name.trim().split(/[\s._-]+/).filter(w => /\p{L}|\p{N}/u.test(w))
+  if (words.length === 0) return '?'
+  const first = [...words[0]][0]
+  const last = words.length > 1 ? [...words[words.length - 1]][0] : ''
+  return (first + last).toUpperCase()
 }
 
 /** What the profile's League row says: the tier and rank, or the way in. */
@@ -137,6 +161,15 @@ export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBi
 }
 
 /**
+ * What the Pro row prints: Pro from a code (or extended by hand) shows the
+ * day it ends, "Until Feb 15, 2027", since nothing renews it. `ends` is that
+ * day already printed, null when the row has no end.
+ */
+export function proRowText(value: ProRowValue, ends: string | null): string {
+  return value === 'From a code' && ends ? `Until ${ends}` : value
+}
+
+/**
  * What the Pro sheet says, and whether it has the billing page's button.
  * `date` is the period's end, already printed (null when the row has none).
  */
@@ -146,6 +179,11 @@ export function proSheetText(plan: {
   paymentDue: boolean
   endsAtPeriodEnd: boolean
   date: string | null
+  /**
+   * Set when the end is an extension the maintainer gave
+   * (docs/pro-extensions.md): the line saying what it was for.
+   */
+  extended?: string | null
 }): { lines: string[]; manage: boolean } {
   const { date } = plan
   if (plan.paymentDue) {
@@ -174,6 +212,12 @@ export function proSheetText(plan: {
       manage: true,
     }
   }
+  if (plan.extended) {
+    return {
+      lines: [...(date ? [`Expires ${date}.`] : []), plan.extended],
+      manage: false,
+    }
+  }
   return {
     lines: [
       ...(date ? [`Pro ends ${date}.`] : []),
@@ -181,6 +225,43 @@ export function proSheetText(plan: {
     ],
     manage: false,
   }
+}
+
+/**
+ * Whole calendar months from `since` to `now`: Jan 31 to Feb 28 is not yet a
+ * month, Jan 15 to Feb 15 is one. Null for a date that can't be read or is
+ * still to come.
+ */
+export function monthsBetween(since: string | null, now: Date = new Date()): number | null {
+  if (!since) return null
+  const start = new Date(since)
+  if (Number.isNaN(start.getTime()) || start.getTime() > now.getTime()) return null
+  let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth())
+  if (now.getDate() < start.getDate()) months -= 1
+  return Math.max(0, months)
+}
+
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+/** How long, in words: "3 months", "1 year", "2 years and 5 months". */
+export function proLength(months: number): string {
+  const years = Math.floor(months / 12)
+  const rest = months % 12
+  if (years === 0) return count(rest, 'month')
+  return rest === 0 ? count(years, 'year') : `${count(years, 'year')} and ${count(rest, 'month')}`
+}
+
+/**
+ * What the Pro tag's popup says: thanks, for as long as the reader has had
+ * Pro when the account knows (`proSince`), and the day it began.
+ */
+export function proThanks(proSince: string | null, now: Date = new Date()): { thanks: string; since: string | null } {
+  const months = monthsBetween(proSince, now)
+  const since = months === null || !proSince
+    ? null
+    : `Pro since ${new Date(proSince).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`
+  if (months === null || months < 1) return { thanks: 'Thank you for having Pro.', since }
+  return { thanks: `Thank you for having Pro for ${proLength(months)}.`, since }
 }
 
 /** Who signs an account in, when it isn't a password: "Google", else null. */

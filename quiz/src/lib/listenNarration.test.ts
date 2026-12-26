@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { buildListenContent, toSegments } from './listenTokens'
 import {
@@ -7,8 +9,11 @@ import {
   listenSlug,
   recordingAudioFile,
   marksFromCharacterAlignment,
+  marksFromLineTimings,
   marksFromWordTranscript,
   narrationHash,
+  narrationLines,
+  pagesToEvict,
   readRecording,
   segmentStartTime,
   tokenAt,
@@ -166,6 +171,53 @@ describe('readRecording', () => {
     expect(readRecording({ ...good, marks: [[0, 0], [1, 2], [2, 1]] }, n)).toBeNull()
     expect(readRecording('<!doctype html>', n)).toBeNull()
     expect(readRecording(null, n)).toBeNull()
+  })
+})
+
+describe('marksFromLineTimings', () => {
+  const { blocks } = buildListenContent('Pure premium is $x$ here.\n\n> $$a = b + c$$\n\nIt ends.')
+  const n = buildNarration(toSegments(blocks))
+  const lines = n.text.split('\n\n').map((l, i) => [i * 10, l.split(/\s+/).map((_, k) => i * 10 + k)] as [number, number[]])
+
+  it('marks a token when the word it starts in starts', () => {
+    const marks = marksFromLineTimings(n, lines)!
+    expect(marks.map(m => m[0])).toEqual(n.tokens.map(t => t.index))
+    for (const [k, start] of n.segmentStarts.entries()) expect(marks.find(m => m[0] === start)![1]).toBe(k * 10)
+    expect(marks.slice(0, 3).map(m => m[1])).toEqual([0, 1, 2])
+  })
+
+  it('refuses timings made from another script', () => {
+    expect(marksFromLineTimings(n, lines.slice(1))).toBeNull()
+    expect(marksFromLineTimings(n, [[0, [0]], ...lines.slice(1)])).toBeNull()
+  })
+
+  it('gives an equation on its own to the formula voice, and nothing else', () => {
+    expect(narrationLines(blocks, n).map(l => l.formula)).toEqual([false, true, false])
+  })
+
+  it('fits every concept page', () => {
+    const dir = resolve(__dirname, '../../../Concepts')
+    for (const file of readdirSync(dir).filter(f => f.endsWith('.md'))) {
+      const content = buildListenContent(readFileSync(resolve(dir, file), 'utf8'))
+      const page = buildNarration(toSegments(content.blocks))
+      const spoken = narrationLines(content.blocks, page)
+      const marks = marksFromLineTimings(page, spoken.map(l => [0, l.text.split(/\s+/).map(() => 0)]))
+      expect(spoken.length === page.segmentStarts.length && marks?.length === page.tokens.length, file).toBe(true)
+    }
+  }, 60_000)
+})
+
+describe('pagesToEvict', () => {
+  const page = (at: string) => ({ audio: 'a.mp3', bytes: 10, at })
+  const pages = { b: page('2026-12-02'), a: page('2026-12-01'), c: page('2026-12-03') }
+
+  it('gives up the oldest pages first, and only as many as needed', () => {
+    expect(pagesToEvict(pages, new Set(), 45, 30)).toEqual(['a', 'b'])
+    expect(pagesToEvict(pages, new Set(), 30, 30)).toEqual([])
+  })
+
+  it('never gives up a page on a plan', () => {
+    expect(pagesToEvict(pages, new Set(['a', 'c']), 100, 10)).toEqual(['b'])
   })
 })
 

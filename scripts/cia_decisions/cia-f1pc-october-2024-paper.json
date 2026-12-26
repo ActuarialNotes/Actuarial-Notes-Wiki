@@ -1,0 +1,110 @@
+{
+ "1": {
+  "topic": "Overall Rate Level Indication",
+  "learning_objective": "Pricing – overall rate level indication",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Overall Rate Level Indication",
+   "Concepts/Pure Premium Method",
+   "Concepts/Loss Ratio Method",
+   "Concepts/Large Loss"
+  ]
+ },
+ "2": {
+  "topic": "Portfolio Analytics",
+  "learning_objective": "Portfolio analytics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Portfolio Analytics",
+   "Concepts/Monitoring Results",
+   "Concepts/Basic Insurance Ratios",
+   "Concepts/Changing Conditions"
+  ]
+ },
+ "3": {
+  "topic": "Classification Ratemaking",
+  "learning_objective": "Pricing – segmentation",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Classification Ratemaking",
+   "Concepts/Generalized Linear Model",
+   "Concepts/Rating Variable",
+   "Concepts/Adverse Selection"
+  ]
+ },
+ "4": {
+  "topic": "Automobile Insurance Regulation",
+  "learning_objective": "Regulations and applicable standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Automobile Insurance Regulation",
+   "Concepts/Rate Regulation",
+   "Concepts/Overall Rate Level Indication"
+  ]
+ },
+ "5": {
+  "topic": "Reinsurance Pricing",
+  "learning_objective": "Pricing – reinsurance",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Reinsurance Pricing",
+   "Concepts/Types of Reinsurance",
+   "Concepts/Catastrophe Exposure Management",
+   "Concepts/Data Quality"
+  ]
+ },
+ "6": {
+  "topic": "External Environment",
+  "learning_objective": "Data",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/External Environment",
+   "Concepts/Changing Conditions",
+   "Concepts/Overall Rate Level Indication"
+  ]
+ },
+ "7": {
+  "topic": "Types of Reinsurance",
+  "learning_objective": "Pricing – reinsurance",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Types of Reinsurance",
+   "Concepts/Pro Rata Reinsurance",
+   "Concepts/Excess of Loss",
+   "Concepts/Data Validation"
+  ]
+ },
+ "8": {
+  "topic": "Overall Rate Level Indication",
+  "learning_objective": "Pricing – overall rate level indication",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Overall Rate Level Indication",
+   "Concepts/Loss Ratio Method",
+   "Concepts/Expense Provisions",
+   "Concepts/Exposure Base"
+  ]
+ },
+ "9": {
+  "topic": "Generalized Linear Model",
+  "learning_objective": "Pricing – segmentation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Generalized Linear Model",
+   "Concepts/Classification Ratemaking",
+   "Concepts/Data Quality",
+   "Concepts/Rating Variable"
+  ]
+ },
+ "10": {
+  "topic": "Risk Classification Restrictions",
+  "learning_objective": "Pricing – segmentation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Risk Classification Restrictions",
+   "Concepts/Automobile Insurance Regulation",
+   "Concepts/Rating Variable",
+   "Concepts/Rate Regulation"
+  ]
+ }
+}

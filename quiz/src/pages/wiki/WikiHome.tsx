@@ -21,6 +21,7 @@ import { ExamDateMeta, ExamRow, ExamRowMeta } from '@/components/ExamRow'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { StudyGuidesPageListRow } from '@/components/wiki/StudyGuidesPageRow'
+import { KnowledgeGraphListRow } from '@/components/wiki/KnowledgeGraphRow'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -30,6 +31,8 @@ import { examStatus } from '@/lib/examStatus'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { AddExamPanel, examScopeFrom } from '@/components/switcher/ExamScope'
+import { relevantCredentials } from '@/lib/relevantCredentials'
+import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 
 const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 
@@ -42,7 +45,7 @@ function formatTargetDate(dateStr: string): string {
 }
 
 function SectionHeading({ children }: { children: string }) {
-  return <h2 className="mb-2 text-[15px] font-bold">{children}</h2>
+  return <h2 className="mb-2 px-1 text-[15px] font-bold">{children}</h2>
 }
 
 const ALL_EXAMS_UP: Back = {
@@ -57,7 +60,7 @@ export default function WikiHome() {
   const { loading } = useWikiSyllabus()
   const { setPageRefs, setExamId, setHeaderBack } = useWikiPage()
   useWikiPageHead('hub', '')
-  const { targetDates } = useExamProgress()
+  const { targetDates, selectedTrack } = useExamProgress()
   const { records: masteryRecords } = useConceptMastery()
   const openAt = useConceptPopup(s => s.openAt)
   const { active, activeKey, exams, loading: examsLoading } = useExamInFocus()
@@ -97,13 +100,20 @@ export default function WikiHome() {
     }
   }, [active, activeKey, masteryRecords, targetDates])
 
-  const credentials = useMemo(
-    () => CREDENTIALS.map(key => TRACKS.find(t => t.key === key)).filter(t => t != null && t.conceptPage != null),
-    [],
-  )
+  // Only the credentials whose route takes one of the reader's exams (or the
+  // one chosen on Your path); the rest behind one row.
+  const [allCredentials, setAllCredentials] = useState(false)
+  const credentials = useMemo(() => {
+    const tracks = CREDENTIALS.map(key => TRACKS.find(t => t.key === key)).filter(
+      (t): t is (typeof TRACKS)[number] => t != null && t.conceptPage != null,
+    )
+    return relevantCredentials(tracks, exams.map(e => wikiExamIdToProgressKey(e.examId)), selectedTrack)
+  }, [exams, selectedTrack])
+  const shownCredentials = allCredentials ? [...credentials.shown, ...credentials.hidden] : credentials.shown
 
   return (
-    <div className="space-y-8">
+    // One column at one width, so every group lines up on both edges.
+    <div className="mx-auto w-full max-w-xl space-y-8">
       <header className="flex items-center gap-1">
         {scope === 'all' && (
           <Link
@@ -126,13 +136,14 @@ export default function WikiHome() {
         </section>
       ) : (
       <section aria-label="Your exam" data-testid="study-guides-exam">
+        <SectionHeading>Your exam</SectionHeading>
         {loading || examsLoading ? (
           <p className="text-[15px]">Loading exams…</p>
         ) : exams.length === 0 ? (
-          <AddExamPanel testId="study-guides-add-exam" />
+          <AddExamPanel testId="study-guides-add-exam" browseTo="/wiki?exams=all" />
         ) : (
           // The exam in focus and the way to the others, as one card.
-          <ListPanel className="sm:max-w-md">
+          <ListPanel>
             {focus && active && activeKey && (
               <ExamRow
                 examKey={activeKey}
@@ -165,7 +176,8 @@ export default function WikiHome() {
 
       {/* The guides that belong to no single exam, and the tab's other page. */}
       <section>
-        <ListPanel className="sm:max-w-md">
+        <SectionHeading>Explore</SectionHeading>
+        <ListPanel>
           {GENERAL_GUIDES.map(guide => (
             <ListRow
               key={guide.ref.path ?? guide.title}
@@ -176,6 +188,8 @@ export default function WikiHome() {
             />
           ))}
           <StudyGuidesPageListRow page="resources" count={resourceCount} />
+          {/* Every concept and the links between them, with the reader's levels (docs/knowledge-graph.md). */}
+          <KnowledgeGraphListRow records={masteryRecords} exam={active ?? null} />
           {/* The flag-gated Research tab (docs/research-ai-disabled.md): its way in, when it is on. */}
           {RESEARCH_TAB_ENABLED && (
             <ListRow
@@ -191,8 +205,8 @@ export default function WikiHome() {
       {/* The credentials: each opens its page, whose route lists what it requires. */}
       <section>
         <SectionHeading>Credentials</SectionHeading>
-        <ListPanel columns={2}>
-          {credentials.map(track => track && (
+        <ListPanel>
+          {shownCredentials.map(track => (
             <ListRow
               key={track.key}
               onClick={() => openAt([{ kind: 'concept', name: track.conceptPage! }], 0, '/wiki')}
@@ -202,6 +216,15 @@ export default function WikiHome() {
               subtitle={track.fullName ?? undefined}
             />
           ))}
+          {/* The rest, as the list's last row rather than a card of its own. */}
+          {!allCredentials && credentials.hidden.length > 0 && (
+            <ListRow
+              onClick={() => setAllCredentials(true)}
+              data-testid="credentials-show-all"
+              icon
+              title={`Show ${credentials.hidden.length} more`}
+            />
+          )}
         </ListPanel>
       </section>
     </div>

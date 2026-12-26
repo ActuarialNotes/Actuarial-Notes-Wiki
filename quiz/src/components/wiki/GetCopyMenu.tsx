@@ -352,6 +352,8 @@ function CountryPicker({
       title={c.name}
       subtitle={c.localName}
       trailing={c.code === current ? <CheckMark className="h-5 w-5" label="Chosen" /> : undefined}
+      // Another country: the desk globe spun round to it.
+      data-sound={c.code === current ? undefined : 'globeSpin'}
       onClick={() => onPick(c.code)}
     />
   )

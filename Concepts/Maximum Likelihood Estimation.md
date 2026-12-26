@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fd03fc8a973a312827912e8c512ed73985c34d944a368842fe0d3f6e1814589c
+  content_hash: sha256:a5ca4b372170be022536020e335d1aabfca26b19fc3fc5eb09a5ffd5668d9b06
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1 (estimate mean and variance), 2 (sufficient statistic), 4 (critical values from a sampling distribution), 7 (order statistics), 8 (MLE; consistency, unbiasedness, sufficiency, efficiency, minimum variance, MSE; censoring and truncation), 9 (PDF p.4); Hogg Domain B §§4.1, 5.1, 6.1–6.5, 7.1–7.6 and Tse §§12.1, 12.3 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random, §6.3 Maximum Likelihood (likelihood = pdf with roles reversed; log-likelihood; interior vs boundary maxima; invariance; Bernoulli/Poisson/normal/gamma MLEs; Uniform[0,h]: MLE X_(n), mse 2h²/((n+1)(n+2)), (n+1)X_(n)/n unbiased with var h²/(n(n+2)); Uniform[a,a+1]: MLE not unique), sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
@@ -60,9 +60,12 @@ If $\hat{\theta}$ is the maximum likelihood estimate of $\theta$, then the maxim
 
 > $$\widehat{g(\theta)} = g(\hat{\theta})$$
 
-> [!example]- Claim sizes are exponential with mean $\theta$, and the maximum likelihood estimate of $\theta$ is 4. What is the maximum likelihood estimate of the probability that a claim exceeds 10? {Example}
-> - The probability that a claim exceeds 10 is $g(\theta) = e^{-10/\theta}$.
-> - Its maximum likelihood estimate is $g(4) = e^{-10/4} = 0.0821$.
+> [!example]- What is the maximum likelihood estimate of the probability that a claim exceeds 10? {Example}
+> Claim sizes are exponential with mean $\theta$, and the maximum likelihood estimate of $\theta$ is 4.
+>
+> > [!answer]-
+> > - The probability that a claim exceeds 10 is $g(\theta) = e^{-10/\theta}$.
+> > - Its maximum likelihood estimate is $g(4) = e^{-10/4} = 0.0821$.
 
 ## Likelihood for incomplete data
 
@@ -76,12 +79,15 @@ When the data are [[Incomplete Data|incomplete]] because of [[Censoring|censorin
 | exact value $x$, left-truncated at $d$ | $f(x)/S(d)$ |
 | right-censored at $u$, left-truncated at $d$ | $S(u)/S(d)$ |
 
-> [!example]- Ground-up losses are exponential with mean $\theta$. Only losses above a deductible of 500 are reported, and a loss above 10,000 is recorded as 10,000. The five reported losses are 1,500, 2,500, 4,000, 10,000 and 10,000. What is the maximum likelihood estimate of $\theta$? {Example}
-> - Each exact loss contributes $f(x)/S(500) = \frac{1}{\theta}e^{-(x - 500)/\theta}$.
-> - Each loss recorded at 10,000 is right-censored and contributes $S(10{,}000)/S(500) = e^{-9{,}500/\theta}$.
-> - The exact losses exceed 500 by 1,000, 2,000 and 3,500, and each censored loss is 9,500 above 500, a total of 25,500.
-> - The log-likelihood is $l(\theta) = -3\ln\theta - 25{,}500/\theta$.
-> - Setting $l'(\theta) = -3/\theta + 25{,}500/\theta^2$ to 0 gives $\hat{\theta} = 25{,}500/3 = 8{,}500$.
+> [!example]- What is the maximum likelihood estimate of $\theta$? {Example}
+> Ground-up losses are exponential with mean $\theta$. Only losses above a deductible of 500 are reported, and a loss above 10,000 is recorded as 10,000. The five reported losses are 1,500, 2,500, 4,000, 10,000 and 10,000.
+>
+> > [!answer]-
+> > - Each exact loss contributes $f(x)/S(500) = \frac{1}{\theta}e^{-(x - 500)/\theta}$.
+> > - Each loss recorded at 10,000 is right-censored and contributes $S(10{,}000)/S(500) = e^{-9{,}500/\theta}$.
+> > - The exact losses exceed 500 by 1,000, 2,000 and 3,500, and each censored loss is 9,500 above 500, a total of 25,500.
+> > - The log-likelihood is $l(\theta) = -3\ln\theta - 25{,}500/\theta$.
+> > - Setting $l'(\theta) = -3/\theta + 25{,}500/\theta^2$ to 0 gives $\hat{\theta} = 25{,}500/3 = 8{,}500$.
 
 ## Properties of the maximum likelihood estimator
 

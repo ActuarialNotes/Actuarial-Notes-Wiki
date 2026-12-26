@@ -1,3 +1,4 @@
 {
+  "functions": { "api/jobs-feed.js": { "maxDuration": 60 } },
   "rewrites": [{ "source": "/((?!api/|wiki/exam/|wiki/concept/|wiki/resource/|wiki/question/).*)", "destination": "/index.html" }]
 }

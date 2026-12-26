@@ -1,0 +1,647 @@
+{
+ "cp351-qfiirm-2020f-q5": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
+ },
+ "cp351-qfiirm-2021s-q1": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2021f-q2": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Interest Rate Risk",
+   "Model Risk",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
+ },
+ "cp351-qfiirm-2022s-q2": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2022s-q3": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Model Risk"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2022s-q4": {
+  "topic": "ALM Failure",
+  "concepts": [
+   "ALM Failure",
+   "Risk Identification"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2023f-q1": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Lognormal Distribution",
+   "ARCH Model"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2023f-q7": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Interest Rate Risk"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2024s-q1": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification",
+   "Market Risk",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024s-q2": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Interest Rate Risk",
+   "Market Risk"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024s-q9": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Interest Rate Risk"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024f-q2": {
+  "topic": "Risk Identification",
+  "concepts": [
+   "Risk Identification"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024f-q9": {
+  "topic": "ALM Failure",
+  "concepts": [
+   "ALM Failure"
+  ],
+  "code": "1b",
+  "difficulty": "easy"
+ },
+ "cp351-qfipm-2020f-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Interest Rate Risk",
+   "Duration"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp351-qfipm-2022s-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Interest Rate Risk",
+   "Asset Allocation",
+   "Interest Rate Derivative",
+   "Immunization"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cp351-ilalam-2023f-q3c": {
+  "topic": "Embedded Option",
+  "concepts": [
+   "Embedded Option"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp351-ilalam-2024s-q3": {
+  "topic": "Embedded Option",
+  "concepts": [
+   "Embedded Option",
+   "Interest Rate Risk"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024s-q3": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Lognormal Distribution"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024s-q6": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "ALM Risk"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2024f-q5": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Model Selection"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-ilalam-2020f-q2": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Asset-Liability Management",
+   "Callable Bond"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-ilalam-2021s-q2": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Asset-Liability Management",
+   "Interest Rate Derivative"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-ilalam-2021f-q3": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Asset-Liability Management"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp351-ilalam-2023f-q6": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Macaulay Duration",
+   "Duration"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp351-ilalam-2024f-q4": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Embedded Option"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-ilalam-2024f-q6": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Modified Duration",
+   "Convexity"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2020f-q4": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2021s-q2": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Copula",
+   "Rank Correlation"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2021f-q4": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2022f-q1": {
+  "topic": "Rank Correlation",
+  "concepts": [
+   "Rank Correlation",
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2023s-q3": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Scenario Analysis"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2023s-q9": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Interest Rate Risk",
+   "Spot Rates and Forward Rates"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2023f-q2": {
+  "topic": "Rank Correlation",
+  "concepts": [
+   "Rank Correlation",
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2023f-q4": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Parameter Risk",
+   "Model Governance"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2024s-q4": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "medium",
+  "skip": "the copula and its parameter are missing from the prompt, and the two default probabilities are nowhere in the file"
+ },
+ "cp351-qfiirm-2024s-q7": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Market Risk",
+   "Hedging"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2024f-q4": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp351-qfiirm-2024f-q8": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Delta Hedging"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp351-qfipm-2021f-q6": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Pension Plan",
+   "Inflation",
+   "Interest Rate Derivative"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "cp351-qfipm-2022s-q12": {
+  "topic": "Pension Plan",
+  "concepts": [
+   "Pension Plan",
+   "Long-Tail Liability",
+   "Asset Allocation",
+   "Inflation",
+   "Interest Rate Derivative"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp351-qfiirm-2022s-q3-2": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Risk Identification"
+  ],
+  "code": "1c",
+  "difficulty": "easy"
+ },
+ "cp351-ilalam-2023s-q3": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Risk Identification",
+   "Immunization"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Interest Rate Risk",
+   "Duration",
+   "Immunization"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q2": {
+  "topic": "ALM Failure",
+  "concepts": [
+   "ALM Failure",
+   "Asset-Liability Management"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q3": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "IFRS 17",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q4": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Long-Tail Liability",
+   "Asset Allocation"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q5": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Convexity",
+   "Duration",
+   "Stress Testing"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q6": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Asset-Liability Management",
+   "Dynamic Policyholder Behavior"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q7": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Embedded Option",
+   "Delta Hedging",
+   "Interest Rate Derivative"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp351-2025nov-q8": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Scenario Analysis"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cp351-2025nov-q9": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q1": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Pension Plan",
+   "Inflation",
+   "Interest Rate Derivative",
+   "Interest Rate Risk"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-2026mar-q2": {
+  "topic": "Regulatory Capital",
+  "concepts": [
+   "Regulatory Capital",
+   "Interest Rate Derivative",
+   "Long-Tail Liability",
+   "Duration"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q3": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Interest Rate Risk",
+   "Regulatory Capital",
+   "Long-Tail Liability"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q4": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Modified Duration"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q5": {
+  "topic": "Stress Testing",
+  "concepts": [
+   "Stress Testing",
+   "Pension Plan",
+   "Long-Tail Liability",
+   "Asset Allocation"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q6": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "cp351-2026mar-q7": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Hedging",
+   "Black-Scholes Model",
+   "Parameter Risk"
+  ],
+  "code": "3e",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q1": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Risk Identification",
+   "Risk Taxonomies"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q2": {
+  "topic": "Interest Rate Risk",
+  "concepts": [
+   "Interest Rate Risk",
+   "Duration",
+   "Convexity",
+   "Interest Rate Derivative"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q3": {
+  "topic": "ALM Risk",
+  "concepts": [
+   "ALM Risk",
+   "Scenario Analysis",
+   "Asset-Liability Management"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q4": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Interest Rate Risk",
+   "Long-Tail Liability"
+  ],
+  "code": "3f",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q5": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Pension Plan",
+   "Inflation"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q6": {
+  "topic": "Copula",
+  "concepts": [
+   "Copula",
+   "Interest Rate Risk",
+   "Scenario Analysis",
+   "Lognormal Distribution"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cp351-2026jul-q7": {
+  "topic": "Model Risk",
+  "concepts": [
+   "Model Risk",
+   "Asset-Liability Management"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "cp351-2026jul-q8": {
+  "topic": "Interest Rate Derivative",
+  "concepts": [
+   "Interest Rate Derivative",
+   "Hedging",
+   "Put-Call Parity",
+   "Spot Rates and Forward Rates"
+  ],
+  "code": "3f",
+  "difficulty": "hard"
+ }
+}

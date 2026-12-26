@@ -5,13 +5,13 @@ syllabus:
   source_sha256: d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2f7bf890441af24f80d3cf2bccab47d0d8cfd8848a64fe2f1f6e6d4dd8539890
+  content_hash: sha256:f558da004090b6f4a26109a0c51f3440ad6a071ea351faf63c5bb848159f19a1
   sources:
-    - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for RET-101, all pages, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
+    - "SOA RET 101 syllabus, 2026-2027, sha256:d33bc465548ca0595f8f716f3bcd30ef23c54843c4ed46a6d01ba46c67d10bc6 — https://www.soa.org/globalassets/assets/files/edu/2026/ret-101/2026-2027-ret-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam RET-101 (SOA).md
@@ -150,12 +150,14 @@ verification:
 >
 > 1. Describe ways to identify and prioritize the sponsor’s goals related to the design of the [[Retirement Plan|retirement plan]]
 > 2. Assess the tradeoffs between different goals
+>    - *Key concepts:* [[Benefit Adequacy|Adequacy against other goals]], [[Plan Design]]
 > 3. Assess the feasibility of achieving the sponsor’s goals for their [[Retirement Plan|retirement plan]]
 > 4. State relationships or recognize contradictions between a sponsor’s [[Plan Design|plan design]] goals and [[Retirement Risk|retirement risks]] faced by retirees
 > 5. State relationship or recognize contradictions between sponsor’s goals and taxpayers’ perspective when evaluating benefit [[Plan Design|plan design]]
 > 6. Identify the ways that regulation impacts the sponsor’s [[Plan Design|plan design]] goals
 > 7. Design retirement programs that manage [[Retirement Risk|retirement risk]], are consistent with sponsor’s objectives and promote employee behavior consistent with sponsor’s objectives.
 > 8. Evaluate the pros and cons from both a sponsor and employee perspective of introducing options that impact the labor force demographics
+>    - *Key concepts:* [[Early Retirement]], [[Postponed Retirement|Phased and postponed retirement]]
 > 9. Recommend a method to integrate benefits provided by [[Social Insurance|social insurance]] with retirement [[Plan Design|plan designs]] in order to meet the plan sponsor’s particular goals and defend the recommendation
 > 10. Recommend an appropriate plan type and [[Plan Design|plan design]] features for providing retirement benefits and defend the recommendations
 > 11. Assess the potential effects, including tax implications, of various investments and [[Investment Policy Statement|investment policies]] on all of the [[Stakeholder|stakeholders]]

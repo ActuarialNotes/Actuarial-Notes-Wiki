@@ -1,17 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-11-06
+  status: verified
+  confidence: high
+  last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:267f0a2ec3abf0854a83a708bd99d34c150f46f3fa335002edbc0e8772842df6
+  content_hash: sha256:67fb82ef2bf2f81cdd413a087cfcb5a0b0c67b775b84bef429d6d142612e14fa
   sources:
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 and Thm 9.6 Central Limit Theorem (PDF pp.351, 365), read 2026-11-06, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 6.4 The Central Limit Theorem: CLT for the standard score of a sum; the more abnormal the distribution the larger n must be; continuity correction for integer-valued sums; binomial rule of thumb np >= 5 and n(1-p) >= 5 (HTML fetched 2026-11-06), sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 14.4 The Poisson Distribution: normal approximation N(a, a) for large a with continuity correction; Poisson infinitely divisible (HTML fetched 2026-11-06), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes, 5.6 The Normal Distribution: sum of independent normals normal (HTML fetched 2026-11-06), sha256:f4e2fe70308bf064dc44f62716075c9be463a2de262cb0aca8de1d6a0c6ffc84 — https://www.randomservices.org/random/special/Normal.html"
-    - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z=0.7-2.0 and selected-percentile row (0.90 1.2816, 0.95 1.6449, 0.975 1.9600, 0.99 2.3263), PDF p.2, read 2026-11-06, sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
-    - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 Univariate Random Variables (PDF p.3); Topic 3 outcome i) Central Limit Theorem (PDF p.4), read 2026-11-06, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: Y_n approximately normal with mean n mu and variance n sigma^2; continuity correction j - 1/2 for {j <= Y_n}; binomial standard score, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.4 The Poisson Distribution: N approximately normal with mean a, SD sqrt(a); binomial normal approximation rule of thumb np and n(1-p) at least 5, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 1.2, 1.5 and the selected-percentile row (0.95 -> 1.6449) (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 and Thm 9.6 Central Limit Theorem (PDF pp.351, 365), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Normal Approximation.md
@@ -25,11 +23,14 @@ The **Normal Approximation** is the use of a [[Normal Distribution|normal distri
 
 An upper-tail probability is $P(Z > z) = 1 - \Phi(z)$, which by symmetry equals $\Phi(-z)$.
 
-> [!example]- A portfolio has 400 independent policies. Each policy's annual claim amount has mean 250 and standard deviation 1,000. What is the probability that total claims exceed 130,000? {Example}
-> - The total has mean $400(250) = 100{,}000$.
-> - Its standard deviation is $1{,}000\sqrt{400} = 20{,}000$.
-> - The standardized value of 130,000 is $\frac{30{,}000}{20{,}000} = 1.5$.
-> - The probability is $1 - \Phi(1.5) = 0.0668$.
+> [!example]- What is the probability that total claims exceed 130,000? {Example}
+> A portfolio has 400 independent policies. Each policy's annual claim amount has mean 250 and standard deviation 1,000.
+>
+> > [!answer]-
+> > - The total has mean $400(250) = 100{,}000$.
+> > - Its standard deviation is $1{,}000\sqrt{400} = 20{,}000$.
+> > - The standardized value of 130,000 is $\frac{30{,}000}{20{,}000} = 1.5$.
+> > - The probability is $1 - \Phi(1.5) = 0.0668$.
 
 ## The continuity correction
 
@@ -85,7 +86,10 @@ The excess over the mean allowed grows like $n$, while the standard deviation gr
 
 The number of terms is a whole number, so round up.
 
-> [!example]- Each policy's claim amount has mean $\mu$ and standard deviation $4\mu$. How many independent policies are needed for total claims to exceed 110% of expected with probability at most 5%? {Example}
-> - The total must stay within $0.1n\mu$ of its mean, which is 1.645 standard deviations.
-> - The condition is $0.1n\mu \ge 1.645(4\mu)\sqrt{n}$, which gives $\sqrt{n} \ge 65.8$.
-> - So $n \ge 4{,}329.6$, and at least 4,330 policies are needed.
+> [!example]- How many independent policies are needed for total claims to exceed 110% of expected with probability at most 5%? {Example}
+> Each policy's claim amount has mean $\mu$ and standard deviation $4\mu$.
+>
+> > [!answer]-
+> > - The total must stay within $0.1n\mu$ of its mean, which is 1.645 standard deviations.
+> > - The condition is $0.1n\mu \ge 1.645(4\mu)\sqrt{n}$, which gives $\sqrt{n} \ge 65.8$.
+> > - So $n \ge 4{,}329.6$, and at least 4,330 policies are needed.

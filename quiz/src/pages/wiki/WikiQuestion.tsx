@@ -1,9 +1,9 @@
 import { SolutionSteps } from '@/components/SolutionSteps'
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { anyBlankFilled, blankKeys, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { noAnswerText } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -17,20 +17,28 @@ import {
   conceptQuizUrl,
 } from '@/lib/seoQuestions'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { openConceptOverlay } from '@/hooks/useConceptPopup'
+import { slugForLink } from '@/lib/conceptMatch'
+import { mentionWalk } from '@/lib/conceptMentions'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { usePageHead } from '@/hooks/usePageHead'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { STEP_NEXT, STEP_PREV } from '@/lib/viewTransition'
+import { cn } from '@/lib/utils'
 import { MarkdownText, READING_MD_CLASS } from '@/components/MarkdownText'
 import { QuestionCard } from '@/components/QuestionCard'
+import { SolutionCalculator } from '@/components/SolutionCalculator'
 import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
 import { Button } from '@/components/ui/button'
+import { StickyFoot } from '@/components/ui/StickyFoot'
+import { PopupFoot } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { recordReviewAnswers, type QuizResponse } from '@/stores/quizStore'
 import { useAuth } from '@/hooks/useAuth'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { trackQuestionPageAnswered } from '@/lib/analytics'
 import type { ExamPage } from '@/lib/examFocus'
 
@@ -63,11 +71,12 @@ export default function WikiQuestion() {
 
   useEffect(() => {
     let cancelled = false
-    loadParsedQuestions()
+    // The bank it is in, which holds the rest of its paper too.
+    loadQuestions({ ids: [id], papers: true })
       .then(all => { if (!cancelled) setQuestions(all) })
       .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
-  }, [])
+  }, [id])
 
   // The study guide of the exam whose bank a question is in.
   const guideByBank = useMemo(() => {
@@ -107,7 +116,7 @@ export default function WikiQuestion() {
   // On a phone it stands in the top row; on a wide screen, above the question.
   useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
   const concepts = useMemo(() => (question ? questionConcepts(question) : []), [question])
-  const { previous, next } = question ? questionNeighbours(runs, question) : {}
+  const { previous, next, position, total } = question ? questionNeighbours(runs, question) : {}
   const nameOf = (q: Question) => pages.find(p => p.question.id === q.id)?.page.name ?? q.id
 
   useEffect(() => {
@@ -116,8 +125,8 @@ export default function WikiQuestion() {
   }, [concepts, setExamId, setPageRefs])
 
   return (
-    <div className="space-y-5 max-w-3xl">
-      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="inline-flex items-center gap-1 max-lg:hidden text-xs text-muted-foreground hover:text-foreground">
+    <div className="calculator-page flex min-h-full max-w-3xl flex-col">
+      <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="mb-5 inline-flex items-center gap-1 self-start max-lg:hidden text-xs text-muted-foreground hover:text-foreground">
         <ChevronLeft className="h-4 w-4" /> {back.label}
       </Link>
 
@@ -130,58 +139,61 @@ export default function WikiQuestion() {
 
       {question && page && (
         <>
-          <header className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight">{page.name}</h1>
-            {question.topic && <p className="text-sm text-muted-foreground">{question.topic}</p>}
+          <header className="mb-6 space-y-3">
+            <div className="space-y-1">
+              <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{page.name}</h1>
+              {question.no_solution && (
+                <p className="text-sm text-muted-foreground">{noAnswerText(question)}</p>
+              )}
+              {question.off_syllabus && (
+                <p className="text-sm text-muted-foreground">Not on a current syllabus. Kept for the record.</p>
+              )}
+            </div>
           </header>
 
-          {question.off_syllabus && (
-            <p className="text-sm text-muted-foreground">No current syllabus covers this question. It's kept for the record.</p>
-          )}
-
-          <QuestionPractice key={question.id} question={question} next={next} nextName={next ? nameOf(next) : undefined} concept={concepts[0]} examPage={examPageByBank.get(question.exam)} />
-
-          {concepts.length > 0 && (
-            <section className="space-y-2">
-              <h2 className="text-sm font-semibold">Concepts tested</h2>
-              <nav aria-label="Concepts tested" className="flex flex-wrap gap-1.5">
-                {concepts.map(name => (
-                  <Link
-                    key={name}
-                    to={wikiRoute({ kind: 'concept', name })}
-                    // The address is the concept's page (a new tab, a crawler);
-                    // a plain click reads it here, over the question.
-                    onClick={e => {
-                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-                      e.preventDefault()
-                      openConceptOverlay(concepts, concepts.indexOf(name))
-                    }}
-                    className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
-                  >
-                    {name}
-                  </Link>
-                ))}
-              </nav>
-            </section>
-          )}
-
-          {(previous || next) && (
-            <nav aria-label="More questions from this set" className="flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
-              {previous ? (
-                <Link to={questionRoute(previous.id)} className="inline-flex min-w-0 items-center gap-1 text-muted-foreground hover:text-foreground">
-                  <ChevronLeft className="h-4 w-4 shrink-0" /> <span className="truncate">{nameOf(previous)}</span>
-                </Link>
-              ) : <span />}
-              {next && (
-                <Link to={questionRoute(next.id)} className="inline-flex min-w-0 items-center gap-1 text-right text-muted-foreground hover:text-foreground">
-                  <span className="truncate">{nameOf(next)}</span> <ChevronRight className="h-4 w-4 shrink-0" />
-                </Link>
-              )}
-            </nav>
-          )}
+          <QuestionPractice
+            key={question.id}
+            question={question}
+            next={next}
+            stepper={total !== undefined && total > 1
+              ? { previous, next, position: position!, total, nameOf }
+              : undefined}
+            concepts={concepts}
+            examPage={examPageByBank.get(question.exam)}
+          />
         </>
       )}
     </div>
+  )
+}
+
+interface Stepper {
+  previous?: Question
+  next?: Question
+  position: number
+  total: number
+  nameOf: (q: Question) => string
+}
+
+/**
+ * One step along the question's paper or set, either side of the foot's
+ * button: "‹ Check ›". Moving along the paper never needs an answer first,
+ * and each step slides the way it goes (`STEP_NEXT` / `STEP_PREV`).
+ */
+function StepLink({ to, dir, nameOf }: { to?: Question; dir: 'prev' | 'next'; nameOf: (q: Question) => string }) {
+  const Icon = dir === 'prev' ? ChevronLeft : ChevronRight
+  // 44px steps, outlined as the redesign's controls are (style guide §13.4).
+  const shape = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px]'
+  if (!to) return <span aria-hidden className={cn(shape, 'border-border text-muted-foreground/40')}><Icon className="h-5 w-5" /></span>
+  return (
+    <Link
+      to={questionRoute(to.id)}
+      state={dir === 'prev' ? STEP_PREV : STEP_NEXT}
+      aria-label={`${dir === 'prev' ? 'Previous' : 'Next'}: ${nameOf(to)}`}
+      className={cn(shape, 'border-foreground text-foreground transition-colors hover:bg-foreground/10')}
+    >
+      <Icon className="h-5 w-5" />
+    </Link>
   )
 }
 
@@ -199,14 +211,17 @@ export default function WikiQuestion() {
  * answer, count with it. "Show solution" without an answer banks nothing: a
  * skip is not a miss.
  */
-function QuestionPractice({ question, next, nextName, concept, examPage }: {
+export function QuestionPractice({ question, next, stepper, concepts, examPage, inPopup = false }: {
   question: Question
   next?: Question
-  nextName?: string
-  /** The first concept the question is tagged with — the "Practice" quiz. */
-  concept?: string
+  /** Where the question stands in its paper or set: the foot's steps either way. */
+  stepper?: Stepper
+  /** The concepts the question is tagged with; the first is the "Practice" quiz. The solution lists them all. */
+  concepts: string[]
   /** The study guide whose bank holds the question: whose date is asked after an answer. */
   examPage?: ExamPage
+  /** Drawn in a popup over another page (the knowledge graph): the foot is the popup's. */
+  inPopup?: boolean
 }) {
   const { user } = useAuth()
   const { records: masteryRecords } = useConceptMastery()
@@ -268,15 +283,54 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
   const setGrade = (key: string, grade: SelfGrade) => setManualGrades(prev => ({ ...prev, [key]: grade }))
   const partGrade = (label: string, grade: SelfGrade) => setGrade(`${question.id}__${label}`, grade)
 
+  const concept = concepts[0]
+
+  // The question's concepts as the reader names them — what the quiz marks
+  // where the text writes one out (its "Tap concepts to read them", on).
+  const conceptNames = useMemo(() => {
+    const names = question.wiki_link.map(slugForLink).filter((n): n is string => !!n)
+    return names.length > 0 ? [...new Set(names)] : undefined
+  }, [question])
+
+  // A concept named in the text opens in the reader over the page, walking
+  // every mention on the card, as in a quiz.
+  function handleMentionClick(e: React.MouseEvent<HTMLDivElement>) {
+    const target = (e.target as HTMLElement).closest<HTMLElement>('[data-concept-mention]')
+    if (!target) return
+    e.preventDefault()
+    const mentions = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[data-concept-mention]'))
+    const { list } = mentionWalk(mentions.map(el => el.dataset.conceptMention ?? ''))
+    const name = (target.dataset.conceptMention ?? '').toLowerCase()
+    openConceptOverlay(list.map(r => r.name), Math.max(0, list.findIndex(r => r.name.toLowerCase() === name)))
+  }
+
+  // The concept rows under the solution open the reader over the page.
+  const openTagged = (links: string[], index: number) =>
+    openConceptOverlay(links.map(link => slugForLink(link) ?? link), index)
+  // The foot keeps one shape from question to question (‹ one button ›), so
+  // stepping along a paper never moves it: Check until the question is
+  // answered (or its solution shown), then the next question, or the
+  // concept's quiz where there is no next. With a next, the concept's quiz is
+  // a row under the solution rather than a second button in the foot.
+  const practiceTo = concept ? conceptQuizUrl(concept) : null
   return (
-    <div className="space-y-4">
-      <div>
+    <>
+      <div className="space-y-4">
+        {/* The quiz's card, drawn the quiz's way: concepts the text names
+            tappable, and once answered, the session's feedback layout (the
+            question folded, your answer and the right one, the solution, the
+            concepts to read). Show solution alone locks the card and leaves
+            the solution to the panel under it, as no answer was given. */}
+        <div onClick={handleMentionClick}>
         <QuestionCard
           question={question}
           selectedAnswer={response?.chosen ?? pendingAnswer}
           onAnswer={handleAnswer}
-          showExplanation={done}
+          showExplanation={answered}
           isLocked={done}
+          feedback
+          onOpenConcept={openTagged}
+          conceptNames={conceptNames}
           selfGrade={question.type === 'free-entry' ? manualGrades[question.id] : undefined}
           onSelfGrade={question.type === 'free-entry' && answered ? grade => setGrade(question.id, grade) : undefined}
           partManualGrades={isMultiPart ? manualGrades : undefined}
@@ -284,12 +338,9 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
           essaySelfGrades={isMultiPart ? manualGrades : undefined}
           onEssaySelfGrade={isMultiPart && answered ? partGrade : undefined}
         />
-      </div>
+        </div>
 
-      {revealed && !answered && <SolutionPanel question={question} />}
-
-      {!done && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {!done && !question.no_solution && (
           <button
             type="button"
             onClick={() => setRevealed(true)}
@@ -297,50 +348,79 @@ function QuestionPractice({ question, next, nextName, concept, examPage }: {
           >
             Show solution
           </button>
-          <Button
-            size="lg"
-            disabled={!canConfirm}
-            onClick={() => pendingAnswer !== null && commit(pendingAnswer)}
-            className="bg-foreground text-background hover:bg-foreground/90"
-          >
-            Confirm Answer
-          </Button>
-        </div>
-      )}
+        )}
 
-      {done && (
-        <div className="space-y-3">
-          {answered && examPage && (
-            <QuietBoundary>
-              <Suspense fallback={null}>
-                <ExamDateAsk page={examPage} />
-              </Suspense>
-            </QuietBoundary>
-          )}
-          <div className="flex flex-col gap-2 sm:flex-row">
-            {next && (
-              <Link to={questionRoute(next.id)} className={buttonVariants({ size: 'lg', className: 'min-w-0 bg-foreground text-background hover:bg-foreground/90' })}>
-                <span className="truncate">Next: {nextName ?? next.id}</span>
-                <ChevronRight className="h-4 w-4 shrink-0" />
-              </Link>
+        {revealed && !answered && <SolutionPanel question={question} />}
+
+        {done && (
+          <div className="space-y-6 pt-2">
+            {answered && examPage && (
+              <QuietBoundary>
+                <Suspense fallback={null}>
+                  <ExamDateAsk page={examPage} />
+                </Suspense>
+              </QuietBoundary>
             )}
-            {concept && (
-              <Link to={conceptQuizUrl(concept)} className={buttonVariants({ variant: 'outline', size: 'lg', className: 'min-w-0' })}>
+            {next && practiceTo && (
+              <Link to={practiceTo} className={buttonVariants({ variant: 'edge', size: 'lg', className: 'w-full min-w-0' })}>
                 <span className="truncate">Practice {concept}</span>
               </Link>
             )}
+            {answered && !user && (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+                Your answers are only saved in this browser.
+                <Link to="/auth" state={{ from: location.pathname }} className="font-semibold text-foreground underline-offset-4 hover:underline">
+                  Create account
+                </Link>
+              </p>
+            )}
           </div>
-          {answered && !user && (
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              Your answers are only saved in this browser.
-              <Link to="/auth" state={{ from: location.pathname }} className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Create account
-              </Link>
+        )}
+      </div>
+
+      {(!done || next || practiceTo || stepper) && (
+        <Foot inPopup={inPopup}>
+          {stepper && (
+            <p className="-mb-1 text-center text-xs font-semibold tabular-nums">
+              {stepper.position}<span className="font-normal text-muted-foreground"> of {stepper.total}</span>
             </p>
           )}
-        </div>
+          <nav aria-label={stepper ? 'More questions from this set' : undefined} className="flex items-center gap-2.5">
+            {stepper && <StepLink to={stepper.previous} dir="prev" nameOf={stepper.nameOf} />}
+            <div className="flex h-[58px] min-w-0 flex-1 flex-col">
+              {!done ? (
+                <Button
+                  size="main"
+                  disabled={!canConfirm}
+                  onClick={() => pendingAnswer !== null && commit(pendingAnswer)}
+                >
+                  Check
+                </Button>
+              ) : next ? (
+                <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  Next question <ChevronRight className="h-4 w-4 shrink-0" />
+                </Link>
+              ) : practiceTo ? (
+                <Link to={practiceTo} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  <span className="truncate">Practice {concept}</span>
+                </Link>
+              ) : null}
+            </div>
+            {stepper && <StepLink to={stepper.next} dir="next" nameOf={stepper.nameOf} />}
+          </nav>
+        </Foot>
       )}
-    </div>
+    </>
+  )
+}
+
+/** The question's held foot: the page's, or the popup's when it is drawn over another page. */
+function Foot({ inPopup, children }: { inPopup: boolean; children: React.ReactNode }) {
+  if (inPopup) return <PopupFoot className="mt-6"><div data-testid="question-foot" className="flex flex-col gap-2.5">{children}</div></PopupFoot>
+  return (
+    <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
+      {children}
+    </StickyFoot>
   )
 }
 
@@ -355,8 +435,9 @@ function SolutionPanel({ question }: { question: Question }) {
     <section aria-label="Solution" className="min-w-0 space-y-4 overflow-x-auto rounded-lg bg-muted/40 p-4">
       {parts.length === 0 ? (
         <>
-          {question.answer && <AnswerKey answer={question.answer} />}
+          {question.answer && <AnswerKey answer={question.type === 'fill-in' ? blankKeys(question.answer).map((key, i) => `(${i + 1}) ${key}`).join(', ') : question.answer} />}
           {question.explanation && <div data-math-scope><SolutionSteps markdown={question.explanation} className={READING_MD_CLASS} /></div>}
+          <SolutionCalculator question={question} />
           {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
         </>
       ) : parts.map(part => (

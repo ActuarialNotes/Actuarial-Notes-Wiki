@@ -6,7 +6,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8f8d2e09fd61ee0f5c1d6bdc8f23314ba1b81a719c8d8ff13d1ef78b9a2ed695
+  content_hash: sha256:847e22b64285e9b51a3da673d013736133b5ee3fd3db179fefa26f67974210e3
   sources: []
   open_findings: 0
   open_critical: 0
@@ -50,7 +50,7 @@ The benefit subsidy at age $y$ is the EPV of the early pension less the EPV of t
 
 > $$\text{Subsidy}_y = B_y\,\ddot{a}_y - B\;{}_{NRA-y}E_y\;\ddot{a}_{NRA}$$
 
-The subsidy grows the further from normal retirement age the pension starts. A subsidy is vested once the member can take it on leaving, and non-vested while it depends on staying until an eligibility age or points threshold is reached (see [[Vesting|vesting and benefit eligibility]]). A terminated vested member usually gets only an actuarially reduced early pension, so the subsidy rewards those who stay to retirement.
+The subsidy grows the further from normal retirement age the pension starts. A subsidy is [[Vesting|vested]] once the member can take it on leaving, and non-vested while it depends on staying until an eligibility age or points threshold is reached. A terminated vested member usually gets only an actuarially reduced early pension, so the subsidy rewards those who stay to retirement.
 
 > [!example]- What is the value of the subsidy at 62 for the member above? {Example}
 > - The EPV of the deferred pension is $24{,}000 \times 0.85158 \times 13.5498 = 276{,}931$.

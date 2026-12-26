@@ -33,7 +33,7 @@ from the pages themselves:
 
 The details that make the derived text read cleanly:
 
-- **Math is read, not dropped.** `latexToText` turns the vault's inline TeX into text
+- **Math is read, not dropped.** `latexToText` (`lib/latexText.ts`) turns the vault's inline TeX into text
   — `$E[X^2]$` → *E[X²]*, `$\frac{a}{b}$` → *a/b*, `$\mu$` → *μ* — so a definition that
   leans on notation still reads as a sentence in a result.
 - **`clampText`** cuts to 160 characters, preferring a whole sentence that fills at least

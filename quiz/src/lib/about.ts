@@ -20,13 +20,17 @@ export const ABOUT_SECTIONS: readonly AboutSection[] = [
   { id: 'how-it-works', title: 'How it works' },
   { id: 'how-its-made', title: 'How it’s made' },
   { id: 'how-its-checked', title: 'How it’s checked' },
-  { id: 'fact-check-agent', title: 'How the fact-check agent works' },
+  { id: 'fact-check-agent', title: 'The fact-check agent' },
 ]
 
 /** One page's address, or the index's with none. */
 export function aboutPath(id?: AboutSectionId): string {
   return id ? `${ABOUT_PATH}/${id}` : ABOUT_PATH
 }
+
+/** How it works' section on levels, and the address that opens the page on it. */
+export const LEVELS_ANCHOR = 'levels'
+export const LEVELS_HELP_PATH = `${aboutPath('how-it-works')}#${LEVELS_ANCHOR}`
 
 /** The page an address segment names, or null for one no page has. */
 export function aboutSection(id: string | undefined | null): AboutSection | null {

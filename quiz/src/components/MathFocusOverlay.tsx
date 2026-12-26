@@ -146,7 +146,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
       // which would otherwise treat a tap on the equation as a fresh request.
       data-math-magnify="none"
       data-overlay-sound="lens"
-      className="fixed inset-0 z-[85] flex flex-col bg-background/95 backdrop-blur-md"
+      className="fixed inset-0 z-[85] flex flex-col bg-ground"
       role="dialog"
       aria-modal="true"
       aria-label="Equation focus"
@@ -161,21 +161,21 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
             <h2 className="text-lg font-bold leading-snug break-words sm:text-xl">{title}</h2>
           )}
           {heading && (
-            <p className="mt-0.5 text-base leading-snug text-muted-foreground break-words">{heading}</p>
+            <p className="mt-0.5 text-base leading-snug text-foreground break-words">{heading}</p>
           )}
           {!title && !heading && count <= 1 && (
-            <span className="text-sm text-muted-foreground">Equation</span>
+            <span className="text-sm text-foreground">Equation</span>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-3 pt-0.5">
           {count > 1 && (
-            <span className="text-sm text-muted-foreground tabular-nums">{`${index + 1} / ${count}`}</span>
+            <span className="text-sm text-foreground tabular-nums">{`${index + 1} / ${count}`}</span>
           )}
           <button
             type="button"
             onClick={onClose}
             data-sound="none"
-            className="text-muted-foreground hover:text-foreground p-1"
+            className="text-foreground hover:opacity-70 p-1"
             title="Close (Esc)"
             aria-label="Close equation focus"
           >
@@ -203,7 +203,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
           />
           <span
             ref={numberRef}
-            className="shrink-0 text-base text-muted-foreground tabular-nums"
+            className="shrink-0 text-base text-foreground tabular-nums"
             aria-label={`Equation ${index + 1}`}
           >
             ({index + 1})
@@ -223,7 +223,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
           '--zoom-slider-thumb': 'hsl(var(--foreground))',
         } as CSSProperties}
       >
-        <span className="text-base text-muted-foreground tabular-nums w-8 shrink-0">
+        <span className="text-base text-foreground tabular-nums w-8 shrink-0">
           {ZOOM_MIN}×
         </span>
         <input
@@ -236,7 +236,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
           className="zoom-slider flex-1"
           aria-label="Zoom"
         />
-        <span className="text-base text-muted-foreground tabular-nums w-8 shrink-0 text-right">
+        <span className="text-base text-foreground tabular-nums w-8 shrink-0 text-right">
           {ZOOM_MAX}×
         </span>
         <span className="text-base text-foreground tabular-nums w-12 text-right shrink-0 font-semibold">
@@ -247,7 +247,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
             type="button"
             onClick={() => setZoom(1, { stepped: true })}
             data-sound="none"
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
+            className="text-[13px] text-foreground hover:opacity-70 transition-colors shrink-0"
           >
             reset
           </button>
@@ -271,7 +271,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
             disabled={!canPrev}
             data-sound="none"
             onClick={() => step(-1)}
-            className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-accent/60 active:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-foreground/5 active:bg-foreground/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <ChevronLeft className="h-6 w-6 sm:h-5 sm:w-5" />
             <span>Previous</span>
@@ -281,7 +281,7 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
             disabled={!canNext}
             data-sound="none"
             onClick={() => step(1)}
-            className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-accent/60 active:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-foreground/5 active:bg-foreground/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             <span>Next</span>
             <ChevronRight className="h-6 w-6 sm:h-5 sm:w-5" />

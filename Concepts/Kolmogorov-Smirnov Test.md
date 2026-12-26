@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-05
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2a0d77736ab4d60f00660d9511596d5745035ec25edc7e20dfb6353668fed03c
+  content_hash: sha256:dc964bbd367708d37bbdee679b67e12a1a45e276728cdec695475442f71ef337
   sources:
     - "NIST/SEMATECH e-Handbook §1.3.5.16 Kolmogorov-Smirnov Goodness-of-Fit Test (fetched 2026-10-05): D = max_i (F(Y_i) - (i-1)/N, i/N - F(Y_i)); distribution of D does not depend on the F tested; only continuous distributions; more sensitive near the centre than the tails; F fully specified, otherwise critical region invalid and determined by simulation; Technical Note: 5% critical value 0.294 at N = 20; example: 0.04301 at N = 1000, sha256:e5965a380db82d214fd2b4d8a6da5d8932c6ee91374c6e8b78a84d3bc90fb907 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm"
     - "NIST/SEMATECH e-Handbook §1.3.5.14 Anderson-Darling Test (fetched 2026-10-05): A^2 = -N - S, S = sum (2i-1)/N [ln F(Y_i) + ln(1 - F(Y_(N+1-i)))]; gives more weight to the tails than K-S; critical values depend on the distribution tested, tabulated for normal, lognormal, exponential, Weibull, logistic, extreme value type 1 and others, sha256:93676dee9c9f3f8236b95bbd8f47558c15e16aba78e6f96a389c49f342148f80 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35e.htm"
@@ -32,23 +32,26 @@ The empirical distribution function is a step function that jumps by $1/n$ at ea
 
 The test rejects $H_0$ when $D$ exceeds the critical value. For a fully specified $F^*$, the large-sample critical values are $1.22/\sqrt{n}$, $1.36/\sqrt{n}$, $1.48/\sqrt{n}$ and $1.63/\sqrt{n}$ at significance levels 0.10, 0.05, 0.025 and 0.01, the same for every continuous $F^*$.
 
-> [!example]- Eight claims are observed: 45, 110, 180, 260, 390, 520, 800 and 1,350. Does a Kolmogorov-Smirnov test at significance level 0.05 reject an [[Exponential Distribution|exponential distribution]] with mean 400? {Example}
-> The hypothesized cdf is $F^*(x) = 1 - e^{-x/400}$, compared with the empirical step just before and at each claim:
+> [!example]- Does a Kolmogorov-Smirnov test at significance level 0.05 reject an [[Exponential Distribution|exponential distribution]] with mean 400? {Example}
+> Eight claims are observed: 45, 110, 180, 260, 390, 520, 800 and 1,350.
 >
-> | $x_{(i)}$ | $F^*(x_{(i)})$ | $\frac{i-1}{8}$ | $\frac{i}{8}$ | Larger distance |
-> | --- | --- | --- | --- | --- |
-> | 45 | 0.1064 | 0.000 | 0.125 | 0.1064 |
-> | 110 | 0.2404 | 0.125 | 0.250 | 0.1154 |
-> | 180 | 0.3624 | 0.250 | 0.375 | 0.1124 |
-> | 260 | 0.4780 | 0.375 | 0.500 | 0.1030 |
-> | 390 | 0.6228 | 0.500 | 0.625 | 0.1228 |
-> | 520 | 0.7275 | 0.625 | 0.750 | 0.1025 |
-> | 800 | 0.8647 | 0.750 | 0.875 | 0.1147 |
-> | 1,350 | 0.9658 | 0.875 | 1.000 | 0.0908 |
->
-> - The largest distance is $D = 0.1228$, at $x = 390$.
-> - The critical value at 0.05 is $1.36/\sqrt{8} = 0.481$.
-> - Because $0.1228 < 0.481$, the test does not reject the exponential distribution with mean 400.
+> > [!answer]-
+> > The hypothesized cdf is $F^*(x) = 1 - e^{-x/400}$, compared with the empirical step just before and at each claim:
+> >
+> > | $x_{(i)}$ | $F^*(x_{(i)})$ | $\frac{i-1}{8}$ | $\frac{i}{8}$ | Larger distance |
+> > | --- | --- | --- | --- | --- |
+> > | 45 | 0.1064 | 0.000 | 0.125 | 0.1064 |
+> > | 110 | 0.2404 | 0.125 | 0.250 | 0.1154 |
+> > | 180 | 0.3624 | 0.250 | 0.375 | 0.1124 |
+> > | 260 | 0.4780 | 0.375 | 0.500 | 0.1030 |
+> > | 390 | 0.6228 | 0.500 | 0.625 | 0.1228 |
+> > | 520 | 0.7275 | 0.625 | 0.750 | 0.1025 |
+> > | 800 | 0.8647 | 0.750 | 0.875 | 0.1147 |
+> > | 1,350 | 0.9658 | 0.875 | 1.000 | 0.0908 |
+> >
+> > - The largest distance is $D = 0.1228$, at $x = 390$.
+> > - The critical value at 0.05 is $1.36/\sqrt{8} = 0.481$.
+> > - Because $0.1228 < 0.481$, the test does not reject the exponential distribution with mean 400.
 
 ## Estimated parameters
 

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-30
   last_checked_by: agent:validate-v1
-  content_hash: sha256:63d7213d42259fa8c87a05917f07f7f029d52fc78ad3d23ced8af6f47108c5a3
+  content_hash: sha256:21c65239f1aaf07f6e0cc767c44220107a59bcf0a02909bcd5a426b79a48e75d
   sources:
     - "Frees et al., Loss Data Analytics (open text), ch.4 Model Selection and Estimation: §4.1.1.3 smoothed empirical quantile (1-h)X_(j) + hX_(j+1), j = floor((n+1)q), h = (n+1)q - j (Example 4.1.3); §4.1.3.1 moments not available when they do not exist, percentile matching as the alternative; §4.1.3.2 Example 4.1.10 Pareto quantile theta((1-q)^(-1/alpha) - 1), numerical routine required, no analytic solution; Example 4.1.11 loglogistic by ratio of the two equations, n = 11, q = 0.4 gives 0.2 X_(4) + 0.8 X_(5); estimates vary with percentiles chosen; MLE more efficient, moments/percentile matching easier to explain and give starting values, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list PDF p.6: Tse §12.1 assigned, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
@@ -21,10 +21,13 @@ verification:
 
 - $\hat{\pi}_g$ is the smoothed empirical percentile of the sample at level $g$.
 
-> [!example]- Claim sizes are exponential with unknown mean $\theta$. The smoothed empirical median of a sample of claims is 485. What is the percentile matching estimate of $\theta$? {Example}
-> - The equation at the median is $1 - e^{-485/\theta} = 0.5$.
-> - Solving gives $485/\theta = \ln 2$.
-> - The estimate is $\hat{\theta} = 485/\ln 2 = 699.7$.
+> [!example]- What is the percentile matching estimate of $\theta$? {Example}
+> Claim sizes are exponential with unknown mean $\theta$. The smoothed empirical median of a sample of claims is 485.
+>
+> > [!answer]-
+> > - The equation at the median is $1 - e^{-485/\theta} = 0.5$.
+> > - Solving gives $485/\theta = \ln 2$.
+> > - The estimate is $\hat{\theta} = 485/\ln 2 = 699.7$.
 
 ## The smoothed empirical percentile
 
@@ -46,12 +49,15 @@ With two parameters, two percentile equations are solved together. When the dist
 
 > $$\left(\frac{\hat{\pi}_g}{\theta}\right)^{\gamma} = \frac{g}{1 - g}$$
 
-> [!example]- Eleven losses are 54, 95, 140, 190, 230, 310, 380, 450, 620, 840 and 1,300. A loglogistic distribution is fitted by matching the 25th and 75th smoothed empirical percentiles. What are the estimates of $\gamma$ and $\theta$? {Example}
-> - With $n + 1 = 12$, the positions are $12(0.25) = 3$ and $12(0.75) = 9$, so $\hat{\pi}_{0.25} = 140$ and $\hat{\pi}_{0.75} = 620$.
-> - The equations are $(140/\theta)^\gamma = 0.25/0.75 = 1/3$ and $(620/\theta)^\gamma = 0.75/0.25 = 3$.
-> - Dividing the second equation by the first gives $(620/140)^\gamma = 9$.
-> - The shape estimate is $\hat{\gamma} = \ln 9 / \ln(620/140) = 1.4766$.
-> - From the first equation, $\hat{\theta} = 140 \times 3^{1/1.4766} = 294.6$.
+> [!example]- What are the estimates of $\gamma$ and $\theta$? {Example}
+> Eleven losses are 54, 95, 140, 190, 230, 310, 380, 450, 620, 840 and 1,300. A loglogistic distribution is fitted by matching the 25th and 75th smoothed empirical percentiles.
+>
+> > [!answer]-
+> > - With $n + 1 = 12$, the positions are $12(0.25) = 3$ and $12(0.75) = 9$, so $\hat{\pi}_{0.25} = 140$ and $\hat{\pi}_{0.75} = 620$.
+> > - The equations are $(140/\theta)^\gamma = 0.25/0.75 = 1/3$ and $(620/\theta)^\gamma = 0.75/0.25 = 3$.
+> > - Dividing the second equation by the first gives $(620/140)^\gamma = 9$.
+> > - The shape estimate is $\hat{\gamma} = \ln 9 / \ln(620/140) = 1.4766$.
+> > - From the first equation, $\hat{\theta} = 140 \times 3^{1/1.4766} = 294.6$.
 
 ## Comparison with the method of moments
 

@@ -99,6 +99,15 @@ export function upgradeExam(
   }
 }
 
+/**
+ * Whether a benefit can be sold to this reader at all. Projects is in Preview
+ * (lib/projectsAccess.ts), so the page leaves it out, and ignores a link that
+ * asks for it, for everyone who couldn't open it after paying.
+ */
+export function benefitOpen(id: string | null | undefined, projectsOpen: boolean): boolean {
+  return id !== 'project' || projectsOpen
+}
+
 /** Whether a benefit does anything for a reader of this exam. */
 export function benefitApplies(id: UpgradeBenefit, exam: UpgradeExam | null): boolean {
   if (!exam) return true
@@ -166,7 +175,7 @@ export function upgradeHeadline(focus: string | null | undefined, exam: UpgradeE
       return {
         ...(exam?.isPcpa
           ? { before: 'Rehearse the ', exam: exam.label, after: ' project.' }
-          : named('Simulate using ', ' on the Job.', 'Simulate using your exam on the Job.')),
+          : named('Use ', ' on a work project.', 'Use your exam on a work project.')),
         lead: 'Pro gives you a case and a data set, R and Python in the browser, and a report written under a word limit.',
       }
     default:

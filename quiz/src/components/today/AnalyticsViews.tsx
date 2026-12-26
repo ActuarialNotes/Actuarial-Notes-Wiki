@@ -7,13 +7,13 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import { dayQuestions, type AccuracyDay, type AnswerRow } from '@/lib/accuracyTrend'
 import {
-  objectiveGroups, objectiveStandings, practiceFor,
+  focusQuestion, objectiveGroups, objectiveStandings, practiceFor,
   type ObjectiveStanding, type SlowAnswer,
 } from '@/lib/analyticsInsights'
 import { formatMarks } from '@/lib/analyticsSummary'
 import { dayHeading } from '@/lib/todayAnalytics'
 import { DIFFICULTY_LABEL } from '@/lib/difficultyBreakdown'
-import { clock, linkConceptKey, type SectionLeak } from '@/lib/performanceAnalytics'
+import { clock, type SectionLeak } from '@/lib/performanceAnalytics'
 import { questionPreview } from '@/lib/questionPreview'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { ANSWER_FILL, ANSWER_TEXT } from '@/lib/answerState'
@@ -23,6 +23,7 @@ import type { Question } from '@/lib/parser'
 import type { WikiTopic } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { PopupFoot } from '@/components/ui/Popup'
 import { LevelSquare } from '@/components/LevelSquare'
 import { levelSquareLabel } from '@/lib/levelSquare'
 import { MarkdownText } from '@/components/MarkdownText'
@@ -45,10 +46,10 @@ function questionMeta(q: Question): string {
   return [firstConcept(q), DIFFICULTY_LABEL[q.difficulty]].filter(Boolean).join(' · ')
 }
 
-export function BackHeader({ title, onBack, trailing }: { title: string; onBack: () => void; trailing?: ReactNode }) {
+export function BackHeader({ title, onBack, trailing, backLabel = 'Back to Analytics' }: { title: string; onBack: () => void; trailing?: ReactNode; backLabel?: string }) {
   return (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={onBack} aria-label="Back to Analytics" className="-ml-2 rounded-full p-2 hover:bg-muted">
+      <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-2 rounded-full p-2 hover:bg-muted">
         <ChevronLeft aria-hidden="true" className="h-5 w-5" />
       </button>
       <h3 className="min-w-0 flex-1 text-xl font-bold">{title}</h3>
@@ -84,9 +85,6 @@ export function TryDots({ tries }: { tries: readonly boolean[] }) {
 
 // ── A section ───────────────────────────────────────────────────────────────
 
-/** Most questions the section's Practice draws. */
-const SECTION_QUESTIONS = 10
-
 export interface SectionViewProps {
   topic: WikiTopic
   /** The exam page's card for the section, for its numbered objectives; null when the page couldn't be read. */
@@ -98,7 +96,7 @@ export interface SectionViewProps {
   examRecords: readonly ConceptMasteryRecord[]
   span: number
   onBack: () => void
-  onPractice: (ids: string[]) => void
+  onPractice: (id: string) => void
   onConcept?: (name: string) => void
 }
 
@@ -185,26 +183,11 @@ export function SectionView({
     return (name: string) => resolveConceptState(lookup, byName.get(name.toLowerCase()) ?? { name }, now)
   }, [examRecords, topic])
 
-  // The concepts missed most, then the section's untried ones: what Practice draws.
-  const weakest = useMemo(() => {
-    const missed = new Map<string, number>()
-    for (const r of rows) {
-      if (r.is_correct) continue
-      const q = questionsById.get(r.question_id)
-      if (!q) continue
-      for (const link of q.wiki_link) {
-        const key = linkConceptKey(link)
-        missed.set(key, (missed.get(key) ?? 0) + 1)
-      }
-    }
-    return topic.concepts
-      .map(c => c.name)
-      .filter(n => (missed.get(n.toLowerCase()) ?? 0) > 0)
-      .sort((a, b) => (missed.get(b.toLowerCase()) ?? 0) - (missed.get(a.toLowerCase()) ?? 0))
-  }, [rows, questionsById, topic])
+  // One question: the section's own next one, else one on a concept not tried.
   const practice = useMemo(
-    () => practiceFor(weakest.length > 0 ? weakest : topic.concepts.map(c => c.name), bank, rows, SECTION_QUESTIONS).ids,
-    [weakest, topic, bank, rows],
+    () => focusQuestion(rows, bank, { topics: [topic] })?.questionId
+      ?? practiceFor(topic.concepts.map(c => c.name), bank, rows, 1).ids[0],
+    [topic, bank, rows],
   )
 
   const tried = standings.filter(o => o.answered > 0).length
@@ -236,15 +219,12 @@ export function SectionView({
         </ul>
       </section>
 
-      {practice.length > 0 && (
-        <div className="flex flex-col gap-2">
+      {practice && (
+        <PopupFoot>
           <Button size="main" className="w-full" onClick={() => onPractice(practice)}>
-            {weakest.length > 0 ? `Practice the weakest ${practice.length}` : `Practice ${practice.length}`}
+            Practice 1 question
           </Button>
-          {weakest.length > 0 && (
-            <p className="text-center text-sm">{weakest.slice(0, 3).join(', ')} first</p>
-          )}
-        </div>
+        </PopupFoot>
       )}
     </div>
   )
@@ -260,11 +240,13 @@ export interface DayViewProps {
   questionsById: ReadonlyMap<string, Question>
   dayOf: (iso: string) => string
   onBack: () => void
-  onPractice: (ids: string[]) => void
+  onPractice: (id: string) => void
+  /** The back button's name; Analytics' by default. */
+  backLabel?: string
 }
 
 /** One day opened: its questions, right and wrong, with the misses to retry. */
-export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }: DayViewProps) {
+export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, backLabel }: DayViewProps) {
   const [tab, setTab] = useState<DayTab>('all')
   const questions = useMemo(() => dayQuestions(day).filter(q => questionsById.has(q.questionId)), [day, questionsById])
   const seconds = useMemo(() => {
@@ -276,6 +258,12 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }:
     return out
   }, [rows, day, dayOf])
   const missed = questions.filter(q => q.correct < q.answered)
+  // The miss to retry: one whose last answer is still wrong, else the first.
+  const retry = useMemo(() => {
+    const last = new Map([...rows].sort((a, b) => a.answered_at.localeCompare(b.answered_at)).map(r => [r.question_id, r.is_correct]))
+    const missedIds = questions.filter(q => q.correct < q.answered).map(q => q.questionId)
+    return missedIds.find(id => last.get(id) === false) ?? missedIds[0]
+  }, [rows, questions])
   const shown = tab === 'missed'
     ? missed
     : tab === 'slowest'
@@ -291,7 +279,7 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }:
 
   return (
     <div data-testid="analytics-day" className="flex flex-col gap-5">
-      <BackHeader title={dayHeading(day.day)} onBack={onBack} />
+      <BackHeader title={dayHeading(day.day)} onBack={onBack} backLabel={backLabel} />
       <div className="flex flex-col gap-2.5">
         <div className="flex items-baseline gap-2.5">
           <span className="text-[40px] font-bold leading-none tabular-nums">{day.correct} of {day.answered}</span>
@@ -339,9 +327,11 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice }:
       {shown.length === 0 && <p className="text-[15px]">No misses this day.</p>}
 
       {missed.length > 0 && (
-        <Button size="main" className="w-full" onClick={() => onPractice(missed.map(q => q.questionId))}>
-          Retry {missed.length === 1 ? 'the miss' : `the ${missed.length} misses`}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => onPractice(retry)}>
+            Retry 1 miss
+          </Button>
+        </PopupFoot>
       )}
     </div>
   )
@@ -354,18 +344,17 @@ export interface SlowViewProps {
   allowed: number
   per: 'question' | 'point'
   questionsById: ReadonlyMap<string, Question>
-  span: number
   onBack: () => void
-  onPractice: (ids: string[]) => void
+  onPractice: (id: string) => void
 }
 
 /** The slowest questions of the span against the exam's pace. */
-export function SlowView({ answers, allowed, per, questionsById, span, onBack, onPractice }: SlowViewProps) {
+export function SlowView({ answers, allowed, per, questionsById, onBack, onPractice }: SlowViewProps) {
   return (
     <div data-testid="analytics-slowest" className="flex flex-col gap-5">
       <BackHeader title="Slowest questions" onBack={onBack} />
       <p className="text-[15px] leading-normal">
-        The longest {per === 'point' ? 'a point took' : 'a question took'} in the past {span} days. The exam allows {clock(allowed)} {per === 'point' ? 'a point' : 'a question'}.
+        Exam pace: {clock(allowed)} a {per}
       </p>
       <ul className="flex flex-col">
         {answers.map(a => (
@@ -373,18 +362,20 @@ export function SlowView({ answers, allowed, per, questionsById, span, onBack, o
             key={a.questionId}
             question={questionsById.get(a.questionId)!}
             trailing={
-              <span className="flex flex-col items-end gap-0.5">
-                <span className={cn('text-[15px] font-bold tabular-nums', !a.correct && ANSWER_TEXT.incorrect)}>{clock(a.perUnit)}</span>
-                <span className="text-xs">{a.correct ? 'right' : 'missed'}</span>
+              <span className="flex items-center gap-2.5">
+                <span className="text-[15px] font-bold tabular-nums">{clock(a.perUnit)}</span>
+                <TryDots tries={[a.correct]} />
               </span>
             }
           />
         ))}
       </ul>
       {answers.length > 0 && (
-        <Button size="main" className="w-full" onClick={() => onPractice(answers.map(a => a.questionId))}>
-          Practice these {answers.length}
-        </Button>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => onPractice(answers[0].questionId)}>
+            Practice {answers.length === 1 ? 'this one' : 'the first one'}
+          </Button>
+        </PopupFoot>
       )}
     </div>
   )

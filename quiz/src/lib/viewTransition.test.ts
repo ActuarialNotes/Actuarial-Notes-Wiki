@@ -3,6 +3,9 @@ import {
   viewTransitionsSupported,
   motionAllowed,
   startViewTransition,
+  steppedMove,
+  STEP_NEXT,
+  STEP_PREV,
   canTransition,
   deskPlace,
   paperMove,
@@ -258,6 +261,11 @@ describe('deskPlace', () => {
   it('lays Projects over Apply, with an attempt a sheet over the list', () => {
     expect(deskPlace('/project')).toEqual({ tab: deskPlace('/apply').tab, depth: 1 })
     expect(deskPlace('/project/pcpa/p-123')).toEqual({ tab: deskPlace('/apply').tab, depth: 2 })
+    // Team projects: Apply, a cohort over it, a project's workspace over the cohort.
+    expect(deskPlace('/apply/team')).toEqual({ tab: deskPlace('/apply').tab, depth: 1 })
+    expect(deskPlace('/apply/team/care-w27')).toEqual({ tab: deskPlace('/apply').tab, depth: 2 })
+    expect(deskPlace('/apply/team/care-w27/flood')).toEqual({ tab: deskPlace('/apply').tab, depth: 3 })
+    expect(paperMove('/apply/team/care-w27/flood', '/apply/team/care-w27', 'PUSH')).toBe('pop')
     expect(paperMove('/apply', '/project', 'PUSH')).toBe('push')
     expect(paperMove('/project', '/apply', 'PUSH')).toBe('pop')
     expect(paperMove('/project', '/project/pcpa/p-123', 'PUSH')).toBe('push')
@@ -347,3 +355,20 @@ describe('isPageMove', () => {
   })
 })
 
+
+describe('steppedMove', () => {
+  it('slides a step the way it goes', () => {
+    expect(steppedMove('PUSH', null, STEP_NEXT)).toBe('next')
+    expect(steppedMove('PUSH', null, STEP_PREV)).toBe('prev')
+  })
+  it('reverses the step on Back and repeats it on Forward', () => {
+    expect(steppedMove('POP', STEP_NEXT, null, -1)).toBe('prev')
+    expect(steppedMove('POP', STEP_PREV, null, -1)).toBe('next')
+    expect(steppedMove('POP', null, STEP_NEXT, 1)).toBe('next')
+  })
+  it('leaves any other move to paperMove', () => {
+    expect(steppedMove('PUSH', null, null)).toBeNull()
+    expect(steppedMove('POP', null, null, -1)).toBeNull()
+    expect(steppedMove('REPLACE', null, STEP_NEXT)).toBeNull()
+  })
+})

@@ -109,3 +109,10 @@ created: 2026-10-17
 - checks_run: delta check of the three new bullets: NCCI expected losses = payroll in hundreds by class x expected loss rate, rates reflecting losses expected at the 18/30/42-month evaluations (Ch.15 p.295); D-ratio = LER at the primary loss limit, Ep = E x D, Ee = E - Ep (p.296, Table 15.5 cols 5-6); the writer's gloss 'share of expected losses expected to be primary' tested against the LER definition (Ch.11 p.201: losses eliminated / total losses, i.e. losses capped at the limit / total) and kept; App. D p.D-2: loss cost premium on historical average mods, x col 7 / col 6 to the projected mod level. Table 15.5 recomputed: 19,560 x 3.52 = 68,851; x 0.24 = 16,524; 52,327 (and 74,906/17,977/56,929; 81,558/19,574/61,984). Rest of page verified today (C-003) and unchanged; Loss Elimination Ratio link resolves.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: F-001 (claim suppression, minor) remains open and untouched.
+
+## [C-005] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: f2gb-2026-12-24
+- date: 2026-12-24
+- note: The new group insurance section was checked and is right. 83.75%, 7.4% and 6.4% agree, and the extra half year of trend for a 24-month guarantee is right. Read against: CIA, study note, Experience rating on group health insurance, credibility section; CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1. The page was already stale before that section was added, so the rest still needs its own check.

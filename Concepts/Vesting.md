@@ -2,12 +2,15 @@
 aliases:
   - Benefit Eligibility Requirement
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:80c93b40913f13d6370e16475aa9cc1a9e0e11361ebabb2b2bb3e81082fb2384
-  sources: []
+  sources:
+    - "U.S. Code, 26 U.S.C. §411, (a)(2), sha256:0bc6d7bde4d31f70b57181a337eaea6aed64295706ac19d12fab04c582577ed7 — https://www.law.cornell.edu/uscode/text/26/411"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 37, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Pension Benefits Standards Act, 1985 (Canada), s. 17, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Vesting.md

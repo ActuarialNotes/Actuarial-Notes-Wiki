@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ffac77b91efea64d67d785bfe4b518aa76a449c9c1037b9e3647bd62f67a4f85
+  content_hash: sha256:dcdb5909b088fff694ac0f35fd6d52d96d483003ad71802a9d9bb3597d636369
   sources: []
   open_findings: 0
   open_critical: 0
@@ -17,7 +17,7 @@ verification:
 
 Bias enters a model in two ways:
 
-1. **Proxy discrimination.** In a model with many correlated inputs, a prohibited characteristic can be reconstructed from permitted ones — postal code, occupation, vehicle, credit-adjacent data — so the model reproduces the prohibited effect without ever seeing it. An audit of the inputs cannot find it.
+1. **Proxy discrimination.** In a model with many correlated inputs, a prohibited characteristic can be reconstructed from permitted ones such as postal code, occupation, vehicle and credit-adjacent data. The model then reproduces the prohibited effect without ever seeing it. An audit of the inputs cannot find it.
 2. **Data bias.** Historical claims data reflects historical decisions, such as where claims were investigated, which were denied and which neighbourhoods were policed or served. A model trained on it can inherit patterns that are not cost-based. [[Loss Development|Loss development]] and territory data are both exposed to this.
 
 ## Testing for bias

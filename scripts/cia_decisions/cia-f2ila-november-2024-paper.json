@@ -1,0 +1,128 @@
+{
+ "1": {
+  "topic": "Analysis of Surplus",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Analysis of Surplus",
+   "Concepts/IFRS 17",
+   "Concepts/Actuarial Communication"
+  ]
+ },
+ "2": {
+  "topic": "Guaranteed Minimum Maturity Benefit",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Maturity Benefit",
+   "Concepts/Hedging",
+   "Concepts/Stochastic Model"
+  ]
+ },
+ "3": {
+  "topic": "Credibility",
+  "learning_objective": "Data",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Credibility",
+   "Concepts/Mortality",
+   "Concepts/Experience Study"
+  ]
+ },
+ "4": {
+  "topic": "Embedded Value",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Embedded Value",
+   "Concepts/Return on Equity",
+   "Concepts/Internal Rate of Return",
+   "Concepts/Actuarial Communication"
+  ]
+ },
+ "5": {
+  "topic": "Guaranteed Minimum Accumulation Benefit",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Accumulation Benefit",
+   "Concepts/Guaranteed Minimum Death Benefit",
+   "Concepts/Stochastic Model",
+   "Concepts/Embedded Option"
+  ]
+ },
+ "6": {
+  "topic": "Guaranteed Minimum Maturity Benefit",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Maturity Benefit",
+   "Concepts/Stochastic Model",
+   "Concepts/Equity-Linked Insurance"
+  ]
+ },
+ "7": {
+  "topic": "Lapse",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Lapse",
+   "Concepts/Mortality",
+   "Concepts/Premium Payment Pattern"
+  ]
+ },
+ "8": {
+  "topic": "Experience Study",
+  "learning_objective": "Actuarial requirements of product implementation and monitoring",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Experience Study",
+   "Concepts/Mortality",
+   "Concepts/Lapse",
+   "Concepts/Premium Persistency"
+  ]
+ },
+ "9": {
+  "topic": "Internal Rate of Return",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Internal Rate of Return",
+   "Concepts/Regulatory Capital",
+   "Concepts/Macro Pricing",
+   "Concepts/Product Risk Profile"
+  ]
+ },
+ "10": {
+  "topic": "Life Insurance Distribution",
+  "learning_objective": "Drivers of product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Life Insurance Distribution",
+   "Concepts/Expenses",
+   "Concepts/Lapse",
+   "Concepts/Pricing"
+  ]
+ },
+ "11": {
+  "topic": "Product Design",
+  "learning_objective": "Drivers of product design",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Product Design",
+   "Concepts/Product Development Process",
+   "Concepts/Life Insurance Distribution",
+   "Concepts/Underwriting"
+  ]
+ },
+ "12": {
+  "topic": "Reinsurance",
+  "learning_objective": "Relationship between the product features, risks, assumptions, and modelling",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Reinsurance",
+   "Concepts/Life Insurance",
+   "Concepts/Pricing"
+  ]
+ }
+}

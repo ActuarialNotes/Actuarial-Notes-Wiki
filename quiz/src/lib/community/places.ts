@@ -15,7 +15,19 @@
 
 import { topicsFor, type TopicId } from './topics'
 
-export type PlaceKind = 'forum' | 'social' | 'society' | 'regional-affiliate' | 'local-club' | 'student' | 'chat'
+export type PlaceKind =
+  | 'forum'
+  | 'social'
+  | 'society'
+  | 'regional-affiliate'
+  | 'local-club'
+  | 'student'
+  | 'chat'
+  | 'section'
+  | 'affinity'
+  | 'media'
+  | 'webinars'
+  | 'volunteer'
 
 export interface GeoPoint {
   lat: number
@@ -44,8 +56,23 @@ export interface CommunityPlace {
   covers: string | null
   /** One sentence of what its own page says it is. */
   description: string
+  /**
+   * For a body with no city of its own (a national society): the country it
+   * serves, ISO 3166 alpha-2. A reader whose city is in it finds it under Near.
+   */
+  country?: string
+  /** Who it is for, as its source says. */
+  audience?: string
+  /** What it costs to join, as its source says. */
+  cost?: string
+  /** How often it meets or publishes, as its source says. */
+  cadence?: string
+  /** How to join or attend, as its source says. */
+  join?: string
   /** Topics beyond the ones its name and description carry. */
   extraTopics?: readonly TopicId[]
+  /** Its own logo, a local copy under `quiz/public/` (never a hotlink); the kind's icon when absent. */
+  logo?: string
   source: string
   checked: string
 }
@@ -66,9 +93,31 @@ export interface CommunityEvent {
   hybrid: boolean
   url: string
   summary: string
+  /** The time of day as the page states it, with its zone ("2 to 3 pm Eastern"). */
+  time?: string
+  /** Who may attend or register, in the page's terms. */
+  audience?: string
+  /** The fees as the page states them, currency kept. */
+  cost?: string
+  /** Continuing-education credit, as the page states it. */
+  credits?: string
+  /** How to sign up, and when, as the page states it. */
+  registration?: EventRegistration
   extraTopics?: readonly TopicId[]
   source: string
   checked: string
+}
+
+/** Signing up for an event: the page's own words and dates, nothing worked out. */
+export interface EventRegistration {
+  /** One or two sentences on how to sign up. */
+  how: string
+  /** The registration page itself. */
+  url?: string
+  /** YYYY-MM-DD, when the page names the day registration opens. */
+  opens?: string
+  /** YYYY-MM-DD, when the page names a deadline. */
+  closes?: string
 }
 
 export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
@@ -79,6 +128,11 @@ export const PLACE_KIND_LABEL: Record<PlaceKind, string> = {
   'local-club': 'Local club',
   student: 'Student club',
   chat: 'Chat',
+  section: 'Section',
+  affinity: 'Affinity group',
+  media: 'Magazine or podcast',
+  webinars: 'Webinars',
+  volunteer: 'Volunteering',
 }
 
 /** What a kind of place is about by being that kind — a CAS affiliate is P&C, a club meets. */
@@ -86,6 +140,8 @@ const KIND_TOPICS: Partial<Record<PlaceKind, readonly TopicId[]>> = {
   'regional-affiliate': ['pc', 'events'],
   'local-club': ['events'],
   student: ['exams', 'careers'],
+  affinity: ['careers'],
+  volunteer: ['careers'],
 }
 
 function uniqueTopics(ids: readonly TopicId[]): TopicId[] {
@@ -140,6 +196,18 @@ export const RADIUS_OPTIONS: readonly { km: number | null; label: string }[] = [
   { km: 1000, label: '1,000 km' },
   { km: null, label: 'Anywhere' },
 ]
+
+/** The reach a new reader starts on, and the one a chosen city falls back to. */
+export const DEFAULT_RADIUS_KM = 250
+
+/**
+ * The reach once a city is chosen. A city is a request for what is near it,
+ * so Anywhere (which lists every event under "Near <city>") drops to the
+ * default reach. A reach the reader picked in the same popup is kept as is.
+ */
+export function reachForCity(radiusKm: number | null, pickedNow = false): number | null {
+  return radiusKm === null && !pickedNow ? DEFAULT_RADIUS_KM : radiusKm
+}
 
 export interface Home extends GeoPoint {
   /** What the picker shows — a city's name and province or state. */
@@ -227,6 +295,22 @@ export function homeCities(places: readonly CommunityPlace[], events: readonly C
   return [...seen.values()].sort((a, b) => a.label.localeCompare(b.label))
 }
 
+/** "Germany" for "DE": the country's English name, or the code when the runtime has none. */
+export function countryName(code: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code
+  } catch {
+    return code
+  }
+}
+
+/** The national bodies with no city of their own that serve the reader's country. */
+export function servingCountry(places: readonly CommunityPlace[], home: Home | null): CommunityPlace[] {
+  const country = home?.country
+  if (!country) return []
+  return places.filter(p => !p.location && p.country === country)
+}
+
 export function cityLabel(loc: PlaceLocation): string {
   return loc.region ? `${loc.city}, ${loc.region}` : `${loc.city}, ${loc.country}`
 }
@@ -307,6 +391,25 @@ export function eventDateLabel(start: string, end: string | null): string {
   if (a.y !== b.y) return `${MONTHS[a.m - 1]} ${a.d}, ${a.y} – ${MONTHS[b.m - 1]} ${b.d}, ${b.y}`
   if (a.m !== b.m) return `${MONTHS[a.m - 1]} ${a.d} – ${MONTHS[b.m - 1]} ${b.d}, ${a.y}`
   return `${MONTHS[a.m - 1]} ${a.d}–${b.d}, ${a.y}`
+}
+
+/**
+ * Where registration stands on `today` (YYYY-MM-DD), from the dates the page
+ * gives: not yet open, open until a deadline, or closed. Null when the page
+ * gives no date, or the event has ended (nothing to say then).
+ */
+export function registrationStatus(
+  event: Pick<CommunityEvent, 'start' | 'end' | 'registration'>,
+  today: string,
+): { state: 'opens' | 'open' | 'closed'; label: string } | null {
+  const r = event.registration
+  if (!r || (event.end ?? event.start) < today) return null
+  const day = (d: string) => eventDateLabel(d, null)
+  if (r.opens && today < r.opens) return { state: 'opens', label: `Opens ${day(r.opens)}` }
+  if (r.closes && today > r.closes) return { state: 'closed', label: `Closed ${day(r.closes)}` }
+  if (r.closes) return { state: 'open', label: `Open until ${day(r.closes)}` }
+  if (r.opens) return { state: 'open', label: `Open since ${day(r.opens)}` }
+  return null
 }
 
 /** The date tile's two lines: "Nov" over "8". */

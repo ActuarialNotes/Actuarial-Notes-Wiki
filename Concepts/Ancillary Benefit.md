@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:f1eb949826aba6e11aeccaca7e475ef3cba48027fd346214dca0af7d57905530
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, ss. 40, 44, 48, 74, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "U.S. Code, 26 U.S.C. §417, joint and survivor annuity requirements, sha256:06e9af9cb50b4f710c32fd3061e8265049cad32b553079b763a5a47e5fa23c4c — https://www.law.cornell.edu/uscode/text/26/417"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Ancillary Benefit.md

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ca2f05ea446f2e75fa40c53377bc92b7a86d0fa4d53c47784754340259e964fc
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:652dccaa071b2f02ccfe4169e2025fbfc1ee7ca8668957e1d10630091780b0ce
+  sources:
+    - "British Columbia, Insurance (Vehicle) Act, R.S.B.C. 1996, c. 231, section 122, current to 15 December 2026, sha256:53bb3c84778511a1858942cd307370f3e9c0cf863cf9a26f1e8b02190af2176d — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96231_01"
+    - "British Columbia, Income Replacement and Retirement Benefits Regulation, B.C. Reg. 60/2021, sections 2 and 3, current to 15 December 2026, sha256:1c0e45a62000e122a0696272365fd3f7b75454d8ef27c02d9e5df6c7280c02a8 — https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/60_2021"
+    - "ICBC, Your guide to Enhanced Accident Benefits (2026), Section 2, sha256:e059046a3f0e7cf6841305db7e7d193e4a291c8ebf8f400adc5cc913cfd3cc0b — https://www.icbc.com/assets/en/e8k4Hx5iP61FewKpuQJOW/your-guide-enhanced-accident-benefits.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Public Auto Insurance.md
@@ -62,3 +65,42 @@ A cross-province premium comparison means nothing unless the product is held con
 > > - X's premium may not cover its costs. A public insurer running down a rate stabilisation reserve reports a low premium and accumulates a deficit, as ICBC did. The fair comparison uses the premium adequate to fund the benefits.
 > > - If X funds part of its scheme from vehicle registration levies or general revenue, its premium understates the cost to the citizen.
 > > - No. The figures show only that the public model has a lower expense ratio. The rest of the gap is product design and exposure, and attributing it to ownership is the error.
+
+## Effect on group insurance
+
+Someone injured in a car accident may have both auto benefits and a [[Group Insurance|group plan]] at work. The provinces' laws differ on how much the auto insurer pays when the group plan covers the same loss.
+
+| Province | Income benefit from the auto insurer | If a group disability plan also covers the loss |
+| :--- | :--- | :--- |
+| British Columbia, since May 2021 | 90% of net income, up to a maximum | ICBC pays only what its benefit exceeds the group benefit by, even if the member didn't claim the group benefit |
+| Saskatchewan (no-fault coverage), Manitoba, Québec | 90% of net income, up to a maximum | The act doesn't limit a claim under private insurance, and the auto benefit is not reduced for it |
+| Ontario, private insurers | 70% of gross income, up to a maximum, if the driver bought this optional benefit | The auto insurer deducts the group disability benefit |
+
+British Columbia also has a second formula, in its [income replacement regulation](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/60_2021) (section 3). It takes 75% of gross weekly earnings, subtracts the group disability benefit, and limits the result to $\$740$ a week. The member is entitled to the larger of this amount and the 90% amount. The regulation can be read two ways on whether the group benefit comes off the 90% amount before or after the two are compared. ICBC's [guide to its benefits](https://www.icbc.com/assets/en/e8k4Hx5iP61FewKpuQJOW/your-guide-enhanced-accident-benefits.pdf) finds the larger amount first, then subtracts the group benefit. The example below follows the guide.
+
+So a group disability plan bears more of the cost in British Columbia and Ontario. In Saskatchewan, Manitoba and Québec the plan's own contract decides. Most disability plans subtract the public auto benefit or cap total income from all sources, which can leave little for the group plan to pay.
+
+> [!example]- What does the group plan pay for the same injury in Manitoba and in British Columbia? {Example}
+> A member earns $\$5{,}000$ a month, or $\$3{,}900$ after tax. The group long-term disability plan pays 60% of gross pay. In Manitoba it subtracts the public auto benefit. In British Columbia it pays first, with no reduction. Ignore tax on the benefits.
+>
+> > [!answer]-
+> > - The full auto benefit is $0.90 \times 3{,}900 = \$3{,}510$, and the group benefit is $0.60 \times 5{,}000 = \$3{,}000$.
+> > - In Manitoba the auto insurer pays $\$3{,}510$. The group plan pays nothing, because $3{,}000 - 3{,}510$ is below zero.
+> > - In British Columbia the group plan pays $\$3{,}000$, and ICBC pays $3{,}510 - 3{,}000 = \$510$.
+> > - The member receives $\$3{,}510$ in both provinces. Only the split changes.
+
+### Health expenses
+
+The CLHIA's [[Coordination of Benefits|guideline on coordination of benefits]] leaves the order between an auto plan and a group health plan to provincial law. If the auto plan pays first, the group plan may subtract its payment.
+
+- **British Columbia.** The regulation keeps some benefits out of the deduction. ICBC doesn't reduce its set amounts for treatments such as physiotherapy, massage and counselling because a group plan covers them, and it doesn't reduce payments for permanent impairment or death.
+- **Ontario.** For accidents since 1 July 2026, the auto insurer must pay medical and rehabilitation expenses even if a group plan covers them. Medication is the exception, and the group plan still pays for it first.
+- **Manitoba and Québec.** The auto insurer pays medical expenses that a public plan doesn't cover.
+
+### Designing and pricing the group plan
+
+- **Pricing.** Expected disability costs depend on where the members live. A rate based on Manitoba experience is too low for the same plan in British Columbia.
+- **Wording.** The contract should name provincial auto benefits as a source of income to subtract, and say what happens if the member doesn't apply for them.
+- **Claims.** The claim form should ask whether a car accident caused the disability, so that the insurer can find out which benefits apply.
+
+The rules above are in British Columbia's [Insurance (Vehicle) Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96231_01) (section 122) and [Enhanced Accident Benefits Regulation](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/59_2021), Saskatchewan's [Automobile Accident Insurance Act](https://publications.saskatchewan.ca/api/v1/products/388/formats/417/download) (sections 138 and 201), the [Manitoba Public Insurance Corporation Act](https://web2.gov.mb.ca/laws/statutes/ccsm/p215.php?lang=en) (sections 111, 136 and 194), Québec's [Automobile Insurance Act](https://www.legisquebec.gouv.qc.ca/en/document/cs/A-25) (sections 51, 83.2 and 83.58) and Ontario's [accident benefits regulation](https://www.ontario.ca/laws/regulation/100034) (sections 4, 7 and 47).

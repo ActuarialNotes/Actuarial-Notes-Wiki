@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:426f6730cecf4ecbf3d40769dbf87f105fae6663edaf4bb4d3007a6625090c95
+  content_hash: sha256:a2336afcf68404762f9c3c736333cf3ff0d9b6ddd38d2f6cd37e752786c95bff
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.11 Frequency-Severity Techniques, PDF pp.202-205 (printed 196-199): Auto Collision Insurer half-year example, seasonality in closed counts, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -43,10 +43,13 @@ The other common averages are:
 
 The volume-weighted average weights each year by its claims, so the large years dominate it. Fewer years make an average more responsive to a recent change, and more years make it more stable. The selection trades one against the other.
 
-> [!example]- Reported claims are 500, 750 and 875 at 12, 24 and 36 months for accident year 2021, 550, 825 and 950 for 2022, and 600 and 900 for 2023. What are the volume-weighted factors? {Example}
-> - The 12-24 factor is $(750 + 825 + 900)/(500 + 550 + 600) = 2{,}475/1{,}650 = 1.500$.
-> - The 24-36 factor is $(875 + 950)/(750 + 825) = 1{,}825/1{,}575 = 1.159$.
-> - The individual 24-36 factors are $875/750 = 1.167$ and $950/825 = 1.152$, so their simple average is $1.159$ too.
+> [!example]- What are the volume-weighted factors? {Example}
+> Reported claims are 500, 750 and 875 at 12, 24 and 36 months for accident year 2021, 550, 825 and 950 for 2022, and 600 and 900 for 2023.
+>
+> > [!answer]-
+> > - The 12-24 factor is $(750 + 825 + 900)/(500 + 550 + 600) = 2{,}475/1{,}650 = 1.500$.
+> > - The 24-36 factor is $(875 + 950)/(750 + 825) = 1{,}825/1{,}575 = 1.159$.
+> > - The individual 24-36 factors are $875/750 = 1.167$ and $950/825 = 1.152$, so their simple average is $1.159$ too.
 
 ## Selecting an age-to-age factor
 
@@ -60,12 +63,15 @@ Friedland lists what actuaries look for in the factors before selecting:
 
 A trend or shift in the recent factors of a column is a signal, not noise, and an all-year average blends two regimes and fits neither. The latest years are then selected, provided the change can be explained and is expected to last. A factor high along a **diagonal** rather than down a column is a calendar year effect, which is fixed by restating the triangle, such as by [[Berquist-Sherman Method|Berquist-Sherman]], not by averaging. An anomalous [[Large Loss|large loss]] is removed from the triangle before the factors are computed. When the insurer's own data are thin, benchmark factors from similar lines or the industry are used, with caution about differences in claims practices, coverage and mix.
 
-> [!example]- A liability triangle's 12-24 factors for accident years 2018 to 2023 are 1.42, 1.45, 1.38, 1.61, 1.63 and 1.66, on 12-month claims ($000s) of 4,100, 4,300, 900, 4,800, 5,200 and 5,600. Accident year 2020 was a partial year after a book transfer. Which average should be selected? {Example}
-> - The all-year simple average is $1.525$, the medial average is $1.528$ and the volume-weighted average is $1.558$.
-> - The latest three years' simple average is $1.633$.
-> - The factors jump from about 1.42 to about 1.63 in 2021, so the column has two regimes, and every all-year average lands between them.
-> - The latest three years, about 1.63, are selected if the change can be identified and is expected to persist.
-> - Accident year 2020's factor rests on little volume, which a volume-weighted or medial average gives little weight.
+> [!example]- Which average should be selected? {Example}
+> A liability triangle's 12-24 factors for accident years 2018 to 2023 are 1.42, 1.45, 1.38, 1.61, 1.63 and 1.66, on 12-month claims ($000s) of 4,100, 4,300, 900, 4,800, 5,200 and 5,600. Accident year 2020 was a partial year after a book transfer.
+>
+> > [!answer]-
+> > - The all-year simple average is $1.525$, the medial average is $1.528$ and the volume-weighted average is $1.558$.
+> > - The latest three years' simple average is $1.633$.
+> > - The factors jump from about 1.42 to about 1.63 in 2021, so the column has two regimes, and every all-year average lands between them.
+> > - The latest three years, about 1.63, are selected if the change can be identified and is expected to persist.
+> > - Accident year 2020's factor rests on little volume, which a volume-weighted or medial average gives little weight.
 
 ## Age-to-age factors and cumulative development factors
 

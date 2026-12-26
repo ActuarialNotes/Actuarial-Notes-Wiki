@@ -21,6 +21,9 @@ import { NavProgressBar } from '@/components/NavProgressBar'
 import { chapterAt } from '@/lib/pdfChapters'
 import { zoomCue } from '@/lib/soundInteractions'
 import { pdfDownloadUrl, pdfProxyUrl, pdfSourceHost } from '@/lib/examPdf'
+import { registerClipSource } from '@/lib/clipExtract'
+import { pdfItemBox, splitRun, wordInside, type ClipWord } from '@/lib/clip'
+import { ClipButton } from '@/components/clip/ClipButton'
 import {
   anchoredScroll,
   canvasPixelRatio,
@@ -33,41 +36,55 @@ import {
   WIDTH_ZOOM,
 } from '@/lib/pdfViewer'
 
+/** A tool in the reader's header: a bare 44px icon in the text colour. */
+const HEADER_ICON =
+  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/** Previous and Next in the reader's foot: 52px outlined pills, as the concept reader's. */
+const FOOT_BUTTON =
+  'flex h-[52px] shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:opacity-60'
+
 /**
  * What the panel shows when it can't show the document. Every failure here —
  * the endpoint isn't deployed, the publisher moved the file, a page won't
- * render — leaves the reader the same two actions, so they share one card.
+ * render — leaves the reader the same actions, so they share one card. A
+ * download goes through the same proxy as the viewer, so it is offered only
+ * when the document itself was fetched (a page that won't draw); when the
+ * fetch failed, the download would fail the same way, and the source is the
+ * one way left.
  */
-function ReadingFailure({ message, url, sourceHost }: { message: string; url: string; sourceHost: string }) {
+function ReadingFailure({ message, url, fileName, sourceHost, canDownload }: { message: string; url: string; fileName?: string; sourceHost: string; canDownload: boolean }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-sm text-muted-foreground">{message}</p>
+      <p className="text-[15px] text-foreground">{message}</p>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <a
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-accent transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5 transition-colors"
         >
           Open at {sourceHost || 'the source'}
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
         </a>
-        <a
+        {canDownload && <a
           href={pdfDownloadUrl(url)}
-          download
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-md px-4 py-2 text-sm text-muted-foreground hover:bg-accent/40 hover:text-foreground transition-colors"
+          download={fileName ?? ''}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5 transition-colors"
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden />
           Download
-        </a>
+        </a>}
       </div>
     </div>
   )
 }
 
 interface PdfDocumentViewProps {
-  /** The publisher's URL for the PDF — casact.org / soa.org. */
+  /** The publisher's URL for the PDF — casact.org / soa.org — or a `blob:` URL for one the app made. */
   url: string
+  /** What to save it as, when the file has no name of its own. */
+  fileName?: string
   /** What the document is, e.g. "Examiner's Report". */
   title: string
   /** Which paper it belongs to, e.g. "Exam 5 · Spring 2019". */
@@ -112,6 +129,7 @@ interface PdfDocumentViewProps {
  */
 export function PdfDocumentView({
   url,
+  fileName,
   title,
   subtitle,
   focusMode,
@@ -171,6 +189,9 @@ export function PdfDocumentView({
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  // The title a clip of this page is filed under, read when the clip is taken.
+  const titleRef = useRef(title)
+  titleRef.current = title
   // The box the page occupies in the layout. It is sized for the zoom the
   // reader has asked for, not for the bitmap inside it, which is what makes the
   // scrollable area grow with the gesture instead of at the end of it.
@@ -337,14 +358,14 @@ export function PdfDocumentView({
     return () => window.clearTimeout(timer)
   }, [zoom, renderZoom])
 
-  // Stepping pages is paper moving, not a press — the same `ruffle` the
-  // concept popup's Previous/Next makes, and the same one the bar above this
-  // footer makes when it's dragged.
+  // Stepping pages is paper moving, not a press: a heavy page of a report
+  // turned (`pdfTurn`), weightier than the concept popup's `ruffle`. A drag
+  // along the bar above this footer still ruffles, a stop at a time.
   const turnPage = useCallback((direction: -1 | 1) => {
     setPage(current => {
       const next = clampPage(current + direction, pageCount)
       // A page past the first or the last knocks against the end of the stack.
-      play(next !== current ? 'ruffle' : 'viewEdge')
+      play(next !== current ? 'pdfTurn' : 'viewEdge')
       return next
     })
   }, [pageCount, play])
@@ -425,6 +446,7 @@ export function PdfDocumentView({
     if (!zoomed && renderZoom !== minZoom) return
     let cancelled = false
     let task: { cancel: () => void } | null = null
+    const clipRegistration: { off: (() => void) | null } = { off: null }
     setRendering(true)
     setPageError(null)
 
@@ -487,6 +509,29 @@ export function PdfDocumentView({
         })
         task = renderTask
         await renderTask.promise
+        // The clipping tool reads the page's own text runs, which a canvas
+        // doesn't carry (docs/actuarial-tools.md §20): each placed where it is
+        // drawn, scaled by whatever stretch the zoom has the bitmap under now.
+        if (!cancelled) {
+          clipRegistration.off?.()
+          const pageNumber = clampPage(renderPage, doc.numPages)
+          clipRegistration.off = registerClipSource(canvas, {
+            words: async box => {
+              const content = await pdfPage.getTextContent()
+              const r = canvas.getBoundingClientRect()
+              const k = r.width / viewport.width
+              const words: ClipWord[] = []
+              for (const item of content.items) {
+                if (!('str' in item) || !item.str.trim()) continue
+                const b = pdfItemBox(viewport.transform, item.transform, item.width)
+                const onScreen = { x: r.left + b.x * k, y: r.top + b.y * k, w: b.w * k, h: b.h * k }
+                for (const w of splitRun(item.str, onScreen)) if (wordInside(w, box)) words.push(w)
+              }
+              return words
+            },
+            source: () => ({ title: titleRef.current, document: url, page: pageNumber }),
+          })
+        }
         if (!cancelled) {
           setRendering(false)
           setPageError(null)
@@ -504,8 +549,9 @@ export function PdfDocumentView({
     return () => {
       cancelled = true
       task?.cancel()
+      clipRegistration.off?.()
     }
-  }, [doc, renderPage, renderZoom, containerWidth, pageBase, zoomed, minZoom])
+  }, [doc, renderPage, renderZoom, containerWidth, pageBase, zoomed, minZoom, url])
 
   // Each page starts at its top — landing halfway down page 12 because page 11
   // was scrolled is disorienting. Keyed on the drawn page, so a scrub resets the
@@ -634,17 +680,20 @@ export function PdfDocumentView({
       <div data-sheet-grip={focusMode ? undefined : ''} className={`flex items-center gap-2 h-16 shrink-0 ${focusMode ? 'w-full max-w-4xl mx-auto px-4 sm:px-6' : 'px-3'}`}>
         <div className="flex-1 min-w-0">
           <h2 className="truncate font-semibold text-lg sm:text-xl min-w-0">{title}</h2>
-          {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
+          {subtitle && <p className="truncate text-[13px] text-foreground">{subtitle}</p>}
         </div>
-        <a
-          href={pdfDownloadUrl(url)}
-          download
-          className="inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-          title="Download PDF"
-          aria-label="Download PDF"
-        >
-          <Download className="h-5 w-5" />
-        </a>
+        {status !== 'error' && (
+          <a
+            href={pdfDownloadUrl(url)}
+            download={fileName ?? ''}
+            className={HEADER_ICON}
+            title="Download PDF"
+            aria-label="Download PDF"
+          >
+            <Download className="h-5 w-5" />
+          </a>
+        )}
+        {status === 'ready' && <ClipButton className={HEADER_ICON} />}
         {controls}
       </div>
 
@@ -654,7 +703,7 @@ export function PdfDocumentView({
           reserving pinch for the zoom handler above. */}
       <div
         ref={scrollRef}
-        className="relative flex-1 min-h-0 overflow-auto overscroll-contain bg-muted/40 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+        className="relative flex-1 min-h-0 overflow-auto overscroll-contain bg-ground [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
         style={{ touchAction: 'pan-x pan-y' }}
         onPointerDown={startPan}
         onPointerMove={pan}
@@ -663,9 +712,10 @@ export function PdfDocumentView({
       >
         {status === 'error' ? (
           <ReadingFailure
-            message={`This document couldn't be loaded here${error ? `: ${error.replace(/\.$/, '')}` : ''}. Open it at the source, or download it.`}
+            message={`This document couldn't be loaded here${error ? `: ${error.replace(/\.$/, '')}` : ''}. Open it at the source.`}
             url={url}
             sourceHost={sourceHost}
+            canDownload={false}
           />
         ) : (
           <div className="flex min-h-full w-full p-4">
@@ -680,7 +730,7 @@ export function PdfDocumentView({
                 into space a scroll container can't reach. */}
             <div
               ref={pageBoxRef}
-              className="m-auto shrink-0 shadow-sm"
+              className="m-auto shrink-0 border border-border"
               style={pageSize ? {
                 width: Math.round(pageSize.width * previewScale),
                 height: Math.round(pageSize.height * previewScale),
@@ -708,18 +758,20 @@ export function PdfDocumentView({
             the canvas has to stay mounted, or turning to a page that *does*
             draw would have nothing to draw on. */}
         {pageError && status !== 'error' && (
-          <div className="absolute inset-0 bg-card/95">
+          <div className="absolute inset-0 bg-ground">
             <ReadingFailure
               message="This page couldn't be drawn. Open the document at the source, or download it."
               url={url}
+              fileName={fileName}
               sourceHost={sourceHost}
+              canDownload
             />
           </div>
         )}
 
         {(status === 'loading' || rendering) && status !== 'error' && !pageError && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-card/90 px-3 py-1.5 text-sm text-muted-foreground shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-ground px-3 py-1.5 text-[15px] text-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
               {status === 'loading' ? 'Loading document…' : 'Rendering page…'}
             </span>
@@ -743,7 +795,7 @@ export function PdfDocumentView({
         <NavProgressBar
           current={clampPage(page, pageCount)}
           total={pageCount}
-          className="border-t"
+          className="border-t border-border"
           label={`Page ${clampPage(page, pageCount)} of ${pageCount}`}
           onScrub={next => setPage(clampPage(next, pageCount))}
           formatValue={n => `Page ${n} of ${pageCount}`}
@@ -753,29 +805,29 @@ export function PdfDocumentView({
 
       {/* Footer: Previous / where you are / Next, as in the concept popup, with
           the way back to the publisher's copy. */}
-      <div className="flex items-stretch h-16 shrink-0 border-t bg-background/60">
+      <div className="flex items-center gap-2.5 shrink-0 border-t border-border px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
         <button
           type="button"
           disabled={status !== 'ready' || page <= 1}
           data-sound="none"
           onClick={() => turnPage(-1)}
-          className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-accent/60 active:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className={FOOT_BUTTON}
           aria-label="Previous page"
         >
-          <ChevronLeft className="h-6 w-6 sm:h-5 sm:w-5" />
+          <ChevronLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
           <span>Previous</span>
         </button>
 
-        <div className="self-center flex shrink-0 flex-col items-center px-2">
+        <div className="flex min-w-0 flex-1 flex-col items-center px-1">
           {/* The section you're in, when the document says what its sections
               are. A page number on its own is a coordinate; this is the part
               that tells you whether you're where you meant to be. */}
           {currentChapter && (
-            <span className="max-w-[7.5rem] sm:max-w-[14rem] truncate text-xs font-medium">
+            <span className="max-w-[9rem] sm:max-w-[16rem] truncate text-[13px] font-semibold">
               {currentChapter}
             </span>
           )}
-          <span className="text-sm sm:text-xs text-muted-foreground tabular-nums">
+          <span className="text-[15px] text-foreground tabular-nums">
             {position || '—'}
           </span>
         </div>
@@ -785,11 +837,11 @@ export function PdfDocumentView({
           disabled={status !== 'ready' || page >= pageCount}
           data-sound="none"
           onClick={() => turnPage(1)}
-          className="flex-1 flex items-center justify-center gap-2 px-4 text-base sm:text-sm font-medium hover:bg-accent/60 active:bg-accent disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className={FOOT_BUTTON}
           aria-label="Next page"
         >
           <span>Next</span>
-          <ChevronRight className="h-6 w-6 sm:h-5 sm:w-5" />
+          <ChevronRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
         </button>
       </div>
     </>
@@ -797,8 +849,10 @@ export function PdfDocumentView({
 }
 
 interface Props {
-  /** The publisher's URL for the PDF — casact.org / soa.org. */
+  /** The publisher's URL for the PDF — casact.org / soa.org — or a `blob:` URL for one the app made. */
   url: string
+  /** What to save it as, when the file has no name of its own. */
+  fileName?: string
   /** What the document is, e.g. "Examiner's Report". */
   title: string
   /** Which paper it belongs to, e.g. "Exam 5 · Spring 2019". */
@@ -816,7 +870,7 @@ interface Props {
  * document opened from a page *inside* the popup is read in its stack instead
  * (`components/wiki/PdfPagePanel.tsx`).
  */
-export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: Props) {
+export function PdfViewerPanel({ url, fileName, title, subtitle, initialPage, onClose }: Props) {
   const { height, resize } = useSplitHeight()
   const [focusMode, setFocusMode] = useState(false)
 
@@ -870,6 +924,7 @@ export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: P
 
       <PdfDocumentView
         url={url}
+        fileName={fileName}
         title={title}
         subtitle={subtitle}
         initialPage={initialPage}
@@ -880,7 +935,7 @@ export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: P
               type="button"
               onClick={() => setFocusMode(v => !v)}
               aria-pressed={focusMode}
-              className="inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              className={HEADER_ICON}
               title={focusMode ? 'Exit full screen (Esc)' : 'Full screen'}
               aria-label={focusMode ? 'Exit full screen' : 'Full screen'}
             >
@@ -890,7 +945,7 @@ export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: P
               type="button"
               onClick={close}
               data-sound="none"
-              className="inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+              className={HEADER_ICON}
               title="Close"
               aria-label="Close"
             >

@@ -154,25 +154,28 @@ def tort_litigation():
       "after the dashed reform line")
 def tort_reform():
     f = vcard()
-    base, s, w = 340, 2.3, 40
+    base, s, w = 340, 2.3, 38
     years = [("2020", 88, True), ("2021", 92, True), ("2022", 70, False),
              ("2023", 72, False), ("2024", 74, False)]
-    x0, slot = 40, 58
+    x0, slot = 70, 52
     for i, (yr, cr, pre) in enumerate(years):
         x = x0 + i * slot + (slot - w) / 2
         kept = round(cr * 0.75) if pre else cr
         f.rect(x, base - kept * s, w, kept * s, fill=INK)
-        label(f, x + w / 2, base - kept * s / 2 + 6, f"{kept}", on_ink=True, size=12)
+        label(f, x + w / 2, base - kept * s / 2 + 6, f"{kept}%", on_ink=True, size=11)
         if pre:
             f.rect(x, base - cr * s, w, (cr - kept) * s, fill=hatch(f), stroke=INK,
                    stroke_width="2")
-            label(f, x + w / 2, base - cr * s - 10, f"{cr}", size=12)
+            label(f, x + w / 2, base - cr * s - 10, f"{cr}%", size=11)
         label(f, x + w / 2, base + 24, yr, size=11, bold=False)
     xr = x0 + 2 * slot
     f.line(xr, 84, xr, base, cls="", stroke=INK, stroke_width="2.5",
            stroke_dasharray="7 5")
     label(f, xr + 10, 96, "reform", anchor="start", size=13)
-    label(f, x0 + slot, 96, "× 0.75", size=13)
+    # the cut, named beside the 2020 bar's hatched top
+    x20 = x0 + (slot - w) / 2
+    label(f, x20 - 6, base - (88 + 66) / 2 * s + 5, "× 0.75", anchor="end", size=12)
+    label(f, BX0 + 4, 96, "claim ratio", anchor="start", size=12)
     baseline(f, 30, 330, base)
     return f
 
@@ -214,36 +217,38 @@ def vicarious_liability():
 
 
 @mass("Limitation Period", "A time line from the act to fifteen years: the two-year "
-      "basic period from discovery as a solid bar inside the outlined fifteen-year "
-      "ultimate period, a claim started inside the window solid and one after it "
-      "dashed and barred")
+      "basic period from discovery as a solid bar lying on the line under the "
+      "outlined fifteen-year ultimate period, a claim marked inside the window solid "
+      "and one after it outlined and barred")
 def limitation_period():
     f = vcard()
-    y = 330
+    y = 300
     x0, px = 44, 18                      # 18 px a year, act at year 0
     disc_yr = 5
 
     def X(t):
         return x0 + t * px
 
+    # the ultimate period above the line, the basic one lying on it
+    f.rect(X(0), 176, X(15) - X(0), 36, fill="none", stroke=INK, stroke_width="2")
+    label(f, X(15) - 10, 200, "ultimate 15 yrs", anchor="end", size=12)
+    for t in (0, 15):
+        f.line(X(t), 216, X(t), y - 2, cls="", stroke=INK, stroke_width="2",
+               stroke_dasharray="3 4")
+    f.rect(X(disc_yr), y - 30, 2 * px, 30, fill=INK)
+    label(f, X(disc_yr + 2) + 8, y - 10, "basic 2 yrs", anchor="start", size=12)
     baseline(f, x0 - 8, X(15) + 8, y)
     for t, name in ((0, "act"), (disc_yr, "discovery"), (15, "15 yrs")):
         f.line(X(t), y, X(t), y + 6, cls="", stroke=INK, stroke_width="2")
-        label(f, X(t), y + 24, name, size=11)
-    # the ultimate period, then the basic one inside it
-    f.rect(X(0), 150, X(15) - X(0), 36, fill="none", stroke=INK, stroke_width="2")
-    label(f, X(15) - 10, 174, "ultimate", anchor="end", size=12)
-    f.rect(X(disc_yr), 206, 2 * px, 36, fill=INK)
-    label(f, X(disc_yr + 2) + 10, 230, "basic 2 yrs", anchor="start", size=12)
-    for t, top in ((0, 186), (15, 186), (disc_yr, 242), (disc_yr + 2, 242)):
-        f.line(X(t), top + 4, X(t), y - 2, cls="", stroke=INK, stroke_width="2",
-               stroke_dasharray="3 4")
-    # two claims standing on the line: one in time, one barred
-    c = 26
-    f.rect(X(disc_yr + 1) - c / 2, y - c, c, c, fill=INK)
-    f.rect(X(10) - c / 2, y - c, c, c, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="4 3")
-    label(f, X(10), y - c - 10, "barred", size=12)
+        label(f, X(t), y + 40, name, size=11)
+    # two claims as marks under the line: one started in time, one barred
+    for t, solid in ((disc_yr + 1, True), (10, False)):
+        pts = [(X(t), y + 4), (X(t) - 8, y + 18), (X(t) + 8, y + 18)]
+        if solid:
+            f.polygon(pts, fill=INK)
+        else:
+            f.polygon(pts, fill="none", stroke=INK, stroke_width="2")
+    label(f, X(10), y + 40, "barred", size=12)
     return f
 
 
@@ -267,25 +272,29 @@ def class_action():
 
 
 @mass("Structured Settlement", "A dashed $1M lump sum beside the outlined $900k "
-      "that buys an annuity instead, the annuity turned into a row of solid $52k "
+      "annuity cost that buys an annuity instead, the annuity turned into a row of solid $52k "
       "payments standing on a time line for 30 years")
 def structured_settlement():
     f = vcard()
-    y, s = 330, 240 / 1_000_000
+    y, s = 330, 216 / 1_000_000
     w = 34
     _bar(f, 30, y, w, 1_000_000 * s, kind="line", dashed=True)
-    label(f, 30 + w / 2, y - 1_000_000 * s - 10, "$1M", size=12)
-    _bar(f, 74, y, w, 900_000 * s, kind="line")
-    label(f, 74 + w / 2, y - 900_000 * s - 10, "$900k", size=12)
-    label(f, 69, y + 24, "lump sum", size=11)
-    label(f, 91, y - 900_000 * s / 2 + 6, "buys", size=11)
-    x0, x1 = 150, 326
-    baseline(f, 22, x1 + 6, y)
+    top1 = y - 1_000_000 * s
+    label(f, 30 + w / 2, top1 - 26, "lump sum", size=11)
+    label(f, 30 + w / 2, top1 - 10, "$1M", size=12)
+    _bar(f, 104, y, w, 900_000 * s, kind="line")
+    top9 = y - 900_000 * s
+    label(f, 104 + w / 2, top9 - 26, "annuity cost", size=11)
+    label(f, 104 + w / 2, top9 - 10, "$900k", size=12)
+    x0, x1 = 172, 330
+    baseline(f, 18, x1 + 4, y)
     h = 52_000 * s
     for k in range(1, 31):
-        payment(f, x0 + (x1 - x0) * (k - 0.5) / 30, y, h, width=3.6)
-    f.arrow(114, y - 60, x0 + 4, y - 60, colour=INK, width=2.5)
-    f.line(x0 + 4, y - 60, x0 + 4, y - h - 6, cls="", stroke=INK, stroke_width="2")
+        payment(f, x0 + (x1 - x0) * (k - 0.5) / 30, y, h, width=3.2)
+    ya = y - 60
+    f.arrow(142, ya, x0 + 2, ya, colour=INK, width=2.5)
+    f.line(x0 + 2, ya, x0 + 2, y - h - 6, cls="", stroke=INK, stroke_width="2")
+    label(f, (142 + x0) / 2, ya - 8, "buys", size=11)
     for k, t in ((1, "1"), (30, "30")):
         xk = x0 + (x1 - x0) * (k - 0.5) / 30
         f.line(xk, y, xk, y + 6, cls="", stroke=INK, stroke_width="2")
@@ -294,8 +303,6 @@ def structured_settlement():
     label(f, (x0 + x1) / 2 + 12, y - h - 14, "$52k a year", size=12)
     return f
 
-
-# ── government programs ──────────────────────────────────────────────────────
 
 @mass("Agricultural Insurance", "A column of four programs stacked up a rising "
       "loss: AgriInvest's savings at the bottom, then AgriStability, the solid "
@@ -320,8 +327,9 @@ def agricultural_insurance():
 
 
 @mass("Employment Insurance", "Weekly earnings of $700, $1,200 and $2,400 as "
-      "outline bars, the part above the $1,200 maximum hatched, and inside each "
-      "the 55% benefit solid: $385, $660 and $660, replacing 55%, 55% and 27.5%")
+      "outline bars (earnings), the part above the $1,200 maximum hatched, and inside "
+      "each the 55% benefit solid: $385, $660 and $660, each with the share it "
+      "replaces under it, 55%, 55% and 27.5%")
 def employment_insurance():
     f = vcard()
     base, s, w = 346, 236 / 2400, 64
@@ -338,10 +346,16 @@ def employment_insurance():
                    stroke_width="2")
         b = 0.55 * insured
         f.rect(x, base - b * s, w, b * s, fill=INK)
-        label(f, x + w / 2, base - b * s / 2 + 6, f"{b:.0f}", on_ink=True, size=12)
+        # the benefit and, under it, the share of earnings it replaces
+        yb = base - b * s / 2
+        if i == 1:
+            # the middle worker names the two parts of a bar
+            label(f, x + w / 2, base - (insured + b) * s / 2 + 5, "earnings", size=11)
+            label(f, x + w / 2, yb - 13, "benefit", on_ink=True, size=11)
+            yb += 8
+        label(f, x + w / 2, yb - 1, f"{b:.0f}", on_ink=True, size=12)
+        label(f, x + w / 2, yb + 15, rate, on_ink=True, size=11, bold=False)
         label(f, x + w / 2, base + 24, f"${earn:,}", size=11, bold=False)
-        top = earn * s
-        label(f, x + w / 2, base - top - 10, rate, size=13)
     _dash(f, 30, 330, base - cap * s)
     label(f, 36, base - cap * s - 8, "max", anchor="start", size=11)
     baseline(f, 30, 330, base)
@@ -349,7 +363,7 @@ def employment_insurance():
 
 
 @mass("Flood Insurance", "A riverbank in cross-section stepping down to the solid "
-      "river, two flood levels dashed: homes high on the bank above both are "
+      "river, two flood levels dashed, a rare flood above and a frequent one below: homes high on the bank above both are "
       "insurable, one between the levels is priced high, and one at the water's "
       "edge, crossed out, is not")
 def flood_insurance():
@@ -367,12 +381,15 @@ def flood_insurance():
     for x in (44, 88):
         house(f, x, 168 - s / 2 - 1, s)
     label(f, 66, 128, "insurable", size=12)
-    for xh, base_y, name, crossed in ((193, 268, "priced high", False),
-                                      (265, 322, "uninsurable", True)):
+    for xh, base_y, crossed in ((193, 268, False), (265, 322, True)):
         house(f, xh, base_y - s / 2 - 1, s, solid=False)
         if crossed:
             _cross(f, xh, base_y - s / 2, 16)
-        label(f, xh - 30, base_y - 6, name, anchor="end", size=12)
+    label(f, 214, 242, "priced high", anchor="start", size=12)
+    label(f, 235, 316, "uninsurable", anchor="end", size=12)
+    # which flood each line is: the higher water comes more rarely
+    label(f, 338, lv1 - 8, "rare flood", anchor="end", size=12)
+    label(f, 338, lv2 - 8, "frequent flood", anchor="end", size=12)
     return f
 
 

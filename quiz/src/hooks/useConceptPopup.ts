@@ -7,9 +7,11 @@ import {
   focusPage as focusStackPage,
   openStack,
   pushPage as pushStackPage,
+  replacePage as replaceStackPage,
   type PageStack,
   type StackPageRef,
 } from '@/lib/pageStack'
+import { readerRef } from '@/lib/readerRef'
 
 // An ordered list of concept/resource refs plus the current index — drives
 // the popup's prev/next footer and keyboard arrows.
@@ -117,6 +119,8 @@ interface ConceptPopupState {
   // top of it. Anything opened from that page is dropped first — see pushPage.
   // A document the page offers is opened the same way, as a `PdfPageRef`.
   pushPage: (from: number, ref: StackPageRef) => void
+  // The page at `i` turned out to be `ref` (a reading linked as a concept).
+  replacePage: (i: number, ref: WikiEntryRef) => void
   // Open the stacked page at `i` (tapping its bar).
   focusPage: (i: number) => void
   // Close one stacked page; closing the last one closes the popup.
@@ -136,7 +140,7 @@ interface ConceptPopupState {
 // An empty list (nothing to show) yields an empty stack rather than a hole.
 function stackState(list: WikiEntryRef[], index: number): { pages: StackPageRef[]; pageIndex: number } {
   const ref = list[index]
-  const stack: PageStack = ref ? openStack(ref) : { pages: [], index: 0 }
+  const stack: PageStack = ref ? openStack(readerRef(ref)) : { pages: [], index: 0 }
   return { pages: stack.pages, pageIndex: stack.index }
 }
 
@@ -293,7 +297,12 @@ export const useConceptPopup = create<ConceptPopupState>((set, get) => ({
   pushPage: (from, ref) => {
     const { pages, pageIndex } = get()
     if (!pages.length) return
-    const next = pushStackPage({ pages, index: pageIndex }, from, ref)
+    const next = pushStackPage({ pages, index: pageIndex }, from, ref.kind === 'pdf' ? ref : readerRef(ref))
+    set({ pages: next.pages, pageIndex: next.index })
+  },
+  replacePage: (i, ref) => {
+    const { pages, pageIndex } = get()
+    const next = replaceStackPage({ pages, index: pageIndex }, i, ref)
     set({ pages: next.pages, pageIndex: next.index })
   },
   focusPage: i => {
@@ -332,18 +341,25 @@ export const useConceptPopup = create<ConceptPopupState>((set, get) => ({
  * the pane above an overlay the tap came from.
  */
 export function openConceptOverlay(names: string[], index = 0, options: { raised?: boolean } = {}): void {
-  if (names.length === 0) return
+  openPagesOverlay(names.map(name => ({ kind: 'concept' as const, name })), index, options)
+}
+
+/**
+ * `openConceptOverlay` for any vault page — a resource page as well as a
+ * concept (`pathToEntryRef` turns a vault path into one).
+ */
+export function openPagesOverlay(refs: WikiEntryRef[], index = 0, options: { raised?: boolean } = {}): void {
+  if (refs.length === 0) return
   const state = useConceptPopup.getState()
-  // The reader is already open: the concept stacks on the page being read,
+  // The reader is already open: the page stacks on the page being read,
   // like a link followed there, so closing it returns to that page.
   if (state.open) {
-    const name = names[Math.max(0, Math.min(index, names.length - 1))]
-    state.pushPage(state.pageIndex, { kind: 'concept', name })
+    state.pushPage(state.pageIndex, refs[Math.max(0, Math.min(index, refs.length - 1))])
     if (options.raised) useConceptPopup.setState({ raised: true })
     return
   }
   state.openAt(
-    names.map(name => ({ kind: 'concept' as const, name })),
+    refs,
     index,
     null,
     null,

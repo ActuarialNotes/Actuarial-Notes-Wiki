@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-04
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c5a02ea12d7cd4caa9c5fd68954ed6cef2d929d7666c8026514ac4bfeeccbd2f
+  content_hash: sha256:378055c9b75564c49121e11910044b79061a0336ce36c85a5289e404a9e836c0
   sources:
     - "Wickham & Grolemund, R for Data Science (1st ed., online), Ch.12 'Tidy data' §12.2 (three rules), §12.3 pivot_longer, §12.4.1 separate, sha256:11cbff74baa595633b2d8bf8b99f41605a1c7c67e30887714e6e3873901e93af — https://r4ds.had.co.nz/tidy-data.html"
     - "Wickham, 'Tidy Data', Journal of Statistical Software 59(10), Aug 2014, §2.2-2.3 pp.3-4, §3 p.5, §3.1-3.5 pp.5-12, §4.1 p.13, §4.3 p.14, sha256:cf1034a2675caff9d9d5bdefa80b351b3ceb8a33649799ac3966b02729a571c6 — https://www.jstatsoft.org/index.php/jss/article/view/v059i10/772"
@@ -30,7 +30,7 @@ Python's pandas uses the same idea: a `DataFrame` with one row per observation. 
 
 ## The unit of observation
 
-Choosing the unit of observation is the first modelling decision. In a rating model a row is usually one policy, vehicle or policy-term. A frequency model is fit at the policy (or policy-term) level, so claim-level data must be **aggregated** — claims counted and losses summed by policy — and then **joined** to the policy data. A left join keeps the policies with no claims.
+Choosing the unit of observation is the first modelling decision. In a rating model a row is usually one policy, vehicle or policy-term. A frequency model is fit at the policy (or policy-term) level, so claim-level data must be **aggregated** (claims counted and losses summed by policy) and then **joined** to the policy data. A left join keeps the policies with no claims.
 
 > [!example]- What tidy table does a frequency and severity model need from these two tables? {Example}
 > A policy table has three policies, P1, P2 and P3, each with $1.0$ car-year. A claim table has four claims:

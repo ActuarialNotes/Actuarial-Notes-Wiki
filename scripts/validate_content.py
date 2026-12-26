@@ -84,13 +84,57 @@ EXAM_LABEL_BY_DIR = {
     "exam-5": "Exam 5",
     "exam-6c": "Exam 6C",
     "exam-6u": "Exam 6U",
+    "exam-6i": "Exam 6I",
+    "exam-pcpa": "Exam PCPA",
     "exam-7": "Exam 7",
     "exam-8": "Exam 8",
     "exam-9": "Exam 9",
+    # The SOA's fellowship courses, from its curated past exam items (scripts/fsa_extract.py).
+    "exam-cfe-101": "Exam CFE-101",
+    "exam-cfe-201": "Exam CFE-201",
+    "exam-cp-311": "Exam CP-311",
+    "exam-cp-312": "Exam CP-312",
+    "exam-cp-321": "Exam CP-321",
+    "exam-cp-341": "Exam CP-341",
+    "exam-cp-351": "Exam CP-351",
+    "exam-gh-101": "Exam GH-101",
+    "exam-gh-201c": "Exam GH-201C",
+    "exam-gh-201u": "Exam GH-201U",
+    "exam-gh-301": "Exam GH-301",
+    "exam-gi-101": "Exam GI-101",
+    "exam-gi-201": "Exam GI-201",
+    "exam-gi-301": "Exam GI-301",
+    "exam-gi-302": "Exam GI-302",
+    "exam-ila-101": "Exam ILA-101",
+    "exam-ila-201i": "Exam ILA-201I",
+    "exam-ila-201u": "Exam ILA-201U",
+    "exam-inv-101": "Exam INV-101",
+    "exam-inv-201": "Exam INV-201",
+    "exam-ret-101": "Exam RET-101",
+    "exam-ret-201": "Exam RET-201",
+    "exam-ret-301": "Exam RET-301",
+    # The CIA's exams, from its papers with sample solutions (scripts/cia_extract.py).
+    "exam-f1pc": "Exam F1PC",
+    "exam-f2pc": "Exam F2PC",
+    "exam-f3pc": "Exam F3PC",
+    "exam-f1fie": "Exam F1FIE",
+    "exam-f2fie": "Exam F2FIE",
+    "exam-f3fie": "Exam F3FIE",
+    "exam-f1gb": "Exam F1GB",
+    "exam-f2gb": "Exam F2GB",
+    "exam-f3gb": "Exam F3GB",
+    "exam-f1ila": "Exam F1ILA",
+    "exam-f2ila": "Exam F2ILA",
+    "exam-f3ila": "Exam F3ILA",
+    "exam-f1ret": "Exam F1RET",
+    "exam-f2ret": "Exam F2RET",
+    "exam-f3ret": "Exam F3RET",
+    "exam-acia-capstone": "Exam ACIA-CAPSTONE",
 }
 # Banks whose concept pages are not fully authored yet: an orphan wiki_link there
 # is a warning, not an error, so their questions can link ahead of page creation.
-ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-6u", "exam-7", "exam-8", "exam-9"}
+ORPHAN_WARN_ONLY = {"exam-5", "exam-6c", "exam-6u", "exam-6i", "exam-7", "exam-8", "exam-9"}
+ORPHAN_WARN_ONLY |= {d for d, label in EXAM_LABEL_BY_DIR.items() if re.match(r"Exam (?:(?:CFE|CP|GH|GI|ILA|INV|RET|ACIA)-|F[123])", label)}
 
 OPTION_RE = re.compile(r"^- ([A-E])\)\s+.+", re.MULTILINE)
 # A fill-in blank, and the math and code a blank may not sit in (quiz/src/lib/fillBlanks.ts).

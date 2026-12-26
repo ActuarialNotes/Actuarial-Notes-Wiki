@@ -9,7 +9,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b97b4a71a6831d80882578eeb8762c3ab905810ac7836f292a7675af5f25bb7f
+  content_hash: sha256:e093b03f4f075c906921eefe5a583a68d1081934126d3c05555c569f98b9fa17
   sources: []
   open_findings: 0
   open_critical: 0
@@ -164,7 +164,7 @@ verification:
 > 3. Describe the role conferred to [[Actuary|actuaries]] by the [[Criminal Code]] of Canada in calculating the [[Criminal Rate of Interest|criminal rate of interest]].
 > 4. Describe and distinguish the roles and responsibilities of a [[Fact Witness|fact witness]], an [[Expert Witness|expert witness]], and a provider of [[Litigation Advice|litigation advice]].
 > 5. Describe the context provided by the common law, legislation, and the rules of civil procedure on [[Actuarial Evidence|actuarial evidence]] practice.
-> 6. Describe the role of [[CIA Rules of Professional Conduct]] and [[Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the professionalism of actuarial evidence practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
+> 6. Describe the role of [[CIA Rules of Professional Conduct]] and [[Standards of Practice]] (Part 1000, general, and Part 4000, actuarial evidence) in guiding the [[Professionalism|professionalism]] of actuarial evidence practice. Show awareness of the importance of professionalism for actuaries whose actuarial evidence practice is incidental to full-time practice in another actuarial practice area, such as insurance or pensions.
 > 7. Describe the functions fulfilled by other professionals in the litigation area, such as [[Life-Care Planner|life-care planners]], vocational experts, accountants, economists, engineers, personal financial planners, business valuators, appraisers, and [[Structured Settlement|structured settlement]] brokers, and how these professionals complement and compete with the function of actuaries in actuarial evidence.
 
 ## Source Material

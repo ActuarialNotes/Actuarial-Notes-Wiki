@@ -38,13 +38,34 @@ This script is the one definition of "everything", so the content plan
 A syllabus concept is a `[[link]]` inside a learning-objective callout, resolved
 by `vault_links.canonical_page` — the same set the coverage report counts.
 
+**The beta bar** (docs/content-plan.md §1.1a) is what an exam needs to leave
+In Development, and it is not a subset of the eight gates:
+
+  B1 covered    every link in the learning objectives lands on a page that isn't a
+                stub, and every numbered objective links a concept or is recorded in
+                `beta_requirements.json` as needing none
+  B2 specific   G3
+  B3 depth      every syllabus concept has `BETA_QUESTIONS` different served questions:
+                a level is a point and a question answered right gives at most one, so
+                Level 3 takes three
+  B4 page       G1
+  B5 bank       the exam has a bank and every served question in it is `verified`
+  B6 critical   no syllabus concept page has an open critical finding
+
+Its seventh part, the app's own setup (quiz builder, pace, Practice Exam shape,
+track), is TypeScript, held by `quiz/src/lib/examSetup.test.ts`.
+
 Usage:
   python3 scripts/publication_readiness.py                 # CAS exams, summary table
   python3 scripts/publication_readiness.py --body all      # every exam
   python3 scripts/publication_readiness.py --exam disc-ia  # one exam, every failing item
   python3 scripts/publication_readiness.py --json out.json
   python3 scripts/publication_readiness.py --check 5-1     # exit 1 unless every gate passes
+  python3 scripts/publication_readiness.py --beta          # every in-development exam against the beta bar
+  python3 scripts/publication_readiness.py --beta 6u       # one exam, every item it still needs
+  python3 scripts/publication_readiness.py --check-beta 6u # exit 1 unless it passes the beta bar
   python3 scripts/publication_readiness.py --hold          # CI: every `ready` exam still holds
+  python3 scripts/publication_readiness.py --hold --base origin/main   # and every promotion passes
 
 `--hold` is the promise kept (docs/content-plan.md, Phase 1). An exam marked
 `ready` has passed every gate once; the structural gates (G2 written, G3
@@ -56,14 +77,22 @@ move with every edit — any edit makes a file `stale` (P4), and the record is
 repaired, not authored, in CI — so they are printed as warnings, the re-check a
 ready exam is now owed. A beta exam below the development → beta bar (G2, G3,
 G6) is a warning too: it is the worklist, not a regression.
+
+The beta bar is held the same way. An exam that was in development at `--base` and
+isn't now must pass all of it. After that, B1 to B3 and B6 are errors if a PR breaks
+them and B4 and B5 are warnings. The exams promoted before the bar existed
+(`before_the_bar` in `beta_requirements.json`) keep their status: what they lack is
+counted in one line, never failed.
 """
 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -78,6 +107,7 @@ import verify_lib as V  # noqa: E402
 
 REPO_ROOT = Path(VL.REPO_ROOT)
 STUB_WORDS = 100        # find_concept_gaps.STUB_WORDS
+BETA_QUESTIONS = 3      # B3: points to Level 3, at one a question (quiz/src/lib/masteryCredit.ts)
 MAX_ITEMS = 2           # G3: more renamed links than this to one concept page is a catch-all
 
 GATES = ("page", "written", "specific", "checked", "sources", "questions", "bank", "answerable")
@@ -93,6 +123,18 @@ GATE_LABELS = {
     "questions": "G6 every concept has a question",
     "bank": "G7 bank verified",
     "answerable": "G8 every question answerable from its pages",
+}
+
+BETA_BAR = ("covered", "specific", "depth", "page", "bank", "critical")
+# An edit makes a page or question stale by design, so these two only warn once an exam is beta.
+BETA_FACT_CHECK = ("page", "bank")
+BETA_LABELS = {
+    "covered": "B1 concepts covered",
+    "specific": "B2 links specific",
+    "depth": f"B3 {BETA_QUESTIONS} questions a concept",
+    "page": "B4 page verified",
+    "bank": "B5 every served question verified",
+    "critical": "B6 no open critical finding on a concept page",
 }
 
 
@@ -196,6 +238,21 @@ def unresolved_links(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) ->
     return missing
 
 
+def unpointed_links(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> dict[str, str]:
+    """Objective links that only the alias table resolves, with the page each should name.
+    The app fetches `Concepts/<link target>.md` and reads no table, so such a link opens nothing."""
+    out: dict[str, str] = {}
+    for s in SL.parse_exam_page(str(page)).sections:
+        for line in s.lines:
+            for link in VL.iter_links(line):
+                if vault.resolve(link.target)[0] != "missing":
+                    continue
+                name = VL.canonical_page(VL.link_basename(link.target), vault, wiki_id, tables)
+                if name:
+                    out[link.target] = name
+    return out
+
+
 def objective_lines(page: Path, vault: VL.Vault, wiki_id: str, tables: dict) -> list[tuple[str, str, list[str], set[str]]]:
     """(section title, the objective line's text, the concept pages it links, those linked under
     another name) per numbered line."""
@@ -254,6 +311,41 @@ def served_bank(bank: str | None) -> tuple[Counter, list[str]]:
             continue
         counts.update(tags)
         paths.append(f"questions/{bank}/{path.name}")
+    return counts, paths
+
+
+def bank_label(exam: dict) -> str:
+    """The label an exam's questions carry in `exam:`; an exam with no bank yet goes by its id."""
+    for path in sorted((REPO_ROOT / "questions" / exam["bank"]).glob("*.md")) if exam.get("bank") else []:
+        if m := re.search(r'^exam:\s*"?([^"\n]+)', path.read_text(encoding="utf-8"), re.M):
+            return m.group(1).strip()
+    return f"Exam {exam['exam_id']}"
+
+
+@functools.cache
+def question_paths() -> dict[str, Path]:
+    """Every question's file by its `id:`, which an older file's name doesn't always repeat."""
+    out: dict[str, Path] = {}
+    for path in sorted((REPO_ROOT / "questions").glob("*/*.md")):
+        with path.open(encoding="utf-8") as f:
+            head = f.read(400)
+        if m := re.search(r'^id:\s*"?([^"\n]+)', head, re.M):
+            out[m.group(1).strip()] = path
+    return out
+
+
+def shared_bank(exam: dict) -> tuple[Counter, list[str]]:
+    """What other exams' questions add to this one (scripts/shared_questions.json, D54):
+    concept counts, and the paths of the questions served."""
+    entries = json.loads((REPO_ROOT / "scripts/shared_questions.json").read_text(encoding="utf-8"))["exams"].get(bank_label(exam), {})
+    counts: Counter = Counter()
+    paths: list[str] = []
+    for qid, entry in entries.items():
+        path = question_paths().get(qid)
+        if path is None or COV.question_concepts(path) is None:
+            continue
+        counts.update({c.lower() for c in entry["concepts"]})
+        paths.append(str(path.relative_to(REPO_ROOT)))
     return counts, paths
 
 
@@ -317,6 +409,136 @@ def assess(exam: dict, vault: VL.Vault, tables: dict) -> dict:
         "failing": failing,
         "ready": not any(failing.values()),
     }
+
+
+def unlinked_objectives(page: Path, needs_none: list[str]) -> list[str]:
+    """Numbered objectives with no link in their words, sub-items or *Key concepts:* line, less
+    those recorded as needing no concept."""
+    recorded = set(needs_none)
+    return [text for s in SL.parse_exam_page(str(page)).sections for o in s.objectives
+            if not any(list(VL.iter_links(l)) for l in o.all_lines())
+            and (text := o.text.strip()) not in recorded]
+
+
+def open_critical(rel: str) -> int:
+    block = V.parse_verification((REPO_ROOT / rel).read_text(encoding="utf-8")) or {}
+    return int(block.get("open_critical") or 0)
+
+
+def assess_beta(exam: dict, vault: VL.Vault, tables: dict, record: dict) -> dict:
+    """What an exam still needs under the beta bar, item by item."""
+    page, wiki_id = REPO_ROOT / exam["page"], exam["wiki_id"]
+    concepts = syllabus_concepts(page, vault, wiki_id, tables)
+    rel = {c: vault.by_name[c] for c in concepts}
+    stubs = {name: "no page" for name in unresolved_links(page, vault, wiki_id, tables)}
+    stubs.update({c: why for c in concepts if (why := stub_reason(rel[c]))})
+    stubs.update({t: f"link not pointed at its page, {n}" for t, n in unpointed_links(page, vault, wiki_id, tables).items()})
+    unlinked = unlinked_objectives(page, record["needs_no_concept"].get(wiki_id, []))
+
+    renamed_on: dict[str, list[str]] = defaultdict(list)
+    for _, text, _, aliased in objective_lines(page, vault, wiki_id, tables):
+        for n in aliased:
+            renamed_on[n].append(text)
+    catch_alls = {c: ts for c, ts in renamed_on.items() if len(ts) > MAX_ITEMS}
+
+    counts, bank_paths = served_bank(exam.get("bank"))
+    lent, lent_paths = shared_bank(exam)
+    counts, bank_paths = counts + lent, bank_paths + lent_paths
+    # A concept with no page yet has no questions either; it is B1's until it is written.
+    short = {c: counts[c.lower()] for c in concepts if counts[c.lower()] < BETA_QUESTIONS}
+    bank_status = Counter(status_of(p) for p in bank_paths)
+    critical = {c: n for c in concepts if (n := open_critical(rel[c]))}
+    page_status = status_of(exam["page"])
+    failing = {
+        "covered": bool(stubs or unlinked),
+        "specific": bool(catch_alls),
+        "depth": bool(short),
+        "page": page_status != "verified",
+        "bank": bank_status["verified"] < len(bank_paths) or not bank_paths,
+        "critical": bool(critical),
+    }
+    return {
+        "exam": exam["page"][:-3], "wiki_id": wiki_id, "status": exam["status"],
+        "concepts": len(concepts), "stubs": stubs, "unlinked": unlinked, "catch_alls": catch_alls,
+        "short": short, "questions_needed": sum(BETA_QUESTIONS - n for n in short.values()),
+        "bank_served": len(bank_paths), "bank_status": dict(bank_status),
+        "page_status": page_status, "critical": critical,
+        "failing": failing, "passes": not any(failing.values()),
+    }
+
+
+def beta_table(results: list[dict]) -> str:
+    rows = [
+        "| Exam | Missing / stub pages | Unlinked objectives | Catch-alls | Concepts | Short of "
+        f"{BETA_QUESTIONS} questions | Bank verified | Page | Passed |",
+        "|---|---:|---:|---:|---:|---:|---|---|---:|",
+    ]
+    for r in results:
+        bank = f"{r['bank_status'].get('verified', 0)} / {r['bank_served']}" if r["bank_served"] else "no bank"
+        rows.append(f"| {r['exam']} | {len(r['stubs'])} | {len(r['unlinked'])} | {len(r['catch_alls'])} "
+                    f"| {r['concepts']} | {len(r['short'])} | {bank} | {r['page_status']} "
+                    f"| {sum(not v for v in r['failing'].values())} / {len(BETA_BAR)} |")
+    return "\n".join(rows)
+
+
+def beta_detail(r: dict) -> str:
+    out = [f"# {r['exam']} — {r['status']}, against the beta bar", ""]
+    out += [f"- [{' ' if r['failing'][g] else 'x'}] {BETA_LABELS[g]}" for g in BETA_BAR]
+    out.append("")
+    if r["stubs"]:
+        out += [f"## B1 missing pages and stubs ({len(r['stubs'])})",
+                *[f"- {c} ({why})" for c, why in r["stubs"].items()], ""]
+    if r["unlinked"]:
+        out += [f"## B1 objectives that link no concept ({len(r['unlinked'])})", *[f"- {t}" for t in r["unlinked"]], ""]
+    if r["catch_alls"]:
+        out.append("## B2 catch-all links")
+        for c, ts in sorted(r["catch_alls"].items(), key=lambda kv: -len(kv[1])):
+            out += [f"- **{c}**, renamed, on {len(ts)} objective lines:", *[f"    - {t}" for t in ts]]
+        out.append("")
+    if r["failing"]["depth"]:
+        out += [f"## B3 concepts short of {BETA_QUESTIONS} questions ({len(r['short'])}, {r['questions_needed']} to add)",
+                *[f"- {c}: {n}" for c, n in sorted(r["short"].items(), key=lambda kv: (kv[1], kv[0]))], ""]
+    if r["failing"]["page"]:
+        out += ["## B4 page", f"- {r['page_status']}", ""]
+    if r["failing"]["bank"]:
+        out += ["## B5 bank", *([f"- {s}: {n}" for s, n in sorted(r["bank_status"].items())] or ["- no bank"]), ""]
+    if r["critical"]:
+        out += ["## B6 open critical findings", *[f"- {c}: {n}" for c, n in r["critical"].items()], ""]
+    return "\n".join(out)
+
+
+def load_beta_record() -> dict:
+    return json.loads((REPO_ROOT / "scripts/beta_requirements.json").read_text(encoding="utf-8"))
+
+
+def promoted_since(base: str, catalog: list[dict]) -> set[str]:
+    """The wiki ids of exams in development in `base`'s catalogue (or not in it) and not now."""
+    shown = subprocess.run(["git", "show", f"{base}:scripts/exam_catalog.json"], cwd=REPO_ROOT,
+                           capture_output=True, text=True, check=True).stdout
+    before = {e["wiki_id"]: e["status"] for e in json.loads(shown)["exams"]}
+    return {e["wiki_id"] for e in catalog
+            if e["status"] != "development" and before.get(e["wiki_id"], "development") == "development"}
+
+
+def hold_beta(results: list[dict], promoted: set[str], before_the_bar: set[str]) -> tuple[list[str], list[str]]:
+    """Errors and warnings from the beta bar, for `--hold`."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    for r in results:
+        if r["status"] == "development":
+            continue
+        failing = [g for g in BETA_BAR if r["failing"][g]]
+        more = f"(--beta {r['wiki_id']} lists the items)"
+        if r["wiki_id"] in promoted:
+            errors += [f"{r['exam']} can't leave development: fails {BETA_LABELS[g]} {more}" for g in failing]
+        elif r["wiki_id"] in before_the_bar:
+            if failing:
+                warnings.append(f"{r['exam']} was promoted before the beta bar and lacks "
+                                f"{', '.join(BETA_LABELS[g] for g in failing)} {more}")
+        else:
+            for g in failing:
+                (warnings if g in BETA_FACT_CHECK else errors).append(f"{r['exam']} no longer passes {BETA_LABELS[g]} {more}")
+    return errors, warnings
 
 
 def summary_table(results: list[dict]) -> str:
@@ -402,6 +624,11 @@ def main() -> int:
     ap.add_argument("--json", metavar="PATH", help="write the full assessment as JSON")
     ap.add_argument("--hold", action="store_true",
                     help="exit 1 if a ready exam fails a structural gate (G2, G3, G6); warn on the rest")
+    ap.add_argument("--base", metavar="REF",
+                    help="with --hold: an exam in development at this git ref and not now must pass the beta bar")
+    ap.add_argument("--beta", metavar="EXAM", nargs="?", const="all",
+                    help="the beta bar: one exam's list, or a table of every in-development exam")
+    ap.add_argument("--check-beta", metavar="EXAM", help="exit 1 unless EXAM passes the beta bar")
     ap.add_argument("--syllabus-concepts", action="store_true",
                     help="print each exam page's syllabus concepts, the set G6 reads, as JSON: the name "
                          "each is linked under and the concept page it lands on "
@@ -413,6 +640,23 @@ def main() -> int:
         print(json.dumps({e["page"]: dict(syllabus_links(REPO_ROOT / e["page"], vault, e["wiki_id"], tables))
                           for e in catalog if (REPO_ROOT / e["page"]).exists()}, indent=1))
         return 0
+    record = load_beta_record()
+    beta_key = args.check_beta or args.beta
+    if beta_key == "all" and not args.check_beta:
+        results = [assess_beta(e, vault, tables, record) for e in catalog
+                   if e["status"] == "development" and (REPO_ROOT / e["page"]).exists()]
+        print(beta_table(sorted(results, key=lambda r: (len(r["stubs"]), r["questions_needed"]))))
+        if args.json:
+            Path(args.json).write_text(json.dumps(results, indent=1), encoding="utf-8")
+        return 0
+    if beta_key:
+        exam = VL.exam_for_id(beta_key, catalog)
+        if not exam:
+            print(f"no exam {beta_key!r} in scripts/exam_catalog.json", file=sys.stderr)
+            return 2
+        r = assess_beta(exam, vault, tables, record)
+        print(beta_detail(r))
+        return 1 if args.check_beta and not r["passes"] else 0
     key = args.exam or args.check
     if key:
         exam = VL.exam_for_id(key, catalog)
@@ -426,6 +670,11 @@ def main() -> int:
     if args.hold:
         results = [assess(e, vault, tables) for e in catalog if (REPO_ROOT / e["page"]).exists()]
         errors, warnings = hold(results)
+        beta = [assess_beta(e, vault, tables, record) for e in catalog
+                if e["status"] != "development" and (REPO_ROOT / e["page"]).exists()]
+        promoted = promoted_since(args.base, catalog) if args.base else set()
+        beta_errors, beta_warnings = hold_beta(beta, promoted, set(record["before_the_bar"]))
+        errors, warnings = errors + beta_errors, warnings + beta_warnings
         for w in warnings:
             print(f"warning: {w}")
         for e in errors:

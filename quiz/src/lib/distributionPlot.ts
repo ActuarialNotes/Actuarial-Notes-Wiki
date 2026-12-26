@@ -240,3 +240,14 @@ export function formatStat(value: number, opts: { integer?: boolean } = {}): str
   if (abs >= 0.01) return value.toFixed(3)
   return value.toExponential(2)
 }
+
+/**
+ * Is a slider value a detent: a 1, 2 or 5 times a power of ten (0.5, 1, 2,
+ * 5, 10, 20…)? A parameter landing on one clicks, like a slide rule's notch
+ * (`sliderDetent`); the values between stay silent so a drag isn't a rattle.
+ */
+export function isSliderDetent(value: number): boolean {
+  if (!Number.isFinite(value) || value <= 0) return false
+  const mantissa = value / Math.pow(10, Math.floor(Math.log10(value) + 1e-9))
+  return [1, 2, 5, 10].some(m => Math.abs(mantissa - m) < 1e-6)
+}

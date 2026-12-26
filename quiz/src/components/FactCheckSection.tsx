@@ -28,6 +28,8 @@ interface FactCheckSectionProps {
   icon: ReactNode
   /** The tile's tint, on the feature's one palette. */
   tone: FactCheckTone
+  /** The icon is a round mark of its own (`CheckMark`): drawn bare, with no tile behind it. */
+  bare?: boolean
   detail?: string | null
   defaultOpen?: boolean
   children: ReactNode
@@ -38,6 +40,7 @@ export function FactCheckSection({
   count,
   icon,
   tone,
+  bare = false,
   detail,
   defaultOpen = false,
   children,
@@ -52,12 +55,12 @@ export function FactCheckSection({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          data-sound="tap"
+          data-sound="click"
           className="flex w-full items-center gap-3 px-3.5 py-3 text-left text-[15px] font-normal transition-colors hover:bg-foreground/10 focus-visible:bg-foreground/10 focus-visible:outline-none"
         >
           <span
-            className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-md [&>svg]:h-3.5 [&>svg]:w-3.5',
-              FACT_CHECK_TONE_CLASSES[tone])}
+            className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+              bare ? '[&>svg]:h-6 [&>svg]:w-6' : cn('[&>svg]:h-3.5 [&>svg]:w-3.5', FACT_CHECK_TONE_CLASSES[tone]))}
           >
             {icon}
           </span>

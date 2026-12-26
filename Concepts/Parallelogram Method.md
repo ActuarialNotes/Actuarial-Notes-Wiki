@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bee312384d226e7637ce5b18042f94bf0b4ebdf2853e2cb159c3a45cb6e21d57
+  content_hash: sha256:1d1c5222a8dae5c0c19de1ab14c6f40613acd318a1fc0c5938d525064457865f
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 73-80 (PDF pp. 85-92), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -37,13 +37,16 @@ A calendar year is a unit square: time across, fraction of the policy term earne
 
 - $p$ is the fraction of the year elapsed when the change takes effect.
 
-> [!example]- Annual policies are written uniformly. Rates changed $+5\%$ on $7/1/2010$, $+10\%$ on $1/1/2011$ and $-1\%$ on $4/1/2012$, each for policies written on or after the date. What are the on-level factors for Calendar Years 2010, 2011 and 2012? {Example}
-> - The indices are $1.0000$, $1.0500$, $1.0500 \times 1.10 = 1.1550$ and $1.1550 \times 0.99 = 1.14345$, the current index.
-> - In 2010, the $7/1$ change earns $\tfrac{1}{2}(0.5)^2 = 0.125$, so the average index is $0.875(1.0000) + 0.125(1.0500) = 1.00625$.
-> - In 2011, policies written before $7/1/2010$ still earn $0.125$ and the $1/1/2011$ group earns $\tfrac{1}{2}(1.0)^2 = 0.500$, leaving $0.375$ for the $1.0500$ group.
-> - The 2011 average index is $0.125(1.0000) + 0.375(1.0500) + 0.500(1.1550) = 1.09625$.
-> - In 2012, the $4/1$ change earns $\tfrac{1}{2}(0.75)^2 = 0.28125$, so the average index is $0.71875(1.1550) + 0.28125(1.14345) = 1.15175$.
-> - The on-level factors are $1.14345/1.00625 = 1.1363$, $1.14345/1.09625 = 1.0431$ and $1.14345/1.15175 = 0.9928$.
+> [!example]- What are the on-level factors for Calendar Years 2010, 2011 and 2012? {Example}
+> Annual policies are written uniformly. Rates changed $+5\%$ on $7/1/2010$, $+10\%$ on $1/1/2011$ and $-1\%$ on $4/1/2012$, each for policies written on or after the date.
+>
+> > [!answer]-
+> > - The indices are $1.0000$, $1.0500$, $1.0500 \times 1.10 = 1.1550$ and $1.1550 \times 0.99 = 1.14345$, the current index.
+> > - In 2010, the $7/1$ change earns $\tfrac{1}{2}(0.5)^2 = 0.125$, so the average index is $0.875(1.0000) + 0.125(1.0500) = 1.00625$.
+> > - In 2011, policies written before $7/1/2010$ still earn $0.125$ and the $1/1/2011$ group earns $\tfrac{1}{2}(1.0)^2 = 0.500$, leaving $0.375$ for the $1.0500$ group.
+> > - The 2011 average index is $0.125(1.0000) + 0.375(1.0500) + 0.500(1.1550) = 1.09625$.
+> > - In 2012, the $4/1$ change earns $\tfrac{1}{2}(0.75)^2 = 0.28125$, so the average index is $0.71875(1.1550) + 0.28125(1.14345) = 1.15175$.
+> > - The on-level factors are $1.14345/1.00625 = 1.1363$, $1.14345/1.09625 = 1.0431$ and $1.14345/1.15175 = 0.9928$.
 
 ## Policy year premium
 
@@ -59,12 +62,15 @@ Policy-year and written premium are grouped by write date, so the rate level bou
 
 With a six-month term the diagonal is steeper, and a change is fully earned six months after it takes effect. Six-month policies take on a change faster, so they need a smaller adjustment.
 
-> [!example]- A personal auto book writes six-month policies uniformly. Rates rose 10% for policies written on or after $4/1/2024$, with no other change. What is the Calendar Year 2024 on-level factor? {Example}
-> - With a six-month term the diagonal runs from $4/1$ at the bottom of the square to $10/1$ at the top.
-> - The region to its right is a trapezoid with bases $0.75$ and $0.25$ and height 1, so the new level earns $\tfrac{1}{2}(0.75 + 0.25) = 0.50$.
-> - The average index is $0.50(1.00) + 0.50(1.10) = 1.050$.
-> - The on-level factor is $1.10/1.050 = 1.0476$.
-> - CY 2025 needs none at all, since every policy written before $4/1/2024$ expired by $10/1/2024$.
+> [!example]- What is the Calendar Year 2024 on-level factor? {Example}
+> A personal auto book writes six-month policies uniformly. Rates rose 10% for policies written on or after $4/1/2024$, with no other change.
+>
+> > [!answer]-
+> > - With a six-month term the diagonal runs from $4/1$ at the bottom of the square to $10/1$ at the top.
+> > - The region to its right is a trapezoid with bases $0.75$ and $0.25$ and height 1, so the new level earns $\tfrac{1}{2}(0.75 + 0.25) = 0.50$.
+> > - The average index is $0.50(1.00) + 0.50(1.10) = 1.050$.
+> > - The on-level factor is $1.10/1.050 = 1.0476$.
+> > - CY 2025 needs none at all, since every policy written before $4/1/2024$ expired by $10/1/2024$.
 
 ## Weaknesses of the method
 

@@ -88,6 +88,11 @@ export interface AnalyticsEventMap {
   exam_date_asked: { exam: string; surface: string }
   exam_date_set: { exam: string; surface: string; choice: string; days_away: number }
   exam_date_skipped: { exam: string; surface: string }
+  /**
+   * A sprint played to its end (docs/sprints.md): right of answered, how many
+   * skills it drew from and how many of those are automatic after it.
+   */
+  sprint_finished: { exam: string; clock: boolean; right: number; answered: number; skills: number; automatic: number }
   flashcard_reviewed: { concept: string; kind: string }
   streak_extended: { length: number; longest: number }
   xp_earned: { amount: number; total: number }
@@ -100,6 +105,8 @@ export interface AnalyticsEventMap {
   search_query: { query: string; exam: string; difficulty: string }
   battle_started: { format: string; matched: boolean; exam?: string; rounds?: number }
   project_started: { project: string; mode: string; language: string }
+  /** An exam's formula sheet opened as a PDF (docs/formula-sheet.md). */
+  formula_sheet_pdf_opened: { exam: string; show: string; length: string; formulas: number }
   /**
    * Two concepts dropped together on a Concept Craft board (docs/concept-craft.md).
    * `outcome` is what the drop did — `new` (a connection found), `known` (one
@@ -113,6 +120,13 @@ export interface AnalyticsEventMap {
   /** A Concept Craft medal won — its share of the board's score in its share of the pairs. */
   craft_medal_won: { medal: string; connections: number; concepts: number }
   upgrade_clicked: Record<string, never>
+  /**
+   * The preview of Today's Study Plan drawn on Today for a reader without Pro
+   * whose exam is close (lib/planPreview.ts), once per exam per page load;
+   * `plan_preview_clicked` is its way to Upgrade. `days_left` is to the exam.
+   */
+  plan_preview_shown: { exam: string; days_left: number }
+  plan_preview_clicked: { exam: string; days_left: number }
   /** A Store product's link to its seller — the Store sells nothing itself (docs/store.md). */
   store_outbound_clicked: { product: string; seller: string; aisle: string }
   login: { method: string }
@@ -567,6 +581,11 @@ export function trackCraftTopicCompleted(params: AnalyticsEventMap['craft_topic_
 /** A Concept Craft medal won (lib/craftMedals.ts). */
 export function trackCraftMedalWon(params: AnalyticsEventMap['craft_medal_won']) {
   track('craft_medal_won', params)
+}
+
+/** An exam's formula sheet is opened as a PDF. */
+export function trackFormulaSheetPdfOpened(params: AnalyticsEventMap['formula_sheet_pdf_opened']) {
+  track('formula_sheet_pdf_opened', params)
 }
 
 /** A project attempt is created on the Projects tab (the PCPA simulator). */

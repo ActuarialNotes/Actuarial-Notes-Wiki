@@ -1,0 +1,33 @@
+{
+ "q1b": {
+  "source_sha256": "10d665ef8e3813f73316657a5ecfd0f5d3babc45d1fb017f194ede0561741270",
+  "reviewed": false,
+  "errors": [
+   "The answer assumes that workers' compensation pays 90% of salary but uses \\$1,500, which is 75% of the \\$2,000 lost. At 90% it pays \\$1,800, the employer pays \\$200 and the public total is \\$28,500."
+  ]
+ },
+ "q7a": {
+  "source_sha256": "2070e27ba554e0aed3af39cd7734a5d8fd77846bc71dc2c0ca6ee3dfc4a388d7",
+  "reviewed": false,
+  "errors": [
+   "RCMP members, First Nations and Inuit are not excluded from provincial plans. The *Canada Health Act* (section 2) excludes members of the Canadian Forces, federal inmates and new residents still in a waiting period."
+  ]
+ },
+ "q10d": {
+  "source_sha256": "7af8a7d1e9cde89ddbec01c1ba1b74eef848a7d7c1810d0c7c958ecf19740a70",
+  "reviewed": false,
+  "errors": [
+   "Employee 1's plan cost is \\$5,000 (part a), not \\$10,000. It is below the stop-loss threshold, so the conclusion that nothing is recovered still holds.",
+   "Employee 2's plan cost is \\$15,000 once the \\$5,000 out-of-pocket limit is applied (part a), not \\$14,000. The stop-loss coverage pays \\$5,000, not \\$4,000."
+  ]
+ },
+ "q12c": {
+  "source_sha256": "24ac67c155a67e68bb98ea5d83586bd62051e7cfd2d339455be7d75d1cf894a6",
+  "reviewed": false,
+  "errors": [
+   "The fixed amount for 2025 is \\$598.49 a month, not \\$583.32 (Government of Canada, Canada Pension Plan amounts, January to March 2025).",
+   "The retirement pension is multiplied by 75%, not 0.75%. The figures shown do use 75%.",
+   "With the 2025 amount, the benefit is \\$1,348.49 a month, \\$16,181.88 a year and \\$582,547.68 over 36 years, before increases for inflation."
+  ]
+ }
+}

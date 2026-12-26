@@ -1,7 +1,7 @@
 # The Daily Podcast — Today's Study Plan, read aloud
 
 A Pro reader's study plan, as an episode they can play on a commute: today's concepts, each read
-from its page, then a few worth a refresher. It is reached from **Today's Study Plan** on the
+from its page. It is reached from **Today's Study Plan** on the
 Dashboard and from a **Listen** button in the [daily email](daily-plan-email.md), and it keeps
 playing as the reader moves around the app, with controls on a phone's lock screen.
 
@@ -11,27 +11,55 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   free account sees that card locked, as before.
 - **The button**: *Listen to today's plan · 5 concepts · 9 min*. It appears only when there is an
   episode — none of today's concepts recorded yet is no button, not a disabled one.
+- **It reads the concepts on Today's card** (`planSessionEpisode`, from `sessionPlanItems`): the
+  session's Learn and Review rows, in order, and no others. Never the plan itself: the session is
+  kept for the day while the plan can be rebuilt under it, and it can leave out a plan concept or
+  go on past the plan. The email has only the cached plan to go by, so its minutes can differ
+  from the episode it opens.
 - **The player** is a pill in the resume dock (beside the quiz's and Quiz Battle's pills) and,
-  opened, a popup (a sheet on a phone): the exam and the facts the audio can't say (*Day 12 of 56 ·
-  45 days to go · On track*), a scrubber, ±15 s, speed, **Read along**, and one row per chapter —
+  opened, a popup that fills a phone's screen: the exam and the facts the audio can't say (*Day 12
+  of 56 · 45 days to go · On track*), a scrubber, ±15 s and speed, held at the top; under them the
+  **read along**, which is what the player opens on (no button, no second screen); then one row per chapter —
   tap to jump, **Read** to open the concept's page. Concepts on today's plan the episode doesn't
   read (not recorded yet, or past the caps) are listed under *Not in this episode*, each a link.
   **Closing it minimises it**: the X (a chevron), Escape, a tap outside or the sheet pulled down
   fold it back to the pill and the episode plays on. Only **End episode**, at the popup's foot,
   stops it and takes the pill away.
-- **Read along** (`components/podcast/ReadAlong.tsx`, lazy) shows the words of the clip playing —
+- **Read along** (`components/podcast/ReadAlong.tsx`, lazy, the body of the player's popup) shows the words of the clip playing —
   the concept's name, then the lines of its page the voice reads (`briefPieces` /
   `refresherPieces` in `lib/podcastScripts.ts`, the same pieces `briefScript` joins, so the text
   and the audio can't disagree; a bridge's fixed sentence) — drawn as the Listen view draws a
   page (`components/wiki/ListenText.tsx`), with the spoken word marked and kept in view. It moves
-  on with the episode, a paragraph tapped plays from there, and **Read the whole page** opens the
+  on with the episode, a paragraph tapped plays from there, and a chapter's **Read** opens the
   concept in the reader. **Every word is marked when the voice starts it**: the recorder writes
   each clip's word timings beside it (below, "Word timings"), and the read-along reads them
   (`lib/podcastReadAlong.ts`). A clip without them (recorded before they were, or by ElevenLabs)
   falls back to an estimate: the clip's length, less the recorder's pauses, shared among the
   lines and their words by length in characters, which can put a word a second or so off.
+- **The end**: once the last clip has run out, **Take today's quiz** is under the words, in the
+  popup and in focus mode (`components/podcast/TakeQuizButton.tsx`, the store's `ended`), and the
+  play button turns to an outline, so it is the one filled button. It ends the episode and starts
+  the exam's session on Today as Start does; a session already finished shows its finished card.
+  Playing or scrubbing back takes the button away.
+- **Gems** (`lib/podcastGems.ts`): hearing the day's episode to the end pays 20 gems, once a day
+  per exam the reader has added (`claim_podcast_gems`,
+  `supabase/migrations/20261214_podcast_gems.sql`). "Heard" is the seconds of the track that
+  played, each counted once: a skip or a drag of the scrubber hears nothing, and nine tenths of
+  the episode must be heard. The button doesn't mention them (*· 💎 20* beside the
+  minutes read as a price, removed 2026-12-23); once paid the player says so above its controls and the glass beads (`reward`) sound.
 - **The email**: each exam's section gets *🎧 Listen to today's plan · 9 min*, linking to
   `/dashboard?episode=<exam key>` — the Dashboard switches to that exam and opens its episode.
+
+### Focus mode
+
+The popup's **Focus** button (right of the play controls, or F) lays the read-along alone over
+the whole screen in larger type (`components/podcast/PodcastFocus.tsx`), as Flashcards' focus
+mode lays a card: a line of progress, the chapter count, back 15, play and forward 15 and the
+time left at the foot, faded until pointed at or reached by keyboard, and an X at the top. Space
+plays and pauses, the arrows skip 15 seconds, and Esc, F or the X leave it. The popup stays
+mounted under it (`suspended`, so Esc is focus mode's) and the read-along moves across, so
+leaving lands back in the popup where the reader was. The desk lamp's `focusOn` / `focusOff`
+cues play on the way in and out.
 
 ## What an episode says
 
@@ -42,9 +70,9 @@ spoken the way Listen speaks it), with fixed sentences around them.
 | Part | Script (`lib/podcastScripts.ts`) | Typical length |
 |---|---|---|
 | Intro (shared) | `PODCAST_BRIDGES.intro` | 5 s |
-| Each concept on today's plan — a **brief** | the name; the definition paragraph; the first **two** formula boxes; up to three of the opening's bullets or later paragraphs (~110 words); *The idea* card, if any; the first of its *Exam traps* | ~70 s (median 170 words) |
+| Each concept on Today's card — a **brief** | the name; the definition paragraph; the first **two** formula boxes; up to three of the opening's bullets or later paragraphs (~110 words); *The idea* card, if any; the first of its *Exam traps* | ~70 s (median 170 words) |
 | The link to the refreshers (shared) | `PODCAST_BRIDGES.refreshers` | 4 s |
-| Each concept worth a refresher — a **refresher** | the name and the definition paragraph | ~15 s |
+| Each concept, for a plan in review mode — a **refresher** | the name and the definition paragraph | ~15 s |
 | Outro (shared) | `PODCAST_BRIDGES.outro` | 6 s |
 
 Rules the script keeps: the opening ends at the first heading, callout, figure or all-bold line;
@@ -61,7 +89,10 @@ Once the voice can be generated per reader (ElevenLabs, below), a personal intro
 refresher from this index, and adds two things the recorder makes beside them: each concept's
 worked example (`example/<slug>`, `examplePieces`) and a class's seven fixed sentences
 (`CLASS_BRIDGES`, `bridge/class-…`). `sync --kinds brief,refresher,example` limits a run to those
-kinds; `script "<Concept>" --example` prints an example's script.
+kinds; `script "<Concept>" --example` prints an example's script. **The workflow leaves examples
+out** (2026-12-24): `parsePodcastIndex` skips `example/` keys, so the app never saw one and every
+run recorded the same ones again, about 190 MB pruned a day later. To give classes their examples,
+accept the key there, drop `--kinds` from the workflow, and have about 500 MB of storage free.
 
 ## How it is built
 
@@ -84,8 +115,9 @@ Concepts/*.md ──► podcastScripts.ts ──► scripts/podcast-segments.mjs
 | Scripts from a page (pure, tested over the real vault) | `quiz/src/lib/podcastScripts.ts` |
 | Index, episode planning, chapters (pure, tested) | `quiz/src/lib/podcast.ts`, `podcastPlayback.ts` |
 | Script hashes at build time | `virtual:podcast-scripts` (`podcastScriptsPlugin` in `vite.config.ts`) |
-| Today's plan → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
-| The one `<audio>`, Media Session, analytics | `quiz/src/stores/podcastStore.ts` |
+| Today's session → an episode | `quiz/src/hooks/usePodcastEpisode.ts` |
+| The one `<audio>`, Media Session, analytics (and a Community show's episode, `playShow`) | `quiz/src/stores/podcastStore.ts` |
+| The scrubber: a thick bar, a large thumb, the time (and chapter) in a bubble while dragged | `quiz/src/components/podcast/Scrubber.tsx` |
 | Button / player | `quiz/src/components/podcast/PodcastButton.tsx` (in `ReadinessCard`), `PodcastPlayer.tsx` (in `ResumeDock`), both lazy |
 | Read along | `quiz/src/components/podcast/ReadAlong.tsx` (lazy), `quiz/src/lib/podcastReadAlong.ts` (the timing estimate) |
 | Recorder | `quiz/scripts/podcast-segments.mjs` + `podcast_tts_kokoro.py` |

@@ -34,6 +34,12 @@ interface SelfGradeButtonsProps {
  * sample answer. Big targets on purpose: this is tapped once per part on a
  * phone, usually with the sample answer still being read above it.
  */
+const GRADE_SOUND: Record<SelfGrade, string | undefined> = {
+  correct: 'gradeFull',
+  partial: 'gradePartial',
+  incorrect: undefined,
+}
+
 export function SelfGradeButtons({
   value,
   onChange,
@@ -59,6 +65,9 @@ export function SelfGradeButtons({
               type="button"
               onClick={() => onChange(grade)}
               aria-pressed={active}
+              // Full is the answer ringed in red pen, Partial half a tick;
+              // None is a miss, and a miss makes no sound of its own.
+              data-sound={GRADE_SOUND[grade]}
               className={cn(
                 'flex h-16 min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-[18px] border-2 px-1 text-center transition-colors',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',

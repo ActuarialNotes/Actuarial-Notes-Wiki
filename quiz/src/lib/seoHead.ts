@@ -7,7 +7,7 @@
 // app shell needs only these. Imports are relative, like `seo.ts`'s — the vite
 // config pulls both into its own Node graph. See docs/seo.md.
 
-import { examDisplayName, fromSlug, wikiRoute } from './wikiRoutes'
+import { examDisplayName, shortExamName, fromSlug, wikiRoute } from './wikiRoutes'
 
 export const SITE_ORIGIN = 'https://quiz.actuarialnotes.com'
 export const SITE_NAME = 'Actuarial Notes'
@@ -41,6 +41,8 @@ const STATIC_TITLES: Record<string, string> = {
   '/review': `Review | ${SITE_NAME}`,
   '/dashboard': `Dashboard | ${SITE_NAME}`,
   '/search': `Search | ${SITE_NAME}`,
+  '/practice/sprints': `Sprints | ${SITE_NAME}`,
+  '/sprint': `Sprint | ${SITE_NAME}`,
   '/flashcards': `Flashcards | ${SITE_NAME}`,
   '/apply': `Apply | ${SITE_NAME}`,
   '/project': `Projects | ${SITE_NAME}`,
@@ -83,6 +85,20 @@ export function fallbackHead(pathname: string): PageHead {
       description: DEFAULT_DESCRIPTION,
       canonical: absoluteUrl(wikiRoute({ kind, name })),
       ogType: 'article',
+    }
+  }
+  const formulas = /^\/wiki\/formulas\/(.+)$/.exec(path)
+  if (formulas) {
+    try {
+      const exam = shortExamName(fromSlug(formulas[1]!))
+      return {
+        title: `${exam} Formula Sheet | ${SITE_NAME}`,
+        description: `The formulas on the ${exam} syllabus in order, to print or save as a PDF.`,
+        canonical: absoluteUrl(path),
+        ogType: 'article',
+      }
+    } catch {
+      return { title: SITE_NAME, description: DEFAULT_DESCRIPTION, noindex: true }
     }
   }
   const question = /^\/wiki\/question\/([a-z0-9-]+)$/i.exec(path)

@@ -9,19 +9,19 @@
 // edge function — the same duplication contract as the league math mirrored
 // into SQL (docs/leagues.md). If you change anything here, update the mirror.
 //
-// The core problem: the plan is generated client-side and cached to
-// exam_progress.study_plan_cache when the user opens the app — but the email
-// goes out *before* they open the app, so the cache is usually from an earlier
-// day. `deriveTodaysConcepts` reconstructs today's list from that stale cache
-// using the plan's forward schedule (`assignments` carries every upcoming
-// session with its scheduledDate — see docs/study-plan-generation.md).
+// The email goes out before the reader opens the app, so the plan cached on
+// their account is usually an earlier day's. The function therefore builds
+// today's plan first, as Today would, and caches it, so the app opens on the
+// plan that was mailed (lib/planForDay.ts). `deriveTodaysConcepts` still reads
+// a list off an earlier day's forward schedule, for the times the plan can't be
+// built; that list doesn't know what was studied since the plan was made.
 
 /** Structural subset of the StudyPlan JSONB cached in exam_progress.
  * Fields are optional because the cache may predate newer plan versions. */
 export interface EmailPlanSnapshot {
   generatedDate?: string
   todaysConcepts?: string[]
-  assignments?: Array<{ conceptName?: string; scheduledDate?: string }>
+  assignments?: Array<{ conceptName?: string; scheduledDate?: string; initialState?: string }>
   reviewConcepts?: string[]
   status?: string
   dayNumber?: number
@@ -63,6 +63,39 @@ export function deriveTodaysConcepts(plan: EmailPlanSnapshot, today: string): st
 }
 
 /**
+ * The day's concepts as Today's card divides them: what is New under *Learn*,
+ * the rest under *Review* (hooks/useTodaySession.ts). A Level 3 refresher is
+ * already at its target, so Today doesn't ask for it and it isn't listed. On a
+ * day with nothing else, the plan's review suggestions are listed instead. In
+ * review mode the day's list is all review and stays whole, under `learn`: the
+ * email heads it *You'll review*.
+ */
+export function emailConceptLists(plan: EmailPlanSnapshot, today: string): { learn: string[]; review: string[] } {
+  const concepts = deriveTodaysConcepts(plan, today)
+  const suggestions = (plan.reviewConcepts ?? []).filter(c => typeof c === 'string')
+  if (plan.status === 'review_mode') {
+    const listed = new Set(concepts.map(c => c.toLowerCase()))
+    return { learn: concepts, review: suggestions.filter(c => !listed.has(c.toLowerCase())) }
+  }
+  const stateOf = new Map<string, string | undefined>()
+  const from = plan.generatedDate ?? today
+  for (const a of plan.assignments ?? []) {
+    if (!a?.conceptName || !a.scheduledDate || a.scheduledDate > today) continue
+    if (from === today ? a.scheduledDate !== today : a.scheduledDate <= from) continue
+    const key = a.conceptName.toLowerCase()
+    if (!stateOf.has(key)) stateOf.set(key, a.initialState)
+  }
+  const learn: string[] = []
+  const review: string[] = []
+  for (const c of concepts) {
+    const state = stateOf.get(c.toLowerCase())
+    if (state === 'level3') continue
+    ;(state === 'new' ? learn : review).push(c)
+  }
+  return learn.length + review.length > 0 ? { learn, review } : { learn: [], review: suggestions }
+}
+
+/**
  * Whether `today` is a study vacation day on the plan (lib/studyVacation.ts):
  * one of its dates, or a weekday it keeps free every week. The email sends
  * nothing for an exam on such a day. All seven weekdays kept free counts as
@@ -79,18 +112,6 @@ export function isVacationDay(plan: EmailPlanSnapshot, today: string): boolean {
   const d = new Date(`${today}T12:00:00Z`)
   if (Number.isNaN(d.getTime())) return false
   return kept.has(d.getUTCDay())
-}
-
-/** Human phrasing for the plan's pacing status, used as the email's status line. */
-export function describePacing(status: string | undefined): string {
-  switch (status) {
-    case 'on_track': return 'On track'
-    case 'ahead': return 'Ahead of schedule'
-    case 'behind': return 'Behind schedule'
-    case 'review_mode': return 'Every concept is at Level 3'
-    case 'target_passed': return 'Past your ready date, paced to your exam date'
-    default: return ''
-  }
 }
 
 /** Cap for concepts listed in full in the email body; the rest collapse to "+N more". */
@@ -118,10 +139,48 @@ export const EMAIL_BANK_LABELS: Record<string, string> = {
   'CAS-RM': 'Exam DISC-RM',
   'CAS-IA': 'Exam DISC-IA',
   'CAS-5': 'Exam 5',
+  'CAS-PCPA': 'Exam PCPA',
   'CAS-6': 'Exam 6C',
   'CAS-7': 'Exam 7',
   'CAS-8': 'Exam 8',
   'CAS-9': 'Exam 9',
+  'CIA-F1PC': 'Exam F1PC',
+  'CIA-F2PC': 'Exam F2PC',
+  'CIA-F3PC': 'Exam F3PC',
+  'CIA-F1FIE': 'Exam F1FIE',
+  'CIA-F2FIE': 'Exam F2FIE',
+  'CIA-F3FIE': 'Exam F3FIE',
+  'CIA-F1GB': 'Exam F1GB',
+  'CIA-F2GB': 'Exam F2GB',
+  'CIA-F3GB': 'Exam F3GB',
+  'CIA-F1ILA': 'Exam F1ILA',
+  'CIA-F2ILA': 'Exam F2ILA',
+  'CIA-F3ILA': 'Exam F3ILA',
+  'CIA-F1RET': 'Exam F1RET',
+  'CIA-F2RET': 'Exam F2RET',
+  'CIA-F3RET': 'Exam F3RET',
+  'CIA-ACIA-CAPSTONE': 'Exam ACIA-CAPSTONE',
+  'FSA-CFE101': 'Exam CFE-101',
+  'FSA-CFE201': 'Exam CFE-201',
+  'FSA-CP311': 'Exam CP-311',
+  'FSA-CP312': 'Exam CP-312',
+  'FSA-CP321': 'Exam CP-321',
+  'FSA-CP341': 'Exam CP-341',
+  'FSA-CP351': 'Exam CP-351',
+  'FSA-GH101': 'Exam GH-101',
+  'FSA-GH201': 'Exam GH-201U',
+  'FSA-GH301': 'Exam GH-301',
+  'FSA-GI101': 'Exam GI-101',
+  'FSA-GI201': 'Exam GI-201',
+  'FSA-GI301': 'Exam GI-301',
+  'FSA-GI302': 'Exam GI-302',
+  'FSA-ILA101': 'Exam ILA-101',
+  'FSA-ILA201': 'Exam ILA-201U',
+  'FSA-INV101': 'Exam INV-101',
+  'FSA-INV201': 'Exam INV-201',
+  'FSA-RET101': 'Exam RET-101',
+  'FSA-RET201': 'Exam RET-201',
+  'FSA-RET301': 'Exam RET-301',
 }
 
 /** Most concepts a quiz link carries, so the address stays a sensible length. */

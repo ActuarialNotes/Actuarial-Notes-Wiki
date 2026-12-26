@@ -42,6 +42,12 @@ export interface Question {
   difficulty: Difficulty
   type: QuestionType
   wiki_link: string[]  // normalized to array; single-string frontmatter becomes [string]
+  /**
+   * The links an answer on it moves the level of: its main concept and any
+   * tagged concept no question in its bank mainly tests (lib/masteryCredit.ts).
+   * Worked out when the bank is parsed; absent on a question made elsewhere.
+   */
+  credited?: string[]
   answer: string       // '' for multi-part (answers live in parts[])
   explanation: string  // '' for multi-part
   points: number
@@ -61,6 +67,11 @@ export interface Question {
    */
   originally_exam?: string
   /**
+   * Set on a copy served to a second exam (lib/sharedQuestions.ts): the exam
+   * whose bank the question is in. A list across exams leaves copies out.
+   */
+  shared_from?: string
+  /**
    * Set on a question from a part of an old syllabus that no current exam
    * covers — the insurance-company valuation questions on the 2012–2019
    * Exam 7 papers. Kept for the record, not for study: `filterQuestions`
@@ -68,6 +79,14 @@ export interface Question {
    * id, or searches for it.
    */
   off_syllabus?: boolean
+  /**
+   * Set on a question its publisher released without a solution, and which has
+   * none here yet (the CIA's 2024 papers). It is on its paper, in a search and
+   * on its own page, marked *No answer yet*; with nothing to grade against,
+   * `filterQuestions` leaves it out of quiz draws, and an answer to it counts
+   * neither for nor against the reader.
+   */
+  no_solution?: boolean
   /**
    * The question's VERIFY record — what has been checked about it, against what
    * source, and when. Undefined only for a file with no `verification:` block,
@@ -113,11 +132,17 @@ export interface QuestionFilter {
    */
   includeFlagged?: boolean
   /**
-   * Include questions no current syllabus covers (`off_syllabus`) even with no
-   * sitting, id or search to ask for them — for surfaces that list the bank
+   * Include questions no current syllabus covers (`off_syllabus`), and those
+   * with no answer yet (`no_solution`), even with no sitting, id or search to
+   * ask for them — for surfaces that list the bank
    * rather than draw a quiz from it.
    */
   includeOffSyllabus?: boolean
+  /**
+   * Leave out questions no current syllabus covers even where a sitting asks
+   * for them: a past paper sat on what is still examined (`syllabus=current`).
+   */
+  syllabusOnly?: boolean
 }
 
 export type SelfGrade = 'correct' | 'partial' | 'incorrect'
@@ -486,10 +511,14 @@ export function filterQuestions(questions: Question[], filters: QuestionFilter):
     // flagged questions.
     if (!filters.includeFlagged && hasCriticalFinding(q.verification)) return false
     if (filters.ids?.length) return filters.ids.includes(q.id)
+    // Across exams, a question shared with a second one would come up twice.
+    if (q.shared_from && !filters.exam) return false
     // A question kept only for the record: it belongs to its paper, so a
     // sitting filter still finds it, and so does a search — but a quiz drawn
     // from an exam, a topic or a concept never serves it.
-    if (q.off_syllabus && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
+    if (q.off_syllabus && filters.syllabusOnly) return false
+    // A question with no answer yet is served the same way.
+    if ((q.off_syllabus || q.no_solution) && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
     if (filters.exam && q.exam.toLowerCase() !== filters.exam.toLowerCase()) return false
     if (filters.topic && q.topic.toLowerCase() !== filters.topic.toLowerCase()) return false
     if (filters.topics?.length) {

@@ -90,15 +90,23 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
                   className={cn(OUTLINE_ROW_RULE, 'flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3')}
                 >
                   <LevelSquare state={from} toward={fromToward} today={inPlan} decorative />
-                  <span className="min-w-0 flex-1 break-words text-[17px] font-semibold leading-snug">{name}</span>
-                  {points && <span className="shrink-0 text-[15px] font-semibold tabular-nums">{points}</span>}
-                  {moves && (
-                    <span className="flex shrink-0 items-center gap-2 text-[15px] font-medium">
-                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                      <LevelSquare state={to} size="sm" decorative />
-                      {MASTERY_LABEL[to]}
-                    </span>
-                  )}
+                  {/* The name has the row's width to itself; what it earns is the
+                      line under it, so a long name isn't squeezed into wrapping. */}
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="break-words text-[17px] font-semibold leading-snug">{name}</span>
+                    {(points || moves) && (
+                      <span className="flex flex-wrap items-center gap-x-2 text-[15px] font-medium">
+                        {points && <span className="font-semibold tabular-nums">{points}</span>}
+                        {moves && (
+                          <span className="flex items-center gap-2">
+                            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                            <LevelSquare state={to} size="sm" decorative />
+                            {MASTERY_LABEL[to]}
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </span>
                   <span className="sr-only">
                     , {MASTERY_LABEL[from]}{moves ? ` to ${MASTERY_LABEL[to]}` : ''}{gain ? `, ${gain} points` : ''}
                   </span>

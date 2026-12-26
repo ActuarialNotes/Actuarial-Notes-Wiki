@@ -12,7 +12,7 @@ test('the study guide leads to its formula sheet, which opens on Main formulas',
   await page.goto(EXAM)
   await page.getByTestId('exam-formula-sheet').click()
   await expect(page).toHaveURL(/\/wiki\/formulas\//)
-  await expect(page.getByRole('heading', { name: 'Formula sheet' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Exam P formula sheet' })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Main formulas' })).toBeChecked()
   await expect(page.locator('[data-formula-objective]').first()).toHaveAttribute('data-formula-objective', 'General Probability')
 
@@ -78,6 +78,9 @@ test('Open PDF reads the sheet in the PDF viewer, which downloads it', async ({ 
   const pdf = (await readFile(await download.path())).toString('latin1')
   expect(pdf.startsWith('%PDF-')).toBe(true)
   expect(pdf).toContain('KaTeX_Math-Italic')
+  // The logo is in it once, and the name on each page links back to the sheet.
+  expect(pdf.match(/\/Subtype \/Image/g)?.length).toBeLessThanOrEqual(2)
+  expect(pdf).toContain('/URI (https://quiz.actuarialnotes.com/wiki/formulas/')
   const pages = Number(/\/Count (\d+)/.exec(pdf)?.[1] ?? 0)
   expect(pages).toBeGreaterThan(3)
   expect(pages).toBeLessThan(10)
@@ -87,6 +90,22 @@ test('Open PDF reads the sheet in the PDF viewer, which downloads it', async ({ 
   await page.getByRole('radio', { name: 'Main formulas' }).click()
   await page.getByTestId('formula-pdf-button').click()
   await expect(page.getByRole('complementary', { name: 'Formula sheet, Exam FM · Main formulas' })).toBeVisible()
+})
+
+test('is a search result of its own, and carries the name of the app', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/wiki/formulas/Exam+FM-2+(SOA)')
+  await expect(page.getByTestId('formula-sheet').getByRole('link', { name: 'Actuarial Notes' })).toBeVisible()
+  await expect(page).toHaveTitle('SOA Exam FM Formula Sheet (PDF) | Actuarial Notes')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Free SOA Exam FM formula sheet: \d+ formulas/)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://quiz.actuarialnotes.com/wiki/formulas/Exam+FM-2+(SOA)')
+  // A folded objective's concepts are in the page for a crawler, out of sight for a reader.
+  const folded = page.locator('[data-formula-objective] ul a[href="/wiki/concept/Duration"]')
+  await expect(folded).toBeAttached()
+  await expect(folded).toBeHidden()
+
+  await page.goto('/wiki/formulas/Exam+Nothing+(SOA)')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
 })
 
 test("the browser's own Print prints the sheet alone, every page of it", async ({ page }) => {

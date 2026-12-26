@@ -6,13 +6,13 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import wikiBundle from 'virtual:wiki-content'
 import { FormulaPrintSheet } from '@/components/learn/FormulaPrintSheet'
 import { FormulaLabel, FormulaTex } from '@/components/learn/FormulaTex'
 import { LevelSquare } from '@/components/LevelSquare'
-import { HeaderBack } from '@/components/nav/Places'
+import { HeaderBack, Wordmark } from '@/components/nav/Places'
 import { Button } from '@/components/ui/button'
 import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -22,13 +22,15 @@ import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { openConceptOverlay, useConceptPopup } from '@/hooks/useConceptPopup'
 import { useCopyCountry } from '@/hooks/useCopyCountry'
 import { openPdfReader } from '@/hooks/usePdfReader'
+import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { trackFormulaSheetPdfOpened } from '@/lib/analytics'
 import { examProgressKeyFromFile } from '@/lib/examMenu'
 import { parseExamPage } from '@/lib/examPage'
 import {
-  buildFormulaSheet, countFormulas, loadSheetChoice, pickSheet, saveSheetChoice,
+  buildFormulaSheet, countFormulas, formulaSheetRoute, loadSheetChoice, pickSheet, saveSheetChoice,
   type SheetChoice, type SheetLength, type SheetShow,
 } from '@/lib/formulaSheet'
+import { absoluteUrl } from '@/lib/seoHead'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { fromSlug, shortExamName, wikiRoute } from '@/lib/wikiRoutes'
@@ -65,6 +67,8 @@ export default function FormulaSheet() {
     () => (markdown ? buildFormulaSheet(parseExamPage(markdown).objectives, n => wikiBundle.files[`Concepts/${n}.md`]) : null),
     [markdown],
   )
+  // A search result of its own, or a 404 for an exam with no sheet (docs/seo.md).
+  useWikiPageHead('formulas', file, !sheet || sheet.objectives.length === 0)
   const { levelOf } = useConceptLevels()
   const [choice, setChoice] = useState<SheetChoice>(() => loadSheetChoice(window.localStorage))
   const choose = (next: Partial<SheetChoice>) => {
@@ -108,7 +112,7 @@ export default function FormulaSheet() {
   const makePdf = async (sheet: HTMLElement) => {
     try {
       const { makeFormulaPdf, paperFor } = await import('@/lib/formulaPdf')
-      const pdf = await makeFormulaPdf({ sheet, title, choice: chosen, paper: paperFor(country) })
+      const pdf = await makeFormulaPdf({ sheet, title, choice: chosen, url: absoluteUrl(formulaSheetRoute(file)), paper: paperFor(country) })
       if (lastPdf) URL.revokeObjectURL(lastPdf)
       lastPdf = URL.createObjectURL(pdf)
       openPdfReader({ url: lastPdf, title: 'Formula sheet', subtitle: `${exam} · ${chosen}`, fileName: `${title}.pdf` })
@@ -134,11 +138,12 @@ export default function FormulaSheet() {
         className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 pb-8 pt-3 lg:pt-8"
         style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
       >
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between gap-3">
           <HeaderBack back={back} testId="formula-back" />
-          <span className="text-base font-bold">{exam}</span>
+          {/* A reader can land here from a search result. The rail names the app on a wide screen. */}
+          <Wordmark className="lg:hidden" />
         </div>
-        <h1 className="mb-5 mt-2 text-[30px] font-bold leading-tight tracking-tight">Formula sheet</h1>
+        <h1 className="mb-5 mt-2 text-[30px] font-bold leading-tight tracking-tight">{exam} formula sheet</h1>
         {!sheet || sheet.objectives.length === 0 ? (
           <p>{sheet ? EMPTY.all : `Couldn't load ${exam}.`}</p>
         ) : (
@@ -177,6 +182,8 @@ export default function FormulaSheet() {
                       <span className="tabular-nums font-medium">{countFormulas([o])}</span>
                       <Chevron className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                     </button>
+                    {/* A folded objective still names its concepts to a search engine, which never unfolds one. */}
+                    {!open && <ul hidden>{o.concepts.map(c => <li key={c.name}><Link to={wikiRoute({ kind: 'concept', name: c.name })}>{c.name}</Link></li>)}</ul>}
                     {open && o.concepts.map(c => (
                       <div key={c.name} className="border-t border-border px-4 pb-3 pt-1" data-formula-concept={c.name} data-math-scope>
                         <button

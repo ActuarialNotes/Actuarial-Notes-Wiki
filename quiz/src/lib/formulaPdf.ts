@@ -235,15 +235,34 @@ function setFont(doc: jsPDF, font: string) {
 const latin = (text: string) =>
   text.replace(/[^\u0020-\u00ff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026]/g, ch => ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
 
+const BRAND = 'Actuarial Notes'
+
+/** The logo as a data URL, or null: a sheet without it is still a sheet. */
+async function loadLogo(): Promise<string | null> {
+  try {
+    const response = await fetch('/actuarialnotes-logo-black-512.png')
+    if (!response.ok) return null
+    const blob = await response.blob()
+    return await new Promise(resolve => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result as string)
+      reader.onerror = () => resolve(null)
+      reader.readAsDataURL(blob)
+    })
+  } catch { return null }
+}
+
 export interface FormulaPdfInput {
   /** The sheet as the browser laid it out: `[data-formula-paper]`. */
   sheet: HTMLElement
   title: string
   choice: string
+  /** The sheet's own address, which the name on every page links to. */
+  url: string
   paper: 'letter' | 'a4'
 }
 
-export async function makeFormulaPdf({ sheet, title, choice, paper }: FormulaPdfInput): Promise<Blob> {
+export async function makeFormulaPdf({ sheet, title, choice, url, paper }: FormulaPdfInput): Promise<Blob> {
   const { jsPDF } = await import('jspdf')
   const origin = sheet.getBoundingClientRect()
   const ascentOf = ascentReader()
@@ -262,7 +281,8 @@ export async function makeFormulaPdf({ sheet, title, choice, paper }: FormulaPdf
 
   const doc = new jsPDF({ unit: 'pt', format: paper, compress: true })
   doc.setCharSpace(0)
-  doc.setProperties({ title: `${title}: ${choice}`, creator: 'Actuarial Notes' })
+  doc.setProperties({ title: `${title}: ${choice}`, author: BRAND, creator: BRAND })
+  const logo = await loadLogo()
   await embedFonts(doc, new Set(groups.flatMap(g => g.marks.flatMap(m => (m.kind === 'text' ? [m.font] : [])))))
 
   const width = doc.internal.pageSize.getWidth()
@@ -310,6 +330,25 @@ export async function makeFormulaPdf({ sheet, title, choice, paper }: FormulaPdf
     }
   }
 
+  /** The logo and the name, its left edge at `x`, linked to the sheet. Returns its width. */
+  const brand = (x: number, baseline: number, size: number) => {
+    setFont(doc, HELVETICA.bold)
+    doc.setFontSize(size)
+    const mark = logo ? size * 1.25 : 0
+    const lead = logo ? mark + size * 0.4 : 0
+    const w = lead + doc.getTextWidth(BRAND)
+    // One copy of the image in the file, whatever the page count.
+    if (logo) doc.addImage(logo, 'PNG', x, baseline - size * 0.36 - mark / 2, mark, mark, 'logo')
+    doc.text(BRAND, x + lead, baseline)
+    doc.link(x, baseline - size, w, size * 1.4, { url })
+    return w
+  }
+  const brandWidth = (size: number) => {
+    setFont(doc, HELVETICA.bold)
+    doc.setFontSize(size)
+    return doc.getTextWidth(BRAND) + (logo ? size * 1.65 : 0)
+  }
+
   const printed = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   for (let page = 0; page < pages; page++) {
     doc.setPage(page + 1)
@@ -323,13 +362,16 @@ export async function makeFormulaPdf({ sheet, title, choice, paper }: FormulaPdf
     if (page === 0) {
       setFont(doc, HELVETICA.bold)
       doc.setFontSize(13).text(latin(title), MARGIN.side, MARGIN.top + 11)
+      const after = MARGIN.side + doc.getTextWidth(latin(title)) + 8
       setFont(doc, HELVETICA.normal)
-      doc.setFontSize(8.5).text(latin(choice), width - MARGIN.side, MARGIN.top + 11, { align: 'right' })
+      doc.setFontSize(8.5).text(latin(choice), after, MARGIN.top + 11)
+      brand(width - MARGIN.side - brandWidth(10.5), MARGIN.top + 11, 10.5)
       doc.setDrawColor(0).setLineWidth(1.2).line(MARGIN.side, MARGIN.top + 17, width - MARGIN.side, MARGIN.top + 17)
     }
+    const foot = MARGIN.side + brand(MARGIN.side, height - 7 * MM, 7.5)
     setFont(doc, HELVETICA.normal)
     doc.setFontSize(7.5)
-    doc.text(latin(`${title} · ${choice} · quiz.actuarialnotes.com · ${printed}`), MARGIN.side, height - 7 * MM)
+    doc.text(latin(` · ${title} · ${choice} · quiz.actuarialnotes.com · ${printed}`), foot, height - 7 * MM)
     doc.text(`${page + 1} of ${pages}`, width - MARGIN.side, height - 7 * MM, { align: 'right' })
   }
   return doc.output('blob')

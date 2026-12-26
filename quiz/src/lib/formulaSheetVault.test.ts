@@ -4,8 +4,9 @@ import katex from 'katex'
 import { describe, expect, it } from 'vitest'
 import { parseExamPage } from './examPage'
 import { parsePath } from './formulaPdf'
-import { buildFormulaSheet, countFormulas, pickSheet } from './formulaSheet'
+import { buildFormulaSheet, countFormulas, pickSheet, sheetMarkdown, wholeSheet } from './formulaSheet'
 import formulaCounts from 'virtual:formula-counts'
+import { markdownToHtml, staticMarkdown } from './seoPrerender'
 import { isSyllabusPage } from './wikiParser'
 
 const ROOT = resolve(__dirname, '../../..')
@@ -45,4 +46,14 @@ describe('formula sheets over the vault', () => {
     expect(main).toBeGreaterThan(60)
     expect(all).toBeGreaterThan(main * 2)
   })
+})
+
+it('writes the whole sheet for the static page, each concept linked', () => {
+  const md = sheetMarkdown(wholeSheet(read('Exam FM-2 (SOA).md')!, n => read(`Concepts/${n}.md`)))
+  expect(md.match(/^\$\$$/gm)).toHaveLength(2 * formulaCounts['Exam FM-2 (SOA)']!)
+  const html = markdownToHtml(staticMarkdown(md, route => route))
+  expect(html).toContain('<a href="/wiki/concept/Duration">Duration</a>')
+  expect(html).toMatch(/<h2>Time Value of Money/)
+  // Every formula is math, none left as loose dollar signs.
+  expect(html).not.toContain('$$')
 })

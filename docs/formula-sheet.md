@@ -7,7 +7,7 @@ visitor.
 
 | Piece | Where |
 |---|---|
-| What is on the sheet, the filters, the remembered choice | `quiz/src/lib/formulaSheet.ts` (pure, tested) |
+| What is on the sheet, the filters, the remembered choice, the sheet as markdown for its static file | `quiz/src/lib/formulaSheet.ts` (pure, tested) |
 | The screen | `quiz/src/pages/wiki/FormulaSheet.tsx` (lazy) |
 | The paper, typeset off screen | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
 | The PDF | `quiz/src/lib/formulaPdf.ts` (fetched by the button) |
@@ -59,6 +59,19 @@ the viewer's page bar is cut at.
   `formulaSheetVault.test.ts` runs it over every formula.
 - If the PDF can't be made (a font didn't load), the button opens the browser's print dialog.
 - The document is a `blob:` URL, which `lib/examPdf.ts` hands through without the proxy.
+
+## The name on it
+
+The sheet is what gets passed around, so it says where it came from: the logo and *Actuarial Notes*
+at the top right of page 1 and at the foot of every page, each a link to the sheet's own address.
+If the logo doesn't load, the name stands alone. The browser's own Print carries the same line, and
+on a phone the page's top row does (a wide screen's rail already names the app).
+
+## Found on Google
+
+Since 2026-12-26 each exam's sheet is a page of its own to a search engine (docs/seo.md, "Formula
+sheets"): *SOA Exam FM Formula Sheet (PDF)*. Its static file holds every formula, as TeX, under its
+objective and concept.
 
 ## Printing
 

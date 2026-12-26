@@ -13,6 +13,7 @@ import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_LABEL, ANSWER_STATES } from '@/lib/answerState'
 import { loadPaperResults, paperKey } from '@/lib/paperResults'
+import { noAnswerNote } from '@/lib/writtenAnswer'
 import { loadPaperScope, paperScopeCounts, paperScopePool, savePaperScope, type PaperScope } from '@/lib/paperSyllabus'
 import { filterQuestions } from '@/lib/parser'
 import { applyPassRates } from '@/lib/passRates'
@@ -179,6 +180,7 @@ export default function PastPapers() {
           passRate={rate ? { label: open.effectivePassRate !== undefined ? 'Effective pass rate' : 'Pass rate', value: rate } : null}
           result={results[paperKey(topic, open.year, open.session)]}
           documents={documents}
+          note={noAnswerNote(openPool) ?? undefined}
           documentSubtitle={`${examLabel} · ${open.label}`}
           settings={settings}
           scope={mixed ? { value: scope, counts: scopeCounts, onChange: changeScope } : null}

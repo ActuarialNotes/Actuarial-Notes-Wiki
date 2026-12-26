@@ -183,6 +183,7 @@ const EMAIL_BANK_LABELS: Record<string, string> = {
   'CIA-F3PC': 'Exam F3PC',
   'CIA-F1FIE': 'Exam F1FIE',
   'CIA-F2FIE': 'Exam F2FIE',
+  'CIA-F3FIE': 'Exam F3FIE',
   'CIA-F1GB': 'Exam F1GB',
   'CIA-F2GB': 'Exam F2GB',
   'CIA-F3GB': 'Exam F3GB',

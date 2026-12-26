@@ -15,7 +15,8 @@ What counts:
   - A concept is *covered* when a question in that exam's own bank (the `bank` of
     `scripts/exam_catalog.json`) carries it in `wiki_link:` — the bank the quiz
     builder draws from. Questions the quiz never serves are left out:
-    `off_syllabus: true`, and any with an open critical finding.
+    `off_syllabus: true`, `no_solution: true`, and any with an open critical
+    finding.
   - A concept missing from its own bank but tagged in another bank is marked, so
     a re-tagging gap reads differently from a question nobody has written.
 
@@ -78,7 +79,7 @@ def question_concepts(path: Path) -> set[str] | None:
     if not m:
         return None
     fm = m.group(1)
-    if re.search(r"^off_syllabus:\s*true\s*$", fm, re.M) or re.search(r"^\s+open_critical:\s*[1-9]", fm, re.M):
+    if re.search(r"^(?:off_syllabus|no_solution):\s*true\s*$", fm, re.M) or re.search(r"^\s+open_critical:\s*[1-9]", fm, re.M):
         return None
     slugs: set[str] = set()
     in_links = False

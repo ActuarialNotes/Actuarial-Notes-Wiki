@@ -30,14 +30,14 @@ export function sourceQuestionId(id: string): string {
   return id.split(MARK)[0]
 }
 
-/** The copies the list asks for. A question off its syllabus or not in the bank gives none. */
+/** The copies the list asks for. A question off its syllabus, with no answer yet or not in the bank gives none. */
 export function sharedCopies(questions: readonly Question[], list: SharedList): Question[] {
   const byId = new Map(questions.map(q => [q.id, q]))
   const out: Question[] = []
   for (const [exam, entries] of Object.entries(list)) {
     for (const [id, entry] of Object.entries(entries)) {
       const q = byId.get(id)
-      if (!q || q.off_syllabus || q.exam === exam) continue
+      if (!q || q.off_syllabus || q.no_solution || q.exam === exam) continue
       out.push({
         ...q,
         id: sharedId(id, exam),

@@ -21,6 +21,7 @@ import { useAnswerChecks } from '@/hooks/useAnswerChecks'
 import { RUBRIC } from '@/lib/checklistKeys'
 import { checklistKey, useChecklistStore, usePartTicks } from '@/stores/checklistStore'
 import type { Question, Part, SelfGrade } from '@/lib/parser'
+import { noAnswerText } from '@/lib/writtenAnswer'
 
 export type { SelfGrade }
 
@@ -228,6 +229,19 @@ function FreeEntryInput({ answer, isLocked, correctAnswer, showExplanation, onSu
 
 // ── Single part of a multi-part question ────────────────────────────────────
 
+/**
+ * What stands where a solution would, for a question published without one:
+ * the sentence its file carries ("No answer yet. The CIA published this paper
+ * without solutions."), said once however many parts there are.
+ */
+export function NoAnswerYet({ question }: { question: Pick<Question, 'parts'> }) {
+  return (
+    <p className="border-t border-border pt-5 text-base leading-normal" data-testid="no-answer-yet">
+      {noAnswerText(question)}
+    </p>
+  )
+}
+
 interface PartCardProps {
   part: Part
   partAnswer: string
@@ -247,13 +261,15 @@ interface PartCardProps {
   sheetLocked?: boolean
   /** The question's own stem: a question with no lettered parts asks its question there, not in the part. */
   questionStem?: string
+  /** The question has no answer yet: nothing to show under the reader's own, and nothing to grade against. */
+  noSolution?: boolean
 }
 
-function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, selfGrade: externalSelfGrade, onSelfGrade, isOnlyPart = false, conceptNames, questionId, wantsSheet = false, sheetLocked = false, questionStem = '' }: PartCardProps) {
+function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, selfGrade: externalSelfGrade, onSelfGrade, isOnlyPart = false, conceptNames, questionId, wantsSheet = false, sheetLocked = false, questionStem = '', noSolution = false }: PartCardProps) {
   // What the answer checks read: the part, asking its question in the
   // question's stem when it has none of its own.
   const asked = useMemo(() => (part.stem ? part : { ...part, stem: questionStem }), [part, questionStem])
-  const checks = useAnswerChecks(isLocked && part.answer === '')
+  const checks = useAnswerChecks(isLocked && part.answer === '' && !noSolution)
   const checklist = useMemo(
     () => (checks && part.answer === '' ? checks.partChecklist(asked) : null),
     [checks, part.answer, asked],
@@ -304,7 +320,8 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
       isLocked && checks && partAnswer.trim() && !check && !checklist
         ? estimateEssayScore(partAnswer, part.explanation ?? '')
         : null
-    const grading = isLocked && showExplanation
+    const reveal = showExplanation && !noSolution
+    const grading = isLocked && reveal
 
     // No surface of its own: the question sits on the page, and a hairline
     // above each part is all that sets it off from the one before
@@ -357,20 +374,20 @@ function PartCard({ part, partAnswer, isLocked, showExplanation, onPartAnswer, s
 
             {/* The reference first, then the grade: a reader marks themselves
                 against the sample answer, so they read it before being asked. */}
-            {showExplanation && part.explanation && (
+            {reveal && part.explanation && (
               <SampleAnswerCards
                 markdown={part.explanation}
                 checklist={checklist ? { list: checklist, ticks, onToggle: (sample, point) => toggleTick(ticksKey, sample, point) } : undefined}
               />
             )}
-            {showExplanation && part.examiner_report && (
+            {reveal && part.examiner_report && (
               <ExaminerReportCard
                 markdown={part.examiner_report}
                 rubric={checklist?.rubric ? { list: checklist.rubric, ticked: ticks[RUBRIC] ?? [], onToggle: point => toggleTick(ticksKey, RUBRIC, point) } : undefined}
               />
             )}
 
-            {showExplanation && (
+            {reveal && (
               <SelfGradeButtons
                 value={effectiveSelfGrade}
                 onChange={handleSelfGradeClick}
@@ -549,6 +566,7 @@ export function QuestionCard({
       {question.off_syllabus && (
         <TopicBadge label="Not on a current syllabus" variant="tag" />
       )}
+      {question.no_solution && <TopicBadge label="No answer yet" variant="tag" />}
     </div>
   )
   const stem = question.stem && (
@@ -962,7 +980,7 @@ export function QuestionCard({
   const parts = question.parts ?? []
   // Once the parts are graded, the question folds to one line: the answers
   // and sample answers are what the reader is reading now.
-  const foldStem = isLocked && showExplanation && !!question.stem.trim()
+  const foldStem = isLocked && showExplanation && !question.no_solution && !!question.stem.trim()
 
   return (
     <div className="w-full">
@@ -1010,8 +1028,10 @@ export function QuestionCard({
             questionId={question.id}
             wantsSheet={spreadsheet && part.type === 'free-entry' && partWantsSheet(part.stem, question.stem)}
             sheetLocked={spreadsheetLocked}
+            noSolution={question.no_solution}
           />
         ))}
+        {isLocked && question.no_solution && <NoAnswerYet question={question} />}
         {feedback && showExplanation && onOpenConcept && (
           <ConceptRows links={question.wiki_link} onOpen={onOpenConcept} />
         )}

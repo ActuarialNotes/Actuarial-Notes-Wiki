@@ -27,6 +27,7 @@ interface QuestionFrontmatter {
   session?: unknown
   originally_exam?: unknown
   off_syllabus?: unknown
+  no_solution?: unknown
   verification?: unknown
 }
 
@@ -238,6 +239,7 @@ export function parseQuestion(raw: string): Question | null {
       session: data.session ? String(data.session) : undefined,
       originally_exam: data.originally_exam ? String(data.originally_exam) : undefined,
       off_syllabus: String(data.off_syllabus).toLowerCase() === 'true' ? true : undefined,
+      no_solution: String(data.no_solution).toLowerCase() === 'true' ? true : undefined,
       verification: verificationFromAttributes(data) ?? undefined,
     }
 

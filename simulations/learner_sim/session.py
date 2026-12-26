@@ -60,6 +60,8 @@ def build_pool(bank: dict[str, RawQuestion], loader: ContentLoader, written: boo
             excluded[sid] = "not gradable"
         elif q.off_syllabus:
             excluded[sid] = "off syllabus"
+        elif q.no_solution:
+            excluded[sid] = "no solution published"
         elif q.open_critical:
             excluded[sid] = "open critical fact-check finding"
         elif not written and q.type not in ("multiple-choice", "multiple-select", "fill-in", "matching"):

@@ -193,6 +193,8 @@ export interface KbQuestion {
   sitting: string | null
   originallyExam: string | null
   offSyllabus: boolean
+  /** Published without a solution, and none here yet: never served for practice. */
+  noSolution: boolean
   stem: string
   options: AnswerOption[]
   /** A matching's items, item 1 first (its matches are `options`); null otherwise. */
@@ -704,6 +706,7 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
       sitting: q.year ? (q.session ? `${q.session} ${q.year}` : String(q.year)) : null,
       originallyExam: q.originally_exam ?? null,
       offSyllabus: q.off_syllabus === true,
+      noSolution: q.no_solution === true,
       stem: q.stem,
       options: q.options,
       items: q.items ?? null,
@@ -725,7 +728,7 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
     })
   }
   for (const exam of exams) {
-    exam.questionCount = questions.filter(q => q.exam === exam.key && !q.offSyllabus).length
+    exam.questionCount = questions.filter(q => q.exam === exam.key && !q.offSyllabus && !q.noSolution).length
   }
 
   // Aliases: the curated table first, then the vault's own link text —

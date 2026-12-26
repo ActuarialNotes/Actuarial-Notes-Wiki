@@ -181,6 +181,8 @@ def tab_answer(sol: dict, asked: dict | None, part: str | None) -> str | None:
 
 
 class Pictures:
+    trim = False        # cut equations clear of the lines above and below them
+
     def __init__(self, paths: dict[str, str], write: bool, publisher: str = "SOA",
                  folder: Path = MEDIA, overwrite: bool = True):
         import pymupdf
@@ -197,7 +199,8 @@ class Pictures:
             if self.write and not self.overwrite and (self.folder / name).exists():
                 self.kept.append(name)
             elif self.write:
-                self.cut(self.docs[side], slot["boxes"][0], self.folder / name, slot["alt"] == "printed")
+                self.cut(self.docs[side], slot["boxes"][0], self.folder / name, slot["alt"] == "printed",
+                         **({"trim": True} if self.trim and slot["alt"] == "equation" else {}))
             alt = ALT.get(slot["alt"], ALT["chart"]).replace("SOA", self.publisher)
             return f"![{alt}]({RAW}{name})"
         return SLOT.sub(one, text)
@@ -206,7 +209,7 @@ class Pictures:
         return [n for n in self.made if re.fullmatch(re.escape(qid) + r"-\d+\.png", n)]
 
     @staticmethod
-    def cut(doc, box, out: Path, printed: bool = False) -> None:
+    def cut(doc, box, out: Path, printed: bool = False, trim: bool = False) -> None:
         import pymupdf
         from PIL import Image, ImageChops
         page = doc[box[0]]
@@ -214,6 +217,8 @@ class Pictures:
         clip = pymupdf.Rect(box[1] - 5, box[2] - air, box[3] + 5, box[4] + air) & page.rect
         pix = page.get_pixmap(dpi=170, clip=clip, colorspace=pymupdf.csRGB)
         im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        if trim:
+            im = clear_of_neighbours(im)
         bbox = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).getbbox()
         if bbox:
             im = im.crop((max(0, bbox[0] - 8), max(0, bbox[1] - 8), min(im.width, bbox[2] + 8), min(im.height, bbox[3] + 8)))
@@ -222,6 +227,18 @@ class Pictures:
         im = im.quantize(48) if colour else im.convert("L").quantize(16)
         out.parent.mkdir(parents=True, exist_ok=True)
         im.save(out, optimize=True)
+
+
+def clear_of_neighbours(im, most: int = 14):
+    """A cut line of text without the slivers of the lines above and below it: the ink
+    that touches the top or bottom edge, where a clear row soon follows."""
+    ink = [lo < 200 for lo in (im.crop((0, y, im.width, y + 1)).convert("L").getextrema()[0] for y in range(im.height))]
+    top, bottom = 0, im.height
+    if ink[0] and False in ink[:most]:
+        top = ink.index(False)
+    if ink[-1] and False in ink[-most:]:
+        bottom = im.height - ink[::-1].index(False)
+    return im.crop((0, top, im.width, bottom))
 
 
 def points(n: float | None) -> str:

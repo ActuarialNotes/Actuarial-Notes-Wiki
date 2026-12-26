@@ -61,6 +61,7 @@ import {
   attemptDot,
   conceptExamMark,
   drawIds,
+  drawable,
   examFilterOptions,
   matchQuestions,
   pickedIds,
@@ -337,7 +338,7 @@ export default function Search() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results.questions, picked), [results.questions, picked])
-  const found = results.questions.length
+  const found = drawable(results.questions).length
   const count = practiceCount(chosenCount, found)
   const togglePick = useCallback((id: string) => {
     setPicked(prev => {

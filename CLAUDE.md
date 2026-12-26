@@ -2655,7 +2655,10 @@ compile — don't "clean up" the flagged code as dead.
   regulation such as TRIA and Dodd-Frank, and Exam 9's old portfolio theory, bond management,
   Hull, Butsic, Goldfarb, Bodoff and rate-of-return questions; kept for the record, out of
   quiz draws, still found by its sitting, its id or a search, and not held to the exam page
-  by `syllabus_lint.py`). A CAS question with no lettered parts is `type: multi-part` with
+  by `syllabus_lint.py`). A third, `no_solution: true`, is a question published without a solution
+  and with none here yet (the CIA's 2024 papers): served and hidden as an off-syllabus one is, marked
+  *No answer yet*, never graded, scored or recorded, and not served by the AI connector
+  (`lib/noSolution.test.ts`). Give it an answer and drop the key. A CAS question with no lettered parts is `type: multi-part` with
   `### Explanation` / `### Examiner Report` and no `## Part` heading — under `## Explanation`
   the app parses it to nothing; `lib/questionBank.test.ts` fails on any file that doesn't parse.
 - Comprehension-check files (`comprehension-checks/<exam-id>/<Concept Name>.md`) used to gate

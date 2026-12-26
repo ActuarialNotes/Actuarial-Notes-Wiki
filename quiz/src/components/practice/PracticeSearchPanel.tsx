@@ -17,6 +17,7 @@ import {
   PRACTICE_LIMIT,
   attemptDot,
   drawIds,
+  drawable,
   matchQuestions,
   pickedIds,
   practiceCount,
@@ -108,7 +109,7 @@ export default function PracticeSearchPanel({ query: typed, exam, questions, ini
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results, picked), [results, picked])
-  const found = results.length
+  const found = drawable(results).length
   const count = practiceCount(chosenCount, found)
   const togglePick = useCallback((id: string) => {
     setPicked(prev => {

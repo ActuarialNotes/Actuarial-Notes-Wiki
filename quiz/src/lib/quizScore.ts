@@ -86,13 +86,15 @@ export function skipsUnanswered(mode: string): boolean {
 }
 
 // The questions a finished session is scored on: every one in a practice exam,
-// only the answered ones in a quiz.
+// only the answered ones in a quiz. A question with no answer yet is never
+// scored: nobody can say whether it was right.
 export function scoredQuestions<Q extends Question>(
   questions: Q[],
   responses: ResponseMap,
   mode: string,
   manualGrades: Record<string, SelfGrade> = {},
 ): Q[] {
-  if (!skipsUnanswered(mode)) return questions
-  return questions.filter(q => !isUnanswered(q, responses, manualGrades))
+  const marked = questions.filter(q => !q.no_solution)
+  if (!skipsUnanswered(mode)) return marked
+  return marked.filter(q => !isUnanswered(q, responses, manualGrades))
 }

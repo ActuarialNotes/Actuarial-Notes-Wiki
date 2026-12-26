@@ -1,0 +1,126 @@
+{
+ "1": {
+  "topic": "Reinsurance",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Reinsurance",
+   "Concepts/Risk Transfer",
+   "Concepts/Credit for Reinsurance",
+   "Concepts/Regulatory Capital"
+  ]
+ },
+ "2": {
+  "topic": "IFRS 17",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IFRS 17",
+   "Concepts/Financial Statements",
+   "Concepts/Reinsurance Contracts Held",
+   "Concepts/Key Financial Measures"
+  ]
+ },
+ "3": {
+  "topic": "Guaranteed Minimum Death Benefit",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Death Benefit",
+   "Concepts/Guaranteed Minimum Accumulation Benefit",
+   "Concepts/Valuation"
+  ]
+ },
+ "4": {
+  "topic": "Guaranteed Minimum Accumulation Benefit",
+  "learning_objective": "Principles of valuation – advanced topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Guaranteed Minimum Accumulation Benefit",
+   "Concepts/Scenario Analysis",
+   "Concepts/Stochastic Reserving"
+  ]
+ },
+ "5": {
+  "topic": "Risk Adjustment for Non-Financial Risk",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Adjustment for Non-Financial Risk",
+   "Concepts/LICAT",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "6": {
+  "topic": "Contractual Service Margin",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Contractual Service Margin",
+   "Concepts/Business Valuation",
+   "Concepts/Cost of Capital",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "7": {
+  "topic": "Professional Responsibilities of the Actuary",
+  "learning_objective": "Regulations and applicable standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Professional Responsibilities of the Actuary",
+   "Concepts/Valuation",
+   "Concepts/IFRS 17",
+   "Concepts/Appointed Actuary"
+  ]
+ },
+ "8": {
+  "topic": "Appointed Actuary",
+  "learning_objective": "Regulations and applicable standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Appointed Actuary",
+   "Concepts/Professional Responsibilities of the Actuary",
+   "Concepts/Valuation"
+  ]
+ },
+ "9": {
+  "topic": "IFRS 17 Discount Rates",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/Universal Life Insurance",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "10": {
+  "topic": "IFRS 17 Discount Rates",
+  "learning_objective": "IFRS 17 financial reporting",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "11": {
+  "topic": "Professional Responsibilities of the Actuary",
+  "learning_objective": "Regulations and applicable standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Professional Responsibilities of the Actuary",
+   "Concepts/Appointed Actuary",
+   "Concepts/Data Quality"
+  ]
+ },
+ "12": {
+  "topic": "LICAT",
+  "learning_objective": "Financial management",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/LICAT",
+   "Concepts/Regulatory Capital",
+   "Concepts/Credit for Reinsurance",
+   "Concepts/Capital Management"
+  ]
+ }
+}

@@ -119,6 +119,7 @@ EXAM_LABEL_BY_DIR = {
     "exam-f3pc": "Exam F3PC",
     "exam-f1fie": "Exam F1FIE",
     "exam-f2fie": "Exam F2FIE",
+    "exam-f3fie": "Exam F3FIE",
     "exam-f1gb": "Exam F1GB",
     "exam-f2gb": "Exam F2GB",
     "exam-f3gb": "Exam F3GB",

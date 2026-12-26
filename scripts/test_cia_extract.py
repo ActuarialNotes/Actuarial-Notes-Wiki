@@ -10,6 +10,7 @@ Nothing here opens a PDF or a workbook file.
 from __future__ import annotations
 
 import datetime
+import importlib.util
 import json
 import re
 import sys
@@ -495,6 +496,136 @@ class PictureFolder(unittest.TestCase):
                     pics.place(f"<<{json.dumps(slot)}>>", "paper", "q")
                 self.assertEqual((Path(d) / "q-1.png").read_text(), left)
                 self.assertEqual(pics.kept, [] if overwrite else ["q-1.png"])
+
+
+class OpenPaperTest(unittest.TestCase):
+    """A paper published without solutions, laid out in its own ways."""
+
+    def test_part_headings_open_the_parts(self):
+        blocks = ce._headings_apart([
+            block("text", "**QUESTION 3 (4 POINTS)**"), block("text", "The stem."),
+            block("text", "Part A"), block("text", "(1 point) Define it."),
+            block("text", "**Part B**"), block("text", "(1 point) List one.", marker="i."), block("text", "(2 points) List two.", marker="ii.")])
+        warnings = []
+        q, = ce.split_open_paper(blocks, warnings)
+        self.assertEqual((q.num, q.points, [(p.label, p.points) for p in q.parts], warnings), (3, 4, [("a", 1), ("b", 3)], []))
+        self.assertIn("Define it.", q.parts[0].prompt)
+
+    def test_a_missing_part_a_is_opened_by_the_first_points(self):
+        blocks = ce._headings_apart([
+            block("text", "Question 10 (3 points)"), block("text", "The stem."), block("text", "(1 point) Describe it."),
+            block("text", "Part B"), block("text", "(2 points) Explain it.")])
+        q, = ce.split_open_paper(blocks, [])
+        self.assertEqual([(p.label, p.points) for p in q.parts], [("a", 1), ("b", 2)])
+
+    def test_a_bulleted_letter_and_two_marks_on_a_line(self):
+        out = ce._headings_apart([block("text", "(b) (2 points) Explain.", marker="•"),
+                                  block("text", "(2 points) (i) (0.75 point) Compute it.", marker="(c)")])
+        self.assertEqual([(b.marker, b.md) for b in out],
+                         [("(b)", "(2 points) Explain."), ("(c)", "(2 points)"), ("(i)", "(0.75 point) Compute it.")])
+
+    def test_a_lines_end_is_given_back(self):
+        out = ce._carried_on([block("text", "the auto-"), block("text", "regressive model.")])
+        self.assertEqual([b.md for b in out], ["the auto-regressive model."])
+        out = ce._carried_on([block("text", "(1 point) Your answer could be based on (ii),", marker="(v)"),
+                              block("text", "or another value.", marker="(iii)")])
+        self.assertEqual([b.md for b in out], ["(1 point) Your answer could be based on (ii), (iii) or another value."])
+        out = ce._carried_on([block("text", "(1 point) Explain it.", marker="(ii)"), block("text", "(1 point) Justify it.", marker="(iii)")])
+        self.assertEqual(len(out), 2)
+
+    def test_lists_taken_for_tables(self):
+        out = ce._lists_apart([block("table", "| • | One |\n|---|---|\n| • | Two |"), block("text", "Third.", marker="III.")])
+        self.assertEqual([(b.kind, b.marker, b.md) for b in out],
+                         [("text", "•", "One"), ("text", "•", "Two"), ("text", "", "III. Third.")])
+
+    def test_a_table_over_two_pages_is_one(self):
+        a, b = block("table", "| Year | Loss |\n|---|---|\n| 1 | 5 |"), block("table", "| 2 | 6 |\n|---|---|\n| 3 | 7 |")
+        a.page, a.y0, b.page, b.y0 = 0, 600, 1, 72
+        one, = ce._tables_joined([a, b])
+        self.assertEqual(one.md, "| Year | Loss |\n|---|---|\n| 1 | 5 |\n| 2 | 6 |\n| 3 | 7 |")
+
+    def test_the_capstones_sections(self):
+        blocks = ce._headings_apart([block("text", "Question 1 – Common"), block("text", "(25 points) You work in a bank.")])
+        if blocks[0].kind != "capstone":
+            blocks[0] = block("capstone", "Common 1")
+        out = ce.open_sections(blocks)
+        self.assertEqual([b.md for b in out["Common"]], ["Question 1 (25 points)", "You work in a bank."])
+
+    def sheet(self, rows):
+        import openpyxl
+        ws = openpyxl.Workbook().active
+        for r in rows:
+            ws.append(r)
+        return ws
+
+    @unittest.skipUnless(importlib.util.find_spec("openpyxl"), "openpyxl not installed")
+    def test_a_workbooks_table_is_shown_only_when_it_is_new(self):
+        rows = [["Year", "Loss"], [2021, 105], [2022, 117], [2023, 131]]
+        self.assertEqual(ce.open_exhibits(self.sheet(rows), "Year Loss 2021 105 2022 117 2023 131"), [])
+        self.assertIn("| 2022 | 117 |", ce.open_exhibits(self.sheet(rows), "Use the losses given.")[0])
+        # its symbols are pictures on the sheet, so only `= 0.7` is left of each
+        self.assertEqual(ce.open_exhibits(self.sheet([["You get the parameters:"], ["= 0.7"], ["= 5%"]]), "Use the model."), [])
+
+    def test_no_solution_is_said_once_a_part_and_flagged(self):
+        import argparse
+        args = argparse.Namespace(prefix="cia-x", year=2025, session="Spring", exam="Exam X", reader="layout", source="s")
+        q = ce.Question(5, 2.0, "The stem.")
+        q.parts.append(ce.Part("a", 2.0, "Explain."))
+        meta = {"topic": "T", "learning_objective": "O", "difficulty": "easy", "wiki_link": ["Concepts/T"]}
+        sols = {"a": f"**(i)** {ce.NO_SOLUTION}\n\n**(ii)** {ce.NO_SOLUTION}"}
+        md = ce.render_question(q, meta, args, {}, {}, sols, "", [], no_solution=True)
+        self.assertIn("type: multi-part\nno_solution: true\nyear: 2025", md)
+        self.assertTrue(md.endswith(f"### Explanation\n\n{ce.NO_SOLUTION}\n"))
+        self.assertNotIn("no_solution", ce.render_question(q, meta, args, {}, {}, {"a": "Because."}, "", []))
+
+
+class RuledTablesTest(unittest.TestCase):
+    def grid(self, ys, xs, y1=None):
+        return [(y, xs[0], xs[-1]) for y in ys], [(x, ys[0], (y1 or {}).get(x, ys[-1])) for x in xs]
+
+    def test_two_tables_sharing_a_rule_are_two(self):
+        import fsa_layout as L
+        a, b = self.grid([0, 20, 40], [0, 50, 100]), self.grid([40, 60, 80], [0, 30, 60, 140])
+        self.assertEqual([(g.row_count, g.col_count) for g in L.rule_grids(a[0] + b[0], a[1] + b[1])], [(2, 2), (2, 3)])
+
+    def test_a_last_column_that_runs_out_is_one_table(self):
+        import fsa_layout as L
+        across, down = self.grid([0, 20, 40, 60], [0, 50, 100, 150], {150: 20})
+        self.assertEqual([(g.row_count, g.col_count) for g in L.rule_grids(across, down)], [(3, 3)])
+
+    def test_a_blank_answer_table_keeps_its_corner(self):
+        import fsa_layout as L
+        across, down = self.grid([0, 20, 40], [0, 50, 100])
+        words = [L.Word("Total", 55, 5, 80, 15, 14, 10), L.Word("Assets", 5, 25, 35, 35, 34, 10)]
+        table, = L.rule_grids(across, down)
+        self.assertEqual(L.ruled_table(table, words, by_line=True), [["", "Total"], ["Assets", ""]])
+
+    @unittest.skipUnless(importlib.util.find_spec("pymupdf"), "PyMuPDF not installed")
+    def test_a_box_kept_whole(self):
+        import pymupdf
+        import fsa_layout as L
+        page = pymupdf.open().new_page()
+        for x, y, t in ((72, 100, "Bid"), (200, 100, "Ask"), (72, 116, "5"), (200, 116, "6"), (72, 200, "The price"), (72, 214, "is given.")):
+            page.insert_text((x, y), t, fontsize=11)
+        table = (60, 85, 300, 122, [60, 150, 300])
+        blocks = L.page_blocks(page, 0, foot=60, tex=True, cuts=[table, (60, 185, 300, 220, "prose")])
+        self.assertEqual([(b.kind, b.md) for b in blocks], [("table", "| Bid | Ask |\n|---|---|\n| 5 | 6 |"), ("text", "The price is given.")])
+        self.assertEqual([b.kind for b in L.page_blocks(page, 0, foot=60, tex=True, cuts=[table[:4]])][0], "image")
+
+    def test_first_rows_that_name_columns(self):
+        import fsa_layout as L
+        self.assertTrue(L._names_columns([["Year", "Losses"], ["2021", "5"], ["2022", "6"]]))
+        self.assertFalse(L._names_columns([["Price", "$100"], ["Strike", "$90"], ["Rate", "4%"]]))
+
+    @unittest.skipUnless(importlib.util.find_spec("PIL"), "Pillow not installed")
+    def test_a_cut_line_loses_its_neighbours_slivers(self):
+        from PIL import Image, ImageDraw
+        import fsa_write as W
+        im = Image.new("RGB", (40, 60), "white")
+        d = ImageDraw.Draw(im)
+        for y0, y1 in ((0, 3), (20, 35), (57, 59)):
+            d.rectangle((0, y0, 39, y1), fill="black")
+        self.assertEqual(W.clear_of_neighbours(im).height, 53)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import { anyBlankFilled, blankKeys, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { noAnswerText } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -141,6 +142,9 @@ export default function WikiQuestion() {
           <header className="mb-6 space-y-3">
             <div className="space-y-1">
               <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{page.name}</h1>
+              {question.no_solution && (
+                <p className="text-sm text-muted-foreground">{noAnswerText(question)}</p>
+              )}
               {question.off_syllabus && (
                 <p className="text-sm text-muted-foreground">Not on a current syllabus. Kept for the record.</p>
               )}
@@ -336,7 +340,7 @@ export function QuestionPractice({ question, next, stepper, concepts, examPage, 
         />
         </div>
 
-        {!done && (
+        {!done && !question.no_solution && (
           <button
             type="button"
             onClick={() => setRevealed(true)}

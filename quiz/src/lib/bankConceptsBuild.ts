@@ -11,9 +11,9 @@ function linkedName(link: string): string {
   return link.replace(/\+/g, ' ').replace(/\.md$/i, '').split('/').filter(Boolean).pop()?.toLowerCase() ?? ''
 }
 
-/** The questions a quiz serves: on the syllabus and with no open critical finding. */
+/** The questions a quiz serves: on the syllabus, with an answer and no open critical finding. */
 export function isServed(q: Question): boolean {
-  return !q.off_syllabus && !hasCriticalFinding(q.verification)
+  return !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
 }
 
 /**

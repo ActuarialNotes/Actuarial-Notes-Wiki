@@ -295,7 +295,7 @@ export default function Quiz() {
   const [showQuestionInfo, setShowQuestionInfo] = useState(false)
 
   const essayQuestions = useMemo(
-    () => storeQuestions.filter(q => writtenParts(q).length > 0),
+    () => storeQuestions.filter(q => !q.no_solution && writtenParts(q).length > 0),
     [storeQuestions],
   )
   // Leaving a question whose written parts aren't all graded asks for the

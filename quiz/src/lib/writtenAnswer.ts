@@ -21,7 +21,31 @@ export function ungradedWrittenParts(
   question: Question,
   grades: Record<string, SelfGrade | undefined>,
 ): Part[] {
+  // With no answer yet, there is nothing to grade against.
+  if (question.no_solution) return []
   return writtenParts(question).filter(p => grades[p.label] === undefined)
+}
+
+/**
+ * What a question with no answer yet says in its solution's place: its file's
+ * own sentence, under the words the app uses for it everywhere.
+ */
+export function noAnswerText(question: Pick<Question, 'parts'>): string {
+  const said = question.parts?.find(p => p.explanation.trim())?.explanation.trim() ?? ''
+  return said.startsWith('No answer yet') ? said : `No answer yet. ${said}`.trim()
+}
+
+/**
+ * What a paper's popup says of its questions with no answer yet, or null when
+ * every one has an answer: such a question can be sat, and isn't scored.
+ */
+export function noAnswerNote(questions: readonly Pick<Question, 'no_solution' | 'parts'>[]): string | null {
+  const without = questions.filter(q => q.no_solution)
+  if (without.length === 0) return null
+  if (without.length === questions.length) return `${noAnswerText(without[0])} Your answers won't be scored.`
+  return without.length === 1
+    ? "1 question has no answer yet and won't be scored."
+    : `${without.length} questions have no answer yet and won't be scored.`
 }
 
 /**

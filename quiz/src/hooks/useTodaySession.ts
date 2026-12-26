@@ -212,7 +212,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
   // is dropped when the quiz opens (`filterQuestions`), and a concept drawn on
   // it would never be asked.
   const examQuestions = useMemo(
-    () => (examLabel ? questions.filter(q => q.exam === examLabel && !q.off_syllabus && !hasCriticalFinding(q.verification)) : []),
+    () => (examLabel ? questions.filter(q => q.exam === examLabel && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)) : []),
     [questions, examLabel],
   )
   const secondsEach = useMemo(() => {

@@ -346,9 +346,9 @@ export function resultRows<Q extends Askable>(
   return rows
 }
 
-/** Everything short of full credit: missed, partial or unanswered. */
+/** Everything short of full credit: missed, partial or unanswered. A question with no answer yet has nothing to fix. */
 export function toFix(state: AnswerState): boolean {
-  return state !== 'correct'
+  return state !== 'correct' && state !== 'ungraded'
 }
 
 // ── Questions: every question of the quiz, reviewed ─────────────────────────
@@ -368,7 +368,7 @@ export interface QuestionsChip {
  */
 export function questionsChips(states: readonly AnswerState[]): QuestionsChip[] {
   const fix = states.filter(toFix).length
-  const right = states.length - fix
+  const right = states.filter(s => s === 'correct').length
   if (fix === 0 || right === 0) return []
   return [
     { filter: 'all', label: 'All', count: states.length },
@@ -379,13 +379,13 @@ export function questionsChips(states: readonly AnswerState[]): QuestionsChip[] 
 
 /** The list opens on what to fix when there is something to fix, else on every question. */
 export function defaultQuestionsFilter(states: readonly AnswerState[]): QuestionsFilter {
-  return states.some(toFix) && states.some(s => !toFix(s)) ? 'fix' : 'all'
+  return states.some(toFix) && states.some(s => s === 'correct') ? 'fix' : 'all'
 }
 
 /** The rows a filter keeps, in the order asked. */
 export function questionsShown<Q>(rows: readonly FixRow<Q>[], filter: QuestionsFilter): FixRow<Q>[] {
   if (filter === 'all') return [...rows]
-  return rows.filter(row => (filter === 'fix' ? toFix(row.state) : !toFix(row.state)))
+  return rows.filter(row => (filter === 'fix' ? toFix(row.state) : row.state === 'correct'))
 }
 
 /**

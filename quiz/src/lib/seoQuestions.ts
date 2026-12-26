@@ -255,7 +255,7 @@ export function questionMarkdown(q: Question): string {
     if (part.options.length) blocks.push(optionLines(part.options))
   }
   if (q.off_syllabus) blocks.push('*No current syllabus covers this question; it is kept for the record.*')
-  blocks.push('*Answer the question to see the worked solution.*')
+  blocks.push(q.no_solution ? '*No answer yet.*' : '*Answer the question to see the worked solution.*')
   const concepts = questionConcepts(q)
   if (concepts.length) blocks.push(`## Concepts tested\n\n${concepts.map(c => `- [[${c}]]`).join('\n')}`)
   return blocks.join('\n\n')

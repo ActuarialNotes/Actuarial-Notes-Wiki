@@ -136,7 +136,12 @@ sitting row holds its reserving and valuation questions; the valuation ones carr
 not out of their paper. Exam 9's shelf is its own seven Spring papers, **2013 to 2019** —
 casact.org lists none earlier. They are filed in the Exam 9 bank under their own sittings,
 and since today's Exam 9 kept only four of their readings, 149 of their 172 questions are
-`off_syllabus`: the shelf still holds every paper whole. Exam P and Exam FM have
+`off_syllabus`: the shelf still holds every paper whole. A question its publisher released
+without a solution carries `no_solution: true` (the CIA's 2024 papers and May 2025's F3FIE): the
+shelf holds it, the paper's popup says how many have no answer yet, its solution's place says
+*No answer yet*, and it asks for no grade. It is out of the score, the bar's counts, *To fix*, the
+paper's kept result, every mastery and attempt record, and every quiz draw
+(`lib/noSolution.test.ts`). Exam P and Exam FM have
 **no** sittings — the SOA publishes a rolling sample-question set rather than dated papers —
 so they have no shelf: Practice offers **Sample questions**, a popup with the sample set's PDFs.
 

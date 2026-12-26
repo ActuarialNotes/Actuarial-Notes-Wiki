@@ -324,7 +324,7 @@ function solutionLines(q) {
     for (const part of q.parts) {
       const label = q.parts.length === 1 ? '' : ` (${part.label})`
       if (part.answer) lines.push('', `### Answer${label}: ${keyText(part)}`)
-      if (part.explanation) lines.push('', `### ${part.answer ? 'Solution' : 'Model answer'}${label}`, part.explanation)
+      if (part.explanation) lines.push('', `### ${part.answer || q.noSolution ? 'Solution' : 'Model answer'}${label}`, part.explanation)
       if (part.examinerReport) lines.push('', `### Examiner's report${label}`, part.examinerReport)
     }
   } else {

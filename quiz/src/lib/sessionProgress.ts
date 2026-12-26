@@ -81,6 +81,7 @@ export function sessionSegments({
       return { state: !current && i < furthest ? 'unanswered' : 'pending', current }
     }
     if (!revealed) return { state: 'answered', current }
+    if (q.no_solution) return { state: 'answered', current }
     // A written part with its grade still to give has no verdict yet.
     if (ungradedWrittenParts(q, partGradesOf(q.id, manualGrades)).length > 0) return { state: 'answered', current }
     return { state: answeredState(q, chosen, manualGrades), current }
@@ -94,6 +95,7 @@ export function finalSegments(
   manualGrades: Record<string, SelfGrade> = {},
 ): AnswerState[] {
   return questions.map(q => {
+    if (q.no_solution) return 'ungraded'
     const chosen = responses[q.id]?.chosen
     return chosen == null ? 'unanswered' : answeredState(q, chosen, manualGrades)
   })
@@ -102,7 +104,7 @@ export function finalSegments(
 export type AnswerCounts = Record<AnswerState, number>
 
 export function answerCounts(states: readonly AnswerState[]): AnswerCounts {
-  const counts: AnswerCounts = { correct: 0, incorrect: 0, partial: 0, unanswered: 0 }
+  const counts: AnswerCounts = { correct: 0, incorrect: 0, partial: 0, unanswered: 0, ungraded: 0 }
   for (const s of states) counts[s] += 1
   return counts
 }
@@ -162,5 +164,6 @@ export function countsLabel(counts: AnswerCounts): string {
   const parts = (['correct', 'incorrect', 'partial', 'unanswered'] as const)
     .filter(s => counts[s] > 0)
     .map(s => `${counts[s]} ${s}`)
+  if (counts.ungraded > 0) parts.push(`${counts.ungraded} with no answer yet`)
   return parts.length > 0 ? parts.join(', ') : 'No questions'
 }

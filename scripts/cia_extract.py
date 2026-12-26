@@ -21,6 +21,13 @@ model retyping anything (docs/pdf-question-pipeline.md):
   to the answer sheet, as Excel displays them. "No solutions deemed sufficient
   were available." stays as the CIA wrote it.
 
+- **A paper published without solutions** (`UNSOLVED`: the 2024 sittings and
+  F3FIE May 2025) is read by its own path, `open_blocks`, because those papers
+  set their headings, lists and formulas in other ways. Every part says "No
+  answer yet." and the file carries `no_solution: true`. So does a question of a
+  solved paper for which the CIA had no sufficient answer to any part; it is
+  read the same way and keeps the CIA's own sentence.
+
 What is a judgment — the topic, learning objective, difficulty and concepts —
 comes from a decisions file (`--decisions`, JSON keyed by question number):
 
@@ -33,7 +40,7 @@ Usage
         --code F1PC --exam "Exam F1PC" --prefix cia-f1pc --year 2025 \\
         --session Spring --decisions decisions.json --out questions/exam-f1pc
 
-`--dry-run` prints the files instead of writing them; `--records` writes the
+`--only 4,5` writes those questions alone. `--dry-run` prints the files instead of writing them; `--records` writes the
 parsed records as JSON for inspection.
 """
 
@@ -434,6 +441,7 @@ def _own_and_rest(blocks: list, margin: float) -> tuple[list, list]:
         if b.kind == "text" and not b.marker and b.x0 <= margin + 8 and not runs_on:
             break
         cut += 1
+    cut = min([cut, *(i for i, b in enumerate(blocks) if b.alt == "setup")])
     return blocks[:cut], blocks[cut:]
 
 
@@ -449,9 +457,10 @@ ASKS_RE = re.compile(
 NEXT_PARTS_RE = re.compile(r"following(?: questions)?:$|^Use the following", re.I)
 
 
-def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
+def split_layout_paper(blocks: list, warnings: list[str], carries: dict[int, list[int]] | None = None) -> list[Question]:
     """The paper's questions. A part's letter must be the next one due, so a list
-    lettered inside a part can't open another; its points are its own or its sub-parts' sum."""
+    lettered inside a part can't open another; its points are its own or its sub-parts' sum.
+    `carries` names the questions whose stems another question borrows."""
     heads = [(i, m) for i, b in enumerate(blocks) if b.kind == "text" and (m := LAYOUT_QUESTION_RE.match(_bare(b)))]
     shared: list[tuple[int, int, list]] = []
     bodies = []
@@ -483,7 +492,8 @@ def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
         borrowed = next((int(m.group(1)) for b in stem if (m := STEM_OF_RE.match(_bare(b)))), None)
         stems[num] = [b for b in stem if not STEM_OF_RE.match(_bare(b)) and not re.match(r"^The stem of this question is also used", _bare(b))]
         lead = [b for lo, hi, bl in shared if lo <= num <= hi for b in bl]
-        q = Question(num, float(h.group(2)), _md(lead + (stems.get(borrowed, []) if borrowed else []) + stems[num]))
+        q = Question(num, float(h.group(2)), _md(lead + (stems.get(borrowed, []) if borrowed else [])
+                                               + [b for n in (carries or {}).get(num, []) for b in stems.get(n, [])] + stems[num]))
         carry: list = []
         for j, i in enumerate(starts):
             part = body[i: starts[j + 1] if j + 1 < len(starts) else len(body)]
@@ -495,7 +505,7 @@ def split_layout_paper(blocks: list, warnings: list[str]) -> list[Question]:
                 warnings.append(f"Q{num}({chr(97 + j)}): sub-parts add to {sum(subs):g}, the part says {pts:g}")
             head = part[0]
             head.md, head.marker = POINTS_RE.sub("", head.md), ""
-            own, rest = (part, []) if j + 1 == len(starts) else _own_and_rest(part, margin)
+            own, rest = (part, []) if j + 1 == len(starts) or head.alt == "part" else _own_and_rest(part, margin)
             q.parts.append(Part(chr(97 + j), pts, _md(carry + own)))
             carry = rest
         questions.append(q)
@@ -814,6 +824,54 @@ def _past_marker(cells: dict, above: dict, mark: int) -> dict:
     return out
 
 
+def open_exhibits(ws, paper_text: str) -> list[str]:
+    """`exhibit_blocks` for an unsolved paper's blank workbook, which repeats most of what
+    the paper prints with other words or decimals (12.10% for 12.1%): a table is new only
+    when more than a tenth of its figures are. A data tab's title stands up to three rows
+    over its table, two side by side each over their own; an OSFI form is one table."""
+    cells, mark = sheet_split(ws)
+    given = {k: v for k, v in cells.items() if mark is None or k[0] < mark}
+    if mark is not None:
+        given |= _past_marker(cells, given, mark)
+    cells = {k: v for k, v in given.items() if not re.search(r"={5}|^F\d[A-Z]+ Question \d", v)}
+    if re.search(r"OSFI Form", ws.title):
+        top = next(r for (r, c), v in sorted(cells.items()) if v == "Reference Page")
+        figures = [c for (r, c), v in cells.items() if r == top and c > 2]
+        rows = {r: [cells.get((r, 1), ""), " ".join(v for (y, c), v in sorted(cells.items()) if y == r and 2 < c < min(figures) - 1),
+                    *(cells.get((r, c), "") for c in range(min(figures) - 1, max(figures) + 1))]
+                for r in sorted({r for r, _ in cells if r >= top})}
+        rows = [r for y, r in rows.items() if y == top or r[1]]
+        heads = [v for (r, c), v in sorted(cells.items()) if r < top and c == 1 and v != "Canadian/Foreign Insurer"]
+        lines = ["| " + " | ".join(r) + " |" for r in rows]
+        return ["\n\n".join([", ".join(heads), "\n".join([lines[0], "|" + "---|" * len(rows[0]), *lines[1:]])])]
+
+    def values(text: str) -> set[float]:
+        return {round(float(n.replace(",", "")), 6) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+
+    def words(text: str) -> set[str]:
+        return {w.rstrip("s") for w in _words(text)}
+
+    printed, paper_words = values(paper_text), words(paper_text)
+    blocks = _components(cells)
+    out = []
+    for block in blocks:
+        text = " ".join(block.values())
+        figures = values(text)
+        said = len(figures & printed) >= (0.9 if len(figures) > 5 else 1) * len(figures)
+        if len({r for r, _ in block}) < 2 or not figures or said and (len(figures) > 5 or words(text) <= paper_words):
+            continue
+        if any(re.match(r"= *\d", v) for v in block.values()):
+            continue        # a value whose symbol is a picture on the sheet: the paper prints both
+        top, left = min(r for r, _ in block), min(c for _, c in block)
+        over = [(abs(c - left), top - r, v) for b in blocks if len(b) == 1 for (r, c), v in b.items() if 1 <= top - r <= 3 and abs(c - left) < 9]
+        title = min(over)[2] if over else None
+        if title and mark is not None and len(_words(title)) > 6 and words(title) <= paper_words:
+            title = None
+        md = cut_long(_table(block))
+        out.append(f"{title}\n\n{md}" if title else md)
+    return out
+
+
 def exhibit_blocks(ws, paper_text: str) -> list[str]:
     """Tables on the answer sheet, above its marker, whose figures the paper does not print."""
     cells, mark = sheet_split(ws)
@@ -1025,6 +1083,260 @@ def with_translation(answer: str, entry: dict | None, key: str, warnings: list[s
             f"> [!quote]- Original answer (French)\n>\n{original}")
 
 
+# ─── A paper published without solutions ──────────────────────────────────────
+#
+# The CIA's 2024 papers and F3FIE's of May 2025 have a paper and at most a blank
+# answer workbook. They are read with the layout reader's options for them
+# (`foot`, `tex`; fsa_layout.page_blocks), which the solved papers' files were
+# written without, then put in the solved papers' shape: a heading on its line, a
+# part opened by its letter and points.
+
+NO_ANSWER = "No answer yet. The CIA published this paper without solutions."
+OPEN_HEAD = r"(?:[A-Z]\d[A-Z]+ (?:[-–] )?Question (\d+) \((\d+(?:\.\d+)?) points?\))"
+OPEN_HEAD_RE = re.compile(rf"^(.*?)\s*\b{OPEN_HEAD}$", re.I | re.S)
+CAPSTONE_HEAD_RE = re.compile(r"^Question (\d+) [-–] (Common|SLT|SST)$")
+PART_HEAD_RE = re.compile(r"^(.*?)\s*\bPa(?:rt|ge) ([A-H])$", re.S)
+OPEN_FURNITURE_RE = re.compile(r"^(?:ACIA Capstone Exam.*|EXAM ACIA-C|(?:COMMON|LONG TERM|SHORT TERM) SECTION.*|Question Context)$")
+STEM_NOTE_RE = re.compile(r"^Note: The stem (?:for|from) Question \d+ also applies to Questions? .*\.$")
+# The questions whose context the CIA says others go on using, by the question that borrows it.
+CARRIES = {
+    "cia-f1pc-october-2024-paper": {2: [1], 3: [1]},
+    "cia-f2pc-november-2024-paper": {2: [1], 3: [1, 2], 4: [1, 2], 5: [1, 2], 9: [8], 10: [8]},
+}
+# Boxes of a page (from 0) kept whole as a picture: a figure whose labels the page
+# sets as text round it, a formula over several lines, a statement ruled by eye.
+# With more after its corners a box is a paragraph or a table read by its columns' edges
+# (fsa_layout.page_blocks).
+WHOLE: dict[str, dict[int, list[tuple]]] = {
+    "cia-acia-capstone-september-2024-paper": {18: [(252, 190, 362, 248)]},
+    "cia-f1fie-october-2024-paper": {
+        1: [(175, 160, 445, 336)],
+        12: [(70, 622, 545, 650, "prose")],
+        13: [(70, 72, 545, 155, "prose"), (70, 206, 545, 248, "prose")],
+        15: [(148, 283, 541, 314)]},
+    "cia-f1ila-september-2024-paper": {
+        3: [(66, 430, 545, 594)],
+        4: [(66, 90, 545, 182), (66, 205, 545, 298)],
+        19: [(66, 134, 550, 700, [66, 375, 440, 490, 550], 2)],
+        20: [(66, 72, 550, 248, [66, 375, 440, 490, 550], 1)]},
+    "cia-f1pc-october-2024-paper": {
+        6: [(78, 192, 445, 326, [78, 137, 200, 270, 350, 445], 1), (78, 338, 445, 470, [78, 137, 200, 270, 350, 445], 1)]},
+    "cia-f2fie-december-2024-paper": {22: [(140, 198, 480, 228), (70, 234, 542, 264), (70, 541, 542, 567)]},
+    "cia-f3fie-may-2025-paper": {6: [(92, 114, 545, 154)]},
+}
+# Lines that open what the next part is about, by how they start, where the page sets
+# them as a lone bullet or inside the part before.
+SETS_UP = {
+    "cia-f1gb-september-2024-paper": ["ZYX has offered the OOC plan"],
+    "cia-f1ret-september-2024-paper": [
+        "Assume the formula for the benefit", "You are the actuary advising the Board", "Marcus has chosen the RRIF.",
+        "Also assume the following:", "You are considering the following asset valuation methods:",
+        "Regarding the proposed asset valuation techniques", "For the above participants:"],
+}
+SUB_MARK = r"\(?(?:i{1,3}|iv|v|vi{0,3})\)?\.?"
+
+
+def open_blocks(path: Path, source: str, tex: bool = True) -> list:
+    """An unsolved paper's blocks in reading order, the English half. `tex` off keeps every
+    formula a picture, for a paper that sets them in an older equation editor."""
+    import fsa_layout as L  # noqa: PLC0415
+    import pymupdf  # noqa: PLC0415
+
+    doc = pymupdf.open(str(path))
+    blocks = []
+    for i in range(len(doc)):
+        text = doc[i].get_text()
+        if i > 1 and FRENCH_PAGE_RE.search(text):
+            break
+        if BACK_COVER_RE.search(text):
+            continue
+        for b in L.page_blocks(doc[i], i, foot=60, tex=tex, cuts=WHOLE.get(source, {}).get(i, [])):
+            if b.kind != "image" and FURNITURE_LINE_RE.match(f"{b.marker} {b.md}".strip()):
+                continue
+            if b.kind == "image" and b.y1 < 180 and abs(b.x1 - b.x0 - 262) < 3 and abs(b.y1 - b.y0 - 60) < 3:
+                continue        # the CIA's logo on a section's cover
+            blocks += _set_apart(b, doc[i])
+    blocks = [b for b in L.reflow(blocks) if not SEPARATOR_RE.match(b.md.strip()) and not OPEN_FURNITURE_RE.match(_bare(b))]
+    blocks = _headings_apart(_carried_on(_rejoined(_lists_apart(_tables_joined(blocks)))))
+    for b in blocks:
+        if b.kind == "text":            # two formulas side by side: `$a$$b$` would open a display
+            b.md = re.sub(r"(?<=[^\\$\s])\$\$(?=[^$\s])", " ", b.md)
+        if b.kind == "text" and any(b.md.startswith(t) for t in SETS_UP.get(source, [])):
+            b.marker, b.alt = "", "setup"
+    return blocks
+
+
+def _tables_joined(blocks: list) -> list:
+    """A table's rows on the next page, given back to the table they carry on."""
+    out: list = []
+    for b in blocks:
+        prev = out[-1] if out else None
+        if prev and b.kind == prev.kind == "table" and b.page == prev.page + 1 and b.y0 < 100 and abs(b.x0 - prev.x0) < 5:
+            mine, theirs = b.md.split("\n"), prev.md.split("\n")
+            if mine[1] == theirs[1]:
+                rows = [mine[0], *mine[2:]] if any(_row_cells(mine[0])) and mine[0] != theirs[0] else mine[2:]
+                prev.md = "\n".join([*theirs, *rows])
+                prev.page, prev.y1 = b.page, b.y1
+                continue
+        out.append(b)
+    return out
+
+
+def _lists_apart(blocks: list) -> list:
+    """Lists the page reader took for tables or ran together: bullets in a column of
+    their own, a part's letter and points opening a row, two dashed items on one line;
+    and capital numerals, which number things and never the CIA's sub-parts."""
+    out: list = []
+    for b in blocks:
+        rows = [_row_cells(r) for r in b.md.split("\n") if not re.match(r"\|[-| ]+\|$", r)] if b.kind == "table" else []
+        rows = [r for r in rows if any(r)]
+        text = _like(b, kind="text", alt=str(b.x0))
+        if rows and all(r[0] in ("o", "•", "-") for r in rows):
+            out += [_like(text, marker="o" if r[0] == "o" else "•", x0=b.x0 + 18, md=" ".join(c for c in r[1:] if c)) for r in rows]
+        elif rows and all(re.fullmatch(r"[IVX]+\.", r[0]) for r in rows):
+            out += [_like(text, md=" ".join(c for c in r if c)) for r in rows]
+        elif rows and any(PART_LETTER_RE.match(r[0]) and _points(r[1]) is not None for r in rows):
+            for r in rows:
+                lettered = PART_LETTER_RE.match(r[0])
+                out.append(_like(text, marker=r[0] if lettered else "", md=" ".join(c for c in (r[1:] if lettered else r) if c)))
+        elif b.kind == "text" and b.md.startswith("− "):
+            out += [_like(b, md=t) for t in re.split(r"(?<=[.)]) (?=− [A-Z])", b.md)]
+        elif b.kind == "text" and re.fullmatch(r"[IVX]+\.", b.marker or "") and _points(b.md) is None:
+            out.append(_like(b, marker="", md=f"{b.marker} {b.md}"))
+        else:
+            out.append(b)
+        if b.kind in ("text", "table"):   # a word broken at its own hyphen
+            out[-1].md = re.sub(r"\b(health|post)- (?=care|level)", r"\1-", out[-1].md)
+    return out
+
+
+def _like(b, **kw):
+    return type(b)(**{**b.__dict__, **kw})
+
+
+ENDED_RE = re.compile(r"[.?!:;][\"”’)*]*$")
+
+
+def _carried_on(blocks: list) -> list:
+    """A bullet's or part's second line, where the reader left it a paragraph of its own;
+    and a bracket that opens a line inside a sentence, taken for a list's number."""
+    out: list = []
+    for b in blocks:
+        prev = out[-1] if out else None
+        if prev and b.kind == prev.kind == "text" and not b.marker and re.search(r"[a-z]-$", prev.md) and re.match(r"[a-z]", b.md):
+            prev.md, prev.y1, prev.x1 = prev.md + b.md, b.y1, b.x1       # broken at its own hyphen
+            continue
+        if prev and b.kind == prev.kind == "text" and not prev.md.startswith("```") and prev.md and not ENDED_RE.search(prev.md):
+            near = b.page == prev.page and b.y0 - prev.y1 < (5 if b.md else 20) or b.page == prev.page + 1
+            hangs = b.x0 >= prev.x0 - 3 or b.y0 - prev.y1 < 2 and b.x0 >= prev.x0 - 40
+            if near and not b.marker and (prev.marker or prev.md.startswith("- ")) and hangs and b.md and b.page == prev.page:
+                prev.md, prev.y1, prev.x1 = f"{prev.md} {b.md}", b.y1, b.x1
+                continue
+            if near and re.fullmatch(r"\((?:\d|[A-Z])\)|\d+\." + ("" if b.md else r"|\([a-h]\)\."), b.marker or "") and _points(b.md) is None and len(prev.md) > 40:
+                prev.md, prev.y1, prev.x1 = f"{prev.md} {b.marker} {b.md}".strip(), b.y1, b.x1
+                continue
+            if near and ROMAN_RE.match(b.marker or "") and _points(b.md) is None and re.search(r"(?:,| or| and)$", prev.md):
+                prev.md, prev.y1, prev.x1 = f"{prev.md} {b.marker} {b.md}", b.y1, b.x1       # "based on (ii), / (iii) or another"
+                continue
+        out.append(b)
+    return out
+
+
+def _headings_apart(blocks: list) -> list:
+    """Every heading a block of its own, in the solved papers' words: `Question 5 (7 points)`
+    for a question, the letter as the marker for a part (`Part B`, `• (b) (2 points)`)."""
+    out: list = []
+    for b in blocks:
+        if b.kind != "text" or b.md.startswith("```"):
+            out.append(b)
+            continue
+        text = b.md.strip().strip("*").strip()
+        if m := OPEN_HEAD_RE.match(f"{b.marker} {text}".strip()):
+            if m.group(1):
+                out.append(_like(b, md=re.sub(rf"\s*\b{OPEN_HEAD}\**$", "", b.md, flags=re.I)))
+            out.append(_like(b, marker="", md=f"Question {m.group(2)} ({m.group(3)} points)", kind="text"))
+        elif not b.marker.startswith("(") and (m := CAPSTONE_HEAD_RE.match(text)):
+            out.append(_like(b, md=f"{m.group(2)} {m.group(1)}", kind="capstone"))
+        elif (m := PART_HEAD_RE.match(text)) and (not m.group(1) or ENDED_RE.search(m.group(1))):
+            if m.group(1):
+                out.append(_like(b, md=m.group(1)))
+            out.append(_like(b, marker=f"({m.group(2).lower()})", md="", alt="part"))
+        elif b.marker in ("•", "o") and (m := re.match(r"^\*?(\([a-h]\)|\((?:i{1,3}|iv|v|vi{0,3})\)|(?:i{1,3}|iv|v|vi{0,3})\.)\*?\s*(?=\*?\(\d)", b.md)):
+            out.append(_like(b, marker=m.group(1), md=b.md[m.end():]))
+        elif b.md or b.marker not in ("•", "o"):
+            out.append(b)
+    for i in range(len(out) - 1, -1, -1):      # two marks on one line: `(a) (2 points) (i) (0.75 point)`
+        b = out[i]
+        if b.kind == "text" and (b.marker or "").startswith("(") and (m := re.search(rf"\s({SUB_MARK}) (?=\(\d+(?:\.\d+)? points?\))", b.md)):
+            out[i:i + 1] = [_like(b, md=b.md[:m.start()]), _like(b, marker=f"({m.group(1).strip('(). ')})", md=b.md[m.end():])]
+    return out
+
+
+def split_open_paper(blocks: list, warnings: list[str], source: str = "") -> list[Question]:
+    """An unsolved paper's questions. Where parts stand under `Part A` headings, all of
+    what follows one is that part's, and its points are the first the part prints."""
+    ready: list = []
+    lettered = False
+    for i, b in enumerate(blocks):
+        if STEM_NOTE_RE.match(_bare(b)):
+            continue
+        if LAYOUT_QUESTION_RE.match(_bare(b)):
+            ahead = blocks[i + 1:next((j for j in range(i + 1, len(blocks)) if LAYOUT_QUESTION_RE.match(_bare(blocks[j]))), len(blocks))]
+            lettered = any(x.alt == "part" for x in ahead)
+            ready.append(b)
+            if lettered and next(x for x in ahead if x.alt == "part").marker == "(b)":
+                # F2RET Q10-12 print no `Part A`: the first points open it
+                first = next(x for x in ahead if _points(x.md) is not None)
+                first.marker = "(a)"
+            continue
+        if b.alt == "part":
+            mine = blocks[i + 1:next((j for j in range(i + 1, len(blocks)) if blocks[j].alt == "part" or LAYOUT_QUESTION_RE.match(_bare(blocks[j]))), len(blocks))]
+            first = next((x for x in mine if x.kind == "text" and _points(x.md) is not None), None)
+            if first is None or ROMAN_RE.match(first.marker or "") or re.match(r"\d\.", first.marker or ""):
+                b.md = ""       # its sub-parts' points are its own
+            else:
+                b.md = POINTS_RE.match(first.md).group(0).strip()
+                first.md = POINTS_RE.sub("", first.md)
+        ready.append(b)
+    return split_layout_paper(ready, warnings, carries=CARRIES.get(source, {}))
+
+
+def open_sections(blocks: list) -> dict[str, list]:
+    """The 2024 Capstone's one paper cut into its three sections, each heading in the
+    solved papers' words; `(25 points)` opens the question's own text there."""
+    names = {"Common": "Common", "SLT": "Specialized Long-term", "SST": "Specialized Short-term"}
+    out: dict[str, list] = {n: [] for n in names.values()}
+    here: list = []
+    for i, b in enumerate(blocks):
+        if b.kind == "capstone":
+            section, num = b.md.split()
+            here = out[names[section]]
+            text = blocks[i + 1]
+            pts = _points(text.md)
+            text.md = POINTS_RE.sub("", text.md)
+            here.append(_like(b, kind="text", md=f"Question {num} ({pts:g} points)"))
+        else:
+            here.append(b)
+    return out
+
+
+def open_workbooks(files: list[Path], code: str) -> dict[str, object]:
+    """Every tab of an unsolved paper's blank workbooks, by `tab_key`. A data tab names no
+    question ("Paid Losses - TPL-BI"): the workbook it is in does, by its file's name."""
+    out: dict[str, object] = {}
+    for f in files:
+        m = re.search(r"(?:Question|Answer Sheet|Q)\s*(\d+)\s*([a-h])?\b", f.stem, re.I)
+        for ws in load_book(f).worksheets:
+            if re.search(r"table of contents|instructions|-->", ws.title, re.I):
+                continue
+            key = tab_key(ws.title)
+            if key is None and m:
+                key = f"Q{int(m.group(1))}{(m.group(2) or '').lower()} {ws.title.lower()}"
+            if key:
+                out[key] = ws
+    return out
+
+
 def yaml_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
 
@@ -1048,7 +1360,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
                     translations: dict | None = None, untranslated: dict | None = None,
                     notes: dict | None = None, hashes: dict | None = None,
                     written: dict | None = None, exhibit_tabs: dict | None = None, pictures=None,
-                    offset: int = 0) -> str:
+                    offset: int = 0, no_solution: bool = False) -> str:
     translations = translations or {}
     notes = notes or {}
     written = written or {}
@@ -1066,17 +1378,21 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             if p.label in sols:
                 sols[p.label] = pictures.place(sols[p.label], "solutions", qid)
     # Data the paper leaves to the answer sheet, placed where a tab is named.
-    for key, ws in sorted((answer_tabs if exhibit_tabs is None else exhibit_tabs).items()):
+    unsolved = no_solution
+    given = (answer_tabs if exhibit_tabs is None else exhibit_tabs).items()
+    for key, ws in given if unsolved else sorted(given):
         if not key_covers(key, q.num):
             continue
         # Held to this question's own words: another question's text says "profit and
         # contingencies" too.
         own = "\n".join([q.stem, *(p.prompt for p in q.parts)])
-        for block in map(money, exhibit_blocks(ws, own)):
+        for block in map(money, open_exhibits(ws, own) if unsolved else exhibit_blocks(ws, own)):
             # Two tabs often carry one table: the question shows it once, where first named.
             if block in stem or any(block in p.prompt for p in parts):
                 continue
             home = next((p for p in parts if any(tab_key(t) == key for t in TAB_RE.findall(p.prompt))), None)
+            if home is None and unsolved and (m := re.match(r"Q\d+([a-h])(?!.*\b(?:tpl|coll)\b)", key)):
+                home = next((p for p in parts if p.label == m.group(1)), None)   # its own part's tab
             if home is None or any(tab_key(t) == key for t in TAB_RE.findall(stem)):
                 stem = f"{stem}\n\n{block}"
             else:
@@ -1089,6 +1405,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         f"learning_objective: {yaml_str(meta['learning_objective'])}",
         f"difficulty: {meta['difficulty']}",
         "type: multi-part",
+        *(["no_solution: true"] if no_solution else []),
         f"year: {args.year}",
         f"session: {args.session}",
         "wiki_link:",
@@ -1109,10 +1426,12 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
         key = f"q{q.num + offset}{p.label}"
         if has_french(answer) and untranslated is not None and key not in translations:
             untranslated[key] = {"source_sha256": text_hash(answer), "fr": answer.strip()}
-        if hashes is not None and answer != NO_SOLUTION:
+        if hashes is not None and answer not in (NO_SOLUTION, NO_ANSWER):
             hashes[key] = text_hash(answer)
         note = errors_note(notes.get(key), answer, key, warnings)
         answer = dollars(with_translation(answer, translations.get(key), key, warnings, note))
+        if no_solution and NO_SOLUTION in answer:
+            answer = NO_SOLUTION        # once for the part, not once for each of its sub-parts
         partial = bool(written.get(key, {}).get("partial"))
         if key in written and (partial or answer.strip() == NO_SOLUTION or MISSING_TAB_RE.fullmatch(answer.strip())):
             # Our own, under the CIA's line: the solver reads the question as it is
@@ -1128,7 +1447,7 @@ def render_question(q: Question, meta: dict, args, solution_tabs, answer_tabs,
             "",
             "### Explanation",
             "",
-            answer if answer.startswith(NO_SOLUTION) else f"{CIA_NOTE}\n\n{answer}",
+            answer if answer.startswith((NO_SOLUTION, NO_ANSWER)) else f"{CIA_NOTE}\n\n{answer}",
             "",
         ]
     total = sum(p.points for p in parts)
@@ -1171,6 +1490,8 @@ CAPSTONE_GIVEN = {("Common", k) for k in ("Q1 assumptions", "Q1 life table", "Q2
 
 def exam_sections(source: str) -> list[tuple]:
     """(paper, solutions PDF, solutions workbook, blank answer sheet, number offset, section name) for each part."""
+    if source.endswith("-paper") and source in UNSOLVED:
+        return open_exam(source)
     if "capstone" in source:
         solved = source_files(f"{source}-sample-solutions")
         return [(source_files(f"{source}-{doc}")[0], pick(solved, r"\.pdf$"), pick(solved, book, r"\.xlsx$"), None, offset, name)
@@ -1181,6 +1502,27 @@ def exam_sections(source: str) -> list[tuple]:
     if paper is None or solutions_pdf is None:
         raise SystemExit(f"{source}: needs the paper and its sample solutions; found {[f.name for f in files]}")
     return [(paper, solutions_pdf, pick(files, r"solution", r"\.xlsx$"), pick(files, r"answer|memberid", r"\.xlsx$"), 0, None)]
+
+
+# What the CIA published with no solutions (docs/question-sources.md, Step 4).
+UNSOLVED = {f"cia-{x}-paper" for x in (
+    "acia-capstone-september-2024", "f1fie-october-2024", "f1gb-september-2024", "f1ila-september-2024", "f1pc-october-2024",
+    "f1ret-september-2024", "f2fie-december-2024", "f2gb-november-2024", "f2ila-november-2024", "f2pc-november-2024",
+    "f2ret-december-2024", "f3fie-may-2025")}
+
+
+def open_exam(source: str) -> list[tuple]:
+    """`exam_sections` for an unsolved paper: no solutions, and its workbooks a list."""
+    files = source_files(source)
+    paper = pick(files, r"\.pdf$", exclude="fr-en")
+    import question_sources as qs  # noqa: PLC0415
+    sheets = source.removesuffix("-paper") + "-excel-files"
+    if qs.find(qs.load(), sheets):
+        files += source_files(sheets)
+    books = [f for f in files if f.suffix.lower() == ".xlsx" and not f.name.startswith("~")]
+    if "capstone" in source:
+        return [(paper, None, None, books, offset, name) for name, _, _, offset in CAPSTONE]
+    return [(paper, None, None, books, 0, None)]
 
 
 def pick(files: list[Path], *patterns: str, exclude: str | None = None) -> Path | None:
@@ -1218,6 +1560,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--records", type=Path, help="write the parsed paper and solutions as JSON")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", help="the questions to write, by the bank's numbers: 4,5,6")
     ap.add_argument("--reader", choices=["layout", "pages"], default="layout",
                     help="how the PDFs are read; `pages` only to re-run F1PC June 2025")
     ap.add_argument("--translations", type=Path,
@@ -1242,6 +1585,7 @@ def main(argv: list[str] | None = None) -> int:
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.is_file() else {}
     written_path = args.solutions or HERE / "cia_solutions" / f"{args.source}.json"
     own_solutions = json.loads(written_path.read_text(encoding="utf-8")) if written_path.is_file() else {}
+    only = {int(n) for n in (args.only or "").split(",") if n.strip()}
     warnings: list[str] = []
     untranslated: dict = {}
     hashes: dict | None = {} if args.answer_hashes else None
@@ -1249,7 +1593,13 @@ def main(argv: list[str] | None = None) -> int:
     read = written = 0
     for part in exam_sections(args.source):
         paper, solutions_pdf, solutions_book, answer_book, offset, name = part
-        if args.reader == "layout":
+        unsolved = solutions_pdf is None
+        if unsolved:
+            blocks = open_blocks(paper, args.source)
+            questions = split_open_paper(open_sections(blocks)[name] if name else blocks, warnings, args.source)
+            paper_md = "\n".join([q.stem + "\n" + "\n".join(p.prompt for p in q.parts) for q in questions])
+            solutions = {q.num: {p.label: NO_ANSWER for p in q.parts} for q in questions}
+        elif args.reader == "layout":
             questions = split_layout_paper(layout_blocks(paper, True), warnings)
             paper_md = "\n".join([q.stem + "\n" + "\n".join(p.prompt for p in q.parts) for q in questions])
             solutions = split_layout_solutions(layout_blocks(solutions_pdf, False), questions, warnings, name and name.lower())
@@ -1265,7 +1615,8 @@ def main(argv: list[str] | None = None) -> int:
                     for cell in row:
                         if isinstance(cell.value, str) and ANSWER_MARK_RE.search(cell.value):
                             cell.value = None
-        answer_tabs = tabs(load_book(answer_book)) if answer_book else {}
+        answer_tabs = (open_workbooks(answer_book, args.code) if isinstance(answer_book, list)
+                       else tabs(load_book(answer_book)) if answer_book else {})
         # A sitting published without the blank sheet (F2PC, F2ILA): what the paper gives is
         # still on the solutions workbook, on its data tabs and above each tab's answer marker.
         exhibit_tabs = answer_tabs if answer_book else {
@@ -1273,31 +1624,42 @@ def main(argv: list[str] | None = None) -> int:
         pictures = None
         if args.reader == "layout":
             import fsa_write  # noqa: PLC0415
-            pictures = fsa_write.Pictures({"paper": str(paper), "solutions": str(solutions_pdf)},
+            pictures = fsa_write.Pictures({"paper": str(paper)} | ({"solutions": str(solutions_pdf)} if solutions_pdf else {}),
                                           write=bool(args.out) and not args.dry_run, publisher="CIA",
                                           folder=picture_folder(args.out), overwrite=args.overwrite_pictures)
         read += len(questions)
+        reread: dict[int, Question] | None = None
         records["paper"] += [q.__dict__ | {"num": q.num + offset, "parts": [p.__dict__ for p in q.parts]} for q in questions]
         records["solutions"] |= {n + offset: a for n, a in solutions.items()}
         for q in questions:
             num = q.num + offset
+            if only and num not in only:
+                continue
             meta = decisions.get(str(num))
             if args.dry_run and meta is None:
                 meta = {"topic": "?", "learning_objective": "?", "difficulty": "medium", "wiki_link": []}
             answers = solutions.get(q.num, {})
-            filled = [NONE_RE.sub(NO_SOLUTION, fill_tabs(a, solution_tabs, answer_tabs, [], args.reader == "layout")).strip() for a in answers.values()]
-            if (all(re.fullmatch(rf"(?:(?:\*\*)?\([ivx]+\)(?:\*\*)?|\s|{re.escape(NO_SOLUTION)})+", a) for a in filled)
-                    and not any(f"q{num}{p.label}" in own_solutions for p in q.parts)):
-                warnings.append(f"Q{num}: the CIA had no solution to any part; not written (D34)")
-                continue
+            if unsolved:
+                filled = []
+            else:
+                filled = [NONE_RE.sub(NO_SOLUTION, fill_tabs(a, solution_tabs, answer_tabs, [], args.reader == "layout")).strip() for a in answers.values()]
+            no_solution = (all(re.fullmatch(rf"(?:(?:\*\*)?\([ivx]+\)(?:\*\*)?|\s|{re.escape(NO_SOLUTION)})+", a) for a in filled)
+                           and not any(f"q{num}{p.label}" in own_solutions for p in q.parts))
             if meta is None:
                 warnings.append(f"Q{num}: no decisions entry; not written")
                 continue
+            if no_solution and not unsolved and args.reader == "layout":
+                # A question the CIA had no solution to at all (D34) is read as an unsolved paper is.
+                if reread is None:
+                    reread = {x.num: x for x in split_open_paper(open_blocks(paper, args.source, tex=False), [], args.source)}
+                q = reread.get(q.num, q)
             if name:
                 q.stem = f"*{name} Question {q.num}*\n\n{q.stem}"
+            if pictures:
+                pictures.trim = no_solution     # the solved questions' pictures stay as they were cut
             text = render_question(q, meta, args, solution_tabs, answer_tabs,
                                    answers, paper_md, warnings, translations, untranslated, notes, hashes,
-                                   own_solutions, exhibit_tabs, pictures, offset)
+                                   own_solutions, exhibit_tabs, pictures, offset, no_solution)
             qid = f"{args.prefix}-{args.year}{args.session[0].lower()}-q{num}"
             if args.dry_run or not args.out:
                 print(f"===== {qid}.md\n{text}")

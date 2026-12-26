@@ -8,7 +8,8 @@ import type { ItemStatus } from '@/data/tracks'
 //   'ready'       — a mature syllabus page plus a full question bank, all of it
 //                   fact checked and every question answerable from its pages:
 //                   every gate of `scripts/publication_readiness.py` passes.
-//                   Exam P, since 2026-12-19. The twelve that were (P, FM, FAM,
+//                   Exam P, since 2026-12-19, and Exam FM, since
+//                   2026-12-26. The twelve that were (P, FM, FAM,
 //                   SRM, MAS-I, MAS-II, the three DISCs and Exams 5, 7 and 9)
 //                   went back to beta on 2026-12-07: the concept pages
 //                   rewritten since 2026-11-06 lost their fact checks (G4) and
@@ -41,8 +42,8 @@ export type ExamStatus = 'ready' | 'beta' | 'development'
 
 /** Exams whose material is finished enough to carry no status label at all: each passes all eight
  * gates of `publication_readiness.py --check`. The twelve ready exams went back to beta on 2026-12-07 on G4
- * and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again, Exam P first on 2026-12-19. */
-const READY_EXAMS = new Set<string>(['P'])
+ * and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again, Exam P first on 2026-12-19, then Exam FM on 2026-12-26. */
+const READY_EXAMS = new Set<string>(['P', 'FM'])
 
 /**
  * Exams that exist only as a syllabus outline so far. Greyed out wherever they

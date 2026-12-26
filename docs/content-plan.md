@@ -3,32 +3,30 @@
 _Measured **2026-12-13** against `main` @ `dddbd229` with the commands in §7 · Re-measure at every
 roadmap review_
 
-> **First: Phase B, steps 0 to 2 (§4), decided 2026-12-22.** The beta bar's check, Exam 6U and the
-> four GI courses go ahead of Phase R; the order is decided again after step 2 (D55).
+> **Now: Phase R, the recovery (§4),** confirmed by the maintainer on 2026-12-26 (D55). Phase B
+> is done: 40 exams left development, and the 25 still in it are the ones §4 says stay there.
 >
-> **Then: Phase R, the recovery (§4).** No exam is `ready`. On 2026-12-07 `publication_readiness.py`
-> found all twelve ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9)
-> failing G4 and G8, and the maintainer moved them back to `beta`. The concept pages rewritten in
-> the short shape since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4),
-> and the sentences the answerability records quote were reworded off the pages. Nothing in CI
-> said so, because `--hold` guards only the structural gates (§1.1).
+> On 2026-12-07 all twelve ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7
+> and 9) failed G4 and G8 and went back to `beta`. The concept pages rewritten in the short shape
+> since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4), and the sentences
+> the answerability records quote were reworded off the pages. **Exam P** is ready again since
+> 2026-12-19 and **Exam FM** since 2026-12-26 (step 3), both 8 / 8.
 >
-> What stands between those twelve and `ready` again, measured today (§2):
+> What stands between the other ten and `ready`, measured 2026-12-26 (§2's tables are from 13 Dec):
 >
-> - **G4: 703 concept pages to fact check again**, counted once across the twelve: 702 `stale`,
->   1 `in_review`. Most rewrites kept their facts and changed their wording and layout.
-> - **G8: 2,068 answerability items whose quote is gone**, after `answerability_lib.py relocate`
->   re-found 468 of 2,536 on 13 Dec (§2.2). Of the rest, 1,281 have a close passage to review and
->   787 have nothing close on the page. Also open: 153 items out of reach, 32 questions reworded since
->   their check, 20 never checked.
-> - **G6** fails on P, FAM, MAS-II and Exams 5, 7 and 9 (1 to 3 concepts each). It counts lead
->   sentences' links since 2026-12-07 (§1).
-> - **G7**: MAS-I has 17 served questions unverified or stale, MAS-II 10 (`masii-an-026`–`035`),
->   Exam 5 3.
+> - **G4: 624 concept pages to fact check again**, counted once across the ten: 622 `stale`, 2
+>   `unverified`.
+> - **G8: 1,683 answerability items whose quote is gone**: 1,029 have a close passage to review and
+>   654 have nothing close on the page. Also open: 119 items out of reach, 32 questions reworded
+>   since their check, 37 never checked.
+> - **G6** fails on FAM and MAS-II (2 concepts each), Exam 5 (5), Exam 7 (9) and Exam 9 (5).
+> - **G7**: unverified served questions on MAS-I (6), MAS-II (10), Exam 5 (10), Exam 7 (3) and
+>   Exam 9 (6).
+> - **G1** fails on FAM and SRM, whose exam pages are `stale`.
 >
-> **Exam FM is nearest:** it fails only G4, on one page (*Call Premium*, `in_review`, and changed
-> since its log was last synced). The rules of the Oct campaigns still hold (§1.2), and one more is
-> added: a page edit re-finds its quotes in the same PR (rule 13).
+> **MAS-I is the best next exam:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
+> rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
+> (rule 13).
 
 This is the **one plan for the vault's content**: the exam pages, concept pages, resource pages
 and question banks, the fact check that stands behind them, and the generated figures and
@@ -1326,7 +1324,7 @@ build with the default until the decision is made.
 | D32–D37 | — (new, 28 Nov) | The conversion plan's six decisions: convert 6U's papers, the FSA curated sets over the original papers, the CIA's candidate answers as sample answers, no other body's papers, the CIA as a third publisher, and the order | ✅ settled 29 Nov 2026: **the defaults** in `docs/question-sources.md` §4 |
 | D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled. Every exam needs questions, PCPA included (corrected the same day) |
 | D54 | — (new, 22 Dec) | May an exam count another exam's questions on the same concept? | ✅ settled 22 Dec 2026 by the maintainer: **yes, from a reviewed list per exam**. Needs an app change, not built |
-| D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again |
+| D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again. Decided again 26 Dec 2026: **Phase R next** |
 | — | verification plan §7.5 | Write missing reading pages before their concepts' packets | ✅ settled: write them first (6U's and Exam 8's were) |
 | — | Exam 9 campaign (A.4) | Its three held questions | ✅ settled 18 Oct 2026: **2013 Q15** gets a note naming the two assumptions its key rests on (no investment income on capital; losses at year end), then a re-pass; **2014 Q16b** keeps CAS's ranking (the CDO² tranche safest) with a note that CAS accepted any ranking with a valid explanation, then a re-pass; ***Prepayment Risk*** is cut back to the outline's words; `cas9-an-009` was to be replaced by a C5 question on Panning or CJS, but that would leave *Prepayment Risk* with no served question (G6), so the maintainer kept it, noted as outside the readings |
 | — | CAS plan D6 | Frameworks only The Institutes' course states | ✅ settled 11 Oct 2026: rewritten to open sources (Appendix A.2.6) |

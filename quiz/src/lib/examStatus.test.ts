@@ -5,12 +5,14 @@ import { wikiExamIdToProgressKey } from './wikiParser'
 describe('examStatus', () => {
   it('marks ready only the exams that pass every gate, G8 included', () => {
     expect(EXAM_STATUS_LABEL.ready).toBeNull()
-    // Exam P passed all eight again on 2026-12-19.
-    expect(examStatus('P')).toBe('ready')
-    expect(isExamBeta('P')).toBe(false)
-    expect(isExamInDevelopment('P')).toBe(false)
-    // The other eleven that passed all eight in 2026-10 went back to beta on 2026-12-07 (G4 and G8).
-    for (const key of ['FM', 'FAM', 'SRM', 'MAS-I', 'CAS-DA', 'CAS-RM', 'CAS-IA', 'CAS-7', 'MAS-II', 'CAS-9', 'CAS-5']) {
+    // Exam P passed all eight again on 2026-12-19, Exam FM on 2026-12-26.
+    for (const key of ['P', 'FM']) {
+      expect(examStatus(key)).toBe('ready')
+      expect(isExamBeta(key)).toBe(false)
+      expect(isExamInDevelopment(key)).toBe(false)
+    }
+    // The other ten that passed all eight in 2026-10 went back to beta on 2026-12-07 (G4 and G8).
+    for (const key of ['FAM', 'SRM', 'MAS-I', 'CAS-DA', 'CAS-RM', 'CAS-IA', 'CAS-7', 'MAS-II', 'CAS-9', 'CAS-5']) {
       expect(examStatus(key)).toBe('beta')
       expect(isExamBeta(key)).toBe(true)
       expect(isExamInDevelopment(key)).toBe(false)

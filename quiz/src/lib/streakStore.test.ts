@@ -8,6 +8,7 @@ vi.mock('@/lib/supabase', () => ({ supabase: {} }))
 vi.mock('@/lib/analytics', () => ({ trackStreakExtended: vi.fn() }))
 
 import {
+  readFrozenDays,
   readStreakCelebration,
   consumeStreakCelebration,
   recordStreakActivity,
@@ -101,5 +102,15 @@ describe('recordStreakActivity (guest)', () => {
     )
     await recordStreakActivity(null)
     expect(readStreakCelebration()).toEqual({ day: today(), streak: 1, increased: true })
+  })
+})
+
+describe('readFrozenDays', () => {
+  it('keeps the day a freeze bridged, for the week the streak popup draws', async () => {
+    const daysAgo = (n: number) => new Date(Date.parse(today()) - n * 86_400_000).toISOString().slice(0, 10)
+    store.set(STATE_KEY, JSON.stringify({ currentStreak: 3, longestStreak: 3, lastActiveDay: daysAgo(2), freezes: 2 }))
+    await recordStreakActivity(null)
+    expect(readStreakCelebration()).toMatchObject({ streak: 4, increased: true, froze: true })
+    expect(readFrozenDays()).toEqual([daysAgo(1)])
   })
 })

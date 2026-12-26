@@ -75,6 +75,33 @@ export function daysBetween(from: string, to: string): number {
   return dayNumber(to) - dayNumber(from)
 }
 
+/** The day `n` days after `day` (before it, when negative). */
+function shiftDay(day: string, n: number): string {
+  return new Date((dayNumber(day) + n) * 86_400_000).toISOString().slice(0, 10)
+}
+
+/** The days missed between two active days, oldest first: what a freeze bridged. */
+export function missedDays(from: string, to: string): string[] {
+  const missed: string[] = []
+  for (let n = 1; n < daysBetween(from, to); n++) missed.push(shiftDay(from, n))
+  return missed
+}
+
+/**
+ * The days a streak of `length` ending on `lastDay` was studied: walked back
+ * from it, passing over the days known to have been kept by a freeze, which
+ * the count never included. The count is the record here, so the days drawn
+ * beside it can't say less than it does.
+ */
+export function streakDays(length: number, lastDay: string, frozen: ReadonlySet<string> = new Set()): string[] {
+  const days: string[] = []
+  for (let n = 0; days.length < length; n--) {
+    const day = shiftDay(lastDay, n)
+    if (!frozen.has(day)) days.push(day)
+  }
+  return days
+}
+
 export type StreakStatus =
   | 'active' // studied today — streak counted
   | 'at_risk' // studied yesterday (or within freeze range) — act today to keep it

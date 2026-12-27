@@ -46,6 +46,7 @@ const sources: KnowledgeBaseSources = {
     'questions/exam-p/p-006.md': `---\nid: "p-006"\nexam: "Probability"\ntopic: "Premium"\nlearning_objective: "Univariate Random Variables"\ndifficulty: easy\ntype: free-entry\nwiki_link:\n  - Concepts/Annuity\nanswer: "3400"\npoints: 1\n${verification()}---\n\nWhat is the premium?\n\n## Explanation\n\nIt is 3,400.`,
     'questions/exam-5/cas5-2013f-001.md': `---\nid: "cas5-2013f-q1"\nexam: "Exam 5"\ntopic: "Exposure Base"\nlearning_objective: "Ratemaking"\ndifficulty: medium\ntype: multi-part\nyear: 2013\nsession: Fall\nwiki_link:\n  - Concepts/Exposure+Base\npoints: 2\n${verification()}---\n\nAn insurer uses payroll.\n\n## Part a (1 point)\nCalculate the ratio.\n\n### Answer\n1.25\n\n### Explanation\nDivide.\n\n## Part b (0.5 points)\nWhich base is best?\n\n- A) Payroll\n- B) Hours\n\n### Answer\nA\n\n### Explanation\nPayroll tracks wages.\n\n## Part c (0.5 points)\nDiscuss one criterion.\n\n### Explanation\nProportional to losses.\n\n### Examiner Report\nMost candidates named one.`,
   },
+  assumptions: {},
   catalog: [
     { page: 'Exam P-1 (SOA).md', exam_id: 'P-1', wiki_id: 'p-1', progress_key: 'P', body: 'SOA', bank: 'exam-p', status: 'ready' },
     { page: 'Exam 5 (CAS).md', exam_id: '5', wiki_id: '5-1', progress_key: 'CAS-5', body: 'CAS', bank: 'exam-5', status: 'beta' },
@@ -67,9 +68,9 @@ const call = async (method: string, params: Record<string, unknown>) =>
   (await (server.methods as Record<string, (p: unknown, c: unknown) => unknown>)[method](params, ctx)) as Record<string, unknown>
 
 describe('tools/list', () => {
-  it('lists ten read-only tools with object input schemas', async () => {
+  it('lists twelve read-only tools with object input schemas', async () => {
     const { tools } = (await call('tools/list', {})) as { tools: Record<string, unknown>[] }
-    expect(tools.map(t => t.name)).toEqual(['search', 'fetch', 'list_exams', 'get_exam', 'get_concept', 'get_practice_questions', 'check_answer', 'list_tools', 'describe_tool', 'run_tool'])
+    expect(tools.map(t => t.name)).toEqual(['search', 'fetch', 'list_exams', 'get_exam', 'get_concept', 'get_practice_questions', 'check_answer', 'list_tools', 'describe_tool', 'run_tool', 'search_assumptions', 'get_assumption'])
     for (const t of tools) {
       expect(t).not.toHaveProperty('run')
       expect((t.inputSchema as { type: string }).type).toBe('object')
@@ -409,7 +410,7 @@ describe('completion', () => {
 describe('the loader failing', () => {
   it('reports the knowledge base as unavailable without failing the listings', async () => {
     const broken = createActuarialNotesServer({ loadIndex: async () => { throw new Error('404') } })
-    expect(((await broken.methods['tools/list']({}, ctx)) as { tools: unknown[] }).tools).toHaveLength(10)
+    expect(((await broken.methods['tools/list']({}, ctx)) as { tools: unknown[] }).tools).toHaveLength(12)
     await expect(broken.methods['tools/call']({ name: 'list_exams', arguments: {} }, ctx)).rejects.toMatchObject({
       code: ErrorCode.INTERNAL_ERROR,
       message: expect.stringMatching(/could not be loaded/),

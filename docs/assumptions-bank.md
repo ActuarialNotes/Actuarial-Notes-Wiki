@@ -1,6 +1,6 @@
 # Assumptions Bank: plan
 
-*Proposed 2026-11-08 (roadmap A9). Decisions settled the same day (§6). **Phases 0 and 1 built 2026-11-08** (§5.1, §5.2); Phases 2–4 are not.*
+*Proposed 2026-11-08 (roadmap A9). Decisions settled the same day (§6). **Phases 0 and 1 built 2026-11-08** (§5.1, §5.2) and **Phase 2 2026-12-27** (§5.3), less the `data.assumption` tool; Phases 3 and 4 are not.*
 
 An **assumption** is one figure or one fact that a published document states, such as OSFI's 150%
 supervisory target MCT ratio, GISA's accident-year-2025 ULAE factor of 1.1189, the AIRB's 6.0%
@@ -430,13 +430,31 @@ running on its default input and drawing a figure, and the connector's bundled e
 with no bank installed. A tool whose only data is the vault can't meet that until the
 connector installs the bank too, so it lands with the connector.
 
-### 5.3 The rest
+### 5.3 Phase 2, as built (2026-12-27)
 
-**Phase 2: over MCP.** The connector installs the bank from its export, which makes
-`run_tool`'s references work there, and adds `data.assumption`.
-- `search_assumptions`, `get_assumption` and `run_tool` references, plus the export bump, the
-  skill line and `mcp*.test.ts`.
-- A7's `get_document` reads from the bank.
+- **The export carries the bank** (`KNOWLEDGE_BASE_VERSION` 6): `assumptions` (the sets, each with
+  its document's page and fact check), `bankFigures` (the same figures as the engine installs
+  them) and `withheldAssumptions`. `toBankFigures` moved to `lib/bankFigures.ts`, so the app and
+  the export make them with one function.
+- **`search_assumptions` and `get_assumption`** (`quiz/api/_mcp/assumptions.js`, the tools in
+  `server.js`; the table in `docs/ai-connector.md`). `get_assumption` takes `assumption`, not
+  `id`: it is the word `run_tool` takes, and the usage log can keep it without keeping every
+  `fetch` id. A figure's link is its document's resource page, which every reader can open; the
+  Data Sources page is open only to approved accounts.
+- **`run_tool` takes a figure by reference**, from the bank installed before each calculator call.
+  Its `app_url` keeps the reference (a filed OSFI cell's too). Until now it carried the bare
+  number, so the app opened the run without its source.
+- **A resource page names the sets read off it** when `fetch` returns it.
+- The server's instructions and the skill say where a published figure comes from, and what to do
+  with a blank row.
+- **Tests:** `lib/mcpAssumptions.test.ts`.
+
+**Not built: the `data.assumption` tool.** Over MCP it would repeat `get_assumption`, and in the
+app it would repeat the Data Sources catalogue's value panel. What it alone would add is a figure
+as a workflow step, which waits on the Workflows redesign's sources
+(`docs/workflows-redesign.md` §5). A7's `get_document` is A7's to build, reading from the bank.
+
+### 5.4 The rest
 
 **Phase 3: the rest of Cowork's rows, and extraction.**
 - Migrate the remaining ~85 Cowork rows and delete `ResourceAssumption` from the seed.

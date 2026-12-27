@@ -209,7 +209,7 @@ before touching that area**:
   listed default, or ask), and an index of every subplan with its health. A PR that changes an
   item's status updates its line there in the same PR; new work goes under §3.4 *Proposed*.
   Read it before starting anything that isn't a small fix.
-- `docs/assumptions-bank.md` — the **Assumptions Bank** (roadmap A9; Phase 0 built): figures and
+- `docs/assumptions-bank.md` — the **Assumptions Bank** (roadmap A9; Phases 0 to 2 built): figures and
   facts a published document states (OSFI's 150% MCT target, GISA's ULAE factors, the AIRB's
   profit provision) as data. One file per set under `Assumptions/`, resource-style frontmatter
   (`Source: "[[resource page]]"`, `Edition`, `Effective`, `Document`, `Source sha256`, `Read`)
@@ -231,7 +231,8 @@ before touching that area**:
   the judgment's `source`, a working step, the hash, and a warning until fact checked. The card's
   **From…** menu lists the figures; the shelf is `/data-sources`, the Data Sources catalogue
   (`lib/dataCatalogue.ts`), where each figure is a **value** row linking into the tools that take it; a resource
-  page shows its sets (`ResourceAssumptionsCard`). The MCP tools are Phase 2. Read before adding
+  page shows its sets (`ResourceAssumptionsCard`). Over MCP (Phase 2): `search_assumptions` and
+  `get_assumption` (`quiz/api/_mcp/assumptions.js`), and `run_tool` takes the same reference. Read before adding
   a set or a `bank:` field (and run `npm run tools:bundle` after touching `lib/tools/`).
 - `docs/concept-learning-progression.md` — the 5-state mastery ladder (New → L1 → L2 → L3,
   with Forgotten/decay), implemented in `quiz/src/lib/mastery.ts`

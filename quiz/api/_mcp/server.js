@@ -12,6 +12,9 @@
 //                                     the Actuarial Tools calculators — the same
 //                                     engine the app's Tools page runs
 //                                     (docs/actuarial-tools.md §7)
+//              search_assumptions / get_assumption
+//                                     the Assumptions Bank: figures published
+//                                     documents state (docs/assumptions-bank.md)
 //   resources  the exam catalogue and each syllabus, plus templates for any
 //              concept, source, guide or question
 //   prompts    the skills: a study session, explaining a concept, a practice
@@ -24,13 +27,17 @@
 import { ErrorCode, McpError, ResourceNotFoundError } from './protocol.js'
 import { normalizeTerm } from './knowledgeBase.js'
 import { withConnectorSource } from './usage.js'
+import { ASSUMPTION_KINDS, assumptionSet, assumptionsFor, jurisdictionCode, searchAssumptions } from './assumptions.js'
 import {
   AREAS as TOOL_AREAS,
   TOOLS as CALCULATORS,
   ToolInputError as CalculatorInputError,
   MAX_BATCH_RUNS,
+  assumptionRef,
   describeTool,
+  filedRef,
   filingsInstalled,
+  installAssumptionBank,
   installFilings,
   runBatch,
   runPath,
@@ -39,6 +46,7 @@ import {
   toolSearchText,
   toolSlug,
   toolSummary,
+  unitFits,
 } from '../_tools/engine.js'
 
 
@@ -60,7 +68,7 @@ export const INSTRUCTIONS = `Actuarial Notes is a set of study notes for the SOA
 - Every result carries a fact-check status. Nearly every practice question has been checked against its source; most concept and source pages have not, and read "Not fact checked". When an exact figure, formula or rule on an unchecked page matters, say so and point to the official reading. A "Known issue" or "Disputed" page has an unresolved problem: say so before relying on it.
 - To quiz someone, get_practice_questions returns questions without their answers. Ask one at a time, wait for the student's answer, then call check_answer to mark it and show the official solution. Never reveal or hint at an answer first.
 - An exam marked "in development" has a syllabus outline, few written concept pages and little or no question bank.
-- For any actuarial calculation the calculators cover (development factors, chain ladder, Bornhuetter-Ferguson, Benktander, Cape Cod, on-level factors, trend fits (with intervals, exclusions, level shifts and breaks), frequency × severity and two-step trends, trend factors, expense provisions, indicated rates, deductibles and limited expected values, distribution probabilities, credibility, interest, annuities, loans, bonds, duration and immunization, and the MCT ratio), use list_tools / describe_tool / run_tool rather than doing the arithmetic yourself. For published figures — US and Canadian life tables, CPI and wage indexes, US Treasury yield curves, and what each Canadian P&C insurer filed with OSFI on its MCT summary — the Data Sources tools (area "data") read the publisher's own table and name its edition and licence; never quote such a figure from memory. Each tool does one thing; chain them by passing one result into the next. A result's judgments are choices the user owns: say which were left at their default and ask before treating a default as a selection. Quote its warnings, and give the user its app_url to open the same run.
+- For any actuarial calculation the calculators cover (development factors, chain ladder, Bornhuetter-Ferguson, Benktander, Cape Cod, on-level factors, trend fits (with intervals, exclusions, level shifts and breaks), frequency × severity and two-step trends, trend factors, expense provisions, indicated rates, deductibles and limited expected values, distribution probabilities, credibility, interest, annuities, loans, bonds, duration and immunization, and the MCT ratio), use list_tools / describe_tool / run_tool rather than doing the arithmetic yourself. For published figures — US and Canadian life tables, CPI and wage indexes, US Treasury yield curves, and what each Canadian P&C insurer filed with OSFI on its MCT summary — the Data Sources tools (area "data") read the publisher's own table and name its edition and licence; never quote such a figure from memory. For a rate-filing or capital assumption a regulator or statistical agency states (an expense or profit benchmark, a ULAE factor, a minimum or target capital ratio), use search_assumptions; pass the figure to a calculator as {"assumption": "<id>"} so the run records its source, and if the row is not entered, say so and give where the document prints it. Each tool does one thing; chain them by passing one result into the next. A result's judgments are choices the user owns: say which were left at their default and ask before treating a default as a selection. Quote its warnings, and give the user its app_url to open the same run.
 - This is study material, not professional actuarial advice.`
 
 const STATUS_WORDS = {
@@ -252,6 +260,7 @@ function docFull(ix, doc) {
     ...(doc.exams.length ? [`Exams: ${doc.exams.join(', ')}`] : []),
     ...(meta.length ? [meta.join(' · ')] : []),
     ...factCheckLines(doc.factCheck),
+    ...assumptionsFor(ix.kb, doc.id).map(s => `Figures read off it: ${s.title} — get_assumption {"assumption": "${s.id}"}`),
     '',
     '---',
     '',
@@ -866,7 +875,7 @@ TOOLS.push(
       type: 'object',
       properties: {
         tool: { type: 'string', description: 'The tool id from list_tools.' },
-        input: { type: 'object', description: 'The input, keyed by the field names describe_tool gives. Omitted fields take their defaults. With "runs", the input every run shares.' },
+        input: { type: 'object', description: 'The input, keyed by the field names describe_tool gives. Omitted fields take their defaults. A field with x-assumption-kinds also takes {"assumption": "<id>"} from search_assumptions. With "runs", the input every run shares.' },
         runs: {
           type: 'array',
           minItems: 1,
@@ -904,11 +913,24 @@ TOOLS.push(
         input_hash: inputHash,
         method: methodRefs(ix, spec.method),
         tested_against: toolSummary(spec).tested_against,
-        app_url: withConnectorSource(`${site}${runPath(toolSlug(spec), input, spec.area)}`, 'run_tool'),
+        app_url: withConnectorSource(`${site}${runPath(toolSlug(spec), linkInput(input, args.input), spec.area)}`, 'run_tool'),
       }))
     },
   },
 )
+
+/**
+ * A run's input for its link: the numbers it used, with each value given by
+ * reference (a bank figure, a filed cell) put back as that reference, so the
+ * app opens the run with its sources rather than bare numbers.
+ */
+function linkInput(input, given) {
+  const out = { ...input }
+  for (const [key, value] of Object.entries(isObject(given) ? given : {})) {
+    if (key in out && (assumptionRef(value) || filedRef(value))) out[key] = value
+  }
+  return out
+}
 
 /** run_tool over several inputs: the comparison first, then each run, short. */
 function batch(spec, args, site) {
@@ -924,7 +946,7 @@ function batch(spec, args, site) {
     tool: out.tool,
     version: out.version,
     comparison: out.comparison,
-    runs: out.runs.map(({ label, result: run, error }) => (run
+    runs: out.runs.map(({ label, result: run, error }, i) => (run
       ? {
           label,
           summary: run.summary,
@@ -932,12 +954,140 @@ function batch(spec, args, site) {
           warnings: run.warnings,
           defaulted_judgments: run.judgments.filter(j => j.default).map(j => j.field),
           input_hash: run.inputHash,
-          app_url: withConnectorSource(`${site}${runPath(toolSlug(spec), run.input, spec.area)}`, 'run_tool'),
+          app_url: withConnectorSource(`${site}${runPath(toolSlug(spec), linkInput(run.input, { ...args.input, ...args.runs[i].input }), spec.area)}`, 'run_tool'),
         }
       : { label, error })),
     tested_against: toolSummary(spec).tested_against,
   }
 }
+
+// ── The Assumptions Bank (docs/assumptions-bank.md §4.6) ─────────────────────
+
+/** The calculator fields that take a row's figure, each given as `{ "assumption": "<id>" }`. */
+function takenBy(row) {
+  if (row.value == null) return []
+  return CALCULATORS.flatMap(t => t.fields
+    .filter(f => f.kind === 'number' && f.bank?.includes(row.kind) && unitFits(row.unit, f.unit))
+    .map(f => ({ tool: t.id, field: f.key })))
+}
+
+/** A row as an assistant reads it: a blank says it is one, and where the figure is printed. */
+function assumptionRow(row) {
+  const takes = takenBy(row)
+  return {
+    id: row.id,
+    label: row.label,
+    kind: row.kind,
+    ...(row.basis ? { basis: row.basis } : {}),
+    ...(row.kind === 'fact' ? {} : { value: row.value }),
+    printed: row.printed || null,
+    ...(row.meaning ? { meaning: row.meaning } : {}),
+    locator: row.locator,
+    ...(row.printed ? {} : { not_entered: 'The document has this, but it has not been read into the bank. Read it off the document at the locator; do not supply a figure from memory.' }),
+    ...(takes.length ? { use_in: takes } : {}),
+  }
+}
+
+function asOfArg(args) {
+  const value = text(args, 'as_of', { max: 10 })
+  if (value === undefined) return new Date().toISOString().slice(0, 10)
+  const date = new Date(`${value}T00:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new ToolInputError('"as_of" must be a date written YYYY-MM-DD.')
+  }
+  return value
+}
+
+TOOLS.push(
+  {
+    name: 'search_assumptions',
+    title: 'Search published assumptions',
+    description:
+      'Search the Assumptions Bank: figures and facts that regulators and statistical agencies state in published documents, for ratemaking, reserving and capital work (e.g. the AIRB\'s expense and profit benchmarks, GISA\'s ULAE factors, OSFI\'s minimum and target MCT ratios). Returns JSON {"as_of", "match", "total", "assumptions": [{id, label, kind, value, printed, locator, publisher, edition, effective, document, url, fact_check, use_in}]}. value is the decimal a calculator takes (0.06 for 6.0%), printed is what the document shows, and use_in names the calculator fields that take it: pass {"assumption": "<id>"} there in run_tool. A row with not_entered has no figure yet. match "closest" means nothing matched every word. Never quote such a figure from memory.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'What to look for, e.g. "Alberta profit provision", "ULAE factor 2023", "supervisory target". Leave it out to list everything the filters keep.' },
+        kind: { type: 'string', enum: ASSUMPTION_KINDS, description: 'Only this kind of figure. A calculator field\'s x-assumption-kinds (describe_tool) names the kinds it takes.' },
+        publisher: { type: 'string', description: 'Only this publisher, by name or short name, e.g. "OSFI", "AIRB", "GISA".' },
+        jurisdiction: { type: 'string', description: 'Only figures that apply in this place, its country\'s included, e.g. "CA-AB", "Ontario", "CA".' },
+        as_of: { type: 'string', description: 'Only editions in force on this date, YYYY-MM-DD (default today).' },
+        limit: { type: 'integer', minimum: 1, maximum: 50, default: 20, description: 'How many rows (default 20).' },
+      },
+    },
+    annotations: { title: 'Search published assumptions', ...READ_ONLY },
+    _meta: invoking('Searching published assumptions…', 'Searched published assumptions'),
+    run(args, ix) {
+      const query = text(args, 'query')
+      const kind = choice(args, 'kind', ASSUMPTION_KINDS)
+      const publisher = text(args, 'publisher', { max: 120 })
+      const place = text(args, 'jurisdiction', { max: 60 })
+      const jurisdiction = place && jurisdictionCode(place)
+      if (place && !jurisdiction) throw new ToolInputError(`"jurisdiction" must be a country or province, such as "CA", "CA-AB" or "Alberta".`)
+      const asOf = asOfArg(args)
+      const limit = integer(args, 'limit', { min: 1, max: 50, fallback: 20 })
+      const { match, hits } = searchAssumptions(ix.kb.assumptions, { query, kind, publisher, jurisdiction, asOf })
+      return result(JSON.stringify({
+        as_of: asOf,
+        match,
+        total: hits.length,
+        assumptions: hits.slice(0, limit).map(({ set, row }) => ({
+          ...assumptionRow(row),
+          set: set.id,
+          title: set.title,
+          publisher: set.publisher,
+          edition: set.edition,
+          effective: set.effective,
+          jurisdiction: set.jurisdiction,
+          ...(set.line ? { line: set.line } : {}),
+          document: set.document,
+          url: withConnectorSource(set.url, 'search_assumptions'),
+          fact_check: set.factCheck.label,
+        })),
+      }))
+    },
+  },
+  {
+    name: 'get_assumption',
+    title: 'Read a published assumption',
+    description:
+      'Read one set of the Assumptions Bank in full, or one row of it, by the id search_assumptions gives: what the figures are, every row with where the document prints it, the edition and the date it applies from, any newer or older edition, the publisher\'s document, and its fact check.',
+    inputSchema: {
+      type: 'object',
+      properties: { assumption: { type: 'string', description: 'A set\'s id, or a row\'s ("<set>#<row>").' } },
+      required: ['assumption'],
+    },
+    annotations: { title: 'Read a published assumption', ...READ_ONLY },
+    _meta: invoking('Reading the assumption…', 'Read the assumption'),
+    run(args, ix) {
+      const id = text(args, 'assumption', { required: true, max: 300 })
+      const found = assumptionSet(ix.kb, id)
+      if (found?.withheld) return errorResult(`"${found.withheld.id}" is withheld: ${found.withheld.reason} It is kept out of every calculator until it is fixed.`)
+      if (!found) return errorResult(`No assumption with id "${id}". Use search_assumptions to find one.`)
+      const { set, rows } = found
+      const older = ix.kb.assumptions.filter(s => s.supersededBy === set.id).map(s => s.id)
+      return result(JSON.stringify({
+        id: set.id,
+        title: set.title,
+        summary: set.summary,
+        publisher: set.publisher,
+        edition: set.edition,
+        effective: set.effective,
+        ...(set.supersededBy ? { superseded_by: set.supersededBy } : {}),
+        ...(older.length ? { supersedes: older } : {}),
+        jurisdiction: set.jurisdiction,
+        ...(set.line ? { line: set.line } : {}),
+        ...(set.licence ? { licence: set.licence } : {}),
+        rows: rows.map(assumptionRow),
+        document: set.document,
+        document_read: set.read,
+        source_page: set.docId,
+        url: withConnectorSource(set.url, 'get_assumption'),
+        fact_check: factCheckLines(set.factCheck).join('\n'),
+      }))
+    },
+  },
+)
 
 const TOOLS_BY_NAME = new Map(TOOLS.map(t => [t.name, t]))
 
@@ -1282,7 +1432,13 @@ export function createActuarialNotesServer({ loadIndex, loadFilings, siteUrl = D
         // A calculator needs the notes only to link its method pages, so it
         // still answers — unlinked — when the knowledge base can't be loaded.
         const ix = tool.standalone ? await index().catch(() => null) : await index()
-        if (CALCULATOR_TOOLS.has(params.name)) await ensureFilings()
+        if (CALCULATOR_TOOLS.has(params.name)) {
+          await ensureFilings()
+          // The bank comes with the knowledge base, so a run given a figure by
+          // reference reads it from the same export the search did. Nothing
+          // is awaited between here and the run.
+          installAssumptionBank(ix?.kb.bankFigures ?? [])
+        }
         try {
           return await tool.run(isObject(params.arguments) ? params.arguments : {}, ix, { site })
         } catch (err) {

@@ -102,6 +102,7 @@ vite build ──► lib/knowledgeBase.ts ──► dist/ai/knowledge-base.json 
 Claude / ChatGPT ──POST──► /api/mcp ──► _mcp/protocol.js   both MCP eras, validation
                                           _mcp/server.js     tools · resources · prompts
                                           _mcp/knowledgeBase.js  index · search · lookups
+                                          _mcp/assumptions.js    the Assumptions Bank
                                           _mcp/load.js ──GET──► /ai/knowledge-base.json
                                                                 (same deployment, cached)
 ```
@@ -157,6 +158,13 @@ All tools are read-only (`readOnlyHint: true`) and deterministic apart from the 
 | `list_tools` | optional `area`, `query` | The Actuarial Tools calculators (`docs/actuarial-tools.md`): id, name, area, the one question each answers |
 | `describe_tool` | `tool` | Its input JSON Schema, judgments, notation, method pages and the tools its result feeds |
 | `run_tool` | `tool`, `input`, optional `runs` | The run's envelope — results, judgments marked `default`, warnings, trace, method pages with fact checks, `input_hash` and an `app_url` to the same run. With `runs: [{label, input}]` (≤ 50, each laid over the shared `input`), a batch: one comparison table and each run's summary, values, warnings and `app_url`. Runs the bundled engine (`api/_tools/engine.js`), the app's own code; answers even when the knowledge base can't be loaded |
+| `search_assumptions` | optional `query`, `kind`, `publisher`, `jurisdiction` (a code or a province's name; a province keeps its country's), `as_of` (default today), `limit` | Rows of the Assumptions Bank (`docs/assumptions-bank.md` §5.3) in force on the date: the value as a calculator takes it and as printed, locator, edition, document, fact check, and `use_in`, the calculator fields that take it. A blank row carries `not_entered`. A province named in the `query` counts as the `jurisdiction`, so "Quebec trend" never brings back Alberta's. `match` is `all`, or `closest` when no row holds every word |
+| `get_assumption` | `assumption` (a set's id, or `<set>#<row>`) | The set or the one row, with its document, its older or newer edition and its fact check |
+
+**A published figure goes into a run by reference.** A field with `x-assumption-kinds` takes
+`{"assumption": "<id>"}`: the server reads the figure in from the export, and the run records its
+source and warns while it is unchecked. The `app_url` keeps the reference, so the app opens the run
+with its source. A set with an open critical finding is left out of the export.
 
 A bad argument returns a tool result with `isError: true` and a message the model can act on.
 An unknown tool is a protocol error (-32602).
@@ -214,7 +222,8 @@ signals, both free of personal data:
   (`Claude-User`, `python-httpx` — never the rest of the string), the outcome (`ok`,
   `tool_error`, `error` with its code) and the time taken. Tool arguments are an allowlist of
   the ones that say *what* was studied — `exam`, `concept`, `objective`, `topic`, `difficulty`,
-  `sitting`, `type`, `area`, `tool`, `question_id`, `count`, `limit`, and a batch's run count;
+  `sitting`, `type`, `area`, `tool`, `question_id`, `count`, `limit`, `kind`, `publisher`,
+  `jurisdiction`, `as_of`, `assumption` (a bank id), and a batch's run count;
   a search `query` is cut to 80 characters with emails and long numbers blanked, as the app
   does before GA. A student's answer and a calculator's input never leave the request. No IP
   address is logged. Read it in Vercel → the `quiz` project → Logs, searching `mcp_usage`
@@ -244,6 +253,8 @@ TypeScript clients in all four modes: `@modelcontextprotocol/sdk` 1.x (legacy, n
 - `lib/mcpServer.test.ts`: every tool, resource and prompt over a fixture built by the real
   exporter; the mirrors below; and a sweep of the real vault (every syllabus, every page, a
   question from every bank).
+- `lib/mcpAssumptions.test.ts`: the Assumptions Bank's two tools and figures by reference in
+  `run_tool`, over the real sets, and the two mirrors in `_mcp/assumptions.js`.
 - `lib/mcpUsage.test.ts`: the usage event (what it keeps and drops), the link tags, and the
   transport reporting one event per request in both eras.
 - `lib/mcpEndpoint.test.ts`: the Vercel handler (CORS, origin policy, rate limit, body parsing)

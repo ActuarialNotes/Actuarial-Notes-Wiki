@@ -7,47 +7,9 @@
 // source sheet — runs with the bank installed.
 
 import sets from 'virtual:assumption-bank'
-import { TOOLS, installAssumptionBank, runPath, toolSlug, unitFits, type BankFigure, type NumberField, type ToolSpec } from '@/lib/tools'
+import { TOOLS, installAssumptionBank, runPath, toolSlug, unitFits, type NumberField, type ToolSpec } from '@/lib/tools'
 import type { AssumptionRow, AssumptionSet } from '@/lib/assumptionBank'
-
-/**
- * Every figure of every set, as the engine takes it: a fact and a blank row
- * carry no number, so neither is a figure. The set's fact check rides with
- * each one; the engine leaves out a set with an open critical finding.
- */
-export function toBankFigures(bank: readonly AssumptionSet[]): BankFigure[] {
-  return bank.flatMap(set =>
-    set.rows
-      .filter(row => row.decimal != null)
-      .map(row => ({
-        id: row.id,
-        label: row.label,
-        kind: row.kind,
-        unit: row.unit,
-        value: row.decimal!,
-        raw: row.raw,
-        set: set.id,
-        title: set.title,
-        publisher: set.publisher,
-        edition: set.edition,
-        effective: set.effective,
-        supersededBy: set.supersededBy,
-        jurisdiction: set.jurisdiction,
-        locator: row.locator,
-        document: set.document,
-        resource: set.source,
-        verdict: set.verification?.status ?? 'unverified',
-        openCritical: set.verification?.openCritical ?? 0,
-        ...(set.shortName ? { shortName: set.shortName } : {}),
-        ...(set.line ? { line: set.line } : {}),
-        ...(row.basis ? { basis: row.basis } : {}),
-        ...(row.meaning ? { meaning: row.meaning } : {}),
-        ...(set.lead ? { lead: set.lead } : {}),
-        ...(row.fits ? { fits: row.fits } : {}),
-        ...(set.pageOffset ? { pageOffset: set.pageOffset } : {}),
-      })),
-  )
-}
+import { toBankFigures } from '@/lib/bankFigures'
 
 /** A tool field a figure can go into. */
 export interface FigureUse {

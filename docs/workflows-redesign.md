@@ -34,8 +34,9 @@ picking a number by hand are held. Where this file and the prototype differ, thi
 **Phase 1 is built** (2026-12-27): the steps-and-links model, the one registry of sources, and old
 workflows read into it.
 **Phase 2 is built** (2026-12-27): the numbered list, the step's card, the marks, Still to do, the
-wide screen and the library's cards. The board is deleted. Phases 3 to 5 are not; until Phase 3 an
-input is connected only by adding a step after the one that supplies it, or from a table's own step.
+wide screen and the library's cards. The board is deleted.
+**Phase 3 is built** (2026-12-27): connecting from the input, what a new step filled in, the search on an
+empty workflow, deleting a step others use, and moving one. Phase 4 waits on Q1; Phase 5 is not built.
 
 ## 1. What changes, in one page
 
@@ -437,6 +438,11 @@ as rows on the step. The board and the adapter are deleted.
 1280 px window, with nothing scrolling sideways, and `e2e/workflow.spec.ts` is rewritten against it.
 
 ### Phase 3. Connecting
+
+**Built 2026-12-27**, as the maintainer approved it from a demo. Two things differ from §7: the three
+popups are one file, `ConnectSheets.tsx`, and `fillers` is in `lib/workflowConnect.ts`, since it reads a
+workflow and the registry doesn't. A new step now looks at every step above it, as §5.2 says, and not
+only at those behind the one it was added after.
 
 `StartSheet`, `autoFill` on add with `FilledInSheet` and Undo, `SourceSheet`, `fillers` on the step
 (without *Work it out with a Formula*), the delete popup, a value changed by hand drawn as §5.5 has

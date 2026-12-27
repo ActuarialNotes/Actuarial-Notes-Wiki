@@ -9,7 +9,7 @@ export const bornhuetterFerguson: ToolSpec = {
   name: 'Bornhuetter-Ferguson',
   area: 'reserving',
   answers: "What's the Bornhuetter-Ferguson ultimate?",
-  aka: ['BF', 'B-F', 'IBNR'],
+  aka: ['BF', 'B-F', 'IBNR', 'reserve', 'unpaid claims'],
   fields: [
     BASIS_FIELD,
     {

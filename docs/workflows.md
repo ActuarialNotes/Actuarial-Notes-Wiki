@@ -21,13 +21,13 @@ sign-up for updates (A15).
 
 A workflow is a procedure to be read, so its page is a numbered **list of steps** in the order
 they run, on a phone and on a wide screen. Until 2026-12-27 it was a board of cards and lines.
-Phases 0 to 2 of the redesign are built (`docs/workflows-redesign.md` §8); connecting an input by
-hand (`SourceSheet`), the list of what a new step filled in and moving a step are Phase 3.
+Phases 0 to 3 of the redesign are built (`docs/workflows-redesign.md` §8).
 
 | Piece | Where |
 | --- | --- |
 | The model: steps and their links, edits, run order, live evaluation, status, templates | `quiz/src/lib/workflow.ts` |
 | Where each input's value can come from: the one registry | `quiz/src/lib/workflowSources.ts` |
+| What one input can be filled from, and the edits each choice makes | `quiz/src/lib/workflowConnect.ts` |
 | A workflow saved as a board of nodes and edges, read into steps | `quiz/src/lib/workflowOld.ts` |
 | An uploaded CSV: reading it, and mapping its columns onto a tool's inputs | `quiz/src/lib/workflowCsv.ts` |
 | The brief *Copy for Claude* writes | `quiz/src/lib/workflowBrief.ts` |
@@ -40,6 +40,8 @@ hand (`SourceSheet`), the list of what a new step filled in and moving a step ar
 | A step, open | `quiz/src/components/workflow/WorkflowStepView.tsx` |
 | A calculation's card: its answer, tables and inputs, and where each value comes from | `quiz/src/components/tools/StepCard.tsx` |
 | **Add a step** | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
+| An empty workflow: what do you want to work out? | `quiz/src/components/workflow/StartSheet.tsx` |
+| The popups an input is connected through: what a step filled in, where an input comes from, deleting a step others use | `quiz/src/components/workflow/ConnectSheets.tsx` |
 | What a data, document or sub-workflow step holds, and the popup that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
 | The *Run in Claude* popup | `quiz/src/components/workflow/WorkflowClaudePanel.tsx` |
 
@@ -77,7 +79,8 @@ entry per input and giving tool, each with a stable id that a link stores. A new
 linked through a mapping instead (`via: 'table'`).
 
 **A step fills itself in** (`autoFill`). Added after another, it takes each empty input from the
-nearest step behind it that can supply it. Something the reader typed is left alone, and so is a
+nearest step above it that can supply it, and a popup lists what it filled in (see *Connecting an
+input*). Something the reader typed is left alone, and so is a
 figure that fits more than one input of the tool (one fitted trend is a frequency's or a
 severity's). A method in the reserve review takes its **CDF** from Development to Ultimate and its
 **Latest** straight from Age-to-Age Factors, whose origins come with it.
@@ -96,7 +99,7 @@ step stops handing on a result worked from the old one.
 
 **Remove can be undone.** Removing a step shows one line with **Undo** for eight seconds, or until
 the next change. `removeStep(wf, id, now, runs)` can also keep the values its steps were running
-on, as the reader's own; no screen offers it yet.
+on, as the reader's own, which the popup that names the steps using it offers.
 
 ### Workflows saved before this
 
@@ -128,7 +131,7 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 - It takes a tool, an input, where each value comes from and what was changed, and knows nothing
   about workflows, so Phase 4 can make it the tool's own page.
 - A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
-  opening that step; one typed over says what it was, with **Change it back**.
+  opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
   are shown where a column reads in them. **See the table** opens every row and column in a popup.
@@ -138,10 +141,40 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 Under it: **Learn the method** (the tool's concept page, with the reader's level), the other
 concepts and documents the step rests on, a note, and **Delete step**.
 
-**Add a step** opens a popup of pages: *what kind of step?* → Data, Calculation (a practice area →
+**An empty workflow** asks *What do you want to work out?* (`StartSheet`): a search over every tool,
+a few common places to start, and a CSV.
+
+**Add a step** opens a popup of pages. The first is the same search, then **Can use what’s here**
+(`canUseHere`: the tools not in the workflow that a step in it can fill something of, most inputs
+first), then the kinds of step: Data, Calculation (a practice area →
 its tools), Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
 goes after the open one, else at the end. A concept, or a document with no table, goes on that
 same step.
+
+## Connecting an input
+
+An input is connected from the input, never by drawing a line. `lib/workflowConnect.ts` is what it
+can be filled from and what each choice does; the card (`StepConnect` in `StepCard`) only draws it.
+
+- **What a new step filled in.** Each time a step links something on being added, a popup lists the
+  inputs and the step each comes from, with **Change** and **Undo** (`unlink` with exactly those keys;
+  the step stays).
+- **Where an input comes from.** The name in "from **Trend Fit**", or *Use another source*, opens
+  `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
+  tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
+  (`typeInput`) starts from the numbers there now.
+- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
+  published figures an input takes stand in place of the second.
+- **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
+  to that input.
+- **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table
+  (`connectKey`). A file chosen for one column of a table that is already partly filled takes only
+  that column and the one naming the rows (`guessFor`).
+- **Deleting a step others use** names them first: *Delete and keep the numbers*, or go back to the
+  defaults. One nothing uses goes at once. Both can be undone.
+- **Move up** and **Move down** trade places with the next step, never past one it uses or one that
+  uses it (`canMove`).
 
 ## Running it in Claude
 
@@ -268,7 +301,8 @@ the file's step, choose the calculation under *Choose what it fills*, and pick t
 - a **date** or **number** input takes one cell: a column, and its last, first or n-th row.
 
 A calculation added after a CSV starts from a guess (`guessMapping`): a table's columns by name
-first, then by kind; a triangle by shape; never a single cell, since which row is a judgment.
+first, then by kind; a triangle by shape, and a file with that shape is never taken for a table's
+columns; never a single cell, since which row is a judgment.
 The mapped values travel as the file's own text and the engine reads them as it reads anything
 typed, so a cell it can't read is named by the tool's own error. Nothing is computed from the
 file — a mapping only moves cells. Under the table the step says "Period and

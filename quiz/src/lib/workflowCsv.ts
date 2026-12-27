@@ -199,7 +199,8 @@ export function guessMapping(table: CsvTable, spec: ToolSpec): CsvMapping {
       out[field.key] = { kind: 'triangle' }
       continue
     }
-    if (field.kind !== 'table') continue
+    // A triangle's columns are ages, which are no table's columns, whatever their kind.
+    if (field.kind !== 'table' || triangleShaped(table)) continue
     const used = new Set<number>()
     const columns: Record<string, number> = {}
     let complete = true

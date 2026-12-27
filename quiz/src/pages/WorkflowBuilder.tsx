@@ -13,6 +13,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Plus, Trash2, Undo2 } from 'lucide-react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { playSound } from '@/lib/soundEngine'
+import { DeleteStepPopup, FilledInSheet, SourceSheet } from '@/components/workflow/ConnectSheets'
+import { StartSheet } from '@/components/workflow/StartSheet'
 import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
 import { WorkflowClaudePanel } from '@/components/workflow/WorkflowClaudePanel'
 import { WorkflowLogo } from '@/components/workflow/WorkflowLogo'
@@ -21,6 +23,8 @@ import { StillToDo, WorkflowSteps } from '@/components/workflow/WorkflowSteps'
 import { WorkflowStepView } from '@/components/workflow/WorkflowStepView'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { guessMapping, readCsvFile } from '@/lib/workflowCsv'
+import { addStepFor, canUseHere, defaultInputOf, filledBy, guessFor, linkInput, moveStep, typeInput, type Filler, type FromStep } from '@/lib/workflowConnect'
+import type { WorkflowSource } from '@/lib/workflowSources'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -57,7 +61,10 @@ import {
   stepTable,
   stepTool,
   tableMap,
+  unlink,
   updateStep,
+  usedBy,
+  kindOfTool,
   restsOnDefault,
   stillToDo,
   withResolvedLabels,
@@ -120,8 +127,22 @@ function useNotes(): Notes | null {
 
 // ─── The page ────────────────────────────────────────────────────────────────
 
-/** The popup over the steps: a table's columns into a calculation, a document a step rests on, or the brief. */
-type Panel = { kind: 'table'; from: string; to: string } | { kind: 'document'; ref: string } | { kind: 'claude' } | null
+/** One input of one step. */
+interface At { step: string; key: string }
+
+/**
+ * The popup over the steps: a table's columns into a calculation, what a new
+ * step filled in, where an input comes from, deleting a step others use, a
+ * document a step rests on, or the brief.
+ */
+type Panel =
+  | { kind: 'table'; from: string; to: string }
+  | { kind: 'filled'; step: string; keys: string[]; into?: At }
+  | { kind: 'source'; at: At }
+  | { kind: 'delete'; step: string }
+  | { kind: 'document'; ref: string }
+  | { kind: 'claude' }
+  | null
 
 const documentTitle = (ref: string) => COWORK_RESOURCES.find(r => r.id === ref)?.title ?? 'A document no longer in Data Sources'
 
@@ -182,6 +203,10 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   const [panel, setPanel] = useState<Panel>(null)
   const [chosen, setChosen] = useState<string | null>(null)
   const [addOpen, setAddOpen] = useState(false)
+  // An open step's card keeps what it is typed; an input filled or emptied from
+  // outside it is a fresh card.
+  const [redrawn, setRedrawn] = useState(0)
+  const csvFor = useRef<{ at: At; input: HTMLInputElement | null }>({ at: { step: '', key: '' }, input: null })
   const [notice, setNotice] = useState<string | null>(null)
   const [announce, setAnnounce] = useState('')
   // A removal can be taken back from the notice that says it: the workflow as
@@ -233,6 +258,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   const undoRemoval = () => {
     if (!undo || !canUndo) return
     update((_, now) => ({ ...undo.before, updatedAt: now }))
+    setRedrawn(n => n + 1)
     play('select')
     say('Put back')
   }
@@ -269,9 +295,11 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       return
     }
     let added = ''
+    let filled: string[] = []
     update((wf, now) => {
-      const { workflow: next, id } = addStep(wf, step, now, after, resolve)
+      const { workflow: next, id, linked } = addStep(wf, step, now, after, resolve)
       added = id
+      filled = linked
       return next
     })
     setAddOpen(false)
@@ -281,17 +309,91 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     const name = stepName(step)
     say(after ? `Added ${name} after ${nameOf(after)}` : `Added ${name}`)
     goTo(added)
+    if (filled.length) setPanel({ kind: 'filled', step: added, keys: filled })
   }
 
-  const uploadCsv = async (file: File) => {
-    setAddOpen(false)
+  const readCsv = async (file: File): Promise<NewStep | null> => {
     const read = await readCsvFile(file)
     if (!read.ok) {
       say(read.error)
-      return
+      return null
     }
     playSound('fileIn')
-    add({ kind: 'data', ref: CSV_DATA, csv: read.table })
+    return { kind: 'data', ref: CSV_DATA, csv: read.table }
+  }
+  const uploadCsv = async (file: File) => {
+    setAddOpen(false)
+    const step = await readCsv(file)
+    if (step) add(step)
+  }
+
+  // ── Connecting an input ──────────────────────────────────────────────────
+  const connect = (edit: (wf: Workflow, now: number) => Workflow) => {
+    update(edit)
+    setRedrawn(n => n + 1)
+  }
+  /** Add a step to fill one input: above its step, filled in itself, and linked to that input. */
+  const addFor = (at: At, step: NewStep, source: WorkflowSource | null) => {
+    let added = { id: '', linked: [] as string[] }
+    connect((wf, now) => {
+      const next = addStepFor(wf, step, at.step, at.key, source, now, resolve)
+      added = next
+      return next.workflow
+    })
+    if (!added.id) return
+    play('collect')
+    if (source) setPanel({ kind: 'filled', step: added.id, keys: added.linked, into: at })
+    else fillFromTable(added.id, at, step.csv)
+  }
+  const csvInto = async (at: At, file: File) => {
+    const step = await readCsv(file)
+    if (step) addFor(at, step, null)
+  }
+  /** Fill an input from a table's columns: guessed, then shown to be checked. */
+  const fillFromTable = (from: string, at: At, table = stepTable(workflow.steps.find(s => s.id === from)!)) => {
+    const target = workflow.steps.find(s => s.id === at.step)!
+    const spec = stepTool(target)
+    if (table && spec && filledBy(target, at.key) !== from) {
+      const guess = guessFor(table, spec, target, at.key)
+      if (guess) {
+        const field = inputKey(at.key).field
+        connect((wf, now) => linkTable(wf, at.step, from, { ...tableMap(wf.steps.find(s => s.id === at.step)!, from), [field]: guess }, now))
+        play('connect')
+      }
+    }
+    setPanel({ kind: 'table', from, to: at.step })
+  }
+  const fillFromStep = (at: At, from: FromStep) => {
+    if (from.via === 'table') {
+      fillFromTable(from.step, at)
+      return
+    }
+    connect((wf, now) => linkInput(wf, at.step, at.key, from.link, now))
+    play('connect')
+    setPanel(null)
+  }
+  const typeIn = (at: At) => {
+    connect((wf, now) => typeInput(wf, at.step, at.key, runs.get(at.step), now))
+    setPanel(null)
+    goTo(at.step, at.key)
+  }
+  const fill = (at: At, how: Filler) => {
+    if (how.kind === 'use') fillFromStep(at, how.from)
+    else if (how.kind === 'add') addFor(at, { kind: kindOfTool(how.tool), ref: how.tool.id }, how.source)
+    else if (how.kind === 'type') goTo(at.step, at.key)
+    else {
+      csvFor.current.at = at
+      csvFor.current.input?.click()
+    }
+  }
+
+  /** Delete a step, keeping the numbers it gave others as the reader's, or not. */
+  const deleteStep = (id: string, keep: boolean) => {
+    const users = usedBy(workflow, id)
+    connect((wf, now) => removeStep(wf, id, now, keep ? runs : undefined))
+    setPanel(null)
+    setChosen(users[0] ?? null)
+    sayRemoved(`Removed ${nameOf(id)}`, stored)
   }
 
   // ── Sub-workflows ────────────────────────────────────────────────────────
@@ -325,8 +427,9 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   /** Open a step and bring it into view; with an input, that input, ready to type in. */
   const goTo = (id: string, input?: string) => {
     setChosen(id)
-    const field = input && !input.includes('/') ? inputKey(input).field : null
-    if (field) bring(`[data-testid="workflow-step-panel"] [data-field="${field}"]`, 'center', true)
+    const { field, column } = input && !input.includes('/') ? inputKey(input) : { field: null, column: undefined }
+    const at = `[data-testid="workflow-step-panel"] [data-field="${field}"]`
+    if (field) bring(column === undefined ? at : `${at} [data-column="${column}"]`, 'center', true)
     else bring(`[data-step-row="${id}"]`, wide ? 'nearest' : 'start')
   }
   const select = (id: string) => {
@@ -399,12 +502,14 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     for (const s of workflow.steps) if (stepTool(s)) m.set(s.ref, (m.get(s.ref) ?? 0) + 1)
     return m
   }, [workflow.steps])
+  // Worked out only while the menu that offers them is open.
+  const canUse = useMemo(() => (addOpen ? canUseHere(workflow, after, resolve) : []), [addOpen, workflow, after, resolve])
   const usedConcepts = useMemo(() => new Set(workflow.steps.flatMap(s => s.concepts ?? []).map(c => c.toLowerCase())), [workflow.steps])
   const usedSources = useMemo(() => new Set(workflow.steps.flatMap(s => [...(isDocument(s) ? [s.ref] : []), ...(s.documents ?? [])])), [workflow.steps])
 
   const stepView = openStep && (
     <WorkflowStepView
-      key={openStep.id}
+      key={`${openStep.id}:${redrawn}`}
       workflow={workflow}
       step={openStep}
       number={order.indexOf(openStep) + 1}
@@ -415,11 +520,15 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       documentTitle={documentTitle}
       onClose={wide ? undefined : () => setChosen(null)}
       onUpdate={patch => update((wf, now) => updateStep(wf, openStep.id, patch, now))}
-      onRemove={() => {
-        update((wf, now) => removeStep(wf, openStep.id, now))
-        setChosen(null)
-        sayRemoved(`Removed ${stepName(openStep)}`, stored)
+      onRemove={() => (usedBy(workflow, openStep.id).length ? setPanel({ kind: 'delete', step: openStep.id }) : deleteStep(openStep.id, false))}
+      onMove={by => {
+        update((wf, now) => moveStep(wf, openStep.id, by, now))
+        setChosen(openStep.id)
+        setAnnounce(`Moved ${stepName(openStep)} ${by < 0 ? 'up' : 'down'}`)
+        bring(`[data-step-row="${openStep.id}"]`, 'nearest')
       }}
+      onSource={key => setPanel({ kind: 'source', at: { step: openStep.id, key } })}
+      onFill={(key, how) => fill({ step: openStep.id, key }, how)}
       onTable={to => chooseColumns(openStep.id, to)}
       onSelectStep={goTo}
       onOpenWorkflow={goInto}
@@ -456,15 +565,8 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       />
 
       {empty ? (
-        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 px-6 py-16 text-center" data-testid="workflow-empty">
-          <WorkflowLogo size="lg" />
-          <div className="space-y-1.5">
-            <h2 className="text-[22px] font-bold">Build a workflow</h2>
-            <p className="text-[15px]">
-              Add data and calculations, one after another. A calculation that can use the result of the step
-              before it fills that input in for you.
-            </p>
-          </div>
+        <div className="mx-auto flex w-full max-w-lg flex-col items-start gap-4 px-4 pb-28 pt-6" data-testid="workflow-empty">
+          <StartSheet onAdd={add} onUploadCsv={uploadCsv} />
           {addButton}
         </div>
       ) : (
@@ -500,8 +602,58 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
           library={library}
           canNest={ref => canNest(resolve, workflow.id, ref)}
           onUploadCsv={uploadCsv}
+          canUse={canUse}
         />
       )}
+      <input
+        ref={el => { csvFor.current.input = el }}
+        type="file"
+        accept=".csv,.tsv,.txt,text/csv,text/plain"
+        className="hidden"
+        onChange={e => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (file) void csvInto(csvFor.current.at, file)
+        }}
+        data-testid="workflow-fill-csv-input"
+      />
+      {panel?.kind === 'filled' && (
+        <FilledInSheet
+          workflow={workflow}
+          runs={runs}
+          step={panel.step}
+          keys={panel.keys}
+          into={panel.into}
+          onChange={key => {
+            setChosen(panel.step)
+            setPanel({ kind: 'source', at: { step: panel.step, key } })
+          }}
+          onUndo={() => {
+            connect((wf, now) => unlink(wf, panel.step, panel.keys, now))
+            setPanel(null)
+          }}
+          onClose={() => setPanel(null)}
+        />
+      )}
+      {panel?.kind === 'source' && (
+        <SourceSheet
+          workflow={workflow}
+          run={runs.get(panel.at.step)}
+          step={panel.at.step}
+          input={panel.at.key}
+          resolve={resolve}
+          onStep={from => fillFromStep(panel.at, from)}
+          onAdd={({ tool, source }) => addFor(panel.at, { kind: kindOfTool(tool), ref: tool.id }, source)}
+          onCsv={file => void csvInto(panel.at, file)}
+          onType={() => typeIn(panel.at)}
+          onDefault={() => {
+            connect((wf, now) => defaultInputOf(wf, panel.at.step, panel.at.key, runs.get(panel.at.step), now))
+            setPanel(null)
+          }}
+          onClose={() => setPanel(null)}
+        />
+      )}
+      {panel?.kind === 'delete' && <DeleteStepPopup workflow={workflow} step={panel.step} onDelete={keep => deleteStep(panel.step, keep)} onClose={() => setPanel(null)} />}
       {tableFrom && tableTo && (
         <TablePopup from={tableFrom} to={tableTo} onClose={() => setPanel(null)} onUpdateMap={map => update((wf, now) => linkTable(wf, tableTo.id, tableFrom.id, map, now))} />
       )}

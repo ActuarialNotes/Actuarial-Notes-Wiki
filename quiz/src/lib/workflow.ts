@@ -301,9 +301,9 @@ export interface NewStep {
 
 /**
  * Add a step: at the end, or straight after `after`. One added after another
- * is filled in from it and from the steps behind it (`autoFill`).
+ * is filled in from the steps above it (`autoFill`); `linked` is which inputs were.
  */
-export function addStep(wf: Workflow, step: NewStep, now: number, after?: string | null, resolve?: WorkflowResolver): { workflow: Workflow; id: string } {
+export function addStep(wf: Workflow, step: NewStep, now: number, after?: string | null, resolve?: WorkflowResolver): { workflow: Workflow; id: string; linked: string[] } {
   const id = nextStepId(wf)
   const added: WorkflowStep = { id, kind: step.kind, ref: step.ref }
   if (step.label) added.label = step.label
@@ -312,7 +312,8 @@ export function addStep(wf: Workflow, step: NewStep, now: number, after?: string
   const steps = [...wf.steps]
   steps.splice(at < 0 ? steps.length : at + 1, 0, added)
   const next = touched(wf, steps, now)
-  return { workflow: at < 0 ? next : autoFill(next, id, now, { resolve, among: upstream(wf, after!) }).workflow, id }
+  const { workflow, linked } = at < 0 ? { workflow: next, linked: [] } : autoFill(next, id, now, { resolve })
+  return { workflow, id, linked }
 }
 
 export function updateStep(wf: Workflow, id: string, patch: Partial<Omit<WorkflowStep, 'id' | 'kind' | 'ref'>>, now: number): Workflow {
@@ -331,7 +332,7 @@ function tidy(step: WorkflowStep): WorkflowStep {
  * A step without some of its links, and without what was typed over the values
  * they brought. What was typed over a column still linked stays.
  */
-function withoutLinks(step: WorkflowStep, keys: readonly string[]): WorkflowStep {
+export function withoutLinks(step: WorkflowStep, keys: readonly string[]): WorkflowStep {
   if (!keys.length) return step
   const links = Object.fromEntries(Object.entries(step.links ?? {}).filter(([key]) => !keys.includes(key)))
   const kept = new Set(Object.keys(links).map(key => inputKey(key).field))
@@ -378,11 +379,18 @@ export function tableMap(step: Pick<WorkflowStep, 'links'>, tableStep: string): 
   return Object.fromEntries(Object.entries(step.links ?? {}).flatMap(([key, link]) => (link.via === 'csv' && link.from === tableStep ? [[key, link.map] as const] : [])))
 }
 
-/** Set which of a table step's columns fill a step's inputs, in place of what they filled before. */
+/**
+ * Set which of a table step's columns fill a step's inputs, in place of what
+ * they filled before, and of any other step's link to a column they now fill.
+ */
 export function linkTable(wf: Workflow, id: string, tableStep: string, map: CsvMapping, now: number): Workflow {
   return touched(wf, wf.steps.map(s => {
     if (s.id !== id) return s
-    const next = withoutLinks(s, Object.keys(tableMap(s, tableStep)).filter(key => !map[key]))
+    const next = withoutLinks(s, Object.keys(s.links ?? {}).filter(key => {
+      const { field, column } = inputKey(key)
+      const m = map[field]
+      return column === undefined ? !m && key in tableMap(s, tableStep) : m?.kind === 'columns' && m.columns[column] !== undefined
+    }))
     return tidy({ ...next, links: { ...next.links, ...Object.fromEntries(Object.entries(map).map(([key, m]) => [key, { from: tableStep, via: 'csv' as const, map: m }])) } })
   }), now)
 }
@@ -430,13 +438,12 @@ export function autoFill(
   wf: Workflow,
   id: string,
   now: number,
-  /** `among`: only these steps are looked at (`addStep`: the one added after, and those behind it). */
-  { resolve, among }: { resolve?: WorkflowResolver; among?: ReadonlySet<string> } = {},
+  { resolve }: { resolve?: WorkflowResolver } = {},
 ): AutoFill {
   const step = stepById(wf, id)
   if (!step) return { workflow: wf, linked: [], choices: {} }
   const order = runOrder(wf)
-  const above = order.slice(0, order.findIndex(s => s.id === id)).filter(s => !among || among.has(s.id)).reverse()
+  const above = order.slice(0, order.findIndex(s => s.id === id)).reverse()
   const spec = stepTool(step)
   const inner = step.kind === 'workflow' ? resolve?.(step.ref) : undefined
   const targets = spec
@@ -475,7 +482,12 @@ export function autoFill(
       }
     }
   }
-  return { workflow: linked.length ? updateStep(wf, id, { links }, now) : wf, linked, choices }
+  if (!linked.length) return { workflow: wf, linked, choices }
+  // Said in the order the tool lists its inputs, not the order their sources were met.
+  const place = targets.flatMap(t => t.spec.fields.flatMap(f => [f.key, ...(f.kind === 'table' ? f.columns.map(c => `${f.key}.${c.key}`) : [])].map(key => t.prefix + key)))
+  const byPlace = (a: string, b: string) => place.indexOf(a) - place.indexOf(b)
+  const inOrder = Object.fromEntries(Object.keys(links).sort(byPlace).map(key => [key, links[key]]))
+  return { workflow: updateStep(wf, id, { links: inOrder }, now), linked: linked.sort(byPlace), choices }
 }
 
 // ─── Running it ──────────────────────────────────────────────────────────────

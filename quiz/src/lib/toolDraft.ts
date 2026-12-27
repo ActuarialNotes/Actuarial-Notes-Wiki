@@ -3,7 +3,7 @@
  * (docs/actuarial-tools.md §6.3). Pure and tested; `components/tools/` draws it.
  */
 
-import { defaultInput, readNumber, type SourceRef, type ToolField, type ToolSpec } from '@/lib/tools'
+import { defaultInput, readNumber, type SourceRef, type TableField, type ToolField, type ToolSpec } from '@/lib/tools'
 
 export type Draft = Record<string, unknown>
 
@@ -207,4 +207,47 @@ export function draftFromStore(spec: ToolSpec, stored: string | null): Draft | n
   } catch {
     return null
   }
+}
+
+/** A block from the clipboard laid over a table from one cell, down and across, growing it to the field's limit. */
+export function pasteRows(field: TableField, rows: readonly Record<string, unknown>[], r: number, c: number, block: readonly string[][]): Record<string, unknown>[] {
+  const next = rows.map(row => ({ ...row }))
+  block.forEach((cells, dr) => {
+    const at = r + dr
+    if (at >= field.maxRows) return
+    while (next.length <= at) next.push(Object.fromEntries(field.columns.map(col => [col.key, ''])))
+    cells.forEach((cell, dc) => {
+      const col = field.columns[c + dc]
+      if (col) next[at][col.key] = cell
+    })
+  })
+  return next
+}
+
+interface TriangleDraft { origins: unknown[]; ages: unknown[]; values: unknown[][] }
+
+/**
+ * A block from the clipboard laid over a triangle from one cell, adding the
+ * origins and ages it runs past. One that carries its own origins and ages
+ * replaces the triangle, wherever it lands.
+ */
+export function pasteTriangle(triangle: TriangleDraft, r: number, c: number, block: string[][]): TriangleDraft | null {
+  if (labelledTriangle(block)) return pastedTriangle(block, triangle)
+  const values = triangle.values.map(row => [...row])
+  const origins = [...triangle.origins]
+  const ages = [...triangle.ages]
+  block.forEach((cells, dr) => {
+    const at = r + dr
+    while (values.length <= at) {
+      values.push([])
+      origins.push(String(Number(origins[origins.length - 1]) + 1 || origins.length + 1))
+    }
+    cells.forEach((cell, dc) => {
+      const col = c + dc
+      while (ages.length <= col) ages.push((Number(ages[ages.length - 1]) || 0) + 12)
+      while (values[at].length <= col) values[at].push('')
+      values[at][col] = cell
+    })
+  })
+  return { origins, ages, values: values.map(row => [...row, ...Array(Math.max(0, ages.length - row.length)).fill('')]) }
 }

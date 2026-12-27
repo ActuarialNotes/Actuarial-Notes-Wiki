@@ -3,7 +3,8 @@
 // value came from, how a grid numbers its columns, and the keypad the edit
 // sheet types with. Pure; `components/tools/ToolTemplate.tsx` draws it.
 
-import { TOOLS, formatValue, runTool, toolById, type ChoiceField, type DateField, type NumberField, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { TOOLS, formatValue, readNumber, runTool, toolById, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { fromDisplay } from './tools/format'
 
 /**
  * The tile a template tool leads its answer card with, where it isn't the
@@ -170,6 +171,63 @@ export function columnSource(
  * a judgment keeps its ◆ whatever its source.
  */
 export const ownChip = (source: ValueSource) => source.kind !== 'default'
+
+/** What an input holds, as a step marks it: where its value came from, or `missing` when there is none. */
+export type InputStatus = ValueSource['kind'] | 'missing'
+
+/** Is a cell the tool needs in this column blank? */
+export function columnMissing(column: TableColumn, rows: unknown): boolean {
+  return column.kind === 'number' && !column.optional && Array.isArray(rows) && rows.some(r => r?.[column.key] == null || r[column.key] === '')
+}
+
+/** Whether a card's draft has a blank where the tool needs a number: emptied, rather than half typed. */
+export function hasBlank(spec: ToolSpec, draft: Readonly<Record<string, unknown>>): boolean {
+  return spec.fields.some(f => {
+    const value = draft[f.key]
+    if (f.kind === 'table') return f.columns.some(c => columnMissing(c, value))
+    return (f.kind === 'number' || f.kind === 'date') && f.key in draft && (value == null || value === '')
+  })
+}
+
+/** Names as a sentence lists them: "a", "a and b", "a, b and c". */
+export function listed(names: readonly string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+/** An input's name on screen: its field's, or for `field.column` that column's (a method's Latest). */
+export function inputLabel(spec: Pick<ToolSpec, 'fields'>, key: string): string {
+  const [field, column] = key.split('.')
+  const f = spec.fields.find(x => x.key === field)
+  if (column && f?.kind === 'table') return f.columns.find(c => c.key === column)?.label ?? key
+  return f?.label ?? key
+}
+
+/**
+ * Whether an input still at the tool's own value is worth saying so of: a
+ * number, a date or a triangle is. A choice left as the tool set it isn't
+ * (docs/workflows-redesign.md, W5), and neither is a table's first column,
+ * which names its rows, a column of words, or an optional column nobody filled.
+ */
+export function marksDefault(field: ToolField, column?: string): boolean {
+  if (field.kind === 'choice') return false
+  if (field.kind !== 'table') return true
+  const k = field.columns.findIndex(c => c.key === column)
+  const c = field.columns[k]
+  return k > 0 && c.kind === 'number' && !(c.optional && field.default.every(r => r[c.key] == null))
+}
+
+/**
+ * A number field's text read as it is typed into its box: `5` and `5%` are
+ * both five percent in a percent field, and arithmetic is worked out. Null
+ * while it isn't a number.
+ */
+export function readTyped(text: string, unit: NumberUnit): number | null {
+  if (unit !== 'percent') return readNumber(text, false)
+  const bare = text.trim().replace(/%$/, '')
+  if (bare.includes('%')) return readNumber(text, true)
+  const n = readNumber(bare, false)
+  return n === null ? null : fromDisplay(n, unit)
+}
 
 /** A column's values, as the origin a fill records. */
 export const columnValues = (rows: readonly Record<string, unknown>[], key: string) => rows.map(r => r[key])

@@ -83,7 +83,7 @@ function load(): Saved {
 function persist(saved: Saved) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
-  } catch { /* quota or private mode: the board still works for this visit */ }
+  } catch { /* quota or private mode: the page still works for this visit */ }
 }
 
 /** The query a template's address carries until its first change saves it. */

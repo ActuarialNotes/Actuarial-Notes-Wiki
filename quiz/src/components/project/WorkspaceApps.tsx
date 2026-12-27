@@ -177,7 +177,7 @@ export function WorkflowAppPane({ id, taken, onSave }: { id: string; taken: (pat
   return (
     <div className="flex h-full min-h-0 flex-col bg-ground" data-testid="workspace-workflow">
       <SaveBar label="Save figures to output" disabled={!steps.some(s => s.result)} onSave={save} saved={saved} extra={
-        <Link to={`/workflows/${workflow.id}`} target="_blank" rel="noopener" className="text-[13px] font-semibold underline underline-offset-4">Open the board</Link>
+        <Link to={`/workflows/${workflow.id}`} target="_blank" rel="noopener" className="text-[13px] font-semibold underline underline-offset-4">Open the workflow</Link>
       } />
       <ol className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3 sm:p-4">
         {steps.map((s, i) => (

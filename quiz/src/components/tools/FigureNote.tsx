@@ -5,6 +5,7 @@
 // fact-check warning, how the reader's value stands against it, and the
 // buttons: Use and Read (or Open and Unlink, for a link).
 
+import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { printedFigure, type BankFigure } from '@/lib/tools'
 import { effectiveLabel } from '@/lib/assumptionBank'
@@ -97,6 +98,21 @@ export function LinkDetails({ tool, shown, onOpen, onUnlink }: {
         {onOpen && <button type="button" onClick={onOpen} className={GHOST}>Open {tool}</button>}
         <button type="button" onClick={onUnlink} className={GHOST}>Unlink</button>
       </div>
+    </div>
+  )
+}
+
+/** The figures an input could take, each one line that opens to its details. */
+export function PublishedList({ figures, yours, onUse }: { figures: BankFigure[]; yours: { value: number; shown: string }; onUse: (id: string) => void }) {
+  const [open, setOpen] = useState<string | null>(figures.length === 1 ? figures[0].id : null)
+  return (
+    <div data-testid="published-list">
+      {figures.map(f => (
+        <div key={f.id}>
+          <FigureLine figure={f} open={open === f.id} onToggle={() => setOpen(o => (o === f.id ? null : f.id))} />
+          {open === f.id && <FigureDetails figure={f} yours={yours} onUse={() => onUse(f.id)} />}
+        </div>
+      ))}
     </div>
   )
 }

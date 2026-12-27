@@ -34,7 +34,6 @@ export function SimpleTool({
   onOpenMethod,
   onResult,
   embedded = false,
-  linked,
   persist = false,
   sender = null,
 }: {
@@ -44,7 +43,6 @@ export function SimpleTool({
   onResult?: (result: ToolResult | null) => void
   embedded?: boolean
   /** Fields another workflow step fills: their values wear the primary colour. */
-  linked?: ReadonlySet<string>
   persist?: boolean
   sender?: string | null
 }) {
@@ -66,7 +64,7 @@ export function SimpleTool({
         <div className="min-w-0 flex-1">
           <h2 className="text-[22px] font-bold leading-tight">{spec.name}</h2>
           {choices.map(f => (
-            <ChoiceLine key={f.key} field={f} value={String(m.valueOf(f))} linked={linked?.has(f.key)} onChange={v => m.set(f.key, v)} />
+            <ChoiceLine key={f.key} field={f} value={String(m.valueOf(f))} onChange={v => m.set(f.key, v)} />
           ))}
         </div>
         <button
@@ -95,7 +93,6 @@ export function SimpleTool({
             key={f.key}
             field={f}
             value={m.numberOf(f)}
-            linked={linked?.has(f.key)}
             error={m.errorAt(f.key)}
             onChange={v => m.set(f.key, v)}
           />
@@ -122,13 +119,12 @@ export function SimpleTool({
  * line of text under the title: the value and a chevron, a native select laid
  * over it so a phone opens its own picker.
  */
-function ChoiceLine({ field, value, linked = false, onChange }: { field: ChoiceField; value: string; linked?: boolean; onChange: (v: string) => void }) {
+function ChoiceLine({ field, value, onChange }: { field: ChoiceField; value: string; onChange: (v: string) => void }) {
   const shown = field.options.find(o => o.value === value)?.label ?? value
   return (
     <label
       className={cn(
         'relative mr-2 mt-2 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-4 text-[16px] font-medium hover:bg-foreground/5',
-        linked && 'bg-pick text-pick-foreground',
       )}
       data-field={field.key}
     >
@@ -143,7 +139,7 @@ function ChoiceLine({ field, value, linked = false, onChange }: { field: ChoiceF
 }
 
 /** One input: its name and value on one line, the slider under them. The value can be typed. */
-function Slider({ field, value, linked = false, error, onChange }: { field: NumberField; value: number; linked?: boolean; error: string | null; onChange: (v: number) => void }) {
+function Slider({ field, value, error, onChange }: { field: NumberField; value: number; error: string | null; onChange: (v: number) => void }) {
   const [text, setText] = useState<string | null>(null)
   const shown = toDisplay(value, field.unit)
   const id = `simple-${field.key}`
@@ -152,7 +148,7 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
   const fill = sliderMax > sliderMin ? Math.min(100, Math.max(0, ((value - sliderMin) / (sliderMax - sliderMin)) * 100)) : 0
   const printed = field.zeroLabel && value === 0 ? field.zeroLabel : formatValue(value, field.unit)
   return (
-    <div data-field={field.key} data-linked={linked || undefined}>
+    <div data-field={field.key}>
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="py-2 text-[16px]">
           <Sym className="font-semibold">{field.symbol ?? ''}</Sym>
@@ -171,7 +167,6 @@ function Slider({ field, value, linked = false, error, onChange }: { field: Numb
           onBlur={() => setText(null)}
           className={cn(
             'h-11 w-32 rounded-full border-[1.5px] border-transparent bg-transparent px-3 text-right text-[18px] font-semibold tabular-nums outline-none hover:border-border focus:border-foreground',
-            linked && 'bg-pick text-pick-foreground',
           )}
         />
       </div>

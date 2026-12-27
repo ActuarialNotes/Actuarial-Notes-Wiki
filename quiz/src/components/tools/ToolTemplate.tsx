@@ -66,7 +66,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import type { MasteryState } from '@/lib/mastery'
 import { FactorSelection } from './FactorSelection'
-import { FigureDetails, FigureLine, LinkDetails } from './FigureNote'
+import { FigureDetails, LinkDetails, PublishedList } from './FigureNote'
 import { ToolFigure } from './ToolFigure'
 import { SourceSheet } from './SourceSheet'
 import { EditableTable, ResultTableView, TriangleGrid, type DraftRow, type DraftTriangle } from './ToolGrid'
@@ -638,21 +638,6 @@ function ChipLine({ model: m, field: f, source, note, onToggle, onEdit, onOpenTo
       {note === 'list' && f.kind === 'number' && value !== null && (
         <PublishedList figures={others} yours={{ value, shown }} onUse={id => { m.set(f.key, { assumption: id }); onToggle('list') }} />
       )}
-    </div>
-  )
-}
-
-/** The figures an input could take, each one line that opens to its details. */
-function PublishedList({ figures, yours, onUse }: { figures: BankFigure[]; yours: { value: number; shown: string }; onUse: (id: string) => void }) {
-  const [open, setOpen] = useState<string | null>(figures.length === 1 ? figures[0].id : null)
-  return (
-    <div data-testid="published-list">
-      {figures.map(f => (
-        <div key={f.id}>
-          <FigureLine figure={f} open={open === f.id} onToggle={() => setOpen(o => (o === f.id ? null : f.id))} />
-          {open === f.id && <FigureDetails figure={f} yours={yours} onUse={() => onUse(f.id)} />}
-        </div>
-      ))}
     </div>
   )
 }

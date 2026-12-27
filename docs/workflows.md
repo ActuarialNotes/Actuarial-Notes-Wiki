@@ -16,39 +16,32 @@ since it runs the tools engine) and sends anyone else to the dashboard. The e2e 
 to every viewer with `VITE_COWORK_PREVIEW=on`.
 
 Since 2026-11-29 Workflows is the product the roadmap builds for practising actuaries (A14).
-Two things are decided and not built: every reader will see it as *In Development* with a
-sign-up for updates (A15), and its redesign as a list of steps (`docs/workflows-redesign.md`,
-A13).
+Decided and not built: every reader will see it as *In Development* with a
+sign-up for updates (A15).
 
-It is Concept Craft's board (docs/concept-craft.md) with the physics taken out. Concept
-Craft is a map to be discovered, so its cards float on a force simulation; a workflow is a
-procedure to be read, so it is an ordered **list of steps**.
-
-**Phase 1 of the redesign is built** (`docs/workflows-redesign.md` §8): the model is the new one,
-and the board is drawn from it for one more phase. Until Phase 2 replaces the board with the
-list, a card can't be moved and a line can't be drawn or removed on it. A step links itself when
-it is added after another, and a table's columns are chosen from the table's own panel.
+A workflow is a procedure to be read, so its page is a numbered **list of steps** in the order
+they run, on a phone and on a wide screen. Until 2026-12-27 it was a board of cards and lines.
+Phases 0 to 2 of the redesign are built (`docs/workflows-redesign.md` §8); connecting an input by
+hand (`SourceSheet`), the list of what a new step filled in and moving a step are Phase 3.
 
 | Piece | Where |
 | --- | --- |
 | The model: steps and their links, edits, run order, live evaluation, status, templates | `quiz/src/lib/workflow.ts` |
 | Where each input's value can come from: the one registry | `quiz/src/lib/workflowSources.ts` |
 | A workflow saved as a board of nodes and edges, read into steps | `quiz/src/lib/workflowOld.ts` |
-| The steps laid out as cards and lines (for this phase of the redesign only) | `quiz/src/lib/workflowBoard.ts` |
-| The grid: a card's size, the gutter between cards, the line between two cards | `quiz/src/lib/workflowGrid.ts` |
 | An uploaded CSV: reading it, and mapping its columns onto a tool's inputs | `quiz/src/lib/workflowCsv.ts` |
 | The brief *Copy for Claude* writes | `quiz/src/lib/workflowBrief.ts` |
 | The reader's workflows (localStorage), and the sub-workflow resolver | `quiz/src/hooks/useWorkflows.ts` |
-| The library: which workflows it lists, a card's drawing of its board, copying one | `quiz/src/lib/workflowLibrary.ts` |
+| The library: which workflows it lists, the steps a card names, copying one | `quiz/src/lib/workflowLibrary.ts` |
 | The library page | `quiz/src/components/workflow/WorkflowLibrary.tsx` |
-| The page: the library at `/workflows`, a board at `/workflows/:id` | `quiz/src/pages/WorkflowBuilder.tsx` |
+| The page: the library at `/workflows`, a workflow at `/workflows/:id` | `quiz/src/pages/WorkflowBuilder.tsx` |
 | A source step's document and table | `SourceResource.table` in `quiz/src/lib/coworkSources.ts`, authored in `quiz/src/data/coworkSources.ts` |
-| The board | `quiz/src/components/workflow/WorkflowBoard.tsx` |
-| The **+** menu | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
-| A step's panel, a concept's or document's, and the one that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
-| The *Run in Claude* panel | `quiz/src/components/workflow/WorkflowClaudePanel.tsx` |
-| A linked field, on the primary colour | `ToolCard`'s and `EditableTable`'s / `TriangleGrid`'s `linked` |
-| Shared with Concept Craft | `components/craft/CraftControls.tsx` (the map buttons), `lib/craftLayout.ts` (the camera), the `.craft-floor`, `.craft-drawer-in` / `.craft-sheet-in` classes, the concept popup |
+| The numbered list, and Still to do | `quiz/src/components/workflow/WorkflowSteps.tsx` |
+| A step, open | `quiz/src/components/workflow/WorkflowStepView.tsx` |
+| A calculation's card: its answer, tables and inputs, and where each value comes from | `quiz/src/components/tools/StepCard.tsx` |
+| **Add a step** | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
+| What a data, document or sub-workflow step holds, and the popup that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
+| The *Run in Claude* popup | `quiz/src/components/workflow/WorkflowClaudePanel.tsx` |
 
 The `lib/` modules are pure and tested (`workflow*.test.ts`); the flows are
 `e2e/workflow.spec.ts`.
@@ -91,29 +84,19 @@ severity's). A method in the reserve review takes its **CDF** from Development t
 
 **A value typed over a linked one is kept.** A step stores it under `changed`, keyed by the field
 (`trend`) or the cell (`rows.cdf.2023`, the row named by its first text column), and
-`evaluateWorkflow` lays it over what the link brings (`withChanged`). The step's panel says so in
+`evaluateWorkflow` lays it over what the link brings (`withChanged`). The open step says so in
 one line, with the linked value and **Change it back** (`changedEntries`). Adding or deleting a
 row makes the whole table the reader's. Removing the link drops the entries typed over it.
 `StepRun.linked` is what the links alone would have given.
 
 **Where each input stands** is derived, never stored (`stepStatus`): `linked`, `published` (a
 figure from the Assumptions Bank or a filing), `yours`, `default` or `missing`. `stillToDo` is the
-default and missing numbers over the whole workflow. No screen shows either yet: they are
-Phase 2's marks and Phase 3's list.
+default and missing numbers over the whole workflow. An emptied number is stored as empty, so the
+step stops handing on a result worked from the old one.
 
 **Remove can be undone.** Removing a step shows one line with **Undo** for eight seconds, or until
 the next change. `removeStep(wf, id, now, runs)` can also keep the values its steps were running
 on, as the reader's own; no screen offers it yet.
-
-### Colour is a link
-
-A linked value wears the **primary colour** everywhere it shows. With a step's panel open, each
-field a link fills is drawn on it in the step's own card (`ToolCard`'s `linked`), and on the board
-the card it came from shows that figure on it too (`carriedTile`; a table marks the card's figure
-without claiming one). Above the card, one line on a tint of the same colour says it: "**Annual
-trend** linked to **Trend Fit**". The field name brings the field into view on the card, the
-step's name opens that step's panel. A linked value is shown to four places (it arrives at full
-precision).
 
 ### Workflows saved before this
 
@@ -123,28 +106,49 @@ steps its lines led to, and a line that carried nothing is dropped.
 `fixtures/workflowsV2.json` is seventeen old workflows with the inputs, answers and errors they
 had, and `workflowOld.test.ts` holds every one to the same.
 
-## The board
+## The list
 
-`boardOf` lays the steps out: each a column to the right of the furthest step it uses, a concept or
-document as a card in front of the first step that rests on it. A solid line is a link; a dashed
-one joins a concept to its step. Tap a card for its panel. Drag to pan; pinch or wheel to zoom, the
-same camera as Concept Craft's. The board is always dark, like Concept Craft's. A sub-workflow's
-card shows the last result it ends on (`headline`).
+`WorkflowSteps` draws `runOrder` as an `ol` on one line down the left. A closed row is the step's
+name, what it uses by name ("Uses Age-to-Age Factors and Development to Ultimate"), and its result
+under the result's own label (`leadTile`). Numbers are places in the order: they move when a step
+is added or deleted, and no sentence names a step by one. With a step open, the steps it uses are
+filled on the line, and the line between them is lit.
 
-The **+** opens a menu of pages: *what kind of step?* → Data (the Data Sources and *Your own
-data*), Calculation (a practice area → its tools), Concept (an exam → its sections' concepts, or
-search every concept page). A step added while another is selected goes straight **after** it. A
-concept, or a document with no table, goes on the step that is open, or the last one.
+**Two marks, and no others** (`InputMark`). **Default** is a number that is still the tool's own;
+**Missing** is one the tool needs and doesn't have. A choice left as the tool set it has no mark
+(`marksDefault`). A row carries the mark for its own inputs; a result that rests on a default at
+any distance is grey (`restsOnDefault`). **Still to do**, above the list, names every one of them
+(`stillToDo`, `toDoLabel`), folded when more than two steps have any; a line opens its step at
+that input.
 
-A tool step's panel holds the tool's own `ToolCard` (embedded: no sources, no *Send to…*),
-so its inputs are set exactly as on `/tools/<slug>`.
+**The open step.** On a phone it is drawn in its place in the list, and its header closes it. From
+`lg` it is beside the list, which keeps a fixed width, and the last step is open until another is
+chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
+
+- It takes a tool, an input, where each value comes from and what was changed, and knows nothing
+  about workflows, so Phase 4 can make it the tool's own page.
+- A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
+  opening that step; one typed over says what it was, with **Change it back**.
+- A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
+  word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
+  are shown where a column reads in them. **See the table** opens every row and column in a popup.
+- A percent box reads `5` and `5%` alike (`readTyped`). A pasted block fills from the cell it lands
+  on (`pasteRows`, `pasteTriangle`).
+
+Under it: **Learn the method** (the tool's concept page, with the reader's level), the other
+concepts and documents the step rests on, a note, and **Delete step**.
+
+**Add a step** opens a popup of pages: *what kind of step?* → Data, Calculation (a practice area →
+its tools), Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
+goes after the open one, else at the end. A concept, or a document with no table, goes on that
+same step.
 
 ## Running it in Claude
 
-The header's **Run in Claude** opens a panel with the workflow's goal, **Copy for Claude**, and
+The header's **Run in Claude** opens a popup with the workflow's goal, **Copy for Claude**, and
 the two steps: add the Actuarial Notes connector to Claude or ChatGPT once (its address, with a
 copy button, and a link to Settings → AI assistants), then paste the workflow into a new chat.
-The panel shows what Claude is given.
+The popup shows what Claude is given.
 
 **The app calls no model and holds no key.** An earlier version deployed the workflow from the
 browser on the reader's own Anthropic API key; it was taken out — a secret key typed into a
@@ -166,12 +170,11 @@ data is included verbatim.
 
 Workflows opens on the **library** (`/workflows`), the way a design tool opens on its files
 rather than on a blank canvas. First **Start a workflow**: a **New workflow** tile and a tile
-per template, each drawn as its board. A template opened is a **draft**: it is drawn from its
+per template, each naming its steps. A template opened is a **draft**: it is drawn from its
 address (`/workflows/<id>?template=<template>`, so a reload keeps it) and saved to the library at
 the reader's first change to it (`draft` and `keep` in `hooks/useWorkflows.ts`). Then **Your workflows**: every workflow the reader has
 built, as a grid of cards, the most recently edited first (`libraryWorkflows`). A card is a
-drawing of the board — each step a block in its kind's colour, each link a line
-(`workflowThumbnail`, read off `boardOf`, never a screenshot) — then the title, the
+its first six steps by name, numbered in run order (`workflowThumbnail`), then the title, the
 number of steps and when it was last edited (`editedLabel`). Its ⋯ menu renames it in place,
 duplicates it (`duplicateWorkflow`, the copy leading the grid as the newest edit) or deletes it
 (a second tap confirms). Past eight workflows the header offers a search over titles and goals.
@@ -179,20 +182,20 @@ duplicates it (`duplicateWorkflow`, the copy leading the grid as the newest edit
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow
 (`subWorkflowChoices`). A workflow started and left empty is let go the next time the library
-opens — on arriving there rather than on leaving a board, so a board is never pulled out from
+opens — on arriving there rather than on leaving a workflow, so one is never pulled out from
 under the reader. The old `Workflow.saved` mark is still read from storage and decides nothing.
 
-**Each workflow is an address**, `/workflows/<id>`: the board takes its workflow from the URL
-(`BoardPage`, which makes it the store's open one), an id that names none goes back to the
-library, and the header's back arrow goes back to wherever the board was opened from
-(`useBack`, falling back to the library). The title's menu renames, duplicates or deletes the
+**Each workflow is an address**, `/workflows/<id>`: the page takes its workflow from the URL
+(`StepsPage`, which makes it the store's open one), an id that names none goes back to the
+library, and the header's back arrow goes back to wherever the workflow was opened from
+(`useBack`, falling back to the library). The title's menu renames, duplicates, empties or deletes the
 workflow; opening another one is the library's job.
 
 ## Sub-workflows
 
-A workflow from the library, or a template, goes on another workflow's board as **one step**
+A workflow from the library, or a template, goes in another workflow as **one step**
 (kind `workflow`), so a workflow can be built and read at whichever level of detail suits: a
-rate indication as one card in a pricing review, or opened up into its six steps.
+rate indication as one step in a pricing review, or opened up into its six steps.
 
 - **What links into it** goes into the steps inside it that nothing inside feeds: the host step's
   `links` are keyed by the inner step and its input (`n1/points`). **What it hands on** is its
@@ -200,31 +203,31 @@ rate indication as one card in a pricing review, or opened up into its six steps
   'n2/n6'`). A sub-workflow inside a sub-workflow adds one more part to either path. Only an
   input nothing inside already fills can be linked, so no value has two sources.
 - `evaluateWorkflow(wf, resolve)` runs the sub-workflow whole on its own steps' inputs
-  (`StepRun.inner`), and its card shows its last calculation's headline figure (`headline`, off `StepRun.exits`),
-  or how many of its steps need input (`innerErrors`). Its panel lists its steps in run order
-  with their figures, and what links into it ("Trend Fit: points linked to cpi.csv").
+  (`StepRun.inner`), and its row shows its last calculation's headline figure (`headline`, off `StepRun.exits`),
+  or how many of its steps need input (`innerErrors`). Open, it lists its steps in run order
+  with their figures, and what links into it ("Trend Fit: Points from cpi.csv").
 - **Open this workflow** goes into it, at its own address, so the header's back arrow (or the
   browser's Back) comes back up to the workflow it is a step of. A **template** opens as a copy
   of the reader's own, added to their library, and the step is pointed at the copy — so what is changed inside
   is what the step runs. A sub-workflow is resolved by id each time (`resolverFor`, over the
-  library and the templates), so editing a library workflow changes every board it is on, and
-  its card reads under its current title (`withResolvedLabels`).
-- **Never inside itself**: `canNest` refuses a workflow on its own board, or on the board of
+  library and the templates), so editing a library workflow changes every workflow it is in, and
+  its row reads under its current title (`withResolvedLabels`).
+- **Never inside itself**: `canNest` refuses a workflow in itself, or in
   any workflow it holds at any depth; the + menu greys such a workflow out. A sub-workflow
-  deleted from the library says so on its card. Evaluation stops nesting at six levels.
+  deleted from the library says so on its row. Evaluation stops nesting at six levels.
 
 ## Sources
 
-The + menu's first page is **Source**: the documents the reader has taken first, then every
+**Source**, in Add a step, is: the documents the reader has taken first, then every
 publisher's catalogue, or a search over document titles (`searchSources`). A document with a table is a step; any
-other goes on the step that rests on it. Its panel shows the publisher (a tap goes to their page in
+other goes on the step that rests on it. It shows the publisher (a tap goes to their page in
 Data Sources), the document's kind and date, **Read the document** (the concept popup, the same
 reader Data Sources opens it in, walking the workflow's documents in run order), and what it
-supplies (`SourceResource.assumptions`, each with its locator). A document goes on a board
+supplies (`SourceResource.assumptions`, each with its locator). A document goes in a workflow
 once, and putting it there adds it to the reader's library in Data Sources, as **Add** does.
 
 A document that **publishes a table** carries its shape in the catalogue
-(`SourceResource.table`: the publisher's columns, its row labels, and a locator). On the board
+(`SourceResource.table`: the publisher's columns, its row labels, and a locator). In a workflow
 that table becomes the step's data (`documentStep` copies it onto the step's `csv`), and from
 there it is a CSV in everything but name: `stepTable` hands it to `tableMap` and the
 evaluator, so a link maps its columns or one of its cells onto a calculation's inputs
@@ -232,9 +235,9 @@ exactly as an uploaded file's are, and the mapping editor offers a cell's row by
 ("Collision", not "Row 7").
 
 **Nothing is invented.** A figure appears in a catalogue table only once it has been read off
-the publisher; otherwise the cell is blank. The step's panel lets the reader fill the blanks in
+the publisher; otherwise the cell is blank. The step lets the reader fill the blanks in
 from the document (and add a row, remove one, or start over from the publisher's shape); the
-card counts the figures still to fill in, and a blank cell carries nothing down a link. The
+row counts the figures still to fill in, and a blank cell carries nothing down a link. The
 brief for Claude carries the table as read and tells the assistant that a blank is a figure
 not yet read — to ask for it, never to fill it in.
 
@@ -249,7 +252,7 @@ the rows are its coverages and the cells are for the reader. Link a coverage's t
 
 The + menu's *Data* page takes a **CSV upload** (`parseCsv`: the header row, quoted cells,
 comma, semicolon or tab, up to 2,000 rows, 60 columns and 300 KB — a larger file says so
-rather than being cut). The step keeps the file as text, cell for cell, and its panel shows
+rather than being cut). The step keeps the file as text, cell for cell, and shows
 its columns, what each holds (`columnKind`: dates and periods, values, or text) and its first
 rows, with **Replace the file**.
 
@@ -268,8 +271,8 @@ A calculation added after a CSV starts from a guess (`guessMapping`): a table's 
 first, then by kind; a triangle by shape; never a single cell, since which row is a judgment.
 The mapped values travel as the file's own text and the engine reads them as it reads anything
 typed, so a cell it can't read is named by the tool's own error. Nothing is computed from the
-file — a mapping only moves cells. On the step's card the filled fields wear the primary
-colour, and the note says "**Points** linked to **cpi.csv**". The brief for Claude carries the
+file — a mapping only moves cells. Under the table the step says "Period and
+Value from **cpi.csv**". The brief for Claude carries the
 file whole (up to 200 rows) and what it is mapped into.
 
 ## Templates

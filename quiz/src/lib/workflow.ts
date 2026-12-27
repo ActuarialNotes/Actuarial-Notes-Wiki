@@ -34,11 +34,11 @@
  * `lib/workflowOld.ts`.
  */
 
-import { defaultInput, readNumber, runTool, toolById, ToolInputError, type FieldValue, type TableColumn, type TableField, type TableRow, type ToolField, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { defaultInput, formatValue, readNumber, runTool, toolById, ToolInputError, type FieldValue, type NumberUnit, type TableColumn, type TableField, type TableRow, type Tile, type ToolField, type ToolInput, type ToolResult, type ToolSpec } from './tools'
 import { assumptionRef } from './tools/bank'
 import { filedRef } from './tools/filings'
-import { TRIANGLE_METHODS, TRIANGLE_TOOL, triangleRows } from './toolColumns'
-import { columnSource, scalarSource, type ValueSource } from './toolTemplate'
+import { TRIANGLE_METHODS, TRIANGLE_TOOL, formatCell, triangleRows } from './toolColumns'
+import { columnMissing, columnSource, inputLabel, marksDefault, scalarSource, tilesInOrder, type InputStatus } from './toolTemplate'
 import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
 import { fromOldShape, type RawLookup } from './workflowOld'
 import { inputKey, sourceById, sourceId, sourcesFor } from './workflowSources'
@@ -598,11 +598,12 @@ function byStep(from: readonly { step: string; input: string }[], name: (input: 
 const blank = (v: unknown) => v == null || v === ''
 
 /** Whether two cells hold the same thing: both blank, the same number however it was typed, or the same words. */
-function sameValue(a: unknown, b: unknown): boolean {
+function sameValue(a: unknown, b: unknown, unit?: NumberUnit): boolean {
   if (blank(a) || blank(b)) return blank(a) && blank(b)
   if (typeof a === 'object' || typeof b === 'object') return JSON.stringify(a) === JSON.stringify(b)
-  const x = readNumber(a, false)
-  const y = readNumber(b, false)
+  // A document's cell arrives as it was written, "5%", and the card hands back 0.05.
+  const x = readNumber(a, unit === 'percent')
+  const y = readNumber(b, unit === 'percent')
   return x !== null && y !== null ? x === y : String(a).trim() === String(b).trim()
 }
 
@@ -641,10 +642,10 @@ export function changedFrom(spec: ToolSpec, linked: Partial<ToolInput>, input: T
       }
       now.forEach((row, i) => {
         for (const c of field.columns) {
-          if (!sameValue(row[c.key], was[i][c.key])) out[`${field.key}.${c.key}.${labels[i]}`] = (row[c.key] ?? null) as ChangedValue
+          if (!sameValue(row[c.key], was[i][c.key], c.unit)) out[`${field.key}.${c.key}.${labels[i]}`] = (row[c.key] ?? null) as ChangedValue
         }
       })
-    } else if (!sameValue(now, was)) {
+    } else if (!sameValue(now, was, field.kind === 'number' ? field.unit : undefined)) {
       out[field.key] = now
     }
   }
@@ -716,7 +717,10 @@ export function changedEntries(spec: ToolSpec, step: Pick<WorkflowStep, 'changed
       const i = rowLabels(field, rows).indexOf(at.row!)
       // A cell the link leaves blank was filled in, not changed: there is nothing to change it back to.
       if (i < 0 || blank(rows[i][column.key])) continue
-      Object.assign(entry, { column, row: at.row, linked: rows[i][column.key], from: by(`${at.field}.${at.column}`) ?? by(at.field) })
+      const from = by(`${at.field}.${at.column}`) ?? by(at.field)
+      // A column no step supplies is the reader's to type in, on rows a link brought.
+      if (!from) continue
+      Object.assign(entry, { column, row: at.row, linked: rows[i][column.key], from })
     } else {
       entry.from = by(at.field) ?? run?.piped.find(p => p.fields.some(f => f.startsWith(`${at.field}.`)))?.from
       if (field.kind !== 'table' && field.kind !== 'triangle') entry.linked = linked[at.field]
@@ -724,6 +728,45 @@ export function changedEntries(spec: ToolSpec, step: Pick<WorkflowStep, 'changed
     out.push(entry)
   }
   return out
+}
+
+/** A changed value as its field prints it. */
+function changedText(entry: ChangedEntry, value: unknown): string {
+  if (value == null || value === '') return 'blank'
+  if (entry.column) return entry.column.kind === 'number' ? formatCell(value, entry.column.unit) : String(value)
+  if (entry.field.kind === 'number') return formatValue(readNumber(value, entry.field.unit === 'percent') ?? Number(value), entry.field.unit)
+  if (entry.field.kind === 'choice') return entry.field.options.find(o => o.value === value)?.label ?? String(value)
+  return String(value)
+}
+
+/**
+ * What the reader typed over a linked value (docs/workflows-redesign.md §5.5):
+ * "You changed 2023's CDF to 1.8000. Development to Ultimate has 1.6995.",
+ * with the way back. The link is kept, so every other value still follows it.
+ * Past a few, they are counted in one line. Beside the sentences, the cells
+ * themselves, for the table to underline.
+ */
+export function stepChanges(spec: ToolSpec, step: WorkflowStep, run: StepRun | undefined, nameOf: (id: string) => string): { changes: { keys: string[]; text: string }[]; cells: Set<string> } {
+  const entries = changedEntries(spec, step, run)
+  const cells = new Set(entries.map(e => {
+    if (!e.column || e.field.kind !== 'table') return e.key
+    const rows = (run?.linked?.[e.field.key] ?? []) as Record<string, unknown>[]
+    return `${e.field.key}.${e.column.key}.${rowLabels(e.field, rows).indexOf(e.row!)}`
+  }))
+  if (entries.length > 4) return { cells, changes: [{ keys: entries.map(e => e.key), text: `You changed ${entries.length} of the values this step takes from others.` }] }
+  return {
+    cells,
+    changes: entries.map(e => {
+      const from = e.from ? nameOf(e.from) : null
+      const what = e.column ? `${e.row}’s ${e.column.label}` : e.field.label
+      if (!e.column && (e.field.kind === 'table' || e.field.kind === 'triangle')) {
+        return { keys: [e.key], text: `You changed the rows of ${e.field.label}${from ? `, so it no longer follows ${from}` : ''}.` }
+      }
+      // A published figure is kept as the reference it was chosen by; the run holds its number.
+      const mine = !e.column && e.value !== null && typeof e.value === 'object' ? run?.input?.[e.field.key] : e.value
+      return { keys: [e.key], text: `You changed ${what} to ${changedText(e, mine)}.${from ? ` ${from} has ${changedText(e, e.linked)}.` : ''}` }
+    }),
+  }
 }
 
 const errorText = (err: unknown) => (err instanceof ToolInputError ? `${err.field}: ${err.message}` : err instanceof Error ? err.message : String(err))
@@ -832,13 +875,6 @@ export function innerErrors(run: StepRun | undefined): number {
 
 // ─── Where each input stands ─────────────────────────────────────────────────
 
-/**
- * What an input holds: a value `linked` from another step, one of the reader's
- * (`yours`), a `published` or `filed` figure, the tool's own (`default`), or
- * nothing (`missing`).
- */
-export type InputStatus = ValueSource['kind'] | 'missing'
-
 const empty = (v: unknown) => v === null || v === ''
 
 /** Is the input on the card for the choices made? */
@@ -880,7 +916,10 @@ export function stepStatus(step: WorkflowStep, run: StepRun | undefined): Record
         const key = `${field.key}.${c.key}`
         out[key] = columnMissing(c, value)
           ? 'missing'
-          : filled.has(field.key) || filled.has(key) ? 'linked' : columnSource(rows, field.default, c.key).kind
+          : filled.has(key) ? 'linked'
+            // A file's table fills only the columns mapped to it.
+            : filled.has(field.key) ? (rows?.some(r => !blank(r[c.key])) ? 'linked' : 'yours')
+              : columnSource(rows, field.default, c.key).kind
       }
       continue
     }
@@ -898,11 +937,6 @@ export function stepStatus(step: WorkflowStep, run: StepRun | undefined): Record
     }).kind
   }
   return out
-}
-
-/** Is a cell the tool needs in this column blank? */
-function columnMissing(column: TableColumn, rows: unknown): boolean {
-  return column.kind === 'number' && !column.optional && isRows(rows) && rows.some(r => r[column.key] == null || r[column.key] === '')
 }
 
 /** One input the reader still has to see to, by step. */
@@ -928,16 +962,53 @@ export function stillToDo(wf: Workflow, runs: ReadonlyMap<string, StepRun>): ToD
       if (status === 'missing') return [{ step: step.id, input, status }]
       if (status !== 'default') return []
       const { field: key, column } = inputKey(input)
-      const field = spec!.fields.find(f => f.key === key)!
-      if (field.kind === 'choice') return []
-      if (field.kind === 'table') {
-        const k = field.columns.findIndex(c => c.key === column)
-        const c = field.columns[k]
-        if (k === 0 || c.kind === 'text' || (c.optional && field.default.every(r => r[c.key] == null))) return []
-      }
-      return [{ step: step.id, input, status }]
+      return marksDefault(spec!.fields.find(f => f.key === key)!, column) ? [{ step: step.id, input, status }] : []
     })
   })
+}
+
+/**
+ * The steps whose result rests on a number that isn't the reader's: one with
+ * an input still to do, and every step that uses one, at any distance. Their
+ * results are drawn grey.
+ */
+export function restsOnDefault(wf: Workflow, todo: readonly ToDo[]): Set<string> {
+  const out = new Set(todo.map(t => t.step))
+  for (const s of runOrder(wf)) if (uses(s).some(id => out.has(id))) out.add(s.id)
+  return out
+}
+
+/** An input still to do, named: "Expected", or "Trend Fit: Points" for one inside a sub-workflow. */
+export function toDoLabel(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo: Pick<ToDo, 'step' | 'input'>): string {
+  const step = stepById(wf, todo.step)
+  if (!step) return todo.input
+  const spec = stepTool(step)
+  if (spec) return inputLabel(spec, todo.input)
+  const inner = runs.get(step.id)?.inner
+  const cut = todo.input.indexOf('/')
+  const target = inner && inner.workflow.steps.find(s => s.id === todo.input.slice(0, cut))
+  if (!inner || !target) return todo.input
+  const rest = toDoLabel(inner.workflow, inner.runs, { step: target.id, input: todo.input.slice(cut + 1) })
+  return `${stepName(target)}: ${rest}`
+}
+
+/** The figure a step is known by in the list: its result's lead, with its own label. */
+export function leadTile(run: StepRun | undefined): Tile | undefined {
+  const result = headline(run)
+  return result && tilesInOrder(result.tool, result.tiles)[0]
+}
+
+/**
+ * What a step's card opens on: the input it ran on, with each published
+ * figure or filed value kept as the reference the reader chose rather than the
+ * number it was read as, so the card still says where it was published.
+ */
+export function cardInput(step: Pick<WorkflowStep, 'input' | 'changed'>, run: Pick<StepRun, 'input' | 'linked'> | undefined): ToolInput {
+  const out: ToolInput = { ...(run?.input ?? step.input ?? {}) }
+  const isRef = (v: unknown) => !!(assumptionRef(v) ?? filedRef(v))
+  for (const [key, v] of Object.entries(step.input ?? {})) if (isRef(v) && !(key in (run?.linked ?? {}))) out[key] = v
+  for (const [key, v] of Object.entries(step.changed ?? {})) if (isRef(v) && key in (run?.linked ?? {})) out[key] = v as FieldValue
+  return out
 }
 
 /**
@@ -979,18 +1050,6 @@ export function stepEdits(spec: ToolSpec, step: WorkflowStep, run: Pick<StepRun,
   const own = { ...under(stepOwnInput(spec, input), f => !(f in linked)), ...under(step.input, f => f in linked) }
   const changed = { ...under(step.changed, f => !(f in linked)), ...changedFrom(spec, linked, input) }
   return { input: own, changed: Object.keys(changed).length ? changed : undefined }
-}
-
-/**
- * Which of an upstream step's headline figures a connection carries: the tile
- * whose value is one the hand-off put into the next step's input (`input`, the
- * fields named). The board marks it on the upstream card while the step it
- * feeds is open, so the reader sees where the linked value came from. -1 when
- * no headline figure is carried — a hand-off of a whole table, say.
- */
-export function carriedTile(upstream: ToolResult, input: ToolInput, fields: readonly string[]): number {
-  const carried = fields.map(f => input[f]).filter((v): v is number => typeof v === 'number' && Number.isFinite(v))
-  return upstream.tiles.findIndex(t => carried.some(v => Math.abs(t.value - v) <= 1e-9 * Math.max(1, Math.abs(v))))
 }
 
 // ─── Reading it back ─────────────────────────────────────────────────────────

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { draftFromStore, draftToStore, fieldVisible, fromMode, groupSources, initialDraft, parseClipboardBlock, pastedTriangle, shortSource, toMode, withoutHeader } from './toolDraft'
+import { draftFromStore, draftToStore, fieldVisible, fromMode, groupSources, initialDraft, parseClipboardBlock, pasteRows, pasteTriangle, pastedTriangle, shortSource, toMode, withoutHeader } from './toolDraft'
 import { checksFor } from './tools'
 import { toolResultSheets, runToolCall } from './toolExport'
-import { installFilings, runTool, toolById, type ToolSpec } from './tools'
+import { installFilings, runTool, toolById, type TableField, type ToolSpec } from './tools'
 import { readFileSync } from 'node:fs'
 import { FILINGS_FILE } from '../test/installFilings'
 
@@ -167,5 +167,27 @@ describe('the export', () => {
 
   it('writes the run_tool call an agent would make', () => {
     expect(JSON.parse(runToolCall(spec('finance.annuity'), { n: 5 }))).toEqual({ tool: 'finance.annuity', input: { n: 5 } })
+  })
+})
+
+describe('pasting a block over a grid', () => {
+  const field = toolById('reserving.chain_ladder')!.fields.find(f => f.key === 'rows')! as TableField
+  it('fills from the cell it lands on, down and across, and adds rows', () => {
+    const rows = [{ origin: '2020', latest: 1, cdf: 1 }]
+    expect(pasteRows(field, rows, 0, 1, [['10', '1.1'], ['20', '1.2']])).toEqual([
+      { origin: '2020', latest: '10', cdf: '1.1' },
+      expect.objectContaining({ latest: '20', cdf: '1.2' }),
+    ])
+    expect(rows).toEqual([{ origin: '2020', latest: 1, cdf: 1 }])
+  })
+
+  it('grows a triangle, or replaces it when the block brings its own labels', () => {
+    const t = { origins: ['2020', '2021'], ages: [12, 24], values: [[1, 2], [3, '']] }
+    const grown = pasteTriangle(t, 1, 1, [['4', '5'], ['6', '7']])!
+    expect(grown.origins).toEqual(['2020', '2021', '2022'])
+    expect(grown.ages).toEqual([12, 24, 36])
+    expect(grown.values).toEqual([[1, 2, ''], [3, '4', '5'], ['', '6', '7']])
+    const whole = pasteTriangle(t, 1, 1, [['', '12', '24'], ['2018', '8', '9'], ['2019', '7', '']])!
+    expect(whole.origins.map(String)).toEqual(['2018', '2019'])
   })
 })

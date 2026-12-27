@@ -414,7 +414,7 @@ above. The place the reader is in has its icon filled and its label bold. It is 
 screen that owns the bottom edge or the whole screen, each of which has its own way back
 (`showsPlaceBar`): the session, a game's board, You's screens, a concept, a question or a
 tool being read (their foot is **Practice this**), the flashcards and the search, a project
-being worked and a workflow's board. A page's own fixed foot sits above the bar where both
+being worked and a workflow's page. A page's own fixed foot sits above the bar where both
 are drawn (`bottom-[var(--place-bar-height,0px)]`).
 
 **One top row** on a phone: the exam showing at the left and the profile button at the right

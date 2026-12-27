@@ -1,0 +1,601 @@
+import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { ChevronDown, ChevronRight, X } from 'lucide-react'
+import { figuresFor, formatValue, readNumber, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type TableField, type ToolInput, type ToolResult, type ToolSpec, type TriangleField } from '@/lib/tools'
+import { assumptionRef } from '@/lib/tools/bank'
+import { filedRef } from '@/lib/tools/filings'
+import { toDisplay } from '@/lib/tools/format'
+import { formatCell } from '@/lib/toolColumns'
+import { parseClipboardBlock, pasteRows, pasteTriangle } from '@/lib/toolDraft'
+import { fieldText, hasBlank, inputLabel, listed, marksDefault, readTyped, tilesInOrder, type InputStatus } from '@/lib/toolTemplate'
+import { Button } from '@/components/ui/button'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
+import { cn } from '@/lib/utils'
+import { FigureDetails, PublishedList } from './FigureNote'
+import { ToolCard } from './ToolCard'
+import { ToolFigure } from './ToolFigure'
+import type { DraftRow, DraftTriangle } from './ToolGrid'
+import { useToolCard, type ToolCardModel } from './useToolCard'
+import { ChoiceSheet } from './ValueSheet'
+
+/** Where an input's value comes from, when something else supplies it. */
+export interface StepInputFrom {
+  id: string
+  name: string
+  onOpen: () => void
+}
+
+/** One value typed over a supplied one, said in a sentence, with its way back. */
+export interface StepChange {
+  /** What `onChangeBack` is told; several when they are counted in one line. */
+  keys: string[]
+  text: string
+}
+
+/** Rows drawn on the card before the rest are left to the whole table. */
+const MAX_ROWS = 12
+/** The least width an age's column is read at. */
+const AGE_PX = 54
+/** A character of a cell, and a cell's own padding and edge. */
+const CHAR_PX = 8
+const CELL_PX = 14
+
+/** The Default and Missing marks: words, never a hue. */
+export function InputMark({ status }: { status: 'default' | 'missing' }) {
+  return status === 'missing' ? (
+    <span className="inline-flex shrink-0 items-center rounded-full bg-foreground px-2 py-0.5 text-[13px] font-bold leading-4 text-ground" data-testid="mark-missing">Missing</span>
+  ) : (
+    <span className="inline-flex shrink-0 items-center rounded-full border-[1.5px] border-dashed border-foreground px-2 py-px text-[13px] font-semibold leading-4" data-testid="mark-default">Default</span>
+  )
+}
+
+/**
+ * **A calculation, as one step** (docs/workflows-redesign.md, Phase 2): the
+ * answer, then a line per input with its value and, under it, where that
+ * value came from. A number is edited where it is printed. Its tables fit the
+ * width they are given: whole numbers, the columns nobody filled left out, and
+ * the answer's own column at the right; **See the table** opens every row and
+ * column, with paste and the moves a spreadsheet makes.
+ *
+ * It knows a tool, an input and where each value comes from, and nothing of
+ * workflows, so a tool's page can be drawn by it too (Phase 4).
+ */
+export function StepCard({ spec, initialInput, status, from, changes = [], changedCells, onInput, onChangeBack }: {
+  spec: ToolSpec
+  initialInput?: ToolInput
+  /** What each input holds, by field or `field.column`. */
+  status: Readonly<Record<string, InputStatus>>
+  /** What supplies an input, by field or `field.column`. */
+  from: Readonly<Record<string, StepInputFrom>>
+  changes?: readonly StepChange[]
+  /** The changed cells, as `field.column.<row index>`, and changed fields by key. */
+  changedCells?: ReadonlySet<string>
+  /** Told each input the tool could run on, published figures kept as references. */
+  onInput: (input: ToolInput) => void
+  onChangeBack?: (keys: string[]) => void
+}) {
+  const m = useToolCard({ spec, initialInput, embedded: true })
+  const { result, stale, draft } = m
+  const told = useRef(onInput)
+  told.current = onInput
+  useEffect(() => {
+    if (result && !stale) told.current(withReferences(spec, result.input, draft))
+    // A number emptied is told too, or the workflow would go on running on the old one.
+    else if (stale && hasBlank(spec, draft)) told.current(withReferences(spec, draft as ToolInput, draft))
+    // The run is worked out from the draft, so it changes whenever the draft does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, stale, stale && draft])
+
+  const [whole, setWhole] = useState(false)
+  const [choosing, setChoosing] = useState<ChoiceField | null>(null)
+  const { ref, width } = useWidth()
+  const grids: (TableField | TriangleField)[] = [...m.triangles, ...m.tables, ...(m.grid ? [m.grid] : [])]
+  const tiles = result ? tilesInOrder(spec.id, result.tiles) : []
+
+  return (
+    <div ref={ref} className="space-y-4" data-testid="step-card">
+      {tiles.length > 0 && (
+        <dl className={cn('flex flex-wrap items-end gap-x-6 gap-y-2', stale && 'opacity-50')} data-testid="step-answer">
+          {tiles.map((t, i) => (
+            <div key={t.symbol + t.label} className="min-w-0">
+              <dt className="text-[13px]">{t.label}</dt>
+              <dd className={cn('font-bold leading-tight tabular-nums', i === 0 ? 'text-[26px]' : 'text-[17px]')} data-testid="tool-tile">{formatValue(t.value, t.unit)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {m.outcome.loading && <p role="status" className="text-[15px]">Loading OSFI’s filings…</p>}
+      {m.looseError && <ErrorLine>{m.looseError}</ErrorLine>}
+      {!stale && result?.warnings.filter(w => !m.shownUnderField.has(w)).map(w => <p key={w} className="text-[15px] font-medium">{w}</p>)}
+
+      {!grids.length && m.figure && <div className={cn(stale && 'opacity-50')}><ToolFigure figure={m.figure} height={80} /></div>}
+
+      {grids.map(f => (
+        <section key={f.key} className="space-y-2" data-field={f.key} aria-label={f.label}>
+          {m.labelled && <h3 className="text-[15px] font-bold">{f.label}</h3>}
+          {f.kind === 'table'
+            ? <StepTable model={m} field={f} width={width} status={status} from={from} changed={changedCells} />
+            : <StepTriangle model={m} field={f} width={width} changed={!!changedCells?.has(f.key)} />}
+          <GridLines spec={spec} field={f} status={status} from={from} />
+          {m.errorAt(f.key) && <ErrorLine>{m.errorAt(f.key)!}</ErrorLine>}
+        </section>
+      ))}
+
+      {changes.map(c => (
+        <p key={c.keys.join()} className="text-[15px]" data-testid="step-changed">
+          {c.text}{' '}
+          {onChangeBack && (
+            <button type="button" onClick={() => onChangeBack(c.keys)} className="min-h-8 font-semibold underline underline-offset-4" data-testid="step-change-back">
+              {c.keys.length > 1 ? 'Change them back' : 'Change it back'}
+            </button>
+          )}
+        </p>
+      ))}
+
+      {(m.scalars.length > 0 || grids.length > 0 || result?.table) && (
+        <div className="divide-y divide-border border-y border-border">
+          {m.scalars.map(f => {
+            const line = <FromLine source={from[f.key]} status={status[f.key]} />
+            const error = m.errorAt(f.key)
+            return (
+              <div key={f.key} data-field={f.key} className="py-1.5">
+                {f.kind === 'number' ? <NumberLine model={m} field={f} status={status[f.key]} source={from[f.key]} />
+                  : f.kind === 'date' ? <DateLine model={m} field={f} status={status[f.key]} source={from[f.key]} />
+                  : (
+                    <>
+                      <button type="button" onClick={() => setChoosing(f)} className="flex min-h-11 w-full items-center gap-3 text-left text-[16px] hover:bg-foreground/5">
+                        <span className="shrink-0">{f.label}</span>
+                        <span className="min-w-0 flex-1 text-right font-semibold">{f.options.find(o => o.value === String(m.valueOf(f)))?.label ?? String(m.valueOf(f))}</span>
+                        <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
+                      </button>
+                      {line}
+                    </>
+                  )}
+                {error && <ErrorLine>{error}</ErrorLine>}
+              </div>
+            )
+          })}
+          {(grids.length > 0 || result?.table) && (
+            <button type="button" onClick={() => setWhole(true)} className="flex min-h-12 w-full items-center gap-3 text-left text-[16px] font-semibold hover:bg-foreground/5" data-testid="step-see-table">
+              <span className="flex-1">See the table</span>
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
+
+      {result && result.trace.length > 0 && (
+        <details className="text-[15px]">
+          <summary className="cursor-pointer select-none py-1 font-semibold">Show working</summary>
+          <ol className="mt-1 divide-y divide-border">
+            {result.trace.map((t, k) => (
+              <li key={k} className="flex items-baseline justify-between gap-3 py-1.5">
+                <span className="min-w-0">
+                  <span className="block">{t.label}</span>
+                  <span className="block break-words font-mono text-[13px]">{t.formula}</span>
+                </span>
+                <span className="shrink-0 font-semibold tabular-nums">{formatValue(t.result, t.unit)}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {choosing && <ChoiceSheet field={choosing} value={String(m.valueOf(choosing))} onChange={v => m.set(choosing.key, v)} onClose={() => setChoosing(null)} />}
+      {whole && <WholeTable model={m} spec={spec} onClose={() => setWhole(false)} />}
+    </div>
+  )
+}
+
+/** An input, with each published figure or filed value left as the reference it was chosen by. */
+function withReferences(spec: ToolSpec, input: ToolInput, draft: Readonly<Record<string, unknown>>): ToolInput {
+  const out: Record<string, unknown> = { ...input }
+  for (const f of spec.fields) if (assumptionRef(draft[f.key]) ?? filedRef(draft[f.key])) out[f.key] = draft[f.key]
+  return out as ToolInput
+}
+
+function useWidth() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(320)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => setWidth(el.clientWidth)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return { ref, width }
+}
+
+function ErrorLine({ children }: { children: ReactNode }) {
+  return <p role="alert" className="text-[15px] font-semibold text-destructive">{children}</p>
+}
+
+/** "from **Trend Fit**", under the input it fills. */
+function FromLine({ source, status }: { source?: StepInputFrom; status?: InputStatus }) {
+  if (!source || status !== 'linked') return null
+  return (
+    <p className="pb-1 text-[15px]" data-testid="step-from">
+      from <FromName source={source} />
+    </p>
+  )
+}
+
+function FromName({ source }: { source: StepInputFrom }) {
+  return (
+    <button type="button" onClick={source.onOpen} className="text-left font-semibold underline-offset-4 hover:underline" data-testid="step-from-name">
+      {source.name}
+    </button>
+  )
+}
+
+/**
+ * Under a table, where its columns came from: a line per supplier ("Origin and
+ * Latest from **Age-to-Age Factors**"), then the columns still at the tool's
+ * own numbers or with a blank in them.
+ */
+function GridLines({ spec, field, status, from }: { spec: ToolSpec; field: TableField | TriangleField; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>> }) {
+  const keys = field.kind === 'table' ? field.columns.map(c => `${field.key}.${c.key}`) : [field.key]
+  const suppliers = new Map<string, { source: StepInputFrom; names: string[] }>()
+  for (const key of keys) {
+    const source = from[key] ?? from[field.key]
+    if (!source || (status[key] !== 'linked' && status[key] !== 'missing')) continue
+    const at = suppliers.get(source.id) ?? { source, names: [] }
+    at.names.push(inputLabel(spec, key))
+    suppliers.set(source.id, at)
+  }
+  const marked = keys.flatMap((key): { key: string; mark: 'default' | 'missing' }[] => {
+    const mark = status[key]
+    if (mark === 'missing') return [{ key, mark }]
+    return mark === 'default' && marksDefault(field, key.split('.')[1]) ? [{ key, mark }] : []
+  })
+  if (!suppliers.size && !marked.length) return null
+  return (
+    <div className="space-y-1 text-[15px]">
+      {[...suppliers.values()].map(({ source, names }) => (
+        <p key={source.id} data-testid="step-from">{listed(names)} from <FromName source={source} /></p>
+      ))}
+      {marked.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {marked.map(({ key, mark }) => (
+            <span key={key} className="inline-flex items-center gap-2" data-mark={key}>{inputLabel(spec, key)} <InputMark status={mark} /></span>
+          ))}
+        </p>
+      )}
+    </div>
+  )
+}
+
+const FIELD = 'h-10 rounded-[10px] border-[1.5px] bg-ground px-2 text-right text-[16px] font-semibold tabular-nums outline-none focus:border-foreground focus:ring-2 focus:ring-ring'
+
+/** A number, typed where it is printed; the published figures it could be, under it. */
+function NumberLine({ model: m, field: f, status, source }: { model: ToolCardModel; field: NumberField; status?: InputStatus; source?: StepInputFrom }) {
+  const [text, setText] = useState<string | null>(null)
+  const [published, setPublished] = useState(false)
+  const value = m.numberOf(f)
+  const drawn = m.drawnFigure(f)
+  const others = figuresFor(f).filter(x => x.id !== drawn?.id)
+  const missing = status === 'missing'
+  const blank = m.valueOf(f) == null || m.valueOf(f) === ''
+  // A supplied value arrives at the precision it was computed to: printed as results are.
+  const shown = blank ? '' : value === 0 && f.zeroLabel ? f.zeroLabel : status === 'linked' ? formatValue(value, f.unit) : fieldText(value, f)
+  const id = `step-${f.key}`
+  return (
+    <>
+      <div className="flex min-h-11 items-center gap-2">
+        <label htmlFor={id} className="min-w-0 flex-1 text-[16px]">{f.label}</label>
+        {missing ? <InputMark status="missing" /> : status === 'default' && <InputMark status="default" />}
+        <input
+          id={id}
+          inputMode="decimal"
+          autoComplete="off"
+          value={text ?? shown}
+          onFocus={e => {
+            const raw = blank ? '' : String(Number(toDisplay(value, f.unit).toFixed(10)))
+            e.currentTarget.value = raw
+            e.currentTarget.select()
+            setText(raw)
+          }}
+          onChange={e => {
+            setText(e.target.value)
+            const n = readTyped(e.target.value, f.unit)
+            m.set(f.key, n ?? e.target.value)
+          }}
+          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
+          onBlur={() => setText(null)}
+          className={cn(FIELD, 'shrink-0', shown.length > 11 ? 'w-[148px]' : 'w-[104px]', status === 'linked' ? 'border-transparent hover:border-border' : 'border-border hover:border-foreground')}
+          data-testid="step-value"
+        />
+      </div>
+      <FromLine source={source} status={status} />
+      {drawn && <FigureDetails figure={drawn} />}
+      {others.length > 0 && (
+        <div className="pb-1">
+          <button type="button" onClick={() => setPublished(o => !o)} aria-expanded={published} className="inline-flex min-h-8 items-center gap-1 text-[15px] font-semibold" data-testid="published-count">
+            {others.length} published
+            <ChevronDown className={cn('h-4 w-4 transition-transform', published && 'rotate-180')} aria-hidden />
+          </button>
+          {published && (
+            <PublishedList
+              figures={others}
+              yours={{ value, shown }}
+              onUse={fig => { m.set(f.key, { assumption: fig }); setPublished(false) }}
+            />
+          )}
+        </div>
+      )}
+    </>
+  )
+}
+
+function DateLine({ model: m, field: f, status, source }: { model: ToolCardModel; field: DateField; status?: InputStatus; source?: StepInputFrom }) {
+  const id = `step-${f.key}`
+  return (
+    <>
+      <div className="flex min-h-11 flex-wrap items-center gap-2">
+        <label htmlFor={id} className="min-w-0 flex-1 text-[16px]">{f.label}</label>
+        {(status === 'default' || status === 'missing') && <InputMark status={status} />}
+        <input
+          id={id}
+          type="date"
+          value={String(m.valueOf(f) ?? '')}
+          onChange={e => { if (e.target.value) m.set(f.key, e.target.value) }}
+          className={cn(FIELD, 'shrink-0', status === 'linked' ? 'border-transparent' : 'border-border hover:border-foreground')}
+        />
+      </div>
+      <FromLine source={source} status={status} />
+    </>
+  )
+}
+
+/** A figure in a column, printed as the column reads: `whole` for one that reads in whole numbers. */
+function cellText(value: unknown, unit: NumberUnit | undefined, whole: boolean): string {
+  if (value == null || value === '') return ''
+  const n = readNumber(value, unit === 'percent')
+  if (n === null) return String(value)
+  if (whole) return unit === 'percent' ? `${Math.round(n * 100)}%` : Math.round(n).toLocaleString('en-US')
+  return unit === 'factor' ? formatCell(n, unit) : formatValue(n, unit ?? 'plain')
+}
+
+/** Whether a column reads in whole numbers: counts, money once it is in the hundreds, percents that all are. */
+function readsWhole(values: readonly unknown[], unit: NumberUnit | undefined): boolean {
+  const ns = values.flatMap(v => readNumber(v, unit === 'percent') ?? [])
+  if (unit === 'percent') return ns.every(n => Math.abs(n * 100 - Math.round(n * 100)) < 1e-9)
+  return unit === 'count' || (unit === 'money' && ns.some(n => Math.abs(n) >= 100))
+}
+
+/** What a column needs to print its figures and its header's longest word. */
+function columnPx(label: string, texts: readonly string[], number: boolean): number {
+  const longest = (words: readonly string[]) => Math.max(0, ...words.map(w => w.length))
+  // A column of words wraps between them; a figure can't.
+  const body = longest(number ? texts : texts.flatMap(t => t.split(/\s+/)))
+  return Math.max(longest(label.split(/\s+/)) * CHAR_PX + 8, body * CHAR_PX + (number ? CELL_PX : 8), 36)
+}
+
+function Cell({ label, at, value, unit, number, left = false, whole, linked, changed, needed, onChange, onPaste }: {
+  label: string
+  /** `row:column`, for the keys that move between cells. */
+  at: string
+  value: unknown
+  unit?: NumberUnit
+  number: boolean
+  /** The first column names the rows, so it reads from the left. */
+  left?: boolean
+  whole: boolean
+  linked: boolean
+  changed: boolean
+  /** The tool can't run while this is blank. */
+  needed: boolean
+  onChange: (v: unknown) => void
+  onPaste: (e: ClipboardEvent<HTMLInputElement>) => void
+}) {
+  const [text, setText] = useState<string | null>(null)
+  const missing = needed && (value == null || value === '')
+  const move = (e: KeyboardEvent<HTMLInputElement>) => {
+    const by = e.key === 'Enter' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
+    if (!by) return
+    e.preventDefault()
+    const [r, c] = at.split(':').map(Number)
+    const next = e.currentTarget.closest('table')?.querySelector<HTMLInputElement>(`[data-cell="${r + by}:${c}"]`)
+    if (next) next.focus()
+    else e.currentTarget.blur()
+  }
+  return (
+    <input
+      aria-label={label}
+      data-cell={at}
+      data-changed={changed || undefined}
+      autoComplete="off"
+      inputMode={number ? 'decimal' : 'text'}
+      placeholder={missing ? 'Missing' : undefined}
+      value={text ?? (number ? cellText(value, unit, whole) : String(value ?? ''))}
+      onFocus={e => {
+        const n = number ? readNumber(value, unit === 'percent') : null
+        const raw = n === null ? String(value ?? '') : String(Number(toDisplay(n, unit ?? 'plain').toFixed(10)))
+        e.currentTarget.value = raw
+        e.currentTarget.select()
+        setText(raw)
+      }}
+      onChange={e => {
+        setText(e.target.value)
+        if (!number || !e.target.value.trim()) onChange(e.target.value)
+        else onChange(readTyped(e.target.value, unit ?? 'plain') ?? e.target.value)
+      }}
+      onBlur={() => setText(null)}
+      onKeyDown={move}
+      onPaste={onPaste}
+      className={cn(
+        'h-9 w-full min-w-0 rounded-[8px] border bg-ground px-1 text-[14px] tabular-nums outline-none focus:border-foreground focus:ring-2 focus:ring-ring',
+        number && !left && 'text-right',
+        missing ? 'border-[1.5px] border-foreground placeholder:text-[13px] placeholder:font-bold placeholder:text-foreground placeholder:opacity-100'
+          : linked && !changed ? 'border-transparent hover:border-border'
+          : 'border-border hover:border-foreground',
+        changed && 'font-semibold underline decoration-2 underline-offset-4',
+      )}
+    />
+  )
+}
+
+const HEAD = 'px-1 pb-1 align-bottom text-[13px] font-semibold leading-tight [overflow-wrap:anywhere]'
+
+function StepTable({ model: m, field: f, width, status, from, changed }: { model: ToolCardModel; field: TableField; width: number; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>>; changed?: ReadonlySet<string> }) {
+  const rows = m.valueOf(f) as DraftRow[]
+  // An optional column nobody filled says nothing here; it is in the whole table.
+  const inputs = f.columns
+    .map((c, k) => ({ c, k }))
+    .filter(({ c }) => !c.optional || rows.some(r => r[c.key] != null && r[c.key] !== ''))
+  const own = m.grid?.key === f.key ? m.result?.table : undefined
+  const lined = own && own.rows.length === rows.length ? own : undefined
+  const computed = (lined?.columns ?? []).filter(c => c.computed)
+  const whole = (c: TableColumn, of: readonly Record<string, unknown>[]) => readsWhole(of.map(r => r[c.key]), c.unit)
+  const need = (c: TableColumn, of: readonly Record<string, unknown>[]) =>
+    columnPx(c.label, of.map(r => (c.kind === 'number' ? cellText(r[c.key], c.unit, whole(c, of)) : String(r[c.key] ?? ''))), c.kind === 'number')
+  const px = inputs.map(({ c }) => need(c, rows))
+  // The answer's column is the last one; the others, and it, are drawn where
+  // there is room. One left out is in the answer above, and in the whole table.
+  const answers: TableColumn[] = []
+  let left = width - px.reduce((a, b) => a + b, 0)
+  for (const c of [...computed].reverse()) {
+    const wide = need(c, lined!.rows)
+    if (wide > left) break
+    left -= wide
+    answers.unshift(c)
+    px.splice(inputs.length, 0, wide)
+  }
+  const total = px.reduce((a, b) => a + b, 0)
+  const paste = (r: number, c: number) => (e: ClipboardEvent<HTMLInputElement>) => {
+    const block = parseClipboardBlock(e.clipboardData.getData('text/plain'))
+    if (!block) return
+    e.preventDefault()
+    m.set(f.key, pasteRows(f, rows, r, c, block))
+  }
+  return (
+    <>
+      <table className="w-full table-fixed border-collapse">
+        <colgroup>{px.map((w, i) => <col key={i} style={{ width: `${(100 * w) / total}%` }} />)}</colgroup>
+        <thead>
+          <tr>
+            {inputs.map(({ c }, i) => <th key={c.key} scope="col" className={cn(HEAD, c.kind === 'number' && i > 0 ? 'text-right' : 'text-left')}>{c.label}</th>)}
+            {answers.map(c => <th key={c.key} scope="col" className={cn(HEAD, 'text-right')}>{c.label}</th>)}
+          </tr>
+        </thead>
+        <tbody className={cn(m.stale && '[&_td[data-answer]]:opacity-50')}>
+          {rows.slice(0, MAX_ROWS).map((row, r) => (
+            <tr key={r} className="border-t border-border">
+              {inputs.map(({ c, k }, i) => i === 0 && c.kind === 'text' ? (
+                <th key={c.key} scope="row" className="px-1 py-1 text-left text-[14px] font-semibold leading-tight [overflow-wrap:anywhere]">{String(row[c.key] ?? '')}</th>
+              ) : (
+                <td key={c.key} className="p-0.5">
+                  <Cell
+                    label={`${c.label}, row ${r + 1}`}
+                    at={`${r}:${k}`}
+                    value={row[c.key]}
+                    unit={c.unit}
+                    number={c.kind === 'number'}
+                    left={i === 0}
+                    whole={whole(c, rows)}
+                    linked={status[`${f.key}.${c.key}`] === 'linked' || (status[`${f.key}.${c.key}`] === 'missing' && !!(from[`${f.key}.${c.key}`] ?? from[f.key]))}
+                    changed={!!changed?.has(`${f.key}.${c.key}.${r}`)}
+                    needed={c.kind === 'number' && !c.optional}
+                    onChange={v => m.set(f.key, rows.map((x, j) => (j === r ? { ...x, [c.key]: v } : x)))}
+                    onPaste={paste(r, k)}
+                  />
+                </td>
+              ))}
+              {answers.map(c => (
+                <td key={c.key} data-answer className="px-1 text-right text-[14px] font-bold tabular-nums">{cellText(lined!.rows[r][c.key], c.unit, whole(c, lined!.rows))}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {rows.length > MAX_ROWS && <p className="text-[15px]">and {rows.length - MAX_ROWS} more rows</p>}
+    </>
+  )
+}
+
+/** A triangle of a size that fits; a larger one says its size and is read in the whole table. */
+function StepTriangle({ model: m, field: f, width, changed }: { model: ToolCardModel; field: TriangleField; width: number; changed: boolean }) {
+  const t = m.valueOf(f) as DraftTriangle
+  if (t.ages.length + 1 > Math.floor(width / AGE_PX) || t.origins.length > MAX_ROWS) {
+    return <p className="text-[15px]">{t.origins.length} origins, {t.ages.length} ages</p>
+  }
+  const paste = (r: number, c: number) => (e: ClipboardEvent<HTMLInputElement>) => {
+    const block = parseClipboardBlock(e.clipboardData.getData('text/plain'))
+    const next = block && pasteTriangle(t, r, c, block)
+    if (!next) return
+    e.preventDefault()
+    m.set(f.key, next)
+  }
+  const whole = readsWhole(t.values.flat(), 'money')
+  return (
+    <table className="w-full table-fixed border-collapse">
+      <thead>
+        <tr>
+          <th scope="col" className={cn(HEAD, 'text-left')}>Origin</th>
+          {t.ages.map((a, c) => <th key={c} scope="col" className={cn(HEAD, 'text-right')}>{String(a)}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {t.origins.map((o, r) => (
+          <tr key={r} className="border-t border-border">
+            <th scope="row" className="px-1 text-left text-[14px] font-semibold">{String(o)}</th>
+            {t.ages.map((a, c) => (
+              <td key={c} className="p-0.5">
+                <Cell
+                  label={`Origin ${String(o)}, age ${String(a)}`}
+                  at={`${r}:${c}`}
+                  value={t.values[r]?.[c]}
+                  unit="money"
+                  number
+                  whole={whole}
+                  linked={false}
+                  changed={changed}
+                  needed={false}
+                  onChange={v => m.set(f.key, {
+                    ...t,
+                    values: t.values.map((row, j) => (j === r ? t.ages.map((_, k) => (k === c ? v : row[k] ?? '')) : row)),
+                  })}
+                  onPaste={paste(r, c)}
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
+ * Every row and column, in the tool's full card: rows added and taken out, a
+ * block pasted from a spreadsheet, a triangle switched to incremental. What
+ * was changed there comes back to the step when it closes.
+ */
+function WholeTable({ model: m, spec, onClose }: { model: ToolCardModel; spec: ToolSpec; onClose: () => void }) {
+  const start = useRef(m.draft as ToolInput)
+  const opened = useRef(m.result && !m.stale ? m.result.input : start.current)
+  const last = useRef<ToolInput | null>(null)
+  const onResult = useRef((r: ToolResult | null) => { if (r) last.current = r.input }).current
+  const close = () => {
+    const was = opened.current as Record<string, unknown>
+    for (const [key, v] of Object.entries(last.current ?? {})) if (JSON.stringify(v) !== JSON.stringify(was[key])) m.set(key, v)
+    onClose()
+  }
+  return (
+    <Popup onClose={close} label={spec.name} className="sm:max-w-3xl">
+      <div className="flex flex-col gap-[18px]" data-testid="step-table">
+        <div className="flex items-start justify-between gap-3">
+          <PopupTitle>{spec.name}</PopupTitle>
+          <button type="button" onClick={close} aria-label="Close" className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5">
+            <X className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+        <ToolCard spec={spec} initialInput={start.current} onResult={onResult} embedded />
+        <PopupFoot><Button size="main" className="w-full" onClick={close}>Done</Button></PopupFoot>
+      </div>
+    </Popup>
+  )
+}

@@ -1,0 +1,225 @@
+import { useRef, useState } from 'react'
+import { ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
+import { LevelSquare } from '@/components/LevelSquare'
+import { StepCard, type StepInputFrom } from '@/components/tools/StepCard'
+import type { ConceptLevels } from '@/hooks/useConceptLevels'
+import { toolConcept } from '@/lib/toolExam'
+import type { ToolInput } from '@/lib/tools'
+import {
+  CSV_DATA,
+  CUSTOM_DATA,
+  cardInput,
+  isDocument,
+  stepChanges,
+  stepEdits,
+  stepName,
+  stepStatus,
+  stepTable,
+  stepTool,
+  type StepRun,
+  type Workflow,
+  type WorkflowResolver,
+  type WorkflowStep,
+} from '@/lib/workflow'
+import type { SourceResource } from '@/lib/coworkSources'
+import { cn } from '@/lib/utils'
+import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
+import { StepNumber } from './WorkflowSteps'
+
+export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed'>>
+
+/**
+ * **A step, open** (docs/workflows-redesign.md §6): its calculation as a
+ * `StepCard`, or what a data, document or sub-workflow step holds; then what it
+ * rests on (the method's page, its concepts and documents), what it is for,
+ * and the way to delete it. The one drawing on a phone, in the list, and on a
+ * wide screen, beside it.
+ */
+export function WorkflowStepView({
+  workflow, step, number, run, levels, resolve, source, documentTitle,
+  onClose, onUpdate, onRemove, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
+}: {
+  workflow: Workflow
+  step: WorkflowStep
+  number: number
+  run: StepRun | undefined
+  levels: ConceptLevels
+  resolve?: WorkflowResolver
+  /** A document step's document; null when it is no longer in Data Sources. */
+  source: OpenSource | null
+  documentTitle: (ref: string) => string
+  /** Fold the step away; absent on a wide screen, where one is always open. */
+  onClose?: () => void
+  onUpdate: (patch: StepPatch) => void
+  onRemove: () => void
+  /** Choose which of this step's columns fill a calculation's inputs. */
+  onTable: (to: string) => void
+  onSelectStep: (id: string) => void
+  onOpenWorkflow: (step: WorkflowStep) => void
+  onNotice: (text: string) => void
+  onRead: (concept: string) => void
+  onDetach: (key: 'concepts' | 'documents', ref: string) => void
+  onOpenDocument: (ref: string) => void
+  onReadSource: (resource: SourceResource) => void
+  onSourcePage: (entityId: string) => void
+}) {
+  const spec = stepTool(step)
+  const method = spec ? toolConcept(spec) : null
+  const others = (step.concepts ?? []).filter(c => c.toLowerCase() !== method?.toLowerCase())
+  const title = (
+    <>
+      <StepNumber n={number} />
+      <h2 className="min-w-0 flex-1 text-[19px] font-bold leading-snug [overflow-wrap:anywhere]">{stepName(step)}</h2>
+    </>
+  )
+  return (
+    <div data-testid="workflow-step-panel" data-math-scope="">
+      {onClose ? (
+        <button type="button" onClick={onClose} aria-expanded aria-label={`Close ${stepName(step)}`} className="flex min-h-14 w-full items-center gap-3 px-3.5 py-2.5 text-left" data-testid="workflow-step-close">
+          {title}
+          <ChevronUp className="h-5 w-5 shrink-0" aria-hidden />
+        </button>
+      ) : (
+        <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
+      )}
+      <div className={cn('space-y-5 pb-4', onClose ? 'px-3.5' : 'px-5 pt-3')}>
+        {spec && <CalculationView workflow={workflow} step={step} run={run} onUpdate={onUpdate} onSelectStep={onSelectStep} />}
+        {isDocument(step) && (
+          <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
+        )}
+        {step.ref === CUSTOM_DATA && (
+          <div className="space-y-3">
+            <label className="block space-y-1.5">
+              <span className={fieldLabel}>Name</span>
+              <input value={step.label ?? ''} onChange={e => onUpdate({ label: e.target.value })} placeholder="Your data" className={textArea} data-testid="workflow-data-label" />
+            </label>
+            <label className="block space-y-1.5">
+              <span className={fieldLabel}>What it holds</span>
+              <textarea
+                value={step.data ?? ''}
+                onChange={e => onUpdate({ data: e.target.value })}
+                rows={6}
+                placeholder="Describe the data, or paste the figures: a triangle, a premium history, a table of claims."
+                className={cn(textArea, 'font-mono text-[13px]')}
+                data-testid="workflow-data-text"
+              />
+            </label>
+          </div>
+        )}
+        {step.kind === 'workflow' && (
+          <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
+        )}
+        {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onReplace={csv => onUpdate({ csv })} onNotice={onNotice} />}
+        {stepTable(step) && <TableTargets workflow={workflow} step={step} onTable={onTable} />}
+
+        {(method || others.length > 0 || !!step.documents?.length) && (
+          <ul className="divide-y divide-border border-y border-border">
+            {method && (
+              <RestRow
+                lead={<LevelSquare state={levels.levelOf(method)} size="sm" />}
+                label="Learn the method"
+                testId="workflow-learn-method"
+                onOpen={() => onRead(method)}
+              />
+            )}
+            {others.map(name => (
+              <RestRow key={name} lead={<LevelSquare state={levels.levelOf(name)} size="sm" />} label={name} testId="workflow-read-concept" onOpen={() => onRead(name)} onRemove={() => onDetach('concepts', name)} />
+            ))}
+            {step.documents?.map(ref => (
+              <RestRow key={ref} lead={<FileText className="h-4 w-4 shrink-0" aria-hidden />} label={documentTitle(ref)} testId="workflow-open-document" onOpen={() => onOpenDocument(ref)} onRemove={() => onDetach('documents', ref)} />
+            ))}
+          </ul>
+        )}
+
+        <label className="block space-y-1.5">
+          <span className={fieldLabel}>Note</span>
+          <textarea
+            value={step.note ?? ''}
+            onChange={e => onUpdate({ note: e.target.value })}
+            rows={2}
+            placeholder="What this step is for."
+            className={textArea}
+            data-testid="workflow-step-note"
+          />
+        </label>
+
+        <button type="button" onClick={onRemove} data-sound="discard" className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')} data-testid="workflow-remove-step">
+          <Trash2 className="h-4 w-4" aria-hidden />
+          Delete step
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Something a step rests on: opened by its name, taken off by its cross. */
+function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactNode; label: string; testId: string; onOpen: () => void; onRemove?: () => void }) {
+  return (
+    <li className="flex items-center">
+      <button type="button" onClick={onOpen} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 text-left text-[16px] font-semibold hover:bg-foreground/5" data-testid={testId}>
+        {lead}
+        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span>
+        {!onRemove && <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />}
+      </button>
+      {onRemove && (
+        <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5" data-testid="workflow-remove-attached">
+          <X className="h-4 w-4" aria-hidden />
+        </button>
+      )}
+    </li>
+  )
+}
+
+/** A calculation: its card, told what each input holds and which step supplies it. */
+function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
+  workflow: Workflow
+  step: WorkflowStep
+  run: StepRun | undefined
+  onUpdate: (patch: StepPatch) => void
+  onSelectStep: (id: string) => void
+}) {
+  const spec = stepTool(step)!
+  // The card starts again when what other steps supply changes, so it shows the
+  // new values. What the reader types over one is not a restart: the card
+  // already holds it. Changing a value back is, to take the supplied one up.
+  const supplied = JSON.stringify([run?.piped.map(p => [p.from, p.fields]) ?? [], run?.linked ?? {}])
+  const [restored, setRestored] = useState(0)
+  const latest = useRef({ step, onUpdate, run })
+  latest.current = { step, onUpdate, run }
+
+  const nameOf = (id: string) => {
+    const s = workflow.steps.find(x => x.id === id)
+    return s ? stepName(s) : ''
+  }
+  const from: Record<string, StepInputFrom> = {}
+  for (const p of run?.piped ?? []) for (const key of p.fields) from[key] = { id: p.from, name: nameOf(p.from), onOpen: () => onSelectStep(p.from) }
+  const { changes, cells } = stepChanges(spec, step, run, nameOf)
+
+  const onInput = (input: ToolInput) => {
+    const { step: current, onUpdate: update, run: last } = latest.current
+    const edits = stepEdits(spec, current, last, input)
+    const patch: StepPatch = {}
+    if (JSON.stringify(edits.input) !== JSON.stringify(current.input ?? {})) patch.input = edits.input
+    if (JSON.stringify(edits.changed ?? {}) !== JSON.stringify(current.changed ?? {})) patch.changed = edits.changed
+    if (Object.keys(patch).length) update(patch)
+  }
+  const changeBack = (keys: string[]) => {
+    const changed = { ...(step.changed ?? {}) }
+    for (const key of keys) delete changed[key]
+    onUpdate({ changed: Object.keys(changed).length ? changed : undefined })
+    setRestored(n => n + 1)
+  }
+  return (
+    <StepCard
+      key={`${step.id}:${supplied}:${restored}`}
+      spec={spec}
+      initialInput={cardInput(step, run)}
+      status={stepStatus(step, run)}
+      from={from}
+      changes={changes}
+      changedCells={cells}
+      onInput={onInput}
+      onChangeBack={changeBack}
+    />
+  )
+}

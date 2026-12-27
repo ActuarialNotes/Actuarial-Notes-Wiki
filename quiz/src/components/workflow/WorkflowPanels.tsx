@@ -1,34 +1,27 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, BookOpen, FileText, FileUp, Library, LogIn, Plus, RotateCcw, Trash2, X } from 'lucide-react'
-import { ToolCard } from '@/components/tools/ToolCard'
+import { useRef } from 'react'
+import { FileText, FileUp, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
+import { InputMark } from '@/components/tools/StepCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { MetaPill } from '@/components/wiki/ResourcePills'
 import { formatPublished, resourceKindLabel, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
-import { formatValue, type ToolResult, type ToolSpec } from '@/lib/tools'
-import { formatCell } from '@/lib/toolColumns'
+import { formatValue, type ToolSpec } from '@/lib/tools'
+import { listed } from '@/lib/toolTemplate'
 import {
-  CSV_DATA,
-  CUSTOM_DATA,
   TEMPLATE_PREFIX,
-  changedEntries,
-  isDocument,
-  kindLabel,
+  leadTile,
   runOrder,
-  stepEdits,
   stepName,
   stepTable,
   stepTool,
   tableMap,
+  toDoLabel,
   upstream,
-  usedBy,
-  uses,
-  type ChangedEntry,
   type StepRun,
   type Workflow,
   type WorkflowResolver,
-  type WorkflowStep, headline
+  type WorkflowStep,
 } from '@/lib/workflow'
-import { inputKey } from '@/lib/workflowSources'
 import {
   columnKind,
   mappableFields,
@@ -41,103 +34,25 @@ import {
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 
-export type PanelLayout = 'drawer' | 'sheet'
-
-/**
- * The panels of a workflow's board (docs/workflows.md) — Concept Craft's
- * connection card in shape: a drawer on the right of a wide board, a sheet
- * over the bottom of a phone's, opened by tapping a card.
- */
-function PanelShell({
-  label,
-  layout,
-  kicker,
-  title,
-  onClose,
-  children,
-  testId,
-  wide = false,
-}: {
-  label: string
-  layout: PanelLayout
-  kicker: ReactNode
-  title: ReactNode
-  onClose: () => void
-  children: ReactNode
-  testId: string
-  /** Room for a tool's card. */
-  wide?: boolean
-}) {
-  const closeRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true })
-  }, [])
-  return (
-    <aside
-      aria-label={label}
-      className={cn(
-        'flex flex-col border-[1.5px] border-foreground bg-ground text-foreground',
-        layout === 'drawer'
-          ? cn('craft-drawer-in h-full rounded-[22px]', wide ? 'w-[30rem] max-w-[calc(100vw-1.5rem)]' : 'w-[22rem]')
-          : 'craft-sheet-in max-h-[75dvh] w-full rounded-t-[22px] border-b-0',
-      )}
-      data-testid={testId}
-    >
-      <div className="flex items-start gap-2 px-4 pb-2 pt-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold text-foreground">{kicker}</p>
-          <h2 className="text-[22px] font-bold leading-snug">{title}</h2>
-        </div>
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="-mr-1 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 [scrollbar-width:thin]" data-math-scope="">
-        {children}
-      </div>
-    </aside>
-  )
+/** A document in Data Sources, with who published it. */
+export interface OpenSource {
+  resource: SourceResource
+  entity?: SourceEntity
 }
 
-const textArea =
+export const textArea =
   'w-full resize-y rounded-[14px] border-[1.5px] border-foreground bg-ground px-3.5 py-2.5 text-[15px] text-foreground placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const fieldLabel = 'block text-[15px] font-bold text-foreground'
-const listRow =
+export const fieldLabel = 'block text-[15px] font-bold text-foreground'
+export const listRow =
   'flex w-full items-center gap-2 rounded-[14px] border border-border px-3 py-2 text-left text-[15px] transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const secondaryButton =
+export const secondaryButton =
   'inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 py-2 text-[15px] font-semibold text-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-
-/** Other steps, each a row that opens it. */
-function StepList({ label, workflow, ids, onSelectStep }: { label: string; workflow: Workflow; ids: readonly string[]; onSelectStep: (id: string) => void }) {
-  const steps = ids.flatMap(id => workflow.steps.find(s => s.id === id) ?? [])
-  if (!steps.length) return null
-  return (
-    <div className="space-y-1.5">
-      <p className={fieldLabel}>{label}</p>
-      <ul className="space-y-1">
-        {steps.map(s => (
-          <li key={s.id}>
-            <button type="button" onClick={() => onSelectStep(s.id)} className={listRow}>
-              <span className="min-w-0 flex-1 truncate">{stepName(s)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
 
 /**
  * The calculations a table's columns can fill: every one that isn't behind
  * the table. Choosing one opens which column fills which of its inputs.
  */
-function TableTargets({ workflow, step, onTable }: { workflow: Workflow; step: WorkflowStep; onTable: (to: string) => void }) {
+export function TableTargets({ workflow, step, onTable }: { workflow: Workflow; step: WorkflowStep; onTable: (to: string) => void }) {
   const behind = upstream(workflow, step.id)
   const targets = runOrder(workflow).filter(s => stepTool(s) && mappableFields(stepTool(s)!).length > 0 && !behind.has(s.id))
   if (!targets.length) return null
@@ -161,307 +76,14 @@ function TableTargets({ workflow, step, onTable }: { workflow: Workflow; step: W
   )
 }
 
-export function StepPanel({
-  workflow,
-  node,
-  run,
-  layout,
-  onClose,
-  onUpdate,
-  onRemove,
-  onTable,
-  onSelectStep,
-  resolve,
-  onOpenWorkflow,
-  onNotice,
-  source,
-  onReadSource,
-  onSourcePage,
-}: {
-  workflow: Workflow
-  node: WorkflowStep
-  run: StepRun | undefined
-  layout: PanelLayout
-  onClose: () => void
-  onUpdate: (patch: Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed'>>) => void
-  onRemove: () => void
-  /** Choose which of this step's columns fill a calculation's inputs. */
-  onTable: (to: string) => void
-  /** Open another step's panel — the step a linked value comes from. */
-  onSelectStep: (id: string) => void
-  resolve?: WorkflowResolver
-  /** Go into a sub-workflow: open it on the board (a template, as a copy of the reader's own). */
-  onOpenWorkflow: (node: WorkflowStep) => void
-  /** Say something in the board's notice line — a file that couldn't be read. */
-  onNotice: (text: string) => void
-  /** A source step's document and its publisher, from Cowork's Sources; null when it is no longer there. */
-  source?: { resource: SourceResource; entity?: SourceEntity } | null
-  /** Open a source step's document in the reader. */
-  onReadSource?: (resource: SourceResource) => void
-  /** Go to the source's own page in Sources. */
-  onSourcePage?: (entityId: string) => void
-}) {
-  const spec = stepTool(node)
-  const name = stepName(node)
-  const piped = run?.piped.flatMap(p => p.fields) ?? []
-  const pipedKey = JSON.stringify(run?.piped.map(p => [p.from, p.fields]) ?? [])
-  // The card restarts when what its links carry changes, so it shows the
-  // new values. What the reader types over one of them is not a restart: the
-  // card already holds it.
-  const carried = JSON.stringify(run?.linked ?? {})
-  // Changing a value back is: the card has to take the linked value up again.
-  const [restored, setRestored] = useState(0)
-
-  const linkedFields = useMemo(() => new Set(piped.map(f => inputKey(f).field)), [piped.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
-  const cardRef = useRef<HTMLDivElement>(null)
-  // A linked field named in the note: bring it into view on the card, and into the hand.
-  const showField = (key: string) => {
-    const el = cardRef.current?.querySelector<HTMLElement>(`[data-field="${key}"]`)
-    if (!el) return
-    el.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    el.querySelector<HTMLElement>('input, select, button')?.focus({ preventScroll: true })
-  }
-
-  const latest = useRef({ node, onUpdate, run })
-  latest.current = { node, onUpdate, run }
-  const onResult = (result: ToolResult | null) => {
-    if (!result || !spec) return
-    const { node: current, onUpdate: update, run: last } = latest.current
-    const edits = stepEdits(spec, current, last, result.input)
-    const patch: Parameters<typeof update>[0] = {}
-    if (JSON.stringify(edits.input) !== JSON.stringify(current.input ?? {})) patch.input = edits.input
-    if (JSON.stringify(edits.changed ?? {}) !== JSON.stringify(current.changed ?? {})) patch.changed = edits.changed
-    if (Object.keys(patch).length) update(patch)
-  }
-  const changes = spec ? changedEntries(spec, node, run) : []
-  const changeBack = (keys: string[]) => {
-    const changed = { ...(node.changed ?? {}) }
-    for (const key of keys) delete changed[key]
-    onUpdate({ changed: Object.keys(changed).length ? changed : undefined })
-    setRestored(n => n + 1)
-  }
-
-  return (
-    <PanelShell
-      label={`${kindLabel(node)}: ${name}`}
-      layout={layout}
-      kicker={kindLabel(node)}
-      title={name}
-      onClose={onClose}
-      testId="workflow-step-panel"
-      wide={!!spec || !!stepTable(node)}
-    >
-      {spec && <p className="text-[15px] text-foreground">{spec.answers}</p>}
-
-      {isDocument(node) && (
-        <SourceView
-          table={node.csv}
-          source={source ?? null}
-          onRead={onReadSource}
-          onSourcePage={onSourcePage}
-          onTable={csv => onUpdate({ csv })}
-        />
-      )}
-
-      {node.ref === CUSTOM_DATA && (
-        <div className="space-y-3">
-          <label className="block space-y-1.5">
-            <span className={fieldLabel}>Name</span>
-            <input
-              value={node.label ?? ''}
-              onChange={e => onUpdate({ label: e.target.value })}
-              placeholder="Your data"
-              className={textArea}
-              data-testid="workflow-data-label"
-            />
-          </label>
-          <label className="block space-y-1.5">
-            <span className={fieldLabel}>What it holds</span>
-            <textarea
-              value={node.data ?? ''}
-              onChange={e => onUpdate({ data: e.target.value })}
-              rows={6}
-              placeholder="Describe the data, or paste the figures: a triangle, a premium history, a table of claims."
-              className={cn(textArea, 'font-mono text-[13px]')}
-              data-testid="workflow-data-text"
-            />
-          </label>
-        </div>
-      )}
-
-      {node.kind === 'workflow' && (
-        <SubWorkflowView node={node} run={run} workflow={workflow} resolve={resolve} onOpen={() => onOpenWorkflow(node)} onSelectStep={onSelectStep} />
-      )}
-
-      {node.ref === CSV_DATA && node.csv && (
-        <CsvView
-          table={node.csv}
-          onReplace={table => onUpdate({ csv: table })}
-          onNotice={onNotice}
-        />
-      )}
-
-      {spec && (
-        <div ref={cardRef} className="space-y-2">
-          {run?.piped.map(p => {
-            const from = workflow.steps.find(n => n.id === p.from)
-            return from ? (
-              <LinkNote key={p.from} spec={spec} fields={p.fields} from={from} onField={showField} onStep={onSelectStep} />
-            ) : null
-          })}
-          <ChangedNote
-            entries={changes}
-            nameOf={id => {
-              const from = workflow.steps.find(n => n.id === id)
-              return from ? stepName(from) : null
-            }}
-            onBack={changeBack}
-          />
-          <ToolCard
-            key={`${node.id}:${pipedKey}:${carried}:${restored}`}
-            spec={spec}
-            initialInput={run?.input ?? node.input}
-            onResult={onResult}
-            embedded
-            linked={linkedFields}
-          />
-        </div>
-      )}
-
-      <label className="block space-y-1.5">
-        <span className={fieldLabel}>What this step is for</span>
-        <textarea
-          value={node.note ?? ''}
-          onChange={e => onUpdate({ note: e.target.value })}
-          rows={2}
-          placeholder="Why it is here, and what to take from it."
-          className={textArea}
-          data-testid="workflow-step-note"
-        />
-      </label>
-
-      {stepTable(node) && <TableTargets workflow={workflow} step={node} onTable={onTable} />}
-      <StepList label="Comes after" workflow={workflow} ids={uses(node)} onSelectStep={onSelectStep} />
-      {!stepTable(node) && <StepList label="Leads to" workflow={workflow} ids={usedBy(workflow, node.id)} onSelectStep={onSelectStep} />}
-
-      <div className="flex flex-wrap gap-2 pt-1">
-        <button
-          type="button"
-          onClick={onRemove}
-          data-sound="discard"
-          className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')}
-          data-testid="workflow-remove-step"
-        >
-          <Trash2 className="h-4 w-4" aria-hidden />
-          Remove
-        </button>
-      </div>
-    </PanelShell>
-  )
-}
-
-/** A linked field's name, or a table's column's for `field.column` (a method's Latest, from the triangle). */
-function fieldName(spec: ToolSpec, key: string): string {
-  const [field, column] = key.split('.')
-  const f = spec.fields.find(x => x.key === field)
-  if (column && f?.kind === 'table') return f.columns.find(c => c.key === column)?.label ?? key
-  return f?.label ?? key
-}
-
-/**
- * A linked field, said in one line: "**Annual trend** linked to **Trend
- * Fit**" — the field brings itself into view on the card below, the step
- * opens its own panel. On a tint of the primary colour, because colour is
- * what a link is: the field's value on the card wears the full colour.
- */
-function LinkNote({
-  spec,
-  fields,
-  from,
-  onField,
-  onStep,
-}: {
-  spec: ToolSpec
-  fields: string[]
-  from: WorkflowStep
-  onField: (key: string) => void
-  onStep: (id: string) => void
-}) {
-  const link = 'font-semibold underline decoration-primary/50 underline-offset-2 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm'
-  return (
-    <p className="rounded-[14px] px-3 py-2 text-[15px] ring-[1.5px] ring-primary" data-testid="workflow-link-note">
-      {fields.map((key, i) => (
-        <span key={key}>
-          {i > 0 && (i === fields.length - 1 ? ' and ' : ', ')}
-          <button type="button" onClick={() => onField(key.split('.')[0])} className={link} data-testid="workflow-link-field">
-            {fieldName(spec, key)}
-          </button>
-        </span>
-      ))}
-      {' linked to '}
-      <button type="button" onClick={() => onStep(from.id)} className={link} data-testid="workflow-link-step">
-        {stepName(from)}
-      </button>
-    </p>
-  )
-}
-
-/** A changed value as its field prints it. */
-function changedText(entry: ChangedEntry, value: unknown): string {
-  if (value == null || value === '') return 'blank'
-  if (entry.column) return entry.column.kind === 'number' ? formatCell(value, entry.column.unit) : String(value)
-  if (entry.field.kind === 'number') return formatValue(Number(value), entry.field.unit)
-  if (entry.field.kind === 'choice') return entry.field.options.find(o => o.value === value)?.label ?? String(value)
-  return String(value)
-}
-
-/**
- * What the reader typed over a linked value (docs/workflows-redesign.md §5.5):
- * "You changed 2023's CDF to 1.8000. Development to Ultimate has 1.6995.",
- * with the way back. The link is kept, so every other value still follows it.
- * Past a few, they are counted in one line.
- */
-function ChangedNote({ entries, nameOf, onBack }: { entries: ChangedEntry[]; nameOf: (id: string) => string | null; onBack: (keys: string[]) => void }) {
-  if (!entries.length) return null
-  const box = 'flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[14px] border-[1.5px] border-foreground px-3 py-2 text-[15px]'
-  const back = 'inline-flex min-h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-  if (entries.length > 4) {
-    return (
-      <p className={box} data-testid="workflow-changed">
-        <span className="min-w-0 flex-1">You changed {entries.length} linked values on this step.</span>
-        <button type="button" onClick={() => onBack(entries.map(e => e.key))} className={back} data-testid="workflow-change-back">Change them back</button>
-      </p>
-    )
-  }
-  return (
-    <>
-      {entries.map(e => {
-        const from = e.from ? nameOf(e.from) : null
-        const what = e.column ? `${e.row}’s ${e.column.label}` : e.field.label
-        const whole = e.column === undefined && (e.field.kind === 'table' || e.field.kind === 'triangle')
-        return (
-          <p key={e.key} className={box} data-testid="workflow-changed">
-            <span className="min-w-0 flex-1">
-              {whole
-                ? `You changed the rows of ${e.field.label}${from ? `, so it no longer follows ${from}` : ''}.`
-                : `You changed ${what} to ${changedText(e, e.value)}.${from ? ` ${from} has ${changedText(e, e.linked)}.` : ''}`}
-            </span>
-            <button type="button" onClick={() => onBack([e.key])} className={back} data-testid="workflow-change-back">Change it back</button>
-          </p>
-        )
-      })}
-    </>
-  )
-}
-
 /**
  * A sub-workflow, at one remove: what it is for, each of its steps in run
  * order with the figure it gave, what links into it, and the way in — **Open**
- * puts it on the board to work on at full detail (a template opens as a copy
+ * goes to its own page to work on it at full detail (a template opens as a copy
  * of the reader's own, saved to their library, and this step then points at
  * the copy).
  */
-function SubWorkflowView({
+export function SubWorkflowView({
   node,
   run,
   workflow,
@@ -481,34 +103,34 @@ function SubWorkflowView({
   if (!inner) {
     return <p className="rounded-[14px] border-[1.5px] border-foreground px-3.5 py-2.5 text-[15px] text-foreground">{run?.error ?? 'This workflow is no longer in your library.'}</p>
   }
-  const link = 'font-semibold underline decoration-primary/50 underline-offset-2 hover:decoration-primary rounded-sm'
   return (
     <div className="space-y-3">
       {inner.goal && <p className="text-[15px] text-foreground">{inner.goal}</p>}
       {run?.piped.map(p => {
         const from = workflow.steps.find(n => n.id === p.from)
         return from ? (
-          <p key={p.from} className="rounded-[14px] px-3 py-2 text-[15px] ring-[1.5px] ring-primary" data-testid="workflow-link-note">
-            <span className="font-semibold">{p.fields.join(', ')}</span>
-            {' linked to '}
-            <button type="button" onClick={() => onSelectStep(from.id)} className={link}>{stepName(from)}</button>
+          <p key={p.from} className="text-[15px]" data-testid="step-from">
+            {listed(p.fields.map(input => toDoLabel(workflow, new Map(run ? [[node.id, run]] : []), { step: node.id, input })))}
+            {' from '}
+            <button type="button" onClick={() => onSelectStep(from.id)} className="text-left font-semibold underline-offset-4 hover:underline" data-testid="step-from-name">{stepName(from)}</button>
           </p>
         ) : null
       })}
       <ol className="space-y-1" data-testid="workflow-inner-steps">
         {runOrder(inner).map((n, i) => {
           const r = run?.inner?.runs.get(n.id)
-          const tile = headline(r)?.tiles[0]
+          const tile = leadTile(r)
           return (
             <li key={n.id} className="flex items-baseline gap-2 rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
               <span className="w-4 shrink-0 text-[13px] tabular-nums text-foreground">{i + 1}</span>
-              <span className="min-w-0 flex-1 truncate">{stepName(n)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block">{stepName(n)}</span>
+                {tile && <span className="block text-[13px]">{tile.label}</span>}
+              </span>
               {r?.error ? (
-                <span className="shrink-0 text-[13px] font-semibold text-foreground">Needs input</span>
+                <InputMark status="missing" />
               ) : tile ? (
-                <span className="shrink-0 text-[13px] tabular-nums text-foreground">
-                  {tile.symbol} = <span className="font-semibold text-foreground">{formatValue(tile.value, tile.unit)}</span>
-                </span>
+                <span className="shrink-0 font-semibold tabular-nums">{formatValue(tile.value, tile.unit)}</span>
               ) : null}
             </li>
           )
@@ -536,10 +158,10 @@ function SubWorkflowView({
  * reader Sources opens it in) and what it supplies. A document that publishes
  * a table brings it as the step's data: the publisher's columns and row
  * labels, each figure a cell the reader fills in from the document, so a
- * value on the board is one somebody read rather than one supplied for them.
+ * value in the workflow is one somebody read rather than one supplied for them.
  * Its cells fill a calculation's inputs exactly as a CSV's columns do.
  */
-function SourceView({
+export function SourceView({
   table,
   source,
   onRead,
@@ -548,7 +170,7 @@ function SourceView({
 }: {
   /** Its table, as the reader has filled it in; none for a document that publishes none. */
   table?: CsvTable
-  source: { resource: SourceResource; entity?: SourceEntity } | null
+  source: OpenSource | null
   onRead?: (resource: SourceResource) => void
   onSourcePage?: (entityId: string) => void
   onTable?: (table: CsvTable) => void
@@ -725,7 +347,7 @@ function SourceTableEditor({
 const KIND_HINT = { date: 'dates', number: 'values', text: 'text' } as const
 
 /** An uploaded CSV: its columns, with what each holds, and its first rows. */
-function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
+export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const shown = table.rows.slice(0, 8)
   return (
@@ -815,7 +437,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         if (field.kind === 'table') {
           const cols = current?.kind === 'columns' ? current.columns : {}
           return (
-            <fieldset key={field.key} className={cn('space-y-1.5 rounded-[14px] px-3 py-2', current ? 'ring-[1.5px] ring-primary' : 'border border-border')}>
+            <fieldset key={field.key} className={cn('space-y-1.5 rounded-[14px] px-3 py-2', current ? 'border-[1.5px] border-foreground' : 'border border-border')}>
               <legend className="sr-only">{field.label}</legend>
               <p className="text-[15px] font-medium">{field.label}</p>
               {field.columns.map(c => (
@@ -843,7 +465,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         if (field.kind === 'triangle') {
           const shaped = triangleShaped(table)
           return (
-            <label key={field.key} className={cn('flex items-start gap-2 rounded-[14px] px-3 py-2 text-[15px]', current ? 'ring-[1.5px] ring-primary' : 'border border-border', !shaped && 'opacity-60')}>
+            <label key={field.key} className={cn('flex items-start gap-2 rounded-[14px] px-3 py-2 text-[15px]', current ? 'border-[1.5px] border-foreground' : 'border border-border', !shaped && 'opacity-60')}>
               <input
                 type="checkbox"
                 className="mt-0.5"
@@ -863,7 +485,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
         }
         const cell = current?.kind === 'cell' ? current : null
         return (
-          <div key={field.key} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-[14px] px-3 py-2 text-[15px]', cell ? 'ring-[1.5px] ring-primary' : 'border border-border')}>
+          <div key={field.key} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-[14px] px-3 py-2 text-[15px]', cell ? 'border-[1.5px] border-foreground' : 'border border-border')}>
             <span className="text-foreground">{field.label}</span>
             <span className="flex min-w-0 items-center gap-1.5">
               <select
@@ -899,107 +521,52 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
 }
 
 /** Which of a table step's columns fill a calculation's inputs. */
-export function TablePanel({
-  from,
-  to,
-  layout,
-  onClose,
-  onUpdateMap,
-  onSelectStep,
-}: {
+export function TablePopup({ from, to, onClose, onUpdateMap }: {
   from: WorkflowStep
   to: WorkflowStep
-  layout: PanelLayout
   onClose: () => void
   onUpdateMap: (map: CsvMapping) => void
-  onSelectStep: (id: string) => void
 }) {
   const spec = stepTool(to)
   const table = stepTable(from)
   if (!spec || !table) return null
-  const a = stepName(from)
-  const b = stepName(to)
-  const stepButton = (id: string, label: string) => (
-    <button type="button" onClick={() => onSelectStep(id)} className="action-title-underline text-left">
-      {label}
-    </button>
-  )
+  const title = `${stepName(from)} into ${stepName(to)}`
   return (
-    <PanelShell
-      label={`Columns from ${a} into ${b}`}
-      layout={layout}
-      kicker="Columns"
-      title={(
-        <span>
-          {stepButton(from.id, a)}
-          <ArrowRight className="mx-1.5 inline h-4 w-4 text-foreground" aria-label="to" />
-          {stepButton(to.id, b)}
-        </span>
-      )}
-      onClose={onClose}
-      testId="workflow-table-panel"
-    >
-      <CsvMapEditor table={table} spec={spec} map={tableMap(to, from.id)} onChange={onUpdateMap} />
-    </PanelShell>
+    <Popup onClose={onClose} label={title}>
+      <div className="space-y-4" data-testid="workflow-table-panel">
+        <PopupHead title={title} onClose={onClose} />
+        <CsvMapEditor table={table} spec={spec} map={tableMap(to, from.id)} onChange={onUpdateMap} />
+      </div>
+    </Popup>
   )
 }
 
-/** A concept page or a document with no table: what a step rests on, read here or taken off. */
-export function AttachedPanel({
-  kind,
-  name,
-  steps,
-  layout,
-  onClose,
-  onRead,
-  onRemove,
-  onSelectStep,
-  workflow,
-  source,
-  onReadSource,
-  onSourcePage,
-}: {
-  kind: 'concepts' | 'documents'
+/** A document a step rests on: what it is, and the way into it. */
+export function DocumentPopup({ name, source, onClose, onRead, onSourcePage }: {
   name: string
-  /** The steps it is on. */
-  steps: readonly string[]
-  workflow: Workflow
-  layout: PanelLayout
+  source: OpenSource | null
   onClose: () => void
-  onRead: (concept: string) => void
-  onRemove: () => void
-  onSelectStep: (id: string) => void
-  source?: { resource: SourceResource; entity?: SourceEntity } | null
-  onReadSource?: (resource: SourceResource) => void
-  onSourcePage?: (entityId: string) => void
+  onRead: (resource: SourceResource) => void
+  onSourcePage: (entityId: string) => void
 }) {
-  const kicker = kind === 'concepts' ? 'Concept' : 'Source'
   return (
-    <PanelShell label={`${kicker}: ${name}`} layout={layout} kicker={kicker} title={name} onClose={onClose} testId="workflow-attached-panel">
-      {kind === 'concepts' ? (
-        <button
-          type="button"
-          onClick={() => onRead(name)}
-          className="flex w-full items-center justify-center gap-2 h-[52px] rounded-full bg-foreground px-6 text-[17px] font-bold text-ground transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          data-testid="workflow-read-concept"
-        >
-          <BookOpen className="h-5 w-5" aria-hidden />
-          Read the page
-        </button>
-      ) : (
-        <SourceView source={source ?? null} onRead={onReadSource} onSourcePage={onSourcePage} />
-      )}
-      <StepList label="Leads to" workflow={workflow} ids={steps} onSelectStep={onSelectStep} />
-      <button
-        type="button"
-        onClick={onRemove}
-        data-sound="discard"
-        className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')}
-        data-testid="workflow-remove-attached"
-      >
-        <Trash2 className="h-4 w-4" aria-hidden />
-        Remove
+    <Popup onClose={onClose} label={name}>
+      <div className="space-y-4" data-testid="workflow-document">
+        <PopupHead title={name} onClose={onClose} />
+        <SourceView source={source} onRead={onRead} onSourcePage={onSourcePage} />
+      </div>
+    </Popup>
+  )
+}
+
+/** A popup's title with its close button. */
+export function PopupHead({ title, onClose }: { title: string; onClose: () => void }) {
+  return (
+    <div className="flex items-start gap-2">
+      <PopupTitle className="min-w-0 flex-1 [overflow-wrap:anywhere]">{title}</PopupTitle>
+      <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <X className="h-5 w-5" aria-hidden />
       </button>
-    </PanelShell>
+    </div>
   )
 }

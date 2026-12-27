@@ -142,7 +142,7 @@ For how the exams, courses and credentials fit together, start with
 Corrections are the most valuable contribution. Report them from the app, or open a pull
 request against the markdown.
 
-- The content conventions are in [`CLAUDE.md`](CLAUDE.md) under *Content conventions*.
+- The content conventions are in [`.claude/rules/vault-content.md`](.claude/rules/vault-content.md).
   Resource pages follow [`docs/resource-pages.md`](docs/resource-pages.md).
 - Never hand-edit a page's `verification:` block. `python3 scripts/verify_check.py --sync`
   maintains it.

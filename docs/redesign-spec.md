@@ -1161,7 +1161,7 @@ For every phase:
   (`e2e/dashboard-session.spec.ts`, `e2e/exam-switcher.spec.ts`, `e2e/quiz.spec.ts`, `e2e/reveal.spec.ts`,
   `e2e/analytics-locked.spec.ts`, `e2e/wiki.spec.ts`, `e2e/you.spec.ts`).
 - Check each screen at 390 × 844 and 1440 × 900, in both themes.
-- Update the lines in `CLAUDE.md`, `docs/roadmap.md` (X11), `docs/design-review.md` §6 and
+- Update the area's rule in `.claude/rules/`, `docs/roadmap.md` (X11), `docs/design-review.md` §6 and
   the design doc of whatever was changed (`docs/exam-readiness.md`,
   `docs/study-plan-generation.md`) in the same PR.
 - Keep `npm run size` green: nothing here may pull the question bank or the wiki bundle into

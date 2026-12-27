@@ -76,7 +76,7 @@ An item is ✅ only when all of the following are true:
 - Its logic is in **pure, tested `lib/` modules**.
 - It sends the **analytics events** that tell us whether it worked. *(This is the half of
   the template that slipped in August and September; see E-L1.)*
-- Its **doc** under `docs/` is written or updated, and `CLAUDE.md` names it.
+- Its **doc** under `docs/` is written or updated, and its area's rule in `.claude/rules/` (listed in `CLAUDE.md`) names it.
 - Its **line in this roadmap is updated in the same PR.**
 
 ### 0.5 Keeping this file true

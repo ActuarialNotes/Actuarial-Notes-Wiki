@@ -9,7 +9,7 @@
 
 ## Only if it applies (delete the rest)
 - [ ] Roadmap line updated (`docs/roadmap.md`), or the item added under §3.4 Proposed
-- [ ] Doc under `docs/` written or updated, and named in `CLAUDE.md`
+- [ ] Doc under `docs/` written or updated, and named in its area's rule (`.claude/rules/`, listed in `CLAUDE.md`)
 - [ ] New surface behind a flag in `lib/featureFlags.ts`; analytics events typed in `AnalyticsEventMap`
 - [ ] UI copy follows `docs/writing-style.md` / the `app-copy` skill
 - [ ] `lib/tools/` changed: `npm run tools:bundle` run

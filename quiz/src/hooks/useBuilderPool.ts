@@ -65,7 +65,7 @@ export function useBuilderPool({
   // How much of the pool the learner has never seen. "349 questions" barely
   // moves as topics are picked; "229 new to you" is the number that decides
   // whether this draw is worth taking. Same attempt history the search rows and
-  // question lists read (see QuestionAttemptBadge in CLAUDE.md) — server-side
+  // question lists read (see QuestionAttemptBadge in .claude/rules/question-data.md) — server-side
   // only, so `tracked` is false for guests and the line is simply omitted.
   const newCount = useMemo(() => newQuestionCount(pool, attempted), [pool, attempted])
 

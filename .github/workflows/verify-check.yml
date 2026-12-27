@@ -26,6 +26,8 @@ on:
       - '* (CIA).md'
       - '.verify/**'
       - 'scripts/**'
+      - 'CLAUDE.md'
+      - '.claude/rules/**'
       - '.github/workflows/verify-check.yml'
   push:
     branches: [main]
@@ -39,6 +41,8 @@ on:
       - '* (CIA).md'
       - '.verify/**'
       - 'scripts/**'
+      - 'CLAUDE.md'
+      - '.claude/rules/**'
       - '.github/workflows/verify-check.yml'
   workflow_dispatch:
 

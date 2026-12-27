@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildBook, printMarkdown, standardNormalCdf } from './printBook'
+import { BA_READY, BA_RESET } from './calculator/ba2plus'
+import { createCalculator, pressAll } from './calculator/keySequence'
+import { buildBook, CALCULATOR_SETUP, calculatorExamples, printMarkdown, standardNormalCdf } from './printBook'
 
 const VAULT = resolve(__dirname, '../../..')
 const read = (name: string) => {
@@ -17,6 +19,13 @@ describe('printMarkdown', () => {
     expect(out).toContain('Kept.')
   })
 
+  it("leaves out a section written for another exam, but not the page's trap card at its foot", () => {
+    const page = 'Lead.\n\n## Lives\n\nOn Exam FAM and ALTAM, random.\n\n> [!trap] Mine\n> Kept.'
+    expect(printMarkdown(page, 'FM')).toBe('Lead.\n\n> [!trap] Mine\n> Kept.')
+    expect(printMarkdown(page, 'FAM')).toContain('random.')
+    expect(printMarkdown('## Rates\n\nOn Exam FM, a rate.', 'FM')).toContain('a rate.')
+  })
+
   it("prints only the vault's own figures", () => {
     const out = printMarkdown('![[Media/Figures/Beta.svg|340]]\n\n![[Media/Beta_distribution_pdf.svg|500]]')
     expect(out).toBe('![](<Media/Figures/Beta.svg>)')
@@ -29,7 +38,7 @@ describe('printMarkdown', () => {
 })
 
 describe("Exam P's book", () => {
-  const book = buildBook(readFileSync(resolve(VAULT, 'Exam P-1 (SOA).md'), 'utf8'), read)
+  const book = buildBook(readFileSync(resolve(VAULT, 'Exam P-1 (SOA).md'), 'utf8'), read, 'P')
 
   it('has every concept of the syllabus once', () => {
     const names = book.parts.flatMap(p => p.concepts.map(c => c.name))
@@ -47,6 +56,33 @@ describe("Exam P's book", () => {
         expect(existsSync(resolve(VAULT, m[1]!)), m[1]).toBe(true)
       }
     }
+  })
+})
+
+describe("Exam FM's book", () => {
+  const book = buildBook(readFileSync(resolve(VAULT, 'Exam FM-2 (SOA).md'), 'utf8'), read, 'FM')
+  const concepts = book.parts.flatMap(p => p.concepts)
+
+  it("has every concept once, less the page that is another exam's", () => {
+    expect(book.missing).toEqual([])
+    expect(book.leftOut).toEqual(['Inflation'])
+    expect(new Set(concepts.map(c => c.name)).size).toBe(concepts.length)
+    expect(concepts.find(c => c.name === 'Real Rate of Interest')!.markdown).toContain('Inflation is')
+    for (const c of concepts) expect(c.markdown, c.name).not.toMatch(/^On Exam FAM|\[\[|%%/m)
+    expect(concepts.find(c => c.name === 'Annuity Due')!.markdown).toContain('Counting the last payment')
+  })
+
+  it('has calculator keys that give the figures beside them, from a calculator just reset', () => {
+    const readKeys = (c: string) => readFileSync(resolve(VAULT, 'Keystrokes', `${c}.md`), 'utf8')
+    const examples = calculatorExamples('FM', readKeys)
+    expect(examples).toHaveLength(8)
+    for (const e of examples) {
+      expect(concepts.map(c => c.name)).toContain(e.concept)
+      expect(e.steps.some(s => s.shows), e.concept).toBe(true)
+    }
+    const calculator = createCalculator('ba', BA_RESET)
+    pressAll(calculator, 'ba', CALCULATOR_SETUP)
+    expect((calculator as unknown as { settings: unknown }).settings).toEqual(BA_READY)
   })
 })
 

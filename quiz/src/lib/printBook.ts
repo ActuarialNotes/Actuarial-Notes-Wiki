@@ -6,6 +6,7 @@
 // Pure and tested; `scripts/study-guide-book.mjs` typesets it. Imports are
 // relative: the script bundles this file on its own.
 
+import { keyCaps, parseKeystrokes, type KeyCap } from './calculator/keySequence'
 import { parseExamPage } from './examPage'
 import { splitFormulaBoxes } from './formulaBoxes'
 import { isSyllabusConcept } from './syllabusChapters'
@@ -29,25 +30,50 @@ export interface Book {
   unchecked: string[]
   /** Concepts the syllabus names with no page to print. */
   missing: string[]
+  /** Concepts whose page is another exam's (`ANOTHER_EXAMS`): said so on a build, never dropped quietly. */
+  leftOut: string[]
+}
+
+/**
+ * A concept an exam's syllabus names whose page is written for another exam,
+ * and the concept page that teaches it for this one. The Inflation page is
+ * insurance claims; Exam FM's inflation is defined on Real Rate of Interest.
+ */
+const ANOTHER_EXAMS: Record<string, Record<string, string>> = {
+  FM: { Inflation: 'Real Rate of Interest' },
 }
 
 /** A link in the typeset markdown carries its concept behind this, for the page number beside it. */
 export const CONCEPT_HREF = 'concept:'
 
+const CODE = String.raw`(?:Exams? )?(?:FAM|ALTAM|ASTAM|SRM|PA|FM|P|MAS-II?|\d[A-Z]?)`
+const LEAD = new RegExp(`^On (${CODE}(?:(?:, and |, | and )${CODE})*)\\b`)
+
+/** Whether a section opens "On Exam FAM …" in the book of an exam it doesn't name. */
+function isForAnother(lead: string, exam: string): boolean {
+  const named = lead.match(LEAD)?.[1]
+  return !!named && !!exam && !named.split(/[ ,]+/).includes(exam)
+}
+
 /**
- * A concept page as it is printed. Left out: the front matter, comments, the
- * sections about other exams, and every picture that isn't one of our own
+ * A concept page as it is printed in `exam`'s book ("FM"). Left out: the front
+ * matter, comments, the sections about other exams (but not a trap card at the
+ * foot of one: that card is the page's), and every picture that isn't one of our own
  * generated figures (the distribution plots in `Media/` belong to other people:
  * NOTICE.md).
  */
-export function printMarkdown(markdown: string): string {
+export function printMarkdown(markdown: string, exam = ''): string {
   const body = markdown
     .replace(/^---\n[\s\S]*?\n---\n?/, '')
     .replace(/%%[\s\S]*?%%/g, '')
   const kept: string[] = []
   let skipping = false
-  for (const line of body.split('\n')) {
-    if (/^##\s/.test(line)) skipping = /\b(on|in) (other|later) exams\s*$/i.test(line)
+  const lines = body.split('\n')
+  for (const [i, line] of lines.entries()) {
+    if (/^##\s/.test(line)) {
+      const lead = lines.slice(i + 1).find(l => l.trim()) ?? ''
+      skipping = /\b(on|in) (other|later) exams\s*$/i.test(line) || isForAnother(lead, exam)
+    } else if (/^>\s*\[!trap\]/.test(line)) skipping = false
     if (!skipping) kept.push(line)
   }
   const own = kept.join('\n')
@@ -66,19 +92,20 @@ function isChecked(markdown: string): boolean {
 }
 
 /** An exam's book: its objectives in syllabus order, each concept once, under the first that names it. */
-export function buildBook(examMarkdown: string, read: (concept: string) => string | undefined): Book {
+export function buildBook(examMarkdown: string, read: (concept: string) => string | undefined, exam = ''): Book {
   const seen = new Set<string>()
-  const book: Book = { parts: [], unchecked: [], missing: [] }
+  const book: Book = { parts: [], unchecked: [], missing: [], leftOut: [] }
   for (const o of parseExamPage(examMarkdown).objectives) {
     const concepts: BookConcept[] = []
     for (const { name, ref } of o.concepts) {
       const key = name.toLowerCase()
       if (seen.has(key) || !isSyllabusConcept(ref)) continue
       seen.add(key)
+      if (ANOTHER_EXAMS[exam]?.[name]) { book.leftOut.push(name); continue }
       const markdown = read(name)
       if (!markdown) { book.missing.push(name); continue }
       if (!isChecked(markdown)) book.unchecked.push(name)
-      concepts.push({ name, markdown: printMarkdown(markdown) })
+      concepts.push({ name, markdown: printMarkdown(markdown, exam) })
     }
     if (concepts.length) book.parts.push({ name: o.name, weight: o.weight, concepts })
   }
@@ -95,3 +122,41 @@ export function standardNormalCdf(z: number): number {
   }
   return 0.5 + (sum * Math.exp(-(z * z) / 2)) / Math.sqrt(2 * Math.PI)
 }
+
+/** Sets a BA II Plus for every key on the page, from any setting: one payment a year, every decimal. */
+export const CALCULATOR_SETUP = '2nd IY 1 ENTER 2nd CPT 2nd . 9 ENTER 2nd CPT'
+
+/**
+ * The worked examples whose keys are the page at the back of an exam sat with
+ * a financial calculator: one for each worksheet, by the start of its question.
+ * The keys are the vault's (`Keystrokes/`), run in CI by calculatorKeys.test.ts.
+ */
+const CALCULATOR_EXAMPLES: Record<string, [concept: string, question: string][]> = {
+  FM: [
+    ['Loans', 'A $\\$200{,}000$ mortgage'],
+    ['Bond Price', 'What is the price of a'],
+    ['Yield Rate', 'A $\\$1{,}000$ 3-year bond'],
+    ['Annuity Due', 'A lease requires'],
+    ['Amortization', 'A $\\$10{,}000$ loan'],
+    ['Net Present Value', 'A project costs'],
+    ['Rate of Return', 'An insurer pays'],
+    ['Nominal Interest Rate', 'What annual effective rate'],
+  ],
+}
+
+export interface CalculatorExample {
+  concept: string
+  question: string
+  steps: { label: string; caps: KeyCap[]; shows?: string }[]
+}
+
+/** The BA II Plus keys printed at the back of an exam's book; none for an exam that has no such page. */
+export function calculatorExamples(exam: string, readKeys: (concept: string) => string): CalculatorExample[] {
+  return (CALCULATOR_EXAMPLES[exam] ?? []).map(([concept, start]) => {
+    const found = parseKeystrokes(readKeys(concept)).find(e => e.title.startsWith(start))
+    if (!found) throw new Error(`No keys for "${start}" in Keystrokes/${concept}.md`)
+    return { concept, question: printMarkdown(found.title), steps: found.ba.steps.map(s => ({ label: s.label, caps: keyCaps('ba', s.keys), shows: s.expect })) }
+  })
+}
+
+export { keyCaps }

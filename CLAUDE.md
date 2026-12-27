@@ -822,7 +822,8 @@ before touching that area**:
   makes the PDF in the browser (`lib/formulaPdf.ts`, read off the sheet the browser typeset) and opens it in the
   app's PDF viewer, which downloads it, with the logo and name on every page. Each exam's sheet is a search result of its own (`formulaSheetSeo`; docs/seo.md). Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
   `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: the traps are there.
-- `docs/study-guide-book.md` — **the printed study guide** (`npm run book`; Exam P first, built 2026-12-27, not yet sold):
+- `docs/study-guide-book.md` — **the printed study guide** (`npm run book`; Exams P and FM, boxed as the
+  *Preliminary Actuarial Exam Starter Pack* by `npm run book:box`; built 2026-12-27, not yet sold):
   a coil-bound book, a concept to a spread with ruled notes at the foot, typeset from the concept pages
   (`lib/printBook.ts`, pure and tested; `scripts/study-guide-book.mjs`). Prints only fact-checked pages and our own figures.
   Its codes print each concept's address, so a concept in a book keeps its URL. Also the printer, the costs and the plan to sell it.

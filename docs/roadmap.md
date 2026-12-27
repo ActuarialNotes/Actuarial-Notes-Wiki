@@ -470,11 +470,11 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
-- **G13: a printed study guide (proposed 2026-12-27; Exam P's files built the same day).** A coil-bound book of an
+- **G13: a printed study guide (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
   exam's concepts, a spread each, with ruled notes at the foot, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
-  book and cover, and P and FM make the first box set once FM's last 15 concepts are checked. The maintainer's: colour or black
-  pages, the price ($39 proposed), and whether we ever take the payment ourselves. Next: a printed proof. `study-guide-book.md`.
+  book and cover, and P and FM are boxed as the Preliminary Actuarial Exam Starter Pack (`npm run book:box`). The maintainer's: colour or black
+  pages, the price ($39 proposed), and whether we ever take the payment ourselves. Next: printed proofs of both, and a box maker's quote. `study-guide-book.md`.
 
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working

@@ -56,7 +56,7 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, standardNormalCdf, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
 const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
 const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
@@ -147,15 +147,16 @@ const readConcept = name => {
   return existsSync(file) ? readFileSync(file, 'utf8') : undefined
 }
 const examMarkdown = await readFile(path.join(VAULT, `${EXAM}.md`), 'utf8')
-const book = buildBook(examMarkdown, readConcept)
+const [, code, body] = EXAM.match(/^(?:Exam )?(.+) \((\w+)\)$/)
+const shortCode = code.replace(/^(P|FM)-\d$/, '$1')
+const book = buildBook(examMarkdown, readConcept, shortCode)
+if (book.leftOut.length) console.log(`Left out, as pages written for another exam: ${book.leftOut.join(', ')}`)
 const held = [...book.missing.map(n => `${n}: no page`), ...book.unchecked.map(n => `${n}: not fact checked, or a finding open`)]
 if (held.length && !flag('draft')) {
   console.error(`Not printed. Fix these, or pass --draft:\n  ${held.join('\n  ')}`)
   process.exit(1)
 }
 if (held.length) console.log(`Draft: ${held.length} of its concepts aren't ready to print`)
-const [, code, body] = EXAM.match(/^(?:Exam )?(.+) \((\w+)\)$/)
-const shortCode = code.replace(/^(P|FM)-\d$/, '$1')
 // A course (DISC-DA) isn't called an exam.
 const bookName = EXAM.startsWith('Exam ') ? `Exam ${shortCode}` : shortCode
 const subject = examMarkdown.match(/data-current="[^|"]*\|([^"]+)"/)?.[1] ?? ''
@@ -170,6 +171,18 @@ for (const [i, part] of book.parts.entries())
 
 const z = Array.from({ length: 35 }, (_, r) => `<tr><th>${(r / 10).toFixed(1)}</th>${
   Array.from({ length: 10 }, (_, c) => `<td>${standardNormalCdf(r / 10 + c / 100).toFixed(4)}</td>`).join('')}</tr>`).join('')
+
+/** The page before the index: calculator keys where the exam's book has them, else the normal table. */
+const readKeys = name => readFileSync(path.join(VAULT, 'Keystrokes', `${name}.md`), 'utf8')
+const keyRow = (caps, shows) => `<span class="keys">${caps.map(c => (c.isNumber ? `<b>${esc(c.label)}</b>` : `<kbd>${esc(c.label)}</kbd>`)).join('')}${shows ? `<em>${esc(shows)}</em>` : ''}</span>`
+const calculator = calculatorExamples(shortCode, readKeys)
+const reference = calculator.length
+  ? page => page('left plain calc', `<h1>Calculator keys</h1><p>For the BA II Plus. Set it up first, and again after any reset: one payment a year, and every decimal shown.</p>
+     <p class="setup">${keyRow(keyCaps('ba', CALCULATOR_SETUP))}</p>
+     <div class="examples">${calculator.map(e => `<div class="ex"><h2><span>${esc(e.concept)}</span><i data-page="${concepts.findIndex(c => c.name === e.concept)}"></i></h2>${html(e.question)}
+       ${e.steps.map(s => `<div class="step"><small>${esc(s.label)}</small>${keyRow(s.caps, s.shows)}</div>`).join('')}</div>`).join('')}</div>`)
+  : page => page('left plain', `<h1>Standard normal table</h1><p style="padding-bottom:8pt">Each entry is the probability that a standard normal random variable is at most <i>z</i>. For a negative <i>z</i>, take 1 minus the entry for its positive.</p>
+     <table class="ztable"><tr><th>z</th>${Array.from({ length: 10 }, (_, c) => `<th>.0${c}</th>`).join('')}</tr>${z}</table>`)
 
 const css = `${fontCss}
 @page{size:8.5in 11in;margin:0}
@@ -218,6 +231,14 @@ table{border-collapse:collapse;width:100%;font-size:8.8pt}th,td{border-bottom:.6
 .toc div{display:flex;gap:5pt;align-items:center;line-height:1.52;break-inside:avoid}.toc span{flex:1}
 .toc i{width:7pt;height:7pt;border:.8pt solid ${INK};border-radius:2pt;flex:none}
 .opener h1{font-size:44pt;line-height:1;margin:0;max-width:6in}.opener .big{font-size:15pt;margin:.18in 0 .45in}
+.toc{flex:none}
+.calc h1{margin-bottom:.12in}.setup{padding:6pt 0 9pt;border-bottom:1.5pt solid ${INK}}
+.examples{columns:2;column-gap:.35in;margin-top:.12in;font-size:9.2pt;line-height:1.3}
+.ex{break-inside:avoid;padding-bottom:.17in}.ex h2{display:flex;padding-bottom:2pt}.ex h2 span{flex:1}.ex h2 i{font-style:normal;color:#000;font-size:9pt}
+.step{display:grid;grid-template-columns:1.12in 1fr;gap:.08in;align-items:center;padding-top:3.5pt}.step small{font-size:7.8pt;line-height:1.15}
+.keys{display:inline-flex;flex-wrap:wrap;gap:2.5pt;align-items:center}
+kbd{font:600 7.4pt/1 Book;border:.8pt solid ${INK};border-radius:2.5pt;padding:2.4pt 3.4pt;background:${TINT};white-space:nowrap}.keys b{font-size:9.4pt;font-weight:600}
+.step em{font-style:normal;font-weight:700;margin-left:3pt}.step em::before{content:"= ";font-weight:400}
 .ztable td,.ztable th{text-align:right;padding:1.7pt 5pt;font-size:8.6pt}
 `
 
@@ -246,8 +267,7 @@ const index = [...concepts.keys()].sort((a, b) => concepts[a].name.replace(/^The
 const pages = page('right plain blank', title) + page('left blank', colophon)
   + page('right plain', `<h1>Contents</h1><div class="toc">${toc}</div>`)
   + book.parts.map((p, i) => opener(p, i) + concepts.map((c, n) => (c.part === i ? spread(c, n) : '')).join('')).join('')
-  + page('left plain', `<h1>Standard normal table</h1><p style="padding-bottom:8pt">Each entry is the probability that a standard normal random variable is at most <i>z</i>. For a negative <i>z</i>, take 1 minus the entry for its positive.</p>
-     <table class="ztable"><tr><th>z</th>${Array.from({ length: 10 }, (_, c) => `<th>.0${c}</th>`).join('')}</tr>${z}</table>`)
+  + reference(page)
   + page('right plain', `<h1>Index</h1><div class="toc">${index.map(n => `<div><span>${esc(concepts[n].name)}</span><b data-page="${n}"></b></div>`).join('')}</div>`)
   + page('left', `<header><h1 style="font-size:14pt">Notes</h1></header>${notes.replace('<b>Notes</b>', '')}`)
 
@@ -376,8 +396,16 @@ function layout({ sources, maxHeight }) {
     l.innerHTML = '<div></div>'.repeat(rows)
   }
   measure.remove()
+  // A long list of concepts is set smaller until its page holds it.
+  const short = []
+  for (const list of document.querySelectorAll('.toc, .examples')) {
+    const foot = list.closest('.page').getBoundingClientRect().bottom - 48 // the foot margin
+    const fits = () => list.getBoundingClientRect().bottom <= foot && list.scrollWidth <= list.clientWidth + 1
+    for (let pt = parseFloat(getComputedStyle(list).fontSize); !fits() && pt > 9; pt -= .25) list.style.fontSize = `${pt}px`
+    if (!fits()) short.push(list.closest('.page').querySelector('h1').textContent)
+  }
   for (const b of document.querySelectorAll('[data-page]')) b.textContent = pageOf[b.dataset.page]
-  return { report, pages: all.length, errors: document.querySelectorAll('.katex-error').length }
+  return { short, report, pages: all.length, errors: document.querySelectorAll('.katex-error').length }
 }
 
 await mkdir(OUT, { recursive: true })
@@ -456,13 +484,16 @@ try {
     await tab.goto(pathToFileURL(at).href)
     await tab.evaluate(() => document.fonts.ready)
     await tab.evaluate(fitCover)
+    // The cover's picture on its own, for a box that holds the book (study-guide-box.mjs).
+    if (file === 'cover-front') await writeFile(path.join(OUT, 'cover-art.svg'), await tab.evaluate(() => [...document.querySelectorAll('svg')].find(s => !s.closest('.name'))?.outerHTML ?? ''))
     await tab.pdf({ path: path.join(OUT, `${file}.pdf`), preferCSSPageSize: true, printBackground: true })
   }
   if (result) {
-    await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, edition: EDITION, concepts: count, ...result }, null, 1))
+    await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, name: bookName, subject, code: shortCode, accent: ACCENT, edition: EDITION, concepts: count, ...result }, null, 1))
     const over = result.report.filter(r => r.over)
     const wide = result.report.filter(r => r.wide)
     console.log(`${result.pages} pages, ${count} concepts → ${path.relative(process.cwd(), OUT) || OUT}`)
+    if (result.short.length) { console.error(`Runs off its page: ${result.short.join(', ')}`); process.exitCode = 1 }
     if (over.length) console.log(`Under 1.6in of notes: ${over.map(r => r.name).join(', ')}`)
     if (wide.length) console.log(`Wider than its column: ${wide.map(r => r.name).join(', ')}`)
     if (result.errors) { console.error(`${result.errors} formulas didn't typeset`); process.exitCode = 1 }

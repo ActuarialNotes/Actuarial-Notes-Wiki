@@ -35193,11 +35193,10 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Geometric Increasing Perpetuity",
-      "quote": "$$\\text{PV} = \\frac{P(1+i)}{i-g}$$",
-      "note": "Re-quoted after converting the page to the concept-page shape",
-      "date": "2026-12-18",
-      "run": "claude/intelligent-hypatia-q98afb"
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$$",
+      "note": "The finite geometric annuity-immediate is taught here, with the annuity-due factor below it.",
+      "date": "2026-12-27"
      }
     },
     {
@@ -47108,10 +47107,9 @@
      "resolution": {
       "kind": "taught",
       "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
      }
     }
    ],
@@ -47930,10 +47928,9 @@
      "resolution": {
       "kind": "taught",
       "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
      }
     },
     {
@@ -48688,10 +48685,9 @@
      "resolution": {
       "kind": "taught",
       "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
      }
     },
     {
@@ -50452,10 +50448,9 @@
      "resolution": {
       "kind": "taught",
       "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
      }
     },
     {
@@ -50724,7 +50719,14 @@
        "page": "Time Value of Money",
        "quote": "$$C(1+i)^{t-s}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Non-level Annuities",
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
+     }
     },
     {
      "id": "r4",
@@ -50749,10 +50751,9 @@
      "resolution": {
       "kind": "taught",
       "page": "Non-level Annuities",
-      "quote": "A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §17 Annuity values on any date: deferred annuity (pp.168-169); §27 Example 27.5 (p.252): A stream whose pattern changes partway is split into pieces of standard form; value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "Value a non-level stream by splitting it into standard pieces (level, arithmetic increasing or decreasing, geometric, perpetuity), each valued one period before its own first payment (or as an annuity-due at its first payment), then discounted to time 0 and summed.",
+      "note": "The rule was stated twice on the page; the second statement was merged into this one.",
+      "date": "2026-12-27"
      }
     },
     {

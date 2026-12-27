@@ -1,19 +1,23 @@
 # The printed study guide
 
 A coil-bound US Letter book of one exam's concepts, with ruled notes at the foot of every spread. Exam P
-is the first (2026-12-27): 72 concepts, 162 pages. Built, not yet printed or sold.
+(72 concepts, 162 pages) and Exam FM (90 concepts, 196 pages) are ready to print, 2026-12-27. Together, in a box, they are the
+**Preliminary Actuarial Exam Starter Pack**. Built, not yet printed or sold.
 
 ```bash
-cd quiz && npm run book                 # Exam P in its accent colour → quiz/book-out/ (git-ignored)
+cd quiz && npm run book -- --out book-out/p   # Exam P in its accent colour (quiz/book-out/ is git-ignored)
 npm run book -- --mono                  # black pages, cheaper to print
-npm run book -- --exam "Exam FM-2 (SOA)" --draft   # a draft of another exam
+npm run book -- --exam "Exam FM-2 (SOA)" --out book-out/fm
+npm run book -- --exam "Exam FAM (SOA)" --draft    # one with concepts not ready yet
+npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the books' own output folders
 ```
 
 | Piece | Where |
 |---|---|
 | Which concepts, in what order, what of a page is printed, the normal table | `quiz/src/lib/printBook.ts` (pure, tested) |
 | The typesetting and the PDFs | `quiz/scripts/study-guide-book.mjs` |
-| Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `book.json` |
+| The box's artwork | `quiz/scripts/study-guide-box.mjs` → `box.pdf`: back, edge and front on one sheet, with bleed |
+| Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `cover-art.svg`, `book.json` |
 
 ## What is on a page
 
@@ -25,7 +29,10 @@ npm run book -- --exam "Exam FM-2 (SOA)" --draft   # a draft of another exam
   printed, so **a concept page that is in a book must never lose its address**.
 - **The cover is black** with the exam's logo tile in its accent colour (the maintainer's choice, 2026-12-27); the pages inside carry the accent.
 - **The cover's picture** is one of the exam's own concept figures without its words (`COVER_ART` in the script); Exam P's
-  disc is drawn for it. `npm run book -- --exam "Exam FM-2 (SOA)" --draft --covers` makes the covers alone.
+  disc is drawn for it. `npm run book -- --exam "Exam FM-2 (SOA)" --covers` makes the covers alone.
+- **Before the index**: a page of BA II Plus keys in Exam FM's book, the standard normal table in the others. The keys are the
+  vault's own (`Keystrokes/`), eight examples named in `CALCULATOR_EXAMPLES`, and CI runs them on the simulator.
+- The contents, index and calculator pages are set smaller until they fit, and the build says when one still doesn't.
 - Nothing is authored for the book. A mistake is fixed on the concept page and the book rebuilt.
 
 ## What stays out
@@ -33,7 +40,10 @@ npm run book -- --exam "Exam FM-2 (SOA)" --draft   # a draft of another exam
 - **A page that isn't fact checked, or has a finding open.** The build stops: a printed page can't be corrected.
 - **Other people's material** (`NOTICE.md`): the SOA's sample questions and syllabus wording, and the
   distribution plots in `Media/*.svg`. Only `Media/Figures/` is printed, and the objectives appear by name and weight.
-- Sections headed "on other exams" or "on later exams".
+- Sections headed "on other exams" or "on later exams", and a section that opens "On Exam FAM …" in the book of an exam it
+  doesn't name. A trap card at the foot of one is the page's own, and stays.
+- **A page written for another exam** (`ANOTHER_EXAMS` in `printBook.ts`; the build names it). The Inflation page is all insurance
+  claims, so Exam FM's book leaves it out: FM's inflation is defined on Real Rate of Interest.
 
 The font is Source Sans 3 (SIL Open Font License), which may be embedded in a book that is sold.
 
@@ -97,26 +107,28 @@ the page counts it quoted (about US$0.056 a page):
 | Exam | Pages | Print (US$) | Concepts ready |
 |---|---|---|---|
 | P | 162 | 16.05 | 72 of 72 |
-| FM | 198 | 18.08 | 76 of 91 |
-| FAM | 222 | 19.43 | 19 of 86 |
+| FM | 196 | 17.96 | 90 of 90 |
+| FAM | 222 | 19.43 | 21 of 86 |
 | SRM | 100 | 12.56 | 0 of 41 |
 | PA | 74 | 11.10 | 1 of 27 |
-| ALTAM | 156 | 15.71 | 13 of 64 |
+| ALTAM | 156 | 15.71 | 15 of 64 |
 | ASTAM | 146 | 15.15 | 6 of 58 |
-| MAS-I | 388 | 28.76 | 21 of 178 |
+| MAS-I | 388 | 28.76 | 22 of 178 |
 | MAS-II | 236 | 20.21 | 2 of 102 |
 | 5 | 362 | 27.29 | 8 of 143 |
 | 6C | 348 | 26.51 | 22 of 159 |
 | 7 | 116 | 13.46 | 4 of 43 |
 
 *Ready* is fact checked with no finding open. Still to fix in the typesetter: DISC-IA stops the build (*CGL Coverage A
-Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, and a few tables are wider than
+Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, the contents and index of Exams 5 and 6C run off their one page, and a few tables are wider than
 their column (the build names them).
 
 ## Box sets
 
-The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is **P and FM**, once FM is
-ready: US$34.13 of printing in a box about 1.5 in wide. At $76 (15% off two $39 books, plus $10 for the box) it leaves about
+The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is the
+**Preliminary Actuarial Exam Starter Pack**, P and FM: US$34.01 of printing in a box about 1.5 in wide. The box is black like the
+covers, with both tiles, both covers' pictures and a space for the barcode; its artwork is 9.25 × 11.25 × 1.5 in until a box
+maker's template replaces it (`--panel`). At $76 (15% off two $39 books, plus $10 for the box) it leaves about
 $31 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
 proposed at $49.
 
@@ -142,7 +154,7 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
    the Store, Exam P's study guide and its formula sheet, and one email. Those links are the first test of demand.
 3. **April 6 is the next deadline**, for the May 7 to 18 sitting. Judge it after that one: at 50 sold, build our own
    checkout, which earns about $2.40 more a copy but, more usefully, knows the buyer and can include Pro.
-4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is the next book, and P and FM the first box.
+4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is listed beside Exam P, and the first box is the Starter Pack.
 
 ## Before the first sale
 

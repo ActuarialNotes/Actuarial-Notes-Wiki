@@ -136,3 +136,12 @@ created: 2026-09-28
 - date: 2026-12-26
 - locus: sources
 - note: The citations of Finan's A Basic Course in the Theory of Interest and Derivatives Markets linked to a copy on Central College's site. They now link to the file as its author posted it at faculty.atu.edu/mfinan (Internet Archive capture of 15 May 2011, https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf). The two files are the same bytes (sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93, the edition of February 27, 2011), so the page numbers and earlier checks stand. Nothing else was checked.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-27T06:17Z/edaf
+- date: 2026-12-27
+- resolves: F-004
+- status: superseded
+- note: A gap in Exam FAM's record, not in this page: faml-5-03:r1 needs survival-weighted values, which this page rightly doesn't teach. It is outside FM and stays open in Exam FAM's own answerability check (`answerability_lib.py status --exam FAM`).

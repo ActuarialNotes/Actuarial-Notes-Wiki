@@ -12,8 +12,9 @@
 // belongs to a **series** (`EXAM_SERIES`): the three DISCs, the SOA's Cross
 // Practice courses, each practice area's fellowship exams. A series is one hue,
 // and only its lightness moves: the first exam is the darkest and each one after
-// it is brighter, up to the full colour at the last. So the hue says which series, the shade how far through it. The
-// same practice area takes neighbouring hues at the SOA and the CIA.
+// it is brighter, up to the full colour at the last. So the hue says which
+// series, the shade how far through it. The same practice area takes
+// neighbouring hues at the SOA and the CIA.
 //
 // PCPA, on its own between Exam 5 and Exam 6, takes the hue between them.
 //
@@ -110,7 +111,8 @@ export interface ExamSeries {
  * The exams off the ladder, in the order `compareExams` puts them. The keys of a
  * series are in its track's order (`data/tracks.ts`; the test holds the two in step).
  *
- * The hues are authored, spaced to look apart as the tiles are filled. A new exam
+ * The hues are authored, spaced to look apart as the tiles are filled. None is
+ * between 40 and 90: a yellow dark enough for white text is a mustard or an olive. A new exam
  * goes in its series, and the shades around it move to make room.
  */
 export const EXAM_SERIES: readonly ExamSeries[] = [
@@ -121,10 +123,10 @@ export const EXAM_SERIES: readonly ExamSeries[] = [
   // Cross Practice
   { hue: 26, keys: ['FSA-CP311', 'FSA-CP312', 'FSA-CP321', 'FSA-CP341', 'FSA-CP351'] },
   // Corporate Finance and ERM
-  { hue: 42, keys: ['FSA-CFE101', 'FSA-CFE201'] },
+  { hue: 262, keys: ['FSA-CFE101', 'FSA-CFE201'] },
   // Group and Health; Group Benefits
-  { hue: 62, keys: ['FSA-GH101', 'FSA-GH201', 'FSA-GH301'] },
-  { hue: 76, keys: ['CIA-F1GB', 'CIA-F2GB', 'CIA-F3GB'] },
+  { hue: 338, keys: ['FSA-GH101', 'FSA-GH201', 'FSA-GH301'] },
+  { hue: 320, keys: ['CIA-F1GB', 'CIA-F2GB', 'CIA-F3GB'] },
   // General Insurance; Property and Casualty
   { hue: 105, keys: ['FSA-GI101', 'FSA-GI201', 'FSA-GI301', 'FSA-GI302'] },
   { hue: 140, keys: ['CIA-F1PC', 'CIA-F2PC', 'CIA-F3PC'] },

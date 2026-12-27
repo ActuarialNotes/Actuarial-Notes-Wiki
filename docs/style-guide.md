@@ -100,7 +100,8 @@ each practice area's fellowship exams. **A series is one hue and only its lightn
 first exam darkest and each one after it brighter, so the hue says which series and the shade how
 far through it. The same practice area takes neighbouring hues at the SOA and the CIA. Shades are
 set by contrast, not HSL lightness, so every series ends equally bright, carries white text and
-stays visible on black. PCPA, alone between Exam 5 and Exam 6, takes the hue between them.
+stays visible on black. No series sits between hue 40 and 90, where a yellow dark enough for white
+text is a mustard or an olive. PCPA, alone between Exam 5 and Exam 6, takes the hue between them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
 unfinished exams) takes the neutral treatment until it is promoted. PCPA's is the colour the

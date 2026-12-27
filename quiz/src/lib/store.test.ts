@@ -47,7 +47,7 @@ import {
   formatWholePrice,
 } from './store'
 import { EXAM_FEES } from '../data/examFees'
-import { EXAM_HUES } from './examColors'
+import { compareExams, examHue, isLadderExam } from './examColors'
 import { TRACKS } from '../data/tracks'
 import type { StoreBook } from './storeBooks'
 
@@ -206,8 +206,12 @@ describe('exams', () => {
 
   it('runs the accent ramp left to right, on each body’s ladder', () => {
     for (const body of ['SOA', 'CAS'] as const) {
-      const hues = STORE_EXAMS.filter(e => e.ladders.includes(body)).map(e => EXAM_HUES[e.key]).filter((h): h is number => h !== undefined)
-      expect(hues, body).toEqual([...hues].sort((a, b) => a - b))
+      const keys = STORE_EXAMS.filter(e => e.ladders.includes(body)).map(e => e.key).filter(k => examHue(k) !== undefined)
+      const ladder = keys.filter(isLadderExam)
+      expect(ladder, body).toEqual([...ladder].sort(compareExams))
+      // Off the ladder, each series from its darkest exam to its brightest.
+      const series = keys.filter(k => !isLadderExam(k))
+      expect(series, body).toEqual([...series].sort(compareExams))
     }
   })
 

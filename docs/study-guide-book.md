@@ -47,13 +47,33 @@ The font is Source Sans 3 (SIL Open Font License), which may be embedded in a bo
 | Fee through its API or shop apps | US$0.75 or CA$1.05 an order | [Fulfilment fee](https://help.api.lulu.com/en/support/solutions/articles/64000265990-per-order-fulfillment-fee) |
 | Retailers | Coil isn't offered, and Amazon and Ingram don't take study guides or workbooks through Lulu | [Exclusions](https://help.lulu.com/en/support/solutions/articles/64000267552-retail-distribution-print-exclusions) |
 
-Print cost, one copy: 150 pages is $12.73 in black and $15.38 in standard colour
-([Bookstrapper](https://bookstrapper.com/guides/workbook-printing-cost/), checked 2026-10-21). Carried on to 162
-pages at that guide's own cost a page, **about $13.19 and $16.05**. That is an estimate until Lulu's calculator confirms it.
+### What each printer charges for this book
 
-**48 Hour Books for a batch**: coil up to a recommended 350 pages, five business days
-([its page](https://www.48hrbooks.com/book-binding/spiral-coil-binding)). It publishes no price for this book, so ask.
-Mixam and PrintingCenterUSA couldn't be read.
+Read off each printer's own calculator on 2026-12-27: 162 letter pages, 60 lb uncoated, black coil, colour cover
+(gloss laminated at Sure Print and Newprint). A copy, in Canadian dollars, before tax and shipping. US prices at 1.4339, the
+Bank of Canada's rate for 2026-12-24.
+
+| Blue pages | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|
+| [Lulu](https://www.lulu.com/pricing) (US$16.05) | 23.01 | 23.01 | 23.01 | 23.01 | 23.01 | 23.01 |
+| [Sure Print & Design](https://sureprintanddesign.ca/short-run-book-printing-calculator/), Ontario | 35.52 | 28.71 | 22.99 | 18.87 | 16.05 | ask |
+| [Newprint](https://www.newprint.ca/spiral-coil-bound-books) | 36.71 | 31.74 | 25.00 | 19.62 | 15.72 | 12.00 |
+| [48 Hour Books](https://www.48hrbooks.com/book-printing/pricing-calculator) (160 colour + 2 black) | 58.69 | 45.90 | 35.09 | 38.77 | 38.90 | not priced |
+
+| Black pages | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|
+| Lulu (US$13.19) | 18.91 | 18.91 | 18.91 | 18.91 | 18.91 | 18.91 |
+| Sure Print & Design | 14.13 | 12.19 | 10.84 | 9.47 | 8.11 | ask |
+| Newprint | 33.85 | 26.36 | 21.61 | 17.42 | 14.29 | 10.74 |
+| 48 Hour Books (25 free from 100 up) | 18.77 | 14.70 | 10.14 | 10.40 | 9.19 | not priced |
+
+- **Newprint's "from CA$2.96" is an 8-page black booklet, 4.75 in square, at 100 copies.** It is the cheapest in blue from
+  500 copies (CA$7.38 at 2,500), and its smallest listed run is 10.
+- **Lulu prints and posts single orders.** A batch is paid for first, then stored and posted by us; Newprint puts 100 copies
+  at 104 lb.
+- PrintingCenterUSA is US$19.48 in colour and $15.80 in black at 100, after its 10% first-order code. BD Print stops at 100
+  pages and starts at 500 copies. DocuCopies showed no price, Short Run Printing asks for a postcode, and Grafix Media,
+  Printivity and Mixam couldn't be read.
 
 ## The plan to sell it
 
@@ -71,7 +91,7 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
    the Store, Exam P's study guide and its formula sheet, and one email. Those links are the first test of demand.
 3. **April 6 is the next deadline**, for the May 7 to 18 sitting. Judge it after that one: at 50 sold, build our own
    checkout, which earns about $2.40 more a copy but, more usefully, knows the buyer and can include Pro.
-4. **At 250 a sitting**, ask for a batch quote. Exam FM is the next book.
+4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is the next book.
 
 ## Before the first sale
 

@@ -8,6 +8,8 @@ paths:
   - "quiz/scripts/bundle-budget.mjs"
   - "quiz/playwright.config.ts"
   - ".github/workflows/ci.yml"
+  - "quiz/src/hooks/useWikiSyllabus.ts"
+  - "quiz/src/lib/supabase.ts"
 ---
 
 # The build, virtual modules, tests and environment

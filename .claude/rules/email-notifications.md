@@ -9,6 +9,8 @@ paths:
   - "quiz/scripts/extend-pro.mjs"
   - "Updates/**"
   - "scripts/weekly_update.py"
+  - "quiz/src/hooks/useEmailPrefs.ts"
+  - "quiz/src/stores/notifications.ts"
 ---
 
 # Email, notifications and Updates

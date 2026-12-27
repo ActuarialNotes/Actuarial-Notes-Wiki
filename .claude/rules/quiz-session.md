@@ -7,6 +7,11 @@ paths:
   - "quiz/src/stores/checklistStore.ts"
   - "quiz/src/lib/{session,quizResume,quizTiming,quizScore,revealMode,conceptMentions,quizConceptLinks,writtenAnswer,writtenGrades,writtenFeedback,numericCheck,essayChecklist,answerChecks,similarQuestion,gradeWords,levelUpCeremony}*"
   - "quiz/e2e/{quiz,quiz-resume,reveal,results-*,written-answers}.spec.ts"
+  - "quiz/src/hooks/useAnswerChecks.ts"
+  - "quiz/src/hooks/useConceptHighlight.ts"
+  - "quiz/src/hooks/useSimilarQuestion.ts"
+  - "quiz/src/hooks/useWrittenGrades.ts"
+  - "quiz/src/lib/checklistKeys.ts"
 ---
 
 # The quiz, its answers and its results

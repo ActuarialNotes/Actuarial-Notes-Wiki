@@ -7,6 +7,7 @@ paths:
   - "quiz/src/lib/{examPage,syllabusChapters,conceptPapers,pageStack,spotlight,wiki,conceptMatch}*"
   - "quiz/src/hooks/{useConceptPopup,useSpotlight,usePastPapers,useWikiPage}*"
   - "quiz/e2e/wiki.spec.ts"
+  - "quiz/src/lib/conceptExam.ts"
 ---
 
 # Study guides, concept pages and the concept popup

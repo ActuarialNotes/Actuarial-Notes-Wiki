@@ -8,6 +8,8 @@ paths:
   - "quiz/src/lib/{verification,factCheck,reportIssue,reportReplies,answerability}*"
   - "quiz/src/pages/{ReportInbox,YourReports}.tsx"
   - "supabase/functions/report-reply/**"
+  - "quiz/src/hooks/useFactCheckMarks.ts"
+  - "quiz/src/stores/factCheckMarks.ts"
 ---
 
 # VERIFY: the fact check, its scripts and its screens

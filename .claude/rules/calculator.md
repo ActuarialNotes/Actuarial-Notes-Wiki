@@ -6,6 +6,7 @@ paths:
   - "quiz/src/lib/calculator/**"
   - "quiz/src/stores/calculator*"
   - "quiz/e2e/calculator.spec.ts"
+  - "quiz/src/components/exampleFoot.ts"
 ---
 
 # Calculator keys and the simulator

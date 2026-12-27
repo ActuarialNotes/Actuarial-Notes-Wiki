@@ -4,6 +4,7 @@ paths:
   - "scripts/{generate_concept_figures,figure_*}.py"
   - "scripts/figures/**"
   - "quiz/src/components/wiki/FigureFold.tsx"
+  - "quiz/src/hooks/useFiguresCollapsed.ts"
 ---
 
 # Generated concept figures

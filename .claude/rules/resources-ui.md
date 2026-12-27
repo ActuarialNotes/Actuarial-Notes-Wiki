@@ -5,6 +5,7 @@ paths:
   - "quiz/src/lib/{resource,sourceMaterial,copyPlaces,bookOffers,amazonPrice}*"
   - "quiz/src/data/syllabusVintages*"
   - "quiz/api/{book-offers,amazon-price}.js"
+  - "quiz/src/hooks/useCopyCountry.ts"
 ---
 
 # The Resources shelf and how a resource page is drawn

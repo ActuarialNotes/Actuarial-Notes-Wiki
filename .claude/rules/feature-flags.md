@@ -7,6 +7,7 @@ paths:
   - "quiz/src/stores/researchStore.ts"
   - "api/research*.js"
   - "supabase/functions/research-ingest-url/**"
+  - "quiz/src/hooks/useOnboardingTour.ts"
 ---
 
 # Feature flags and the Research tab

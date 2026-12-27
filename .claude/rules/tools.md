@@ -9,6 +9,7 @@ paths:
   - "scripts/{assumption_*,dataset_extract,osfi_extract,tool_fixtures}*"
   - ".osfi/**"
   - "quiz/e2e/tools.spec.ts"
+  - "quiz/src/stores/clips.ts"
 ---
 
 # Actuarial Tools, the Assumptions Bank and published data

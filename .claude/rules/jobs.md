@@ -9,6 +9,7 @@ paths:
   - "quiz/scripts/*job*.mjs"
   - "quiz/scripts/employer-hqs.mjs"
   - ".github/workflows/jobs-snapshot.yml"
+  - "quiz/src/lib/zipRead.ts"
 ---
 
 # Jobs and Resume

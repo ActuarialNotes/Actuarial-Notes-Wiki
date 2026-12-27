@@ -4,6 +4,7 @@ paths:
   - "scripts/{pdf_extract,question_*,mdmath,report_gaps,cas_xlsx*,cia_extract,cia_solve,fsa_*}*"
   - "scripts/{cia_notes,cia_solutions,cia_translations}/**"
   - "quiz/src/data/questionImageTones.json"
+  - "scripts/validate_content.py"
 ---
 
 # Writing and converting questions

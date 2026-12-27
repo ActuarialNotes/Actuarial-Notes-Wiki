@@ -6,6 +6,7 @@ paths:
   - "quiz/src/hooks/{useWorkflow,useCowork}*"
   - "quiz/src/data/cowork*"
   - "quiz/e2e/{workflow,data-sources}.spec.ts"
+  - "quiz/src/lib/xlsx.ts"
 ---
 
 # Workflows and Data Sources (what was Cowork)

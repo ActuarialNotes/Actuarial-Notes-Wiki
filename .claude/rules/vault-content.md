@@ -7,6 +7,13 @@ paths:
   - "*CIA).md"
   - "comprehension-checks/**"
   - "quiz/src/data/credentialPaths*"
+  - "quiz/src/lib/comprehensionCheckParser.ts"
+  - "quiz/src/lib/credentialProgress.ts"
+  - "scripts/generate_coverage_report.py"
+  - "scripts/ontology_map.py"
+  - "scripts/standardize_questions.py"
+  - "scripts/tag_missing_concepts.py"
+  - "scripts/update_wiki_links.py"
 ---
 
 # Writing vault pages: conventions and layout

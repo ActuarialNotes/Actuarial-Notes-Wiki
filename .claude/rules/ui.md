@@ -5,6 +5,14 @@ paths:
   - "quiz/src/pages/**/*.tsx"
   - "quiz/src/index.css"
   - "quiz/tailwind*.ts"
+  - "quiz/src/hooks/useConceptLevels.ts"
+  - "quiz/src/hooks/usePagedList.ts"
+  - "quiz/src/lib/answerState.ts"
+  - "quiz/src/lib/flashcardFoil.ts"
+  - "quiz/src/lib/levelSquare.ts"
+  - "quiz/src/lib/menuPlacement.ts"
+  - "quiz/src/lib/paging.ts"
+  - "quiz/src/stores/practiceOverlay.ts"
 ---
 
 # Components and visual design

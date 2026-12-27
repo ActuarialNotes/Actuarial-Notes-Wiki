@@ -376,7 +376,9 @@ Order, top to bottom (`Results`):
    (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C). Changed 2026-12-19:
    the ceremony plays for every concept that levelled up.
 5. The questions answered right, folded under one row.
-6. **Back to Today**, outlined.
+6. **Back to Today**, outlined. A quiz started from a study guide page (an exam, a concept) goes
+   back to that page instead, and the button names it;
+   a concept read over an exam page opens there again.
 
 With nothing missed, steps 3 and 5 are absent and the page ends on what was gained.
 

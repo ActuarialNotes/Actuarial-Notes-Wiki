@@ -88,21 +88,19 @@ put `text-primary` on a primary fill. Use `bg-background` / `bg-card`, never `bg
 
 ### 2.3 Exam accent colours
 
-One exception to "neutral by default": every exam has a **hue of its own**, and the ramp
+One exception to "neutral by default": every exam has a **colour of its own**, and the ramp
 carries information. `lib/examColors.ts` steps chromatically around the wheel from **blue at
 Exam P** to **red at Exam 9** — two exams next to each other on the ladder are next to each
 other on the wheel, and how far round the wheel a surface is says how far along the course of
 study it is.
 
-**Every exam that is ready or in beta has a hue** (`examColors.test.ts` fails on one without).
-Off the ladder there are two ways to get one, and neither moves the ladder's own:
-
-- **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
-  between Exam 5 and Exam 6.
-- **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
-  green and teal, back round to blue: ATPA, then the fellowship exams by practice area, each CIA
-  exam beside the SOA's courses in the same area, and the CIA's property and casualty exams last. The hues are spaced to look equally far apart, and the yellows and greens are drawn
-  darker so white text reads on them.
+**Every exam that is ready or in beta has a colour** (`examColors.test.ts` fails on one without).
+Off the ladder, an exam belongs to a **series** (`EXAM_SERIES`): the three DISCs, Cross Practice,
+each practice area's fellowship exams. **A series is one hue and only its lightness moves**, the
+first exam lightest and each one after it darker, so the hue says which series and the shade how
+far through it. The same practice area takes neighbouring hues at the SOA and the CIA. Shades are
+set by contrast, not HSL lightness, so every series starts equally light, carries white text and
+stays visible on black. PCPA, alone between Exam 5 and Exam 6, takes the hue between them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
 unfinished exams) takes the neutral treatment until it is promoted. PCPA's is the colour the

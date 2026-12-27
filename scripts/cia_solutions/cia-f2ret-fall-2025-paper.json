@@ -1,0 +1,163 @@
+{
+ "q1b": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(i)** Under US GAAP the increase isn't charged to expense when the plan is amended.\n\n- The PBO includes benefits that haven't vested yet, so it rises by \\$3.1 million on the amendment date. The same amount goes to other comprehensive income (OCI) as prior service cost.\n- The cost then moves from accumulated OCI to pension expense over the future service of the active employees who are expected to benefit. The employer is taken to gain from the amendment while they work.\n- An equal amount goes to each future period of service of each employee. A straight line over the average remaining service period is also accepted.\n- The question gives one service period, the two years the employees must stay to vest, and expects all 300 to complete it. The cost is therefore spread evenly over 2024 and 2025, half in each year.\n\nIn practice the period is the employees' remaining service, which usually runs well beyond the vesting date. The two-year answer rests on the question's facts.",
+  "sources": [
+   {
+    "title": "FASB Statement No. 87, Employers' Accounting for Pensions",
+    "url": "https://storage.fasb.org/fas87.pdf",
+    "locator": "paragraphs 24 to 26"
+   },
+   {
+    "title": "FASB Statement No. 158",
+    "url": "https://storage.fasb.org/fas158.pdf",
+    "locator": "for the recognition in OCI"
+   }
+  ]
+ },
+ "q1c": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii)** All 50 employees accept in 2026, and the amount is known. The cost is recognized in 2026.\n\n| Year ended December 31, 2026 | Effect |\n|---|---|\n| Termination benefit expense, in net income | \\$2 million |\n| Increase in the PBO, if the plan pays the benefits | \\$2 million |\n\n- The whole amount is expensed at once. It isn't deferred in OCI and isn't amortized, because it buys no future service.\n- The funded status falls by \\$2 million until the benefits are paid. Payment from the fund then lowers the PBO and the assets by the same amount.\n- If the company paid the benefits from its own cash, the PBO wouldn't change, and it would record a separate liability.\n- The departure of 50 employees may also be a curtailment, which is measured separately. The question gives no figures for it.",
+  "sources": [
+   {
+    "title": "FASB Statement No. 88, Settlements and Curtailments of Defined Benefit Pension Plans and Termination Benefits",
+    "url": "https://storage.fasb.org/fas88.pdf",
+    "locator": "paragraph 15"
+   }
+  ]
+ },
+ "q1d": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f2ret_2025_q1d",
+  "md": "**(ii), corrected.** The share of the PBO that is settled uses the last measured PBO, from December 31, 2025.\n\n- Share settled = {settled:,.0f} / {pbo:,.0f} = {share:.0f}%.\n- Loss on the purchase itself = {cost:,.0f} - {settled:,.0f} = {new_loss:,.0f}. It joins the net loss already in AOCI.\n- Net loss subject to recognition = {old_loss:,.0f} + {new_loss:,.0f} = {pool:,.0f}.\n- **Settlement loss in net income** = {share:.0f}% x {pool:,.0f} = **\\${loss:,.0f}**.\n\n**(iii)**\n\n| | Before | Recognized in net income | Left in AOCI |\n|---|---|---|---|\n| Net actuarial loss, with the purchase loss | {pool:,.0f} | {loss:,.0f} | {left:,.0f} |\n| Prior service cost | {psc:,.0f} | None from the settlement | {psc:,.0f} |\n\n- Of the \\${loss:,.0f}, \\${from_old:,.0f} comes from the loss already in AOCI at the start of the year and \\${from_new:,.0f} from the purchase.\n- A settlement doesn't release prior service cost. That cost relates to future service, and only a curtailment releases it.\n- The end of 150 jobs is also a curtailment. Part of the prior service cost would be recognized for the years of service these employees will no longer give. The question doesn't give those years, so the amount can't be calculated.\n\n**What this leaves out.** In practice the plan is remeasured at October 31, 2026. The PBO would then include ten months of service and interest cost and any termination benefits not yet paid, and the net loss would be ten months further amortized. The question gives no remeasured figures. Because both events come from closing a segment, their effect is reported with the result of that disposal.",
+  "sources": [
+   {
+    "title": "FASB Statement No. 88, Settlements and Curtailments of Defined Benefit Pension Plans and Termination Benefits",
+    "url": "https://storage.fasb.org/fas88.pdf",
+    "locator": "paragraphs 7, 9, 12 and 16"
+   }
+  ]
+ },
+ "q1e": {
+  "reviewed": false,
+  "md": "| Value | How it guides the letter to the 150 employees |\n|---|---|\n| **Integrity and competence** (Rule 1) | Say plainly that their jobs and their pension accruals end, and what doesn't change. Leave nothing out that would make the letter misleading. Have the figures checked. |\n| **Meeting the standards** (Rule 3) | Base each statement of benefits on suitable data, assumptions and methods. State the date and the main assumptions, and any limits on the figures. |\n| **Control of the work** (Rule 6) | Employees will use the letter to make decisions, so write it clearly and fairly. Name XYZ as the client, name the actuary, and say where to ask questions. |\n| **Confidentiality** (Rule 7) | Send each employee only their own data. Don't disclose company information, such as the price paid for the annuities, without permission. |\n\n**Points the letter should cover**\n\n- An insurance company will now pay the pension. Give its name, the amount, the start date and what happens on death.\n- What each employee must do, and by when.\n- That the actuary works for XYZ. An employee who wants personal advice should get it from someone else.\n\nConflicts of interest (Rule 5) and courtesy (Rule 8) would also earn credit.",
+  "sources": [
+   {
+    "title": "CIA, Rules of Professional Conduct",
+    "url": "https://www.cia-ica.ca/publications/223164e/",
+    "locator": "Rules 1, 3, 5, 6, 7 and 8"
+   }
+  ]
+ },
+ "q2a": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii)** Two considerations for an actuary:\n\n- **The transition can change the value of assets.** Carbon prices, new rules and new technology may cut the profits of companies that depend on fossil fuels, and some of their assets may lose their value early. The actuary should ask how exposed the fund is and whether past returns are still a fair guide to future ones.\n- **The path and its timing are uncertain.** The transition could be early and orderly, or late and sudden. One best estimate hides that. The actuary can test the plan's funded status under several scenarios, over the plan's own horizon, and say what each assumes.\n\nOther valid points are the effect on the sponsor's own business and its ability to contribute, the effect on inflation and interest rates, and the poor quality of emissions data."
+ },
+ "q2b": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f2ret_2025_q2b",
+  "md": "**(i)**\n\n| | Initial | Revised |\n|---|---|---|\n| Expected return | {ra:.2f}% | {rb:.2f}% |\n| Standard deviation if all correlations are one | {hia:.2f}% | {hib:.2f}% |\n| Standard deviation if all correlations are zero | {loa:.2f}% | {lob:.2f}% |\n| ESG score | {esga:.1f} | {esgb:.1f} |\n\n- The expected return rises slightly, because green infrastructure is expected to return more than the corporate bonds it replaces.\n- The question gives no correlations, so the standard deviation can't be fixed at one figure. The weighted average, which assumes perfect correlation, is the highest it can be. By that measure the revised portfolio is a little riskier.\n- With no correlation the revised portfolio is slightly less risky, because it is spread over five asset classes instead of four.\n- The risk of the two portfolios is close either way.\n\n**(ii), the recommendation.** The answer above compares two asset classes and stops before recommending a portfolio. The revised portfolio is the better choice on these figures. It has a higher expected return, about the same risk and a higher ESG score. Before acting, the fund should check:\n\n- how green infrastructure moves with its other assets and with its liabilities\n- the fees, and how quickly the investment could be sold\n- whether the investment policy allows it."
+ },
+ "q3b": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii)** The answer to (i) already rates each characteristic. The table puts the ratings in order. They are judgments, and the plan's own data could change them.\n\n| Characteristic | Sensitivity | Why |\n|---|---|---|\n| Investment time horizon | High | A long horizon leaves years of pay and contributions to recover from a loss. Most default funds use it alone to set the equity share. |\n| Employer's defined benefit plan | High to moderate | A guaranteed pension acts like a bond holding. The larger it is beside the DC account, the more equity the member can bear. |\n| Income and wealth | Moderate | A richer member can absorb losses. The effect weakens once basic needs are covered, and it depends on what else the member owns. |\n| Financial literacy | Moderate | It affects whether a member invests in equities at all more than it affects the right amount. Good defaults make it matter less. |"
+ },
+ "q3c": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(i)**\n\n| Participant | Equity | Justification |\n|---|---|---|\n| A, age 30, moderate risk tolerance | 60% | The long horizon supports a high share of equity. The moderate tolerance keeps it below the maximum. |\n| B, age 55, low risk tolerance | 30% | Retirement is about ten years away, and B doesn't want large losses. |\n| C, age 45, high risk tolerance | 80% | C still has a long time to retirement and accepts large swings in value. |\n\nAge alone would give A the highest share, since A has the longest horizon. Tolerance decides between A and C here, because a member who sells after a loss gains nothing from a high equity share. Before settling on 80% for C, ask about other savings and pensions."
+ },
+ "q3d": {
+  "reviewed": false,
+  "solver": "f2ret_2025_q3d",
+  "md": "**Contributions.** The match is half of \\${own:,.0f}, or \\${uncapped:,.0f}, but it is capped at \\${match:,.0f}. The total is \\${total:,.0f} a year, paid at the end of each of {n} years.\n\nWithout rebalancing, each fund grows on its own.\n\n| Fund | Share of the opening balance | Share of each contribution | Balance grown to 65 | Contributions grown to 65 | Total |\n|---|---|---|---|---|---|\n| Equity, {ei:.1f}% | {e0:,.0f} | {ec:,.0f} | {eA:,.0f} | {eC:,.0f} | {eT:,.0f} |\n| Bond, {bi:.1f}% | {b0:,.0f} | {bc:,.0f} | {bA:,.0f} | {bC:,.0f} | {bT:,.0f} |\n| Cash, {ci:.1f}% | {c0:,.0f} | {cc:,.0f} | {cA:,.0f} | {cC:,.0f} | {cT:,.0f} |\n\n**Projected balance at age 65: \\${balance:,.0f}.**\n\nThis assumes level contributions and that every return is as expected each year."
+ },
+ "q5c": {
+  "reviewed": false,
+  "md": "An MBS passes on the payments of a pool of mortgages. The borrowers can usually repay early, so the investor has in effect sold them an option.\n\n**(i) Volatility risk** is the risk that a change in the volatility of interest rates changes a security's value.\n\n- Higher volatility makes the borrowers' option to repay worth more.\n- An MBS is worth a bond without that option, less the option. Its price therefore falls when volatility rises, even if the level of rates is the same.\n- The pension liability has no such option, so nothing on the other side offsets the loss.\n\n**(ii) Prepayment risk** is the risk that borrowers repay sooner than expected.\n\n- They do this mostly when rates fall, because they can refinance at a lower rate. The fund gets its principal back early and must reinvest at the lower rate.\n- When rates rise, borrowers repay more slowly, and the fund is left with a low rate for longer. This is called extension risk.\n- For plan B it works in the wrong direction both ways. When rates fall, the PBO rises by a lot because its duration is long, while the MBS gains little and its duration shortens. When rates rise, the MBS lengthens and loses more.\n- The student's suggestion is therefore weak. Long bonds without an early repayment option match the liability better.\n\n**(iii) Measures**\n\n- **Volatility risk: vega**, also called volatility duration. It is the change in price for a one-point change in the volatility of interest rates, with the level of rates and the spread held constant.\n- **Prepayment risk: prepayment duration.** It is the percentage change in price when the assumed speed of prepayment changes by a set percentage. Effective duration and effective convexity help as well, because they let the cash flows change with rates. Negative convexity shows that the repayment option is costing the investor.",
+  "partial": true,
+  "why": "The CIA published no answer to this part."
+ },
+ "q6c": {
+  "reviewed": false,
+  "partial": true,
+  "solver": "f2ret_2025_q6c",
+  "md": "**(ii)** Find the standard deviation of the assets, then combine it with the liability's.\n\n**Portfolio return**\n\n- Equity: ({we:.3f} x {se:.2f})^2 = {e:.6f}.\n- Fixed income: ({wb:.3f} x {sb:.4f})^2 = {b:.6f}.\n- Both together: {two:.0f} x {we:.3f} x {wb:.3f} x {se:.2f} x {sb:.4f} x {rho:.3f} = {x:.6f}.\n- Variance = {var_p:.6f}, so the standard deviation is {sp:.3f}%.\n\n**Assets**, in \\$ million: {assets:.2f} x {sp:.3f}% = {sa:.3f}.\n\n**Surplus** = assets - liability, so\n\n- variance = {sa:.3f}^2 + {sl:.1f}^2 - {two:.0f} x ({k:.2f}) x {sa:.3f} x {sl:.1f} = {va:.2f} + {vl:.2f} + {cov:.2f} = {var_s:.2f}\n- **standard deviation = \\${ss:.2f} million.**\n\nThe negative correlation adds to the risk. When the assets fall, the liability tends to rise, so the surplus is hit twice. The dollar figures use the value of the assets at the start of the year."
+ },
+ "q8f": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(ii)** Protection changes what the benefit is in law.\n\n- **Tax rules.** VPLA benefits must go up or down as the fund's return and the members' mortality differ from what was assumed. A payment that can't fall with poor returns doesn't fit that condition.\n- **No sponsor money in the fund.** Only transfers from members' accounts, or from another VPLA fund of the plan, can go into a VPLA fund. The sponsor can't simply top it up after a bad year.\n- **It may become a defined benefit.** A sponsor that promises a minimum payment takes back the investment risk. The regulator may treat the promise as a defined benefit, with its own valuations, minimum contributions and limits.\n- **Accounting.** A sponsor that must pay more if the fund falls short no longer has a defined contribution plan under IAS 19. It would report a liability.\n- **Disclosure.** Members must be told what is protected, who stands behind it, what it costs and when it ends. Calling the payment \"guaranteed\" would be misleading if the protection has limits.\n\nProtection bought from an insurer, or with options held inside the fund and paid for by it, is easier to defend, because the sponsor makes no promise. The sponsor should ask the pension regulator and the Canada Revenue Agency before it offers either one.",
+  "sources": [
+   {
+    "title": "Income Tax Regulations",
+    "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/",
+    "locator": "sections 8506(1)(e.2) and 8506(13)"
+   },
+   {
+    "title": "IAS 19 Employee Benefits, as adopted in Regulation (EU) 2023/1803",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803",
+    "locator": "paragraphs 28 to 30"
+   }
+  ]
+ },
+ "q9b": {
+  "reviewed": false,
+  "solver": "f2ret_2025_q9b",
+  "md": "| Component | Amount |\n|---|---|\n| Service cost | {sc:,.0f} |\n| Interest cost: 4.75% of 180,500 | {ic:,.2f} |\n| Expected return: 4.05% of 185,000 | ({er:,.2f}) |\n| Amortization of prior service cost | {psc:,.0f} |\n| Amortization of gains and losses | None |\n| **NPPC** | **\\${cost:,.2f}** |\n\n**The actual return isn't used.** The cost uses the expected return. The fund actually earned {act:,.0f}, so it had a gain of {act:,.0f} - {er:,.2f} = {gain:,.2f}. That goes to other comprehensive income.\n\n**The corridor has no effect in 2024.** Amortization is tested on the net gain or loss at the start of the year, and the question gives none. The corridor is 10% of the larger of the PBO and the assets, or {corr:,.0f} at the start of 2024. If this year's gain were still there when next year begins, it would be compared with a corridor worked out at that date.",
+  "sources": [
+   {
+    "title": "FASB Statement No. 87, Employers' Accounting for Pensions",
+    "url": "https://storage.fasb.org/fas87.pdf",
+    "locator": "paragraphs 30 to 34"
+   }
+  ]
+ },
+ "q9c": {
+  "reviewed": false,
+  "md": "| Item | What the auditors check |\n|---|---|\n| **Membership data and plan terms** | The data agree with payroll and the administrator's records, and are complete. The valuation reflects the current plan text and any amendment. |\n| **Assumptions and their support** | How the discount rate was chosen at the measurement date, and the evidence for pay growth, mortality, turnover and retirement ages. They are consistent with each other and with last year, or the change is explained. |\n| **Plan assets and the expected return** | The fair value agrees with the custodian's statements. The expected return is supported by the plan's target mix and long-term forecasts. The market-related value is calculated the same way each year. |\n| **Roll-forward and amortization schedules** | The PBO and the assets are reconciled from the start of the year to the end. Prior service cost and net gains or losses in accumulated OCI are traced to their source, with the corridor test and the remaining service period. |\n\nThe actuary should also send a report that shows each component of the cost, the cost method and the date of the data, so that another actuary could judge whether the result is reasonable.",
+  "sources": [
+   {
+    "title": "FASB Statement No. 87, Employers' Accounting for Pensions",
+    "url": "https://storage.fasb.org/fas87.pdf",
+    "locator": "paragraphs 24 to 34 and 39 to 48"
+   }
+  ]
+ },
+ "q10a": {
+  "reviewed": false,
+  "md": "**(i) Challenges**\n\n- **Few bonds exist.** Canada has a reasonably deep market in Aa corporate bonds with short and medium terms, but few or none with more than 10 years to run. On the one source the note cites, none of a useful size remained by late 2020. A curve built on so few points depends on judgment.\n- **The prices are less reliable.** Bonds that rarely trade are often priced from similar bonds. In volatile markets that works badly, and the gap between bid and ask prices widens. Rating agencies can also disagree on whether a bond is Aa.\n\n**(ii) Rationales for provincial bonds**\n\n- **The market is deep at every maturity.** Aa provincial bonds supply data beyond 10 years, where corporate bonds don't.\n- **They are high quality and in Canadian dollars.** They match the currency of the benefits. Their yields are expected to sit below Aa corporate yields, so a spread can be added for the extra corporate risk.\n\n**(iii) Consequences of the second revision**\n\n- **The long end of the curve is built differently.** The note recommends using A corporate bonds as well as Aa provincial bonds to set the spread. This holds the Aa curve between the two. Under the earlier method, the Aa curve rose above the A curve in March 2020. In such a market the new method gives lower long yields, and so a larger obligation.\n- **One curve is published each month.** The CIA arranged for Fiera Capital to publish a spot curve on this basis. Actuaries save the work of building their own, and results become easier to compare. An actuary who uses the curve still has to judge whether it is suitable for the plan.",
+  "sources": [
+   {
+    "title": "CIA, Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (second revision, December 2020)",
+    "url": "https://www.cia-ica.ca/publications/220174e/",
+    "locator": "sections 3, 5, 6, 8, 10 and 11"
+   }
+  ],
+  "partial": true,
+  "why": "The CIA published no answer to this part."
+ },
+ "q10d": {
+  "reviewed": false,
+  "partial": true,
+  "md": "**(iii) Prescription for a method**\n\n- IAS 19 prescribes none. Where long bonds are scarce, it tells the entity to estimate the rate by extrapolating current market rates along the yield curve.\n- The CIA note recommends a specific method. It adds a spread to Aa provincial yields, set from A corporate yields. The note is guidance and says that other methods may be appropriate.\n\n**(iv) Consistency across practitioners**\n\n- IAS 19 leaves room for different readings of \"high quality\", of which bonds to include and of how to extrapolate. Two actuaries can reach different rates for the same plan.\n- The CIA approach gives more consistency in Canada, because it describes one method and a curve is published each month. Differences remain, since its use isn't compulsory and each plan's cash flows give a different single rate.",
+  "sources": [
+   {
+    "title": "CIA, Setting the Accounting Discount Rate Assumption for Pension and Post-employment Benefit Plans (second revision, December 2020)",
+    "url": "https://www.cia-ica.ca/publications/220174e/",
+    "locator": "sections 2, 6 and 10"
+   },
+   {
+    "title": "IAS 19 Employee Benefits, as adopted in Regulation (EU) 2023/1803",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803",
+    "locator": "paragraphs 83 to 86"
+   }
+  ]
+ }
+}

@@ -5,12 +5,14 @@ aliases:
   - Retirement Plan Investment
   - IPS
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3efa0264ffe2570ffb945fc84d119449956f2343f81bcf6f2eafcabcf857e28e
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6025e417f09f2080423b0673e903c74fe33f07ed1442086b9ac3e44d4ecc6ed9
+  sources:
+    - "IAIS, Insurance Core Principles and ComFrame (December 2024), ICP 16.5 and 16.6 to 16.6.6, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf"
+    - "Insurance Companies Act, S.C. 1991, c. 47, section 165(2)(e.1) and (3.2), sha256:cbada01408adbdfa3a30b676e395f64f87ac7d5c9bd68ab7209b1eded9e077f1 — https://laws-lois.justice.gc.ca/eng/acts/I-11.8/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Investment Policy Statement.md
@@ -87,6 +89,38 @@ A plan with $40\%$ in bonds is not $40\%$ hedged. The hedge depends on the bonds
 > > - Under A the assets fall to $\$89{,}460{,}000$ and the funded ratio to $78.5\%$.
 > > - Under B the assets rise to $\$98{,}730{,}000$ and the funded ratio falls only to $86.6\%$.
 > > - Policy B still loses surplus because it hedges less than the whole liability, but it loses about a third as much.
+
+## A life insurer's investment policy
+
+An insurer has an investment policy too, and it starts from the insurance liabilities. The core principles of the International Association of Insurance Supervisors (IAIS) ask for an explicit policy that:
+
+- fits the insurer's [[Risk Appetite|risk appetite]] and limits
+- sets out the nature and extent of its investment activities, and how it meets the regulator's investment requirements
+- has procedures for complex or less transparent assets
+- states how much counterparty risk is accepted, where needed.
+
+The IAIS also expects assets to suit the **nature and duration of the liabilities**, in timing, amount and currency. The policy should look for excessive concentration by type of asset, rating, issuer, market, sector and area.
+
+| Restriction | Purpose at a life insurer |
+| --- | --- |
+| Limit on the difference in dollar duration between assets and liabilities | Interest rate risk |
+| Minimum rating, and a limit on lower-rated bonds | [[Credit Risk|Credit risk]] |
+| Limit for each issuer and sector | [[Concentration Risk|Concentration risk]] |
+| Minimum share in assets that can be sold quickly | Surrenders and collateral calls |
+| Derivatives for hedging only | Speculation and counterparty risk |
+
+A life insurer often keeps separate segments, each with its own targets. Annuities need long bonds that pay as the benefits fall due, and participating business can hold more equities, because its results are shared through dividends. In Canada, the directors must have a policy for managing each participating account, and the [[Appointed Actuary|appointed actuary]] reports to them on its fairness.
+
+Restrictions also have a cost. A limit can stop the insurer from buying the asset that would match its liabilities best.
+
+> [!example]- Does this annuity segment meet its investment policy? {Example}
+> The policy limits the difference in value between assets and liabilities, for a change of 1 percentage point in interest rates, to $\$10$ million. The assets are $\$2{,}000$ million with a duration of 11.2. The liabilities are $\$1{,}900$ million with a duration of 12.4.
+>
+> > [!answer]-
+> > - Assets change by $2{,}000(11.2)(0.01) = \$224.0$ million.
+> > - Liabilities change by $1{,}900(12.4)(0.01) = \$235.6$ million.
+> > - The difference is $\$11.6$ million, above the limit. A fall in rates would hurt the insurer.
+> > - The duration of the assets has to rise to at least $(235.6 - 10)/20 = 11.28$, for example by exchanging some medium-term bonds for long ones.
 
 ## Governance and monitoring
 

@@ -1,52 +1,45 @@
-// Which answers move a concept's level, and on which concepts
+// What an answer is worth to each concept it is tagged with
 // (docs/concept-learning-progression.md, "What an answer counts for").
 //
-// A question is tagged with every concept it touches — two to six of them, as
-// often as not — but it mainly tests one: the concept its `topic` names, else
-// its first link (4,339 of the bank's 4,426 questions list their topic first).
-// An answer moves that concept, and with it any tagged concept that fewer than
-// MIN_MAIN_QUESTIONS questions in the same bank mainly test: more than half of
-// the tagged concepts are never a question's main one, and crediting only main
-// concepts would leave them at New for good, or unable to reach Level 3 with so
-// few questions to answer. The other tagged concepts are left alone.
+// A level is a number of points (lib/mastery.ts). A question is tagged with
+// every concept it touches — two to six of them, as often as not — but it
+// mainly tests one: the concept its `topic` names, else its first link (4,339
+// of the bank's 4,426 questions list their topic first). A right answer gives a
+// full point to that concept, to any tagged concept that fewer than
+// MIN_MAIN_QUESTIONS questions in the same bank mainly test (more than half of
+// the tagged concepts are never a question's main one, and would otherwise
+// climb on half points alone), and to the concept the reader chose to practise
+// (`practisedConcepts`). Every other tagged concept gets half a point. An
+// answer that earned part of its question's marks gives that share of the
+// points, to the nearest half (`pointsEarned`). A miss is an answer that earned
+// no points, and counts only where a right answer would have given a full point.
 //
-// And an answer moves a level only on a question that is fresh for the
-// concept (`isFreshFor`): never answered, or last answered long enough ago for
-// the concept's level — a day at New, 3 days at Level 1, 7 at Level 2, 14 at
-// Level 3. Each is shorter than the time that level takes to fade, so one
-// question answered at growing gaps can carry a concept to Level 3, while the
-// same quiz taken again every day earns nothing: that is remembered, not
-// worked out.
+// When a question was last answered doesn't matter (2026-12-19): one level a
+// day and the points pace the ladder. The browser still keeps when each
+// question was last answered, for Today's draw to reach for older questions
+// first (lib/sessionDraw.ts).
 //
 // A question with lettered parts has a main concept per part as well
 // (lib/partCredit.ts): each part's main concept is mainly tested by the
-// question too, and is moved by that part's own answer (`creditedAnswers`).
+// question too, and earns its points by that part's own marks
+// (`conceptAnswers`).
 //
 // Nothing here is written into a question file — that would put every fact
-// check out of date (docs/verification.md, P4). The credited links are worked
-// out when the bank is parsed (`withCreditedLinks`) and carried on the
+// check out of date (docs/verification.md, P4). The full-credit links are
+// worked out when the bank is parsed (`withCreditedLinks`) and carried on the
 // question as `credited`.
 
-import type { MasteryState } from './mastery'
-import { keyedAnswerIsRight, questionCredit, type Question, type SelfGrade } from './parser'
+import { gradedParts, questionCredit, shareEarned, type GradedPart, type Question, type SelfGrade } from './parser'
 
-/**
- * Days since a question was last answered before an answer on it counts again,
- * by the concept's level. New and Forgotten need only another day. Each is
- * shorter than the level's decay window in lib/mastery.ts (7, 14 and 30 days).
- */
-export const FRESH_AFTER_DAYS: Readonly<Record<MasteryState, number>> = {
-  new: 0,
-  forgotten: 0,
-  level1: 3,
-  level2: 7,
-  level3: 14,
-}
-
-/** The longest window: how far back an answer can still make a question not fresh. */
+/** How long the browser keeps when a question was last answered. */
 export const FRESH_LOOKBACK_DAYS = 14
 
-/** A concept mainly tested by fewer questions than this is credited by every question tagged with it. */
+/** A right answer's worth to the concept it mainly tests, and to the practised concept. */
+export const FULL_CREDIT = 1
+/** A right answer's worth to any other concept the question is tagged with. */
+export const HALF_CREDIT = 0.5
+
+/** A concept mainly tested by fewer questions than this gets a full point from every question tagged with it. */
 export const MIN_MAIN_QUESTIONS = 5
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000
@@ -56,6 +49,7 @@ interface CreditSource {
   topic: string
   wiki_link: readonly string[]
   off_syllabus?: boolean
+  no_solution?: boolean
   credited?: readonly string[]
   partMains?: Readonly<Record<string, string>>
 }
@@ -87,13 +81,13 @@ export function mainConceptLinks(q: Pick<CreditSource, 'topic' | 'wiki_link' | '
 
 /**
  * Each bank's main concepts, by exam label: how many questions served from it
- * mainly test each concept. A question kept off the syllabus is never served,
- * so it counts for nothing.
+ * mainly test each concept. A question kept off the syllabus, or with no answer
+ * yet, is never served, so it counts for nothing.
  */
 export function mainConceptsByExam(questions: readonly CreditSource[]): Map<string, Map<string, number>> {
   const byExam = new Map<string, Map<string, number>>()
   for (const q of questions) {
-    if (q.off_syllabus) continue
+    if (q.off_syllabus || q.no_solution) continue
     const mains = mainConceptLinks(q)
     if (mains.length === 0) continue
     let counts = byExam.get(q.exam)
@@ -107,8 +101,9 @@ export function mainConceptsByExam(questions: readonly CreditSource[]): Map<stri
 }
 
 /**
- * The links an answer on `q` credits: its main concept, and every other tagged
- * concept that fewer than MIN_MAIN_QUESTIONS questions in its bank mainly test.
+ * The links a right answer on `q` gives a full point: its main concept, each
+ * lettered part's, and every other tagged concept that fewer than MIN_MAIN_QUESTIONS questions in
+ * its bank mainly test.
  * In the question's own order, each concept once.
  */
 export function creditedLinksFor(q: CreditSource, mainByExam: ReadonlyMap<string, ReadonlyMap<string, number>>): string[] {
@@ -135,7 +130,7 @@ export function withCreditedLinks<T extends CreditSource>(questions: readonly T[
 }
 
 /**
- * The links an answer on `q` credits. A question made outside the parsed bank
+ * The links a right answer on `q` gives a full point. A question made outside the parsed bank
  * (a Tutor part, a session saved before this rule) carries no `credited`, and
  * credits what it is tagged with: the Tutor already tags a part with only the
  * part's own concepts.
@@ -144,70 +139,103 @@ export function creditedLinks(q: Pick<CreditSource, 'wiki_link' | 'credited'>): 
   return q.credited ?? q.wiki_link
 }
 
-/**
- * What an answer on `q` says about each concept it moves: right or wrong, per
- * credited link, in `creditedLinks` order. A concept a lettered part mainly
- * tests is right when every graded part that mainly tests it got full credit
- * (an override of Full, or the keyed answer), and wrong when one of them
- * didn't; a written part not yet graded says nothing. Any other concept, or
- * one whose parts are all ungraded, takes the whole question's result: full
- * credit or not.
- */
-export function creditedAnswers(
-  q: Question,
-  chosen: string,
-  manualGrades: Record<string, SelfGrade> = {},
-): { link: string; isCorrect: boolean }[] {
-  const whole = questionCredit(q, chosen, manualGrades) >= 1
-  const links = creditedLinks(q)
-  const byPart = q.partMains
-  if (!byPart || q.type !== 'multi-part') return links.map(link => ({ link, isCorrect: whole }))
-  let chosenParts: Record<string, string> = {}
-  try {
-    chosenParts = JSON.parse(chosen) as Record<string, string>
-  } catch { /* nothing chosen reads as no part right */ }
-  const results = new Map<string, boolean[]>()
-  for (const part of q.parts ?? []) {
-    const main = byPart[part.label]
-    if (!main) continue
-    const override = manualGrades[`${q.id}__${part.label}`]
-    const right = override !== undefined
-      ? override === 'correct'
-      : part.answer === ''
-        ? null
-        : keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '')
-    if (right === null) continue
-    const key = linkKey(main)
-    results.set(key, [...(results.get(key) ?? []), right])
-  }
-  return links.map(link => {
-    const own = results.get(linkKey(link))
-    return { link, isCorrect: own && own.length > 0 ? own.every(Boolean) : whole }
-  })
-}
-
-/** The reader's own calendar day, as the mastery ladder counts days (lib/streak's localDayKey). */
-function localDay(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
-}
-
-/**
- * Whether an answer at `at`, on a question last answered at `lastAnsweredAt`,
- * moves a concept at `state`: the question was never answered, or last answered
- * on an earlier day and at least FRESH_AFTER_DAYS[state] days ago.
- */
-export function isFreshFor(state: MasteryState, lastAnsweredAt: string | null | undefined, at: Date): boolean {
-  if (!lastAnsweredAt) return true
-  const then = new Date(lastAnsweredAt)
-  if (Number.isNaN(then.getTime())) return true
-  if (localDay(then) === localDay(at)) return false
-  return at.getTime() - then.getTime() >= FRESH_AFTER_DAYS[state] * MS_PER_DAY
-}
-
 /** Whether an answer is old enough that it is fresh at every level: what the records keep. */
 function pastLookback(lastAnsweredAt: string, at: Date): boolean {
   const then = new Date(lastAnsweredAt).getTime()
   return Number.isNaN(then) || at.getTime() - then >= FRESH_LOOKBACK_DAYS * MS_PER_DAY
+}
+
+/** The query parameter naming the concept a quiz practises: `/quiz?…&practise=Bayes+Theorem`. */
+export const PRACTISE_PARAM = 'practise'
+
+/**
+ * The concepts a quiz was started to practise, lower-cased, from its address:
+ * every `practise=`, and a quiz on one concept (`concept=`). Each gets a full
+ * point from every question it is tagged on.
+ */
+export function practisedConcepts(search: string): Set<string> {
+  const out = new Set<string>()
+  try {
+    const params = new URLSearchParams(search)
+    for (const name of [...params.getAll(PRACTISE_PARAM), ...params.getAll('concept')]) {
+      const key = linkKey(name)
+      if (key) out.add(key)
+    }
+  } catch {
+    // An address that doesn't parse practises nothing in particular.
+  }
+  return out
+}
+
+/** `&practise=…` for each of `concepts`, to append to a quiz's address. */
+export function practiseQuery(concepts: Iterable<string>): string {
+  return [...concepts].map(c => `&${PRACTISE_PARAM}=${encodeURIComponent(c)}`).join('')
+}
+
+/**
+ * What a right answer on `q` is worth to each concept it is tagged with, in
+ * the question's order, each concept once: FULL_CREDIT for the credited links
+ * (`creditedLinks`) and the practised concepts, HALF_CREDIT for the rest.
+ */
+export function conceptCredits(
+  q: Pick<CreditSource, 'wiki_link' | 'credited'>,
+  practised: ReadonlySet<string> = new Set(),
+): { link: string; credit: number }[] {
+  const full = new Set(creditedLinks(q).map(linkKey))
+  const seen = new Set<string>()
+  const out: { link: string; credit: number }[] = []
+  for (const link of q.wiki_link) {
+    const key = linkKey(link)
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    out.push({ link, credit: full.has(key) || practised.has(key) ? FULL_CREDIT : HALF_CREDIT })
+  }
+  // A question made outside the bank can credit a link it isn't tagged with.
+  for (const link of creditedLinks(q)) {
+    const key = linkKey(link)
+    if (key && !seen.has(key)) { seen.add(key); out.push({ link, credit: FULL_CREDIT }) }
+  }
+  return out
+}
+
+/**
+ * What an answer gives a concept worth `credit`, when it earned `score` (0 to
+ * 1, `questionCredit`) of its question's marks: the same share of the credit,
+ * to the nearest half point. 7 of 8 marks give the main concept a whole point,
+ * 4 of 8 give it half, and 1 of 8 gives nothing.
+ */
+export function pointsEarned(credit: number, score: number): number {
+  const share = credit * Math.max(0, Math.min(1, score))
+  // The epsilon keeps a sum of part weights that lands a hair under a half (0.7499…) on it.
+  return Math.min(credit, Math.floor(share * 2 + 0.5 + 1e-9) / 2)
+}
+
+/**
+ * What an answer on `q` gives each concept it is tagged with: what a right
+ * answer is worth to it (`conceptCredits`), and the share of the marks it
+ * earned there. A concept some lettered part mainly tests is marked on those
+ * parts alone, by their points; a written part not yet graded says nothing.
+ * Any other concept, or one whose parts are all ungraded, takes the whole
+ * question's share.
+ */
+export function conceptAnswers(
+  q: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade> = {},
+  practised: ReadonlySet<string> = new Set(),
+): { link: string; credit: number; score: number }[] {
+  const whole = questionCredit(q, chosen, manualGrades)
+  const own = new Map<string, GradedPart[]>()
+  if (q.partMains) {
+    for (const part of gradedParts(q, chosen, manualGrades)) {
+      const key = linkKey(q.partMains[part.label] ?? '')
+      if (key) own.set(key, [...(own.get(key) ?? []), part])
+    }
+  }
+  return conceptCredits(q, practised).map(({ link, credit }) => {
+    const parts = own.get(linkKey(link))
+    return { link, credit, score: parts ? shareEarned(parts) : whole }
+  })
 }
 
 // ── When each question was last answered, as this browser saw it ───────────
@@ -265,4 +293,44 @@ export function laterAnswer(a: string | undefined, b: string | undefined): strin
   if (!a) return b
   if (!b) return a
   return a > b ? a : b
+}
+
+/**
+ * What a right answer on `q` gives each of `concepts` (concept names, any
+ * case), for a list of questions shown for those concepts: a concept's
+ * practice, a search filtered to it, its Learning Progress. A concept the
+ * question isn't tagged with is left out, since an answer gives it nothing.
+ */
+export function pointsForConcepts(
+  q: Pick<CreditSource, 'wiki_link' | 'credited' | 'no_solution'>,
+  concepts: Iterable<string>,
+  practised: ReadonlySet<string> = new Set(),
+): { concept: string; credit: number }[] {
+  if (q.no_solution) return []
+  const byKey = new Map(conceptCredits(q, practised).map(c => [linkKey(c.link), c.credit]))
+  const out: { concept: string; credit: number }[] = []
+  const seen = new Set<string>()
+  for (const concept of concepts) {
+    const key = linkKey(concept)
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    const credit = byKey.get(key)
+    if (credit !== undefined) out.push({ concept, credit })
+  }
+  return out
+}
+
+/** The concepts a quiz started from a list filtered on `concepts` practises, as `practisedConcepts` reads them. */
+export function practisedSet(concepts: Iterable<string>): Set<string> {
+  return new Set([...concepts].map(linkKey).filter(Boolean))
+}
+
+/** "+1 pt" for a full point, "+½ pt" for half. */
+export function creditShort(credit: number): string {
+  return credit >= FULL_CREDIT ? '+1 pt' : '+½ pt'
+}
+
+/** "1 point" or "half a point", for a screen reader and a title. */
+export function creditWords(credit: number): string {
+  return credit >= FULL_CREDIT ? '1 point' : 'half a point'
 }

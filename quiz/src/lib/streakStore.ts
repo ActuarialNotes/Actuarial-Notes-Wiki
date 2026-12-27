@@ -9,6 +9,7 @@ import {
   effectiveStreak,
   emptyStreak,
   localDayKey,
+  missedDays,
   recordActivity,
   repairStreak,
   type StreakState,
@@ -31,6 +32,9 @@ export const STREAK_CELEBRATION_EVENT = 'actuarial_streak_celebration'
 
 const LOCAL_KEY = 'actuarial_streak_state'
 const CELEBRATION_KEY = 'actuarial_streak_celebration'
+const FROZEN_DAYS_KEY = 'actuarial_streak_frozen_days'
+/** How many frozen days are kept: the popup draws one week. */
+const FROZEN_DAYS_MAX = 14
 
 /** Resolve the user's IANA timezone, falling back to UTC when unavailable. */
 export function resolveTimeZone(): string {
@@ -99,6 +103,25 @@ function writeStreakCelebration(c: StreakCelebration): void {
   }
 }
 
+/** The days a freeze kept the streak over, as this browser saw them spent. */
+export function readFrozenDays(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(FROZEN_DAYS_KEY) ?? '[]')
+    return Array.isArray(parsed) ? parsed.filter((d): d is string => typeof d === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function noteFrozenDays(days: string[]): void {
+  try {
+    const kept = [...new Set([...readFrozenDays(), ...days])].sort().slice(-FROZEN_DAYS_MAX)
+    localStorage.setItem(FROZEN_DAYS_KEY, JSON.stringify(kept))
+  } catch {
+    /* quota exceeded */
+  }
+}
+
 /**
  * Mark today's celebration as shown (increased → false) once the overlay has
  * run it, so returning to /review doesn't replay the flame. Keeps the day marker
@@ -121,6 +144,7 @@ function settleStreak(before: StreakState, after: StreakState, today: string): v
   const streak = effectiveStreak(after, today)
   const increased = streak > effectiveStreak(before, today)
   const froze = after.freezes < before.freezes
+  if (froze && before.lastActiveDay) noteFrozenDays(missedDays(before.lastActiveDay, today))
   writeStreakCelebration({ day: today, streak, increased, ...(froze ? { froze } : {}) })
   trackGrowth(before, after)
   dispatchStreakUpdated()

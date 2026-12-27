@@ -48,7 +48,7 @@ IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf")
 
 # The app's link regex (wikiParser.extractWikiLinks / wikiMarkdown.rewriteWikilinks),
 # with the embed marker captured so embeds can be told apart.
-LINK_RE = re.compile(r"(!?)\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+LINK_RE = re.compile(r"(!?)\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]")
 
 
 @dataclass(frozen=True)

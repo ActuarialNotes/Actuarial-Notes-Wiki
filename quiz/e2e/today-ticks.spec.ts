@@ -87,7 +87,7 @@ test('the session newly done is celebrated once: confetti, a popup, and no check
   }, USER_ID)
 
   await page.reload()
-  const popup = page.getByRole('dialog', { name: "Today's session is done" })
+  const popup = page.getByRole('dialog', { name: "You finished today's session" })
   await expect(popup).toBeVisible({ timeout: 30_000 })
   await expect(page.locator('.today-confetti').first()).toBeAttached()
   await expect(card.getByRole('img', { name: "Today's session is done" })).toHaveCount(0)
@@ -98,5 +98,5 @@ test('the session newly done is celebrated once: confetti, a popup, and no check
   await page.reload()
   await expect(card).toBeVisible({ timeout: 30_000 })
   await page.waitForTimeout(2_500)
-  await expect(page.getByRole('dialog', { name: "Today's session is done" })).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: "You finished today's session" })).toHaveCount(0)
 })

@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:96b3d0c0ad4a1b51b9b4ac5fb60e9e632ccdb3f68774f78448744dc7f5a7cdd1
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:2cf5b068c4399110a4e101826be28a5f28bf0287dc49e06499f2c90090b9b1df
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶31, ¶35 (PDF pp.37-38); SSAP No. 62R ¶30, ¶40, ¶49, ¶76 (PDF pp.441, 444, 446, 450), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), pp.56-58 (Capital and Surplus Account), p.62 (ceding commission treated as revenue), pp.121-122, pp.302-306, sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
-    - "IFRS 17 Insurance Contracts as adopted by Commission Regulation (EU) 2021/2036 (OJ L 416, 23.11.2021), ¶78, ¶80, ¶82-83, ¶86 (PDF pp.18-19), sha256:c3fd00c0bff726d1886fffc0404815217cba23a84d155d681cfbf9fa631ec315 — https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2036"
+    - "IFRS 17 Insurance Contracts as adopted by Commission Regulation (EU) 2021/2036, paragraphs 44, 78, 80, 82-83, 86, 101 and 104, sha256:c3fd00c0bff726d1886fffc0404815217cba23a84d155d681cfbf9fa631ec315 — https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021R2036"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Financial Statements.md
@@ -74,6 +74,29 @@ Under IFRS 17, revenue is [[Insurance Revenue|insurance revenue]], not written o
 > > - The insurance service result is $500 - 360 - 80 - 3 = 57$.
 > > - Netted, as before IFRS 17, net earned premium is $400$, net claims $288$ and net expenses $80 - 25 = 55$, so the underwriting result is $400 - 288 - 55 = 57$.
 > > - The profit is the same $\$57$ million, but IFRS 17 keeps revenue at the gross $\$500$ million and shows reinsurance as one $\$3$ million net cost, so ratios built on the two presentations cannot be compared.
+
+## A life insurer's statements under IFRS 17
+
+A life insurer's income statement shows where the year's profit came from. [[IFRS 17]] keeps insurance apart from investment (paragraph 80):
+
+| Line | What it holds |
+| :--- | :--- |
+| [[Insurance Service Result]] | Insurance revenue less claims and other insurance service expenses, with the net cost of reinsurance held shown apart. The [[Contractual Service Margin|contractual service margin]] (CSM) released in the year is part of revenue |
+| Net investment result | Investment income less insurance finance expenses, which are the effect of interest and of changes in financial assumptions on the liabilities |
+| Other expenses | Costs that don't relate directly to insurance contracts |
+
+The CSM not yet earned is part of the insurance contract liabilities on the balance sheet, so it is outside equity. The notes reconcile it from the start of the year to the end. They show the CSM from new contracts, interest, changes in estimates and the amount released.
+
+Profit alone gives an incomplete picture. A worse estimate of future claims usually lowers the CSM in the notes and leaves this year's profit almost as it was. Profit in later years will be lower.
+
+> [!example]- What do the income statement and the notes say about this life insurer's year? {Example}
+> In $\$$ millions, an insurer reports insurance revenue of 640, insurance service expenses of 500 and a net cost of reinsurance of 20. Investment income is 310, insurance finance expenses are 280 and other expenses are 60. The CSM is 800 at the start of the year and 790 at the end. Ignore tax.
+>
+> > [!answer]-
+> > - The insurance service result is $640 - 500 - 20 = 120$.
+> > - The net investment result is $310 - 280 = 30$.
+> > - Profit is $120 + 30 - 60 = 90$, and it goes to equity.
+> > - The CSM fell by 10, so the insurer has a little less unearned profit for later years than when the year began.
 
 > [!trap] Running surplus changes through net income
 > Under SAP, the changes in nonadmitted assets and in the provision for reinsurance go directly to surplus, not through net income. Adding them to statutory net income misstates it.

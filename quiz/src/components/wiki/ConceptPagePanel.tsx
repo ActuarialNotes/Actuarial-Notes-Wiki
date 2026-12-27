@@ -2,6 +2,8 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Headphones, Loader2, X } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { readerRef } from '@/lib/readerRef'
+import { installWikiBundle } from '@/lib/wikiBundle'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
 import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
@@ -17,6 +19,7 @@ import { listenCarriesOver, setListenReading } from '@/hooks/useListenCarry'
 import { ImageGalleryModal } from '@/components/wiki/ImageGalleryModal'
 import { ConceptImageBanner } from '@/components/wiki/ConceptImageBanner'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
+import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
 
 // The Assumptions Bank's card for a resource page (docs/assumptions-bank.md),
@@ -61,6 +64,8 @@ export interface ConceptPagePanelProps {
   focusMode: boolean
   /** Called when a link on this page is followed, to stack the target on top. */
   onOpenLink: (ref: WikiEntryRef) => void
+  /** The page is a reading that was linked as a concept: `ref` is what to open. */
+  onResolved: (ref: WikiEntryRef) => void
   /**
    * Called when a document this page offers is opened (a resource card's Read
    * PDF), to stack it on top the same way — rather than covering the popup with
@@ -94,6 +99,7 @@ export function ConceptPagePanel({
   entry,
   focusMode,
   onOpenLink,
+  onResolved,
   onOpenPdf,
   onClose,
   trailing,
@@ -120,8 +126,19 @@ export function ConceptPagePanel({
     let cancelled = false
     setStatus('loading')
     fetchWikiFile(entryRefToRepoPath(entry))
+      .catch(async (error: unknown) => {
+        // Not where the link said, or GitHub is out of reach: the app's own
+        // copy of the vault knows every page and where it lives.
+        const { default: bundle } = await import('virtual:wiki-content')
+        installWikiBundle(bundle)
+        const ref = readerRef(entry)
+        if (ref.kind === entry.kind) return fetchWikiFile(entryRefToRepoPath(entry))
+        if (cancelled) throw error
+        onResolved(ref)
+        return null
+      })
       .then(raw => {
-        if (cancelled) return
+        if (cancelled || raw === null) return
         // A resource page's first embed is its cover, and the cover is already
         // the jacket on the metadata card — it is not one of the page's
         // figures. Reading the images off the same cover-stripped markdown the
@@ -286,6 +303,7 @@ export function ConceptPagePanel({
                   {listenView ? 'Stop listening' : 'Listen'}
                 </MoreRow>
                 {pastPapers.row(close)}
+                {entry.kind === 'concept' && <SpotlightRows />}
               </>
             )}
           />
@@ -352,7 +370,7 @@ export function ConceptPagePanel({
         // steps through all of them. See lib/mathFocus.ts.
         data-math-scope=""
         data-fact-check-page={sourcePath}
-        className={`flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
+        className={`calculator-host flex-1 min-h-0 w-full overflow-y-scroll overscroll-contain px-4 sm:px-6 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] ${focusMode ? 'max-w-4xl mx-auto' : ''} ${listenView ? 'pt-0' : 'pt-4'}`}
       >
         {status === 'loading' && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -366,7 +384,7 @@ export function ConceptPagePanel({
         )}
         {content !== null && (
           listenView ? (
-            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} />
+            <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} spotlight={entry.kind === 'concept'} />
           ) : (
             <>
               {/* The concept's figure leads the page — see ConceptImageBanner. */}
@@ -410,6 +428,8 @@ export function ConceptPagePanel({
                   return true
                 }}
                 factCheckMarks={factCheck.marks}
+                spotlight={entry.kind === 'concept'}
+                spotlightScroll={bodyRef}
               />
             </>
           )

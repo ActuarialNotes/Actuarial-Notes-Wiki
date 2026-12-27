@@ -102,6 +102,19 @@ test.describe('data sources', () => {
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
+  test('browses by publisher: each logo tile opens its publisher, and a filter carries over', async ({ page }) => {
+    await page.goto('/data-sources?need=trend&region=Ontario')
+    const shelf = page.getByTestId('catalogue-publishers')
+    await expect(shelf).toBeVisible()
+    await shelf.getByTestId('catalogue-publisher-fsra').click()
+    await expect(page).toHaveURL(/\/data-sources\/fsra\?.*need=trend/)
+    await expect(page.getByTestId('publisher-header')).toContainText('Financial Services Regulatory Authority of Ontario')
+    // A publisher's own page has no shelf: it is already narrowed to one.
+    await expect(page.getByTestId('catalogue-publishers')).toHaveCount(0)
+    await page.goBack()
+    await expect(page).toHaveURL(/\/data-sources\?/)
+  })
+
   test('opens an item in a sheet on a narrow screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/data-sources?need=expenses')

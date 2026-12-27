@@ -89,21 +89,21 @@ describe('countdownExams', () => {
 
 describe('countdownSubject', () => {
   it('names one exam', () => {
-    expect(countdownSubject([{ label: 'Exam FM', daysLeft: 52 }])).toBe('Exam FM is 52 days away')
-    expect(countdownSubject([{ label: 'Exam FM', daysLeft: 1 }])).toBe('Exam FM is 1 day away')
+    expect(countdownSubject([{ label: 'Exam FM', daysLeft: 52 }])).toBe('You have 52 days until Exam FM')
+    expect(countdownSubject([{ label: 'Exam FM', daysLeft: 1 }])).toBe('You have 1 day until Exam FM')
   })
   it('joins exams on the same day', () => {
     expect(countdownSubject([
       { label: 'Exam MAS-I', daysLeft: 44 },
       { label: 'Exam MAS-II', daysLeft: 44 },
-    ])).toBe('Exam MAS-I and Exam MAS-II are 44 days away')
+    ])).toBe('You have 44 days until Exam MAS-I and Exam MAS-II')
   })
   it('leads with the nearest of exams on different days', () => {
     expect(countdownSubject([
       { label: 'Exam P', daysLeft: 38 },
       { label: 'Exam MAS-I', daysLeft: 44 },
       { label: 'Exam MAS-II', daysLeft: 44 },
-    ])).toBe('Exam P is 38 days away, and 2 more exams')
+    ])).toBe('You have 38 days until Exam P, with 2 more exams coming up')
   })
   it('is empty for no exams', () => {
     expect(countdownSubject([])).toBe('')

@@ -1,0 +1,62 @@
+{
+ "q1c": {
+  "source_sha256": "d322ad111ec91843829e61bc97f6892f28d96f811e93c86cb66d6120ef3cedc5",
+  "reviewed": false,
+  "en": "**(i)** An entity must recognize termination benefits as soon as it: Can no longer withdraw the offer for the termination benefits accepted by the employee, the entity must recognize them as soon as the offer becomes irrevocable, that is:\n\nOn acceptance by the employee,\n\nOr when a restriction preventing the withdrawal of the offer takes effect\n\n**(ii)** No solutions deemed sufficient were available."
+ },
+ "q2d": {
+  "source_sha256": "3897bf7c6b76f5f39cd8d3c2653c9edf9095437ddeb7c36847e3ad3029a0bf8a",
+  "reviewed": false,
+  "en": "The prudence principle: The prudent person rules (PPR) aim to limit the risk that participants hold risky assets in their defined contribution account. For defined contribution plans, this translates into the obligation for plan sponsors to offer a diversified range of investment options, thereby allowing participants to invest according to their risk profile and to diversify their investments. The PPR also apply to the plan's default option, which must be designed so that participants' investments reflect their risk profile and incorporate adequate diversification.\n\nThe prudent delegation principle: This principle is that sponsors prudently choose the third party that will have to carry out this responsibility. In addition, the plan administrator will have to monitor this third party on an ongoing basis"
+ },
+ "q3a": {
+  "source_sha256": "47a024f5f676e5e3e5e4e5ed96cf6ef670086a26a61d889e49b79f63971dc0f6",
+  "reviewed": false,
+  "en": "**(i)** 1 / n heuristic model: Means that an average participant chooses their allocation to each of the asset classes offered by dividing by the number of choices (n). For example, if the plan offers 6 different investment choices, the participant will choose to allocate their investments equally among the 6 classes. This approach is not necessarily appropriate, because it does not take into account any factor that could change participants' risk tolerance and investment objectives.\n\n**(ii)** 100 - age model: Means that a participant will allocate 100 - their age % to the equity class. For example, a participant aged 45 will allocate 100 - 45 = 55 % of their investments to equities. This approach is more appropriate, because it takes into account the fact that younger investors should invest more of their investments in riskier asset classes."
+ },
+ "q3b": {
+  "source_sha256": "d377ad407c4f140319c8763fc81494db5a1a8ecde3e5893ec68328acfab8b5de",
+  "reviewed": false,
+  "en": "**(i)** (1) Financial literacy: Fairly sensitive. A participant who has more financial knowledge will be more inclined to invest a larger allocation in equities than a participant who has less knowledge, because the participant who has less knowledge may think that equities are too risky for their profile.\n\n(2) Income and wealth level: Fairly sensitive. The higher the income, the higher the allocation to equities will be.\n\n(3) Investment time horizon: Very sensitive. Participants who have a longer-term horizon will invest more in equities. For example, a participant who will need their money soon because they are thinking of retiring shortly will want to take less risk in their investments than a participant who knows that they will not need this money for a long time.\n\n(4) Moderately sensitive. If the participant also has access to a DB plan: A participant who also has access to a DB plan will be able to invest in a riskier way in their DC plan since they know that they already have guaranteed income with their DB plan.\n\n**(ii)** No solutions deemed sufficient were available."
+ },
+ "q3e": {
+  "source_sha256": "f2cba530609421a2aaded1e0419e4c837f07bce84826d1ee5742e0b5dd978c3a",
+  "reviewed": false,
+  "en": "Shortfall for 2M\\$: \\$172,433.50\n\n(Amount needed at age 65. It must therefore be discounted to today's date)\n\nAmount to invest today in the bond fund:\n\n\\$36,944.64"
+ },
+ "q6a": {
+  "source_sha256": "731308b3ab5e5b2f8d737ecdb04d28825354e08c5961ded51f9b97c58fdcab1f",
+  "reviewed": false,
+  "en": "**(i)** Standardizes the work of all actuaries and makes it more consistent. This makes it possible to compare results with each other properly\n\nStrengthens public confidence, because all actuaries do their work according to the same rules. So they should be in line with the regulations\n\n**(ii)** Two Disadvantages:\n\nReduces flexibility: Could place binding rules that limit certain opportunities\n\nRisk of conflict with other regulations: There is potential that the codes could conflict with international standards"
+ },
+ "q8b": {
+  "source_sha256": "2f3a80af7d2479346490643f5ad66138cbff0ebcb79763bbe106ec0160fc2ff5",
+  "reviewed": false,
+  "en": "Two characteristics: a person who wants an annuity that varies each year and who has a good risk tolerance (they don't mind their annuity decreasing compared with the previous year) AND a person who does not have access to a plan with a guaranteed life annuity (that is, a DB plan)."
+ },
+ "q9a": {
+  "source_sha256": "9c8f0f68f056fa9ca09f120448366077095ff086187bb74a87dad22b4b2ae2e8",
+  "reviewed": false,
+  "en": "Service cost: This is the cost associated with the benefits attributed to the specific year for which the financial statements are being prepared. It is the actuarial present value of the benefits related to the services rendered by employees during that period, calculated at the closing date of the period\n\nInterest cost: The interest cost component represents the amount by which the projected benefit obligation (Projected Benefit Obligation, or PBO) is expected to increase during the year because of interest. It generally corresponds to the discount rate multiplied by the PBO at the beginning of the year, adjusted to reflect interest on the benefits paid during the year\n\nExpected Return on Plan Assets: The expected return is based on the expected long-term rate of return on the plan assets and on the market-related value of those assets. It corresponds to the anticipated increase in the fair value of the assets during the year, except for the portion resulting from the excess of contributions over benefits paid. The expected return on plan assets is a negative component of the pension expense, which must be subtracted from the positive elements of the net periodic pension cost\n\nAmortization of Net Prior Service Cost: A new pension plan often grants benefits based on years of service before its effective date, which creates a projected benefit obligation as of that date. Plan amendments frequently increase this obligation, which is called prior service cost\n\nGain or Loss to the Extent Recognized: This component of the pension expense corresponds to the amortization of the net gains or losses accumulated over the years"
+ },
+ "q9d": {
+  "source_sha256": "e5d8f7ffbd0ba05efcb1eee19f068097c7b3946f59831402cbb2d5d5f3a06f7c",
+  "reviewed": false,
+  "en": "The NPPC will increase, because the return is lower. More unrecognized G/L at the end of the year"
+ },
+ "q10c": {
+  "source_sha256": "bcbb8b07d889a09c28afac524750a67cfe73fa58ce1a8ab8f791ed322d132685",
+  "reviewed": false,
+  "en": "Two disadvantages\n\nSensitivity of the liability to the UFR and to the slope imposed. Also, this method can over- or underestimate the liability if the long-term equilibrium differs from the UFR."
+ },
+ "q10d": {
+  "source_sha256": "5615dcaab31b3e87de04ec354076365267bcd67fd670732ecc95c412654f80f0",
+  "reviewed": false,
+  "en": "**(i)** IAS 19: rates derived from AA corporate yields in a deep market, if there is a lack of depth, we extrapolate.\n\nCIA: like IAS 19 with the AA market, but LLP + extrapolation if it lacks depth\n\n**(ii)** IAS 19: no UFR\n\nCIA: UFR\n\n**(iii)** No solutions deemed sufficient were available.\n\n**(iv)** No solutions deemed sufficient were available."
+ },
+ "q6b": {
+  "source_sha256": "7750da2a06548bbc905ec4936d7b4279101a3568aae6d4c620d15828da4eb837",
+  "reviewed": false,
+  "en": "**(i)** For financial reporting purposes, the actuary should use methods and assumptions for the value of assets and pension benefit obligations that are appropriate to the basis of financial reporting in the employer's or pension plan's financial statements, as applicable, and that are consistent with the terms of an appropriate engagement and the circumstances affecting the work. The actuary should reflect the specified terms of engagements and use assumptions and methods that are specified by the preparers of the financial statements.\n\nThe assumptions that the actuary uses would be best estimate assumptions, unless otherwise specified in the relevant financial reporting standards or as otherwise selected by the preparers of the financial statements. Assumptions should strictly be best estimate and any variance from this is not allowed unless specified.\n\n**(ii)** are a reliable substitute for the risk-free rate, reflecting the time value of money, while being liquid and stable enough to estimate the cost of the obligations. This rate is important because it is used to determine the plans' accounting liability. These liabilities will be presented in the balance sheet and the financial statements. It can also be used as a comparable\n\n**(iii)** Need to set or recommend the salary increase assumption, the mortality assumption, the inflation assumption, and the retirement assumption. Usually the salary increase assumption and the inflation assumption are set by the actuary based on best estimate. The retirement assumption can be set but is usually based on plan experience. Finally the mortality assumption is usually prescribed but can be set if plan experience is credible (large enough)\n\n**(iv)** a statement of compliance and a statement about the assumptions."
+ }
+}

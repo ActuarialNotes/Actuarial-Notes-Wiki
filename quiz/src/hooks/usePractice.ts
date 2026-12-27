@@ -1,36 +1,45 @@
 // What a Practice button needs (lib/practiceLaunch.ts): how many questions its
 // pool holds, and the reader's own quiz settings for the launch.
 //
-// The question bank is its own chunk and megabytes, so it is fetched here, on
-// the page that shows a count, and parsed once for every button after it.
+// A concept's count comes from the build's index; a surface that needs the
+// questions themselves names the exam they are for and gets that exam's bank.
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { filterQuestions, type Question, type QuestionFilter } from '@/lib/parser'
 import type { LaunchSettings } from '@/lib/quizBuilder'
 import { loadConceptLinks } from '@/lib/quizConceptLinks'
 import { loadTimed } from '@/lib/quizTiming'
 import { loadRevealMode } from '@/lib/revealMode'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadConceptQuestionCount, loadQuestions } from '@/lib/parsedQuestions'
+import type { QuestionScope } from '@/lib/questionIndex'
 
-/** The parsed bank, or null until it has loaded. Pass false to leave it unfetched. */
-export function useQuestionBank(enabled = true): Question[] | null {
-  const [questions, setQuestions] = useState<Question[] | null>(null)
+/** The questions of the banks a scope needs, or null until they have loaded. Pass null to fetch nothing. */
+export function useQuestionBank(scope: QuestionScope | null): Question[] | null {
+  const key = scope ? JSON.stringify(scope) : null
+  const [bank, setBank] = useState<{ key: string; questions: Question[] } | null>(null)
   useEffect(() => {
-    if (!enabled) return
+    if (key === null) return
     let cancelled = false
-    loadParsedQuestions().then(q => { if (!cancelled) setQuestions(q) }).catch(() => {})
+    loadQuestions(JSON.parse(key) as QuestionScope)
+      .then(questions => { if (!cancelled) setBank({ key, questions }) })
+      .catch(() => {})
     return () => { cancelled = true }
-  }, [enabled])
-  return questions
+  }, [key])
+  return key !== null && bank?.key === key ? bank.questions : null
 }
 
-/** How many questions a quiz on this concept can draw; null until the bank has loaded. */
+/** How many questions a quiz on this concept can draw; null until it is known. */
 export function useConceptQuestionCount(concept: string | null): number | null {
-  const questions = useQuestionBank(concept !== null)
-  return useMemo(
-    () => (questions && concept ? filterQuestions(questions, { concept }).length : null),
-    [questions, concept],
-  )
+  const [found, setFound] = useState<{ concept: string; count: number } | null>(null)
+  useEffect(() => {
+    if (concept === null) return
+    let cancelled = false
+    loadConceptQuestionCount(concept)
+      .then(count => { if (!cancelled) setFound({ concept, count }) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [concept])
+  return concept !== null && found?.concept === concept ? found.count : null
 }
 
 /** How many questions a filter leaves, over a bank already loaded. */

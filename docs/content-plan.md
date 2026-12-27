@@ -3,29 +3,30 @@
 _Measured **2026-12-13** against `main` @ `dddbd229` with the commands in §7 · Re-measure at every
 roadmap review_
 
-> **Now: Phase R, the recovery (§4).** No exam is `ready`. On 2026-12-07 `publication_readiness.py`
-> found all twelve ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9)
-> failing G4 and G8, and the maintainer moved them back to `beta`. The concept pages rewritten in
-> the short shape since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4),
-> and the sentences the answerability records quote were reworded off the pages. Nothing in CI
-> said so, because `--hold` guards only the structural gates (§1.1).
+> **Now: Phase R, the recovery (§4),** confirmed by the maintainer on 2026-12-26 (D55). Phase B
+> is done: 40 exams left development, and the 25 still in it are the ones §4 says stay there.
 >
-> What stands between those twelve and `ready` again, measured today (§2):
+> On 2026-12-07 all twelve ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7
+> and 9) failed G4 and G8 and went back to `beta`. The concept pages rewritten in the short shape
+> since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4), and the sentences
+> the answerability records quote were reworded off the pages. **Exam P** is ready again since
+> 2026-12-19 and **Exam FM** since 2026-12-26 (step 3), both 8 / 8.
 >
-> - **G4: 703 concept pages to fact check again**, counted once across the twelve: 702 `stale`,
->   1 `in_review`. Most rewrites kept their facts and changed their wording and layout.
-> - **G8: 2,068 answerability items whose quote is gone**, after `answerability_lib.py relocate`
->   re-found 468 of 2,536 on 13 Dec (§2.2). Of the rest, 1,281 have a close passage to review and
->   787 have nothing close on the page. Also open: 153 items out of reach, 32 questions reworded since
->   their check, 20 never checked.
-> - **G6** fails on P, FAM, MAS-II and Exams 5, 7 and 9 (1 to 3 concepts each). It counts lead
->   sentences' links since 2026-12-07 (§1).
-> - **G7**: MAS-I has 17 served questions unverified or stale, MAS-II 10 (`masii-an-026`–`035`),
->   Exam 5 3.
+> What stands between the other ten and `ready`, measured 2026-12-26 (§2's tables are from 13 Dec):
 >
-> **Exam FM is nearest:** it fails only G4, on one page (*Call Premium*, `in_review`, and changed
-> since its log was last synced). The rules of the Oct campaigns still hold (§1.2), and one more is
-> added: a page edit re-finds its quotes in the same PR (rule 13).
+> - **G4: 624 concept pages to fact check again**, counted once across the ten: 622 `stale`, 2
+>   `unverified`.
+> - **G8: 1,683 answerability items whose quote is gone**: 1,029 have a close passage to review and
+>   654 have nothing close on the page. Also open: 119 items out of reach, 32 questions reworded
+>   since their check, 37 never checked.
+> - **G6** fails on FAM and MAS-II (2 concepts each), Exam 5 (5), Exam 7 (9) and Exam 9 (5).
+> - **G7**: unverified served questions on MAS-I (6), MAS-II (10), Exam 5 (10), Exam 7 (3) and
+>   Exam 9 (6).
+> - **G1** fails on FAM and SRM, whose exam pages are `stale`.
+>
+> **MAS-I is the best next exam:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
+> rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
+> (rule 13).
 
 This is the **one plan for the vault's content**: the exam pages, concept pages, resource pages
 and question banks, the fact check that stands behind them, and the generated figures and
@@ -125,8 +126,8 @@ It gates on what has been **done about** each item, which the vault can show (D2
 
 ### 1.1 Status steps, and holding them
 
-- **development → beta**: once G2, G3 and G6 pass — the material exists, every section has its
-  own page, and every concept can be quizzed.
+- **development → beta**: once the **beta bar** passes (§1.1a). Until 2026-12-22 it was G2, G3 and
+  G6 alone: one question a concept.
 - **beta → ready**: once all eight pass. Promotion is a one-line change in
   `quiz/src/lib/examStatus.ts`, mirrored in `scripts/exam_catalog.json` (`examCatalog.test.ts`
   holds them together); an exam leaving development joins the DEFAULT track
@@ -145,6 +146,42 @@ It gates on what has been **done about** each item, which the vault can show (D2
   7 Dec and CI printed only warnings, which no one read. A fact check going `stale` is meant to be
   repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link: a
   quote guard for ready exams is Phase R, step 2.
+
+### 1.1a The beta bar (decided 2026-12-22, D53)
+
+What an exam needs to leave In Development. `python3 scripts/publication_readiness.py --beta <id>`
+prints what it still needs, `--check-beta <id>` exits 1 while anything is missing, and `--beta`
+alone is a table of every in-development exam.
+
+| | An exam leaves development when | How it is read |
+|---|---|---|
+| B1 | **Its concepts are covered**: every objective link lands on a written page, and every numbered objective links a concept or is recorded as needing none | The page, and `needs_no_concept` in `scripts/beta_requirements.json` (the syllabus lint reads the same record) |
+| B2 | **Its links are specific** | G3 |
+| B3 | **Every concept has three different served questions** | Level 3 takes three points, and one right answer gives at most one. Without three, a reader gets there by repeating a question |
+| B4 | **Its page is fact checked** against the syllabus in force | G1 |
+| B5 | **It has a bank, and every served question in it is fact checked** | G7, and no bank fails |
+| B6 | **No concept page has an open critical finding** | `open_critical` |
+| B7 | **The app is set up for it**: bank label, quiz builder, pace, Practice Exam formats, DEFAULT track | `quiz/src/lib/examSetup.test.ts`, `data/tracks.test.ts` |
+
+- **Held in CI.** `--hold --base` (`content-validation.yml`) fails a PR that takes an exam out of
+  development without B1 to B6. After that, losing B1, B2, B3 or B6 fails a PR, and B4 and B5
+  only warn, because any edit makes a fact check `stale`.
+- **The exams promoted before it keep their status** (`before_the_bar`: the 18 beta exams and P).
+  None has three questions on every concept: `--beta <id>` lists each one's gaps, and they are filled
+  as Phase B and Phase R reach them. One sent back to development meets the bar to return.
+- **No exam is exempt from B3 and B5.** PCPA was for a day, by mistake: its first part is a 2-hour,
+  40-question exam. The CAS releases nothing to convert, so its bank is written or borrowed (Phase B).
+- **Borrowing (D54), built 2026-12-23.** A question belongs to one exam, so a concept two exams
+  share is short on one of them. `scripts/shared_questions.json` is the reviewed list of questions a
+  second exam may use, each read against that exam's objective, since the same concept can be tested
+  at another level or under another country's rules. The app serves each as a copy in the second
+  exam's bank (`quiz/src/lib/sharedQuestions.ts`), and B3 and B5 count it there.
+  Before an exam is promoted, an agent that didn't choose its borrowed questions reads every one in
+  full, parts and solutions included. No script checks this. Of 51 borrowed for F1GB and 66 for F2ILA,
+  the full reading dropped ten each: property and casualty settings, U.S. rules, or a shared concept
+  name and nothing else.
+- Fact checking every concept page and reading (G4, G5) and answerability (G8) stay requirements
+  for leaving beta, not for reaching it.
 
 ### 1.2 Rules every campaign keeps
 
@@ -589,6 +626,56 @@ re-found, before another page changes shape. Then, when asked, the other exams' 
 rule 13. The 14 broken pages each need a full write and a first full fact check, the most expensive
 per page. Exams 7 and 9's pages are long and carry the most quotes (*Retrospective Rating* 33
 distinct sentences, *Expense Provisions* 32), so they are converted last.
+### 3.3b Writing the missing concept pages (C23)
+
+Asked for by the maintainer on 23 Dec 2026: content for every exam that lacks it, the study guides
+fact checked first.
+
+**The study guides.** All 84 were compared with the documents the SOA, CAS and CIA post on 23 Dec
+(`syllabus_watch.py`, `docs/syllabus-pipeline.md`). Thirteen had changed or were wrong and are
+updated; 6U was re-transcribed in full from its Spring 2027 outline. The rest already matched.
+
+**The gap.** 1,008 concepts linked by the 84 guides had no page, by the gate's own rule (G2: the link
+opens nothing). `find_concept_gaps.py`'s ranking says 932 because it sets one-word and ambiguous
+targets aside for a person. Counting pages an exam at a time hides how unevenly they fall:
+`--finish`, which counts every one, orders the guides so that each step needs the fewest new pages.
+
+| Wave | New pages | Guides whose every link then opens a page | What is in it |
+|---|---:|---:|---|
+| **1** ✅ written 23 Dec | 38 | 15 | 6U, 6T, COP, APC, FAC, VEE-MS, GI-101, GI-201, GI-301, CP-312, CP-351, GH-201U, ILA-101, ILA-201I, ILA-201U |
+| **2** ✅ written 23 Dec | 69 | 12 more (27) | GH-201C, GI-302, ASF, GH-101, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, GH-301, VEE-AF |
+| **3** | 229 | 15 more (42) | RET-101, RET-301, PAF, CFE-101, CP-311, FAP, 6I, DMAC, VEE-ECON, and the first CIA pages (F1ILA, F1PC, F2ILA, F2GB, F3GB, ACIA-M2) |
+| **4** | 670 | 23 more (65) | The CIA's modules, Capstone and FCIA exams, and INV-201 |
+
+Each page is written from a document opened that day, in the standard shape, and checked by a
+different agent. Wave 1's sizing is the guide for the rest.
+
+**Wave 2's record.** Seventy concepts, 69 new pages: *Asset-Liability Mismatch Risk* was already
+taught by `ALM Risk`, so CP-321 and F3RET link there, and the Capstone's *Corporate Income Tax*
+links the new `Corporate Taxation` (one page fewer for wave 4). The wave also settled Exam 6U's
+reading names (F-009: a reading's year is the one its document prints). Two things for wave 3:
+
+- `verified` is a sentence-by-sentence standard. The first passes kept some of the writer's own
+  reasoning (traps, "what this means" lines); every page was re-read and those lines sourced, cut
+  or made plainly an example. Give the checker that rule at the start.
+- The NAIC manual the Indiana insurance department posts is marked "Not for Distribution". Wave 2
+  doesn't cite it. The fact checks of 14 older concept pages and 22 DISC questions cite Part 1 of
+  the same posting (`INDAP25-Pt-1.pdf`); whether to keep them is the maintainer's call.
+
+**Wave 3's record.** By 26 Dec the wave had 46 pages left for the SOA: VEE-ECON (6), PAF (9), FAP (12)
+and DMAC (19). They are written and fact checked at medium confidence by four other agents (runs
+`validate-20261226-econ-paf`, `-fap`, `-dmac1`, `-dmac2`), so every link on every SOA study guide now
+opens a page. For the maintainer:
+
+- The SOA's public outlines name some things without defining them: the Reflect-Adapt-Relate steps,
+  the working preferences, the six data analysis methods, the letters of the fundamental actuarial
+  formula, and which competencies go with which stage. The pages say so, and label their own reading.
+- OpenStax's pages now say the books may not be ingested into language models without permission.
+  These pages don't cite it. 55 older logs do; whether to keep them is the maintainer's call.
+
+**The banks** follow C22's order (§3.5): 6U first, whose 372 questions are converted and 244 still to
+check, and which has 32 concepts no question tests; then the SOA's curated sets for the FSA courses.
+
 ### 3.4 The syllabus pipeline
 
 From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and V3's findings:
@@ -622,18 +709,18 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   below and in Phase 4); Exam 6I has three CAS sample workbooks; each of the 23 FSA courses has
   the SOA's curated set of past questions and up to three released sittings; the CIA posts 27
   papers for its Capstone and F1 to F3 exams. Its decisions D32 to D37 are the maintainer's.
-  Step 0 is built (28 Nov) except the workbook reader: `scripts/question_sources.json` (every
-  appendix address with its page, date and sha256) and the `exam-6u` bank's wiring. Step 1's
-  pilot, Spring 2017, is converted (27 questions, `cas6u-2017s-q1`–`q27`, Q1 `off_syllabus`),
-  accepted on 29 Nov with D32 to D37's defaults. Fall 2019 is converted (27 questions,
-  `cas6u-2019f-q1`–`q27`, Q1 `off_syllabus`, unverified), and Spring 2019 (24 questions,
-  `cas6u-2019s-q1`–`q24`, Q1 `off_syllabus`, unverified) and Fall 2018 (26 questions,
-  `cas6u-2018f-q1`–`q26`) and Spring 2018 (27 questions, `cas6u-2018s-q1`–`q27`, unverified).
-  Fall 2019 and Fall 2018 are fact checked (47 verified; the rest resolved and stale until
-  re-read). Fall 2017 is converted (28 questions, `cas6u-2017f-q1`–`q28`, Q2 `off_syllabus`,
-  unverified), and Fall 2016 (26) and Spring 2016 (27), unverified; then Fall 2015 (26), Spring 2015 (26), Fall 2014 (25) and Spring 2014 (27), unverified, then Fall 2013 (29) and Fall 2012 (31): all fourteen papers, 376 questions. Their fact checks are next.
-- **Vault-written banks** — every beta exam with a bank now passes G6. Left: a whole bank for
-  PCPA (Phase 2) and 6U (Phase 4), and later the SOA development exams, all through the `question-writer` skill, each question checked
+  **Status, 26 Dec: every step of it is converted**: 6U's fourteen papers (376 questions), the CAS's 6I
+  samples and practice items, Exam 6C's Fall 2012 paper, the 23 FSA courses' curated sets (1,315) and
+  sittings to July 2026 (451), and the CIA's papers, 140 of whose questions have no published answer. All are fact
+  checked but **70 CAS questions**: Exam 6C's 48, and the practice items of Exams 5 (8), 7 (3), 8 (5) and 9 (6).
+  That check is **on hold** at the maintainer's request (26 Dec); for Exams 5, 7 and 9 it stands between them and G7.
+  **What else could be converted** was searched for on 26 Dec (that doc's Step 6), nothing converted yet: the CIA's
+  March 2026 Capstone (8 questions), 21 papers of the exams MAS-I replaced (S, ST, LC and 3L, up to 575), Exam 5's
+  Spring 2018 make-up (26), five integrative questions, and Exam PA's tasks. **Next:** Spring 2017 Exam S as MAS-I's pilot,
+  then the rest of those papers, then Exam PA (D61, D62); Exam C and STAM are skipped (D63). Papers
+  the SOA sat in October and November 2026 wait on their solutions.
+- **Vault-written banks** — every beta exam with a bank now passes G6. PCPA's and
+  6U's are done (23 and 25 Dec). What is written from here goes through the `question-writer` skill, each question checked
   by a different agent from its writer.
 - **SOA published material** — where the SOA publishes sample questions or past written-answer
   papers for an ASA prelim (Phase 3 lists which, from the SOA's own pages), convert them with `soa-exam-converter` (Phase 3), never retyped.
@@ -753,7 +840,34 @@ A phase ends when its exit test passes, measured by script, not judged. The rank
 roadmap's (§0.3): an unbacked promise first, then what unblocks the most, then learner impact
 divided by cost — weighted by how many candidates sit the exam.
 
-### Phase R — Recovery: the twelve back to ready (now)
+### Phase B — In development to beta (steps 0 to 2 now)
+
+**Exit test, per exam.** `publication_readiness.py --check-beta <id>` passes, and the promotion PR
+quotes it. Measured 2026-12-22 at `7cb70bb5`: 65 exams are in development, and 40 of them can get
+there from what is published.
+
+| Step | Exams | What is left | |
+|---|---|---|---|
+| 0 | The bar itself | The check, its CI gate, and GI-101's three catch-alls as its first test | ✅ 22 Dec |
+| 1 | **6U** → beta (25 Dec) | All 14 papers (376 questions) fact checked, with notes where a rule has changed since; 29 of the vault's own questions and 53 borrowed, so every concept has three; the page transcribed again from the Spring 2027 outline; U.S. sections on 14 concept pages that mostly covered Canada; `--check-beta 6U` passes | ✅ 25 Dec |
+| 1b | **PCPA** (in beta: C6) | Bank written 23 Dec: 59 questions borrowed from 9 banks and 14 of its own, so every concept has three. All 73 fact checked; `--check-beta PCPA` passes | ✅ 23 Dec |
+| 2 | **GI-101, GI-201, GI-301, GI-302** (in beta) | All four pass the bar: banks (144, 93, 139 and 147 questions) and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
+| 3 | **CP-311, CP-312, CP-321, CP-341, CP-351, CFE-101, CFE-201, GH-101, GH-201C, GH-201U, GH-301, ILA-101, ILA-201I, ILA-201U, INV-101, RET-101, RET-201, RET-301, INV-201** (in beta) | All nineteen pass the bar: banks and pages fact checked, the SOA's own slips noted beside its answers | ✅ 23 Dec |
+| 5 | **6I** (in beta) | The CAS's 58 sample questions, 54 of the vault's own and 35 borrowed, all fact checked; 16 pages written and 12 widened beyond the U.S. and Canada; `--check-beta 6I` passes | ✅ 23 Dec |
+| 6 | The 15 CIA exams with a solved paper (F1 to F3 of PC, ILA, GB and RET; F1FIE, F2FIE; the ACIA Capstone) | About 530 missing pages; one paper each | **F1PC, F2PC and F3PC → beta** (24 Dec): 25 concept pages, 91 of the vault's own questions, 250 borrowed. A second agent's check verifies a CIA question carrying our own text (maintainer, 24 Dec). **F1ILA, F2ILA and F3ILA → beta** (24 Dec): 39, 36 and 45 of the vault's own questions, 28, 61 and 90 borrowed. **F1GB → beta** (24 Dec): 45 own and 46 borrowed. **F2GB and F3GB → beta** (24 Dec): 42 and 31 own, 16 and 53 borrowed. **F3RET → beta** (25 Dec): 47 own and 67 borrowed. **F1RET → beta** (25 Dec): 123 own and 58 borrowed. A second agent read each error note. **F2RET → beta** (25 Dec): 68 own and 51 borrowed. **F1FIE → beta** (25 Dec): 50 own and 102 borrowed. **F2FIE → beta** (25 Dec): 83 own and 147 borrowed. **The Capstone → beta** (25 Dec): 223 own and 460 borrowed |
+
+**Staying in development (25):** the SOA's nine non-exam requirements, COP, 6T, the 12 CIA modules,
+F3FIE and F3BNK. (F3FIE has a bank, its May 2025 paper, all *No answer yet*.) They have no published questions with solutions, no exam to sit, or (6T) papers only
+in Chinese.
+
+The rules in §1.2 and Phase Q hold: nothing a publisher printed is retyped, no question is served
+before a different agent has checked it, and a published question is converted before one is written.
+**From step 2 on, a paper or question set is converted and fact checked in one run**, before the next
+is converted (`docs/verification-plan.md` §5): 6U's fourteen papers were converted ahead of their
+checks, which left 244 questions unchecked for three weeks.
+Checking one 6U paper took about 300k tokens in the earlier passes.
+
+### Phase R — Recovery: the twelve back to ready (after Phase B's step 2)
 
 **Why first.** Twelve exams were `ready` on 31 Oct and none is now (§2). Each is a promise that was
 kept and stopped being kept, by edits to pages a reader can open. Under the roadmap's ranking
@@ -1139,7 +1253,10 @@ case.
 
 ### Phase 4 — The rest
 
-Exam 6U (C7: links read for country first, then a vault-written bank), Exam 6I and 6T, the 23
+_The exams that can reach beta moved to **Phase B** on 2026-12-22: 6U, 6I, the 23 FSA courses and 15
+CIA exams. What follows is the rest, and those exams' later work towards ready._
+
+Exam 6U (C7), Exam 6I and 6T, the 23
 FSA modules (C10), the nine SOA and one CAS non-exam requirements, and the **CIA pathway's 29
 pages** (19 Oct). The CIA pages come first among these: verify each page against its syllabus PDF
 (G1), then work its G2 gaps. On the FCIA pages those are long, because their objectives are
@@ -1211,6 +1328,10 @@ build with the default until the decision is made.
 | D30 | — (new, 30 Oct) | G8's reach left out the exam's **own** syllabus pages while counting every page of a prerequisite exam: a requirement taught on *Poisson Distribution* was out of reach for an Exam P question not tagged with it, though every P candidate studies that page and every MAS-I candidate reaches it as a prerequisite. On 30 Oct, 420 of Exam P's 673 out-of-reach items and 294 of FM's 358 sat on their exam's own syllabus pages | ✅ settled 30 Oct 2026 by the maintainer: **a page the exam page's learning objectives link is in reach** (tier `syllabus`, between `linked` and `prerequisite`), read off the page in code like the prerequisites. Every quote is still re-read against its page. Retagging stays the fix for what is left `elsewhere`; a retag still stales the question (P4 unchanged) |
 | D31 | — (new, 30 Oct) | Rule 10 re-ran `check-answerable --ids` on every question whose gap a page edit closed | ✅ settled 30 Oct 2026 by the maintainer: **no re-run after a resolve.** `resolve` proves the item closed in code; a re-run only lists the requirements afresh and opens new items. A question is re-run only when its own text changes, which G8 already enforces |
 | D32–D37 | — (new, 28 Nov) | The conversion plan's six decisions: convert 6U's papers, the FSA curated sets over the original papers, the CIA's candidate answers as sample answers, no other body's papers, the CIA as a third publisher, and the order | ✅ settled 29 Nov 2026: **the defaults** in `docs/question-sources.md` §4 |
+| D53 | — (new, 22 Dec) | The beta bar, and whether the exams already in beta are held to it | ✅ settled 22 Dec 2026 by the maintainer: **§1.1a, for new promotions only**; the 18 beta exams keep their status and their gaps are filled. Every exam needs questions, PCPA included (corrected the same day) |
+| D54 | — (new, 22 Dec) | May an exam count another exam's questions on the same concept? | ✅ settled 22 Dec 2026 by the maintainer: **yes, from a reviewed list per exam**. Needs an app change, not built |
+| D55 | — (new, 22 Dec) | Does moving exams to beta go ahead of Phase R? | ✅ settled 22 Dec 2026 by the maintainer: **Phase B's steps 0 to 2 first**, then decide again. Decided again 26 Dec 2026: **Phase R next** |
+| D61–D63 | — (new, 26 Dec) | The second search: convert Exams S, ST, LC and 3L for MAS-I; Exam PA's tasks; the retired Exam C and STAM sets | ✅ settled 26 Dec 2026 by the maintainer: **yes**, Spring 2017 Exam S as the pilot; **yes**, after that pilot; **no**, skipped (`docs/question-sources.md` §4) |
 | — | verification plan §7.5 | Write missing reading pages before their concepts' packets | ✅ settled: write them first (6U's and Exam 8's were) |
 | — | Exam 9 campaign (A.4) | Its three held questions | ✅ settled 18 Oct 2026: **2013 Q15** gets a note naming the two assumptions its key rests on (no investment income on capital; losses at year end), then a re-pass; **2014 Q16b** keeps CAS's ranking (the CDO² tranche safest) with a note that CAS accepted any ranking with a valid explanation, then a re-pass; ***Prepayment Risk*** is cut back to the outline's words; `cas9-an-009` was to be replaced by a C5 question on Panning or CJS, but that would leave *Prepayment Risk* with no served question (G6), so the maintainer kept it, noted as outside the readings |
 | — | CAS plan D6 | Frameworks only The Institutes' course states | ✅ settled 11 Oct 2026: rewritten to open sources (Appendix A.2.6) |
@@ -1224,7 +1345,9 @@ Read-only, from the repo root:
 ```bash
 python3 scripts/publication_readiness.py --body all     # §2's tables
 python3 scripts/publication_readiness.py --exam <id>     # one exam's failing items
-python3 scripts/publication_readiness.py --hold          # the Phase 1 guard (CI)
+python3 scripts/publication_readiness.py --beta          # every in-development exam against the beta bar (§1.1a)
+python3 scripts/publication_readiness.py --beta <id>     # what one exam still needs to reach beta
+python3 scripts/publication_readiness.py --hold          # the Phase 1 guard (CI); --base <ref> holds promotions to the beta bar
 python3 scripts/verify_check.py                          # 0 errors expected
 python3 scripts/verify_targets.py --by-source            # the fact-check queue, as packets
 python3 scripts/generate_validation_status.py            # §2.1: its *Question banks* table is Phase Q's measure

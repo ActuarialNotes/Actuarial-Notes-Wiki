@@ -39,7 +39,8 @@ export function tutorPlace(screen: ScreenState): TutorPlace {
   if (path === '/quiz' && screen.quizInProgress) return { surface: 'quiz', concept: null, examPage: null }
   if (path === '/battle') return { surface: 'battle', concept: null, examPage: null }
   // Ami has the class (docs/classes.md §3.1): the Tutor is silent, as in a battle.
-  if (path.startsWith('/class/')) return { surface: 'battle', concept: null, examPage: null }
+  // So is a sprint, which is on a clock and has the foot of the screen (docs/sprints.md).
+  if (path.startsWith('/class/') || path === '/sprint') return { surface: 'battle', concept: null, examPage: null }
   if (screen.popupConcept) return { surface: 'concept', concept: screen.popupConcept, examPage: examPageOf(path) }
   const concept = path.match(/^\/wiki\/concept\/([^/]+)$/)
   if (concept) return { surface: 'concept', concept: fromSlug(concept[1]), examPage: null }

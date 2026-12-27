@@ -53,7 +53,7 @@ export function ensureListSpacing(md: string): string {
 // header, so a concept re-used across two learning objectives is primary in
 // both (mirroring how the study-plan extractor de-dupes per objective).
 export function rewriteWikilinks(md: string): string {
-  const embedded = md.replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_full, target: string, display?: string) => {
+  const embedded = md.replace(/!\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_full, target: string, display?: string) => {
     const t = target.trim()
     const label = (display ?? '').trim() || (t.includes('/') ? t.split('/').pop()! : t)
     if (IMAGE_EXT_RE.test(t)) {
@@ -64,7 +64,7 @@ export function rewriteWikilinks(md: string): string {
     return `[📎 ${escapeMarkdownLabel(label)}](${wikiRoute(ref)})`
   })
 
-  const linkRe = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+  const linkRe = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g
   let inExample = false
   let seen = new Set<string>()
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openAttempts, projectsCount, recentTools, resolveToolsTab, stepsLabel, toolsCount, workflowsCount } from './apply'
+import { openAttempts, projectExamRoute, projectExamsCount, projectsCount, resolveProjectExam, recentTools, resolveToolsTab, stepsLabel, toolsCount, workflowsCount } from './apply'
 
 describe('the Projects card', () => {
   it('lists the attempts still open, the one worked on last first', () => {
@@ -51,5 +51,20 @@ describe('the Workflows card', () => {
     expect(workflowsCount(0)).toBe('')
     expect(stepsLabel(1)).toBe('1 step')
     expect(stepsLabel(5)).toBe('5 steps')
+  })
+})
+
+describe('the Exams row in the Projects card', () => {
+  it('counts the exams and leads to one exam\'s briefs', () => {
+    expect(projectExamsCount(1)).toBe('1 exam')
+    expect(projectExamsCount(3)).toBe('3 exams')
+    expect(projectExamRoute('exam-fm')).toBe('/project?exam=exam-fm')
+  })
+
+  it('reads the exam back off the address, and ignores one it does not know', () => {
+    const programmes = [{ id: 'exam-p' }, { id: 'pcpa' }]
+    expect(resolveProjectExam(programmes, 'pcpa')).toEqual({ id: 'pcpa' })
+    expect(resolveProjectExam(programmes, 'nope')).toBeNull()
+    expect(resolveProjectExam(programmes, null)).toBeNull()
   })
 })

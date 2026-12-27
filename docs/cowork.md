@@ -51,7 +51,7 @@ seed data and its stores are localStorage, so there is no server data behind it 
 /data-sources/<publisher>   the catalogue, narrowed to one publisher
 /data-sources/<table>       one table — a Data Sources tool's page (ToolPage, pages/Tools.tsx)
 /workflows                  the Workflows library            (Preview)
-/workflows/<id>             one workflow's board             (Preview)
+/workflows/<id>             one workflow's steps             (Preview)
 ```
 
 The addresses are `lib/dataSources.ts`; a table slug, a publisher id and a section the page
@@ -106,14 +106,19 @@ catalogue:
 - **Three types, one row.** A **value** is a figure from the bank; a run of them that is one
   figure per year (GISA's ULAE factor for each accident year) is one row (`groupSetRows`). A
   **table** is a document a Data Sources tool reads (`SourceResource.tool`) or whose own table
-  a workflow takes (`.table`). A **document** is every other entry. Each row: its type, its
-  name over publisher · region · year, and its value on the right.
+  a workflow takes (`.table`). A **document** is every other entry. Each row: its publisher's
+  logo (`EntityLogo`; the monogram where the publisher has none), its name over type ·
+  publisher · region · year, and its value on the right.
 - **Filed under what the model needs.** Seven needs lead the page (`DATA_NEEDS`: trend and
   inflation, loss development, expenses and profit, mortality, interest rates, capital, company
   results). A value's need is its kind's (`NEED_BY_KIND`), a table's is its tool's
   (`NEEDS_BY_TABLE_TOOL`, `NEEDS_BY_TABLE_DOCUMENT`), and a document's is that of the values it
   gives; a document that gives none is under *Other documents*, folded to its first few with a
   row to all of them. The tests fail a kind or a table with no need.
+- **Browsed by publisher.** Under the needs, *Who published it?* lists the publishers with
+  something under the other filters as logo tiles with their counts, most first
+  (`publisherShelf`; eight on a wide screen, four on a phone, then *All N publishers*). A tile
+  opens the publisher's page with the filters carried over. A publisher's own page has no shelf.
 - **The frame never changes.** The needs, the Type switch (All · Values · Tables · Documents),
   Region, Publisher, **Ready to use** (only an entered value or a table a tool reads) and My
   Library stay where they are; a filter only changes the rows, each option counting what
@@ -296,7 +301,7 @@ quiz/src/lib/dataCatalogue.ts         the catalogue: items, needs, filters, grou
 quiz/src/lib/coworkSources.ts         entity/resource types (a resource's table), search,
                                       filters, library reducers
 quiz/src/lib/coworkContent.ts         wiki-bundle + virtual-file registration (side effects)
-quiz/src/lib/workflow*.ts             Workflows: the model, grid, CSV/table mapping, brief
+quiz/src/lib/workflow*.ts             Workflows: the model, sources, grid, CSV/table mapping, brief
 quiz/src/data/coworkSources.ts        the seed catalogue (entities + resources)
 quiz/src/data/coworkDocs.ts           the sample documents' markdown bodies
 quiz/src/hooks/useCoworkLibrary.ts    library persistence (ids only)
@@ -305,9 +310,9 @@ quiz/src/components/FloatingSearchBar.tsx  the shared search-bar chrome (with th
 quiz/src/components/SearchHighlight.tsx    the shared marked-match run
 quiz/src/components/cowork/           EntityLogo, LibraryPill, CoworkTopBar (the page's search bar)
 quiz/src/components/datasources/      an open item's detail (CatalogueDetail)
-quiz/src/components/workflow/         the board, the + menu, a step's and a line's panels
+quiz/src/components/workflow/         the list of steps, Add a step, an open step
 quiz/src/pages/DataSources/           the catalogue, a publisher's head, routing
-quiz/src/pages/WorkflowBuilder.tsx    Workflows: the library (/workflows) and a board (/workflows/:id)
+quiz/src/pages/WorkflowBuilder.tsx    Workflows: the library (/workflows) and a workflow (/workflows/:id)
 quiz/e2e/data-sources.spec.ts         the sidebar, the catalogue and the old links' redirects
 quiz/e2e/workflow.spec.ts             Workflows, including a source's table linked into a tool
 ```

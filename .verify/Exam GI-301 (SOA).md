@@ -68,3 +68,14 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 6 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Mar 2027/Jul 2027 syllabus PDF for GI-301, all pages, sha256:491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e — https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T00:56Z/87ac
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: SOA syllabus PDF fetched today, sha256 the same as the page's syllabus block and as the earlier passes; every topic, weight, outcome and reading line on the page found in the PDF text, and the PDF read through for anything missing; the change since the last verified version is only added or changed links and *Key concepts:* lines; each key concept judged against its line; syllabus_lint
+- sources_checked: SOA, Mar 2027/Jul 2027 syllabus PDF for GI-301, all pages, sha256:491e74c9baec0e9f74552e9c589f0738d914c4d340827727b0d78bea4e23d72e — https://www.soa.org/globalassets/assets/files/edu/2026/gi-301/2027-03-gi-301-syllabus.pdf; SOA course page for GI-301, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-301/
+- note: The syllabus text is exact. Chain Ladder Assumptions fits outcome 1c, because that page covers the alternative emergence patterns Venter tests against. Model Diagnostics fits 1g. Stochastic Reserving fits 4c for independent risk only.

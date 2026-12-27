@@ -98,8 +98,8 @@ export function countdownSubject(exams: readonly { label: string; daysLeft: numb
     const joined = names.length === 1
       ? names[0]
       : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
-    return `${joined} ${names.length === 1 ? 'is' : 'are'} ${days(first.daysLeft)} away`
+    return `You have ${days(first.daysLeft)} until ${joined}`
   }
   const more = exams.length - 1
-  return `${first.label} is ${days(first.daysLeft)} away, and ${more} more exam${more === 1 ? '' : 's'}`
+  return `You have ${days(first.daysLeft)} until ${first.label}, with ${more} more exam${more === 1 ? '' : 's'} coming up`
 }

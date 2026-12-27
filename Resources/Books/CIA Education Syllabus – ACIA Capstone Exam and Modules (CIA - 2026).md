@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3d979f2cfbd233694c149ee551818f42cdab6cbaa16784b7c1cab6550a967fc2
+  content_hash: sha256:ea42fb167a3f976931f0fb06396d254c744355e5b51c447d62047a9547169cbc
   sources: []
   open_findings: 0
   open_critical: 0
@@ -110,4 +110,4 @@ The ACIA modules are a core educational requirement toward ACIA designation. The
 - 4. Topics of predictive analytics and statistics
 
 ## Sources
-- [CIA Education Syllabus – ACIA Capstone Exam and Modules (Canadian Institute of Actuaries)](https://www.cia-ica.ca/publications/997001e/) — the document: its title, its description, its date (publication page dated 19 January 2026, "Version: Current"; the PDF is headed "Last updated: January 19, 2026") and, from the PDF the page links (sha256 2a0fb1facb47c97a76ac956d86f0514bcb9e5459ecdc0a973bd3f6f155e3d291), its headings, the exams and modules it holds with their topics and weights, and the facts the lead states
+- [CIA Education Syllabus – ACIA Capstone Exam and Modules (Canadian Institute of Actuaries)](https://www.cia-ica.ca/publications/997001e/) — the document: its title, its description, its date (publication page dated 19 January 2026, "Version: Current"; the PDF is headed "Last updated: November 10, 2026") and, from the PDF the page links (sha256 e3e6880bcaff3cb33be3ce086fe055ced060d6f0770750d2132b5eb3bec95559), its headings, the exams and modules it holds with their topics and weights, and the facts the lead states

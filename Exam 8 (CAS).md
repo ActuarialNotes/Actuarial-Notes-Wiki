@@ -2,12 +2,11 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-10-17
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:333683a5f44e8538849a07e4771969e8c4f9ef6e10318868591da7fd1c6e928f
+  content_hash: sha256:f08afcfbcf9ec4c9d8d23f4dae1961aa37af8158951179f808ba57b45da3f240
   sources:
-    - "CAS, Exam Content Outline — Advanced Ratemaking – Exam 8, Fall 2026 (Exam_8_CO_2026_F v03 2026_6_22, 6 pp.), PDF pp.1-6 incl. link annotations, sha256:306e7a7b6351597e46fd82fd74c294fce3afc8b1f9227ea8c001f3b081964521 — https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf"
-    - "CAS, Exam 8 — Advanced Ratemaking exam page, read 2026-10-17: exams scheduled October 19 - October 27, 2026; 'October 2026 Content Outline' (2026-03/Exam_8_CO_2026_Fall.pdf) the only outline linked, sha256:99ed1d2d6bd4b57e72d3daf87600173669f08a37028fa3bdbdcc7a270c5e2d6f — https://www.casact.org/exam/exam-8-advanced-ratemaking"
+    - "CAS, Exam 8 Content Outline, Spring 2027 (Exam_8_CO_2027_S v01 2026_10_27), PDF pp.1-6, sha256:2c79be52b5d054ee3201590c3e8b425544c8c492606d45d9b19f61568ca5e65e — https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf"
   open_findings: 2
   open_critical: 0
   log: .verify/Exam 8 (CAS).md
@@ -67,18 +66,18 @@ verification:
 > - [[An Actuarial Note on the Credibility of Experience of a Single Private Passenger Car (Bailey and Simon - 1959)]]
 >      - A2-A4 — including the discussion of the paper by Hazam (PCAS XLVII, 1960)
 > - [[From GLMs to Comprehensive Insurance Pricing: Techniques and Challenges (Chalk et al.)]]
->      - A7-A8 — CAS Monograph #16, 1st edition
+>      - A6-A8 — CAS Monograph #16, 1st edition
 > - [[Using Multi-Dimensional Credibility to Estimate Class Frequency Vectors (Couret and Venter - 2008)]]
->      - A2-A4
+>      - A2-A4, A6, A8
 > - [[Individual Risk Rating Study Note (Fisher et al. - 2019)]]
 >      - B1-B6 — Version 3, October 2019
 > - [[Individual Risk Rating Case Study (Fisher et al.)]]
 >      - B1-B6 — Excel file
 > - [[Generalized Linear Models for Insurance Rating (Goldburd et al. - 2020)]]
->      - A1, A3-A5, A9^[The outline prints the task list as "A1, A3-A5, -A9".] — 2nd edition, 2025, including errata
+>      - A1, A3-A6, A9 — 2nd edition, 2025, including errata
 > - [[Penalized Regression and Lasso Credibility (Holmes and Casotto - 2025)]]
->      - A1, A3-A5 — CAS Monograph #13, 2025 revision, including errata
+>      - A1, A3-A6 — CAS Monograph #13, 2025 revision, including errata
 > - [[CGL Experience and Schedule Rating Plan (ISO)]]
 >      - B5-B6 — Manual Notice GL-MU-2019-CGLES-001; the entire manual is provided in the study kit and on the exam, so candidates are expected to use it, not memorize it
 > - [[An Example of Credibility and Shifting Risk Parameters (Mahler - 1990)]]
->      - A2, A4 — excluding the appendices
+>      - A2, A4, A6 — excluding the appendices

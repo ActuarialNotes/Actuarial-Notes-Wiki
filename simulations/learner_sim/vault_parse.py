@@ -77,6 +77,7 @@ class RawQuestion:
     year: int | None
     session: str | None
     off_syllabus: bool
+    no_solution: bool
     originally_exam: str | None
     open_critical: int
     stem: str               # text before any part / solution heading (options included for MC)
@@ -249,6 +250,7 @@ def parse_question_text(text: str, path: str = "", bank: str = "") -> RawQuestio
         year=year,
         session=str(fm["session"]) if fm.get("session") else None,
         off_syllabus=bool(fm.get("off_syllabus")),
+        no_solution=bool(fm.get("no_solution")),
         originally_exam=str(fm["originally_exam"]) if fm.get("originally_exam") else None,
         open_critical=int((ver.get("open_critical") if isinstance(ver, dict) else 0) or 0),
         stem=stem,

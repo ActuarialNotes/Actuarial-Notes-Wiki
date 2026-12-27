@@ -305,7 +305,7 @@ export function prerequisiteCalloutLinks(markdown: string): string[] {
   for (let i = 0; i < lines.length; i++) {
     if (!/^>\s*\[!question\][-+]?\s*.*prerequisite/i.test(lines[i])) continue
     for (let j = i + 1; j < lines.length && /^>/.test(lines[j]); j++) {
-      for (const m of lines[j].matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/g)) out.push(m[1].trim())
+      for (const m of lines[j].matchAll(/\[\[([^\]|#]+?)(?:#[^\]|]*?)?(?:\\?\|[^\]]*)?\]\]/g)) out.push(m[1].trim())
     }
   }
   return out

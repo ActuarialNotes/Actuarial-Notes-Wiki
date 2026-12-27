@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:182259f4c31ae94526c4a50d9b9a7a217de1f9bc1a4d5efd102d59f794d009cb
+  content_hash: sha256:bdb3d524737f9e04a31e41ffd62896f722925084f263029d4c6f62ddf8c5dc93
   sources: []
   open_findings: 0
   open_critical: 0
@@ -74,3 +74,36 @@ Policy values, [[Reserve|reserves]] and profit tests are computed per state. A s
 
 > [!trap] Running the premium annuity on survival
 > When premiums are waived during sickness, the premium annuity runs on ${}_kp_x^{00}$, not on survival ${}_kp_x^{00} + {}_kp_x^{01}$. Using survival inflates the annuity and understates the premium.
+
+## Private cover and public systems
+
+Private medical insurance pays for treatment, and its role depends on the public system. An OECD paper describes four roles:
+
+| Role | What private insurance does | Examples in the paper |
+| --- | --- | --- |
+| Primary | Pays for basic care | United States, Switzerland |
+| Substitute | Covers groups left out of the public scheme | Germany, Netherlands |
+| Supplement | Pays co-payments, or services the public scheme leaves out | France, Canada, Japan |
+| Duplicate | Covers the same care through private providers | Ireland, Australia |
+
+The paper is dated, and some of these systems have changed since.
+
+## Risk rating, community rating and funding
+
+- **Risk rating.** The premium follows the person's age and health. Large employer groups are rated on their own claims experience.
+- **Community rating.** The premium does not depend on the person's risk. It gives fairer access, but healthy people pay more than their expected claims.
+- **Funding.** Part of the premium is saved while the insured is young, so that it need not rise with age.
+
+Community rating needs support from other rules:
+
+- **No selection.** Insurers must accept every applicant.
+- **Risk equalisation.** Insurers with healthier customers pay into a fund for insurers with sicker ones. Otherwise an insurer with older customers must charge more and loses its younger ones.
+- **A reason for healthy people to stay.** Compulsory cover or a subsidy prevents [[Adverse Selection|adverse selection]].
+
+> [!example]- What happens to the community rate when healthy people leave? {Example}
+> A market has 700 people with expected claims of 800 each and 300 people with expected claims of 2,800 each. Ignore expenses. Half of the first group then drops its cover.
+>
+> > [!answer]-
+> > - With everyone insured, the rate is $\frac{700(800) + 300(2{,}800)}{1{,}000} = 1{,}400$.
+> > - After 350 healthy people leave, it is $\frac{350(800) + 300(2{,}800)}{650} \approx 1{,}723$.
+> > - The higher rate gives the healthy people who remain more reason to leave.

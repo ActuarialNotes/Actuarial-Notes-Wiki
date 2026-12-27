@@ -1,12 +1,13 @@
 ---
 aliases:
+  - Investment Governance
   - Investment Governance Structure
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4f4275b8f74e51dabd19ec53483fbecbf3805677346c3bdfee173c82898ab559
+  content_hash: sha256:18dd5561804ce90c64740abbd569e9bb22e9ee62f17d7c2efffb82d9b30c8aaf
   sources: []
   open_findings: 0
   open_critical: 0

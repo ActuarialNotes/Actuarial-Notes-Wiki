@@ -221,10 +221,14 @@ export function ResourceCopyAction({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={site ? `View ${meta.title ?? 'this resource'} on ${site}` : `Get a copy of ${meta.title ?? 'this resource'}`}
-        className={cn('inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
+        title={copyLabel}
+        // One line, whatever the address: a host like ccir-ccrra.org broke at
+        // its hyphen and stood the button two lines tall. Too long for the
+        // width, it ends in an ellipsis and the title holds the whole name.
+        className={cn('inline-flex min-h-[44px] min-w-0 max-w-full items-center whitespace-nowrap gap-2 rounded-full border-[1.5px] border-foreground bg-ground px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
       >
         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
-        {copyLabel}
+        <span className="min-w-0 truncate">{copyLabel}</span>
       </a>
     )
   )

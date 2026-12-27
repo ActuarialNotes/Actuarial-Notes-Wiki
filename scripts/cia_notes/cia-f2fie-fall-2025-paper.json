@@ -1,0 +1,31 @@
+{
+ "q1c": {
+  "source_sha256": "3c592e923d69cf36af0e1f444f9f4a6c48050669c1a83a3558eee40c125bab0e",
+  "reviewed": false,
+  "errors": [
+   "The required return isn't 7.74%. Part (a) found 8.29% before fees. After fees the portfolio has to earn (1.046)(1.02) - 1 = 6.69%, and that is the figure to compare with 9.5%. The conclusion is still right."
+  ]
+ },
+ "q2c": {
+  "source_sha256": "f4a4eea3a3e871edb95d2b396a926dbe2dfe6433d965d78dd9b15619ef247fd3",
+  "reviewed": false,
+  "errors": [
+   "The equal-weighted index earned 4.14%, not 3.3%. The contributions in part (b) add up to 4.14%."
+  ]
+ },
+ "q8d": {
+  "source_sha256": "61250490718f1f5ea0089c375b418c80dc42929c15abe32e496a7c49eedda083",
+  "reviewed": false,
+  "errors": [
+   "The parameters are entered one column to the left: *a* is 0.08, but the first table shows 0.03 (the value of *b*) under *a*, 0.0150 under *b*, and so on. The forward rate is then taken as zero. The method is right.",
+   "With the parameters in their own columns and *t* = 1, the mean of the short rate is 3.94%, its standard deviation is 1.45%, and the probability of a negative rate is N(-2.711) = 0.34%, not 42.14%."
+  ]
+ },
+ "q11b": {
+  "source_sha256": "31488ce8ec62af50b178373e6880d17e8bed70577996d5c9da0458d3fa23f21d",
+  "reviewed": false,
+  "errors": [
+   "The surplus allowance did more than fluctuate a little. It fell from \\$8,197 million to \\$5,875 million in two quarters, which is the second-largest cause of the fall in both ratios after Tier 1 capital."
+  ]
+ }
+}

@@ -5,13 +5,13 @@ syllabus:
   source_sha256: 7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d8d90dbe6795a7f19865a50b253a9fb95262fdf02da6b288304f8adc20223d8f
+  content_hash: sha256:523a95345387d2eb6b7d0debe30cb66c5c8eb21677bde9d8174470491923fe2e
   sources:
-    - "SOA, Nov 2026/Mar 2027 syllabus PDF for CP-311, all pages, sha256:7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-2027-cp-311-syllabus.pdf"
+    - "SOA, CP 311 syllabus, November 2026 and March 2027, pp. 1-7, sha256:7dedee1b904e4a1b0614847f5810a87cd25c7f59181beb010e168cfc827ff701 — https://www.soa.org/globalassets/assets/files/edu/2026/cp-311/2026-2027-cp-311-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CP-311 (SOA).md
@@ -27,7 +27,7 @@ verification:
 ## Learning Objectives
 
 > [!example]- Introduction to Strategic Management {26–43%}
-> The candidate will understand and apply [[Strategic Management|strategic management]] concepts and frameworks to develop an organization’s [[Business Strategy|business strategies]] and solutions.
+> The candidate will understand and apply [[Strategic Management Process|strategic management]] concepts and frameworks to develop an organization’s [[Business Strategy|business strategies]] and solutions.
 >
 > 1. Evaluate and apply strategic management concepts, recognizing factors that affect development and implementation of strategies:
 >    - Describe and apply strategic management models including [[Porter's Five Forces|Porter's five forces]] model and [[Value Chain Analysis|value chain analysis]]

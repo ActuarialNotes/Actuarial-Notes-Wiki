@@ -66,12 +66,16 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/wiki', tab: 1, depth: 0, below: 1 },
   { prefix: '/wiki/exam', tab: 1, depth: 1 },
   { prefix: '/wiki/concept', tab: 1, depth: 2 },
+  // An exam's formula sheet is a row of its study guide: a sheet over it.
+  { prefix: '/wiki/formulas', tab: 1, depth: 2 },
   // A class is opened from an objective on an exam page: a sheet over it.
   { prefix: '/class', tab: 1, depth: 2 },
   { prefix: '/wiki/question', tab: 1, depth: 2 },
   // Resources is a row of Study Guides: the shelf is a sheet over it, and a
   // resource page a sheet over the shelf.
   { prefix: '/wiki/resources', tab: 1, depth: 1 },
+  // The knowledge graph is a row of Study Guides too: a sheet over it.
+  { prefix: '/wiki/graph', tab: 1, depth: 1 },
   { prefix: '/wiki/resource', tab: 1, depth: 2 },
   { prefix: '/research', tab: 1, depth: 1, below: 2 },
   { prefix: '/', tab: 2, depth: 0 },
@@ -80,6 +84,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/practice', tab: 2, depth: 1 },
   // Quiz history, and a quiz's results read back over it.
   { prefix: '/practice/history', tab: 2, depth: 1, below: 2 },
+  // A sprint is laid over the Sprints screen.
+  { prefix: '/sprint', tab: 2, depth: 2 },
   { prefix: '/papers', tab: 2, depth: 1 },
   { prefix: '/flashcards', tab: 2, depth: 1 },
   { prefix: '/search', tab: 2, depth: 1 },
@@ -91,7 +97,7 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   { prefix: '/craft', tab: 2, depth: 2 },
   { prefix: '/review', tab: 2, depth: 2 },
   // Apply's home, and its cards as sheets over it: Projects (an attempt over
-  // the list), Tools (a tool over the catalogue) and Workflows (a board over the library). Data Sources is a row
+  // the list), Tools (a tool over the catalogue) and Workflows (a workflow over the library). Data Sources is a row
   // of Tools, one sheet further down.
   { prefix: '/apply', tab: 3, depth: 0 },
   { prefix: '/project', tab: 3, depth: 1, below: 2 },
@@ -100,6 +106,8 @@ const DESK: { prefix: string; tab: number; depth: number; below?: number }[] = [
   // Team projects: the cohort a sheet over Apply, a project's workspace a
   // sheet over the cohort (`teamDepth`, by the address's segments).
   { prefix: '/apply/team', tab: 3, depth: 1, below: 2 },
+  { prefix: '/apply/jobs/resume', tab: 3, depth: 2 },
+  { prefix: '/apply/jobs', tab: 3, depth: 1 },
   { prefix: '/data-sources', tab: 3, depth: 2, below: 3 },
   // You: the profile, with the league, Settings, the Store, Community and
   // Upgrade each a sheet laid over it.

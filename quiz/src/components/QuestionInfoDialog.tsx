@@ -19,6 +19,9 @@ import type { Question } from '@/lib/parser'
 import { playSound } from '@/lib/soundEngine'
 import { EXAM_LABEL_TO_ID } from '@/lib/examIds'
 import { ConceptPageIcon } from '@/components/ConceptPageIcon'
+import { QuestionHistoryRow } from '@/components/QuestionHistoryRow'
+import type { QuestionAttempt } from '@/lib/questionHistory'
+import { conceptCredits, creditShort, creditWords } from '@/lib/masteryCredit'
 
 /**
  * **Question info** — where the question on screen came from.
@@ -46,6 +49,10 @@ export interface QuestionInfoDialogProps {
   question: Question
   showStudyMeta?: boolean
   onOpenConcept?: (links: string[], index: number) => void
+  /** The concepts the quiz was started to practise (`practisedConcepts`): each gets a full point. */
+  practised?: ReadonlySet<string>
+  /** The answer just given in a quiz that isn't saved yet, once its result shows. */
+  currentAttempt?: QuestionAttempt | null
   onClose: () => void
 }
 
@@ -53,6 +60,8 @@ export function QuestionInfoDialog({
   question,
   showStudyMeta = false,
   onOpenConcept,
+  practised,
+  currentAttempt,
   onClose,
 }: QuestionInfoDialogProps) {
   const [showFactCheck, setShowFactCheck] = useState(false)
@@ -164,6 +173,7 @@ export function QuestionInfoDialog({
         )}
         <QuestionConcepts
           links={question.wiki_link}
+          credits={conceptCredits(question, practised)}
           exam={examKey}
           // A concept opens in the reader, over the page: the quiz walks the
           // question's concepts its own way, any other surface the plain way.
@@ -174,6 +184,7 @@ export function QuestionInfoDialog({
             openConceptOverlay(question.wiki_link.map(link => slugForLink(link) ?? conceptLabel(link)), i, { raised: true })
           }}
         />
+        <QuestionHistoryRow key={question.id} questionId={question.id} current={currentAttempt} />
       </Group>
 
       {showStudyMeta && (
@@ -233,10 +244,13 @@ function factCheckDate(question: Question): string | null {
  */
 function QuestionConcepts({
   links,
+  credits,
   exam,
   onRead,
 }: {
   links: string[]
+  /** What a right answer is worth to each concept (`conceptCredits`). */
+  credits: { link: string; credit: number }[]
   /** The question's exam (progress key): each concept's icon is its colour. */
   exam?: string
   /** Read the concept at this index in the reader. */
@@ -245,6 +259,7 @@ function QuestionConcepts({
   const [open, setOpen] = useState(false)
   if (links.length === 0) return null
   const names = links.map(conceptLabel)
+  const creditOf = new Map(credits.map(c => [c.link, c.credit]))
   return (
     <>
       <button
@@ -262,17 +277,35 @@ function QuestionConcepts({
           aria-hidden
         />
       </button>
+      {open && (
+        <p className="px-4 pb-1 pl-6 pt-2 text-xs text-muted-foreground">
+          Level points a right answer gives each concept
+        </p>
+      )}
       {open && links.map((link, i) => {
         const name = names[i]
+        const credit = creditOf.get(link)
         const body = (
           <>
             <ConceptPageIcon concept={link} exam={exam} />
             <span className="min-w-0 flex-1 truncate">{name}</span>
+            {credit !== undefined && (
+              <span className="shrink-0 tabular-nums" aria-label={creditWords(credit)}>
+                {creditShort(credit)}
+              </span>
+            )}
             <RowChevron />
           </>
         )
         return (
-          <button key={link} type="button" data-sound="click" onClick={() => onRead(i)} className={cn(GROUP_ACTION_ROW, 'pl-6')}>
+          <button
+            key={link}
+            type="button"
+            data-sound="click"
+            onClick={() => onRead(i)}
+            title={credit !== undefined ? `A right answer gives ${name} ${creditWords(credit)}` : undefined}
+            className={cn(GROUP_ACTION_ROW, 'pl-6')}
+          >
             {body}
           </button>
         )
@@ -280,3 +313,4 @@ function QuestionConcepts({
     </>
   )
 }
+

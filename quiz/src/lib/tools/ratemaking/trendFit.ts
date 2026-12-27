@@ -45,6 +45,21 @@ interface Design {
 }
 
 /** One row of the design matrix, at position k measured from the window's end. */
+/**
+ * How many points make a year, read off the period labels: the most points any
+ * one labelled year holds (a first or last year may be part of one). Null when
+ * a label names no year, since there is then nothing to read.
+ */
+export function pointsAYear(points: readonly TableRow[]): number | null {
+  const counts = new Map<string, number>()
+  for (const r of points) {
+    const year = /(?<!\d)(?:19|20)\d{2}(?!\d)/.exec(String(r.period ?? ''))?.[0]
+    if (!year) return null
+    counts.set(year, (counts.get(year) ?? 0) + 1)
+  }
+  return counts.size ? Math.max(...counts.values()) : null
+}
+
 function designRow(k: number, end: number, m: number, d: Design): number[] {
   const t = k - end
   return [
@@ -58,7 +73,7 @@ function designRow(k: number, end: number, m: number, d: Design): number[] {
 
 export const trendFit: ToolSpec = {
   id: 'ratemaking.trend_fit',
-  version: '1.1.0',
+  version: '1.2.0',
   name: 'Trend Fit',
   area: 'ratemaking',
   answers: 'What annual trend do these data show?',
@@ -76,7 +91,7 @@ export const trendFit: ToolSpec = {
       kind: 'choice', key: 'model', label: 'Fit', description: 'Exponential fits ln(value) on time, a constant rate of change; linear fits the value itself, a constant amount.',
       options: [{ value: 'exponential', label: 'Exponential' }, { value: 'linear', label: 'Linear' }], default: 'exponential',
     },
-    { kind: 'number', key: 'per_year', label: 'Points a year', symbol: 'm', unit: 'count', integer: true, min: 1, max: 365, sliderMax: 12, step: 1, default: 4, description: 'How many points make a year: 4 for quarters (year-ending quarterly figures), 2 for half-years, 1 for years.' },
+    { kind: 'number', key: 'per_year', label: 'Points a year', symbol: 'm', unit: 'count', integer: true, min: 0, max: 365, sliderMax: 12, step: 1, default: 0, zeroLabel: 'From the periods', description: 'How many points make a year: 4 for quarters (year-ending quarterly figures), 2 for half-years, 1 for years. 0 reads it from the period labels, as the most points any one labelled year holds, and takes 4 when a label names no year.' },
     {
       kind: 'number', key: 'latest', label: 'Points fitted', symbol: 'n', unit: 'count', integer: true, judgment: true, min: 0, max: 1000, sliderMax: 20, step: 1, default: 0, zeroLabel: 'All',
       description: 'Fit only the latest n periods, counting back from the end of the window (0 for all of them): a judgment of how far back the trend still holds. Excluded points inside those n still count as periods.',
@@ -109,10 +124,12 @@ export const trendFit: ToolSpec = {
   grid: 'points',
   compute: input => {
     const points = input.points as TableRow[]
-    const m = Number(input.per_year)
+    const read = Number(input.per_year) ? null : pointsAYear(points)
+    const m = Number(input.per_year) || read || 4
     const exponential = input.model !== 'linear'
     const marks = points.map((r, k) => readMarks(r.mark, k))
     const warnings: string[] = []
+    if (!Number(input.per_year) && read === null) warnings.push('The period labels do not all name a year, so the fit took 4 points a year. Set Points a year if that is wrong.')
 
     // The window: from a "start" mark (or the first point) through an "end" mark (or the last), then its latest n periods.
     const starts = marks.flatMap((s, k) => (s.has('start') ? [k] : []))

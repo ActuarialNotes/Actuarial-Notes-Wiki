@@ -207,11 +207,11 @@ export function DeckHostRoom({
         {timeLabel && <span className="sr-only">{timeLabel.label}: {formatClock(roundSecondsFor(setup.time, setup.exam))} each</span>}
       </div>
       {guest && (
-        <p className="text-center text-sm text-[var(--deck-soft)]">{guest.name} is in. Start when you’re both ready — you’ll each pick your topics first.</p>
+        <p className="text-center text-sm text-[var(--deck-soft)]">{guest.name} is in. Start when you’re both ready. You’ll each pick your topics first.</p>
       )}
       {snapshot.connection === 'error' && (
         <p className="flex items-center justify-center gap-2 text-sm text-amber-400">
-          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the battle server — retrying…
+          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the battle server. Retrying…
         </p>
       )}
       <DeckPrimaryButton

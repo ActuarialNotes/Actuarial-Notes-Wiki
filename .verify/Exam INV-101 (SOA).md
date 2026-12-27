@@ -46,3 +46,13 @@ created: 2026-10-09
 - checks_run: Re-check after a link-only regeneration (Phase D alias table: variant spellings now point at the concept page they mean). syllabus_lint fidelity 0 errors; syllabus_write --check clean; the page with links stripped is byte-identical to the version verified before it (same source PDF, same sha256).
 - sources_checked: SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for INV-101, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:10Z/cca5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: sittings, topic weights, learning outcomes and every reading with its chapters compared with the syllabus; each link opens a page
+- sources_checked: SOA, INV 101 Syllabus, Nov 2026/Mar 2027/Jul 2027, all pages, sha256:cd1c4219dd85ad017d63963b38a538c9b7271071f465ad2fd26449a11c940d74 — https://www.soa.org/globalassets/assets/files/edu/2026/inv-101/2026-2027-inv-101-syllabus.pdf

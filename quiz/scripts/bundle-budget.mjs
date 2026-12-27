@@ -5,8 +5,8 @@
 //
 // The question bank used to sit in the entry chunk (3.7 MB gzip), so every
 // question added slowed the first paint for every reader, including one who
-// only opened the Dashboard. It is a lazy chunk now (`fetchAllQuestions` in
-// src/lib/github.ts); this check is what keeps it — or the next megabyte of
+// only opened the Dashboard. It is a lazy chunk per exam now
+// (src/lib/questionBanks.ts); this check is what keeps it — or the next megabyte of
 // bundled content — from drifting back in unnoticed.
 //
 //   node scripts/bundle-budget.mjs [distDir]      (after `npm run build`)

@@ -87,10 +87,33 @@ describe('credential paths', () => {
     }
   })
 
+  // Every exam, course and credential on the route opens something: its page
+  // in the vault, the society's own page, or (for an item standing for several
+  // requirements) a link to each of them.
+  it('links every item', () => {
+    for (const item of allItems()) {
+      expect(Boolean(item.ref) || Boolean(item.href) || Boolean(item.links?.length), item.name).toBe(true)
+      for (const link of (item.links ?? []).flatMap(r => r.links)) {
+        expect(Boolean(link.ref) || Boolean(link.href), `${item.name}: ${link.label}`).toBe(true)
+      }
+      for (const href of [item.href, ...(item.links ?? []).flatMap(r => r.links.map(l => l.href))]) {
+        if (href) expect(href, item.name).toMatch(/^https:\/\/(www\.)?(casact|soa|cia-ica|thecasinstitute|catriskcredentials)\.org|^https:\/\/www\.cia-ica\.ca\//)
+      }
+    }
+  })
+
+  // An item standing for several requirements links each of its exams and courses.
+  it('links every syllabus page a grouped item stands for', () => {
+    const linked = new Set(allItems().flatMap(i => [i.ref, ...(i.links ?? []).flatMap(r => r.links.map(l => l.ref))]).filter(r => r?.kind === 'exam').map(r => r!.name))
+    for (const name of ['DISC-RM (CAS)', 'Exam 6T (CAS)', 'Exam GI-302 (SOA)', 'Exam CP-351 (SOA)', 'Exam F3BNK (CIA)', 'GB-M2 (CIA)', 'VEE-MS (SOA)', 'ATPA (SOA)']) {
+      expect(linked.has(name), name).toBe(true)
+    }
+  })
+
   it('links only to pages that are in the vault', () => {
     const refs = [
       ...Object.values(CREDENTIAL_PATHS).flatMap(p => p.stages.map(s => s.ref)),
-      ...allItems().map(i => i.ref),
+      ...allItems().flatMap(i => [i.ref, ...(i.links ?? []).flatMap(r => r.links.map(l => l.ref))]),
     ].filter(ref => ref !== undefined)
     expect(refs.length).toBeGreaterThan(0)
     const missing = refs.map(entryRefToRepoPath).filter(path => !existsSync(resolve(VAULT, path)))

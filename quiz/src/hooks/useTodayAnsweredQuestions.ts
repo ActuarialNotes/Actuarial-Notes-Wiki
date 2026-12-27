@@ -7,7 +7,7 @@
 // in agreement.
 
 import { useEffect, useMemo, useState } from 'react'
-import { ANSWERED_EVENT, readTodayAnsweredIds } from '@/lib/dailyProgressStore'
+import { ANSWERED_EVENT, readTodayAnsweredIds, readTodayResults, type TodayResult } from '@/lib/dailyProgressStore'
 
 export function useTodayAnsweredQuestions(): Set<string> {
   const [ids, setIds] = useState<string[]>(() => readTodayAnsweredIds())
@@ -23,4 +23,21 @@ export function useTodayAnsweredQuestions(): Set<string> {
   }, [])
 
   return useMemo(() => new Set(ids), [ids])
+}
+
+/** Today's answers on this device, right or wrong, in the order given (`appendTodayResults`). */
+export function useTodayResults(): TodayResult[] {
+  const [results, setResults] = useState<TodayResult[]>(() => readTodayResults())
+
+  useEffect(() => {
+    const refresh = () => setResults(readTodayResults())
+    window.addEventListener(ANSWERED_EVENT, refresh)
+    window.addEventListener('storage', refresh)
+    return () => {
+      window.removeEventListener(ANSWERED_EVENT, refresh)
+      window.removeEventListener('storage', refresh)
+    }
+  }, [])
+
+  return results
 }

@@ -3,6 +3,7 @@ import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronUp, ExternalLink, Gem, Headphones, Loader2, Maximize2, X } from 'lucide-react'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
+import { TakeQuizButton } from '@/components/podcast/TakeQuizButton'
 import { Scrubber } from '@/components/podcast/Scrubber'
 import { usePodcast, PODCAST_RATES, type PodcastEpisode, type ShowEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, chapterLabel, clockLabel } from '@/lib/podcast'
@@ -117,6 +118,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
   const setRate = usePodcast(s => s.setRate)
   const goToChapter = usePodcast(s => s.goToChapter)
   const gems = usePodcast(s => s.gems)
+  const ended = usePodcast(s => s.ended)
   const stop = usePodcast(s => s.stop)
   // A concept is read over the page the player is on; the link's address is
   // its own page, for a new tab.
@@ -211,7 +213,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
               {rate}×
             </button>
             <SkipButton seconds={-15} />
-            <PlayButton size="lg" />
+            <PlayButton size="lg" outline={ended} />
             <SkipButton seconds={15} />
             <button
               type="button"
@@ -239,6 +241,7 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         )}
 
         {!focus && readAlong}
+        {!focus && <TakeQuizButton episode={episode} className="mb-6 mt-2 shrink-0" />}
 
         <h3 className="mt-2 border-t border-border pb-1 pt-4 text-[15px] font-semibold">Chapters</h3>
         <ol className="-mx-2" aria-label="Chapters">

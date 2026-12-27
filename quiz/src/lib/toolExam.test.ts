@@ -15,6 +15,10 @@ describe('earliestExam', () => {
     expect(earliestExam(['VEE-AF', 'CAS-9'])).toBe('CAS-9')
     expect(earliestExam(['VEE-AF'])).toBeNull()
   })
+  it('takes an exam off the ladder only when none on it teaches the method', () => {
+    expect(earliestExam(['CAS-IA', 'CAS-5', 'FSA-GI101'])).toBe('CAS-5')
+    expect(earliestExam(['FSA-GI101'])).toBe('FSA-GI101')
+  })
 })
 
 describe('the vault', () => {

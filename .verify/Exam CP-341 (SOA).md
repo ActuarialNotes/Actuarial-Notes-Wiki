@@ -68,3 +68,14 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 1 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Mar 2027/Jul 2027 syllabus PDF for CP-341, all pages, sha256:a00112b7e47d574941ad6c485d93062d39d06cc53e950bee0d762baef1d8dbcc — https://www.soa.org/globalassets/assets/files/edu/2026/cp-341/2026-2027-cp-341-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T01:08Z/9fa7
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Syllabus PDF fetched today, sha256 the same as on the page. Every topic, weight range, objective, outcome, reading and chapter read against the PDF, pp. 1-7, in both directions; every line of the page, links removed, found in the PDF's text apart from the page's own headings and outcome labels; every link opens a page. syllabus_lint: 0 errors.
+- sources_checked: SOA, Mar 2027/Jul 2027 syllabus PDF for CP-341, all pages, sha256:a00112b7e47d574941ad6c485d93062d39d06cc53e950bee0d762baef1d8dbcc — https://www.soa.org/globalassets/assets/files/edu/2026/cp-341/2026-2027-cp-341-syllabus.pdf; SOA, CP 341 exam page, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/cp-341/
+- note: The exam page on soa.org links this PDF as the current syllabus. Four topics, weights 30-40%, 20-35%, 25-40% and 0-10%, for Mar 2027/Jul 2027.

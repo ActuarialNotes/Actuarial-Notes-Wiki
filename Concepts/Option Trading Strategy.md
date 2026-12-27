@@ -1,18 +1,17 @@
 ---
 aliases:
   - Derivatives Strategy
-  - Call Spread
-  - Put Spread
-  - Butterfly Spread
-  - Collar
-  - Strangle
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3bbf8feed7b75542eeaab2bd8f8e56747a1f808864c012d4ad9b54752606b539
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c4b
+  content_hash: sha256:c18b794c74511f185ae23de818ab2030f4d51b10da65f22e729ec79deb2eefdd
+  sources:
+    - "Bourse de Montreal, Short Ratio Call Spread, sha256:74ff3b5df06370dd0fd031f06f1cb56602c89c12fc8b0fb49b9ca2a71cb03325 — https://www.m-x.ca/f_publications_en/strategy_short_ratio_call_spread_en.pdf"
+    - "Options Industry Council, Collar (Protective Collar), sha256:f08576c7231cbd62bdd0a773e9f73b60f15defb3c66dd9fed5df933a5c00480b — https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar"
+    - "Milliman, Indexed annuities: U.S. statutory accounting (July 2022), sha256:24ed82b8bae329ab770b8a596800916ddf4950a1496d15ed08020adc400d102d — https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/PDFs/2022-Articles/7-15-22_FIA-Reserving-and-Capital.pdf"
+    - "SOA, Exam IFM Derivatives Sample Questions and Solutions, sha256:cc7a79d610e7057202ab0ac5c7164f6ff997459341fdcdbefbd9f81cff13f29b — https://www.soa.org/globalassets/assets/Files/Edu/2018/ifm-derivatives-questions-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Option Trading Strategy.md
@@ -37,7 +36,7 @@ A bull spread buys the lower strike and sells the higher one, using calls or put
 
 > $$(S_T - K_1)^+ - (S_T - K_2)^+$$
 
-A bull spread gains from a moderate rise, with both the gain and the loss capped. A bear spread buys the higher strike and sells the lower one, and gains from a fall. A bull call spread costs money up front, while a bull put spread brings in a premium. An [[Indexed Annuity|indexed annuity]] with a floor and a cap gives the policyholder a call spread on the index.
+A bull spread gains from a moderate rise, with both the gain and the loss capped. A bear spread buys the higher strike and sells the lower one, and gains from a fall. A bull call spread costs money up front, while a bull put spread brings in a premium. An [[Indexed Annuity|indexed annuity]] that credits the index's yearly gain up to a cap, and nothing in a bad year, gives the policyholder a call spread on the index, and insurers [hedge it with one](https://edge.sitecorecloud.io/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/PDFs/2022-Articles/7-15-22_FIA-Reserving-and-Capital.pdf).
 
 ## Butterfly spread
 
@@ -65,13 +64,41 @@ The payoff is a tent that peaks at $K_3 - K_2$ when $S_T = K_2$ and is zero outs
 > > - The profit is zero where the payoff equals $2.00$, at $S_T = 92$ and $S_T = 108$.
 > > - The investor risks at most $\$2.00$ to gain up to $\$8.00$, if the price ends between $\$92$ and $\$108$.
 
+## Ratio spread
+
+A ratio spread buys and sells different numbers of options on the same asset and with the same expiry. A common one buys one call at $K_1$ and sells two at a higher strike $K_2$. Its payoff is
+
+> $$(S_T - K_1)^+ - 2(S_T - K_2)^+$$
+
+It pays most at $S_T = K_2$. The extra short call has nothing behind it, so the loss has no limit above $2K_2 - K_1$.
+
+> [!example]- What does this ratio spread earn at $\$45$, $\$60$ and $\$75$, and where does it start to lose on the upside? {Example}
+> An investor buys one 50 call for $\$4.00$ and sells two 60 calls for $\$1.50$ each.
+>
+> - The net premium is $4.00 - 2(1.50) = \$1.00$.
+> - At $\$45$ no option pays, and the loss is $\$1$.
+> - At $\$60$ the payoff is $10$ and the profit is $\$9$.
+> - At $\$75$ the payoff is $25 - 2(15) = -5$ and the loss is $\$6$.
+> - It starts to lose above $2(60) - 50 - 1 = \$69$.
+
+## Insurance for a short position
+
+An investor who has [[Short Selling|sold an asset short]] loses if the price rises. Buying a call at $K$ caps the price paid to buy the asset back. The cost of closing the position is
+
+> $$\min(S_T,\ K)$$
+
+> [!example]- What is the largest loss on a share sold short at $\$50$ with a 55 call bought for $\$1.80$? {Example}
+> - At any price above $\$55$ the investor uses the call and pays $\$55$.
+> - The loss is $55 - 50 + 1.80 = \$6.80$ and can't be larger.
+> - If the price falls to $\$40$, the profit is $10 - 1.80 = \$8.20$.
+
 ## Straddle and strangle
 
 A straddle is a call and a put at the same strike, with payoff $|S_T - K|$, which gains from a large move in either direction. A strangle uses a put at $K_1$ and a call at $K_2$, with payoff
 
 > $$(K_1 - S_T)^+ + (S_T - K_2)^+$$
 
-A strangle is cheaper than a straddle, but the price has to move further before it pays anything. Both are bets on high volatility, and selling them is a bet on calm markets with unlimited loss.
+A strangle is cheaper than a straddle, but the price has to move further before it pays anything. Both are bets on high volatility, and selling them is a bet on calm markets with no limit on the loss if the price rises.
 
 ## Collar
 

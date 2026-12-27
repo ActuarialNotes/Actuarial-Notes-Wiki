@@ -416,16 +416,19 @@ describe('sourceEntryRef', () => {
   // Every reading on every exam page opens a page that exists: the bug was
   // Exam 6C's `[[CIA Discount Rates]]` opening Concepts/CIA Discount Rates.md.
   it('sends every exam page reading to a file in the vault', () => {
-    const books = readdirSync(path.join(REPO_ROOT, 'Resources/Books'))
+    // A reading's page sits in the folder its Type names (docs/resource-pages.md §0).
+    const books = readdirSync(path.join(REPO_ROOT, 'Resources'), { recursive: true })
+      .map(f => String(f).split(path.sep).join('/'))
       .filter(f => f.endsWith('.md'))
-      .map(f => ({ category: 'document', name: f.slice(0, -3), path: `Resources/Books/${f}` }))
+      .map(f => ({ category: 'document', name: path.basename(f, '.md'), path: `Resources/${f}` }))
     const paths = documentPathsByName(books)
+    const fileOf = new Map(books.map(b => [b.name, b.path]))
     const exams = readdirSync(REPO_ROOT).filter(f => isSyllabusPage(f))
     for (const exam of exams) {
       const md = readFileSync(path.join(REPO_ROOT, exam), 'utf8')
       for (const e of extractSourceMaterial(md).entries) {
         const ref = sourceEntryRef(e, paths.get(e.name.toLowerCase()))
-        const file = ref.kind === 'resource' ? `Resources/Books/${ref.name}.md` : `Concepts/${ref.name}.md`
+        const file = ref.kind === 'resource' ? (fileOf.get(ref.name) ?? `Resources/Books/${ref.name}.md`) : `Concepts/${ref.name}.md`
         expect(existsSync(path.join(REPO_ROOT, file)), `${exam}: ${e.target} → ${file}`).toBe(true)
       }
     }

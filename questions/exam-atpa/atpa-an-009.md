@@ -12,12 +12,14 @@ wiki_link:
 answer: "A"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a95a59a6509ee87c8b9252f71bdf6985cf0ba1750353a4e44fcd81636d6b285a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0997cbef10dca87fc65d3d4fb40e86455a22da7ef2f7ddd37d4ddb5d6e8afcbb
+  sources:
+    - "ASB, ASOP No. 23 Data Quality (Doc. 185, Dec 2016), §2.5 a review is not as detailed as an audit; §3.3(a)-(b); §3.8(c) no audit required; §4.1(d)-(e) disclosures, PDF pp.7-12, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §4.2 PDF pp.47-48 (deleting records with an error can lose a systematic group; replace and add an error flag), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-atpa/atpa-an-009.md
@@ -39,5 +41,5 @@ A spike at one round or extreme value, out of line with an otherwise smooth dist
 
 - **B** deletes whole records, discarding their other information, and removes whichever group tends to leave age blank. Setting the value to missing keeps the record.
 - **C** lets the model fit a relativity to "age 0", which describes no driver.
-- **D** imputes without a flag, so the model cannot tell the filled values from real ones, and the treatment goes unrecorded when it must be stated and applied the same way to new business.
+- **D** imputes without a flag, so the model cannot tell the filled values from real ones.
 - **E** overstates what is required. ASOP No. 23 asks for a review of the data for reasonableness and consistency, not an audit.

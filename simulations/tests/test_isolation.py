@@ -88,6 +88,11 @@ class LoaderStripsSolutions(unittest.TestCase):
                 stem7 = set()
                 for t in q.stem_texts():
                     stem7 |= shingles(t, 7)
+                # A published solution often reprints its part's own prompt under its
+                # letter and points ("(b) (4 points) Calculate …"), which the learner
+                # is shown too: that heading is the question's, not the solution's.
+                for p in lq.parts:
+                    stem7 |= shingles(f"{p.label} ({p.points:g} points) {p.stem}" if p.points else p.stem, 7)
                 forbidden = {sh for t in q.solution_texts() for sh in shingles(t)
                              if sh[:-1] not in stem7 and sh[1:] not in stem7}
                 leaked = shingles(view) & forbidden

@@ -34,6 +34,7 @@ export function PdfReaderHost() {
       <PdfViewerPanel
         key={`${doc.url}#${doc.page ?? 1}`}
         url={doc.url}
+        fileName={doc.fileName}
         title={doc.title}
         subtitle={doc.subtitle}
         initialPage={doc.page}

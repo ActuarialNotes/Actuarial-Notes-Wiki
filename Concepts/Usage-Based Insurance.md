@@ -4,9 +4,9 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:b56739f1fbffeac1d398c177884756577f8b6cbde349ddfd7bcc104c6df95a78
+  content_hash: sha256:1a79e163c7cada2db619898310a601608a04f065afdae9534cd7a95b7a6ebf58
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Usage-Based Insurance.md
 ---
@@ -49,7 +49,7 @@ The filing must show the start-up and ongoing costs: the device, data transfer a
 
 ## Consumer protection and privacy
 
-The filing checklist asks whether a UBIP discount complies with FSCO's UBIP bulletin, issued in 2013. The published answers draw these points from it.
+The filing checklist asks whether a UBIP discount complies with FSCO's UBIP bulletin, issued in 2013. FSRA withdrew that bulletin on November 23, 2020, so the points below are the 2013 rules that the published answers apply, not current ones. A program may now charge more for risky driving, and a new or amended one still needs FSRA's approval.
 
 On transparency, the insurer tells the consumer what personal information is collected, how it is used, who may see it and when it goes to third parties. It explains how to qualify for the discount, its maximum and minimum and the measurement period, from before enrollment through renewal. It says how other drivers of the vehicle affect the discount, gives regular feedback on driving, and lets the consumer see the data behind the discount and correct errors.
 

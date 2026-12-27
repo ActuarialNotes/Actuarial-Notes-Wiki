@@ -71,6 +71,14 @@ syllabi). Those two banks open the same pane under a profile of their own (below
   selected cells carry a **handle** at their bottom-right corner, dragged to stretch the range
   (`components/quiz/SelectionHandle.tsx`, `cellAt`). The footer doesn't repeat the cell the formula
   bar already names.
+- **Copy formula, beside the highlight** (2026-12-24). Highlight a formula and the empty cells after it, on
+  any screen, and a button comes up by the range once the finger or mouse lifts: **Copy formula down** for a
+  column, **Copy formula across** for a row, **Copy formula to all** for a block with only its first cell
+  filled (`fillDirection` in `lib/formulaFill.ts`, `components/quiz/CopyFormulaButton.tsx`). A block whose top row
+  is all formulas copies down; one whose left column is, across. Relative references move and `$` holds them
+  (`shiftFormula`), the number format goes with the formula, and one Undo takes the copy back. It is not
+  offered where the range holds a typed figure, so it never replaces the question's numbers, nor once
+  the cells already hold the copy.
 - **Sum, Average and Count.** A range selected, on any screen, shows what it adds up to in the footer
   (or above the keypad), as a desktop spreadsheet's status bar does (`selectionStats`).
 - **A second tap edits.** Tapping the selected cell again opens it for editing: in the keypad on a
@@ -93,7 +101,10 @@ syllabi). Those two banks open the same pane under a profile of their own (below
   column A under its caption (the bold line the bank writes above it), a blank row between tables,
   numbers as numbers in the format they were printed in: `\$1,709,000` is 1709000 shown as
   `$1,709,000` (`questionWorkbook` in `lib/questionSheet.ts`). A lead-in that names nothing ("Given the
-  following information:") isn't a caption. A heading longer than 16 characters wraps onto more lines
+  following information:") isn't a caption. A cell can't typeset math, so TeX is read out as the
+  symbols it draws, `${}_{10}p_x^{00}$` as ₁₀pₓ⁰⁰ (`plainText` over `latexToText` in
+  `lib/latexText.ts`, which the page descriptions use too), and a figure keeps its printed decimals
+  (6.5690). A heading longer than 16 characters wraps onto more lines
   rather than widening its column past 130px (`columnWidths`, `rowHeights`). The cells are set in the
   app's own face: Fortune-sheet drew a cell with no font in Times New Roman, the first of its list,
   which `lib/sheetFont.ts` replaces with the system face (for the Projects workspace's sheet too). The cells are read off the question
@@ -186,6 +197,7 @@ Sources for the Excel profile, read 2026-11-29:
 | The pane: docked / popped, header, grid, footer (lazy chunk) | `quiz/src/components/quiz/QuestionSheet.tsx` |
 | The phone keypad's entry rules: ready / edit, pointing, brackets, values as formulas (pure, tested) | `quiz/src/lib/sheetKeypad.ts` |
 | The phone keypad | `quiz/src/components/quiz/SheetKeypad.tsx` |
+| Copying a formula over a range: when it is offered, and the formulas (pure, tested); its button | `quiz/src/lib/formulaFill.ts`, `quiz/src/components/quiz/CopyFormulaButton.tsx` |
 | Touch scrolling, and touches kept off the page (pure maths tested) | `quiz/src/hooks/useSheetTouchScroll.ts`, `quiz/src/lib/touchScroll.ts` |
 | A formula's references and their colours, and its text out of Fortune-sheet's HTML (pure, tested) | `quiz/src/lib/formulaRefs.ts` |
 | The references outlined on the grid | `quiz/src/components/quiz/FormulaRefBoxes.tsx` |

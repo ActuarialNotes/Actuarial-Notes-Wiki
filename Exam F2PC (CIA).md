@@ -5,12 +5,13 @@ syllabus:
   source_sha256: 0575840476ad793f948c74b31fa387d8c7381fb377295679a9347728644b9a39
   extracted_at: 2026-10-19
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d358b0af93fcd079eb47d565c4ff2b19586338dd9bb40bdd14150d1e32fd9ccc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-cia
+  content_hash: sha256:9d228a9bdd80941c94445e3db298562afd6a08ab99238f1922042ff16ddcf464
+  sources:
+    - "CIA, FCIA Syllabus, Property and casualty track, Exam F2PC, pp. 9-12, sha256:0575840476ad793f948c74b31fa387d8c7381fb377295679a9347728644b9a39 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36231&fid=17019"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam F2PC (CIA).md
@@ -58,9 +59,9 @@ verification:
 > 2. Build [[Development Triangle|development triangles]]. (C3)
 > 3. Differentiate the types of data and information required for [[IFRS 17]] financial reporting, their sources, and main uses. (A4)
 > 4. Apply the concepts of [[Homogeneity|homogeneity]] and [[Credibility|credibility]] of data in estimating [[Unpaid Claims|unpaid claims]] and for [[IFRS 17]] financial reporting. (B3)
-> 5. Understand the implications to data requirements of different characteristics of insurance (e.g., [[Long Tail Lines|long tail]] vs. [[Short Tail Insurance|short tail]], [[Low-Frequency High-Severity Risk|low frequency/high severity]] vs. [[High-Frequency Low-Severity Risk|high frequency/low severity lines]] of business). (B2)
+> 5. Understand the implications to data requirements of different characteristics of insurance (e.g., [[Long Tail Lines|long tail]] vs. [[Short Tail Insurance|short tail]], low frequency/high severity vs. high frequency/low severity lines of business). (B2)
 > 6. Organize data by [[Calendar Year|calendar year]], [[Accident Year|accident year]], [[Policy Year|policy year]], [[Underwriting Year|underwriting year]], and [[Report Year|report year]], and understand when each is appropriate. (C3)
-> 7. Evaluate the influence of the [[Insurer's Internal Environment|insurer’s internal environment]] (such as changes in operations or information technology) on data used for estimation of [[Unpaid Claims|unpaid claims]] and [[IFRS 17]]. (B5)
+> 7. Evaluate the influence of the [[Changing Conditions|insurer’s internal environment]] (such as changes in operations or information technology) on data used for estimation of [[Unpaid Claims|unpaid claims]] and [[IFRS 17]]. (B5)
 > 8. Evaluate the influence of [[External Environment|external environments]] (such as economic and judicial decisions) on data used for estimation of [[Unpaid Claims|unpaid claims]] and [[IFRS 17]]. (B5)
 > 9. Understand the possible causes of [[Data Issues|data errors]] and the effects of [[Data Quality|inadequate data]] and information. (B2)
 > 10. Create appropriate [[Data Validation|data-validation processes]]. (C6)
@@ -92,9 +93,9 @@ verification:
 >    - c. Apply and evaluate the [[Earned Premium|earned premium]] concept in various contexts of the estimation of [[Unpaid Claims|unpaid claims]]. (C5)
 >    - d. Understand the drivers of [[Exposure Base|exposure]] changes for claims portfolios (such as shifts in types of exposures or [[Seasonality|seasonality]]) and adjust projection techniques to allow for such changes in estimating [[Unpaid Claims|unpaid claims]]. (D4)
 >    - e. Apply an allowance for [[Inflation|claims inflation]] in the estimation of [[Unpaid Claims|unpaid claims]]. (C3)
->    - f. Measure and respond appropriately to changes in the [[Insurer's Internal Environment|internal environment]] (such as [[Claims Processing Changes|changes in claims-processing systems]] or the [[Mix of Business|mix of business]]) and the [[External Environment|external environment]] (such as judicial decisions). (D4)
+>    - f. Measure and respond appropriately to changes in the [[Changing Conditions|internal environment]] (such as [[Claims Processing Changes|changes in claims-processing systems]] or the [[Mix of Business|mix of business]]) and the [[External Environment|external environment]] (such as judicial decisions). (D4)
 >    - g. Execute on the concepts of a [[Best-Estimate Reserve|best estimate]] and a [[Risk Adjustment for Non-Financial Risk|risk adjustment]]. (D6)
-> 7. Determine whether to [[Loss Reserve Discounting|discount for investment income]] and adjust for [[Margin for Adverse Deviations|adverse deviation]] and calculate such adjustments to a best estimate of [[Unpaid Claims|unpaid claims]]. (D5)
+> 7. Determine whether to [[Loss Reserve Discounting|discount for investment income]] and adjust for [[Risk Adjustment for Non-Financial Risk|adverse deviation]] and calculate such adjustments to a best estimate of [[Unpaid Claims|unpaid claims]]. (D5)
 
 > [!example]- Estimation of unpaid claims – advanced topics {20%}
 >
@@ -104,10 +105,10 @@ verification:
 >    - c. [[Latent Liability|Latent claims]] and potential claims features that have not manifested in the reported claims data; and (C5)
 >    - d. [[Loss Reserve Discounting|Discounted cash flows]] such as [[Statutory Accident Benefits|no-fault automobile accident benefits]] and other recurring benefits. (C5)
 > 2. Calculate estimates of [[Unpaid Claims|unpaid claims]] for [[Reinsurance Reserving|reinsurance]].
->    - a. Understand reinsurance cover considerations when differentiating [[Losses-Occurring-During and Risks-Attaching|losses-occurring basis]] and a [[Losses-Occurring-During and Risks-Attaching|risks-attaching basis]] and considerations for [[Catastrophe Reinsurance|catastrophe covers]]. (B2)
+>    - a. Understand reinsurance cover considerations when differentiating [[Losses-Occurring-During and Risks-Attaching|losses-occurring basis]] and a [[Losses-Occurring-During and Risks-Attaching|risks-attaching basis]] and considerations for [[Treaty Reinsurance#Losses occurring and risks attaching|catastrophe covers]]. (B2)
 >    - b. Evaluate the approaches to estimating [[Unpaid Claims|unpaid claims]] for [[Reinsurance Contracts Held|reinsurance contracts held]] by analyzing claims gross and [[Net of Reinsurance|net of reinsurance held]] vs. claims gross of reinsurance held and claims ceded to reinsurance. (C5)
 >    - c. Calculate and evaluate estimates of [[Unpaid Claims|unpaid claims]] for reinsurance held using appropriate techniques and assumptions that reflect the characteristics of [[Reinsurance Contracts Held|reinsurance contracts held]] (e.g., contract terms and conditions, data availability). (C5)
->    - d. Determine the effect on relevant earnings patterns and estimation of [[Unpaid Claims|unpaid claims]] of non-annual covers, non-uniform risks, common renewal dates, unclosed business, adjustment premiums, [[Losses-Occurring-During and Risks-Attaching|risks attaching]] at future dates, [[Reinstatements|reinstatement premiums]], and other [[Loss Sensitive Rating|loss-responsive mechanisms]]. (C3)
+>    - d. Determine the effect on relevant earnings patterns and estimation of [[Unpaid Claims|unpaid claims]] of non-annual covers, non-uniform risks, common renewal dates, unclosed business, adjustment premiums, [[Losses-Occurring-During and Risks-Attaching|risks attaching]] at future dates, [[Reinstatements|reinstatement premiums]], and other [[Reinsurance Contract Provisions|loss-responsive mechanisms]]. (C3)
 >    - e. Calculate and evaluate estimates of [[Unpaid Claims|unpaid claims]] for various [[Layer of Insurance|layers]] of claims. (C5)
 > 3. Develop estimates of [[Unpaid Claims|unpaid claims]] using [[Credibility|credibility]] models (C3), including:
 >    - a. Testing the results for reasonableness; and (C4)
@@ -139,15 +140,15 @@ verification:
 
 > [!example]- IFRS17 financial reporting {30%}
 >
-> 1. Describe [[IFRS 17]] – Accounting for [[Insurance Contract|Insurance Contracts]] including its purpose, scope, classification of contracts, and [[Contract Boundary|contract boundaries]]. (A2)
+> 1. Describe [[IFRS 17]] – Accounting for Insurance Contracts including its purpose, scope, classification of contracts, and [[Contract Boundary|contract boundaries]]. (A2)
 > 2. Apply both IFRS 17 measurement approaches: (C3)
 >    - a. [[General Measurement Model|General measurement approach]]; and
 >    - b. [[Premium Allocation Approach|Premium allocation approach]].
 > 3. Reflect considerations related to the [[Level of Aggregation|level of aggregation]] when accounting for business under [[IFRS 17]] including determination of the unit of account and setting of portfolios and groups of contracts. (C3)
-> 4. Estimate [[Fulfilment Cash Flows|future cash flows]] for the [[Liability for Remaining Coverage|liability for remaining coverage]] and the [[Liability for Incurred Claims|liability for incurred claims]] under both the [[General Measurement Model|general measurement approach]] and the [[Premium Allocation Approach|premium allocation approach]]. (C4)
+> 4. Estimate [[Fulfilment Cash Flows|future cash flows]] for the [[Liability for Remaining Coverage|liability for remaining coverage]] and the [[Liability for Incurred Claims|liability for incurred claims]] under both the general measurement approach and the [[Premium Allocation Approach|premium allocation approach]]. (C4)
 > 5. Determine [[IFRS 17 Discount Rates|discount rates]] using the top down and bottom-up approaches referred to in [[IFRS 17]]. (C3)
 > 6. Determine [[Risk Adjustment for Non-Financial Risk|risk adjustment for non-financial risk]], including:
->    - a. Reflect the criteria for and measurement of the [[Risk Adjustment for Non-Financial Risk|risk adjustment]] under the [[General Measurement Model|general measurement approach]] and the [[Premium Allocation Approach|premium allocation approach]]. (C4)
+>    - a. Reflect the criteria for and measurement of the [[Risk Adjustment for Non-Financial Risk|risk adjustment]] under the general measurement approach and the [[Premium Allocation Approach|premium allocation approach]]. (C4)
 >    - b. Apply multiple methods, including: (C4)
 >       - i. Quantile;
 >       - ii. [[Cost of Capital|Cost of capital]]; and

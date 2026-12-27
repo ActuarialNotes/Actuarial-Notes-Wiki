@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { WikiIndexItem } from './wikiIndex'
 import {
+  searchResources,
+  resourceQueryFromParams,
+  resourceQueryToParams,
   ALL_EXAMS,
   shelfExams,
   emptyResourceFacets,
@@ -141,5 +144,32 @@ describe('the exams the shelf shows', () => {
 
   it('keep an exam\'s regions together', () => {
     expect(shelfExams(new Set(['Exam 6C', 'Exam 6U']), null).exams).toEqual(new Set(['Exam 6C', 'Exam 6U']))
+  })
+})
+
+describe('searchResources', () => {
+  const shelf = [
+    { name: 'Financial Mathematics for Actuaries', author: 'Wai-Sum Chan, Yiu-Kuen Tse', publisher: 'World Scientific', year: 2022 },
+    { name: 'Financial Mathematics: Theory and Practice', author: 'Robert L. Brown, Steve Kopp', publisher: 'ACTEX Learning', year: 2024 },
+    { name: 'Interest Theory', author: 'James W. Daniel', publisher: 'SOA', year: 2008 },
+  ]
+  const id = <T,>(x: T) => x
+
+  it('keeps the shelf as it is for a blank query', () => {
+    expect(searchResources(shelf, '  ', id)).toEqual(shelf)
+  })
+
+  it('matches on the title, the authors and the publisher', () => {
+    expect(searchResources(shelf, 'interest', id).map(r => r.name)).toEqual(['Interest Theory'])
+    expect(searchResources(shelf, 'kopp', id).map(r => r.name)).toEqual(['Financial Mathematics: Theory and Practice'])
+    expect(searchResources(shelf, 'world scientific', id).map(r => r.name)).toEqual(['Financial Mathematics for Actuaries'])
+    expect(searchResources(shelf, 'nothing like it', id)).toEqual([])
+  })
+
+  it('rides the address as q', () => {
+    const params = resourceQueryToParams(' kopp ', new URLSearchParams('exam=Exam+FM-2'))
+    expect(params.toString()).toBe('exam=Exam+FM-2&q=kopp')
+    expect(resourceQueryFromParams(params)).toBe('kopp')
+    expect(resourceQueryToParams('', params).toString()).toBe('exam=Exam+FM-2')
   })
 })

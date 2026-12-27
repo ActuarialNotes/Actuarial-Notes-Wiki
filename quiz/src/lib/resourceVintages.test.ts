@@ -3,6 +3,7 @@ import type { WikiIndexItem } from './wikiIndex'
 import type { SyllabusEdition } from '../data/syllabusVintages'
 import {
   editionReadings,
+  retiredReadings,
   vintageFromParams,
   vintageShelf,
   vintageToParams,
@@ -49,6 +50,12 @@ describe('editionReadings', () => {
 })
 
 describe('withCurrentExams', () => {
+  it('keeps a retired reading retired when a newer edition changed nothing', () => {
+    const editions = [{ label: 'Spring 2027', source: source('2027') }, ...EDITIONS]
+    expect([...retiredReadings(editions)].sort()).toEqual(['c', 'd'])
+    expect(editionReadings(['A', 'B', 'C', 'E'], editions)[0].has('c')).toBe(false)
+  })
+
   it('untags a reading the newest edition dropped, and only from that exam', () => {
     const books = withCurrentExams(SHELF, editionsFor)
     expect(books.find(b => b.name === 'C')?.exams).toEqual(['Exam 5'])

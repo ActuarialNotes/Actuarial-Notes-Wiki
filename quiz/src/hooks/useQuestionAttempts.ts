@@ -12,6 +12,35 @@ export interface QuestionAttemptSummary {
   last_answered_at: string
 }
 
+interface AttemptRow { question_id: string; is_correct: boolean; answered_at: string }
+
+/** Rows per request: the API's cap. */
+const PAGE = 1000
+
+/** Each question's tally, from its answers oldest first. */
+export function summarizeAttempts(rows: readonly AttemptRow[]): Map<string, QuestionAttemptSummary> {
+  const map = new Map<string, QuestionAttemptSummary>()
+  for (const row of rows) {
+    const existing = map.get(row.question_id)
+    if (existing) {
+      existing.attempt_count++
+      if (row.is_correct) existing.correct_count++
+      // Rows arrive oldest first, so the last one read is the latest.
+      existing.last_correct = row.is_correct
+      existing.last_answered_at = row.answered_at
+    } else {
+      map.set(row.question_id, {
+        question_id: row.question_id,
+        attempt_count: 1,
+        correct_count: row.is_correct ? 1 : 0,
+        last_correct: row.is_correct,
+        last_answered_at: row.answered_at,
+      })
+    }
+  }
+  return map
+}
+
 /**
  * `enabled` false fetches nothing: a surface that only sometimes needs the
  * history (the question screen, for a quiz of past mistakes) passes it.
@@ -32,35 +61,30 @@ export function useQuestionAttempts(enabled = true): {
   // `isStale` lets a caller drop a result that arrived after it stopped caring —
   // the user switched, or the component unmounted.
   const fetchAttempts = useCallback((userId: string, isStale: () => boolean = () => false) => {
-    supabase
-      .from('question_responses')
-      .select('question_id, is_correct, answered_at')
-      .eq('user_id', userId)
-      .order('answered_at', { ascending: true })
-      .then(({ data }: { data: { question_id: string; is_correct: boolean; answered_at: string }[] | null }) => {
-        if (!data || isStale()) return
-        const map = new Map<string, QuestionAttemptSummary>()
-        for (const row of data) {
-          const existing = map.get(row.question_id)
-          if (existing) {
-            existing.attempt_count++
-            if (row.is_correct) existing.correct_count++
-            // Rows arrive oldest first, so the last one read is the latest.
-            existing.last_correct = row.is_correct
-            existing.last_answered_at = row.answered_at
-          } else {
-            map.set(row.question_id, {
-              question_id: row.question_id,
-              attempt_count: 1,
-              correct_count: row.is_correct ? 1 : 0,
-              last_correct: row.is_correct,
-              last_answered_at: row.answered_at,
-            })
-          }
+    void (async () => {
+      try {
+        // Paged: the API returns at most PAGE rows a request, and the oldest
+        // first, so one request left a reader with more answers than that
+        // without their latest ones — and Today drew questions it thought were
+        // never answered.
+        const rows: AttemptRow[] = []
+        for (let from = 0; ; from += PAGE) {
+          const { data, error } = await supabase
+            .from('question_responses')
+            .select('question_id, is_correct, answered_at')
+            .eq('user_id', userId)
+            .order('answered_at', { ascending: true })
+            .range(from, from + PAGE - 1)
+          if (error || !data) break
+          rows.push(...(data as AttemptRow[]))
+          if (data.length < PAGE) break
         }
-        setByQuestionId(map)
-      })
-      .finally(() => { if (!isStale()) setLoading(false) })
+        if (isStale()) return
+        setByQuestionId(summarizeAttempts(rows))
+      } finally {
+        if (!isStale()) setLoading(false)
+      }
+    })()
   }, [])
 
   const userId = enabled ? user?.id : undefined

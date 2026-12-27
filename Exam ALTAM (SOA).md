@@ -1,17 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf"
-  sitting: "OCTOBER 2026"
-  source_sha256: 44b64a78219337f43387cb52837c7c2ce590ae2b97321d6e8e4e29ab2cd38c5e
-  extracted_at: 2026-10-05
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf"
+  sitting: "APRIL 2027"
+  source_sha256: 26ab8095adf0a9f040eb40566fe3020b1b80ae76317d0ef3d6bc32f619aa5474
+  extracted_at: 2026-12-23
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e9177fba3866b1b94d87bb8373bd6c02ec9f97ef7232bce4fa6c85078e10222f
+  content_hash: sha256:cbea0c406753d9b074ba1e353a3c0439538197a6cd92e05c496d70595aeef01a
   sources:
-    - "SOA, OCTOBER 2026 syllabus PDF for ALTAM, all pages, sha256:44b64a78219337f43387cb52837c7c2ce590ae2b97321d6e8e4e29ab2cd38c5e — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-altam-syllabus.pdf"
+    - "SOA, Exam ALTAM syllabus, April 2027, PDF pp.1-7, sha256:26ab8095adf0a9f040eb40566fe3020b1b80ae76317d0ef3d6bc32f619aa5474 — https://www.soa.org/globalassets/assets/files/edu/2027/altam/2027-4-altam-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam ALTAM (SOA).md

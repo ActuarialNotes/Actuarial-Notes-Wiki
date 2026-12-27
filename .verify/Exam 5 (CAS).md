@@ -272,3 +272,73 @@ created: 2026-10-09
 - checks_run: Delta pass. git diff 8ac5f1cb -- 'Exam 5 (CAS).md' shows only B16 and B20 relinked from [[Claim Reserve|reserve]] to [[Loss Reserving|reserve]] (plus the tooling-owned verification block); displayed words unchanged. B16 and B20 re-read against outline p.5: 'Evaluate the results of a reserve analysis for adequacy and reasonableness using loss ratios, severities, pure premiums, frequencies, indicated unpaid losses, etc..' and 'Utilize external information in a reserve analysis (e.g., inflation, tort reform, attorney involvement)' — match (the doubled period is CAS's, noted in C-004). Link target: Concepts/Loss Reserving.md is the P&C reserving page (case + IBNR, Friedland's broad IBNR, verified 2026-10-09); Friedland Ch.1 p.13 (PDF p.19) uses 'reserve' for the booked amount within estimating unpaid claims (ASOP 43), and App. A (PDF p.433) speaks of 'the claims reserve analysis' — the P&C sense the outline's Domain B (Estimating Claim Liabilities (Reserving)) intends. Claim Reserve is a group-health page, so the relink is an improvement. Rest of the page unchanged since the verified 2026-10-18 pass (C-004).
 - sources_checked: CAS Exam 5 Content Outline, Fall 2026 (Exam_5_CO_2026_F v02), pp.3-6 (tasks B16, B20 re-read; all tasks unchanged since the 2026-10-18 pass), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 p.13 (PDF p.19) 'Reserves' terminology; App. A (PDF p.433) 'claims reserve analysis', sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Restored to verified: the only change since the last verified pass is the B16/B20 relink, wording still matches the Fall 2026 outline, and the target is the P&C reserving page. F-009 (Close Year on A3) and F-010 (Self-Insured Retention on A14) remain open, minor, maintainer decisions.
+
+## [F-011] Domain B introduction adds the word 'also'
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- severity: nit
+- status: open
+- locus: Domain B, introduction
+- claim: The page says candidates estimate unpaid claims 'for both insurance entities and also for non-insurance entities'.
+- evidence: CAS, Exam 5 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf, p.3: 'for both insurance entities and for non-insurance entities that retain risk'.
+- source_rank: 1
+- proposed_action: Remove 'also'.
+- applied: true
+- fingerprint: b6945e247e70
+
+## [F-012] Friedland was listed for task B2, which the outline assigns to ASOP 43 alone
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- severity: minor
+- status: open
+- locus: Source Material, Friedland
+- claim: The Friedland reading is listed as covering B1–B20.
+- evidence: CAS, Exam 5 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf, p.3: task B.1.2 (evaluate reserving data and analyses for errors) names only ASOP 43 as its reading. Friedland is named beside B1 and B3–B20.
+- source_rank: 1
+- proposed_action: List B1, B3–B20.
+- applied: true
+- fingerprint: 919b340ff7c5
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 5 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 p.13 (PDF p.19) 'Reserves' terminology; App. A (PDF p.433) 'claims reserve analysis', sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: The page holds to the Spring 2027 outline after two corrections. F-009 and F-010 are about where two links lead and stay open. The Friedland source was read in an October 2026 check, not again today.
+
+## [F-011/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-011
+- status: resolved
+- note: 'also' removed; the line now reads as the outline does.
+
+## [F-012/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-012
+- status: resolved
+- note: Friedland now lists B1, B3–B20.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:28Z/a431
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: links only since the last pass; every objective line, weight and heading compared with the outline with the links removed; new link targets opened
+- sources_checked: CAS, Exam 5 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 p.13 (PDF p.19) 'Reserves' terminology; App. A (PDF p.433) 'claims reserve analysis', sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Links to Loss Cost and Reserve Adequacy were added around existing words. The visible words still match the outline. The two open issues on key concepts are unchanged.

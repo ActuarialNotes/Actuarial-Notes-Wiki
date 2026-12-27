@@ -13,13 +13,13 @@ wiki_link:
 answer: "1C 2A 3D 4B"
 points: 4
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:a902d31d8f56207aceeff2785557e3b431142ad45b43854748d988878f7c8b66
   sources:
-    - "OSFI, Guideline B-15 Climate Risk Management (March 7, 2025 web text), Overview: physical risks (acute, chronic), transition risks, liability risks, sha256:6c8535a7b0f7d65a16c2eb5abb2b60631eb711ef8d01cf140a98935542ae9c6a — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "OSFI, Guideline B-15 Climate Risk Management (March 7, 2025 web text), Overview: physical risks (acute, chronic), transition risks, liability risks, sha256:b9be656f0dcb6e56d0be49d31b1dce0ef1941950fdb8db99e37018f33142c838 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-6c/cas6c-an-021.md

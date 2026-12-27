@@ -4,10 +4,10 @@
 // A CAS paper's question is a table of given information and a few lettered
 // parts, and the parts often test different concepts: (a) develops the losses,
 // (b) works out the expense provision. One main concept for the whole question
-// left (b)'s concept moved only as a side credit, or not at all. So each part
+// left (b)'s concept with half a point, by the whole question's marks. So each part
 // gets a main concept of its own, read off its own words when the bank is
-// parsed, and an answer moves each concept by the parts that test it
-// (`creditedAnswers` in lib/masteryCredit.ts).
+// parsed, and an answer gives each concept points by the parts that test it
+// (`conceptAnswers` in lib/masteryCredit.ts).
 //
 // A part's main concept is one of the question's own tags, read off the
 // part's instruction alone (a sample answer names everything in passing): the
@@ -20,7 +20,7 @@
 // would put every fact check out of date (docs/verification.md, P4).
 
 import type { Question } from './parser'
-import { linkKey, mainConceptLink } from './masteryCredit'
+import { linkKey, mainConceptLink, withCreditedLinks } from './masteryCredit'
 
 /** The forms a name is written in: itself, and its singular or plural. */
 function forms(key: string): string[] {
@@ -97,4 +97,13 @@ export function withPartMains<T extends Pick<Question, 'exam' | 'type' | 'topic'
     const partMains = partMainLinks(q, counts.get(q.exam) ?? new Map())
     return partMains ? { ...q, partMains } : q
   })
+}
+
+/**
+ * A bank with everything an answer's credit is read from: each part's main
+ * concept, then each question's credited links. Every way the bank is parsed
+ * goes through this, so a question is worth the same wherever it was loaded.
+ */
+export function withCredit(questions: readonly Question[]): Question[] {
+  return withCreditedLinks(withPartMains(questions))
 }

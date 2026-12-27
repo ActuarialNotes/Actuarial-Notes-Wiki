@@ -293,6 +293,11 @@ describe('serialisation', () => {
       expect(spa.test(route), route).toBe(false)
   })
 
+  it("answers an exam's formula sheet from its own file", () => {
+    const config = JSON.parse(readFileSync(path.join(QUIZ_ROOT, 'vercel.json'), 'utf-8'))
+    expect(new RegExp(`^${config.rewrites[0].source}$`).test('/wiki/formulas/Exam+P-1+(SOA)')).toBe(false)
+  })
+
   it("index.html's default head is exactly what headTagsHtml writes for the site", () => {
     const html = readFileSync(path.join(QUIZ_ROOT, 'index.html'), 'utf-8')
     const block = /<!-- page-head -->\n\s*([\s\S]*?)\n\s*<!-- \/page-head -->/.exec(html)?.[1]
@@ -365,6 +370,20 @@ describe('every page in the vault', () => {
     const residue = /\[\[|\]\]|\]\(|\*\*|__|%%|==|\\[a-zA-Z]|\$\$|<\/?[a-z]/
     const bad = pages.filter(p => residue.test(p.title) || residue.test(p.description))
     expect(bad.map(p => `${p.path}: ${p.description}`)).toEqual([])
+  })
+
+  it("has each exam's formula sheet, under its study guide, and none for an exam with no formulas", () => {
+    const sheet = pages.find(p => p.path === '/wiki/formulas/Exam+FM-2+(SOA)')!
+    expect(sheet.title).toBe(`SOA Exam FM Formula Sheet (PDF) | ${SITE_NAME}`)
+    expect(sheet.description).toMatch(/^Free SOA Exam FM formula sheet: \d+ formulas in syllabus order/)
+    expect(sheet.parent).toEqual({ name: 'Exam FM-2', path: '/wiki/exam/Exam+FM-2+(SOA)' })
+    expect(sheet.sources).toContain('Concepts/Duration.md')
+    expect(sheet.noindex).toBeUndefined()
+    expect(pages.some(p => p.path === '/wiki/formulas/COP+(CAS)')).toBe(false)
+    // The head the app writes before the record loads names the same page.
+    const before = fallbackHead('/wiki/formulas/Exam+FM-2+%28SOA%29')
+    expect(before.title).toBe(sheet.title)
+    expect(before.canonical).toBe(pageHead(sheet).canonical)
   })
 
   it('counts every question bank against its exam', () => {

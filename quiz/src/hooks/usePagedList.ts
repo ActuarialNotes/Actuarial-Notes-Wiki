@@ -21,6 +21,14 @@ export function usePagedList<T>(items: readonly T[], key: string, size = PAGE_SI
     setState({ key, count: next })
   }, [count, total, size, key])
 
+  // Opens the list far enough to show the item at `index` (a whole page at a time).
+  const showThrough = useCallback((index: number) => {
+    if (index < count || index >= total) return
+    const next = Math.min(total, Math.ceil((index + 1) / size) * size)
+    saveShownCount(key, next)
+    setState({ key, count: next })
+  }, [count, total, size, key])
+
   const shown = useMemo(() => items.slice(0, count), [items, count])
-  return { shown, total, remaining: total - count, nextSize: nextPageSize(count, total, size), showMore }
+  return { shown, total, remaining: total - count, nextSize: nextPageSize(count, total, size), showMore, showThrough }
 }

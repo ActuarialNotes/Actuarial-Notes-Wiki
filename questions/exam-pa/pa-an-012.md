@@ -13,12 +13,14 @@ wiki_link:
 answer: "E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:6100930e6d267a949819de9d26349c7059f1c3a62330f4b41e0791ea3e113f6f
-  sources: []
+  sources:
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §7.2.2 Double Lift Charts, PDF pp.88-89 (proposed model against current plan); §7.1 PDF p.86 (use holdout data), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Few, Effectively Communicating Numbers (Perceptual Edge), tables for looking up precise values; avoid 3-D graphs, sha256:4de4c11e00faec2ea5fb3f4f31e240908e8356808a0253938d268359144f3a4e — https://www.perceptualedge.com/articles/Whitepapers/Communicating_Numbers.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-pa/pa-an-012.md

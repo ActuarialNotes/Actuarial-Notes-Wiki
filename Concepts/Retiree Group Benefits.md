@@ -3,14 +3,13 @@ aliases:
   - Retiree Group Benefit
   - Retiree Health
   - Post-Retirement
-  - Post-Employment Benefit
   - Employer Liability
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:1941f1eeb54dfa35831c58122bc39254d1e4552c60e3ec5e34cab1a433cad644
+  content_hash: sha256:c80357341237f2447f466fe3ad98a1383b144146a0d3597386a2211d30715b33
   sources: []
   open_findings: 0
   open_critical: 0
@@ -18,7 +17,7 @@ verification:
 ---
 A **Retiree Group Benefit** is a health, dental or life insurance benefit an employer continues to provide to former employees after they retire, and to their spouses, on terms set by the plan's design. It is a non-pension post-retirement benefit, whose cost is a liability earned over the employees' working lives, measured by an actuarial valuation and reported in the employer's financial statements under IAS 19 or U.S. GAAP.
 
-The same accounting covers post-employment benefits paid to former or inactive employees before retirement, such as coverage continued during long-term disability.
+Benefits paid to former or inactive employees before retirement, such as coverage continued during long-term disability, are accounted for separately. IAS 19 treats long-term disability benefits as [[Post-Employment Benefit|other long-term employee benefits]], and U.S. GAAP treats benefits paid after employment but before retirement as postemployment benefits under ASC 712.
 
 For an employee aged $x$, the present value of all expected benefits, the expected postretirement benefit obligation (EPBO), is
 

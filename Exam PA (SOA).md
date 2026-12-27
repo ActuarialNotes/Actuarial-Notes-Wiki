@@ -1,17 +1,17 @@
 ---
 syllabus:
-  source_url: "https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf"
-  sitting: "October 2026"
-  source_sha256: 1f1c46424d78ac04c297bf6c121bf9d03aec7d451560335cc9e07c7c533a4d84
-  extracted_at: 2026-10-05
+  source_url: "https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf"
+  sitting: "April 2027"
+  source_sha256: 20bb98400b0b542cd7f516fa6d77494379736a1942c5ad061e786f2a396800a9
+  extracted_at: 2026-12-23
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a17831e68a4532c0482a1a8e0f87d440224ef1d72832d23dcc84d9bb0050cea1
+  content_hash: sha256:fbe66aefa62f8da23d1700f667a6824d96ceb446cd2b9918d70999131ad7fa67
   sources:
-    - "SOA, October 2026 syllabus PDF for PA, all pages, sha256:1f1c46424d78ac04c297bf6c121bf9d03aec7d451560335cc9e07c7c533a4d84 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf"
+    - "SOA, Exam PA syllabus, April 2027, PDF pp.1-6, sha256:20bb98400b0b542cd7f516fa6d77494379736a1942c5ad061e786f2a396800a9 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam PA (SOA).md
@@ -22,7 +22,7 @@ verification:
 </div>
 
 # Exam PA
-The Predictive Analytics exam is administered as a three hour and thirty-minute exam requiring analysis of data in the context of a business problem and submission of written responses to specified tasks. There is no scheduled break for candidates. Candidates will have access to a computer equipped with Microsoft Word and Microsoft Excel.1 Note that starting with the April 2023 administration, R and RStudio will NOT be available. Written responses will be submitted electronically via Microsoft Word. For additional details, please refer to the Exam PA home page.
+The Predictive Analytics exam is administered as a three hour and thirty-minute exam requiring analysis of data in the context of a business problem and submission of written responses to specified tasks. There is no scheduled break for candidates. Candidates will have access to a computer equipped with Microsoft Word and Microsoft Excel. Note that starting with the April 2023 administration, R and RStudio will NOT be available. Written responses will be submitted electronically via Microsoft Word. For additional details, please refer to the Exam PA home page.
 
 > [!question]- About the exam
 >

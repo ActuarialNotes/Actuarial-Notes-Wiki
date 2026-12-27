@@ -686,7 +686,9 @@ describe('study plan — imperfect learners always get a valid plan', () => {
         // Mistakes or missed days never make the plan book an advance the
         // ladder refuses: what isn't learned is booked again, not skipped ahead.
         if (learner.accuracy === 1) expect(sim.refused).toEqual([])
-      })
+        // A 60-day simulation checked day by day: about a second alone, past
+        // vitest's 5 s default on a CI runner busy with the rest of the suite.
+      }, 20_000)
     }
   }
 
@@ -735,7 +737,7 @@ describe('study plan — every exam page in the vault', () => {
     setLocalTime('2026-06-01', 8)
     const today = todayISO()
     for (const days of [7, 45, 120]) {
-      for (const strategy of ['strong_all', 'strong_key'] as const) {
+      for (const strategy of ['strong_all', 'strong_key', 'strong_path'] as const) {
         const config: StudyPlanConfig = { targetReadyDate: addDays(today, days), targetStrengthLevel: strategy, planStartDate: today, restWeekdays: [0] }
         generateChecked({ syllabus, masteryRecords: [], config, examDate: addDays(today, days + 5) }, `${file} ${days}d ${strategy}`)
         const r = mulberry32(days)

@@ -25,8 +25,10 @@ interface ImportMetaEnv {
    */
   readonly VITE_BATTLE_TRANSPORT?: string
   readonly VITE_COWORK_PREVIEW?: string
+  readonly VITE_PROJECTS_PREVIEW?: string
   readonly VITE_COMMUNITY_PREVIEW?: string
   readonly VITE_GAMES_PREVIEW?: string
+  readonly VITE_RESUME_PREVIEW?: string
   readonly VITE_LEAGUES_PREVIEW?: string
   readonly VITE_TOOLS_PREVIEW?: string
   /**
@@ -62,6 +64,20 @@ declare module 'virtual:assumption-bank' {
   /** Every `Assumptions/*.md` set, parsed — docs/assumptions-bank.md. */
   const sets: AssumptionSet[]
   export default sets
+}
+
+declare module 'virtual:calculator-keys' {
+  import type { ExampleKeys } from '@/lib/calculator/keySequence'
+  /** Every `Keystrokes/*.md` file, parsed, by concept — docs/calculator.md. */
+  const keys: Record<string, ExampleKeys[]>
+  export default keys
+}
+
+declare module 'virtual:calculator-question-keys' {
+  import type { ModelKeys, CalculatorModel } from '@/lib/calculator/keySequence'
+  /** The questions with keys, a bank at a time, and each bank's own chunk. */
+  const banks: { ids: string[]; load: () => Promise<{ default: Record<string, Record<CalculatorModel, ModelKeys>> }> }[]
+  export default banks
 }
 
 declare module 'virtual:exam-pages' {
@@ -106,6 +122,31 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:formula-pages' {
+  /** The concept pages that write each formula, for formulas on more than one, by `texKey` (lib/formulaSymbols.ts). */
+  const pages: Record<string, string[]>
+  export default pages
+}
+
+declare module 'virtual:formula-counts' {
+  /** How many formulas each exam page's sheet holds, by its file name; an exam with none is absent (lib/formulaSheet.ts). */
+  const counts: Record<string, number>
+  export default counts
+}
+
+declare module 'virtual:fact-check-coverage' {
+  /** Every content file's fact-check status, counted by kind (lib/factCheckCoverage.ts). */
+  const rows: import('./lib/factCheckCoverage').CoverageRow[]
+  export default rows
+}
+
+declare module 'virtual:learning-paths' {
+  import type { LearningPaths } from '@/lib/learningPath'
+  /** What each exam's Recommended path is worked out from, by wiki exam id (lib/learningPath.ts). */
+  const paths: LearningPaths
+  export default paths
+}
+
 declare module 'virtual:unaskable-concepts' {
   import type { UnaskableConcepts } from '@/lib/bankConcepts'
   /** Each syllabus's concepts its bank can't ask, by wiki exam id — see lib/bankConcepts.ts. */
@@ -127,9 +168,14 @@ declare module 'virtual:seo-pages' {
   export default pages
 }
 
-declare module 'virtual:questions-content' {
-  const questions: string[]
-  export default questions
+declare module 'virtual:question-banks' {
+  import type { QuestionIndex } from '@/lib/questionIndex'
+  /** The question files, a chunk per exam — read through lib/questionBanks.ts. */
+  export const index: QuestionIndex
+  export const loaders: {
+    own: () => Promise<{ default: string[] }>
+    borrowed: (() => Promise<{ default: string[] }>) | null
+  }[]
 }
 
 declare module 'virtual:exam-guides' {
@@ -148,4 +194,10 @@ declare module 'virtual:resource-timeline' {
   import type { TimelineRawEntry } from '@/lib/resourceTimeline'
   const timeline: TimelineRawEntry[]
   export default timeline
+}
+
+declare module 'virtual:concept-graph' {
+  /** Every concept and resource page, laid out, with the links between them, and the practice questions beside their concepts (lib/knowledgeGraph.ts). */
+  const graph: import('./lib/knowledgeGraph').KnowledgeGraphData
+  export default graph
 }

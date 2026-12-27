@@ -183,6 +183,7 @@ What a paper and its examiner's report print is transcribed as printed and is ou
 ## 5. Check
 
 ```bash
+python3 scripts/question_linebreaks.py --split questions/exam-5/cas5-2019s-*   # lines shown as one paragraph
 python3 scripts/question_linebreaks.py questions/exam-5/cas5-2019s-* \
     --records /tmp/exam-5/records.jsonl                # read each candidate on the page
 python3 scripts/question_lint.py questions/exam-5      # --fix for mechanical ones
@@ -199,6 +200,10 @@ ones the report page confirms.
 The linter covers the old per-file checklist: point sums, part sequence, LaTeX
 readability, OCR characters. `verification:` is never hand-written
 (`docs/verification.md`).
+
+**Then have it fact checked before converting the next paper or set**: a different agent
+(`validate`), on this one's packet (`docs/verification-plan.md` §5). Finish every edit first, since
+one made after the check is checked again.
 
 ## 6. Commit
 

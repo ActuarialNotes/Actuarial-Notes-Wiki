@@ -1,0 +1,58 @@
+{
+ "q2c": {
+  "source_sha256": "246650a65d9abbeff129332fba8d14df96890bb3fc4f6e9fedaeceacf2ca5cfd",
+  "reviewed": false,
+  "en": "**(i)** Investment risk, this is the risk specific to investments, for example, the loss of value of a stock: Diversify one's portfolio as much as possible to mitigate this risk\n\nCredit risk, this is the risk that the other party to a contract does not fulfil its mandate, for example, the risk that the issuer of bonds goes bankrupt and is not able to repay its promises: One way to mitigate this risk would be to invest in companies with a good credit rating\n\nInflation risk, this is the risk of the loss of value because of the loss of purchasing power: One way to mitigate this risk would be to invest in assets that protect well against inflation risk such as infrastructure and real estate. Buying inflation swaps is also a good method\n\n**(ii)** Financial risks should be assessed in a way that depends on one another, because they are dependent."
+ },
+ "q2d": {
+  "source_sha256": "a9c15d0151f5e4624515dc2dc9b0450b4f1b149e4f7f322b108ad691a2356614",
+  "reviewed": false,
+  "en": "1. Yes, because bonds involve this type of risk\n\n2. Yes, interest rates may be lower than expected\n\n3. No, will be paid at the maturity date. Not mentioned that these are bonds with call options\n\n4. Yes, exposed to a fall in the exchange rate and consequently a loss in the value of the bond"
+ },
+ "q2e": {
+  "source_sha256": "5c7c6019cf772fe5cd6c82902fcd65c4cd3f1b4126c4f0f3b12db64c04a3baed",
+  "reviewed": false,
+  "en": "**(i)** It is strange that the VaR 90% is higher than the other two\n\n| Scenario 1 | Loss | Portfolio value |\n|---|---|---|\n|  | 0.30 | 2.4 |\n\nThe loss is greater with this stress scenario than the VaR99%, so it is more prudent to take this scenario\n\n| Scenario 2 | Loss | Portfolio value |\n|---|---|---|\n|  | 0.30 | 2.4 |\n\nThe loss is greater with this stress scenario than the VaR99%, so it is more prudent to take this scenario\n\n| Scenario 3 | Loss | Portfolio value |\n|---|---|---|\n|  | 0.48 | 2.22 |\n\nThe loss is greater with this stress scenario than the VaR99%, so it is more prudent to take this scenario\n\n| Scenario 4 | Loss | Portfolio value |\n|---|---|---|\n|  | 0.36 | 2.34 |\n\nThe loss is greater with this stress scenario than the VaR99%, so it is more prudent to take this scenario\n\n**(ii)**\n\nThe most conservative approach is the one with the -20 % shock to U.S. stocks and a -15 % shock for Japanese stocks. This approach is the most conservative, because it calls for the highest capital requirement, that is 0.48 billion. I recommend this capital and this scenario. In addition, this scenario is fairly likely, especially lately with the economic shocks since 2025.",
+  "decimals": {"0,48": "0.48"}
+ },
+ "q4b": {
+  "source_sha256": "fdbe6f6726fbb07fc69f7d8d973f41f271bfba7cd06b96c146673d5e89ecc133",
+  "reviewed": false,
+  "en": "Longevity swap: Contract under which an insurer makes variable payments to the pension fund in exchange for a fixed payment from the pension fund based on mortality (Type: Indemnity or index-based)\n\nBuy-in: The buy-in asset is always the same as that of the associated liability. Allows immunization with this liability. Insurer pays the pension fund, which then pays the beneficiaries\n\nBuy-out: Completely removes the plan's liability and asset from its books and thereby the responsibility toward the participants affected by the buy-out"
+ },
+ "q8a": {
+  "source_sha256": "87a1951f02a5deb61b1bab1690eeb2bef7c4cfd3aaae7667584c3b98c67ce3ae",
+  "reviewed": false,
+  "en": "**(i)**\n\n**(i)** Optimal portfolio (highest Sharpe ratio)\n\n**(ii)** C: This is the CML, with this line we use the assumption that one can borrow at the risk-free rate to invest in the market\n\n**(iii)** Curve A: This is the frontier, with this curve one cannot borrow at the risk-free rate and invest in the market, all the points below this curve are not optimal in terms of risk/benefit\n\n**(iv)** B: This is a portfolio that is not efficient, because it is not on curve A\n\n**(ii)** No solutions deemed sufficient were available."
+ },
+ "q8d": {
+  "source_sha256": "2ad74c732340a51012053ae9efc57fb0a76dff5f566ffd2819be2ce3a7e3e841",
+  "reviewed": false,
+  "en": "**(i)** No solutions deemed sufficient were available.\n\n**(ii)** |  | Answer |\n|---|---|\n| VaR 90% | 0 |\n\n**(iii)** No solutions deemed sufficient were available.\n\n**(iv)** No solutions deemed sufficient were available.\n\n**(v)** No solutions deemed sufficient were available."
+ },
+ "q9b": {
+  "source_sha256": "03248a9a785262001bd845ee952ac04fd3f693c22b2b1f60f23b42c1638aeafa",
+  "reviewed": false,
+  "en": "A: Better future returns and protects against inflation risk\n\nD: More volatility in the funded ratio as well as in contributions and less diversification"
+ },
+ "q2b": {
+  "source_sha256": "b1dfc7fcfe3c858955fe21ea8d17fcc67efa5385e917f86696c8fdf4fa0e62a9",
+  "reviewed": false,
+  "en": "**(i)**\n\nTreasury bills are short term government backed fixed income securities that pension funds should consider to hold as they earn more than cash but are relatively liquid and short term.\n\nTreasury notes are medium term government backed fixed income securities that pension funds should consider as they are a safe fixed income asset with a medium range duration to match members near the end of their plan life.\n\nTreasury bonds are long term government backed fixed income securities that pension plans should consider as they are traditionally safer than corporate bonds and have a long duration to match that of active plan members still accruing service.\n\n**(ii)**\n\nIt is an alternative to short-term bank borrowing for large corporations. Most of these large companies have a solid credit rating, meaning that investors bear very little risk that the face value will not be repaid upon maturity. Terms of a CP can range from 30 days to 360 days, bear low risk and have a higher yield than treasury bills.\n\n**(iii)**\n\nThe yield of a CP would be higher than that of the yield of a treasury security of a similar maturity. This is due to the unsecured nature of CPs (not backed by collateral) and the fact that the issuing corporation, no matter how large, is still more likely to become insolvent than a stable goverment backing treasury securities. For this reason, a higher yield is needed to be offered on CPs.\n\n**(iv)** A pension fund that wants to get a better return on its assets considered liquid.\n\nA fund that wants to increase its investment risk slightly. Also, commercial papers often have a slightly longer maturity than treasury bills"
+ },
+ "q9c": {
+  "source_sha256": "9065db8fc00dc26639b3597edd84df71aa15ba81edd1e7c0b270c920ba1d7d74",
+  "reviewed": false,
+  "en": "**(i)** If one assumes an efficient market, there is little to be gleaned in terms of consistent benchmark outperformance due to anything but luck. As such, the expectation would be that active management would incur additional fees and other frictions that would erode returns and yield expected long term net underperformance\n\n**(ii)** If all participants adopted a passive investment strategy, the market would lose its price discovery mechanism. And, to the extent that the passive strategies aren't perfectly efficient, this would introduce opportunities for outperformance that would be rewarded with an active strategy,\n\n**(iii)** It can't hope to earn higher returns by changing the weights of its investments relative to the market\n\nThe fund can't invest in companies it wants to support, for example ESG-type investments\n\n**(iv)** active mgmt advantages relative to passive\n\nActively managed investments allow for the possibility to lower risk relative to a benchmark (passive strategy can't counteract a declining market)\n\nActively managed strategies are typically more customizable. Certain passive strategies may have high minimum investments that may disinterest a pension fund."
+ },
+ "q10a": {
+  "source_sha256": "67535efb22ff9e7758649ddcbaa3cde2d60ebe494354d5904cd25f3ee56426d1",
+  "reviewed": false,
+  "en": "**(i)** the subadditivity principle is that the the risk measure when merging portfolios cannot increase. For variance:\n\nVar(X) + Var(Y) = Var(X) + Var(Y) + 2\\*Cov(X,Y).\n\nIf the covariance / correlation is positive, the combination is greater -- violating the subadditivity principle\n\n**(ii)** standard deviation subadditivity\n\nSD(X+Y) = sqrt [ var(X)+var(Y) + 2cov(X,Y) ]\n\ncompared with SD(X) + SD(Y) = sqrt(Var(X)) + sqrt(Var(Y))\n\nThey will be equal when X and Y are perfectly positively correlated, and lower in all other cases (never greater -- satisfying subadditivity)\n\n**(iii)** Simple, and easy to understand and to communicate to senior management\n\nIt is not a coherent risk measure\n\n**(iv)** The TVaR takes into account not only the point estimate given by the VaR, but also the tail.\n\nMore complex to calculate and less well understood. Harder to explain to people who aren't in actuarial work"
+ },
+ "q9a": {
+  "source_sha256": "af6fbaea2b139f750b41f8d8ccc49941d1f069ed6b1b487afafe82b6e73d620e",
+  "reviewed": false,
+  "en": "1. Longevity risk -- A longevity swap with an insurance company\n\n2. Inflation risk -- Investment alternatives that are correlated with inflation such as real estate, or pension plan design options that remove some of the tail risk on the liability such as conditional indexation (limits or subject to plan performance)\n\n3. Credit risk -- placing limits on current and potential exposures (by industry, by any individual organization, by credit rating, etc), or credit enhancement features for derivatives (collateral or marking to market)\n\n4. Liquid assets (stocks, bonds and cash)\n\n5. Interest rate risk -- implementing an LDI investment mandate\n\n6. Foreign exchange risk -- hedging with currency futures\n\n7. ALM mismatch risk -- implementing an LDI investment mandate\n\n8. Follow a governance guideline/principle and establish a Statement of INvestment policies and procedures"
+ }
+}

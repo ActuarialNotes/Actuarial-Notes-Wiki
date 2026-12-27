@@ -1,0 +1,17 @@
+{
+ "q3a": {
+  "source_sha256": "a7aa49a6d93dd1ac3e0a84ae066b7576dbbf68c156badb2d4bcafbd2f2528c64",
+  "reviewed": false,
+  "en": "**(i)** Growth investments: large-cap Canadian companies\n\n| i) | VS S&P/TSX Composite Index | VS S&P/TSX 60 growth |\n|---|---|---|\n| Information ratio | -14.17% | -24.91% |\n\n**(ii)** In both cases, the information ratios are negative, indicating that the manager generates an additional negative return for each unit of risk taken. In the S&P/TSX case, it is -14,17 % per unit of active risk and for the S&P/TSX 60 growth, it is -24,91 % per unit of active risk. In addition, we can see that the active return per unit of active tracking risk is higher when the benchmark is the S&P/TSX than when the benchmark is the S&P/TSX 60 growth."
+ },
+ "q3b": {
+  "source_sha256": "26cc9befb03e5bd19e1da74fc4ca319f6495a6a888562bca1231aef3f92e76ce",
+  "reviewed": false,
+  "en": "We can see from the RBSA that the portfolio is mainly exposed to the S&P/TSX 60 growth index (52.40%). However, there is considerable exposure to the S&P/TSX 60 value index (31,20%) as well as to the small-cap growth and value indices. The exposure to the large-cap growth index is below the expected 80-95 %, the allocation to the large-cap value index is clearly above the expected 0-10 %, and the exposure to the small-cap indices is above 5 %. We can therefore conclude that the manager is not purely focused on Canadian large-cap growth and instead seems to be market-oriented with a growth bias and an exposure to small caps."
+ },
+ "q6c": {
+  "source_sha256": "e690942180d46ae3a1019aea34dd4589c591ca508423cbb73190e0ea32a40dab",
+  "reviewed": false,
+  "en": "The 10 years of data should be separated into three groups. 60 % of the data should be put in the learning/training data group to fit the model. 20 % of the data would be put in the validation data in order to optimize the hyperparameters, and the remaining 20 % should be in a test group to compare the performance of the models."
+ }
+}

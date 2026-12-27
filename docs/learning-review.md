@@ -169,6 +169,8 @@ without knowing which questions cost them the clock.
    skipping at first pass, by points per minute.
 3. **Fluency sets:** short (5–10 minute) timed sets of one routine calculation, for the
    SOA's multiple-choice exams, built from the existing bank by concept and difficulty.
+   *Built 2026-12-25 as **Sprints**, for P and FM: 90 seconds, with generated figures rather
+   than the bank's questions (`sprints.md`).*
 
 ### 3.6 Confidence and errors are not captured in the quiz (→ L2, L3; widened)
 

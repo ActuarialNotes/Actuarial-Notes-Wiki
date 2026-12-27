@@ -5,11 +5,11 @@ syllabus:
   source_sha256: dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aa4036c09c23283d5386dc60f140758e540a125cc3d638f006ca27655b41bcaa
+  content_hash: sha256:faf4c5e3c1e5bdd57e3241dbf25670426b7f5537eba2578b53d122ee7cf1135c
   sources:
     - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GH-201U, all pages, sha256:dacc1adf422384f1af37f21851c9d3187859d822b4db37293adc8b63de9b844e — https://www.soa.org/globalassets/assets/files/edu/2026/gh-201u/2026-2027-gh-201u-syllabus.pdf"
   open_findings: 0
@@ -57,6 +57,7 @@ verification:
 > 1. Prepare a [[Financial Statements|financial statement]] in accordance with Generally Accepted Accounting Principles ([[GAAP]])
 > 2. Interpret the results of both [[Statutory Accounting Principles|statutory]] and [[GAAP|GAAP statements]] from the viewpoint of [[Stakeholder|stakeholders]], including regulators, senior management, and investors
 > 3. Project financial outcomes and recommend strategy
+>    - *Key concepts:* [[Scenario Analysis]] · [[Key Financial Measures]]
 > 4. Evaluate [[Regulatory Capital|capital needs]] using [[Risk-Based Capital|RBC]] and the use of [[Reinsurance|reinsurance]] to mitigate capital strain
 > 5. Apply applicable best practices related to [[Financial Statements|financial statements]]
 >
@@ -106,7 +107,7 @@ verification:
 > - GH201-403-25: Medicare Part D Prescription Drug Benefits (4a)
 > - GH201-406-25: Attempting to Boil the Ocean: A High-Level Overview of Medicaid and its Risk-Based Managed Care Programs (4b)
 >     - Companion Excel: Medicaid Tables
-> - ASOP 49: Medicaid Managed Care Capitation Rate Development and Certification, pp. 1- (4b)
+> - ASOP 49: Medicaid Managed Care Capitation Rate Development and Certification, pp. 1-12 (4b)
 > - Group Insurance, Skwire, Daniel D., 8th Edition, 2021 (4c)
 >     - Ch. 19: The Affordable Care Act
 > - GH201-405-25: A Hard Pill to Swallow: Appreciating the Mathematical Dynamics of the Affordable Care Act (4c)
@@ -116,6 +117,7 @@ verification:
 >
 > 1. Establish a framework of how funds flow through the [[Health Care System|health care system]]
 > 2. Describe the role physicians play and their influence on the flow of funds
+>    - *Key concepts:* [[Health Care System]]
 > 3. Describe the [[Health Care System|market power]] of hospitals and how provider systems compete for patients, physicians, and contracts
 > 4. Describe the flow of funds in the [[Health Care Insurance|Canadian healthcare system]] and the roles of the provider and government
 >
@@ -189,7 +191,7 @@ verification:
 >      - Outcomes 4a
 > - [[GH201-406-25 - Attempting to Boil the Ocean - A High-Level Overview of Medicaid and its Risk-Based Managed Care Programs|GH201-406-25: Attempting to Boil the Ocean: A High-Level Overview of Medicaid and its Risk-Based Managed Care Programs]]
 >      - Companion Excel: Medicaid Tables (4b)
-> - [[ASOP 49 - Medicaid Managed Care Capitation Rate Development and Certification|ASOP 49: Medicaid Managed Care Capitation Rate Development and Certification, pp. 1-]]
+> - [[ASOP 49 - Medicaid Managed Care Capitation Rate Development and Certification|ASOP 49: Medicaid Managed Care Capitation Rate Development and Certification, pp. 1-12]]
 >      - Outcomes 4b
 > - [[GH201-405-25 - A Hard Pill to Swallow - Appreciating the Mathematical Dynamics of the Affordable Care Act|GH201-405-25: A Hard Pill to Swallow: Appreciating the Mathematical Dynamics of the Affordable Care Act]]
 >      - Outcomes 4c

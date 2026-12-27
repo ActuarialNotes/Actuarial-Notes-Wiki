@@ -43,7 +43,7 @@ from validate_content import parse_frontmatter  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-PART_HEADER_RE = re.compile(r"(?m)^##\s+Part\s+([a-h])\s*(?:\(([\d.]+)\s*points?\))?")
+PART_HEADER_RE = re.compile(r"(?m)^##\s+Part\s+([a-z])\b\s*(?:\(([\d.]+)\s*points?\))?")
 OPTION_RE = re.compile(r"(?m)^-\s+([A-E])\)\s+\S")
 EXPLANATION_RE = re.compile(r"(?m)^(##|###)\s+Explanation\s*$")
 
@@ -61,7 +61,9 @@ def lint_file(path: Path) -> list[str]:
     if parts:
         labels = [label for label, _ in parts]
         expected = [chr(ord("a") + i) for i in range(len(labels))]
-        if labels != expected:
+        # a question carried over from another exam can keep only the parts its new exam tests
+        carried = data.get("originally_exam") and labels == sorted(set(labels))
+        if labels != expected and not carried:
             issues.append(f"part headers out of sequence: {' '.join(labels)}")
         values = [float(points) for _label, points in parts if points]
         total = data.get("points")

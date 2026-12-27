@@ -16,6 +16,7 @@
 // This half is the index, the episode and its playback — light enough for the
 // main bundle, where the player lives. Making scripts is podcastScripts.ts.
 
+import { GUIDE_BRIDGES } from './guideLines'
 import { narrationHash } from './listenNarration'
 import type { EpisodeChapter, EpisodeEntry } from './podcastPlayback'
 
@@ -57,9 +58,15 @@ export const CLASS_BRIDGES = {
 
 export type ClassBridge = keyof typeof CLASS_BRIDGES
 
-/** A bridge's sentence, the podcast's or a class's. */
+/** The soundtrack voice's sentences (lib/guideLines.ts), recorded as bridges like a class's. */
+export { GUIDE_BRIDGES }
+
+/** A bridge's sentence, the podcast's, a class's or the soundtrack voice's. */
 export function bridgeText(id: string): string | null {
-  return (PODCAST_BRIDGES as Record<string, string>)[id] ?? (CLASS_BRIDGES as Record<string, string>)[id] ?? null
+  return (PODCAST_BRIDGES as Record<string, string>)[id]
+    ?? (CLASS_BRIDGES as Record<string, string>)[id]
+    ?? (GUIDE_BRIDGES as Record<string, string>)[id]
+    ?? null
 }
 
 /** A script's hash — the same hash Listen recordings are named by. */
@@ -307,6 +314,23 @@ export function planEpisode(
   }
   if (ok(outro)) add('bridge', 'outro', outro)
   return { entries, seconds, unread, concepts }
+}
+
+/**
+ * The episode for the session on Today's card: the concepts its Learn and
+ * Review rows name, in that order, and no others. The card's session is kept
+ * for the day while the plan under it can be rebuilt, or hold a concept the
+ * session left out, so the episode is never read off the plan itself.
+ */
+export function planSessionEpisode(
+  concepts: string[],
+  status: string | undefined,
+  clips: Record<string, { d: number; h: string }>,
+  isCurrent?: (key: string, hash: string) => boolean,
+): EpisodePlan {
+  return status === 'review_mode'
+    ? planEpisode([], concepts, status, clips, isCurrent)
+    : planEpisode(concepts, [], status, clips, isCurrent)
 }
 
 // ── Playing it ────────────────────────────────────────────────────────────────

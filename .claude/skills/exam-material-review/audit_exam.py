@@ -66,9 +66,7 @@ def concept_exists(name):
 def link_targets(text):
     """Every [[wiki-link]] target in `text`, as the app reads it.
 
-    A `[[Page\\|Display]]` written in a table cell keeps its backslash in the
-    target (the app's regex stops at the first `|`), so it is reported as
-    broken — which is the correct result; `scripts/page_lint.py` fails it too.
+    A `[[Page\\|Display]]` written in a table cell is read as `[[Page|Display]]`.
     """
     return [link.name for link in vault_links.iter_links(text)]
 

@@ -52,3 +52,38 @@ created: 2026-10-09
 - author: agent:validate-v1
 - date: 2026-12-14
 - note: Layout-only edit (syllabus_write.py + scripts/syllabus_about.json): the About the exam note is divided under bold labels and its paragraphs regrouped; the syllabus's words are unchanged except for extraction debris (a sentence split mid-line joined, run-in headings bolded, a stray footnote marker removed). Re-checking against the same source should restore verified.
+
+## [F-001] A footnote number was left in the opening text
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- severity: nit
+- status: open
+- locus: Opening text, exam format
+- claim: The page reads 'Microsoft Excel.1 Note that starting with…'.
+- evidence: SOA, Exam PA syllabus, April 2027, PDF pp.1-6, sha256:20bb98400b0b542cd7f516fa6d77494379736a1942c5ad061e786f2a396800a9 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf: the '1' is the marker for a footnote, not part of the sentence.
+- source_rank: 1
+- proposed_action: Remove the '1'.
+- applied: true
+- fingerprint: d33b6379ee2e
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: SOA, Exam PA syllabus, April 2027, PDF pp.1-6, sha256:20bb98400b0b542cd7f516fa6d77494379736a1942c5ad061e786f2a396800a9 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-4-exam-pa-syllabus.pdf
+- note: The page holds to the April 2027 syllabus after one cosmetic correction.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: The '1' is removed.

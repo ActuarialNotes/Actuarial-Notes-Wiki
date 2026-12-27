@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import {
   countStates,
   historyEntry,
@@ -179,7 +179,7 @@ export function usePastResults(userId: string | null, sessionId: string | undefi
       const responseRows = ((responses.data ?? []) as Partial<ResponseRow>[])
         .map(r => ({ credit: null, points: null, position: null, ...r }) as ResponseRow)
 
-      const bankLoad: Promise<Question[]> = loadParsedQuestions()
+      const bankLoad: Promise<Question[]> = loadQuestions({ ids: responseRows.map(r => r.question_id) })
       const grades = await supabase.from('written_part_grades').select('question_id, part_label, grade').eq('session_id', sessionId).eq('user_id', userId)
       const events = await supabase.from('concept_level_events').select('exam_id, concept_slug, from_state, to_state, at').eq('session_id', sessionId).eq('user_id', userId)
       const bank = await bankLoad

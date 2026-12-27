@@ -85,6 +85,7 @@ export function QuestionSearchRow({ question, query, selected = false, onToggleS
       // The whole row toggles selection, so the whole row ticks — not just the
       // checkbox inside it.
       data-sound={selectable ? 'tick' : undefined}
+      data-checked={selectable ? String(!!selected) : undefined}
       className={`rounded-lg p-3 space-y-2 transition-colors ${
         selectable ? 'cursor-pointer' : ''
       } ${selected ? 'ring-2 ring-inset ring-foreground' : selectable ? 'hover:bg-foreground/5' : ''}`}

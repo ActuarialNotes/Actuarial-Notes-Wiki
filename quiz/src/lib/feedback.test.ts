@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { feedbackMailto, feedbackPage, feedbackRow, replyAddress } from './feedback'
+import {
+  feedbackKindLabel,
+  feedbackMailto,
+  feedbackPage,
+  feedbackRow,
+  newestFirst,
+  replyAddress,
+  sentFeedbackFromRow,
+  sentFeedbackStatus,
+} from './feedback'
 
 describe('feedbackPage', () => {
   it('keeps the path and drops the query and hash', () => {
@@ -42,5 +51,37 @@ describe('feedbackMailto', () => {
     expect(url.startsWith('mailto:')).toBe(true)
     expect(decodeURIComponent(url)).toContain('A problem')
     expect(decodeURIComponent(url)).toContain('Page: /practice/quiz')
+  })
+})
+
+describe('sentFeedbackFromRow', () => {
+  const row = { id: 'f1', kind: 'idea', body: 'Dark mode for PDFs', page: '/wiki', created_at: '2026-12-01T10:00:00Z', handled: null }
+
+  it('reads a row back', () => {
+    expect(sentFeedbackFromRow(row)).toEqual({
+      id: 'f1', kind: 'idea', body: 'Dark mode for PDFs', page: '/wiki', createdAt: '2026-12-01T10:00:00Z', handled: false,
+    })
+  })
+
+  it('drops a kind it cannot name', () => {
+    expect(sentFeedbackFromRow({ ...row, kind: 'rant' })).toBeNull()
+  })
+})
+
+describe('feedback labels', () => {
+  it('names the kind and where it stands', () => {
+    expect(feedbackKindLabel('problem')).toBe('A problem')
+    expect(sentFeedbackStatus({ handled: false })).toBe('Sent')
+    expect(sentFeedbackStatus({ handled: true })).toBe('Read')
+  })
+})
+
+describe('newestFirst', () => {
+  it('interleaves reports and feedback by date', () => {
+    const list = newestFirst(
+      [{ id: 'r1', createdAt: '2026-09-28T00:00:00Z' }, { id: 'r2', createdAt: '2026-12-14T00:00:00Z' }],
+      [{ id: 'f1', createdAt: '2026-10-01T00:00:00Z' }],
+    )
+    expect(list.map(e => `${e.type}:${e.item.id}`)).toEqual(['report:r2', 'feedback:f1', 'report:r1'])
   })
 })

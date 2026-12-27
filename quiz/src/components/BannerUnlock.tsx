@@ -28,6 +28,7 @@ import { AvatarDisplay } from '@/components/AvatarDisplay'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { readerInitials, readerName } from '@/lib/you'
 
 /**
  * An award's unlock (lib/awards.ts), mounted once at the app root; when it
@@ -77,7 +78,7 @@ function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnloc
 
   const avatarUrl = (user?.user_metadata?.avatar_url as string | undefined)?.startsWith('{')
     ? user!.user_metadata.avatar_url as string
-    : JSON.stringify({ type: 'animal', value: 'fox' })
+    : ''
   const until = award.id === 'fully_credible' ? proUntilLabel(request.proUntil) : null
   const t = Math.min(1, ms / UNLOCK_BEATS.count)
 
@@ -181,7 +182,7 @@ function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnloc
         {revealed && (
           <div className="credible-rise flex flex-col items-center">
             <div className="relative">
-              <AvatarDisplay avatarUrl={avatarUrl} initials="" size={88} />
+              <AvatarDisplay avatarUrl={avatarUrl} initials={readerInitials(readerName(user))} size={88} />
               {!reduced && <GemShower />}
             </div>
             <h2 className="mt-4 text-[22px] font-bold leading-tight">{award.title(exam)}</h2>

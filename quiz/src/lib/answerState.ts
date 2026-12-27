@@ -12,15 +12,20 @@
  * `ANSWER_SOLID` put the ground colour on a fill as text.
  */
 
-export type AnswerState = 'correct' | 'incorrect' | 'partial' | 'unanswered'
+/** `ungraded` is a question with no answer yet (`no_solution`): it has no verdict, only a place in the list. */
+export type AnswerState = 'correct' | 'incorrect' | 'partial' | 'unanswered' | 'ungraded'
 
-export const ANSWER_STATES: readonly AnswerState[] = ['correct', 'incorrect', 'partial', 'unanswered']
+/** The states an answer is counted in, in a bar or a legend. */
+export type CountedAnswerState = Exclude<AnswerState, 'ungraded'>
+
+export const ANSWER_STATES: readonly CountedAnswerState[] = ['correct', 'incorrect', 'partial', 'unanswered']
 
 export const ANSWER_LABEL: Record<AnswerState, string> = {
   correct: 'Correct',
   incorrect: 'Incorrect',
   partial: 'Partial',
   unanswered: 'Unanswered',
+  ungraded: 'No answer yet',
 }
 
 /** A fill: a progress segment, a dot, a bar. */
@@ -29,6 +34,7 @@ export const ANSWER_FILL: Record<AnswerState, string> = {
   incorrect: 'bg-answer-incorrect',
   partial: 'bg-answer-partial',
   unanswered: 'bg-answer-unanswered',
+  ungraded: 'bg-border',
 }
 
 /** Text or an icon in the state's colour. */
@@ -37,6 +43,7 @@ export const ANSWER_TEXT: Record<AnswerState, string> = {
   incorrect: 'text-answer-incorrect',
   partial: 'text-answer-partial',
   unanswered: 'text-answer-unanswered',
+  ungraded: 'text-foreground',
 }
 
 /** A row outlined in the state's colour (the reader's own wrong answer). */
@@ -45,6 +52,7 @@ export const ANSWER_EDGE: Record<AnswerState, string> = {
   incorrect: 'border-[1.5px] border-answer-incorrect',
   partial: 'border-[1.5px] border-answer-partial',
   unanswered: 'border-[1.5px] border-answer-unanswered',
+  ungraded: 'border-[1.5px] border-border',
 }
 
 /** A row filled with the state's colour, its words in the ground colour (the right answer). */
@@ -53,6 +61,7 @@ export const ANSWER_SOLID: Record<AnswerState, string> = {
   incorrect: 'bg-answer-incorrect text-ground',
   partial: 'bg-answer-partial text-ground',
   unanswered: 'bg-answer-unanswered text-ground',
+  ungraded: 'bg-border text-foreground',
 }
 
 /** A piece of a bar not reached yet: the line colour, never the unanswered grey. */

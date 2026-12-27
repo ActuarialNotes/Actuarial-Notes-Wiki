@@ -5,16 +5,15 @@
   "title": "Actuarial Science Foundations",
   "sitting": "",
   "source_url": "https://www.soa.org/globalassets/assets/files/edu/asf-objectives.pdf",
-  "source_sha256": "f56b298197a6bad7145ffc4c2d8aa0ac636f118f717a3f6ca223f7a3efec794f",
+  "source_sha256": "5051f1a7a4bf94e25664b77b90fa1586b8c5836396954b752ce912d18d55ded9",
   "readings_url": "https://www.soa.org/globalassets/assets/files/edu/2026/edu-asf-booklist.pdf",
   "readings_sha256": "635024697147de24182c77c3898c2af6061e587f1805808046543a5b9422cc22",
-  "extracted_at": "2026-10-17",
+  "extracted_at": "2026-12-23",
   "intro": [
-    "The Actuarial Science Foundations Module provides candidates with insights into how actuaries complete their work, how they communicate the results of their work, how forces outside of actuarial practice influence their work, and how they, ultimately, solve actuarial problems. Candidates will get a chance to look more deeply into the Actuarial Control Cycle and even apply the control cycle to an actuarial problem.",
+    "The Actuarial Science Foundations Module provides candidates with insights into how actuaries complete their work, how they communicate the results of their work, how forces outside actuarial practice influence their work, and how they ultimately solve actuarial problems. Candidates will have the opportunity to look more deeply into the Actuarial Control Cycle and even apply it to an actuarial problem.",
     "When looking at actuarial communication, candidates will be able to explore samples of common actuarial communications, from emails to formal written reports.",
     "A deep dive into external forces provides candidates with a unique perspective on the actuarial practice, which will help them understand how cultural/social values, demographics, government influences, and economic and business environments directly affect and influence their work as actuaries.",
-    "Finally, an exploration of solution design will provide candidates with a detailed look into the actuarial work that makes the most difference to every stakeholder an actuary has: the designed product.",
-    "This module also contains an End-of-Module Test, an Interactive Scenario, and an End-of-Module Assessment.",
+    "Finally, an exploration of solution design will provide candidates with a detailed look into the actuarial work that makes the most difference to every stakeholder an actuary has: the designed product. This module also contains an End-of-Module Test, an Interactive Scenario, and an End-of-Module Assessment.",
     "**Module Objectives**",
     "- Explain how actuaries do their work\n- Describe common types of communications you will use as an actuary\n- Describe and explain how each category of external forces influences the work of actuaries\n- Design a solution"
   ],
@@ -24,7 +23,7 @@
       "title": "How We Do Our Work",
       "weight_raw": "",
       "weight": null,
-      "objective": "",
+      "objective": "In the Pre-Actuarial Foundations Module, candidates were introduced to the control cycle and the importance of communications. The purpose of How We Do Our Work is to provide greater detail on these two areas.",
       "outcomes": [
         {
           "letter": "a",
@@ -48,7 +47,7 @@
       "title": "External Forces",
       "weight_raw": "",
       "weight": null,
-      "objective": "",
+      "objective": "The purpose of External Forces is to provide you with an understanding of how core external forces affect actuarial work. Identifying these forces and determining their relevance and interrelationships will help candidates manage actuarial problems, projects, and assignments. An understanding of external forces will help candidates assess risks in a variety of situations in an ever-changing environment.",
       "outcomes": [
         {
           "letter": "a",
@@ -92,7 +91,7 @@
       "title": "Actuarial Solutions",
       "weight_raw": "",
       "weight": null,
-      "objective": "",
+      "objective": "The purpose of Actuarial Solutions is to outline the steps actuaries consider while designing actuarial solutions. Through real-world scenarios throughout provide practical experience using various techniques for modeling, data collection, selecting appropriate assumptions, validation, and reconciliation.",
       "outcomes": [
         {
           "letter": "a",

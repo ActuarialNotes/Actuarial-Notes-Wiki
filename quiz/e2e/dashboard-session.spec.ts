@@ -44,6 +44,7 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(start).toBeVisible({ timeout: 30_000 })
   // The acceptance test for the layout: Start is on the first screen.
   await expect(start).toBeInViewport({ ratio: 1 })
+  // The week is always open, above Start.
   await expect(page.getByRole('group', { name: /^This week: \d+ days? studied, today not yet$/ })).toBeVisible()
   await expect(page.getByText('68', { exact: true })).toBeVisible()
 
@@ -187,6 +188,53 @@ test('a free account with its exam within 60 days sees the plan it would follow'
   await expect(page).toHaveURL(/\/upgrade\?for=plan/)
 })
 
+test('Pro opens over Today, and closing it leaves Today as it was', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setUp(page, false)
+  await page.goto('/dashboard')
+  const start = page.getByTestId('today-start')
+  await expect(start).toBeVisible({ timeout: 30_000 })
+  const pace = page.getByRole('link', { name: /Pace my plan/ })
+  const pro = page.getByRole('dialog', { name: /^Pace your .* study plan to your exam date\.$/ })
+
+  // The address is Upgrade's, and Today is still drawn under it.
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await expect(page).toHaveURL(/\/upgrade\?for=plan$/)
+  await expect(start).toBeAttached()
+  await expect(page.getByTestId('place-bar')).toBeAttached()
+  await expect(pro.getByTestId('upgrade-get-pro')).toBeInViewport({ ratio: 1 })
+
+  // The way out stays on screen at the foot of the list.
+  await pro.getByRole('heading', { name: 'Have a code?' }).scrollIntoViewIfNeeded()
+  await expect(pro.getByTestId('upgrade-close')).toBeInViewport({ ratio: 1 })
+  await page.screenshot({ path: 'test-results/upgrade-overlay.png' })
+  await pro.getByTestId('upgrade-close').click()
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await expect(start).toBeVisible()
+
+  // The browser's Back closes it too, and so does Escape.
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await page.goBack()
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+  await pace.click()
+  await expect(pro).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(pro).toHaveCount(0)
+  await expect(page).toHaveURL(/\/dashboard$/)
+})
+
+test('Upgrade opened by its address is a page of its own', async ({ page }) => {
+  await setUp(page, false)
+  await page.goto('/upgrade?for=plan')
+  await expect(page.getByRole('heading', { level: 1, name: /^Pace your / })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('upgrade-back')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
 test('the Syllabus tile opens the squares by learning objective, and a square opens its concept', async ({ page }) => {
   await setUp(page, true)
   await page.goto('/dashboard')
@@ -226,7 +274,8 @@ test('on desktop a square names its concept when pointed at, and opens it', asyn
   await setUp(page, true)
   await page.goto('/dashboard')
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
-  const square = page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').nth(3)
+  await page.getByTestId('today-syllabus').click()
+  const square = page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').first()
   const name = await square.getAttribute('data-concept-square')
   await square.hover()
   await expect(page.getByRole('tooltip')).toHaveText(name!)
@@ -341,16 +390,25 @@ test.describe('the session intro', () => {
 test.describe('on a wide screen', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
 
-  test('the syllabus is on the page, and its heading goes to the study guide rather than an overlay repeating it', async ({ page }) => {
+  test('the syllabus is folded to its bar, unfolds on the page rather than in an overlay, and links the study guide', async ({ page }) => {
     await setUp(page, true)
     await page.goto('/dashboard')
     const heading = page.getByTestId('today-syllabus')
     await expect(heading).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]').first()).toBeVisible()
-    await expect(heading).toHaveAttribute('href', /\/wiki\/exam\//)
-    await page.screenshot({ path: 'test-results/today-syllabus-desktop.png' })
+    const region = page.getByRole('region', { name: 'Syllabus' })
+    // Folded: the bar and one line, no squares.
+    await expect(heading).toHaveAttribute('aria-expanded', 'false')
+    await expect(region.locator('[data-concept-square]')).toHaveCount(0)
+    await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
+    await page.screenshot({ path: 'test-results/today-desktop-folded.png' })
     await heading.click()
-    await expect(page).toHaveURL(/\/wiki\/exam\//, { timeout: 30_000 })
+    await expect(heading).toHaveAttribute('aria-expanded', 'true')
+    await expect(region.locator('[data-concept-square]').first()).toBeVisible()
     await expect(page.getByRole('dialog', { name: 'Syllabus' })).toHaveCount(0)
+    await page.screenshot({ path: 'test-results/today-syllabus-desktop.png' })
+    const guide = region.getByRole('link', { name: /study guide/ })
+    await expect(guide).toHaveAttribute('href', /\/wiki\/exam\//)
+    await guide.click()
+    await expect(page).toHaveURL(/\/wiki\/exam\//, { timeout: 30_000 })
   })
 })

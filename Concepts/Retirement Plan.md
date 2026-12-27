@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:92feba7153f049aafc18a2f5685bd415b2388dfdddd9a7ba5dec05417fce4aa9
-  sources: []
+  sources:
+    - "Income Tax Act, R.S.C. 1985, c. 1 (5th Supp.), ss. 146, 147 and 147.1, sha256:1944d794b68f1f7371bf04a3222e03556005d25502b3803ad37a7ec7481c0f4c — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-3.3.xml"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 1, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Retirement Plan.md

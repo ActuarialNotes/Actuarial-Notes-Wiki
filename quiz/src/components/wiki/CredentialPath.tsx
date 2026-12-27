@@ -25,7 +25,7 @@
 // handler — except the stop the page is about, which is where you already are.
 
 import { useContext, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
-import { ChevronDown, RefreshCw } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, RefreshCw } from 'lucide-react'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { ExamLogo } from '@/components/ExamLogo'
 import { LogoTile } from '@/components/LogoTile'
@@ -53,6 +53,7 @@ import { cn } from '@/lib/utils'
 import {
   CREDENTIAL_PATHS,
   type PathItem,
+  type PathLink,
   type PathPosition,
   type PathStage,
 } from '@/data/credentialPaths'
@@ -90,6 +91,34 @@ export function PageLink({
       {children}
     </a>
   )
+}
+
+/** A society's own page, opened in a new tab: the vault has none for it. */
+function OutLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn('underline decoration-foreground/40 underline-offset-2 hover:decoration-foreground', className)}
+    >
+      {children}
+      <ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5 align-[-2px]" aria-label="(opens in a new tab)" />
+    </a>
+  )
+}
+
+function LinkTo({ link, onOpen }: { link: PathLink; onOpen: OpenRef }) {
+  if (link.ref) return <PageLink refTo={link.ref} onOpen={onOpen}>{link.label}</PageLink>
+  if (link.href) return <OutLink href={link.href}>{link.label}</OutLink>
+  return <>{link.label}</>
+}
+
+/** The item's name, linked to its page in the vault or, failing that, the society's. */
+function ItemName({ item, onOpen }: { item: PathItem; onOpen: OpenRef }) {
+  if (item.ref) return <PageLink refTo={item.ref} onOpen={onOpen}>{item.name}</PageLink>
+  if (item.href) return <OutLink href={item.href}>{item.name}</OutLink>
+  return <>{item.name}</>
 }
 
 export function ItemTile({ item }: { item: PathItem }) {
@@ -142,9 +171,25 @@ export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: 
       <ItemTile item={item} />
       <div className="min-w-0 flex-1 leading-snug">
         <p className="text-[15px] font-medium text-foreground">
-          {item.ref ? <PageLink refTo={item.ref} onOpen={onOpen}>{item.name}</PageLink> : item.name}
+          <ItemName item={item} onOpen={onOpen} />
         </p>
         {item.note && <p className="mt-0.5 text-[13px] text-foreground">{item.note}</p>}
+        {item.links && (
+          <div className="mt-1 space-y-0.5" data-testid="path-item-links">
+            {item.links.map((row, i) => (
+              <div key={row.label ?? i} className="flex items-baseline gap-3 text-[14px] text-foreground">
+                {row.label && <span className="w-9 shrink-0 font-semibold">{row.label}</span>}
+                <p className="flex min-w-0 flex-1 flex-wrap gap-x-3 gap-y-0.5">
+                  {row.links.map(link => (
+                    <span key={link.label} className="py-0.5">
+                      <LinkTo link={link} onOpen={onOpen} />
+                    </span>
+                  ))}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
         {progress?.readyPct !== undefined && (
           <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
             <div className="h-full rounded-full bg-foreground" style={{ width: `${Math.min(100, progress.readyPct)}%` }} />

@@ -1,0 +1,628 @@
+{
+ "gi201-gifreu-2020f-q3": {
+  "topic": "Insurance Law",
+  "concepts": [
+   "Insurance Law",
+   "Insurance Contract Characteristics"
+  ],
+  "code": "3a",
+  "difficulty": "easy"
+ },
+ "gi201-gifreu-2020f-q14": {
+  "topic": "Unfair Discrimination",
+  "concepts": [
+   "Unfair Discrimination",
+   "Insurance Regulation",
+   "Insurance Distribution Systems"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gi201-gifreu-2020f-q17": {
+  "topic": "Actuarial Standards of Practice",
+  "concepts": [
+   "Actuarial Standards of Practice",
+   "International Actuarial Association",
+   "Data Validation"
+  ],
+  "code": "7b",
+  "difficulty": "easy"
+ },
+ "gi201-gifreu-2020f-q20": {
+  "topic": "Tort Law",
+  "concepts": [
+   "Tort Law",
+   "Negligence",
+   "Defenses Against Negligence"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021s-q7": {
+  "topic": "Reinsurance Accounting",
+  "concepts": [
+   "Reinsurance Accounting",
+   "Reinsurance",
+   "Reinsurance Contract Provisions"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021s-q8": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "gi201-gifreu-2021s-q14": {
+  "topic": "International Legal Environment",
+  "concepts": [
+   "International Legal Environment",
+   "International Insurance"
+  ],
+  "code": "3f",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021s-q19": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Workers Compensation Insurance",
+   "Social Insurance"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021s-q20": {
+  "topic": "Mass Tort",
+  "concepts": [
+   "Mass Tort",
+   "Asbestos"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q1": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Social Insurance"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q3": {
+  "topic": "Tort Reform",
+  "concepts": [
+   "Tort Reform",
+   "Tort Law"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q7": {
+  "topic": "Usage-Based Insurance",
+  "concepts": [
+   "Usage-Based Insurance",
+   "Unfair Discrimination",
+   "Telematics"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q8": {
+  "topic": "Financial Asset Classification",
+  "concepts": [
+   "Financial Asset Classification",
+   "Financial Reporting"
+  ],
+  "code": "5e",
+  "difficulty": "hard"
+ },
+ "gi201-gifreu-2021f-q13": {
+  "topic": "Insurance Regulation",
+  "concepts": [
+   "Insurance Regulation",
+   "Rate Regulation",
+   "No-Fault Insurance"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q14": {
+  "topic": "Insurance Law",
+  "concepts": [
+   "Insurance Law"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q15": {
+  "topic": "Solvency II",
+  "concepts": [
+   "Solvency II"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q18": {
+  "topic": "Class Action",
+  "concepts": [
+   "Class Action"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2021f-q19": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency",
+   "Key Financial Measures"
+  ],
+  "code": "6f",
+  "difficulty": "hard"
+ },
+ "gi201-gifreu-2021f-q21": {
+  "topic": "Captive Insurance Company",
+  "concepts": [
+   "Captive Insurance Company",
+   "Insurance-Linked Securities"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022s-q4": {
+  "topic": "Tort Law",
+  "concepts": [
+   "Tort Law",
+   "Negligence"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022s-q5": {
+  "topic": "Credit-Based Insurance Scoring",
+  "concepts": [
+   "Credit-Based Insurance Scoring",
+   "Unfair Discrimination",
+   "Insurance Regulation"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "gi201-gifreu-2022s-q7": {
+  "topic": "Mass Tort",
+  "concepts": [
+   "Mass Tort",
+   "Asbestos",
+   "International Legal Environment"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022s-q13": {
+  "topic": "Reinsurance Accounting",
+  "concepts": [
+   "Reinsurance Accounting",
+   "Deposit Accounting"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022s-q15": {
+  "topic": "Insurance Law",
+  "concepts": [
+   "Insurance Law",
+   "Insurance Contract Characteristics"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022s-q19": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Workers Compensation Insurance"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022f-q3": {
+  "topic": "Insurance Law",
+  "concepts": [
+   "Insurance Law"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022f-q6": {
+  "topic": "No-Fault Insurance",
+  "concepts": [
+   "No-Fault Insurance",
+   "Tort Law"
+  ],
+  "code": "3e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022f-q8": {
+  "topic": "Solvency Regulation",
+  "concepts": [
+   "Solvency Regulation",
+   "Solvency",
+   "Guaranty Funds"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "d",
+   "e"
+  ]
+ },
+ "gi201-gifreu-2022f-q15": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency"
+  ],
+  "code": "6f",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2022f-q16": {
+  "topic": "Tort Law",
+  "concepts": [
+   "Tort Law",
+   "Punitive Damages"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2023s-q2": {
+  "topic": "Rating Agency",
+  "concepts": [
+   "Rating Agency"
+  ],
+  "code": "6f",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2023f-q3": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2024s-q1": {
+  "topic": "Solvency II",
+  "concepts": [
+   "Solvency II",
+   "Solvency Regulation"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2024s-q7": {
+  "topic": "Financial Asset Classification",
+  "concepts": [
+   "Financial Asset Classification",
+   "Financial Reporting"
+  ],
+  "code": "5e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2024f-q1": {
+  "topic": "Financial Asset Classification",
+  "concepts": [
+   "Financial Asset Classification",
+   "Financial Reporting"
+  ],
+  "code": "5e",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2024s-q4": {
+  "topic": "Materiality",
+  "concepts": [
+   "Materiality"
+  ],
+  "code": "7d",
+  "difficulty": "medium"
+ },
+ "gi201-gifreu-2024f-q13": {
+  "topic": "Appointed Actuary",
+  "concepts": [
+   "Appointed Actuary",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "7c",
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "d"
+  ]
+ },
+ "gi201-giadv-2020f-q2": {
+  "topic": "Underwriting Profit",
+  "concepts": [
+   "Underwriting Profit",
+   "Financial Economics"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi201-giadv-2021s-q2": {
+  "topic": "Underwriting Profit",
+  "concepts": [
+   "Underwriting Profit",
+   "Financial Economics",
+   "Internal Rate of Return"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi201-giadv-2021f-q2": {
+  "topic": "Underwriting Profit",
+  "concepts": [
+   "Underwriting Profit",
+   "Financial Economics"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi201-giadv-2022s-q2": {
+  "topic": "Underwriting Profit",
+  "concepts": [
+   "Underwriting Profit",
+   "Financial Economics"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi201-giadv-2022f-q2": {
+  "topic": "Underwriting Profit",
+  "concepts": [
+   "Underwriting Profit",
+   "Financial Economics"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q1": {
+  "topic": "Claims Handling",
+  "concepts": [
+   "Claims Handling",
+   "Case Reserves",
+   "Underwriting",
+   "Insurance Distribution Systems"
+  ],
+  "code": "1e",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q2": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Residual Market"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q3": {
+  "topic": "Usage-Based Insurance",
+  "concepts": [
+   "Usage-Based Insurance",
+   "Price Optimization",
+   "Telematics",
+   "Unfair Discrimination"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q4": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Flood Insurance"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q5": {
+  "topic": "Tort Law",
+  "concepts": [
+   "Tort Law",
+   "No-Fault Insurance",
+   "International Legal Environment"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q6": {
+  "topic": "Social Inflation",
+  "concepts": [
+   "Social Inflation",
+   "Tort Law",
+   "Mass Tort",
+   "Punitive Damages",
+   "Compensatory Damages"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q7": {
+  "topic": "Behavioral Finance",
+  "concepts": [
+   "Behavioral Finance"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q8": {
+  "topic": "Insurance Contract Liabilities",
+  "concepts": [
+   "Insurance Contract Liabilities",
+   "Unpaid Claims",
+   "Financial Reporting",
+   "Solvency II"
+  ],
+  "code": "5a",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q9": {
+  "topic": "Reinsurance Accounting",
+  "concepts": [
+   "Reinsurance Accounting",
+   "Financial Reporting",
+   "Financial Asset Classification"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q10": {
+  "topic": "Solvency II",
+  "concepts": [
+   "Solvency II"
+  ],
+  "code": "6d",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q11": {
+  "topic": "Materiality",
+  "concepts": [
+   "Materiality",
+   "Actuarial Standards of Practice",
+   "International Actuarial Association"
+  ],
+  "code": "7d",
+  "difficulty": "medium"
+ },
+ "gi201-2025nov-q12": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q1": {
+  "topic": "Types of Reinsurance",
+  "concepts": [
+   "Types of Reinsurance",
+   "Quota Share",
+   "Excess of Loss",
+   "Aggregate Excess of Loss",
+   "Facultative Reinsurance"
+  ],
+  "code": "1i",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q2": {
+  "topic": "Government and Industry Insurance Programs",
+  "concepts": [
+   "Government and Industry Insurance Programs",
+   "Residual Market",
+   "Insurance Regulation"
+  ],
+  "code": "2e",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q3": {
+  "topic": "Telematics",
+  "concepts": [
+   "Telematics",
+   "Usage-Based Insurance",
+   "Unfair Discrimination"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "gi201-2026mar-q4": {
+  "topic": "Insurance Regulation",
+  "concepts": [
+   "Insurance Regulation",
+   "Rate Regulation",
+   "Solvency",
+   "Guaranty Funds"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q5": {
+  "topic": "Mass Tort",
+  "concepts": [
+   "Mass Tort",
+   "Asbestos"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q6": {
+  "topic": "Insurance Law",
+  "concepts": [
+   "Insurance Law",
+   "Tort Law",
+   "Negligence",
+   "Vicarious Liability",
+   "Insurance Contract Characteristics"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q7": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q8": {
+  "topic": "Unpaid Claims",
+  "concepts": [
+   "Unpaid Claims"
+  ],
+  "code": "5d",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q9": {
+  "topic": "Financial Reporting",
+  "concepts": [
+   "Financial Reporting",
+   "Insurance Contract Liabilities",
+   "Premium Deficiency",
+   "Onerous Contract",
+   "IBNR"
+  ],
+  "code": "5c",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q10": {
+  "topic": "ORSA",
+  "concepts": [
+   "ORSA",
+   "Reverse Stress Testing",
+   "Climate Risk"
+  ],
+  "code": "6e",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q11": {
+  "topic": "Actuarial Standards of Practice",
+  "concepts": [
+   "Actuarial Standards of Practice",
+   "International Actuarial Association",
+   "Model Validation"
+  ],
+  "code": "7b",
+  "difficulty": "medium"
+ },
+ "gi201-2026mar-q12": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Financial Health"
+  ],
+  "code": "6a",
+  "difficulty": "medium"
+ }
+}

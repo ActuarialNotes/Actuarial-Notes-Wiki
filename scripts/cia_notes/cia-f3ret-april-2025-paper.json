@@ -1,0 +1,72 @@
+{
+ "q1c": {
+  "source_sha256": "dece99773eed65f4ca13f5e3117a69895c7482a4c30440696b284fa9392d1c50",
+  "reviewed": false,
+  "errors": [
+   "The answer gives the meaning of the line but no plot, and it doesn't mention the two stocks. The line starts at the risk-free rate of 5% and passes through the market portfolio, which has an expected return of 10%. Its horizontal axis is total volatility, which the question doesn't give, so neither stock can be placed on it exactly. A single stock normally lies below the line, because part of its volatility can be diversified away. Beta places a stock on a different line, the security market line. There, the CAPM requires 10% for Stock X and 12.5% for Stock Y, against expected returns of 13% and 9%."
+  ]
+ },
+ "q1e": {
+  "source_sha256": "448d72a409c99dce88e4f82505e7768ee93f840aeac5858ccc263b6ba4db990c",
+  "reviewed": false,
+  "errors": [
+   "The covariance and the variance are not on the same basis: 0.7248% is the sum of the products of deviations, while 0.0098 is 1.5 times the sum of squared deviations. On one basis, beta is 0.7248 / 0.6530 = 1.11, not 0.74, and the required return is 3.85% + 1.11 × 5.15% = 9.57%, not 7.66%."
+  ]
+ },
+ "q2a": {
+  "source_sha256": "be120aaaf66319e3eafe24ff1c20f54aae2e801af8ecafa247c5e6d5ebeda20d",
+  "reviewed": false,
+  "errors": [
+   "In ID 4, a long futures contract is right only for a fund that will have to buy the foreign currency, for example to pay benefits in it. A fund that holds foreign assets loses when the foreign currency falls, so it locks in the exchange rate by selling futures (a short position). The question doesn't say which way the fund is exposed."
+  ]
+ },
+ "q2d": {
+  "source_sha256": "a9c15d0151f5e4624515dc2dc9b0450b4f1b149e4f7f322b108ad691a2356614",
+  "reviewed": false,
+  "errors": [
+   "In 2, the direction is wrong for the value of the bond, which falls when interest rates rise. Rates that are lower than expected raise its price. On the bond itself, the fund then loses only some of the interest it earns by reinvesting the coupons. Lower rates also raise the value of the pensions it owes, so they can hurt the plan while the bond gains."
+  ]
+ },
+ "q2e": {
+  "source_sha256": "5c7c6019cf772fe5cd6c82902fcd65c4cd3f1b4126c4f0f3b12db64c04a3baed",
+  "reviewed": false,
+  "errors": [
+   "This is about the question and not the answer. A 90% value at risk can't be more than the 95% or 99% value at risk of the same portfolio, so the 0.990 billion is probably a misprint for 0.099 billion. The recommended scenario doesn't change, because its loss of 0.48 billion is well above the other two values."
+  ]
+ },
+ "q3a": {
+  "source_sha256": "cd8488e7f995899a208e2b2cf060e03614908ae0501e05d09ffa0cc095dd2404",
+  "reviewed": false,
+  "errors": [
+   "In (ii), equities, commodities and real estate don't suit a liability benchmark. The benchmark should rise and fall with the value of the pensions, which depends on long interest rates and, where pensions are indexed, on inflation. Four suitable instruments are long government bonds, long high-quality corporate bonds, inflation-linked bonds and interest rate swaps. The other three belong in the part of the fund that seeks extra return."
+  ]
+ },
+ "q4d": {
+  "source_sha256": "725449f84326fd032a71c9988e025f2978c0e45e1c967c7465c9b0cba949c141",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71% in part e, where only the face amount is partly recovered, or 6.35% if the coupon is too, as in (i)) is above the 1% used for the EPV."
+  ]
+ },
+ "q6d": {
+  "source_sha256": "36d47b3b3d963cac69d80e59932616bced53916e77b17aa4c78c330f46d7893a",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the hurdle rate doesn't fall. The new allocation lowers the beta of the pension assets from 0.67 to 0.54625, but the beta of the operating assets belongs to the business. It stays at 0.5405, so the hurdle rate stays at 4.62%. What falls is the risk of the shares: the equity beta goes from 2.00 to (44 × 0.5405 + 56 × 0.54625 − 56 × 0.175 − 20 × 0.175) / 24 = 1.71. If part c were repeated with the equity beta still at 2, it would give 5.09%, which is higher and not lower. That calculation isn't valid here, because the equity beta was measured under the old allocation."
+  ]
+ },
+ "q7a": {
+  "source_sha256": "01891def52cca91bdd918038d1cc46e1b90bab14092acbc1a577445321039810",
+  "reviewed": false,
+  "errors": [
+   "The weights use two measures of duration. The 2.095 for the liabilities is their modified duration, found by moving the interest rate by one point each way. The 2 and 4 for the assets are maturities, and asset A pays a coupon after one year, so its Macaulay duration is 1.943. With Macaulay durations throughout, the liabilities are at 2.220, A is at 1.943 and B is at 4. The weights are then 86.53% in A (236.1 of the 272.9) and 13.47% in B (36.8). Modified durations throughout give the same weights. With the published weights, the assets would be 1.00 less than the liabilities if rates fell to 4%, and 0.85 more if they rose to 8%."
+  ]
+ },
+ "q10a": {
+  "source_sha256": "67535efb22ff9e7758649ddcbaa3cde2d60ebe494354d5904cd25f3ee56426d1",
+  "reviewed": false,
+  "errors": [
+   "In (i), the left side of the equation should be Var(X+Y). As printed, it says that a sum equals itself plus twice the covariance. The conclusion is right: when the covariance is positive, Var(X+Y) is more than Var(X) + Var(Y), so the variance isn't subadditive."
+  ]
+ }
+}

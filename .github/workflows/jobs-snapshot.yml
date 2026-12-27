@@ -1,0 +1,61 @@
+name: Jobs List
+
+# The day's actuarial postings for the Jobs page (docs/jobs.md, "The daily
+# list"): quiz/scripts/jobs-snapshot.mjs reads every source and the list
+# replaces jobs-feed.json on the `jobs-feed` release, which /api/jobs-feed
+# serves. Nothing is committed and nothing is deployed.
+#
+#   • Every day at 08:23 UTC.
+#   • On a push to main that changes a source or how one is read.
+#   • By hand: Actions → Jobs List → Run workflow.
+#
+# Needs no secret. With ADZUNA_APP_ID and ADZUNA_APP_KEY (Settings → Secrets and
+# variables → Actions; a free key from developer.adzuna.com) it reads Adzuna too.
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'quiz/api/jobs-feed.js'
+      - 'quiz/api/_jobs/**'
+      - 'quiz/scripts/jobs-snapshot.mjs'
+      - '.github/workflows/jobs-snapshot.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: jobs-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: write # the release's file
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch yesterday's list
+        run: |
+          gh release view jobs-feed >/dev/null 2>&1 || gh release create jobs-feed --prerelease --title "Jobs list" \
+            --notes "The Jobs page's list of postings, replaced every day by the Jobs List workflow. Not a release of the app."
+          # None on the first day.
+          gh release download jobs-feed --pattern jobs-feed.json --dir previous || true
+
+      - name: Read every source
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: node quiz/scripts/jobs-snapshot.mjs --previous previous/jobs-feed.json --out jobs-feed.json --minutes 15 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # with pipefail, so a failed read fails the step
+
+      - name: Publish the list
+        run: gh release upload jobs-feed jobs-feed.json --clobber

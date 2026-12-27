@@ -30,7 +30,7 @@ test('Tried narrows the pool to the questions answered, and Start sits the shuff
   await box.getByRole('radio', { name: /^Tried/ }).click()
   await expect(box.getByRole('radio', { name: /^Tried/ })).toHaveAttribute('aria-checked', 'true')
   await settings.getByRole('button', { name: 'Close' }).click()
-  await expect(page.getByTestId('quiz-pill-settings')).toContainText('1')
+  await expect(page.getByTestId('quiz-pill-settings')).toHaveText('Settings')
 
   const startBox = await card.getByRole('button', { name: 'Start', exact: true }).boundingBox()
   await card.getByTestId('quiz-shuffle').click()

@@ -197,3 +197,230 @@ created: 2026-10-09
 - checks_run: Delta re-check after PR #1629 (commit 3ee3ec5). git diff cb52162..HEAD: 7 Source Material link lines changed, nothing else. Each new target resolves to an existing Resources/Books page; each matched against the outline's citation (pp.7-12) — same documents. Outline re-fetched 2026-10-17: sha256 identical to the 2026-10-09 read. syllabus_lint: 0 errors.
 - sources_checked: CAS, Exam Content Outline — United States Regulation and Financial Reporting – Exam 6U, Fall 2026 (Exam_6U_CO_2026_F v02 2026_4_2, 12 pp.), PDF pp.1-12, sha256:11d626dc3093e467832cce0b86eca970c6add2904bb028d36f4c5b6e80356951 — https://www.casact.org/sites/default/files/2026-03/Exam_6U_CO_2026_Fall.pdf; CAS, Exam 6U — Regulation and Financial Reporting (US) exam page, read 2026-10-09: window October 19 - October 27, 2026; register by Sep. 29, 2026; refund deadline October 6, 2026; fee $850 ($680 students); 'October 2026 Content Outline' the only outline linked, sha256:ec11b08b8decba6cb4c7372bbb5b3a6afdf164ae5042fbc1b9017d996008713c — https://www.casact.org/exam/exam-6u-regulation-and-financial-reporting-us
 - note: In review, not verified: the retargets are sound, but the nine findings from the 2026-10-09 pass (three major: F-001, F-002, F-004) remain open and untouched by this change. See the comment above for F-009's partial progress.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: Domain A now lists the outline's tasks A1-A7 in its words, the functions of the NAIC included. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-002
+- status: resolved
+- note: Domain C now lists the outline's nine tasks, with the RBC and IRIS calculations. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-003
+- status: resolved
+- note: The domain B and D tasks now carry the outline's own wording and e.g. lists. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-004
+- status: resolved
+- note: Every reading's task codes were compared with the outline's reading list, pp.7-12, and match. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-005
+- status: resolved
+- note: Tasks are now numbered A1-A7, B1-B3, C1-C9 and D1-D5. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-007
+- status: resolved
+- note: The four domain introductions are now the outline's own words. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-008/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-008
+- status: resolved
+- note: Each reading now carries the outline's page, section and exclusion limits; all were compared with pp.7-12. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [F-010/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- resolves: F-010
+- status: resolved
+- note: The opening now gives the 4.5-hour appointment and the 15-minute break. Checked against the Spring 2027 outline (sha256:6995f76c…e00b0).
+
+## [C-005] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- note: F-009 is partly fixed and stays open. The Annual Statement Blanks link now names the 2025 edition, the Porter link no longer says 'Chapters 2-8', and each affected reading's line now says it is the 2025 edition or manual. The links to the COPLFR practice note, Emmanuel's surplus lines manual, SSAPs 5R, 9, 53, 55, 62R, 63, 65 and 66 and the IRIS manual still lead to pages named for 2024, and the Government Insurers link has no author or year.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- note: The page holds to the Spring 2027 outline. Eight earlier findings are resolved; F-009 (edition years in reading names) stays open.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T15:28Z/a431
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: links only since the last pass; every objective line, weight and heading compared with the outline with the links removed; new link targets opened
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- note: A link to Reserve Adequacy was added around existing words. The visible words still match the outline. The open issue on edition years is unchanged.
+
+## [F-009/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T16:25Z/57fe
+- date: 2026-12-23
+- resolves: F-009
+- status: resolved
+- note: Every reading in the finding now links to a page named for the edition the document prints: COPLFR practice note 2025 (title page), Emmanuel and Lerner 2025 (cover; revised 04/2025), SSAPs 5R, 9, 53, 55, 62R, 63, 65 and 66 at 2025 (as reproduced in the practice note's Appendix IV, footer '© 1999-2025 National Association of Insurance Commissioners'), IRIS manual 2025 Edition (title page), and Government Insurers Study Note, Germani et al., April 2017 (title page). The Porter link names the whole 2008 book. The Annual Statement Blanks link is named 2025 as the outline cites it; the NAIC has replaced that file with its 2026 edition, so the 2025 one could not be opened. Porter is a book for sale and was not opened either: its year is the outline's.
+
+## [C-008] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T16:25Z/57fe
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: All 46 Source Material entries compared with the outline's citations, task codes, pages, paragraphs and exclusions (pp.7-12); every [[link]] on the page resolves to an existing page; diff against HEAD: only link targets changed; title pages of the renamed readings opened; syllabus_lint 0 errors
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf; American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf; 2025 Excess and Surplus Lines Laws Manual, ed. Emmanuel and Lerner, Troutman Pepper Locke LLP, revised 04/2025, 192 pp., PDF pp.1-12, sha256:dba7dd4e194b6eaa332577bab8cf2546545d78ba4d38ec72bff78092cad782db — https://www.surplusmanual.com/wp-content/uploads/2025/04/TPL_ExcessSurplusLinesLawsManual2025.pdf; NAIC, IRIS Ratios Manual, 2025 Edition, 58 pp., PDF pp.1-4 and 9-38, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf; Germani, Klann, Levine, McNair-Grove and Smolen, Government Insurers Study Note, CAS, April 2017, 18 pp., PDF pp.1 and 16-17, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf; Allstate Insurance Company, Annual Statement for the year ended December 31, 2025, 706 pp., PDF pp.1-4, sha256:a5e27827a681eccff1593a306558d276acd3525b6fe814dc6ca82fa1022c4f50 — https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf; Liberty Mutual Insurance Company and affiliates, Combined Annual Statement for the year ended December 31, 2024, 107 pp., PDF pp.1-2, sha256:4c3cfad3e1fcfaa7e4b12bcd9e52c66e63cfa9c7f4d16f7183b5f47720af1d24 — https://www.libertymutualgroup.com/about-lm/investor-relations/documents/liberty-mutual-group-combined-annual-statements.pdf
+- note: The page still matches the Spring 2027 outline and F-009 is resolved. Not opened: the 2025 Annual Statement Blanks, Annual Statement Instructions and Accounting Practices and Procedures Manual (the NAIC now serves the 2026 editions at the outline's links) and Porter (a book for sale). Those three NAIC years are the outline's own.
+
+## [F-011] Six links open a Canada-only page though a U.S. page exists
+- entry_type: finding
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:33Z/6583
+- date: 2026-12-25
+- severity: major
+- status: open
+- locus: A and C openings, A1, A3, B list and B3, C2
+- claim: Links to Appointed Actuary, Statement of Actuarial Opinion, Insurance Regulation, Solvency Regulation and Guaranty Funds.
+- evidence: The outline asks for U.S. law, NAIC tests, funds "set up by various states" and the U.S. SAO. These five pages describe the Insurance Companies Act, OSFI, the CIA and PACICC, with no U.S. section. CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- source_rank: 1
+- proposed_action: Keep the words shown and change the targets: [[Appointed Actuary Responsibilities|...]] in the page opening and the C opening; [[SAO Language|Statement of Actuarial Opinion (SAO)]] in C2; [[State and Federal Insurance Regulation|insurance regulation]] in A1; [[Solvency Monitoring|solvency]] in the A opening, and drop Solvency Regulation from the A3 key concepts; [[Receivership#Guaranty associations|...]] for guaranty funds in the A opening, B list and B3. Exam 6U questions tagged with the old concepts need the same change, or give each old page a U.S. section and link to its heading, as for ORSA.
+- applied: false
+- fingerprint: c3acd95a42bf
+
+## [F-012] Five linked pages cover Canada only and have no U.S. page to replace them
+- entry_type: finding
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:33Z/6583
+- date: 2026-12-25
+- severity: major
+- status: open
+- locus: A opening and A1 (Rate Regulation, Rating Agency); B list and B3 (Flood Insurance, Residual Market, Workers Compensation Insurance)
+- claim: Rate regulation, rating agencies, flood insurance, residual markets and workers compensation.
+- evidence: Section B examines "the major United States insurance programs". Flood Insurance never mentions the National Flood Insurance Program. Workers Compensation Insurance is about provincial boards, Residual Market about the Facility Association, Rate Regulation about provincial oversight, and Rating Agency about agencies "in the Canadian market". CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- source_rank: 1
+- proposed_action: Add a section headed "<Concept> in the United States" to each page, written from the outline readings (Horn and Webel; Cook; Government Insurers Study Note; Porter; Feldblum, Rating Agencies), and link to that heading. Flood Insurance and Workers Compensation Insurance first.
+- applied: false
+- fingerprint: 01bb6ba16714
+
+## [F-013] Four linked pages explain a U.S. topic through Canadian or IFRS rules
+- entry_type: finding
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:33Z/6583
+- date: 2026-12-25
+- severity: minor
+- status: open
+- locus: A6, C1 and D3
+- claim: Links to Tort Litigation, Class Action, Notes to Financial Statements and Commutations.
+- evidence: Tort Litigation uses the Supreme Court of Canada damages cap and costs rule. Class Action has a Canada section only. Notes to Financial Statements lists IFRS 17 disclosures, not the statutory notes. Commutations gives MCT effects, not U.S. statutory accounting. CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- source_rank: 1
+- proposed_action: Change A6 to [[Tort Law|tort litigation]]. Add a short U.S. section to Class Action, Notes to Financial Statements (statutory notes, from CAS Financial Reporting) and Commutations (SSAP No. 62R), and link C1 and D3 to those headings.
+- applied: false
+- fingerprint: 0e2c750e7027
+
+## [F-014] Section C heading leaves out Taxation
+- entry_type: finding
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:33Z/6583
+- date: 2026-12-25
+- severity: nit
+- status: open
+- locus: Heading of section C
+- claim: C. Financial Reporting and Professional Responsibilities of the Actuary
+- evidence: The weights table on p.2 has these words, but the section itself (p.5) is headed "Financial Reporting, Taxation, and Professional Responsibilities of the Actuary". CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf
+- source_rank: 1
+- proposed_action: Optional: use "C. Financial Reporting, Taxation, and Professional Responsibilities of the Actuary".
+- applied: false
+- fingerprint: a47d5553327c
+
+## [F-011/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:39Z/0bb6
+- date: 2026-12-25
+- resolves: F-011
+- status: resolved
+- note: The five links now open "in the United States" sections. Each heading resolves, and each section covers the U.S. rule and leads to the fuller U.S. page.
+
+## [F-012/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:39Z/0bb6
+- date: 2026-12-25
+- resolves: F-012
+- status: resolved
+- note: The five pages now have U.S. sections, and the links open them. Flood covers the National Flood Insurance Program; workers compensation covers state funds and Medicare.
+
+## [F-013/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:39Z/0bb6
+- date: 2026-12-25
+- resolves: F-013
+- status: resolved
+- note: The four links open U.S. sections: tort trends, federal Rule 23, statutory notes, and commutations under SSAP No. 62R.
+
+## [F-014/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:39Z/0bb6
+- date: 2026-12-25
+- resolves: F-014
+- status: wontfix
+- note: The heading is the CAS's own wording in the weights table on p.2 of the outline, and the question bank's learning objective matches it.
+
+## [C-009] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-chk-6u-page
+- run_id: 2026-12-25T22:39Z/0bb6
+- date: 2026-12-25
+- status_set: verified
+- confidence: high
+- checks_run: Every objective line and weight compared by script with the Spring 2027 outline; the visible words of the whole page, readings included, are identical to those compared with the outline earlier today. Every link opens an existing page and every linked heading exists. Each U.S. section was read against the task it is linked from; the facts in those sections are checked in their own pages' records.
+- sources_checked: CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf; American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf; 2025 Excess and Surplus Lines Laws Manual, ed. Emmanuel and Lerner, Troutman Pepper Locke LLP, revised 04/2025, 192 pp., PDF pp.1-12, sha256:dba7dd4e194b6eaa332577bab8cf2546545d78ba4d38ec72bff78092cad782db — https://www.surplusmanual.com/wp-content/uploads/2025/04/TPL_ExcessSurplusLinesLawsManual2025.pdf; NAIC, IRIS Ratios Manual, 2025 Edition, 58 pp., PDF pp.1-4 and 9-38, sha256:cc671d43a356fea8e40c3b339891ad923a82f569848b69e569cae2694f0beeec — https://content.naic.org/sites/default/files/publications-iris-manual-2025.pdf; Germani, Klann, Levine, McNair-Grove and Smolen, Government Insurers Study Note, CAS, April 2017, 18 pp., PDF pp.1 and 16-17, sha256:f3c3d4873705244ccbf7e7e59704f303073f91392d534a4b9e5fb7b9c0904d4f — https://www.casact.org/sites/default/files/2021-03/6C_Government_Insurers_Study_Note.pdf; Allstate Insurance Company, Annual Statement for the year ended December 31, 2025, 706 pp., PDF pp.1-4, sha256:a5e27827a681eccff1593a306558d276acd3525b6fe814dc6ca82fa1022c4f50 — https://www.allstatecorporation.com/resources/allstate/attachments/about/2025-4th-quarter-aic-quarterly-statutory-info.pdf; Liberty Mutual Insurance Company and affiliates, Combined Annual Statement for the year ended December 31, 2024, 107 pp., PDF pp.1-2, sha256:4c3cfad3e1fcfaa7e4b12bcd9e52c66e63cfa9c7f4d16f7183b5f47720af1d24 — https://www.libertymutualgroup.com/about-lm/investor-relations/documents/liberty-mutual-group-combined-annual-statements.pdf

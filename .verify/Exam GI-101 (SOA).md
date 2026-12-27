@@ -68,3 +68,49 @@ created: 2026-10-09
 - checks_run: Delta re-check after a link-only re-render (syllabus_write.py: reading links kept as the page chose them, cut-short phrases grown to the page they name, noise links dropped; content plan Phase 3, C17). The verified version is the one at 3a78434d. 6 line(s) changed; with links reduced to their text and *Key concepts:* lines set aside, the page is byte-identical to the verified version. Syllabus PDF re-fetched today: sha256 identical to the page's syllabus block. syllabus_lint fidelity (every topic, weight, objective, outcome and sub-item word for word vs .syllabus JSON): 0 errors; syllabus_write --all --check clean.
 - sources_checked: SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf
 - note: Verified high. Words unchanged; only link markup changed. Concept-link targets were not judged.
+
+## [F-001] Key concepts of outcomes 3k and 3l do not match the methods in (e)
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-23T00:56Z/87ac
+- date: 2026-12-23
+- severity: minor
+- status: open
+- locus: Projecting Ultimate Claims, Key concepts under outcomes 11 and 12
+- claim: The key concepts for "the projection methods cited in (e)" are Chain Ladder, Expected Loss, Bornhuetter-Ferguson, Frequency-Severity and Berquist-Sherman.
+- evidence: The syllabus PDF, Topic 3, p.3, outcome (e), names seven methods: development, development-based frequency-severity, expected, Bornhuetter Ferguson, Benktander, Cape Cod and Generalized Cape Cod. Berquist-Sherman is not among them; it is a data adjustment under (h) to (j). Benktander, Cape Cod and Generalized Cape Cod are missing. The key concepts of outcome 7, which has the same words, list all seven.
+- source_rank: 1
+- proposed_action: Add Benktander Method, Cape Cod Method and Generalized Cape Cod Method to both lines. Keep Berquist-Sherman only if it is meant as the response to changing conditions.
+- applied: false
+- fingerprint: f66cb9c3c73b
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T00:56Z/87ac
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: SOA syllabus PDF fetched today, sha256 the same as the page's syllabus block and as the earlier passes; every topic, weight, outcome and reading line on the page found in the PDF text, and the PDF read through for anything missing; the change since the last verified version is only added or changed links and *Key concepts:* lines; each key concept judged against its line; syllabus_lint
+- sources_checked: SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf; SOA course page for GI-101, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-101/
+- note: The syllabus text is exact. The key concepts are editorial; Information Gathering fits outcomes 1g, 1j, 1k and 7a, and the rest fit except as F-001 says. Topic 7 has no weight of its own in the PDF, which the page's heading states.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-23T00:58Z/e09a
+- date: 2026-12-23
+- resolves: F-001
+- status: resolved
+- note: Outcomes 11 and 12 now list the seven methods that outcome (e) names, and Berquist-Sherman is gone from both.
+
+## [C-008] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T00:58Z/e09a
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: both changed key concepts lines against outcome 3(e) of the syllabus PDF, printed p.3; page text otherwise unchanged since today's earlier full comparison with the PDF; syllabus_lint
+- sources_checked: SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for GI-101, all pages, sha256:deff8d9676e026ae827058576884bedf8a89f8c05d6edaeff432713d147efd48 — https://www.soa.org/globalassets/assets/files/edu/2026/gi-101/2026-2027-gi-101-syllabus.pdf; SOA course page for GI-101, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/gi-101/
+- note: The syllabus text is exact, and every key concept fits its line.

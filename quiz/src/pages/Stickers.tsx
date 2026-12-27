@@ -1,11 +1,12 @@
-// The sticker book (docs/stickers.md), `/you/stickers`: every sticker in the
-// app, grouped by where it is earned, the unlocked ones in colour and the rest
+// The sticker book (docs/stickers.md), `/you/stickers`: every sticker the
+// reader can earn, grouped by where it is earned, the unlocked ones in colour and the rest
 // as dashed outlines. A sticker opens in a popup: what earns it, and how far
 // the reader is, or the day it was unlocked. `?sticker=<id>` opens one (the
 // unlock announcement's link).
 
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { STICKER_SECTIONS } from '@/data/stickers'
+import { useOpenStickers } from '@/hooks/useOpenStickers'
 import { useStickers } from '@/hooks/useStickers'
 import { usePageLabel } from '@/hooks/useBack'
 import { STICKERS_ENABLED } from '@/lib/featureFlags'
@@ -18,10 +19,11 @@ import { YouScreen } from '@/components/you/rows'
 export default function Stickers() {
   usePageLabel('Stickers')
   const record = useStickers()
+  const defs = useOpenStickers(record)
   const [params, setParams] = useSearchParams()
   if (!STICKERS_ENABLED) return <Navigate to={YOU_PATH} replace />
 
-  const book = stickerBook(record)
+  const book = stickerBook(record, defs)
   const have = book.filter(v => v.unlockedOn).length
   const openId = params.get('sticker')
   const open = book.find(v => v.sticker.id === openId) ?? null

@@ -26,6 +26,7 @@
 // answers on your device are not your mastery (docs/quiz-battle.md).
 
 import { filterQuestions, type Question } from './parser'
+import { HAND_SIZE, questionTopics } from './battleTopics'
 import { drawByDifficulty, type DifficultyTarget } from './quizDifficulty'
 import { paceForExam, secondsPerUnit } from './quizTiming'
 
@@ -694,14 +695,20 @@ export function battlePool(all: readonly Question[], exam: string): Question[] {
   return filterQuestions([...all], { exam }).filter(isBattleQuestion)
 }
 
-/** How many battle questions each exam has, for every exam with enough for the shortest battle. */
+/** How many battle questions each exam has, for every exam with enough for the shortest battle, on enough topics to deal a hand. */
 export function battleExamCounts(all: readonly Question[]): Map<string, number> {
   const counts = new Map<string, number>()
+  const topics = new Map<string, Set<string>>()
   for (const q of filterQuestions([...all], {})) {
     if (!isBattleQuestion(q)) continue
+    const named = topics.get(q.exam) ?? new Set<string>()
+    for (const t of questionTopics(q)) named.add(t.toLowerCase())
+    topics.set(q.exam, named)
     counts.set(q.exam, (counts.get(q.exam) ?? 0) + 1)
   }
-  for (const [exam, n] of counts) if (n < ROUND_COUNTS[0]) counts.delete(exam)
+  for (const [exam, n] of counts) {
+    if (n < ROUND_COUNTS[0] || (topics.get(exam)?.size ?? 0) < HAND_SIZE) counts.delete(exam)
+  }
   return counts
 }
 

@@ -131,6 +131,7 @@ export function paperScore(
   let possible = 0
   const ungraded: string[] = []
   for (const q of questions) {
+    if (q.no_solution) continue
     const worth = questionPoints(q)
     possible += worth
     const chosen = responses[q.id]?.chosen
@@ -284,6 +285,7 @@ export function debriefSections(
   let seconds = 0
   let allowed: number | null = unit === null ? null : 0
   for (const q of questions) {
+    if (q.no_solution) continue
     const idx = syllabus ? sectionOf(q, syllabus) : -1
     const row = idx >= 0 ? rows[idx] : other
     const worth = questionPoints(q)

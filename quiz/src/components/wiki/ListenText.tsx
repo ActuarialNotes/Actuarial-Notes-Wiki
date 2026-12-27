@@ -10,28 +10,31 @@ export function Block({
   block,
   activeIndex,
   mathHtml,
+  spotlight,
 }: {
   block: ListenBlock
   activeIndex: number | null
   mathHtml: Map<number, string>
+  /** This block's mark while Spotlight is on (lib/spotlight.ts, `.spotlight`). */
+  spotlight?: 'on' | 'near'
 }) {
   const inner = block.tokens.map(token => (
     <Token key={token.index} token={token} active={token.index === activeIndex} mathHtml={mathHtml} />
   ))
 
   switch (block.kind) {
-    case 'h1': return <h1>{inner}</h1>
-    case 'h2': return <h2>{inner}</h2>
-    case 'h3': return <h3>{inner}</h3>
-    case 'math': return <div className="my-4 text-center overflow-x-auto">{inner}</div>
+    case 'h1': return <h1 data-spotlight={spotlight}>{inner}</h1>
+    case 'h2': return <h2 data-spotlight={spotlight}>{inner}</h2>
+    case 'h3': return <h3 data-spotlight={spotlight}>{inner}</h3>
+    case 'math': return <div data-spotlight={spotlight} className="my-4 text-center overflow-x-auto">{inner}</div>
     case 'li':
       return (
-        <div className="flex gap-2 my-1" style={{ paddingLeft: `${(block.depth ?? 0) * 1.25 + 0.25}rem` }}>
+        <div data-spotlight={spotlight} className="flex gap-2 my-1" style={{ paddingLeft: `${(block.depth ?? 0) * 1.25 + 0.25}rem` }}>
           <span className="text-muted-foreground select-none shrink-0">•</span>
           <div className="flex-1">{inner}</div>
         </div>
       )
-    default: return <p>{inner}</p>
+    default: return <p data-spotlight={spotlight}>{inner}</p>
   }
 }
 

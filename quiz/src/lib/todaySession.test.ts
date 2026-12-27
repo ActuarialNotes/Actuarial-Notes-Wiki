@@ -3,8 +3,11 @@ import {
   DEFAULT_SECONDS_PER_QUESTION,
   DEFAULT_SESSION_LENGTH,
   PLAN_LENGTH,
+  askableSession,
+  missesInBank,
   planBudget,
   sessionMinutes,
+  buildCreditedSession,
   buildSession,
   countsSummary,
   questionsLine,
@@ -157,6 +160,45 @@ describe('a free session\'s concepts', () => {
 
   it('reviews what is closest to stepping down, a Forgotten concept first', () => {
     expect(reviewCandidates(concepts, now, '2026-11-23', dayOf)).toEqual(['D', 'B', 'E', 'C'])
+  })
+})
+
+describe('work done before the session was built', () => {
+  const day = '2026-11-23'
+  const supply = { mistakes: ['q1', 'q2'], learn: ['Insurer', 'Trend', 'Ratemaking'], review: ['Moment'] }
+  const all = (s: ReturnType<typeof buildCreditedSession>) => s.fix.length + s.learn.length + s.review.length
+
+  it('fills the session first, whatever the session would have asked', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(s.learn[0]).toBe('Credibility')
+    expect(all(s)).toBe(3)
+  })
+
+  it('finishes the session when it is as much as the session holds', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility', 'Loss Ratio'], review: ['Exposure Base', 'Moment'], questions: 4 })
+    expect(s).toMatchObject({ fix: [], learn: ['Credibility', 'Loss Ratio'], review: ['Exposure Base'] })
+  })
+
+  it('counts questions when several were on one concept', () => {
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 5 })
+    expect(s).toMatchObject({ fix: [], learn: ['Credibility'], review: [] })
+    const two = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 2 })
+    expect(all(two)).toBe(2)
+  })
+
+  it('takes the place of a paid plan too, and never lists a concept twice', () => {
+    const plan = { mistakes: [], learn: ['Insurer', 'Trend'], review: [], more: { learn: ['Credibility', 'Ratemaking'], review: [] } }
+    const s = buildCreditedSession(day, PLAN_LENGTH, 20, 2, plan, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(s.learn).toEqual(['Credibility', 'Insurer'])
+    const long = buildCreditedSession(day, 45, 45, 9, plan, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(long.learn).toEqual(['Credibility', 'Insurer', 'Trend', 'Ratemaking'])
+  })
+
+  it('changes nothing with no concept got right, and is kept with the session', () => {
+    expect(buildCreditedSession(day, 25, 25, 3, supply, null)).toEqual(buildSession(day, 25, 25, 3, supply))
+    expect(buildCreditedSession(day, 25, 25, 3, supply, { learn: [], review: [], questions: 4 })).toEqual(buildSession(day, 25, 25, 3, supply))
+    const s = buildCreditedSession(day, 25, 25, 3, supply, { learn: ['Credibility'], review: [], questions: 1 })
+    expect(sessionFromStored(JSON.parse(JSON.stringify(s)))).toEqual(s)
   })
 })
 
@@ -474,11 +516,11 @@ describe('another day in the card', () => {
   it('says what a day with no list holds', () => {
     const none = { answered: 0, correct: 0 }
     expect(dayNote('2026-11-24', '2026-11-26', none, 'Exam FM', false)).toBe('No practice on Exam FM this day.')
-    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true)).toBe('Nothing is planned for this day.')
-    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false)).toBe("This day's session is built when the day comes.")
-    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true, true)).toMatch(/^A study vacation day\./)
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true)).toBe('You have nothing planned for this day.')
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false)).toBe("You'll get this day's session when the day comes.")
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', true, true)).toMatch(/^You have this day off\./)
     // A free reader has no plan to keep the day free in.
-    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false, true)).toBe("This day's session is built when the day comes.")
+    expect(dayNote('2026-11-28', '2026-11-26', none, 'Exam FM', false, true)).toBe("You'll get this day's session when the day comes.")
   })
 })
 
@@ -508,5 +550,33 @@ describe('finishedSummary', () => {
   })
   it('falls back when nothing was got right', () => {
     expect(finishedSummary([step('fix', 0)])).toBe("You worked through today's plan.")
+  })
+})
+
+describe('askableSession', () => {
+  const session = buildSession('2026-11-23', 25, 25, 3, { mistakes: [], learn: ['Insurer', 'Trend'], review: ['Exposure Base'] })
+
+  it('drops the concepts no question can ask, which would hold the day open', () => {
+    const kept = askableSession(session, name => name !== 'Insurer')
+    expect([...kept.learn, ...kept.review]).not.toContain('Insurer')
+    expect(kept.review).toEqual(session.review)
+  })
+
+  it('is the session itself when every concept can be asked', () => {
+    expect(askableSession(session, () => true)).toBe(session)
+  })
+})
+
+describe('missesInBank', () => {
+  const session = buildSession('2026-12-26', 25, 25, 4, { mistakes: ['p-008', 'p-012'], learn: [], review: ['Trend'] })
+
+  it("tells another exam's misses from this exam's own", () => {
+    expect(session.fix.length).toBeGreaterThan(0)
+    expect(missesInBank(session, new Set(['p-008', 'p-012', 'p-020']))).toBe(true)
+    expect(missesInBank(session, new Set(['f1pc-an-001']))).toBe(false)
+  })
+
+  it('has nothing to object to in a session with no misses', () => {
+    expect(missesInBank({ ...session, fix: [] }, new Set(['f1pc-an-001']))).toBe(true)
   })
 })

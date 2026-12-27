@@ -252,7 +252,7 @@ describe('the syllabus catalogue', () => {
   it('has nothing for an exam whose syllabus hasn’t been located', () => {
     // Absent beats guessed: the page then shows no button at all, where an
     // extrapolated URL is a 404 the candidate finds for themselves.
-    expect(getSyllabusPdfLink('6u-1')).toBeNull()
+    expect(getSyllabusPdfLink('exam-6z')).toBeNull()
     expect(getSyllabusPdfLink('not-an-exam')).toBeNull()
   })
 
@@ -297,4 +297,10 @@ describe('opensInReader', () => {
   it('obeys a host that vetoes the reader', () => {
     expect(opensInReader(PAPER, plain, true)).toBe(false)
   })
+})
+
+it('reads and saves a PDF the app made without the proxy', () => {
+  const url = 'blob:https://quiz.actuarialnotes.com/1f2e'
+  expect(pdfProxyUrl(url)).toBe(url)
+  expect(pdfDownloadUrl(url)).toBe(url)
 })

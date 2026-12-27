@@ -563,7 +563,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
 
         {step === 'all' && (
           <>
-            <Heading id={titleId} title="Every pathway" sub="Fits you is from Your path and your answers. Tap one for what it still needs." />
+            <Heading id={titleId} title="Every pathway" sub="“Fits you” is based on Your path and your answers. Tap a pathway to see what you still need." />
             <div className="flex flex-wrap gap-1.5">
               {(['All', 'SOA', 'CAS', 'CIA'] as const).map(f => (
                 <button key={f} type="button" aria-pressed={filter === f} className={chip(filter === f)} onClick={() => setFilter(f)}>{f}</button>

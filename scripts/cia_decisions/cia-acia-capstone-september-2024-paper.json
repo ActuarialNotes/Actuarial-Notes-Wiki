@@ -1,0 +1,90 @@
+{
+ "1": {
+  "topic": "Binomial Option Pricing Model",
+  "learning_objective": "A3. Business, economics, and finance",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Binomial Option Pricing Model",
+   "Concepts/American Option",
+   "Concepts/Put Option",
+   "Concepts/Futures Contract"
+  ]
+ },
+ "2": {
+  "topic": "Ordinary Least Squares",
+  "learning_objective": "A5. Predictive analytics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Ordinary Least Squares",
+   "Concepts/Model Diagnostics",
+   "Concepts/F-Distribution",
+   "Concepts/Student's t-Distribution"
+  ]
+ },
+ "3": {
+  "topic": "Kaplan-Meier Estimator",
+  "learning_objective": "A4. Actuarial mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Kaplan-Meier Estimator",
+   "Concepts/Life Annuity",
+   "Concepts/Survival Model",
+   "Concepts/Censoring"
+  ]
+ },
+ "4": {
+  "topic": "Insurance Premium",
+  "learning_objective": "A4. Actuarial mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Insurance Premium",
+   "Concepts/Life Insurance",
+   "Concepts/Select and Ultimate Mortality",
+   "Concepts/Equivalence Principle"
+  ]
+ },
+ "5": {
+  "topic": "Defined Benefit Plan",
+  "learning_objective": "A4. Actuarial mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Defined Benefit Plan",
+   "Concepts/Replacement Ratio",
+   "Concepts/Defined Contribution Plan",
+   "Concepts/Mortality"
+  ]
+ },
+ "6": {
+  "topic": "Policy Value",
+  "learning_objective": "A4. Actuarial mathematics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Policy Value",
+   "Concepts/Profit Testing",
+   "Concepts/Life Insurance",
+   "Concepts/Interest Rate"
+  ]
+ },
+ "7": {
+  "topic": "K-Means Clustering",
+  "learning_objective": "A5. Predictive analytics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/K-Means Clustering",
+   "Concepts/Hierarchical Clustering",
+   "Concepts/Clustering",
+   "Concepts/Unsupervised Learning"
+  ]
+ },
+ "8": {
+  "topic": "Aggregate Loss Model",
+  "learning_objective": "A4. Actuarial mathematics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Aggregate Loss Model",
+   "Concepts/Risk Measure",
+   "Concepts/Coverage Modifications",
+   "Concepts/Normal Distribution"
+  ]
+ }
+}

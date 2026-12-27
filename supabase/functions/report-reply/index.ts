@@ -19,6 +19,8 @@
 // the To address; it is never written anywhere.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { escapeHtml } from '../_shared/emailTemplate.ts'
+import { reportReplyEmail } from './email.ts'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
 const DEFAULT_FROM = 'Actuarial Notes <notifications@actuarialnotes.com>'
@@ -47,12 +49,8 @@ function pageName(contentPath: string): string {
   return file
 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
 function friendlyDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
 async function signature(secret: string, reportId: string): Promise<string> {
@@ -84,47 +82,6 @@ interface ReportRow {
   ask_publish: boolean
   publish_choice: string | null
   synced_to_log: boolean
-}
-
-function renderHtml(r: ReportRow, appUrl: string, privateUrl: string | null): string {
-  const outcome = r.outcome ? OUTCOME_LABELS[r.outcome] ?? '' : ''
-  const ask = privateUrl
-    ? `<p style="margin:20px 0 0;font-size:15px;color:#111;">Would you like your report and this reply added to the Fact Check record of ${escapeHtml(pageName(r.content_path))}? Nothing is published unless you choose to.</p>
-    <a href="${escapeHtml(appUrl)}" style="display:block;margin-top:16px;padding:14px 16px;background:#111;color:#fff;border-radius:999px;text-decoration:none;text-align:center;font-size:15px;font-weight:600;">Choose in the app</a>
-    <a href="${escapeHtml(privateUrl)}" style="display:block;margin-top:10px;padding:12px 16px;border:1px solid #d4d4d4;color:#111;border-radius:999px;text-decoration:none;text-align:center;font-size:15px;font-weight:600;">Keep it private</a>`
-    : `<a href="${escapeHtml(appUrl)}" style="display:block;margin-top:20px;padding:14px 16px;background:#111;color:#fff;border-radius:999px;text-decoration:none;text-align:center;font-size:15px;font-weight:600;">Open your reports</a>`
-  return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;color:#111;">
-    <h1 style="font-size:20px;margin:0;">Your report on ${escapeHtml(pageName(r.content_path))} got a reply</h1>
-    <p style="margin:16px 0 0;font-size:14px;color:#555;">You wrote on ${escapeHtml(friendlyDate(r.created_at))}: “${escapeHtml(r.body.slice(0, 300))}”</p>
-    <div style="margin-top:16px;padding:14px 16px;border:1px solid #111;border-radius:12px;">
-      ${outcome ? `<p style="margin:0 0 6px;font-size:13px;font-weight:600;">${escapeHtml(outcome)}</p>` : ''}
-      <p style="margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap;">${escapeHtml(r.reply ?? '')}</p>
-    </div>
-    ${ask}
-    <p style="margin-top:28px;font-size:12px;color:#777;">You can change your answer later under You › Your reports.</p>
-  </div>`
-}
-
-function renderText(r: ReportRow, appUrl: string, privateUrl: string | null): string {
-  const outcome = r.outcome ? OUTCOME_LABELS[r.outcome] ?? '' : ''
-  const lines = [
-    `Your report on ${pageName(r.content_path)} got a reply`,
-    '',
-    `You wrote on ${friendlyDate(r.created_at)}: "${r.body.slice(0, 300)}"`,
-    '',
-    ...(outcome ? [outcome] : []),
-    r.reply ?? '',
-    '',
-  ]
-  if (privateUrl) {
-    lines.push(`Would you like your report and this reply added to the page's Fact Check record? Nothing is published unless you choose to.`)
-    lines.push(`Choose in the app: ${appUrl}`)
-    lines.push(`Keep it private: ${privateUrl}`)
-  } else {
-    lines.push(`Open your reports: ${appUrl}`)
-  }
-  return lines.join('\n')
 }
 
 Deno.serve(async (req: Request) => {
@@ -206,9 +163,15 @@ Deno.serve(async (req: Request) => {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: `Your report on ${pageName(report.content_path)} got a reply`,
-      html: renderHtml(report, appUrl, privateUrl),
-      text: renderText(report, appUrl, privateUrl),
+      ...reportReplyEmail({
+        page: pageName(report.content_path),
+        date: friendlyDate(report.created_at),
+        body: report.body,
+        outcome: report.outcome ? OUTCOME_LABELS[report.outcome] ?? '' : '',
+        reply: report.reply,
+        appUrl,
+        privateUrl,
+      }),
     }),
   })
   if (!res.ok) {

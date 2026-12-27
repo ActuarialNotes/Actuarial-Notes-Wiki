@@ -1,0 +1,1056 @@
+{
+ "gi302-gifreu-2020f-q2": {
+  "topic": "Insurance Regulator",
+  "concepts": [
+   "Insurance Regulator",
+   "National Association of Insurance Commissioners",
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q21": {
+  "topic": "Insurance Regulator",
+  "concepts": [
+   "Insurance Regulator",
+   "Rate Regulation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q3": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Risk Retention Groups"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q13": {
+  "topic": "Insurance Regulator",
+  "concepts": [
+   "Insurance Regulator",
+   "National Association of Insurance Commissioners",
+   "Insurance Licensing"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021f-q17": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Dodd-Frank"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "e",
+   "f"
+  ]
+ },
+ "gi302-gifreu-2022s-q8": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Excess and Surplus Lines",
+   "Insurance Market Imperfections"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022s-q14": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Solvency"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q13": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Dodd-Frank"
+  ],
+  "code": "2c",
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
+ },
+ "gi302-gifreu-2023s-q3": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Dodd-Frank"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023s-q13": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Insurance Licensing",
+   "Dodd-Frank",
+   "Excess and Surplus Lines"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q2": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "Dodd-Frank"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q11": {
+  "topic": "Solvency",
+  "concepts": [
+   "Solvency",
+   "National Association of Insurance Commissioners",
+   "Solvency Monitoring"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q3": {
+  "topic": "National Association of Insurance Commissioners",
+  "concepts": [
+   "National Association of Insurance Commissioners"
+  ],
+  "code": "2a",
+  "difficulty": "easy"
+ },
+ "gi302-gifreu-2024s-q13": {
+  "topic": "Insurance Licensing",
+  "concepts": [
+   "Insurance Licensing",
+   "Excess and Surplus Lines"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2024f-q2": {
+  "topic": "Solvency",
+  "concepts": [
+   "Solvency",
+   "Solvency Monitoring"
+  ],
+  "code": "2f",
+  "difficulty": "easy"
+ },
+ "gi302-gifreu-2024f-q11": {
+  "topic": "Insurance Regulator",
+  "concepts": [
+   "Insurance Regulator",
+   "Market Conduct Regulation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q9": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "NAIC Annual Statement",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2020f-q10": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2020f-q16": {
+  "topic": "Insurance Income Tax",
+  "concepts": [
+   "Insurance Income Tax",
+   "Annual Statement Schedules",
+   "Schedule P"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q18": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Loss Reserve Discounting"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q19": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q4": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Catastrophe Risk",
+   "Solvency II"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q9": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Annual Statement Schedules"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021s-q10": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule P",
+   "Case Reserves"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021s-q11": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021s-q12": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Insurance Expense Exhibit"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021s-q18": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "NAIC Annual Statement",
+   "Structured Settlement",
+   "Notes to Financial Statements"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021f-q9": {
+  "topic": "Insurance Income Tax",
+  "concepts": [
+   "Insurance Income Tax",
+   "Annual Statement Schedules",
+   "Schedule P"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021f-q10": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021f-q11": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Premium Deficiency"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021f-q16": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021f-q20": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Claims Made Coverage"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022s-q1": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022s-q2": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022s-q6": {
+  "topic": "Insurance Income Tax",
+  "concepts": [
+   "Insurance Income Tax"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q9": {
+  "topic": "NAIC Annual Statement",
+  "concepts": [
+   "NAIC Annual Statement",
+   "Notes to Financial Statements"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q10": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Annual Statement Schedules"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q12": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Insurance Expense Exhibit"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q16": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "NAIC Annual Statement",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022s-q18": {
+  "topic": "NAIC Annual Statement",
+  "concepts": [
+   "NAIC Annual Statement",
+   "Statutory Accounting Principles"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q1": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Risk-Based Capital",
+   "Deposit Accounting",
+   "Reinsurance Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022f-q2": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022f-q9": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q10": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q11": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule P",
+   "Schedule F"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q14": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reinsurance Accounting",
+   "Risk Transfer Testing"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023s-q1": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "NAIC Annual Statement",
+   "Structured Settlement"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023s-q4": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reinsurance Accounting",
+   "Deposit Accounting",
+   "Risk Transfer Testing"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023s-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Reinsurance Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023s-q7": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "NAIC Annual Statement",
+   "Schedule P",
+   "Insurance Expense Exhibit"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023s-q9": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Risk-Based Capital",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023s-q11": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023f-q5": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule F"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q7": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Insurance Income Tax",
+   "Premium Audit"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q8": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Insurance Expense Exhibit"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023f-q9": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023f-q13": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q14": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Premium Deficiency"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q2": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q5": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "NAIC Annual Statement"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q6": {
+  "topic": "Insurance Income Tax",
+  "concepts": [
+   "Insurance Income Tax",
+   "Statutory Accounting Principles"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q8": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "NAIC Annual Statement",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2024s-q9": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital"
+  ],
+  "code": "3d",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2024s-q11": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Subsequent Events"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q12": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024f-q4": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024f-q8": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule P"
+  ],
+  "code": "3c",
+  "difficulty": "hard",
+  "skip": "needs R-Dan's 2023 Annual Statement, and the file has no case-study or workbook link (the SOA's set prints none for Fall 2024; the Spring 2024 case study may be the one); remove this skip once a link is added"
+ },
+ "gi302-gifreu-2024f-q9": {
+  "topic": "NAIC Annual Statement",
+  "concepts": [
+   "NAIC Annual Statement",
+   "Notes to Financial Statements"
+  ],
+  "code": "3b",
+  "difficulty": "hard",
+  "skip": "needs R-Dan's 2023 Annual Statement, and the file has no case-study or workbook link (the SOA's set prints none for Fall 2024; the Spring 2024 case study may be the one); remove this skip once a link is added"
+ },
+ "gi302-gifreu-2024f-q10": {
+  "topic": "IRIS Ratios",
+  "concepts": [
+   "IRIS Ratios",
+   "Risk-Based Capital",
+   "Financial Health"
+  ],
+  "code": "3d",
+  "difficulty": "hard",
+  "skip": "needs R-Dan's 2023 Annual Statement, and the file has no case-study or workbook link (the SOA's set prints none for Fall 2024; the Spring 2024 case study may be the one); remove this skip once a link is added"
+ },
+ "gi302-gifreu-2024f-q12": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Premium Deficiency"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q4": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Report",
+   "Actuarial Standards of Practice",
+   "Actuarial Opinion Summary"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2020f-q12": {
+  "topic": "Actuarial Report",
+  "concepts": [
+   "Actuarial Report",
+   "Statement of Actuarial Opinion",
+   "Actuarial Standards of Practice",
+   "Premium Deficiency"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021s-q5": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Report",
+   "Actuarial Standards of Practice",
+   "Actuarial Opinion Summary"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q6": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021s-q17": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Materiality"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2021f-q2": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Appointed Actuary Responsibilities",
+   "Materiality",
+   "Actuarial Opinion Summary"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2021f-q12": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Materiality",
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q3": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Statement of Actuarial Opinion",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022s-q17": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Standards of Practice",
+   "Appointed Actuary Responsibilities",
+   "Materiality"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q7": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Actuarial Standards of Practice",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2022f-q12": {
+  "topic": "Actuarial Standards of Practice",
+  "concepts": [
+   "Actuarial Standards of Practice",
+   "Catastrophe Modelling"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2022f-q17": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "NAIC Annual Statement"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023s-q6": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023s-q8": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Materiality",
+   "Actuarial Opinion Summary"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2023s-q14": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Statement of Actuarial Opinion",
+   "Actuarial Opinion Summary"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q4": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2023f-q10": {
+  "topic": "Materiality",
+  "concepts": [
+   "Materiality",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2024s-q4": {
+  "topic": "Materiality",
+  "concepts": [
+   "Materiality"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024s-q10": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Report",
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-gifreu-2024f-q3": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-gifreu-2024f-q13": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Actuarial Report",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q1": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q2": {
+  "topic": "Solvency",
+  "concepts": [
+   "Solvency",
+   "Insurance Regulator",
+   "National Association of Insurance Commissioners"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q3": {
+  "topic": "Commercial General Liability",
+  "concepts": [
+   "Commercial General Liability"
+  ],
+  "code": "1d",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q4": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "NAIC Annual Statement"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q6": {
+  "topic": "GAAP",
+  "concepts": [
+   "GAAP",
+   "Materiality",
+   "Statutory Accounting Principles",
+   "Appointed Actuary Responsibilities"
+  ],
+  "code": "3a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026mar-q7": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Opinion Summary",
+   "Actuarial Standards of Practice",
+   "Actuarial Report"
+  ],
+  "code": "4c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026mar-q8": {
+  "topic": "Annual Statement Schedules",
+  "concepts": [
+   "Annual Statement Schedules",
+   "Schedule F",
+   "Reinsurance Accounting"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q9": {
+  "topic": "Appointed Actuary Responsibilities",
+  "concepts": [
+   "Appointed Actuary Responsibilities",
+   "Actuarial Standards of Practice",
+   "Materiality",
+   "Statement of Actuarial Opinion"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "gi302-2026mar-q10": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Actuarial Opinion Summary",
+   "Actuarial Report"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "gi302-2026mar-q11": {
+  "topic": "NAIC Annual Statement",
+  "concepts": [
+   "NAIC Annual Statement",
+   "Risk Transfer Testing",
+   "Reinsurance Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "easy"
+ },
+ "gi302-2026jul-q1": {
+  "topic": "State and Federal Insurance Regulation",
+  "concepts": [
+   "State and Federal Insurance Regulation",
+   "National Association of Insurance Commissioners"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q2": {
+  "topic": "Financial Health",
+  "concepts": [
+   "Financial Health",
+   "IRIS Ratios"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q3": {
+  "topic": "Actuarial Standards of Practice",
+  "concepts": [
+   "Actuarial Standards of Practice",
+   "Catastrophe Modelling",
+   "Statement of Actuarial Opinion",
+   "Materiality"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "gi302-2026jul-q4": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "Reinsurance Accounting",
+   "Unearned Premium",
+   "IRIS Ratios"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "gi302-2026jul-q5": {
+  "topic": "Statutory Accounting Principles",
+  "concepts": [
+   "Statutory Accounting Principles",
+   "GAAP",
+   "Subsequent Events"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "gi302-2026jul-q6": {
+  "topic": "Risk-Based Capital",
+  "concepts": [
+   "Risk-Based Capital",
+   "Annual Statement Schedules"
+  ],
+  "code": "3d",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026jul-q7": {
+  "topic": "Statement of Actuarial Opinion",
+  "concepts": [
+   "Statement of Actuarial Opinion",
+   "Appointed Actuary Responsibilities",
+   "Actuarial Opinion Summary",
+   "Actuarial Standards of Practice"
+  ],
+  "code": "4c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "gi302-2026jul-q8": {
+  "topic": "Personal Auto Policy",
+  "concepts": [
+   "Personal Auto Policy"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ }
+}

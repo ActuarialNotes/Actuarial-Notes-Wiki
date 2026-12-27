@@ -12,7 +12,7 @@ import type { AttemptedQuestionSummary } from '@/lib/learningHistory'
 import { AnswerDot } from '@/components/AnswerDot'
 import { MarkdownText } from '@/components/MarkdownText'
 import { QuestionInfoButton } from '@/components/QuestionInfoButton'
-import { FullQuestion, ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
+import { ConceptPoints, FullQuestion, ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
 import { ATTEMPT_DOT_LABEL, attemptDot } from '@/lib/oneSearch'
 import { questionPreview } from '@/lib/questionPreview'
 import { cn } from '@/lib/utils'
@@ -25,6 +25,8 @@ interface AttemptedQuestionsListProps {
   /** Question the graph selection has narrowed the list to, if any. */
   selectedQuestionId: string | null
   onClearSelection: () => void
+  /** The concept the list is for: each row says what a right answer gives it. */
+  conceptName?: string
 }
 
 const PREVIEW_CHARS = 72
@@ -38,7 +40,7 @@ function attemptLine(summary: AttemptedQuestionSummary): string {
   return [attempts, right, day].join(' · ')
 }
 
-function AttemptedRow({ question, summary }: { question: Question; summary: AttemptedQuestionSummary }) {
+function AttemptedRow({ question, summary, concepts }: { question: Question; summary: AttemptedQuestionSummary; concepts?: readonly string[] }) {
   const [expanded, setExpanded] = useState(false)
   const [infoOpen, setInfoOpen] = useState(false)
   const dot = attemptDot(summary)
@@ -64,7 +66,10 @@ function AttemptedRow({ question, summary }: { question: Question; summary: Atte
                 <MarkdownText inline>{preview}</MarkdownText>
               </span>
             )}
-            <span className="truncate text-[14px] tabular-nums">{attemptLine(summary)}</span>
+            <span className="flex min-w-0 items-baseline gap-2 text-[14px] tabular-nums">
+              <span className="min-w-0 truncate">{attemptLine(summary)}</span>
+              {concepts && <ConceptPoints question={question} concepts={concepts} />}
+            </span>
           </span>
           <span className="mt-1 flex h-9 w-8 shrink-0 items-center justify-center" aria-hidden="true">
             <Chevron className="h-5 w-5" strokeWidth={2.2} />
@@ -87,7 +92,9 @@ export function AttemptedQuestionsList({
   summaries,
   selectedQuestionId,
   onClearSelection,
+  conceptName,
 }: AttemptedQuestionsListProps) {
+  const concepts = useMemo(() => (conceptName ? [conceptName] : undefined), [conceptName])
   const questionById = useMemo(
     () => new Map(questions.map(q => [q.id, q])),
     [questions],
@@ -135,7 +142,7 @@ export function AttemptedQuestionsList({
       ) : (
         <ul>
           {visibleRows.map(({ question, summary }) => (
-            <AttemptedRow key={question.id} question={question} summary={summary} />
+            <AttemptedRow key={question.id} question={question} summary={summary} concepts={concepts} />
           ))}
         </ul>
       )}

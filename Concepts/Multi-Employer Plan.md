@@ -1,14 +1,16 @@
 ---
 aliases:
   - Multi-Employer
-  - Single Employer
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:ebbf1eb0e7f538906cc19a3530dac23d36484800a7524c521fe574f853e4a7b1
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:cdb16a3fa936c94e34a10ec6c32e210e05fca620224880f78807fb0430515945
+  sources:
+    - "U.S. Code, 29 U.S.C. §1391, allocation methods, sha256:aad5d3d1a955adb2c7a151e5c756318a68c146ac18fb7393bc07f1eab341a370 — https://www.law.cornell.edu/uscode/text/29/1391"
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 1, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Income Tax Regulations, C.R.C., c. 945, 8510, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Multi-Employer Plan.md

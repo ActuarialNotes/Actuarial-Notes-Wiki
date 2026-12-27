@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS, runTool, toolById } from './tools'
 import {
+  isCrumbPage,
+  listed,
+  marksDefault,
+  readTyped,
   columnNumbers,
   columnSource,
   formulaLine,
@@ -26,6 +30,7 @@ import {
   pressKey,
   readingLabel,
   scalarSource,
+  solveChoices,
 } from './toolTemplate'
 
 describe('inputGroups (the Ledger template)', () => {
@@ -212,5 +217,69 @@ describe('the keypad', () => {
     expect(keypadValue('-')).toBeNull()
     expect(keypadValue('0.')).toBe(0)
     expect(keypadValue('-2.5')).toBe(-2.5)
+  })
+})
+
+describe('solveChoices', () => {
+  it('is null for a tool that solves for nothing', () => {
+    expect(solveChoices(toolById('reserving.chain_ladder')!)).toBeNull()
+  })
+
+  it('puts each answer on the input it replaces', () => {
+    for (const spec of TOOLS.filter(t => t.solveFor)) {
+      const c = solveChoices(spec)!
+      const field = spec.fields.find(f => f.key === c.key)!
+      expect(field.kind).toBe('choice')
+      if (field.kind !== 'choice') continue
+      // Every option is reachable: on an input's row, or as a row of its own.
+      const reachable = new Set([...Object.values(c.byField), ...c.loose.map(o => o.value)])
+      expect([...reachable].sort()).toEqual(field.options.map(o => o.value).sort())
+      // The input an option is offered on is hidden once that option is chosen.
+      for (const [key, value] of Object.entries(c.byField)) {
+        const hidden = spec.fields.find(f => f.key === key)!
+        expect(hidden.showWhen?.in).not.toContain(value)
+      }
+    }
+  })
+
+  it("leaves a loan's balance, which no input stands for, as a row of its own", () => {
+    const c = solveChoices(toolById('finance.loan_schedule')!)!
+    expect(c.loose.map(o => o.value)).toContain('balance')
+  })
+})
+
+describe('isCrumbPage', () => {
+  it('matches the page left by path and practice area', () => {
+    expect(isCrumbPage('/tools', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?tab=all', '/tools')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools?area=finance')).toBe(true)
+    expect(isCrumbPage('/tools?area=finance', '/tools')).toBe(false)
+    expect(isCrumbPage('/tools', '/tools?area=finance')).toBe(false)
+    expect(isCrumbPage('/tools/present-value?from=x#input=1', '/tools/present-value')).toBe(true)
+    expect(isCrumbPage('/data-sources/', '/data-sources')).toBe(true)
+  })
+})
+
+describe('typing a number where it is printed', () => {
+  it('reads a percent field as percents, with or without the sign', () => {
+    expect(readTyped('5', 'percent')).toBe(0.05)
+    expect(readTyped('5%', 'percent')).toBe(0.05)
+    expect(readTyped(' 3.75 % ', 'percent')).toBeCloseTo(0.0375, 12)
+    expect(readTyped('100+20', 'money')).toBe(120)
+    expect(readTyped('1,250', 'money')).toBe(1250)
+    expect(readTyped('', 'percent')).toBeNull()
+    expect(readTyped('five', 'factor')).toBeNull()
+  })
+
+  it('marks a default only where a number could be the reader’s own', () => {
+    const cl = toolById('reserving.chain_ladder')!
+    const rows = cl.fields.find(f => f.key === 'rows')!
+    expect(marksDefault(rows, 'cdf')).toBe(true)
+    expect(marksDefault(rows, 'origin')).toBe(false)
+    expect(marksDefault(cl.fields.find(f => f.kind === 'choice')!)).toBe(false)
+  })
+
+  it('lists names as a sentence does', () => {
+    expect([listed([]), listed(['a']), listed(['a', 'b']), listed(['a', 'b', 'c'])]).toEqual(['', 'a', 'a and b', 'a, b and c'])
   })
 })

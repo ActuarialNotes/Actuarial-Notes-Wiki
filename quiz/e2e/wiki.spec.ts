@@ -26,6 +26,16 @@ test.describe('wiki', () => {
     await expect(page.locator('[data-objective]').first()).toBeVisible()
   })
 
+  test('Study Guides lists only the credentials that take the reader\'s exams', async ({ page }) => {
+    await studying(page, [{ exam_id: 'PA' }])
+    await page.goto('/wiki')
+    await expect(page.getByTestId('credential-ASA')).toBeVisible()
+    await expect(page.getByTestId('credential-FSA')).toBeVisible()
+    await expect(page.getByTestId('credential-ACAS')).toHaveCount(0)
+    await page.getByTestId('credentials-show-all').click()
+    await expect(page.getByTestId('credential-FCIA')).toBeVisible()
+  })
+
   test('with no exams, Study Guides offers Add an exam and keeps the credentials', async ({ page }) => {
     await page.goto('/wiki')
     await expect(page.getByTestId('study-guides-exam').locator('a[href^="/wiki/exam/"]')).toHaveCount(0)
@@ -33,7 +43,7 @@ test.describe('wiki', () => {
     await page.getByTestId('study-guides-add-exam').click()
     await expect(page.getByTestId('add-exam').getByRole('heading', { name: 'Add an exam' })).toBeVisible()
     // An in-development requirement opens its study guide; reading it needs no adding.
-    await page.getByTestId('add-exam').getByRole('button', { name: /^In development/ }).click()
+    await page.getByTestId('add-exam').getByRole('button', { name: /^In development/ }).first().click()
     await page.getByTestId('add-exam').getByRole('link', { name: /PAF/ }).click()
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await expect(page.getByTestId('exam-page')).toBeVisible()
@@ -165,11 +175,47 @@ test.describe('wiki', () => {
     await expect(rows.filter({ hasText: 'Exam P-1' })).toHaveCount(0)
   })
 
+  // The row the reader is showing is marked, and the mark follows Next.
+  test('Resources marks the row the reader is on', async ({ page }) => {
+    await page.goto('/wiki/resources?exam=all')
+    const shelf = page.getByTestId('resource-shelf')
+    const rows = shelf.getByRole('button')
+    await rows.first().click()
+    const marked = shelf.locator('[aria-current="true"]')
+    await expect(marked).toHaveCount(1)
+    const first = await marked.getAttribute('data-resource')
+    expect(first).toBe(await rows.first().getAttribute('data-resource'))
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await expect(marked).toHaveCount(1)
+    await expect(marked).not.toHaveAttribute('data-resource', first!)
+    expect(await marked.getAttribute('data-resource')).toBe(await rows.nth(1).getAttribute('data-resource'))
+  })
+
   // The back arrow leads to Learn's home, Study Guides.
   test('Resources goes back to Study Guides', async ({ page }) => {
     await page.goto('/wiki/resources')
     await page.getByTestId('resources-back').click()
     await expect(page).toHaveURL(/\/wiki$/)
+  })
+
+  // The header's search filters the shelf in place rather than opening the
+  // one search over it (stores/pageSearch.ts).
+  test('the header search filters the Resources shelf in place', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/wiki/resources?exam=all')
+    const rows = page.getByTestId('resource-shelf').getByRole('button')
+    await expect.poll(() => rows.count()).toBeGreaterThan(1)
+    await page.getByTestId('header-search').click()
+    await expect(page.getByTestId('search-overlay')).toHaveCount(0)
+    const field = page.getByRole('searchbox', { name: 'Search these resources' })
+    await expect(field).toBeFocused()
+    await field.fill('Friedland')
+    await expect(page).toHaveURL(/[?&]q=Friedland/)
+    await expect.poll(() => rows.count()).toBeGreaterThan(0)
+    await expect(rows.first()).toContainText('Friedland')
+    await field.press('Escape')
+    await expect(field).toHaveCount(0)
+    await expect(page).not.toHaveURL(/[?&]q=/)
   })
 
   // An address naming an exam's regions together shows both on the Exam filter.
@@ -247,6 +293,17 @@ test.describe('resource page', () => {
 test.describe('learn', () => {
   const EXAM = '/wiki/exam/Exam+P-1+(SOA)'
 
+  test('the row about the exam is above the objectives and unfolds there', async ({ page }) => {
+    await page.goto('/wiki/exam/' + encodeURIComponent('Exam ACIA-CAPSTONE (CIA)').replace(/%20/g, '+'))
+    const row = page.getByTestId('exam-about').getByRole('button', { name: 'About the exam' })
+    await expect(row).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByRole('button', { name: 'About the exam' })).toHaveCount(1)
+    const objective = page.locator('[data-objective]').first()
+    expect((await row.boundingBox())!.y).toBeLessThan((await objective.boundingBox())!.y)
+    await row.click()
+    await expect(page.getByTestId('exam-about').getByText('open-book, six-hour exam')).toBeVisible()
+  })
+
   test('an objective unfolds the syllabus sentences with their concepts as pills', async ({ page }) => {
     await page.goto(EXAM)
     const exam = page.getByTestId('exam-page')
@@ -278,6 +335,14 @@ test.describe('learn', () => {
     await expect(practice).toContainText(/Practice\s*\d+ questions/)
     await expect(practice).toBeInViewport()
     await expect(page.getByTestId('practice-button')).toHaveCount(1)
+    // A click opens the objective's questions over the page, not a quiz.
+    await practice.click()
+    const overlay = page.getByTestId('practice-overlay')
+    await expect(overlay).toBeVisible()
+    await expect(overlay).toContainText('Practice General Probability')
+    await expect(page).toHaveURL(/\/wiki\/exam\//)
+    await overlay.getByRole('button', { name: 'Close' }).click()
+    await expect(overlay).toHaveCount(0)
 
     // One objective is open at a time.
     const uni = page.locator('[data-objective="Univariate Random Variables"]')
@@ -385,6 +450,61 @@ test.describe('learn', () => {
     await expect(page.locator('[data-pill][aria-current="true"]')).toBeInViewport()
   })
 
+  test('Spotlight lights the card that is tapped, a trap card included', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('spotlight', '1'))
+    await page.goto('/wiki/exam/Exam+5+(CAS)?concept=Ultimate+Loss')
+    const reader = page.getByRole('complementary', { name: 'Concept: Ultimate Loss' })
+    const lit = reader.locator('.spotlight [data-spotlight="on"]')
+    const section = reader.locator('.article-section').last()
+    const trap = section.locator(':scope > section')
+    const example = section.locator(':scope > div').last()
+
+    // The whole card is the block, at full contrast, not a piece inside it.
+    await trap.locator('p').last().click()
+    await expect(trap).toHaveAttribute('data-spotlight', 'on')
+    await expect(lit).toHaveCount(1)
+    await expect(trap).toHaveCSS('opacity', '1')
+
+    // The next block tapped takes the light, and the card is dimmed.
+    await example.click()
+    await expect(example).toHaveAttribute('data-spotlight', 'on')
+    await expect.poll(() => trap.evaluate(el => Number(getComputedStyle(el).opacity))).toBeLessThan(0.6)
+  })
+
+  test('Spotlight follows the voice while Listen reads the page', async ({ page }) => {
+    // A headless browser has no voice and would be done at once: hold it on its word.
+    await page.addInitScript(() => {
+      window.speechSynthesis.speak = u => { setTimeout(() => u.onstart?.(new Event('start') as SpeechSynthesisEvent), 0) }
+      window.speechSynthesis.cancel = () => {}
+    })
+    await page.goto('/wiki/concept/Conditional+Probability?from=p-1')
+    const concept = page.getByTestId('concept-page')
+    const more = concept.getByRole('button', { name: 'More for Conditional Probability' })
+    const menu = page.locator('[data-play-menu]')
+    await more.click()
+    await menu.getByRole('menuitemcheckbox', { name: /Spotlight/ }).click()
+    await menu.getByRole('menuitem', { name: 'Listen' }).click()
+
+    // One block is lit, the one holding the spoken word, and the rest are dimmed.
+    const lit = concept.locator('.spotlight > [data-spotlight="on"]')
+    await expect(lit).toHaveCount(1)
+    await expect(lit.locator('.tts-tok--active')).toHaveCount(1)
+    const dimmed = concept.locator('.spotlight > p:not([data-spotlight])').first()
+    await expect.poll(() => dimmed.evaluate(el => Number(getComputedStyle(el).opacity))).toBeLessThan(0.6)
+    const first = await lit.textContent()
+
+    // The next paragraph takes the light with it.
+    await concept.getByRole('button', { name: 'Next paragraph' }).click()
+    await expect(lit.locator('.tts-tok--active')).toHaveCount(1)
+    await expect.poll(() => lit.textContent()).not.toBe(first)
+
+    // Off, the page is read with nothing dimmed.
+    await more.click()
+    await menu.getByRole('menuitemcheckbox', { name: /Spotlight/ }).click()
+    await expect(concept.locator('.spotlight')).toHaveCount(0)
+    await expect(concept.locator('.tts-tok--active')).toHaveCount(1)
+  })
+
   test('Back from a concept page opened from its exam puts it back in the reader', async ({ page }) => {
     await page.goto(EXAM)
     await expect(page.locator('[data-objective]').first()).toBeVisible()
@@ -428,4 +548,17 @@ test.describe('learn', () => {
     await reader.getByRole('button', { name: 'Next' }).click()
     await expect(page.getByRole('complementary', { name: /^Concept: (?!Conditional Probability)/ })).toBeVisible()
   })
+})
+
+// A reading is linked by its bare name (`[[ASOP 23 - Data Quality (ASB - 2016)]]`),
+// which parses as a concept; the reader has to open it as the resource it is.
+test('a reading linked on a concept opens in the reader', async ({ page }) => {
+  await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({ status: 404, body: '' }))
+  await page.goto(`/wiki/exam/${encodeURIComponent('Exam PCPA (CAS)')}?concept=${encodeURIComponent('Data Quality')}`)
+  const reader = page.locator('.concept-popup-aside')
+  await reader.getByRole('link', { name: 'ASOP No. 23' }).first().click()
+  const open = reader.locator('[data-page-open="true"]')
+  await expect(open).toHaveAttribute('aria-label', 'ASOP 23 - Data Quality (ASB - 2016)')
+  await expect(open).toContainText('Actuarial Standards Board')
+  await expect(open).not.toContainText("Couldn't load")
 })

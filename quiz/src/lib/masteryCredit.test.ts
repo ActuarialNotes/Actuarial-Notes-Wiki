@@ -5,17 +5,25 @@ import { fileURLToPath } from 'url'
 import {
   creditedLinks,
   creditedLinksFor,
-  FRESH_AFTER_DAYS,
-  isFreshFor,
+  conceptCredits,
+  FULL_CREDIT,
+  HALF_CREDIT,
   MIN_MAIN_QUESTIONS,
   laterAnswer,
+  pointsEarned,
   linkKey,
   localAnsweredAt,
   mainConceptLink,
   mainConceptsByExam,
   noteLocalAnswered,
+  practisedConcepts,
+  practiseQuery,
   pruneSeen,
   withCreditedLinks,
+  pointsForConcepts,
+  practisedSet,
+  creditShort,
+  creditWords,
 } from './masteryCredit'
 import { parseAllQuestions } from './questionParser'
 
@@ -82,33 +90,46 @@ describe('creditedLinksFor', () => {
   })
 })
 
-describe('isFreshFor', () => {
-  const at = new Date('2026-12-01T12:00:00Z')
-  const ago = (ms: number) => new Date(at.getTime() - ms).toISOString()
+describe('conceptCredits', () => {
+  const question = { wiki_link: ['Concepts/Bayes+Theorem', 'Concepts/Conditional+Probability', 'Concepts/Bayes+Theorem'], credited: ['Concepts/Bayes+Theorem'] }
 
-  it('counts a question never answered, at any level', () => {
-    expect(isFreshFor('level3', undefined, at)).toBe(true)
-    expect(isFreshFor('new', null, at)).toBe(true)
+  it('gives a full point to the credited links and half to the rest, each once', () => {
+    expect(conceptCredits(question)).toEqual([
+      { link: 'Concepts/Bayes+Theorem', credit: FULL_CREDIT },
+      { link: 'Concepts/Conditional+Probability', credit: HALF_CREDIT },
+    ])
   })
 
-  it('never counts a question answered earlier the same day', () => {
-    expect(isFreshFor('new', ago(60_000), at)).toBe(false)
+  it('gives a full point to a practised concept', () => {
+    const credits = conceptCredits(question, practisedConcepts('?practise=Conditional%20Probability'))
+    expect(credits.every(c => c.credit === FULL_CREDIT)).toBe(true)
+  })
+})
+
+describe('pointsEarned', () => {
+  it('gives the share of the credit the answer earned, to the nearest half', () => {
+    const at = (credit: number) => [1, 7 / 8, 0.75, 0.5, 0.25, 0.24, 0].map(score => pointsEarned(credit, score))
+    expect(at(1)).toEqual([1, 1, 1, 0.5, 0.5, 0, 0])
+    expect(at(0.5)).toEqual([0.5, 0.5, 0.5, 0.5, 0, 0, 0])
   })
 
-  it('counts a question again after a day at New, and after its window at each level', () => {
-    expect(isFreshFor('new', ago(DAY), at)).toBe(true)
-    expect(isFreshFor('forgotten', ago(DAY), at)).toBe(true)
-    for (const state of ['level1', 'level2', 'level3'] as const) {
-      const days = FRESH_AFTER_DAYS[state]
-      expect(isFreshFor(state, ago(days * DAY), at)).toBe(true)
-      expect(isFreshFor(state, ago(days * DAY - 1), at)).toBe(false)
-    }
+  it('keeps a sum of parts a hair under a half on it', () => {
+    expect(pointsEarned(1, 0.75 - 1e-12)).toBe(1)
+  })
+})
+
+describe('practisedConcepts', () => {
+  it('reads every practise and concept param, and round-trips practiseQuery', () => {
+    const query = `?topic=P${practiseQuery(['Bayes Theorem', 'Concepts/Conditional+Probability'])}&concept=Expected%20Value`
+    const keys = practisedConcepts(query)
+    expect(keys.has(linkKey('Bayes Theorem'))).toBe(true)
+    expect(keys.has(linkKey('Concepts/Conditional+Probability'))).toBe(true)
+    expect(keys.has(linkKey('Expected Value'))).toBe(true)
+    expect(keys.size).toBe(3)
   })
 
-  it('keeps every window shorter than the level takes to fade', () => {
-    expect(FRESH_AFTER_DAYS.level1).toBeLessThan(7)
-    expect(FRESH_AFTER_DAYS.level2).toBeLessThan(14)
-    expect(FRESH_AFTER_DAYS.level3).toBeLessThan(30)
+  it('practises nothing on an address with none', () => {
+    expect(practisedConcepts('?topic=P').size).toBe(0)
   })
 })
 
@@ -180,5 +201,25 @@ describe('the question bank', () => {
     expect(credited).toBeLessThan(tagged)
     // withCreditedLinks is what parseAllQuestions applies.
     expect(withCreditedLinks(bank)[0].credited).toEqual(bank[0].credited)
+  })
+})
+
+describe('pointsForConcepts', () => {
+  const q = { wiki_link: ['Concepts/Life+Annuity', 'Concepts/Continuous+Annuity'], credited: ['Concepts/Life+Annuity'] }
+  it('gives the main concept a full point and a side tag half', () => {
+    expect(pointsForConcepts(q, ['Continuous Annuity'])).toEqual([{ concept: 'Continuous Annuity', credit: 0.5 }])
+    expect(pointsForConcepts(q, ['life annuity'])).toEqual([{ concept: 'life annuity', credit: 1 }])
+  })
+  it('gives a practised concept a full point', () => {
+    expect(pointsForConcepts(q, ['Continuous Annuity'], practisedSet(['Continuous Annuity'])))
+      .toEqual([{ concept: 'Continuous Annuity', credit: 1 }])
+  })
+  it('leaves out a concept the question is not tagged with', () => {
+    expect(pointsForConcepts(q, ['Bayes Theorem'])).toEqual([])
+  })
+  it('words a credit', () => {
+    expect(creditShort(1)).toBe('+1 pt')
+    expect(creditShort(0.5)).toBe('+½ pt')
+    expect(creditWords(0.5)).toBe('half a point')
   })
 })

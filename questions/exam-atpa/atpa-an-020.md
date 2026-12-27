@@ -13,12 +13,13 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:d0ed4441adc6f12582f2f19f7712d19cb37c48f62c9fc63de21ce7ba9a4f39b7
-  sources: []
+  sources:
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §7.2.1 PDF p.87 (quantile plot, predictive accuracy), §7.2.4 PDF p.91 (Gini sorts by prediction), §7.3.1 note 17 PDF p.95 (AUROC = 0.5 x normalized Gini + 0.5), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-atpa/atpa-an-020.md

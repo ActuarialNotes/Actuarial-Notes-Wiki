@@ -2,12 +2,11 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-10-07
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8cbffd902c479c7a4211fadc227740d5ee22e7b6044d0f4a6bbe8474dc69ea11
+  content_hash: sha256:0af75f05d4182e6318cbc6814d2e46d82e91fdd9c2fc9c414e340aa330df4284
   sources:
-    - "CAS, Exam Content Outline — Risk Management for Actuaries – Exam 9, Fall 2026 (the 'October 2026 Content Outline'; Exam_9_CO_2026_F v01 2026-03-18, 8 pp.), PDF pp.1-8 incl. link annotations, sha256:be1980d41470fed30dec1b9af9412f4e936d666e65d01237684acde11f3e7fc8 — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
-    - "CAS, Exam 9 — Risk Management for Actuaries exam page, read 2026-10-07: window October 19 - October 27, 2026; register by Sep. 29, 2026 11:59 pm; refund deadline October 6, 2026; fee $850 ($680 full-time students); 'October 2026 Content Outline' the only outline linked, sha256:872001ce9cc0ba0228683955f5e4ab65c003f9e8e97a5a9512aef521b6f35987 — https://www.casact.org/exam/exam-9-risk-management-actuaries"
+    - "CAS, Exam 9 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:fc2a01ef0bf32676dfc97292f710a9b45c8aa0658cfb168740972113f25438fb — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
     - "CAS, Clarification and Errata to Catastrophe Modeling (Grossi and Kunreuther), Section 2.4, dated March 29, 2021, sha256:8677464a4952483b031c9559d96f083629d4e22a14281c604368665f4d9c63a6 — https://www.casact.org/sites/default/files/2021-05/8_Grossi_Kunreuther_Errata_2021.pdf"
     - "CAS Exam 9 Working Group, Note to Allocation of Capital in the Insurance Industry (Cummins), January 2026 (the outline's 'study note' hyperlink; corrects the formula on p.15), sha256:b5768e1c98dd51f4bc86b133f9da30de2cb0497d65f0e34af4861cb122c305fc — https://www.casact.org/sites/default/files/2026-01/Exam_9_Erratum_Cummins_Capital-1.pdf"
     - "Mildenhall, Pricing Insurance Risk Book Errata (modified 2026-09-24), sha256:f5c76b2260e876546ae82977a8ee9fcfe1c29e63b55663a7dba29eee696f2a6e — https://blog.mynl.com/posts/publications/2022-01-20-Pricing-Insurance-Risk-Book/errata.html"
@@ -38,8 +37,8 @@ verification:
 > 1. Fit [[Severity Distribution|loss distribution]]-based [[Exposure Curves|exposure curves]].
 > 2. Determine the [[Loss Cost|loss cost]] of various [[Types of Reinsurance|types of reinsurance contracts]] (e.g., [[Excess of Loss|excess of loss]], [[Quota Share|quota share]], [[Surplus Share|surplus share]], [[Treaty Reinsurance|treaty]], [[Aggregate Excess of Loss|aggregate excess of loss]], and [[Facultative Reinsurance|facultative]]).
 > 3. Determine the effect of [[Reinsurance Contract Provisions|common contract provisions]] (e.g., [[Reinstatements|reinstatements]], [[Loss Corridors|loss corridors]], [[Clash Cover|clash covers]], [[Profit Commission|profit]] and [[Sliding Scale Commissions|sliding scale commissions]]) on the [[Loss Cost|loss cost]] of [[Reinsurance|reinsurance contracts]].
-> 4. Evaluate [[Catastrophe Modelling|catastrophe models]].
-> 5. Apply [[Catastrophe Modelling|catastrophe models]] to [[Ratemaking|ratemaking]].
+> 4. Evaluate [[Catastrophe Modelling|catastrophe models]] (e.g., four primary modules, exceedance probability (EP) curve, [[Return Period|return period]], model uncertainty).
+> 5. Apply [[Catastrophe Modelling|catastrophe models]] to [[Ratemaking|ratemaking]] (e.g., AAL, [[Risk Loads|Risk Load]], Expense Load, Differentiating risks).
 >
 > **Readings:** Grossi & Kunreuther · Clark · Bernegger
 
@@ -47,10 +46,10 @@ verification:
 > Candidates can define, compare, select, and apply appropriate [[Risk Measure|risk measures]] to compute a [[Risk Loads|risk-loaded technical premium]]. Candidates can evaluate the [[Economic Value|economic value]] of [[Insurance Cash Flows|insurance cash flows]] reflecting the [[Time Value of Money|time value of money]]. Candidates can explain and apply the [[Insurance Profitability|insurance concepts]] of [[Insurance Margin|margin]], [[Return on Capital|return]], and [[Insurance Leverage|leverage]].
 >
 > 1. Define and apply [[Risk Taxonomies|risk taxonomies]] and the concept of a [[Risk Measure|risk measure]].
-> 2. Calculate and compare [[Financial Risk|financial risk]] using [[Risk Measure|risk measures]].
+> 2. Calculate and compare [[Financial Risk|financial risk]] using [[Risk Measure|risk measures]] (e.g., VaR, TVaR, EPD, TCE, WCE).
 > 3. Evaluate the [[Economic Value|economic value]] of [[Insurance Cash Flows|insurance cash flows]] reflecting the [[Time Value of Money|time value of money]], including the selection of [[Interest Rate|interest rates]].
-> 4. Determine [[Risk Loads|risk loads]] for [[Insurance Pricing|insurance pricing]].
-> 5. Assess [[Insurance Profitability|insurance profitability]] by [[Insurance Profitability|decomposition]] (e.g., [[Return on Capital|return on equity]], [[Insurance Margin|margin on premium]], [[Insurance Leverage|leverage]]).
+> 4. Determine [[Risk Loads|risk loads]] for [[Insurance Pricing|insurance pricing]] (e.g., Spectral Risk Measure, Proportional Hazard Transform, Dual Moment Transform, TVaR method, Constant Loading method).
+> 5. Assess [[Insurance Profitability|insurance profitability]] (e.g., [[Return on Capital|return]], [[Insurance Margin|margin]], [[Insurance Leverage|leverage]]).
 >
 > **Readings:** Mildenhall & Major
 
@@ -59,8 +58,8 @@ verification:
 >
 > 1. Describe and explain the [[Financial Risk|financial risk]] and [[Capital Structure|capital structure]] of [[Insurer|insurers]], the [[Cost of Capital|cost of insurance capital]], and the impact and sources of [[Insurance Market Imperfections|insurance market imperfections]] (e.g., [[Insurance Market Imperfections|informational asymmetries]], [[Insurance Market Imperfections|competition]], [[Insurance Market Imperfections|potential financial distress]]).
 > 2. Allocate the [[Cost of Capital|cost]] of [[Risk Capital|risk capital]] to [[Business Unit|business units]] or [[Line of Business|lines of business]].
-> 3. Set [[Insurance Pricing|prices]] for [[Insurance Policy|insurance policies]] on a [[Risk-Adjusted Pricing|risk-adjusted basis]].
-> 4. Assess [[Risk-Adjusted Performance|risk-adjusted performance]] of [[Business Unit|business units]] or [[Line of Business|lines of business]].
+> 3. Set [[Insurance Pricing|prices]] for [[Insurance Policy|insurance policies]] on a [[Risk-Adjusted Pricing|risk-adjusted basis]] (e.g., [[Cost of Capital|cost of capital]] allocation, [[Risk Margin|risk margin]] in price, [[Franchise Value|franchise value]], current economic value, total economic value).
+> 4. Assess [[Risk-Adjusted Performance|risk-adjusted performance]] of [[Business Unit|business units]] or [[Line of Business|lines of business]] (e.g., economic profit, [[Cost of Capital|cost of capital]], RAROC, EVA, EVAOC).
 > 5. Estimate and manage [[Interest Rate Risk|interest rate]] and [[Credit Risk|credit risk]] (e.g., [[Credit Risk|default]], [[Prepayment Risk|prepayment]], [[Reinsurance Credit Risk|reinsurance]]).
 > 6. Describe and apply the basics of [[Structured Finance|structured finance]].
 > 7. Describe and apply [[Securitization|securitization]] and its applications to the management of [[Catastrophe Risk|catastrophe risk]] (e.g., [[CAT Bonds|CAT bonds]], [[Insurance-Linked Securities|insurance-linked securities]]).
@@ -70,13 +69,13 @@ verification:
 > [!example]- D. Enterprise Risk Management (ERM) {15–25%}
 > Candidates can define and explain [[Enterprise Risk Management]] ([[Enterprise Risk Management|ERM]]), including [[Model Selection|model selection]] and calculations necessary to implement a realistic [[Enterprise Risk Management|program]]. Candidates can describe the relationship between [[Enterprise Risk Management|ERM]] and the [[Risk|overall risk]] that a [[Business Risk|business]] faces, and the impact of different [[Risk Mitigation|ERM tools]] on [[Business Risk|business risk]] and [[Business Strategy|strategy]].
 >
-> 1. Describe the [[Enterprise Risk Management|common process of ERM]].
-> 2. Determine [[Operational Risk|operational]] and [[Business Risk|strategic risks]].
-> 3. Analyze [[Insurance Risk|insurance]] and [[Financial Risk|financial risk]] quantitatively.
-> 4. Determine the effect of [[Risk Measure|risk measures]] and [[Risk Modeling|risk modeling]] on [[Business Strategy|strategic management]].
-> 5. Select [[Risk Modeling|models]] to manage [[Risk Taxonomies|diverse risks]] and evaluate [[Correlation|correlations]] of [[Risk|risks]].
+> 1. Describe the [[Enterprise Risk Management|common process of ERM]] (e.g., definition of [[Enterprise Risk Management|ERM]] and key elements of consideration, ERM process and risk management, ERM in setting capital requirements).
+> 2. Determine [[Operational Risk|operational]] and [[Business Risk|strategic risks]] (e.g., types of [[Operational Risk|operational risk]], [[Key Risk Indicator|key risk indicators]] and operational risk modeling, types of strategic risks, examples of operational or strategic risks).
+> 3. Analyze [[Insurance Risk|insurance]] and [[Financial Risk|financial risk]] quantitatively (e.g., sources of risk and modeling of dependencies, ERM risk models evaluation).
+> 4. Determine the effect of [[Risk Measure|risk measures]] and [[Risk Modeling|risk modeling]] on [[Business Strategy|strategic management]] (e.g., VaR, TVaR, weighted XTVaR, EPD, probability transforms, generalized moments).
+> 5. Select [[Risk Modeling|models]] to manage [[Risk Taxonomies|diverse risks]] and evaluate [[Correlation|correlations]] of [[Risk|risks]] (e.g., tail dependence and tail correlations, evaluation and selection of [[Copula|copulas]], low frequency / high severity events, model risk).
 > 6. Develop [[Risk Mitigation|risk mitigation]] strategies.
-> 7. Assess effectiveness of [[Risk Mitigation|risk mitigation strategies]].
+> 7. Assess effectiveness of [[Risk Mitigation|risk mitigation strategies]] (e.g., cost benefit analysis, economic value added, capital costs reduction, advanced scenario planning, enterprise risk modeling).
 >
 > **Readings:** Brehm et al
 
@@ -87,7 +86,7 @@ verification:
 > - [[Swiss Re Exposure Curves and the MBBEFD Distribution Class (Bernegger - 1997)]]
 >      - A1
 > - [[Enterprise Risk Analysis for Property and Liability Insurance Companies (Brehm et al.)]]
->      - D1-D6 — Chapters 1, 2 (excluding Section 2.6), 3 (excluding Section 3.4), 4, and 5 (Section 5.4 only)
+>      - D1-D7 — Chapters 1, 2 (excluding Section 2.6), 3 (excluding Section 3.4), 4, and 5 (Section 5.4 only)
 > - [[Basics of Reinsurance Pricing (Clark - 2014)]]
 >      - A2-A3
 > - [[The Economics of Structured Finance (Coval, Jurek, and Stafford - 2009)]]

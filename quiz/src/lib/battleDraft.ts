@@ -17,7 +17,7 @@
 
 import { otherSeat, type BattleConfig, type BattleQuestionKey, type BattleState, type Seat } from './battle'
 import { drawByDifficulty, type DifficultyTarget } from './quizDifficulty'
-import { questionTopics } from './battleTopics'
+import { HAND_SIZE, questionTopics } from './battleTopics'
 export { TOPIC_PICK_MS } from './battleTopics'
 import { readPair, type GraphQuestion } from './conceptGraph'
 import type { Question } from './parser'
@@ -25,7 +25,7 @@ import type { Question } from './parser'
 // ── The rules, as numbers ───────────────────────────────────────────────────
 
 /** A hand is exactly this many topics. */
-export const HAND_SIZE = 4
+export { HAND_SIZE }
 /** What each player keeps once the other has struck one. */
 export const KEPT = HAND_SIZE - 1
 /** How long each has to strike one of the other's cards. */

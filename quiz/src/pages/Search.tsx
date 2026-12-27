@@ -45,8 +45,10 @@ import { useFlipList } from '@/hooks/useFlipList'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { bankLabelFor } from '@/lib/examIds'
 import { SEARCH_FIELD_ID } from '@/components/nav/HeaderSearch'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import type { AppPage } from '@/lib/appPages'
-import { TOOLS_ENABLED, TOOLS_LISTED } from '@/lib/featureFlags'
+import { TOOLS_ENABLED } from '@/lib/featureFlags'
 import { PLACES } from '@/lib/places'
 import { kindOrder, opensWithoutFocus, searchContextOf, type SearchContext, type SearchKind } from '@/lib/searchContext'
 import { AREAS, TOOLS, toolPath, toolSearchText } from '@/lib/tools'
@@ -59,6 +61,7 @@ import {
   attemptDot,
   conceptExamMark,
   drawIds,
+  drawable,
   examFilterOptions,
   matchQuestions,
   pickedIds,
@@ -82,6 +85,7 @@ import type { MasteryState } from '@/lib/mastery'
 import { loadRecentSearches, saveRecentSearches, withRecentSearch } from '@/lib/recentSearches'
 import { emptyFacets, toggleFacet, type QuestionFacet } from '@/lib/questionFilters'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
+import { PRACTISE_PARAM, practisedSet } from '@/lib/masteryCredit'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { buildWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -128,11 +132,12 @@ function useSearchFocus(context: SearchContext): { focus: SearchFocus; syllabus:
 }
 
 /**
- * Every tool, as the search reads it. None while the Tools page is off, or
- * while the tools are kept off the app's lists (`TOOLS_LISTED`): the search
- * then has no Tools tab and finds no tool.
+ * Every tool, as the search reads it. None while the Tools page is off; and
+ * for a viewer Tools isn't open to (lib/toolsAccess.ts) the search uses
+ * `NO_TOOLS`, so it has no Tools tab and finds no tool.
  */
-const SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED && TOOLS_LISTED
+const NO_TOOLS: readonly SearchTool[] = []
+const ALL_SEARCH_TOOLS: readonly SearchTool[] = TOOLS_ENABLED
   ? TOOLS.map(t => ({
       id: t.id,
       name: t.name,
@@ -171,6 +176,8 @@ export default function Search() {
   entryStateRef.current = entryState
   const state = useMemo(() => searchStateFromParams(searchParams), [searchParams])
   const { facets, onExams } = state
+  const toolsAllowed = useToolsAccess()
+  const SEARCH_TOOLS = toolsAllowed ? ALL_SEARCH_TOOLS : NO_TOOLS
   // An old `?tab=tools` link lands on All while the tools are hidden.
   const tab = state.tab === 'tools' && SEARCH_TOOLS.length === 0 ? 'all' : state.tab
   const from = state.from
@@ -251,10 +258,14 @@ export default function Search() {
   // The query's questions, unfiltered: what the filters count their options
   // over, and what the results are narrowed from. Found once per query.
   const questionPool = useMemo(() => matchQuestions(questions, query), [questions, query])
-  const results = useMemo(
-    () => runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools }),
-    [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools],
-  )
+  // Projects is open to approved accounts alone (lib/projectsAccess.ts): no one else finds it under Go to.
+  const projectsAllowed = useProjectsAccess()
+  const results = useMemo(() => {
+    const found = runSearch({ query, index, questions, syllabi, focus, facets, onExams, matched: questionPool, attempts: attemptLookup, tools: SEARCH_TOOLS, focusTools })
+    // Screens behind a preview gate are found only by the accounts it admits.
+    const hidden = new Set([...(projectsAllowed ? [] : ['/project']), ...(toolsAllowed ? [] : ['/tools', '/data-sources'])])
+    return hidden.size === 0 ? found : { ...found, pages: found.pages.filter(p => !hidden.has(p.to)) }
+  }, [query, index, questions, syllabi, focus, facets, onExams, questionPool, attemptLookup, focusTools, projectsAllowed, toolsAllowed, SEARCH_TOOLS])
   const conceptExamOptions = useMemo(() => examFilterOptions(results.conceptPool), [results.conceptPool])
   const resourceExamOptions = useMemo(() => examFilterOptions(results.resourcePool), [results.resourcePool])
   // What a question is matched on is read the first time it is searched
@@ -296,6 +307,10 @@ export default function Search() {
   // New results start at their top. Not on arrival: coming Back to the search
   // returns to where it was left (lib/routeScrollMemory.ts).
   const facetKey = searchParamsFromState({ query: '', tab: 'all', facets, onExams }).toString()
+  // Filtered on concepts, each row says what a right answer gives them, as a
+  // quiz started here counts it (practised: a full point from every question).
+  const pointConcepts = useMemo(() => [...facets.concept], [facets.concept])
+  const practised = useMemo(() => practisedSet(pointConcepts), [pointConcepts])
   const arrived = useRef(false)
   useEffect(() => {
     if (!arrived.current) { arrived.current = true; return }
@@ -323,7 +338,7 @@ export default function Search() {
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
   const [chosenCount, setChosenCount] = useState<number | null>(null)
   const pickedList = useMemo(() => pickedIds(results.questions, picked), [results.questions, picked])
-  const found = results.questions.length
+  const found = drawable(results.questions).length
   const count = practiceCount(chosenCount, found)
   const togglePick = useCallback((id: string) => {
     setPicked(prev => {
@@ -356,6 +371,9 @@ export default function Search() {
     )
     // Quitting the quiz comes back here, to this query.
     url.searchParams.set('from', 'search')
+    // The concepts filtered on are the ones being practised: each takes a full
+    // point from every question tagged with it (lib/masteryCredit.ts).
+    for (const concept of facets.concept) url.searchParams.append(PRACTISE_PARAM, concept)
     navigate(`${url.pathname}${url.search}`)
   }
 
@@ -395,6 +413,8 @@ export default function Search() {
       dot={tracked ? attemptDot(attempts.get(r.question.id)) : null}
       picked={picked.has(r.question.id)}
       onTogglePick={togglePick}
+      pointConcepts={pointConcepts}
+      practised={practised}
     />
   )
 
@@ -498,7 +518,7 @@ export default function Search() {
       rows.push({ key: 'tools', label: `All ${SEARCH_TOOLS.length} tools`, next: { tab: 'tools' } })
     }
     return rows
-  }, [context, focus])
+  }, [context, focus, SEARCH_TOOLS.length])
 
   const nothing = (kind: string, filtered = false) => (
     <p className="py-6 text-[16px]">
@@ -760,7 +780,8 @@ export default function Search() {
               <>
                 <button
                   type="button"
-                  onClick={() => setPicked(new Set())}
+                  data-sound="untickAll"
+                onClick={() => setPicked(new Set())}
                   className={cn('h-[58px] shrink-0 rounded-full border-[1.5px] border-foreground px-5 text-base font-bold transition-colors hover:bg-foreground/10', ROW_FOCUS)}
                 >
                   Clear

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { getAnimalPalette } from '@/lib/cosmetics'
 import { parseAvatarUrl } from '@/lib/avatar'
 import { AnimalIcon } from '@/components/AnimalIcon'
+import { cn } from '@/lib/utils'
 
 // ---- Shared AvatarDisplay component ----
 
@@ -13,6 +14,19 @@ interface AvatarDisplayProps {
 }
 
 export function AvatarDisplay({ avatarUrl, initials, size = 32, className }: AvatarDisplayProps) {
+  // No avatar chosen: the reader's initials, in ink on the ground's colour.
+  if (!avatarUrl && initials) {
+    return (
+      <span
+        className={cn('inline-flex shrink-0 items-center justify-center rounded-full bg-foreground font-bold text-background', className)}
+        style={{ width: size, height: size, fontSize: Math.round(size * (initials.length > 1 ? 0.38 : 0.46)), lineHeight: 1 }}
+        data-testid="avatar-initials"
+      >
+        {initials}
+      </span>
+    )
+  }
+
   const parsed = parseAvatarUrl(avatarUrl)
 
   if (parsed.type === 'animal') {

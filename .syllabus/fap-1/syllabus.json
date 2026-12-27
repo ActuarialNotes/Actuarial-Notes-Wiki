@@ -5,20 +5,20 @@
   "title": "Fundamentals of Actuarial Practice",
   "sitting": "",
   "source_url": "https://www.soa.org/globalassets/assets/files/edu/2023/fap-intro-objectives.pdf",
-  "source_sha256": "306c2b0bc1883a2c225fc26ab84a3e3db40c18a92e4b763c15e0b5087dcd1224",
+  "source_sha256": "6f3f0072d6591e64044f885ffe6a670b62ff4f1b1749b4e85e22ef3eef5422a7",
   "readings_url": "https://www.soa.org/globalassets/assets/files/edu/edu-fap-booklist.pdf",
-  "readings_sha256": "a8f98d0ef8932b37973862c7431f90031cc8eaba41058c1df78fabd2ecee847a",
-  "extracted_at": "2026-10-17",
+  "readings_sha256": "b39d7f960ce2aced4b042b704a7bbf262f8fd9d61c8ba33375d2ada86724aa30",
+  "extracted_at": "2026-12-23",
   "intro": [
     "FAP encompasses real-world applications and uses examples to demonstrate actuarial principles and practices. Practical techniques are presented to assist in your day-to-day work. You will also have opportunities to apply these principles and techniques in traditional and non-traditional actuarial practice areas. With the fundamentals in your toolkit, you will be better prepared to apply your learning to new areas of practice that may emerge during your actuarial career.",
     "**FAP Objectives**",
-    "- Introducing you to financial security systems, common actuarial techniques, and practical experiences.\n- Describing actuarial practices, principles, approaches, methods, commonalities, problems, and solutions.\n- Explaining actuarial practices across the traditional areas of practice:\n    - Life insurance\n    - Property and casualty insurance\n    - Health insurance\n    - Retirement benefits\n- Explaining actuarial practices as applied directly on behalf of financial security system providers or as a consultant to those providers.\n- Preparing you to apply actuarial skills in nontraditional and emerging areas of practice.\n- Providing context for the specific mathematical and technical skills tested in the Preliminary Education examinations, some of which you may have already taken, others of which you might be studying for now:\n    - Probability\n    - Financial Mathematics\n    - Investment and Financial Markets\n    - Statistics for Risk Management\n    - Long-Term Mathematics\n    - Short-Term Actuarial Mathematics\n    - Statistics for Risk Modeling\n    - Predictive Analytics\n- Helping you prepare for your professional role as an Associate of the Society of Actuaries (ASA).",
+    "- Introducing financial security systems, common actuarial techniques, and practical experiences\n- Describing actuarial practices, principles, approaches, methods, commonalities, problems, and solutions.\n- Explaining actuarial practices across traditional, non-traditional, and emerging areas of practice:\n    - Life insurance\n    - Property and casualty insurance\n    - Health insurance\n    - Retirement benefits\n    - Finance and investments\n- Giving illustrations of actuarial practices that are applicable to financial security system providers or as a consultant to those providers\n- Providing context for the specific mathematical and technical skills tested in the Preliminary Education examinations, some of which you may have already taken, others of which you might be studying for now:\n    - Probability\n    - Financial Mathematics\n    - Investment and Financial Markets\n    - Statistics for Risk Management\n    - Long-Term Mathematics\n    - Short-Term Actuarial Mathematics\n    - Statistics for Risk Modeling\n    - Predictive Analytics\n- Helping you prepare for your professional role as an Associate of the Society of Actuaries (ASA) with understanding professionalism and Actuarial Standards of Practice.",
     "Each of these modules contains an End-of-Module Test and an Interactive Scenario. There are also four End-of-Module Assessments and one comprehensive Final Assessment."
   ],
   "topics": [
     {
       "num": 1,
-      "title": "FAP Risk in Actuarial Problems",
+      "title": "Risk in Actuarial Problems",
       "weight_raw": "",
       "weight": null,
       "objective": "During your Risk in Actuarial Problems study, you will be exposed to typical actuarial problems and the processes used by actuaries to fully define problems. You will learn that problems revolve around risk and that identifying risks to be managed—i.e., looking below the surface—will help you to better define the real problem. You will learn how effective identification, analysis, and prioritization of various risks leads to a clearer definition of the problem and, ultimately, better solutions.",
@@ -26,35 +26,35 @@
         {
           "letter": "a",
           "num": 1,
-          "text": "Explain Define the Problem within the context of the Control Cycle.",
+          "text": "Explain Define the Problem within the context of the Control Cycle",
           "bullets": [],
           "group": "Section 1: Module Overview"
         },
         {
           "letter": "b",
           "num": 2,
-          "text": "Explain the significance of identifying and defining the real problem and its associated risks.",
+          "text": "Explain the significance of identifying and defining the real problem and its associated risks",
           "bullets": [],
           "group": "Section 1: Module Overview"
         },
         {
           "letter": "c",
           "num": 3,
-          "text": "Describe risks that actuaries manage within a financial security system.",
+          "text": "Describe risks that actuaries manage within a financial security system",
           "bullets": [],
           "group": "Section 1: Module Overview"
         },
         {
           "letter": "d",
           "num": 4,
-          "text": "Describe risk management for financial security systems from a global perspective.",
+          "text": "Describe risk management for financial security systems from a global perspective",
           "bullets": [],
           "group": "Section 1: Module Overview"
         },
         {
           "letter": "e",
           "num": 5,
-          "text": "Identify commonalities among problems in existing areas of actuarial practice.",
+          "text": "Identify commonalities among problems in existing areas of actuarial practice",
           "bullets": [],
           "group": "Section 1: Module Overview"
         },
@@ -520,7 +520,7 @@
       "title": "Selection of Initial Assumptions",
       "weight_raw": "",
       "weight": null,
-      "objective": "From your studies, you have learned quite a bit about assumptions. The definition of an assumption is “any non-factual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their stakeholders. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.",
+      "objective": "From your studies, you have learned quite a bit about assumptions. The definition of an assumption is “any nonfactual, non-verifiable item that the actuary relies on in a model.” Assumptions may involve filling in a missing piece of data, projecting a future expectation, or hypothesizing about the relationship between two variables. The major types of assumptions are economic, demographic, and experience-based. Assumptions are important to actuaries and their stakeholders. How does an actuary select assumptions? What is the set of assumptions that are material to the business problem, solution, and model? What constraints or other determinants should be considered when selecting them? What methods and tools are available to actuaries when they need to quantify assumptions? These are the questions that will be answered in this module.",
       "outcomes": [
         {
           "letter": "a",

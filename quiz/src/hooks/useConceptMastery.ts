@@ -2,7 +2,8 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
-import { sanitizeMasteryState, decayIfStale } from '@/lib/mastery'
+import { sanitizeMasteryState } from '@/lib/mastery'
+import { restoreLevels } from '@/lib/masteryRestore'
 import { GUEST_MASTERY_ID, preferNewer, readLocalMastery, syncLocalMastery } from '@/lib/localMasteryStore'
 
 export interface UseConceptMasteryResult {
@@ -83,35 +84,7 @@ export function useConceptMastery(): UseConceptMasteryResult {
           .in('concept_slug', newSlugs)
           .order('at', { ascending: false })
 
-        if (!cancelled && completions && completions.length > 0) {
-          // Keep only the most-recent row per concept_slug.
-          const latestBySlug = new Map<string, { to_state: string; at: string }>()
-          for (const row of completions as Array<{ concept_slug: string; to_state: string; at: string }>) {
-            if (!latestBySlug.has(row.concept_slug.toLowerCase())) {
-              latestBySlug.set(row.concept_slug.toLowerCase(), { to_state: row.to_state, at: row.at })
-            }
-          }
-
-          const now = new Date()
-          allRecords = allRecords.map(r => {
-            if (r.state !== 'new') return r
-            const latest = latestBySlug.get(r.concept_slug.toLowerCase())
-            if (!latest) return r
-            const latestState = sanitizeMasteryState(latest.to_state)
-            if (latestState === 'new' || latestState === 'forgotten') return r
-            // Apply decay so a stale level-up doesn't hold the concept at level1
-            // forever — e.g. if the last correct attempt was 14+ days ago it
-            // should surface as Forgotten, not Level 1.
-            const tempRecord: ConceptMasteryRecord = {
-              ...r,
-              state: latestState,
-              last_correct_at: latest.at,
-              last_attempted_at: latest.at,
-            }
-            const decayed = decayIfStale(tempRecord, now)
-            return decayed.state !== 'new' ? decayed : r
-          })
-        }
+        if (completions) allRecords = restoreLevels(allRecords, completions, new Date())
       }
 
       if (!cancelled) {

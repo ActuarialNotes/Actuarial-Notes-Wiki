@@ -1,6 +1,6 @@
 # The desk's small sounds
 
-One hundred cues, one per moment, each an object on the desk and held to the rules in [sound-design.md](sound-design.md): mistakes stay silent, every note is from C major's pentatonic, and metal is for what is rare (here, only Concept Craft's gold and silver medals). The recipes are `lib/soundDesk.ts`, spread into `SOUND_RECIPES`; the cue name in the table is the one to play or put in `data-sound`. Beside them is `fix`, a past mistake scribbled out before `correct` ticks the new answer (sound-design.md, The catalogue).
+A hundred and one cues, one per moment, each an object on the desk and held to the rules in [sound-design.md](sound-design.md): mistakes stay silent, every note is from C major's pentatonic, and metal is for what is rare (here, only Concept Craft's gold and silver medals). The recipes are `lib/soundDesk.ts`, spread into `SOUND_RECIPES`; the cue name in the table is the one to play or put in `data-sound`. Beside them is `fix`, a past mistake scribbled out before `correct` ticks the new answer (sound-design.md, The catalogue).
 
 A cue whose moment the app doesn't have yet is kept, unwired: `partTurn` (every lettered part of a question is on one screen). A few are wired to the nearest real moment, noted under Where.
 
@@ -71,8 +71,8 @@ A cue whose moment the app doesn't have yet is kept, unwired: `partTurn` (every 
 | 46 | `pdfTurn` | PDF page turned | The PDF reader | A heavy page of a report |
 | 47 | `chapterTab` | Chapter crossed | Scrubbing past a chapter mark | A divider tab brushed |
 | 48 | `diceRun` | Monte Carlo run | The distribution simulator's histogram | Wooden dice rattled and rolled |
-| 49 | `sliderDetent` | Slider at a round value | A distribution parameter landing on 1, 2, 5… | A slide rule's detent |
-| 50 | `globeSpin` | Country changed | Get a copy's country row | A desk globe spun |
+| 49 | `sliderDetent` | Slider at a round value | A distribution parameter, or a tool's slider, landing on 1, 2, 5… | A slide rule's detent |
+| 50 | `globeSpin` | Country changed | Get a copy's country row, and the Community and Jobs globe flying to a city | A desk globe spun |
 
 ## Practice
 
@@ -106,6 +106,7 @@ A cue whose moment the app doesn't have yet is kept, unwired: `partTurn` (every 
 | 71 | `carriageReturn` | Clean run | Submission's clean run passing | The carriage returned, no bell |
 | 72 | `paperclip` | Appendix added | The report's appendices | A paperclip on the bundle |
 | 73 | `mailSlot` | Project submitted | Submit | An envelope through a mail slot |
+| 101 | `snip` | Clip taken | Letting go of the Clips box (added 2026-12-19) | A pair of scissors closing |
 
 ## You
 

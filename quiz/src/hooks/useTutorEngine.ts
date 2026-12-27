@@ -22,7 +22,7 @@ import {
 import { tutorSyllabus, type SchedulerInput, type SyllabusConcept } from '@/lib/tutor/scheduler'
 import { diagnose, foundationsOf, oneWayFoundations, type Finding } from '@/lib/tutor/diagnosis'
 import { useTutorStore } from '@/stores/tutorStore'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { parseExamMetadata, parseExamSyllabus } from '@/lib/wikiParser'
 
 // The Tutor's engine, wired to the app (docs/tutor.md §15): the bundled
@@ -66,14 +66,13 @@ function useMinuteClock(): Date {
   return now
 }
 
-// The bank is a lazy chunk of its own (~11 MB raw); only this exam's files are
-// parsed out of it.
+// Only this exam's bank is downloaded.
 function useExamQuestions(exam: TutorExam): Question[] | null {
   const [questions, setQuestions] = useState<Question[] | null>(null)
   useEffect(() => {
     let cancelled = false
     const load = () => {
-      loadParsedQuestions()
+      loadQuestions({ exam: exam.label })
         .then(all => { if (!cancelled) setQuestions(all.filter(q => q.exam === exam.label)) })
         .catch(() => { if (!cancelled) setQuestions([]) })
     }

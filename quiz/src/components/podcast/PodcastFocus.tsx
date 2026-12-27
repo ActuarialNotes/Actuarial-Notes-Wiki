@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { PlayButton, SkipButton } from '@/components/podcast/PlayerControls'
+import { TakeQuizButton } from '@/components/podcast/TakeQuizButton'
 import { usePodcast, type PodcastEpisode } from '@/stores/podcastStore'
 import { chapterIndexAt, clockLabel } from '@/lib/podcast'
 import { cn } from '@/lib/utils'
@@ -25,6 +26,7 @@ export function PodcastFocus({ episode, onExit, children }: { episode: PodcastEp
   const toggle = usePodcast(s => s.toggle)
   const skip = usePodcast(s => s.skip)
   const status = usePodcast(s => s.status)
+  const ended = usePodcast(s => s.ended)
   const panelRef = useRef<HTMLDivElement>(null)
   const onExitRef = useRef(onExit)
   onExitRef.current = onExit
@@ -79,6 +81,7 @@ export function PodcastFocus({ episode, onExit, children }: { episode: PodcastEp
         {/* The words, larger, with room at the foot for the controls. */}
         <div className="mx-auto w-full max-w-3xl px-6 pb-48 pt-16 sm:px-10 [&_.class-board]:text-[22px] sm:[&_.class-board]:text-[24px] [&_[data-tok]]:scroll-mb-40 [&_[data-tok]]:scroll-mt-24">
           {children}
+          <TakeQuizButton episode={episode} className="mt-8" />
         </div>
 
         <div className={cn('fixed inset-x-0 bottom-0 z-10 bg-ground pb-[max(1rem,env(safe-area-inset-bottom))]', FOCUS_QUIET)}>
@@ -89,7 +92,7 @@ export function PodcastFocus({ episode, onExit, children }: { episode: PodcastEp
             <span className="w-24 text-[15px] tabular-nums">{index >= 0 ? `${index + 1} of ${episode.chapters.length}` : ''}</span>
             <div className="flex items-center gap-4">
               <SkipButton seconds={-15} />
-              <PlayButton size="lg" />
+              <PlayButton size="lg" outline={ended} />
               <SkipButton seconds={15} />
             </div>
             <span className="w-24 text-right text-[15px] tabular-nums">{clockLabel(episode.seconds - time)}</span>

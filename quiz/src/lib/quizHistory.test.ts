@@ -114,7 +114,7 @@ describe('answer states', () => {
     expect(responseState(response({ is_correct: false }))).toBe('incorrect')
     expect(responseState(response({ chosen_answer: null }))).toBe('unanswered')
     expect(countStates([response(), response({ credit: 0 }), response({ chosen_answer: null })]))
-      .toEqual({ correct: 1, incorrect: 1, partial: 0, unanswered: 1 })
+      .toEqual({ correct: 1, incorrect: 1, partial: 0, unanswered: 1, ungraded: 0 })
   })
 })
 

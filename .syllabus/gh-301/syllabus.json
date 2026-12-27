@@ -200,7 +200,7 @@
     },
     {
       "num": 3,
-      "title": "Healthcare Risk Adjustment1",
+      "title": "Healthcare Risk Adjustment",
       "weight_raw": "15%-25%",
       "weight": [
         15,
@@ -290,11 +290,6 @@
         {
           "citation": "ASOP 45: The Use of Health Status Based Risk Adjustment Methodologies (excluding Appendices)",
           "codes": "3c",
-          "parts": []
-        },
-        {
-          "citation": "1 Risk Adjustment in this course refers to adjusting revenue or capitation rates as applicable to the US health insurance market. This is distinct from the IFRS concept of risk adjustment.",
-          "codes": "",
           "parts": []
         }
       ]

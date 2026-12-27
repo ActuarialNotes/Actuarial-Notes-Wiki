@@ -609,7 +609,7 @@ function JoinCard({
   const on = plan.concepts[plan.concepts.length - 1]
   const where = !ready ? 'Finding the room'
     : others <= 0 && resumed === 'paused' && on ? `The class paused on ${on} when everyone left. Join to pick it up there.`
-    : others <= 0 && resumed === 'lingering' && on ? `No one's here, but the class kept going. It's on ${on}.`
+    : others <= 0 && resumed === 'lingering' && on ? `No one's here right now. The class is on ${on}.`
     : others <= 0 ? "No one's in the class. Start it, and choose where it begins."
     : under ? `${others} ${others === 1 ? 'other is' : 'others are'} starting now`
     : on ? `${others} ${others === 1 ? 'other is' : 'others are'} in it, on ${on}`
@@ -941,7 +941,7 @@ function CheckCard({
 function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: string | undefined; examRoute: string }) {
   // Back to the Today the class was opened from, not a new Today on top of it.
   const back = useBack({ to: '/dashboard', label: 'Today' }, { only: path => path.split(/[?#]/)[0] === '/dashboard' })
-  const bank = useQuestionBank(!!bankLabel)
+  const bank = useQuestionBank(bankLabel ? { exam: bankLabel } : null)
   const available = (bankLabel ? countQuestions(bank, { exam: bankLabel, concepts: plan.concepts }) : 0) ?? 0
   return (
     <div className="flex flex-col gap-5 py-4">

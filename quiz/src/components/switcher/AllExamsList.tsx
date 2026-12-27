@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { examRowName } from '@/components/switcher/AddExamFlow'
+import { SeriesList } from '@/components/switcher/SeriesList'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -73,9 +74,9 @@ function DevelopmentFold({ track, rows, alone }: { track: string; rows: LinkedRo
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={listId} className="flex flex-col">
-          {rows.map(({ row, to }) => <ExamLink key={row.examId} row={row} to={to} muted />)}
-        </ul>
+        <SeriesList id={listId} items={rows} seriesOf={({ row }) => row.series}>
+          {({ row, to }) => <ExamLink key={row.examId} row={row} to={to} muted />}
+        </SeriesList>
       )}
     </>
   )
@@ -128,9 +129,9 @@ export default function AllExamsList({ target }: { target: 'guide' | 'practice' 
             <section key={section.track} aria-label={section.track} className="flex flex-col">
               {!alone && <h3 data-flip={`track:${section.track}`} className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
               {!alone && (
-                <ul className="flex flex-col">
-                  {section.rows.map(({ row, to }) => <ExamLink key={row.examId} row={row} to={to} flip={flipKey(section.track, row.examId)} />)}
-                </ul>
+                <SeriesList items={section.rows} seriesOf={({ row }) => row.series}>
+                  {({ row, to }) => <ExamLink key={row.examId} row={row} to={to} flip={flipKey(section.track, row.examId)} />}
+                </SeriesList>
               )}
               {section.development.length > 0 && <DevelopmentFold track={section.track} rows={section.development} alone={alone} />}
             </section>

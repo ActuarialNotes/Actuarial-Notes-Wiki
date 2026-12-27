@@ -18,7 +18,7 @@ export const presentValue: ToolSpec = {
   name: 'Present Value',
   area: 'finance',
   answers: 'What are these cash flows worth today?',
-  aka: ['NPV', 'PV', 'discount', 'accumulated value', 'FV', 'yield', 'solve'],
+  aka: ['NPV', 'PV', 'discount', 'accumulated value', 'FV', 'yield', 'solve', 'net present value'],
   fields: [
     {
       kind: 'choice', key: 'solve', label: 'Solve for',

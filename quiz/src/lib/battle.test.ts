@@ -439,10 +439,14 @@ describe('questions', () => {
     expect(isBattleQuestion(q({ options: [{ key: 'A', text: '1' }] }))).toBe(false)
   })
 
-  it('draws from the exam, and counts only exams with enough for a battle', () => {
+  it('draws from the exam, and counts only exams with enough questions and topics for a battle', () => {
     const bank = [
-      q({ id: 'p1' }), q({ id: 'p2' }), q({ id: 'p3' }),
+      q({ id: 'p1', wiki_link: ['Concepts/Event', 'Concepts/Sample+Space'] }),
+      q({ id: 'p2', wiki_link: ['Concepts/Permutation'] }),
+      q({ id: 'p3', wiki_link: ['Concepts/Combination'] }),
       q({ id: 'f1', exam: 'Financial Mathematics' }),
+      // Enough questions, but too few topics to deal each player a hand.
+      ...['g1', 'g2', 'g3'].map(id => q({ id, exam: 'Exam GI-101', wiki_link: ['Concepts/Exposure'] })),
       q({ id: 'w1', exam: 'Exam 5', type: 'multi-part', options: [] }),
     ]
     expect(battlePool(bank, 'Probability').map(x => x.id)).toEqual(['p1', 'p2', 'p3'])

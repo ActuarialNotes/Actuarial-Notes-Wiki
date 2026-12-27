@@ -1,17 +1,26 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, Calculator, ChevronLeft, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon } from 'lucide-react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { BookOpen, Calculator, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
-import { INK_MENU, INK_MENU_ADD, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_ICON, INK_MENU_SEARCH, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
+import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { INK_MENU_ADD, INK_MENU_DETAIL, INK_MENU_HEADING, INK_MENU_ICON, INK_MENU_SEARCH, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
 import { searchSources, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
 import { AREAS, TOOLS, type PracticeArea, type ToolSpec } from '@/lib/tools'
-import { CUSTOM_DATA, TEMPLATES, TEMPLATE_PREFIX, kindOfTool, sourceStep, type NewStep } from '@/lib/workflow'
+import { CUSTOM_DATA, TEMPLATES, TEMPLATE_PREFIX, kindOfTool, documentStep, type NewStep } from '@/lib/workflow'
 import { examAccentStyle } from '@/lib/examColors'
 import { rankMatch } from '@/lib/appSearch'
+import { searchTools } from '@/lib/toolSearch'
 import { cn } from '@/lib/utils'
+
+/** What the search over the tools asks. */
+export const WORK_OUT = 'What do you want to work out?'
+/** Tools offered for what is here, before the search and the areas are the better way. */
+const MOST_OFFERED = 6
+
+const toolCount = (n: number) => `${n} ${n === 1 ? 'tool' : 'tools'}`
 
 /** One exam's concepts, section by section — the concept pages the **+** offers. */
 export interface ConceptShelf {
@@ -39,9 +48,9 @@ export interface LibraryEntry {
 }
 
 /**
- * **The workflow board's +** — Concept Craft's starter-pack menu, turned
- * into a few pages (docs/workflows.md): the first asks what kind of
- * step to add — a source, data, a calculation or a concept — and each answer
+ * **Add a step** — a popup of a few pages (docs/workflows.md): the first is a search over
+ * every tool, by what it works out; the tools that can take something from the steps here;
+ * then what kind of step to add — a source, data, a calculation or a concept — and each answer
  * opens the next page down, the way a phone's settings do, with a back arrow
  * at the top. A source is a document from Cowork's Sources: the reader's
  * library first, then every publisher's catalogue, or searched for by title.
@@ -54,6 +63,7 @@ export function WorkflowAddMenu({
   shelves,
   allConcepts,
   onAdd,
+  onAttach,
   onClose,
   usedTools,
   usedConcepts,
@@ -62,30 +72,34 @@ export function WorkflowAddMenu({
   library,
   canNest,
   onUploadCsv,
+  canUse,
 }: {
   /** Every exam's concepts by section; null while the notes are read. */
   shelves: readonly ConceptShelf[] | null
   /** Every concept page's name, for search. */
   allConcepts: readonly string[]
   onAdd: (step: NewStep) => void
+  /** Put a concept page, or a document with no table, on a step. */
+  onAttach: (key: 'concepts' | 'documents', ref: string) => void
   onClose: () => void
-  /** How many of each tool the board holds already. */
+  /** How many of each tool the workflow holds already. */
   usedTools: ReadonlyMap<string, number>
-  /** Concepts already on the board (lower-cased) — each goes on once. */
+  /** Concepts already in the workflow (lower-cased) — each goes on once. */
   usedConcepts: ReadonlySet<string>
-  /** Source documents already on the board, by resource id — each goes on once. */
+  /** Source documents already in the workflow, by resource id — each goes on once. */
   usedSources: ReadonlySet<string>
-  /** The step a new one is added after, and connected from — named in the header. */
+  /** The step a new one is added after, and filled in from — named in the header. */
   after: string | null
   /** The reader's library, offered as sub-workflows (the open workflow left out). */
   library: readonly LibraryEntry[]
-  /** Whether a workflow may go on this board — not one that holds it already. */
+  /** Whether a workflow may go in this one — not one that holds it already. */
   canNest: (ref: string) => boolean
-  /** A CSV file chosen to upload: read, and put on the board. */
+  /** A CSV file chosen to upload: read, and added as a step. */
   onUploadCsv: (file: File) => void
+  /** The tools a step here can fill something of, most inputs first. */
+  canUse: readonly { tool: ToolSpec; inputs: number }[]
 }) {
   const fileRef = useRef<HTMLInputElement>(null)
-  const ref = useRef<HTMLDivElement>(null)
   const [stack, setStack] = useState<Page[]>([{ id: 'root' }])
   const [query, setQuery] = useState('')
   const page = stack[stack.length - 1]
@@ -97,25 +111,6 @@ export function WorkflowAddMenu({
     setQuery('')
     setStack(s => (s.length > 1 ? s.slice(0, -1) : s))
   }
-
-  useEffect(() => {
-    const onDown = (e: PointerEvent) => {
-      const target = e.target as Element | null
-      if (target?.closest('[data-workflow-add]')) return
-      if (ref.current && !ref.current.contains(target)) onClose()
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      if (stack.length > 1) back()
-      else onClose()
-    }
-    document.addEventListener('pointerdown', onDown)
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [onClose, stack.length])
 
   const libraryIds = useCoworkLibrary(s => s.resourceIds)
   const libraryDocs = useMemo(() => COWORK_RESOURCES.filter(r => libraryIds.includes(r.id)), [libraryIds])
@@ -136,13 +131,14 @@ export function WorkflowAddMenu({
       .map(m => m.name)
   }, [query, allConcepts])
 
-  const toolRow = (t: ToolSpec) => (
+  const toolRow = (t: ToolSpec, fills?: number) => (
     <Row
       key={t.id}
       title={t.name}
       subtitle={t.answers}
       onClick={() => onAdd({ kind: kindOfTool(t), ref: t.id })}
       count={usedTools.get(t.id)}
+      note={fills ? `Fills ${fills} ${fills === 1 ? 'input' : 'inputs'}` : undefined}
       testId="workflow-add-tool"
       data={t.id}
     />
@@ -154,13 +150,18 @@ export function WorkflowAddMenu({
         key={name}
         title={name}
         added={added}
-        onClick={() => onAdd({ kind: 'concept', ref: name })}
+        onClick={() => onAttach('concepts', name)}
         testId="workflow-add-concept"
         data={name}
       />
     )
   }
 
+  const takeSource = (r: SourceResource) => {
+    const step = documentStep(r)
+    if (step) onAdd(step)
+    else onAttach('documents', r.id)
+  }
   const sourceRow = (r: SourceResource, withPublisher = true) => (
     <Row
       key={r.id}
@@ -168,7 +169,7 @@ export function WorkflowAddMenu({
       subtitle={[withPublisher ? publishers.get(r.entityId)?.short : null, r.table ? 'Table' : null, r.sample ? 'Sample' : null].filter(Boolean).join(' · ') || undefined}
       icon={r.table ? Table2 : FileText}
       added={usedSources.has(r.id)}
-      onClick={() => onAdd(sourceStep(r))}
+      onClick={() => takeSource(r)}
       testId="workflow-add-source"
       data={r.id}
     />
@@ -178,8 +179,15 @@ export function WorkflowAddMenu({
   let body: ReactNode = null
   switch (page.id) {
     case 'root':
-      body = (
+      body = query.trim() ? <ToolHits query={query} row={toolRow} /> : (
         <>
+          {canUse.length > 0 && (
+            <>
+              <h3 className={INK_MENU_HEADING}>Can use what’s here</h3>
+              {canUse.slice(0, MOST_OFFERED).map(o => toolRow(o.tool, o.inputs))}
+              <h3 className={INK_MENU_HEADING}>Other steps</h3>
+            </>
+          )}
           <NavRow icon={Library} title="Source" subtitle="A document from Data Sources, and the tables it publishes" onClick={() => go({ id: 'sources' })} testId="workflow-add-sources" />
           <NavRow icon={Database} title="Data" subtitle="Published tables, or your own" onClick={() => go({ id: 'data' })} testId="workflow-add-data" />
           <NavRow icon={Calculator} title="Calculation" subtitle={`${TOOLS.length - dataTools.length} tools in ${calcAreas.length} areas`} onClick={() => go({ id: 'calc' })} testId="workflow-add-calc" />
@@ -224,7 +232,7 @@ export function WorkflowAddMenu({
       title = 'Data'
       body = (
         <>
-          {dataTools.map(toolRow)}
+          {dataTools.map(t => toolRow(t))}
           <Row
             title="Upload a CSV"
             subtitle="A table of your own, mapped onto the steps that use it"
@@ -294,7 +302,7 @@ export function WorkflowAddMenu({
         <NavRow
           key={a.id}
           title={a.label}
-          subtitle={`${TOOLS.filter(t => t.area === a.id).length} tools`}
+          subtitle={toolCount(TOOLS.filter(t => t.area === a.id).length)}
           onClick={() => go({ id: 'area', area: a.id })}
           testId="workflow-add-area"
         />
@@ -302,7 +310,7 @@ export function WorkflowAddMenu({
       break
     case 'area':
       title = AREAS.find(a => a.id === page.area)?.label ?? 'Calculation'
-      body = TOOLS.filter(t => t.area === page.area).map(toolRow)
+      body = TOOLS.filter(t => t.area === page.area).map(t => toolRow(t))
       break
     case 'concepts':
       title = 'Concept'
@@ -329,7 +337,7 @@ export function WorkflowAddMenu({
         ? conceptMatches.map(conceptRow)
         : page.shelf.sections.map(section => (
             <section key={section.id} aria-label={section.title} className="divide-y divide-border">
-              <h3 className={cn(INK_MENU_HEADING, 'sticky top-0 z-10 bg-ground')}>
+              <h3 className={cn(INK_MENU_HEADING, 'bg-ground')}>
                 {section.title}
               </h3>
               {section.concepts.map(conceptRow)}
@@ -338,38 +346,21 @@ export function WorkflowAddMenu({
       break
   }
 
-  const searching = page.id === 'concepts' || page.id === 'exam' || page.id === 'sources'
-  const searchLabel = page.id === 'sources' ? 'Search resources' : 'Search concept pages'
+  const searching = page.id === 'root' || page.id === 'concepts' || page.id === 'exam' || page.id === 'sources'
+  const searchLabel = page.id === 'root' ? WORK_OUT : page.id === 'sources' ? 'Search resources' : 'Search concept pages'
 
   return (
-    <div
-      ref={ref}
-      role="menu"
-      aria-label={title}
-      data-testid="workflow-add-menu"
-      className={cn(INK_MENU, 'paper-drop absolute bottom-full right-0 z-50 mb-3 flex h-[min(60dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] flex-col')}
-    >
-      <div className="flex shrink-0 items-center gap-1 px-2 py-1.5">
-        {stack.length > 1 ? (
-          <button
-            type="button"
-            onClick={back}
-            aria-label="Back"
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            data-testid="workflow-add-back"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-        ) : (
-          <span className="w-2" aria-hidden />
-        )}
-        <div className="min-w-0 flex-1 py-1">
-          <p className="truncate text-[17px] font-bold">{title}</p>
+    <Popup onClose={onClose} label={title} back={stack.length > 1 ? { label: 'Back', onBack: back } : undefined}>
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <PopupTitle className="truncate">{title}</PopupTitle>
           {after && page.id === 'root' && <p className="truncate text-[15px]">After {after}</p>}
         </div>
+        <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <X className="h-5 w-5" aria-hidden />
+        </button>
       </div>
       {searching && (
-        <div className="shrink-0 px-3 py-2.5">
         <label className={INK_MENU_SEARCH}>
           <Search className="h-4 w-4 shrink-0" aria-hidden />
           <input
@@ -381,14 +372,19 @@ export function WorkflowAddMenu({
             data-testid="workflow-add-search"
           />
         </label>
-        </div>
       )}
-      {/* Keyed by the page, so each one opens at its top and slides in. */}
-      <div key={stack.length} className="paper-drop min-h-0 flex-1 divide-y divide-border overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+      {/* Keyed by the page, so each one slides in. */}
+      <div key={stack.length} role="menu" aria-label={title} data-testid="workflow-add-menu" className="paper-drop -mx-3 divide-y divide-border">
         {body}
       </div>
-    </div>
+    </Popup>
   )
+}
+
+/** The tools a few words find, by name, short name or what they work out. */
+export function ToolHits({ query, row }: { query: string; row: (t: ToolSpec) => ReactNode }) {
+  const hits = searchTools(query)
+  return hits.length ? <>{hits.map(row)}</> : <p className="px-4 py-3 text-[15px]">No tools match “{query.trim()}”.</p>
 }
 
 function NavRow({
@@ -428,7 +424,7 @@ function NavRow({
   )
 }
 
-function Row({
+export function Row({
   title,
   subtitle,
   icon: Icon,
@@ -436,6 +432,7 @@ function Row({
   added = false,
   blocked = false,
   count,
+  note,
   testId,
   data,
 }: {
@@ -443,12 +440,14 @@ function Row({
   subtitle?: string
   icon?: typeof Database
   onClick: () => void
-  /** On the board already, and only allowed once. */
+  /** In this workflow already, and only allowed once. */
   added?: boolean
-  /** Can't go on this board; the subtitle says why. */
+  /** Can't go in this workflow; the subtitle says why. */
   blocked?: boolean
-  /** On the board already this many times — a tool may be used more than once. */
+  /** In this workflow already this many times — a tool may be used more than once. */
   count?: number
+  /** What adding it does, at the row's end. */
+  note?: string
   testId?: string
   data?: string
 }) {
@@ -474,10 +473,11 @@ function Row({
         {subtitle && <span className={cn(INK_MENU_DETAIL, 'line-clamp-2')}>{subtitle}</span>}
       </span>
       {added ? (
-        <CheckMark className="h-5 w-5 text-foreground" label="On the board" />
+        <CheckMark className="h-5 w-5 text-foreground" label="In this workflow" />
       ) : blocked ? null : (
         <span className="flex shrink-0 items-center gap-2">
-          {!!count && <span className={INK_MENU_VALUE} title="On the board already">×{count}</span>}
+          {note && <span className={INK_MENU_VALUE}>{note}</span>}
+          {!!count && <span className={INK_MENU_VALUE} title="In this workflow already">×{count}</span>}
           <span className={INK_MENU_ADD} aria-hidden>
             <Plus />
           </span>

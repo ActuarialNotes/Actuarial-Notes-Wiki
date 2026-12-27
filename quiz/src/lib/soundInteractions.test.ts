@@ -63,15 +63,45 @@ describe('resolveInteractionSound', () => {
     expect(resolveInteractionSound(target({ tag: 'button', role: 'switch', checked: false }))).toBe('toggleOn')
   })
 
-  it('ticks a checkbox the same way in both directions', () => {
-    // A box is ticked, not flipped: the list picker sounds the same going on as
-    // coming off, because the state is already visible in the box.
+  it('ticks a box in pencil and rubs it out with the eraser', () => {
+    // `checked` is the state before the press: an empty box is being ticked,
+    // a ticked one is being unticked.
     expect(resolveInteractionSound(target({ tag: 'input', type: 'checkbox', checked: false }))).toBe('tick')
-    expect(resolveInteractionSound(target({ tag: 'input', type: 'checkbox', checked: true }))).toBe('tick')
+    expect(resolveInteractionSound(target({ tag: 'input', type: 'checkbox', checked: true }))).toBe('untick')
     expect(resolveInteractionSound(target({ tag: 'div', role: 'checkbox', checked: false }))).toBe('tick')
-    expect(resolveInteractionSound(target({ tag: 'div', role: 'menuitemcheckbox', checked: true }))).toBe('tick')
-    // …and a topic row that is only a button opts in by name.
+    expect(resolveInteractionSound(target({ tag: 'div', role: 'menuitemcheckbox', checked: true }))).toBe('untick')
+    // A partly ticked box (`mixed`, read as no state) is being ticked through.
+    expect(resolveInteractionSound(target({ tag: 'div', role: 'checkbox', checked: null }))).toBe('tick')
+  })
+
+  it('rubs out a tick named on a row that is ticked', () => {
+    // A question row in the one search, a filter in a dropdown (`aria-pressed`).
     expect(resolveInteractionSound(target({ tag: 'button', explicit: 'tick' }))).toBe('tick')
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'checkbox', explicit: 'tick', checked: false }))).toBe('tick')
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'checkbox', explicit: 'tick', checked: true }))).toBe('untick')
+    expect(resolveInteractionSound(target({ tag: 'div', explicit: 'tick', checked: true }))).toBe('untick')
+    // A topic ticks its whole column, and clears it the same way.
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'checkbox', explicit: 'tickAll', checked: null }))).toBe('tickAll')
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'checkbox', explicit: 'tickAll', checked: true }))).toBe('untickAll')
+    // Another explicit cue is left as it is, ticked or not.
+    expect(resolveInteractionSound(target({ tag: 'button', explicit: 'press', checked: true }))).toBe('press')
+  })
+
+  it('never rubs out a pick of one of several', () => {
+    // Pressing the chosen tab or radio again takes nothing back.
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'tab', explicit: 'tick', checked: true }))).toBe('tick')
+    expect(resolveInteractionSound(target({ tag: 'button', role: 'radio', explicit: 'tick', checked: true }))).toBe('tick')
+    expect(resolveInteractionSound(target({ tag: 'input', type: 'radio', checked: true }))).toBe('select')
+  })
+
+  it('clicks anything drawn as pressable, whatever its tag', () => {
+    expect(resolveInteractionSound(target({ tag: 'div', pointer: true }))).toBe('click')
+    expect(resolveInteractionSound(target({ tag: 'li', role: 'listitem', pointer: true }))).toBe('click')
+    expect(resolveInteractionSound(target({ tag: 'div' }))).toBeNull()
+    // …but the drawing never overrides silence or a field.
+    expect(resolveInteractionSound(target({ tag: 'div', pointer: true, explicit: 'none' }))).toBeNull()
+    expect(resolveInteractionSound(target({ tag: 'input', type: 'text', pointer: true }))).toBeNull()
+    expect(resolveInteractionSound(target({ tag: 'button', pointer: true, disabled: true }))).toBeNull()
   })
 
   it('uses the softer cue for picking one of several', () => {

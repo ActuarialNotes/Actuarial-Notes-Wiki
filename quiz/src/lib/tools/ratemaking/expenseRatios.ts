@@ -8,7 +8,7 @@ const FIXED_SHARE = { key: 'fixed_share', label: '% fixed', kind: 'number' as co
 
 export const expenseRatios: ToolSpec = {
   id: 'ratemaking.expense_ratios',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Expense Ratios',
   area: 'ratemaking',
   answers: 'What are the fixed and variable expense provisions?',
@@ -45,7 +45,7 @@ export const expenseRatios: ToolSpec = {
       tiles: [
         { symbol: 'F', label: 'Fixed provision', value: F, unit: 'percent' },
         { symbol: 'V', label: 'Variable provision', value: V, unit: 'percent' },
-        { symbol: 'F + V', label: 'Total', value: F + V, unit: 'percent' },
+        { symbol: 'F + V', label: 'Total expense provision', value: F + V, unit: 'percent' },
       ],
       table: {
         columns: [

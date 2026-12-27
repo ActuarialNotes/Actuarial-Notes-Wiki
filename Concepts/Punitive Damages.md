@@ -4,9 +4,9 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:ae6e29df2be86364ae66f18a8a2705319d4e63d596802614b9eac0603fd927c8
+  content_hash: sha256:20bf25eabed811b768b37801c3dc0df0376db1b0ecbc95ae5949dc83c5e094b2
   sources: []
-  open_findings: 0
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Punitive Damages.md
 ---
@@ -33,7 +33,7 @@ The Canadian standard comes from *Whiten v. Pilot Insurance* (SCC, 2002). Puniti
 > > - Case 3: probably not. Delay from incompetence rather than strategy usually attracts interest and possibly aggravated damages for distress, not punishment. If the backlog was a deliberate cost-saving choice made knowing its effect on claimants, it becomes case 2.
 > > - Courts punish an insurer that chose to behave badly, not one that got the answer wrong, so the deciding question is motive and system rather than outcome.
 
-## The size of the award
+## The size of the award in Canada
 
 Courts weigh these factors in setting the amount:
 
@@ -47,6 +47,31 @@ Courts weigh these factors in setting the amount:
 8. The adequacy of other penalties already imposed.
 
 Canadian awards are modest by American standards and follow no fixed multiplier, but they are not trivial. The $\$1$ million in *Whiten* was on a claim of roughly $\$345{,}000$, and the Court expressly considered whether a lower award would simply be a cost of doing business.
+
+## Limits on the award in the United States
+
+[[Compensatory Damages]] repay the plaintiff's loss. Punitive damages are meant to deter and to punish. State law allows them, but the Due Process Clause of the Fourteenth Amendment forbids an award that is grossly excessive. In *BMW of North America v. Gore* (1996), the Supreme Court told courts to test the amount against three guideposts:
+
+1. **Reprehensibility.** How blameworthy the conduct was. This is the most important of the three. A court asks whether the harm was physical, whether safety was disregarded, whether the victim was financially vulnerable, whether the conduct was repeated, and whether it was deliberate.
+2. **Ratio.** How the award compares with the actual or potential harm to the plaintiff.
+3. **Comparable penalties.** How the award compares with the civil penalties for similar misconduct.
+
+*State Farm v. Campbell* (2003) applied the guideposts to an insurer that had refused to settle within policy limits. It added that:
+
+- Few awards above a single-digit ratio of punitive to compensatory damages will satisfy due process. This is not a fixed cap.
+- A higher ratio may stand when very bad conduct caused only a small economic loss.
+- When compensatory damages are substantial, a ratio of about 1 to 1 may be the most allowed.
+- A court may not punish the defendant for conduct unlike the conduct that harmed the plaintiff, such as unrelated practices in other states.
+
+| Case | Compensatory | Punitive | Ratio | Result |
+| --- | ---: | ---: | ---: | --- |
+| *BMW v. Gore*, a repainted car sold as new | \$4,000 | \$2,000,000 | 500 to 1 | Grossly excessive |
+| *State Farm v. Campbell*, refusal to settle | \$1,000,000 | \$145,000,000 | 145 to 1 | Excessive |
+
+> [!example]- Is a punitive award of $\$9{,}000{,}000$ on $\$600{,}000$ of compensatory damages likely to stand? {Example}
+> - The ratio is $9{,}000{,}000 / 600{,}000 = 15$ to 1, which is above a single digit.
+> - The compensatory damages are substantial, which points to a lower ratio still.
+> - The award is likely to be reduced, unless the conduct was unusually bad. At 1 to 1 it would be $\$600{,}000$.
 
 ## Punitive damages and the insurer
 

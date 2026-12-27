@@ -16,15 +16,14 @@ points: 9
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-13
-  last_checked_by: agent:validate
-  content_hash: sha256:53b958869df46ec94d4696b10a1f05636bea90ed5721e16bedd5398adca30d3d
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:e8d7812f402a9d54948b0f9ed6a287764d137fa1662d7918238ec407826d5748
   sources:
-    - "CIA Exam F1PC Spring 2025 paper, Q3, pp. 5-6, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
-    - "CIA Exam F1PC Spring 2025 sample solutions, Q3, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
-    - "CIA Exam F1PC Spring 2025 answer workbook, Q3 tabs, sha256:b5bfc1ce86733541ec51246f95ba6f77985e90741b25371b1eacc5167028e953 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=MemberID-F1PC-Answer%20Sheet.xlsx"
-    - "CIA Exam F1PC Spring 2025 sample solutions workbook, Q3 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
-  open_findings: 0
+    - "CIA Exam F1PC June 2025 paper, Q3, pp. 5-6, sha256:f94c120b34326f11e6385a78cf6f0206ac1592f6e51b6dc203d5a8a2d09e650b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Exam.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions, Q3, sha256:ee512534f15a9c93d2466ac284bc35e628252d8039e959bf57c1f8f92503ae8b — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=June%202025%20F1PC%20Sample%20Solutions.pdf"
+    - "CIA Exam F1PC June 2025 sample solutions workbook, Q3 tabs, sha256:c0c390c1e06dde81171a113c0be7ab548a888de129475b8eef723d50671d6df6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819693&fid=819694#member=F1PC%20Sample%20Solutions.xlsx"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1pc/cia-f1pc-2025s-q3.md
 ---
@@ -146,9 +145,9 @@ Calculate the indicated rate change, clearly showing all steps, and briefly docu
 
 | AY | cdf | ult losses incl ALAE | trending period | trended losses incl ALAE | onlvl EP | trended onlvl EP | LR | weight |
 |---|---|---|---|---|---|---|---|---|
-| 2022 | 1.050 | 420,000.00 | 51 | 534578.0 | 1,008,000 | 1,051,541 | \$0.51 | 20% |
-| 2023 | 1.100 | 605,000.00 | 39 | 727557.5 | 1,215,678 | 1,255,634 | \$0.58 | 35% |
-| 2024 | 1.200 | 780,000.00 | 27 | 886251.0 | 1,355,820 | 1,386,517 | \$0.64 | 45% |
+| 2022 | 1.050 | 420,000.00 | 51 | 534578.0 | 1,008,000 | 1,051,541 | 0.51 | 20% |
+| 2023 | 1.100 | 605,000.00 | 39 | 727557.5 | 1,215,678 | 1,255,634 | 0.58 | 35% |
+| 2024 | 1.200 | 780,000.00 | 27 | 886251.0 | 1,355,820 | 1,386,517 | 0.64 | 45% |
 
 | trending period from 7/1/20XX to 10/1/2026 (avg acc dates) |  |
 |---|---|

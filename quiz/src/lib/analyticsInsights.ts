@@ -10,6 +10,8 @@
 //   Loss Trend is costing about 10. Only the reader's own rate and the
 //   syllabus's own weights: nothing beyond "at this rate". The same concept
 //   puts its misses first in Today's Fix mistakes (`focusFirst`).
+// - **The focus question** (`focusQuestion`): the one question to do next, off
+//   the Biggest win's concept, and why that concept (`focusReason`).
 // - **Missed more than once** (`repeatMisses`): questions missed at least twice
 //   and still missed on the last try.
 // - **Slowest** (`slowestAnswers`): the answers furthest over the exam's
@@ -28,6 +30,7 @@ import { MIN_TOPIC_ANSWERS } from './accuracyTrend'
 import { MAX_TIMING_SECONDS, linkConceptKey, rowsInSpan, sectionLeaks, type SectionLeak } from './performanceAnalytics'
 import { pointsForPace, type ExamPace } from './quizTiming'
 import { hasCriticalFinding } from './verification'
+import { conceptCredits, linkKey, mainConceptLink } from './masteryCredit'
 
 type Tagged = Pick<Question, 'wiki_link'>
 
@@ -42,9 +45,9 @@ function conceptKeys(q: Tagged): Set<string> {
   return new Set(q.wiki_link.map(linkConceptKey).filter(Boolean))
 }
 
-/** A question the quiz may serve: on the syllabus, no open critical finding. */
-export function servable(q: Pick<Question, 'off_syllabus' | 'verification'>): boolean {
-  return !q.off_syllabus && !hasCriticalFinding(q.verification)
+/** A question the quiz may serve: on the syllabus, with an answer, no open critical finding. */
+export function servable(q: Pick<Question, 'off_syllabus' | 'no_solution' | 'verification'>): boolean {
+  return !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
 }
 
 // ── Biggest win ─────────────────────────────────────────────────────────────
@@ -161,6 +164,73 @@ export function biggestWin(
     const { ids, inBank } = practiceFor(c.name, questions, rows)
     if (ids.length === 0) continue
     return { ...c, marks: c.marks, practice: ids, inBank }
+  }
+  return null
+}
+
+// ── The focus question ──────────────────────────────────────────────────────
+
+export interface FocusQuestion {
+  questionId: string
+  /** The concept it is for, as the syllabus writes it. */
+  concept: string
+  /** The answers in the rows on questions tagged with the concept. */
+  standing: Tally
+}
+
+/** Why the card names this concept, as one sentence with one figure: the reader's misses on it. */
+export function focusReason({ standing: { answered, correct } }: Pick<FocusQuestion, 'standing'>): string {
+  if (answered === 1) return 'You missed your last answer.'
+  return correct === 0
+    ? `You missed your last ${answered} answers.`
+    : `You missed ${answered - correct} of your last ${answered} answers.`
+}
+
+/**
+ * The one question to do next. On the Biggest win's concept: a question still
+ * missed before one not tried, and one not tried before one last answered
+ * right; among those, the one whose concepts cost the most marks together,
+ * each weighed by the points the question gives it (`conceptCredits`), then
+ * the latest miss. With no Biggest win yet, the latest question still missed.
+ * Null when there is neither. A syllabus of one section answers for that section.
+ */
+export function focusQuestion(
+  rows: readonly AnswerRow[],
+  questions: readonly Question[],
+  syllabus: Pick<WikiExamSyllabus, 'topics'>,
+): FocusQuestion | null {
+  const costs = conceptCosts(rows, new Map(questions.map(q => [q.id, q])), syllabus)
+  const last = new Map<string, AnswerRow>()
+  for (const r of [...rows].sort(byTime)) last.set(r.question_id, r)
+  const standingOf = (name: string): Tally => {
+    const { answered, correct } = costs.find(c => c.name === name)!
+    return { answered, correct }
+  }
+  const missed = (q: Question) => last.get(q.id)?.is_correct === false
+  const latestFirst = (a: Question, b: Question) => {
+    const [x, y] = [last.get(a.id), last.get(b.id)]
+    return x && y ? byTime(y, x) : 0
+  }
+
+  const win = biggestWin(rows, questions, syllabus, costs)
+  if (win) {
+    const key = win.name.toLowerCase()
+    const marks = new Map(costs.map(c => [c.name.toLowerCase(), c.marks ?? 0]))
+    const worth = new Map<string, number>()
+    const pool = questions.filter(q => servable(q) && conceptKeys(q).has(key))
+    for (const q of pool) {
+      worth.set(q.id, conceptCredits(q).reduce((sum, c) => sum + c.credit * (marks.get(linkConceptKey(c.link)) ?? 0), 0))
+    }
+    const tier = (q: Question) => (missed(q) ? 0 : last.has(q.id) ? 2 : 1)
+    const [best] = pool.sort((a, b) => tier(a) - tier(b) || worth.get(b.id)! - worth.get(a.id)! || latestFirst(a, b))
+    if (best) return { questionId: best.id, concept: win.name, standing: standingOf(win.name) }
+  }
+
+  const names = new Map(syllabus.topics.flatMap(t => t.concepts.map(c => [c.name.toLowerCase(), c.name] as const)))
+  for (const q of questions.filter(x => servable(x) && missed(x)).sort(latestFirst)) {
+    const main = mainConceptLink(q)
+    const concept = [main ? linkKey(main) : '', ...conceptKeys(q)].map(k => names.get(k)).find(Boolean)
+    if (concept) return { questionId: q.id, concept, standing: standingOf(concept) }
   }
   return null
 }

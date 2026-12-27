@@ -6,6 +6,11 @@ import detailData from '@/data/communityMapDetail.json'
 import { homeCities, type PlaceLocation } from './places'
 import {
   angleBetween,
+  badgeWidth,
+  cardFit,
+  CARD_GAP,
+  cardSpot,
+  countBadges,
   countLine,
   MIN_SPAN,
   panView,
@@ -235,5 +240,43 @@ describe('flightBetween', () => {
     expect(flightMs(baltimore, { lng: 151, lat: -34, span: 4 })).toBe(2800)
     expect(isLongFlight(baltimore, london)).toBe(true)
     expect(isLongFlight(baltimore, dc)).toBe(false)
+  })
+})
+
+describe('countBadges', () => {
+  it('gives the busier of two close cities its badge, and the other a dot or nothing', () => {
+    const at = (x: number, count: number) => ({ x, y: 0, count })
+    expect(countBadges([at(0, 40), at(100, 3)], 22)).toEqual(['badge', 'badge'])
+    expect(countBadges([at(0, 40), at(18, 3)], 22)).toEqual(['badge', 'dot'])
+    expect(countBadges([at(0, 40), at(6, 3)], 22)).toEqual(['badge', 'hidden'])
+  })
+
+  it('keeps clear of what is drawn already', () => {
+    expect(countBadges([{ x: 0, y: 0, count: 5 }], 22, [{ x0: -12, x1: 12, y0: -12, y1: 12 }])).toEqual(['hidden'])
+  })
+
+  it('widens for a count of three digits', () => {
+    expect(badgeWidth(9, 22)).toBe(22)
+    expect(badgeWidth(99, 22)).toBe(22)
+    expect(badgeWidth(151, 22)).toBeGreaterThan(22)
+  })
+})
+
+describe('a card over the focused place', () => {
+  it('moves the map down on a phone so that the card clears the buttons and the badge clears the sheet', () => {
+    const fit = cardFit(390, 310, 106, 440)!
+    const y = 310 / 2 + fit.drop
+    expect(fit.width).toBe(366)
+    expect(y - CARD_GAP - fit.height).toBeGreaterThanOrEqual(106)
+    expect(y).toBeLessThanOrEqual(310 - 20)
+  })
+  it('is 16 by 9 where there is room, and leaves the map where it is', () => {
+    expect(cardFit(1000, 900, 16, 340)).toEqual({ width: 340, height: 191, drop: 0 })
+  })
+  it('is left out where nothing worth seeing would fit', () => {
+    expect(cardFit(390, 210, 106, 440)).toBeNull()
+  })
+  it('stays inside the map with its tail on the badge', () => {
+    expect(cardSpot({ width: 340, height: 191 }, 60, 400, 1000)).toEqual({ left: 12, top: 400 - CARD_GAP - 191, tail: 48 })
   })
 })

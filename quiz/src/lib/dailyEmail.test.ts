@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   deriveTodaysConcepts,
-  describePacing,
   localDateHour,
   formatHourLabel,
   planQuizPath,
@@ -71,18 +70,6 @@ describe('deriveTodaysConcepts', () => {
   })
 })
 
-describe('describePacing', () => {
-  it('maps every pacing status to a phrase and unknowns to empty', () => {
-    expect(describePacing('on_track')).toBe('On track')
-    expect(describePacing('ahead')).toBe('Ahead of schedule')
-    expect(describePacing('behind')).toBe('Behind schedule')
-    expect(describePacing('review_mode')).toBe('Every concept is at Level 3')
-    expect(describePacing('target_passed')).toContain('exam date')
-    expect(describePacing(undefined)).toBe('')
-    expect(describePacing('unknown')).toBe('')
-  })
-})
-
 describe('localDateHour', () => {
   // 2026-07-21T03:30:00Z — evening of the 20th in New York (UTC-4 in July)
   const now = new Date('2026-07-21T03:30:00Z')
@@ -135,7 +122,7 @@ describe('planQuizPath', () => {
   })
 
   it('is null with no bank or nothing to quiz', () => {
-    expect(planQuizPath('CAS-PCPA', ['Anything'])).toBeNull()
+    expect(planQuizPath('PAF', ['Anything'])).toBeNull()
     expect(planQuizPath('P', [])).toBeNull()
   })
 })

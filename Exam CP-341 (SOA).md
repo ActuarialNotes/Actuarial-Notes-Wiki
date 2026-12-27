@@ -5,13 +5,14 @@ syllabus:
   source_sha256: a00112b7e47d574941ad6c485d93062d39d06cc53e950bee0d762baef1d8dbcc
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
   content_hash: sha256:2aca5d3eb0e82cca2b1ff791c2cc0bcad3ad37bb779dbbbdd741a5c4ec112b13
   sources:
     - "SOA, Mar 2027/Jul 2027 syllabus PDF for CP-341, all pages, sha256:a00112b7e47d574941ad6c485d93062d39d06cc53e950bee0d762baef1d8dbcc — https://www.soa.org/globalassets/assets/files/edu/2026/cp-341/2026-2027-cp-341-syllabus.pdf"
+    - "SOA, CP 341 exam page, read 2026-12-23: links this syllabus PDF — https://www.soa.org/education/exam-req/fsa2025/cp-341/"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CP-341 (SOA).md

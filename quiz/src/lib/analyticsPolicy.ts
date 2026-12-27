@@ -123,6 +123,8 @@ const CONTENT_GROUPS: ReadonlyArray<readonly [prefix: string, group: string]> = 
   ['/', 'Quiz builder'],
   ['/quiz', 'Quiz'],
   ['/review', 'Quiz review'],
+  ['/practice/sprints', 'Sprints'],
+  ['/sprint', 'Sprints'],
   ['/games', 'Games'],
   ['/battle', 'Quiz Battle'],
   ['/craft', 'Concept Craft'],

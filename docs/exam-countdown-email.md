@@ -34,8 +34,9 @@ email, nearest first. Days are counted in UTC: most of these accounts have no st
 
 ## The email
 
-The subject names the exam and the days: "Exam FM is 52 days away" (`countdownSubject`). Each
-exam gets a card with its date and one button to `/dashboard?exam=<key>` (Today puts that exam in
+The subject names the exam and the days: "You have 52 days until Exam FM" (`countdownSubject`). It is
+drawn by the shared template (`docs/communications.md` §5; words in `exam-countdown-email/email.ts`).
+Each exam gets its date (in a card of its own when there are several) and one button to `/dashboard?exam=<key>` (Today puts that exam in
 focus, `pages/Dashboard.tsx`): **Open Today's Study Plan** for a Pro account, **Start today's
 session** otherwise. The footer says why it came and links to **Stop these emails**.
 

@@ -8,7 +8,7 @@
 // tables and stays out of the pages' first chunk.
 
 import type { ReactNode } from 'react'
-import { Plus } from 'lucide-react'
+import { LayoutGrid, Plus } from 'lucide-react'
 import { LogoTile } from '@/components/LogoTile'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { cn } from '@/lib/utils'
@@ -62,17 +62,29 @@ export function ExamScopeSwitch({
   )
 }
 
-/** The one row a reader with no exams sees: Add an exam, opening the switcher on it. */
-export function AddExamPanel({ testId = 'add-exam-row' }: { testId?: string }) {
+/**
+ * What a reader with no exams sees: Add an exam, opening the switcher on it,
+ * and with `browseTo` a card beside it to every exam (`?exams=all`), opened
+ * without adding one.
+ */
+export function AddExamPanel({ testId = 'add-exam-row', browseTo }: { testId?: string; browseTo?: string }) {
   const openAddExam = useExamSwitcher(s => s.openAdd)
   return (
-    <ListPanel>
+    <ListPanel columns={browseTo ? 2 : 1}>
       <ListRow
         onClick={() => openAddExam()}
         data-testid={testId}
         leading={<LogoTile size="lg" className="border border-dashed border-foreground"><Plus className="h-6 w-6" /></LogoTile>}
         title="Add an exam"
       />
+      {browseTo && (
+        <ListRow
+          to={browseTo}
+          data-testid="browse-all-exams"
+          leading={<LogoTile size="lg" className="border border-foreground"><LayoutGrid className="h-6 w-6" /></LogoTile>}
+          title="Browse all exams"
+        />
+      )}
     </ListPanel>
   )
 }

@@ -42,7 +42,7 @@ STATUS_LABELS = {
 }
 
 
-OFF_SYLLABUS_RE = re.compile(r"^off_syllabus:\s*true\s*$", re.M)
+OFF_SYLLABUS_RE = re.compile(r"^(?:off_syllabus|no_solution):\s*true\s*$", re.M)
 
 
 def area_for(rel: str) -> str:
@@ -72,7 +72,8 @@ def build() -> str:
     stale: list[str] = []
     recently_verified: list[tuple[str, str, int]] = []
     # Per bank: (served | off_syllabus) → status counts. A served question is one the
-    # quiz can draw; `off_syllabus: true` keeps a question for the record, out of draws.
+    # quiz can draw; `off_syllabus: true` (kept for the record) and `no_solution: true` (no answer yet)
+    # keep a question out of draws.
     banks: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
 
     files = list(V.iter_content_files())

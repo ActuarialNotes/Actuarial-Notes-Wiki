@@ -1,13 +1,12 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Copy, MoreHorizontal, Pencil, Plus, Search, Trash2 } from 'lucide-react'
-import { useWorkflows } from '@/hooks/useWorkflows'
+import { useWorkflows, workflowPath } from '@/hooks/useWorkflows'
 import { useBack } from '@/hooks/useBack'
 import { HeaderBack } from '@/components/nav/Places'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { TEMPLATES, fromTemplate, type Workflow, type WorkflowTemplate } from '@/lib/workflow'
 import { editedLabel, libraryWorkflows, workflowThumbnail } from '@/lib/workflowLibrary'
-import { KIND_TINT } from './kindTint'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { GROUND, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
@@ -18,7 +17,7 @@ const SEARCH_FROM = 8
 /**
  * **The Workflows library** (`/workflows`, docs/workflows.md) — where
  * Workflows opens. **New workflow** and the templates come first, then every
- * workflow the reader has built as a card: a drawing of its board
+ * workflow the reader has built as a card: its steps by name
  * (`workflowThumbnail`), its title, its size and when it was last edited,
  * newest first, with a ⋯ menu to rename, duplicate or delete it. A workflow
  * saves itself as it changes, so there is no Save: one with a step is in the
@@ -36,10 +35,10 @@ export function WorkflowLibrary() {
   const back = useBack({ to: '/apply', label: 'Apply' })
 
   // A workflow left empty is a New that was never used: let it go. Done on
-  // arriving here (not on leaving a board), so a board is never pulled out
+  // arriving here (not on leaving a workflow), so one is never pulled out
   // from under the reader.
   useEffect(() => {
-    for (const w of useWorkflows.getState().workflows) if (w.nodes.length === 0) remove(w.id)
+    for (const w of useWorkflows.getState().workflows) if (w.steps.length === 0) remove(w.id)
   }, [remove])
 
   const all = useMemo(() => libraryWorkflows(workflows), [workflows])
@@ -48,7 +47,7 @@ export function WorkflowLibrary() {
   const start = (template?: WorkflowTemplate) => {
     const id = create(template)
     if (template) play('collect')
-    navigate(`/workflows/${id}`)
+    navigate(workflowPath(id, template))
   }
 
   return (
@@ -73,7 +72,7 @@ export function WorkflowLibrary() {
           )}
         </header>
 
-        {/* Start: a blank board, or one of the templates. */}
+        {/* Start: a blank workflow, or one of the templates. */}
         <section className="space-y-3" aria-labelledby="workflows-start">
           <h2 id="workflows-start" className="px-1 text-[15px] font-bold text-foreground">Start a workflow</h2>
           <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
@@ -115,43 +114,23 @@ export function WorkflowLibrary() {
   )
 }
 
-/** A board drawn small, on the board's own dark canvas. */
+/** A workflow drawn small: its steps by name, numbered in the order they run. */
 function Thumbnail({ workflow, className }: { workflow: Workflow; className?: string }) {
-  const thumb = useMemo(() => workflowThumbnail(workflow), [workflow])
-  const dots = `wf-dots-${useId().replace(/:/g, '')}`
+  const { names, more } = useMemo(() => workflowThumbnail(workflow), [workflow])
   return (
-    <div className={cn('dark overflow-hidden rounded-xl bg-ground', className)} style={{ colorScheme: 'dark' }} aria-hidden>
-      <svg viewBox={`0 0 ${thumb.width} ${thumb.height}`} className="block h-full w-full">
-        <defs>
-          <pattern id={dots} width="12" height="12" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.8" fill="hsl(var(--muted-foreground) / 0.25)" />
-          </pattern>
-        </defs>
-        <rect width={thumb.width} height={thumb.height} fill={`url(#${dots})`} />
-        {thumb.lines.map((l, i) => {
-          const mid = (l.x1 + l.x2) / 2
-          return (
-            <path
-              key={i}
-              d={`M${l.x1} ${l.y1} C${mid} ${l.y1} ${mid} ${l.y2} ${l.x2} ${l.y2}`}
-              fill="none"
-              stroke="hsl(var(--foreground) / 0.6)"
-              strokeWidth={1.25}
-            />
-          )
-        })}
-        {thumb.cards.map(c => (
-          <g key={c.id}>
-            <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={Math.min(4, c.h / 4)} fill="hsl(var(--ground))" stroke="hsl(var(--border))" strokeWidth={0.75} />
-            <rect x={c.x} y={c.y} width={Math.max(1.5, c.w * 0.04)} height={c.h} rx={1} fill={KIND_TINT[c.kind]} />
-          </g>
-        ))}
-      </svg>
+    <div className={cn('rounded-xl border border-border px-3 py-2.5 text-[13px] leading-[1.45]', className)} data-testid="workflow-thumbnail" aria-hidden>
+      {names.map((name, i) => (
+        <span key={i} className="flex gap-2">
+          <span className="w-3.5 shrink-0 text-right font-semibold tabular-nums">{i + 1}</span>
+          <span className="min-w-0 flex-1 truncate">{name}</span>
+        </span>
+      ))}
+      {more > 0 && <span className="block pl-[1.375rem]">and {more} more</span>}
     </div>
   )
 }
 
-/** A template to start from: its board, its title and what it is for. */
+/** A template to start from: its steps, its title and what it is for. */
 function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onStart: () => void }) {
   const preview = useMemo(() => fromTemplate(template, template.id, 0), [template])
   return (
@@ -162,7 +141,7 @@ function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onSta
       data-testid="workflow-template"
       data-template={template.id}
     >
-      <Thumbnail workflow={preview} className="aspect-[16/9] w-full" />
+      <Thumbnail workflow={preview} className="min-h-[9.5rem] w-full" />
       <span className="px-1 pb-1">
         <span className="block truncate text-[15px] font-semibold">{template.title}</span>
         <span className="line-clamp-2 text-[13px] text-foreground">{template.goal}</span>
@@ -177,7 +156,7 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [renaming, setRenaming] = useState(false)
   const [name, setName] = useState(workflow.title)
-  const steps = workflow.nodes.length
+  const steps = workflow.steps.length
 
   const commitName = () => {
     rename(workflow.id, name)
@@ -188,7 +167,7 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
   return (
     <div className={cn(OUTLINE_TILE, 'relative p-2')} data-testid="workflow-card" data-workflow={workflow.id}>
       <Link to={`/workflows/${workflow.id}`} className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
-        <Thumbnail workflow={workflow} className="aspect-[16/9] w-full" />
+        <Thumbnail workflow={workflow} className="min-h-[9.5rem] w-full" />
       </Link>
       <div className="flex items-start gap-2 px-1 pb-0.5 pt-2">
         <div className="min-w-0 flex-1">

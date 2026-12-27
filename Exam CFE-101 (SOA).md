@@ -5,13 +5,13 @@ syllabus:
   source_sha256: a0ad67196006f8749a8a104bb785cf7e3fc7a53d781e0325c0de40315d0d5f84
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a7d4fc703d0ffeb87d84f302dc5fd62374dbff007575cc7a954c9e7e66b845af
+  content_hash: sha256:4767b08f65da2b079f5ab08910a99627b460227b6c4758612b7954c8a4ffc40c
   sources:
-    - "SOA, Nov 2026/Mar 2027/Jul 2027 syllabus PDF for CFE-101, all pages, sha256:a0ad67196006f8749a8a104bb785cf7e3fc7a53d781e0325c0de40315d0d5f84 — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-101/2026-11-cfe-101-syllabus.pdf"
+    - "SOA CFE 101 syllabus, Nov 2026/Mar 2027/Jul 2027, learning outcomes and readings, sha256:a0ad67196006f8749a8a104bb785cf7e3fc7a53d781e0325c0de40315d0d5f84 — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-101/2026-11-cfe-101-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CFE-101 (SOA).md
@@ -86,12 +86,13 @@ verification:
 > **2. Risk Assessment**
 >
 > 1. Determine the implication of risks on the [[Balance Sheet|balance sheet]] and [[Income Statement|income statement]]
-> 2. Describe the properties and limitations of common [[Risk Measure|risk measures]] (e.g., [[Value at Risk|VaR]] and [[Tail Value at Risk|TVaR]])
+> 2. Describe the properties and limitations of common [[Risk Measure|risk measures]] (e.g., [[Risk Measure|VaR]] and [[Risk Measure|TVaR]])
 > 3. Demonstrate [[Risk Diversification|risk aggregation]] techniques that illustrate the concept of [[Risk Diversification|risk diversification]]
 > 4. Demonstrate the use of [[Scenario Analysis|scenario analysis]] and [[Stress Testing|stress testing]] in the measurement of risks
 > 5. Demonstrate the use of techniques to assess [[Concentration Risk|risk accumulations]] and [[Compounding Risk|compounding risks]]
 > 6. Demonstrate an understanding of [[Model Risk|model risk]]
 > 7. Propose an appropriate modelling technique that meets organizational needs to analyze risks
+>    - *Key concepts:* [[Risk Modeling]]
 > 8. Analyze risks that are not easily quantifiable, such as [[Operational Risk|operational]], [[Environmental Risk|environmental]] and [[Contagion Risk|contagion-related risks]]
 >
 > **Readings:**
@@ -137,7 +138,7 @@ verification:
 >
 > **2. Responding to Risks**
 >
-> 1. Demonstrate application of the following [[Risk Response|responses to risk]], including consideration of their costs and benefits: avoidance, acceptance, reduction without transfer, and [[Risk Transfer|transfer to a third party]]
+> 1. Demonstrate application of the following [[Risk Treatment|responses to risk]], including consideration of their costs and benefits: avoidance, acceptance, reduction without transfer, and [[Risk Transfer|transfer to a third party]]
 > 2. Demonstrate the use of [[Internal Control|controls]] in an organizational process
 > 3. Demonstrate how [[Derivative Instrument|derivatives]] or similar methods may be used to manage or reduce risk
 > 4. Demonstrate how [[Reinsurance|reinsurance]] or similar methods may be used to manage or reduce risk
@@ -147,10 +148,10 @@ verification:
 > **3. Risk Capital**
 >
 > 1. Explain how to develop a [[Economic Capital Model|capital model]] for a hypothetical organization
-> 2. Demonstrate a conceptual understanding of economic measures of value and [[Regulatory Capital|capital requirements]] (e.g., [[Economic Value Added|EVA]], [[Embedded Value|embedded value]], [[Economic Capital|economic capital]], regulatory measures, and accounting measures) and their uses in decision-making processes
-> 3. Apply [[Risk Measure|risk measures]] (such as [[Value at Risk|VaR]] and [[Tail Value at Risk|TVaR]]) and demonstrate how to use them in value and [[Economic Capital|capital assessment]]
+> 2. Demonstrate a conceptual understanding of economic measures of value and [[Regulatory Capital|capital requirements]] (e.g., [[Economic Value|EVA]], [[Embedded Value|embedded value]], [[Economic Capital|economic capital]], regulatory measures, and accounting measures) and their uses in decision-making processes
+> 3. Apply [[Risk Measure|risk measures]] (such as [[Risk Measure|VaR]] and [[Risk Measure|TVaR]]) and demonstrate how to use them in value and [[Economic Capital|capital assessment]]
 > 4. Demonstrate the use of techniques to allocate risk once aggregated
->    - *Key concepts:* [[Capital Allocation]]
+>    - *Key concepts:* [[Risk Capital|Capital Allocation]]
 > 5. Propose techniques of attributing the “cost” of risk/capital strategies to [[Business Unit|business units]] in order to [[Risk-Adjusted Performance|gauge performance]] (e.g. returns on [[Risk Capital|marginal capital]])
 >
 > **Readings:**

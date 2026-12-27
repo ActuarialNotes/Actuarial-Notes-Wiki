@@ -501,6 +501,7 @@ export const ATTEMPT_DOT_LABEL: Record<AnswerState | 'untried', string> = {
   incorrect: 'Answered incorrectly',
   partial: 'Answered both correctly and incorrectly',
   unanswered: 'Not attempted',
+  ungraded: 'No answer yet',
   untried: 'Not attempted',
 }
 
@@ -510,7 +511,7 @@ const DIFFICULTY_WORD: Record<string, string> = { easy: 'Easy', medium: 'Medium'
 export function questionMetaLine(result: QuestionResult): string {
   const { question, otherExam } = result
   const concept = question.wiki_link.length > 0 ? conceptLabel(question.wiki_link[0]!) : question.topic
-  return [concept, DIFFICULTY_WORD[question.difficulty] ?? '', otherExam ?? ''].filter(Boolean).join(' · ')
+  return [concept, DIFFICULTY_WORD[question.difficulty] ?? '', question.no_solution ? 'No answer yet' : '', otherExam ?? ''].filter(Boolean).join(' · ')
 }
 
 /** The exam a concept row's logo names: its progress key and its label, or null for a concept on no syllabus. */
@@ -548,6 +549,16 @@ export function practiceCount(chosen: number | null, found: number): number {
 }
 
 /**
+ * The results a practice draws from: the ones with an answer, since nobody can
+ * mark the rest. A list with none that has one (a paper published without
+ * solutions) is drawn from whole.
+ */
+export function drawable(results: readonly QuestionResult[]): readonly QuestionResult[] {
+  const answered = results.filter(r => !r.question.no_solution)
+  return answered.length > 0 ? answered : results
+}
+
+/**
  * `count` of the results, drawn at random, for a practice of so many: each
  * question equally likely, none twice. The quiz shuffles a pinned list, so
  * the order here does not matter.
@@ -557,7 +568,7 @@ export function drawIds(
   count: number,
   random: () => number = Math.random,
 ): string[] {
-  const ids = results.map(r => r.question.id)
+  const ids = drawable(results).map(r => r.question.id)
   const n = Math.max(0, Math.min(count, ids.length, PRACTICE_LIMIT))
   // A partial Fisher-Yates: the first n places are the draw.
   for (let i = 0; i < n; i++) {

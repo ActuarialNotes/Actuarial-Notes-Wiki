@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url'
 import { parseQuestion } from './questionParser'
 import {
   cellAddress, cellAt, clampDockWidth, columnWidths, clampWindowRect, defaultWindowRect, formatStat, formulaFunctions,
-  gridStarts, insertAtCaret, markdownTables, offListCells, offListFunctions, parseCell, partWantsSheet, phoneRowCount,
+  gridStarts, insertAtCaret, markdownTables, offListCells, offListFunctions, parseCell, partWantsSheet, phoneRowCount, plainText,
   questionMarkdown, questionWorkbook, rowHeights, selectionStats, shownValue, wrappedLines,
 } from './questionSheet'
 import type { RichCell } from './project/sheetFile'
@@ -63,9 +63,41 @@ describe('parseCell', () => {
   it('leaves words, labels and math as text', () => {
     expect(parseCell('12 Months').value).toBe('12 Months')
     expect(parseCell('**Total**').value).toBe('Total')
-    expect(parseCell('$\\alpha$').value).toBe('$\\alpha$')
+    expect(parseCell('$\\alpha$').value).toBe('α')
     expect(parseCell('').value).toBe('')
     expect(parseCell('(5').value).toBe('(5')
+  })
+})
+
+describe('math in a cell', () => {
+  it('is read out as the symbols it draws', () => {
+    expect(plainText('$\\bar{a}_x^{00}$')).toBe('āₓ⁰⁰')
+    expect(plainText('$\\bar{A}_x^{01}$')).toBe('Āₓ⁰¹')
+    expect(plainText('${}_{10}p_x^{00}$')).toBe('₁₀pₓ⁰⁰')
+    expect(plainText('$\\ddot{a}_x^{(12)01}$')).toBe('äₓ⁽¹²⁾⁰¹')
+    expect(plainText('$l_x^{(\\tau)}$')).toBe('lₓ^(τ)')
+    expect(plainText('**$\\chi^2$ Statistic**')).toBe('χ² Statistic')
+    expect(plainText('$X \\leq \\$100{,}000$')).toBe('X ≤ $100,000')
+    expect(plainText('${}_{0.5}p_x^{02}$')).toBe('₀.₅pₓ⁰²')
+    expect(plainText('$\\tfrac{10}{121}\\theta^2$')).toBe('(10/121)θ²')
+    expect(plainText('$65\\frac{1}{12}$')).toBe('65 1/12')
+    expect(plainText('$F^*(x)$')).toBe('F^*(x)')
+  })
+
+  it('leaves amounts of money alone', () => {
+    for (const text of ['Reported Loss ($000) Capped at $100,000 as of (months)', '$1,000 < X <= $4,000', '$3 million excess $0 layer', 'Paid ($) and Reported ($)']) {
+      expect(plainText(text)).toBe(text)
+    }
+    expect(plainText('\\$525,626 and \\$152,860')).toBe('$525,626 and $152,860')
+  })
+
+  it('keeps an annuity’s closing bar inside its cell', () => {
+    const [table] = markdownTables('| a | b |\n|---|---|\n| $\\bar{a}_{x:\\overline{10}|}^{00} = 4.49$ | 2 |')
+    expect(table.rows[0].map(c => parseCell(c).shown)).toEqual(['ā_(x:10|)⁰⁰ = 4.49', '2'])
+  })
+
+  it('keeps the trailing zero of a printed figure', () => {
+    expect(parseCell('6.5690')).toEqual({ value: 6.569, shown: '6.5690', format: '0.0000' })
   })
 })
 
@@ -263,9 +295,9 @@ describe('where the pane sits', () => {
 
 // The bank is the fixture: every question on an exam sat with a spreadsheet
 // lays its tables out without losing one.
-describe('the CAS banks', () => {
+describe('the banks', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../questions')
-  const banks = ['exam-5', 'exam-6c', 'exam-7', 'exam-8', 'exam-9', 'exam-mas-i', 'exam-mas-ii']
+  const banks = ['exam-5', 'exam-6c', 'exam-7', 'exam-8', 'exam-9', 'exam-mas-i', 'exam-mas-ii', 'exam-altam', 'exam-astam']
 
   it('turns every table into rows of the sheet', () => {
     let tables = 0
@@ -278,6 +310,8 @@ describe('the CAS banks', () => {
         const rows = questionWorkbook(md).sheets[0].rows
         const expected = found.reduce((n, t) => n + (t.caption ? 1 : 0) + 1 + t.rows.length, 0) + Math.max(0, found.length - 1)
         expect(rows.length, file).toBe(expected)
+        // No cell shows TeX source.
+        for (const cell of rows.flat()) expect(shownValue(cell), file).not.toMatch(/\\[a-zA-Z]|[_^]\{/)
         tables += found.length
       }
     }

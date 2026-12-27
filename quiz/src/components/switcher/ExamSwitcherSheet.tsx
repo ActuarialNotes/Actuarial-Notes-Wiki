@@ -166,6 +166,7 @@ export default function ExamSwitcherSheet() {
           mode="edit"
           current={targetDates[exam.key] ?? null}
           error={error}
+          later={{ label: 'Set exam date later', onLater: close }}
           onBack={() => { setError(null); setView({ kind: 'list' }) }}
           onClose={close}
           onConfirm={async date => {

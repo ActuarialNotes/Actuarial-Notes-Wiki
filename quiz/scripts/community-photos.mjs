@@ -28,7 +28,7 @@ const ROOT = resolve(HERE, '..')
 const OUT_DIR = join(ROOT, 'public/community-photos')
 const OUT_JSON = join(ROOT, 'src/data/communityPhotos.json')
 const CACHE = join(tmpdir(), 'community-photos-cache.json')
-const UA = { 'User-Agent': 'ActuarialNotesCommunityPhotos/1.0 (https://actuarialnotes.com; static photo credits)' }
+export const UA = { 'User-Agent': 'ActuarialNotesCommunityPhotos/1.0 (https://actuarialnotes.com; static photo credits)' }
 
 /** An event's venue, as the catalogue spells it → the venue's Wikipedia article. */
 const VENUES = {
@@ -101,9 +101,9 @@ const ARTIST = {
 }
 
 /** Licences a photo may carry, as Commons' LicenseShortName spells them. */
-const FREE = /^(CC BY(-SA)? \d(\.\d)?( [a-z]{2,})?|CC0|Public domain|PD.*)$/i
+export const FREE = /^(CC BY(-SA)? \d(\.\d)?( [a-z]{2,})?|CC0|Public domain|PD.*)$/i
 
-const sleep = ms => new Promise(r => setTimeout(r, ms))
+export const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 async function api(host, params) {
   const url = `https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', ...params })
@@ -118,9 +118,9 @@ async function api(host, params) {
 
 const plain = html => (html ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim()
 
-const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-async function lookup(articles) {
+export async function lookup(articles) {
   // Article → its lead image's file name.
   const leads = {}
   for (let i = 0; i < articles.length; i += 40) {
@@ -217,4 +217,5 @@ async function main() {
   for (const s of skipped) console.log(`  skipped ${s}`)
 }
 
-main().catch(e => { console.error(e); process.exit(1) })
+// Run, not imported (scripts/job-city-photos.mjs reuses the lookup).
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exit(1) })

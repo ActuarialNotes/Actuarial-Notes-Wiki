@@ -255,7 +255,7 @@ const GENERIC_CHECKS: CheckSpec[] = [
   },
 ]
 
-const CASE_CHECKS: Record<CaseId, CheckSpec[]> = {
+const CASE_CHECKS: Partial<Record<CaseId, CheckSpec[]>> = {
   'bop-frequency': [
     { id: 'industry-grouping', domain: 'A', label: 'Groups industry to a credible level', missing: 'No sign that NAICS codes were grouped. Fitting six-digit codes is named in the post-project summary as too thin for a GLM.', test: t => /\b(sector|two-digit|2-digit|group(ed|ing)?)\b/i.test(t) && /naics|industry/i.test(t) },
     { id: 'offset', domain: 'B', label: 'Mentions exposure or an offset', missing: 'No mention of exposure or an offset. Frequency per policy year needs ln(exposure) as an offset (or exposure as a weight on the rate).', test: t => /offset|exposure/i.test(t) },
@@ -278,7 +278,7 @@ const CASE_CHECKS: Record<CaseId, CheckSpec[]> = {
 export function reviewReport(caseId: CaseId, body: string, appendices: Appendix[]): ReportCheck[] {
   const text = markdownToPlainText(body)
   const captions = appendices.map(a => a.caption).join(' ')
-  return [...GENERIC_CHECKS, ...CASE_CHECKS[caseId]].map(spec => ({
+  return [...GENERIC_CHECKS, ...(CASE_CHECKS[caseId] ?? [])].map(spec => ({
     id: spec.id,
     domain: spec.domain,
     label: spec.label,

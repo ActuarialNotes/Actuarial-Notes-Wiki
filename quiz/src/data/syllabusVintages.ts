@@ -67,7 +67,15 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   // kept its task codes; "IBC IFRS 17 - Metrics Discussion" is how the Fall 2026
   // domain list (p.6) prints the new IBC reading the table calls "IBC IFRS 17
   // Metrics Discussion" — one reading, not a rename.
+  // Spring 2027 kept the reading list; CAS put it at the Fall 2026 address.
   'Exam 6C': [
+    {
+      label: 'Spring 2027',
+      source: {
+        url: 'https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf',
+        title: 'Exam 6C Content Outline, Spring 2027 (Exam_6C_ CO_2027_S v01 2026_12_3)',
+      },
+    },
     {
       label: 'Fall 2026',
       source: {
@@ -87,7 +95,16 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   ],
   // Six readings in all three editions, cited identically. Fall 2026 added a
   // task (A18) and corrected Friedland's task range, which changes no reading.
+  // Spring 2027 regrouped the tasks into weighted subdomains; same six readings.
+  // CAS put it at the Fall 2026 address.
   'Exam 5': [
+    {
+      label: 'Spring 2027',
+      source: {
+        url: 'https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf',
+        title: 'Exam 5 Content Outline, April/May 2027 (v.1, December 1, 2026)',
+      },
+    },
     {
       label: 'Fall 2026',
       source: {
@@ -113,7 +130,16 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   // Fifteen readings in all three. Fall 2026 changed four citations — Meyers's
   // 2nd edition (Monograph #8 for #1), Taylor & McGuire's Chapters 1-6 for
   // 1-3, two errata notes — and recoded the tasks, but added and dropped nothing.
+  // Spring 2027 added subdomain weights and examples; same fifteen readings.
+  // CAS put it at the Fall 2026 address.
   'Exam 7': [
+    {
+      label: 'Spring 2027',
+      source: {
+        url: 'https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf',
+        title: 'Exam 7 Content Outline, April/May 2027 (v.1, December 1, 2026)',
+      },
+    },
     {
       label: 'Fall 2026',
       source: {
@@ -143,7 +169,16 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   // Fall 2024 outline says its list "is still being finalized", so ASOP 25 may
   // have joined in a late revision of it that hasn't been found; Holmes &
   // Casotto (Monograph #13, November 2024) postdates that sitting either way.
+  // Spring 2027 recoded five readings to more tasks; same twelve readings. CAS
+  // put it at the Fall 2026 address.
   'Exam 8': [
+    {
+      label: 'Spring 2027',
+      source: {
+        url: 'https://www.casact.org/sites/default/files/2026-03/Exam_8_CO_2026_Fall.pdf',
+        title: 'Exam 8 Content Outline, Spring 2027 (Exam_8_CO_2027_S v01 2026_10_27)',
+      },
+    },
     {
       label: 'Fall 2026',
       source: {
@@ -178,7 +213,16 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   ],
   // Nine readings in both; Fall 2026 only turned Cummins Capital's erratum
   // into a study note.
+  // Spring 2027 added examples to the tasks; same nine readings. CAS put it at
+  // the Fall 2026 address.
   'Exam 9': [
+    {
+      label: 'Spring 2027',
+      source: {
+        url: 'https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf',
+        title: 'Exam 9 Content Outline, April/May 2027 (v.1, December 1, 2026)',
+      },
+    },
     {
       label: 'Fall 2026',
       source: {
@@ -263,6 +307,13 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   // in May 2026, which changes no reading).
   'Exam P-1': [
     {
+      label: 'March 2027',
+      source: {
+        url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-03-exam-p-syllabus.pdf',
+        title: 'Probability Exam syllabus, March 2027',
+      },
+    },
+    {
       label: 'January 2027',
       source: {
         url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf',
@@ -290,6 +341,13 @@ export const SYLLABUS_VINTAGES: Readonly<Record<string, readonly SyllabusEdition
   // Francis & Ruckman and Chan & Tse moved up an edition along the way, which
   // changes no reading.
   'Exam FM-2': [
+    {
+      label: 'February 2027',
+      source: {
+        url: 'https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-02-exam-fm-syllabus.pdf',
+        title: 'Financial Mathematics Exam syllabus, February 2027',
+      },
+    },
     {
       label: 'December 2026',
       source: {

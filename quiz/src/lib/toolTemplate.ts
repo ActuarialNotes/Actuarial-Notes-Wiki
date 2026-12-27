@@ -3,7 +3,8 @@
 // value came from, how a grid numbers its columns, and the keypad the edit
 // sheet types with. Pure; `components/tools/ToolTemplate.tsx` draws it.
 
-import { TOOLS, formatValue, runTool, toolById, type ChoiceField, type DateField, type NumberField, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { TOOLS, formatValue, readNumber, runTool, toolById, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { fromDisplay } from './tools/format'
 
 /**
  * The tile a template tool leads its answer card with, where it isn't the
@@ -21,6 +22,34 @@ export function tilesInOrder<T extends { symbol: string }>(toolId: string, tiles
   return k <= 0 ? [...tiles] : [tiles[k], ...tiles.slice(0, k), ...tiles.slice(k + 1)]
 }
 
+/**
+ * What a tool can solve for, read off its spec (docs/tool-template-v4.md): the
+ * choice named by `solveFor`, and for each input the option that makes it the
+ * answer (the option under which the input is no longer drawn). The page
+ * offers "Solve for this instead" on that input's row. An option no input
+ * stands for (a loan's balance) is `loose`, and is offered as a row of its own.
+ */
+export interface SolveChoices {
+  key: string
+  fallback: string
+  /** Input key → the option that solves for it. */
+  byField: Record<string, string>
+  loose: { value: string; label: string }[]
+}
+
+export function solveChoices(spec: ToolSpec): SolveChoices | null {
+  const field = spec.solveFor ? spec.fields.find(f => f.key === spec.solveFor) : undefined
+  if (!field || field.kind !== 'choice') return null
+  const byField: Record<string, string> = {}
+  const loose: SolveChoices['loose'] = []
+  for (const o of field.options) {
+    const hidden = spec.fields.find(f => f.showWhen?.field === field.key && !f.showWhen.in.includes(o.value))
+    if (hidden) byField[hidden.key] = o.value
+    else loose.push({ value: o.value, label: o.label })
+  }
+  return { key: field.key, fallback: field.default, byField, loose }
+}
+
 export type ScalarField = NumberField | ChoiceField | DateField
 
 export const isScalar = (f: ToolField): f is ScalarField => f.kind === 'number' || f.kind === 'choice' || f.kind === 'date'
@@ -30,7 +59,7 @@ export const isScalar = (f: ToolField): f is ScalarField => f.kind === 'number' 
  * template, docs/tool-template-v3.md §2.3): the **choices** first, since a
  * choice can change which other inputs exist, then the numbers and dates in
  * the order the formula takes them (the spec's). Judgments stay among them,
- * marked ◆, so the card doesn't re-lay itself when a choice adds an input.
+ * so the card doesn't re-lay itself when a choice adds an input.
  */
 export function inputGroups(fields: readonly ScalarField[]): { choices: ScalarField[]; inputs: ScalarField[] } {
   return {
@@ -142,6 +171,63 @@ export function columnSource(
  * a judgment keeps its ◆ whatever its source.
  */
 export const ownChip = (source: ValueSource) => source.kind !== 'default'
+
+/** What an input holds, as a step marks it: where its value came from, or `missing` when there is none. */
+export type InputStatus = ValueSource['kind'] | 'missing'
+
+/** Is a cell the tool needs in this column blank? */
+export function columnMissing(column: TableColumn, rows: unknown): boolean {
+  return column.kind === 'number' && !column.optional && Array.isArray(rows) && rows.some(r => r?.[column.key] == null || r[column.key] === '')
+}
+
+/** Whether a card's draft has a blank where the tool needs a number: emptied, rather than half typed. */
+export function hasBlank(spec: ToolSpec, draft: Readonly<Record<string, unknown>>): boolean {
+  return spec.fields.some(f => {
+    const value = draft[f.key]
+    if (f.kind === 'table') return f.columns.some(c => columnMissing(c, value))
+    return (f.kind === 'number' || f.kind === 'date') && f.key in draft && (value == null || value === '')
+  })
+}
+
+/** Names as a sentence lists them: "a", "a and b", "a, b and c". */
+export function listed(names: readonly string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+/** An input's name on screen: its field's, or for `field.column` that column's (a method's Latest). */
+export function inputLabel(spec: Pick<ToolSpec, 'fields'>, key: string): string {
+  const [field, column] = key.split('.')
+  const f = spec.fields.find(x => x.key === field)
+  if (column && f?.kind === 'table') return f.columns.find(c => c.key === column)?.label ?? key
+  return f?.label ?? key
+}
+
+/**
+ * Whether an input still at the tool's own value is worth saying so of: a
+ * number, a date or a triangle is. A choice left as the tool set it isn't
+ * (docs/workflows-redesign.md, W5), and neither is a table's first column,
+ * which names its rows, a column of words, or an optional column nobody filled.
+ */
+export function marksDefault(field: ToolField, column?: string): boolean {
+  if (field.kind === 'choice') return false
+  if (field.kind !== 'table') return true
+  const k = field.columns.findIndex(c => c.key === column)
+  const c = field.columns[k]
+  return k > 0 && c.kind === 'number' && !(c.optional && field.default.every(r => r[c.key] == null))
+}
+
+/**
+ * A number field's text read as it is typed into its box: `5` and `5%` are
+ * both five percent in a percent field, and arithmetic is worked out. Null
+ * while it isn't a number.
+ */
+export function readTyped(text: string, unit: NumberUnit): number | null {
+  if (unit !== 'percent') return readNumber(text, false)
+  const bare = text.trim().replace(/%$/, '')
+  if (bare.includes('%')) return readNumber(text, true)
+  const n = readNumber(bare, false)
+  return n === null ? null : fromDisplay(n, unit)
+}
 
 /** A column's values, as the origin a fill records. */
 export const columnValues = (rows: readonly Record<string, unknown>[], key: string) => rows.map(r => r[key])
@@ -390,4 +476,17 @@ export function keypadValue(text: string): number | null {
   if (!/^-?\d+(\.\d*)?$/.test(text)) return null
   const n = Number(text)
   return Number.isFinite(n) ? n : null
+}
+
+/**
+ * Whether a breadcrumb step leads to the page the reader just left, so the
+ * step can be the browser's Back (scroll and history intact) rather than a new
+ * entry. Same path, and the same practice area: `/tools?area=finance` is not
+ * the whole catalogue, nor the whole catalogue an area of it.
+ */
+export function isCrumbPage(left: string, to: string): boolean {
+  const a = new URL(left, 'https://x.invalid')
+  const b = new URL(to, 'https://x.invalid')
+  const path = (u: URL) => u.pathname.replace(/\/+$/, '') || '/'
+  return path(a) === path(b) && a.searchParams.get('area') === b.searchParams.get('area')
 }

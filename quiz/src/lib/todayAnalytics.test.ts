@@ -3,7 +3,6 @@ import {
   accuracyColumns, bucketTallies, marksBars, paceLine, paceReadout, scaleColumns, spanFromStored,
   tileColumns, totalMarksLost,
   chartDayLabel,
-  winHeadline,
 } from './todayAnalytics'
 import type { AccuracyDay, Tally } from './accuracyTrend'
 import type { PacingResult, SectionLeak } from './performanceAnalytics'
@@ -148,13 +147,5 @@ describe('chartDayLabel', () => {
   it('names today, and the weekday otherwise', () => {
     expect(chartDayLabel('2026-11-29', '2026-11-29')).toBe('Today')
     expect(chartDayLabel('2026-11-24', '2026-11-29')).toBe('Tue')
-  })
-})
-
-describe('winHeadline', () => {
-  it('rounds the marks, and says less than a mark under one', () => {
-    expect(winHeadline('Loss Trend', 6.3)).toBe('Loss Trend is costing you about 6 marks out of 100.')
-    expect(winHeadline('Loss Trend', 1.2)).toBe('Loss Trend is costing you about 1 mark out of 100.')
-    expect(winHeadline('Loss Trend', 0.4)).toBe('Loss Trend is costing you less than a mark out of 100.')
   })
 })

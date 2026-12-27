@@ -131,7 +131,7 @@ results' "Levelled up" rows and (later) `ConceptTile`. Green now means "correct"
 | R16 | **The quiz card's settings are icons with their current value beside them** (topics, difficulty, timer, when answers show) | §7a. The icons alone were hard to read on a phone; the words alone were rejected |
 | R17 | **Flashcards is a row inside Practice**, not a place of its own | Confirms `docs/design-review.md` §5.2 |
 | R18 | **One search**, opened from Practice, covering concepts, resources and questions | §7a.4 |
-| R19 | **Apply opens on three entries, in this order: Projects, Tools, Workflows.** Each is tapped into; Apply does not open on the tools list | §7c |
+| R19 | **Apply opens on three entries, in this order: Projects, Workflows, Tools.** (Reordered 2026-12-19, the order work is done in; a cohort's team project is a row inside the Projects card.) Each is tapped into; Apply does not open on the tools list | §7c |
 | R20 | **Delete account is plain red text** at the end of Settings, never a filled button | §7b |
 
 ---
@@ -280,13 +280,23 @@ what to fix next, am I fast enough. It says nothing the span's answers can't sup
 threshold, `ENOUGH_ANSWERS` (20), gates the percentage, the change on the span before, the
 sections' percentages and Start here, and the pace.
 
+**One question at a time (2026-12-24).** Wherever Analytics offers questions to do it offers
+**one**: "Practice 6" and "Practice the weakest 10" put readers off. The overlay leads with it,
+above the figures (`focusQuestion` in `lib/analyticsInsights.ts`,
+`components/today/FocusQuestion.tsx`): the concept, a clock with the
+time, why it is this concept (`focusReason`: one sentence with one figure, "You missed 4 of your last 5 answers.",
+in place of the question's own words), **Start** and a book icon that opens the concept. It is on the
+concept costing the most marks over the past 30 days: a question still missed first, the one
+covering the most lost marks. With no such concept yet it is the latest miss. A section's foot, a
+day, the slowest, repeat misses and written answers each start one question too. Today's wide
+layout draws the same question, with an outlined button. Text gives way to marks: the change is an
+arrow, a section's figure sits at the end of its dots, and the pace is two figures on the line.
+
 - **7 days / 30 days / 90 days**, a full-width switch under the title.
 - **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
   as a green or red dot, oldest first (one bar past `DOT_LIMIT`, 40).
 - **The meter**, below the threshold: "Answer 16 more to see how you're doing by section and
   whether you're on pace." One meter replaces each section's own "N more answers".
-- **Fix next:** the Biggest win's concept (`biggestWin`), "You missed 3 of 4 on it", Practice N
-  (the one filled button) and Read it.
 - **By section**, in syllabus order: the exam's weight as the syllabus prints it, the section's
   answers as dots, "7 of 12 right", the percentage at 8 answers of its own, and **Start here**
   on the weaker section once every section is judged. A row opens its learning objectives.
@@ -363,9 +373,12 @@ Order, top to bottom (`Results`):
    syllabus bar with the gain. This replaces the full-screen `ConceptLevelUpCeremony` for an
    ordinary level change. Keep the ceremony only for a card collected for the first time
    (any concept's first move from New to Level 1) or a concept reaching Level 3
-   (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C).
+   (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C). Changed 2026-12-19:
+   the ceremony plays for every concept that levelled up.
 5. The questions answered right, folded under one row.
-6. **Back to Today**, outlined.
+6. **Back to Today**, outlined. A quiz started from a study guide page (an exam, a concept) goes
+   back to that page instead, and the button names it;
+   a concept read over an exam page opens there again.
 
 With nothing missed, steps 3 and 5 are absent and the page ends on what was gained.
 
@@ -418,8 +431,9 @@ parsers are untouched.
   This replaces the paragraph of underlined links, and the weight bar under each objective
   row that read as progress.
 - An opened objective ends in the page's filled button, **Practice** (the objective's name is on the card above it, and too long to fit beside it on a phone).
-- Rows at the foot: Readings (the Source Material shelf), Exam format, What you should know
-  first.
+- **About the exam** (Exam format on some pages) is a folded row between the buttons and the
+  objectives (moved up from the foot 2026-12-26).
+- Rows at the foot: Readings (the Source Material shelf), What you should know first.
 
 The title is no longer a menu. Its rows move: Start Quiz to the Practice button, Today's
 Study Plan to Today, Fact Check to a "more" button if the page keeps one.
@@ -680,7 +694,21 @@ building it:
   tick is labelled under it, "Plan 79%" (2026-12-09).
 - **The session is frozen for the day** in the browser once built (`StoredSession`), because a
   list rebuilt from the record would never finish. It is finished when everything has been
-  tried; "Fix the N you missed" is the questions missed today.
+  got right, or tried and wrapped up; "Fix the N you missed" is the questions missed today.
+- **Right, or put right, finishes the day** (2026-12-24). Start pressed before the
+  question bank has loaded waits for it; until then the quiz held the misses alone and left Learn
+  and Review open. Every item is read off its latest answer
+  today, kept in the browser as the quiz ends: a miss in Fix mistakes no longer waits for the
+  account to save the answer. A miss followed by **Try a similar one** got right is put right for
+  today, and stays on the mistakes list for another day. A concept no question can ask is
+  dropped from a kept session, since nothing could finish it.
+- **Practice before the session counts** (2026-12-24). What was got right on the exam today before
+  its session was built (an exam practised and then added, or practice before opening Today) fills
+  the session first, as ticked concepts, whichever concepts it was on (`SessionCredit`,
+  `buildCreditedSession`): each concept is one place, or each question where several were on one.
+  Only what is left is drawn. A wrong answer earns none and goes to Fix mistakes. The credit is
+  fixed when the session is built and kept if the length is changed. A paid plan finished this way
+  pays its bonus.
 - **The session length** is kept in the browser and on the account
   (`user_metadata.session_minutes`).
 - **Until later phases:** the date opens the study plan's settings on the date
@@ -692,6 +720,15 @@ building it:
   the Exam Readiness popup and the registration nudge are off Today (the nudge is still on the
   quiz builder). The daily podcast's button (Pro) is an outlined row under the Today card; it is
   not on the canvas.
+- **Progressive disclosure (2026-12-19).** Today's first glance is the session and one figure each
+  for where the reader stands; the rest unfolds in place, one fold at a time. The session's steps
+  are folded at every width (the wide layout no longer lists them open); the week row is
+  always open at the top of the card, between the title and the bar (2026-12-26; it was folded
+  under Start behind **This week**); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
+  tapped, then one objective at a time opens to its squares, with the key and the study guide
+  link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
+  the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,
+  drawn underlined (style guide §7.0a).
 - **The week row scrolls** (`weeksAround`), a week at a time, from the first day studied to the
   exam date; a week that isn't this one shows dates in place of the letters. A day picked in it
   takes the session card under its date: a paid plan's concepts for a day ahead (`planDayView`),
@@ -707,7 +744,8 @@ building it:
 - **The ceremony** (decided with the maintainer, 2026-11-23): the full-screen
   `ConceptLevelUpCeremony` plays only for a card collected for the first time (any concept's
   first move from New to Level 1) or a concept reaching Level 3, and shows only those concepts
-  (`ceremonyMoves`). Every move up is a row under Levelled up.
+  (`ceremonyMoves`). Every move up is a row under Levelled up. **Changed 2026-12-19:** the
+  ceremony plays a card for every concept that levelled up, not only those two.
 - **The overlays** stay overlays in this phase, in the order they had: the ceremony when it
   plays, the streak, the quests, the visitor's prompt to save, the plan bonus. With no ceremony
   the streak overlay opens at once.

@@ -1,0 +1,69 @@
+{
+ "q1b": {
+  "source_sha256": "d6daf5ce17fb5fef0d7774abd2b63d313dbf2524f323c4279ed62e49543efae4",
+  "reviewed": false,
+  "errors": [
+   "In part (ii), the liability for incurred claims includes two payments of claim 1, on February 14 and March 14, 2025, that were already made by March 31, 2025. Without them, and on the answer's other assumptions, it is about \\$79,400.",
+   "One line of the paper needs care. The English version gives the variable expense as 5% of \"Medical Information Bureau\", and the French version as 5% of the minimum insurance benefits. The answer adds 5% to each monthly benefit."
+  ]
+ },
+ "q3a": {
+  "source_sha256": "d06133b2649f3774a0a1ce101fe9be396abf6c236cf26bbace048d2cb838752f",
+  "reviewed": false,
+  "errors": [
+   "In part (i), the employee does not pay HST on the premium, because insurance is exempt from it. For an employee who lives and works in Ontario, the tax is the 8% retail sales tax on group insurance premiums."
+  ]
+ },
+ "q4c": {
+  "source_sha256": "e0fb7d18c8da4acf8a2e2fe6b4d268e939cbfc68946aa8ff1a00d271556b9bea",
+  "reviewed": false,
+  "errors": [
+   "Part (i) treats the growth rate of equity as the year's return on equity. Equity also changes with dividends and with capital paid in or out, so the table does not show that dental beat its expected 8.4%, or that life fell short of its 12.6%. One year would not be enough to show either.",
+   "Life has the highest expected return of the three lines, so one year's growth in equity is no reason to cut its capital.",
+   "Part (ii) does not name two enhancements to the table. Two that would answer it are each line's net income and return on equity over several years, and each line's required capital with its return set against the 15% cost of capital, LTD included.",
+   "Giving dental more capital would not create value while its expected return of 8.4% is below 15%."
+  ]
+ },
+ "q5b": {
+  "source_sha256": "1c60a37a46615f98cca3cd2d20535d9acb206b65fe955d33281429e30d280c7b",
+  "reviewed": false,
+  "errors": [
+   "In part (i), each year's value is multiplied by that year's survival rate as well as the cumulative one, so survival is counted twice. Counted once, the value at age 65 is \\$40,109.81, as in the answer to part c.",
+   "Part (i) counts the whole benefit, although the employee has not yet given all the service that earns it. Part (ii) spreads the benefit over ten years. The employee must still be employed at 65, so under IAS 19 (paragraphs 70 to 73) these are the ten years before age 65, and seven of them are complete at December 31, 2024. The obligation is \\$24,960.23. Counting from the hire date instead would give nine years and \\$32,091.72.",
+   "Part (ii) uses the same value at age 65 and discounts it to the start of 2024. At December 31, 2024, one year of service is worth \\$3,565.75."
+  ]
+ },
+ "q5c": {
+  "source_sha256": "0d1e13a436ae2ef0007dde9aac2cbd2a471d66d469a0d3382a2ae43d4d21fb00",
+  "reviewed": false,
+  "errors": [
+   "In part (i), the gain is the whole present value. On the basis in the note on part b, nine of the ten years are complete at December 31, 2026, so the gain is 90% of \\$38,567.12, or \\$34,710.41."
+  ]
+ },
+ "q7d": {
+  "source_sha256": "a0bc01d8f5745c08c321eede409d045988b338b0aeef93a747bddd44fd212cfb",
+  "reviewed": false,
+  "errors": [
+   "Under the top-down approach, the part of a bond's spread that pays for credit risk is taken out of the reference portfolio's yield (IFRS 17, paragraphs B81, B83 and B85). Taking on more credit risk raises the discount rate only by the part of the added spread that is not for credit risk, such as illiquidity.",
+   "The bottom-up curve is a liquid risk-free curve adjusted for the liquidity of the insurance contracts (paragraph B80). It does not change because it does not depend on the assets Gamma holds."
+  ]
+ },
+ "q8b": {
+  "source_sha256": "942dc49a7239676fe61635b79031c2b8b2fcf8cae5197b27c8790fad045fc0f7",
+  "reviewed": false,
+  "errors": [
+   "GST and HST are the wrong way round. Insurance premiums are exempt from them, and the administration fees of an ASO plan usually bear them.",
+   "Zeta's fees are an exception. When the same insurer also covers part of the plan with stop-loss insurance, all of its administration services for the plan are exempt ([Canada Revenue Agency, policy statement P-136R](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p-136r/administrative-services-only-stop-loss.html))."
+  ]
+ },
+ "q9b": {
+  "source_sha256": "a17d6aead2ed4b0d09167807324dde80568472bbe6eddbf1fbd8410c34e91a23",
+  "reviewed": false,
+  "errors": [
+   "In part (ii), the workbook adds the shocked cash flows and the discount factors instead of multiplying them. Multiplied, the volatility risk component is \\$1,394,041.74.",
+   "The formula in part (iv) is right, but it uses the figure from part (ii). With the corrected figure, the total is \\$2,390,476.12.",
+   "The level shock applies only to contracts with a rate guarantee of more than 12 months. The answer applies it to all the cash flows, because the file does not separate the two groups.",
+   "The 5% discount rate is not the one in OSFI's 2025 guideline, which is 5.3% for Canada. Using 5.3% changes the total by about 0.1%."
+  ]
+ }
+}

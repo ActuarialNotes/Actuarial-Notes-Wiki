@@ -32,7 +32,10 @@ export interface InteractionTarget {
   /** `type` attribute, for inputs. */
   type?: string | null
   disabled?: boolean
-  /** Checked state *before* the interaction, for checkboxes/switches. */
+  /**
+   * Checked state *before* the interaction, for checkboxes and switches (and
+   * `aria-pressed`, or `data-checked` on a row that picks without a role).
+   */
   checked?: boolean | null
   /**
    * Folded open *before* the interaction, for a control that folds something
@@ -47,6 +50,12 @@ export interface InteractionTarget {
    * (`components/OverlaySound.tsx`), so the press would be a second cue.
    */
   closesOverlay?: boolean
+  /**
+   * Drawn as something to press (the pointer cursor) though it is none of the
+   * elements and roles above: a row with its own click handler. It gets the
+   * plain `click`, so no press in the app goes unheard.
+   */
+  pointer?: boolean
 }
 
 const EVENT_NAMES = new Set<string>(Object.keys(SOUND_RECIPES))
@@ -66,6 +75,12 @@ const TOGGLE_ROLES = new Set(['switch'])
  * both directions rather than the up/down toggle pair.
  */
 const CHECK_ROLES = new Set(['checkbox', 'menuitemcheckbox'])
+
+/**
+ * The cues that tick something, with the one that takes the tick back: a box
+ * already ticked is rubbed out, not ticked again.
+ */
+const UNTICK: Partial<Record<SoundEvent, SoundEvent>> = { tick: 'untick', tickAll: 'untickAll' }
 
 /** Roles that mean "you picked one of several", which gets the softer cue. */
 const SELECT_ROLES = new Set(['tab', 'option', 'radio', 'menuitemradio'])
@@ -88,25 +103,32 @@ export function resolveInteractionSound(target: InteractionTarget | null): Sound
 
   if (target.disabled) return null
 
+  const tag = target.tag.toLowerCase()
+  const role = target.role?.toLowerCase() ?? null
+  const inputType = target.type?.toLowerCase() ?? ''
+  // One of several picked (a tab, a radio): pressing the chosen one again
+  // takes nothing back, so it never rubs out.
+  const picksOne = (role !== null && SELECT_ROLES.has(role)) || inputType === 'radio'
+
   const explicit = target.explicit?.trim()
   if (explicit) {
     if (explicit === 'none') return null
-    return isSoundEvent(explicit) ? explicit : null
+    if (!isSoundEvent(explicit)) return null
+    const undo = UNTICK[explicit]
+    return undo && target.checked === true && !picksOne ? undo : explicit
   }
 
   if (target.closesOverlay) return null
 
-  const tag = target.tag.toLowerCase()
-  const role = target.role?.toLowerCase() ?? null
-  const inputType = target.type?.toLowerCase() ?? ''
-
   // Switches report which way they just flipped. `checked` is read before the
   // browser applies the change, so the cue describes the state being entered,
-  // not the one being left. Checkboxes tick the same either way.
+  // not the one being left. A box is ticked in pencil and unticked with the
+  // eraser, so a list of picks says which way each press went.
   if (role && TOGGLE_ROLES.has(role)) return target.checked ? 'toggleOff' : 'toggleOn'
-  if (role && CHECK_ROLES.has(role)) return 'tick'
+  if (role && CHECK_ROLES.has(role)) return target.checked ? 'untick' : 'tick'
   if (tag === 'input' && TOGGLE_INPUT_TYPES.has(inputType)) {
-    return inputType === 'radio' ? 'select' : 'tick'
+    if (inputType === 'radio') return 'select'
+    return target.checked ? 'untick' : 'tick'
   }
 
   if (SILENT_TAGS.has(tag)) return null
@@ -120,6 +142,7 @@ export function resolveInteractionSound(target: InteractionTarget | null): Sound
   if (role && SELECT_ROLES.has(role)) return 'select'
   if (tag === 'a' || tag === 'button' || tag === 'summary') return 'click'
   if (role && BUTTON_ROLES.has(role)) return 'click'
+  if (target.pointer) return 'click'
 
   return null
 }

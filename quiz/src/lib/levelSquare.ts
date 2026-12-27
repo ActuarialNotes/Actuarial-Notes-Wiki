@@ -30,6 +30,28 @@ export const LEVEL_SQUARE_LOOK: Record<MasteryState, string> = {
   forgotten: 'border-[1.5px] border-dashed border-foreground',
 }
 
+/**
+ * The shade a square fills with as points build toward the next level: the
+ * next level's own (style guide §13.2). Level 3 has no next level.
+ */
+export const LEVEL_SQUARE_NEXT_FILL: Record<MasteryState, string | null> = {
+  new: 'bg-level-1',
+  forgotten: 'bg-level-1',
+  level1: 'bg-level-2',
+  level2: 'bg-foreground',
+  level3: null,
+}
+
+/**
+ * How much of a square the next level's shade fills, 0 to 0.75, for points
+ * `toward` (0 to 1) the next level. Kept short of full so a square never
+ * looks like the next level before the concept reaches it.
+ */
+export function levelSquareFill(toward: number): number {
+  if (!Number.isFinite(toward) || toward <= 0) return 0
+  return Math.min(0.75, toward)
+}
+
 export type LevelSquareSize = 'xs' | 'sm' | 'md' | 'lg'
 
 /**
@@ -48,9 +70,18 @@ export const LEVEL_SQUARE_SIZE: Record<LevelSquareSize, string> = {
 /** The outline a square takes while its concept is in today's study plan. */
 export const LEVEL_SQUARE_TODAY = 'outline outline-2 outline-offset-2 outline-tint'
 
-/** What a square says to a screen reader: its level, and "in today's session". */
-export function levelSquareLabel(state: MasteryState, today = false): string {
-  return today ? `${MASTERY_LABEL[state]}, in today's session` : MASTERY_LABEL[state]
+/** What a square says to a screen reader: its level, how far to the next, and "in today's session". */
+export function levelSquareLabel(state: MasteryState, today = false, toward = 0): string {
+  const level = toward > 0 && LEVEL_SQUARE_NEXT_FILL[state] ? `${MASTERY_LABEL[state]}, ${pointsWord(toward)} toward the next level` : MASTERY_LABEL[state]
+  return today ? `${level}, in today's session` : level
+}
+
+/** Points as the app writes them: "½ point", "1 point", "1½ points". */
+export function pointsWord(points: number): string {
+  const whole = Math.floor(points + 1e-9)
+  const half = points - whole >= 0.5 - 1e-9
+  const figure = `${whole > 0 ? whole : ''}${half ? '½' : ''}` || '0'
+  return `${figure} ${points > 0 && points <= 1 ? 'point' : 'points'}`
 }
 
 /** The ladder in the order the key lists it. */

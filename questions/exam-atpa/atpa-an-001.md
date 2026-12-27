@@ -11,12 +11,16 @@ wiki_link:
 answer: "B"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
   content_hash: sha256:9851325e68f596707a49d76ef1bedfc6eae866637bd19e94f061bd5da80699c5
-  sources: []
+  sources:
+    - "CAS, Statement of Principles Regarding Property and Casualty Insurance Ratemaking, Principle 4 (a rate is not excessive or unfairly discriminatory if it estimates the expected costs), sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
+    - "DrivenData, Deon data science ethics checklist, items D.1 Proxy discrimination and D.2 Fairness across groups, sha256:d1d2681923bba6f52c2900bae79d61e4ebe1a5ae8c1d19274b69a915277e4631 — https://raw.githubusercontent.com/drivendataorg/deon/main/deon/assets/checklist.yml"
+    - "CAS Research Paper, Methods for Quantifying Discriminatory Effects on Protected Classes in Insurance (2022), Section 4, sufficiency and calibration, p. 15; average relativities by area, pp. 19-21, sha256:1a7dce256a7323d724209cd28fed53c950bca35496c240d546ab1b050603e756 — https://www.casact.org/sites/default/files/2022-03/Research-Paper_Methods-for-Quantifying-Discriminatory-Effects.pdf"
+    - "Colorado SB21-169 as signed, sections (1) and (3)(b), PDF pp. 2-8, sha256:7fda1f5b30f27b3908e2f2f35e008babcf71235bbfcb905fb7d4627174a5942b — https://leg.colorado.gov/sites/default/files/2021a_169_signed.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-atpa/atpa-an-001.md

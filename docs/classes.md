@@ -466,8 +466,8 @@ behind the room keeps Play / Pause and Back to live, C15).
 ### 11.3 The spoken word, in solid ink
 
 The board marks the word being said inverted, the text colour behind it and the ground in front
-(`.class-board .tts-tok--active` in `index.css`), instead of the Listen view's pale tint, so it
-reads in daylight and from across a desk.
+(`.tts-tok--active` in `index.css`, the one mark the Listen view and the podcast's read-along use
+too), so it reads in daylight and from across a desk.
 
 ### 11.4 It sounds like a class
 

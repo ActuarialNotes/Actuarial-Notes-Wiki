@@ -4,7 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import type { Part, Question } from './parser'
 import { partMainLinks, withPartMains } from './partCredit'
-import { creditedAnswers, linkKey, mainConceptLinks } from './masteryCredit'
+import { conceptAnswers, linkKey, mainConceptLinks } from './masteryCredit'
 import { parseAllQuestions } from './questionParser'
 
 const link = (name: string) => `Concepts/${name.replace(/ /g, '+')}`
@@ -77,40 +77,46 @@ describe('partMainLinks', () => {
   })
 })
 
-describe('creditedAnswers', () => {
-  const tags = ['Overall Rate Level Indication', 'Loss Ratio Method', 'Pure Premium Method']
+describe('conceptAnswers', () => {
+  const tags = ['Overall Rate Level Indication', 'Loss Ratio Method', 'Pure Premium Method', 'Accident Year']
   const q = {
     ...question('Overall Rate Level Indication', tags, [
       part('a', 'Calculate the indicated rate change using the loss ratio method.', '5%'),
       part('b', 'Calculate the indicated rate using the pure premium method.', '120'),
       part('c', 'Briefly describe one situation where the overall rate level indication is unreliable.', ''),
     ]),
-    credited: tags.map(link),
+    credited: tags.slice(0, 3).map(link),
   }
   const withMains = { ...q, partMains: partMainLinks(q, counts) }
-  const byName = (answers: { link: string; isCorrect: boolean }[]) =>
-    Object.fromEntries(answers.map(a => [linkKey(a.link), a.isCorrect]))
+  const scores = (answers: { link: string; score: number }[]) =>
+    Object.fromEntries(answers.map(a => [linkKey(a.link), a.score]))
 
-  it('moves each part’s concept by that part’s answer', () => {
-    const chosen = JSON.stringify({ a: '5%', b: '100' })
-    expect(byName(creditedAnswers(withMains, chosen, { 'q1__c': 'correct' }))).toEqual({
-      'overall rate level indication': true,
-      'loss ratio method': true,
-      'pure premium method': false,
+  it('marks each part’s concept on that part, and any other on the whole question', () => {
+    const answers = conceptAnswers(withMains, JSON.stringify({ a: '5%', b: '100' }), { 'q1__c': 'partial' })
+    expect(scores(answers)).toEqual({
+      'overall rate level indication': 0.5,
+      'loss ratio method': 1,
+      'pure premium method': 0,
+      'accident year': 0.5,
     })
+    expect(answers.map(a => a.credit)).toEqual([1, 1, 1, 0.5])
   })
 
-  it('takes the whole question’s result for a concept whose parts are not graded', () => {
-    const chosen = JSON.stringify({ a: '5%', b: '120' })
-    // Part c, written, is not graded: the topic takes the question's result,
-    // which counts only the graded parts.
-    expect(byName(creditedAnswers(withMains, chosen))['overall rate level indication']).toBe(true)
-    expect(byName(creditedAnswers(withMains, chosen, { 'q1__c': 'partial' }))['overall rate level indication']).toBe(false)
+  it('weighs the parts on one concept by their points', () => {
+    const two = {
+      ...withMains,
+      parts: withMains.parts!.map(p => (p.label === 'a' ? { ...p, points: 3 } : p)),
+      partMains: { a: link('Loss Ratio Method'), b: link('Loss Ratio Method'), c: link('Overall Rate Level Indication') },
+    }
+    expect(scores(conceptAnswers(two, JSON.stringify({ a: '5%', b: '100' })))['loss ratio method']).toBe(0.75)
   })
 
-  it('gives every concept the whole question’s result on a question with no part concepts', () => {
-    const chosen = JSON.stringify({ a: '5%', b: '100' })
-    expect(Object.values(byName(creditedAnswers(q, chosen)))).toEqual([false, false, false])
+  it('takes the whole question’s share for a concept whose parts are not graded', () => {
+    expect(scores(conceptAnswers(withMains, JSON.stringify({ a: '5%', b: '100' })))['overall rate level indication']).toBe(0.5)
+  })
+
+  it('gives every concept the whole question’s share on a question with no part concepts', () => {
+    expect(Object.values(scores(conceptAnswers(q, JSON.stringify({ a: '5%', b: '100' }))))).toEqual([0.5, 0.5, 0.5, 0.5])
   })
 })
 

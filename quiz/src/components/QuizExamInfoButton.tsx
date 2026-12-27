@@ -229,5 +229,6 @@ const MIX_FILL: Record<BankMixPart['key'], string> = {
   samples: 'bg-level-2',
   carried: 'bg-level-1',
   vault: 'bg-ground ring-[1.5px] ring-inset ring-foreground',
+  noSolution: 'bg-border',
   offSyllabus: 'bg-ground ring-[1.5px] ring-inset ring-border',
 }

@@ -11,7 +11,7 @@ export default function CreditCheckerRow() {
     <ListPanel className="not-prose my-6">
       <ListRow
         title="Choose your credential"
-        subtitle="See how much of each you have, retired exams counted"
+        subtitle="See how much of each one you’ve done, including retired exams"
         onClick={() => show({ kind: 'credential' })}
         data-testid="open-credit-checker"
       />

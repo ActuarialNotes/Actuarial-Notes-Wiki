@@ -7,40 +7,72 @@
 //
 // An id is never reused or changed: the reader's read marks are kept by id.
 
+import { LEVELS_HELP_PATH } from '@/lib/about'
 import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
     id: '2026-12-part-levels',
+    date: '2026-12-27',
+    audience: 'existing',
+    title: 'Each part of a question now counts towards its own concept',
+    body: [
+      'When the parts of a question are about different concepts, you now earn points for each concept on its own part. If you get the loss ratio part right and the pure premium part wrong, you still earn the point for Loss Ratio Method.',
+    ],
+    link: { label: 'Read how levels work', to: LEVELS_HELP_PATH },
+  },
+  {
+    id: '2026-12-practice-counts',
+    date: '2026-12-24',
+    audience: 'existing',
+    title: 'Practice you’ve already done now counts towards today’s session',
+    body: [
+      'If you practiced before adding an exam, the questions you got right now count towards that day’s session.',
+      'The same goes for any practice you do before you open Today.',
+    ],
+  },
+  {
+    id: '2026-12-partial-points',
+    date: '2026-12-24',
+    audience: 'existing',
+    title: 'You now earn points for partly right answers',
+    body: [
+      'You don’t need full marks to earn points any more. Get half the marks on a question and you’ll get about half the points.',
+      'A partly right answer that earns points doesn’t count as a miss either, so it won’t take you down a level.',
+    ],
+    link: { label: 'Read how levels work', to: LEVELS_HELP_PATH },
+  },
+  {
+    id: '2026-12-level-points',
     date: '2026-12-19',
     audience: 'existing',
-    title: 'Each part of a question counts toward its own concept',
+    title: 'You now earn points for every right answer',
     body: [
-      'On a question with lettered parts, each part now counts toward the level of the concept its instruction names. A part that asks for the loss ratio method counts toward Loss Ratio Method, and a part that asks for the pure premium method toward Pure Premium Method. Before, only the question’s topic counted, and only when every part was right.',
-      'A part you get right moves its concept up even when another part is wrong. A written part counts once you grade it.',
+      'You now go up a level by earning points: 1 for Level 1, 2 for Level 2 and 3 for Level 3. Get a question about a concept right and you earn 1 point. A question that only uses it is usually worth ½.',
+      'Questions you answered recently now count right away. You can still only go up one level a day. Extra points carry over.',
+      'You can also lose a level. At Level 2 or 3, two misses in a row on a concept take you down one.',
+      'If a concept is on more than one exam, you now see your best level on it everywhere. Before, you could see one level on its page and another on its card.',
+    ],
+    link: { label: 'Read how levels work', to: LEVELS_HELP_PATH },
+  },
+  {
+    id: '2026-12-today-ticks',
+    date: '2026-12-19',
+    audience: 'existing',
+    title: 'You tick off a concept on Today once you get it right',
+    body: [
+      'Get a concept right today and you’ve ticked it off, even if you missed it earlier in the day. Before, it stayed open.',
+      'You can still only go up one level a day, so a concept can be ticked and stay at its level until tomorrow.',
     ],
   },
   {
     id: '2026-12-session-questions',
     date: '2026-12-19',
     audience: 'existing',
-    title: 'Today’s session asks a question on each concept itself',
+    title: 'You now get a question on each concept itself in today’s session',
     body: [
-      'Start now asks, for each concept in Learn and Review, a question whose topic is that concept. Before, a question that only mentioned it could stand in, such as a duration question for Present Value, or a question you had missed on another topic.',
-      'A question that only mentions a concept is used when no question on the concept itself would count toward its level today.',
+      'You now get questions about each concept itself in today’s session. Before, you could get one that only mentioned the concept, such as a duration question for Present Value.',
+      'If no question is about the concept itself, you’ll still get one that uses it.',
     ],
-  },
-  {
-    id: '2026-12-levels',
-    date: '2026-12-18',
-    audience: 'existing',
-    title: 'Levels now move only for what a question tests',
-    body: [
-      'An answer now counts toward the level of the concept the question mainly tests, and of any other concept on it with fewer than 5 questions of its own. Before, it counted toward every concept on the question.',
-      'A question you answered recently counts toward a level again after a wait: the next day for a New or Forgotten concept, 3 days at Level 1, 7 at Level 2 and 14 at Level 3. Answered sooner, it still counts toward your score, XP and streak.',
-      'Missing a concept at Level 2 or 3 twice in a row, on questions that count toward its level, moves it down one level.',
-      'Your levels so far are kept. Today’s session now picks only concepts with a question that would count toward their level.',
-    ],
-    link: { label: 'Read how levels work', to: '/you/about/how-it-works' },
   },
 ]

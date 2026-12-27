@@ -1,0 +1,117 @@
+{
+ "1": {
+  "topic": "Financial Economics",
+  "learning_objective": "Risk management and financial economics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Financial Economics",
+   "Concepts/Cost of Capital",
+   "Concepts/Enterprise Risk Management",
+   "Concepts/Duration"
+  ]
+ },
+ "2": {
+  "topic": "Market Risk",
+  "learning_objective": "Investment risk management",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Market Risk",
+   "Concepts/Derivative Instrument",
+   "Concepts/Stress Testing",
+   "Concepts/Foreign Exchange Risk",
+   "Concepts/Annuity Buy-In"
+  ]
+ },
+ "3": {
+  "topic": "Asset-Liability Management",
+  "learning_objective": "Investment risk management",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Asset-Liability Management",
+   "Concepts/Risk Tolerance",
+   "Concepts/Stress Testing",
+   "Concepts/Duration Matching",
+   "Concepts/Actuarial Assumptions"
+  ]
+ },
+ "4": {
+  "topic": "Longevity Risk",
+  "learning_objective": "Pension plan de-risking",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Longevity Risk",
+   "Concepts/Annuity Buyout",
+   "Concepts/Hedging",
+   "Concepts/Risk-Neutral Valuation",
+   "Concepts/Credit Risk"
+  ]
+ },
+ "5": {
+  "topic": "Glide Path",
+  "learning_objective": "Pension plan de-risking",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Glide Path",
+   "Concepts/Pension Risk Transfer",
+   "Concepts/Annuity Purchase",
+   "Concepts/Plan Design",
+   "Concepts/Asset-Liability Management"
+  ]
+ },
+ "6": {
+  "topic": "Cost of Capital",
+  "learning_objective": "Risk management and financial economics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Cost of Capital",
+   "Concepts/Financial Economics",
+   "Concepts/Real Estate",
+   "Concepts/Private Equity"
+  ]
+ },
+ "7": {
+  "topic": "Immunization",
+  "learning_objective": "Mathematics of financial risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Immunization",
+   "Concepts/Duration",
+   "Concepts/Convexity",
+   "Concepts/Risk Measure"
+  ]
+ },
+ "8": {
+  "topic": "Economic Capital",
+  "learning_objective": "Mathematics of financial risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Economic Capital",
+   "Concepts/Stochastic Model",
+   "Concepts/Operational Risk",
+   "Concepts/Market Risk",
+   "Concepts/Risk Measure"
+  ]
+ },
+ "9": {
+  "topic": "Plan Sponsor Risk",
+  "learning_objective": "Investment risk management",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Plan Sponsor Risk",
+   "Concepts/Risk Mitigation",
+   "Concepts/Passive Management",
+   "Concepts/Active Management",
+   "Concepts/ALM Risk"
+  ]
+ },
+ "10": {
+  "topic": "Risk Measure",
+  "learning_objective": "Mathematics of financial risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Measure",
+   "Concepts/Stress Testing",
+   "Concepts/Risk Appetite"
+  ]
+ }
+}

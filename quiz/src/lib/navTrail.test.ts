@@ -4,6 +4,8 @@ import {
   emptyTrail,
   entryLabel,
   isLeftQuiz,
+  isQuizAt,
+  isStudyGuidePath,
   labelEntry,
   loadTrail,
   placeLabel,
@@ -198,5 +200,32 @@ describe('isLeftQuiz', () => {
     }
     expect(backTarget(trail, { skip: p => isLeftQuiz(p, null) })?.entry.path).toBe('/dashboard')
     expect(backTarget(trail, { skip: p => isLeftQuiz(p, '?exam=P') })?.entry.path).toBe('/quiz?exam=P')
+  })
+})
+
+describe('the way back from a quiz\'s results', () => {
+  const results = (paths: string[]): NavTrail => ({
+    entries: paths.map((path, i) => ({ key: String(i), path })),
+    index: paths.length - 1,
+  })
+  const origin = (paths: string[], search: string) =>
+    backTarget(results(paths), { skip: p => p.startsWith('/quiz'), behind: isQuizAt(search) })?.entry.path
+
+  it('is the page the quiz was started from', () => {
+    expect(origin(['/wiki/concept/Bayes+Theorem', '/review?run=1'], '?run=1')).toBe('/wiki/concept/Bayes+Theorem')
+  })
+  it('is still that page after the reader left the quiz and returned to it', () => {
+    expect(origin(['/dashboard', '/quiz?run=1', '/wiki/concept/Bayes+Theorem', '/review?run=1'], '?run=1')).toBe('/dashboard')
+  })
+  it('is that page after the misses are fixed too', () => {
+    expect(origin(['/wiki/exam/Exam+P-1+(SOA)', '/review?run=1', '/review?fix=1'], '?fix=1')).toBe('/wiki/exam/Exam+P-1+(SOA)')
+  })
+  it('ignores another quiz left behind it', () => {
+    expect(origin(['/dashboard', '/quiz?run=1', '/wiki/concept/Bayes+Theorem', '/review?run=2'], '?run=2')).toBe('/wiki/concept/Bayes+Theorem')
+  })
+  it('knows a study guide page', () => {
+    expect(isStudyGuidePath('/wiki/exam/Exam+P-1+(SOA)?concept=x')).toBe(true)
+    expect(isStudyGuidePath('/wiki')).toBe(true)
+    expect(isStudyGuidePath('/dashboard')).toBe(false)
   })
 })

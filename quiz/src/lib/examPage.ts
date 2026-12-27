@@ -70,7 +70,7 @@ export interface ExamPage {
 }
 
 const CALLOUT_RE = /^>\s*\[!(\w+)\][-+]?[ \t]*(.*)$/
-const LINK_RE = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
+const LINK_RE = /\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g
 const KEY_CONCEPTS_RE = /^\s*[-*]\s+\*Key concepts:\*/i
 const ITEM_RE = /^(\s*)(\d+[.)]|[a-z][.)]|[-*+])\s+(.*)$/i
 const HEADING_RE = /^#{1,6}\s+(.*)$/
@@ -198,28 +198,31 @@ export function parseExamPage(markdown: string): ExamPage {
   return { title, lead: lead.join('\n\n'), notes, objectives, sourceMaterial }
 }
 
-// ── The foot rows ────────────────────────────────────────────────────────────
+// ── The page's rows ────────────────────────────────────────────────────────────
 
 /** What a note is called on the page: the callout's own title, but for the one the design renames. */
 export function noteLabel(title: string): string {
   return /^prerequisite knowledge$/i.test(title.trim()) ? 'What you should know first' : title.trim()
 }
 
+/** The note about the exam itself, which the page draws above the objectives. */
+const ABOUT_NOTE_RE = /^(exam format|about\b)/i
+
 /**
- * The page's notes as its foot rows. The lead paragraph, which the header no
+ * The page's notes as rows, each on the side of the objectives it is drawn on:
+ * the one about the exam above them, the rest at the foot. The lead paragraph, which the header no
  * longer prints, opens the row about the exam itself (Exam format, About the
  * exam …); a page with no such note gets one, "About", for it.
  */
-export function examFootNotes(page: Pick<ExamPage, 'lead' | 'notes'>): ExamNote[] {
+export function examNoteRows(page: Pick<ExamPage, 'lead' | 'notes'>): { about: ExamNote | null; foot: ExamNote[] } {
   const rows = page.notes.map(n => ({ title: noteLabel(n.title), markdown: n.markdown }))
-  if (!page.lead) return rows
-  const about = rows.findIndex(r => /^(exam format|about\b)/i.test(r.title))
-  if (about >= 0) {
-    const row = rows[about]!
-    rows[about] = { title: row.title, markdown: `${page.lead}\n\n${row.markdown}` }
-    return rows
+  const at = rows.findIndex(r => ABOUT_NOTE_RE.test(r.title))
+  if (at < 0) return { about: page.lead ? { title: 'About', markdown: page.lead } : null, foot: rows }
+  const [row] = rows.splice(at, 1)
+  return {
+    about: page.lead ? { title: row!.title, markdown: `${page.lead}\n\n${row!.markdown}` } : row!,
+    foot: rows,
   }
-  return [{ title: 'About', markdown: page.lead }, ...rows]
 }
 
 /** The first objective that names a concept, or -1. */

@@ -1,11 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:9cac76104a0eae2740e7ce646e7dfd067a42608fb8a21782edaee820cc4b8e58
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-chk-pc-new2
+  content_hash: sha256:511471213f24c99eed386f5b4dd07b3c02ccaf6507017c192ab93dc8e69b0755
+  sources:
+    - "Meyers, Stochastic Loss Reserving Using Bayesian MCMC Models (CAS Monograph 1, 2015), Appendices B and C, pp. 46-54, sha256:adcde6fc6b09e78fbbfeb56b823303fa6af9671b0bd404e4e0ce3ed10aa1b723 — https://www.casact.org/sites/default/files/2021-02/01-Meyers.PDF"
+    - "Meyers, Stochastic Loss Reserving Using Bayesian MCMC Models (CAS Monograph 8, 2nd ed.), pp. 2-3, 7-21, 29-31, 34-40 and 77-78, sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), p. 102, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Markov Chain Monte Carlo.md
@@ -15,7 +18,7 @@ verification:
 
 ## The Metropolis-Hastings step
 
-The Metropolis-Hastings step is the basis of the most common MCMC algorithms. With data $x$ and the chain at parameter vector $y_{t-1}$, a candidate $y^*$ is accepted against the ratio
+The Metropolis-Hastings step is the basis of the most common MCMC algorithms. With data $x$ and the chain at parameter vector $y_{t-1}$, a candidate $y^*$ is drawn from a proposal distribution and accepted with probability $\min(1, R)$, where
 
 > $$R = \frac{f(x \mid y^*)\, p(y^*)}{f(x \mid y_{t-1})\, p(y_{t-1})} \times \frac{J(y_{t-1} \mid y^*)}{J(y^* \mid y_{t-1})}$$
 
@@ -70,7 +73,7 @@ Brooks et al. (2011) accept convergence at a PSRF of 1.1 or below for every para
 >
 > > [!answer]-
 > > - The first run's PSRF is $\sqrt{(0.050 + 0.008)/0.050} = \sqrt{1.16} = 1.077$.
-> > - That passes Brooks et al.'s $1.1$ but fails Meyers' $1.05$, so its draws are not yet a sample from the posterior.
+> > - That passes Brooks et al.'s $1.1$ but fails Meyers' $1.05$, so he would run the chains for longer before using the draws.
 > > - The second run's PSRF is $\sqrt{(0.050 + 0.002)/0.050} = \sqrt{1.04} = 1.020$.
 > > - $1.020 \le 1.05$, so the second run's sampling-phase draws can be used.
 
@@ -82,7 +85,50 @@ Meyers draws 10,000 parameter vectors from the posterior. He simulates one outco
 
 The second edition runs its models in **Stan**, called from R scripts. The first edition (Meyers, 2015) used **JAGS** through the R package "runjags".
 
-Meyers treats priors as a feature of the model, not a statement of belief. He makes them wider than he believes, but never improper or heavy-tailed in regions he considers impossible. He also avoids hard boundaries where he can. A parameter that sits near one (his variance increments $a_i$ near zero) makes Stan issue warnings, so he samples a transformed parameter instead.
+Meyers treats priors as a feature of the model, not a statement of belief. He makes them wider than he believes, but never improper or heavy-tailed in regions he considers impossible. He also avoids hard boundaries where he can. A parameter that sits near one (his variance increments $a_i$ near zero) can make Stan issue warnings, so he samples a different quantity and transforms it into the parameter.
+
+## From posterior samples to a reserve distribution
+
+Meyers's simulated outcomes are ultimate claims. Unpaid claims are ultimate claims less the amount already paid, which is known, so each simulated ultimate gives one simulated [[Reserve|reserve]]. For the $j$th posterior draw,
+
+> $$R^{(j)} = \sum_{w} C_{w,\text{ult}}^{(j)} - P$$
+
+- $C_{w,\text{ult}}^{(j)}$ is accident year $w$'s ultimate claims, simulated from the model with the $j$th draw's parameters.
+- $P$ is the total paid to date.
+
+The mean of the $R^{(j)}$ is the reserve estimate and their standard deviation is its uncertainty. A percentile is read by sorting them.
+
+> [!example]- What are the mean, standard deviation and 80th percentile of the reserve? {Example}
+> Five posterior draws give simulated total ultimates of 118, 125, 121, 140 and 131, in millions. Claims paid to date are 90. A real run would use thousands of draws.
+>
+> > [!answer]-
+> > - Subtracting 90 from each gives reserves of 28, 35, 31, 50 and 41.
+> > - Their mean is $185/5 = 37$.
+> > - Their standard deviation, dividing by 5, is $\sqrt{306/5} = 7.8$. It equals that of the ultimates, because $P$ is a constant.
+> > - Four of the five are at or below 41, so 41 is the 80th percentile.
+
+## MCMC, Mack and the ODP bootstrap
+
+The [[Mack Chain Ladder Model|Mack]] method and the [[ODP Bootstrap Model|ODP bootstrap]] both start from the [[Chain Ladder Method|chain ladder]]. A Bayesian model fitted by MCMC can take any form the actuary writes down.
+
+| | Mack | ODP bootstrap | Bayesian MCMC |
+| :--- | :--- | :--- | :--- |
+| Models | Cumulative claims | Incremental claims | Whatever the model specifies |
+| Uncertainty from | A formula for the standard deviation | Refitting to resampled triangles | Simulating from each posterior draw |
+| Percentiles | Need an assumed distribution, such as a lognormal | Read from the simulations | Read from the simulations |
+| Main restriction | Independent accident years | Each column's incremental claims must sum to a positive amount, which in practice calls for paid claims | Priors must be chosen and convergence checked |
+
+On one insurer's paid triangle in Meyers (2019), where total ultimate claims turned out to be 40,000, the three gave:
+
+| Model | Estimate | Standard deviation |
+| :--- | ---: | ---: |
+| Mack | 39,177 | 1,442 |
+| ODP bootstrap | 39,193 | 1,389 |
+| Cross classified model by MCMC | 40,121 | 2,487 |
+
+One triangle can't rank the models. Meyers tests each on 200 triangles by checking whether the outcomes' percentiles are uniform. The cross classified model performed much like Mack and the ODP bootstrap: on paid claims all three tended to estimate too high, and on incurred claims Mack and the cross classified model understated the variability.
+
+The gains came from changing the model. A parameter for a change in the claim settlement rate gave an excellent fit on paid claims ([[Changing Settlement Rate Model]]). Correlation between successive accident years usually widened the distribution on incurred claims, and it improved the fit in three of the four lines tested ([[Correlated Accident Year Model]]).
 
 > [!trap] Using draws from before convergence
-> Draws from the burn-in phase, or from chains whose PSRF is still above the target, are not a sample from the posterior. Discard the burn-in and check every parameter's PSRF before using the sampling-phase draws.
+> Draws from the burn-in phase, or from chains whose PSRF is still above the target, can't be relied on as a sample from the posterior. Discard the burn-in and check every parameter's PSRF before using the sampling-phase draws.

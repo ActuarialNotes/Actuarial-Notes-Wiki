@@ -31,6 +31,7 @@
 // vectors.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { countdownEmail } from './email.ts'
 
 const APP_URL = 'https://quiz.actuarialnotes.com'
 const DEFAULT_FROM = 'Actuarial Notes <notifications@actuarialnotes.com>'
@@ -105,10 +106,10 @@ function countdownSubject(exams: readonly { label: string; daysLeft: number }[])
     const joined = names.length === 1
       ? names[0]
       : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
-    return `${joined} ${names.length === 1 ? 'is' : 'are'} ${days(first.daysLeft)} away`
+    return `You have ${days(first.daysLeft)} until ${joined}`
   }
   const more = exams.length - 1
-  return `${first.label} is ${days(first.daysLeft)} away, and ${more} more exam${more === 1 ? '' : 's'}`
+  return `You have ${days(first.daysLeft)} until ${first.label}, with ${more} more exam${more === 1 ? '' : 's'} coming up`
 }
 
 // ── Names, dates and Pro (as daily-plan-email has them) ──────────────────────
@@ -145,10 +146,6 @@ function isActivePro(tier: string, status: string, periodEnd: string | null): bo
   return new Date(periodEnd).getTime() > Date.now()
 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
 // ── The unsubscribe link ─────────────────────────────────────────────────────
 
 async function signature(secret: string, userId: string): Promise<string> {
@@ -167,46 +164,6 @@ function unsubscribeUrl(functionUrl: string, userId: string, sig: string): strin
 
 interface Named extends CountdownExam {
   label: string
-}
-
-function renderHtml(exams: Named[], pro: boolean, stopUrl: string): string {
-  const button = pro ? "Open Today's Study Plan" : "Start today's session"
-  const line = pro
-    ? "Today's Study Plan is paced to that date. Each day's session is the next part of it."
-    : "Today has a session ready for this exam, sized to the time you have."
-  const sections = exams.map(e => `
-    <div style="margin:20px 0;padding:16px 20px;border:1px solid #e5e7eb;border-radius:12px;">
-      <h2 style="margin:0;font-size:16px;color:#111827;">${escapeHtml(e.label)}</h2>
-      <p style="margin:6px 0 0;font-size:14px;color:#374151;">Your exam date is ${escapeHtml(friendlyDate(e.targetDate))}, ${e.daysLeft} days from today.</p>
-      <p style="margin:6px 0 0;font-size:14px;color:#374151;">${escapeHtml(line)}</p>
-      <a href="${escapeHtml(todayUrl(e.examId))}" style="display:inline-block;margin-top:14px;padding:8px 16px;background:#111827;color:#ffffff;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;">${escapeHtml(button)}</a>
-    </div>`).join('')
-  return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;">
-    <h1 style="font-size:20px;color:#111827;margin:0;">${escapeHtml(countdownSubject(exams))}</h1>
-    ${sections}
-    <p style="margin-top:28px;font-size:12px;color:#9ca3af;">
-      We send this once for each exam date you set, when the exam is 60 days away or less.
-      <a href="${escapeHtml(stopUrl)}" style="color:#6b7280;">Stop these emails</a>.
-    </p>
-  </div>`
-}
-
-function renderText(exams: Named[], pro: boolean, stopUrl: string): string {
-  const button = pro ? "Open Today's Study Plan" : "Start today's session"
-  const lines = [
-    countdownSubject(exams),
-    '',
-  ]
-  for (const e of exams) {
-    lines.push(e.label)
-    lines.push(`Your exam date is ${friendlyDate(e.targetDate)}, ${e.daysLeft} days from today.`)
-    lines.push(`${button}: ${todayUrl(e.examId)}`)
-    lines.push('')
-  }
-  lines.push('We send this once for each exam date you set, when the exam is 60 days away or less.')
-  lines.push(`Stop these emails: ${stopUrl}`)
-  return lines.join('\n')
 }
 
 // ── Handler ──────────────────────────────────────────────────────────────────
@@ -346,6 +303,12 @@ Deno.serve(async (req: Request) => {
         .maybeSingle()
       const pro = !!sub && isActivePro(sub.tier, sub.status, sub.current_period_end)
       const stopUrl = unsubscribeUrl(functionUrl, userId, await signature(cronSecret, userId))
+      const message = countdownEmail(
+        countdownSubject(named),
+        named.map(e => ({ label: e.label, date: friendlyDate(e.targetDate), isoDate: e.targetDate, url: todayUrl(e.examId) })),
+        pro,
+        stopUrl,
+      )
 
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -353,9 +316,7 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           from,
           to: [user.email],
-          subject: countdownSubject(named),
-          html: renderHtml(named, pro, stopUrl),
-          text: renderText(named, pro, stopUrl),
+          ...message,
           headers: {
             'List-Unsubscribe': `<${stopUrl}>`,
             'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

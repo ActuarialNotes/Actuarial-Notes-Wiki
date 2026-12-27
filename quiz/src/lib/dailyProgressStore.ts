@@ -140,6 +140,69 @@ export function appendTodayAnsweredIds(ids: string[]): void {
   } catch { /* quota exceeded */ }
 }
 
+// Each answer today on this device, right or wrong, in the order it was given:
+// what Today reads to tick a concept whose latest answer today was right, even
+// when the answer moved no level (an answer on a question answered earlier the
+// same day never does — lib/masteryCredit.ts). Read by `rightToday` in
+// lib/sessionDraw.ts. Fires ANSWERED_EVENT, as the answered ids do.
+
+/** One answer: the question's id and whether it was right. */
+export type TodayResult = readonly [questionId: string, correct: boolean]
+
+function todayResultsKey(): string {
+  return 'actuarial_daily_results_' + dayKey()
+}
+
+export function readTodayResults(): TodayResult[] {
+  try {
+    const raw = localStorage.getItem(todayResultsKey())
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((r): r is [string, boolean] =>
+      Array.isArray(r) && typeof r[0] === 'string' && typeof r[1] === 'boolean')
+  } catch {
+    return []
+  }
+}
+
+export function appendTodayResults(results: readonly TodayResult[]): void {
+  if (results.length === 0) return
+  try {
+    const merged = [...readTodayResults(), ...results]
+    const trimmed = merged.length > ANSWERED_LIMIT ? merged.slice(-ANSWERED_LIMIT) : merged
+    localStorage.setItem(todayResultsKey(), JSON.stringify(trimmed))
+    window.dispatchEvent(new CustomEvent(ANSWERED_EVENT))
+  } catch { /* quota exceeded */ }
+}
+
+/**
+ * A quiz's results as today's record keeps them. A question got wrong and then
+ * put right on the one **Try a similar one** queued after it (`similarOf`: the
+ * queued question's id to the missed one's) is right for today, straight after
+ * that answer: the app offered the second question as the way to correct the
+ * first. A chain of them corrects every miss in it. Only today's record says
+ * so: the miss itself stays on the mistakes list until it is answered right.
+ */
+export function withCorrections(
+  results: readonly TodayResult[],
+  similarOf: Readonly<Record<string, string>>,
+): TodayResult[] {
+  const right = new Map(results)
+  const out: TodayResult[] = []
+  for (const result of results) {
+    out.push(result)
+    if (!result[1]) continue
+    const walked = new Set([result[0]])
+    let missed = similarOf[result[0]]
+    while (missed !== undefined && !walked.has(missed)) {
+      walked.add(missed)
+      if (right.get(missed) === false) out.push([missed, true])
+      missed = similarOf[missed]
+    }
+  }
+  return out
+}
+
 export { ANSWERED_EVENT }
 
 export function appendTodayLevelUps(levelUps: DailyLevelUp[]): void {

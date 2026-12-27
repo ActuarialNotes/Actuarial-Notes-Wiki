@@ -1074,12 +1074,45 @@ def to_json(r: dict) -> dict:
     return out
 
 
+def unwritten_links() -> list[tuple[str, list[str]]]:
+    """Every objective link that opens no page, as (concept, the guides linking it), by the
+    publication gate's own rule (G2). The ranking above sets some of these aside for a person
+    (one-word and ambiguous targets, noise), but a guide isn't finished while one is left."""
+    import publication_readiness as PR
+    vault, tables = PR.VL.Vault(), PR.VL.load_aliases()
+    by: dict[str, tuple[str, set[str]]] = {}
+    for exam in PR.VL.load_catalog():
+        for name in PR.unresolved_links(PR.REPO_ROOT / exam["page"], vault, exam["wiki_id"], tables):
+            by.setdefault(concept_key(name), (name, set()))[1].add(exam["page"])
+    return [(name, sorted(guides)) for name, guides in by.values()]
+
+
+def finish_order(gaps: list[tuple[str, list[str]]]) -> list[tuple[str, list[str]]]:
+    """The order that finishes study guides soonest: each step is the guide
+    needing the fewest pages still unwritten, with those pages. `gaps` is
+    (concept, the guides that link it)."""
+    need: dict[str, set[str]] = defaultdict(set)
+    for name, guides in gaps:
+        for g in guides:
+            need[g].add(name)
+    done: set[str] = set()
+    out: list[tuple[str, list[str]]] = []
+    while need:
+        g = min(need, key=lambda k: (len(need[k] - done), k))
+        new = sorted(need.pop(g) - done)
+        done |= set(new)
+        out.append((g, new))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--exam", help="one study guide, e.g. 'Exam FAM (SOA)'")
     ap.add_argument("--json", metavar="PATH", help="write the full analysis as JSON")
     ap.add_argument("--update-plan", action="store_true", help="refresh the generated region of docs/concept_gaps_plan.md")
     ap.add_argument("--pin", action="store_true", help="pin the current batch list (scripts/concept_gaps_batches.json)")
+    ap.add_argument("--finish", action="store_true",
+                    help="list the study guides in the order that finishes the most of them with the fewest pages")
     ap.add_argument("--check", nargs="*", metavar="CONCEPT",
                     help="exit 1 if any named concept (or, with no names, any pinned-batch concept) is still missing")
     args = ap.parse_args()
@@ -1108,6 +1141,11 @@ def main() -> int:
         a, b = text.index(BEGIN), text.index(END) + len(END)
         with open(PLAN, "w", encoding="utf-8") as fh:
             fh.write(text[:a] + render(r) + text[b:])
+    if args.finish:
+        total = 0
+        for guide, new in finish_order(unwritten_links()):
+            total += len(new)
+            print(f"{total:5}  {guide} (+{len(new)}): {', '.join(new)}")
     if args.check is not None:
         missing = {g.name for g in r["gaps"]}
         want = args.check or [n for b in load_pinned() for n in b["concepts"]]

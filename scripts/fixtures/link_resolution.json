@@ -15,7 +15,7 @@
   "wiki_links": [
     { "link": "[[Bond Price|Price]]", "name": "Bond Price" },
     { "link": "[[Resources/Books/Risk and Insurance (SOA)]]", "name": "Risk and Insurance (SOA)" },
-    { "link": "[[Capital Available\\|capital available]]", "name": "Capital Available\\" },
+    { "link": "[[Capital Available\\|capital available]]", "name": "Capital Available" },
     { "link": "[[Callable Bond|Callable]]", "name": "Callable Bond" }
   ]
 }

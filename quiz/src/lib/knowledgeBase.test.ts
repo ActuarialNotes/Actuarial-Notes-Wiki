@@ -121,6 +121,7 @@ describe('buildKnowledgeBase', () => {
       'questions/exam-p/p-003.md': question('p-003', '', 1),
       'questions/exam-p/p-004.md': 'not a question',
     },
+    assumptions: {},
     catalog: [
       { page: 'Exam P-1 (SOA).md', exam_id: 'P-1', wiki_id: 'p-1', progress_key: 'P', body: 'SOA', bank: 'exam-p', status: 'ready' },
       { page: 'Exam 9 (CAS).md', exam_id: '9', wiki_id: '9-1', progress_key: 'CAS-9', body: 'CAS', bank: null, status: 'development' },
@@ -202,7 +203,7 @@ describe('buildKnowledgeBase', () => {
   })
 
   it('stamps the build', () => {
-    expect(kb).toMatchObject({ version: 5, commit: 'abc123', site: SITE.url, counts: { exams: 1, concepts: 4, resources: 1, guides: 3, questions: 2, withheld: 1 } })
+    expect(kb).toMatchObject({ version: 6, commit: 'abc123', site: SITE.url, counts: { exams: 1, concepts: 4, resources: 1, guides: 3, questions: 2, withheld: 1 } })
   })
 
   it('writes an llms.txt that points at the connector', () => {

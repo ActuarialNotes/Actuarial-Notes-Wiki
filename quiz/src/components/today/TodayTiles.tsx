@@ -463,7 +463,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
         </span>
         <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Priority study area</span>
-          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practise on it.</span>
+          <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practice on it.</span>
           <span aria-hidden="true" className="flex flex-col gap-2.5">
             {[100, 72, 54].map(w => (
               <span key={w} className="h-2.5 rounded-[5px] bg-border" style={{ width: `${w}%` }} />

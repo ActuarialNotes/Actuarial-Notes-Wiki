@@ -3,12 +3,14 @@ aliases:
   - New Business
   - Insurance Enterprise
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
   content_hash: sha256:45667ed96a7f585337c51f04fb180e7481e343fbb95a0fa3c14142932e32ec42
-  sources: []
+  sources:
+    - "Frasca and LaSorella, Embedded Value: Practice and Theory (2009), sections 1, 2.2, 2.6 and 4 and appendix, sha256:2c9a6abef31e4f54a75c99dc79875b3a490b2527a7730e0d2efa52e24f5f3392 — https://www.soa.org/globalassets/assets/library/journals/actuarial-practice-forum/2009/march/apf-2009-03-frasca-lasorella.pdf"
+    - "Smith, pricing in a return-on-equity environment, SOA monograph (1999), pp. 82-88, sha256:41440ace2fac8d5cd2dfbce729ed92a70de189d59a479f4fcb3fe521e7cae87a — https://www.soa.org/globalassets/assets/library/monographs/50th-anniversary/product-development-section/1999/january/m-as99-3-04.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Embedded Value.md

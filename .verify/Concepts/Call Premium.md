@@ -45,3 +45,23 @@ created: 2026-09-28
 - checks_run: diff against the text in run 2026-12-11T14:20Z/d67b: definition reworded to 'an amount above the face value that the issuer sometimes pays when it calls the bond' (matches Achievable and Investor.gov); new bullet 'C_m is the amount paid on the call, besides the coupon due; on Exam FM given as the call price, premium included' (Achievable: accrued interest + par + premium; SOA Q43 quoted verbatim, its redemption 1,200); 'callable at 102 per 100' and the falling-schedule sentence removed. Example recomputed: 22 a_10|2.5% = 192.545, 1200 v^10 = 937.438, 1,129.98; 1,030 - 1,000 = 30, 1,015 - 1,000 = 15. Trap: 1,129.98 < 1,200, a discount against the call price, correct.
 - sources_checked: Achievable, FINRA SIE course — Debt securities, Bond fundamentals: Features (read 2026-12-18): 'When a bond is called, the issuer must pay bondholders: Any accrued interest, The bond's par value, Any call premium'; 'A call premium is the amount above par ($1,000) the issuer must pay to call the bond' — https://app.achievable.me/study/finra-sie/learn/bond-fundamentals-features; U.S. SEC Investor.gov glossary, Callable or Redeemable Bonds (read 2026-12-18): 'it pays investors the call price (usually the face value of the bonds) together with accrued interest … Sometimes a call premium is also paid' — https://www.investor.gov/introduction-investing/investing-basics/glossary/callable-or-redeemable-bonds; SOA Exam FM Sample Questions (file re-issued; read 2026-12-18, sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b), Q43, PDF p.20: 'The bond can be called at 100 over the par value of 1100 on any coupon date starting at the end of year 5' — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf
 - note: Every changed sentence checked; nothing wrong found. F-001 (major) stays open: no syllabus-level text (Kellison, Broverman, Vaaler-Daniel) was found that defines call premium, and a fresh web search turned up only glossaries. Its own proposed action leaves the choice to the maintainer: accept the glossary sources or find a textbook.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-26T03:43Z/fb6e
+- date: 2026-12-26
+- resolves: F-001
+- status: resolved
+- note: The finding's proposed action left the choice to the maintainer: find a syllabus-level text, or accept the glossary sources. The maintainer accepted the glossary sources on 2026-12-26. The falling call schedule and the 102 per 100 quotation the finding also covered left the page on 2026-12-18.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-26T03:43Z/fb6e
+- date: 2026-12-26
+- status_set: verified
+- confidence: medium
+- checks_run: Page text unchanged since run 2026-12-18T22:30Z/24c4, which checked every sentence. Both glossary pages fetched again and the definition found on each; the SOA file's hash matches the copy Q43 was read from. Both examples recomputed: 30, 15; 192.545 + 937.438 = 1,129.98.
+- sources_checked: Achievable, FINRA SIE course — Debt securities, Bond fundamentals: Features (read 2026-12-26): a call premium is 'any amount above par ($1,000) that the issuer must pay to bondholders when calling a bond' — https://app.achievable.me/study/finra-sie/learn/bond-fundamentals-features; U.S. SEC Investor.gov glossary, Callable or Redeemable Bonds (read 2026-12-26): 'it pays investors the call price (usually the face value of the bonds) together with accrued interest to date … Sometimes a call premium is also paid' — https://www.investor.gov/introduction-investing/investing-basics/glossary/callable-or-redeemable-bonds; SOA Exam FM Sample Questions (sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b, fetched 2026-12-26, unchanged since it was read 2026-12-18), Q43, PDF p.20: 'The bond can be called at 100 over the par value of 1100 on any coupon date starting at the end of year 5' — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf
+- note: Medium: the definition rests on glossaries, accepted by the maintainer, since no SOA document or syllabus text found defines the term.

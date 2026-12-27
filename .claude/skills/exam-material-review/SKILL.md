@@ -166,13 +166,12 @@ malformed content. `npm run build` fails on unused imports (`noUnusedLocals`).
 
 These break the built app while looking perfect in the markdown and in Obsidian.
 
-- **Never put a `[[wiki-link]]` inside a markdown table.** A table cell needs the
-  pipe escaped (`[[Bond Price\|Price]]`), but the app's link regex is
-  `/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/` — it stops at the first `|` and keeps the
-  backslash, so the target becomes `Bond Price\` and dead-ends. Comparison tables
-  are the obvious way to write a "which distribution?" selector and the wrong
-  one. Use a bullet list, which also reads better on a phone.
-  (`scripts/page_lint.py` fails a page that does this.)
+- **Escape the pipe of a `[[wiki-link]]` inside a markdown table**
+  (`[[Bond Price\|Price]]`), or Obsidian ends the cell there. The app and
+  `scripts/vault_links.py` read the escaped pipe as the plain one; until
+  2026-12-25 they kept the backslash in the page's name and the link dead-ended.
+  A new regex that reads links has to allow for it (`(?:\\?\|…)?`). A bullet list
+  still reads better on a phone than a wide comparison table.
 - **Only `[!answer]` callouts hold source material on an exam page.**
   `parseExamSyllabus` treats `[!example]` callouts as learning objectives and, at
   one point, *every other* callout as a source-material block — so an

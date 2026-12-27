@@ -29,7 +29,15 @@ The Spring 2017–2019 checks added four more:
                  the author's own line break lost ("…attract more business
                  Regulators might…", "No more EP Inv. Inc. =", "…40k Contract 1").
 
+The Fall 2017, Fall 2016 and Spring 2016 checks added one, which can fix itself:
+
+  one newline    two of the report's lines with a single newline between them,
+                 which markdown shows as one paragraph. `--split` puts a blank
+                 line between them and changes no word. Run it before a paper is
+                 fact checked: an edit afterwards makes the check stale.
+
 Usage:
+  python3 scripts/question_linebreaks.py --split questions/exam-6u/cas6u-2015f-*.md
   python3 scripts/question_linebreaks.py questions/exam-6u/cas6u-2018f-*.md \
       [--records <build>/records.jsonl] [--pages <source cache>/<key>/pages]
 
@@ -110,6 +118,7 @@ def line_checks(text: str, vocab: collections.Counter) -> list[str]:
         if m:
             out.append(f"run-in label '{m.group(1)}': {line.strip()[:100]}")
     out += page_break_checks(text)
+    out += split_newlines(text)[1]
     return out
 
 
@@ -142,6 +151,44 @@ def page_break_checks(text: str) -> list[str]:
         if re.match(r"(?:[a-z]|\d(?![\d,.]*[.)]\s)|\((?=[a-z]))", first.strip()):
             out.append(f"page break: '{plain_last[-40:]}' | '{first.strip()[:40]}'")
     return out
+
+
+BARE_LABEL = re.compile(r"^\(?(?:[a-zA-Z]|[ivx]+|\d+)[.)]$")
+LETTERED = re.compile(r"^(?:[a-z]|[ivx]+)[.)]\s")
+
+
+def split_newlines(text: str) -> tuple[str, list[str]]:
+    """The text with a blank line wherever two plain lines meet on one newline, and those meetings.
+
+    Left alone: a paragraph holding a list, table, callout or formula; a label on a line of its
+    own (`iv.`), which reads right joined to its text; and a next line that opens lower-case, which
+    is a wrapped sentence."""
+    head, sep, body = text.partition("\n---\n")
+    if not sep:
+        head, body = "", text
+    lines, out, notes, i = body.split("\n"), [], [], 0
+    fenced = False
+    while i < len(lines):
+        j = i
+        while j < len(lines) and lines[j].strip():
+            j += 1
+        block = lines[i:j]
+        inside = fenced
+        fenced ^= sum(l.count("$$") for l in block) % 2 == 1 or sum(l.startswith("```") for l in block) % 2 == 1
+        plain = not (inside or fenced) and not any(
+            _structural(l) or "$$" in l or l.startswith((" ", "<", "![")) or re.match(r"\s*(?:[-*+]|\d+[.)])\s", l)
+            for l in block)
+        for k, line in enumerate(block):
+            if k and plain and not BARE_LABEL.match(block[k - 1].strip()) \
+                    and not block[k - 1].endswith(("  ", "\\")) \
+                    and (not line[:1].islower() or LETTERED.match(line)):
+                notes.append(f"one newline: '{block[k - 1].strip()[-40:]}' | '{line.strip()[:40]}'")
+                out.append("")
+            out.append(line)
+        if j < len(lines):
+            out.append(lines[j])
+        i = j + 1
+    return head + sep + "\n".join(out), notes
 
 
 def page_lines(folder: Path) -> list[list[str]]:
@@ -276,7 +323,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--records", help="the paper's records.jsonl from pdf_extract.py")
     ap.add_argument("--pages", help="the paper's page text, one NNNN.txt per page "
                                     "(a verify_sources.py cache's pages/ folder)")
+    ap.add_argument("--split", action="store_true",
+                    help="put a blank line between two lines that would show as one paragraph")
     args = ap.parse_args(argv)
+    if args.split:
+        total = 0
+        for name in args.files:
+            fixed, notes = split_newlines(Path(name).read_text(encoding="utf-8"))
+            if notes:
+                Path(name).write_text(fixed, encoding="utf-8")
+            total += len(notes)
+        print(f"split {total} line(s) in {len(args.files)} file(s)", file=sys.stderr)
+        return 0
     breaks = hard_breaks(page_lines(Path(args.pages))) if args.pages else []
     vocab = vocabulary()
     records = {}

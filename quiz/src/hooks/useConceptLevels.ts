@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useCollectedCards } from '@/hooks/useCollectedCards'
-import { latestMasteryStates, type MasteryState } from '@/lib/mastery'
+import { bestMasteryStates, type MasteryState } from '@/lib/mastery'
 import { localDayKey } from '@/lib/streak'
 
 export interface ConceptLevels {
@@ -18,7 +18,7 @@ export interface ConceptLevels {
 
 /**
  * What a concept's card looks like for this reader, wherever it is drawn: its
- * level (`latestMasteryStates`) and whether it is collected. Quiz Battle's
+ * level (`bestMasteryStates`) and whether it is collected. Quiz Battle's
  * topic pick and Concept Craft's board both draw concepts as cards, and both
  * read them through this, so one concept wears the same edge on both.
  */
@@ -26,7 +26,7 @@ export function useConceptLevels(): ConceptLevels {
   const { records } = useConceptMastery()
   const cards = useCollectedCards(s => s.cards)
   return useMemo(() => {
-    const states = latestMasteryStates(records, new Date())
+    const states = bestMasteryStates(records, new Date())
     const collected = new Set(cards.map(c => c.name.toLowerCase()))
     const now = new Date()
     const today = localDayKey(now)

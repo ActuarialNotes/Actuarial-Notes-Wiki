@@ -40,6 +40,18 @@ describe('resolveAttemptView', () => {
   })
 })
 
+describe('a figures brief', () => {
+  it('has no report view', () => {
+    expect(attemptViews('open', 'figures')).toEqual(['brief', 'workspace', 'submit'])
+    expect(attemptViews('submitted', 'figures')).toEqual(['brief', 'workspace', 'results'])
+  })
+
+  it('opens the overview in place of a report', () => {
+    expect(resolveAttemptView('report', 'open', 'figures')).toBe('overview')
+    expect(resolveAttemptView('workspace', 'open', 'figures')).toBe('workspace')
+  })
+})
+
 describe('attemptViewTab', () => {
   it('lists Submit as Results on a submitted attempt', () => {
     expect(attemptViewTab('submit', 'submitted')).toBe('results')

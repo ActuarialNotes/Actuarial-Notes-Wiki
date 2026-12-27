@@ -4,7 +4,7 @@ import {
   episodeFacts,
   isCurrentClip,
   parsePodcastIndex,
-  planEpisode,
+  planSessionEpisode,
   podcastBaseUrl,
   type PodcastClip,
   type PodcastScriptHashes,
@@ -12,7 +12,7 @@ import {
 import { todayISO, type StudyPlan } from '@/lib/studyPlan'
 import type { PodcastEpisode } from '@/stores/podcastStore'
 
-// Today's plan → today's episode (docs/daily-podcast.md). Reads two things, each
+// Today's session → today's episode (docs/daily-podcast.md). Reads two things, each
 // once per page load: the recordings' index from the `podcast` bucket, and the
 // build's script hashes (`virtual:podcast-scripts`, a chunk of its own), which
 // is what keeps a clip recorded from an older page out of the episode.
@@ -40,9 +40,14 @@ export function loadPodcastSources(): Promise<PodcastSources | null> {
   return sources
 }
 
-/** Today's episode for one exam's plan, or null — nothing recorded, no plan, or still loading. */
+/**
+ * Today's episode for one exam, or null: nothing recorded, no plan, or still
+ * loading. `concepts` are the Learn and Review rows on Today's card, which is
+ * what it reads; the plan gives only the day, the days left and the pacing.
+ */
 export function usePodcastEpisode(
   plan: StudyPlan | null,
+  concepts: string[],
   examKey: string,
   examLabel: string,
   enabled: boolean,
@@ -57,9 +62,8 @@ export function usePodcastEpisode(
   }, [enabled])
 
   if (!enabled || !src || !plan) return null
-  const planned = planEpisode(
-    plan.todaysConcepts,
-    plan.reviewConcepts,
+  const planned = planSessionEpisode(
+    concepts,
     plan.status,
     src.clips,
     (key, hash) => isCurrentClip(key, hash, src.scripts),

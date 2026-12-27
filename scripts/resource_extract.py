@@ -68,11 +68,24 @@ def fetch(url: str) -> tuple[bytes, str, str]:
         return resp.read(), resp.headers.get("content-type", ""), resp.geturl()
 
 
+def _zip_of_files(data: bytes) -> bool:
+    """A zip that opens and isn't an Office document: no `[Content_Types].xml` at its root."""
+    import io  # noqa: PLC0415
+    import zipfile  # noqa: PLC0415
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            return "[Content_Types].xml" not in z.namelist()
+    except zipfile.BadZipFile:
+        return False
+
+
 def kind_of(data: bytes, content_type: str, name: str) -> str:
     if data[:5] == b"%PDF-":
         return "pdf"
     if data[:2] == b"PK" and (name.lower().endswith((".xlsx", ".xlsm")) or "spreadsheet" in content_type):
-        return "xlsx"
+        # The CIA serves a zip of workbooks (F2GB November 2024) as if it were one of them.
+        return "other" if _zip_of_files(data) else "xlsx"
     if data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
         return "xls"
     if "html" in content_type or data.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c89a09ef82480a765e0b60c5db7a2931e0e6abed613fc7274cdd85b1ba2aab06
+  content_hash: sha256:beb6a5c129e0b4021fdeeba7f55b7ecdfe7800738604a4b393e98a8ee571b981
   sources: []
   open_findings: 0
   open_critical: 0
@@ -54,7 +54,7 @@ OSFI also examines culture: whether risk-taking incentives, remuneration and the
 > > - The [[Risk Appetite|risk appetite framework]] was not enforced. An internal capital target should have triggered escalation as the projections approached the supervisory target, and a framework without one was deficient.
 > > - The oversight function was heard but nothing followed, so the three lines model was a formality.
 > > - The [[ORSA]] failed its purpose, because a risk identified three years earlier never reached the capital plan.
-> > - By year three the actuary should have escalated under the [[Insurance Companies Act]]: to the CEO and CFO, then the directors, then [[OSFI]], for a matter with material adverse effects on financial condition. Section 361 protects an actuary who makes that report in good faith.
+> > - By year three the actuary should have escalated under the [[Insurance Companies Act]]: to the CEO and CFO with a copy to the directors at once, then to [[OSFI]] if suitable action was not taken, for a matter with material adverse effects on financial condition ([Insurance Companies Act](https://laws-lois.justice.gc.ca/eng/acts/I-11.8/FullText.html), s. 369). Section 370 protects an actuary who makes that report in good faith.
 > > - OSFI's finding would be a governance one, attached to the board and the risk committee rather than to the actuarial function.
 
 > [!trap] Treating a noted report as oversight

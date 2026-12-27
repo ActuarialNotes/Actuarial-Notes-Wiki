@@ -27,15 +27,13 @@ describe('settingPills', () => {
     })
     expect(pills.map(p => p.value)).toEqual(['All topics', 'Settings'])
     expect(pills.map(p => p.section)).toEqual(['topics', 'settings'])
-    expect(pills[1].changed).toBe(0)
     expect(pills[1].name).toBe('Settings: All levels, untimed, answers as you go')
   })
-  it('counts topics past one, and the settings off their default', () => {
+  it('counts topics past one, and names the settings in its label', () => {
     const pills = settingPills({
-      topics: { labels: ['A', 'B', 'C'], more: 2 }, levels: ['easy', 'hard'], timed: true, revealDuring: false, tried: 'new',
+      topics: { labels: ['A', 'B', 'C'], more: 2 }, levels: ['easy', 'hard'], timed: true, revealDuring: false,
     })
     expect(pills[0].value).toBe('5 topics')
-    expect(pills[1].changed).toBe(4)
     expect(pills[1].name).toBe('Settings: Easy + Hard, timed, answers at the end')
     expect(settingPills({ topics: { labels: ['Bayes Theorem'], more: 0 }, levels: [], timed: false, revealDuring: true })[0].value)
       .toBe('Bayes Theorem')

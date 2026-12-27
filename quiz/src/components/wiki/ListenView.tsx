@@ -1,19 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Loader2, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import { buildListenContent, toSegments } from '@/lib/listenTokens'
 import { Block } from '@/components/wiki/ListenText'
 import { useMathHtml } from '@/hooks/useMathHtml'
 import { useListenSpeech } from '@/hooks/useListenSpeech'
 import { useListenRecording } from '@/hooks/useListenRecording'
+import { useSubscription } from '@/hooks/useSubscription'
 import { listenSlug } from '@/lib/listenNarration'
 import { listenRate, setListenRate, setListenReading } from '@/hooks/useListenCarry'
 import { unlockListen } from '@/lib/listenUnlock'
+import { companions, SPOTLIGHT_DIM, spokenBlock } from '@/lib/spotlight'
+import { useSpotlightPref } from '@/hooks/useSpotlight'
 import { NavProgressBar } from '@/components/NavProgressBar'
 
 interface Props {
   markdown: string
   /** The concept's name, which names its recorded voice-over (`public/listen/`). */
   recordingFor?: string
+  /**
+   * Spotlight (lib/spotlight.ts), when the reader has it on: the block being
+   * read aloud at full contrast, the rest dimmed.
+   */
+  spotlight?: boolean
 }
 
 // The speed button steps through these, back to the first after the last.
@@ -23,13 +31,15 @@ const RATE_SETTLE_MS = 250
 // A drag along the progress bar reads from where it rests, not every paragraph it passes.
 const SCRUB_SETTLE_MS = 300
 
-export function ListenView({ markdown, recordingFor }: Props) {
+export function ListenView({ markdown, recordingFor, spotlight }: Props) {
   const { blocks, tokens } = useMemo(() => buildListenContent(markdown), [markdown])
   const segments = useMemo(() => toSegments(blocks), [blocks])
   // The speed the last page was read at, so paging on keeps it.
   const [rate, setRate] = useState(listenRate)
   const [rateDraft, setRateDraft] = useState(listenRate)
-  const recording = useListenRecording(recordingFor ? listenSlug(recordingFor) : undefined, segments)
+  // The recorded voice (the podcast's) is part of Pro.
+  const { isPro, loading: planLoading } = useSubscription()
+  const recording = useListenRecording(recordingFor && isPro ? listenSlug(recordingFor) : undefined, segments)
   const { status, activeIndex, engine, play, pause, resume, rewind, applyRate, skipForward, jumpTo } = useListenSpeech(
     segments,
     rate,
@@ -41,9 +51,9 @@ export function ListenView({ markdown, recordingFor }: Props) {
   const mathHtml = useMathHtml(tokens)
 
   // Auto-play from the top whenever the concept (its segments) changes — once
-  // we know whether it has a recorded voice-over, so the live voice never
-  // starts only to be swapped out.
-  const checking = recording.status === 'checking'
+  // we know the reader's plan and whether the page has a recorded voice-over,
+  // so the live voice never starts only to be swapped out.
+  const checking = planLoading || recording.status === 'checking'
   useEffect(() => {
     if (checking) return
     play()
@@ -78,6 +88,13 @@ export function ListenView({ markdown, recordingFor }: Props) {
     const el = containerRef.current?.querySelector<HTMLElement>(`[data-tok="${activeIndex}"]`)
     el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [activeIndex])
+
+  const { on: spotlightOn, strength } = useSpotlightPref()
+  const lit = !!spotlight && spotlightOn
+  const blockTokens = useMemo(() => blocks.map(b => b.tokens.map(t => t.index)), [blocks])
+  const kinds = useMemo(() => blocks.map(b => (/^h[1-6]$/.test(b.kind) ? 'heading' as const : 'block' as const)), [blocks])
+  const spoken = lit ? spokenBlock(blockTokens, activeIndex, status === 'ended') : -1
+  const near = companions(kinds, spoken)
 
   const segmentOfToken = useMemo(() => {
     const map = new Map<number, number>()
@@ -194,11 +211,18 @@ export function ListenView({ markdown, recordingFor }: Props) {
       {/* Reading area */}
       <div
         ref={containerRef}
-        className="prose dark:prose-invert max-w-none prose-p:my-2.5 prose-p:leading-relaxed prose-headings:font-semibold"
+        className={`prose dark:prose-invert max-w-none prose-p:my-2.5 prose-p:leading-relaxed prose-headings:font-semibold ${spoken >= 0 ? 'spotlight' : ''}`}
+        style={spoken >= 0 ? { '--spotlight-dim': SPOTLIGHT_DIM[strength] } as CSSProperties : undefined}
         aria-live="off"
       >
         {blocks.map((block, i) => (
-          <Block key={i} block={block} activeIndex={activeIndex} mathHtml={mathHtml} />
+          <Block
+            key={i}
+            block={block}
+            activeIndex={activeIndex}
+            mathHtml={mathHtml}
+            spotlight={i === spoken ? 'on' : near.includes(i) ? 'near' : undefined}
+          />
         ))}
       </div>
     </div>

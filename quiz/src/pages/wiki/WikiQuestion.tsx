@@ -2,7 +2,8 @@ import { SolutionSteps } from '@/components/SolutionSteps'
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
-import { anyBlankFilled, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { anyBlankFilled, blankKeys, isAnswerCorrect, isMultiPartAnswerComplete, type Question, type SelfGrade } from '@/lib/parser'
+import { noAnswerText } from '@/lib/writtenAnswer'
 import { pendingAnswerFor, tagPendingAnswer, type PendingAnswer } from '@/lib/pendingAnswer'
 import { examDisplayName, wikiRoute } from '@/lib/wikiRoutes'
 import { bankLabelFor } from '@/lib/examIds'
@@ -27,15 +28,17 @@ import { STEP_NEXT, STEP_PREV } from '@/lib/viewTransition'
 import { cn } from '@/lib/utils'
 import { MarkdownText, READING_MD_CLASS } from '@/components/MarkdownText'
 import { QuestionCard } from '@/components/QuestionCard'
+import { SolutionCalculator } from '@/components/SolutionCalculator'
 import { ExaminerReportCard, SampleAnswerCards } from '@/components/AnswerReference'
 import { Button } from '@/components/ui/button'
 import { StickyFoot } from '@/components/ui/StickyFoot'
+import { PopupFoot } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { recordReviewAnswers, type QuizResponse } from '@/stores/quizStore'
 import { useAuth } from '@/hooks/useAuth'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
-import { loadParsedQuestions } from '@/lib/parsedQuestions'
+import { loadQuestions } from '@/lib/parsedQuestions'
 import { trackQuestionPageAnswered } from '@/lib/analytics'
 import type { ExamPage } from '@/lib/examFocus'
 
@@ -68,11 +71,12 @@ export default function WikiQuestion() {
 
   useEffect(() => {
     let cancelled = false
-    loadParsedQuestions()
+    // The bank it is in, which holds the rest of its paper too.
+    loadQuestions({ ids: [id], papers: true })
       .then(all => { if (!cancelled) setQuestions(all) })
       .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
-  }, [])
+  }, [id])
 
   // The study guide of the exam whose bank a question is in.
   const guideByBank = useMemo(() => {
@@ -121,7 +125,7 @@ export default function WikiQuestion() {
   }, [concepts, setExamId, setPageRefs])
 
   return (
-    <div className="flex min-h-full max-w-3xl flex-col">
+    <div className="calculator-page flex min-h-full max-w-3xl flex-col">
       <Link to={back.to} state={RESTORE_SCROLL} onClick={back.onLinkClick} aria-label={backLabel(back)} className="mb-5 inline-flex items-center gap-1 self-start max-lg:hidden text-xs text-muted-foreground hover:text-foreground">
         <ChevronLeft className="h-4 w-4" /> {back.label}
       </Link>
@@ -138,6 +142,9 @@ export default function WikiQuestion() {
           <header className="mb-6 space-y-3">
             <div className="space-y-1">
               <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{page.name}</h1>
+              {question.no_solution && (
+                <p className="text-sm text-muted-foreground">{noAnswerText(question)}</p>
+              )}
               {question.off_syllabus && (
                 <p className="text-sm text-muted-foreground">Not on a current syllabus. Kept for the record.</p>
               )}
@@ -204,7 +211,7 @@ function StepLink({ to, dir, nameOf }: { to?: Question; dir: 'prev' | 'next'; na
  * answer, count with it. "Show solution" without an answer banks nothing: a
  * skip is not a miss.
  */
-function QuestionPractice({ question, next, stepper, concepts, examPage }: {
+export function QuestionPractice({ question, next, stepper, concepts, examPage, inPopup = false }: {
   question: Question
   next?: Question
   /** Where the question stands in its paper or set: the foot's steps either way. */
@@ -213,6 +220,8 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
   concepts: string[]
   /** The study guide whose bank holds the question: whose date is asked after an answer. */
   examPage?: ExamPage
+  /** Drawn in a popup over another page (the knowledge graph): the foot is the popup's. */
+  inPopup?: boolean
 }) {
   const { user } = useAuth()
   const { records: masteryRecords } = useConceptMastery()
@@ -298,14 +307,12 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
   // The concept rows under the solution open the reader over the page.
   const openTagged = (links: string[], index: number) =>
     openConceptOverlay(links.map(link => slugForLink(link) ?? link), index)
-  // The foot: Check until the question is answered (or its solution shown),
-  // then the way on — the next question, with the concept's quiz under it.
-  const practice = concept && (
-    <Link to={conceptQuizUrl(concept)} className={buttonVariants(next ? { variant: 'edge', size: 'lg', className: 'min-w-0 sm:h-[58px] sm:flex-1' } : { size: 'main', className: 'min-w-0' })}>
-      <span className="truncate">Practice {concept}</span>
-    </Link>
-  )
-
+  // The foot keeps one shape from question to question (‹ one button ›), so
+  // stepping along a paper never moves it: Check until the question is
+  // answered (or its solution shown), then the next question, or the
+  // concept's quiz where there is no next. With a next, the concept's quiz is
+  // a row under the solution rather than a second button in the foot.
+  const practiceTo = concept ? conceptQuizUrl(concept) : null
   return (
     <>
       <div className="space-y-4">
@@ -333,7 +340,7 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
         />
         </div>
 
-        {!done && (
+        {!done && !question.no_solution && (
           <button
             type="button"
             onClick={() => setRevealed(true)}
@@ -354,6 +361,11 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
                 </Suspense>
               </QuietBoundary>
             )}
+            {next && practiceTo && (
+              <Link to={practiceTo} className={buttonVariants({ variant: 'edge', size: 'lg', className: 'w-full min-w-0' })}>
+                <span className="truncate">Practice {concept}</span>
+              </Link>
+            )}
             {answered && !user && (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                 Your answers are only saved in this browser.
@@ -366,8 +378,8 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
         )}
       </div>
 
-      {(!done || next || practice || stepper) && (
-        <StickyFoot className="-mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot" innerClassName={done && next && practice ? 'sm:max-w-2xl' : undefined}>
+      {(!done || next || practiceTo || stepper) && (
+        <Foot inPopup={inPopup}>
           {stepper && (
             <p className="-mb-1 text-center text-xs font-semibold tabular-nums">
               {stepper.position}<span className="font-normal text-muted-foreground"> of {stepper.total}</span>
@@ -375,7 +387,7 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
           )}
           <nav aria-label={stepper ? 'More questions from this set' : undefined} className="flex items-center gap-2.5">
             {stepper && <StepLink to={stepper.previous} dir="prev" nameOf={stepper.nameOf} />}
-            <div className={cn('flex min-w-0 flex-1 flex-col gap-2.5', done && next && practice && 'sm:flex-row')}>
+            <div className="flex h-[58px] min-w-0 flex-1 flex-col">
               {!done ? (
                 <Button
                   size="main"
@@ -384,22 +396,31 @@ function QuestionPractice({ question, next, stepper, concepts, examPage }: {
                 >
                   Check
                 </Button>
-              ) : (
-                <>
-                  {next && (
-                    <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0 sm:flex-1' })}>
-                      Next question <ChevronRight className="h-4 w-4 shrink-0" />
-                    </Link>
-                  )}
-                  {practice}
-                </>
-              )}
+              ) : next ? (
+                <Link to={questionRoute(next.id)} state={STEP_NEXT} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  Next question <ChevronRight className="h-4 w-4 shrink-0" />
+                </Link>
+              ) : practiceTo ? (
+                <Link to={practiceTo} className={buttonVariants({ size: 'main', className: 'min-w-0' })}>
+                  <span className="truncate">Practice {concept}</span>
+                </Link>
+              ) : null}
             </div>
             {stepper && <StepLink to={stepper.next} dir="next" nameOf={stepper.nameOf} />}
           </nav>
-        </StickyFoot>
+        </Foot>
       )}
     </>
+  )
+}
+
+/** The question's held foot: the page's, or the popup's when it is drawn over another page. */
+function Foot({ inPopup, children }: { inPopup: boolean; children: React.ReactNode }) {
+  if (inPopup) return <PopupFoot className="mt-6"><div data-testid="question-foot" className="flex flex-col gap-2.5">{children}</div></PopupFoot>
+  return (
+    <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-8 px-4 sm:mx-0 sm:px-0" testId="question-foot">
+      {children}
+    </StickyFoot>
   )
 }
 
@@ -414,8 +435,9 @@ function SolutionPanel({ question }: { question: Question }) {
     <section aria-label="Solution" className="min-w-0 space-y-4 overflow-x-auto rounded-lg bg-muted/40 p-4">
       {parts.length === 0 ? (
         <>
-          {question.answer && <AnswerKey answer={question.answer} />}
+          {question.answer && <AnswerKey answer={question.type === 'fill-in' ? blankKeys(question.answer).map((key, i) => `(${i + 1}) ${key}`).join(', ') : question.answer} />}
           {question.explanation && <div data-math-scope><SolutionSteps markdown={question.explanation} className={READING_MD_CLASS} /></div>}
+          <SolutionCalculator question={question} />
           {question.examiner_report && <ExaminerReportCard markdown={question.examiner_report} />}
         </>
       ) : parts.map(part => (

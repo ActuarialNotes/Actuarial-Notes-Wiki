@@ -1,8 +1,38 @@
 # Listen recordings — a studio voice for a concept page
 
-The Listen view reads a concept aloud with the browser's voice (or Google's, for Pro) and
-highlights each word as it is spoken. A **recording** is a pre-made voice-over (ElevenLabs) for
-one concept that Listen plays *instead*, with the same highlight. Probability is the first.
+The Listen view reads a concept aloud and highlights each word as it is spoken. A **recording** is
+the whole page read once, ahead of time, in the **daily podcast's voices** (Kokoro's `af_heart`,
+with `bf_emma` reading an equation on its own). A **Pro** reader hears it wherever the page has
+one; everyone else, and a page not recorded yet, gets a live voice: Google's for Pro where
+`GOOGLE_CLOUD_TTS_API_KEY` is set on the project (it isn't, 2026-12-24), else the browser's.
+
+## The nightly recorder
+
+`.github/workflows/listen-recordings.yml` runs `node scripts/listen-recording.mjs sync --plans --all`:
+every concept on a Pro reader's plan over the next 7 days, soonest first, then the rest of the
+vault. By hand, *Actions → Listen Recordings → Run workflow* takes a list of concepts.
+
+- **It reads what Listen reads.** The script is `buildNarration`'s, a paragraph a line
+  (`narrationLines`), spoken by the podcast's own process (`podcast_tts_kokoro.py`), whose exact
+  word times become the manifest's marks (`marksFromLineTimings`), moved by LAME's delay at 24 kHz
+  (46 ms, `PAGE_ENCODER_DELAY`).
+- **32 kb/s at 24 kHz**, Kokoro's own rate. A page is never joined to another clip, so it needn't
+  match the podcast's encoding. The audio is `<slug>-<hash>-af-heart-bf-emma-32k.mp3`, so another
+  voice or encoding records every page again.
+- **`_index.json`** is the recorder's own list of what it made (audio, bytes, when). The app never
+  reads it: a page's manifest is asked for by name.
+- **It stops at a storage limit**, every bucket in the project counted: 950 MB, inside Supabase's
+  free 1 GB, unless the repository variable `LISTEN_STORAGE_MB` says otherwise. The vault is 1,656
+  pages, about 160 hours of audio and 2.3 GB, and the podcast alone holds about 770 MB, so on the
+  free plan only some of the pages on Pro readers' plans fit (a page is about 1.4 MB). At the
+  limit, the oldest pages on nobody's plan make way for one that is (`pagesToEvict`), and the rest
+  of the vault only ever fills free space. With room for everything the backfill takes two to three
+  weeks of nights (the runner makes about 10 hours of audio in its 5).
+- **An edited page's recording is deleted** at the next run and made again; until then Listen
+  falls back to a live voice.
+
+The rest of this page is how the player and a recording fit together, and the older way of making
+one by hand (ElevenLabs), which still works.
 
 ## How it fits together
 
@@ -62,16 +92,9 @@ recording matched 153 / 153 and Bayes' Theorem's 158 / 158.
 
 ## Status and open decisions
 
-- **Voice / model:** Bella (`hpp4J3VqNfWAUOO0d1Us`), `eleven_v4`. A test, not a decision.
-- **`generate` is untested** — there was no API key in the build environment; `build` is what
-  produced Probability's recording. The alignment maths both use is unit-tested.
-- **Not yet uploaded.** The bucket migration has to be applied and `upload` run with the project's
-  service-role key; until then Listen finds no manifest and uses the live voices.
-- **Access:** recordings play for everyone. Make it Pro-only in `ListenView` if that's the plan.
-- **Long pages:** `generate` refuses a script over 4,500 characters; splitting (with
-  `previous_text` / `next_text` for continuity) is not built.
-- **Digits stall the voice.** In Bayes' Theorem's worked example (`0.40 times 0.20 plus …`) `eleven_v4`
-  pauses ~1.7 s before each number. If it grates, spell the numbers out in `mathSpeech.ts`, or try
-  `eleven_v3` / `eleven_multilingual_v2`.
-- **Known reading quirk:** `your $|S|$` is spoken "your the size of S" — a possessive before an
+- **Voice and access (D12, decided 2026-12-24):** the podcast's voices, for Pro. The check is in
+  `ListenView`; the bucket is public, like the podcast's.
+- **Storage:** the whole vault needs a plan with more than 1 GB; then set `LISTEN_STORAGE_MB`.
+- **`generate` is untested** (no ElevenLabs key) and refuses a script over 4,500 characters.
+- **Known reading quirk:** `your $|S|$` is spoken "your the size of S", a possessive before an
   inline set size. Rare; fixing it means rewording the page or special-casing the article.

@@ -6,6 +6,7 @@ import {
   mergeStickers,
   parseStickers,
   sameStickers,
+  openStickers,
   stickerBook,
   stickerProgressFor,
   timeOfDayCounter,
@@ -118,5 +119,22 @@ describe('joining two records', () => {
     expect(parseStickers(null)).toEqual(emptyStickers())
     expect(parseStickers({ counts: { correct: 3, pages: 'x', streak: -1 }, unlocked: { a: '2026-12-06', b: 'soon' } }))
       .toEqual({ counts: { correct: 3 }, unlocked: { a: '2026-12-06' } })
+  })
+})
+
+describe('openStickers', () => {
+  const closed = { games: false, classes: false, tools: false, projects: false }
+  const ids = (defs: readonly StickerDef[]) => defs.map(d => d.id)
+
+  it('leaves out a sticker earned in a feature that is closed to the reader', () => {
+    const left = STICKERS.filter(s => !openStickers(emptyStickers(), closed).includes(s))
+    expect(ids(left)).toEqual(['battle-1', 'craft-10', 'medal-1', 'class-1', 'tool-1', 'project-1'])
+    expect(ids(openStickers(emptyStickers(), { ...closed, tools: true }))).toContain('tool-1')
+  })
+
+  it('keeps one the reader already holds', () => {
+    const state = { counts: {}, unlocked: { 'tool-1': '2026-12-10' } }
+    expect(ids(openStickers(state, closed))).toContain('tool-1')
+    expect(ids(openStickers(state, closed))).not.toContain('project-1')
   })
 })

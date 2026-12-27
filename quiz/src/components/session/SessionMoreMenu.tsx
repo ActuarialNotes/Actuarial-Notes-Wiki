@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import { Bookmark, BookmarkCheck, ChevronLeft, Info, Keyboard, Sheet, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
+import { Bookmark, BookmarkCheck, Calculator, ChevronLeft, Info, Keyboard, Sheet, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { cn } from '@/lib/utils'
 
 // "More" on the question screen (docs/redesign-spec.md §5.1): everything that
 // used to be an icon above the question. Flag, question info (with its Fact
-// Check), the spreadsheet, sound, and the quiz's settings with the timer's.
+// Check), the spreadsheet, the calculator, sound, and the quiz's settings with the timer's.
 
 function Row({ icon, label, value, onClick, className, ...rest }: {
   icon: ReactNode
@@ -40,6 +40,7 @@ export function SessionMoreMenu({
   onFlag,
   onInfo,
   spreadsheet,
+  calculator,
   soundOn,
   onSound,
   onSettings,
@@ -56,6 +57,8 @@ export function SessionMoreMenu({
    * over the question.
    */
   spreadsheet?: { open: boolean; onToggle: () => void } | { locked: true; onOpen: () => void }
+  /** The calculator, for an exam that allows one (docs/calculator.md). */
+  calculator?: { open: boolean; onToggle: () => void }
   soundOn: boolean
   onSound: () => void
   onSettings: () => void
@@ -94,6 +97,14 @@ export function SessionMoreMenu({
             aria-pressed={spreadsheet.open}
             data-sound={spreadsheet.open ? undefined : 'ledgerOpen'}
             onClick={then(spreadsheet.onToggle)}
+          />
+        )}
+        {calculator && (
+          <Row
+            icon={<Calculator className={icon} />}
+            label={calculator.open ? 'Close the calculator' : 'Open the calculator'}
+            aria-pressed={calculator.open}
+            onClick={then(calculator.onToggle)}
           />
         )}
         <Row

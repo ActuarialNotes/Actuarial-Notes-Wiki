@@ -2,15 +2,17 @@
 syllabus:
   source_url: "https://www.soa.org/globalassets/assets/files/edu/asf-objectives.pdf"
   sitting: ""
-  source_sha256: f56b298197a6bad7145ffc4c2d8aa0ac636f118f717a3f6ca223f7a3efec794f
-  extracted_at: 2026-10-17
+  source_sha256: 5051f1a7a4bf94e25664b77b90fa1586b8c5836396954b752ce912d18d55ded9
+  extracted_at: 2026-12-23
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:27ecb566a2297812011a21e9a8726f514e1263c72a48042936a9187487616e7b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5abc7697617e67df95e27a8fc24e842864b4b4d1245d5490bc1f90926ecb3a71
+  sources:
+    - "SOA, Actuarial Science Foundations module objectives, PDF pp.1-2, sha256:5051f1a7a4bf94e25664b77b90fa1586b8c5836396954b752ce912d18d55ded9 — https://www.soa.org/globalassets/assets/files/edu/asf-objectives.pdf"
+    - "SOA, Actuarial Science Foundations (ASF) Books, updated 10/1/2026, sha256:635024697147de24182c77c3898c2af6061e587f1805808046543a5b9422cc22 — https://www.soa.org/globalassets/assets/files/edu/2026/edu-asf-booklist.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/ASF (SOA).md
@@ -21,7 +23,7 @@ verification:
 </div>
 
 # ASF
-The Actuarial Science Foundations Module provides candidates with insights into how actuaries complete their work, how they communicate the results of their work, how forces outside of actuarial practice influence their work, and how they, ultimately, solve actuarial problems. Candidates will get a chance to look more deeply into the Actuarial Control Cycle and even apply the control cycle to an actuarial problem.
+The Actuarial Science Foundations Module provides candidates with insights into how actuaries complete their work, how they communicate the results of their work, how forces outside actuarial practice influence their work, and how they ultimately solve actuarial problems. Candidates will have the opportunity to look more deeply into the Actuarial Control Cycle and even apply it to an actuarial problem.
 
 > [!question]- About the module
 >
@@ -29,9 +31,7 @@ The Actuarial Science Foundations Module provides candidates with insights into 
 >
 > A deep dive into external forces provides candidates with a unique perspective on the actuarial practice, which will help them understand how cultural/social values, demographics, government influences, and economic and business environments directly affect and influence their work as actuaries.
 >
-> Finally, an exploration of solution design will provide candidates with a detailed look into the actuarial work that makes the most difference to every stakeholder an actuary has: the designed product.
->
-> This module also contains an End-of-Module Test, an Interactive Scenario, and an End-of-Module Assessment.
+> Finally, an exploration of solution design will provide candidates with a detailed look into the actuarial work that makes the most difference to every stakeholder an actuary has: the designed product. This module also contains an End-of-Module Test, an Interactive Scenario, and an End-of-Module Assessment.
 >
 > **Module Objectives**
 >
@@ -43,11 +43,13 @@ The Actuarial Science Foundations Module provides candidates with insights into 
 ## Learning Objectives
 
 > [!example]- How We Do Our Work
+> In the Pre-Actuarial Foundations Module, candidates were introduced to the control cycle and the importance of communications. The purpose of How We Do Our Work is to provide greater detail on these two areas.
 >
 > 1. Explain how the [[Actuarial Control Cycle]] facilitates actuarial work
 > 2. Describe common types of [[Actuarial Communication|communications]] actuaries use to facilitate actuarial work
 
 > [!example]- External Forces
+> The purpose of External Forces is to provide you with an understanding of how core [[External Force|external forces]] affect actuarial work. Identifying these forces and determining their relevance and interrelationships will help candidates manage actuarial problems, projects, and assignments. An understanding of [[External Force|external forces]] will help candidates assess [[Risk|risks]] in a variety of situations in an ever-changing environment.
 >
 > 1. Define [[External Force|external forces]]
 > 2. Describe and explain how the following categories of [[External Force|external forces]] apply within and across global [[Actuarial Practice Areas|areas of actuarial practice]] and fit into the [[Actuarial Control Cycle]] framework
@@ -60,6 +62,7 @@ The Actuarial Science Foundations Module provides candidates with insights into 
 > 4. Explain how changes in [[External Force|external forces]] can lead to [[Risk|risk]]
 
 > [!example]- Actuarial Solutions
+> The purpose of Actuarial Solutions is to outline the steps [[Actuary|actuaries]] consider while designing actuarial solutions. Through real-world scenarios throughout provide practical experience using various techniques for modeling, data collection, selecting appropriate assumptions, [[Model Validation|validation]], and reconciliation.
 >
 > 1. Identify typical actuarial solutions
 > 2. Describe important aspects of [[Solution Design|designing solutions]]

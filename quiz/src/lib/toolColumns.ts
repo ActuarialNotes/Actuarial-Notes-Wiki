@@ -9,7 +9,7 @@
  * second formula, and arrives as the reader's choice, not a default (R3).
  */
 
-import { formatValue, readNumber, runTool, toolById, type NumberUnit, type TableRow, type ToolInput, type ToolResult, type Triangle } from '@/lib/tools'
+import { formatValue, readNumber, runTool, toolById, type NumberUnit, type TableField, type TableRow, type ToolInput, type ToolResult, type ToolSpec, type Triangle } from '@/lib/tools'
 
 type DraftRow = Record<string, unknown>
 
@@ -206,6 +206,81 @@ const FROM_TRIANGLE_LATEST: ColumnSource = {
     })
     return byOrigin(tri.origins, latest, rows)
   },
+}
+
+/** The tool a triangle is worked in: where a method's origins and latest values come from. */
+export const TRIANGLE_TOOL = 'reserving.age_to_age_factors'
+
+/** The methods that lay CDFs over a table of origins and their latest values. */
+export const TRIANGLE_METHODS: readonly string[] = [
+  'reserving.chain_ladder',
+  'reserving.bornhuetter_ferguson',
+  'reserving.benktander',
+  'reserving.cape_cod',
+]
+
+/** An Age-to-Age Factors run as one row per origin: its name and its latest value in the triangle. */
+export function triangleOrigins(result: ToolResult): { origin: string; latest: number | null }[] {
+  const tri = result.input.triangle as Triangle
+  return tri.origins.map((origin, o) => {
+    const filled = tri.values[o].filter((v): v is number => v != null)
+    return { origin: String(origin), latest: filled.length ? filled[filled.length - 1] : null }
+  })
+}
+
+let exampleTriangle: string | null = null
+
+/** Whether an Age-to-Age Factors run is still on the tool's own example triangle. */
+export function isExampleTriangle(result: ToolResult): boolean {
+  exampleTriangle ??= JSON.stringify(runTool(toolById(TRIANGLE_TOOL)!, {}).input.triangle)
+  return JSON.stringify(result.input.triangle) === exampleTriangle
+}
+
+const rowsField = (spec: ToolSpec) => spec.fields.find(f => f.key === 'rows' && f.kind === 'table') as TableField | undefined
+
+/**
+ * The rows a method starts from when its CDFs come from a triangle: one per
+ * origin of the triangle Age-to-Age Factors was run on, with that origin's
+ * latest value. Without them the CDFs of a ten-year triangle were laid over
+ * the method's four example rows, and the answer never moved off the example's.
+ *
+ * A column the triangle doesn't hold (Bornhuetter-Ferguson's expected claims,
+ * Cape Cod's premium) keeps the example's value only while the triangle is
+ * still the example. Once the triangle is the reader's it is left blank, for
+ * the tool to name as missing: an example figure beside the reader's own
+ * claims would be a number nobody chose.
+ */
+export function triangleRows(spec: ToolSpec, result: ToolResult): TableRow[] {
+  const field = rowsField(spec)
+  if (!field) return []
+  const example = isExampleTriangle(result) ? field.default : []
+  return triangleOrigins(result).map(({ origin, latest }) => {
+    const row: TableRow = {}
+    const known = example.find(r => String(r.origin ?? '') === origin)
+    for (const c of field.columns) row[c.key] = known?.[c.key] ?? null
+    return Object.assign(row, { origin, latest })
+  })
+}
+
+/** A row's cells apart from its CDF, as text: what tells two origin tables apart. */
+const withoutCdf = (spec: ToolSpec, rows: readonly Record<string, unknown>[]) => {
+  const columns = rowsField(spec)?.columns.filter(c => c.key !== 'cdf') ?? []
+  return JSON.stringify(rows.map(r => columns.map(c => {
+    const v = r[c.key]
+    return v == null || v === '' ? '' : typeof v === 'number' ? String(v) : String(readNumber(v, false) ?? v)
+  })))
+}
+
+/**
+ * Whether a method's rows are ones the reader typed. The example's rows are
+ * not, and neither are rows a triangle brought (`arrived`): a second triangle
+ * replaces the first. A CDF is not looked at, since it is what a hand-off lays over.
+ */
+export function readerRows(spec: ToolSpec, rows: unknown, arrived?: readonly Record<string, unknown>[] | null): boolean {
+  if (!Array.isArray(rows) || !rows.length) return false
+  const text = withoutCdf(spec, rows as Record<string, unknown>[])
+  if (text === withoutCdf(spec, rowsField(spec)?.default ?? [])) return false
+  return !arrived || text !== withoutCdf(spec, arrived)
 }
 
 /** The averages Age-to-Age Factors takes, matched to the age each factor develops from. */

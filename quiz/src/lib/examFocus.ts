@@ -165,6 +165,20 @@ export function addressFocus(pageId: string, exams: readonly ExamPage[]): string
 }
 
 /**
+ * The query parameters that say which exam a page shows, and those that only
+ * mean something for that exam: the syllabus edition on Resources, the region
+ * and the society in the Store.
+ */
+const EXAM_FILTER_PARAMS: Record<string, readonly string[]> = {
+  '/practice/quiz': ['topic'],
+  '/papers': ['topic'],
+  '/practice/sprints': ['topic'],
+  '/practice/history': ['exams'],
+  '/wiki/resources': ['exam', 'vintage'],
+  '/store': ['exam', 'region', 'society'],
+}
+
+/**
  * Where choosing an exam in the switcher takes a page whose address names an
  * exam, or null when the page follows the focus by itself.
  *
@@ -172,7 +186,9 @@ export function addressFocus(pageId: string, exams: readonly ExamPage[]): string
  * choice has to move the address too, or the page would put its own exam
  * straight back in focus: an exam's study guide goes to the chosen exam's
  * guide (`examPath`), and Practice opened on `?topic=` drops the topic and
- * shows the exam in focus.
+ * shows the exam in focus. Resources, the Store and Quiz history drop their
+ * Exam filter (`EXAM_FILTER_PARAMS`), whether it names an exam or is All
+ * exams, and with it what belonged to that exam; the other filters stay.
  */
 export function switchDestination(
   location: { pathname: string; search: string },
@@ -183,10 +199,11 @@ export function switchDestination(
     if (!examPath || examPath === pathname) return null
     return { to: examPath, replace: false }
   }
-  if (pathname === '/practice/quiz' || pathname === '/papers') {
+  const drops = Object.hasOwn(EXAM_FILTER_PARAMS, pathname) ? EXAM_FILTER_PARAMS[pathname] : null
+  if (drops) {
     const params = new URLSearchParams(search)
-    if (!params.has('topic')) return null
-    params.delete('topic')
+    if (!drops.some(name => params.has(name))) return null
+    for (const name of drops) params.delete(name)
     const rest = params.toString()
     return { to: rest ? `${pathname}?${rest}` : pathname, replace: true }
   }
@@ -333,6 +350,8 @@ export interface AddExamRow {
   added: boolean
   /** Marked as passed. */
   passed: boolean
+  /** The fellowship practice area it belongs to ("Group and Health Insurance"); null for an exam in none. */
+  series: string | null
 }
 
 export interface AddExamSection {
@@ -402,6 +421,7 @@ export function addExamSections(
             status,
             added: mine && state === 'in_progress',
             passed: mine && state === 'completed',
+            series: part.elective ? part.label : null,
           }
           if (status === 'development') section.development.push(row)
           else section.rows.push(row)
@@ -411,6 +431,18 @@ export function addExamSections(
     if (section.rows.length > 0 || section.development.length > 0) sections.push(section)
   }
   return sections
+}
+
+/** A list cut where its series changes, order kept: each run is drawn as one group. */
+export function seriesRuns<T>(items: readonly T[], seriesOf: (item: T) => string | null): { series: string | null; items: T[] }[] {
+  const runs: { series: string | null; items: T[] }[] = []
+  for (const item of items) {
+    const series = seriesOf(item)
+    const last = runs[runs.length - 1]
+    if (last && last.series === series) last.items.push(item)
+    else runs.push({ series, items: [item] })
+  }
+  return runs
 }
 
 // ── A regional exam, as one row ──────────────────────────────────────────────

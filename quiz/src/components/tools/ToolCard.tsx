@@ -47,6 +47,8 @@ import { openResourcePage } from './openResource'
 import { useToolCard } from './useToolCard'
 import { SimpleTool } from './SimpleTool'
 import { isSimpleTool } from '@/lib/toolSimple'
+import { isSliderDetent } from '@/lib/distributionPlot'
+import { playSound } from '@/lib/soundEngine'
 
 
 type ToolCardProps = Parameters<typeof FullToolCard>[0]
@@ -62,7 +64,6 @@ function FullToolCard({
   onOpenMethod,
   onResult,
   embedded = false,
-  linked,
   persist = false,
 }: {
   spec: ToolSpec
@@ -72,11 +73,6 @@ function FullToolCard({
   onResult?: (result: ToolResult | null) => void
   /** Drawn inside another card's source sheet: no sources of its own, no Send to… */
   embedded?: boolean
-  /**
-   * Fields another step fills (a workflow's links): their values are
-   * drawn on the primary colour, the colour of a link (docs/workflows.md).
-   */
-  linked?: ReadonlySet<string>
   /**
    * Keep the reader's inputs on this device between visits (the tool's own
    * page): opened with no run of its own, the card starts from them.
@@ -139,7 +135,7 @@ function FullToolCard({
             <div key={t.symbol + t.label} className="flex min-w-0 flex-col justify-between rounded-[14px] border border-border px-2.5 py-1.5" title={`${t.symbol} ${t.label}`}>
               {/* The label wraps rather than being cut: "e40 Life exp…" said nothing. */}
               <p className="line-clamp-2 text-[13px] leading-4 text-foreground">
-                <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === 'Total' ? '' : t.label}
+                <Sym className="font-semibold text-foreground">{t.symbol}</Sym> {t.label === t.symbol ? '' : t.label}
               </p>
               <p className="mt-1 truncate text-lg font-semibold leading-none tabular-nums" data-testid="tool-tile">{formatValue(t.value, t.unit)}</p>
             </div>
@@ -169,21 +165,19 @@ function FullToolCard({
           <TriangleGrid
             value={valueOf(t) as DraftTriangle}
             onChange={v => set(t.key, v)}
-            linked={linked?.has(t.key)}
             title={labelled ? <FieldName symbol={t.symbol} label={t.label} /> : null}
           />
         </InputBlock>
       ))}
       {tables.map(t => (
         <InputBlock key={t.key} field={t.key} label={labelled ? t.label : null} symbol={t.symbol} error={errorAt(t.key)}>
-          <EditableTable field={t} rows={valueOf(t) as DraftRow[]} onChange={rows => set(t.key, rows)} linked={linked?.has(t.key)} />
+          <EditableTable field={t} rows={valueOf(t) as DraftRow[]} onChange={rows => set(t.key, rows)} />
         </InputBlock>
       ))}
       {grid ? (
         <InputBlock field={grid.key} label={labelled ? grid.label : null} symbol={grid.symbol} error={errorAt(grid.key)}>
           <EditableTable
             field={grid}
-            linked={linked?.has(grid.key)}
             rows={valueOf(grid) as DraftRow[]}
             result={stale ? undefined : result?.table}
             onChange={rows => set(grid.key, rows)}
@@ -219,7 +213,6 @@ function FullToolCard({
                   field={f}
                   value={numberOf(f)}
                   chosen={draft[f.key] !== undefined}
-                  linked={linked?.has(f.key)}
                   onChange={v => set(f.key, v)}
                   figure={drawnFigure(f)}
                   figures={embedded ? [] : figuresFor(f)}
@@ -228,9 +221,9 @@ function FullToolCard({
                   sources={sourcesFor(f)}
                 />
               ) : f.kind === 'date' ? (
-                <DateControl field={f} value={String(valueOf(f))} linked={linked?.has(f.key)} onChange={v => set(f.key, v)} />
+                <DateControl field={f} value={String(valueOf(f))} onChange={v => set(f.key, v)} />
               ) : (
-                <ChoiceControl field={f} value={String(valueOf(f))} chosen={draft[f.key] !== undefined} linked={linked?.has(f.key)} onChange={v => set(f.key, v)} />
+                <ChoiceControl field={f} value={String(valueOf(f))} chosen={draft[f.key] !== undefined} onChange={v => set(f.key, v)} />
               )}
               {errorAt(f.key) && <FieldError message={errorAt(f.key)!} />}
             </div>
@@ -408,13 +401,10 @@ export function Sym({ children, className }: { children: string; className?: str
 }
 
 /** A date input: the browser's own picker, holding the ISO date the engine reads. */
-/** A linked value's paint: the primary colour, which is what a link is (docs/workflows.md). */
-const LINKED = 'border-pick bg-pick text-pick-foreground'
-
-export function DateControl({ field, value, linked = false, onChange }: { field: DateField; value: string; linked?: boolean; onChange: (v: string) => void }) {
+export function DateControl({ field, value, onChange }: { field: DateField; value: string; onChange: (v: string) => void }) {
   const id = `tool-${field.key}`
   return (
-    <div className="flex items-center justify-between gap-3 py-1" data-field={field.key} data-linked={linked || undefined}>
+    <div className="flex items-center justify-between gap-3 py-1" data-field={field.key}>
       <label htmlFor={id} className="text-sm">
         <FieldName symbol={field.symbol} label={field.label} />
       </label>
@@ -423,7 +413,7 @@ export function DateControl({ field, value, linked = false, onChange }: { field:
         type="date"
         value={value}
         onChange={e => { if (e.target.value) onChange(e.target.value) }}
-        className={cn('h-9 rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm tabular-nums', linked && LINKED)}
+        className="h-9 rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm tabular-nums"
       />
     </div>
   )
@@ -441,7 +431,6 @@ function NumberControl({
   field,
   value,
   chosen,
-  linked = false,
   onChange,
   sources = [],
   figure = null,
@@ -453,7 +442,6 @@ function NumberControl({
   value: number
   chosen: boolean
   /** Filled by another step: the value is drawn on the primary colour. */
-  linked?: boolean
   onChange: (v: number) => void
   /** The tools this value can be taken from (§6.6), each opening in the source sheet. */
   sources?: { label: string; open: () => void }[]
@@ -473,7 +461,7 @@ function NumberControl({
   const sliderMin = Math.min(field.sliderMin ?? field.min, Math.max(value, field.min))
   const id = `tool-${field.key}`
   return (
-    <div data-field={field.key} data-linked={linked || undefined}>
+    <div data-field={field.key}>
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={id} className="min-w-0 text-sm">
           <FieldName symbol={field.symbol} label={field.label} />
@@ -497,9 +485,7 @@ function NumberControl({
           <input
             aria-label={`${field.label} value`}
             inputMode="decimal"
-            // A linked value arrives at the precision it was computed to: shown to
-            // four places so it fits, and in full once it is being edited.
-            value={text ?? (field.zeroLabel && value === 0 ? field.zeroLabel : String(linked ? Number(shown.toFixed(4)) : shown))}
+            value={text ?? (field.zeroLabel && value === 0 ? field.zeroLabel : String(shown))}
             onFocus={() => setText(String(shown))}
             onChange={e => {
               setText(e.target.value)
@@ -509,9 +495,7 @@ function NumberControl({
             onBlur={() => setText(null)}
             className={cn(
               'h-7 w-20 rounded-md border border-border bg-ground px-1.5 text-right text-base font-semibold tabular-nums outline-none hover:border-foreground focus:border-ring',
-              linked && cn(LINKED, 'focus:bg-pick'),
             )}
-            data-testid={linked ? 'tool-linked-value' : undefined}
           />
           {field.unit === 'percent' && <span className="text-sm text-foreground">%</span>}
         </span>
@@ -523,7 +507,7 @@ function NumberControl({
         max={sliderMax}
         step={field.step}
         value={value}
-        onChange={e => onChange(Number(e.target.value))}
+        onChange={e => { const next = Number(e.target.value); if (isSliderDetent(next)) playSound('sliderDetent'); onChange(next) }}
         className="sim-slider"
       />
       {figure && (
@@ -582,7 +566,7 @@ function NumberControl({
   )
 }
 
-export function ChoiceControl({ field, value, chosen, linked = false, onChange }: { field: ChoiceField; value: string; chosen: boolean; linked?: boolean; onChange: (v: string) => void }) {
+export function ChoiceControl({ field, value, chosen, onChange }: { field: ChoiceField; value: string; chosen: boolean; onChange: (v: string) => void }) {
   const label = (
     <span className="text-sm text-foreground">
       {field.label}
@@ -593,19 +577,19 @@ export function ChoiceControl({ field, value, chosen, linked = false, onChange }
   // a select once they would wrap.
   if (field.options.length <= 3 && field.options.reduce((n, o) => n + o.label.length, 0) <= 20) {
     return (
-      <div className={cn('flex items-center justify-between gap-3 py-1', linked && 'rounded-lg border-[1.5px] border-foreground px-1.5')} data-field={field.key} data-linked={linked || undefined}>
+      <div className="flex items-center justify-between gap-3 py-1" data-field={field.key}>
         {label}
         <SegmentedControl size="sm" label={field.label} value={value} onChange={onChange} options={field.options.map(o => ({ value: o.value, label: o.label }))} />
       </div>
     )
   }
   return (
-    <label className="flex items-center justify-between gap-3 py-1" data-field={field.key} data-linked={linked || undefined}>
+    <label className="flex items-center justify-between gap-3 py-1" data-field={field.key}>
       {label}
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className={cn('h-9 max-w-[72%] rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm', linked && LINKED)}
+        className="h-9 max-w-[72%] rounded-full border-[1.5px] border-foreground bg-ground px-3 text-sm"
       >
         {field.options.map(o => (
           <option key={o.value} value={o.value}>{o.label}</option>

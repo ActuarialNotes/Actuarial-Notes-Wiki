@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   backdropOpacity, closesOnRelease, coastHeight, dragOffset, flickCloses, releaseVelocity, rubberBand, RUBBER_ROOM,
-  settleMs, sheetPlacement, startsDrag, startsResize,
+  settleMs, sheetPlacement, sheetStops, springAt, stopHeight, stopOnRelease, startsDrag, startsResize,
 } from './sheetDrag'
 
 describe('startsDrag', () => {
@@ -146,5 +146,59 @@ describe('coastHeight', () => {
   })
   it('goes all the way up when it would rest just short', () => {
     expect(coastHeight(780, 0, 200, 800)).toBe(800)
+  })
+})
+
+describe('sheetStops', () => {
+  it('peeks exactly at its head, halves the screen and stops under the title row', () => {
+    expect(sheetStops(620, 56, 132)).toEqual({ peek: 132, half: 310, full: 564 })
+  })
+  it('takes more of the screen at half when asked to', () => {
+    expect(sheetStops(600, 0, 120, 0.56)).toEqual({ peek: 120, half: 336, full: 600 })
+  })
+  it('has no peek with no head to show alone', () => {
+    const stops = sheetStops(620, 56, null)
+    expect(stops).toEqual({ half: 310, full: 564 })
+    expect(stopHeight(stops, 'peek')).toBe(310)
+  })
+  it('keeps room for rows at half on a short screen, never past full', () => {
+    expect(sheetStops(400, 56, 132).half).toBe(282)
+    expect(sheetStops(300, 56, 132)).toEqual({ peek: 132, half: 244, full: 244 })
+  })
+})
+
+describe('stopOnRelease', () => {
+  const stops = { peek: 132, half: 310, full: 564 }
+  it('goes to the nearest stop from a slow pull', () => {
+    expect(stopOnRelease(200, 0, stops)).toBe('peek')
+    expect(stopOnRelease(240, 0, stops)).toBe('half')
+    expect(stopOnRelease(450, 0, stops)).toBe('full')
+  })
+  it('goes on to the next stop after a short flick', () => {
+    expect(stopOnRelease(340, -0.5, stops)).toBe('full')
+    expect(stopOnRelease(290, 0.5, stops)).toBe('peek')
+    expect(stopOnRelease(540, 0.5, stops)).toBe('half')
+  })
+  it('passes a stop only when thrown hard', () => {
+    expect(stopOnRelease(500, 2.5, stops)).toBe('peek')
+    expect(stopOnRelease(160, -2.2, stops)).toBe('full')
+  })
+  it('comes back to where it began when flicked back', () => {
+    expect(stopOnRelease(420, 0.5, stops)).toBe('half')
+  })
+  it('rests at an end when pulled past it', () => {
+    expect(stopOnRelease(575, -1, stops)).toBe('full')
+    expect(stopOnRelease(120, 1, stops)).toBe('peek')
+  })
+})
+
+describe('springAt', () => {
+  it('starts where it was let go and rests at the stop within half a second', () => {
+    expect(springAt(200, 310, 0, 0)).toBe(200)
+    expect(Math.abs(springAt(200, 310, 0, 500) - 310)).toBeLessThan(0.5)
+  })
+  it('keeps the speed of the finger, and never bounces from a slow pull', () => {
+    expect(springAt(200, 310, 1, 16)).toBeGreaterThan(springAt(200, 310, 0, 16))
+    for (let t = 0; t < 600; t += 16) expect(springAt(200, 310, 0, t)).toBeLessThanOrEqual(310)
   })
 })

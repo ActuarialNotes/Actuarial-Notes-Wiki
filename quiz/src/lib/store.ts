@@ -980,8 +980,7 @@ export function stockedExams(items: readonly StoreItem[], body?: ExamBody): Stor
 
 /**
  * The accent a picture is painted in: the exam's, or — for something that
- * belongs to no rung of the ladder (a DISC course, a calculator every exam
- * allows) — a neutral slate, the way an exam logo falls back to a neutral
+ * belongs to no exam with a colour (a calculator every exam allows) — a neutral slate, the way an exam logo falls back to a neutral
  * tile rather than borrowing a hue.
  */
 export function artAccentStyle(examKey: string | undefined): CSSProperties {

@@ -1,0 +1,82 @@
+{
+ "q3c": {
+  "reviewed": false,
+  "solver": "f1gb_2025_q3c",
+  "md": "The federal program would act as the last payer for drugs on its list. It has to know three things for each patient: the limit for the year, what the patient has paid so far, and what other plans have paid.\n\n1. **Set the rules.** An agency chosen by the federal government keeps the list of high-cost drugs, decides which patients qualify for each drug, and negotiates prices with the manufacturers. The rules say whether the limit applies to a person or a family, and what counts as an out-of-pocket cost.\n\n2. **Set each patient's limit.** The patient registers, and agrees that the Canada Revenue Agency may share the taxable income from last year's return. The two limits meet at an income of \\${even:,.0f}. Patients with a higher income have a limit of \\${cap:,.0f}. A patient with \\${income:,.0f} has a limit of \\${limit:,.0f}. A patient who doesn't agree, or hasn't filed a return, gets \\${cap:,.0f} until the income is known.\n\n3. **Deal with the timing of tax returns.** Last year's return isn't assessed until the spring. The program can use the limit from the year before for the first months, then correct it. It also needs a way to reassess patients whose income has dropped sharply, because the limit is based on past income.\n\n4. **Pay claims at the pharmacy.** The pharmacy sends the claim to the patient's provincial or private plan first, then to the federal program. The federal system keeps a running total of what the patient has paid. Once the total reaches the limit, the program pays the patient's share directly. Otherwise patients would have to pay for very expensive drugs and wait for a refund. Hospitals and specialty pharmacies need the same connection.\n\n5. **Coordinate with other plans.** The proposal should say how much private and provincial plans keep paying. If it doesn't, they could drop these drugs or cap them, and leave the cost to the federal program. One way is to require each plan to pay its normal share, and to have the federal program pay only what is left. Amounts paid by a manufacturer's support program shouldn't count toward the patient's limit.\n\n6. **Fund and control the program.** The federal government pays pharmacies through a claims administrator, or repays the provinces each quarter. It audits claims and income data, protects the health and tax information it collects, and reports each year on the number of patients, the cost of each drug and the trend. With few patients and very high costs, yearly spending will vary a great deal, so the budget needs a margin.\n\nBritish Columbia and Ontario already run income-based drug plans in a similar way. Both check income with the Canada Revenue Agency and can reassess when income falls.",
+  "sources": [
+   {
+    "title": "Government of British Columbia, Fair PharmaCare plan",
+    "url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/fair-pharmacare-plan",
+    "locator": "registration, income verification and income review"
+   },
+   {
+    "title": "Government of Ontario, Get help with high prescription drug costs (Trillium Drug Program)",
+    "url": "https://www.ontario.ca/page/get-help-high-prescription-drug-costs",
+    "locator": "deductible and income"
+   },
+   {
+    "title": "Canadian Institute of Actuaries, Pharmacare: Is There a Pill for That?",
+    "url": "https://cia-ica.ca/publications/221021e/"
+   }
+  ]
+ },
+ "q4c": {
+  "reviewed": false,
+  "md": "The first-year cost is the expected claims per member times the number of members, plus expenses. Each part needs its own source.\n\n- **Members.** From the universities and the study-permit records: the number of students and dependants, their ages and sexes, where they live, how long they stay, and how many are expected in the next few years. The universities should also say whether everyone must join. If students may choose, those who expect to need care are more likely to join.\n- **Past claims of this group.** From the provincial plan: the number and cost of hospital stays, doctor visits, tests and births for these members, or for residents of the same ages if their own claims can't be separated. Claims that were paid late have to be included.\n- **Prices.** From the province and its hospitals: the doctors' fee schedule, and the rates hospitals charge to patients the province doesn't insure. These can be higher than what the province itself pays.\n- **Similar plans.** From insurers and other universities: the claims and premiums of plans that already cover foreign students. Ontario's University Health Insurance Plan is one example.\n- **Large claims.** From an insurer or reinsurer: how often a member's claims exceed \\$100,000 in a year and by how much. This gives the stop-loss premium under structure 2, and the size of the risk the association keeps under structure 1.\n- **Expenses.** From quotations by insurers and administrators: fees for claims, enrolment and cards, the insurer's charge for risk, premium taxes, and the cost of setting up the plan.\n\nThe province's experience is the best starting point, because the replacement plan is meant to be equivalent. It should be adjusted for prices, for the different mix of members and for any change in how much care they use.",
+  "sources": [
+   {
+    "title": "University Health Insurance Plan (UHIP), Get started",
+    "url": "https://uhip.ca/get-started/",
+    "locator": "coverage and premiums"
+   },
+   {
+    "title": "Canadian Institute for Health Information, National health expenditure trends",
+    "url": "https://www.cihi.ca/en/national-health-expenditure-trends",
+    "locator": "data tables"
+   }
+  ]
+ },
+ "q4d": {
+  "reviewed": false,
+  "md": "Start from the first-year claims per member and project them, one cause of change at a time.\n\n1. **Trend.** Project the growth in the price of care and in the number of services each member uses. In the first years the plan has little experience, so take the trend from the province's fee agreements, hospital rates and national health spending. Allow for new treatments that cost more.\n2. **Membership.** Adjust for expected changes in the number of members and in their ages and family size. A change in federal limits on study permits could cut the number of students, and the fixed expenses would then be spread over fewer members.\n3. **Experience.** Compare actual claims with expected claims every year. Give the plan's own results more weight as they build up. With 10,000 members, ordinary claims soon become credible, but large claims still vary by chance, so treat them separately.\n4. **Stop-loss cost.** Expect this premium to grow faster than claims. If the limit stays at \\$100,000 while costs rise, more claims exceed it, and the whole increase in a claim that is already above it falls on the insurer.\n5. **Expenses and past results.** Add changes in fees and taxes. Under structure 2, include any deficit to be recovered or surplus to be returned. Under structure 1, include what the association needs to add to its reserve.\n\nThe premium for the next year is the projected claims below the limit, plus the stop-loss premium, the expenses, and the adjustment for past results, divided by the expected number of members.\n\nBecause the association is worried about how costs will change, show it three to five years of premiums under low, expected and high trends, and with fewer students. A reserve for claim fluctuations, or a limit on the yearly increase, would make premiums steadier. The forecast should be updated each year.",
+  "sources": [
+   {
+    "title": "University Health Insurance Plan (UHIP), Get started",
+    "url": "https://uhip.ca/get-started/",
+    "locator": "reasons that premiums change each year"
+   },
+   {
+    "title": "Canadian Institute for Health Information, National health expenditure trends",
+    "url": "https://www.cihi.ca/en/national-health-expenditure-trends",
+    "locator": "growth in spending"
+   }
+  ]
+ },
+ "q9a": {
+  "reviewed": false,
+  "solver": "f1gb_2025_q9a",
+  "md": "The plan can stay registered with Employment Insurance (EI) as it is, but it leaves some disabled employees with no benefit for one or two weeks. One change to the short-term plan would close that gap.\n\n**Registration with EI**\n\nEI sickness benefits now last up to 26 weeks, where they used to last 15. The rules for a registered weekly benefit plan have not followed that change. The table compares the plan with them.\n\n| Rule | ABC's plan | Met? |\n|---|---|---|\n| Pays for at least 15 weeks | {std} weeks | Yes |\n| Starts within 8 days | Day 1 for an accident or hospital stay, after 1 week for other sickness | Yes |\n| New employees covered within 3 months | Covered immediately | Yes |\n| Pays at least what EI would | 75% of salary, up to \\${std_max:,.0f} a week. EI pays 55% of insurable earnings, up to about \\${ei_max:,.0f} a week in 2025 | Yes |\n\nThe question doesn't give the plan's terms on three other rules, so the contract should be checked. Employees must be covered day and night, whether or not they are at work. The full benefit must be available again within set times after a return to work. The plan can't reduce its benefit for EI. At least 5/12 of the premium reduction must also go to the employees.\n\n**The gap between the two plans**\n\nThe long-term plan starts after {wait} weeks of disability.\n\n| Cause of disability | Last week of short-term benefits | Weeks with no benefit |\n|---|---|---|\n| Accident, or sickness with a hospital stay from the start | {std} | {gap_acc} |\n| Other sickness | {sick_end} | {gap_sick} |\n\nAn employee could apply for EI sickness benefits for those weeks, but must have worked enough hours to qualify and might receive much less.\n\n**Changes**\n\n1. **Close the gap.** The change closest to the current design is to pay short-term benefits until the end of week {wait}. The maximum becomes {new_acc} weeks for an accident or hospital stay, and {new_sick} weeks for other sickness. The cost is small, because few claims last that long. The alternative is to shorten the long-term elimination period to match the short-term plan, but this brings forward every long-term claim.\n2. **Report the change.** ABC must tell the Canada Employment Insurance Commission about a change to a registered plan within 30 days.\n\nNo change is needed to the definition of disability in the long-term plan. It is strict, because it uses any occupation from the first day, and an employee can lose benefits when moving from one plan to the other. ABC should explain this to employees, and could consider an own-occupation period later. That would raise the cost and move away from the current design.\n\nThe owner can therefore keep almost all of the plan, and the director can recommend the longer short-term benefit as the only change.",
+  "sources": [
+   {
+    "title": "Employment Insurance Regulations, SOR/96-332",
+    "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/",
+    "locator": "ss. 61, 63, 68 and 70 (15 weeks of benefits, 55% of insurable earnings, 5/12 of the reduction, 30 days to report a change)"
+   },
+   {
+    "title": "Employment Insurance Act, S.C. 1996, c. 23",
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/",
+    "locator": "s. 12(3)(c) (26 weeks of sickness benefits)"
+   },
+   {
+    "title": "Employment and Social Development Canada, EI Premium Reduction Program",
+    "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program.html",
+    "locator": "requirements for short-term disability plans"
+   },
+   {
+    "title": "OSFI, 2026 Actuarial Report on the Employment Insurance Premium Rate",
+    "url": "https://www.osfi-bsif.gc.ca/en/oca/actuarial-reports/2026-actuarial-report-employment-insurance-premium-rate",
+    "locator": "maximum insurable earnings of \\$65,700 for 2025"
+   }
+  ]
+ }
+}

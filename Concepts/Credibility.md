@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-31
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b3f32efbb7079e0357b4bb40247824258bf6b4a3845c38ce4e12ce77b0ddbd04
+  content_hash: sha256:5ac0c0f5bb640d00974d3625c20eb16b50696a1b8d6a4a8c0621bec8825abf97
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 12 pp.218-222 (PDF pp.230-234), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 p.30 (PDF p.36), Ch. 9 p.153 (PDF p.159), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
@@ -85,3 +85,29 @@ The [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] ultimate is a credibili
 ## Credibility on Exam 8
 
 Credibility can also be measured from a plan's own experience, such as one car's accident record in [[Merit Rating|merit rating]], and extended to several correlated means at once in [[Multi-Dimensional Credibility|multi-dimensional credibility]].
+
+## Credibility in group insurance
+
+An insurer decides how much weight a group's own claims get at renewal. The answer differs by benefit, because it depends on how often claims happen and how much they vary in size.
+
+| Benefit | Claims | Usual measure of size | A group of 500 employees |
+| :--- | :--- | :--- | :--- |
+| Dental | Frequent, small, capped | Life-years | High credibility |
+| Health and drugs | Frequent, with a few very large | Life-years, after pooling | Moderate to high |
+| Short-term disability | Several a year | Claims or life-years | Moderate |
+| Long-term disability | Rare, large and long | Number of claims, over several years | Low |
+| Life | Rare, and proportional to salary | Number of deaths, over several years | Very low |
+
+Using the square-root rule, the weight is $Z = \sqrt{n/n_F}$, capped at 1, where $n_F$ is the amount of experience that earns full weight.
+
+> [!example]- How credible is this group's life experience, and its dental experience? {Example}
+> A group of 500 employees expects one death a year. Its insurer gives full credibility to 1,082 deaths for life, and to 4,000 life-years for dental. The renewal uses three years of data.
+>
+> > [!answer]-
+> > - Life: three years give 3 expected deaths, so $Z = \sqrt{3/1{,}082} = 5.3\%$.
+> > - Dental: three years give 1,500 life-years, so $Z = \sqrt{1{,}500/4{,}000} = 61.2\%$.
+> > - The life rate stays close to manual, and the dental rate follows the group's claims.
+
+The same group can be given different weights by two insurers. There is no required scale, and the choice depends on the insurer's manual rates, its pooling point, the years it uses and how hard it competes for the group. A group is less credible than its size suggests if its past doesn't describe its future: high turnover, a merger, a layoff, a new plan design or a change of insurer. Claims that aren't independent, such as disabilities after a plant closing, also lower it.
+
+In a [[Group Long-Term Disability Termination Study#The predictive model|predictive model]], credibility applies to each factor. A factor for a rare cause of disability rests on few claims, so it is moved toward 1, or the level is merged with a similar one.

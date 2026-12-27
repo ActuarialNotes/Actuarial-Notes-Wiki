@@ -7,7 +7,7 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useConcepts } from '@/hooks/useConcepts'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useScopedQuestions } from '@/hooks/useAllQuestions'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useDashboardAutostart } from '@/hooks/useDashboardAutostart'
@@ -49,6 +49,7 @@ import {
 } from '@/lib/quizBuilder'
 import {
   papersCountDetail,
+  QUIZ_SCREEN,
   practiceExamDetail,
   rowDuration,
   settingPills,
@@ -66,6 +67,7 @@ import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { SearchTile } from '@/components/nav/HeaderSearch'
 import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHeader'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
@@ -131,8 +133,6 @@ export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { progress: examProgress, targetDates } = useExamProgress()
-  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts()
-  const { questions: allQuestions, loading: questionsLoading } = useAllQuestions()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
   const { syllabi } = useWikiSyllabus()
   const { isPro, loading: subLoading } = useSubscription()
@@ -164,6 +164,12 @@ export default function Landing() {
   const { topic, visiting, focusWithoutBank, hasExams, focusLoading } = useQuizExamScreen()
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
+  const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts(topic)
+  // The exam's bank, and those of a concept a link opened the quiz on: a
+  // concept's quiz draws from every exam that tests it.
+  const { questions: allQuestions, loading: questionsLoading } = useScopedQuestions(
+    topic || selectedConcept ? { exam: topic, concept: selectedConcept } : null,
+  )
   // Empty is every topic; `null` is none, after the reader unticks them all.
   const [selectedConcepts, setSelectedConcepts] = useState<string[] | null>([])
   const noTopics = selectedConcepts === null && !selectedConcept
@@ -447,9 +453,8 @@ export default function Landing() {
       levels: difficulties,
       timed: quizSettings.timed,
       revealDuring: quizSettings.reveal === 'during',
-      tried,
     }),
-    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal, tried],
+    [selectedConcept, noTopics, groupedConcepts, selectedConcepts, difficulties, quizSettings.timed, quizSettings.reveal],
   )
 
   // Each topic's questions under the levels picked, for the popup's counts.
@@ -532,6 +537,8 @@ export default function Landing() {
     () => (topic ? filterQuestions(allQuestions, { exam: topic, includeOffSyllabus: true }) : []),
     [allQuestions, topic],
   )
+  // Every question in the bank was published without a solution: nothing to draw a quiz from.
+  const noneAnswered = examBank.length > 0 && examBank.every(q => q.no_solution)
   const status = examStatus(currentExam?.progressKey, currentExam?.examId)
 
   if (hasTopic && initialMode === 'mock-exam' && !searchParams.get('autostart') && pastExamRows.length > 0) {
@@ -604,7 +611,7 @@ export default function Landing() {
             </div>
           ) : !hasExams ? (
             <div className="mt-6">
-              <AddExamPanel testId="practice-add-exam" />
+              <AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} />
             </div>
           ) : null}
           {GAMES_ENABLED && <div className="mt-8"><QuizGamesPanel /></div>}
@@ -634,6 +641,7 @@ export default function Landing() {
             className={TOP_ROW_EDGES}
             desk
           >
+            <SearchTile />
             {currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
@@ -669,7 +677,7 @@ export default function Landing() {
               onStart={startQuiz}
               onShuffle={shuffleDraw}
               drawn={heldDraw ? drawn : null}
-              emptyNote={allQuestions.length > 0 ? 'No questions match.' : undefined}
+              emptyNote={allQuestions.length === 0 ? undefined : noneAnswered ? 'No answers yet. The questions are in Past papers.' : 'No questions match.'}
             />
           </div>
 

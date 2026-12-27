@@ -5,10 +5,31 @@ import { createBrowserHistory, type BrowserHistory, type Location, type Action }
 import { canTransition, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition, steppedMove } from '@/lib/viewTransition'
 import { arrivalScroll, loadScrollMemory, rememberScroll, saveScrollMemory, type ScrollMemory } from '@/lib/routeScrollMemory'
 import { isSearchOverlayMove } from '@/lib/searchContext'
+import { isUpgradeOverlayMove, stateWithUnder } from '@/lib/upgradeOver'
 import { currentHistoryIndex, recordNavigation, startNavTrail } from '@/hooks/useBack'
 
 function trailEntry(location: Location) {
   return { key: location.key, path: `${location.pathname}${location.search}${location.hash}` }
+}
+
+/** Whether a move only lays the search or Upgrade over a page, or lifts it off. */
+function isOverlayMove(from: Location | null, to: Location): boolean {
+  return isSearchOverlayMove(from, to) || isUpgradeOverlayMove(from, to)
+}
+
+/**
+ * The browser's history, with every push to Upgrade carrying the page it was
+ * made from, so Upgrade opens over that page (lib/upgradeOver.ts) whichever
+ * link or button led there.
+ */
+function createAppHistory(): BrowserHistory {
+  const history = createBrowserHistory({ v5Compat: true })
+  const push = history.push
+  history.push = (to, state) => {
+    const path = typeof to === 'string' ? to.split(/[?#]/)[0]! : to.pathname ?? ''
+    push(to, stateWithUnder(history.location, path, state))
+  }
+  return history
 }
 
 function sessionStore(): Storage | undefined {
@@ -117,7 +138,7 @@ export default function PaperRouter({
     // Read before the router stamps the entry: an unstamped one is a document
     // opened from outside, with nothing of the app's behind it.
     const fresh = currentHistoryIndex() === null
-    historyRef.current = createBrowserHistory({ v5Compat: true })
+    historyRef.current = createAppHistory()
     startNavTrail(trailEntry(historyRef.current.location), currentHistoryIndex() ?? 0, fresh)
   }
   const history = historyRef.current
@@ -157,8 +178,8 @@ export default function PaperRouter({
   useLayoutEffect(() => {
     const from = shownRef.current
     shownRef.current = state.location
-    // The search laid over a page, or lifted off it, leaves the page where it was.
-    if (isSearchOverlayMove(from, state.location)) return
+    // The search or Upgrade laid over a page, or lifted off it, leaves the page where it was.
+    if (isOverlayMove(from, state.location)) return
     const top = arrivalScroll(memoryRef.current!, from, state.location, effectiveAction(state.action, state.location.state) as Action)
     if (top !== null) scrollToSettled(top)
   }, [state])
@@ -193,7 +214,7 @@ export default function PaperRouter({
 
       const byGesture = action === 'POP' && gestureDrewBack
       gestureDrewBack = false
-      const overlay = isSearchOverlayMove(from, location)
+      const overlay = isOverlayMove(from, location)
       const move = byGesture || overlay ? null
         : from.pathname !== location.pathname && steppedMove(action, from.state, location.state, delta)
           || paperMove(from.pathname, location.pathname, effectiveAction(action, location.state), delta)

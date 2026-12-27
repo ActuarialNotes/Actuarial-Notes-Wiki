@@ -33,7 +33,7 @@ test.describe('practice home', () => {
     const settings = page.getByRole('dialog', { name: 'Settings' })
     await expect(settings.getByRole('switch')).toHaveCount(3)
 
-    // Difficulty is a filter, and each change is counted on the button.
+    // Difficulty is a filter; the button's label names each change.
     const hard = settings.getByRole('group', { name: 'Difficulty' }).getByRole('checkbox', { name: /Hard/ })
     await hard.click()
     await expect(hard).toHaveAttribute('aria-checked', 'false')
@@ -44,7 +44,7 @@ test.describe('practice home', () => {
     await settings.getByRole('button', { name: 'Close' }).click()
     await expect(settings).toBeHidden()
     await expect(settingsButton).toHaveAccessibleName(/Easy \+ Medium, timed/)
-    await expect(settingsButton).toContainText('2')
+    await expect(settingsButton).toHaveText('Settings')
   })
 
   test('the minus and plus step the count, and the count takes any number', async ({ page }) => {
@@ -86,6 +86,27 @@ test.describe('practice home', () => {
     await paper.getByRole('button', { name: 'Start Practice Exam' }).click()
     await expect(page).toHaveURL(/mode=mock-exam/)
     await expect(page).toHaveURL(/year=2019/)
+  })
+
+  test("a past paper's questions are browsed over its popup", async ({ page }) => {
+    await page.goto('/papers?topic=Exam%209&paper=2015%7CSpring')
+    const paper = page.getByRole('dialog', { name: 'Spring 2015', exact: true })
+    await paper.getByRole('radio', { name: /On the syllabus/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    const list = page.getByRole('dialog', { name: 'Spring 2015 questions' })
+    await expect(list.getByRole('checkbox')).toHaveCount(3)
+
+    // Escape closes the list and leaves the paper's popup.
+    await page.keyboard.press('Escape')
+    await expect(list).toHaveCount(0)
+    await expect(paper).toBeVisible()
+
+    await paper.getByRole('radio', { name: /All questions/ }).click()
+    await paper.getByRole('button', { name: 'Browse questions' }).click()
+    await expect.poll(() => list.getByRole('checkbox').count()).toBeGreaterThan(20)
+    await list.getByRole('checkbox').first().click()
+    await list.getByRole('button', { name: 'Practice 1 picked' }).click()
+    await expect(page).toHaveURL(/\/quiz\?/)
   })
 
   test('a paper already sat shows its last result as a bar', async ({ page }) => {
@@ -160,12 +181,20 @@ test.describe('practice home', () => {
     await expect(overlay).toHaveCount(0)
     await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5$/)
     await expect(page.getByTestId('practice')).toBeVisible()
+    // The Search tool beside Info opens the same search.
+    await page.getByTestId('header-search-tile').click()
+    await expect(page.getByTestId('search-overlay')).toBeVisible()
+    await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam(\+|%20)5/)
   })
 
   test('the page opens on the exam in focus, and an address that names another exam is a visit', async ({ page }) => {
     // A first visit has no exams: Add an exam.
     await page.goto('/')
     await expect(page.getByTestId('practice-add-exam')).toBeVisible()
+    // Beside it, Browse all exams opens every exam with questions.
+    await page.getByTestId('browse-all-exams').click()
+    await expect(page).toHaveURL(/\/practice\/quiz\?exams=all$/)
+    await expect(page.getByTestId('all-exams')).toBeVisible()
     // An address that names an exam opens it without adding it.
     await page.goto('/?topic=Exam%205')
     await expect(page.getByTestId('practice-exam')).toContainText('Exam 5')

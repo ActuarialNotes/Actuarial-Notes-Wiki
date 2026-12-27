@@ -96,7 +96,7 @@ test.describe('team projects', () => {
   test('a student joins, works their project and imports into the team’s code', async ({ page }) => {
     const writes = await mockTeam(page)
 
-    // Not a member: Apply has no team card.
+    // Not a member: no cohort row on Apply.
     await page.goto('/apply')
     await expect(page.getByTestId('apply-projects').or(page.getByTestId('apply-projects-soon'))).toBeVisible()
     await expect(page.getByTestId('apply-team')).toHaveCount(0)
@@ -222,9 +222,11 @@ test.describe('team projects', () => {
     await page.goto(`/apply/team/${COHORT}/index?view=code`)
     await expect(page.getByTestId('team-brief-view')).toBeVisible()
 
-    // Apply now shows the team card.
+    // Apply now shows the cohort and the team project, inside the Projects card.
     await page.goto('/apply')
-    await expect(page.getByTestId('apply-team-project')).toContainText('Flood prices')
+    const projectsCard = page.getByTestId('apply-projects').or(page.getByTestId('apply-projects-soon'))
+    await expect(projectsCard.getByTestId('apply-team-project')).toContainText('Flood prices')
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Projects', 'Workflows', 'Tools', 'Jobs'])
   })
 
   test('the Team tab says how to reach everyone', async ({ page }) => {

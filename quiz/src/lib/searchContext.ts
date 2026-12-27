@@ -70,7 +70,7 @@ export function searchContextOf(from: string | null | undefined): SearchContext 
   const params = new URLSearchParams(query)
   const ctx: SearchContext = { ...NO_CONTEXT, from: clean, place: placeOf(path) }
 
-  const exam = path.match(/^\/wiki\/exam\/([^/]+)$/)
+  const exam = path.match(/^\/wiki\/(?:exam|formulas)\/([^/]+)$/)
   if (exam) {
     ctx.examFile = decoded(exam[1]!)
     ctx.concept = params.get('concept') || null
@@ -146,8 +146,9 @@ export function placeShown(pathname: string, search: string): PlaceId | null {
  *
  *   - Practice: the questions of its exam (`bank`, "Exam P").
  *   - An exam's study guide, or a concept read for one: that exam's concepts.
- *   - Resources (the shelf or a resource's page): resources, on the shelf's
+ *   - A resource's page: resources, on the shelf's
  *     exam (`?exam=`, else `focusExam`, "Exam P-1"; none for `?exam=all`).
+ *     (The shelf itself searches in place: stores/pageSearch.ts.)
  *   - Anywhere else in Learn: concepts.
  *   - Apply: tools (All while the tools are hidden, `TOOLS_LISTED`).
  *   - Anywhere else: All, with the page's own exam leading.

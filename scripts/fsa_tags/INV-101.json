@@ -1,0 +1,1126 @@
+{
+ "inv101-qfipm-2020f-q2": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2020f-q3": {
+  "topic": "Leveraged Loan",
+  "concepts": [
+   "Leveraged Loan",
+   "Structured Finance",
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2020f-q8": {
+  "topic": "Hedge Fund",
+  "concepts": [
+   "Hedge Fund",
+   "Alternative Investment",
+   "Performance Measurement"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2020f-q16": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Investment Policy Statement",
+   "Portfolio Rebalancing"
+  ],
+  "code": "2d",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021s-q4": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021s-q5": {
+  "topic": "Corporate Bond",
+  "concepts": [
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q4": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q9": {
+  "topic": "Mortgage Loan",
+  "concepts": [
+   "Mortgage Loan"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q2": {
+  "topic": "Real Estate",
+  "concepts": [
+   "Real Estate"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q13": {
+  "topic": "Private Debt",
+  "concepts": [
+   "Private Debt",
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q17": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022f-q8": {
+  "topic": "Corporate Bond",
+  "concepts": [
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022f-q9": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan",
+   "Structured Finance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022f-q11": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q6": {
+  "topic": "Mortgage Loan",
+  "concepts": [
+   "Mortgage Loan"
+  ],
+  "code": "1a",
+  "difficulty": "easy"
+ },
+ "inv101-qfipm-2023s-q10": {
+  "topic": "Government Bond",
+  "concepts": [
+   "Government Bond",
+   "Fixed Income Portfolio"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q12": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2023f-q1": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q2": {
+  "topic": "Hedge Fund",
+  "concepts": [
+   "Hedge Fund"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q3": {
+  "topic": "Alternative Investment",
+  "concepts": [
+   "Alternative Investment",
+   "Private Equity",
+   "Asset Allocation"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q4": {
+  "topic": "Real Estate",
+  "concepts": [
+   "Real Estate"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2023f-q11": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan",
+   "Structured Finance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q12": {
+  "topic": "Corporate Bond",
+  "concepts": [
+   "Corporate Bond",
+   "Structured Finance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q3": {
+  "topic": "Hedge Fund",
+  "concepts": [
+   "Hedge Fund"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q4": {
+  "topic": "Private Equity",
+  "concepts": [
+   "Private Equity"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q5": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan",
+   "Structured Finance"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2024f-q2": {
+  "topic": "Private Debt",
+  "concepts": [
+   "Private Debt",
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q13": {
+  "topic": "Real Estate",
+  "concepts": [
+   "Real Estate"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q14": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan",
+   "Structured Finance"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q14": {
+  "topic": "Leveraged Loan",
+  "concepts": [
+   "Leveraged Loan"
+  ],
+  "code": "1a",
+  "difficulty": "easy"
+ },
+ "inv101-qfipm-2020f-q5": {
+  "topic": "Behavioral Finance",
+  "concepts": [
+   "Behavioral Finance",
+   "Active Management"
+  ],
+  "code": "2l",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2020f-q10": {
+  "topic": "Performance Measurement",
+  "concepts": [
+   "Performance Measurement",
+   "Performance Attribution",
+   "Investment Governance",
+   "Investment Policy Statement"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2020f-q11": {
+  "topic": "Investment Benchmark",
+  "concepts": [
+   "Investment Benchmark",
+   "Performance Attribution",
+   "Performance Measurement",
+   "Active Management"
+  ],
+  "code": "2j",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2020f-q15": {
+  "topic": "Performance Measurement",
+  "concepts": [
+   "Performance Measurement",
+   "Active Management",
+   "Investment Benchmark"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021s-q1": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management",
+   "Active Management"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021s-q2": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Immunization",
+   "Passive Management",
+   "Performance Measurement"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021f-q1": {
+  "topic": "Investment Benchmark",
+  "concepts": [
+   "Investment Benchmark",
+   "Performance Measurement"
+  ],
+  "code": "2j",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q2": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Government Bond"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021f-q8": {
+  "topic": "Active Management",
+  "concepts": [
+   "Active Management",
+   "Portfolio Construction",
+   "Performance Measurement"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q12": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Construction"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021f-q13": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Asset Allocation",
+   "Institutional Investor"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q3": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution",
+   "Performance Measurement"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q6": {
+  "topic": "Performance Measurement",
+  "concepts": [
+   "Performance Measurement",
+   "Alternative Investment"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q9": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Institutional Investor"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q16": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Fixed Income Portfolio"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022f-q2": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022f-q3": {
+  "topic": "Performance Measurement",
+  "concepts": [
+   "Performance Measurement",
+   "Active Management",
+   "Investment Benchmark"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022f-q6": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Government Bond",
+   "Immunization"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022f-q13": {
+  "topic": "Active Management",
+  "concepts": [
+   "Active Management",
+   "Portfolio Construction",
+   "Investment Benchmark",
+   "Public Equity"
+  ],
+  "code": "2k",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022f-q17": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Institutional Investor",
+   "Investment Governance",
+   "Portfolio Construction"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q1": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Passive Management"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q4": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Institutional Investor"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q7": {
+  "topic": "Behavioral Finance",
+  "concepts": [
+   "Behavioral Finance",
+   "Real Estate"
+  ],
+  "code": "2l",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q8": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q11": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Real Estate",
+   "Institutional Investor"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q6": {
+  "topic": "Institutional Investor",
+  "concepts": [
+   "Institutional Investor",
+   "Investment Policy Statement"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q7": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Passive Management",
+   "Public Equity",
+   "Real Estate"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2023f-q8": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Real Estate"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q10": {
+  "topic": "Immunization",
+  "concepts": [
+   "Immunization",
+   "Fixed Income Portfolio",
+   "Asset Allocation"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2023f-q13": {
+  "topic": "Investment Benchmark",
+  "concepts": [
+   "Investment Benchmark",
+   "Performance Attribution",
+   "Performance Measurement"
+  ],
+  "code": "2k",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2024s-q2": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q6": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Construction",
+   "Public Equity"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q7": {
+  "topic": "Active Management",
+  "concepts": [
+   "Active Management",
+   "Performance Measurement"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q8": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution",
+   "Performance Measurement",
+   "Investment Policy Statement"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q14": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Asset Allocation"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q4": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q5": {
+  "topic": "Active Management",
+  "concepts": [
+   "Active Management",
+   "Passive Management"
+  ],
+  "code": "2h",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q7": {
+  "topic": "Portfolio Management Process",
+  "concepts": [
+   "Portfolio Management Process",
+   "Investment Policy Statement",
+   "Asset Allocation",
+   "Active Management",
+   "Passive Management"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q8": {
+  "topic": "Investment Benchmark",
+  "concepts": [
+   "Investment Benchmark",
+   "Performance Measurement",
+   "Hedge Fund",
+   "Portfolio Construction"
+  ],
+  "code": "2j",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q9": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q12": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-ilalam-2023f-q4": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Asset Allocation",
+   "Portfolio Rebalancing",
+   "Fixed Income Portfolio",
+   "Portfolio Construction"
+  ],
+  "code": "2b",
+  "difficulty": "hard"
+ },
+ "inv101-ilalam-2024f-q5": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Alternative Investment",
+   "Real Estate"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022f-q4": {
+  "topic": "Alternative Investment",
+  "concepts": [
+   "Alternative Investment",
+   "Institutional Investor",
+   "Real Estate"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q5": {
+  "topic": "Performance Measurement",
+  "concepts": [
+   "Performance Measurement",
+   "Asset Allocation"
+  ],
+  "code": "2k",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2020f-q13": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2020f-q14": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021s-q8": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021f-q3": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2021f-q11": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022s-q10": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022f-q15": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-qfipm-2022s-q15": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv101-qfiirm-2023f-q3": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv101-qfiirm-2024s-q4": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2022s-q14": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk"
+  ],
+  "code": "3a",
+  "difficulty": "easy"
+ },
+ "inv101-qfipm-2022f-q10": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023s-q9": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2023f-q5": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024s-q13": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2024f-q6": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk",
+   "Mortgage-Backed Security",
+   "Structured Finance"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2020f-q16-2": {
+  "topic": "Government Bond",
+  "concepts": [
+   "Government Bond",
+   "Mortgage-Backed Security",
+   "Credit Risk"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2020f-q10-2": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Institutional Investor",
+   "Investment Governance"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "inv101-qfipm-2021s-q8-2": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk",
+   "Stress Testing"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "inv101-2025nov-q1": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Structured Finance",
+   "Corporate Bond",
+   "Government Bond",
+   "Cash Flow Matching"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-2025nov-q2": {
+  "topic": "Real Estate",
+  "concepts": [
+   "Real Estate",
+   "Alternative Investment"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-2025nov-q3": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Investment Policy Statement",
+   "Portfolio Construction"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-2025nov-q4": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Passive Management",
+   "Public Equity",
+   "Portfolio Rebalancing"
+  ],
+  "code": "2e",
+  "difficulty": "hard"
+ },
+ "inv101-2025nov-q5": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management",
+   "Active Management",
+   "Public Equity",
+   "Institutional Investor"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-2025nov-q6": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution",
+   "Performance Measurement",
+   "Investment Benchmark"
+  ],
+  "code": "2k",
+  "difficulty": "hard"
+ },
+ "inv101-2025nov-q7": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk",
+   "Rating Agency"
+  ],
+  "code": "3b",
+  "difficulty": "easy"
+ },
+ "inv101-2025nov-q8": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-2026mar-q1": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Mortgage Loan"
+  ],
+  "code": "1a",
+  "difficulty": "medium"
+ },
+ "inv101-2026mar-q2": {
+  "topic": "Corporate Bond",
+  "concepts": [
+   "Corporate Bond",
+   "Mortgage-Backed Security",
+   "Structured Finance",
+   "Private Debt",
+   "Public Equity"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-2026mar-q3": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Construction",
+   "Institutional Investor"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-2026mar-q4": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management",
+   "Active Management",
+   "Public Equity",
+   "Institutional Investor"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-2026mar-q5": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Passive Management",
+   "Government Bond",
+   "Institutional Investor"
+  ],
+  "code": "2f",
+  "difficulty": "hard"
+ },
+ "inv101-2026mar-q6": {
+  "topic": "Performance Attribution",
+  "concepts": [
+   "Performance Attribution",
+   "Investment Benchmark",
+   "Fixed Income Portfolio"
+  ],
+  "code": "2j",
+  "difficulty": "medium"
+ },
+ "inv101-2026mar-q7": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk",
+   "Stress Testing"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "inv101-2026mar-q8": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-2026mar-q9": {
+  "topic": "Mortgage-Backed Security",
+  "concepts": [
+   "Mortgage-Backed Security",
+   "Credit Risk Modeling",
+   "Government Bond",
+   "Corporate Bond"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-2026jul-q1": {
+  "topic": "Structured Finance",
+  "concepts": [
+   "Structured Finance",
+   "Securitization",
+   "Credit Risk"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "inv101-2026jul-q2": {
+  "topic": "Hedge Fund",
+  "concepts": [
+   "Hedge Fund",
+   "Private Equity",
+   "Alternative Investment"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q3": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Rebalancing",
+   "Portfolio Construction"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q4": {
+  "topic": "Fixed Income Portfolio",
+  "concepts": [
+   "Fixed Income Portfolio",
+   "Passive Management",
+   "Investment Benchmark",
+   "Interest Rate Risk"
+  ],
+  "code": "2f",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q5": {
+  "topic": "Passive Management",
+  "concepts": [
+   "Passive Management",
+   "Portfolio Construction",
+   "Active Management",
+   "Corporate Bond"
+  ],
+  "code": "2g",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q6": {
+  "topic": "Investment Policy Statement",
+  "concepts": [
+   "Investment Policy Statement",
+   "Investment Governance",
+   "Behavioral Finance",
+   "Real Estate"
+  ],
+  "code": "2i",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q7": {
+  "topic": "Credit Risk",
+  "concepts": [
+   "Credit Risk",
+   "Credit Risk Modeling"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "inv101-2026jul-q8": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling"
+  ],
+  "code": "3c",
+  "difficulty": "hard"
+ },
+ "inv101-2026jul-q9": {
+  "topic": "Credit Risk Modeling",
+  "concepts": [
+   "Credit Risk Modeling",
+   "Credit Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "inv101-ilalam-2023f-q4-2": {
+  "topic": "Asset Allocation",
+  "concepts": [
+   "Asset Allocation",
+   "Portfolio Management Process"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ }
+}

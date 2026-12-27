@@ -10,6 +10,7 @@
 //     concept page leads with;
 //   - an exam by what its study guide holds (objectives, concepts, questions),
 //     then its own introduction;
+//   - an exam's formula sheet by how many formulas it holds and its objectives;
 //   - a resource by its lead paragraph, or — for a textbook whose page is only
 //     a chapter outline — by its bibliographic facts and its chapters.
 //
@@ -22,8 +23,10 @@
 // the vite config pulls this module into its own Node graph. See docs/seo.md.
 
 import fm from 'front-matter'
-import { absoluteUrl, SITE_LOGO, SITE_NAME, SITE_ORIGIN, type PageHead } from './seoHead'
-import { examDisplayName, wikiRoute } from './wikiRoutes'
+import { latexToText } from './latexText'
+import { absoluteUrl, examWithBody, formulaSheetTitle, SITE_LOGO, SITE_NAME, SITE_ORIGIN, type PageHead } from './seoHead'
+import { countFormulas, formulaSheetRoute, wholeSheet, type FormulaSheet } from './formulaSheet'
+import { examDisplayName, shortExamName, wikiRoute } from './wikiRoutes'
 import { findSyllabiForConcept, isSyllabusPage, parseExamMetadata, parseExamSyllabus, type WikiExamSyllabus } from './wikiParser'
 import { bankLabelFor } from './examIds'
 import { buildResourceExamMap, compareExamLabels, examsForResource } from './resourceExams'
@@ -46,7 +49,7 @@ const HUB_PATH = '/wiki'
 export const SITEMAP_APP_PATHS = ['/', '/quiz', '/flashcards', '/wiki/resources', '/upgrade', '/store']
 const HUB_NAME = 'Study Guides'
 
-export type SeoPageKind = 'hub' | 'exam' | 'concept' | 'resource' | 'question'
+export type SeoPageKind = 'hub' | 'exam' | 'concept' | 'resource' | 'question' | 'formulas'
 
 export interface SeoCrumb {
   name: string
@@ -80,6 +83,8 @@ export interface SeoPage {
   guides?: SeoCrumb[]
   /** Its vault file. Build-time only; not shipped to the app. */
   source?: string
+  /** Every vault file it is drawn from, when more than one: the newest dates it. Build-time only. */
+  sources?: string[]
   /** An unwritten stub: served, but kept out of the index and the sitemap. */
   noindex?: boolean
   work?: SeoWork
@@ -89,184 +94,7 @@ export interface SeoPage {
 
 // ── Text ─────────────────────────────────────────────────────────────────────
 
-const GREEK: Record<string, string> = {
-  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ',
-  eta: 'η', theta: 'θ', vartheta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν',
-  xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', varphi: 'φ',
-  chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
-  Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
-}
-
-const SYMBOLS: Record<string, string> = {
-  times: '×', cdot: '·', div: '÷', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥',
-  ne: '≠', neq: '≠', approx: '≈', sim: '~', simeq: '≃', equiv: '≡', propto: '∝', infty: '∞',
-  sum: 'Σ', prod: 'Π', int: '∫', partial: '∂', nabla: '∇', to: '→', rightarrow: '→',
-  leftarrow: '←', Rightarrow: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔', iff: '⇔',
-  implies: '⇒', mapsto: '↦', in: '∈', notin: '∉', ni: '∋', subset: '⊂', subseteq: '⊆',
-  supset: '⊃', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅',
-  forall: '∀', exists: '∃', neg: '¬', lnot: '¬', land: '∧', lor: '∨', ell: 'ℓ', ldots: '…',
-  dots: '…', cdots: '⋯', mid: '|', vert: '|', lvert: '|', rvert: '|', Vert: '‖', lVert: '‖',
-  rVert: '‖', langle: '⟨', rangle: '⟩', lfloor: '⌊', rfloor: '⌋', lceil: '⌈', rceil: '⌉',
-  circ: '∘', ast: '*', star: '⋆', prime: '′', perp: '⊥', parallel: '∥', angle: '∠',
-  max: 'max', min: 'min', log: 'log', ln: 'ln', exp: 'exp', lim: 'lim', sup: 'sup',
-  inf: 'inf', det: 'det', sin: 'sin', cos: 'cos', tan: 'tan', Pr: 'Pr', arg: 'arg',
-  quad: ' ', qquad: ' ',
-}
-
-/** Commands that only restyle their argument — the argument is the text. */
-const UNWRAP = new Set([
-  'text', 'textrm', 'textbf', 'textit', 'textsf', 'texttt', 'textnormal', 'mathrm', 'mathbf',
-  'mathit', 'mathsf', 'mathtt', 'mathcal', 'mathscr', 'mathfrak', 'operatorname', 'boldsymbol',
-  'bm', 'emph', 'mbox', 'hbox', 'underline', 'underbrace', 'overbrace', 'boxed', 'color',
-])
-
-/** Commands that are pure layout and say nothing. */
-const DROP = new Set([
-  'left', 'right', 'big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'biggl',
-  'biggr', 'displaystyle', 'textstyle', 'scriptstyle', 'limits', 'nolimits', 'nonumber',
-  'notag', 'begin', 'end', 'hline', 'label', 'tag', 'phantom', 'vphantom', 'hphantom',
-])
-
-const BLACKBOARD: Record<string, string> = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', E: '𝔼', P: 'ℙ' }
-
-const ACCENTS: Record<string, string> = {
-  bar: '̄', overline: '̅', hat: '̂', widehat: '̂', tilde: '̃',
-  widetilde: '̃', dot: '̇', ddot: '̈', vec: '⃗', check: '̌',
-}
-
-const SUPERSCRIPT: Record<string, string> = {
-  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸',
-  '9': '⁹', '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ', T: 'ᵀ',
-  k: 'ᵏ', x: 'ˣ', y: 'ʸ', t: 'ᵗ', '′': '′',
-}
-
-const SUBSCRIPT: Record<string, string> = {
-  '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈',
-  '9': '₉', '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎', a: 'ₐ', e: 'ₑ', h: 'ₕ',
-  i: 'ᵢ', j: 'ⱼ', k: 'ₖ', l: 'ₗ', m: 'ₘ', n: 'ₙ', o: 'ₒ', p: 'ₚ', r: 'ᵣ', s: 'ₛ', t: 'ₜ',
-  u: 'ᵤ', v: 'ᵥ', x: 'ₓ',
-}
-
-function script(body: string, table: Record<string, string>, marker: string): string {
-  const chars = [...body.replace(/\s+/g, '')]
-  if (chars.length > 0 && chars.every(c => c in table)) return chars.map(c => table[c]).join('')
-  const plain = body.trim()
-  return /^[\p{L}\p{N}.′]+$/u.test(plain) ? marker + plain : `${marker}(${plain})`
-}
-
-/**
- * Read a TeX fragment as plain text — `$E[X^2]$` as "E[X²]", `$\frac{a}{b}$` as
- * "a/b", `$\mu$` as "μ" — for the places math has to be *read* rather than
- * typeset: a meta description, a snippet. It covers what the vault's inline
- * math actually uses and drops, rather than prints, whatever it doesn't know.
- */
-export function latexToText(tex: string): string {
-  let i = 0
-
-  function group(): string {
-    // At a `{`: return its balanced contents and step past the `}`.
-    let depth = 0
-    const start = i + 1
-    for (; i < tex.length; i++) {
-      if (tex[i] === '\\') { i++; continue }
-      if (tex[i] === '{') depth++
-      else if (tex[i] === '}' && --depth === 0) break
-    }
-    const body = tex.slice(start, i)
-    i++
-    return body
-  }
-
-  function arg(): string {
-    while (tex[i] === ' ') i++
-    if (tex[i] === '{') return group()
-    if (tex[i] === '\\') {
-      const m = /^\\([A-Za-z]+|.)/.exec(tex.slice(i))
-      if (m) { i += m[0].length; return m[0] }
-    }
-    return tex[i++] ?? ''
-  }
-
-  function optional(): void {
-    while (tex[i] === ' ') i++
-    if (tex[i] !== '[') return
-    const close = tex.indexOf(']', i)
-    i = close === -1 ? tex.length : close + 1
-  }
-
-  function wrap(s: string): string {
-    const t = s.trim()
-    return /[\s+\-−×·/]/.test(t) && t.length > 1 ? `(${t})` : t
-  }
-
-  function run(): string {
-    let out = ''
-    while (i < tex.length) {
-      const ch = tex[i]!
-      if (ch === '\\') {
-        const m = /^\\([A-Za-z]+|.)/.exec(tex.slice(i))
-        if (!m) { i++; continue }
-        i += m[0].length
-        const name = m[1]!
-        if (name.length === 1 && !/[A-Za-z]/.test(name)) {
-          // `\,` `\;` `\!` `\ ` are spacing; `\%` `\$` `\{` … are the character.
-          out += /[,;:! ]/.test(name) ? ' ' : name === '\\' ? ' ' : name
-        } else if (GREEK[name]) out += GREEK[name]
-        else if (SYMBOLS[name]) out += (/^[a-z]{2,}$/i.test(SYMBOLS[name]!) ? SYMBOLS[name] : ` ${SYMBOLS[name]} `)
-        else if (name === 'frac' || name === 'dfrac' || name === 'tfrac' || name === 'cfrac') {
-          const num = sub(arg())
-          const den = sub(arg())
-          out += `${wrap(num)}/${wrap(den)}`
-        } else if (name === 'sqrt') {
-          optional()
-          out += `√${wrap(sub(arg()))}`
-        } else if (name === 'binom' || name === 'dbinom' || name === 'tbinom') {
-          const n = sub(arg())
-          const k = sub(arg())
-          out += `C(${n.trim()}, ${k.trim()})`
-        } else if (name === 'mathbb') {
-          const a = arg().trim()
-          out += BLACKBOARD[a] ?? a
-        } else if (ACCENTS[name]) {
-          const a = sub(arg()).trim()
-          out += [...a].length === 1 ? a + ACCENTS[name] : a
-        } else if (name === 'color' || name === 'textcolor') {
-          arg()
-          if (name === 'textcolor') out += sub(arg())
-        } else if (UNWRAP.has(name)) out += sub(arg())
-        else if (DROP.has(name)) {
-          if (name === 'begin' || name === 'end' || name === 'label' || name === 'tag') arg()
-        }
-        // Anything else is a command this reader doesn't know: say nothing.
-      } else if (ch === '^' || ch === '_') {
-        i++
-        const a = arg()
-        out += script(sub(a), ch === '^' ? SUPERSCRIPT : SUBSCRIPT, ch)
-      } else if (ch === '{') {
-        out += sub(group())
-      } else if (ch === '}') {
-        i++
-      } else if (ch === '~' || ch === '&') {
-        out += ' '
-        i++
-      } else {
-        out += ch
-        i++
-      }
-    }
-    return out
-  }
-
-  function sub(fragment: string): string {
-    return latexToText(fragment)
-  }
-
-  return run()
-    .replace(/\s+/g, ' ')
-    .replace(/\(\s+/g, '(')
-    .replace(/\s+([),.;:])/g, '$1')
-    .trim()
-}
+export { latexToText }
 
 const PLACEHOLDER = '\u0001'
 const ESCAPED_DOLLAR = '\u0002'
@@ -293,7 +121,7 @@ export function inlineMarkdownToText(md: string): string {
     .replace(/\s*\(\s*\[[^\]]+\]\([^)\s]*\)\s*\)/g, '')
     .replace(/!\[\[[^\]]*\]\]/g, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_m, target: string, label?: string) =>
+    .replace(/\[\[([^\]|]+?)(?:\\?\|([^\]]+))?\]\]/g, (_m, target: string, label?: string) =>
       label?.trim() || (target.includes('/') ? target.split('/').pop()! : target).trim())
     .replace(/\[([^\]]+)\]\((?:[^()\s]|\([^)]*\))*(?:\s+"[^"]*")?\)/g, '$1')
     .replace(/<[^>]+>/g, '')
@@ -542,6 +370,31 @@ export function examSeo(input: { fileName: string; markdown: string; questions: 
   }
 }
 
+/** Fewer formulas than this is not a sheet worth a search result: served, but kept out of the index. */
+export const THIN_SHEET_FORMULAS = 10
+
+/** An exam's formula sheet (docs/formula-sheet.md): how many formulas it holds, and as many of its objectives as fit. */
+export function formulaSheetSeo(input: { fileName: string; sheet: FormulaSheet; exam: SeoCrumb }): SeoPage {
+  const { fileName, sheet, exam } = input
+  const formulas = countFormulas(sheet.objectives)
+  const base = `Free ${examWithBody(fileName)} formula sheet: ${formulas} formula${formulas === 1 ? '' : 's'} in syllabus order, to read, print or save as a PDF.`
+  const objectives = sheet.objectives.map(o => inlineMarkdownToText(o.name).replace(/^[A-Z]?\d*\.\s+/, ''))
+  let topics = ''
+  for (let n = 1; n <= objectives.length; n++) {
+    const next = ` ${n === objectives.length ? 'Covers' : 'Includes'} ${listJoin(objectives.slice(0, n))}.`
+    if (base.length + next.length <= DESCRIPTION_MAX) topics = next
+  }
+  return {
+    kind: 'formulas',
+    path: formulaSheetRoute(fileName),
+    name: `${shortExamName(fileName)} formula sheet`,
+    title: formulaSheetTitle(fileName),
+    description: clampText(base + topics),
+    parent: exam,
+    noindex: formulas < THIN_SHEET_FORMULAS || undefined,
+  }
+}
+
 // A resource page ends in `## Related readings` and `## Sources` (docs/resource-pages.md):
 // navigation and provenance, not chapters of the work.
 const OUTLINE_SKIP_RE = /^(related|see also|notes?|references|further reading|sources?|about|overview|summary)\b/i
@@ -676,6 +529,7 @@ export function countQuestionsByExam(rawQuestions: string[]): Record<string, num
 
 /**
  * Every public page the vault makes, described: the study-guide hub, each exam,
+ * each exam's formula sheet (none for an exam with no formulas),
  * each concept and each resource page, in whichever `Resources/` folder it
  * sits (`lib/resourceFolders.ts`). `files` is the wiki
  * bundle's file map (vault path → markdown).
@@ -689,6 +543,7 @@ export function buildSeoPages(files: Record<string, string>, questionCounts: Rec
   const syllabi: WikiExamSyllabus[] = []
   const examCrumbs = new Map<string, SeoCrumb>()
   const exams: SeoPage[] = []
+  const sheets: SeoPage[] = []
   for (const fileName of examFiles) {
     const markdown = files[`${fileName}.md`]!
     const meta = parseExamMetadata(markdown)
@@ -696,7 +551,12 @@ export function buildSeoPages(files: Record<string, string>, questionCounts: Rec
     const label = meta ? bankLabelFor(meta) : undefined
     const page = { ...examSeo({ fileName, markdown, questions: label ? questionCounts[label] ?? 0 : 0 }), source: `${fileName}.md`, ...(label ? { bank: label } : {}) }
     exams.push(page)
-    examCrumbs.set(page.name, { name: page.name, path: page.path })
+    const crumb = { name: page.name, path: page.path }
+    examCrumbs.set(page.name, crumb)
+    const sheet = wholeSheet(markdown, name => files[`Concepts/${name}.md`])
+    if (sheet.objectives.length === 0) continue
+    const sources = [`${fileName}.md`, ...sheet.objectives.flatMap(o => o.concepts.map(c => `Concepts/${c.name}.md`))]
+    sheets.push({ ...formulaSheetSeo({ fileName, sheet, exam: crumb }), source: `${fileName}.md`, sources })
   }
   const crumbFor = (s: WikiExamSyllabus): SeoCrumb | undefined =>
     s.fileName ? examCrumbs.get(examDisplayName(s.fileName)) : undefined
@@ -718,7 +578,7 @@ export function buildSeoPages(files: Record<string, string>, questionCounts: Rec
     }
   }
   const byName = (a: SeoPage, b: SeoPage) => a.path.localeCompare(b.path)
-  const pages = [hubSeo([...examCrumbs.values()]), ...exams, ...concepts.sort(byName), ...resources.sort(byName)]
+  const pages = [hubSeo([...examCrumbs.values()]), ...exams, ...sheets, ...concepts.sort(byName), ...resources.sort(byName)]
   return distinctTitles(pages)
 }
 
@@ -820,6 +680,7 @@ function pageJsonLd(page: SeoPage, url: string): object[] {
     url,
     inLanguage: 'en',
     ...(page.kind === 'exam' ? { learningResourceType: 'Study guide', educationalUse: 'Exam preparation' } : {}),
+    ...(page.kind === 'formulas' ? { learningResourceType: 'Formula sheet', educationalUse: 'Exam preparation', isAccessibleForFree: true } : {}),
     ...(page.kind === 'question' ? { learningResourceType: 'Practice problem', educationalUse: 'Exam preparation' } : {}),
     ...(about ? { about } : {}),
     ...quiz,

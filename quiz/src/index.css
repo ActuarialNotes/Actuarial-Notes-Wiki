@@ -226,19 +226,35 @@
   scroll-margin-top: 4rem;
   scroll-margin-bottom: 6rem;
 }
-.tts-tok--active {
-  background: hsl(var(--primary) / 0.18);
-  color: hsl(var(--primary));
-  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.18);
-}
-/* A class's board, and the podcast's read-along drawn like it, mark the spoken
-   word in the ink itself, inverted, so it reads from across a room and in
-   daylight (docs/classes.md §11.3). */
-.class-board .tts-tok--active,
-.class-board .tts-tok--active .katex {
+/* The spoken word is marked in the ink itself, inverted (white on black on the
+   light theme, black on white on the dark), in Listen, the podcast's
+   read-along and a class's board alike (docs/classes.md §11.3). */
+.tts-tok--active,
+.tts-tok--active .katex {
   background: hsl(var(--foreground));
   color: hsl(var(--background));
   box-shadow: 0 0 0 3px hsl(var(--foreground));
+}
+/* An equation is filled as one unit, by its .katex alone: the span around it
+   would add a sliver of its own. A display equation is a block as wide as the
+   page, so its fill is cut to its own width; its scroll container would clip
+   the fill's edge, so it takes 4px from its margin (KaTeX's 1em) as padding
+   and nothing on the page moves. */
+.tts-tok--active:has(.katex) {
+  background: none;
+  box-shadow: none;
+}
+.tts-tok--active .katex {
+  border-radius: 3px;
+}
+.tts-tok--active .katex-display {
+  margin-block: calc(1em - 4px);
+  padding-block: 4px calc(0.25rem + 4px);
+}
+.tts-tok--active .katex-display > .katex {
+  width: max-content;
+  min-width: 0;
+  margin-inline: auto;
 }
 /* A sticker unlocked (components/stickers/StickerToast.tsx): the pill drops in
    and the sticker is slapped down onto it. */
@@ -251,6 +267,10 @@
 .sticker-toast { animation: sticker-toast-in 260ms var(--paper-ease, ease) both; }
 .sticker-slap { display: inline-flex; animation: sticker-slap 420ms 120ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
 @media (prefers-reduced-motion: reduce) { .sticker-toast, .sticker-slap { animation: none; } }
+/* A sprint's right answer (pages/Sprint.tsx): the green popup rises over the keypad. */
+@keyframes sprint-right-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sprint-right-in { animation: sprint-right-in 180ms var(--paper-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .sprint-right-in { animation: none; } }
 /* A report waiting for review (FactCheckPanel's Your reports): the bar grows in
    to the time gone by, then a faint sheen runs along it every few seconds. */
 @keyframes report-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -313,15 +333,6 @@
 @media (prefers-reduced-motion: reduce) {
   .team-photo-drift, .team-photo-credit { animation: none; }
 }
-/* Highlight KaTeX equations as a single unit when their token is active.
-   Target .katex directly (inline-block) so background fills the equation area. */
-.tts-tok--active .katex {
-  color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.18);
-  border-radius: 2px;
-  padding: 0 2px;
-}
-
 /* "How do you want to study?": the strategy picture's bars hop when they
    change place and fill in the order they will be studied (StrategyPicture).
    Two copies of each keyframe so swapping the name replays it. */
@@ -556,12 +567,17 @@
 .concept-popup-aside {
   animation: concept-popup-in 260ms var(--paper-ease);
 }
+/* The learning order's sheet over the knowledge graph rises the same way. */
+.kg-sheet-in {
+  animation: concept-popup-in 260ms var(--paper-ease);
+}
 @keyframes concept-popup-in {
   from { transform: translateY(100%); }
   to   { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concept-popup-aside {
+  .concept-popup-aside,
+  .kg-sheet-in {
     animation: concept-popup-fade-in 120ms ease-out;
   }
 }
@@ -1262,7 +1278,9 @@ summary .katex-display,
   to { stroke-dashoffset: 0; }
 }
 /* A card arriving in the grid, and a square or day filling: grown to its size
-   on the smear, never past it. */
+   on the smear, never past it. The rise must stay under the grid's bottom
+   padding (pb-3, 12px, in ConceptLevelUpCeremony.tsx), or the last row pokes
+   out of the scroll box while it moves. */
 .ceremony-card-in {
   animation: ceremony-card-in var(--paper-duration) var(--paper-ease) both;
 }
@@ -2152,6 +2170,11 @@ summary .katex-display,
 /* The Tutor (docs/tutor.md §9) is chrome the same way: it sits in the corner
    of every page and belongs to none of them. */
 .paper-chrome-tutor { view-transition-name: paper-tutor; }
+/* A question page's foot (‹ Check ›, pages/wiki/WikiQuestion.tsx) is chrome
+   for a step along its paper: the questions slide under it while it stays
+   where the reader's thumb is. Only named for a step, so going into or out of
+   the question still carries the foot with its page. */
+:root:is([data-paper="next"], [data-paper="prev"]) .paper-chrome-foot { view-transition-name: paper-foot; }
 /* A phone's top row is chrome too where it doesn't change: the profile button
    (or a visitor's Sign in) and the exam at the left stand in the same place on
    every page (PlaceTopRow, Learn's search bar), so they stay put while the page
@@ -2169,7 +2192,8 @@ summary .katex-display,
 ::view-transition-group(paper-rail),
 ::view-transition-group(paper-bar),
 ::view-transition-group(paper-resume),
-::view-transition-group(paper-tutor) {
+::view-transition-group(paper-tutor),
+::view-transition-group(paper-foot) {
   z-index: 10;
   animation: none;
 }
@@ -2181,6 +2205,8 @@ summary .katex-display,
 ::view-transition-new(paper-resume),
 ::view-transition-old(paper-tutor),
 ::view-transition-new(paper-tutor),
+::view-transition-old(paper-foot),
+::view-transition-new(paper-foot),
 ::view-transition-old(paper-profile),
 ::view-transition-new(paper-profile),
 ::view-transition-old(paper-search),
@@ -2836,6 +2862,34 @@ summary .katex-display,
   .done-reveal .done-strike.line-through { background-size: 100% 1.5px; }
 }
 
+/* ── Your concepts, played ───────────────────────────────────────────────
+   The results' Your concepts (pages/Review.tsx, `conceptFillPlan`): each
+   row's square fills from `--fill-from` to `--fill-to` at `--fill-delay`, its
+   gain popping in as it starts; a level up's arrow, new square and tick pop
+   in at `--land-delay`. Waiting (popups still open, or off screen), a row
+   shows where it stood before the quiz. */
+.concept-fill { height: var(--fill-to); }
+.concept-fill-wait .concept-fill { height: var(--fill-from); }
+.concept-fill-wait .concept-fill-gain,
+.concept-fill-wait .concept-fill-land,
+.concept-fill-wait .concept-fill-tick { opacity: 0; transform: scale(0); }
+@keyframes concept-fill {
+  from { height: var(--fill-from); }
+  to { height: var(--fill-to); }
+}
+.concept-fill-play .concept-fill {
+  animation: concept-fill var(--fill-ms, 520ms) var(--fill-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-gain {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--fill-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-land {
+  animation: done-pop 340ms var(--paper-ease, ease-out) var(--land-delay, 0ms) both;
+}
+.concept-fill-play .concept-fill-tick {
+  animation: done-pop 340ms var(--paper-ease, ease-out) calc(var(--land-delay, 0ms) + var(--tick-after, 140ms)) both;
+}
+
 /* ── Feedback, read ──────────────────────────────────────────────────────
    The feedback confirmation's mark (components/feedback/ReadMark.tsx): an
    ink stroke runs along each line of the sheet in turn (`--read-delay`),
@@ -2909,3 +2963,140 @@ tr.fc-current { outline-offset: -2px; }
 .search-reading [data-result]:not([data-search-open]):hover,
 .search-reading [data-result]:not([data-search-open]):focus-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .search-reading [data-result] { transition: none; } }
+
+/* ── Spotlight (lib/spotlight.ts, hooks/useSpotlight.ts) ─────────────────
+   The block being read at full contrast, the rest at --spotlight-dim, the
+   section heading and a picture above it halfway between. A heading is dimmed
+   by its colour, not its opacity: a pinned heading has a background, and an
+   opacity would let the text under it show through. Scrolling never lifts it.
+   Only `.article-section` wraps blocks: a trap or idea card is a <section> too. */
+.spotlight > *,
+.spotlight > .article-section > * {
+  transition: opacity 220ms var(--paper-ease), color 220ms var(--paper-ease);
+}
+.spotlight > :not(.article-section):not(h1, h2, h3, h4):not([data-spotlight]),
+.spotlight > .article-section > :not(h1, h2, h3, h4):not([data-spotlight]) {
+  opacity: var(--spotlight-dim, 0.16);
+}
+.spotlight > :not(.article-section):not(h1, h2, h3, h4)[data-spotlight='near'],
+.spotlight > .article-section > :not(h1, h2, h3, h4)[data-spotlight='near'] {
+  opacity: min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3));
+}
+.spotlight :is(h1, h2, h3, h4):not([data-spotlight]) {
+  color: hsl(var(--foreground) / var(--spotlight-dim, 0.16));
+}
+.spotlight :is(h1, h2, h3, h4)[data-spotlight='near'] {
+  color: hsl(var(--foreground) / min(0.85, calc(var(--spotlight-dim, 0.16) + 0.3)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight > *,
+  .spotlight > .article-section > * {
+    transition: none;
+  }
+}
+
+/* ── The knowledge graph's analysis, worked out on screen ──
+   (pages/wiki/KnowledgeGraph.tsx, lib/analysisReveal.ts): the working line
+   folds open while the analysis runs and shut when it is done; each step's
+   words rise in; each row of the ranking slides in as it is written and its
+   bar fills. */
+.kg-working {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -0.75rem;
+  transition: grid-template-rows 260ms var(--paper-ease, ease), opacity 200ms ease, margin-top 260ms var(--paper-ease, ease);
+}
+.kg-working-on {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+}
+.kg-working-line {
+  animation: kg-line-in 220ms ease-out both;
+}
+.kg-working-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.kg-working-dots > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: kg-dot 900ms ease-in-out infinite;
+}
+.kg-working-dots > span:nth-child(2) { animation-delay: 150ms; }
+.kg-working-dots > span:nth-child(3) { animation-delay: 300ms; }
+.kg-row-in {
+  animation: kg-row-in 260ms var(--paper-ease, ease-out) both;
+}
+.kg-row-in .kg-bar-fill {
+  animation: kg-bar-fill 480ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes kg-line-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes kg-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes kg-row-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes kg-bar-fill {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kg-working, .kg-working-line, .kg-working-dots > span, .kg-row-in, .kg-row-in .kg-bar-fill {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The resume builder (pages/Resume.tsx): printing shows the sheet alone. */
+@media print {
+  body.printing-resume * { visibility: hidden; }
+  body.printing-resume [data-resume-sheet],
+  body.printing-resume [data-resume-sheet] * { visibility: visible; }
+  body.printing-resume [data-resume-sheet] { position: absolute; inset: 0 auto auto 0; width: 100%; background: #fff; color: #000; }
+}
+
+/* The formula sheet (components/learn/FormulaPrintSheet.tsx): what the Formula
+   sheet page prints, on its own, black on white. On screen it waits off the
+   page one column wide, where its wide formulas are measured and its PDF is
+   read from it (lib/formulaPdf.ts). There a point (`--fp`) is ten, since a
+   browser rounds a rule or a font's height to whole pixels. The columns
+   are on an inner box: on the body itself, Chromium prints one page and drops
+   the rest. */
+.formula-print {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  --fp: 10pt; /* SCREEN_SCALE in lib/formulaPdf.ts */
+  width: calc(58 * 2.834646 * var(--fp));
+  visibility: hidden;
+  color: #000;
+  font-family: Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: calc(8.5 * var(--fp));
+  line-height: 1.3;
+}
+.formula-print-title { display: flex; gap: calc(8 * var(--fp)); align-items: baseline; border-bottom: calc(1.2 * var(--fp)) solid #000; padding-bottom: calc(3 * var(--fp)); margin-bottom: calc(7 * var(--fp)); }
+.formula-print-title b { font-size: calc(13 * var(--fp)); }
+.formula-print-brand { margin-left: auto; font-size: calc(10.5 * var(--fp)); font-weight: 700; white-space: nowrap; }
+.formula-print-brand img { display: inline-block; height: calc(13 * var(--fp)); width: calc(13 * var(--fp)); margin-right: calc(4 * var(--fp)); vertical-align: -22%; }
+.formula-print h2 { font-size: calc(10.5 * var(--fp)); font-weight: 700; border-bottom: calc(0.7 * var(--fp)) solid #000; padding: calc(4 * var(--fp)) 0 calc(2 * var(--fp)); break-after: avoid; }
+.formula-print h2 span { font-weight: 400; white-space: nowrap; }
+.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; margin-top: calc(6 * var(--fp)); break-after: avoid; }
+.formula-print p { margin-top: calc(2 * var(--fp)); break-after: avoid; }
+.formula-print-tex { padding: calc(1.8 * var(--fp)) 0; break-inside: avoid; }
+.formula-print .katex { font-size: 1.05em; }
+@media print {
+  @page formulas { margin: 12mm 12mm 14mm; }
+  body.prints-formula-sheet { background: #fff; }
+  body.prints-formula-sheet > *:not(.formula-print) { display: none !important; }
+  .formula-print { --fp: 1pt; position: static; width: auto; visibility: visible; page: formulas; background: #fff; color-scheme: light; }
+  .formula-print-columns { columns: 3; column-gap: 6mm; column-rule: 0.5pt solid #bbb; }
+}

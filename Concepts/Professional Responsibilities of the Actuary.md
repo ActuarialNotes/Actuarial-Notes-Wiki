@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-10
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e106314a679a9c993453b0439064674939d21b1f41aa463196cf425244f821d0
+  content_hash: sha256:e1fb0bd5575ae842b457f0fbed7e2a45c0ff1ee8392047002d1295ba7a5870fe
   sources:
     - "NAIC, 2025 P&C Statement of Actuarial Opinion Instructions, exposure draft of the Annual Statement Instructions (P/C 2024 base text, © 2024), §1 appointment, five-business-day notices, report to the board, ASOPs 23/36/41/43; §1A Qualified Actuary; Determination of Deficient or Inadequate Provision; RMAD materiality in dollars; §9 opinion in error (five/ten business days, amended opinion, no liability for good-faith statements), PDF pp.1-2, 5-9, 11, sha256:a9e51366f82d79c99aa58d7725c76147e66126313f830d162fb39dd2c691a16d — https://content.naic.org/sites/default/files/call_materials/027_Property_2025_Actuarial_Opinion_01272025_0.pdf"
     - "NAIC Actuarial Opinion (C) Working Group, Regulatory Guidance 2026 exposure draft, p.1 (SAO, Actuarial Opinion Summary, Actuarial Report), sha256:f916d0703dd5ad589d1baa052bc5a2a717304439d68957132c4c4812f3b195cc — https://content.naic.org/sites/default/files/inline-files/aowg-regulatory-guidance-2026-exposure-draft.pdf"
@@ -85,3 +85,15 @@ The law around these is [[Insurance Data Regulation]].
 
 > [!trap] Requiring cause and effect for a rating variable
 > ASOP 12 requires a demonstrated relationship between a risk characteristic and expected outcomes, not proof of cause and effect. Law may still forbid a characteristic that predicts well.
+
+## International work
+
+An actuary who works outside Canada and the United States finds the same order of authority in the guidance of the [[International Actuarial Association]]:
+
+- The law of the place that requires the work comes first.
+- The code and standards of every association the actuary belongs to come next.
+- Local standards also apply where the law or the actuary's own code requires it.
+
+Most standards say what the actuary "should" do. An actuary may depart from such guidance where it does not suit the case, and the report then gives the nature, reason and effect of the departure. A regulation usually fixes what must be filed and when, and the standard explains how to do the work. Because a discipline process stands behind the standard, the regulator can rely on the result with more confidence.
+
+In financial reporting the actuary advises, and the reporting entity remains responsible for the information in its statements. The actuary is responsible for the opinion and the work that supports it. [[Actuarial Professional Standards]] covers how the standards are set, and [[International Standards of Actuarial Practice]] covers the international models.

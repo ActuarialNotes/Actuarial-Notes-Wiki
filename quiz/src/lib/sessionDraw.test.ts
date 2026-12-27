@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from './parser'
-import { drawSessionQuiz, movableConcepts, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
+import { drawSessionQuiz, movableConcepts, questionsRightToday, rightToday, settledConcepts, type QuestionHistory, type SessionDrawInput } from './sessionDraw'
 
 function q(id: string, concepts: string[]): Question {
   return {
@@ -43,9 +43,6 @@ function input(over: Partial<SessionDrawInput> = {}): SessionDrawInput {
     fill: false,
     seenIds: new Set(),
     standings,
-    // Windows: a day at New (Gamma, Delta), 3 days at Level 1 (Beta), 7 at
-    // Level 2 (Alpha). 2026-11-20 is too recent for Alpha and Beta, 2026-10-01
-    // fresh for everything.
     now: NOW,
     ...over,
   }
@@ -145,7 +142,7 @@ describe('drawSessionQuiz', () => {
     expect(new Set(d.picks.flatMap(p => p.covered)).size).toBe(d.concepts.length)
   })
 
-  it('asks a question answered right again when nothing else covers the concept, the longest ago first', () => {
+  it('takes the question answered longest ago when none new covers the concept', () => {
     const d = drawSessionQuiz(input({
       questions: [...input().questions, q('q6', ['Beta'])],
       history: new Map([
@@ -154,7 +151,7 @@ describe('drawSessionQuiz', () => {
       ]),
     }))
     const beta = d.picks.find(p => p.covered.some(i => d.concepts[i].name === 'Beta'))
-    expect(beta).toMatchObject({ id: 'q6', repeat: true })
+    expect(beta).toMatchObject({ id: 'q6', repeat: false })
     expect(d.ids).not.toContain('q4')
   })
 
@@ -176,17 +173,15 @@ describe('drawSessionQuiz', () => {
     expect(d.picks.some(p => p.repeat)).toBe(false)
   })
 
-  it('asks a miss from inside the window but lets it cover nothing', () => {
+  it('lets a miss answered the day before cover the concept it mainly tests', () => {
     const d = drawSessionQuiz(input({
       questions: withMiss(),
       fix: [{ id: 'm1', concept: 'Alpha' }],
       history: new Map([['m1', missed('2026-11-20T00:00:00Z')]]),
     }))
-    expect(d.fix[0].covered).toEqual([])
+    expect(d.fix[0].covered.map(i => d.concepts[i].name)).toEqual(['Alpha'])
     expect(d.ids[0]).toBe('m1')
-    // Alpha and Beta still need a question each that moves them.
-    const covered = new Set(d.picks.flatMap(p => p.covered).map(i => d.concepts[i].name))
-    expect(covered).toEqual(new Set(['Alpha', 'Beta', 'Gamma', 'Delta']))
+    expect(d.ids).not.toContain('q5')
   })
 
   it('covers a concept only with a question that credits it', () => {
@@ -207,7 +202,7 @@ describe('drawSessionQuiz', () => {
     expect(d.ids).not.toContain('q3')
   })
 
-  it('fills with fresh questions before ones answered right', () => {
+  it('fills with questions never answered before ones answered before', () => {
     const d = drawSessionQuiz(input({
       questions: [...input().questions, q('q6', ['Gamma'])],
       fill: true,
@@ -215,18 +210,19 @@ describe('drawSessionQuiz', () => {
       history: new Map([['q5', right('2026-11-20T00:00:00Z')]]),
     }))
     const fills = d.picks.filter(p => p.phase === 'fill')
-    expect(fills.map(p => [p.id, p.repeat])).toEqual([['q6', false], ['q5', true]])
+    expect(fills.map(p => [p.id, p.repeat])).toEqual([['q6', false], ['q5', false]])
   })
 
-  it('lets a miss cover only the concepts its window has passed for', () => {
-    // Four days on: past Beta's 3 (Level 1), not Alpha's 7 (Level 2). Beta has
-    // no question of its own here, so the miss's tag covers it.
+  it('lets a miss answered today cover nothing', () => {
     const d = drawSessionQuiz(input({
-      questions: withMiss().filter(x => x.id !== 'q4'),
+      questions: withMiss(),
       fix: [{ id: 'm1', concept: 'Alpha' }],
-      history: new Map([['m1', missed('2026-11-17T00:00:00Z')]]),
+      seenIds: new Set(['m1']),
+      history: new Map([['m1', missed('2026-11-21T09:00:00Z')]]),
     }))
-    expect(d.fix[0].covered.map(i => d.concepts[i].name)).toEqual(['Beta'])
+    expect(d.fix[0].covered).toEqual([])
+    const covered = new Set(d.picks.flatMap(p => p.covered).map(i => d.concepts[i].name))
+    expect(covered).toEqual(new Set(['Alpha', 'Beta', 'Gamma', 'Delta']))
   })
 })
 
@@ -234,15 +230,11 @@ describe('movableConcepts', () => {
   const qs = [q('q1', ['Alpha']), q('q2', ['Beta']), q('q3', ['Gamma'])]
 
   it('is every concept some question would move', () => {
-    expect(movableConcepts(qs, standings, new Map(), new Set(), NOW)).toEqual(new Set(['alpha', 'beta', 'gamma']))
+    expect(movableConcepts(qs, standings, new Set())).toEqual(new Set(['alpha', 'beta', 'gamma']))
   })
 
-  it('leaves out a concept whose questions were all answered too recently for its level, or today', () => {
-    const history = new Map([
-      ['q1', right('2026-11-17T00:00:00Z')], // 4 days: Alpha is Level 2, 7 days
-      ['q2', right('2026-11-17T00:00:00Z')], // 4 days: Beta is Level 1, 3 days
-    ])
-    expect(movableConcepts(qs, standings, history, new Set(['q3']), NOW)).toEqual(new Set(['beta']))
+  it('leaves out a concept whose questions were all answered today', () => {
+    expect(movableConcepts(qs, standings, new Set(['q1', 'q3']))).toEqual(new Set(['beta']))
   })
 })
 
@@ -257,5 +249,35 @@ describe('settledConcepts', () => {
   it('leaves out a concept answered wrong today, and one not answered today', () => {
     expect(settledConcepts(qs, new Set(['q1']), new Set(['q1']), new Set())).toEqual(new Set())
     expect(settledConcepts(qs, new Set(), new Set(), new Set())).toEqual(new Set())
+  })
+})
+
+describe('rightToday', () => {
+  const qs = [q('q1', ['Alpha']), q('q2', ['Alpha']), q('q3', ['Beta'])]
+
+  it('is a concept whose latest answer today was right, a retry of a missed question included', () => {
+    // q1 missed, then answered right again: no level moves, but the concept is done today.
+    expect(rightToday(qs, [['q1', false], ['q3', true], ['q1', true]])).toEqual(new Set(['alpha', 'beta']))
+  })
+
+  it('counts a right answer on another question after a miss', () => {
+    expect(rightToday(qs, [['q1', false], ['q2', true]])).toEqual(new Set(['alpha']))
+  })
+
+  it('leaves a concept open when its latest answer was wrong', () => {
+    expect(rightToday(qs, [['q1', true], ['q2', false]])).toEqual(new Set())
+    expect(rightToday(qs, [])).toEqual(new Set())
+  })
+
+  it('reads only the concepts a question credits', () => {
+    const side = [{ ...q('q4', ['Main', 'Side']), credited: ['Concepts/Main'] }]
+    expect(rightToday(side, [['q4', true]])).toEqual(new Set(['main']))
+  })
+})
+
+describe('questionsRightToday', () => {
+  it('is the questions whose latest answer today was right', () => {
+    expect(questionsRightToday([['q1', false], ['q2', true], ['q1', true]])).toEqual(new Set(['q1', 'q2']))
+    expect(questionsRightToday([['q1', true], ['q1', false]])).toEqual(new Set())
   })
 })

@@ -8,7 +8,8 @@
  *     bold line the bank writes above it), with numbers made numbers —
  *     `\$1,709,000` becomes 1709000 shown as `$1,709,000`. The cells are read
  *     off the question mechanically: nothing is retyped, the vault's rule for
- *     anything a paper prints.
+ *     anything a paper prints. A cell can't typeset math, so TeX is read out
+ *     as the symbols it draws: `${}_{10}p_x^{00}$` is ₁₀pₓ⁰⁰ (`mathToText`).
  *  2. **Check formulas against the exam day's function list.** Which functions
  *     a formula calls, and which of those the exam's spreadsheet doesn't offer
  *     (`offListFunctions`, `offListCells`). The list itself is data —
@@ -21,6 +22,7 @@
  * so the same Fortune-sheet editor opens it.
  */
 
+import { latexToText } from './latexText'
 import type { RichCell, SheetFile, StoredCell } from './project/sheetFile'
 
 export { insertAtCaret, partWantsSheet } from './questionSheetPart'
@@ -47,6 +49,8 @@ function splitRow(line: string): string[] {
   for (let i = 0; i < body.length; i++) {
     const ch = body[i]
     if (ch === '\\' && body[i + 1] === '|') { cur += '|'; i++; continue }
+    // The bar closing a term, `\overline{10}|`, is the angle of an annuity symbol.
+    if (ch === '|' && /\\overline\{[^{}]*\}$/.test(cur)) { cur += '|'; continue }
     if (ch === '|') { cells.push(cur.trim()); cur = ''; continue }
     cur += ch
   }
@@ -54,14 +58,46 @@ function splitRow(line: string): string[] {
   return cells
 }
 
-/** Markdown emphasis and escapes off a short line of text. */
+const MATH = /^\$\$((?:\\[\s\S]|[^$\\])+)\$\$|^\$((?:\\[\s\S]|[^$\\])+)\$/
+
+/**
+ * Whether what sits between two dollar signs is math rather than the words
+ * between two amounts: `Reported ($000) Capped at $1,000` has a pair too.
+ */
+function isMath(tex: string): boolean {
+  if (/^[\s),.]|\s$/.test(tex)) return false
+  return !/^\d/.test(tex) || /[\\^_]/.test(tex)
+}
+
+/** Hand each stretch of math in a line to `read`, leaving amounts of money alone. */
+function replaceMath(text: string, read: (tex: string) => string): string {
+  let out = ''
+  for (let i = 0; i < text.length;) {
+    if (text[i] === '\\') { out += text.slice(i, i + 2); i += 2; continue }
+    const m = text[i] === '$' ? MATH.exec(text.slice(i)) : null
+    const tex = m?.[1] ?? m?.[2]
+    if (m && tex !== undefined && isMath(tex)) { out += read(tex); i += m[0].length } else out += text[i++]
+  }
+  return out
+}
+
+/** Math as a cell can show it: `\bar{A}_x^{01}` is Āₓ⁰¹, each accented letter one character where there is one. */
+export function mathToText(tex: string): string {
+  return latexToText(tex).normalize('NFC')
+}
+
+/** Markdown emphasis, escapes and math off a short line of text. */
 export function plainText(text: string): string {
-  return text
+  // Math is set aside first, so a `*` or `_` in it isn't read as emphasis.
+  const math: string[] = []
+  return replaceMath(text, tex => `\u0001${math.push(mathToText(tex)) - 1}\u0001`)
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/__(.+?)__/g, '$1')
     .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, '$1$2')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\\([$%&_#|*])/g, '$1')
+    // eslint-disable-next-line no-control-regex
+    .replace(/\u0001(\d+)\u0001/g, (_m, i: string) => math[Number(i)])
     .replace(/\s+/g, ' ')
     .trim()
 }
@@ -75,7 +111,7 @@ const LEAD_IN = /^(?:you are )?given the following(?: (?:information|data))?$|^t
 
 function captionFrom(line: string | undefined): string | null {
   if (!line) return null
-  const text = plainText(line.replace(/^#+\s*/, '')).replace(/:$/, '').trim()
+  const text = plainText(line.replace(/^(?:#+|[-*])\s+/, '')).replace(/:$/, '').trim()
   // A caption is a label, not a paragraph of the question.
   if (!text || text.length > 90 || TABLE_LINE.test(line) || LEAD_IN.test(text)) return null
   return text
@@ -89,7 +125,7 @@ export function markdownTables(markdown: string): MarkdownTable[] {
     if (!TABLE_LINE.test(lines[i]) || !lines[i + 1].includes('|') || !SEPARATOR.test(lines[i + 1])) continue
     let prev = i - 1
     while (prev >= 0 && lines[prev].trim() === '') prev--
-    const header = splitRow(lines[i]).map(plainText)
+    const header = splitRow(lines[i])
     const rows: string[][] = []
     let j = i + 2
     while (j < lines.length && TABLE_LINE.test(lines[j])) {
@@ -140,7 +176,8 @@ export function parseCell(raw: string): ParsedCell {
   const grouped = Boolean(whole && whole.includes(','))
   if (dollar) return { value: n, shown, format: `"$"#,##0${decimals}` }
   if (grouped) return { value: n, shown, format: `#,##0${decimals}` }
-  return { value: n, shown, format: null }
+  // A trailing zero is part of the figure as printed: 6.5690, not 6.569.
+  return { value: n, shown, format: fraction?.endsWith('0') ? `0${decimals}` : null }
 }
 
 /** A heading longer than this wraps onto more lines rather than widening its column. */

@@ -1,0 +1,108 @@
+{
+ "1": {
+  "topic": "Data Diagnostic Analysis",
+  "learning_objective": "Estimating unpaid claims – basic topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Data Diagnostic Analysis",
+   "Concepts/Development Triangle",
+   "Concepts/Unpaid Claims"
+  ]
+ },
+ "2": {
+  "topic": "Expected Loss Method",
+  "learning_objective": "Estimating unpaid claims – basic topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Expected Loss Method",
+   "Concepts/Changing Conditions",
+   "Concepts/Credibility",
+   "Concepts/Development Triangle"
+  ]
+ },
+ "3": {
+  "topic": "Unpaid Claims",
+  "learning_objective": "Estimating unpaid claims – basic topics",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Unpaid Claims",
+   "Concepts/Chain Ladder Method",
+   "Concepts/Frequency-Severity Method",
+   "Concepts/Professional Responsibilities of the Actuary"
+  ]
+ },
+ "4": {
+  "topic": "Unpaid Claims",
+  "learning_objective": "Estimating unpaid claims – basic topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Unpaid Claims",
+   "Concepts/Development Triangle",
+   "Concepts/Layer of Insurance",
+   "Concepts/IBNR"
+  ]
+ },
+ "5": {
+  "topic": "Berquist-Sherman Method",
+  "learning_objective": "Estimating unpaid claims – basic topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Berquist-Sherman Method",
+   "Concepts/IBNR",
+   "Concepts/Development Triangle",
+   "Concepts/Best-Estimate Reserve"
+  ]
+ },
+ "6": {
+  "topic": "Mack Chain Ladder Model",
+  "learning_objective": "Estimation of unpaid claims – advanced topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Mack Chain Ladder Model",
+   "Concepts/ODP Bootstrap Model",
+   "Concepts/Chain Ladder Method",
+   "Concepts/Stochastic Reserving"
+  ]
+ },
+ "7": {
+  "topic": "Premium Allocation Approach",
+  "learning_objective": "IFRS17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Premium Allocation Approach",
+   "Concepts/Liability for Remaining Coverage",
+   "Concepts/IFRS 17"
+  ]
+ },
+ "8": {
+  "topic": "Bornhuetter-Ferguson Method",
+  "learning_objective": "Estimation of unpaid claims – advanced topics",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Bornhuetter-Ferguson Method",
+   "Concepts/Reinsurance Reserving",
+   "Concepts/Expected Loss Method",
+   "Concepts/IBNR"
+  ]
+ },
+ "9": {
+  "topic": "Risk Adjustment for Non-Financial Risk",
+  "learning_objective": "IFRS17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Risk Adjustment for Non-Financial Risk",
+   "Concepts/Cost of Capital",
+   "Concepts/Reinsurance Contracts Held"
+  ]
+ },
+ "10": {
+  "topic": "Level of Aggregation",
+  "learning_objective": "IFRS17 financial reporting",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Level of Aggregation",
+   "Concepts/IFRS 17 Discount Rates",
+   "Concepts/IFRS 17"
+  ]
+ }
+}

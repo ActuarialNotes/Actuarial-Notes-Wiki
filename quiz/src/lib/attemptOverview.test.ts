@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECT_CASES, WORD_LIMIT } from '@/data/pcpaProjects'
+import { EXAM_P_CASES } from '@/data/examPProjects'
 import { ATTEMPT_VIEW_LABEL } from './attemptViews'
 import { attemptOverview, briefRead, overviewAction, recordTally, requiredQuestions, stepSummary, type OverviewStep } from './attemptOverview'
 import { newAttempt, type ProjectAttempt } from './pcpaAttempt'
@@ -13,7 +14,7 @@ function attempt(patch: Partial<ProjectAttempt> = {}): ProjectAttempt {
   return { ...newAttempt({ id: 'a', caseId: 'auto-severity', seed: 1, mode: 'practice', language: 'r', now: 0 }), ...patch }
 }
 const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ')
-const overview = (a: ProjectAttempt, questions = auto.questions) => attemptOverview(a, questions, recordTally(a))
+const overview = (a: ProjectAttempt, brief: { questions: typeof auto.questions } = auto) => attemptOverview(a, brief, recordTally(a))
 const row = (a: ProjectAttempt, id: string) => overview(a).checklist.find(r => r.id === id)!
 
 describe('a new attempt', () => {
@@ -70,15 +71,39 @@ describe('the checklist', () => {
   })
   it('counts an attached table\'s words when the page hands them in', () => {
     const a = attempt({ report: { body: words(1200), appendices: [] } })
-    expect(attemptOverview(a, auto.questions, tallyWords(a.report.body, [80])).checklist[2]).toMatchObject({ done: false, value: '1,280 / 1,250' })
+    expect(attemptOverview(a, auto, tallyWords(a.report.body, [80])).checklist[2]).toMatchObject({ done: false, value: '1,280 / 1,250' })
   })
   it('never counts the Tweedie power question', () => {
     expect(requiredQuestions(water.questions).map(q => q.id)).not.toContain('power')
     const answers = Object.fromEntries(requiredQuestions(water.questions).map(q => [q.id, 'x']))
-    const q = attemptOverview(attempt({ answers }), water.questions, recordTally(attempt())).checklist[4]
+    const q = attemptOverview(attempt({ answers }), water, recordTally(attempt())).checklist[4]
     expect(q).toMatchObject({ done: true, value: `${requiredQuestions(water.questions).length} / ${requiredQuestions(water.questions).length}` })
   })
   it('sends each row to the view where it is done', () => {
     expect(overview(attempt()).checklist.map(r => r.view)).toEqual(['brief', 'submit', 'report', 'report', 'submit'])
+  })
+})
+
+describe('a figures brief', () => {
+  const fraud = EXAM_P_CASES.find(c => c.id === 'p-fraud-flag')!
+  const p = (patch: Partial<ProjectAttempt> = {}) =>
+    attemptOverview({ ...attempt({ caseId: 'p-fraud-flag' }), ...patch }, fraud, recordTally(attempt()))
+
+  it('has three steps and no report', () => {
+    const o = p()
+    expect(o.steps.map(s => s.id)).toEqual(['brief', 'workspace', 'submit'])
+    expect(o.checklist.map(r => r.id)).toEqual(['brief', 'figures', 'note'])
+    expect(o.checklist.find(r => r.id === 'figures')!.value).toBe('0 / 3')
+  })
+
+  it('moves to Submit once a figure is filled in', () => {
+    const o = p({ briefReadAt: 1, answers: { 'ppv-model': '0.3' } })
+    expect(o.current).toBe('submit')
+    expect(o.checklist.find(r => r.id === 'figures')!.value).toBe('1 / 3')
+  })
+
+  it('is done when every figure and the note are in', () => {
+    const o = p({ briefReadAt: 1, answers: { 'ppv-model': '0.3', 'fraud-cleared': '0.01', 'ppv-both': '0.6', note: 'Some words.' } })
+    expect(o.checklist.every(r => r.done)).toBe(true)
   })
 })

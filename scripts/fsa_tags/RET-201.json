@@ -1,0 +1,910 @@
+{
+ "ret201-retfrc-2020f-q2": {
+  "topic": "Normal Cost",
+  "concepts": [
+   "Normal Cost",
+   "Actuarial Accrued Liability",
+   "Actuarial Cost Method"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2021s-q2": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2021f-q6": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2022s-q9": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2022f-q6": {
+  "topic": "Actuarial Accrued Liability",
+  "concepts": [
+   "Actuarial Accrued Liability",
+   "Normal Cost",
+   "Actuarial Cost Method",
+   "Going-Concern Valuation"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2023s-q5": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2024s-q5": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2020f-q8": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability",
+   "Traditional Unit Credit Method",
+   "Projected Unit Credit Method"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret201-retdau-2022f-q11": {
+  "topic": "Pension Plan",
+  "concepts": [
+   "Pension Plan",
+   "Embedded Option"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2023s-q3": {
+  "topic": "Going-Concern Valuation",
+  "concepts": [
+   "Going-Concern Valuation",
+   "Actuarial Accrued Liability",
+   "Normal Cost",
+   "Projected Unit Credit Method"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2023f-q4": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2024f-q4": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost",
+   "Actuarial Accrued Liability",
+   "Projected Unit Credit Method"
+  ],
+  "code": "1c",
+  "difficulty": "hard"
+ },
+ "ret201-retfrc-2024f-q6": {
+  "topic": "Going-Concern Valuation",
+  "concepts": [
+   "Going-Concern Valuation",
+   "Actuarial Accrued Liability",
+   "Asset Valuation Method",
+   "Projected Unit Credit Method"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2020f-q3": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Asset Allocation"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2020f-q9": {
+  "topic": "Experience Study",
+  "concepts": [
+   "Experience Study",
+   "Mortality",
+   "Actuarial Assumptions"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ret201-retdac-2021s-q6": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pension Accounting",
+   "Pension Fund Investment"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2021s-q6": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pension Accounting",
+   "Pension Fund Investment"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2021s-q9": {
+  "topic": "Experience Study",
+  "concepts": [
+   "Experience Study",
+   "Mortality",
+   "Limited Fluctuation Credibility"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2021s-q1": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Investment Strategy",
+   "Asset-Liability Management"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2021s-q4": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Experience Study",
+   "Early Retirement"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2021s-q7": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Experience Study",
+   "Credibility"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2021f-q4": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Pension Accounting"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2023s-q4": {
+  "topic": "Experience Study",
+  "concepts": [
+   "Experience Study",
+   "Mortality",
+   "Limited Fluctuation Credibility"
+  ],
+  "code": "2d",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2023s-q2": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Experience Study"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2023s-q7": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Salary Scale"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2023f-q7": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2023f-q2": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Investment Strategy",
+   "Cash Flow Matching"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2024s-q1": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Pension Accounting"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret201-retfrc-2024f-q8": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Mortality",
+   "Experience Study"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2020f-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retdac-2020f-q9": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2020f-q9": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2021s-q1": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retdac-2021s-q5": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Executive Retirement Plan"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2021s-q5": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Executive Retirement Plan"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdac-2021f-q8": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Curtailment",
+   "Early Retirement"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2021f-q8": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Curtailment",
+   "Early Retirement"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2021f-q9": {
+  "topic": "Plan Termination",
+  "concepts": [
+   "Plan Termination",
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2022s-q3": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2022s-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Asset Valuation Method"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2022s-q11": {
+  "topic": "Plan Design",
+  "concepts": [
+   "Plan Design",
+   "Pension Accounting",
+   "Plan Curtailment",
+   "Plan Amendment"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2022s-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Financial Economics"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2022f-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Yield Curve",
+   "Spot Rate"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret201-retdac-2022f-q9": {
+  "topic": "Plan Merger and Spin-Off",
+  "concepts": [
+   "Plan Merger and Spin-Off",
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retdau-2022f-q9": {
+  "topic": "Plan Merger and Spin-Off",
+  "concepts": [
+   "Plan Merger and Spin-Off",
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2022f-q4": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Financial Economics"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2023s-q3": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2023s-q6": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2023s-q9": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2023f-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2023f-q8": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Plan Amendment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2023f-q10": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retdac-2024s-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Amendment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2024s-q7": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer",
+   "Plan Design"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2024s-q8": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Curtailment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2024f-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Yield Curve",
+   "Spot Rate"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2024f-q7": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-retda-2024f-q9": {
+  "topic": "Plan Amendment",
+  "concepts": [
+   "Plan Amendment",
+   "Pension Accounting",
+   "Plan Design",
+   "Plan Curtailment"
+  ],
+  "code": "3d",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2024f-q3": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Financial Economics"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2020f-q5": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Investment Strategy",
+   "Duration"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2021s-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Public Sector Pension Plan"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2022f-q2": {
+  "topic": "Investment Strategy",
+  "concepts": [
+   "Investment Strategy",
+   "Asset-Liability Management",
+   "Immunization",
+   "Pension Risk Transfer",
+   "Single-Employer Plan"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2022f-q3": {
+  "topic": "Pension Fund Investment",
+  "concepts": [
+   "Pension Fund Investment",
+   "Investment Strategy"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2022f-q5": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Pension Risk Transfer"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2023s-q4": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Investment Strategy",
+   "Pension Risk Transfer",
+   "Market Risk"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2024s-q3": {
+  "topic": "Investment Strategy",
+  "concepts": [
+   "Investment Strategy",
+   "Asset-Liability Management",
+   "Asset Allocation",
+   "Plan Termination"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2024f-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Pension Risk Transfer",
+   "Duration"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "ret201-retrpirm-2024f-q4": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Pension Fund Investment",
+   "Asset Allocation"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2021f-q6": {
+  "topic": "Funding",
+  "concepts": [
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-retrpirm-2022s-q3": {
+  "topic": "Funding Policy",
+  "concepts": [
+   "Funding Policy",
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q1": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q2": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Funding Policy",
+   "Actuarial Assumptions"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q3": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q4": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Pension Risk Transfer"
+  ],
+  "code": "3a",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q5": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Plan Amendment"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2025nov-q6": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Investment Strategy",
+   "Asset Allocation",
+   "Market Risk"
+  ],
+  "code": "4c",
+  "difficulty": "hard"
+ },
+ "ret201-2025nov-q7": {
+  "topic": "Actuarial Accrued Liability",
+  "concepts": [
+   "Actuarial Accrued Liability",
+   "Actuarial Cost Method",
+   "Projected Unit Credit Method",
+   "Traditional Unit Credit Method",
+   "Early Retirement"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "ret201-2025nov-q8": {
+  "topic": "Financial Economics",
+  "concepts": [
+   "Financial Economics",
+   "Pension Accounting"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q1": {
+  "topic": "Funding Policy",
+  "concepts": [
+   "Funding Policy",
+   "Funding",
+   "Multi-Employer Plan",
+   "Asset Valuation Method"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q2": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting",
+   "Spot Rate",
+   "Yield Curve"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q3": {
+  "topic": "Pension Accounting",
+  "concepts": [
+   "Pension Accounting"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q4": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Executive Retirement Plan",
+   "Mortality",
+   "Salary Scale"
+  ],
+  "code": "2a",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q5": {
+  "topic": "Public Sector Pension Plan",
+  "concepts": [
+   "Public Sector Pension Plan",
+   "Asset-Liability Management",
+   "Pension Fund Investment",
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026mar-q6": {
+  "topic": "Actuarial Cost Method",
+  "concepts": [
+   "Actuarial Cost Method",
+   "Normal Cost"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "ret201-2026mar-q7": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method",
+   "Funding"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q1": {
+  "topic": "Funding Policy",
+  "concepts": [
+   "Funding Policy",
+   "Funding"
+  ],
+  "code": "5b",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q2": {
+  "topic": "Market Risk",
+  "concepts": [
+   "Market Risk",
+   "Pension Risk Transfer",
+   "Plan Termination",
+   "Plan Design",
+   "Pension Accounting"
+  ],
+  "code": "4d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q3": {
+  "topic": "Investment Strategy",
+  "concepts": [
+   "Investment Strategy",
+   "Asset Allocation",
+   "Asset-Liability Management",
+   "Funding Policy"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "ret201-2026jul-q4": {
+  "topic": "Plan Curtailment",
+  "concepts": [
+   "Plan Curtailment",
+   "Pension Accounting",
+   "Financial Economics"
+  ],
+  "code": "3a",
+  "difficulty": "hard"
+ },
+ "ret201-2026jul-q5": {
+  "topic": "Asset Valuation Method",
+  "concepts": [
+   "Asset Valuation Method",
+   "Actuarial Cost Method",
+   "Normal Cost"
+  ],
+  "code": "1d",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q6": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Early Retirement",
+   "Mortality",
+   "Experience Study"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "ret201-2026jul-q7": {
+  "topic": "Asset-Liability Management",
+  "concepts": [
+   "Asset-Liability Management",
+   "Duration",
+   "Convexity"
+  ],
+  "code": "4c",
+  "difficulty": "medium"
+ },
+ "ret201-retda-2024f-q10": {
+  "topic": "Actuarial Assumptions",
+  "concepts": [
+   "Actuarial Assumptions",
+   "Experience Study"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "case": true
+ }
+}

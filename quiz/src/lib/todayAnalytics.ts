@@ -162,13 +162,6 @@ export function marksBars(leaks: readonly SectionLeak[]): MarksBar[] {
   }))
 }
 
-/** The Biggest win's headline: "Loss Trend is costing you about 6 marks out of 100." */
-export function winHeadline(name: string, marks: number): string {
-  if (marks < 1) return `${name} is costing you less than a mark out of 100.`
-  const n = Math.round(marks)
-  return `${name} is costing you about ${n} ${n === 1 ? 'mark' : 'marks'} out of 100.`
-}
-
 /** Marks in a hundred lost over every judged section; null when none is judged yet. */
 export function totalMarksLost(leaks: readonly SectionLeak[]): number | null {
   const judged = leaks.filter(l => l.marksLost !== null)

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { toolById } from './registry'
 import { runBatch, runTool } from './run'
 import { ols, studentTQuantile, twoSidedP } from './regression'
+import { pointsAYear } from './ratemaking/trendFit'
 
 const run = (id: string, input: unknown = {}) => runTool(toolById(id)!, input)
 /** A series growing at `rate` a year, `perYear` points a year, with `adjust` applied to point k. */
@@ -9,6 +10,31 @@ const series = (n: number, rate: number, perYear = 4, adjust: (k: number) => num
   Array.from({ length: n }, (_, k) => ({ period: `P${k + 1}`, value: 100 * (1 + rate) ** (k / perYear) * adjust(k) }))
 const mark = (points: { period: string; value: number }[], marks: Record<number, string>) =>
   points.map((p, k) => ({ ...p, mark: marks[k] ?? '' }))
+
+describe('points a year, read from the period labels', () => {
+  const labelled = (labels: string[]) => labels.map((period, k) => ({ period, value: 100 * 1.05 ** k }))
+
+  it('counts the points the fullest labelled year holds', () => {
+    expect(pointsAYear(labelled(['2022 Q3', '2022 Q4', '2023 Q1', '2023 Q2', '2023 Q3', '2023 Q4', '2024 Q1']))).toBe(4)
+    expect(pointsAYear(labelled(['AY 2019', 'AY 2020', 'AY 2021']))).toBe(1)
+    expect(pointsAYear(labelled(Array.from({ length: 14 }, (_, k) => `${2022 + Math.floor(k / 12)}-${String((k % 12) + 1).padStart(2, '0')}`)))).toBe(12)
+    expect(pointsAYear(labelled(['Q1', 'Q2']))).toBeNull()
+  })
+
+  it('fits yearly labels as years without being told', () => {
+    const r = run('ratemaking.trend_fit', { points: labelled(['2019', '2020', '2021', '2022']) })
+    expect(r.values.trend).toBeCloseTo(0.05, 10)
+    expect(r.warnings.some(w => w.includes('name a year'))).toBe(false)
+  })
+
+  it('takes 4 and says so when the labels name no year, and the number given always wins', () => {
+    const points = labelled(['a', 'b', 'c', 'd'])
+    const r = run('ratemaking.trend_fit', { points })
+    expect(r.values.trend).toBeCloseTo(1.05 ** 4 - 1, 10)
+    expect(r.warnings.some(w => w.includes('4 points a year'))).toBe(true)
+    expect(run('ratemaking.trend_fit', { per_year: 1, points: labelled(['2022 Q1', '2022 Q2', '2022 Q3']) }).values.trend).toBeCloseTo(0.05, 10)
+  })
+})
 
 describe('least squares and Student t', () => {
   it('gives the textbook slope, standard error and R²', () => {
@@ -68,7 +94,7 @@ describe('Trend Fit diagnostics', () => {
   })
 
   it('says nothing about a clean, long fit', () => {
-    expect(run('ratemaking.trend_fit', { points: series(12, 0.05, 4, k => 1 + 0.004 * Math.sin(k)) }).warnings).toEqual([])
+    expect(run('ratemaking.trend_fit', { per_year: 4, points: series(12, 0.05, 4, k => 1 + 0.004 * Math.sin(k)) }).warnings).toEqual([])
   })
 
   it('says when an exact fit leaves nothing to estimate an error from', () => {

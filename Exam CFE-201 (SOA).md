@@ -5,13 +5,13 @@ syllabus:
   source_sha256: 512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd
   extracted_at: 2026-10-05
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:444470966f5debcea7f31654c9e93274a59c809a9260ff6260693e9ee265dd86
+  content_hash: sha256:f25c371aad0fd729bc4155628d86a9fc5cc9d0612d4801edbcc68fcefeab07d9
   sources:
-    - "SOA, Mar 2027/Jul 2027 syllabus PDF for CFE-201, all pages, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
+    - "SOA CFE 201 Syllabus, Mar 2027/Jul 2027, pp. 1-6, sha256:512a1a8de09701c25003379b05cc0ee60ed483cfa0f5fae20edf1fac53d637dd — https://www.soa.org/globalassets/assets/files/edu/2026/cfe-201/2026-2027-cfe-201-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam CFE-201 (SOA).md
@@ -40,7 +40,8 @@ verification:
 >     - Ch. 27: Cross Border Valuation (excluding “Using Translated Foreign-Currency Financial Statements” section) (1a, 1b, 1c)
 >     - Ch. 35: Capital Structure, Dividends, and Share Repurchases, “Setting a Target Capital Structure” section only (pp 679-688) (1a, 1b, 1c)
 >     - Ch. 31: Mergers and Acquisitions (1a, 1b, 1c)
->     - Ch. 22: Leases • Ch. 40: Flexibility (1a, 1b 1a, 1b)
+>     - Ch. 22: Leases (1a, 1b)
+>     - Ch. 40: Flexibility (1a, 1b)
 > - CFE201-100-23: Hurdle Rate Definition (1a, 1b)
 > - International Reinsurance Landscape Overview for United States Life and Annuities, SOA Research Institute, Section 2 only (1a, 1c)
 > - CFE201-111-27: Life & Annuity Reinsurance Sidecars: From Sidebar to Headline Topic (1a, 1c)
@@ -113,7 +114,8 @@ verification:
 >      - Ch. 27: Cross Border Valuation (excluding “Using Translated Foreign-Currency Financial Statements” section) (1a, 1b, 1c)
 >      - Ch. 35: Capital Structure, Dividends, and Share Repurchases, “Setting a Target Capital Structure” section only (pp 679-688) (1a, 1b, 1c)
 >      - Ch. 31: Mergers and Acquisitions (1a, 1b, 1c)
->      - Ch. 22: Leases • Ch. 40: Flexibility (1a, 1b 1a, 1b)
+>      - Ch. 22: Leases (1a, 1b)
+>      - Ch. 40: Flexibility (1a, 1b)
 > - [[CFE201-100-23 - Hurdle Rate Definition|CFE201-100-23: Hurdle Rate Definition]]
 >      - Outcomes 1a, 1b
 > - [[International Reinsurance Landscape Overview for United States Life and Annuities (SOA Research Institute)|International Reinsurance Landscape Overview for United States Life and Annuities, SOA Research Institute, Section 2 only]]

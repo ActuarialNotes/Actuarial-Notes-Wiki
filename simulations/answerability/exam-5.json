@@ -37643,7 +37643,15 @@
         "run": "relocate-20261213"
        }
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Regulatory Reporting",
+      "quote": "If a struggling insurer masks its true state with inadequate reserves, the regulator may not become involved until too late to help it regain its strength. … A regulator's main concern is the insurer's solvency, to protect policyholders … If the insurer fails, a [[Guaranty Funds|guaranty fund]] pays its policyholders' covered claims, up to the fund's limits … Understated reserves overstate surplus, so the capital looked adequate and the insurer's weakness was masked.",
+      "note": "The page now says that solvency is the regulator's main concern, to protect policyholders, and that a guaranty fund pays covered claims after a failure. The example says how understated reserves mask weakness and delay the regulator.",
+      "date": "2026-12-25",
+      "run": "2026-12-26T04:00Z/chkpac2"
+     }
     },
     {
      "id": "r6",

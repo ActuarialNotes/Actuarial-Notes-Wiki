@@ -7,20 +7,23 @@ import { PaperPopup, PaperResultBar } from '@/components/practice/PaperPopup'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { usePageLabel } from '@/hooks/useBack'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useExamQuestions } from '@/hooks/useAllQuestions'
 import { useExamPassRates } from '@/hooks/useExamPassRates'
 import { useQuizBuilderSettings } from '@/hooks/useQuizBuilderSettings'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_LABEL, ANSWER_STATES } from '@/lib/answerState'
 import { loadPaperResults, paperKey } from '@/lib/paperResults'
+import { noAnswerNote } from '@/lib/writtenAnswer'
+import { loadPaperScope, paperScopeCounts, paperScopePool, savePaperScope, type PaperScope } from '@/lib/paperSyllabus'
 import { filterQuestions } from '@/lib/parser'
 import { applyPassRates } from '@/lib/passRates'
-import { buildPastExamRows, examSourceLabel, formatPassRate, type PastExamRow } from '@/lib/pastExams'
+import { buildPastExamRows, examSourceLabel, formatPassRate, inPaperOrder, type PastExamRow } from '@/lib/pastExams'
 import { foldPapers, QUIZ_SCREEN, quizScreenPath, rowDuration } from '@/lib/practiceHome'
 import { papersFilter, quizExamFor, quizLaunchUrl, shelfPdfLinks } from '@/lib/quizBuilder'
 import { estimateSeconds } from '@/lib/quizSetup'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
+import { usePracticeOverlay } from '@/stores/practiceOverlay'
 
 // Past papers (docs/redesign-spec.md §7a.3, canvas `Papers`): one row per
 // sitting of the exam in focus, newest first, the older ones under one row. A
@@ -38,7 +41,7 @@ export default function PastPapers() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { topic } = useQuizExamScreen()
-  const { questions, loading } = useAllQuestions()
+  const { questions, loading } = useExamQuestions(topic)
   const exam = quizExamFor(topic)
   const examLabel = exam?.label ?? topic
   const settings = useQuizBuilderSettings('mock-exam')
@@ -57,10 +60,21 @@ export default function PastPapers() {
   const [openKey, setOpenKey] = useState<string | null>(() => searchParams.get('paper'))
   const open = rows.find(r => r.key === openKey) ?? null
 
-  const openPool = useMemo(
+  const paperPool = useMemo(
     () => (open ? filterQuestions(questions, papersFilter(topic, { year: open.year, session: open.session })) : []),
     [open, questions, topic],
   )
+  // A paper sat on today's syllabus by default; the reader may sit it whole.
+  const [scope, setScope] = useState<PaperScope>(loadPaperScope)
+  const scopeCounts = useMemo(() => paperScopeCounts(paperPool), [paperPool])
+  const mixed = scopeCounts.current > 0 && scopeCounts.current < scopeCounts.all
+  // A paper with nothing on today's syllabus is sat whole.
+  const sitScope: PaperScope = mixed ? scope : 'all'
+  const openPool = useMemo(() => paperScopePool(paperPool, sitScope), [paperPool, sitScope])
+  function changeScope(next: PaperScope) {
+    setScope(next)
+    savePaperScope(next)
+  }
 
   if (!topic) return <Navigate to={QUIZ_SCREEN} replace />
   // An exam with no released sittings has no shelf: its sample set is a row on Practice.
@@ -73,9 +87,19 @@ export default function PastPapers() {
 
   function start(row: PastExamRow) {
     navigate(quizLaunchUrl(
-      { kind: 'exam', exam: topic, sitting: { year: row.year, session: row.session }, levels: null, count: openPool.length },
+      { kind: 'exam', exam: topic, sitting: { year: row.year, session: row.session }, syllabusOnly: sitScope === 'current', levels: null, count: openPool.length },
       { mode: 'mock-exam', reveal: settings.reveal, links: settings.conceptLinks ? '1' : '0', timed: settings.timed },
     ))
+  }
+
+  /** The questions Start would sit, listed over the popup in the paper's order. */
+  function browse(row: PastExamRow) {
+    usePracticeOverlay.getState().openTarget({
+      title: row.label,
+      concepts: [],
+      practise: false,
+      questionIds: inPaperOrder(openPool).map(q => q.id),
+    })
   }
 
   const paperRow = (row: PastExamRow) => {
@@ -156,11 +180,14 @@ export default function PastPapers() {
           passRate={rate ? { label: open.effectivePassRate !== undefined ? 'Effective pass rate' : 'Pass rate', value: rate } : null}
           result={results[paperKey(topic, open.year, open.session)]}
           documents={documents}
+          note={noAnswerNote(openPool) ?? undefined}
           documentSubtitle={`${examLabel} · ${open.label}`}
           settings={settings}
+          scope={mixed ? { value: scope, counts: scopeCounts, onChange: changeScope } : null}
           timedPace={pace ? formatPace(pace) : undefined}
           canStart={openPool.length > 0}
           onStart={() => start(open)}
+          onBrowse={() => browse(open)}
           onClose={() => setOpenKey(null)}
         />
       )}

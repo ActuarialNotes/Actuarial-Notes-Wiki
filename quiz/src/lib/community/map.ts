@@ -161,18 +161,18 @@ export function sameView(a: MapView, b: MapView): boolean {
   return Math.abs(a.span - b.span) < a.span * 0.01 && angleBetween(a, b) < a.span * 0.01
 }
 
-/** What the map's marks stand for: the events, the groups, or both layers at once. */
-export type MapWhat = 'events' | 'groups' | 'both'
+/** What the map's marks stand for: the events, the groups, or both layers at once; or job postings (the Jobs map, lib/jobs.ts). */
+export type MapWhat = 'events' | 'groups' | 'both' | 'jobs'
 
-/** "events", "groups", or "groups and events". */
+/** "events", "groups", "groups and events" or "actuarial jobs". */
 export function whatWords(what: MapWhat): string {
-  return what === 'both' ? 'groups and events' : what
+  return what === 'both' ? 'groups and events' : what === 'jobs' ? 'actuarial jobs' : what
 }
 
 /** What a city on the map holds, in words: "2 events", "1 group", "5 groups and events". */
 export function countLine(count: number, what: MapWhat): string {
   if (what === 'both') return count === 1 ? '1 group or event' : `${count} groups and events`
-  const one = what === 'events' ? 'event' : 'group'
+  const one = what === 'events' ? 'event' : what === 'jobs' ? 'job' : 'group'
   return count === 1 ? `1 ${one}` : `${count} ${one}s`
 }
 
@@ -262,6 +262,39 @@ export function hitTest(points: readonly ({ x: number; y: number } | null)[], x:
   return best
 }
 
+/** How wide a count's badge is: round for one or two digits, a pill past that. */
+export function badgeWidth(count: number, height: number): number {
+  return height + Math.max(0, String(count).length - 2) * height * 0.36
+}
+
+export interface Box { x0: number; x1: number; y0: number; y1: number }
+
+/** The radius (px) of the dot a city without room for its badge is drawn as, with its edge. */
+const COUNT_DOT = 4.5
+
+/**
+ * How each city's count is drawn, the first in the list first (the busiest):
+ * its badge where there is room, else a dot, else nothing, when a dot would
+ * lie on a badge and cover its number. Closer in, the cities part and each
+ * gets its badge. A badge only ever counts its own city, so tapping it lists
+ * as many jobs as it says.
+ */
+export function countBadges(points: readonly { x: number; y: number; count: number }[], height: number, taken: readonly Box[] = []): ('badge' | 'dot' | 'hidden')[] {
+  const badges: Box[] = [...taken]
+  const meets = (b: Box) => badges.some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0)
+  const boxed = points.map(p => {
+    const w = badgeWidth(p.count, height) / 2 + 1
+    const box = { x0: p.x - w, x1: p.x + w, y0: p.y - height / 2 - 1, y1: p.y + height / 2 + 1 }
+    if (meets(box)) return false
+    badges.push(box)
+    return true
+  })
+  return points.map((p, i) => {
+    if (boxed[i]) return 'badge'
+    return meets({ x0: p.x - COUNT_DOT, x1: p.x + COUNT_DOT, y0: p.y - COUNT_DOT, y1: p.y + COUNT_DOT }) ? 'hidden' : 'dot'
+  })
+}
+
 /** A line stored as integer hundredths of a degree, flat and delta-encoded (each pair after the first a step), back to [lng, lat] pairs. */
 export function decodeLine(flat: readonly number[]): [number, number][] {
   const out: [number, number][] = []
@@ -324,9 +357,35 @@ export function townsInView(towns: readonly StoredTown[], view: MapView, taken: 
   return out
 }
 
+/** From a badge's middle to the foot of the card over it (its tail stands in the gap), and from the badge to the foot of what is seen. */
+export const CARD_GAP = 26
+const CARD_BELOW = 24
+/** Shorter than this a photo shows nothing worth the room. */
+const CARD_MIN = 64
+
+/**
+ * The size of a card standing over the map's middle, and how far (px) the map
+ * moves down so that it fits: as wide as `maxWidth` or the map less its
+ * margins, 16 by 9 where there is height for it and cropped where there isn't.
+ * `height` is what is seen (a sheet's part taken off), `top` what the page
+ * keeps for its own buttons. Null when there is no room for one.
+ */
+export function cardFit(width: number, height: number, top: number, maxWidth: number): { width: number; height: number; drop: number } | null {
+  const w = Math.min(maxWidth, width - 24)
+  const h = Math.round(Math.min((w * 9) / 16, height - CARD_BELOW - CARD_GAP - top))
+  if (h < CARD_MIN) return null
+  return { width: w, height: h, drop: Math.max(0, top + h + CARD_GAP - height / 2) }
+}
+
+/** Where that card stands for a badge at `x`, `y`: held inside the map's sides, its tail (`tail`, from its left edge) still on the badge. */
+export function cardSpot(card: { width: number; height: number }, x: number, y: number, width: number): { left: number; top: number; tail: number } {
+  const left = Math.max(12, Math.min(width - 12 - card.width, x - card.width / 2))
+  return { left, top: y - CARD_GAP - card.height, tail: Math.max(24, Math.min(card.width - 24, x - left)) }
+}
+
 /** What the map says to a screen reader. */
 export function mapLabel(home: Home | null, marks: number, what: MapWhat, radiusKm: number | null, cities: number): string {
-  if (!home) return `A globe turning slowly, with the ${cities} cities that have actuarial groups or events marked.`
+  if (!home) return `A globe turning slowly, with the ${cities} cities that have ${what === 'jobs' ? 'actuarial jobs' : 'actuarial groups or events'} marked.`
   const reach = radiusKm === null ? 'around it' : `within ${radiusKm.toLocaleString('en-US')} km`
   const n = marks === 1 ? `1 city with ${whatWords(what)}` : `${marks} cities with ${whatWords(what)}`
   return `Map of ${home.label}, with ${n} ${reach}.`

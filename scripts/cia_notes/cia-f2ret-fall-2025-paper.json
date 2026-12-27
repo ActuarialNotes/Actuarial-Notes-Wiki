@@ -1,0 +1,117 @@
+{
+ "q1a": {
+  "source_sha256": "b0b7603ee001fca0629d893b47c71c72f0a65bd4dc5241cd0436ba3bd14b3cc9",
+  "reviewed": false,
+  "errors": [
+   "On January 1, 2024, the \\$5 million isn't in the pension expense. The PBO rises by \\$5 million, and the whole \\$5 million goes to other comprehensive income as prior service cost.",
+   "The amortization over the employees' future service then enters the expense during 2024 and later years, as the answer says."
+  ]
+ },
+ "q1c": {
+  "source_sha256": "d322ad111ec91843829e61bc97f6892f28d96f811e93c86cb66d6120ef3cedc5",
+  "reviewed": false,
+  "errors": [
+   "In (i), the test described is the one in IFRS (IAS 19), where the employer can no longer withdraw the offer. Under US GAAP, special termination benefits are recognized when the employees accept the offer and the amount can be reasonably estimated."
+  ]
+ },
+ "q1d": {
+  "source_sha256": "3ee309ab624be44b423c851b744653659db3604adc0b71d92997f18287cd3e84",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the \\$500,000 loss on the purchase is right, but the amount recognized isn't. The \\$2 million termination benefit is an expense of its own and isn't a gain in AOCI. The signs are also mixed: the opening net loss and the purchase loss add together.",
+   "The prior service cost and its amortization don't belong in the calculation. Only the net gain or loss does.",
+   "The recognized loss is about \\$252,000 on the opening PBO, not \\$50,268.42. It is worked out below."
+  ]
+ },
+ "q2b": {
+  "source_sha256": "544e185d9d644c89107f9ba0a36955ac7b6da8e65be2fcf5ae2ae2f0d931c0ff",
+  "reviewed": false,
+  "errors": [
+   "In (ii), no portfolio is recommended, although the question asks for one with reasons. The two Sharpe ratios are right for a risk-free rate of 3%, but they compare two asset classes and not the two portfolios."
+  ]
+ },
+ "q2d": {
+  "source_sha256": "3897bf7c6b76f5f39cd8d3c2653c9edf9095437ddeb7c36847e3ad3029a0bf8a",
+  "reviewed": false,
+  "errors": [
+   "The hybrid plan (B) isn't covered, although the question asks about both plans. Only the first rule is applied to a plan at all, and that is the defined contribution plan (A).",
+   "In a hybrid plan the prudent person rule applies to each part. The defined benefit part needs a diversified asset mix that suits its liabilities, and the defined contribution part needs a suitable default option and range of choices.",
+   "The prudent delegation rule applies to both parts as well. The administrator chooses qualified managers and a record keeper with care, sets out their mandates in writing, and monitors their results and fees."
+  ]
+ },
+ "q3e": {
+  "source_sha256": "f2cba530609421a2aaded1e0419e4c837f07bce84826d1ee5742e0b5dd978c3a",
+  "reviewed": false,
+  "errors": [
+   "The shortfall of \\$172,433.50 comes from a projection over 34 years. From age 30 to age 65 is 35 years.",
+   "Over 35 years the balance is \\$1,971,258.96, as in part (d), so the shortfall is \\$28,741.04. Discounted at 4.5% for 35 years, the amount to invest today is \\$6,157.90."
+  ]
+ },
+ "q5a": {
+  "source_sha256": "37be0cc48804149f226a9bfd92554ddea1ab487d7c15aa3d6ff721c6dea5bdd5",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the pension is valued as if it were paid for 45 years (plan A) and 25 years (plan B) after retirement. The table gives these as the remaining expected lifetime. Counted from today, they leave 15 and 20 years of pension. The PBO less the ABO would then be about \\$129,523 for plan A and \\$367,334 for plan B.",
+   "In (iii), the gap between the PBO and the ABO isn't benefits still to accrue. Both measure service already given. The gap is the effect of future pay growth on that service, so plan A's obligation moves more with wages, which is the usual argument for some equity."
+  ]
+ },
+ "q5b": {
+  "source_sha256": "6523446136806279ecbb6d1ead83ca869f342724b221badad7fcf5db837ec375",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the sign is wrong. A rise of 0.5% in interest rates lowers the PBO, so the change is about -15.18 × 0.5% = -7.6%.",
+   "In (iii), convexity doesn't capture the shape of the yield curve. It improves the estimate for a large change that is the same at every maturity. The student is right that duration alone isn't enough, but a change in the curve's shape needs key rate durations.",
+   "The duration of 15.18 also rests on the 25 years of payments used in part (a). With 20 years of payments it is about 13.52."
+  ]
+ },
+ "q6b": {
+  "source_sha256": "7750da2a06548bbc905ec4936d7b4279101a3568aae6d4c620d15828da4eb837",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the yield on high-quality corporate bonds isn't a risk-free rate, because it includes some credit risk. The answer also leaves out the professional considerations, such as matching the currency and timing of the benefits and what to do when long bonds are scarce.",
+   "In (iii), IAS 19 doesn't prescribe mortality. It asks for a best estimate, including expected improvements. The assumptions are the reporting entity's best estimates, which the actuary helps to set."
+  ]
+ },
+ "q7a": {
+  "source_sha256": "be4f0ebdb7e6e3020144890e1d4ec2ea69d68f6b8bddf849f2fb0f8f9d605bbd",
+  "reviewed": false,
+  "errors": [
+   "In (iii), an auditor doesn't make sure that the information is right. The aim is reasonable assurance that the statements as a whole have no material misstatement, and an opinion on whether they are fairly presented."
+  ]
+ },
+ "q7c": {
+  "source_sha256": "51666e8162a1f7bbc6fdd63b2b126b48b32dbaab1672bf1f847975a09e58c4d1",
+  "reviewed": false,
+  "errors": [
+   "In (i), a full year of interest is added to the service cost (990,000 × 1.0405 = 1,030,095). The question gives 990,000 as the benefits earned in 2024 and puts cash flows at the end of the year, so no interest is due on it.",
+   "Half a year of interest is added to the plan amendment (367,290 instead of 360,000). Interest from July 1 can be argued for, but it would be net interest and not part of the amendment's cost.",
+   "Without these additions the cost in profit or loss is 990,000 + 360,000 + 546,750 - 492,075 = \\$1,404,675.",
+   "The answers don't agree with each other. The closing liability of \\$1,176,750 in (iii) is right, and it follows from \\$1,404,675. With \\$1,452,060 it would be \\$1,224,135.",
+   "In (ii), 392k should be 492k. The expected interest income is \\$492,075, as the participant's own working shows."
+  ]
+ },
+ "q7d": {
+  "source_sha256": "45a8de5a31a372ca9e8276a73dc4d45bf12b1e23b4805d5880868f755ec83d1f",
+  "reviewed": false,
+  "errors": [
+   "The conclusion is wrong for the company's statements. ABC's management prepares them, and ABC's board oversees them. The pension committee doesn't share that responsibility because it administers the plan.",
+   "The committee is responsible for the pension plan's own financial statements, which are a separate document. It also has to give the company and its auditor accurate data on the plan."
+  ]
+ },
+ "q8c": {
+  "source_sha256": "7fee65cfb1612d2a248339d92a6263cf4974ba5b2936879333aa7488aaff8855",
+  "reviewed": false,
+  "errors": [
+   "In (ii), the return is 5% of the full \\$20,000,000. The payments of \\$1,280,204.83 were made at the start of 2025, so only the rest of the fund earned the return.",
+   "The fund at the end of the year is (20,000,000 - 1,280,204.83) × 1.05 = \\$19,655,784.93, or \\$202,636.96 for each of the 97 survivors. The 2026 payment is 202,636.96 / 14.9552 = \\$13,549.60."
+  ]
+ },
+ "q10d": {
+  "source_sha256": "5615dcaab31b3e87de04ec354076365267bcd67fd670732ecc95c412654f80f0",
+  "reviewed": false,
+  "errors": [
+   "In (i), the CIA note goes beyond 10 years with Aa provincial bond yields, plus a spread set from A corporate yields. It doesn't extend the curve from a last liquid point towards a set rate.",
+   "In (ii), the CIA note doesn't use an ultimate forward rate. Neither does IAS 19, which says only to extrapolate current market rates along the yield curve."
+  ]
+ }
+}

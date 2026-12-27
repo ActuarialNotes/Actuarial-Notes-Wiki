@@ -72,6 +72,11 @@ export interface Question {
    */
   originally_exam?: string
   /**
+   * Set on a copy served to a second exam (lib/sharedQuestions.ts): the exam
+   * whose bank the question is in. A list across exams leaves copies out.
+   */
+  shared_from?: string
+  /**
    * Set on a question from a part of an old syllabus that no current exam
    * covers — the insurance-company valuation questions on the 2012–2019
    * Exam 7 papers. Kept for the record, not for study: `filterQuestions`
@@ -79,6 +84,14 @@ export interface Question {
    * id, or searches for it.
    */
   off_syllabus?: boolean
+  /**
+   * Set on a question its publisher released without a solution, and which has
+   * none here yet (the CIA's 2024 papers). It is on its paper, in a search and
+   * on its own page, marked *No answer yet*; with nothing to grade against,
+   * `filterQuestions` leaves it out of quiz draws, and an answer to it counts
+   * neither for nor against the reader.
+   */
+  no_solution?: boolean
   /**
    * The question's VERIFY record — what has been checked about it, against what
    * source, and when. Undefined only for a file with no `verification:` block,
@@ -124,11 +137,17 @@ export interface QuestionFilter {
    */
   includeFlagged?: boolean
   /**
-   * Include questions no current syllabus covers (`off_syllabus`) even with no
-   * sitting, id or search to ask for them — for surfaces that list the bank
+   * Include questions no current syllabus covers (`off_syllabus`), and those
+   * with no answer yet (`no_solution`), even with no sitting, id or search to
+   * ask for them — for surfaces that list the bank
    * rather than draw a quiz from it.
    */
   includeOffSyllabus?: boolean
+  /**
+   * Leave out questions no current syllabus covers even where a sitting asks
+   * for them: a past paper sat on what is still examined (`syllabus=current`).
+   */
+  syllabusOnly?: boolean
 }
 
 export type SelfGrade = 'correct' | 'partial' | 'incorrect'
@@ -339,6 +358,56 @@ export function isAnswerCorrect(question: Question, chosen: string): boolean {
 
 export type QuestionOutcome = 'correct' | 'partial' | 'incorrect'
 
+/** One graded part of a multi-part question: its weight, and the share of it earned (0 to 1). */
+export interface GradedPart {
+  label: string
+  weight: number
+  score: number
+}
+
+/**
+ * The parts of a multi-part answer that have been graded. A written part
+ * (answer === '') is left out until the reader has self-graded it.
+ */
+export function gradedParts(
+  question: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade> = {},
+): GradedPart[] {
+  try {
+    const parts = question.parts ?? []
+    const chosenParts = JSON.parse(chosen) as Record<string, string>
+    // Each part is weighted by the points the paper gives it, so a 2-point
+    // part counts eight times a 0.25-point one. A question whose parts don't
+    // all carry points weighs them equally rather than zeroing the bare ones.
+    const weighted = parts.every(p => p.points > 0)
+    const out: GradedPart[] = []
+    for (const part of parts) {
+      const weight = weighted ? part.points : 1
+      const override = manualGrades[`${question.id}__${part.label}`]
+      if (override !== undefined) {
+        out.push({ label: part.label, weight, score: override === 'correct' ? 1 : override === 'partial' ? 0.5 : 0 })
+      } else if (part.answer !== '') {
+        out.push({ label: part.label, weight, score: keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '') ? 1 : 0 })
+      }
+    }
+    return out
+  } catch {
+    return []
+  }
+}
+
+/** The share of `parts`' weight earned, 0 to 1; 0 for no parts. */
+export function shareEarned(parts: readonly GradedPart[]): number {
+  let earned = 0
+  let total = 0
+  for (const { weight, score } of parts) {
+    total += weight
+    earned += weight * score
+  }
+  return total > 0 ? earned / total : 0
+}
+
 // Fraction of credit [0,1] earned on a question — multi-part parts weighted by
 // their points — honouring manual grade
 // overrides and — crucially — awarding *partial* credit for multi-part
@@ -360,34 +429,8 @@ export function questionCredit(
     return isAnswerCorrect(question, chosen) ? 1 : 0
   }
   if (question.type === 'multi-part') {
-    try {
-      const parts = question.parts ?? []
-      const chosenParts = JSON.parse(chosen) as Record<string, string>
-      // Each part is weighted by the points the paper gives it, so a 2-point
-      // part counts eight times a 0.25-point one. A question whose parts don't
-      // all carry points weighs them equally rather than zeroing the bare ones.
-      const weighted = parts.every(p => p.points > 0)
-      let earned = 0
-      let graded = 0
-      for (const part of parts) {
-        const weight = weighted ? part.points : 1
-        const override = manualGrades[`${question.id}__${part.label}`]
-        if (override !== undefined) {
-          graded += weight
-          earned += weight * (override === 'correct' ? 1 : override === 'partial' ? 0.5 : 0)
-          continue
-        }
-        // A written part (answer === '') counts only once the reader has
-        // self-graded it; left ungraded, it is out of the tally.
-        if (part.answer === '') continue
-        graded += weight
-        earned += keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '') ? weight : 0
-      }
-      // Nothing graded (all written parts, none self-graded) earns nothing.
-      return graded > 0 ? earned / graded : 0
-    } catch {
-      return 0
-    }
+    // Nothing graded (all written parts, none self-graded) earns nothing.
+    return shareEarned(gradedParts(question, chosen, manualGrades))
   }
   return 0
 }
@@ -497,10 +540,14 @@ export function filterQuestions(questions: Question[], filters: QuestionFilter):
     // flagged questions.
     if (!filters.includeFlagged && hasCriticalFinding(q.verification)) return false
     if (filters.ids?.length) return filters.ids.includes(q.id)
+    // Across exams, a question shared with a second one would come up twice.
+    if (q.shared_from && !filters.exam) return false
     // A question kept only for the record: it belongs to its paper, so a
     // sitting filter still finds it, and so does a search — but a quiz drawn
     // from an exam, a topic or a concept never serves it.
-    if (q.off_syllabus && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
+    if (q.off_syllabus && filters.syllabusOnly) return false
+    // A question with no answer yet is served the same way.
+    if ((q.off_syllabus || q.no_solution) && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
     if (filters.exam && q.exam.toLowerCase() !== filters.exam.toLowerCase()) return false
     if (filters.topic && q.topic.toLowerCase() !== filters.topic.toLowerCase()) return false
     if (filters.topics?.length) {

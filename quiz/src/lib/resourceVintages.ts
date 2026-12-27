@@ -30,16 +30,30 @@ export const VINTAGE_CHANGE_RING: Record<VintageChange, string> = {
 const key = (name: string) => name.trim().toLowerCase()
 
 /**
+ * The readings an exam no longer assigns, lower-cased: each one some edition
+ * dropped and no later edition took back. Not only the newest edition's list —
+ * an edition that changed nothing still leaves out what the one before dropped.
+ */
+export function retiredReadings(editions: readonly SyllabusEdition[]): Set<string> {
+  const retired = new Set<string>()
+  for (const edition of [...editions].reverse()) {
+    for (const name of edition.dropped ?? []) retired.add(key(name))
+    for (const name of edition.added ?? []) retired.delete(key(name))
+  }
+  return retired
+}
+
+/**
  * The readings on each edition, newest first, as lower-cased page names.
- * `current` is the exam page's Source Material; the newest edition's
- * `dropped` comes off it (a page may keep a retired reading for the record)
- * and its `added` goes on (a page that hasn't caught up still shows the
+ * `current` is the exam page's Source Material; the retired readings
+ * come off it (a page may keep one for the record) and the newest edition's
+ * `added` goes on (a page that hasn't caught up still shows the
  * edition the document prints).
  */
 export function editionReadings(current: Iterable<string>, editions: readonly SyllabusEdition[]): Set<string>[] {
   if (editions.length === 0) return []
   let on = new Set([...current].map(key))
-  for (const name of editions[0].dropped ?? []) on.delete(key(name))
+  for (const name of retiredReadings(editions)) on.delete(name)
   for (const name of editions[0].added ?? []) on.add(key(name))
   const lists: Set<string>[] = []
   editions.forEach((edition, i) => {
@@ -55,7 +69,7 @@ export function editionReadings(current: Iterable<string>, editions: readonly Sy
 
 /**
  * The exam labels each resource is a reading for *now*: the index's `exams`
- * less any exam whose newest edition dropped it. Exam 6C's page keeps three
+ * less any exam that has retired it. Exam 6C's page keeps three
  * retired readings for the record; their cards shouldn't still be tagged and
  * counted as Exam 6C readings.
  */
@@ -65,10 +79,7 @@ export function withCurrentExams(
 ): WikiIndexItem[] {
   return books.map(book => {
     if (!book.exams?.length) return book
-    const exams = book.exams.filter(exam => {
-      const newest = editionsFor(exam)[0]
-      return !newest?.dropped?.some(name => key(name) === key(book.name))
-    })
+    const exams = book.exams.filter(exam => !retiredReadings(editionsFor(exam)).has(key(book.name)))
     return exams.length === book.exams.length ? book : { ...book, exams }
   })
 }

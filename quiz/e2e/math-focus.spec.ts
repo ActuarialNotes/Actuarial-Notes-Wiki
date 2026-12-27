@@ -68,3 +68,22 @@ test.describe('math focus', () => {
     await expect(overlay).toBeHidden()
   })
 })
+
+test.describe('what each symbol means', () => {
+  test('the bond price is explained under the magnified formula, a step at a time', async ({ page }) => {
+    await page.goto('/wiki/concept/Bond+Price')
+    await page.locator('[data-math-block]').first().click()
+    const overlay = page.getByRole('dialog', { name: 'Equation focus' })
+    const symbols = overlay.getByRole('region', { name: 'Symbols' })
+    await expect(symbols.getByText('Face amount')).toBeVisible()
+    await expect(symbols.getByText('The coupon paid at the end of each period')).toBeAttached()
+
+    // The formula keeps clear of them.
+    const formula = (await overlay.locator('.katex').first().boundingBox())!
+    expect(formula.y + formula.height).toBeLessThan((await symbols.boundingBox())!.y)
+
+    // The next formula has its own.
+    await overlay.getByRole('button', { name: 'Next' }).click()
+    await expect(symbols.getByText('The amount by which each coupon exceeds', { exact: false })).toBeAttached()
+  })
+})

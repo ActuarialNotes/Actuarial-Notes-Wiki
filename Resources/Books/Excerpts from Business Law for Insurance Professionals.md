@@ -12,7 +12,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e77537647db388afd87955378474b817c0a7a41cfa0b94b943a583af6e48962f
+  content_hash: sha256:0f8961c5b7f47546f2fa7cde9810274407de97bb92bc76d02ec048f1cbbb5d7b
   sources: []
   open_findings: 0
   open_critical: 0
@@ -21,9 +21,6 @@ verification:
 ![[Excerpts from Business Law for Insurance Professionals - Cover.svg]]
 
 A booklet of excerpts from The Institutes' Business Law for Insurance Professionals, prepared for the Society of Actuaries as a first edition by Institutes Custom Publishing; the SOA lists it as the former study note FRE-103-14. Candidates order it from The Institutes with the code SABE02. An SOA reading list of 2015 describes the booklet as including chapters on Contract Law: Insurance Applications, Tort Law and The International Legal Environment.
-
-> [!info] On the syllabus
-> - [[Exam GI-201 (SOA)|Exam GI-201]] — outcomes 1j, 3a, 3f and 3i; Assignment 3, pp. 3.29-3.39 (begin on pp. 3.29 with "Financial Considerations in International Business")
 
 > [!note] Contents unavailable
 > No copy of this booklet is published online; The Institutes supplies it to candidates under code SABE02. This page records its citation and assignment from the syllabus.

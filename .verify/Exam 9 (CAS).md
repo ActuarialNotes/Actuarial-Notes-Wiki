@@ -45,3 +45,21 @@ created: 2026-10-07
 - date: 2026-10-07
 - locus: ## Source Material; C-001
 - note: Re-run after the pass: syllabus_lint.py 'Exam 9 (CAS).md' now reports 0 errors and 0 warnings. All nine Resources/Books pages the Source Material links are present (uncommitted, written by the parallel resource-page work in this change). That same work has also dropped source_pages: partial from Exam 9's row in scripts/exam_catalog.json, so C-001's mention of that key describes HEAD, not the working tree. Nothing on this page changed. test_syllabus_lib: OK.
+
+## [C-006] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- note: The Spring 2027 outline prints one Mildenhall and Major section range as '15.4.315.4.4'. This is a misprint in the outline; the page reads it as 15.4.3-15.4.4.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: CAS, Exam 9 Content Outline, Spring 2027 (v.1, Dec 1 2026), PDF pp.1-7, sha256:fc2a01ef0bf32676dfc97292f710a9b45c8aa0658cfb168740972113f25438fb — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf; CAS, Clarification and Errata to Catastrophe Modeling (Grossi and Kunreuther), Section 2.4, dated March 29, 2021, sha256:8677464a4952483b031c9559d96f083629d4e22a14281c604368665f4d9c63a6 — https://www.casact.org/sites/default/files/2021-05/8_Grossi_Kunreuther_Errata_2021.pdf; CAS Exam 9 Working Group, Note to Allocation of Capital in the Insurance Industry (Cummins), January 2026 (the outline's 'study note' hyperlink; corrects the formula on p.15), sha256:b5768e1c98dd51f4bc86b133f9da30de2cb0497d65f0e34af4861cb122c305fc — https://www.casact.org/sites/default/files/2026-01/Exam_9_Erratum_Cummins_Capital-1.pdf; Mildenhall, Pricing Insurance Risk Book Errata (modified 2026-09-24), sha256:f5c76b2260e876546ae82977a8ee9fcfe1c29e63b55663a7dba29eee696f2a6e — https://blog.mynl.com/posts/publications/2022-01-20-Pricing-Insurance-Risk-Book/errata.html; Bernegger, The Swiss Re Exposure Curves and the MBBEFD Distribution Class, ASTIN Bulletin 27(1) 1997 pp.99-111, PDF p.1 (scan, read as image), sha256:5c07f557257622c9dd5f1886705a55de9f368fef1839dd405c87a8550f8a7c89 — https://www.casact.org/sites/default/files/2021-03/8_Bernegger.pdf; Clark, Basics of Reinsurance Pricing, Actuarial Study Note, Revised 2014, PDF p.1, sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/old/studynotes_clark_2014.pdf; Panning, Managing Interest Rate Risk: ALM, Franchise Value, and Strategy, Willis Re, PDF p.1, sha256:9f569b0edf7a677b08716b2c06103c0c7826007d00c5a17c5f4d32f129e32278 — https://www.casact.org/sites/default/files/2021-03/9_Panning.pdf; Crossref DOI metadata, read 2026-10-07 (https://api.crossref.org/works): Coval, Jurek & Stafford JEP 23(1) 3-25, 2009 (10.1257/jep.23.1.3); Cummins RMIR 3(1) 7-27, 2000 (10.1111/j.1540-6296.2000.tb00013.x); Cummins RMIR 11(1) 23-47, 2008 (10.1111/j.1540-6296.2008.00127.x); Grossi & Kunreuther, Springer 2005 (10.1007/b100669); Mildenhall & Major, Wiley 2022 (10.1002/9781119756538)
+- note: The page holds to the Spring 2027 outline. No corrections. The errata and bibliographic sources below the outline were read in the October 2026 checks, not again today.

@@ -41,3 +41,14 @@ created: 2026-10-09
 - author: agent:validate-v1
 - date: 2026-12-14
 - note: Layout-only edit (syllabus_write.py + scripts/syllabus_about.json): the About the exam note is divided under bold labels and its paragraphs regrouped; the syllabus's words are unchanged except for extraction debris (a sentence split mid-line joined, run-in headings bolded, a stray footnote marker removed). Re-checking against the same source should restore verified.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-23T02:08Z/a9a5
+- date: 2026-12-23
+- status_set: verified
+- confidence: high
+- checks_run: Every objective, weight, reading, task code and page or chapter limit, and the opening facts, compared with the source; links compared by the words they show.
+- sources_checked: SOA, Exam ASTAM syllabus, Spring 2027, PDF pp.1-6, sha256:6bf19972c707a7496deb95c5beaf5f1aa45c1f3eff506c511ac948bcdd50adba — https://www.soa.org/globalassets/assets/files/edu/2027/astam/2027-spring-exam-astam-syllabus.pdf
+- note: The page holds to the Spring 2027 syllabus. No corrections.

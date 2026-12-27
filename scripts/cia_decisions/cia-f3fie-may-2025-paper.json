@@ -1,0 +1,105 @@
+{
+ "1": {
+  "topic": "Credit Risk",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Credit Risk",
+   "Concepts/Economic Capital Model",
+   "Concepts/Risk Measure"
+  ]
+ },
+ "2": {
+  "topic": "Economic Capital",
+  "learning_objective": "Economic capital and ORSA",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Economic Capital",
+   "Concepts/Risk Measure",
+   "Concepts/Economic Capital Model"
+  ]
+ },
+ "3": {
+  "topic": "Risk Measure",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Risk Measure",
+   "Concepts/Risk Appetite",
+   "Concepts/Risk Tolerance"
+  ]
+ },
+ "4": {
+  "topic": "Economic Capital",
+  "learning_objective": "Economic capital and ORSA",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Economic Capital",
+   "Concepts/Risk Measure",
+   "Concepts/Economic Capital Model"
+  ]
+ },
+ "5": {
+  "topic": "Interest Rate Risk",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Interest Rate Risk",
+   "Concepts/Risk Mitigation",
+   "Concepts/FCT",
+   "Concepts/Scenario Analysis"
+  ]
+ },
+ "6": {
+  "topic": "Scenario Analysis",
+  "learning_objective": "Stress and scenario testing",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Scenario Analysis",
+   "Concepts/Climate Risk",
+   "Concepts/Risk Identification"
+  ]
+ },
+ "7": {
+  "topic": "Climate Risk",
+  "learning_objective": "Risk categories and risk identification",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Climate Risk",
+   "Concepts/Risk Identification",
+   "Concepts/Equity Risk",
+   "Concepts/Concentration Risk"
+  ]
+ },
+ "8": {
+  "topic": "Copula",
+  "learning_objective": "Economic capital modelling and aggregation of risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Copula",
+   "Concepts/Correlation",
+   "Concepts/Market Risk",
+   "Concepts/Credit Risk"
+  ]
+ },
+ "9": {
+  "topic": "Tail Weight",
+  "learning_objective": "Economic capital modelling and aggregation of risks",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Tail Weight",
+   "Concepts/Insurance Risk",
+   "Concepts/Economic Capital Model"
+  ]
+ },
+ "10": {
+  "topic": "Credit Risk",
+  "learning_objective": "Risk measurement and assessment",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Credit Risk",
+   "Concepts/Copula",
+   "Concepts/Correlation"
+  ]
+ }
+}

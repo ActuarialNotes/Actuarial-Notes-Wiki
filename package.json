@@ -2,6 +2,7 @@
   "name": "actuarial-notes-api",
   "version": "1.0.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "dependencies": {
     "@supabase/supabase-js": "2.39.0"
   }

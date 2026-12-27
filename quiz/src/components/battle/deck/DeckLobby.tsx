@@ -224,7 +224,7 @@ export function DeckLobby({
 
       {trouble && (
         <p className="mt-4 flex items-center gap-2 px-6 text-sm text-amber-400">
-          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the lobby — retrying…
+          <WifiOff className="h-4 w-4" aria-hidden /> Trouble reaching the lobby. Retrying…
         </p>
       )}
 

@@ -15,6 +15,8 @@ import MathFocus from '@/components/MathFocus'
 import OverlayExit from '@/components/OverlayExit'
 import OverlaySound from '@/components/OverlaySound'
 import LoadingSound from '@/components/LoadingSound'
+import { Soundtrack } from '@/components/Soundtrack'
+import { GuideVoice } from '@/components/GuideVoice'
 import NewDaySound from '@/components/NewDaySound'
 import PickSlide from '@/components/PickSlide'
 import ArriveIn from '@/components/ArriveIn'
@@ -27,10 +29,12 @@ import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
 import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
 import { YourPathHost } from '@/components/credits/YourPathHost'
 import { FeedbackHost } from '@/components/feedback/FeedbackHost'
+import { ClipHost } from '@/components/clip/ClipHost'
 import { PracticeOverlayHost } from '@/components/practice/PracticeOverlayHost'
 import FlashcardSync from '@/components/FlashcardSync'
 import { StickerSync } from '@/components/stickers/StickerSync'
 import { NotificationSync } from '@/components/NotificationSync'
+import { QuizSessionSync } from '@/components/QuizSessionSync'
 import { StickerToast } from '@/components/stickers/StickerToast'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
 import Toast from '@/components/Toast'
@@ -43,11 +47,17 @@ import { useAuth } from '@/hooks/useAuth'
 import { ProCelebration } from '@/components/ProCelebration'
 import { BannerUnlockHost } from '@/components/BannerUnlock'
 import { AwardWatcher } from '@/components/AwardWatcher'
+import { useProjectsAccess } from '@/hooks/useProjectsAccess'
+import { useToolsAccess } from '@/hooks/useToolsAccess'
 import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
 import { useCommunityAccess } from '@/hooks/useCommunityAccess'
-import { COMMUNITY_ENABLED, RESEARCH_TAB_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
+import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, RESUME_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
+import { upgradeUnder } from '@/lib/upgradeOver'
+import { usePageLocation } from '@/hooks/usePageLocation'
+import { UpgradeOverlay } from '@/components/UpgradeOverlay'
+import { openPageSearch } from '@/stores/pageSearch'
 import { useHeaderSearch } from '@/components/nav/HeaderSearch'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { captureError } from '@/lib/errorMonitoring'
@@ -72,6 +82,10 @@ const { Component: Project, preload: loadProject } = lazyRoute(() => import('@/p
 // Apply's home (docs/redesign-spec.md §7c): the way into Projects, Tools and
 // Workflows. Lazy: it reads the tools' registry and the briefs.
 const { Component: Apply, preload: loadApply } = lazyRoute(() => import('@/pages/Apply'))
+// Jobs, a card of Apply (lib/jobs.ts): the places actuaries find work.
+const { Component: Jobs, preload: loadJobs } = lazyRoute(() => import('@/pages/Jobs'))
+// The resume builder, a row of Jobs (lib/resume.ts).
+const { Component: Resume, preload: loadResume } = lazyRoute(() => import('@/pages/Resume'))
 // Team projects (docs/team-projects.md): a cohort's page and its projects, one chunk.
 const { Component: Team, preload: loadTeam } = lazyRoute(() => import('@/pages/Team'))
 // The Quiz screen, opened from Practice's Quiz card: out of first paint since Practice's home is `/`.
@@ -97,8 +111,8 @@ const DesignBase = import.meta.env.DEV ? lazyRoute(() => import('@/pages/DesignB
 const { Component: Community, preload: loadCommunity } = lazyRoute(() => import('@/pages/Community'))
 // Community's moderator screen (docs/community-content-policy.md §2): its own chunk.
 const { Component: CommunityModerate } = lazyRoute(() => import('@/pages/CommunityModerate'))
-// Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
-// a board, opened from a library of the reader's workflows. Its own chunk.
+// Workflows (docs/workflows.md) — sources, data, tools and concepts as a
+// list of steps, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
 // Concept Craft (docs/concept-craft.md) — a topic's concepts on a board, and
 // how they connect. Lazy: its graph, its physics and the wiki bundle it reads
@@ -124,6 +138,9 @@ const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pag
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
 const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
 const { Component: PastPapers, preload: loadPastPapers } = lazyRoute(() => import('@/pages/PastPapers'))
+// Sprints (docs/sprints.md): the skills and their times, and one sprint with its results.
+const { Component: Sprints, preload: loadSprintsScreen } = lazyRoute(() => import('@/pages/Sprints'))
+const { Component: Sprint, preload: loadSprint } = lazyRoute(() => import('@/pages/Sprint'))
 // Quiz history (Pro, docs/quiz-history.md): the list, and one quiz's results read back.
 const { Component: QuizHistory, preload: loadQuizHistory } = lazyRoute(() => import('@/pages/QuizHistory'))
 const { Component: QuizHistoryResult } = lazyRoute(() => import('@/pages/QuizHistoryResult'))
@@ -138,6 +155,8 @@ const { Component: WikiExam, preload: loadWikiExam } = lazyRoute(() => import('@
 const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => import('@/pages/wiki/WikiConcept'))
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
+const { Component: KnowledgeGraph, preload: loadKnowledgeGraph } = lazyRoute(() => import('@/pages/wiki/KnowledgeGraph'))
+const { Component: FormulaSheet, preload: loadFormulaSheet } = lazyRoute(() => import('@/pages/wiki/FormulaSheet'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
 // Today, the question screen and the results: each carries the markdown and
 // math renderer (react-markdown, KaTeX) and the concept reader, which together
@@ -164,6 +183,8 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (TOOLS_ENABLED && (route === '/workflows' || route.startsWith('/workflows/'))) return loadWorkflowBuilder()
   if (TOOLS_ENABLED && (route === '/data-sources' || route.startsWith('/data-sources/'))) return loadDataSources()
   if (route === '/apply') return loadApply()
+  if (JOBS_ENABLED && route === '/apply/jobs') return loadJobs()
+  if (RESUME_ENABLED && route === '/apply/jobs/resume') return loadResume()
   if (TEAM_PROJECTS_ENABLED && route.startsWith('/apply/team')) return loadTeam()
   if (route === '/practice/quiz') return loadQuizScreen()
   if (route === '/project' || route.startsWith('/project/')) return loadProject()
@@ -184,13 +205,17 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
   if (route === '/practice/history') return loadQuizHistory()
+  if (route === '/practice/sprints') return loadSprintsScreen()
+  if (route === '/sprint') return loadSprint()
   if (route === '/flashcards') return loadFlashcards()
   if (route === '/games') return loadGames()
   if (COMMUNITY_ENABLED && (route === '/community' || route.startsWith('/community/'))) return loadCommunity()
   if (TOOLS_ENABLED && (route === '/tools' || route.startsWith('/tools/'))) return loadTools()
   if (route === '/wiki') return Promise.all([loadWikiLayout(), loadWikiHome()])
   if (route === '/wiki/resources') return Promise.all([loadWikiLayout(), loadWikiResources()])
+  if (route === '/wiki/graph') return loadKnowledgeGraph()
   if (route.startsWith('/wiki/exam/')) return Promise.all([loadWikiLayout(), loadWikiExam()])
+  if (route.startsWith('/wiki/formulas/')) return loadFormulaSheet()
   if (route.startsWith('/wiki/concept/')) return Promise.all([loadWikiLayout(), loadWikiConcept()])
   if (route.startsWith('/wiki/resource/')) return Promise.all([loadWikiLayout(), loadWikiResource()])
   if (route.startsWith('/wiki/question/')) return Promise.all([loadWikiLayout(), loadWikiQuestion()])
@@ -346,25 +371,35 @@ function PageTracker() {
 }
 
 /**
- * The location the page is drawn from: the address, or, while the search is
- * laid over a page (lib/searchContext.ts), the page under it.
+ * The location the page is drawn from: the address, or, while the search
+ * (lib/searchContext.ts) or Upgrade (lib/upgradeOver.ts) is laid over a page,
+ * the page under it. The search can be opened over Upgrade, so both are looked
+ * under.
  */
 function useShownLocation() {
-  const location = useLocation()
+  const location = usePageLocation()
   return useMemo(() => {
-    const under = searchUnder(location)
-    return under ? { ...location, ...under } : location
+    const searched = searchUnder(location)
+    if (!searched) return location
+    return { ...location, ...searched, ...upgradeUnder(searched) }
   }, [location])
 }
 
-/** The routes, drawn from the page shown, with the search laid over it when it is open there. */
+/** The routes, drawn from the page shown, with the search or Upgrade laid over it when it is open there. */
 function ShownRoutes({ children }: { children: ReactNode }) {
   const location = useLocation()
   const shown = useShownLocation()
   return (
     <>
       <Routes location={shown}>{children}</Routes>
-      {shown !== location && <SearchOverlay />}
+      {searchUnder(location) && <SearchOverlay />}
+      {upgradeUnder(location) && (
+        // A chunk that fails to load leaves nothing over the page, so the
+        // reader is sent to Upgrade as a page, which can say so and try again.
+        <ErrorBoundary fallback={<Navigate to={`${location.pathname}${location.search}`} replace />}>
+          <Suspense fallback={null}><UpgradeOverlay Upgrade={Upgrade} /></Suspense>
+        </ErrorBoundary>
+      )}
     </>
   )
 }
@@ -407,6 +442,8 @@ function GlobalKeyHandler() {
         // The search answers it itself, by going to its field (pages/Search.tsx).
         if (window.location.pathname === SEARCH_PATH) return
         e.preventDefault()
+        // A page that searches its own list (the Resources shelf) opens its field.
+        if (openPageSearch()) return
         // Opened over the page it was pressed on, which orders what it finds.
         navigate(headerRef.current.to, { state: headerRef.current.state })
       }
@@ -440,11 +477,12 @@ function RequireAuth({ children }: { children: ReactNode }) {
 
 
 /**
- * Data Sources: open to everyone (its assumptions, sources and documents). It runs on the
- * Actuarial Tools engine, so it is behind that flag.
+ * Data Sources: in Preview with Tools, for the accounts `lib/toolsAccess.ts` approves
+ * (the hook folds in the Tools flag); anyone else lands on Apply.
  */
 function DataSourcesRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -522,7 +560,8 @@ function CommunityRoute({ moderate = false }: { moderate?: boolean }) {
 }
 
 function ToolsRoute() {
-  if (!TOOLS_ENABLED) return <Navigate to="/dashboard" replace />
+  const allowed = useToolsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -549,7 +588,17 @@ function WorkflowRoute() {
   )
 }
 
+// Community Projects share the Projects rule (lib/projectsAccess.ts): anyone
+// else, cohort member or not, is sent back to Apply.
+function TeamRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
+  return <ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>
+}
+
 function ProjectRoute() {
+  const allowed = useProjectsAccess()
+  if (!allowed) return <Navigate to="/apply" replace />
   return (
     <ErrorBoundary>
       <Suspense fallback={<WikiFallback />}>
@@ -569,6 +618,8 @@ export default function App({ initialSession }: { initialSession: Session | null
       <SoundEffects />
       <OverlaySound />
       <LoadingSound />
+      <Soundtrack />
+      <GuideVoice />
       <NewDaySound />
       <OverlayExit />
       <PickSlide />
@@ -577,6 +628,7 @@ export default function App({ initialSession }: { initialSession: Session | null
         <FlashcardSync />
         <StickerSync />
         <NotificationSync />
+        <QuizSessionSync />
         <ExamProgressProvider>
           <AnalyticsTracker />
           <GlobalKeyHandler />
@@ -616,6 +668,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
                 <Route path="/practice/history" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistory /></Suspense></ErrorBoundary>} />
                 <Route path="/practice/history/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistoryResult /></Suspense></ErrorBoundary>} />
+                <Route path="/practice/sprints" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprints /></Suspense></ErrorBoundary>} />
+                <Route path="/sprint" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprint /></Suspense></ErrorBoundary>} />
                 <Route path="/papers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><PastPapers /></Suspense></ErrorBoundary>} />
                 <Route path="/flashcards" element={<ErrorBoundary><Flashcards /></ErrorBoundary>} />
                 <Route path="/browse" element={<Navigate to="/search" replace />} />
@@ -629,7 +683,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/you/reports" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><YourReports /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports/inbox" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
                 <Route path="/you/reports/inbox/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><ReportInbox /></Suspense></ErrorBoundary>} />
-                <Route path="/upgrade" element={<Suspense fallback={<WikiFallback />}><Upgrade /></Suspense>} />
+                <Route path="/upgrade" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Upgrade /></Suspense></ErrorBoundary>} />
                 {/* The Store: real products, each bought on its seller's own
                     page. The gem shop is a corner of it. */}
                 <Route path="/store" element={<StoreRoute />} />
@@ -660,7 +714,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                     publishers and documents for approved accounts. */}
                 <Route path="/data-sources" element={<DataSourcesRoute />} />
                 <Route path="/data-sources/:id" element={<DataSourcesRoute />} />
-                {/* Workflows — a library, then one workflow's board. */}
+                {/* Workflows — a library, then one workflow's steps. */}
                 <Route path="/workflows" element={<WorkflowRoute />} />
                 <Route path="/workflows/:workflowId" element={<WorkflowRoute />} />
                 {/* Cowork was a mode of its own; its old addresses redirect. */}
@@ -670,8 +724,10 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* The Projects tab: the briefs, and one attempt. `/project/pcpa`
                     was the PCPA portal before projects were a tab of their own. */}
                 <Route path="/apply" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Apply /></Suspense></ErrorBoundary>} />
+                <Route path="/apply/jobs/resume" element={RESUME_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Resume /></Suspense></ErrorBoundary> : <Navigate to={JOBS_ENABLED ? '/apply/jobs' : '/apply'} replace />} />
+                <Route path="/apply/jobs" element={JOBS_ENABLED ? <ErrorBoundary><Suspense fallback={<WikiFallback />}><Jobs /></Suspense></ErrorBoundary> : <Navigate to="/apply" replace />} />
                 {TEAM_PROJECTS_ENABLED && ['/apply/team', '/apply/team/join', '/apply/team/:cohortId', '/apply/team/:cohortId/:projectId'].map(path => (
-                  <Route key={path} path={path} element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Team /></Suspense></ErrorBoundary>} />
+                  <Route key={path} path={path} element={<TeamRoute />} />
                 ))}
                 <Route path="/project" element={<ProjectRoute />} />
                 <Route path="/project/brief/:caseId" element={<ProjectRoute />} />
@@ -689,6 +745,11 @@ export default function App({ initialSession }: { initialSession: Session | null
                     <WikiLayout><WikiResources /></WikiLayout>
                   </Suspense>
                 } />
+                {/* Study Guides' knowledge graph (docs/knowledge-graph.md): its own
+                    top row and panel, so no WikiLayout and its search bar. */}
+                <Route path="/wiki/graph" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><KnowledgeGraph /></Suspense></ErrorBoundary>} />
+                {/* An exam's formula sheet (docs/formula-sheet.md): its own top row and foot. */}
+                <Route path="/wiki/formulas/:slug" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><FormulaSheet /></Suspense></ErrorBoundary>} />
                 <Route path="/wiki/exam/:slug" element={
                   <Suspense fallback={<WikiFallback />}>
                     <WikiLayout><WikiExam /></WikiLayout>
@@ -740,6 +801,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             <ErrorBoundary fallback={null}><YourPathHost /></ErrorBoundary>
             {/* Send feedback, from the profile menu, the rail and Help. */}
             <ErrorBoundary fallback={null}><FeedbackHost /></ErrorBoundary>
+            {/* The clipping tool: a box drawn over any page, read for a tool (docs/actuarial-tools.md §20). */}
+            <ErrorBoundary fallback={null}><ClipHost /></ErrorBoundary>
             {/* Today's plan in the exam in focus's colour, on every screen. */}
             <PlanTint />
             <PracticeOverlayHost />

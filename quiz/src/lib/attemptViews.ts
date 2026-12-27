@@ -17,6 +17,9 @@
 import { Award, BookOpenText, Code2, FileText, ListChecks, Send, type LucideIcon } from 'lucide-react'
 import type { AttemptPhase } from './pcpaAttempt'
 
+/** What a brief asks for (`ProjectKind` in `data/pcpaProjects.ts`), kept here so this module needs no briefs. */
+type Kind = 'model' | 'figures'
+
 export type AttemptView = 'overview' | 'brief' | 'workspace' | 'report' | 'submit' | 'results'
 
 const ALL_VIEWS: readonly AttemptView[] = ['overview', 'brief', 'workspace', 'report', 'submit', 'results']
@@ -49,9 +52,13 @@ export function briefRoute(caseId: string): string {
   return `/project/brief/${caseId}`
 }
 
-/** The views the switcher lists, in order: Submit gives way to Results once it is submitted. */
-export function attemptViews(phase: AttemptPhase): AttemptView[] {
-  return ['brief', 'workspace', 'report', phase === 'submitted' ? 'results' : 'submit']
+/**
+ * The views the switcher lists, in order: Submit gives way to Results once it
+ * is submitted. A figures brief has no report: its note is written at Submit.
+ */
+export function attemptViews(phase: AttemptPhase, kind: Kind = 'model'): AttemptView[] {
+  const last: AttemptView = phase === 'submitted' ? 'results' : 'submit'
+  return kind === 'figures' ? ['brief', 'workspace', last] : ['brief', 'workspace', 'report', last]
 }
 
 /**
@@ -60,10 +67,11 @@ export function attemptViews(phase: AttemptPhase): AttemptView[] {
  * candidate comes back for. There are no results before submission, and no
  * overview after it: the overview is about what is left to do.
  */
-export function resolveAttemptView(requested: string | null, phase: AttemptPhase): AttemptView {
+export function resolveAttemptView(requested: string | null, phase: AttemptPhase, kind: Kind = 'model'): AttemptView {
   const known = ALL_VIEWS.find(v => v === requested)
   const fallback: AttemptView = phase === 'submitted' ? 'results' : 'overview'
   if (!known) return fallback
+  if (known === 'report' && kind === 'figures') return fallback
   if (known === 'results' && phase !== 'submitted') return fallback
   if (known === 'overview' && phase === 'submitted') return fallback
   return known

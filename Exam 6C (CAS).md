@@ -2,9 +2,9 @@
 verification:
   status: in_review
   confidence: null
-  last_checked: 2026-10-18
+  last_checked: 2026-12-23
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c1457cab050537434d31a714b601c884c34466c960166e51a08d6459807d89c9
+  content_hash: sha256:2c4eb6acd5fe20feec77d6f561f5a536cf0ccabdd6bcbedd536a33d1cab38a23
   sources:
     - "CAS, Exam Content Outline — Canada Regulation and Financial Reporting – Exam 6C, Fall 2026 (v04 2026-05-26, 14 pp.), PDF pp.2-6 and 7-14, sha256:1bd4b2b802cf0976c797bc068c2903fa8deaf43d9366a85aadf5b34a568275c1 — https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf"
     - "OSFI, Minimum Capital Test Guideline (2024), full text, sha256:d24a1551e11bac611332379a895a9001c80ce749975b5fe4abfb203170efd5bf — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
@@ -133,7 +133,7 @@ The **Canada Regulation and Financial Reporting (6C) Exam** is a 4 hour exam wit
 >      - A3
 > - [[GOC Flood Risks]]
 >      - B1-B3
-> - [[Government Insurers Study Note]]
+> - [[Government Insurers Study Note (Germani et al. - 2017)]]
 >      - B1-B3
 > - [[Harris]]
 >      - A2 — retired from the Fall 2026 syllabus

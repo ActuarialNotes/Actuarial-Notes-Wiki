@@ -17,6 +17,7 @@ const SYLLABI = [
   syllabus('P-1', ['Bayes Theorem']),
   syllabus('5', ['Accident Year', 'Poisson Process']),
   syllabus('DISC-DA', ['Data Governance']),
+  syllabus('VEE-ECON', ['Elasticity']),
 ]
 
 describe('conceptExams', () => {
@@ -31,7 +32,8 @@ describe('conceptExams', () => {
   })
 
   it('leaves out requirements with no accent', () => {
-    expect(conceptExams(SYLLABI, 'Data Governance')).toEqual([])
+    expect(conceptExams(SYLLABI, 'Data Governance')).toEqual(['CAS-DA'])
+    expect(conceptExams(SYLLABI, 'Elasticity')).toEqual([])
   })
 })
 

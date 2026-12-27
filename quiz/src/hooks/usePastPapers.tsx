@@ -29,7 +29,6 @@ export function usePastPapers(concept: string | null, examFile?: string | null):
   row: (close: () => void) => ReactNode
   sheet: ReactNode
 } {
-  const bank = useQuestionBank(concept !== null)
   const { syllabi } = useWikiSyllabus()
   const { active } = useExamInFocus()
   const popupSource = useConceptPopup(s => (s.open ? s.sourcePath : null))
@@ -40,6 +39,9 @@ export function usePastPapers(concept: string | null, examFile?: string | null):
   // A concept on no syllabus is read for no exam, and every bank counts.
   // One on a syllabus with no bank has no papers to count.
   const bankLabel = syllabus ? bankLabelFor(syllabus) ?? null : undefined
+  const bank = useQuestionBank(
+    concept === null || bankLabel === null ? null : { ...(bankLabel ? { exam: bankLabel } : { concept }), papers: true },
+  )
   const series = useMemo(
     () => (bank && concept && bankLabel !== null ? conceptPaperSeries(bank, concept, bankLabel) : []),
     [bank, concept, bankLabel],

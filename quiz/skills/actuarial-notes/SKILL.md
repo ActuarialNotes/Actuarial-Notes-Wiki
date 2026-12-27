@@ -68,6 +68,16 @@ default and ask before treating a default as their choice. Quote its
 `warnings`, show the key steps from its `trace`, and give the user its
 `app_url` so they can open the same run and check it.
 
+**…the work needs a figure a regulator or statistical agency publishes** (an
+expense or profit benchmark, a ULAE factor, a minimum or target capital ratio).
+A published figure comes from `search_assumptions` or a Data Source, never from
+memory or a web page. Pass it to `run_tool` as `{"assumption": "<id>"}` in a
+field listed under `use_in`, not as a retyped number, so the run records its
+source. Name the publisher, the edition and where the document prints it, and
+say when it is not fact checked. A row marked `not_entered` has no figure yet:
+say so, and give the document and the locator. The user decides whether a
+benchmark suits their work.
+
 **…they ask about a concept** ("what is IBNR?", "explain Bühlmann
 credibility"). `get_concept` (it accepts abbreviations and loose names).
 Explain in this order: the intuition in two sentences; the definition and the

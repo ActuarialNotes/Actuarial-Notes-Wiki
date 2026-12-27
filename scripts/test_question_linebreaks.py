@@ -105,5 +105,20 @@ class TestSpringChecks(unittest.TestCase):
                           "financially strong", "insurers."), breaks)
 
 
+class TestSplitNewlines(unittest.TestCase):
+    def split(self, body):
+        return ql.split_newlines(DOC + body)[0][len(DOC):]
+
+    def test_two_lines_become_two_paragraphs(self):
+        self.assertEqual(self.split("Surplus Lines\nDegree of Scrutiny\n\n- Low\n"),
+                         "Surplus Lines\n\nDegree of Scrutiny\n\n- Low\n")
+        self.assertEqual(self.split("a. One;\nb. Two;\n"), "a. One;\n\nb. Two;\n")
+
+    def test_what_is_left_alone(self):
+        for body in ("- item\nmore of it\nAnd more\n", "| A |\n|---|\n| 1 |\n", "iv.\nThere is a suit\n",
+                     "a sentence that\nwraps here\n", "> [!note] T\n> x\n", "$$\nA = b\n\nC = d\nE = f\n$$\n"):
+            self.assertEqual(self.split(body), body)
+
+
 if __name__ == "__main__":
     unittest.main()

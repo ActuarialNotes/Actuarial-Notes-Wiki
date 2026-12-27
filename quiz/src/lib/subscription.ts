@@ -28,6 +28,8 @@ export interface SubscriptionRow {
   current_period_end: string | null
   stripe_subscription_id?: string | null
   cancel_at_period_end?: boolean | null
+  /** When this run of Pro began (Stripe's start date, or the code's redemption). */
+  pro_since?: string | null
 }
 
 export interface SubscriptionFields {
@@ -44,6 +46,8 @@ export interface SubscriptionFields {
   /** Cancelled on the billing page; paid, and Pro, until the period ends. */
   endsAtPeriodEnd: boolean
   currentPeriodEnd: string | null
+  /** When this run of Pro began; null when the row doesn't say. */
+  proSince: string | null
 }
 
 export const NO_SUBSCRIPTION: SubscriptionFields = {
@@ -54,6 +58,7 @@ export const NO_SUBSCRIPTION: SubscriptionFields = {
   paymentDue: false,
   endsAtPeriodEnd: false,
   currentPeriodEnd: null,
+  proSince: null,
 }
 
 const STATUSES: readonly SubscriptionStatus[] = ['active', 'canceled', 'past_due', 'inactive']
@@ -84,5 +89,6 @@ export function readSubscription(row: SubscriptionRow | null, now = Date.now()):
     paymentDue: hasBilling && (status === 'past_due' || status === 'inactive'),
     endsAtPeriodEnd: hasBilling && row.cancel_at_period_end === true,
     currentPeriodEnd: row.current_period_end,
+    proSince: tier === 'premium' ? row.pro_since ?? null : null,
   }
 }

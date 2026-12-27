@@ -28,9 +28,9 @@ import {
   MAX_EMAIL_CONCEPTS,
   MAX_QUIZ_LINK_CONCEPTS,
   deriveTodaysConcepts,
+  emailConceptLists,
   isVacationDay,
   planQuizPath,
-  describePacing,
   localDateHour,
   type EmailPlanSnapshot,
 } from './dailyEmail'
@@ -79,16 +79,16 @@ const EDGE = readFileSync(resolve(REPO, 'supabase/functions/daily-plan-email/ind
 
 interface EmailMirror {
   deriveTodaysConcepts: typeof deriveTodaysConcepts
+  emailConceptLists: typeof emailConceptLists
   isVacationDay: typeof isVacationDay
-  describePacing: typeof describePacing
   localDateHour: typeof localDateHour
   MAX_EMAIL_CONCEPTS: number
 }
 
 function loadEmailMirror(): EmailMirror {
-  const names = ['deriveTodaysConcepts', 'isVacationDay', 'describePacing', 'localDateHour'] as const
-  const max = EDGE.match(/const MAX_EMAIL_CONCEPTS = (\d+)/)
-  if (!max) throw new Error('MAX_EMAIL_CONCEPTS not found in the edge function')
+  const names = ['deriveTodaysConcepts', 'emailConceptLists', 'isVacationDay', 'localDateHour'] as const
+  const max = readFileSync(resolve(REPO, 'supabase/functions/daily-plan-email/email.ts'), 'utf8').match(/const MAX_EMAIL_CONCEPTS = (\d+)/)
+  if (!max) throw new Error('MAX_EMAIL_CONCEPTS not found in the daily email')
   const body = names.map(n => functionSource(EDGE, n)).join('\n\n')
   const js = ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
   const exported = new Function(`${js}\nreturn { ${names.join(', ')} }`)() as Omit<EmailMirror, 'MAX_EMAIL_CONCEPTS'>
@@ -127,6 +127,31 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     }
   })
 
+  it('emailConceptLists: what is New to learn, the rest to review, as Today divides them', () => {
+    const day = '2026-12-25'
+    const at = (conceptName: string, initialState: string, scheduledDate = day) => ({ conceptName, initialState, scheduledDate })
+    const today: EmailPlanSnapshot = {
+      generatedDate: day,
+      status: 'on_track',
+      todaysConcepts: ['Report Year', 'Frequency', 'Severity', 'Ratemaking'],
+      assignments: [at('Severity', 'level1', '2026-12-26'), at('Report Year', 'level1'), at('Frequency', 'forgotten'), at('Severity', 'new'), at('Ratemaking', 'level3')],
+      reviewConcepts: ['Line of Business'],
+    }
+    const vectors: Array<[EmailPlanSnapshot, string, { learn: string[]; review: string[] }]> = [
+      [today, day, { learn: ['Severity'], review: ['Report Year', 'Frequency'] }],
+      // An earlier day's plan: the sessions since, its own day's left out.
+      [{ ...today, generatedDate: '2026-12-24', assignments: [at('Old', 'new', '2026-12-24'), at('Severity', 'new'), at('Loss Ratio', 'level1')] }, day, { learn: ['Severity'], review: ['Loss Ratio'] }],
+      // Nothing Today would ask for: the plan's review suggestions.
+      [{ ...today, todaysConcepts: ['Ratemaking'] }, day, { learn: [], review: ['Line of Business'] }],
+      [{ generatedDate: day, status: 'review_mode', todaysConcepts: ['A', 'B'], reviewConcepts: ['b', 'C'] }, day, { learn: ['A', 'B'], review: ['C'] }],
+      [{}, day, { learn: [], review: [] }],
+    ]
+    for (const [p, on, expected] of vectors) {
+      expect(emailConceptLists(p, on)).toEqual(expected)
+      expect(mirror.emailConceptLists(p, on)).toEqual(expected)
+    }
+  })
+
   it('isVacationDay: the golden vectors hold for both, and agree with the app', () => {
     // 2026-11-29 is a Sunday.
     const vectors: Array<[EmailPlanSnapshot, string, boolean]> = [
@@ -143,13 +168,6 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
       expect(mirror.isVacationDay(p, today)).toBe(expected)
       expect(vacationTester(p.config)(today)).toBe(expected)
     }
-  })
-
-  it('describePacing: every status reads the same', () => {
-    for (const status of ['on_track', 'ahead', 'behind', 'review_mode', 'target_passed', 'unknown', undefined]) {
-      expect(mirror.describePacing(status)).toBe(describePacing(status))
-    }
-    expect(describePacing('on_track')).toBe('On track')
   })
 
   it('localDateHour: the same local date and hour, bad zones falling back to UTC', () => {
@@ -186,7 +204,7 @@ describe('daily email: the edge function mirrors lib/dailyEmail.ts', () => {
     expect(mirror.EMAIL_BANK_LABELS).toEqual(EMAIL_BANK_LABELS)
     expect(mirror.MAX_QUIZ_LINK_CONCEPTS).toBe(MAX_QUIZ_LINK_CONCEPTS)
     const lists = [['Bayes Theorem', 'bayes theorem', 'A, B', ''], [], ['Price']]
-    for (const key of [...Object.keys(EMAIL_BANK_LABELS), 'CAS-PCPA']) {
+    for (const key of [...Object.keys(EMAIL_BANK_LABELS), 'PAF']) {
       for (const list of lists) expect(mirror.planQuizPath(key, list)).toBe(planQuizPath(key, list))
     }
   })

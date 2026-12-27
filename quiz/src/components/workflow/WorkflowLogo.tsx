@@ -3,9 +3,9 @@ import type { LogoTileSize } from '@/lib/logoTile'
 import { cn } from '@/lib/utils'
 
 /**
- * The Workflows tile — a piece of the board: three steps locked in
+ * The Workflows tile — three steps locked in
  * their cells, one leading into the next two. It carries `.dark`, as Concept
- * Craft's does, so it is the board's own black whatever the reader's theme.
+ * Craft's does, so it is black whatever the reader's theme.
  * Decorative: whatever carries it also names it.
  */
 export function WorkflowLogo({ size = 'lg', className }: { size?: LogoTileSize; className?: string }) {

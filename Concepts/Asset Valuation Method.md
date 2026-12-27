@@ -2,12 +2,14 @@
 aliases:
   - Asset Valuation
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:540324e738f48552f44c1b4256739292e821101bdb6686df99f4aa2f1ee3f5d8
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (revised April 1, 2026), 3210 to 3260 on asset valuation, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+    - "U.S. Code, 26 U.S.C. §430, (g)(3), averaging and the 90% to 110% corridor, sha256:613990b89a13f5883ba26b8b8ec8be7636ed325ea5e40af04f27389bf29e2781 — https://www.law.cornell.edu/uscode/text/26/430"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Asset Valuation Method.md

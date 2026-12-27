@@ -33,7 +33,7 @@ folded. The syllabus row opens the contents with that exam's assignment marked o
 |---|---|---|---|
 | 1 | **Header**: cover, `Type` kicker, `Title`, `Authors` | frontmatter | `ResourceMetaCard` (cover + pills) |
 | 2 | **Action**: *Get a copy*, or *Read PDF* when `Available from` is a PDF the proxy serves, as the page's one filled button, **at the foot** (2026-11-29: between Previous and Next in the reader, as a concept's Practice; a sticky foot on the page route, which draws no place bar). Fact Check is a row of the page's More menu (D-RP3) | frontmatter | inside `ResourceMetaCard` / the article's badge |
-| 3 | **Facts**: one strip of label-over-value pairs (Edition and Year, Publisher, `Code`, ISBN) between two rules, then **On the syllabus**, a grouped list with one row per exam (2026-11-29: the facts were a row each, most of a phone's first screen) | frontmatter, the syllabus callout | pills; `ResourceSyllabusCard` |
+| 3 | **Facts**: one strip of label-over-value pairs (Edition and Year, Publisher, `Code`, ISBN) between two rules, then **On the syllabus**, a grouped list with one row per exam, which opens on what it assigns: a line per chapter with its sections beside it, the syllabus's note under them (`lib/syllabusReading.ts`; words moved, never changed) (2026-11-29: the facts were a row each, most of a phone's first screen) | frontmatter, the syllabus callout | pills; `ResourceSyllabusCard` |
 | 4 | **Lead**: the page's opening paragraph | body | the same |
 | 5 | **New in this edition** (only when the page has the callout, §5) | `> [!info] New in this edition` | not present |
 | 6 | **Where it's used**: exam pages, concept pages, questions, tools (a row only when its count is above 0) | build-time index (§4) | not present |

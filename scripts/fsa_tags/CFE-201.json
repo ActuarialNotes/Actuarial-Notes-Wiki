@@ -1,0 +1,745 @@
+{
+ "cfe201-cfefd-2024f-q1": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Mergers and Acquisitions",
+   "Business Valuation"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2024f-q2": {
+  "topic": "Decentralized Finance",
+  "concepts": [
+   "Decentralized Finance",
+   "Business Risk",
+   "Performance Evaluation"
+  ],
+  "code": "4b",
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
+ },
+ "cfe201-cfefd-2024f-q4": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Hedging"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024f-q6": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Income Tax Accounting",
+   "Financial Statements"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024f-q7": {
+  "topic": "Decentralized Finance",
+  "concepts": [
+   "Decentralized Finance",
+   "Business Strategy"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024f-q8": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Business Valuation"
+  ],
+  "code": "1c",
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c"
+  ]
+ },
+ "cfe201-cfefd-2024s-q1": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024s-q2": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting"
+  ],
+  "code": "1b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024s-q3": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Data Quality"
+  ],
+  "code": "4b",
+  "difficulty": "easy",
+  "drop": [
+   "c"
+  ]
+ },
+ "cfe201-cfefd-2024s-q4": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Business Strategy",
+   "Business Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024s-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2024s-q6": {
+  "topic": "Income Tax Accounting",
+  "concepts": [
+   "Income Tax Accounting",
+   "Key Financial Measures",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2024s-q7": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Business Valuation",
+   "Capital Budgeting"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023f-q2": {
+  "topic": "Capital Structure",
+  "concepts": [
+   "Capital Structure",
+   "Capital Budgeting"
+  ],
+  "code": "1a",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2023f-q3": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023f-q4": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
+ },
+ "cfe201-cfefd-2023f-q5": {
+  "topic": "Decentralized Finance",
+  "concepts": [
+   "Decentralized Finance",
+   "Business Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023f-q6": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023f-q7": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023f-q8": {
+  "topic": "Reinsurance",
+  "concepts": [
+   "Reinsurance",
+   "Captive Reinsurance",
+   "Capital Structure"
+  ],
+  "code": "1c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023s-q1": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Cost of Capital",
+   "Business Strategy"
+  ],
+  "code": "1b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2023s-q2": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023s-q3": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Business Strategy"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023s-q4": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Performance Evaluation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2023s-q7": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2023s-q8": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Data Quality"
+  ],
+  "code": "4b",
+  "difficulty": "easy",
+  "drop": [
+   "a",
+   "c",
+   "d"
+  ]
+ },
+ "cfe201-cfefd-2022f-q1": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Key Financial Measures",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2022f-q2": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Cost Allocation",
+   "Capital Structure"
+  ],
+  "code": "2a",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2022f-q3": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2022f-q4": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2022f-q8": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning"
+  ],
+  "code": "4b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ]
+ },
+ "cfe201-cfefd-2022s-q2": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "medium",
+  "drop": [
+   "e"
+  ]
+ },
+ "cfe201-cfefd-2022s-q3": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "drop": [
+   "c",
+   "d"
+  ]
+ },
+ "cfe201-cfefd-2022s-q4": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "c"
+  ]
+ },
+ "cfe201-cfefd-2022s-q5": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Income Tax Accounting",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2022s-q9": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
+ },
+ "cfe201-cfefd-2022s-q10": {
+  "topic": "Managerial Accounting",
+  "concepts": [
+   "Managerial Accounting",
+   "Mergers and Acquisitions"
+  ],
+  "code": "3a",
+  "difficulty": "medium",
+  "drop": [
+   "a"
+  ]
+ },
+ "cfe201-cfefd-2021f-q1": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Cost of Capital"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "drop": [
+   "c",
+   "d",
+   "e"
+  ]
+ },
+ "cfe201-cfefd-2021f-q4": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Key Financial Measures"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2021f-q5": {
+  "topic": "Income Tax Accounting",
+  "concepts": [
+   "Income Tax Accounting",
+   "Earnings Quality",
+   "Key Financial Measures"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2021f-q7": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "hard"
+ },
+ "cfe201-cfefd-2021f-q8": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality"
+  ],
+  "code": "2b",
+  "difficulty": "medium",
+  "drop": [
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "cfe201-cfefd-2021f-q9": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Performance Evaluation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2021s-q1": {
+  "topic": "Capital Structure",
+  "concepts": [
+   "Capital Structure",
+   "Cost of Capital"
+  ],
+  "code": "1a",
+  "difficulty": "medium",
+  "drop": [
+   "e",
+   "f"
+  ]
+ },
+ "cfe201-cfefd-2021s-q3": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Performance Evaluation"
+  ],
+  "code": "3c",
+  "difficulty": "medium",
+  "drop": [
+   "e"
+  ]
+ },
+ "cfe201-cfefd-2021s-q4": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Mergers and Acquisitions"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "drop": [
+   "c",
+   "d",
+   "f"
+  ]
+ },
+ "cfe201-cfefd-2021s-q5": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2021s-q6": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Business Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2021s-q7": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Data Quality"
+  ],
+  "code": "4b",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ]
+ },
+ "cfe201-cfefd-2021s-q8": {
+  "topic": "Income Tax Accounting",
+  "concepts": [
+   "Income Tax Accounting",
+   "Reinsurance"
+  ],
+  "code": "2c",
+  "difficulty": "medium"
+ },
+ "cfe201-cfefd-2020f-q1": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Capital Structure"
+  ],
+  "code": "1c",
+  "difficulty": "medium",
+  "drop": [
+   "a",
+   "g"
+  ]
+ },
+ "cfe201-cfefd-2020f-q2": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Key Financial Measures",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "hard",
+  "drop": [
+   "d",
+   "e"
+  ]
+ },
+ "cfe201-cfefd-2020f-q7": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Mergers and Acquisitions"
+  ],
+  "code": "2a",
+  "difficulty": "hard",
+  "drop": [
+   "e"
+  ]
+ },
+ "cfe201-cfefd-2020f-q10": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix"
+  ],
+  "code": "4b",
+  "difficulty": "hard",
+  "drop": [
+   "a"
+  ]
+ },
+ "cfe201-2025nov-q1": {
+  "topic": "Mergers and Acquisitions",
+  "concepts": [
+   "Mergers and Acquisitions",
+   "Business Strategy",
+   "Capital Structure"
+  ],
+  "code": "1c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q2": {
+  "topic": "Foreign Currency Translation",
+  "concepts": [
+   "Foreign Currency Translation",
+   "Financial Statements"
+  ],
+  "code": "2c",
+  "difficulty": "hard"
+ },
+ "cfe201-2025nov-q3": {
+  "topic": "Financial Statements",
+  "concepts": [
+   "Financial Statements",
+   "Key Financial Measures"
+  ],
+  "code": "2a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q4": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Organizational Resilience",
+   "Business Risk"
+  ],
+  "code": "3c",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2025nov-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix",
+   "Cross-Validation"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2025nov-q6": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Data Quality",
+   "Business Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026mar-q1": {
+  "topic": "Capital Budgeting",
+  "concepts": [
+   "Capital Budgeting",
+   "Business Risk"
+  ],
+  "code": "1b",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026mar-q2": {
+  "topic": "Key Financial Measures",
+  "concepts": [
+   "Key Financial Measures",
+   "Financial Statements"
+  ],
+  "code": "2a",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026mar-q3": {
+  "topic": "Operational Excellence",
+  "concepts": [
+   "Operational Excellence",
+   "Business Strategy",
+   "Performance Evaluation"
+  ],
+  "code": "3c",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026mar-q4": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Cross-Validation"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2026mar-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Decentralized Finance"
+  ],
+  "code": "4a",
+  "difficulty": "medium",
+  "case": true
+ },
+ "cfe201-2026jul-q1": {
+  "topic": "Business Valuation",
+  "concepts": [
+   "Business Valuation",
+   "Cost of Capital",
+   "Key Financial Measures"
+  ],
+  "code": "1b",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026jul-q2": {
+  "topic": "Earnings Quality",
+  "concepts": [
+   "Earnings Quality",
+   "Financial Statements"
+  ],
+  "code": "2b",
+  "difficulty": "hard",
+  "case": true
+ },
+ "cfe201-2026jul-q3": {
+  "topic": "Cost Allocation",
+  "concepts": [
+   "Cost Allocation",
+   "Managerial Accounting"
+  ],
+  "code": "3b",
+  "difficulty": "medium"
+ },
+ "cfe201-2026jul-q4": {
+  "topic": "Decentralized Finance",
+  "concepts": [
+   "Decentralized Finance",
+   "Business Risk"
+  ],
+  "code": "4a",
+  "difficulty": "medium"
+ },
+ "cfe201-2026jul-q5": {
+  "topic": "Machine Learning",
+  "concepts": [
+   "Machine Learning",
+   "Confusion Matrix",
+   "AUROC"
+  ],
+  "code": "4a",
+  "difficulty": "hard"
+ }
+}

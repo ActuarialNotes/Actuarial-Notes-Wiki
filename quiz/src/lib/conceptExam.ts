@@ -6,11 +6,12 @@
 // the concept is on it. Otherwise the context is ambiguous and the concept
 // takes the *earliest* exam it is on — earliest on the ladder, which is what
 // the hue measures (blue at Exam P, round to red at Exam 9): a concept on both
-// Exam P and MAS-I is Exam P's blue.
+// Exam P and MAS-I is Exam P's blue. An exam off the ladder (a DISC, a
+// fellowship exam) gives its colour only to a concept no exam on it lists.
 //
 // Pure and tested; `components/ConceptPageIcon.tsx` draws it.
 
-import { examHue } from './examColors'
+import { compareExams, examHue } from './examColors'
 import { wikiExamIdToProgressKey, type WikiExamSyllabus } from './wikiParser'
 
 /** Lower-cased concept name → the progress keys of the exams that list it. */
@@ -58,7 +59,7 @@ export function conceptExams(syllabi: readonly WikiExamSyllabus[], concept: stri
   if (!exams) return []
   return [...exams]
     .filter(key => examHue(key) !== undefined)
-    .sort((a, b) => examHue(a)! - examHue(b)! || a.localeCompare(b))
+    .sort(compareExams)
 }
 
 /**

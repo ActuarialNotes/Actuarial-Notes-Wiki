@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useAllQuestions } from '@/hooks/useAllQuestions'
+import { useExamQuestions } from '@/hooks/useAllQuestions'
 
 interface UseConceptsResult {
   byExam: Record<string, string[]>
@@ -7,9 +7,9 @@ interface UseConceptsResult {
   error: string | null
 }
 
-// Returns all unique concept names (extracted from q.wiki_link) grouped by exam.
-export function useConcepts(): UseConceptsResult {
-  const { questions, loading, error } = useAllQuestions()
+// The concept names one exam's bank is tagged with (from q.wiki_link), by exam label.
+export function useConcepts(exam: string | null): UseConceptsResult {
+  const { questions, loading, error } = useExamQuestions(exam)
 
   const byExam = useMemo(() => {
     const grouped: Record<string, Set<string>> = {}

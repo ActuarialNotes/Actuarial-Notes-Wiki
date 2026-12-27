@@ -17,6 +17,7 @@ import {
   groupSetRows,
   needOptions,
   publisherOptions,
+  publisherShelf,
   readCatalogueFilters,
   typeOptions,
   withCatalogueParam,
@@ -153,6 +154,18 @@ describe('filters', () => {
 
   it('offers every publisher the catalogue has anything from', () => {
     expect(publisherOptions(ITEMS, NO_FILTERS).every(p => p.count > 0)).toBe(true)
+  })
+})
+
+describe('publisherShelf', () => {
+  it('counts what each publisher has, most first, and agrees with the Publisher filter', () => {
+    const shelf = publisherShelf(ITEMS, NO_FILTERS)
+    expect(shelf.length).toBeGreaterThan(0)
+    expect(shelf.every(p => p.count > 0)).toBe(true)
+    const counts = shelf.map(p => p.count)
+    expect(counts).toEqual([...counts].sort((a, b) => b - a))
+    const options = new Map(publisherOptions(ITEMS, NO_FILTERS).map(o => [o.value, o.count]))
+    for (const p of shelf) expect(options.get(p.entity.id)).toBe(p.count)
   })
 })
 

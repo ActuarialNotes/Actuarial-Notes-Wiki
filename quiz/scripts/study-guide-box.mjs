@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The box a set of printed study guides is sold in (docs/study-guide-book.md):
+// The box a set of printed workbooks is sold in (docs/study-guide-book.md):
 // one flat sheet of artwork, back | edge | front, drawn from the books
 // themselves, so what the box says is inside is what was built.
 //
@@ -44,6 +44,9 @@ const brand = `<div class="brand">${logo}Actuarial Notes</div>`
 const [first, last] = [NAME.replace(/ (\w+ \w+)$/, ''), NAME.match(/ (\w+ \w+)$/)?.[1] ?? '']
 const B = 0.125
 
+/** The app's checkmark, as on the covers. */
+const CHECK = fill => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${fill}"/><path d="M6.6 12.4L10.3 16.1L17.4 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
 const sheet = `<!doctype html><meta charset="utf-8"><style>${[400, 600, 700].map(face).join('')}
 @page{size:${2 * W + D + 2 * B}in ${H + 2 * B}in;margin:0}*{box-sizing:border-box}
 body{margin:0;width:${2 * W + D + 2 * B}in;height:${H + 2 * B}in;padding:${B}in;background:#000;color:#fff;font:15pt/1.35 Book,sans-serif;display:flex;overflow:hidden;-webkit-print-color-adjust:exact}
@@ -57,15 +60,16 @@ p,h1,h2{margin:0}.panel{height:${H}in;display:flex;flex-direction:column;positio
 .edge p{writing-mode:vertical-rl;font-size:23pt;font-weight:700;margin:auto 0;white-space:nowrap}.edge svg{width:.6in}.edge path{fill:#fff}
 .back{width:${W}in;padding:.8in}.back h2{font-size:34pt;line-height:1.1;max-width:6.4in}
 .book{display:flex;gap:.3in;align-items:flex-start}.book h3{margin:0;font-size:20pt;line-height:1.15}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:.06in .25in;font-size:13.5pt;margin-top:.1in}.ticks div{display:flex;gap:.09in;align-items:center;white-space:nowrap}.ticks svg{width:.2in;flex:none}
 .code{width:2in;height:1.2in;background:#fff;flex:none}</style>
 <section class="panel back"><h2>Two exams, and room to write down what you learn.</h2>
-  <div style="display:grid;gap:.38in;margin-top:.6in">${books.map(b => `<div class="book">${tile(b, .95)}<div><h3>${esc(b.name)}: ${esc(b.subject)}</h3><p>${b.concepts} concepts in syllabus order. ${b.pages} pages, coil bound.</p></div></div>`).join('')}</div>
-  <div style="margin-top:.6in;display:grid;gap:.14in;font-size:16pt"><p>Definitions, formulas and worked examples for each concept.</p><p>Ruled notes on every spread.</p><p>Scan the code on any concept to practice it online.</p></div>
+  <div style="display:grid;gap:.38in;margin-top:.6in">${books.map(b => `<div class="book">${tile(b, .95)}<div><h3>${esc(b.name)}: ${esc(b.subject)}</h3><p>${b.pages} pages, coil bound.</p><div class="ticks">${b.included.map(t => `<div>${CHECK(b.accent)}${esc(t)}</div>`).join('')}</div></div></div>`).join('')}</div>
+  <div style="margin-top:.6in;display:grid;gap:.14in;font-size:16pt"><p>Every concept on the syllabus, with its definition, formulas and worked examples.</p><p>Scan the code on any concept to practice it online.</p></div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:.4in"><div>${brand}<p style="font-size:10pt;margin-top:.2in;max-width:4in">Independent of the examining bodies, and not endorsed by them. Text and figures CC BY-SA 4.0.</p></div><div class="code"></div></div></section>
 <section class="panel edge">${books.map(b => tile(b, .85)).join('')}<p>${esc(NAME)}</p>${logo}</section>
 <section class="panel front"><div class="tiles">${books.map(b => tile(b, 1.05)).join('')}</div>
   <h1>${esc(first)}<b>${esc(last)}</b></h1><div class="arts">${books.map(b => b.art).join('')}</div>
-  <p style="font-size:19pt;font-weight:600;margin-bottom:.4in">${esc(books.map(b => b.name).join(' and '))} study guides<br><span style="font-weight:400">${esc(books[0].edition)} edition</span></p>${brand}</section>`
+  <p style="font-size:19pt;font-weight:600;margin-bottom:.4in">${esc(books.map(b => b.name).join(' and '))} workbooks<br><span style="font-weight:400">${esc(books[0].edition)} edition</span></p>${brand}</section>`
   .replace('Two exams', `${['Two', 'Three', 'Four', 'Five', 'Six'][books.length - 2] ?? books.length} exams`)
 
 await mkdir(OUT, { recursive: true })

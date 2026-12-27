@@ -1,7 +1,7 @@
-# The printed study guide
+# The printed workbooks
 
-A coil-bound US Letter book of one exam's concepts, with ruled notes at the foot of every spread. Exam P
-(72 concepts, 162 pages) and Exam FM (90 concepts, 196 pages) are ready to print, 2026-12-27. Together, in a box, they are the
+Each is a coil-bound US Letter **workbook** (the maintainer's name for them, 2026-12-27) of one exam's concepts, with ruled notes at
+the foot of every spread and its formula sheet at the back. Exam P (72 concepts, 170 pages) and Exam FM (90 concepts, 202 pages) are ready to print, 2026-12-27. Together, in a box, they are the
 **Preliminary Actuarial Exam Starter Pack**. Built, not yet printed or sold.
 
 ```bash
@@ -15,6 +15,7 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 | Piece | Where |
 |---|---|
 | Which concepts, in what order, what of a page is printed, the normal table | `quiz/src/lib/printBook.ts` (pure, tested) |
+| The distribution pages: which, their plots | `quiz/src/lib/printDistributions.ts` (pure, tested) |
 | The typesetting and the PDFs | `quiz/scripts/study-guide-book.mjs` |
 | The box's artwork | `quiz/scripts/study-guide-box.mjs` → `box.pdf`: back, edge and front on one sheet, with bleed |
 | Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `cover-art.svg`, `book.json` |
@@ -30,6 +31,14 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 - **The cover is black** with the exam's logo tile in its accent colour (the maintainer's choice, 2026-12-27); the pages inside carry the accent.
 - **The cover's picture** is one of the exam's own concept figures without its words (`COVER_ART` in the script); Exam P's
   disc is drawn for it. `npm run book -- --exam "Exam FM-2 (SOA)" --covers` makes the covers alone.
+- **Probability distributions**, two facing pages at the back, discrete and continuous: for each distribution the exam's syllabus names, its
+  page's opening sentence, probability function, mean and variance, and a plot drawn from the simulators' densities. Exam P has 11;
+  Exam FM's syllabus has none, so its book has no such pages. A lognormal, Pareto or Weibull isn't drawn yet (`BOOK_DISTRIBUTIONS`), so check
+  FAM's and MAS-I's before printing. Moment generating functions aren't printed: Exam P's readings leave them out.
+- **The formula sheet**, six pages in each: the formula boxes of the book's own concepts in syllabus order (`bookFormulas`, the app's
+  sheet in `formula-sheet.md`), each with its concept's page and the main ones shaded. Its type is as large as an even number of pages holds.
+- **Check marks on the front cover and the box** say what is inside: `included` in the script, read off the book being built, so a
+  cover never ticks what its book lacks.
 - **Before the index**: a page of BA II Plus keys in Exam FM's book, the standard normal table in the others. The keys are the
   vault's own (`Keystrokes/`), eight examples named in `CALCULATOR_EXAMPLES`, and CI runs them on the simulator.
 - The contents, index and calculator pages are set smaller until they fit, and the build says when one still doesn't.
@@ -61,7 +70,8 @@ The font is Source Sans 3 (SIL Open Font License), which may be embedded in a bo
 
 ### What each printer charges for this book
 
-Read off each printer's own calculator on 2026-12-27: 162 letter pages, 60 lb uncoated, black coil, colour cover
+Read off each printer's own calculator on 2026-12-27 for Exam P at 162 pages, before the distributions and formula sheet were added (it is 170
+now, which at Lulu works out to about US$16.50 in blue and $13.50 in black): letter, 60 lb uncoated, black coil, colour cover
 (gloss laminated at Sure Print and Newprint). A copy, in Canadian dollars, before tax and shipping. US prices at 1.4339, the
 Bank of Canada's rate for 2026-12-24.
 
@@ -90,7 +100,7 @@ Bank of Canada's rate for 2026-12-24.
 ## The size: US Letter
 
 Lulu is the printer (the maintainer's choice, 2026-12-27). It charges the same a page for letter, A4, 7 × 10 and Crown
-Quarto, so a smaller page costs more because the book runs longer. Exam P typeset at each size:
+Quarto, so a smaller page costs more because the book runs longer. Exam P typeset at each size, before those pages were added:
 
 | Size | Pages | Lulu, colour (US$) | |
 |---|---|---|---|
@@ -106,27 +116,27 @@ the page counts it quoted (about US$0.056 a page):
 
 | Exam | Pages | Print (US$) | Concepts ready |
 |---|---|---|---|
-| P | 162 | 16.05 | 72 of 72 |
-| FM | 196 | 17.96 | 90 of 90 |
-| FAM | 222 | 19.43 | 21 of 86 |
-| SRM | 100 | 12.56 | 0 of 41 |
-| PA | 74 | 11.10 | 1 of 27 |
-| ALTAM | 156 | 15.71 | 15 of 64 |
-| ASTAM | 146 | 15.15 | 6 of 58 |
-| MAS-I | 388 | 28.76 | 22 of 178 |
-| MAS-II | 236 | 20.21 | 2 of 102 |
-| 5 | 362 | 27.29 | 8 of 143 |
-| 6C | 348 | 26.51 | 22 of 159 |
-| 7 | 116 | 13.46 | 4 of 43 |
+| P | 170 | 16.50 | 72 of 72 |
+| FM | 202 | 18.30 | 90 of 90 |
+| FAM | 228 | 19.76 | 21 of 86 |
+| SRM | 104 | 12.79 | 0 of 41 |
+| PA | 76 | 11.21 | 1 of 27 |
+| ALTAM | 162 | 16.05 | 15 of 64 |
+| ASTAM | 150 | 15.38 | 6 of 58 |
+| MAS-I | 402 | 29.54 | 22 of 178 |
+| MAS-II | 242 | 20.55 | 2 of 102 |
+| 5 | 368 | 27.63 | 8 of 143 |
+| 6C | 350 | 26.62 | 22 of 159 |
+| 7 | 120 | 13.69 | 4 of 43 |
 
 *Ready* is fact checked with no finding open. Still to fix in the typesetter: DISC-IA stops the build (*CGL Coverage A
-Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, the contents and index of Exams 5 and 6C run off their one page, and a few tables are wider than
+Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, the contents and index of Exams 5, 6C and MAS-I run off their one page (and one part's opening page in 6C), and a few tables are wider than
 their column (the build names them).
 
 ## Box sets
 
 The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is the
-**Preliminary Actuarial Exam Starter Pack**, P and FM: US$34.01 of printing in a box about 1.5 in wide. The box is black like the
+**Preliminary Actuarial Exam Starter Pack**, P and FM: about US$34.80 of printing in a box about 1.5 in wide. The box is black like the
 covers, with both tiles, both covers' pictures and a space for the barcode; its artwork is 9.25 × 11.25 × 1.5 in until a box
 maker's template replaces it (`--panel`). At $76 (15% off two $39 books, plus $10 for the box) it leaves about
 $31 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
@@ -144,8 +154,8 @@ At **$39**, a proposal (printed ASM and ACTEX manuals start at $189 with their d
 
 | Where | Colour | Black | What it takes |
 |---|---|---|---|
-| Lulu Bookstore (80% after print cost) | about $18.36 | about $20.65 | A listing. No code |
-| Our own checkout, Lulu ships | about $20.77 | about $23.63 | Stripe checkout, Lulu's API, support and tax |
+| Lulu Bookstore (80% after print cost) | about $18.00 | about $20.40 | A listing. No code |
+| Our own checkout, Lulu ships | about $20.32 | about $23.32 | Stripe checkout, Lulu's API, support and tax |
 
 The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The buyer pays shipping in both.
 
@@ -153,7 +163,7 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
 2. **Lulu Bookstore, January 2027**, before registration closes on February 2 for the March 1 to 12 sitting. Linked from
    the Store, Exam P's study guide and its formula sheet, and one email. Those links are the first test of demand.
 3. **April 6 is the next deadline**, for the May 7 to 18 sitting. Judge it after that one: at 50 sold, build our own
-   checkout, which earns about $2.40 more a copy but, more usefully, knows the buyer and can include Pro.
+   checkout, which earns about $2.30 more a copy but, more usefully, knows the buyer and can include Pro.
 4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is listed beside Exam P, and the first box is the Starter Pack.
 
 ## Before the first sale
@@ -166,5 +176,5 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
 - **Tax, if sold from Canada.** Registration for GST/HST is required past $30,000 of sales in four quarters. CRA's
   [GI-065](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-065/point-sale-rebate-on-books.html)
   lists "exam preparatory books" as qualifying for the book rebate and "notebooks" and books "designed primarily for writing on"
-  as not, which is why the cover doesn't say notebook. Confirm with an accountant.
+  as not, which is why the cover doesn't say notebook. *Workbook* makes this worth asking an accountant before the first sale.
 - **`docs/store.md` says nothing is sold here.** Linking to Lulu keeps that true; our own checkout changes it.

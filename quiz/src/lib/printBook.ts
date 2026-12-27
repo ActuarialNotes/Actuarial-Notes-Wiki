@@ -1,4 +1,4 @@
-// The printed study guide (docs/study-guide-book.md): which concepts are in an
+// The printed workbook (docs/study-guide-book.md): which concepts are in an
 // exam's book, in what order, and what of each page is printed. Nothing is
 // authored here and no sentence is rewritten: a spread is its concept page,
 // less what can't be printed or sold.
@@ -9,6 +9,7 @@
 import { keyCaps, parseKeystrokes, type KeyCap } from './calculator/keySequence'
 import { parseExamPage } from './examPage'
 import { splitFormulaBoxes } from './formulaBoxes'
+import { conceptFormulas, pickSheet, type SheetObjective } from './formulaSheet'
 import { isSyllabusConcept } from './syllabusChapters'
 import { normalizeVaultMath } from './vaultMath'
 
@@ -110,6 +111,24 @@ export function buildBook(examMarkdown: string, read: (concept: string) => strin
     if (concepts.length) book.parts.push({ name: o.name, weight: o.weight, concepts })
   }
   return book
+}
+
+/**
+ * The book's formula sheet: every formula box of its concepts as they are
+ * printed, so nothing is on the sheet that isn't in the book, a repeated
+ * formula once (lib/formulaSheet.ts, the app's own sheet).
+ */
+export function bookFormulas(book: Pick<Book, 'parts'>): SheetObjective[] {
+  const objectives = book.parts.map(p => ({
+    name: p.name,
+    weight: p.weight,
+    concepts: p.concepts.map(c => ({
+      name: c.name,
+      checked: true,
+      formulas: conceptFormulas(c.markdown).map(f => ({ ...f, section: f.section.replace(/\[([^\]]+)\]\(<[^>]*>\)/g, '$1') })),
+    })),
+  }))
+  return pickSheet({ objectives }, 'all', 'all', () => 'new')
 }
 
 /** P(Z ≤ z) for z ≥ 0 to well past four places (Marsaglia's series), for the normal table. */

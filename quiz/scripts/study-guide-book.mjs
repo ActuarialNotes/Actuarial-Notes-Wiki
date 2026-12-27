@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Typeset an exam's printed study guide: a coil-bound US Letter book, one
+// Typeset an exam's printed workbook: a coil-bound US Letter book, one
 // concept to a spread (more for the longest), ruled notes along the foot of every page
 // (docs/study-guide-book.md).
 //
@@ -19,6 +19,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 import { toHtml } from 'hast-util-to-html'
+import katex from 'katex'
 import QRCode from 'qrcode'
 import rehypeKatex from 'rehype-katex'
 import remarkGfm from 'remark-gfm'
@@ -43,6 +44,7 @@ async function appModules() {
   const out = await build({
     stdin: {
       contents: `export * from './src/lib/printBook'
+        export { bookDistributions } from './src/lib/printDistributions'
         export { remarkDisplayFormulaBoxes } from './src/lib/displayMath'
         export { examAccentVivid } from './src/lib/examColors'
         export { examMonogram } from './src/lib/examLogo'
@@ -56,7 +58,7 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
 const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
 const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
@@ -79,6 +81,8 @@ const el = (tagName, className, children, properties = {}) =>
 const fontUrl = f => pathToFileURL(path.join(ROOT, 'node_modules/@fontsource/source-sans-3/files', `source-sans-3-latin-${f}.woff2`)).href
 const FACES = [['400-normal', 400, 'normal'], ['400-italic', 400, 'italic'], ['600-normal', 600, 'normal'], ['700-normal', 700, 'normal']]
 const fontCss = FACES.map(([f, w, s]) => `@font-face{font-family:Book;font-weight:${w};font-style:${s};src:url(${fontUrl(f)})}`).join('')
+  // The plots' Greek letters.
+  + `@font-face{font-family:Book;font-weight:600;src:url(${fontUrl('600-normal').replace('-latin-', '-greek-')});unicode-range:U+0370-03FF}`
 
 /** A figure as inline art in the book's font: an <img> can't see the page's fonts. */
 function figure(file) {
@@ -177,12 +181,32 @@ const readKeys = name => readFileSync(path.join(VAULT, 'Keystrokes', `${name}.md
 const keyRow = (caps, shows) => `<span class="keys">${caps.map(c => (c.isNumber ? `<b>${esc(c.label)}</b>` : `<kbd>${esc(c.label)}</kbd>`)).join('')}${shows ? `<em>${esc(shows)}</em>` : ''}</span>`
 const calculator = calculatorExamples(shortCode, readKeys)
 const reference = calculator.length
-  ? page => page('left plain calc', `<h1>Calculator keys</h1><p>For the BA II Plus. Set it up first, and again after any reset: one payment a year, and every decimal shown.</p>
+  ? page => page('left plain calc', `<h1 data-ref="reference">Calculator keys</h1><p>For the BA II Plus. Set it up first, and again after any reset: one payment a year, and every decimal shown.</p>
      <p class="setup">${keyRow(keyCaps('ba', CALCULATOR_SETUP))}</p>
      <div class="examples">${calculator.map(e => `<div class="ex"><h2><span>${esc(e.concept)}</span><i data-page="${concepts.findIndex(c => c.name === e.concept)}"></i></h2>${html(e.question)}
        ${e.steps.map(s => `<div class="step"><small>${esc(s.label)}</small>${keyRow(s.caps, s.shows)}</div>`).join('')}</div>`).join('')}</div>`)
-  : page => page('left plain', `<h1>Standard normal table</h1><p style="padding-bottom:8pt">Each entry is the probability that a standard normal random variable is at most <i>z</i>. For a negative <i>z</i>, take 1 minus the entry for its positive.</p>
+  : page => page('left plain', `<h1 data-ref="reference">Standard normal table</h1><p style="padding-bottom:8pt">Each entry is the probability that a standard normal random variable is at most <i>z</i>. For a negative <i>z</i>, take 1 minus the entry for its positive.</p>
      <table class="ztable"><tr><th>z</th>${Array.from({ length: 10 }, (_, c) => `<th>.0${c}</th>`).join('')}</tr>${z}</table>`)
+
+const page = (cls, inner, extra = '') => `<section class="page ${cls}">${inner}${extra}<div class="foot"></div></section>`
+
+// ── The reference pages: distributions, then the formula sheet ──
+const tex = t => katex.renderToString(t, { throwOnError: false, strict: false })
+const conceptAt = name => concepts.findIndex(c => c.name === name)
+const distributions = bookDistributions(book, INK)
+const distributionPages = ['discrete', 'continuous'].map((kind, i) => {
+  const rows = distributions.filter(d => d.kind === kind)
+  return rows.length ? page(`${i ? 'right' : 'left'} plain dists`, `<h1${i ? '' : ' data-ref="dist"'}>${kind === 'discrete' ? 'Discrete' : 'Continuous'} distributions</h1>${rows.map(d => `<div class="drow">${d.svg}<div>
+    <h2><span>${esc(d.concept)}</span><i data-page="${conceptAt(d.concept)}"></i></h2>${html(d.opening)}<div class="fs">${[d.formulas[0], d.support, ...d.formulas.slice(1)].map(f => `<span>${tex(f.replace(/\\dbinom/g, '\\binom'))}</span>`).join('')}</div></div></div>`).join('')}`) : ''
+})
+if (distributions.length && distributionPages.includes('')) throw new Error('The distributions fill one page of their spread')
+const sheet = bookFormulas(book)
+const formulaCount = sheet.reduce((n, o) => n + o.concepts.reduce((m, c) => m + c.formulas.length, 0), 0)
+const inline = md => html(md).replace(/^<p>|<\/p>$/g, '')
+/** One run of blocks, flowed into as many pages of three columns as it takes (`layout`). */
+const formulaBlocks = sheet.map(o => `<h2>${esc(o.name)}</h2>${o.concepts.map(c => `<h3><span>${esc(c.name)}</span><i data-page="${conceptAt(c.name)}"></i></h3>${c.formulas.map((f, i) =>
+  `<div class="f${f.main ? ' main' : ''}">${f.section && f.section !== c.formulas[i - 1]?.section ? `<small>${inline(f.section)}</small>` : ''}${tex(`\\displaystyle ${f.tex}`)}</div>`).join('')}`).join('')}`).join('')
+const formulaPage = page('left sheet', '<header><h1 data-ref="formulas">Formula sheet</h1><div class="where">Main formulas are shaded.<br>The number is the concept\'s page.</div></header><div class="three"><div></div><div></div><div></div></div>')
 
 const css = `${fontCss}
 @page{size:8.5in 11in;margin:0}
@@ -239,10 +263,18 @@ table{border-collapse:collapse;width:100%;font-size:8.8pt}th,td{border-bottom:.6
 .keys{display:inline-flex;flex-wrap:wrap;gap:2.5pt;align-items:center}
 kbd{font:600 7.4pt/1 Book;border:.8pt solid ${INK};border-radius:2.5pt;padding:2.4pt 3.4pt;background:${TINT};white-space:nowrap}.keys b{font-size:9.4pt;font-weight:600}
 .step em{font-style:normal;font-weight:700;margin-left:3pt}.step em::before{content:"= ";font-weight:400}
+.dists h1{margin-bottom:.1in}.drow{flex:1;min-height:0;display:grid;grid-template-columns:2.15in 1fr;gap:.25in;align-items:center;border-top:.6pt solid ${RULE};font-size:9.4pt;line-height:1.3}
+.dists.plain{padding-top:.5in;padding-bottom:.55in}.dists h1{font-size:24pt}
+.dist{width:100%;display:block}.dist text{font:600 7.6px Book}
+.drow h2{display:flex;padding-bottom:2pt}.drow h2 span{flex:1}.drow h2 i,.sheet h3 i{font-style:normal;color:#000;font-size:9pt}
+.fs{display:flex;flex-wrap:wrap;gap:5pt 15pt;align-items:center;padding-top:5pt}.fs .katex{font-size:1.22em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .2in;margin-top:.1in;flex:1;min-height:0}
+.sheet .three,#flow{font-size:calc(var(--k,1)*8.4pt);line-height:1.2}#flow{position:absolute;top:0;left:0;visibility:hidden}
+.sheet h2,#flow h2{font-size:calc(var(--k,1)*11pt);padding:5pt 0 1pt;border-bottom:1.2pt solid ${INK}}.sheet h3,#flow h3{display:flex;margin:0;padding:5pt 0 2pt;font-size:calc(var(--k,1)*8.8pt);font-weight:700}h3 span{flex:1;padding-right:6pt}
+.f{padding:2pt 4pt;overflow:hidden}.f.main{background:${TINT}}.f small{display:block;font-size:calc(var(--k,1)*7.4pt);line-height:1.15;padding:1pt 0 2pt}.f .katex{font-size:1.02em;white-space:nowrap}.f small .katex{font-size:1em}
 .ztable td,.ztable th{text-align:right;padding:1.7pt 5pt;font-size:8.6pt}
 `
 
-const page = (cls, inner, extra = '') => `<section class="page ${cls}">${inner}${extra}<div class="foot"></div></section>`
 const notes = '<div class="notes"><div class="bar"><b>Notes</b><span class="key"></span></div><div class="lines"></div></div>'
 const where = i => `${esc(bookName)}<br>${esc(book.parts[i].name)}`
 const spread = (c, n) => ['left', 'right'].map(side => page(`${side} concept`,
@@ -250,12 +282,15 @@ const spread = (c, n) => ['left', 'right'].map(side => page(`${side} concept`,
    <div class="cols"><div class="col"></div><div class="col"></div></div>${notes}`,
   side === 'right' ? `<div class="qr"><div>Practice<br>online</div>${c.qr}</div>` : '').replace('<section', `<section data-n="${n}"`)).join('')
 const tocLines = i => concepts.map((c, n) => (c.part === i ? `<div><i></i><span>${esc(c.name)}</span><b data-page="${n}"></b></div>` : '')).join('')
+const referenceName = calculator.length ? 'Calculator keys' : 'Standard normal table'
 const toc = book.parts.map((p, i) => `<h2>${esc(p.name)}</h2>${tocLines(i)}`).join('')
+  + `<h2>Reference</h2>${[distributions.length && ['Probability distributions', 'dist'], ['Formula sheet', 'formulas'], [referenceName, 'reference'], ['Index', 'index']]
+    .filter(Boolean).map(([name, ref]) => `<div><span>${name}</span><b data-at="${ref}"></b></div>`).join('')}`
 
-const title = `<div style="flex:1"><h1 style="font-size:56pt;margin:0">${esc(bookName)}</h1><p style="font-size:22pt;line-height:1.2;margin-top:.12in">${esc(subject)}<br>Study guide with room for notes</p></div>
+const title = `<div style="flex:1"><h1 style="font-size:56pt;margin:0">${esc(bookName)}</h1><p style="font-size:22pt;line-height:1.2;margin-top:.12in">${esc(subject)}<br>Workbook</p></div>
   <p style="display:flex;align-items:center;gap:.12in;font-size:13pt;font-weight:600"><span class="logo" style="width:.42in">${logo}</span>Actuarial Notes</p>`
 const colophon = `<div style="margin-top:auto;max-width:5.4in;display:grid;gap:9pt">
-  <p><b>${esc(bookName)}: ${esc(subject)}. Study guide.</b><br>${esc(EDITION)} edition. Copyright © Actuarial Notes and contributors.</p>
+  <p><b>${esc(bookName)}: ${esc(subject)}. Workbook.</b><br>${esc(EDITION)} edition. Copyright © Actuarial Notes and contributors.</p>
   <p>The text and figures of this book are licensed under Creative Commons Attribution-ShareAlike 4.0 (creativecommons.org/licenses/by-sa/4.0). The Actuarial Notes name and logo are not.</p>
   <p>Actuarial Notes is independent. This book is not published, endorsed or approved by the ${body === 'SOA' ? 'Society of Actuaries' : body === 'CAS' ? 'Casualty Actuarial Society' : 'Canadian Institute of Actuaries'}. Exam names are used only to say which exam the book is for.</p>
   <p>Syllabi change. Check the current one with the examining body before you sit.</p>
@@ -267,13 +302,13 @@ const index = [...concepts.keys()].sort((a, b) => concepts[a].name.replace(/^The
 const pages = page('right plain blank', title) + page('left blank', colophon)
   + page('right plain', `<h1>Contents</h1><div class="toc">${toc}</div>`)
   + book.parts.map((p, i) => opener(p, i) + concepts.map((c, n) => (c.part === i ? spread(c, n) : '')).join('')).join('')
-  + reference(page)
-  + page('right plain', `<h1>Index</h1><div class="toc">${index.map(n => `<div><span>${esc(concepts[n].name)}</span><b data-page="${n}"></b></div>`).join('')}</div>`)
+  + distributionPages.join('') + formulaPage + reference(page)
+  + page('right plain', `<h1 data-ref="index">Index</h1><div class="toc">${index.map(n => `<div><span>${esc(concepts[n].name)}</span><b data-page="${n}"></b></div>`).join('')}</div>`)
   + page('left', `<header><h1 style="font-size:14pt">Notes</h1></header>${notes.replace('<b>Notes</b>', '')}`)
 
-const doc = `<!doctype html><meta charset="utf-8"><title>${bookName} study guide</title>
+const doc = `<!doctype html><meta charset="utf-8"><title>${bookName} workbook</title>
 <link rel="stylesheet" href="${pathToFileURL(path.join(path.dirname(require.resolve('katex')), 'katex.min.css')).href}"><style>${css}</style>
-${pages}<div id="measure" class="col" style="position:absolute;top:0;left:0;visibility:hidden"></div>`
+${pages}<div id="measure" class="col" style="position:absolute;top:0;left:0;visibility:hidden"></div><div id="flow">${formulaBlocks}</div>`
 
 /** In the page: flow each concept into its spread's four columns at the least height that holds it. */
 function layout({ sources, maxHeight }) {
@@ -368,6 +403,57 @@ function layout({ sources, maxHeight }) {
     report[n] = { name: source.name, height: H, over: H > maxHeight, wide, tight: tight === true, pages: pages.length }
   }
   sources.forEach((source, n) => place(source, n, false))
+  // The formula sheet: three columns a page, an even number of pages so what follows keeps its side.
+  const flow = document.getElementById('flow')
+  let sheetPage = document.querySelector('.page.sheet')
+  const colWidth = sheetPage.querySelector('.three>div').clientWidth
+  flow.style.width = `${colWidth}px`
+  const items = [...flow.children]
+  const room = sheetPage.querySelector('.three').clientHeight
+  let tall = [], small = 0
+  /** Set the type at k times its size, a formula too wide for its column smaller. */
+  const set = k => {
+    document.documentElement.style.setProperty('--k', k)
+    const maths = [...flow.querySelectorAll('.f>.katex')]
+    for (const m of maths) m.style.fontSize = ''
+    const widths = maths.map(m => m.getBoundingClientRect().width)
+    maths.forEach((m, i) => { if (widths[i] > colWidth - 12) m.style.fontSize = `${1.02 * (colWidth - 12) / widths[i]}em` })
+    small = maths.filter(m => parseFloat(getComputedStyle(m).fontSize) < 7.3).length
+    tall = items.map(b => b.getBoundingClientRect().height)
+  }
+  /** Fill columns no taller than H; the column each item is in. */
+  const fill = H => {
+    let c = 0, used = 0
+    const at = []
+    for (let i = 0; i < items.length;) {
+      let j = i
+      while (/^H[23]$/.test(items[j].tagName)) j++ // a heading stays with its first formula
+      const h = tall.slice(i, j + 1).reduce((a, b) => a + b, 0)
+      if (used && used + h > H) { c++; used = 0 }
+      for (; i <= j; i++) at.push(c)
+      used += h
+    }
+    return at
+  }
+  set(1)
+  let sheetPages = Math.ceil((fill(room).at(-1) + 1) / 3)
+  sheetPages += sheetPages % 2
+  // The largest type those pages hold.
+  for (let k = 1.24; k > 1; k -= .04) { set(k); if (fill(room).at(-1) < sheetPages * 3) break; set(1) }
+  let H = room
+  while (fill(H - 6).at(-1) < sheetPages * 3 && H > 200) H -= 6 // level columns on the pages it takes
+  const columns = [...sheetPage.querySelectorAll('.three>div')]
+  for (let n = 1; n < sheetPages; n++) {
+    const next = sheetPage.cloneNode(true)
+    next.classList.replace(...(n % 2 ? ['left', 'right'] : ['right', 'left']))
+    next.querySelector('[data-ref]')?.removeAttribute('data-ref')
+    next.querySelectorAll('.three>div').forEach(d => d.replaceChildren())
+    sheetPage.after(next)
+    sheetPage = next
+    columns.push(...next.querySelectorAll('.three>div'))
+  }
+  fill(H).forEach((c, i) => columns[c].append(items[i]))
+  flow.remove()
   const all = [...document.querySelectorAll('.page')]
   const pageOf = []
   all.forEach((p, i) => {
@@ -405,8 +491,20 @@ function layout({ sources, maxHeight }) {
     if (!fits()) short.push(list.closest('.page').querySelector('h1').textContent)
   }
   for (const b of document.querySelectorAll('[data-page]')) b.textContent = pageOf[b.dataset.page]
-  return { short, report, pages: all.length, errors: document.querySelectorAll('.katex-error').length }
+  const refs = {}
+  for (const h of document.querySelectorAll('[data-ref]')) refs[h.dataset.ref] = all.indexOf(h.closest('.page')) + 1
+  for (const b of document.querySelectorAll('[data-at]')) b.textContent = refs[b.dataset.at]
+  for (const p of document.querySelectorAll('.dists')) {
+    if (p.scrollHeight > p.clientHeight + 1 || [...p.querySelectorAll('.drow')].some(d => d.scrollHeight > d.clientHeight + 1 || d.scrollWidth > d.clientWidth + 1)) short.push(p.querySelector('h1').textContent)
+  }
+  return { short, refs, small, report, pages: all.length, errors: document.querySelectorAll('.katex-error').length }
 }
+
+/** What the covers tick, and the box: only what is in this book. */
+const included = [`${count} concepts`, `${(book.parts.flatMap(p => p.concepts).map(c => c.markdown).join('\n').match(/^> \[!example\]/gm) ?? []).length} worked examples`,
+  'Formula sheet', ...(distributions.length ? ['Probability distributions'] : []), referenceName, 'Ruled notes on every spread']
+/** The app's checkmark (components/CheckMark.tsx): a filled disc and its tick, white so it reads on black. */
+const CHECK = fill => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${fill}"/><path d="M6.6 12.4L10.3 16.1L17.4 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 await mkdir(OUT, { recursive: true })
 const { chromium } = await import('@playwright/test')
@@ -418,7 +516,7 @@ try {
     const file = path.join(OUT, 'interior.html')
     await writeFile(file, doc)
     await tab.goto(pathToFileURL(file).href)
-    await tab.evaluate(() => Promise.all(['400 10px Book', '600 10px Book', '700 10px Book', 'italic 10px Book', ...[...document.fonts].map(f => `${f.style} ${f.weight} 10px "${f.family.replace(/"/g, '')}"`)].map(f => document.fonts.load(f))))
+    await tab.evaluate(() => Promise.all(['400 10px Book', '600 10px Book', '700 10px Book', 'italic 10px Book', ...[...document.fonts].map(f => `${f.style} ${f.weight} 10px "${f.family.replace(/"/g, '')}"`)].map(f => document.fonts.load(f, 'aθ'))))
     // 11in less the margins, the header and at least 1.6in of notes.
     const MAX = Math.round((11 - 1 - 0.55 - 0.23 - 1.6) * 96)
     const result = await tab.evaluate(layout, { sources: concepts.map(({ name, html }) => ({ name, html })), maxHeight: MAX })
@@ -439,17 +537,20 @@ try {
   }).join('') + '<circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-width="3"/>'
   const cover = inner => `<!doctype html><meta charset="utf-8"><style>${fontCss}@page{size:8.75in 11.25in;margin:0}*{box-sizing:border-box}
     body{margin:0;width:8.75in;height:11.25in;background:#000;color:#fff;font:15pt/1.4 Book,sans-serif;padding:.85in .85in .8in 1.1in;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;overflow:hidden}
-    h1{font-size:92pt;line-height:.95;margin:0;letter-spacing:-.03em}p{margin:0}.name{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600}.name svg{width:.5in}.name path{fill:#fff}</style>${inner}`
+    h1{font-size:92pt;line-height:.95;margin:0;letter-spacing:-.03em}p{margin:0}.name{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600}.name svg{width:.5in}.name path{fill:#fff}
+    .ticks{display:grid;grid-template-columns:1fr 1fr;gap:.13in .3in;font-size:15pt;line-height:1.2;font-weight:600;margin-bottom:.42in}.ticks div{display:flex;gap:.12in;align-items:center}.ticks svg{width:.27in;flex:none}</style>${inner}`
+  const ticks = included.map(t => `<div>${CHECK(ACCENT)}<span>${esc(t)}</span></div>`).join('')
   const name = `<div class="name">${logo}Actuarial Notes</div>`
   // The exam's logo tile, as the app draws it (components/ExamLogo.tsx).
   const mark = examMonogram(shortCode)
   const tile = `<div style="position:absolute;top:.75in;right:.75in;width:1.05in;height:1.05in;border-radius:.25in;background:${ACCENT};display:grid;place-content:center;text-align:center;font-size:${(1.05 * mark.fontScale * 1.1).toFixed(3)}in;font-weight:700;line-height:1">${mark.lines.map(l => `<span>${esc(l)}</span>`).join('')}</div>`
   const drawn = COVER_ART[shortCode] && readFileSync(path.join(VAULT, 'Media/Figures', `${COVER_ART[shortCode]}.svg`), 'utf8')
     .replace(/@media \(prefers-color-scheme: dark\) \{\s*:root \{([^}]*)\}\s*\}/, 'svg.art{$1}').replace('<svg ', '<svg class="art" ')
-  const art = drawn || (shortCode === 'P' ? `<svg viewBox="0 0 400 400" style="width:5.3in;margin:auto">${disc}</svg>` : '<div style="flex:1"></div>')
-  const front = cover(`${tile}<h1 style="max-width:5in;white-space:nowrap">${esc(bookName)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in;max-width:6.3in">${esc(subject)}</p>
+  const art = drawn || (shortCode === 'P' ? `<svg viewBox="0 0 400 400" style="width:4.5in;margin:auto">${disc}</svg>` : '<div style="flex:1"></div>')
+  const front = cover(`${tile}<h1 style="max-width:5in;white-space:nowrap">${esc(bookName)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in;max-width:6.3in">${esc(subject)}<br><b>Workbook</b></p>
     ${art}
-    <p style="font-size:19pt;font-weight:600;line-height:1.25;margin-bottom:.4in">Study guide with room for notes<br><span style="font-weight:400">${esc(EDITION)} edition</span></p>${name}`)
+    <div class="ticks">${ticks}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between">${name}<span>${esc(EDITION)} edition</span></div>`)
   /** In the page: a long name in smaller type, and the figure without its words or frame. */
   const fitCover = () => {
     const h1 = document.querySelector('h1'), svg = document.querySelector('svg.art')
@@ -473,8 +574,10 @@ try {
     svg.style.cssText = 'width:5.9in;height:4.7in;margin:auto 0'
   }
   const back = cover(`<p style="font-size:34pt;font-weight:700;line-height:1.1;max-width:6in">Every concept on the syllabus, with room to write.</p>
-    <div style="margin-top:.5in;display:grid;gap:.2in;max-width:5.6in;font-size:16pt"><p>${count} concepts in syllabus order, each with its definition, formulas and worked examples.</p>
-    <p>Ruled notes on every spread.</p><p>Scan the code on any concept to practice it online.</p><p>Lies flat on your desk.</p></div>
+    <div style="margin-top:.5in;display:grid;gap:.2in;max-width:5.6in;font-size:16pt"><p>Concepts in syllabus order, each with its definition, formulas and worked examples.</p>
+    <p>${distributions.length ? `${distributions.length} distributions on two facing pages, each with a plot, its mean and its variance.` : 'BA II Plus keys for loans, bonds, annuities and net present value.'}</p>
+    <p>A formula sheet in syllabus order, with the page each formula is taught on.</p>
+    <p>Scan the code on any concept to practice it online.</p><p>Lies flat on your desk.</p></div>
     <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end"><div>${name}<p style="font-size:10pt;margin-top:.2in;max-width:3.6in">Independent of the examining bodies, and not endorsed by them. Text and figures CC BY-SA 4.0.</p></div>
     <div style="width:2in;height:1.2in;background:#fff"></div></div>`)
   for (const [file, content] of [['cover-front', front], ['cover-back', back]]) {
@@ -485,15 +588,16 @@ try {
     await tab.evaluate(() => document.fonts.ready)
     await tab.evaluate(fitCover)
     // The cover's picture on its own, for a box that holds the book (study-guide-box.mjs).
-    if (file === 'cover-front') await writeFile(path.join(OUT, 'cover-art.svg'), await tab.evaluate(() => [...document.querySelectorAll('svg')].find(s => !s.closest('.name'))?.outerHTML ?? ''))
+    if (file === 'cover-front') await writeFile(path.join(OUT, 'cover-art.svg'), await tab.evaluate(() => [...document.querySelectorAll('svg')].find(s => !s.closest('.name, .ticks'))?.outerHTML ?? ''))
     await tab.pdf({ path: path.join(OUT, `${file}.pdf`), preferCSSPageSize: true, printBackground: true })
   }
   if (result) {
-    await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, name: bookName, subject, code: shortCode, accent: ACCENT, edition: EDITION, concepts: count, ...result }, null, 1))
+    await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, name: bookName, subject, code: shortCode, accent: ACCENT, edition: EDITION, concepts: count, included, formulas: formulaCount, ...result }, null, 1))
     const over = result.report.filter(r => r.over)
     const wide = result.report.filter(r => r.wide)
     console.log(`${result.pages} pages, ${count} concepts → ${path.relative(process.cwd(), OUT) || OUT}`)
     if (result.short.length) { console.error(`Runs off its page: ${result.short.join(', ')}`); process.exitCode = 1 }
+    if (result.small) console.log(`${result.small} formulas on the sheet are set under 5.5pt`)
     if (over.length) console.log(`Under 1.6in of notes: ${over.map(r => r.name).join(', ')}`)
     if (wide.length) console.log(`Wider than its column: ${wide.map(r => r.name).join(', ')}`)
     if (result.errors) { console.error(`${result.errors} formulas didn't typeset`); process.exitCode = 1 }

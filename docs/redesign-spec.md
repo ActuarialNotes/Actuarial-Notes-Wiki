@@ -431,8 +431,9 @@ parsers are untouched.
   This replaces the paragraph of underlined links, and the weight bar under each objective
   row that read as progress.
 - An opened objective ends in the page's filled button, **Practice** (the objective's name is on the card above it, and too long to fit beside it on a phone).
-- Rows at the foot: Readings (the Source Material shelf), Exam format, What you should know
-  first.
+- **About the exam** (Exam format on some pages) is a folded row between the buttons and the
+  objectives (moved up from the foot 2026-12-26).
+- Rows at the foot: Readings (the Source Material shelf), What you should know first.
 
 The title is no longer a menu. Its rows move: Start Quiz to the Practice button, Today's
 Study Plan to Today, Fact Check to a "more" button if the page keeps one.

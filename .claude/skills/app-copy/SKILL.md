@@ -95,6 +95,8 @@ One thing, one name. Use these exactly.
 | The overview's button | **Continue in Workspace** (the step, by its name); **Read the brief** on a new attempt | Resume, Next step, Go to Workspace |
 | How an attempt is worked, as a tag | **Rehearsal**, **Practice**; **Window closed** once a rehearsal's deadline has passed | Timed, Untimed, Expired |
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
+| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
@@ -215,6 +217,14 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-27 · Workflows, Phase 2 of the redesign · *Not yet reviewed.* The list: "Uses Age-to-Age
+  Factors and Development to Ultimate", "21 figures to fill in", "2 steps need a value". An open
+  step: "Origin and Latest from **Age-to-Age Factors**", **See the table**, "and 8 more rows",
+  **Learn the method**, **Note** ("What this step is for."), **Delete step**. Past four changes, "You
+  changed 8 of the values this step takes from others." **Still to do**, with "1 missing, 3 default
+  numbers". The title's menu gains **Remove every step** ("Removed every step", with Undo). Add a
+  step says "In this workflow already" (was "On the board already").
+  → An input says **from** and the step's name; *linked* is off the screen.
 - 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
   calculations, one after another. A calculation that can use the result of the step before it fills
   that input in for you." A concept goes on a step: "Added Duration to Interest Converter", or, with

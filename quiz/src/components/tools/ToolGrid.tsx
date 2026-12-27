@@ -32,7 +32,7 @@ import {
 } from '@/lib/toolColumns'
 import { lastRun } from '@/lib/toolRuns'
 import { columnNumbers, formulaLine } from '@/lib/toolTemplate'
-import { fromMode, labelledTriangle, parseClipboardBlock, pastedTriangle, toMode, withoutHeader, type TriangleMode } from '@/lib/toolDraft'
+import { fromMode, parseClipboardBlock, pasteRows, pasteTriangle, pastedTriangle, toMode, withoutHeader, type TriangleMode } from '@/lib/toolDraft'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { cn } from '@/lib/utils'
 import { PICK } from '@/components/ui/ink'
@@ -45,9 +45,6 @@ export interface DraftTriangle {
   ages: unknown[]
   values: unknown[][]
 }
-
-/** A cell another step fills: drawn on the primary colour, which is what a link is. */
-const LINKED_CELL = PICK
 
 /** A cell that can be typed into: a well, so it never reads as a printed answer. */
 const cellInput =
@@ -65,7 +62,6 @@ export function EditableTable({
   onChange,
   toolId,
   onFillFrom,
-  linked = false,
   numbered = false,
   headerNote,
 }: {
@@ -73,8 +69,6 @@ export function EditableTable({
   rows: DraftRow[]
   result?: ResultTable
   onChange: (rows: DraftRow[]) => void
-  /** Filled by another step (a workflow's links): the input cells are drawn on the primary colour. */
-  linked?: boolean
   /** The tool the grid belongs to: what its assumption columns can be filled from (§6.6). */
   toolId?: string
   /** Open a source tool's card to fill a column from its result. */
@@ -110,17 +104,7 @@ export function EditableTable({
     const block = parseClipboardBlock(e.clipboardData.getData('text/plain'))
     if (!block) return
     e.preventDefault()
-    const next = rows.map(row => ({ ...row }))
-    block.forEach((cells, dr) => {
-      const at = r + dr
-      if (at >= field.maxRows) return
-      while (next.length <= at) next.push(blankRow())
-      cells.forEach((cell, dc) => {
-        const col = field.columns[c + dc]
-        if (col) next[at][col.key] = cell
-      })
-    })
-    onChange(next)
+    onChange(pasteRows(field, rows, r, c, block))
   }
 
   const blankRow = () => Object.fromEntries(field.columns.map(col => [col.key, ''])) as DraftRow
@@ -234,7 +218,6 @@ export function EditableTable({
                       number={c.kind === 'number'}
                       noKeyboard={coarse && c.kind === 'number'}
                       selected={shownCell?.r === r && shownCell.key === c.key}
-                      linked={linked}
                       onChange={v => setCell(r, c.key, v)}
                       onPaste={paste(r, ci)}
                       onKeyDown={onKey(r, ci, c.key)}
@@ -354,7 +337,6 @@ function GridCell({
   number,
   noKeyboard,
   selected,
-  linked = false,
   onChange,
   onPaste,
   onKeyDown,
@@ -372,7 +354,6 @@ function GridCell({
   number: boolean
   noKeyboard: boolean
   selected: boolean
-  linked?: boolean
   onChange: (v: unknown) => void
   onPaste: (e: ClipboardEvent<HTMLInputElement>) => void
   onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void
@@ -413,7 +394,7 @@ function GridCell({
         }
         onBlur?.()
       }}
-      className={cn(cellInput, className, number && 'text-right', linked && LINKED_CELL, selected && 'bg-ground text-foreground ring-2 ring-ring')}
+      className={cn(cellInput, className, number && 'text-right', selected && 'bg-ground text-foreground ring-2 ring-ring')}
     />
   )
 }
@@ -676,13 +657,11 @@ export function ResultTableView({ table, fold = false }: {
 export function TriangleGrid({
   value,
   onChange,
-  linked = false,
   title,
   onModeChange,
 }: {
   value: DraftTriangle
   onChange: (t: DraftTriangle) => void
-  linked?: boolean
   /** The triangle's name, on the line its cumulative ↔ incremental switch sits on. */
   title?: ReactNode
   /** Told when the switch moves, so the triangle's name can say which it now shows. */
@@ -724,30 +703,8 @@ export function TriangleGrid({
     const block = parseClipboardBlock(e.clipboardData.getData('text/plain'))
     if (!block) return
     e.preventDefault()
-    // A block laid out with its origins and ages replaces the whole triangle,
-    // wherever it lands; values alone fill from the cell they land on.
-    if (labelledTriangle(block)) {
-      pasteAll(block)
-      return
-    }
-    const next = display.map(row => [...row])
-    const origins = [...value.origins]
-    const ages = [...value.ages]
-    block.forEach((cells, dr) => {
-      const at = r + dr
-      while (next.length <= at) {
-        next.push([])
-        origins.push(String(Number(origins[origins.length - 1]) + 1 || origins.length + 1))
-      }
-      cells.forEach((cell, dc) => {
-        const col = c + dc
-        while (ages.length <= col) ages.push((Number(ages[ages.length - 1]) || 0) + 12)
-        while (next[at].length <= col) next[at].push('')
-        next[at][col] = cell
-      })
-    })
-    const w = ages.length
-    emit({ origins, ages }, next.map(row => [...row, ...Array(Math.max(0, w - row.length)).fill('')]))
+    const t = pasteTriangle({ ...value, values: display }, r, c, block)
+    if (t) emit({ origins: t.origins, ages: t.ages }, t.values)
   }
 
   const switchMode = (m: TriangleMode) => {
@@ -840,7 +797,6 @@ export function TriangleGrid({
                       number
                       noKeyboard={false}
                       selected={false}
-                      linked={linked}
                       onChange={v => setCell(r, c, v)}
                       onPaste={paste(r, c)}
                       onKeyDown={onKey(r, c)}

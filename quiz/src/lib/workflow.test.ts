@@ -12,7 +12,8 @@ import {
   attach,
   autoFill,
   canNest,
-  carriedTile,
+  changedFrom,
+  cardInput,
   detach,
   documentStep,
   evaluateWorkflow,
@@ -21,6 +22,7 @@ import {
   headline,
   kindLabel,
   lastSteps,
+  leadTile,
   linkTable,
   newWorkflow,
   nextStepId,
@@ -28,7 +30,9 @@ import {
   pipedValues,
   removeStep,
   resolverFor,
+  restsOnDefault,
   runOrder,
+  stepChanges,
   stepEdits,
   stepName,
   stepOwnInput,
@@ -36,6 +40,7 @@ import {
   stepTable,
   stillToDo,
   tableMap,
+  toDoLabel,
   unlink,
   updateStep,
   upstream,
@@ -200,16 +205,6 @@ describe('running a workflow', () => {
     expect(kept.map(r => r.expected)).toEqual([600, 600, 9, 9])
   })
 
-  it('finds the upstream figure a link carries', () => {
-    const runs = evaluateWorkflow(chain(FIT, FACTOR))
-    const fit = runs.get('n1')!.result!
-    const factor = runs.get('n2')!
-    const i = carriedTile(fit, factor.input!, factor.piped[0].fields)
-    expect(fit.tiles[i].value).toBeCloseTo(factor.input!.trend as number, 12)
-    const dev = evaluateWorkflow(chain(A2A, DTU))
-    expect(carriedTile(dev.get('n1')!.result!, dev.get('n2')!.input!, ['factors'])).toBe(-1)
-  })
-
   it('keeps only what the reader moved off its default', () => {
     const spec = toolById('finance.bond_price')!
     const run = evaluateWorkflow(apart('finance.bond_price')).get('n1')!.result!
@@ -272,6 +267,91 @@ describe('where each input stands', () => {
         expect(field.kind, `${t.id} ${todo.step} ${todo.input}`).not.toBe('choice')
       }
     }
+  })
+})
+
+describe('what the list says', () => {
+  it('greys a result that rests on a default, and every result built on it', () => {
+    const wf = chain(FIT, FACTOR)
+    const runs = evaluateWorkflow(wf)
+    expect(restsOnDefault(wf, stillToDo(wf, runs))).toEqual(new Set(['n1', 'n2']))
+    // Nothing to do on the second step itself: it is still grey, for the first.
+    const first = stillToDo(wf, runs).filter(t => t.step === 'n1')
+    expect(restsOnDefault(wf, first)).toEqual(new Set(['n1', 'n2']))
+    expect(restsOnDefault(wf, stillToDo(wf, runs).filter(t => t.step === 'n2'))).toEqual(new Set(['n2']))
+    expect(restsOnDefault(wf, [])).toEqual(new Set())
+  })
+
+  it('names what is still to do as the step does, inside a sub-workflow too', () => {
+    const wf = chain(BF)
+    const runs = evaluateWorkflow(wf)
+    expect(stillToDo(wf, runs).map(t => toDoLabel(wf, runs, t))).toContain('Expected')
+    const host = addStep(empty(), { kind: 'workflow', ref: `${TEMPLATE_PREFIX}rate-indication` }, 0, null, resolverFor([])).workflow
+    const resolve = resolverFor([])
+    const inner = evaluateWorkflow(host, resolve)
+    const labels = stillToDo(host, inner).map(t => toDoLabel(host, inner, t))
+    expect(labels.length).toBeGreaterThan(0)
+    for (const label of labels) expect(label).toMatch(/^[A-Z][^/]*: [^/]+$/)
+  })
+
+  it('leads a row with the figure the tool answers with', () => {
+    const wf = apart('ratemaking.expense_ratios')
+    expect(leadTile(evaluateWorkflow(wf).get('n1'))?.label).toBe('Total expense provision')
+    expect(leadTile(undefined)).toBeUndefined()
+  })
+
+  it('says what was typed over, and which cell it is', () => {
+    let wf = chain(A2A, DTU, CL)
+    const cl = toolById(CL)!
+    const was = evaluateWorkflow(wf).get('n3')!
+    const rows = (was.input!.rows as TableRow[]).map((r, i) => (i === 2 ? { ...r, cdf: 1.8 } : r))
+    wf = updateStep(wf, 'n3', stepEdits(cl, at(wf, 'n3'), was, { ...was.input!, rows }), 1)
+    const { changes, cells } = stepChanges(cl, at(wf, 'n3'), evaluateWorkflow(wf).get('n3'), id => stepName(at(wf, id)))
+    expect(cells).toEqual(new Set(['rows.cdf.2']))
+    expect(changes).toHaveLength(1)
+    expect(changes[0].text).toMatch(/^You changed \S+’s CDF to 1\.8000\. Development to Ultimate has 1\.\d{4}\.$/)
+    // Past four they are counted, and taken back together.
+    const all = rows.map((r, i) => ({ ...r, cdf: 2 + i, latest: 5 }))
+    const many = updateStep(wf, 'n3', stepEdits(cl, at(wf, 'n3'), was, { ...was.input!, rows: all }), 2)
+    const counted = stepChanges(cl, at(many, 'n3'), evaluateWorkflow(many).get('n3'), () => 'x').changes
+    expect(counted).toHaveLength(1)
+    expect(counted[0].text).toBe('You changed 8 of the values this step takes from others.')
+    expect(counted[0].keys).toHaveLength(8)
+  })
+
+  it('reads a percent as a document writes it, not as a change', () => {
+    const spec = toolById(FACTOR)!
+    expect(changedFrom(spec, { trend: '5%' } as never, { trend: 0.05 })).toEqual({})
+    expect(changedFrom(spec, { trend: '5%' } as never, { trend: 0.06 })).toEqual({ trend: 0.06 })
+  })
+
+  it('doesn’t call a figure no step supplies a change to one', () => {
+    let wf = chain(A2A, DTU, BF)
+    const bf = toolById(BF)!
+    const run = evaluateWorkflow(wf).get('n3')!
+    const rows = (run.input!.rows as TableRow[]).map((r, i) => (i === 0 ? { ...r, expected: 1700 } : r))
+    wf = updateStep(wf, 'n3', stepEdits(bf, at(wf, 'n3'), run, { ...run.input!, rows }), 1)
+    const after = evaluateWorkflow(wf).get('n3')!
+    expect((after.input!.rows as TableRow[])[0].expected).toBe(1700)
+    expect(stepChanges(bf, at(wf, 'n3'), after, () => 'x')).toEqual({ changes: [], cells: new Set() })
+  })
+
+  it('counts an emptied cell as missing, and hands nothing on from it', () => {
+    let wf = chain(A2A, DTU, BF)
+    const bf = toolById(BF)!
+    const run = evaluateWorkflow(wf).get('n3')!
+    const rows = (run.input!.rows as TableRow[]).map((r, i) => (i === 0 ? { ...r, expected: '' } : r))
+    wf = updateStep(wf, 'n3', stepEdits(bf, at(wf, 'n3'), run, { ...run.input!, rows }), 1)
+    const runs = evaluateWorkflow(wf)
+    expect(runs.get('n3')!.result).toBeNull()
+    expect(stillToDo(wf, runs)).toContainEqual({ step: 'n3', input: 'rows.expected', status: 'missing' })
+  })
+
+  it('opens a card on a published figure as the figure, not the number it was read as', () => {
+    const run = { input: { fixed: 0.05 }, linked: {} } as unknown as StepRun
+    expect(cardInput({ input: { fixed: { assumption: 'set#row' } } } as never, run)).toEqual({ fixed: { assumption: 'set#row' } })
+    // One a link fills keeps the link's value.
+    expect(cardInput({ input: { fixed: { assumption: 'set#row' } } } as never, { ...run, linked: { fixed: 0.05 } } as StepRun)).toEqual({ fixed: 0.05 })
   })
 })
 

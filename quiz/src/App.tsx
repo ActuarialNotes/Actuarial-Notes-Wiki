@@ -111,8 +111,8 @@ const DesignBase = import.meta.env.DEV ? lazyRoute(() => import('@/pages/DesignB
 const { Component: Community, preload: loadCommunity } = lazyRoute(() => import('@/pages/Community'))
 // Community's moderator screen (docs/community-content-policy.md §2): its own chunk.
 const { Component: CommunityModerate } = lazyRoute(() => import('@/pages/CommunityModerate'))
-// Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
-// a board, opened from a library of the reader's workflows. Its own chunk.
+// Workflows (docs/workflows.md) — sources, data, tools and concepts as a
+// list of steps, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
 // Concept Craft (docs/concept-craft.md) — a topic's concepts on a board, and
 // how they connect. Lazy: its graph, its physics and the wiki bundle it reads
@@ -714,7 +714,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                     publishers and documents for approved accounts. */}
                 <Route path="/data-sources" element={<DataSourcesRoute />} />
                 <Route path="/data-sources/:id" element={<DataSourcesRoute />} />
-                {/* Workflows — a library, then one workflow's board. */}
+                {/* Workflows — a library, then one workflow's steps. */}
                 <Route path="/workflows" element={<WorkflowRoute />} />
                 <Route path="/workflows/:workflowId" element={<WorkflowRoute />} />
                 {/* Cowork was a mode of its own; its old addresses redirect. */}

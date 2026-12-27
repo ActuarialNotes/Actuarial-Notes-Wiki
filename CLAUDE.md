@@ -111,14 +111,14 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   in focus's deck or all of it, its deck in `components/flashcards/DeckPopup.tsx` and adding in
   `components/flashcards/AddCardsSheet.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
   `Store.tsx` — the Store, `/store`, lazy — `WorkflowBuilder.tsx` — Workflows: the library
-  at `/workflows` and a board at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
+  at `/workflows` and a workflow's steps at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
   Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Tools and Workflows as
   cards — wiki/*, `Battle.tsx` — Quiz Battle, `/battle`, lazy — `Craft.tsx` — Concept Craft,
   `/craft` (one board; `/craft/:topicId` adds that pack and redirects), lazy — `Project/` — the Projects tab and the PCPA project simulator, `DataSources/` — Data Sources, `/data-sources`: the catalogue of values, tables and documents, a publisher's page (the catalogue narrowed to it) and a table's page —
   and `Research/`, which is
   flag-gated)
 - `components/` — shared UI; `components/wiki/` (wiki UI), `components/ui/` (shadcn-style primitives),
-  `components/workflow/` (Workflows' board, + menu and panels),
+  `components/workflow/` (Workflows' list of steps, Add a step and the library),
   `components/battle/` (Quiz
   Battle's screens — `deck/` the Deck, its one look, and the few shared pieces beside it
   (`OnlineBattle.tsx` the online sessions, `BattleActionBar.tsx`'s round result and reactions,
@@ -843,9 +843,9 @@ before touching that area**:
 - `docs/workflows.md` — **Workflows** (`/workflows`, the third card of Apply, Preview — `lib/workflowsAccess.ts`; it was the Tools tab's *Workflow Builder*, then
   Cowork's, and `/tools/workflow`, `/cowork/workflows` and `/cowork/deliverables` redirect to it).
   It opens on a **library** (`components/workflow/WorkflowLibrary.tsx`, `lib/workflowLibrary.ts`):
-  New and the templates, then every workflow built as a card drawn from its board
+  New and the templates, then every workflow built as a card naming its first six steps
   (`workflowThumbnail`), renamed, duplicated or deleted from its ⋯ menu — no Save, every change is
-  kept; a board is `/workflows/:id`. A workflow is a **list of steps** (`version: 3`, since
+  kept; a workflow is `/workflows/:id`. A workflow is a **list of steps** (`version: 3`, since
   2026-12-27): data (a published table, a CSV, a document's table — `documentStep`), calculations and
   sub-workflows. A **concept**, or a document with no table, sits on a step (`attach`). **A link is held
   by the input it fills** (`step.links`, keyed `trend` or `rows.cdf`), always moves a value, and what a
@@ -853,13 +853,13 @@ before touching that area**:
   `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
   value can come from; a step added after another **fills itself in** (`autoFill`). Workflows saved in the
   old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
-  `workflowOld.test.ts`. **For one phase of the redesign the board is still drawn, from the steps**
-  (`boardOf` in `lib/workflowBoard.ts`): no card is moved and no line drawn or tapped; it shares Concept
-  Craft's camera (`lib/craftLayout.ts`) and map buttons (`components/craft/CraftControls.tsx`).
-  **Colour is a link**: with a step open, the fields a
-  link fills wear the primary colour on its embedded `ToolCard` (`linked`), the figure they came from
-  wears it on the upstream card (`carriedTile`), and one tinted line says "**Annual trend** linked to
-  **Trend Fit**". The **+** is a menu of pages (kind → area or exam → item). A tool step stores only
+  `workflowOld.test.ts`. The page is a **numbered list** in run order (`components/workflow/WorkflowSteps.tsx`,
+  since 2026-12-27; it was a board): a closed step says what it uses by name and its result under its own
+  label, and the open one (`WorkflowStepView.tsx`) is in its place in the list on a phone and beside it
+  from `lg`. A calculation is a `StepCard` (`components/tools/StepCard.tsx`), which knows nothing about
+  workflows: each number a field, "from **Trend Fit**" under one a link fills, its tables fitted to the
+  card's width. **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
+  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (kind → area or exam → item). A tool step stores only
   the fields moved off their defaults (`stepOwnInput`). A library
   workflow or a template goes in another as one **sub-workflow** step, taking values into the steps
   inside it and handing on its last ones' results (`lastSteps`, `headline`,
@@ -874,11 +874,11 @@ before touching that area**:
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, revised 2026-12-26; Phases 0 and 1 built, 2 to 5 not; start at its §0): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; Phases 0 to 2 built, 3 to 5 not; start at its §0): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Phase 2, the list on screen, is next; Formula is held) and three open questions (§2.1). Until a phase lands,
+  words to use, the new `Workflow` shape, the phases (Phase 3, connecting an input by hand, is next; Formula is held) and three open questions (§2.1). Until a phase lands,
   `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two
@@ -2913,9 +2913,9 @@ Publishers ──► Library ──► Workflow ──► Connect ──► Run 
 ```
 
 A reader follows the **entities** that publish (OSFI, FSRA, the CIA, Intact, Canadian
-Underwriter…), takes documents into a library, and lays them on a **workflow**'s board
+Underwriter…), takes documents into a library, and adds them to a **workflow**
 (`docs/workflows.md`) as **source** steps beside the data, calculations and concepts they feed.
-Workflows opens on the reader's **library** of workflows, each a card drawn from its board, with
+Workflows opens on the reader's **library** of workflows, each a card naming its steps, with
 New and the templates first. A document that publishes a table (`SourceResource.table` — FSRA's
 private passenger auto **loss trend benchmarks** first) brings it as the step's data, mapped
 onto a calculation's inputs the way an uploaded CSV's columns are, so a coverage's trend links

@@ -2,13 +2,11 @@
  * **The Workflows library** (`/workflows`, docs/workflows.md): what its grid
  * of cards shows. Every workflow the reader has built is in it — there is no
  * separate Save, since a workflow saves itself as it changes — newest edit
- * first, each card a small drawing of its board, its title, its size and when
+ * first, each card its steps by name, its title, its size and when
  * it was last changed. Pure and tested; `pages/WorkflowLibrary.tsx` draws it.
  */
 
-import { cellCentre, NODE } from './workflowGrid'
-import { boardOf, type CardKind } from './workflowBoard'
-import type { Workflow } from './workflow'
+import { runOrder, stepName, type Workflow } from './workflow'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
@@ -35,66 +33,16 @@ export function duplicateWorkflow(wf: Workflow, id: string, now: number): Workfl
   return { ...wf, id, title: `${wf.title} (copy)`, steps: wf.steps.map(s => ({ ...s })), updatedAt: now }
 }
 
-export interface ThumbnailCard {
-  id: string
-  kind: CardKind
-  x: number
-  y: number
-  w: number
-  h: number
-}
-
-export interface ThumbnailLine {
-  x1: number
-  y1: number
-  x2: number
-  y2: number
-}
-
-export interface Thumbnail {
-  width: number
-  height: number
-  cards: ThumbnailCard[]
-  lines: ThumbnailLine[]
-}
+/** How many of its steps a workflow's card names. */
+const THUMBNAIL_STEPS = 6
 
 /**
- * A workflow's board drawn small: each step a block where it sits, each
- * connection a line from one block's right edge to the next one's left, the
- * whole scaled (never up) and centred in a `width` × `height` box with `pad`
- * around it. Read off the board's own layout (`boardOf`), so the picture is the
- * board's shape and not a screenshot of it.
+ * A workflow's card, drawn as the list it opens on: its first six steps in run
+ * order, by name, and how many more there are.
  */
-export function workflowThumbnail(wf: Workflow, width = 240, height = 135, pad = 12): Thumbnail {
-  const board = boardOf(wf)
-  if (!board.cards.length) return { width, height, cards: [], lines: [] }
-  const centres = new Map(board.cards.map(n => [n.id, cellCentre(n)] as const))
-  const xs = [...centres.values()].map(p => p.x)
-  const ys = [...centres.values()].map(p => p.y)
-  const minX = Math.min(...xs) - NODE.w / 2
-  const maxX = Math.max(...xs) + NODE.w / 2
-  const minY = Math.min(...ys) - NODE.h / 2
-  const maxY = Math.max(...ys) + NODE.h / 2
-  const scale = Math.min(1, (width - 2 * pad) / (maxX - minX), (height - 2 * pad) / (maxY - minY))
-  const offX = (width - (maxX - minX) * scale) / 2
-  const offY = (height - (maxY - minY) * scale) / 2
-  const at = (p: { x: number; y: number }) => ({ x: offX + (p.x - minX) * scale, y: offY + (p.y - minY) * scale })
-  const w = NODE.w * scale
-  const h = NODE.h * scale
-  const round = (v: number) => Math.round(v * 10) / 10
-  const cards = board.cards.map(n => {
-    const c = at(centres.get(n.id)!)
-    return { id: n.id, kind: n.kind, x: round(c.x - w / 2), y: round(c.y - h / 2), w: round(w), h: round(h) }
-  })
-  const lines = board.lines.flatMap(e => {
-    const a = centres.get(e.from)
-    const b = centres.get(e.to)
-    if (!a || !b) return []
-    const from = at(a)
-    const to = at(b)
-    return [{ x1: round(from.x + w / 2), y1: round(from.y), x2: round(to.x - w / 2), y2: round(to.y) }]
-  })
-  return { width, height, cards, lines }
+export function workflowThumbnail(wf: Workflow): { names: string[]; more: number } {
+  const names = runOrder(wf).map(stepName)
+  return { names: names.slice(0, THUMBNAIL_STEPS), more: Math.max(0, names.length - THUMBNAIL_STEPS) }
 }
 
 const MINUTE = 60_000

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TEMPLATES, fromTemplate, newWorkflow, type Workflow } from './workflow'
-import { boardOf } from './workflowBoard'
+import { TEMPLATES, fromTemplate, newWorkflow, runOrder, stepName, type Workflow } from './workflow'
 import { duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, workflowThumbnail } from './workflowLibrary'
 
 const T0 = Date.UTC(2026, 10, 14, 12)
@@ -29,7 +28,7 @@ describe('libraryWorkflows', () => {
 })
 
 describe('duplicateWorkflow', () => {
-  it('copies the board under a new id and title, leaving the original alone', () => {
+  it('copies the workflow under a new id and title, leaving the original alone', () => {
     const original = wf('a', 1, 'Reserve review')
     const copy = duplicateWorkflow(original, 'b', 9)
     expect(copy.id).toBe('b')
@@ -42,29 +41,20 @@ describe('duplicateWorkflow', () => {
 })
 
 describe('workflowThumbnail', () => {
-  it('draws nothing for an empty workflow', () => {
-    expect(workflowThumbnail(newWorkflow('e', 0))).toEqual({ width: 240, height: 135, cards: [], lines: [] })
+  it('names nothing for an empty workflow', () => {
+    expect(workflowThumbnail(newWorkflow('e', 0))).toEqual({ names: [], more: 0 })
   })
 
-  it('fits every step inside the box, one card and one line for each on the board', () => {
-    for (const t of TEMPLATES) {
-      const w = fromTemplate(t, t.id, 0)
-      const thumb = workflowThumbnail(w, 240, 135, 12)
-      expect(thumb.cards).toHaveLength(boardOf(w).cards.length)
-      expect(thumb.lines).toHaveLength(boardOf(w).lines.length)
-      for (const c of thumb.cards) {
-        expect(c.x).toBeGreaterThanOrEqual(11.9)
-        expect(c.y).toBeGreaterThanOrEqual(11.9)
-        expect(c.x + c.w).toBeLessThanOrEqual(228.1)
-        expect(c.y + c.h).toBeLessThanOrEqual(123.1)
-      }
-    }
+  it('names the steps in the order they run', () => {
+    const review = fromTemplate(TEMPLATES.find(t => t.id === 'reserve-review')!, 'r', 0)
+    expect(workflowThumbnail(review)).toEqual({ names: runOrder(review).map(stepName), more: 0 })
   })
 
-  it('never scales a small board up, and centres it', () => {
-    const one = { ...newWorkflow('one', 0), steps: [{ id: 'n1', kind: 'tool' as const, ref: 'finance.annuity' }] }
-    const [card] = workflowThumbnail(one, 400, 300, 0).cards
-    expect(card).toMatchObject({ w: 192, h: 96, x: 104, y: 102 })
+  it('names six, and counts the rest', () => {
+    const many = { ...newWorkflow('many', 0), steps: Array.from({ length: 9 }, (_, i) => ({ id: `n${i}`, kind: 'tool' as const, ref: 'finance.annuity' })) }
+    const thumb = workflowThumbnail(many)
+    expect(thumb.names).toHaveLength(6)
+    expect(thumb.more).toBe(3)
   })
 })
 

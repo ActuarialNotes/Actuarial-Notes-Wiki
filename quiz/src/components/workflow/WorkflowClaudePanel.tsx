@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ClipboardCopy, Copy, X } from 'lucide-react'
+import { ClipboardCopy, Copy } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { connectorUrl } from '@/lib/aiConnector'
 import type { StepRun, Workflow } from '@/lib/workflow'
 import { describeWorkflow, type SourceLookup } from '@/lib/workflowBrief'
 import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
-import { cn } from '@/lib/utils'
-import type { PanelLayout } from './WorkflowPanels'
+import { Popup } from '@/components/ui/Popup'
+import { PopupHead, textArea } from './WorkflowPanels'
 import { playSound } from '@/lib/soundEngine'
 
 /** A source step's document, from the catalogue, with its publisher's name. */
@@ -27,13 +27,11 @@ const lookupSource: SourceLookup = ref => {
 export function WorkflowClaudePanel({
   workflow,
   runs,
-  layout,
   onGoal,
   onClose,
 }: {
   workflow: Workflow
   runs: Map<string, StepRun>
-  layout: PanelLayout
   onGoal: (goal: string) => void
   onClose: () => void
 }) {
@@ -51,34 +49,10 @@ export function WorkflowClaudePanel({
     } catch { /* no clipboard: the brief is on screen below to select */ }
   }
 
-  const textArea =
-    'w-full resize-y rounded-[14px] border-[1.5px] border-foreground bg-ground px-3.5 py-2.5 text-[15px] text-foreground placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-
   return (
-    <aside
-      aria-label="Run in Claude or ChatGPT"
-      className={cn(
-        'flex flex-col border-[1.5px] border-foreground bg-ground text-foreground',
-        layout === 'drawer' ? 'craft-drawer-in h-full w-[26rem] max-w-[calc(100vw-1.5rem)] rounded-[22px]' : 'craft-sheet-in max-h-[80dvh] w-full rounded-t-[22px] border-b-0',
-      )}
-      data-testid="workflow-claude-panel"
-    >
-      <div className="flex items-start gap-2 px-4 pb-2 pt-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-semibold text-foreground">Run in Claude or ChatGPT</p>
-          <h2 className="truncate text-[22px] font-bold leading-snug">{workflow.title}</h2>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="-mr-1 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <X className="h-5 w-5" />
-        </button>
-      </div>
-
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 [scrollbar-width:thin]">
+    <Popup onClose={onClose} label="Run in Claude or ChatGPT">
+      <div className="space-y-4" data-testid="workflow-claude-panel">
+        <PopupHead title="Run in Claude or ChatGPT" onClose={onClose} />
         <label className="block space-y-1.5">
           <span className="block text-[15px] font-bold text-foreground">Goal</span>
           <textarea
@@ -141,7 +115,7 @@ export function WorkflowClaudePanel({
           </details>
         )}
       </div>
-    </aside>
+    </Popup>
   )
 }
 

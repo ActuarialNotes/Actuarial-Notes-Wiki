@@ -1,6 +1,6 @@
 /**
  * **The reader's own data, as a CSV** (docs/workflows.md) — a file
- * uploaded onto a workflow's board, and the mapping that connects its
+ * uploaded into a workflow, and the mapping that connects its
  * columns to a calculation's inputs.
  *
  * A CSV step holds the table as it was read (`parseCsv`: the header row, then
@@ -58,10 +58,10 @@ function delimiterOf(text: string): string {
  * Read a CSV: quoted cells (with `""` for a quote and line breaks inside),
  * CRLF or LF, a comma, semicolon or tab between cells, a byte-order mark
  * dropped. The first row is the header. Blank rows are skipped, short rows
- * padded, and a file too large for the board says so rather than being cut.
+ * padded, and a file too large says so rather than being cut.
  */
 export function parseCsv(text: string, name = 'data.csv'): CsvParse {
-  if (text.length > CSV_LIMITS.bytes) return { ok: false, error: `That file is ${Math.round(text.length / 1000)} KB; a board holds CSVs up to ${CSV_LIMITS.bytes / 1000} KB.` }
+  if (text.length > CSV_LIMITS.bytes) return { ok: false, error: `That file is ${Math.round(text.length / 1000)} KB; a workflow takes CSVs up to ${CSV_LIMITS.bytes / 1000} KB.` }
   const src = text.replace(/^\uFEFF/, '')
   const delim = delimiterOf(src)
   const records: string[][] = []
@@ -99,8 +99,8 @@ export function parseCsv(text: string, name = 'data.csv'): CsvParse {
   const rows = records.map(r => r.map(c => c.trim())).filter(r => r.some(c => c !== ''))
   if (rows.length < 2) return { ok: false, error: 'A CSV needs a header row and at least one row of data.' }
   const [header, ...body] = rows
-  if (header.length > CSV_LIMITS.columns) return { ok: false, error: `That file has ${header.length} columns; a board holds up to ${CSV_LIMITS.columns}.` }
-  if (body.length > CSV_LIMITS.rows) return { ok: false, error: `That file has ${body.length} rows; a board holds up to ${CSV_LIMITS.rows}.` }
+  if (header.length > CSV_LIMITS.columns) return { ok: false, error: `That file has ${header.length} columns; a workflow takes up to ${CSV_LIMITS.columns}.` }
+  if (body.length > CSV_LIMITS.rows) return { ok: false, error: `That file has ${body.length} rows; a workflow takes up to ${CSV_LIMITS.rows}.` }
   const width = Math.max(header.length, ...body.map(r => r.length))
   const columns = Array.from({ length: width }, (_, j) => header[j] || `Column ${j + 1}`)
   return {

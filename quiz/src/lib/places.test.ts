@@ -80,7 +80,7 @@ describe('showsPlaceBar', () => {
     expect(showsPlaceBar('/wiki/question/cas7-2018s-q13')).toBe(true)
   })
 
-  it('is off a project being worked and a workflow\'s board', () => {
+  it('is off a project being worked and a workflow\'s steps', () => {
     for (const path of ['/project/pcpa/p-1', '/project/brief/collision', '/workflows/w-1', '/apply/team/care-w27/flood']) {
       expect(showsPlaceBar(path)).toBe(false)
     }

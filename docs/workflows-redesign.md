@@ -32,11 +32,14 @@ picking a number by hand are held. Where this file and the prototype differ, thi
 
 **Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Links and The library).
 **Phase 1 is built** (2026-12-27): the steps-and-links model, the one registry of sources, and old
-workflows read into it, with the board still drawn from it. Phases 2 to 5 are not.
+workflows read into it.
+**Phase 2 is built** (2026-12-27): the numbered list, the step's card, the marks, Still to do, the
+wide screen and the library's cards. The board is deleted. Phases 3 to 5 are not; until Phase 3 an
+input is connected only by adding a step after the one that supplies it, or from a table's own step.
 
 ## 1. What changes, in one page
 
-Today a workflow is a free board of cards joined by lines. A board has five kinds of step and
+Before this build a workflow was a free board of cards joined by lines. A board has five kinds of step and
 four kinds of line, and only one kind of line moves numbers. Two of the three templates draw
 lines that carry nothing, a partly linked step looks finished, and on a phone the step's sheet
 covers the board.
@@ -289,7 +292,7 @@ A tool in the engine, so it runs on the card, in a workflow and through the conn
 Wide screens (`lg` and up): the list on the left at a fixed width, the open step beside it.
 Same components; no second layout to learn.
 
-Removed when the last phase lands: `WorkflowBoard.tsx`, `lib/workflowGrid.ts` and its test,
+Removed with Phases 1 and 2: `WorkflowBoard.tsx`, `lib/workflowGrid.ts` and its test,
 `kindTint.ts`, the workflow's use of `lib/craftLayout.ts` and `CraftControls` (Concept Craft
 keeps both), `edgeKind` / `edgeLabel` / `handoffFor` / `connect` / `link` / `disconnect` /
 `connectReason` / `carriedTile` / `landingCell` / `moveStep`, and the `.craft-floor` use on the

@@ -66,7 +66,7 @@ export function isSessionRoute(pathname: string): boolean {
  * arrow), Upgrade (a back arrow, and Get Pro at its foot), a past quiz's results, a concept being read and a tool being used (their
  * foot is Practice this), a resource being read (its foot is Read PDF or Get a
  * copy), the flashcards and the search (sheets over
- * Practice), a project being worked and a workflow's board.
+ * Practice), a project being worked and a workflow's steps.
  */
 export function showsPlaceBar(pathname: string): boolean {
   if (isSessionRoute(pathname)) return false
@@ -123,7 +123,7 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname === '/store' || pathname === '/store/gems') return true
   // Community: a back arrow to You, its title and the reader's city.
   if (isUnder(pathname, '/community')) return true
-  // Tools, Workflows and Data Sources: a search bar or a board's header.
+  // Tools, Workflows and Data Sources: a search bar or a workflow's header.
   if (isUnder(pathname, '/tools') || isUnder(pathname, '/workflows') || isUnder(pathname, '/data-sources')) return true
   // You's three screens: a cross or a back arrow. Upgrade, over them: a back arrow.
   if (isYouRoute(pathname) || pathname === '/upgrade') return true

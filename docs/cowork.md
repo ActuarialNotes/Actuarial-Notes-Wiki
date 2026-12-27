@@ -51,7 +51,7 @@ seed data and its stores are localStorage, so there is no server data behind it 
 /data-sources/<publisher>   the catalogue, narrowed to one publisher
 /data-sources/<table>       one table — a Data Sources tool's page (ToolPage, pages/Tools.tsx)
 /workflows                  the Workflows library            (Preview)
-/workflows/<id>             one workflow's board             (Preview)
+/workflows/<id>             one workflow's steps             (Preview)
 ```
 
 The addresses are `lib/dataSources.ts`; a table slug, a publisher id and a section the page
@@ -310,9 +310,9 @@ quiz/src/components/FloatingSearchBar.tsx  the shared search-bar chrome (with th
 quiz/src/components/SearchHighlight.tsx    the shared marked-match run
 quiz/src/components/cowork/           EntityLogo, LibraryPill, CoworkTopBar (the page's search bar)
 quiz/src/components/datasources/      an open item's detail (CatalogueDetail)
-quiz/src/components/workflow/         the board, the + menu, a step's panels
+quiz/src/components/workflow/         the list of steps, Add a step, an open step
 quiz/src/pages/DataSources/           the catalogue, a publisher's head, routing
-quiz/src/pages/WorkflowBuilder.tsx    Workflows: the library (/workflows) and a board (/workflows/:id)
+quiz/src/pages/WorkflowBuilder.tsx    Workflows: the library (/workflows) and a workflow (/workflows/:id)
 quiz/e2e/data-sources.spec.ts         the sidebar, the catalogue and the old links' redirects
 quiz/e2e/workflow.spec.ts             Workflows, including a source's table linked into a tool
 ```

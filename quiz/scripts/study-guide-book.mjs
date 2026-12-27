@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Typeset an exam's printed study guide: a coil-bound US Letter book, one
-// concept to a spread (two for the longest), ruled notes along the foot of every page
+// concept to a spread (more for the longest), ruled notes along the foot of every page
 // (docs/study-guide-book.md).
 //
-//   npm run book -- [--exam "Exam P-1 (SOA)"] [--out <folder>] [--draft] [--mono]
+//   npm run book -- [--exam "Exam P-1 (SOA)"] [--out <folder>] [--draft] [--mono] [--covers]
 //
 // Writes interior.pdf (single pages at trim size), cover-front.pdf,
 // cover-back.pdf (with bleed) and book.json (the page count and where each
 // concept is). It stops if a concept isn't fact checked: a printed page can't
 // be corrected. --draft builds anyway. The pages carry the exam's own accent
 // colour (lib/examColors.ts); --mono prints them in black, which is cheaper.
+// --covers makes the two covers alone.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
@@ -44,6 +45,7 @@ async function appModules() {
       contents: `export * from './src/lib/printBook'
         export { remarkDisplayFormulaBoxes } from './src/lib/displayMath'
         export { examAccentVivid } from './src/lib/examColors'
+        export { examMonogram } from './src/lib/examLogo'
         export { wikiExamIdToProgressKey } from './src/lib/wikiParser'
         export { toSlug } from './src/lib/wikiRoutes'
         export { SITE_ORIGIN } from './src/lib/seoHead'`,
@@ -54,9 +56,17 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, standardNormalCdf, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, standardNormalCdf, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
-const ACCENT = examAccentVivid(wikiExamIdToProgressKey(EXAM.match(/^Exam (.+?) \(/)?.[1] ?? '')) ?? '#000'
+const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
+const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
+/** The picture on each exam's cover: one of its own concepts' figures. Exam P has a disc drawn for it. */
+const COVER_ART = {
+  FM: 'Amortization', FAM: 'Survival_Model', SRM: 'Decision_Tree', PA: 'Clustering', ALTAM: 'Joint_Life', ASTAM: 'Aggregate_Loss_Model',
+  'MAS-I': 'Poisson_Process', 'MAS-II': 'Dendrogram', '5': 'Development_Triangle', '6C': 'Insurance_Regulation', '6U': 'Solvency',
+  '7': 'Berquist-Sherman_Method', '8': 'Experience_Rating', '9': 'Concentration_Risk', PCPA: 'Random_Forest',
+  'DISC-DA': 'Neural_Network', 'DISC-RM': 'Reinsurance', 'DISC-IA': 'Risk_Transfer',
+}
 const INK = flag('mono') ? '#000' : ACCENT
 const TINT = flag('mono') ? '#f1f1f1' : `color-mix(in srgb, ${ACCENT} 8%, #fff)`
 const RULE = flag('mono') ? '#aaa' : `color-mix(in srgb, ${ACCENT} 38%, #fff)`
@@ -143,8 +153,11 @@ if (held.length && !flag('draft')) {
   console.error(`Not printed. Fix these, or pass --draft:\n  ${held.join('\n  ')}`)
   process.exit(1)
 }
-const [, code, body] = EXAM.match(/^Exam (.+) \((\w+)\)$/)
-const shortCode = code.replace(/-1$/, '')
+if (held.length) console.log(`Draft: ${held.length} of its concepts aren't ready to print`)
+const [, code, body] = EXAM.match(/^(?:Exam )?(.+) \((\w+)\)$/)
+const shortCode = code.replace(/^(P|FM)-\d$/, '$1')
+// A course (DISC-DA) isn't called an exam.
+const bookName = EXAM.startsWith('Exam ') ? `Exam ${shortCode}` : shortCode
 const subject = examMarkdown.match(/data-current="[^|"]*\|([^"]+)"/)?.[1] ?? ''
 const conceptUrl = name => `${SITE_ORIGIN}/wiki/concept/${toSlug(name)}?utm_source=book-${shortCode.toLowerCase()}`
 const logo = await readFile(path.join(ROOT, 'public/actuarialnotes-logo.svg'), 'utf8')
@@ -210,7 +223,7 @@ table{border-collapse:collapse;width:100%;font-size:8.8pt}th,td{border-bottom:.6
 
 const page = (cls, inner, extra = '') => `<section class="page ${cls}">${inner}${extra}<div class="foot"></div></section>`
 const notes = '<div class="notes"><div class="bar"><b>Notes</b><span class="key"></span></div><div class="lines"></div></div>'
-const where = i => `Exam ${esc(shortCode)}<br>${esc(book.parts[i].name)}`
+const where = i => `${esc(bookName)}<br>${esc(book.parts[i].name)}`
 const spread = (c, n) => ['left', 'right'].map(side => page(`${side} concept`,
   `<header><h1>${esc(c.name)}</h1><div class="where">${where(c.part)}</div></header>
    <div class="cols"><div class="col"></div><div class="col"></div></div>${notes}`,
@@ -218,10 +231,10 @@ const spread = (c, n) => ['left', 'right'].map(side => page(`${side} concept`,
 const tocLines = i => concepts.map((c, n) => (c.part === i ? `<div><i></i><span>${esc(c.name)}</span><b data-page="${n}"></b></div>` : '')).join('')
 const toc = book.parts.map((p, i) => `<h2>${esc(p.name)}</h2>${tocLines(i)}`).join('')
 
-const title = `<div style="flex:1"><h1 style="font-size:56pt;margin:0">Exam ${esc(shortCode)}</h1><p style="font-size:22pt;line-height:1.2;margin-top:.12in">${esc(subject)}<br>Study guide with room for notes</p></div>
+const title = `<div style="flex:1"><h1 style="font-size:56pt;margin:0">${esc(bookName)}</h1><p style="font-size:22pt;line-height:1.2;margin-top:.12in">${esc(subject)}<br>Study guide with room for notes</p></div>
   <p style="display:flex;align-items:center;gap:.12in;font-size:13pt;font-weight:600"><span class="logo" style="width:.42in">${logo}</span>Actuarial Notes</p>`
 const colophon = `<div style="margin-top:auto;max-width:5.4in;display:grid;gap:9pt">
-  <p><b>Exam ${esc(shortCode)}: ${esc(subject)}. Study guide.</b><br>${esc(EDITION)} edition. Copyright © Actuarial Notes and contributors.</p>
+  <p><b>${esc(bookName)}: ${esc(subject)}. Study guide.</b><br>${esc(EDITION)} edition. Copyright © Actuarial Notes and contributors.</p>
   <p>The text and figures of this book are licensed under Creative Commons Attribution-ShareAlike 4.0 (creativecommons.org/licenses/by-sa/4.0). The Actuarial Notes name and logo are not.</p>
   <p>Actuarial Notes is independent. This book is not published, endorsed or approved by the ${body === 'SOA' ? 'Society of Actuaries' : body === 'CAS' ? 'Casualty Actuarial Society' : 'Canadian Institute of Actuaries'}. Exam names are used only to say which exam the book is for.</p>
   <p>Syllabi change. Check the current one with the examining body before you sit.</p>
@@ -238,7 +251,7 @@ const pages = page('right plain blank', title) + page('left blank', colophon)
   + page('right plain', `<h1>Index</h1><div class="toc">${index.map(n => `<div><span>${esc(concepts[n].name)}</span><b data-page="${n}"></b></div>`).join('')}</div>`)
   + page('left', `<header><h1 style="font-size:14pt">Notes</h1></header>${notes.replace('<b>Notes</b>', '')}`)
 
-const doc = `<!doctype html><meta charset="utf-8"><title>Exam ${shortCode} study guide</title>
+const doc = `<!doctype html><meta charset="utf-8"><title>${bookName} study guide</title>
 <link rel="stylesheet" href="${pathToFileURL(path.join(path.dirname(require.resolve('katex')), 'katex.min.css')).href}"><style>${css}</style>
 ${pages}<div id="measure" class="col" style="position:absolute;top:0;left:0;visibility:hidden"></div>`
 
@@ -310,18 +323,22 @@ function layout({ sources, maxHeight }) {
       while (!cols && H < 1000) cols = flow(H += 4, columns)
       return { H, cols }
     }
-    // Four columns at full size; else in slightly smaller type; else a second spread.
+    // Four columns at full size; else in slightly smaller type; else as many more spreads as it takes.
     let { H, cols } = least(4)
     if (H > maxHeight && !tight) return place(source, n, true)
     if (H > maxHeight && tight !== 'long') return place(source, n, 'long')
     const pages = [...document.querySelectorAll(`.page[data-n="${n}"]`)]
     if (tight === 'long') {
-      ;({ H, cols } = least(8))
-      const more = pages.map(p => p.cloneNode(true))
-      more[0].classList.add('more')
-      pages[1].querySelector('.qr').remove()
-      pages[1].after(...more)
-      pages.push(...more)
+      let spreads = 2
+      while ((({ H, cols } = least(4 * spreads)), !cols || H > maxHeight) && spreads < 6) spreads++
+      if (!cols) throw new Error(`${source.name} doesn't fit six spreads`)
+      const more = Array.from({ length: spreads - 1 }, () => pages.map(p => p.cloneNode(true)))
+      for (const m of more) {
+        m[0].classList.add('more')
+        pages.at(-1).querySelector('.qr').remove()
+        pages.at(-1).after(...m)
+        pages.push(...m)
+      }
     }
     const slots = pages.flatMap(p => [...p.querySelectorAll('.col')])
     cols.forEach((list, c) => list.forEach(i => slots[c].append(blocks[i])))
@@ -369,15 +386,19 @@ const launch = existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt
 const browser = await chromium.launch(launch)
 try {
   const tab = await browser.newPage({ viewport: { width: 816, height: 1056 } })
-  const file = path.join(OUT, 'interior.html')
-  await writeFile(file, doc)
-  await tab.goto(pathToFileURL(file).href)
-  await tab.evaluate(() => Promise.all(['400 10px Book', '600 10px Book', '700 10px Book', 'italic 10px Book', ...[...document.fonts].map(f => `${f.style} ${f.weight} 10px "${f.family.replace(/"/g, '')}"`)].map(f => document.fonts.load(f))))
-  // 11in less the margins, the header and at least 1.6in of notes.
-  const MAX = Math.round((11 - 1 - 0.55 - 0.23 - 1.6) * 96)
-  const result = await tab.evaluate(layout, { sources: concepts.map(({ name, html }) => ({ name, html })), maxHeight: MAX })
-  await tab.evaluate(() => Promise.all([...document.images].map(i => i.decode())))
-  await tab.pdf({ path: path.join(OUT, 'interior.pdf'), preferCSSPageSize: true, printBackground: true })
+  const typeset = async () => {
+    const file = path.join(OUT, 'interior.html')
+    await writeFile(file, doc)
+    await tab.goto(pathToFileURL(file).href)
+    await tab.evaluate(() => Promise.all(['400 10px Book', '600 10px Book', '700 10px Book', 'italic 10px Book', ...[...document.fonts].map(f => `${f.style} ${f.weight} 10px "${f.family.replace(/"/g, '')}"`)].map(f => document.fonts.load(f))))
+    // 11in less the margins, the header and at least 1.6in of notes.
+    const MAX = Math.round((11 - 1 - 0.55 - 0.23 - 1.6) * 96)
+    const result = await tab.evaluate(layout, { sources: concepts.map(({ name, html }) => ({ name, html })), maxHeight: MAX })
+    await tab.evaluate(() => Promise.all([...document.images].map(i => i.decode())))
+    await tab.pdf({ path: path.join(OUT, 'interior.pdf'), preferCSSPageSize: true, printBackground: true })
+    return result
+  }
+  const result = flag('covers') ? null : await typeset()
 
   // ── The two covers, with 0.125in of bleed ──
   const disc = Array.from({ length: 12 }, (_, i) => {
@@ -393,10 +414,36 @@ try {
     h1{font-size:92pt;line-height:.95;margin:0;letter-spacing:-.03em}p{margin:0}.name{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600}.name svg{width:.5in}.name path{fill:#fff}</style>${inner}`
   const name = `<div class="name">${logo}Actuarial Notes</div>`
   // The exam's logo tile, as the app draws it (components/ExamLogo.tsx).
-  const tile = `<div style="position:absolute;top:.75in;right:.75in;width:1.05in;height:1.05in;border-radius:.25in;background:${ACCENT};display:grid;place-items:center;font-size:${shortCode.length > 2 ? 22 : 46}pt;font-weight:700;line-height:1">${esc(shortCode)}</div>`
-  const front = cover(`${tile}<h1>Exam ${esc(shortCode)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in">${esc(subject)}</p>
-    <svg viewBox="0 0 400 400" style="width:5.3in;margin:auto">${disc}</svg>
+  const mark = examMonogram(shortCode)
+  const tile = `<div style="position:absolute;top:.75in;right:.75in;width:1.05in;height:1.05in;border-radius:.25in;background:${ACCENT};display:grid;place-content:center;text-align:center;font-size:${(1.05 * mark.fontScale * 1.1).toFixed(3)}in;font-weight:700;line-height:1">${mark.lines.map(l => `<span>${esc(l)}</span>`).join('')}</div>`
+  const drawn = COVER_ART[shortCode] && readFileSync(path.join(VAULT, 'Media/Figures', `${COVER_ART[shortCode]}.svg`), 'utf8')
+    .replace(/@media \(prefers-color-scheme: dark\) \{\s*:root \{([^}]*)\}\s*\}/, 'svg.art{$1}').replace('<svg ', '<svg class="art" ')
+  const art = drawn || (shortCode === 'P' ? `<svg viewBox="0 0 400 400" style="width:5.3in;margin:auto">${disc}</svg>` : '<div style="flex:1"></div>')
+  const front = cover(`${tile}<h1 style="max-width:5in;white-space:nowrap">${esc(bookName)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in;max-width:6.3in">${esc(subject)}</p>
+    ${art}
     <p style="font-size:19pt;font-weight:600;line-height:1.25;margin-bottom:.4in">Study guide with room for notes<br><span style="font-weight:400">${esc(EDITION)} edition</span></p>${name}`)
+  /** In the page: a long name in smaller type, and the figure without its words or frame. */
+  const fitCover = () => {
+    const h1 = document.querySelector('h1'), svg = document.querySelector('svg.art')
+    if (h1) for (let pt = 92; h1.scrollWidth > h1.clientWidth && pt > 40; pt--) h1.style.fontSize = `${pt}pt`
+    if (!svg) return
+    svg.querySelectorAll('text, title').forEach(t => t.remove())
+    const whole = svg.viewBox.baseVal
+    for (const r of svg.querySelectorAll('rect')) if (r.getBBox().width > whole.width * .95) r.remove()
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+    const to = svg.getScreenCTM().inverse()
+    for (const g of svg.querySelectorAll('path,rect,circle,line,polyline,polygon,ellipse')) {
+      if (g.closest('defs')) continue
+      const b = g.getBoundingClientRect()
+      for (const [x, y] of [[b.left, b.top], [b.right, b.bottom]]) {
+        const q = new DOMPoint(x, y).matrixTransform(to)
+        x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y)
+      }
+    }
+    svg.setAttribute('viewBox', `${x0 - 2} ${y0 - 2} ${x1 - x0 + 4} ${y1 - y0 + 4}`)
+    svg.removeAttribute('width'); svg.removeAttribute('height')
+    svg.style.cssText = 'width:5.9in;height:4.7in;margin:auto 0'
+  }
   const back = cover(`<p style="font-size:34pt;font-weight:700;line-height:1.1;max-width:6in">Every concept on the syllabus, with room to write.</p>
     <div style="margin-top:.5in;display:grid;gap:.2in;max-width:5.6in;font-size:16pt"><p>${count} concepts in syllabus order, each with its definition, formulas and worked examples.</p>
     <p>Ruled notes on every spread.</p><p>Scan the code on any concept to practice it online.</p><p>Lies flat on your desk.</p></div>
@@ -408,15 +455,18 @@ try {
     await writeFile(at, content)
     await tab.goto(pathToFileURL(at).href)
     await tab.evaluate(() => document.fonts.ready)
+    await tab.evaluate(fitCover)
     await tab.pdf({ path: path.join(OUT, `${file}.pdf`), preferCSSPageSize: true, printBackground: true })
   }
-  await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, edition: EDITION, concepts: count, ...result }, null, 1))
-  const over = result.report.filter(r => r.over)
-  const wide = result.report.filter(r => r.wide)
-  console.log(`${result.pages} pages, ${count} concepts → ${path.relative(process.cwd(), OUT) || OUT}`)
-  if (over.length) console.log(`Under 1.6in of notes: ${over.map(r => r.name).join(', ')}`)
-  if (wide.length) console.log(`Wider than its column: ${wide.map(r => r.name).join(', ')}`)
-  if (result.errors) { console.error(`${result.errors} formulas didn't typeset`); process.exitCode = 1 }
+  if (result) {
+    await writeFile(path.join(OUT, 'book.json'), JSON.stringify({ exam: EXAM, edition: EDITION, concepts: count, ...result }, null, 1))
+    const over = result.report.filter(r => r.over)
+    const wide = result.report.filter(r => r.wide)
+    console.log(`${result.pages} pages, ${count} concepts → ${path.relative(process.cwd(), OUT) || OUT}`)
+    if (over.length) console.log(`Under 1.6in of notes: ${over.map(r => r.name).join(', ')}`)
+    if (wide.length) console.log(`Wider than its column: ${wide.map(r => r.name).join(', ')}`)
+    if (result.errors) { console.error(`${result.errors} formulas didn't typeset`); process.exitCode = 1 }
+  }
 } finally {
   await browser.close()
 }

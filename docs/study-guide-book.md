@@ -19,11 +19,13 @@ npm run book -- --exam "Exam FM-2 (SOA)" --draft   # a draft of another exam
 
 - **A concept is a spread**: it opens on a left page and ends on its right one, so nothing is turned to finish it.
   The content is set at the least height that holds it and the notes take the rest. A concept that would leave
-  under 1.6 in of notes is set in slightly smaller type, and one that still would gets a second spread.
+  under 1.6 in of notes is set in slightly smaller type, and one that still would gets as many more spreads as it needs.
 - **Key concepts**, on the notes bar: the other concepts that page names, with their page numbers.
 - **A code** on each concept opens its page in the app (`/wiki/concept/…?utm_source=book-p`). These addresses are
   printed, so **a concept page that is in a book must never lose its address**.
 - **The cover is black** with the exam's logo tile in its accent colour (the maintainer's choice, 2026-12-27); the pages inside carry the accent.
+- **The cover's picture** is one of the exam's own concept figures without its words (`COVER_ART` in the script); Exam P's
+  disc is drawn for it. `npm run book -- --exam "Exam FM-2 (SOA)" --draft --covers` makes the covers alone.
 - Nothing is authored for the book. A mistake is fixed on the concept page and the book rebuilt.
 
 ## What stays out
@@ -75,6 +77,55 @@ Bank of Canada's rate for 2026-12-24.
   pages and starts at 500 copies. DocuCopies showed no price, Short Run Printing asks for a postcode, and Grafix Media,
   Printivity and Mixam couldn't be read.
 
+## The size: US Letter
+
+Lulu is the printer (the maintainer's choice, 2026-12-27). It charges the same a page for letter, A4, 7 × 10 and Crown
+Quarto, so a smaller page costs more because the book runs longer. Exam P typeset at each size:
+
+| Size | Pages | Lulu, colour (US$) | |
+|---|---|---|---|
+| 8.5 × 11 | 162 | 16.05 | Everything fits |
+| A4 | 158 | about 15.80 | Two concepts have lines wider than the column |
+| 7 × 10 | 192 | about 17.75 | Three do. MAS-I would be about 460 pages, and Lulu's coil stops at 470 |
+| 6 × 9 | 268 | about 18.20 | Nine do, and four concepts run out of room for notes |
+
+## Every exam
+
+The same command makes any exam's book. As drafts on 2026-12-27, at letter size, with Lulu's colour price worked out from
+the page counts it quoted (about US$0.056 a page):
+
+| Exam | Pages | Print (US$) | Concepts ready |
+|---|---|---|---|
+| P | 162 | 16.05 | 72 of 72 |
+| FM | 198 | 18.08 | 76 of 91 |
+| FAM | 222 | 19.43 | 19 of 86 |
+| SRM | 100 | 12.56 | 0 of 41 |
+| PA | 74 | 11.10 | 1 of 27 |
+| ALTAM | 156 | 15.71 | 13 of 64 |
+| ASTAM | 146 | 15.15 | 6 of 58 |
+| MAS-I | 388 | 28.76 | 21 of 178 |
+| MAS-II | 236 | 20.21 | 2 of 102 |
+| 5 | 362 | 27.29 | 8 of 143 |
+| 6C | 348 | 26.51 | 22 of 159 |
+| 7 | 116 | 13.46 | 4 of 43 |
+
+*Ready* is fact checked with no finding open. Still to fix in the typesetter: DISC-IA stops the build (*CGL Coverage A
+Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, and a few tables are wider than
+their column (the build names them).
+
+## Box sets
+
+The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is **P and FM**, once FM is
+ready: US$34.13 of printing in a box about 1.5 in wide. At $76 (15% off two $39 books, plus $10 for the box) it leaves about
+$31 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
+proposed at $49.
+
+| Who boxes it | What it says |
+|---|---|
+| Us, with a box maker | The only way to box Lulu's books. Start with 25 sets |
+| [BookVault](https://help.bookvault.app/how-much-does-a-box-set-or-slipcase-cost) | £10 to £15 a box, [no minimum](https://help.bookvault.app/is-there-a-minimum-order-quantity-for-boxsets/slipcases), [made in the UK](https://help.bookvault.app/where-are-box-sets-and-slipcases-printed) and shipped worldwide, [only with books it printed](https://help.bookvault.app/can-i-order-a-box-set-on-its-own). It prints spiral books, but doesn't say whether they can go in a box: ask |
+| [Lulu bundle](https://help.luludirect.lulu.com/en/support/solutions/articles/64000306950) | Two to ten books as one item, printed to order, with no box. Sold through our own store, not Lulu's bookstore |
+
 ## The plan to sell it
 
 At **$39**, a proposal (printed ASM and ACTEX manuals start at $189 with their digital licence, `storeCatalog.ts`):
@@ -91,7 +142,7 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
    the Store, Exam P's study guide and its formula sheet, and one email. Those links are the first test of demand.
 3. **April 6 is the next deadline**, for the May 7 to 18 sitting. Judge it after that one: at 50 sold, build our own
    checkout, which earns about $2.40 more a copy but, more usefully, knows the buyer and can include Pro.
-4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is the next book.
+4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is the next book, and P and FM the first box.
 
 ## Before the first sale
 

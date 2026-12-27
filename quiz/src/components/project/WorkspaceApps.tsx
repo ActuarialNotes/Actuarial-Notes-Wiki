@@ -55,7 +55,7 @@ export function AppPicker({ initial, tools, workflows: canWorkflows, onPick, onC
   ]
   const rows = useMemo(() => {
     if (tab === 'workflows') {
-      return libraryWorkflows(workflows, query).map(w => ({ ref: { kind: 'workflow' as const, id: w.id }, name: w.title, line: `${w.nodes.length} steps` }))
+      return libraryWorkflows(workflows, query).map(w => ({ ref: { kind: 'workflow' as const, id: w.id }, name: w.title, line: `${w.steps.length} steps` }))
     }
     const pool = TOOLS.filter(t => (tab === 'data' ? t.area === 'data' : t.area !== 'data'))
     return searchTools(query, null, pool).map(t => ({ ref: { kind: 'tool' as const, id: toolSlug(t) }, name: t.name, line: t.answers }))

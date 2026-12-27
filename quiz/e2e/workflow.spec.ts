@@ -6,24 +6,11 @@ import { test, expect, type Locator, type Page } from './test'
 // calculation), a
 // template laid out and run live along its links — the linked field and the
 // figure it came from both on the primary colour, the link said in one line —
-// connections drawn by dragging from a step's port (and refused when they
-// would loop), a step moved anywhere and dropped on another landing beside
-// it, a line opened by tapping it, and the workflow copied as a brief for
-// Claude; and the library — every workflow a card, renamed, copied and
+// a workflow saved in the old shape opened with its results, and the workflow
+// copied as a brief for Claude; and the library — every workflow a card, renamed, copied and
 // deleted from its menu. Signed out throughout: workflows live in
 // localStorage, and the suite's build opens Workflows to every viewer
 // (VITE_COWORK_PREVIEW).
-
-type Point = { x: number; y: number }
-
-const centre = (box: { x: number; y: number; width: number; height: number }): Point => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 })
-
-async function dragBetween(page: Page, from: Point, to: Point) {
-  await page.mouse.move(from.x, from.y)
-  await page.mouse.down()
-  for (let i = 1; i <= 10; i++) await page.mouse.move(from.x + (to.x - from.x) * (i / 10), from.y + (to.y - from.y) * (i / 10))
-  await page.mouse.up()
-}
 
 const step = (page: Page, name: string) => page.locator('[data-workflow-step]').filter({ hasText: name })
 /** A calculation's card: a concept can share a tool's name. */
@@ -103,20 +90,27 @@ test.describe('workflows', () => {
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Financial mathematics' }).click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="finance.interest_converter"]').click()
     await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
-    await expect(page.getByTestId('workflow-tally')).toHaveText('2 steps · 1 connection')
-    await expect(page.locator('[data-testid="workflow-edge"][data-kind="handoff"]')).toHaveCount(1)
-    // Values moving between two steps are the line itself: no word on it.
-    await expect(page.getByTestId('workflow-edge-label')).toHaveCount(0)
+    await expect(page.getByTestId('workflow-tally')).toHaveText('2 steps')
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(1)
 
-    // Concept → search the notes. Its connection is the one that carries a word.
+    // Concept → search the notes. It goes on the step just added, and is no step itself.
     await add.click()
     await page.getByTestId('workflow-add-concepts').click()
     await page.getByTestId('workflow-add-search').fill('Duration')
     await page.locator('[data-testid="workflow-add-concept"][data-ref="Duration"]').click()
     await expect(step(page, 'Duration')).toBeVisible()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('3 steps · 2 connections')
-    await expect(page.getByTestId('workflow-edge-label')).toHaveText(['applies'])
+    await expect(page.getByTestId('workflow-notice')).toHaveText('Added Duration to Interest Converter')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('2 steps')
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="informs"]')).toHaveCount(1)
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
+
+    // Its card opens the page, and takes it off again.
+    await step(page, 'Duration').click()
+    await expect(page.getByTestId('workflow-attached-panel').getByTestId('workflow-read-concept')).toBeVisible()
+    await page.getByTestId('workflow-remove-attached').click()
+    await expect(step(page, 'Duration')).toHaveCount(0)
+    await page.getByTestId('workflow-undo').click()
+    await expect(step(page, 'Duration')).toBeVisible()
 
     // The back arrow walks the menu's pages back up.
     await add.click()
@@ -152,57 +146,30 @@ test.describe('workflows', () => {
     await expect(page.locator('[data-workflow-step]')).toHaveCount(6)
   })
 
-  test('connects steps by dragging from a port, refuses a loop, and moves a step anywhere', async ({ page }) => {
-    await openTemplate(page, 'bond-risk')
-    await expect(page.locator('[data-workflow-step]')).toHaveCount(5)
-    const edges = page.getByTestId('workflow-edge')
-    await expect(edges).toHaveCount(4)
-
-    // Duration & Convexity back to Bond Yield would close a loop.
-    const port = page.locator('[data-workflow-step]').filter({ hasText: 'Duration & Convexity' }).locator('..').getByTestId('workflow-port')
-    const portBox = await port.boundingBox()
-    const target = await step(page, 'Bond Yield').boundingBox()
-    if (!portBox || !target) throw new Error('board not laid out')
-    await dragBetween(page, centre(portBox), centre(target))
-    await expect(page.getByTestId('workflow-notice')).toHaveText(/loop back/)
-    await expect(edges).toHaveCount(4)
-
-    // Yield Curve on to Bond Price is new: drawn.
-    const yieldPort = page.locator('[data-workflow-step]').filter({ hasText: 'Yield Curve' }).locator('..').getByTestId('workflow-port')
-    const yp = await yieldPort.boundingBox()
-    const price = await step(page, 'Bond Price').boundingBox()
-    if (!yp || !price) throw new Error('board not laid out')
-    await dragBetween(page, centre(yp), centre(price))
-    await expect(edges).toHaveCount(5)
-
-    // A card goes anywhere: half a card up and to the left, off the old grid.
-    const card = step(page, 'Yield Curve')
-    const before = await card.boundingBox()
-    if (!before) throw new Error('no card')
-    await dragBetween(page, centre(before), { x: centre(before).x - before.width * 0.6, y: centre(before).y - before.height * 0.5 })
-    const after = await card.boundingBox()
-    expect(after!.x).toBeLessThan(before.x - before.width * 0.4)
-    expect(after!.y).toBeLessThan(before.y - before.height * 0.3)
-
-    // Dropped on another card, it lands beside it rather than on top.
-    const other = await step(page, 'Bond Price').boundingBox()
-    await dragBetween(page, centre(after!), centre(other!))
-    const landed = await card.boundingBox()
-    const apart = landed!.x + landed!.width <= other!.x + 1 || other!.x + other!.width <= landed!.x + 1
-      || landed!.y + landed!.height <= other!.y + 1 || other!.y + other!.height <= landed!.y + 1
-    expect(apart).toBe(true)
-  })
-
-  test('opens a link by tapping its line', async ({ page }) => {
-    await openTemplate(page, 'rate-indication')
-    // Trend Fit → Trend Factor sit level, so their line runs straight across
-    // the gutter between them: tap the middle of it.
-    const port = await page.locator('[data-workflow-step]').filter({ hasText: 'Trend Fit' }).locator('..').getByTestId('workflow-port').boundingBox()
-    const next = await step(page, 'Trend Factor').boundingBox()
-    if (!port || !next) throw new Error('board not laid out')
-    await page.mouse.click((port.x + port.width + next.x) / 2, port.y + port.height / 2)
-    await expect(page.getByTestId('workflow-edge-panel')).toBeVisible()
-    await expect(page.getByTestId('workflow-edge-says')).toContainText('linked to')
+  test('opens a workflow saved in the old shape with the results it had', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('actuarial_workflows_v1', JSON.stringify({
+      currentId: 'wf-old',
+      workflows: [{
+        id: 'wf-old', title: 'Q3 reserves', goal: '', updatedAt: 1, grid: 2, saved: true,
+        nodes: [
+          { id: 'n1', kind: 'concept', ref: 'Chain Ladder Method', col: 0, row: 0 },
+          { id: 'n2', kind: 'tool', ref: 'reserving.age_to_age_factors', col: 12, row: 0 },
+          { id: 'n3', kind: 'tool', ref: 'reserving.development_to_ultimate', col: 24, row: 0 },
+          { id: 'n4', kind: 'tool', ref: 'reserving.chain_ladder', col: 36, row: 0, changed: { 'rows.latest.2023': 5000 } },
+        ],
+        edges: [{ from: 'n1', to: 'n2', note: 'the method' }, { from: 'n2', to: 'n3' }, { from: 'n3', to: 'n4' }],
+      }],
+    })))
+    await page.goto('/workflows')
+    await expect(page.getByTestId('workflow-card')).toContainText('3 steps')
+    await page.getByTestId('workflow-card-open').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('3 steps')
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(3)
+    await expect(page.locator('[data-workflow-step][data-kind="concept"]')).toHaveText(/Chain Ladder Method/)
+    await calc(page, 'Chain Ladder').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByTestId('workflow-changed')).toContainText('You changed 2023’s Latest to 5,000')
+    await expect(panel.getByTestId('workflow-link-note')).toHaveText(['CDF linked to Development to Ultimate', 'Origin and Latest linked to Age-to-Age Factors'])
   })
 
   test('copies the workflow as a brief for Claude, with no key asked for', async ({ page, context }) => {
@@ -234,7 +201,7 @@ test.describe('workflows', () => {
     const card = page.getByTestId('workflow-card')
     await expect(card).toHaveCount(1)
     await expect(card).toContainText('Reserve review')
-    await expect(card).toContainText('5 steps')
+    await expect(card).toContainText('4 steps')
 
     // A New left empty isn't kept.
     await page.getByTestId('workflow-new').click()
@@ -264,17 +231,17 @@ test.describe('workflows', () => {
 
     // A card opens its board; the board's own menu renames it too.
     await card.getByTestId('workflow-card-open').click()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
     await page.reload()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
   })
 
   test('looks at a template without saving it, and keeps it at the first change', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
-    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
     // The address is enough to draw it again, and still nothing is saved.
     await page.reload()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
     await page.getByTestId('workflow-back').click()
     await expect(page.getByTestId('workflow-card')).toHaveCount(0)
 
@@ -289,18 +256,18 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-card')).toHaveCount(1)
   })
 
-  test('puts a removed step back, with its place and its connections', async ({ page }) => {
+  test('puts a removed step back, with its place and its links', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     const chain = calc(page, 'Chain Ladder')
     const before = await restingBox(chain)
     await chain.click()
     await page.getByTestId('workflow-remove-step').click()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps · 3 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('3 steps')
     const notice = page.getByTestId('workflow-notice')
     await expect(notice).toContainText('Removed Chain Ladder')
     await notice.getByTestId('workflow-undo').click()
-    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps · 4 connections')
-    await expect(page.getByTestId('workflow-edge')).toHaveCount(4)
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(5)
     const after = await restingBox(chain)
     expect(Math.abs(after.x - before.x)).toBeLessThan(2)
     expect(Math.abs(after.y - before.y)).toBeLessThan(2)
@@ -361,13 +328,13 @@ test.describe('workflows', () => {
     await expect(panel.getByTestId('workflow-inner-steps').locator('li')).toHaveCount(6)
     await panel.getByTestId('workflow-open-sub').click()
     // Inside it, at full detail and its own address — a copy of the reader's own.
-    await expect(page.getByTestId('workflow-tally')).toHaveText('6 steps · 5 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('6 steps')
     expect(page.url()).not.toBe(host)
 
     // Back comes up to the workflow it is a step of.
     await page.getByTestId('workflow-back').click()
     await expect(page).toHaveURL(host)
-    await expect(page.getByTestId('workflow-tally')).toHaveText('1 step · 0 connections')
+    await expect(page.getByTestId('workflow-tally')).toHaveText('1 step')
     await expect(page.locator('[data-workflow-step][data-kind="workflow"]')).toContainText('Rate indication')
     // The workflow can't go inside itself: the copy is offered, the host isn't.
     await page.getByTestId('workflow-add').click()
@@ -392,24 +359,25 @@ test.describe('workflows', () => {
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Ratemaking' }).click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="ratemaking.trend_fit"]').click()
-    await expect(page.locator('[data-testid="workflow-edge"][data-kind="handoff"]')).toHaveCount(1)
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(1)
     await step(page, 'Trend Fit').click()
     const panel = page.getByTestId('workflow-step-panel')
     await expect(panel.getByTestId('workflow-link-note')).toHaveText('Points linked to cpi.csv')
     await expect(panel.getByLabel('Value, row 4')).toHaveValue(/104\.2/)
 
-    // The connection says which column fills what; unmapping the values unlinks it.
+    // The file's own panel says which column fills what; unmapping the values unlinks it.
     await page.keyboard.press('Escape')
     await expect(panel).toHaveCount(0)
-    const port = await restingBox(csv.locator('..').getByTestId('workflow-port'))
-    const fit = await restingBox(step(page, 'Trend Fit'))
-    await page.mouse.click((port.x + port.width + fit.x) / 2, port.y + port.height / 2)
-    const edge = page.getByTestId('workflow-edge-panel')
+    await page.getByRole('button', { name: 'Fit the workflow' }).click()
+    await csv.click()
+    await expect(panel.getByTestId('workflow-table-target')).toHaveText(/Trend Fit\s*1 input/)
+    await panel.getByTestId('workflow-table-target').click()
+    const edge = page.getByTestId('workflow-table-panel')
     await expect(edge.getByTestId('workflow-csv-map')).toBeVisible()
     await expect(edge.getByTestId('workflow-map-points-value')).toHaveValue('1')
     await edge.getByTestId('workflow-map-points-value').selectOption('-1')
     await edge.getByTestId('workflow-map-points-period').selectOption('-1')
-    await expect(page.locator('[data-testid="workflow-edge"][data-kind="handoff"]')).toHaveCount(0)
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(0)
   })
 
   test('brings in FSRA\'s loss trend benchmarks from Data Sources and links a trend into a calculation', async ({ page }) => {
@@ -423,12 +391,13 @@ test.describe('workflows', () => {
     // The table comes with the publisher's rows and no figures: those are read off the document.
     await expect(source.getByTestId('workflow-source-blanks')).toHaveText('21 figures to fill in')
 
-    // A Trend Factor after it: connected, but not linked until a cell is chosen.
+    // A Trend Factor after it: not linked until a cell is chosen.
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Ratemaking' }).click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="ratemaking.trend_factor"]').click()
-    await expect(page.locator('[data-testid="workflow-edge"][data-kind="feeds"]')).toHaveCount(1)
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    await expect(page.getByTestId('workflow-line')).toHaveCount(0)
 
     // Read Collision's past trend off the document into the table.
     await source.click()
@@ -437,12 +406,12 @@ test.describe('workflows', () => {
     await panel.getByLabel('Collision: Past trend').fill('5%')
     await expect(source.getByTestId('workflow-source-blanks')).toHaveText('20 figures to fill in')
 
-    // On the connection, the trend is that cell: the row is offered by its coverage.
+    // The trend is that cell: the row is offered by its coverage.
     await panel.getByRole('button', { name: /Trend Factor/ }).click()
-    const edge = page.getByTestId('workflow-edge-panel')
+    const edge = page.getByTestId('workflow-table-panel')
     await edge.getByTestId('workflow-map-trend').selectOption({ label: 'Past trend (values)' })
     await edge.getByLabel('Annual trend: row').selectOption({ label: 'Collision' })
-    await expect(page.locator('[data-testid="workflow-edge"][data-kind="handoff"]')).toHaveCount(1)
+    await expect(page.locator('[data-testid="workflow-line"][data-kind="link"]')).toHaveCount(1)
 
     await page.keyboard.press('Escape')
     await expect(edge).toHaveCount(0)

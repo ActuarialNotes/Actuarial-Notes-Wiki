@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ClipboardCopy, Copy, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { connectorUrl } from '@/lib/aiConnector'
-import type { StepRun, Workflow, WorkflowResolver } from '@/lib/workflow'
+import type { StepRun, Workflow } from '@/lib/workflow'
 import { describeWorkflow, type SourceLookup } from '@/lib/workflowBrief'
 import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
 import { cn } from '@/lib/utils'
@@ -30,18 +30,16 @@ export function WorkflowClaudePanel({
   layout,
   onGoal,
   onClose,
-  resolve,
 }: {
   workflow: Workflow
   runs: Map<string, StepRun>
-  resolve?: WorkflowResolver
   layout: PanelLayout
   onGoal: (goal: string) => void
   onClose: () => void
 }) {
   const [copied, setCopied] = useState<'brief' | 'url' | null>(null)
-  const steps = workflow.nodes.length
-  const brief = describeWorkflow(workflow, runs, resolve, lookupSource)
+  const steps = workflow.steps.length
+  const brief = describeWorkflow(workflow, runs, lookupSource)
   const url = connectorUrl()
 
   const copy = async (what: 'brief' | 'url', text: string) => {

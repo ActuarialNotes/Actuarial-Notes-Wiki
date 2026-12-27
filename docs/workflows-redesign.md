@@ -30,7 +30,9 @@ picking a number by hand are held. Where this file and the prototype differ, thi
 4. §2.1 has three questions the maintainer hasn't answered. None blocks Phases 0 to 3.
 5. After any change under `quiz/src/lib/tools/`, run `npm run tools:bundle`.
 
-**Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Connections and The library). Nothing in Phases 1 to 5 is built.
+**Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Links and The library).
+**Phase 1 is built** (2026-12-27): the steps-and-links model, the one registry of sources, and old
+workflows read into it, with the board still drawn from it. Phases 2 to 5 are not.
 
 ## 1. What changes, in one page
 
@@ -488,7 +490,7 @@ real reserve review with Phases 0 to 3.
 | Branch | What it does | What to do |
 |---|---|---|
 | `claude/determined-hypatia-1gw8tc` (no PR, 2026-11-30) | Roadmap A15: Workflows shown as *In Development* with an email sign-up, and a Data Sources card on Apply | Independent of every phase. A separate PR when the maintainer asks for it. It conflicts with main in 10 files; its Data Sources card must follow `toolsAccess.ts`, which came later; its lead calls concepts part of the steps, against §1; its migration is the maintainer's to approve. `templatePreview` there reads the old model, so Phase 1 has to update it if it has merged. |
-| `claude/cool-dirac-qhbffl` (#2182) | Six Thinking tools, tiles that hold words, edits to `ToolTemplate` and the board | Ask whether it is wanted before Phase 2. If it merges, `StepCard` must draw a tile that holds words. |
+| `claude/cool-dirac-qhbffl` (#2182) | Six Thinking tools, tiles that hold words, edits to `ToolTemplate` and the board | On the back burner (the maintainer, 2026-12-27). Leave it out of every phase: don't build toward it or ask about it. |
 | `claude/friendly-ptolemy-eugy44` (no open PR) | Sliders that land on round numbers, on two tools | Conflicts with main in `SimpleTool.tsx`. Ask before Phase 2, which replaces that component in a step. |
 
 ### 8.2 Checking a phase

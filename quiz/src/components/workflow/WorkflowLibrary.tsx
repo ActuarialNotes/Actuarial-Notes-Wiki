@@ -39,7 +39,7 @@ export function WorkflowLibrary() {
   // arriving here (not on leaving a board), so a board is never pulled out
   // from under the reader.
   useEffect(() => {
-    for (const w of useWorkflows.getState().workflows) if (w.nodes.length === 0) remove(w.id)
+    for (const w of useWorkflows.getState().workflows) if (w.steps.length === 0) remove(w.id)
   }, [remove])
 
   const all = useMemo(() => libraryWorkflows(workflows), [workflows])
@@ -177,7 +177,7 @@ function WorkflowCard({ workflow, now }: { workflow: Workflow; now: number }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [renaming, setRenaming] = useState(false)
   const [name, setName] = useState(workflow.title)
-  const steps = workflow.nodes.length
+  const steps = workflow.steps.length
 
   const commitName = () => {
     rename(workflow.id, name)

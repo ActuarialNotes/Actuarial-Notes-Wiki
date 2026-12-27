@@ -8,7 +8,7 @@ import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
 import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
 import { searchSources, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
 import { AREAS, TOOLS, type PracticeArea, type ToolSpec } from '@/lib/tools'
-import { CUSTOM_DATA, TEMPLATES, TEMPLATE_PREFIX, kindOfTool, sourceStep, type NewStep } from '@/lib/workflow'
+import { CUSTOM_DATA, TEMPLATES, TEMPLATE_PREFIX, kindOfTool, documentStep, type NewStep } from '@/lib/workflow'
 import { examAccentStyle } from '@/lib/examColors'
 import { rankMatch } from '@/lib/appSearch'
 import { cn } from '@/lib/utils'
@@ -54,6 +54,7 @@ export function WorkflowAddMenu({
   shelves,
   allConcepts,
   onAdd,
+  onAttach,
   onClose,
   usedTools,
   usedConcepts,
@@ -68,6 +69,8 @@ export function WorkflowAddMenu({
   /** Every concept page's name, for search. */
   allConcepts: readonly string[]
   onAdd: (step: NewStep) => void
+  /** Put a concept page, or a document with no table, on a step. */
+  onAttach: (key: 'concepts' | 'documents', ref: string) => void
   onClose: () => void
   /** How many of each tool the board holds already. */
   usedTools: ReadonlyMap<string, number>
@@ -75,7 +78,7 @@ export function WorkflowAddMenu({
   usedConcepts: ReadonlySet<string>
   /** Source documents already on the board, by resource id — each goes on once. */
   usedSources: ReadonlySet<string>
-  /** The step a new one is added after, and connected from — named in the header. */
+  /** The step a new one is added after, and filled in from — named in the header. */
   after: string | null
   /** The reader's library, offered as sub-workflows (the open workflow left out). */
   library: readonly LibraryEntry[]
@@ -154,13 +157,18 @@ export function WorkflowAddMenu({
         key={name}
         title={name}
         added={added}
-        onClick={() => onAdd({ kind: 'concept', ref: name })}
+        onClick={() => onAttach('concepts', name)}
         testId="workflow-add-concept"
         data={name}
       />
     )
   }
 
+  const takeSource = (r: SourceResource) => {
+    const step = documentStep(r)
+    if (step) onAdd(step)
+    else onAttach('documents', r.id)
+  }
   const sourceRow = (r: SourceResource, withPublisher = true) => (
     <Row
       key={r.id}
@@ -168,7 +176,7 @@ export function WorkflowAddMenu({
       subtitle={[withPublisher ? publishers.get(r.entityId)?.short : null, r.table ? 'Table' : null, r.sample ? 'Sample' : null].filter(Boolean).join(' · ') || undefined}
       icon={r.table ? Table2 : FileText}
       added={usedSources.has(r.id)}
-      onClick={() => onAdd(sourceStep(r))}
+      onClick={() => takeSource(r)}
       testId="workflow-add-source"
       data={r.id}
     />

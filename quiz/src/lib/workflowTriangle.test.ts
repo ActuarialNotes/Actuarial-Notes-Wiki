@@ -5,13 +5,14 @@ import {
   TEMPLATES,
   changedEntries,
   changedFrom,
-  disconnect,
   evaluateWorkflow,
   fromTemplate,
   parseWorkflow,
   removeStep,
   rowLabels,
-  stepOwnInput,
+  autoFill,
+  stepEdits,
+  unlink,
   updateStep,
   withChanged,
   type Workflow,
@@ -50,7 +51,7 @@ function pageChain(method: ToolSpec, triangle: Triangle, into?: Partial<ToolInpu
 }
 
 const reserveReview = (): Workflow => fromTemplate(TEMPLATES.find(t => t.id === 'reserve-review')!, 'wf', 0)
-const stepOf = (wf: Workflow, ref: string) => wf.nodes.find(n => n.ref === ref)!
+const stepOf = (wf: Workflow, ref: string) => wf.steps.find(n => n.ref === ref)!
 const withTriangle = (wf: Workflow, triangle: Triangle) => updateStep(wf, stepOf(wf, TRIANGLE_TOOL).id, { input: { triangle } }, 1)
 const money = (v: unknown) => formatValue(Number(v), 'money')
 
@@ -76,8 +77,8 @@ describe('the reader’s triangle reaches the method', () => {
     const wf = reserveReview()
     const run = evaluateWorkflow(wf).get(stepOf(wf, cl.id).id)!
     expect(run.piped).toEqual([
-      { from: stepOf(wf, dtu.id).id, fields: ['rows'] },
       { from: stepOf(wf, TRIANGLE_TOOL).id, fields: ['rows.origin', 'rows.latest'] },
+      { from: stepOf(wf, dtu.id).id, fields: ['rows.cdf'] },
     ])
   })
 
@@ -112,21 +113,20 @@ describe('the reader’s triangle reaches the method', () => {
     expect(run.error).toMatch(/expected/)
   })
 
-  it('seeds nothing with two triangles upstream, or with rows of the step’s own', () => {
+  it('takes the triangle its input names, whatever else is above it, and leaves rows of the step’s own alone', () => {
     const wf = reserveReview()
     const id = stepOf(wf, cl.id).id
-    // A second Age-to-Age Factors step feeding the same chain.
-    const two: Workflow = {
-      ...wf,
-      nodes: [...wf.nodes, { id: 'n9', kind: 'tool', ref: TRIANGLE_TOOL, col: 0, row: 9, input: { triangle: longTriangle(6) } }],
-      edges: [...wf.edges, { from: 'n9', to: stepOf(wf, dtu.id).id }],
-    }
-    const run = evaluateWorkflow(two).get(id)!
-    expect(run.piped.map(p => p.fields)).toEqual([['rows']])
-    expect((run.input!.rows as TableRow[]).length).toBe(4)
+    // A second triangle in the workflow: the method still runs on the one its Latest names.
+    const two: Workflow = { ...wf, steps: [{ id: 'n9', kind: 'tool', ref: TRIANGLE_TOOL, input: { triangle: longTriangle(6) } }, ...wf.steps] }
+    expect((evaluateWorkflow(two).get(id)!.input!.rows as TableRow[]).length).toBe(4)
+    // A new method finds the nearest triangle above it.
+    const added = autoFill({ ...two, steps: [...two.steps, { id: 'x', kind: 'tool', ref: cl.id }] }, 'x', 1).workflow
+    expect(added.steps.find(s => s.id === 'x')!.links!['rows.latest'].from).toBe(stepOf(wf, TRIANGLE_TOOL).id === 'n1' ? 'n1' : 'n9')
 
+    // Rows of the reader's own keep their origins; only what is linked is laid over them.
     const own: TableRow[] = [{ origin: 'A', latest: 500, cdf: 2 }, { origin: 'B', latest: 700, cdf: 3 }]
-    const typed = evaluateWorkflow(updateStep(withTriangle(wf, longTriangle(6)), id, { input: { rows: own } }, 2)).get(id)!
+    const links = { 'rows.cdf': stepOf(wf, cl.id).links!['rows.cdf'] }
+    const typed = evaluateWorkflow(updateStep(withTriangle(wf, longTriangle(6)), id, { input: { rows: own }, links }, 2)).get(id)!
     expect((typed.input!.rows as TableRow[]).map(r => [r.origin, r.latest])).toEqual([['A', 500], ['B', 700]])
   })
 
@@ -178,8 +178,7 @@ describe('an edit over a linked value is kept', () => {
     const run = evaluateWorkflow(at).get(id)!
     const rows = (run.input!.rows as TableRow[]).map(r => (r.origin === origin ? { ...r, [column]: value } : r))
     const result = runTool(cl, { ...run.input!, rows })
-    const fields = run.piped.flatMap(p => p.fields.map(f => f.split('.')[0]))
-    return updateStep(at, id, { input: stepOwnInput(cl, result.input, fields), changed: changedFrom(cl, run.linked!, result.input) }, 3)
+    return updateStep(at, id, stepEdits(cl, stepOf(at, cl.id), run, result.input), 3)
   }
 
   it('stores the one cell, and the step runs on it', () => {
@@ -252,10 +251,10 @@ describe('an edit over a linked value is kept', () => {
     expect(changedEntries(bf, stepOf(filled, bf.id), after)).toEqual([])
   })
 
-  it('drops the changes with the connection they were typed over', () => {
-    const edited = typeOver(wf, 'latest', '2023', 5000)
-    expect(stepOf(disconnect(edited, stepOf(wf, dtu.id).id, id, 5), cl.id).changed).toBeUndefined()
-    expect(stepOf(removeStep(edited, stepOf(wf, dtu.id).id, 5), cl.id).changed).toBeUndefined()
+  it('drops the changes with the link they were typed over', () => {
+    const edited = typeOver(typeOver(wf, 'latest', '2023', 5000), 'cdf', '2023', 1.8)
+    expect(stepOf(removeStep(edited, stepOf(wf, dtu.id).id, 5), cl.id).changed).toEqual({ 'rows.latest.2023': 5000 })
+    expect(stepOf(unlink(edited, id, ['rows.latest', 'rows.cdf'], 5), cl.id).changed).toBeUndefined()
   })
 
   it('touches only a field a connection fills, and skips a row the link no longer brings', () => {
@@ -264,10 +263,10 @@ describe('an edit over a linked value is kept', () => {
   })
 
   it('reads stored changes defensively', () => {
-    const raw = JSON.parse(JSON.stringify(wf)) as { nodes: Record<string, unknown>[] }
-    raw.nodes.find(n => n.id === id)!.changed = { 'rows.latest.2023': 5000, 'rows.cdf.2022': { not: 'a value' }, tail: true, rows: [{ origin: 'A', latest: 1, cdf: 1 }], note: null }
+    const raw = JSON.parse(JSON.stringify(wf)) as { steps: Record<string, unknown>[] }
+    raw.steps.find(n => n.id === id)!.changed = { 'rows.latest.2023': 5000, 'rows.cdf.2022': { not: 'a value' }, tail: true, rows: [{ origin: 'A', latest: 1, cdf: 1 }], note: null }
     expect(stepOf(parseWorkflow(raw)!, cl.id).changed).toEqual({ 'rows.latest.2023': 5000, rows: [{ origin: 'A', latest: 1, cdf: 1 }], note: null })
-    raw.nodes.find(n => n.id === id)!.changed = 'nonsense'
+    raw.steps.find(n => n.id === id)!.changed = 'nonsense'
     expect(stepOf(parseWorkflow(raw)!, cl.id).changed).toBeUndefined()
   })
 

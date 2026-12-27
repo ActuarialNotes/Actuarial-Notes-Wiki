@@ -333,8 +333,8 @@ rather than bunching notes together.
 | `lift` / `lay` | A menu or dropdown opening and closing: an index card lifted off the pile and laid back |
 | `unfold` / `fold` | A disclosure folded open or shut (`aria-expanded`, a `<summary>`, a pressed Show more): a paper crease |
 | `discard` | Removing something: a card from the deck, an exam, a workflow or a step, Leave on the Return to quiz pill. Slid into the tray |
-| `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a workflow card, a Concept Craft card dropped on the board |
-| `connect` | Two workflow steps joined: a wooden peg tapped home |
+| `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a Concept Craft card dropped on the board |
+| `connect` | A workflow step linked to another as it is added: a wooden peg tapped home |
 | `copy` | Something copied to the clipboard (a link, a value, a brief, a room code): a slip torn off a carbon pad |
 | `snip` | A clip taken: letting go of the Clips box over something worth keeping. A pair of scissors closing |
 | `fileIn` | A file taken in: a CSV on a workflow (added or replaced), files uploaded into a project. A sheet dropped into the in-tray |

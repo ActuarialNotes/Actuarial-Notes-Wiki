@@ -386,13 +386,15 @@ try {
     return i < 5 ? `<path d="M200 200L${at(a)}A190 190 0 0 1 ${at(b)}Z" fill="#fff"/>` : ''
   }).join('') + Array.from({ length: 12 }, (_, i) => {
     const a = (i * Math.PI) / 6
-    return `<path d="M200 200L${(200 + 190 * Math.sin(a)).toFixed(2)} ${(200 - 190 * Math.cos(a)).toFixed(2)}" stroke="${i > 0 && i < 5 ? ACCENT : '#fff'}" stroke-width="3"/>`
+    return `<path d="M200 200L${(200 + 190 * Math.sin(a)).toFixed(2)} ${(200 - 190 * Math.cos(a)).toFixed(2)}" stroke="${i > 0 && i < 5 ? '#000' : '#fff'}" stroke-width="3"/>`
   }).join('') + '<circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-width="3"/>'
   const cover = inner => `<!doctype html><meta charset="utf-8"><style>${fontCss}@page{size:8.75in 11.25in;margin:0}*{box-sizing:border-box}
-    body{margin:0;width:8.75in;height:11.25in;background:${ACCENT};color:#fff;font:15pt/1.4 Book,sans-serif;padding:.85in .85in .8in 1.1in;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;overflow:hidden}
+    body{margin:0;width:8.75in;height:11.25in;background:#000;color:#fff;font:15pt/1.4 Book,sans-serif;padding:.85in .85in .8in 1.1in;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;overflow:hidden}
     h1{font-size:92pt;line-height:.95;margin:0;letter-spacing:-.03em}p{margin:0}.name{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600}.name svg{width:.5in}.name path{fill:#fff}</style>${inner}`
   const name = `<div class="name">${logo}Actuarial Notes</div>`
-  const front = cover(`<h1>Exam ${esc(shortCode)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in">${esc(subject)}</p>
+  // The exam's logo tile, as the app draws it (components/ExamLogo.tsx).
+  const tile = `<div style="position:absolute;top:.75in;right:.75in;width:1.05in;height:1.05in;border-radius:.25in;background:${ACCENT};display:grid;place-items:center;font-size:${shortCode.length > 2 ? 22 : 46}pt;font-weight:700;line-height:1">${esc(shortCode)}</div>`
+  const front = cover(`${tile}<h1>Exam ${esc(shortCode)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in">${esc(subject)}</p>
     <svg viewBox="0 0 400 400" style="width:5.3in;margin:auto">${disc}</svg>
     <p style="font-size:19pt;font-weight:600;line-height:1.25;margin-bottom:.4in">Study guide with room for notes<br><span style="font-weight:400">${esc(EDITION)} edition</span></p>${name}`)
   const back = cover(`<p style="font-size:34pt;font-weight:700;line-height:1.1;max-width:6in">Every concept on the syllabus, with room to write.</p>

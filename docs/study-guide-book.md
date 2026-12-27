@@ -23,6 +23,7 @@ npm run book -- --exam "Exam FM-2 (SOA)" --draft   # a draft of another exam
 - **Key concepts**, on the notes bar: the other concepts that page names, with their page numbers.
 - **A code** on each concept opens its page in the app (`/wiki/concept/…?utm_source=book-p`). These addresses are
   printed, so **a concept page that is in a book must never lose its address**.
+- **The cover is black** with the exam's logo tile in its accent colour (the maintainer's choice, 2026-12-27); the pages inside carry the accent.
 - Nothing is authored for the book. A mistake is fixed on the concept page and the book rebuilt.
 
 ## What stays out

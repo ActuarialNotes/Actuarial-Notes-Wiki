@@ -34,6 +34,21 @@ async function openNew(page: Page) {
   await expect(page.locator('html[data-paper]')).toHaveCount(0)
 }
 
+/** The popup that says what a new step filled in, read and put away. */
+async function filledIn(page: Page, title: string) {
+  const popup = page.getByRole('dialog', { name: title })
+  await expect(popup).toBeVisible()
+  await popup.getByTestId('workflow-filled-done').click()
+  await expect(popup).toHaveCount(0)
+}
+
+/** A claims triangle as a file. */
+const TRIANGLE = {
+  name: 'claims.csv',
+  mimeType: 'text/csv',
+  buffer: Buffer.from('Year,12,24,36,48\n2020,2140,3310,3690,3810\n2021,2310,3540,3985,\n2022,2475,3890,,\n2023,2690,,,\n'),
+}
+
 test.describe('workflows', () => {
   test('is a card on Apply, with how many are saved and the one edited last', async ({ page }) => {
     await page.goto('/apply')
@@ -76,6 +91,7 @@ test.describe('workflows', () => {
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Financial mathematics' }).click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="finance.interest_converter"]').click()
+    await filledIn(page, 'Interest Converter filled in 3 inputs')
     await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
     await expect(page.getByTestId('workflow-tally')).toHaveText('2 steps')
     await expect(step(page, 'Interest Converter')).toContainText('Uses Yield Curve')
@@ -106,7 +122,7 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-add-data')).toBeVisible()
   })
 
-  test('says which step an input comes from, and opens that step', async ({ page }) => {
+  test('says which step an input comes from, and opens where else it could', async ({ page }) => {
     await openTemplate(page, 'rate-indication')
     await expect(page.locator('[data-workflow-step]')).toHaveCount(6)
 
@@ -120,7 +136,11 @@ test.describe('workflows', () => {
     await expect(page.locator('[data-filled]')).toHaveCount(1)
 
     await panel.getByTestId('step-from-name').first().click()
-    await expect(panel.getByRole('heading', { name: 'Trend Fit' })).toBeVisible()
+    const source = page.getByRole('dialog', { name: 'Where does Annual trend come from?' })
+    await expect(source.getByTestId('workflow-source-step')).toContainText('Trend Fit')
+    await expect(source.getByTestId('workflow-source-step').getByLabel('Now')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(source).toHaveCount(0)
 
     // It survives a reload: the workflow lives in localStorage.
     await page.reload()
@@ -151,7 +171,7 @@ test.describe('workflows', () => {
     await step(page, 'Chain Ladder').click()
     const panel = page.getByTestId('workflow-step-panel')
     await expect(panel.getByTestId('step-changed')).toContainText('You changed 2023’s Latest to 5,000')
-    await expect(panel.getByTestId('step-from')).toHaveText(['Origin and Latest from Age-to-Age Factors', 'CDF from Development to Ultimate'])
+    await expect(panel.getByTestId('step-from')).toHaveText(['Latest from Age-to-Age Factors', 'CDF from Development to Ultimate'])
   })
 
   test('copies the workflow as a brief for Claude, with no key asked for', async ({ page, context }) => {
@@ -243,6 +263,7 @@ test.describe('workflows', () => {
     const chain = step(page, 'Chain Ladder')
     const before = await names(page)
     await chain.click()
+    // Nothing uses it, so nothing is asked.
     await page.getByTestId('workflow-remove-step').click()
     await expect(page.getByTestId('workflow-tally')).toHaveText('3 steps')
     const notice = page.getByTestId('workflow-notice')
@@ -339,6 +360,7 @@ test.describe('workflows', () => {
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Ratemaking' }).click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="ratemaking.trend_fit"]').click()
+    await filledIn(page, 'Trend Fit filled in 1 input')
     await expect(step(page, 'Trend Fit')).toContainText('Uses cpi.csv')
     const panel = page.getByTestId('workflow-step-panel')
     await expect(panel.getByTestId('step-from')).toHaveText('Period and Value from cpi.csv')
@@ -440,6 +462,136 @@ test.describe('workflows', () => {
     await expect(sheet).toHaveCount(0)
     await expect(panel.getByLabel('Origin 2023, age 12')).toHaveValue('13,000')
     await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('27,830.87')
+  })
+
+  test('builds the Reserve review from an empty workflow and a triangle, with no connection drawn', async ({ page }) => {
+    await openNew(page)
+    await page.getByTestId('workflow-start-csv-input').setInputFiles(TRIANGLE)
+    await expect(step(page, 'claims.csv')).toBeVisible()
+    for (const [name, inputs] of [['Age-to-Age Factors', '1 input'], ['Development to Ultimate', '1 input'], ['Chain Ladder', '2 inputs'], ['Bornhuetter-Ferguson', '2 inputs']]) {
+      await page.getByTestId('workflow-add').click()
+      await page.getByTestId('workflow-add-search').fill(name)
+      await page.getByTestId('workflow-add-tool').filter({ hasText: name }).first().click()
+      await filledIn(page, `${name} filled in ${inputs}`)
+    }
+    expect(await names(page)).toEqual(['claims.csv', 'Age-to-Age Factors', 'Development to Ultimate', 'Chain Ladder', 'Bornhuetter-Ferguson'])
+    await expect(step(page, 'Chain Ladder')).toContainText('Uses Age-to-Age Factors and Development to Ultimate')
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
+  })
+
+  test('takes back what a new step filled in, and leaves the step', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await page.getByTestId('workflow-add').click()
+    const benktander = page.locator('[data-testid="workflow-add-tool"][data-ref="reserving.benktander"]')
+    await expect(benktander).toContainText('Fills 2 inputs')
+    await benktander.click()
+    await expect(page.getByTestId('workflow-filled-input')).toHaveText([/Latest.*from Age-to-Age Factors/, /CDF.*from Development to Ultimate/])
+    await page.getByTestId('workflow-filled-undo').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('5 steps')
+    await expect(step(page, 'Benktander')).not.toContainText('Uses')
+    await expect(step(page, 'Chain Ladder')).toContainText('Uses')
+
+    // Each is offered back where it is missing.
+    const panel = page.getByTestId('workflow-step-panel')
+    await panel.getByRole('button', { name: 'Use Development to Ultimate' }).click()
+    await expect(panel.getByTestId('step-from')).toHaveText('CDF from Development to Ultimate')
+  })
+
+  test('starts from what the reader wants to work out, in plain words', async ({ page }) => {
+    await openNew(page)
+    const search = page.getByTestId('workflow-start-search')
+    for (const [words, ref] of [
+      ['reserve', 'reserving.chain_ladder'],
+      ['net present value', 'finance.present_value'],
+      ['compound interest', 'finance.interest_converter'],
+      ['IELR', 'reserving.expected_claims'],
+      ['how many claims for full credibility', 'credibility.full_credibility_standard'],
+    ]) {
+      await search.fill(words)
+      await expect(page.locator(`[data-testid="workflow-start-tool"][data-ref="${ref}"]`)).toBeVisible()
+    }
+    await page.locator('[data-testid="workflow-start-tool"]').first().click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('1 step')
+    await expect(page.getByTestId('workflow-filled')).toHaveCount(0)
+  })
+
+  test('adds a step for an input, types one in, and goes back to the default', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await step(page, 'Bornhuetter-Ferguson').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await panel.getByRole('button', { name: 'Add Expected Claims' }).click()
+    await expect(page.getByTestId('workflow-filled-into')).toHaveText('Bornhuetter-Ferguson now takes Expected from it.')
+    await page.getByTestId('workflow-filled-done').click()
+    expect(await names(page)).toEqual(['Age-to-Age Factors', 'Development to Ultimate', 'Chain Ladder', 'Expected Claims', 'Bornhuetter-Ferguson'])
+    await expect(panel.getByRole('heading', { name: 'Bornhuetter-Ferguson' })).toBeVisible()
+    await expect(panel.getByTestId('step-from')).toContainText(['Latest from', 'CDF from', 'Expected from Expected Claims'])
+
+    // Typed in: the numbers stay, and the answer with them, to be typed over.
+    const row = step(page, 'Bornhuetter-Ferguson').getByTestId('workflow-step-value')
+    const was = (await row.textContent())!
+    const expected = panel.getByLabel('Expected, row 1')
+    const held = await expected.inputValue()
+    await panel.getByTestId('step-from-name').filter({ hasText: 'Expected Claims' }).click()
+    await page.getByTestId('workflow-source-type').click()
+    await expect(expected).toBeFocused()
+    await expected.blur()
+    await expect(expected).toHaveValue(held)
+    await expect(row).toHaveText(was)
+    await expected.fill('1,800')
+    await expected.blur()
+    await expect(panel.getByText('Expected: your numbers')).toBeVisible()
+
+    await panel.getByTestId('step-use-another').click()
+    await expect(page.getByTestId('workflow-source-step')).toHaveText(/Expected Claims/)
+    await page.getByTestId('workflow-source-default').click()
+    await expect(panel.locator('[data-mark="rows.expected"]').getByTestId('mark-default')).toBeVisible()
+    await expect(panel.getByLabel('Expected, row 1')).toHaveValue('1,690')
+  })
+
+  test('fills an input from a file uploaded for it', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await step(page, 'Age-to-Age Factors').click()
+    const chooser = page.waitForEvent('filechooser')
+    await page.getByTestId('workflow-step-panel').getByRole('button', { name: 'Upload a CSV' }).click()
+    await (await chooser).setFiles(TRIANGLE)
+    await expect(page.getByTestId('workflow-map-triangle')).toBeChecked()
+    await page.keyboard.press('Escape')
+    expect((await names(page))[0]).toBe('claims.csv')
+    await expect(step(page, 'Age-to-Age Factors')).toContainText('Uses claims.csv')
+  })
+
+  test('says which steps use one before deleting it, and can keep their numbers', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    const answer = step(page, 'Chain Ladder').getByTestId('workflow-step-value')
+    const was = (await answer.textContent())!
+    const remove = async () => {
+      await step(page, 'Development to Ultimate').click()
+      await page.getByTestId('workflow-remove-step').click()
+    }
+    await remove()
+    await expect(page.getByTestId('workflow-delete-users')).toHaveText('Chain Ladder and Bornhuetter-Ferguson use its numbers.')
+    await page.getByTestId('workflow-delete-keep').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('3 steps')
+    await expect(answer).toHaveText(was)
+    await expect(page.getByTestId('workflow-step-panel').getByText('CDF: your numbers')).toBeVisible()
+
+    await page.getByTestId('workflow-undo').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
+    await remove()
+    await page.getByTestId('workflow-delete-default').click()
+    await expect(page.getByTestId('workflow-step-panel').locator('[data-mark="rows.cdf"]')).toBeVisible()
+  })
+
+  test('moves a step up and down, never past one it uses', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await step(page, 'Bornhuetter-Ferguson').click()
+    await expect(page.getByTestId('workflow-move-down')).toBeDisabled()
+    await page.getByTestId('workflow-move-up').click()
+    expect(await names(page)).toEqual(['Age-to-Age Factors', 'Development to Ultimate', 'Bornhuetter-Ferguson', 'Chain Ladder'])
+    await expect(page.getByTestId('workflow-move-up')).toBeDisabled()
+    await page.reload()
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(4)
+    expect(await names(page)).toEqual(['Age-to-Age Factors', 'Development to Ultimate', 'Bornhuetter-Ferguson', 'Chain Ladder'])
   })
 
   for (const width of [390, 1280]) {

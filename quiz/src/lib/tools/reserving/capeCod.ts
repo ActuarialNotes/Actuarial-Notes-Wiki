@@ -10,7 +10,7 @@ export const capeCod: ToolSpec = {
   name: 'Cape Cod',
   area: 'reserving',
   answers: 'What expected claim ratio do the data imply, and what ultimate follows?',
-  aka: ['Stanard-Bühlmann', 'Stanard-Buhlmann', 'used-up premium'],
+  aka: ['Stanard-Bühlmann', 'Stanard-Buhlmann', 'used-up premium', 'reserve', 'unpaid claims', 'IELR', 'initial expected loss ratio'],
   fields: [
     BASIS_FIELD,
     {

@@ -93,7 +93,7 @@ var interestConverter = {
   name: "Interest Converter",
   area: "finance",
   answers: "What's this rate in another form?",
-  aka: ["nominal rate", "force of interest", "discount rate", "effective rate"],
+  aka: ["nominal rate", "force of interest", "discount rate", "effective rate", "compound interest"],
   fields: [
     { kind: "choice", key: "form", label: "Given as", description: "Which form the rate is given in.", options: FORMS, default: "effective_interest" },
     { kind: "number", key: "rate", label: "Rate", symbol: "r", unit: "percent", min: 0, max: 1, step: 5e-4, default: 0.05, description: "The rate, as a decimal (0.05 for 5%)." },
@@ -476,7 +476,7 @@ var annuity = {
   name: "Annuity",
   area: "finance",
   answers: "What's a level annuity worth today, and when it ends?",
-  aka: ["annuity immediate", "annuity due", "perpetuity", "payment", "number of payments", "solve"],
+  aka: ["annuity immediate", "annuity due", "perpetuity", "payment", "number of payments", "solve", "compound interest"],
   fields: [
     SOLVE,
     {
@@ -614,7 +614,7 @@ var presentValue = {
   name: "Present Value",
   area: "finance",
   answers: "What are these cash flows worth today?",
-  aka: ["NPV", "PV", "discount", "accumulated value", "FV", "yield", "solve"],
+  aka: ["NPV", "PV", "discount", "accumulated value", "FV", "yield", "solve", "net present value"],
   fields: [
     {
       kind: "choice",
@@ -1682,7 +1682,7 @@ var chainLadder = {
   name: "Chain Ladder",
   area: "reserving",
   answers: "What's the ultimate by development?",
-  aka: ["CL", "development method", "IBNR"],
+  aka: ["CL", "development method", "IBNR", "reserve", "unpaid claims"],
   fields: [
     BASIS_FIELD,
     {
@@ -1750,7 +1750,7 @@ var benktander = {
   name: "Benktander",
   area: "reserving",
   answers: "What's the iterated Bornhuetter-Ferguson ultimate?",
-  aka: ["iterated BF", "GB"],
+  aka: ["iterated BF", "GB", "reserve", "unpaid claims"],
   fields: [
     BASIS_FIELD,
     {
@@ -1858,7 +1858,7 @@ var bornhuetterFerguson = {
   name: "Bornhuetter-Ferguson",
   area: "reserving",
   answers: "What's the Bornhuetter-Ferguson ultimate?",
-  aka: ["BF", "B-F", "IBNR"],
+  aka: ["BF", "B-F", "IBNR", "reserve", "unpaid claims"],
   fields: [
     BASIS_FIELD,
     {
@@ -1944,7 +1944,7 @@ var capeCod = {
   name: "Cape Cod",
   area: "reserving",
   answers: "What expected claim ratio do the data imply, and what ultimate follows?",
-  aka: ["Stanard-B\xFChlmann", "Stanard-Buhlmann", "used-up premium"],
+  aka: ["Stanard-B\xFChlmann", "Stanard-Buhlmann", "used-up premium", "reserve", "unpaid claims", "IELR", "initial expected loss ratio"],
   fields: [
     BASIS_FIELD,
     {
@@ -2169,7 +2169,7 @@ var expectedClaims = {
   name: "Expected Claims",
   area: "reserving",
   answers: "What's the a priori ultimate?",
-  aka: ["ELR", "a priori", "expected loss ratio"],
+  aka: ["ELR", "a priori", "expected loss ratio", "reserve", "unpaid claims", "IELR", "initial expected loss ratio"],
   fields: [
     { kind: "number", key: "elr", bank: ["loss-ratio"], label: "Expected loss ratio", symbol: "ELR", unit: "percent", judgment: true, min: 0, max: 3, sliderMax: 1.5, step: 5e-3, default: 0.65, description: "The a priori expected claim ratio, as a decimal." },
     {
@@ -3388,7 +3388,7 @@ var fullCredibilityStandard = {
   name: "Full Credibility Standard",
   area: "credibility",
   answers: "How many expected claims make full credibility?",
-  aka: ["full credibility", "limited fluctuation"],
+  aka: ["full credibility", "limited fluctuation", "how many claims for full credibility"],
   fields: [
     { kind: "choice", key: "basis", label: "Estimating", description: "What is being estimated. Frequency assumes Poisson claim counts.", options: BASES, default: "frequency" },
     { kind: "number", key: "p", label: "Probability", symbol: "p", unit: "percent", judgment: true, min: 0.5, max: 0.9999, step: 5e-3, default: 0.9, description: "The probability of being within k of the true value, as a decimal." },

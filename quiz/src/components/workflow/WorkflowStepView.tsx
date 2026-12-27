@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
-import { ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
 import { LevelSquare } from '@/components/LevelSquare'
-import { StepCard, type StepInputFrom } from '@/components/tools/StepCard'
+import { StepCard, type StepConnect, type StepInputFrom } from '@/components/tools/StepCard'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { toolConcept } from '@/lib/toolExam'
-import type { ToolInput } from '@/lib/tools'
+import type { ToolField, ToolInput } from '@/lib/tools'
 import {
   CSV_DATA,
   CUSTOM_DATA,
@@ -21,6 +21,7 @@ import {
   type WorkflowResolver,
   type WorkflowStep,
 } from '@/lib/workflow'
+import { canMove, connectKey, fillers, hasSources, type Filler } from '@/lib/workflowConnect'
 import type { SourceResource } from '@/lib/coworkSources'
 import { cn } from '@/lib/utils'
 import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
@@ -37,7 +38,7 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
  */
 export function WorkflowStepView({
   workflow, step, number, run, levels, resolve, source, documentTitle,
-  onClose, onUpdate, onRemove, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
+  onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
   step: WorkflowStep
@@ -52,6 +53,12 @@ export function WorkflowStepView({
   onClose?: () => void
   onUpdate: (patch: StepPatch) => void
   onRemove: () => void
+  /** Trade places with the step above or below. */
+  onMove: (by: -1 | 1) => void
+  /** Choose where an input comes from. */
+  onSource: (key: string) => void
+  /** Fill an input one of the ways offered under it. */
+  onFill: (key: string, how: Filler) => void
   /** Choose which of this step's columns fill a calculation's inputs. */
   onTable: (to: string) => void
   onSelectStep: (id: string) => void
@@ -83,7 +90,7 @@ export function WorkflowStepView({
         <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
       )}
       <div className={cn('space-y-5 pb-4', onClose ? 'px-3.5' : 'px-5 pt-3')}>
-        {spec && <CalculationView workflow={workflow} step={step} run={run} onUpdate={onUpdate} onSelectStep={onSelectStep} />}
+        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
         {isDocument(step) && (
           <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
         )}
@@ -143,13 +150,30 @@ export function WorkflowStepView({
           />
         </label>
 
-        <button type="button" onClick={onRemove} data-sound="discard" className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')} data-testid="workflow-remove-step">
-          <Trash2 className="h-4 w-4" aria-hidden />
-          Delete step
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {([[-1, 'Move up', ArrowUp], [1, 'Move down', ArrowDown]] as const).map(([by, label, Icon]) => (
+            <button key={by} type="button" onClick={() => onMove(by)} disabled={!canMove(workflow, step.id, by)} className={cn(secondaryButton, 'disabled:opacity-40')} data-testid={by < 0 ? 'workflow-move-up' : 'workflow-move-down'}>
+              <Icon className="h-4 w-4" aria-hidden />
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={onRemove} data-sound="discard" className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')} data-testid="workflow-remove-step">
+            <Trash2 className="h-4 w-4" aria-hidden />
+            Delete step
+          </button>
+        </div>
       </div>
     </div>
   )
+}
+
+function fillerLabel(how: Filler, kind: ToolField['kind'] | undefined, nameOf: (id: string) => string): string {
+  switch (how.kind) {
+    case 'use': return `Use ${nameOf(how.from.step)}`
+    case 'add': return `Add ${how.tool.name}`
+    case 'csv': return 'Upload a CSV'
+    case 'type': return kind === 'number' || kind === 'date' ? 'Type it in' : 'Type them in'
+  }
 }
 
 /** Something a step rests on: opened by its name, taken off by its cross. */
@@ -170,13 +194,15 @@ function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactN
   )
 }
 
-/** A calculation: its card, told what each input holds and which step supplies it. */
-function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
+/** A calculation: its card, told what each input holds, which step supplies it, and what else could. */
+function CalculationView({ workflow, step, run, resolve, onUpdate, onSource, onFill }: {
   workflow: Workflow
   step: WorkflowStep
   run: StepRun | undefined
+  resolve?: WorkflowResolver
   onUpdate: (patch: StepPatch) => void
-  onSelectStep: (id: string) => void
+  onSource: (key: string) => void
+  onFill: (key: string, how: Filler) => void
 }) {
   const spec = stepTool(step)!
   // The card starts again when what other steps supply changes, so it shows the
@@ -192,7 +218,24 @@ function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
     return s ? stepName(s) : ''
   }
   const from: Record<string, StepInputFrom> = {}
-  for (const p of run?.piped ?? []) for (const key of p.fields) from[key] = { id: p.from, name: nameOf(p.from), onOpen: () => onSelectStep(p.from) }
+  for (const p of run?.piped ?? []) {
+    for (const filled of p.fields) {
+      // A triangle's origins come with its latest values: that line says it for both.
+      if (!step.links?.[filled]) continue
+      const field = spec.fields.find(f => f.key === filled)
+      for (const key of field?.kind === 'table' ? field.columns.map(c => `${filled}.${c.key}`) : [filled]) {
+        if (key !== filled && step.links?.[key]) continue
+        const at = connectKey(step, key)
+        from[key] = { id: at, name: nameOf(p.from), onOpen: () => onSource(at) }
+      }
+    }
+  }
+  const connect: StepConnect = {
+    keyOf: key => connectKey(step, key),
+    hasSources: key => hasSources(spec, key),
+    fillers: key => fillers(workflow, step.id, key, resolve).map(how => ({ label: fillerLabel(how, spec.fields.find(f => f.key === key)?.kind, nameOf), onUse: () => onFill(key, how) })),
+    onOpen: onSource,
+  }
   const { changes, cells } = stepChanges(spec, step, run, nameOf)
 
   const onInput = (input: ToolInput) => {
@@ -216,6 +259,7 @@ function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
       initialInput={cardInput(step, run)}
       status={stepStatus(step, run)}
       from={from}
+      connect={connect}
       changes={changes}
       changedCells={cells}
       onInput={onInput}

@@ -19,9 +19,23 @@ import { ChoiceSheet } from './ValueSheet'
 
 /** Where an input's value comes from, when something else supplies it. */
 export interface StepInputFrom {
+  /** The input its link fills: columns of a table with the same one are said together. */
   id: string
   name: string
+  /** Choose where it comes from. */
   onOpen: () => void
+}
+
+/** What a card's inputs can be filled from. The card draws the ways; it doesn't know what they are. */
+export interface StepConnect {
+  /** The input a column is chosen as: itself, or its whole table. */
+  keyOf: (key: string) => string
+  /** Whether it has anywhere else to come from. */
+  hasSources: (key: string) => boolean
+  /** The ways offered under an input nothing fills yet, two at most. */
+  fillers: (key: string) => { label: string; onUse: () => void }[]
+  /** Choose where it comes from. */
+  onOpen: (key: string) => void
 }
 
 /** One value typed over a supplied one, said in a sentence, with its way back. */
@@ -59,13 +73,15 @@ export function InputMark({ status }: { status: 'default' | 'missing' }) {
  * It knows a tool, an input and where each value comes from, and nothing of
  * workflows, so a tool's page can be drawn by it too (Phase 4).
  */
-export function StepCard({ spec, initialInput, status, from, changes = [], changedCells, onInput, onChangeBack }: {
+export function StepCard({ spec, initialInput, status, from, connect, changes = [], changedCells, onInput, onChangeBack }: {
   spec: ToolSpec
   initialInput?: ToolInput
   /** What each input holds, by field or `field.column`. */
   status: Readonly<Record<string, InputStatus>>
   /** What supplies an input, by field or `field.column`. */
   from: Readonly<Record<string, StepInputFrom>>
+  /** Absent where a value can only be typed. */
+  connect?: StepConnect
   changes?: readonly StepChange[]
   /** The changed cells, as `field.column.<row index>`, and changed fields by key. */
   changedCells?: ReadonlySet<string>
@@ -116,7 +132,7 @@ export function StepCard({ spec, initialInput, status, from, changes = [], chang
           {f.kind === 'table'
             ? <StepTable model={m} field={f} width={width} status={status} from={from} changed={changedCells} />
             : <StepTriangle model={m} field={f} width={width} changed={!!changedCells?.has(f.key)} />}
-          <GridLines spec={spec} field={f} status={status} from={from} />
+          <GridLines spec={spec} field={f} status={status} from={from} connect={connect} />
           {m.errorAt(f.key) && <ErrorLine>{m.errorAt(f.key)!}</ErrorLine>}
         </section>
       ))}
@@ -135,12 +151,12 @@ export function StepCard({ spec, initialInput, status, from, changes = [], chang
       {(m.scalars.length > 0 || grids.length > 0 || result?.table) && (
         <div className="divide-y divide-border border-y border-border">
           {m.scalars.map(f => {
-            const line = <FromLine source={from[f.key]} status={status[f.key]} />
+            const line = <FromLine at={f.key} source={from[f.key]} status={status[f.key]} connect={connect} />
             const error = m.errorAt(f.key)
             return (
               <div key={f.key} data-field={f.key} className="py-1.5">
-                {f.kind === 'number' ? <NumberLine model={m} field={f} status={status[f.key]} source={from[f.key]} />
-                  : f.kind === 'date' ? <DateLine model={m} field={f} status={status[f.key]} source={from[f.key]} />
+                {f.kind === 'number' ? <NumberLine model={m} field={f} status={status[f.key]} source={from[f.key]} connect={connect} />
+                  : f.kind === 'date' ? <DateLine model={m} field={f} status={status[f.key]} source={from[f.key]} connect={connect} />
                   : (
                     <>
                       <button type="button" onClick={() => setChoosing(f)} className="flex min-h-11 w-full items-center gap-3 text-left text-[16px] hover:bg-foreground/5">
@@ -213,13 +229,42 @@ function ErrorLine({ children }: { children: ReactNode }) {
   return <p role="alert" className="text-[15px] font-semibold text-destructive">{children}</p>
 }
 
-/** "from **Trend Fit**", under the input it fills. */
-function FromLine({ source, status }: { source?: StepInputFrom; status?: InputStatus }) {
-  if (!source || status !== 'linked') return null
+const PILL = 'inline-flex min-h-9 items-center gap-1 rounded-full border-[1.5px] border-foreground px-3.5 text-[14px] font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+/**
+ * Under an input: "from **Trend Fit**" for one something fills, the ways to
+ * fill one that is still a default or missing, and the way to stop typing it.
+ */
+function FromLine({ at, source, status, connect, children }: { at: string; source?: StepInputFrom; status?: InputStatus; connect?: StepConnect; children?: ReactNode }) {
+  if (source && status === 'linked') {
+    return (
+      <p className="pb-1 text-[15px]" data-testid="step-from">
+        from <FromName source={source} />
+      </p>
+    )
+  }
+  if (status === 'default' || status === 'missing') return <Fillers at={at} connect={connect}>{children}</Fillers>
+  return <>{status === 'yours' && connect?.hasSources(at) && <UseAnother at={at} connect={connect} />}{children}</>
+}
+
+/** The ways to fill an input, two at most: `children` (the published figures) takes the place of typing. */
+function Fillers({ at, connect, children }: { at: string; connect?: StepConnect; children?: ReactNode }) {
+  const ways = connect?.fillers(at) ?? []
+  const drawn = children ? ways.slice(0, 1).filter(w => w !== ways[ways.length - 1]) : ways
+  if (!drawn.length && !children) return null
   return (
-    <p className="pb-1 text-[15px]" data-testid="step-from">
-      from <FromName source={source} />
-    </p>
+    <div className="flex flex-wrap items-center gap-2 pb-1.5" data-testid="step-fillers" data-for={at}>
+      {drawn.map(w => <button key={w.label} type="button" onClick={w.onUse} className={PILL}>{w.label}</button>)}
+      {children}
+    </div>
+  )
+}
+
+function UseAnother({ at, connect }: { at: string; connect: StepConnect }) {
+  return (
+    <button type="button" onClick={() => connect.onOpen(at)} className="min-h-8 text-[15px] font-semibold underline underline-offset-4" data-testid="step-use-another">
+      Use another source
+    </button>
   )
 }
 
@@ -232,11 +277,12 @@ function FromName({ source }: { source: StepInputFrom }) {
 }
 
 /**
- * Under a table, where its columns came from: a line per supplier ("Origin and
- * Latest from **Age-to-Age Factors**"), then the columns still at the tool's
- * own numbers or with a blank in them.
+ * Under a table, a line for each thing that is filled on its own: where it
+ * came from ("CDF from **Development to Ultimate**"), or that it is still the
+ * tool's own or has a blank in it, with the ways to fill it. Columns only a
+ * file can fill are chosen, and said, together.
  */
-function GridLines({ spec, field, status, from }: { spec: ToolSpec; field: TableField | TriangleField; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>> }) {
+function GridLines({ spec, field, status, from, connect }: { spec: ToolSpec; field: TableField | TriangleField; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>>; connect?: StepConnect }) {
   const keys = field.kind === 'table' ? field.columns.map(c => `${field.key}.${c.key}`) : [field.key]
   const suppliers = new Map<string, { source: StepInputFrom; names: string[] }>()
   for (const key of keys) {
@@ -251,19 +297,30 @@ function GridLines({ spec, field, status, from }: { spec: ToolSpec; field: Table
     if (mark === 'missing') return [{ key, mark }]
     return mark === 'default' && marksDefault(field, key.split('.')[1]) ? [{ key, mark }] : []
   })
-  if (!suppliers.size && !marked.length) return null
+  const keyOf = connect?.keyOf ?? ((key: string) => key)
+  const groups = new Map<string, typeof marked>()
+  for (const at of marked) groups.set(keyOf(at.key), [...(groups.get(keyOf(at.key)) ?? []), at])
+  const typed = connect ? keys.filter(key => status[key] === 'yours' && keyOf(key) === key && connect.hasSources(key)) : []
+  if (!suppliers.size && !marked.length && !typed.length) return null
   return (
-    <div className="space-y-1 text-[15px]">
+    <div className="space-y-1.5 text-[15px]">
       {[...suppliers.values()].map(({ source, names }) => (
         <p key={source.id} data-testid="step-from">{listed(names)} from <FromName source={source} /></p>
       ))}
-      {marked.length > 0 && (
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          {marked.map(({ key, mark }) => (
-            <span key={key} className="inline-flex items-center gap-2" data-mark={key}>{inputLabel(spec, key)} <InputMark status={mark} /></span>
-          ))}
-        </p>
-      )}
+      {typed.map(key => (
+        <p key={key} className="flex flex-wrap items-center gap-x-4">{inputLabel(spec, key)}: your numbers <UseAnother at={key} connect={connect!} /></p>
+      ))}
+      {[...groups].map(([at, list]) => (
+        <div key={at} className="space-y-1.5">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {list.map(({ key, mark }) => (
+              <span key={key} className="inline-flex items-center gap-2" data-mark={key}>{inputLabel(spec, key)} <InputMark status={mark} /></span>
+            ))}
+          </p>
+          {/* A blank in a column something fills is typed over, not filled again. */}
+          {!list.every(({ key }) => from[key] ?? from[field.key]) && <Fillers at={at} connect={connect} />}
+        </div>
+      ))}
     </div>
   )
 }
@@ -271,7 +328,7 @@ function GridLines({ spec, field, status, from }: { spec: ToolSpec; field: Table
 const FIELD = 'h-10 rounded-[10px] border-[1.5px] bg-ground px-2 text-right text-[16px] font-semibold tabular-nums outline-none focus:border-foreground focus:ring-2 focus:ring-ring'
 
 /** A number, typed where it is printed; the published figures it could be, under it. */
-function NumberLine({ model: m, field: f, status, source }: { model: ToolCardModel; field: NumberField; status?: InputStatus; source?: StepInputFrom }) {
+function NumberLine({ model: m, field: f, status, source, connect }: { model: ToolCardModel; field: NumberField; status?: InputStatus; source?: StepInputFrom; connect?: StepConnect }) {
   const [text, setText] = useState<string | null>(null)
   const [published, setPublished] = useState(false)
   const value = m.numberOf(f)
@@ -282,6 +339,12 @@ function NumberLine({ model: m, field: f, status, source }: { model: ToolCardMod
   // A supplied value arrives at the precision it was computed to: printed as results are.
   const shown = blank ? '' : value === 0 && f.zeroLabel ? f.zeroLabel : status === 'linked' ? formatValue(value, f.unit) : fieldText(value, f)
   const id = `step-${f.key}`
+  const count = others.length > 0 && (
+    <button type="button" onClick={() => setPublished(o => !o)} aria-expanded={published} className={PILL} data-testid="published-count">
+      {others.length} published
+      <ChevronDown className={cn('h-4 w-4 transition-transform', published && 'rotate-180')} aria-hidden />
+    </button>
+  )
   return (
     <>
       <div className="flex min-h-11 items-center gap-2">
@@ -309,28 +372,21 @@ function NumberLine({ model: m, field: f, status, source }: { model: ToolCardMod
           data-testid="step-value"
         />
       </div>
-      <FromLine source={source} status={status} />
+      <FromLine at={f.key} source={source} status={status} connect={connect}>{status !== 'linked' && count}</FromLine>
       {drawn && <FigureDetails figure={drawn} />}
-      {others.length > 0 && (
-        <div className="pb-1">
-          <button type="button" onClick={() => setPublished(o => !o)} aria-expanded={published} className="inline-flex min-h-8 items-center gap-1 text-[15px] font-semibold" data-testid="published-count">
-            {others.length} published
-            <ChevronDown className={cn('h-4 w-4 transition-transform', published && 'rotate-180')} aria-hidden />
-          </button>
-          {published && (
-            <PublishedList
-              figures={others}
-              yours={{ value, shown }}
-              onUse={fig => { m.set(f.key, { assumption: fig }); setPublished(false) }}
-            />
-          )}
-        </div>
+      {status === 'linked' && count}
+      {published && others.length > 0 && (
+        <PublishedList
+          figures={others}
+          yours={{ value, shown }}
+          onUse={fig => { m.set(f.key, { assumption: fig }); setPublished(false) }}
+        />
       )}
     </>
   )
 }
 
-function DateLine({ model: m, field: f, status, source }: { model: ToolCardModel; field: DateField; status?: InputStatus; source?: StepInputFrom }) {
+function DateLine({ model: m, field: f, status, source, connect }: { model: ToolCardModel; field: DateField; status?: InputStatus; source?: StepInputFrom; connect?: StepConnect }) {
   const id = `step-${f.key}`
   return (
     <>
@@ -345,7 +401,7 @@ function DateLine({ model: m, field: f, status, source }: { model: ToolCardModel
           className={cn(FIELD, 'shrink-0', status === 'linked' ? 'border-transparent' : 'border-border hover:border-foreground')}
         />
       </div>
-      <FromLine source={source} status={status} />
+      <FromLine at={f.key} source={source} status={status} connect={connect} />
     </>
   )
 }
@@ -487,7 +543,7 @@ function StepTable({ model: m, field: f, width, status, from, changed }: { model
               {inputs.map(({ c, k }, i) => i === 0 && c.kind === 'text' ? (
                 <th key={c.key} scope="row" className="px-1 py-1 text-left text-[14px] font-semibold leading-tight [overflow-wrap:anywhere]">{String(row[c.key] ?? '')}</th>
               ) : (
-                <td key={c.key} className="p-0.5">
+                <td key={c.key} className="p-0.5" data-column={c.key}>
                   <Cell
                     label={`${c.label}, row ${r + 1}`}
                     at={`${r}:${k}`}

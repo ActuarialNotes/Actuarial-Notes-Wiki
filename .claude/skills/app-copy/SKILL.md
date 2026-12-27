@@ -95,7 +95,8 @@ One thing, one name. Use these exactly.
 | The overview's button | **Continue in Workspace** (the step, by its name); **Read the brief** on a new attempt | Resume, Next step, Go to Workspace |
 | How an attempt is worked, as a tag | **Rehearsal**, **Practice**; **Window closed** once a rehearsal's deadline has passed | Timed, Untimed, Expired |
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
-| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
@@ -217,6 +218,16 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-27 · Workflows, Phase 3 of the redesign · *Seen by the maintainer in a demo and approved as
+  drawn.* An empty workflow: "What do you want to work out?" (was "Build a workflow" and two
+  sentences), **Common places to start**. Add a step: **Can use what’s here**, "Fills 2 inputs",
+  **Other steps**. A new step: "Chain Ladder filled in 2 inputs", with **Change**, **Done** and
+  **Undo**; one added for an input, "Bornhuetter-Ferguson now takes Expected from it." Choosing:
+  "Where does CDF come from?", under **In this workflow**, **Add a step for it** and **Without a step**
+  ("Starts from the numbers there now", "The tool’s default numbers"). Deleting: "Chain Ladder and
+  Bornhuetter-Ferguson use its numbers.", **Delete and keep the numbers**, **Delete and go back to
+  defaults**.
+  → *Filled in* for what a step did by itself; *Type in* for what the reader does.
 - 2026-12-27 · Workflows, Phase 2 of the redesign · *Not yet reviewed.* The list: "Uses Age-to-Age
   Factors and Development to Ultimate", "21 figures to fill in", "2 steps need a value". An open
   step: "Origin and Latest from **Age-to-Age Factors**", **See the table**, "and 8 more rows",

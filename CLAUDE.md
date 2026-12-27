@@ -851,7 +851,8 @@ before touching that area**:
   by the input it fills** (`step.links`, keyed `trend` or `rows.cdf`), always moves a value, and what a
   step uses (`uses`, `usedBy`), the run order (`runOrder`) and each input's standing (`stepStatus`,
   `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
-  value can come from; a step added after another **fills itself in** (`autoFill`). Workflows saved in the
+  value can come from; a step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
+  **An input is connected from the input**: `lib/workflowConnect.ts` is what it can come from (`inputChoices`, `fillers`) and each edit, `components/workflow/ConnectSheets.tsx` the popups. Workflows saved in the
   old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
   `workflowOld.test.ts`. The page is a **numbered list** in run order (`components/workflow/WorkflowSteps.tsx`,
   since 2026-12-27; it was a board): a closed step says what it uses by name and its result under its own
@@ -859,7 +860,7 @@ before touching that area**:
   from `lg`. A calculation is a `StepCard` (`components/tools/StepCard.tsx`), which knows nothing about
   workflows: each number a field, "from **Trend Fit**" under one a link fills, its tables fitted to the
   card's width. **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
-  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (kind → area or exam → item). A tool step stores only
+  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (a search over every tool and what can use the steps here, then kind → area or exam → item); an empty workflow opens on the same search (`StartSheet.tsx`). A tool step stores only
   the fields moved off their defaults (`stepOwnInput`). A library
   workflow or a template goes in another as one **sub-workflow** step, taking values into the steps
   inside it and handing on its last ones' results (`lastSteps`, `headline`,
@@ -874,11 +875,11 @@ before touching that area**:
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, revised 2026-12-26; Phases 0 to 2 built, 3 to 5 not; start at its §0): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; Phases 0 to 3 built, 4 and 5 not; start at its §0): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Phase 3, connecting an input by hand, is next; Formula is held) and three open questions (§2.1). Until a phase lands,
+  words to use, the new `Workflow` shape, the phases (Phase 4 waits on Q1; Formula is held) and three open questions (§2.1). Until a phase lands,
   `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two

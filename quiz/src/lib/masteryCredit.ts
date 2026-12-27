@@ -19,10 +19,17 @@
 // question was last answered, for Today's draw to reach for older questions
 // first (lib/sessionDraw.ts).
 //
+// A question with lettered parts has a main concept per part as well
+// (lib/partCredit.ts): each part's main concept is mainly tested by the
+// question too, and earns its points by that part's own marks
+// (`conceptAnswers`).
+//
 // Nothing here is written into a question file — that would put every fact
 // check out of date (docs/verification.md, P4). The full-credit links are
 // worked out when the bank is parsed (`withCreditedLinks`) and carried on the
 // question as `credited`.
+
+import { gradedParts, questionCredit, shareEarned, type GradedPart, type Question, type SelfGrade } from './parser'
 
 /** How long the browser keeps when a question was last answered. */
 export const FRESH_LOOKBACK_DAYS = 14
@@ -44,6 +51,7 @@ interface CreditSource {
   off_syllabus?: boolean
   no_solution?: boolean
   credited?: readonly string[]
+  partMains?: Readonly<Record<string, string>>
 }
 
 /** A link's concept name, lower-cased: `Concepts/Bayes+Theorem` → `bayes theorem`. */
@@ -60,6 +68,18 @@ export function mainConceptLink(q: Pick<CreditSource, 'topic' | 'wiki_link'>): s
 }
 
 /**
+ * The links a question mainly tests: its main concept, then each lettered
+ * part's main concept (lib/partCredit.ts), each concept once.
+ */
+export function mainConceptLinks(q: Pick<CreditSource, 'topic' | 'wiki_link' | 'partMains'>): string[] {
+  const main = mainConceptLink(q)
+  if (!main) return []
+  const out = new Map<string, string>([[linkKey(main), main]])
+  for (const link of Object.values(q.partMains ?? {})) if (!out.has(linkKey(link))) out.set(linkKey(link), link)
+  return [...out.values()]
+}
+
+/**
  * Each bank's main concepts, by exam label: how many questions served from it
  * mainly test each concept. A question kept off the syllabus, or with no answer
  * yet, is never served, so it counts for nothing.
@@ -68,32 +88,34 @@ export function mainConceptsByExam(questions: readonly CreditSource[]): Map<stri
   const byExam = new Map<string, Map<string, number>>()
   for (const q of questions) {
     if (q.off_syllabus || q.no_solution) continue
-    const main = mainConceptLink(q)
-    if (!main) continue
+    const mains = mainConceptLinks(q)
+    if (mains.length === 0) continue
     let counts = byExam.get(q.exam)
     if (!counts) byExam.set(q.exam, (counts = new Map()))
-    const key = linkKey(main)
-    counts.set(key, (counts.get(key) ?? 0) + 1)
+    for (const link of mains) {
+      const key = linkKey(link)
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
   }
   return byExam
 }
 
 /**
- * The links a right answer on `q` gives a full point: its main concept, and
- * every other tagged concept that fewer than MIN_MAIN_QUESTIONS questions in
+ * The links a right answer on `q` gives a full point: its main concept, each
+ * lettered part's, and every other tagged concept that fewer than MIN_MAIN_QUESTIONS questions in
  * its bank mainly test.
  * In the question's own order, each concept once.
  */
 export function creditedLinksFor(q: CreditSource, mainByExam: ReadonlyMap<string, ReadonlyMap<string, number>>): string[] {
-  const main = mainConceptLink(q)
-  if (!main) return []
+  const own = new Set(mainConceptLinks(q).map(linkKey))
+  if (own.size === 0) return []
   const mains = mainByExam.get(q.exam)
   const seen = new Set<string>()
   const out: string[] = []
   for (const link of q.wiki_link) {
     const key = linkKey(link)
     if (!key || seen.has(key)) continue
-    if (link === main || key === linkKey(main) || (mains?.get(key) ?? 0) < MIN_MAIN_QUESTIONS) {
+    if (own.has(key) || (mains?.get(key) ?? 0) < MIN_MAIN_QUESTIONS) {
       seen.add(key)
       out.push(link)
     }
@@ -186,6 +208,34 @@ export function pointsEarned(credit: number, score: number): number {
   const share = credit * Math.max(0, Math.min(1, score))
   // The epsilon keeps a sum of part weights that lands a hair under a half (0.7499…) on it.
   return Math.min(credit, Math.floor(share * 2 + 0.5 + 1e-9) / 2)
+}
+
+/**
+ * What an answer on `q` gives each concept it is tagged with: what a right
+ * answer is worth to it (`conceptCredits`), and the share of the marks it
+ * earned there. A concept some lettered part mainly tests is marked on those
+ * parts alone, by their points; a written part not yet graded says nothing.
+ * Any other concept, or one whose parts are all ungraded, takes the whole
+ * question's share.
+ */
+export function conceptAnswers(
+  q: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade> = {},
+  practised: ReadonlySet<string> = new Set(),
+): { link: string; credit: number; score: number }[] {
+  const whole = questionCredit(q, chosen, manualGrades)
+  const own = new Map<string, GradedPart[]>()
+  if (q.partMains) {
+    for (const part of gradedParts(q, chosen, manualGrades)) {
+      const key = linkKey(q.partMains[part.label] ?? '')
+      if (key) own.set(key, [...(own.get(key) ?? []), part])
+    }
+  }
+  return conceptCredits(q, practised).map(({ link, credit }) => {
+    const parts = own.get(linkKey(link))
+    return { link, credit, score: parts ? shareEarned(parts) : whole }
+  })
 }
 
 // ── When each question was last answered, as this browser saw it ───────────

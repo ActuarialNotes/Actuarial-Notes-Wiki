@@ -44,6 +44,10 @@ function isReadersVariant(key, pageId, variant) {
   return matchesSelectedVariant(key, pageId, variant ?? DEFAULT_EXAM_VARIANT[key] ?? null);
 }
 
+// src/lib/verification.ts
+var STRANDED_CHARS = ",;:\u2014\u2013";
+var STRANDED = `[${STRANDED_CHARS}]`;
+
 // src/lib/masteryCredit.ts
 var MS_PER_DAY = 24 * 60 * 60 * 1e3;
 

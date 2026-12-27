@@ -141,6 +141,23 @@ export interface BackOptions {
    * to the Dashboard or quiz it was opened from.
    */
   only?: (path: string) => boolean
+  /**
+   * Look behind the earliest entry this matches, when there is one. A quiz
+   * left for a concept page and returned to has that page as its nearest entry,
+   * but it was started from the page behind its first `/quiz` entry.
+   */
+  behind?: (path: string) => boolean
+}
+
+/** Matches the quiz a results screen at `search` is for: they share a query. */
+export function isQuizAt(search: string): (path: string) => boolean {
+  return path => pathnameOf(path) === '/quiz' && !isLeftQuiz(path, search === '?' ? '' : search)
+}
+
+/** A study guide page (an exam, a concept, a resource …): results lead back to it. */
+export function isStudyGuidePath(path: string): boolean {
+  const pathname = pathnameOf(path)
+  return pathname === '/wiki' || pathname.startsWith('/wiki/')
 }
 
 /**
@@ -171,7 +188,10 @@ export function backTarget(trail: NavTrail, options: BackOptions = {}): BackTarg
   const current = trail.entries[trail.index]
   if (!current) return null
   const here = pathnameOf(current.path)
-  for (let i = trail.index - 1; i >= 0; i--) {
+  const first = options.behind
+    ? trail.entries.findIndex((e, i) => i < trail.index && !!e && options.behind!(e.path))
+    : -1
+  for (let i = (first < 0 ? trail.index : first) - 1; i >= 0; i--) {
     const entry = trail.entries[i]
     // A gap: what lies behind it isn't known to be the app's.
     if (!entry) return null
@@ -192,6 +212,7 @@ const STATIC_LABELS: Record<string, string> = {
   '/dashboard': 'Today',
   '/wiki': 'Study Guides',
   '/wiki/resources': 'Resources',
+  '/wiki/graph': 'Knowledge graph',
   '/flashcards': 'Flashcards',
   '/search': 'Search',
   '/quiz': 'Quiz',

@@ -6,6 +6,10 @@
  * the history stays honest); the exam page takes it once, on arrival.
  */
 
+import { conceptLabel } from './questionFilters'
+import type { WikiExamSyllabus } from './wikiParser'
+import { wikiRoute } from './wikiRoutes'
+
 const KEY = 'wiki:return-concept'
 
 interface ConceptReturn {
@@ -58,4 +62,31 @@ function safeDecode(path: string): string {
 
 export function sessionStore(): Storage | undefined {
   try { return window.sessionStorage } catch { return undefined }
+}
+
+/**
+ * The concept a quiz was started on from the reader over the exam page at
+ * `to`, so the results lead back to it: the one concept the quiz practises,
+ * when that exam's syllabus names it. `practised` is what the quiz's address
+ * carries, which writes a name as `conceptLabel` does ("Age To Age Factor"), so
+ * the syllabus is read for the page's own name.
+ */
+export function practisedConceptOn(
+  to: string,
+  practised: readonly string[],
+  syllabi: readonly Pick<WikiExamSyllabus, 'fileName' | 'topics'>[],
+): string | null {
+  if (practised.length !== 1 || !isExamPath(to)) return null
+  const fold = (name: string) => conceptLabel(name).toLowerCase()
+  const wanted = fold(practised[0])
+  const here = safeDecode(pathOnly(to))
+  const syllabus = syllabi.find(s =>
+    s.fileName && safeDecode(wikiRoute({ kind: 'exam', name: s.fileName })) === here)
+  for (const topic of syllabus?.topics ?? []) {
+    for (const concept of topic.concepts) {
+      const page = concept.target.split('/').pop()?.replace(/\.md$/i, '') || concept.name
+      if (fold(page) === wanted) return page
+    }
+  }
+  return null
 }

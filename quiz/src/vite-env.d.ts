@@ -122,6 +122,18 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:updates' {
+  /** The weekly posts, newest first (docs/updates.md); drafts only outside production. */
+  const posts: import('./lib/updates').UpdatePost[]
+  export default posts
+}
+
+declare module 'virtual:updates-live' {
+  /** Whether there is a post to open. */
+  const live: boolean
+  export default live
+}
+
 declare module 'virtual:formula-pages' {
   /** The concept pages that write each formula, for formulas on more than one, by `texKey` (lib/formulaSymbols.ts). */
   const pages: Record<string, string[]>

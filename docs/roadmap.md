@@ -470,6 +470,10 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
+  what changed in the app and which study notes were corrected, added and fact checked. Not public
+  until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader
+  has studied is corrected.
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the

@@ -34,6 +34,8 @@ on:
       - '* (CIA).md'
       - '.syllabus/**'
       - 'comprehension-checks/**'
+      - 'Updates/**'
+      - 'scripts/weekly_update.py'
       - 'scripts/validate_content.py'
       - 'scripts/syllabus_*.py'
       - 'scripts/resource_*.py'
@@ -57,6 +59,8 @@ on:
       - '* (CIA).md'
       - '.syllabus/**'
       - 'comprehension-checks/**'
+      - 'Updates/**'
+      - 'scripts/weekly_update.py'
       - 'scripts/validate_content.py'
       - 'scripts/syllabus_*.py'
       - 'scripts/resource_*.py'
@@ -88,6 +92,11 @@ jobs:
       # Standard library only — no dependencies to install.
       - name: Validate content
         run: python3 scripts/validate_content.py
+
+      # The weekly posts (docs/updates.md): a public one is whole, and every
+      # correction it explains was counted.
+      - name: Check the weekly updates
+        run: python3 scripts/weekly_update.py check
 
   syllabus:
     name: lint exam pages

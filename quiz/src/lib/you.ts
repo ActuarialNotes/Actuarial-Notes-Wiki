@@ -3,6 +3,7 @@
 // and relegation lines. Pure and tested; the screens are pages/You.tsx,
 // pages/League.tsx and pages/Settings.tsx.
 
+import { UPDATES_PATH } from './updatesPath'
 import { timeUntilWeekEnd, zoneForRank } from './leagues'
 
 export const YOU_PATH = '/you'
@@ -33,6 +34,7 @@ export function notificationPath(id?: string | null): string {
 export function isYouRoute(pathname: string): boolean {
   return pathname === YOU_PATH || pathname === LEAGUE_PATH || pathname === STICKERS_PATH || pathname === SETTINGS_PATH
     || pathname === NOTIFICATIONS_PATH
+    || pathname === UPDATES_PATH || pathname.startsWith(`${UPDATES_PATH}/`)
     || pathname === ABOUT_PATH || pathname.startsWith(`${ABOUT_PATH}/`)
     || pathname === REPORTS_PATH || pathname.startsWith(`${REPORTS_PATH}/`)
 }

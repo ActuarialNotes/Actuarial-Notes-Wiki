@@ -18,12 +18,13 @@ playing as the reader moves around the app, with controls on a phone's lock scre
   from the episode it opens.
 - **The player** is a pill in the resume dock (beside the quiz's and Quiz Battle's pills) and,
   opened, a popup that fills a phone's screen: the exam and the facts the audio can't say (*Day 12
-  of 56 · 45 days to go · On track*), a scrubber, ±15 s and speed, held at the top; under them the
-  **read along**, which is what the player opens on (no button, no second screen); then one row per chapter —
+  of 56 · 45 days to go · On track*) held at the top; the scrubber, ±15 s, speed and Focus held at
+  the **foot**, where the pill and focus mode have theirs (on a phone, Play and the skips don't move
+  going in or out of focus mode — `e2e/podcast.spec.ts`); between them the **read along**, which is what the player opens on (no button, no second screen); then one row per chapter —
   tap to jump, **Read** to open the concept's page. Concepts on today's plan the episode doesn't
   read (not recorded yet, or past the caps) are listed under *Not in this episode*, each a link.
   **Closing it minimises it**: the X (a chevron), Escape, a tap outside or the sheet pulled down
-  fold it back to the pill and the episode plays on. Only **End episode**, at the popup's foot,
+  fold it back to the pill and the episode plays on. Only **End episode**, after the chapters,
   stops it and takes the pill away.
 - **Read along** (`components/podcast/ReadAlong.tsx`, lazy, the body of the player's popup) shows the words of the clip playing —
   the concept's name, then the lines of its page the voice reads (`briefPieces` /

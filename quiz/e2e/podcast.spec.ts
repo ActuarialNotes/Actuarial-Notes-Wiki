@@ -223,6 +223,43 @@ test('focus mode lays the read-along alone over the screen, and Esc comes back',
   await expect(panel).toBeVisible()
 })
 
+test('the player is held at the foot, and Play stays put going into focus mode', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setUp(page)
+  await page.goto('/dashboard')
+  await page.getByTestId('podcast-play').click({ timeout: 30_000 })
+  const panel = page.getByRole('dialog', { name: /^Today's episode/ })
+  await expect(panel.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 })
+  await panel.getByRole('list', { name: 'Chapters' }).getByRole('listitem').nth(1).getByRole('button').first().click()
+  await panel.getByRole('button', { name: 'Pause' }).click()
+  await expect(panel.locator('.tts-tok--active')).toHaveCount(1, { timeout: 10_000 })
+  const foot = panel.getByTestId('podcast-foot')
+  const atFoot = async () => {
+    const box = (await foot.boundingBox())!
+    return Math.round(box.y + box.height)
+  }
+  await expect.poll(atFoot).toBe(844)
+  await page.screenshot({ path: 'test-results/podcast-foot.png' })
+  const play = (await panel.getByRole('button', { name: 'Play', exact: true }).boundingBox())!
+  const back = (await panel.getByRole('button', { name: 'Back 15 seconds' }).boundingBox())!
+  await panel.getByRole('button', { name: 'Focus mode' }).click()
+  const focus = page.getByTestId('podcast-focus')
+  const near = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+    expect(Math.abs(a.x - b.x)).toBeLessThanOrEqual(1)
+    expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1)
+  }
+  near((await focus.getByRole('button', { name: 'Play', exact: true }).boundingBox())!, play)
+  near((await focus.getByRole('button', { name: 'Back 15 seconds' }).boundingBox())!, back)
+  await page.screenshot({ path: 'test-results/podcast-foot-focus.png' })
+  await page.keyboard.press('Escape')
+  // Scrolled to the end, End episode clears the held player.
+  await panel.evaluate(el => el.scrollTo({ top: el.scrollHeight }))
+  await expect.poll(atFoot).toBe(844)
+  const end = (await panel.getByRole('button', { name: 'End episode' }).boundingBox())!
+  expect(end.y + end.height).toBeLessThanOrEqual((await foot.boundingBox())!.y)
+  await page.screenshot({ path: 'test-results/podcast-foot-end.png' })
+})
+
 // The last chapter, played out: the episode ends on its own.
 async function playToEnd(page: Page) {
   const panel = page.getByRole('dialog', { name: /^Today's episode/ })

@@ -115,7 +115,7 @@ export const SCORES: Record<SoundtrackMood, MoodScore> = {
 /** The mood a page wants, or null for a page with its own sound. */
 export function moodFor(pathname: string): SoundtrackMood | null {
   if (pathname === '/battle' || pathname.startsWith('/battle/') || pathname.startsWith('/class/')) return null
-  if (pathname === '/quiz') return 'session'
+  if (pathname === '/quiz' || pathname === '/sprint') return 'session'
   if (pathname === '/review') return 'results'
   switch (placeOf(pathname)) {
     case 'learn': return 'read'

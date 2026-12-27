@@ -39,9 +39,12 @@ import {
 } from './verification'
 import { examDisplayName, wikiRoute } from './wikiRoutes'
 import { isResourcePage } from './resourceFolders'
+import { formatAssumptionValue, parseAssumptionSet, type AssumptionKind, type AssumptionSet, type AssumptionUnit } from './assumptionBank'
+import { toBankFigures } from './bankFigures'
+import type { BankFigure } from './tools/bank'
 
 /** Bumped whenever the shape below changes; the connector refuses a version it doesn't know. */
-export const KNOWLEDGE_BASE_VERSION = 5
+export const KNOWLEDGE_BASE_VERSION = 6
 
 /** Where the build emits the export, relative to the site root. */
 export const KNOWLEDGE_BASE_ASSET = 'ai/knowledge-base.json'
@@ -67,6 +70,8 @@ export interface KnowledgeBaseSources {
   pages: Record<string, string>
   /** Repo-relative path (`questions/<bank>/<file>.md`) → markdown. */
   questions: Record<string, string>
+  /** Repo-relative path (`Assumptions/<set>.md`) → markdown: the Assumptions Bank. */
+  assumptions: Record<string, string>
   catalog: ExamCatalogRow[]
   /** `scripts/concept_aliases.json` → `aliases`: normalised variant → concept page. */
   aliases: Record<string, string>
@@ -193,6 +198,8 @@ export interface KbQuestion {
   sitting: string | null
   originallyExam: string | null
   offSyllabus: boolean
+  /** Published without a solution, and none here yet: never served for practice. */
+  noSolution: boolean
   stem: string
   options: AnswerOption[]
   /** A matching's items, item 1 first (its matches are `options`); null otherwise. */
@@ -204,6 +211,46 @@ export interface KbQuestion {
   factCheck: KbFactCheck
 }
 
+/** One row of the Assumptions Bank (docs/assumptions-bank.md §2): a figure, a fact or a blank. */
+export interface KbAssumptionRow {
+  /** `<set id>#<row>`: what `run_tool` takes as `{ "assumption": "<id>" }`. */
+  id: string
+  label: string
+  kind: AssumptionKind
+  unit: AssumptionUnit
+  /** As a calculator takes it (0.06 for 6.0%); null for a fact or a blank. */
+  value: number | null
+  /** As the document prints it (`6.0%`, or a fact's words); '' for a blank. */
+  printed: string
+  locator: string
+  basis: string
+  meaning: string
+}
+
+export interface KbAssumptionSet {
+  id: string
+  title: string
+  publisher: string
+  shortName: string
+  edition: string
+  effective: string
+  supersededBy: string | null
+  jurisdiction: string
+  line: string
+  licence: string | null
+  /** The publisher's copy the figures were read off, its hash and the day it was read. */
+  document: string
+  sourceSha256: string
+  read: string
+  /** What the set is, in its lead paragraph. */
+  summary: string
+  /** The document's resource page, and where a person reads it. */
+  docId: string | null
+  url: string
+  rows: KbAssumptionRow[]
+  factCheck: KbFactCheck
+}
+
 export interface KnowledgeBase {
   version: typeof KNOWLEDGE_BASE_VERSION
   builtAt: string
@@ -211,12 +258,18 @@ export interface KnowledgeBase {
   site: string
   repo: string
   branch: string
-  counts: { exams: number; concepts: number; resources: number; guides: number; questions: number; withheld: number }
+  counts: { exams: number; concepts: number; resources: number; guides: number; questions: number; withheld: number; assumptions: number }
   exams: KbExam[]
   docs: KbDoc[]
   questions: KbQuestion[]
   /** Questions kept out of the export, and why. */
   withheld: { id: string; exam: string; reason: string }[]
+  /** The Assumptions Bank's sets, less any with an open critical finding. */
+  assumptions: KbAssumptionSet[]
+  /** The same sets' figures as the tools engine installs them (`installAssumptionBank`). */
+  bankFigures: BankFigure[]
+  /** Sets kept out of the export, and why. */
+  withheldAssumptions: { id: string; reason: string }[]
   /** Normalised variant (see {@link normalizeTerm}) → concept page name. */
   aliases: Record<string, string>
 }
@@ -483,12 +536,12 @@ async function readJson<T>(vault: VaultReader, path: string, fallback: T): Promi
 /**
  * Everything the knowledge base is built from. This is the one list of which
  * vault directories an assistant can read — the root exam pages, `Concepts/`,
- * all of `Resources/`, `Guides/` and the question bank — so add a new content
+ * all of `Resources/`, `Guides/`, `Assumptions/` and the question bank — so add a new content
  * directory here as well as to the app's own collectors in vite.config.ts.
  */
 export async function readKnowledgeBaseSources(
   vault: VaultReader,
-): Promise<Pick<KnowledgeBaseSources, 'pages' | 'questions' | 'catalog' | 'aliases'>> {
+): Promise<Pick<KnowledgeBaseSources, 'pages' | 'questions' | 'assumptions' | 'catalog' | 'aliases'>> {
   const pages: Record<string, string> = {}
   for (const entry of await vault.list('')) {
     if (entry.isDirectory || !(isSyllabusPage(entry.name) && entry.name.endsWith('.md'))) continue
@@ -504,9 +557,12 @@ export async function readKnowledgeBaseSources(
     if (bank.isDirectory) await markdownUnder(vault, `questions/${bank.name}`, questions, 0)
   }
 
+  const assumptions: Record<string, string> = {}
+  await markdownUnder(vault, 'Assumptions', assumptions, 0)
+
   const catalog = await readJson<{ exams?: ExamCatalogRow[] }>(vault, 'scripts/exam_catalog.json', {})
   const aliases = await readJson<{ aliases?: Record<string, string> }>(vault, 'scripts/concept_aliases.json', {})
-  return { pages, questions, catalog: catalog.exams ?? [], aliases: aliases.aliases ?? {} }
+  return { pages, questions, assumptions, catalog: catalog.exams ?? [], aliases: aliases.aliases ?? {} }
 }
 
 // ── Builder ──────────────────────────────────────────────────────────────────
@@ -704,6 +760,7 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
       sitting: q.year ? (q.session ? `${q.session} ${q.year}` : String(q.year)) : null,
       originallyExam: q.originally_exam ?? null,
       offSyllabus: q.off_syllabus === true,
+      noSolution: q.no_solution === true,
       stem: q.stem,
       options: q.options,
       items: q.items ?? null,
@@ -725,7 +782,52 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
     })
   }
   for (const exam of exams) {
-    exam.questionCount = questions.filter(q => q.exam === exam.key && !q.offSyllabus).length
+    exam.questionCount = questions.filter(q => q.exam === exam.key && !q.offSyllabus && !q.noSolution).length
+  }
+
+  // The Assumptions Bank, through the app's own parser. A set with an open
+  // critical finding is left out, as a question with one is.
+  const assumptions: KbAssumptionSet[] = []
+  const bankSets: AssumptionSet[] = []
+  const withheldAssumptions: KnowledgeBase['withheldAssumptions'] = []
+  for (const path of Object.keys(sources.assumptions).sort()) {
+    const set = parseAssumptionSet(path, sources.assumptions[path])
+    if (hasCriticalFinding(set.verification)) {
+      withheldAssumptions.push({ id: set.id, reason: 'An unresolved critical fact-check finding.' })
+      continue
+    }
+    bankSets.push(set)
+    const doc = docByTitle.get(set.source.toLowerCase())
+    assumptions.push({
+      id: set.id,
+      title: set.title,
+      publisher: set.publisher,
+      shortName: set.shortName,
+      edition: set.edition,
+      effective: set.effective,
+      supersededBy: set.supersededBy,
+      jurisdiction: set.jurisdiction,
+      line: set.line,
+      licence: set.licence,
+      document: set.document,
+      sourceSha256: set.sourceSha256,
+      read: set.read,
+      summary: cleanVaultMarkdown(set.lead, repo, branch),
+      docId: doc?.id ?? null,
+      url: doc?.url ?? githubBlobUrl(repo, branch, path),
+      rows: set.rows.map(row => ({
+        id: row.id,
+        label: row.label,
+        kind: row.kind,
+        unit: row.unit,
+        value: row.decimal,
+        printed: formatAssumptionValue(row),
+        locator: row.locator,
+        basis: row.basis,
+        meaning: row.meaning,
+      })),
+      factCheck: factCheckOf(set.verification),
+    })
   }
 
   // Aliases: the curated table first, then the vault's own link text —
@@ -774,11 +876,15 @@ export function buildKnowledgeBase(sources: KnowledgeBaseSources): KnowledgeBase
       guides: count('guide'),
       questions: questions.length,
       withheld: withheld.length,
+      assumptions: assumptions.length,
     },
     exams,
     docs,
     questions,
     withheld,
+    assumptions,
+    bankFigures: toBankFigures(bankSets),
+    withheldAssumptions,
     aliases,
   }
 }

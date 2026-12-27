@@ -2,12 +2,14 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-chk-pc-new3
-  content_hash: sha256:0454e0c82b4c75146a2e8704106983343daea7813bac211f4f8112ec83fd011b
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:06a607e1669bc1f83940bebe1acce9134105c30f72ad1f95b4da64d5049ea537
   sources:
     - "PRA, The impact of climate change on the UK insurance sector (Sept 2015), pp. 8, 30-31, 43, sha256:c9f7286c3fcdd1e3fa50d12c8feba8b596a9813a26c7443ffc821ddf7069e777 — https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/publication/impact-of-climate-change-on-the-uk-insurance-sector.pdf?la=en"
     - "OSFI, Guideline B-15, Climate Risk Management, definitions and Annex 1, sha256:b9be656f0dcb6e56d0be49d31b1dce0ef1941950fdb8db99e37018f33142c838 — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "OSFI, Guideline B-15: Climate Risk Management, definition of physical risks, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, Climate-related risks, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Physical Risk.md
@@ -51,6 +53,29 @@ The effect can travel far. The PRA's 2015 report uses the 2011 floods in Thailan
 > > - 2: likely missed. It is an indirect loss through a supply chain, and the flood is in another country.
 > > - 3: likely missed, because the model is run on insured property and not on the insurer's own assets.
 > > - Loss 3 could come from the same flood as loss 1, so a scenario should add the two.
+
+## At a life insurer
+
+A life insurer covers people, so physical risk reaches it through health and through its assets. OSFI's B-15 names morbidity and mortality as indirect effects, and the CIA's guidance on [[FCT|financial condition testing]] gives more:
+
+| Area | Effect |
+| --- | --- |
+| [[Mortality]] | More deaths in heat and disasters, or from infectious disease that spreads. This costs money on life insurance and saves it on annuities |
+| [[Morbidity]] | More disability and health claims |
+| [[Lapse|Lapses]] and sales | Policies end and sales fall where a disaster disrupts lives and incomes |
+| Assets | Mortgaged and owned buildings in exposed places lose value |
+| Operations | Offices and systems are damaged |
+
+> [!example]- What do hotter summers cost this insurer in a year? {Example}
+> A life insurer expects 4,000 deaths a year among its insured lives, with an average benefit of $\$120{,}000$. It also expects 3,000 deaths among its annuitants, each of which releases an average liability of $\$90{,}000$. Heat raises deaths in both groups by 1%.
+>
+> > [!answer]-
+> > - Life insurance: 40 more deaths cost $40(120{,}000) = \$4.8$ million.
+> > - Annuities: 30 more deaths release $30(90{,}000) = \$2.7$ million.
+> > - The net cost is $\$2.1$ million. It would come back each year and could grow.
+> > - If heat affects older people more, the increase is larger among annuitants, which lowers the net cost. An insurer with no annuities bears all of the $\$4.8$ million.
+
+Premiums on individual life insurance are often guaranteed for many years, so a life insurer can't reprice each year as a P&C insurer can. It has to allow for the trend in its assumptions when it sells the policy.
 
 ## Managing it
 

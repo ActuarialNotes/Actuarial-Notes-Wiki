@@ -217,6 +217,7 @@ export const PRACTICE_EXAM_QUESTIONS: Readonly<Record<string, number>> = {
   'Exam F3PC': 11,
   'Exam F1FIE': 12,
   'Exam F2FIE': 11,
+  'Exam F3FIE': 10,
   'Exam F1GB': 12,
   'Exam F2GB': 10,
   'Exam F3GB': 10,

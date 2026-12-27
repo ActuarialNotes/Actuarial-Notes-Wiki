@@ -9,6 +9,8 @@ import {
   recordActivity,
   canRepair,
   repairStreak,
+  missedDays,
+  streakDays,
   type StreakState,
 } from './streak'
 
@@ -166,5 +168,29 @@ describe('repair', () => {
     const s = state({ currentStreak: 3, lastActiveDay: '2026-07-06' })
     expect(canRepair(s, '2026-07-06')).toBe(false)
     expect(repairStreak(s, '2026-07-06')).toEqual(s)
+  })
+})
+
+describe('streakDays', () => {
+  it('is as many days as the streak counts, ending on its last', () => {
+    expect(streakDays(5, '2026-12-26')).toEqual([
+      '2026-12-26', '2026-12-25', '2026-12-24', '2026-12-23', '2026-12-22',
+    ])
+    expect(streakDays(3, '2027-01-01')).toEqual(['2027-01-01', '2026-12-31', '2026-12-30'])
+  })
+
+  it('passes over the days a freeze kept, which the count left out', () => {
+    const before = state({ currentStreak: 2, lastActiveDay: '2026-12-23', freezes: 2 })
+    const after = recordActivity(before, '2026-12-26')
+    const frozen = missedDays('2026-12-23', '2026-12-26')
+    expect(frozen).toEqual(['2026-12-24', '2026-12-25'])
+    expect(after.currentStreak).toBe(3)
+    expect(streakDays(after.currentStreak, '2026-12-26', new Set(frozen))).toEqual([
+      '2026-12-26', '2026-12-23', '2026-12-22',
+    ])
+  })
+
+  it('has no missed days between days in a row', () => {
+    expect(missedDays('2026-12-25', '2026-12-26')).toEqual([])
   })
 })

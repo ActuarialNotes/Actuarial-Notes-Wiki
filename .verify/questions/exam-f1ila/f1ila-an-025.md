@@ -1,0 +1,14 @@
+---
+target: questions/exam-f1ila/f1ila-an-025.md
+created: 2026-12-24
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-24T00:55Z/4ee7
+- date: 2026-12-24
+- status_set: verified
+- confidence: high
+- checks_run: Answered from the question alone before reading the solution; the answer agrees. Every option read against the Standards.
+- sources_checked: CIA, Standards of Practice (April 1, 2026), subsection 1440, paragraphs .07, .10, .13 and .14, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005

@@ -8,7 +8,7 @@ This page is the overview. Four documents hold the detail, and each wins on its 
 
 | Subject | Detail |
 |---|---|
-| Writing rules, and the list of tells to cut | `docs/writing-style.md` |
+| How the writing should sound, by example, and the few rules | `docs/writing-style.md` |
 | The app's nouns, and the log of copy decisions (which outranks everything) | `.claude/skills/app-copy/SKILL.md` |
 | Sound cues | `docs/sound-design.md` |
 | Type, colour and components | `docs/style-guide.md` (§13 for redesigned screens) |

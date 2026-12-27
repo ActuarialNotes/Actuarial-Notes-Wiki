@@ -281,3 +281,8 @@ export function examDisplayName(name: string): string {
     .trim()
   return cleaned || name
 }
+
+/** An exam as the exam switcher names it: "Exam P" for the page filed as `Exam P-1 (SOA)`. */
+export function shortExamName(name: string): string {
+  return examDisplayName(name).replace(/^(Exam (?:P|FM))-\d$/, '$1')
+}

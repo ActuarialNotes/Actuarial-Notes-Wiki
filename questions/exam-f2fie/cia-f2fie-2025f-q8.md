@@ -1,26 +1,25 @@
 ---
 id: "cia-f2fie-2025f-q8"
 exam: "Exam F2FIE"
-topic: "G2++ Model"
+topic: "Two-Factor Gaussian Model"
 learning_objective: "Advanced option pricing"
 difficulty: hard
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/G2+++Model
-  - Concepts/Short-Rate+Model
-  - Concepts/Term+Structure
-  - Concepts/Negative+Interest+Rate
+  - Concepts/Two-Factor+Gaussian+Model
+  - Concepts/Interest+Rate+Model
   - Concepts/European+Option
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e2112e830f2f4f990c88a34d487f05c729100a3ff574d5ca72e034c7f7e46709
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
+  content_hash: sha256:7c821ee64cf1a207db2ec6fc91686d5f9c9f61b1926cd9c7b22a7d92c6c20613
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.14-15; sample solutions p.13; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q8.md
@@ -80,7 +79,14 @@ As part of this transition, the team aims to strengthen its understanding of Eur
 
 Your associate has calibrated the market data to the G2++ model and developed the following parameters:
 
-![Table, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2fie-2025f-q8-6.png)
+| Parameters | Values |
+|---|---|
+| Mean reversion rate (a) | 0.0800 |
+| Mean reversion rate (b) | 0.0300 |
+| Volatility (σ) | 0.0150 |
+| Volatility (η) | 0.0120 |
+| Correlation (ρ) | -0.4000 |
+| $f^{M}$(0,T) | 0.0393 |
 
 | | Price |
 |---|---|
@@ -90,15 +96,6 @@ Your associate has calibrated the market data to the G2++ model and developed th
 Where $f^{M}$(0,T) is the instantaneous forward rate at time 0 for a maturity T.
 
 Calculate the risk-neutral probability of negative rates at time 0 under the G2++ model. Show all work. Please use the "F2FIE Q8d" tab in the Excel answer sheet to provide your answer.
-
-| Parameters | Values |
-|---|---|
-| Mean reversion rate (a) | 0.0800 |
-| Mean reversion rate (b) | 0.0300 |
-| Volatility (σ) | 0.0150 |
-| Volatility (η) | 0.0120 |
-| Correlation (ρ) | -0.4000 |
-| fM(0,T ) | 0.0393 |
 
 ### Explanation
 
@@ -111,6 +108,13 @@ Calculate the risk-neutral probability of negative rates at time 0 under the G2+
 | t | fM(0,0.5) | 1-(e^-at) | 1-(e^-bt) | (n^2)/(2b^2) | p*σ*n/(ab) | σ^2/(2a^2) | (1-(e^-at))^2 | (1-(e^-bt))^2 | mu | σ^2/2a | n^2/2b | 2*p*σ*n/(a+b) | 1-(e^-2at) | 1-(e^-2bt) | 1-(e^-(a+b)t) | variance | standard deviation | probability of negative rates |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 0.0000 | 0.02955446645 | 0.0148880604 | 355.5555556 | -0.4192 | 0.08 | 0.0008734664872 | 0.0002216543424 | 0.07869585853 | 0.0024 | 5.333333333 | -0.008384 | 0.05823546642 | 0.02955446645 | 0.04400251817 | 0.1573946691 | 0.39672997 | 0.4213812108 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The parameters are entered one column to the left: *a* is 0.08, but the first table shows 0.03 (the value of *b*) under *a*, 0.0150 under *b*, and so on. The forward rate is then taken as zero. The method is right.
+> - With the parameters in their own columns and *t* = 1, the mean of the short rate is 3.94%, its standard deviation is 1.45%, and the probability of a negative rate is N(-2.711) = 0.34%, not 42.14%.
 
 ## Part e (2 points)
 

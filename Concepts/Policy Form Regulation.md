@@ -1,19 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:178d5be199d01478d54a14b37cc5dce5571a0cbf85a63072fef353c53d976213
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:28a0ed7a7884e301b4834efb7545ce163058a685128499a76986bfa94d2d6a57
   sources:
-    - "NAIC Life and Health Insurance Policy Language Simplification Model Act (#575, 1995), s.5A-B, s.7, sha256:f35b42a1540ecf9afa159d13ff31e35c08ffd4be9b6ab75ba5c34edd5da70d10 — https://content.naic.org/sites/default/files/model-law-575.pdf"
-    - "N.Y. Insurance Law s.3102, (a), (c)(1), read via WebFetch 2026-10-10 (host refuses scripted fetch, no hash) — https://www.nysenate.gov/legislation/laws/ISC/3102"
-    - "N.Y. Insurance Law s.3404, (b)(1), (d)(1), (f)(1), read via WebFetch 2026-10-10 (host refuses scripted fetch, no hash) — https://www.nysenate.gov/legislation/laws/ISC/3404"
-    - "NAIC P&C Commercial Rate and Policy Form Model Law (Condensed) (#777, 2002), s.3A, 3B(4)-(5) and drafting note, 3C(1), 3I, 3J, s.4, sha256:811c7c1579aaf33f16ab03f1ac27d474e93744e1aed89e452ee847938a385f84 — https://content.naic.org/sites/default/files/model-law-777.pdf"
-    - "PropertyCasualty360 / FC&S, \"Standard Fire Insurance Policy\" (2012, rank 3), history paragraphs, sha256:22880effff57d5d338301afc0f02b4f9a07cd4350913a53308a6095d77e4e760 — https://www.propertycasualty360.com/fcs/2012/10/04/standard-fire-insurance-policy"
-    - "Cornell LII Wex, \"contra proferentem\", whole entry, sha256:e17e688d536be7c5603d1061dd780ba795f218487fddb7b78bff817bb6f654f1 — https://www.law.cornell.edu/wex/contra_proferentem"
-    - "Cornell LII Wex, \"adhesion contract\", whole entry, sha256:6cb7999ec8c8f828d339722af1b7e4a3944886565464c14ef86ac9571e590b6f — https://www.law.cornell.edu/wex/adhesion_contract_(contract_of_adhesion)"
-    - "NAIC Standard Nonforfeiture Law for Life Insurance (#808), s.2, sha256:627c7440efe9047fbd0e941b19c90efe0e39a3920cc95ec960db2e9e9cd416b9 — https://content.naic.org/sites/default/files/model-law-808.pdf"
+    - "Ontario Insurance Act, R.S.O. 1990, c. I.8, ss. 110, 117, 172, 174, 175, 182, 183, 184, 186, 189, 203, 300, sha256:0c74a6d1b0b16e041b47f39b392759c59df0a1be559a9aed9406d5fbd110663d — https://www.ontario.ca/laws/docs/90i08_e.doc"
+    - "IAIS Insurance Core Principles (December 2024), 19.5.1-19.5.5, sha256:a380ef874c62e97932f4151abbb1b4f60623cb8b4171bf3769b2fcdbd32547f9 — https://www.iais.org/uploads/2025/06/IAIS-ICPs-and-ComFrame-December-2024.pdf"
+    - "NAIC Model Act 575, s. 5, sha256:f35b42a1540ecf9afa159d13ff31e35c08ffd4be9b6ab75ba5c34edd5da70d10 — https://content.naic.org/sites/default/files/model-law-575.pdf"
+    - "NAIC Model Law 777, s. 3, sha256:811c7c1579aaf33f16ab03f1ac27d474e93744e1aed89e452ee847938a385f84 — https://content.naic.org/sites/default/files/model-law-777.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Policy Form Regulation.md
@@ -111,3 +107,48 @@ A supervisor can combine the two. Approval is more appropriate where:
 A review of a form may check that it has the policy limits the law sets, covers the risks it must cover, contains no prohibited exclusion and uses any required wording. An exclusion in different words can have a prohibited effect, so the reviewer reads what the clause does.
 
 Form approval replaces part of the customer's judgment with the supervisor's. Public disclosure works differently, through [[Market Discipline|market discipline]].
+
+## Life policies in Canada
+
+In Canada, a province's insurance act sets what a life policy has to say and what an insurer has to do before using a form. In Ontario the rules are in the *[Insurance Act](https://www.ontario.ca/laws/statute/90i08)*, and the supervisor is the Chief Executive Officer of the Financial Services Regulatory Authority of Ontario (FSRA).
+
+**Before a form is used**
+
+- For any policy or application form, the Chief Executive Officer may require the insurer to file a copy. If the form is unfair, fraudulent or not in the public interest in the Chief Executive Officer's opinion, its use can be prohibited (section 117).
+- A variable insurance contract, such as a segregated fund contract, can't be sold until the insurer has filed a specimen of the contract and an information folder, and has a receipt for them (section 110). The folder has to disclose all the material facts in plain language, and the customer gets it before the application is accepted.
+
+**What the policy has to say**
+
+An individual life policy has to state (section 175):
+
+- the names of the insured and of the person whose life is insured
+- the insurance money, or how it is worked out, and when it is payable
+- the premium, or how it is worked out, and any grace period
+- whether the policy shares in the insurer's surplus or profits
+- the conditions for reinstating the policy after it lapses
+- any options to surrender it for cash, take a loan, or convert it to paid-up or extended insurance.
+
+The policy, the application, any document attached at issue and any later amendment agreed in writing are the entire contract (section 174). The Act applies despite any agreement to the contrary (section 172), so a policy's wording can't take away a right that the Act gives.
+
+**Rules that limit what the insurer can do**
+
+| Situation | Rule |
+| --- | --- |
+| A material fact wasn't disclosed (sections 183 and 184) | The insurer can void the contract. After two years in effect during the life insured's lifetime, it can do so only for fraud |
+| Age was misstated (section 186) | The insurance money becomes the amount that the same premium would have bought at the correct age. If the contract has a maximum age and the person was over it when applying, the insurer can void the contract instead. It must act within 60 days of finding the error, in the first five years, while the person is alive |
+| A premium after the first is late (section 182) | The insured has 30 days to pay it, or longer if the contract says so. A death in that time is covered, and the insurer can deduct the premium |
+| The policy lapsed (section 189) | The insured can pay an overdue premium in the 30 days after the grace period. For two years, the insurer has to reinstate the policy if the insured applies, pays the overdue premiums with interest and proves insurability, unless the cash value was paid out or paid-up or extended insurance was taken |
+
+The two-year limit doesn't apply to disability benefits in a life policy.
+
+The form is one of several rules that a new product has to meet. [[Policy Illustration]] covers the illustrations shown at the sale.
+
+> [!example]- What does the insurer owe on the misstated age, and which of its new forms needs a filing first? {Example}
+> An Ontario insurer pays a claim on a $\$500{,}000$ term policy with an annual premium of $\$600$. The application gave the age as 40, and the claim shows that it was 45. The insurer's annual rates per $\$1{,}000$ were $\$1.20$ at age 40 and $\$1.60$ at age 45.
+>
+> It is also about to launch two products, a new 20-year term policy and a segregated fund contract. The draft term policy says nothing about reinstatement.
+>
+> > [!answer]-
+> > - The $\$600$ premium would have bought $\frac{600}{1.60} \times 1{,}000 = \$375{,}000$ at age 45, so the insurer pays $\$375{,}000$. A misstated age changes the amount and isn't a reason to void the policy here.
+> > - The segregated fund contract needs its specimen and information folder filed, and a receipt, before any sale.
+> > - The term policy needs a copy filed only if the Chief Executive Officer asks for one, but the draft has to be corrected to state the conditions for reinstatement.

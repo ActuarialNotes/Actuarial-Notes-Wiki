@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { useBack } from '@/hooks/useBack'
+import { isQuizAt, isStudyGuidePath } from '@/lib/navTrail'
 import { useQuizStore, readLastSession, syncPendingSessionToCloud } from '@/stores/quizStore'
 import type { CompletedSession } from '@/stores/quizStore'
 import { useAuth } from '@/hooks/useAuth'
@@ -82,6 +83,7 @@ import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
+import { markConceptReturn, practisedConceptOn, sessionStore } from '@/lib/conceptReturn'
 import { PRACTISE_PARAM } from '@/lib/masteryCredit'
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
@@ -177,10 +179,8 @@ export interface PastResultsView {
   onLeave?: () => void
 }
 
-const ONLY_TODAY = {
-  skip: (path: string) => path.split(/[?#]/)[0] === '/quiz',
-  only: (path: string) => path.split(/[?#]/)[0] === '/dashboard',
-}
+const isQuizPath = (path: string) => path.split(/[?#]/)[0] === '/quiz'
+const isTodayPath = (path: string) => path.split(/[?#]/)[0] === '/dashboard'
 
 /** At most this many rows of To fix get their underline heard. */
 const UNDERLINES = 4
@@ -204,13 +204,17 @@ function FixUnderlines({ rows, ready }: { rows: number; ready: boolean }) {
 
 export default function Review({ past }: { past?: PastResultsView } = {}) {
   const navigate = useNavigate()
-  const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, { skip: path => path.split(/[?#]/)[0] === '/quiz' })
+  const [searchParams] = useSearchParams()
+  const { search } = useLocation()
+  // Where the quiz was started, even if the reader left it for another page
+  // and came back to it.
+  const origin = { skip: isQuizPath, behind: isQuizAt(search) }
+  const back = useBack({ to: QUIZ_SCREEN, label: 'Quiz' }, origin)
   const historyBack = useBack({ to: QUIZ_HISTORY_PATH, label: 'Quiz history' })
   // Back to Today: the browser's Back when Today is the page behind the quiz,
   // else up to it in the review's place. Never a new entry on top, which left
   // the results behind Today for the phone's Back to open again.
-  const today = useBack({ to: '/dashboard', label: 'Today' }, ONLY_TODAY)
-  const [searchParams] = useSearchParams()
+  const today = useBack({ to: '/dashboard', label: 'Today' }, { ...origin, only: isTodayPath })
   const { user, loading: authLoading } = useAuth()
   const { records: masteryRecords, loading: masteryLoading } = useConceptMastery()
   const { resetQuiz } = useQuizStore()
@@ -377,6 +381,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   // Every question's final colour, and the bar cut by step in today's session.
   const states = finalSegments(session.questions, session.responses, manualGrades)
   const counts = answerCounts(states)
+  // Every question here has no answer yet, so there is no score to print.
+  const unscored = states.length > 0 && counts.ungraded === states.length
   const groups = segmentGroups(session.questions.length, session.steps)
   const fixRows = resultRows(session.questions, states, toFix)
   // Every question, in the order asked, and the ones the chip shows.
@@ -435,7 +441,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const hasCeremony = !past && ceremony.length > 0
   const showLevelUpCeremony = hasCeremony && !levelUpsDone
   const celebrationsReady = !hasCeremony || levelUpsDone
-  const showGuestSavePrompt = !past && celebrationsReady && celebrationsDone
+  const showGuestSavePrompt = !past && !unscored && celebrationsReady && celebrationsDone
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
@@ -453,16 +459,24 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
     openConceptAt(refs, index, `review:${question.id}`, null, null, { walk: 'question' })
   }
 
-  // Back to Today for an account; a visitor has no Today yet, so back to where
-  // the quiz was started.
+  // Back to the study guide page the quiz was started from; from anywhere else,
+  // back to Today for an account. A visitor has no Today yet, so always back to
+  // where the quiz was started.
+  const toOrigin = !user || (back.fromTrail && isStudyGuidePath(back.to))
+  // Started from a concept in the reader over an exam page: that concept opens
+  // there again (lib/conceptReturn.ts).
+  const originConcept = toOrigin && back.fromTrail
+    ? practisedConceptOn(back.to, searchParams.getAll(PRACTISE_PARAM), syllabi)
+    : null
   function leave() {
     // A past quiz leaves the last one's results where they are.
     if (past) { if (past.onLeave) past.onLeave(); else historyBack.go(); return }
     resetQuiz()
-    if (user) today.go()
-    else back.go()
+    if (originConcept) markConceptReturn(sessionStore(), back.to, originConcept)
+    if (toOrigin) back.go()
+    else today.go()
   }
-  const leaveLabel = past ? 'Back to Quiz history' : user ? 'Back to Today' : `Back to ${back.label}`
+  const leaveLabel = past ? 'Back to Quiz history' : toOrigin ? `Back to ${originConcept ?? back.label}` : 'Back to Today'
 
   // The foot: the page's held foot, or the popup's when drawn on Today.
   const foot = (children: ReactNode) => embedded ? (
@@ -593,10 +607,14 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
 
       {/* 1 and 2: the score as one figure, the bar, its counts. */}
       <section aria-label="Score" className="flex flex-col gap-4">
+        {unscored ? (
+          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.02em]">Not scored</h1>
+        ) : (
         <h1 className="flex items-baseline gap-2.5" aria-label={`${formatScore(points.earned)} of ${formatScore(points.possible)}${scoreUnit}`}>
           <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{formatScore(points.earned)}</span>
           <span className="text-[22px] font-medium">of {formatScore(points.possible)}{scoreUnit}</span>
         </h1>
+        )}
         <ResultsBar
           states={states}
           groups={groups}
@@ -604,12 +622,12 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           onOpen={index => setWalk({ list: allRows.map(row => row.index), current: index })}
         />
         <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
-          {(['correct', 'incorrect', 'partial', 'unanswered'] as const)
-            .filter(state => counts[state] > 0 || state === 'correct')
+          {(['correct', 'incorrect', 'partial', 'unanswered', 'ungraded'] as const)
+            .filter(state => counts[state] > 0 || (state === 'correct' && !unscored))
             .map(state => (
               <li key={state} className="flex items-center gap-[7px]">
                 <AnswerDot state={state} decorative />
-                <span><strong className="tabular-nums">{counts[state]}</strong> {ANSWER_LABEL[state].toLowerCase()}</span>
+                <span><strong className="tabular-nums">{counts[state]}</strong> {state === 'ungraded' ? 'with no answer yet' : ANSWER_LABEL[state].toLowerCase()}</span>
               </li>
             ))}
         </ul>
@@ -675,7 +693,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           the results; else the way back alone. */}
       {fixRows.length > 0 && (
         <Button variant="edge" className="mt-auto h-[52px] w-full text-base" onClick={leave}>
-          {leaveLabel}
+          <span className="min-w-0 truncate">{leaveLabel}</span>
         </Button>
       )}
       {foot(fixRows.length > 0 ? (
@@ -684,7 +702,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           </Button>
         ) : (
           <Button variant="edge" className="h-[52px] w-full text-base" onClick={leave}>
-            {leaveLabel}
+            <span className="min-w-0 truncate">{leaveLabel}</span>
           </Button>
         ))}
     </div>
@@ -776,7 +794,7 @@ function ReviewPopup({ walk, row, states, total, points, onWalk, onClose, childr
       <div ref={scrollRef} className="flex flex-col gap-2" data-testid="results-review">
         <div className="flex items-center gap-2">
           <h2 className="flex-1 text-[17px] font-bold">Question {row.index + 1} of {total}</h2>
-          <span className="text-[14px] tabular-nums">{points} {points.endsWith('/1') ? 'point' : 'points'}</span>
+          <span className={cn('text-[14px] tabular-nums', row.state === 'ungraded' && 'hidden')}>{points} {points.endsWith('/1') ? 'point' : 'points'}</span>
           <button
             type="button"
             onClick={onClose}

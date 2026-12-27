@@ -1,25 +1,26 @@
 ---
 id: "cia-f1fie-2025s-q2"
 exam: "Exam F1FIE"
-topic: "Credit-Default Swap"
+topic: "Credit Derivative"
 learning_objective: "Introduction to credit and liquidity risk"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Spring
 wiki_link:
-  - Concepts/Credit-Default+Swap
-  - Concepts/Credit+Spread
   - Concepts/Credit+Derivative
+  - Concepts/Credit+Spread
   - Concepts/Credit+Risk
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:7cda5d64a976047cbd65e9bbb70ba64a0dd9311dd4361142b92f8eed83904682
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:bd18d03031cf67594d8c0236b248622b4ca30311b369727405c60859a9191e49
+  sources:
+    - "CIA, Exam F1FIE, Spring 2025: exam paper p.4-5; sample solutions p.6, sha256:dde2407670398a7e80efb8021b603402c811a95526756b8de17d89c1386d4c75 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=850021&fid=850022"
+    - "Boyarchenko et al., Trends in Credit Market Arbitrage, New York Fed Staff Report 784 (2016), title page and abstract, sha256:80b2f32560adaa49225b0814f9299f9a8527216dca23a924a562459b3704614b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1fie/cia-f1fie-2025s-q2.md
@@ -41,6 +42,13 @@ Explain your suggestion.
 
 The CDS is a useful insurance contract which protects the user from credit loss on bonds issued from a sovereign entity. the seller of the CDS then takes on that credit risk as their own upon the acceptance of a premium from the buyer. The CDS thus can transfer the credit risk from one entity to another. This will allow company HIJ to keep the bond from Issuer A within their balance sheet without taking on the credit risk.
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - A credit default swap can be written on a company as well as a sovereign. The bond here is a corporate one, so the swap would name Issuer A.
+> - HIJ Life would not be free of credit risk. It would depend on the seller of the swap being able to pay, which is counterparty risk, and it would still bear any loss the swap doesn't cover.
+
 ## Part b (1 point)
 
 Explain the relationship between the bond spread of this bond and the credit spread of the CDS (referred to as the CDS-bond basis), assuming both the bond and the CDS have the same term to maturity.
@@ -48,6 +56,23 @@ Explain the relationship between the bond spread of this bond and the credit spr
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+The CDS-bond basis is the CDS spread minus the bond's spread over the risk-free rate, for the same issuer and maturity.
+
+**In theory it is zero.** Both spreads pay for the same risk, a default by Issuer A. An investor who buys the bond and buys protection on it holds a position free of default risk, which should earn the risk-free rate. If the two spreads differed, there would be a profit to make:
+
+- **Negative basis** (CDS spread below the bond spread): buy the bond and buy protection. The bond's spread is more than the cost of the protection.
+- **Positive basis** (CDS spread above the bond spread): sell the bond short and sell protection.
+
+These trades push the two spreads together.
+
+**In practice the basis is rarely exactly zero.** The bond has to be paid for or financed, while a CDS needs little cash apart from margin. The protection seller may fail. The bond may be hard to sell, or hard to borrow for a short sale. The buyer of protection may also have a choice of which bond to deliver after a default, which raises the CDS spread. When funding is expensive or capital is scarce, arbitrageurs do less and the basis can stay away from zero for a long time.
+
+For HIJ Life, a negative basis means that protection costs less than the spread the bond earns, so the hedged bond still earns more than the risk-free rate before funding costs.
+
+Sources: [Boyarchenko, Gupta, Steele and Yen, Trends in Credit Market Arbitrage, Federal Reserve Bank of New York Staff Report 784](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr784.pdf), section 2.1.
 
 ## Part c (2 points)
 
@@ -110,3 +135,17 @@ Calculate the proxy credit spread of this CDS. Explain your result. Please use t
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The cross-section approach multiplies the global factor by one factor for each feature of the bond. Issuer A is now rated BB, is a materials company in North America (Canada), and the bond is senior:
+
+$$0.275\% \times 10.527 \times 1.024 \times 1.000 \times 1.649 = 4.888\%$$
+
+**The proxy CDS spread is 4.89%**.
+
+- It is 14 basis points above the bond spread of 4.75%, so the implied CDS-bond basis is slightly positive. Protection would cost a little more than the spread the bond earns.
+- The two are close, which suggests that the bond market has already priced in the downgrade. With the BBB factor the proxy would have been 1.94%, so the downgrade multiplies it by 2.52.
+- The proxy is an average for issuers of this kind. It doesn't reflect what is particular to Issuer A, such as its exposure to tariffs or its strong balance sheet, so a dealer's quote could be higher or lower.
+
+Sources: [ISDA and AFME, response to the EBA consultation on proxy spreads for credit valuation adjustment](https://www.isda.org/a/HEiDE/industry-response-eba-cva-rts.pdf), appendix 2, the cross-section method.

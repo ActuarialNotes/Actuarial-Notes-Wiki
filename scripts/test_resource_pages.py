@@ -8,7 +8,9 @@ Run: python3 -m unittest discover -s scripts
 import glob
 import os
 import sys
+import io
 import unittest
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import resource_extract as rx  # noqa: E402
@@ -204,6 +206,11 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(rx.kind_of(b"%PDF-1.7 ...", "", "x"), "pdf")
         self.assertEqual(rx.kind_of(b"<!DOCTYPE html><html>", "text/html", "x"), "html")
         self.assertEqual(rx.kind_of(b"PK\x03\x04", "", "return.xlsx"), "xlsx")
+        for inside, kind in (("[Content_Types].xml", "xlsx"), ("Q1.xlsx", "other")):   # a zip served as a workbook
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, "w") as z:
+                z.writestr(inside, "x")
+            self.assertEqual(rx.kind_of(data.getvalue(), "", "return.xlsx"), kind)
 
     def test_page_ranges(self):
         self.assertEqual(rx.parse_range("1-3,9", 5), [1, 2, 3])

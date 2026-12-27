@@ -76,7 +76,7 @@ describe('finalSegments and counts', () => {
     )
     expect(states).toEqual(['correct', 'incorrect', 'unanswered', 'unanswered', 'partial'])
     const counts = answerCounts(states)
-    expect(counts).toEqual({ correct: 1, incorrect: 1, partial: 1, unanswered: 2 })
+    expect(counts).toEqual({ correct: 1, incorrect: 1, partial: 1, unanswered: 2, ungraded: 0 })
     expect(countsLabel(counts)).toBe('1 correct, 1 incorrect, 1 partial, 2 unanswered')
   })
 })

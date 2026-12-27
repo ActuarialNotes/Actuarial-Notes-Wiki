@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { TOOLS, runTool, toolById } from './tools'
 import {
   isCrumbPage,
+  listed,
+  marksDefault,
+  readTyped,
   columnNumbers,
   columnSource,
   formulaLine,
@@ -254,5 +257,29 @@ describe('isCrumbPage', () => {
     expect(isCrumbPage('/tools', '/tools?area=finance')).toBe(false)
     expect(isCrumbPage('/tools/present-value?from=x#input=1', '/tools/present-value')).toBe(true)
     expect(isCrumbPage('/data-sources/', '/data-sources')).toBe(true)
+  })
+})
+
+describe('typing a number where it is printed', () => {
+  it('reads a percent field as percents, with or without the sign', () => {
+    expect(readTyped('5', 'percent')).toBe(0.05)
+    expect(readTyped('5%', 'percent')).toBe(0.05)
+    expect(readTyped(' 3.75 % ', 'percent')).toBeCloseTo(0.0375, 12)
+    expect(readTyped('100+20', 'money')).toBe(120)
+    expect(readTyped('1,250', 'money')).toBe(1250)
+    expect(readTyped('', 'percent')).toBeNull()
+    expect(readTyped('five', 'factor')).toBeNull()
+  })
+
+  it('marks a default only where a number could be the reader’s own', () => {
+    const cl = toolById('reserving.chain_ladder')!
+    const rows = cl.fields.find(f => f.key === 'rows')!
+    expect(marksDefault(rows, 'cdf')).toBe(true)
+    expect(marksDefault(rows, 'origin')).toBe(false)
+    expect(marksDefault(cl.fields.find(f => f.kind === 'choice')!)).toBe(false)
+  })
+
+  it('lists names as a sentence does', () => {
+    expect([listed([]), listed(['a']), listed(['a', 'b']), listed(['a', 'b', 'c'])]).toEqual(['', 'a', 'a and b', 'a, b and c'])
   })
 })

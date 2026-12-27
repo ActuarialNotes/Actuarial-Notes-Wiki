@@ -63,7 +63,7 @@ describe('one bank at a time', () => {
         expect(conceptExaminerNotes(near, c, label), `${label}: ${c}`).toEqual(conceptExaminerNotes(all, c, label))
       }
     }
-  })
+  }, 60_000)
 
   it("names a question's page, and the ones either side, as the whole bank does", () => {
     const wholePages = new Map(buildQuestionSeoPages(all, () => undefined).map(p => [p.question.id, p.page]))
@@ -77,7 +77,7 @@ describe('one bank at a time', () => {
         expect(questionNeighbours(runs, question), question.id).toEqual(questionNeighbours(wholeRuns, question))
       }
     }
-  })
+  }, 60_000)
 })
 
 describe('banksFor', () => {

@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Risk+Adjustment+for+Non-Financial+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d974f781446376e29f65544126e166d8497582de5b212815b7274fadc0960557
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f1ila
+  content_hash: sha256:bb3697286922f0227d2c1d9de749ae7815bf60b79297368b82aafcda3366b732
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q6, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 32, 37, 38 and 60 to 70A — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q6.md
@@ -155,7 +158,7 @@ Option 1: Since the cost of coinsurance is proportional to the direct, we will c
 | PV(premium) | -416.2200256 | 249.7320154 | -166.4880103 |
 | PV(claims) | 360 | -216 | 144 |
 | BEL | -56.22002564 | 33.73201538 | -22.48801025 |
-| AR | 26.22002564 | -15.73201538 | 10.48801025 |
+| RA | 26.22002564 | -15.73201538 | 10.48801025 |
 | CSM | 30 | -18 | 12 |
 
 Option 2: Since the cost of coinsurance is not proportional to the direct, we cannot consider that the reinsurance RA is proportional in this case; we can estimate the RA as the cost of reinsurance
@@ -165,8 +168,15 @@ Option 2: Since the cost of coinsurance is not proportional to the direct, we ca
 | PV(premium) | -416.2200256 | 249.7320154 | -166.4880103 |
 | PV(claims) | 360 | -216 | 144 |
 | BEL | -56.22002564 | 33.73201538 | -22.48801025 |
-| AR | 26.22002564 | -33.73201538 | -7.511989746 |
+| RA | 26.22002564 | -33.73201538 | -7.511989746 |
 | CSM | 30 | 0 | 30 |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The table for option 2 uses the premiums of option 1. Under option 2 the reinsurance premium is 216, which is 33.73 less than 249.73. The direct premium falls by 60% of that saving, to 395.98.
+> - With these premiums, the ceded contract has a best estimate liability, a risk adjustment and a contractual service margin of 0. The direct contract and the net position both have a margin of 9.76, and the net risk adjustment is 26.22. The answer shows a net margin of 30 and a negative net risk adjustment.
 
 > [!quote]- Original answer (French)
 >
@@ -201,6 +211,13 @@ Suggest which reinsurance option ILA Life should use. Justify your answer. Pleas
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
 Reinsurance option #2 seems to be the best option, since the net CSM created by the contract is higher than the CSM created by option 1, that is, 30 M versus 18 M.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer compares the net margin of 30 under option 2 with 18, which is the ceded margin under option 1. The net margin under option 1 is 12.
+> - With option 2 corrected in part (c), the net margins are 12 for option 1 and 9.76 for option 2, so the reason given for option 2 doesn't hold.
 
 > [!quote]- Original answer (French)
 >

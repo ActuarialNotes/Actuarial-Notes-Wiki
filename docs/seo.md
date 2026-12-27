@@ -1,6 +1,6 @@
 # SEO — how each page is found
 
-Every exam, concept, resource and question page is meant to be a search result of its own:
+Every exam, formula sheet, concept, resource and question page is meant to be a search result of its own:
 its own URL, its own title, its own description. This is how that is done, and the
 few rules that keep it true.
 
@@ -17,7 +17,7 @@ page (`/wiki/exam/…?concept=…`) — and a redirect is never a search result.
 ## One record per page — `lib/seo.ts`
 
 `buildSeoPages(files, questionCounts)` turns the vault into one `SeoPage` per public
-page: the hub (`/wiki`), each exam, each concept, each `Resources/Books/` page. A
+page: the hub (`/wiki`), each exam, each exam's formula sheet, each concept, each `Resources/Books/` page. A
 record holds the canonical `path` (exactly what `wikiRoute` builds for a link), the
 `name` its heading shows, its `title`, its `description`, the study guide it sits
 under (`parent`, the middle breadcrumb) and whether it is a `noindex` stub.
@@ -29,6 +29,7 @@ from the pages themselves:
 |---|---|---|
 | Concept | `Name — Exam 5 \| Actuarial Notes` (the exam only when the concept is on exactly one syllabus and it fits) | Its **opening definition** — the first substantial paragraph above the first section heading — then *On the Exam 5 syllabus.* if there is room |
 | Exam | `Exam P-1 (SOA) Study Guide & Syllabus \| Actuarial Notes` | What the guide holds: *SOA Exam P-1 study guide for Probability: 76 concept pages and 716 practice questions, organized by learning objective.* — counts from the build, then the page's own introduction if it fits |
+| Formula sheet | `SOA Exam FM Formula Sheet (PDF) \| Actuarial Notes` | How many formulas it holds, then as many of its objectives as fit |
 | Resource | Its front-matter `Title` (main title only when a subtitle makes it long), with the file name's short citation — `(Ross, 2019)` — when it fits | Its lead paragraph; or, for a textbook whose page is only a chapter outline, its bibliographic facts, the exams it is a reading for, and as many chapter names as fit |
 
 The details that make the derived text read cleanly:
@@ -83,7 +84,7 @@ The details that make the derived text read cleanly:
    file as added that day, so a file last touched there gets **no** date rather
    than a wrong one — Google stops trusting a sitemap whose dates are wrong.
 4. **`dist/404.html`**, the built `index.html` with `NOT_FOUND_HEAD`. A path
-   under `/wiki/exam/`, `/wiki/concept/`, `/wiki/resource/` or `/wiki/question/` that has no static
+   under `/wiki/exam/`, `/wiki/concept/`, `/wiki/resource/`, `/wiki/question/` or `/wiki/formulas/` that has no static
    file is not rewritten to the SPA (`quiz/vercel.json`), so Vercel answers it
    **404** with this file. Every real page has a file, so only a page that
    doesn't exist gets the 404 — and it is still the app, which boots and does
@@ -181,6 +182,16 @@ the app derives the same record from the question once the bank has loaded
 (`buildQuestionSeoPages`, which also makes a clashing title unique by its id).
 The parent breadcrumb is the study guide whose bank holds the question
 (`SeoPage.bank` on an exam page, set from `bankLabelFor`).
+
+## Formula sheets
+
+`/wiki/formulas/<exam page>` (docs/formula-sheet.md) is what a search for *exam FM formula sheet*
+should land on. `formulaSheetSeo` describes it and `sheetMarkdown` is its article: every formula in
+syllabus order, each concept a link to its page. An exam with no formulas has no sheet, so its
+address is a 404; one with fewer than 10 (`THIN_SHEET_FORMULAS`) is served `noindex`. The exam's
+static page and the hub's link to it, and its `<lastmod>` is the newest of the concept pages it is
+drawn from (`SeoPage.sources`). In the app a folded objective keeps its concepts' links in a
+`hidden` list, since Google reads the rendered page and unfolds nothing.
 
 ## Concept URLs: shown to whoever opens them
 

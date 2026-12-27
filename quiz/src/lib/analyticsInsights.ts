@@ -45,9 +45,9 @@ function conceptKeys(q: Tagged): Set<string> {
   return new Set(q.wiki_link.map(linkConceptKey).filter(Boolean))
 }
 
-/** A question the quiz may serve: on the syllabus, no open critical finding. */
-export function servable(q: Pick<Question, 'off_syllabus' | 'verification'>): boolean {
-  return !q.off_syllabus && !hasCriticalFinding(q.verification)
+/** A question the quiz may serve: on the syllabus, with an answer, no open critical finding. */
+export function servable(q: Pick<Question, 'off_syllabus' | 'no_solution' | 'verification'>): boolean {
+  return !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
 }
 
 // ── Biggest win ─────────────────────────────────────────────────────────────

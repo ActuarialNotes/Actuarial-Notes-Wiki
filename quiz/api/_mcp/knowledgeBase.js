@@ -8,7 +8,7 @@
 // so it is tested directly (src/lib/mcpServer.test.ts). Indexing ~3,000 pages
 // and questions takes a few hundred milliseconds, once per warm instance.
 
-export const SUPPORTED_KB_VERSION = 5
+export const SUPPORTED_KB_VERSION = 6
 
 /**
  * Mirrors `normalizeTerm` in src/lib/knowledgeBase.ts — the alias table's keys
@@ -175,7 +175,7 @@ export function indexKnowledgeBase(kb) {
   // Practice-question counts per concept, per exam.
   const conceptQuestionCounts = new Map()
   for (const q of kb.questions) {
-    if (q.offSyllabus) continue
+    if (q.offSyllabus || q.noSolution) continue
     for (const c of q.concepts) {
       const doc = conceptByKey.get(normalizeTerm(c))
       const key = doc ? doc.title : c
@@ -334,6 +334,8 @@ export function indexKnowledgeBase(kb) {
     const conceptWanted = conceptTitle ? normalizeTerm(conceptTitle) : null
     return kb.questions.filter(q => {
       if (q.offSyllabus && !sittingWanted) return false
+      // Nothing to mark an answer against, whatever was asked for.
+      if (q.noSolution) return false
       if (examKey && q.exam !== examKey) return false
       if (difficulty && q.difficulty !== difficulty) return false
       if (objectiveWanted) {

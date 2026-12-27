@@ -376,7 +376,9 @@ Order, top to bottom (`Results`):
    (`docs/design-review.md` §5.8; decided 2026-11-23, see §8, Phase C). Changed 2026-12-19:
    the ceremony plays for every concept that levelled up.
 5. The questions answered right, folded under one row.
-6. **Back to Today**, outlined.
+6. **Back to Today**, outlined. A quiz started from a study guide page (an exam, a concept) goes
+   back to that page instead, and the button names it;
+   a concept read over an exam page opens there again.
 
 With nothing missed, steps 3 and 5 are absent and the page ends on what was gained.
 
@@ -429,8 +431,9 @@ parsers are untouched.
   This replaces the paragraph of underlined links, and the weight bar under each objective
   row that read as progress.
 - An opened objective ends in the page's filled button, **Practice** (the objective's name is on the card above it, and too long to fit beside it on a phone).
-- Rows at the foot: Readings (the Source Material shelf), Exam format, What you should know
-  first.
+- **About the exam** (Exam format on some pages) is a folded row between the buttons and the
+  objectives (moved up from the foot 2026-12-26).
+- Rows at the foot: Readings (the Source Material shelf), What you should know first.
 
 The title is no longer a menu. Its rows move: Start Quiz to the Practice button, Today's
 Study Plan to Today, Fact Check to a "more" button if the page keeps one.
@@ -719,9 +722,9 @@ building it:
   not on the canvas.
 - **Progressive disclosure (2026-12-19).** Today's first glance is the session and one figure each
   for where the reader stands; the rest unfolds in place, one fold at a time. The session's steps
-  are folded at every width (the wide layout no longer lists them open); the week row is folded
-  under Start behind **This week** (remembered in the browser, unfolded by itself while today's
-  tick lands); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
+  are folded at every width (the wide layout no longer lists them open); the week row is
+  always open at the top of the card, between the title and the bar (2026-12-26; it was folded
+  under Start behind **This week**); the wide layout's Syllabus is its bar and one line (`syllabusSummary`) until
   tapped, then one objective at a time opens to its squares, with the key and the study guide
   link; Analytics is **one question to do next** (§4.5) with Start and the concept's page, the accuracy and
   the rest in the overlay; Quiz history is its tile. The session length is a **parameter**,

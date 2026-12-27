@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Appointed+Actuary
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:e23a5bf66a1a79e260f991f98b1b9ffae34fd874d324beef495196dadbe9448f
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:776dbee367ae1e1863ea356a90239abf2e083364ee91e62c6636621eff3a0c87
+  sources:
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities, June 2025 paper and participants' solutions, Q5, sha256:1331621db94a21ad63e3cc2c111f2d714397df42f6b092946669757980b99ef7 — https://www.cia-ica.ca/publications/226013e/"
+    - "IFRS 17 Insurance Contracts, as adopted in Commission Regulation (EU) 2021/2036, paragraphs 32, 38, 44, B65 and B66(d) — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R2036"
+    - "CIA, FCIA Exam 1 – Individual Life and Annuities syllabus, learning objectives, sha256:ff0543bc33cd8d299931b668b66d589ebd03f5bc7595fd11ce67173d4e1a9097 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=848063&fid=848064"
+    - "CIA, sample solutions workbook, sha256:d4a88e348e01f4c447adee6470e0d014777c17cf94232f7ddd0f2bd90ceaac13 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=708240&fid=708241#member=F1ILA%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ila/cia-f1ila-2025s-q5.md
@@ -75,7 +79,7 @@ Verify your associate's calculation of the CSM. Show all work. Please use the "F
 | Attributable maintenance expenses | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |
 | Non-attributable maintenance expenses | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |
 | Claims | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |
-| RA | -30,000 | -29,076 | -28,180 | -27,312 | -26,471 | EOY |
+| RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |
 
 | PV premium | 3,600,316 |
 |---|---|
@@ -89,6 +93,13 @@ Verify your associate's calculation of the CSM. Show all work. Please use the "F
 
 The associate's calculation is not right. They should arrive at 1 082 004\$ as the initial CSM
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer swaps the two parts of the acquisition expenses. The question says that 62.5% of the 200,000 is not directly attributable, so the attributable part is 75,000 and not 125,000.
+> - With 75,000, the contractual service margin is 1,132,004 and not 1,082,004. The margins and acquisition cash flows released in the question's own table agree with this figure.
+
 > [!quote]- Original answer (French)
 >
 > | Année | 1 | 2 | 3 | 4 | 5 |  |
@@ -101,7 +112,7 @@ The associate's calculation is not right. They should arrive at 1 082 004\$ as t
 > | Frais de gestion attribuable | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |
 > | Frais de gestion non-attribuable | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |
 > | Réclamations | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |
-> | RA | -30,000 | -29,076 | -28,180 | -27,312 | -26,471 | EOY |
+> | RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |
 >
 > | PV prime | 3,600,316 |
 > |---|---|
@@ -135,7 +146,7 @@ Assume all events occur as expected. Calculate the statement of profit or loss. 
 | Attributable maintenance expenses | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |
 | Non-attributable maintenance expenses | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |
 | Claims | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |
-| RA | -30,000 | -29,076 | -28,180 | -27,312 | -26,471 | EOY |
+| RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |
 
 | PV premium | 3,600,316 |
 |---|---|
@@ -190,6 +201,13 @@ Other Expense · -87,500 · -12,115 · -11,742 · -11,380 · -11,030
 
 Profit or Loss · 193,815 · 271,599 · 274,333 · 277,015 · 279,643
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The other expense in year 1 uses the same swapped split. It should be -137,500, which is 125,000 of acquisition expenses and 12,500 of maintenance expenses that aren't directly attributable.
+> - The profit in year 1 is therefore 143,815 and not 193,815. The other years are right.
+
 > [!quote]- Original answer (French)
 >
 > | Année | 1 | 2 | 3 | 4 | 5 |  |
@@ -202,7 +220,7 @@ Profit or Loss · 193,815 · 271,599 · 274,333 · 277,015 · 279,643
 > | Frais de gestion attribuable | -50,000 | -48,460 | -46,967 | -45,521 | -44,118 | EOY |
 > | Frais de gestion non-attribuable | -12,500 | -12,115 | -11,742 | -11,380 | -11,030 | EOY |
 > | Réclamations | -300,000 | -290,760 | -281,805 | -273,125 | -264,713 | EOY |
-> | RA | -30,000 | -29,076 | -28,180 | -27,312 | -26,471 | EOY |
+> | RA | -30,000 | -29,076 | -28,181 | -27,313 | -26,471 | EOY |
 >
 > | PV prime | 3,600,316 |
 > |---|---|

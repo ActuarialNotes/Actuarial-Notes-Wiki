@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { examFootNotes, nextInObjective, noteLabel, objectiveOf, objectiveWalk, parseExamPage, stopOf } from './examPage'
+import { examNoteRows, nextInObjective, noteLabel, objectiveOf, objectiveWalk, parseExamPage, stopOf } from './examPage'
 import { objectiveMarks } from './syllabusChapters'
 import { parseExamMetadata, parseExamSyllabus } from './wikiParser'
 import { isSyllabusPage } from './wikiParser'
@@ -116,17 +116,26 @@ describe('parseExamPage', () => {
 
 })
 
-describe('examFootNotes', () => {
-  it('renames the prerequisites and opens the format row with the lead', () => {
+describe('examNoteRows', () => {
+  it('puts the format row, opened by the lead, above and the renamed prerequisites at the foot', () => {
     expect(noteLabel('Prerequisite knowledge')).toBe('What you should know first')
-    const rows = examFootNotes(parseExamPage(PAGE))
-    expect(rows.map(r => r.title)).toEqual(['Exam format', 'What you should know first'])
-    expect(rows[0]!.markdown).toBe('The Probability Exam is a three-hour exam.\n\n- Five answer choices.')
+    const { about, foot } = examNoteRows(parseExamPage(PAGE))
+    expect(about).toEqual({ title: 'Exam format', markdown: 'The Probability Exam is a three-hour exam.\n\n- Five answer choices.' })
+    expect(foot.map(r => r.title)).toEqual(['What you should know first'])
+  })
+
+  it('takes the note about the exam wherever the page keeps it', () => {
+    const { about, foot } = examNoteRows({
+      lead: '',
+      notes: [{ title: 'Other resources', markdown: 'a' }, { title: 'About the module', markdown: 'b' }],
+    })
+    expect(about).toEqual({ title: 'About the module', markdown: 'b' })
+    expect(foot).toEqual([{ title: 'Other resources', markdown: 'a' }])
   })
 
   it('makes a row for the lead on a page with no note about the exam', () => {
-    expect(examFootNotes({ lead: 'Words.', notes: [] })).toEqual([{ title: 'About', markdown: 'Words.' }])
-    expect(examFootNotes({ lead: '', notes: [] })).toEqual([])
+    expect(examNoteRows({ lead: 'Words.', notes: [] })).toEqual({ about: { title: 'About', markdown: 'Words.' }, foot: [] })
+    expect(examNoteRows({ lead: '', notes: [] })).toEqual({ about: null, foot: [] })
   })
 })
 

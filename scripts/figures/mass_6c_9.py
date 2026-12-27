@@ -280,25 +280,24 @@ def educational_note():
     return f
 
 
-@mass("Duty to Report", "A three-step staircase the Appointed Actuary climbs one "
-      "step at a time: first the CEO and CFO, then the directors, and only then "
-      "OSFI at the top")
+@mass("Duty to Report", "The Appointed Actuary, solid, reports to the CEO and CFO "
+      "and to the directors at once, two solid arrows; a dashed arrow goes up to "
+      "OSFI, for when suitable action is not taken")
 def duty_to_report():
     f = vcard()
-    base = 372
-    steps = [(110, 310, "CEO & CFO"), (194, 244, "directors"), (278, 178, "OSFI")]
-    for x, top, name in steps:
-        f.rect(x - 42, top, 84, base - top, fill="none", stroke=INK, stroke_width="2")
-        label(f, x, top + 26, name, size=11)
-    _aa(f, 36, 334, 44)
-    person(f, 96, 284, 32, solid=False)
-    person(f, 124, 284, 32, solid=False)
-    for x in (172, 194, 216):
-        person(f, x, 218, 28, solid=False)
-    building(f, 278, 144, 52)
-    for (xa, ya), (xb, yb) in (((48, 300), (84, 270)), ((138, 258), (162, 206)),
-                               ((228, 196), (254, 138))):
-        _bent_arrow(f, xa, ya, xa + 2, yb, xb, yb)
+    _aa(f, BCX, 326, 62)
+    for x in (54, 86):
+        person(f, x, 224, 40, solid=False)
+    label(f, 72, 266, "CEO & CFO", size=12)
+    for x in (260, 290, 320):
+        person(f, x, 224, 38, solid=False)
+    label(f, 290, 266, "directors", size=12)
+    building(f, BCX, 104, 62, solid=False)
+    label(f, BCX + 42, 110, "OSFI", size=13, anchor="start")
+    f.arrow(150, 310, 100, 280, colour=INK, width=2)
+    f.arrow(210, 310, 260, 280, colour=INK, width=2)
+    f.arrow(BCX, 286, BCX, 146, colour=INK, width=2, dash=True)
+    label(f, BCX + 10, 176, "if no action", size=11, anchor="start")
     return f
 
 

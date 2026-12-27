@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-17
   last_checked_by: agent:validate-v1
-  content_hash: sha256:92e959ebbab34af7b730ace4d5af94d0947ea346dcb7eb600872b1c9329dd831
+  content_hash: sha256:d6f426aab219634df0186f27a2160705a0d4d1c49d54966d38f0941d142b9808
   sources:
     - "ASOP No. 12, Risk Classification (Actuarial Standards Board, Dec 2005, doc. 132), §3.2.1-3.2.5, PDF pp.9-10, sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §3.8-3.9, §5.3, §7.2.2, §9.1, PDF pp.43-44, 57, 88-89, 99-100, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -80,6 +80,28 @@ When a variable's factors are revised and the overall rate level is to stay unch
 > > - Ages 3–7 change by $\tfrac{0.92}{0.88} \times 0.9671 - 1 = +1.1\%$.
 > > - Ages 8+ change by $\tfrac{0.85}{0.80} \times 0.9671 - 1 = +2.8\%$.
 > > - Weighted by current premium, these net to zero. New-vehicle owners still get a decrease that their own factor did not earn, and that dislocation is reviewed before implementation.
+
+## Rating variables in group insurance
+
+A group insurer rates the group and not each person, so it uses averages over the members and facts about the employer.
+
+| Kind | Variables | Matters most for |
+| :--- | :--- | :--- |
+| Demographic | Age, sex, single or family cover | Life, long-term disability (LTD), drugs |
+| Differ by group | Industry, province, size, turnover, share of premium the employees pay, the group's own claims | LTD for industry, dental and health for province |
+| Plan design | Elimination period, benefit percentage, coinsurance, maximums | All |
+| Differ by insurer | Expenses, commission, profit target, required capital, discounts | All |
+| Economic | Interest rates, wage growth, inflation, unemployment | LTD for interest rates, health for inflation |
+
+The same variable can matter for one benefit and not another. Interest rates matter for LTD, because claims are paid for years, and barely for dental. Province matters for drugs, because public plans differ, and little for life insurance.
+
+> [!example]- What is the group's life rate? {Example}
+> An insurer's monthly rates per $\$1{,}000$ are 0.08, 0.15 and 0.45 at ages 35, 45 and 55. A group's insured volumes at those ages are $\$10$ million, $\$20$ million and $\$10$ million. Its industry factor is 1.10.
+>
+> > [!answer]-
+> > - The volume-weighted rate is $(0.08 \times 10 + 0.15 \times 20 + 0.45 \times 10)/40 = 0.2075$.
+> > - With the industry factor, it is $0.2075 \times 1.10 = 0.228$ per $\$1{,}000$ a month.
+> > - All members are charged the one rate, so younger ones pay more than their own cost.
 
 > [!trap] Inverting the off-balance factor
 > The base rate is multiplied by the current average factor over the revised one. If the revised factors average higher, the base rate must come down. Using $0.9265/0.8960 = 1.034$ in the example would raise the overall rate level by about 7% instead of holding it.

@@ -15,7 +15,7 @@
   ]
  },
  "q5a": {
-  "source_sha256": "f9df6fbbc9c6b2dbd37104418f73f20541d6260fd3b02d23056aba73aee69c49",
+  "source_sha256": "d366ba662e51d767b54356bcf1a809a79cc3c5dd0cf347d0e9517f3a93f86bf7",
   "reviewed": false,
   "errors": [
    "First answer: every period but the latest uses the development factor of the period after it (202401 uses 2.342 rather than 1.7237), and the 202402 reported claims of 57,475,249 include the period label 202402. On the answer's own five-year factors, Assura's ultimate is 1,852,770,173 and its IBNR 245,715,537. Reliance's 40% share is 741,108,069 and 98,286,215.",

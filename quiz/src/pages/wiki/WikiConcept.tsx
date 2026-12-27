@@ -182,7 +182,7 @@ export default function WikiConcept() {
   const hasFoot = !!questionCount
 
   return (
-    <div className="flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
+    <div className="calculator-page flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
       <div className="-mx-2 -mt-3 flex items-center gap-1">
         <Link
           to={back.to}

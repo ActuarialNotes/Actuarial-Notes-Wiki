@@ -4,8 +4,9 @@ verification:
   confidence: high
   last_checked: 2026-12-24
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5a1e1bc751b9d661c5626449f98bfbc41d84cdf7d876f23d74fca261b75779af
+  content_hash: sha256:1168af7a2960865bdac904dce193b8114bb0ba64e935e4758072bae33c878303
   sources:
+    - "Income Tax Regulations, sections 1400 to 1404, sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
     - "26 USC 807, (a)-(f) — https://www.law.cornell.edu/uscode/text/26/807 (sha256 892db7d04130f99d989cc4585743e28a8ff29b4ee3f6299ee1e28f38382a5831)"
     - "26 USC 846, (a)-(d) — https://www.law.cornell.edu/uscode/text/26/846 (sha256 ca05b4423257f80c8f87e7549d336c12cccdf3d6d2554a8e9a5c769a0385cd2a)"
     - "26 USC 816, (b)(1)(B) — https://www.law.cornell.edu/uscode/text/26/816 (sha256 b42eabff72f4591655f941b7783e49c636c226d7389e43f7f4b66d585cdd3331)"
@@ -86,6 +87,22 @@ The effect is that 90% of the CSM, the unearned profit in the liability, isn't d
 > > - The direct part is $500 + 40 - 0.9(60) = \$486$ million.
 > > - The reinsurance part is $80 - 0.9(10) = \$71$ million.
 > > - The maximum tax reserve is $486 - 71 = \$415$ million, against a net accounting liability of $540 - 80 = \$460$ million.
+
+## Group health and disability in Canada
+
+Group health, dental and disability contracts aren't life insurance policies. Their reserve is set by section 1400 of the Income Tax Regulations. For ordinary group contracts, ignoring reinsurance, the maximum is
+
+> $$V^{\text{tax}} = \text{LRC} + 0.95\,\text{LIC}$$
+
+- $\text{LRC}$ is the liability for remaining coverage.
+- $\text{LIC}$ is the liability for incurred claims, which includes claims incurred but not reported.
+
+On non-cancellable or guaranteed renewable accident and sickness policies, 90% of the contractual service margin is also taken off.
+
+> [!example]- What is the tax reserve for this group health block? {Example}
+> - The liability for remaining coverage is $\$2.0$ million and the liability for incurred claims $\$12.0$ million.
+> - The maximum reserve is $2.0 + 0.95 \times 12.0 = \$13.4$ million, against $\$14.0$ million in the accounts.
+> - If last year's maximum was $\$12.6$ million, the deduction this year is $\$0.8$ million.
 
 > [!trap] Applying 92.81% to the net surrender value
 > The factor applies to the reserve by the tax reserve method alone. The net surrender value enters in full, as a floor.

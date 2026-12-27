@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Actuarial+Assumptions
 points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:54d4d9461dd8718094f02606c98d9cac84332f9c106eecce2b99fcbddc373076
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:3cb559c084036c3888efb23928cc7f2a21cea5d454aaa6ba52f31f8313864791
+  sources:
+    - "CIA, ACIA Capstone Exam, May 2025, specialized long-term part, sha256:b31d0da6d7f5d0ec29e715dd148b1ff011fc67d9c0ff8d124b013f6cd6dacab6 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623666&fid=623663"
+    - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
+    - "CIA, sample solutions workbook, sha256:2f1899b79a6994eabca6db6d1636b706f9ffac8ad119f55a0f50194d81150086 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622#member=Specialized%20Long-term%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q5.md
@@ -58,6 +61,10 @@ Payable monthly, in advance
 | 64.5 | 12.3219 |
 | 65 | 12.1829 |
 
+Whole life annuity factors, at 3%, for calculating lump sum withdrawal and death benefits
+
+Payable monthly, in advance
+
 | Age | Factor |
 |---|---|
 | 65 | 15.0173 |
@@ -85,19 +92,25 @@ Payable monthly, in advance
 | 61.5 | 10% | 45,000 | 4,500 |
 | 62.5 | 10% | 40,500 | 4,050 |
 | 63.5 | 10% | 36,450 | 3,645 |
-| 64.5 | 10% | 32,805 | 3,280 |
-| 65 | 100% | 29,524 | 29,524 |
+| 64.5 | 10% | 32,805 | 3,281 |
+| 65 | 100% | 29,525 | 29,525 |
 
-| 150.00 | per month, for each year of service |
-|---|---|
-| 60 |  |
-| Single life |  |
+| Plan provisions |  |  |
+|---|---|---|
+| Pension accrual rate | 150.00 | per month, for each year of service |
+| Unreduced retirement age | 60 |  |
+| Form of pension at retirement | Single life |  |
 
 | Membership at valuation date |  |  |
 |---|---|---|
 | ID # | Age | Service |
 | 1 | 45 | 10 |
 | 2 | 50 | 22 |
+
+| Assumptions |  |
+|---|---|
+| Valuation interest rate | 5.25% |
+| Prescribed interest rate used for calculating lump sum withdrawal and death benefit | 3.00% |
 
 | Independent decrement rates |  |  |  |
 |---|---|---|---|
@@ -151,7 +164,7 @@ Payable monthly, in advance
 | 59.5 | 1,500 | 0.00000 | 0.0000 | 0.4762 | 0.00 |  |  |  |  |  |  |
 | 60 | 1,500 | 50% | 13.4563 | 0.4642 | 112,425.81 |  |  |  |  |  |  |
 | 60.5 | 1,500 | 5% | 13.3400 | 0.4524 | 108,639.06 |  |  |  |  |  |  |
-| 61.5 | 1,500 | 4% | 13.0999 | 0.4299 | 101,361.90 |  |  |  |  |  |  |
+| 61.5 | 1,500 | 5% | 13.0999 | 0.4299 | 101,361.90 |  |  |  |  |  |  |
 | 62.5 | 1,500 | 4% | 12.8504 | 0.4084 | 94,472.12 |  |  |  |  |  |  |
 | 63.5 | 1,500 | 4% | 12.5912 | 0.3881 | 87,948.69 |  |  |  |  |  |  |
 | 64.5 | 1,500 | 3% | 12.3219 | 0.3687 | 81,775.03 |  |  |  |  |  |  |
@@ -178,7 +191,7 @@ Payable monthly, in advance
 | 59.5 | 3,300 | 0.00000 | 0.0000 | 0.6150 | 0.00 |  |  |  |  |  |  |
 | 60 | 3,300 | 50% | 13.4563 | 0.5995 | 319,447.31 |  |  |  |  |  |  |
 | 60.5 | 3,300 | 5% | 13.3400 | 0.5843 | 308,687.60 |  |  |  |  |  |  |
-| 61.5 | 3,300 | 4% | 13.0999 | 0.5552 | 288,010.25 |  |  |  |  |  |  |
+| 61.5 | 3,300 | 5% | 13.0999 | 0.5552 | 288,010.25 |  |  |  |  |  |  |
 | 62.5 | 3,300 | 4% | 12.8504 | 0.5275 | 268,433.59 |  |  |  |  |  |  |
 | 63.5 | 3,300 | 4% | 12.5912 | 0.5012 | 249,897.87 |  |  |  |  |  |  |
 | 64.5 | 3,300 | 3% | 12.3219 | 0.4762 | 232,356.01 |  |  |  |  |  |  |
@@ -191,6 +204,51 @@ Complete a new service table in worksheet "LTQ1 Service table 2" that includes d
 ### Explanation
 
 No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part. Its figures are computed from the question's own data, not typed.*
+
+The setup gives independent rates, $q_x'^{(j)}$, which are for each decrement acting alone. A service table needs the probabilities when the decrements act together, $q_x^{(j)}$.
+
+1. The probability of leaving for any reason during the year:
+
+$$q_x^{(\tau)} = 1 - (1 - q_x'^{(d)})(1 - q_x'^{(w)})(1 - q_x'^{(r)})$$
+
+2. With uniform distribution of decrements in the multiple-decrement table, each cause's share of it:
+
+$$q_x^{(j)} = q_x^{(\tau)} \times \frac{\ln(1 - q_x'^{(j)})}{\ln(1 - q_x^{(\tau)})}$$
+
+3. The exits are $d_x^{(j)} = l_x \, q_x^{(j)}$, and those who stay carry on to the next row.
+
+**First row.** $1 - q_x^{(\tau)}$ = (1 - 0.190%)(1 - 2%) = 0.978138, so $q_x^{(\tau)}$ = 2.1862%. Of this, 0.1881% is death and 1.9981% is withdrawal.
+
+At exact ages 60 and 65 nobody dies or withdraws, so the retirement rate is used as given.
+
+| Age (x) | $q_x^{(d)}$ | $q_x^{(w)}$ | $q_x^{(r)}$ | $l_x$ | $d_x^{(d)}$ | $d_x^{(w)}$ | $d_x^{(r)}$ |
+|---|---|---|---|---|---|---|---|
+| 45.5 | 0.188% | 1.998% | 0.000% | 100,000 | 188 | 1,998 | 0 |
+| 46.5 | 0.203% | 1.998% | 0.000% | 97,814 | 199 | 1,954 | 0 |
+| 47.5 | 0.217% | 1.998% | 0.000% | 95,661 | 207 | 1,911 | 0 |
+| 48.5 | 0.232% | 1.998% | 0.000% | 93,542 | 217 | 1,869 | 0 |
+| 49.5 | 0.247% | 1.998% | 0.000% | 91,457 | 226 | 1,827 | 0 |
+| 50.5 | 0.263% | 1.997% | 0.000% | 89,404 | 235 | 1,786 | 0 |
+| 51.5 | 0.282% | 1.997% | 0.000% | 87,383 | 247 | 1,745 | 0 |
+| 52.5 | 0.304% | 1.997% | 0.000% | 85,391 | 260 | 1,705 | 0 |
+| 53.5 | 0.330% | 1.997% | 0.000% | 83,426 | 275 | 1,666 | 0 |
+| 54.5 | 0.361% | 1.996% | 0.000% | 81,486 | 294 | 1,627 | 0 |
+| 55.5 | 0.403% | 0.000% | 0.000% | 79,564 | 321 | 0 | 0 |
+| 56.5 | 0.448% | 0.000% | 0.000% | 79,244 | 355 | 0 | 0 |
+| 57.5 | 0.495% | 0.000% | 0.000% | 78,889 | 390 | 0 | 0 |
+| 58.5 | 0.542% | 0.000% | 0.000% | 78,498 | 425 | 0 | 0 |
+| 59.5 | 0.587% | 0.000% | 0.000% | 78,073 | 458 | 0 | 0 |
+| 60 | 0.000% | 0.000% | 50.000% | 77,614 | 0 | 0 | 38,807 |
+| 60.5 | 0.596% | 0.000% | 9.969% | 38,807 | 231 | 0 | 3,869 |
+| 61.5 | 0.632% | 0.000% | 9.967% | 34,707 | 219 | 0 | 3,459 |
+| 62.5 | 0.683% | 0.000% | 9.965% | 31,028 | 212 | 0 | 3,092 |
+| 63.5 | 0.705% | 0.000% | 9.963% | 27,725 | 196 | 0 | 2,762 |
+| 64.5 | 0.750% | 0.000% | 9.961% | 24,767 | 186 | 0 | 2,467 |
+| 65 | 0.000% | 0.000% | 100.000% | 22,114 | 0 | 0 | 22,114 |
+
+The setup also gives death rates after age 60, and this table uses them. If the question's words "deaths and withdrawals before age 60" are read strictly, the rows after 60 have retirements only, at the rates given.
 
 ## Part b (9 points)
 
@@ -359,6 +417,12 @@ Annuity factor at age 65 (monthly payments, in advance)
 | 0.22% |  | 0.9853 | 585,960.2306 | 0.4762 | 279,027.90 |
 | 0.00% | 15.0173 | 1.0000 | 594,684.6842 | 0.4642 | 276,029.30 |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer uses the independent rates as if they were the probabilities in the multiple-decrement table. The adjustment for uniform distribution of decrements, which (a) asks for, makes them slightly smaller. The liabilities are then \$107,006 and \$292,277, for a total of \$399,282: an increase of \$18,257 (4.79%), not \$18,378 (4.82%). If no deaths are counted after age 60, the total is \$398,350, an increase of 4.55%.
+
 ## Part c (5 points)
 
 Write a 250-word memo to your manager, Kristin, who is an actuary, notifying her of the methodology currently used, the impact of including pre-retirement deaths and withdrawals in the valuation of the liability, your recommended course of action (change methodology or not) and a justification for your recommendation. Please use the textbox in Brightspace to provide your answer.
@@ -372,6 +436,12 @@ Dear Kristin
 Currently the method used to calculate the actuarial liability of our pension plan for ShortCutz Inc. only takes into account plan exits due to retirement while overlooking other methods such as withdrawal and death. This means that the current model does not consider the possibility of needing to make a payment prior to retirement age. Currently this has a noticeable, but not massive, on the predicted liability of the plan with the updated model only having a liability that is about 4.82% larger which makes sense as more than 76% of pensioners are expected to leave the plan due to retirement even when considering other methods. Despite the fact that the impact of this change is not so large that it necessitates immediate action, I still think it is a worthwhile change to make. While the impact may not be large today, if the rates of withdrawal or death ever changed, the impact could become much larger, and by accounting for those factors now, it would be easier to account for those changes in the future. Additionally, as we already have withdrawal and death estimates to work with, it is not a huge issue to add those factors to the model to achieve greater accuracy. Sincerely,
 
 [Participant]
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - With the adjustment for uniform distribution of decrements that (a) asks for, the liability rises by 4.79%, not 4.82%.
 
 ## Part d (6 points)
 

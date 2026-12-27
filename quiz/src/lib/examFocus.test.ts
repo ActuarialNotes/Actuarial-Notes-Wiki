@@ -221,7 +221,7 @@ describe('Add an exam', () => {
   const name = (p: ExamPage) => p.examLabel
   const pages: ExamPage[] = [
     page('P-1'), page('FM-2'), page('FAM'), page('SRM'), page('PA'), page('MAS-I'), page('5'),
-    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'), page('F1ILA'),
+    page('6C'), page('6U'), page('GH-101'), page('DMAC'), page('F1PC'), page('F3BNK'),
   ]
 
   it('lists a body\'s studiable exams by credential and folds the ones in development', () => {
@@ -256,9 +256,9 @@ describe('Add an exam', () => {
     const acas = sections.find(s => s.track === 'ACAS')!
     expect(acas.rows.map(r => r.examId)).toEqual(expect.arrayContaining(['P-1', 'FM-2', 'MAS-I', '5', '6C']))
     expect(acas.rows.find(r => r.examId === '6C')!.added).toBe(true)
-    const us = acas.development.find(r => r.examId === '6U')!
+    const us = acas.rows.find(r => r.examId === '6U')!
     expect(us.added).toBe(false)
-    expect(us.status).toBe('development')
+    expect(us.status).toBe('beta')
   })
 
   it('draws a regional exam as one row holding every region, where its first studiable region stood', () => {
@@ -288,7 +288,7 @@ describe('Add an exam', () => {
 
   it('shows the CIA\'s own requirements under the CIA', () => {
     const sections = addExamSections('CIA', TRACKS, pages, {}, {}, name)
-    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F1ILA'])
+    expect(sections.flatMap(s => s.development).map(r => r.examId)).toEqual(['F3BNK'])
     expect(sections.flatMap(s => s.rows).map(r => r.examId)).toEqual(['F1PC'])
   })
 

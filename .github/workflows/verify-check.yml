@@ -66,8 +66,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      # Standard library only — verify_lib hand-parses the block rather than
-      # pulling in PyYAML, so there is nothing to install.
+      # The VERIFY toolchain is standard library only. openpyxl is for the CIA
+      # converter's tests, which build small workbooks and read them back.
+      - name: Install openpyxl
+        run: python3 -m pip install openpyxl
+
       - name: Unit tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
 

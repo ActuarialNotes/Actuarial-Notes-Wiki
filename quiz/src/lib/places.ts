@@ -30,7 +30,7 @@ function isUnder(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(`${route}/`)
 }
 
-const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/games', '/battle', '/craft']
+const PRACTICE_ROUTES = ['/practice', '/papers', '/flashcards', '/search', '/quiz', '/review', '/sprint', '/games', '/battle', '/craft']
 const APPLY_ROUTES = ['/apply', '/project', '/tools', '/workflows', '/data-sources']
 
 /**
@@ -53,7 +53,8 @@ export function placeOf(pathname: string): PlaceId | null {
  */
 export function isSessionRoute(pathname: string): boolean {
   // A class (docs/classes.md §6) is a session too: its own top row, its own foot.
-  return pathname === '/quiz' || pathname === '/review' || pathname.startsWith('/class/')
+  // A sprint (docs/sprints.md) too: its keypad owns the foot of the screen.
+  return pathname === '/quiz' || pathname === '/review' || pathname === '/sprint' || pathname.startsWith('/class/')
 }
 
 /**
@@ -65,7 +66,7 @@ export function isSessionRoute(pathname: string): boolean {
  * arrow), Upgrade (a back arrow, and Get Pro at its foot), a past quiz's results, a concept being read and a tool being used (their
  * foot is Practice this), a resource being read (its foot is Read PDF or Get a
  * copy), the flashcards and the search (sheets over
- * Practice), a project being worked and a workflow's board.
+ * Practice), a project being worked and a workflow's steps.
  */
 export function showsPlaceBar(pathname: string): boolean {
   if (isSessionRoute(pathname)) return false
@@ -81,6 +82,8 @@ export function showsPlaceBar(pathname: string): boolean {
   if (pathname.startsWith('/wiki/resource/')) return false
   // The knowledge graph's map owns the screen, with its own way back.
   if (pathname === '/wiki/graph') return false
+  // The formula sheet ends in its own foot: Open PDF.
+  if (pathname.startsWith('/wiki/formulas/')) return false
   if (pathname.startsWith('/tools/')) return false
   if (pathname.startsWith('/project/')) return false
   // A team project's workspace, like an attempt; the cohort page keeps the bar.
@@ -120,7 +123,7 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (pathname === '/store' || pathname === '/store/gems') return true
   // Community: a back arrow to You, its title and the reader's city.
   if (isUnder(pathname, '/community')) return true
-  // Tools, Workflows and Data Sources: a search bar or a board's header.
+  // Tools, Workflows and Data Sources: a search bar or a workflow's header.
   if (isUnder(pathname, '/tools') || isUnder(pathname, '/workflows') || isUnder(pathname, '/data-sources')) return true
   // You's three screens: a cross or a back arrow. Upgrade, over them: a back arrow.
   if (isYouRoute(pathname) || pathname === '/upgrade') return true

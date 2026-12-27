@@ -1,11 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:c3a28f1260eb7c8d7afbaf1ebd535d194a952962645a6e39b7b9b4dfa02ea14e
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-cap-c2b
+  content_hash: sha256:61c3829e081eb561e63cc2a687f88cab70624f9f9d5ddedcf3e5f0799d4f9749
+  sources:
+    - "PACICC, Why Insurers Fail: Mapping the Road to Ruin (2022), sha256:04f869322b7cdbf796390f54655b7fd571d949ec528655ac4fa10933290e6f9f — https://www.pacicc.ca/wp-content/uploads/Why-Insurers-Fail-Mapping-the-road-to-ruin-2022.pdf"
+    - "KPMG for PACICC, Research Paper on the Actuaries' Role in Safeguarding the Solvency of P&C Insurers (2015), sha256:dfeb3261a08d006f20db422d1123bd5983dee29907f1fbb5a4b657bf5005f8fd — https://www.pacicc.ca/wp-content/uploads/2017/11/Actuaries-Role-in-Safeguarding-the-Solvency.pdf"
+    - "OSFI, Minimum Capital Test guideline (2024), sha256:671be765493de4f40950623d4412e37b6cab390726a3eec701510ce3d89a747d — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
+    - "OSFI, Guide to Intervention for Federally Regulated Property and Casualty Insurance Companies (March 2018), sha256:ed8d2f848e1f56ec9ce286cf0d9f52c83c3feb1366df052e22e7c847e6e36df9 — https://www.osfi-bsif.gc.ca/en/supervision/supervisory-practices/guides-intervention/guide-intervention-federally-regulated-property-casualty-insurance-companies"
+    - "OSFI, The OSFI story, sha256:e2f190f74f2208ae41980d49a303e20ca2a9ecb27c1902072f66f33eccbd863e — https://www.osfi-bsif.gc.ca/en/about-osfi/osfi-story"
+    - "OSFI, Supervisory Framework, sha256:56b7cd4b7888492610f441449c69ffcb924bf15ef955ba398b2cba1be0223331 — https://www.osfi-bsif.gc.ca/en/supervision/supervisory-practices/supervisory-framework"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Solvency.md
@@ -30,9 +36,9 @@ In Canada the margin is measured by the [[MCT]], whose ratio is
 > > - The MCT ratio is $\$130\text{M} / \$92\text{M} = 141\%$.
 > > - The insurer is solvent on its balance sheet, with $\$130$ million of equity.
 > > - At $141\%$ it is below both its $175\%$ internal target and the $150\%$ supervisory target.
-> > - The ratio fell $13$ points, then $27$. At that pace it would near the $100\%$ minimum within two years.
+> > - The ratio fell $13$ points, then $27$. At that pace it would fall below the $100\%$ minimum within two years.
 > > - The [[Appointed Actuary]] must establish whether the fall comes from capital available (losses, dividends, unrealised investment declines) or from minimum capital required (growth in premium and reserves), because the responses differ.
-> > - [[OSFI]] will require a capital restoration plan, restrict dividends and increase reporting frequency.
+> > - [[OSFI]] can require more frequent reporting, a plan to correct the problem and limits on dividends ([OSFI's guide to intervention](https://www.osfi-bsif.gc.ca/en/supervision/supervisory-practices/guides-intervention/guide-intervention-federally-regulated-property-casualty-insurance-companies)).
 
 ## Three levels of solvency
 
@@ -44,7 +50,7 @@ Solvency is used at three levels, which are kept distinct:
 
 ## Why insurers fail
 
-[[PACICC]]'s research is consistent: **inadequate pricing and deficient reserves** dominate, followed by rapid growth into unfamiliar lines, reinsurance failure or dispute, catastrophe exposure, and fraud. Asset losses are a less frequent primary cause. Solvency also depends on pricing, because suppressed rates lead to eventual insolvency pressure, and a solvency regulator that cannot set rates can only observe the consequence.
+[[PACICC]]'s research finds that **inadequate pricing and deficient reserves** are the leading causes of insolvency for Canadian P&C insurers ([KPMG's paper for PACICC](https://www.pacicc.ca/wp-content/uploads/2017/11/Actuaries-Role-in-Safeguarding-the-Solvency.pdf)). Its [2022 report](https://www.pacicc.ca/wp-content/uploads/Why-Insurers-Fail-Mapping-the-road-to-ruin-2022.pdf) also lists rapid growth into new markets, diversification into new lines of business, misuse of reinsurance, bad investments and natural disasters, each as a cause of its own. Bad investments are a primary cause of only one of the ten failures in its last table. Solvency also depends on pricing. Rates held below cost weaken an insurer, and a solvency regulator that doesn't set rates has to act in other ways, such as requiring more frequent reporting, a plan to correct the problem or limits on dividends.
 
 ## Assessing solvency
 
@@ -53,4 +59,4 @@ Solvency is forward-looking. A ratio measured at a point in time says little on 
 The regulator does not promise zero failures. [[OSFI]]'s mandate is explicitly to allow reasonable risk-taking, and [[Guaranty Funds|guaranty funds]] handle the residual.
 
 > [!trap] Reading the ratio without its trend
-> A single ratio says little about where the insurer is heading. In the example the ratio fell $13$ points and then $27$, and that accelerating decline, more than the $141\%$ itself, is what puts the insurer near the $100\%$ minimum.
+> A single ratio says little about where the insurer is heading. In the example the ratio fell $13$ points and then $27$, and that accelerating decline, more than the $141\%$ itself, is what would take the insurer below the $100\%$ minimum.

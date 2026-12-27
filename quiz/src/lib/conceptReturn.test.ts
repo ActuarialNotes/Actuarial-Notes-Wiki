@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isExamPath, markConceptReturn, takeConceptReturn } from './conceptReturn'
+import { isExamPath, markConceptReturn, practisedConceptOn, takeConceptReturn } from './conceptReturn'
 
 function memory(): Storage {
   const map = new Map<string, string>()
@@ -45,5 +45,23 @@ describe('conceptReturn', () => {
     markConceptReturn(s, '/wiki/exam/ACIA-M1', 'Climate Change')
     expect(takeConceptReturn(s, '/wiki/exam/Exam-P-1')).toBeNull()
     expect(takeConceptReturn(s, '/wiki/exam/ACIA-M1')).toBeNull()
+  })
+})
+
+describe('practisedConceptOn', () => {
+  const syllabi = [{
+    fileName: 'Exam 5 (CAS)',
+    topics: [{ concepts: [{ name: 'factors', target: 'Concepts/Age-to-Age Factor' }] }],
+  }] as unknown as Parameters<typeof practisedConceptOn>[2]
+  const exam = '/wiki/exam/Exam+5+(CAS)'
+
+  it('is the concept practised, by its page name', () => {
+    expect(practisedConceptOn(exam, ['Age To Age Factor'], syllabi)).toBe('Age-to-Age Factor')
+  })
+  it('is none for several concepts, one off the syllabus, or another page', () => {
+    expect(practisedConceptOn(exam, ['Age To Age Factor', 'Loss Ratio'], syllabi)).toBeNull()
+    expect(practisedConceptOn(exam, [], syllabi)).toBeNull()
+    expect(practisedConceptOn(exam, ['Loss Ratio'], syllabi)).toBeNull()
+    expect(practisedConceptOn('/wiki/concept/Loss+Ratio', ['Age To Age Factor'], syllabi)).toBeNull()
   })
 })

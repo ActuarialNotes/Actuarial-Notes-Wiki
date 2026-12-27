@@ -15,12 +15,15 @@ wiki_link:
   - Concepts/Reinsurance
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:69f7cc7c61d06f453e13e81f7737862572749f4f03f0b0f09b80f3aa993cbf56
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f2ila
+  content_hash: sha256:2be02a439f0c94e91ba4dd9e9a3cc56402bcc7b91f2dba43b5e551687ed03b6c
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q5, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q5, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions workbook, Q5 tabs, sha256:fe8d47be4a752ab97abfeb4f7e7c441effd0dfe956fa7013845b43c08ed8787c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2ILA%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q5.md
@@ -141,6 +144,12 @@ A has almost all profitability metrics higher than B and C except IRR and MCEV, 
 Compared to last period for products A and B seems to have improved, all metrics are better which could mean that new business coming in is more profitable and/or that business exiting the in-force was less profitable.
 
 It's the exact opposite for product C, this should be looked into as it is worrying
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Product C isn't lowest on every metric except MCEV. Its IRR of 11.65% is above product A's 11.52%.
 
 ## Part e (2 points)
 

@@ -1,10 +1,10 @@
 {
  "1": {
-  "topic": "Plan Settlement",
+  "topic": "Plan Curtailment",
   "learning_objective": "Accounting standards",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/Plan Settlement",
+   "Concepts/Plan Curtailment",
    "Concepts/Past Service Cost",
    "Concepts/Plan Amendment",
    "Concepts/Employment Termination Benefit",
@@ -75,9 +75,8 @@
   "difficulty": "medium",
   "wiki_link": [
    "Concepts/Audited Financial Statement",
-   "Concepts/Audited Financial Report",
-   "Concepts/Pension Expense",
-   "Concepts/Other Comprehensive Income",
+   "Concepts/Pension Accounting",
+   "Concepts/Comprehensive Income",
    "Concepts/Plan Administrator"
   ]
  },
@@ -93,11 +92,11 @@
   ]
  },
  "9": {
-  "topic": "Pension Expense",
+  "topic": "Pension Accounting",
   "learning_objective": "Accounting standards",
   "difficulty": "medium",
   "wiki_link": [
-   "Concepts/Pension Expense",
+   "Concepts/Pension Accounting",
    "Concepts/ASC 715",
    "Concepts/Actuarial Gain and Loss",
    "Concepts/Past Service Cost",

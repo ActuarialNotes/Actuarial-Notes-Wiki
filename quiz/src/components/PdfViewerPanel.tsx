@@ -53,7 +53,7 @@ const FOOT_BUTTON =
  * fetch failed, the download would fail the same way, and the source is the
  * one way left.
  */
-function ReadingFailure({ message, url, sourceHost, canDownload }: { message: string; url: string; sourceHost: string; canDownload: boolean }) {
+function ReadingFailure({ message, url, fileName, sourceHost, canDownload }: { message: string; url: string; fileName?: string; sourceHost: string; canDownload: boolean }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
       <p className="text-[15px] text-foreground">{message}</p>
@@ -69,7 +69,7 @@ function ReadingFailure({ message, url, sourceHost, canDownload }: { message: st
         </a>
         {canDownload && <a
           href={pdfDownloadUrl(url)}
-          download
+          download={fileName ?? ''}
           className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5 transition-colors"
         >
           <Download className="h-4 w-4 shrink-0" aria-hidden />
@@ -81,8 +81,10 @@ function ReadingFailure({ message, url, sourceHost, canDownload }: { message: st
 }
 
 interface PdfDocumentViewProps {
-  /** The publisher's URL for the PDF — casact.org / soa.org. */
+  /** The publisher's URL for the PDF — casact.org / soa.org — or a `blob:` URL for one the app made. */
   url: string
+  /** What to save it as, when the file has no name of its own. */
+  fileName?: string
   /** What the document is, e.g. "Examiner's Report". */
   title: string
   /** Which paper it belongs to, e.g. "Exam 5 · Spring 2019". */
@@ -127,6 +129,7 @@ interface PdfDocumentViewProps {
  */
 export function PdfDocumentView({
   url,
+  fileName,
   title,
   subtitle,
   focusMode,
@@ -682,7 +685,7 @@ export function PdfDocumentView({
         {status !== 'error' && (
           <a
             href={pdfDownloadUrl(url)}
-            download
+            download={fileName ?? ''}
             className={HEADER_ICON}
             title="Download PDF"
             aria-label="Download PDF"
@@ -759,6 +762,7 @@ export function PdfDocumentView({
             <ReadingFailure
               message="This page couldn't be drawn. Open the document at the source, or download it."
               url={url}
+              fileName={fileName}
               sourceHost={sourceHost}
               canDownload
             />
@@ -845,8 +849,10 @@ export function PdfDocumentView({
 }
 
 interface Props {
-  /** The publisher's URL for the PDF — casact.org / soa.org. */
+  /** The publisher's URL for the PDF — casact.org / soa.org — or a `blob:` URL for one the app made. */
   url: string
+  /** What to save it as, when the file has no name of its own. */
+  fileName?: string
   /** What the document is, e.g. "Examiner's Report". */
   title: string
   /** Which paper it belongs to, e.g. "Exam 5 · Spring 2019". */
@@ -864,7 +870,7 @@ interface Props {
  * document opened from a page *inside* the popup is read in its stack instead
  * (`components/wiki/PdfPagePanel.tsx`).
  */
-export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: Props) {
+export function PdfViewerPanel({ url, fileName, title, subtitle, initialPage, onClose }: Props) {
   const { height, resize } = useSplitHeight()
   const [focusMode, setFocusMode] = useState(false)
 
@@ -918,6 +924,7 @@ export function PdfViewerPanel({ url, title, subtitle, initialPage, onClose }: P
 
       <PdfDocumentView
         url={url}
+        fileName={fileName}
         title={title}
         subtitle={subtitle}
         initialPage={initialPage}

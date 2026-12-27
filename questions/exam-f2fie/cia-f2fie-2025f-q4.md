@@ -10,17 +10,18 @@ session: Fall
 wiki_link:
   - Concepts/Private+Equity
   - Concepts/Alternative+Investment
-  - Concepts/Performance+Benchmark
-  - Concepts/Venture+Capital
+  - Concepts/Investment+Benchmark
   - Concepts/Private+Debt
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:106c3d476f5905874d5eeae1ea28c9f504ec06246137143ba605454152981430
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
+  content_hash: sha256:9ed4df48e8e9de1598f365c415111a586eb749c6ba4766d4076271c822c20fc9
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.8-9; sample solutions p.8; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
+    - "CalPERS, Total Fund Investment Policy, p.67, private equity and private debt benchmarks, sha256:bd84fb82b54291f471ce5d355e1e797b28c53dd43fb2c77cb45f8dddc51b3e14 — https://www.calpers.ca.gov/documents/total-fund-investment-policy/download"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q4.md
@@ -133,3 +134,23 @@ Option D: S&P 500 (US) Index
 This is the most suitable index for this option since the fund is US-based and the majority of the investment is to US companies.
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+Each index is of liquid, public securities, so each needs an adjustment for what the fund does differently.
+
+| Option | Index | Adjustment |
+|---|---|---|
+| A | S&P/TSX Venture Composite | **Use only the sectors the fund buys**, by reweighting the index to its technology and clean technology companies. The index is a broad one, and companies in other sectors, such as mining, have little to do with start-ups in artificial intelligence. |
+| B | S&P/TSX Composite | **Add leverage and a size premium.** A buyout fund borrows to buy companies much smaller than the index's. Scale the index's return over the cost of borrowing to the fund's debt level, or measure against the index's smaller companies. |
+| C | S&P Canada All Bond | **Add a credit spread.** The index covers the whole fixed-income market, but the fund's debt is subordinated. Add a spread for its lower ranking and for illiquidity, and match the index's duration to the fund's. |
+| D | S&P 500 | **Blend by country and sector.** Use 60% of the S&P 500 health-care sector and 40% of the S&P/TSX health-care sector, in Canadian dollars, with a premium for illiquidity. |
+
+Two more changes apply to all four:
+
+- **A lag.** Private assets are valued late, usually quarterly, so the index should be lagged by a quarter to cover the same period.
+- **The same measure of return.** The options quote an IRR, which depends on when cash is called and paid back. An index return doesn't. Investing the fund's own cash flows in the index gives a figure that can be compared.
+
+As an example, CalPERS measures its private equity against a public equity index plus a fixed premium, with a one-quarter lag. The size of each premium is a judgment. It should be set before the investment is made.
+
+Sources: [CalPERS, Total Fund Investment Policy](https://www.calpers.ca.gov/documents/total-fund-investment-policy/download), policy benchmarks for private equity and private debt.

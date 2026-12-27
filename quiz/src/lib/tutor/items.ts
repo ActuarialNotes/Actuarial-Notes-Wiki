@@ -184,7 +184,7 @@ function sittingOf(question: Question): string | null {
 /** Whether the Tutor may serve this question at all. */
 export function isServable(question: Question, exam: TutorExam): boolean {
   if (question.exam !== exam.label) return false
-  if (question.off_syllabus) return false
+  if (question.off_syllabus || question.no_solution) return false
   // An open critical finding keeps a question out of every quiz; it stays out
   // of the Tutor too (lib/verification.ts).
   if (hasCriticalFinding(question.verification)) return false

@@ -21,7 +21,31 @@ export function ungradedWrittenParts(
   question: Question,
   grades: Record<string, SelfGrade | undefined>,
 ): Part[] {
+  // With no answer yet, there is nothing to grade against.
+  if (question.no_solution) return []
   return writtenParts(question).filter(p => grades[p.label] === undefined)
+}
+
+/**
+ * What a question with no answer yet says in its solution's place: its file's
+ * own sentence, under the words the app uses for it everywhere.
+ */
+export function noAnswerText(question: Pick<Question, 'parts'>): string {
+  const said = question.parts?.find(p => p.explanation.trim())?.explanation.trim() ?? ''
+  return said.startsWith('No answer yet') ? said : `No answer yet. ${said}`.trim()
+}
+
+/**
+ * What a paper's popup says of its questions with no answer yet, or null when
+ * every one has an answer: such a question can be sat, and isn't scored.
+ */
+export function noAnswerNote(questions: readonly Pick<Question, 'no_solution' | 'parts'>[]): string | null {
+  const without = questions.filter(q => q.no_solution)
+  if (without.length === 0) return null
+  if (without.length === questions.length) return `${noAnswerText(without[0])} Your answers won't be scored.`
+  return without.length === 1
+    ? "1 question has no answer yet and won't be scored."
+    : `${without.length} questions have no answer yet and won't be scored.`
 }
 
 /**
@@ -117,6 +141,9 @@ const OR = /^\s*(\*\*|__)?or(?:\s*:\s*\1?\s*$|,\s+(?<lead>\S.*:(?:\*\*|__)?)\s*$
 const NUMBERED_SAMPLE =
   /^\s*(?:#{1,6}\s+)?(?:\*\*|__)?\s*(?:Sample|Accepted|Acceptable)\s+(?:(?:Answer|Response)\s*)?#?\s*\d+\s*(?:[:.]\s*)?(?:\*\*|__)?\s*(?:[—–:-]\s*(?<title>\S.*?))?\s*:?\s*$/i
 
+// "**Sample answer**" opening an answer: the card it is drawn in says so already.
+const OPENING_LABEL = /^\s*(?:#{1,6}\s+)?(?:\*\*|__)?\s*Sample answer\s*[:.]?\s*(?:\*\*|__)?\s*:?[ \t]*\n/i
+
 const FENCE = /^\s*(?:```|~~~)/
 // A line that heads a section: "**Advantages**", "**i. Return on Equity:**",
 // "### Disadvantages".
@@ -145,8 +172,16 @@ function capitalised(text: string): string {
   return text.replace(/^([*_("“]*)([a-z])/, (_, markup: string, letter: string) => markup + letter.toUpperCase())
 }
 
+// A title cut out of a bold heading — "**Sample 1: Claim Closure Rate**" —
+// keeps the closing marks and loses the opening ones. Drop them: a title is
+// drawn plain, as one after "Accepted Answer 2 — " is.
+function withoutLooseMarks(title: string | undefined): string | undefined {
+  const mark = title?.match(/(\*\*|__)$/)?.[1]
+  return title && mark && title.split(mark).length === 2 ? title.slice(0, -mark.length).trim() : title
+}
+
 export function splitSampleAnswers(markdown: string): SampleAnswers {
-  const whole = markdown.trim()
+  const whole = markdown.trim().replace(OPENING_LABEL, '').trim()
   const lines = whole.split('\n')
 
   interface Chunk { lines: string[]; numbered: boolean }
@@ -160,7 +195,7 @@ export function splitSampleAnswers(markdown: string): SampleAnswers {
     if (!inCode && !inMath) {
       const numbered = NUMBERED_SAMPLE.exec(line)
       if (numbered) {
-        const title = numbered.groups?.title?.trim()
+        const title = withoutLooseMarks(numbered.groups?.title?.trim())
         chunks.push({ lines: title ? [title] : [], numbered: true })
         continue
       }

@@ -38,6 +38,8 @@ export interface QuizBankInfo {
   total: number
   /** Kept for the record — no longer on any syllabus, out of quiz draws. */
   offSyllabus: number
+  /** Published without a solution and with none here yet: on their papers, out of quiz draws. */
+  noSolution: number
   sources: QuizBankSources
   /** The real paper's pace, or null for an exam with none on file. */
   pace: ExamPace | null
@@ -57,11 +59,16 @@ export function quizBankInfo(questions: readonly Question[], exam: string): Quiz
   let vault = 0
   let carried = 0
   let offSyllabus = 0
+  let noSolution = 0
   let samplePublisher: QuestionPublisher | null = null
 
   for (const q of questions) {
     if (q.off_syllabus) {
       offSyllabus++
+      continue
+    }
+    if (q.no_solution) {
+      noSolution++
       continue
     }
     const publisher = questionPublisher(q)
@@ -81,8 +88,9 @@ export function quizBankInfo(questions: readonly Question[], exam: string): Quiz
   }
 
   return {
-    total: questions.length - offSyllabus,
+    total: questions.length - offSyllabus - noSolution,
     offSyllabus,
+    noSolution,
     sources: {
       pastPapers,
       sittings: sittings.size,
@@ -125,7 +133,7 @@ export function formatYearSpan(first: number | null, last: number | null): strin
 
 /** One piece of the bank's mix — the info popup's bar and its key. */
 export interface BankMixPart {
-  key: 'pastPapers' | 'samples' | 'carried' | 'vault' | 'offSyllabus'
+  key: 'pastPapers' | 'samples' | 'carried' | 'vault' | 'noSolution' | 'offSyllabus'
   label: string
   count: number
 }
@@ -133,16 +141,18 @@ export interface BankMixPart {
 /**
  * Where a bank's questions come from, as the pieces of one bar: the exam's own
  * papers, the body's samples, papers carried over, the vault's own, and last
- * the off-syllabus questions kept for the record (counted apart from `total`).
+ * those with no answer yet and the off-syllabus ones kept for the record (both
+ * counted apart from `total`).
  * Empty pieces are left out.
  */
-export function bankMix(info: Pick<QuizBankInfo, 'sources' | 'offSyllabus'>): BankMixPart[] {
+export function bankMix(info: Pick<QuizBankInfo, 'sources' | 'offSyllabus' | 'noSolution'>): BankMixPart[] {
   const { sources } = info
   const parts: BankMixPart[] = [
     { key: 'pastPapers', label: 'Past papers', count: sources.pastPapers },
     { key: 'samples', label: sources.samplePublisher ? `${sources.samplePublisher} samples` : 'Samples', count: sources.samples },
     { key: 'carried', label: 'From other exams', count: sources.carried },
     { key: 'vault', label: 'Actuarial Notes', count: sources.vault },
+    { key: 'noSolution', label: 'No answer yet', count: info.noSolution },
     { key: 'offSyllabus', label: 'Off syllabus', count: info.offSyllabus },
   ]
   return parts.filter(p => p.count > 0)

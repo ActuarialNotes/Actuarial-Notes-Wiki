@@ -14,12 +14,13 @@ wiki_link:
   - Concepts/Risk+Diversification
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:def8aab5fddbf91390dc66181ca6061d2981fcaa3d2179ad2eba1cce21456b9b
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2fie-b
+  content_hash: sha256:eb7e7f64fb0d5e5845929a66ed8389ac377dc58360ab075b0052d724dd90c7f8
+  sources:
+    - "CIA, Exam F2FIE, Fall 2025: exam paper p.2-3; sample solutions p.5; sample solutions workbook, sha256:f1c3f0c544d147c2e64ca20247bf091aa5833eb51084bac81ec8f069178e2afb — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837781&fid=837782"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2fie/cia-f2fie-2025f-q1.md
@@ -34,7 +35,7 @@ Investment objectives
 - Return objective: The principal aim is to preserve the purchasing power of the fund after accounting for inflation and expenses, while achieving a Sharpe ratio above 0.55 and an optimal risk-return portfolio.
 - Risk objective: To limit portfolio volatility to under 9.5%, ensuring controlled exposure to market fluctuations consistent with PQR's risk tolerance.
 
-Using detailed data on the four asset classes, eight corner portfolios have been constructed and mapped onto a
+Using detailed data on the four asset classes, eight corner portfolios have been constructed and mapped onto a mean-variance efficient frontier to identify optimal risk-return trade-offs.
 
 ![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-f2fie-2025f-q1-1.png)
 
@@ -100,3 +101,9 @@ Determine whether PQR should choose this tangency portfolio based on the investm
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
 Yes, I think PQR should choose the tangency portfolio as their new portfolio and here are the reasons. It has the highest Sarpe ratio out of all the suggested portfolios, which means better performance (excess return per unit of risk) and it is above the Sharpe ratio of 0.55 stated in return objective. It allows to maintain the purchasing power because return after fees (expenses of 1.5%) is 9.5% and it is above the required 7.74% (computed above). Also, its volatility of 9.25% is in fact below 9.50%, ensuring controlled exposure to market fluctuations. To add to that, it has a diversified asset allocation with no asset classes weight above 35% and all above 15%.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The required return isn't 7.74%. Part (a) found 8.29% before fees. After fees the portfolio has to earn (1.046)(1.02) - 1 = 6.69%, and that is the figure to compare with 9.5%. The conclusion is still right.

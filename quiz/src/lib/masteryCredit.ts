@@ -42,6 +42,7 @@ interface CreditSource {
   topic: string
   wiki_link: readonly string[]
   off_syllabus?: boolean
+  no_solution?: boolean
   credited?: readonly string[]
 }
 
@@ -60,13 +61,13 @@ export function mainConceptLink(q: Pick<CreditSource, 'topic' | 'wiki_link'>): s
 
 /**
  * Each bank's main concepts, by exam label: how many questions served from it
- * mainly test each concept. A question kept off the syllabus is never served,
- * so it counts for nothing.
+ * mainly test each concept. A question kept off the syllabus, or with no answer
+ * yet, is never served, so it counts for nothing.
  */
 export function mainConceptsByExam(questions: readonly CreditSource[]): Map<string, Map<string, number>> {
   const byExam = new Map<string, Map<string, number>>()
   for (const q of questions) {
-    if (q.off_syllabus) continue
+    if (q.off_syllabus || q.no_solution) continue
     const main = mainConceptLink(q)
     if (!main) continue
     let counts = byExam.get(q.exam)
@@ -251,10 +252,11 @@ export function laterAnswer(a: string | undefined, b: string | undefined): strin
  * question isn't tagged with is left out, since an answer gives it nothing.
  */
 export function pointsForConcepts(
-  q: Pick<CreditSource, 'wiki_link' | 'credited'>,
+  q: Pick<CreditSource, 'wiki_link' | 'credited' | 'no_solution'>,
   concepts: Iterable<string>,
   practised: ReadonlySet<string> = new Set(),
 ): { concept: string; credit: number }[] {
+  if (q.no_solution) return []
   const byKey = new Map(conceptCredits(q, practised).map(c => [linkKey(c.link), c.credit]))
   const out: { concept: string; credit: number }[] = []
   const seen = new Set<string>()

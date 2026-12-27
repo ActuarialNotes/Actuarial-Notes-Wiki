@@ -128,8 +128,9 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam F1PC', year: 2025, session: 'Spring' },
   { exam: 'Exam F1PC', year: 2024, session: 'Fall' },
   // The other CIA exams the same way: the 2024 papers (September to December,
-  // filed Fall) without solutions, the 2025 ones with them. June 2025's F1FIE
-  // and May 2025's F3FIE have no solutions and aren't listed.
+  // filed Fall) without solutions, the 2025 ones with them, except May 2025's
+  // F3FIE. A question with no solution is marked `no_solution`: it can be sat,
+  // says *No answer yet* and isn't scored.
   { exam: 'Exam ACIA-CAPSTONE', year: 2025, session: 'Spring' },
   { exam: 'Exam ACIA-CAPSTONE', year: 2024, session: 'Fall' },
   { exam: 'Exam F2PC', year: 2025, session: 'Fall' },
@@ -139,6 +140,7 @@ export const PAST_EXAM_SITTINGS: PastExamSitting[] = [
   { exam: 'Exam F1FIE', year: 2024, session: 'Fall' },
   { exam: 'Exam F2FIE', year: 2025, session: 'Fall' },
   { exam: 'Exam F2FIE', year: 2024, session: 'Fall' },
+  { exam: 'Exam F3FIE', year: 2025, session: 'Spring' },
   { exam: 'Exam F1GB', year: 2025, session: 'Spring' },
   { exam: 'Exam F1GB', year: 2024, session: 'Fall' },
   { exam: 'Exam F2GB', year: 2025, session: 'Fall' },

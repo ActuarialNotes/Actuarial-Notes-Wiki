@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Actuarial+Communication
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:379a04fe6a3e12e96dafd6b91766df3e8f12cc0e100832d89f3d85377962d412
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret-b
+  content_hash: sha256:5f83526008c9b2afbd74ecfc26d78bf34d7cf93e722d719165d7749792b7c92a
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q9, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (written), Q9, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
+    - "CIA, Standards of Practice (revised April 1, 2026), subsection 1440 and paragraph 3260.18, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+    - "Ontario, R.R.O. 1990, Regulation 909, section 11.2, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q9.md
@@ -30,8 +34,11 @@ The risk management committee of a defined benefit (DB) pension plan has hired y
 
 Your work, your reports and any communications you address to the risk committee must comply with the CIA standards of practice. To start the work, you have requested the relevant information concerning the most recent pension valuation and received the following:
 
-| Table 1: Plan information Valuation date Types of valuation performed Auditor's report on the most recent valuation | December 31, 2024 Going concern and solvency Available |
+| Table 1: Plan information | |
 |---|---|
+| Valuation date | December 31, 2024 |
+| Types of valuation performed | Going concern and solvency |
+| Auditor's report on the most recent valuation | Available |
 | Number of participants in the most recent valuation | 100 |
 | Retirement age | 65 |
 | Joint retirement benefit | Yes |
@@ -150,6 +157,12 @@ Indicate and justify your chosen course of action (A or B), by including any ana
 I chose option B, considering it is 2 out of 100 members, the level of materiality there is quite small.
 
 We should use averages for those two members and disclose this in our report. This will not be materially different than having the two members and as long as we disclose the fact we are using estimated data, we are compliant with ASOP.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - An actuary working in Canada complies with the CIA Standards of Practice. The Actuarial Standards of Practice (ASOPs) are the U.S. standards. Subsection 1440 covers data that can't be made sufficient and reliable, and paragraph 3260.18 asks the actuary to describe any assumptions used for insufficient membership data.
 
 ## Part e (1.25 points)
 

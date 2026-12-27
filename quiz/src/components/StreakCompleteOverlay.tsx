@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Flame } from 'lucide-react'
+import { Flame, Snowflake } from 'lucide-react'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
@@ -7,11 +7,12 @@ import { Popup } from '@/components/ui/Popup'
 import { useProgress } from '@/hooks/useProgress'
 import { useSoundOnMount } from '@/hooks/useSoundEffects'
 import { playSound } from '@/lib/soundEngine'
-import { localDayKey } from '@/lib/streak'
+import { localDayKey, streakDays } from '@/lib/streak'
 import { dayTitle, weekOf } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
 import {
   consumeStreakCelebration,
+  readFrozenDays,
   readStreakCelebration,
   STREAK_CELEBRATION_EVENT,
 } from '@/lib/streakStore'
@@ -103,7 +104,7 @@ export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }
         </span>
         <span className="text-[22px] font-medium">day streak</span>
       </p>
-      <StreakWeek />
+      <StreakWeek streak={streak} />
       <Button size="main" className="w-full" onClick={dismiss} autoFocus>
         Continue
       </Button>
@@ -122,13 +123,16 @@ function StreakCount({ streak }: { streak: number }) {
 }
 
 /**
- * This week, Monday to Sunday: a day with a quiz that had a right answer is a
- * filled disc with the tick, today fills a beat after the popup opens and the
- * rest are empty rings. Unlike Today's week row, tomorrow isn't marked: the
+ * This week, Monday to Sunday: a day studied is a filled disc with the tick,
+ * today fills a beat after the popup opens, a day a freeze kept is a ring with
+ * a snowflake and the rest are empty rings. Unlike Today's week row, tomorrow isn't marked: the
  * popup is about the day just studied.
- * Days studied come from the account's quizzes; signed out, only today.
+ * The days come from the streak itself, so the week always agrees with the count
+ * above it: a sprint keeps a streak and saves no quiz, and a visitor has no
+ * quizzes on an account. The account's quizzes add the days studied this week
+ * before the streak began.
  */
-function StreakWeek() {
+function StreakWeek({ streak }: { streak: number }) {
   const { sessions } = useProgress()
   const today = localDayKey(new Date())
   const [filled, setFilled] = useState(false)
@@ -136,24 +140,26 @@ function StreakWeek() {
     const id = window.setTimeout(() => setFilled(true), 300)
     return () => window.clearTimeout(id)
   }, [])
-  const week = useMemo(() => {
+  const { week, frozen } = useMemo(() => {
     const studied = new Set<string>()
     for (const s of sessions) {
       if (s.correct_count > 0) studied.add(localDayKey(new Date(s.completed_at)))
     }
-    studied.add(today)
-    return weekOf(today, studied)
-  }, [sessions, today])
+    const frozen = new Set(readFrozenDays().filter(d => !studied.has(d)))
+    for (const day of streakDays(streak, today, frozen)) studied.add(day)
+    return { week: weekOf(today, studied), frozen }
+  }, [sessions, streak, today])
 
   return (
     <ol className="grid grid-cols-7 gap-1.5" aria-label={`This week: ${week.filter(d => d.state === 'studied').length} days studied`}>
       {week.map(d => {
+        const kept = d.state === 'open' && frozen.has(d.day)
         const done = d.state === 'studied' && (!d.isToday || filled)
         return (
           <li
             key={d.day}
             className="flex flex-col items-center gap-1.5"
-            aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}`}
+            aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : kept ? ', kept by a streak freeze' : ''}`}
           >
             <span aria-hidden="true" className={cn('text-[13px]', d.isToday && 'font-bold')}>{d.letter}</span>
             {done ? (
@@ -162,7 +168,9 @@ function StreakWeek() {
                 strokeWidth={3}
               />
             ) : (
-              <span aria-hidden="true" className="box-border h-8 w-8 rounded-full border-2 border-border" />
+              <span aria-hidden="true" className="box-border flex h-8 w-8 items-center justify-center rounded-full border-2 border-border">
+                {kept && <Snowflake className="h-4 w-4" />}
+              </span>
             )}
           </li>
         )

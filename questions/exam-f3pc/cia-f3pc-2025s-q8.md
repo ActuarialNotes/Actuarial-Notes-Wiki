@@ -17,9 +17,9 @@ points: 8.5
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-pc-cia2
-  content_hash: sha256:3bfee44e2bcbba9702fc49a36b8d1cbf6b7ad4fec78ee5184af8c94d55a55d71
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:c5e55b4ab78294436161432eeb86f20f57cc1c7654977764dff5a7cc970c1613
   sources:
     - "CIA Exam F3PC April 2025 paper, Q8, pp. 11, 13, sha256:a053b7f9f5957bda1ad3e15fe10f0a8b56d9311e85ad8a2eee275bbc177cd768 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Exam.pdf"
     - "CIA Exam F3PC April 2025 sample solutions, Q8, sha256:1573658ee964da66c94bd5928adc25d04444be98eb3ff215a2e7fec73269e39f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=741299&fid=741308#member=April%202025%20F3PC%20Sample%20Solutions.pdf"
@@ -1222,7 +1222,7 @@ Dollar fair value change (02)x(04)x(-Δy)
 | Other (specify) |  |  | 0 | 0 |
 | Total interest rate sensitive assets | 2,020 |  | 49 | -49 |
 | Interest rate sensitive liabilities: |  |  |  |  |
-|  | 5,088.62 | 1.88 | 120 | -120 |
+|  | 5,088.63 | 1.88 | 120 | -120 |
 |  | 2,033 | 1.90 | 48 | -48 |
 |  |  |  | 0 | 0 |
 |  |  |  | 0 | 0 |
@@ -1436,7 +1436,7 @@ Quarterly MCT/BAAT return for property and casualty insurance companies – PC4 
 > | Autres (veuillez spécifier) |  |  | 0 | 0 |
 > | Total des actifs sensibles aux taux d'intérêt | 2,020 |  | 49 | -49 |
 > | Éléments de passif sensibles aux taux d'intérêt : |  |  |  |  |
-> |  | 5,088.62 | 1.88 | 120 | -120 |
+> |  | 5,088.63 | 1.88 | 120 | -120 |
 > |  | 2,033 | 1.90 | 48 | -48 |
 > |  |  |  | 0 | 0 |
 > |  |  |  | 0 | 0 |

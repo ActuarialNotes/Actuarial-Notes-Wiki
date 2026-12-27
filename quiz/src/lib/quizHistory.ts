@@ -93,7 +93,7 @@ export function responseState(row: Pick<ResponseRow, 'chosen_answer' | 'is_corre
 export type StateCounts = Record<AnswerState, number>
 
 export function countStates(rows: readonly Pick<ResponseRow, 'chosen_answer' | 'is_correct' | 'credit'>[]): StateCounts {
-  const counts: StateCounts = { correct: 0, incorrect: 0, partial: 0, unanswered: 0 }
+  const counts: StateCounts = { correct: 0, incorrect: 0, partial: 0, unanswered: 0, ungraded: 0 }
   for (const row of rows) counts[responseState(row)] += 1
   return counts
 }

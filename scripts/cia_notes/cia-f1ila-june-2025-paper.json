@@ -1,9 +1,66 @@
 {
  "q2a": {
-  "source_sha256": "c59bc4bdccd56dcaa3fc69a38c912978f6e1a23f296972883c4543639e9c300c",
+  "source_sha256": "f637ca85367e05b25c63397af1287a4345581cde36c8f2f36af417704c022748",
   "reviewed": false,
   "errors": [
-   "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting."
+   "The present value of -19,043.35 doesn't follow from the cash flows in the table, which add to about -2.18 million before discounting.",
+   "The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03. Discounted at 3% compounded continuously, as the question says, the cash flows have a present value of about -1.90 million."
+  ]
+ },
+ "q2c": {
+  "source_sha256": "b83c23ba291549296df9cd4ca7743a2538a10fbf764e5ed53506e41a4ccb29ad",
+  "reviewed": false,
+  "errors": [
+   "The present value of 203,527.95 is about a hundred times too small. The formula in the participant's worksheet multiplies by 1.03% where it needed 1.03, as in part (a).",
+   "With 1.03, the worksheet gives 20,352,795, because it compounds the 3% once a year. The question says that the rate is compounded continuously. On that basis the cash flows in the table have a present value of 20,287,568, or about 20.29 million."
+  ]
+ },
+ "q5a": {
+  "source_sha256": "233b508d3c1dc39e0aa4c17dbcb911b83219c51eb1a04a48cd9bd1645c8ba40d",
+  "reviewed": false,
+  "errors": [
+   "The answer swaps the two parts of the acquisition expenses. The question says that 62.5% of the 200,000 is not directly attributable, so the attributable part is 75,000 and not 125,000.",
+   "With 75,000, the contractual service margin is 1,132,004 and not 1,082,004. The margins and acquisition cash flows released in the question's own table agree with this figure."
+  ]
+ },
+ "q5b": {
+  "source_sha256": "1315cb2a2695daaebc5a1da3fd729a4595a7b3982df703dea4c078787cef9839",
+  "reviewed": false,
+  "errors": [
+   "The other expense in year 1 uses the same swapped split. It should be -137,500, which is 125,000 of acquisition expenses and 12,500 of maintenance expenses that aren't directly attributable.",
+   "The profit in year 1 is therefore 143,815 and not 193,815. The other years are right."
+  ]
+ },
+ "q6c": {
+  "source_sha256": "f4560821bcd653cad3842662d639d65182b261e1a68563dc85abe8affee22778",
+  "reviewed": false,
+  "errors": [
+   "The table for option 2 uses the premiums of option 1. Under option 2 the reinsurance premium is 216, which is 33.73 less than 249.73. The direct premium falls by 60% of that saving, to 395.98.",
+   "With these premiums, the ceded contract has a best estimate liability, a risk adjustment and a contractual service margin of 0. The direct contract and the net position both have a margin of 9.76, and the net risk adjustment is 26.22. The answer shows a net margin of 30 and a negative net risk adjustment."
+  ]
+ },
+ "q6d": {
+  "source_sha256": "02df98cded3f27a1408e48364041d6448cb8c8693ef3357b567768ce7895c84e",
+  "reviewed": false,
+  "errors": [
+   "The answer compares the net margin of 30 under option 2 with 18, which is the ceded margin under option 1. The net margin under option 1 is 12.",
+   "With option 2 corrected in part (c), the net margins are 12 for option 1 and 9.76 for option 2, so the reason given for option 2 doesn't hold."
+  ]
+ },
+ "q7c": {
+  "source_sha256": "c375fdb2ed26ae7dc83ce29eb0632e90d633b3d697d7719fac6a1fbbc7f212ed",
+  "reviewed": false,
+  "errors": [
+   "162.901 is the conditional tail expectation of the cash flows themselves. The risk adjustment is the excess over their mean of 95.82, which is 67.08.",
+   "The result is therefore well below the 162.9 of the cost of capital approach in part (b), and not practically identical to it.",
+   "The last sentence names the quantile method twice. Its comparison is with the cost of capital approach."
+  ]
+ },
+ "q11b": {
+  "source_sha256": "e1857efc5925d277c49daab76fedb0bee91fbe843038efa90d7c2083e7c903ac",
+  "reviewed": false,
+  "errors": [
+   "The capital in this worksheet leaves out the other solvency buffers, which the question sets at 5.0% of the present value of future cash flows. With them included in the same way as the operational and market risk buffers, the contractual service margin is about 1,408 and not 1,043. The conclusion that the product isn't onerous doesn't change."
   ]
  }
 }

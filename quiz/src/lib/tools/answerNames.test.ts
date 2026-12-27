@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { formatValue, runTool, toolById } from './index'
+
+// Phase 0.3 of docs/workflows-redesign.md: an answer says what it is.
+
+const run = (id: string, input: Record<string, unknown> = {}) => runTool(toolById(id)!, input as never)
+const labels = (id: string, input?: Record<string, unknown>) => run(id, input).tiles.map(t => t.label)
+
+describe('answers are named', () => {
+  it.each(['reserving.chain_ladder', 'reserving.bornhuetter_ferguson', 'reserving.benktander', 'reserving.cape_cod'])(
+    '%s calls its reserve IBNR on reported claims and Unpaid claims on paid',
+    id => {
+      expect(labels(id)).toContain('IBNR')
+      expect(labels(id, { basis: 'paid' })).toContain('Unpaid claims')
+      expect(labels(id, { basis: 'paid' })).not.toContain('IBNR')
+      expect([...labels(id), ...labels(id, { basis: 'paid' })]).not.toContain('Total')
+    },
+  )
+
+  it('names the other totals', () => {
+    expect(labels('ratemaking.expense_ratios')).toContain('Total expense provision')
+    expect(labels('distributions.expected_payment')).toContain('Expected payment per loss')
+  })
+
+  it('names the capital ratio by its test', () => {
+    const mct = toolById('capital.mct_ratio')!
+    expect(runTool(mct, {}).tiles[0].label).toBe('MCT ratio')
+    expect(runTool(mct, { test: 'baat' }).tiles[0].label).toBe('BAAT ratio')
+  })
+
+  it('leads Age-to-Age Factors with its first interval’s average, named by its ages', () => {
+    const r = run('reserving.age_to_age_factors')
+    expect(r.tiles).toEqual([{ symbol: 'f', label: '12 to 24 factor', value: (r.values.averages as number[])[0], unit: 'factor' }])
+  })
+
+  it('never prints a negative zero', () => {
+    expect(formatValue(-0.000001, 'money')).toBe('0.00')
+    expect(formatValue(-0, 'money')).toBe('0.00')
+    expect(formatValue(-0.000001, 'percent')).toBe('0.00%')
+    expect(formatValue(-0.00001, 'factor')).toBe('0.0000')
+    expect(formatValue(-0.4, 'count')).toBe('0')
+    expect(formatValue(-0.00001, 'years')).toBe('0')
+    expect(formatValue(-0.00001, 'plain' as never)).toBe('0')
+    // A real negative keeps its sign.
+    expect(formatValue(-0.01, 'money')).toBe('-0.01')
+    expect(formatValue(-1234.5, 'money')).toBe('-1,234.50')
+  })
+})

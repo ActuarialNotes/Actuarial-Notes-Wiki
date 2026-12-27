@@ -70,7 +70,7 @@ export function searchContextOf(from: string | null | undefined): SearchContext 
   const params = new URLSearchParams(query)
   const ctx: SearchContext = { ...NO_CONTEXT, from: clean, place: placeOf(path) }
 
-  const exam = path.match(/^\/wiki\/exam\/([^/]+)$/)
+  const exam = path.match(/^\/wiki\/(?:exam|formulas)\/([^/]+)$/)
   if (exam) {
     ctx.examFile = decoded(exam[1]!)
     ctx.concept = params.get('concept') || null

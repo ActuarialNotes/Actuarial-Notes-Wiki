@@ -82,7 +82,7 @@ export function useRecentMistakes(
   // it as a mistake would leave a miss that can never be fixed.
   const examQuestions = useMemo<Question[]>(
     () => questions.filter(q =>
-      q.exam === examTopic && !q.off_syllabus && !hasCriticalFinding(q.verification)),
+      q.exam === examTopic && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)),
     [questions, examTopic],
   )
 

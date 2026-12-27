@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { formatScore, graphCentrality } from './graphCentrality'
 import {
   buildsOn, learningOrder, missingFirst, nameList, objectivesLabel, orderReason, outLinks,
-  readObjectives, readOrderMetric, readOrderSet, syllabusPositions,
+  readObjectives, readOrderMetric, readOrderSet, scoreFacts, syllabusPositions, ORDER_METRICS,
 } from './learningOrder'
 
 // A small syllabus, in order: 0 Probability, 1 Sample Space, 2 Event, 3 Random Variable, 4 Expected Value, 5 Variance, 6 Deductible.
@@ -138,5 +139,29 @@ describe('the address', () => {
     expect(objectivesLabel([], 'Learning objectives')).toBe('Learning objectives')
     expect(objectivesLabel(['General Probability'], 'Learning objectives')).toBe('General Probability')
     expect(objectivesLabel(['A', 'B'], 'Learning objectives')).toBe('2 learning objectives')
+  })
+})
+
+describe('scoreFacts', () => {
+  // A star: 0 is linked from 1, 2 and 3; 3 also links to 4.
+  const c = graphCentrality(5, [0, 1, 2, 3, 4], [1, 0, 2, 0, 3, 0, 3, 4], [1, 1, 1, 1])
+
+  it('ends on the score the order is ranked by, for each measure', () => {
+    for (const m of ORDER_METRICS) {
+      const facts = scoreFacts(m, c, 0)
+      const last = facts[facts.length - 1]
+      expect(last.score).toBe(true)
+      expect(last.value).toBe(formatScore(m, c[m][0]))
+      expect(facts.filter(f => f.score)).toHaveLength(1)
+    }
+  })
+
+  it('prints the figures the recommended path is worked out from', () => {
+    // 0 has 3 links, all of them in, and every other page within two links.
+    expect(scoreFacts('torque', c, 0).map(f => [f.label, f.value])).toEqual([
+      ['Reach', '100%'], ['Links', '3'], ['Linked from', '3'], ['Score', '1.00'],
+    ])
+    expect(scoreFacts('torque', c, 0)[3].what).toBe('Reach \u00f7 links \u00d7 linked from: 100% \u00f7 3 \u00d7 3')
+    expect(scoreFacts('inDegree', c, 0)).toEqual([{ label: 'Score', what: 'Pages that link to it', value: '3', score: true }])
   })
 })

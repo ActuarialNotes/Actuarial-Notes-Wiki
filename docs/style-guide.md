@@ -100,8 +100,8 @@ Off the ladder there are two ways to get one, and neither moves the ladder's own
 - **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
   between Exam 5 and Exam 6.
 - **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
-  green and teal, back round to blue: ATPA, the SOA's fellowship exams by practice area, then the
-  CIA's. The hues are spaced to look equally far apart, and the yellows and greens are drawn
+  green and teal, back round to blue: ATPA, then the fellowship exams by practice area, each CIA
+  exam beside the SOA's courses in the same area, and the CIA's property and casualty exams last. The hues are spaced to look equally far apart, and the yellows and greens are drawn
   darker so white text reads on them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
@@ -414,7 +414,7 @@ above. The place the reader is in has its icon filled and its label bold. It is 
 screen that owns the bottom edge or the whole screen, each of which has its own way back
 (`showsPlaceBar`): the session, a game's board, You's screens, a concept, a question or a
 tool being read (their foot is **Practice this**), the flashcards and the search, a project
-being worked and a workflow's board. A page's own fixed foot sits above the bar where both
+being worked and a workflow's page. A page's own fixed foot sits above the bar where both
 are drawn (`bottom-[var(--place-bar-height,0px)]`).
 
 **One top row** on a phone: the exam showing at the left and the profile button at the right
@@ -1247,7 +1247,9 @@ ceremony, the streak, Rewards and, for a visitor's first quiz, the save prompt. 
   behind list every level-up.
 - **The streak** (`StreakCompleteOverlay`): the day count as the big figure with an outlined
   flame, counting up from yesterday's, and the week: studied days as the `CheckMark` in the
-  text colour, today filling, every other day an empty ring. Unlike Today's week row it doesn't
+  text colour, today filling, a day a freeze kept a ring with a snowflake, every other day an
+  empty ring. The days are read off the streak itself (`streakDays`), so they always agree with
+  the count. Unlike Today's week row it doesn't
   mark tomorrow, since the popup is about the day just studied.
 - **Rewards** (`RewardsOverlay`): one card of rows, the quiz's gems (tagged Added), each quest
   cleared and Today's Study Plan bonus with the `CheckMark`, what each pays at the right, and the

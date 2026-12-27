@@ -16,13 +16,15 @@ points: 6
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:0a44d6bde31eb087d2fad3c4e817b6aad7a2778b5fe6e14d4633720651d4071a
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:f0f4d10fc26c576e04eb24b0e57068dded940f119cb9a97bc16ed38d06727cbe
   sources:
     - "Exam RET 301 curated past exam questions, pp. 63-64, sha256:a4fd5994940b2841206e1678e4356d7de831812ae138a31a79b1b39ad516bd4a — https://www.soa.org/globalassets/assets/files/edu/2026/fall/questions/2026-9-ret-301-questions.pdf"
     - "Exam RET 301 curated past exam solutions, pp. 93-95, sha256:c5007e0bb0f2f3fbc314b39d0453accf352c1de7e3d58d6e89b2a037f0c1b26b — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-solutions.pdf"
     - "Exam RET 301 curated past exam workbook, tab FRC-Fall20-Q10, sha256:546d7f4bce6769d087c700752762ced7bb2c00306fc6c0fb83e1839603e8ece3 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-ret-301-excel.xlsx"
+    - "CIA, Final Standards: Amendments to Section 3500, Pension Commuted Values (January 2020, red-lined), paras 3520.09 and 3530.06, sha256:7acb33b121b8bea0c5c8b52bd9dcc2681fbfc6c2f2c4d786d9687d6f9178c926 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36495&fid=15701"
+    - "CIA, Final Standards: Amendments to Section 3500, Pension Commuted Values (July 2020, document 220111), para 3530.06, sha256:1fae8c74c10c6054b7477037a5c79ab2b8ea49f4f0ff7b4c29385a8c65201280 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=38831&fid=15871"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-ret-301/ret301-retfrc-2020f-q10.md
@@ -110,6 +112,9 @@ Member B
 
 > [!note] Editor's note
 > For Member B, the earliest unreduced age is 65, not 60. The reduction is 3% for each year before 65, as part b says.
+
+> [!note] Editor's note
+> These commuted values use the standard in force on January 1, 2020, which assumed that the member starts the pension at the age that gives the highest value. For valuations from December 1, 2020, the CIA's standard takes half of the value at that age and half at the earliest age with an unreduced pension. Part b uses the old standard too.
 
 ### Examiner Report
 

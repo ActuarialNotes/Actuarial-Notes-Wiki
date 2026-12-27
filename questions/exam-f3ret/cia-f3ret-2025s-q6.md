@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Private+Equity
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c664597f98bf8aa94aac2bcbd2fc275393d1203dcf00990189c8dcfa6954be5c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
+  content_hash: sha256:511c16c7f62b0fce80db667637d4992f39476d8e041ea7675865e334ffb2672b
+  sources:
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "Huang & Lalani, Corporate Pension Risk Management and Corporate Finance (SOA, 2015), pp. 9, 14, 20-21 and 27, sha256:a65dd876e022aa509512ea026b66de0f4423835b23a6056f346594ddbc32ddf7 — https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q6.md
@@ -78,6 +80,16 @@ Perform the following tasks:
 |  | 56 |
 | Value |  |
 | Beta | 0.67 |
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(i)** A pension deficit usually hurts the rating. The company owes the deficit to the plan, so rating agencies treat it as debt and add it to the company's borrowing. Leverage rises, and the contributions needed to fill the deficit use cash that could have paid lenders.
+
+A deficit also moves with markets, which makes the company's position less predictable. Some studies have found that a deficit affects the rating or the cost of borrowing more than ordinary long-term debt of the same size, although results differ between countries. A surplus isn't rewarded to the same extent, because the company can't easily take it out of the plan.
+
+The size of the plan matters as well. Here the pension assets of \$56 million are larger than the operating assets of \$44 million, so even a small fall in the funded ratio would be large for the company. There is no deficit today, so the rating suffers no such effect now, but the exposure remains.
+
+Sources: [Society of Actuaries, Corporate Pension Risk Management and Corporate Finance (2015)](https://www.soa.org/globalassets/assets/files/research/projects/research-2015-corporate-pension-risk-management.pdf), pp. 9, 14 and 27 (pension deficits as debt, and their effect on ratings and spreads).
 
 ## Part b (0.5 points)
 
@@ -163,6 +175,12 @@ Perform the following tasks:
 **(ii)** Under this new allocation, the corporation will be less risky and exposed to market risk since the debt allocation has increased which decreases the pension asset beta (i.e. sensitivity with market portfolio). This also implies that the company is willing to take on less risk since the hurdle rate will be lower under the holistic balance sheet.
 
 **(iii)** The holistic balance sheet better reflects the risk taken by the pension plan investments since it accounts for the true size of the pension plan compare to the company. Accounting balance sheet only reflects the net pension obligation.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the hurdle rate doesn't fall. The new allocation lowers the beta of the pension assets from 0.67 to 0.54625, but the beta of the operating assets belongs to the business. It stays at 0.5405, so the hurdle rate stays at 4.62%. What falls is the risk of the shares: the equity beta goes from 2.00 to (44 × 0.5405 + 56 × 0.54625 - 56 × 0.175 - 20 × 0.175) / 24 = 1.71. If part c were repeated with the equity beta still at 2, it would give 5.09%, which is higher and not lower. That calculation isn't valid here, because the equity beta was measured under the old allocation.
 
 ## Part e (2.5 points)
 

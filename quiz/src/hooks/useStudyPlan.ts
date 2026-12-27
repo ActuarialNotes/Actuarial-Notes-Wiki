@@ -8,7 +8,7 @@
 //   - Supabase realtime updating examRows → effect re-reads config from updated row
 //   - localStorage 'storage' event as a fast path when realtime is slow/unavailable
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   cachedPlanFits,
   generateStudyPlan,
@@ -246,7 +246,9 @@ export function useStudyPlan(
     updateStudyPlanCache(examId, updated).catch(() => { /* best-effort */ })
   }, [plan, examId, updateStudyPlanCache])
 
-  const stablePlan = useMemo(() => plan, [plan])
+  // On the render that changes exam the state still holds the last exam's plan:
+  // never handed back as this one's.
+  const stale = !!plan && plan.examId !== examId
 
-  return { plan: stablePlan, config, loading, updateConfig, regenerate, replaceTodaysConcepts }
+  return { plan: stale ? null : plan, config, loading: loading || stale, updateConfig, regenerate, replaceTodaysConcepts }
 }

@@ -9,17 +9,19 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Disability+Income+Insurance
-  - Concepts/Plan+Design
   - Concepts/Employee+Benefit+Plan
-  - Concepts/Income+Tax
+  - Concepts/Taxation+of+Group+Benefits
 points: 11
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:025f6ec27945300fdcf18efd467772825ec7ed7ef6a5ebfd67bd4458a1c2a37c
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c4cad73371e97372bc9cea125bf0a4aeb30198ceb6c9311b7b1f5b39eadb12f4
+  sources:
+    - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q3.md
@@ -157,6 +159,12 @@ Proposal C  (60% ee paid, NON TAX LTD)
 
 45000
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer headed "Proposal C" is for proposal B.
+
 ## Part d (3 points)
 
 For 2026, recommend to your board one of the following options: the current plan design, proposal A or proposal B. Justify your rationale considering employer costs, employee costs and the key messages to be communicated to employees. Please use the textbox in Brightspace to provide your answer.
@@ -170,6 +178,12 @@ For 2026, recommend to your board one of the following options: the current plan
 Our recommendation to the board of directors is to go with proposal B. For the employer, this proposal meets its objective of reducing the budget for 2026 by about 14 % (compared with the projected costs for 2026 under the current plan), which is very good. Proposal A allows costs to be reduced even more, but the impact on employees is greater, since they will now have to pay for their LTD at 100 % (vs. 0 % before). This could be poorly received by employees.
 
 The proposal consists of having employees pay for the LTD, which would help make the plan non-taxable for employees (the benefits). The benefit would be reduced slightly (from 70 % to 60 %), but since it will be non-taxable, the benefit will be reduced by only 4-5 % in reality (could be in the key messages). Also, the employer will now pay 100 % of the costs for dental care and health care, which will also be an important key message to communicate to employees.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Proposal B costs \$10,531,594 (part b), which is about 20% less than the projected 2026 cost of \$13,157,845, not 14%. It is 8% less than the 2025 cost.
 
 > [!quote]- Original answer (French)
 >

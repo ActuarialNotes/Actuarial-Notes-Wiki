@@ -15,12 +15,16 @@ wiki_link:
   - Concepts/Pension+Investment+Rules
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:32108928e781e1513ff08d093076550d412395daa8c5761ec130585aa9a29470
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:bb6df38b06b4c7e252454975ae6169748e348db8a7cfb580cd2f83f093ed2a34
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 5-6, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 6, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.4.2 to 7.4.7, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (2024), sections 7.1 and 7.3, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q2.md
@@ -53,6 +57,15 @@ Please use the textbox in Brightspace to provide your answers to the following q
 
 **(ii)** No solutions deemed sufficient were available.
 
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** Two considerations for an actuary:
+
+- **The transition can change the value of assets.** Carbon prices, new rules and new technology may cut the profits of companies that depend on fossil fuels, and some of their assets may lose their value early. The actuary should ask how exposed the fund is and whether past returns are still a fair guide to future ones.
+- **The path and its timing are uncertain.** The transition could be early and orderly, or late and sudden. One best estimate hides that. The actuary can test the plan's funded status under several scenarios, over the plan's own horizon, and say what each assumes.
+
+Other valid points are the effect on the sponsor's own business and its ability to contribute, the effect on inflation and interest rates, and the poor quality of emissions data.
+
 ## Part b (3 points)
 
 The pension fund is considering reducing the corporate bond allocation (20%) to invest in a green infrastructure fund with a return of 5.5%, a standard deviation of 9% and an ESG score of 95. The following table summarizes the revised allocation:
@@ -79,9 +92,43 @@ Please use the textbox in Brightspace to provide your answers to the following q
 
 **(i)** No solutions deemed sufficient were available.
 
-**(ii)** *The CIA's answer is on a worksheet tab, "Q2bii", that the workbook it published doesn't have.*
+**(ii)**
+
+| assume risk free of | 3% |  |  |
+|---|---|---|---|
+|  |  | expected return portfolio 1 | 0.050 |
+| Sharpe ratio of corporate bonds | 0.21 | expected return portfolio 2 | 0.051 |
+| Sharpe ratio of green infrastructure | 0.28 |  |  |
 
 **(iii)** Data quality and Consistency (inconsistent ESG metrics, limited coverage for private firms and differing rating methodologies and Regulatory Fragmentation (Different disclosure standards complicate comparability)
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), no portfolio is recommended, although the question asks for one with reasons. The two Sharpe ratios are right for a risk-free rate of 3%, but they compare two asset classes and not the two portfolios.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(i)**
+
+| | Initial | Revised |
+|---|---|---|
+| Expected return | 5.00% | 5.10% |
+| Standard deviation if all correlations are one | 9.40% | 9.60% |
+| Standard deviation if all correlations are zero | 5.80% | 5.74% |
+| ESG score | 66.0 | 70.5 |
+
+- The expected return rises slightly, because green infrastructure is expected to return more than the corporate bonds it replaces.
+- The question gives no correlations, so the standard deviation can't be fixed at one figure. The weighted average, which assumes perfect correlation, is the highest it can be. By that measure the revised portfolio is a little riskier.
+- With no correlation the revised portfolio is slightly less risky, because it is spread over five asset classes instead of four.
+- The risk of the two portfolios is close either way.
+
+**(ii), the recommendation.** The answer above compares two asset classes and stops before recommending a portfolio. The revised portfolio is the better choice on these figures. It has a higher expected return, about the same risk and a higher ESG score. Before acting, the fund should check:
+
+- how green infrastructure moves with its other assets and with its liabilities
+- the fees, and how quickly the investment could be sold
+- whether the investment policy allows it.
 
 ## Part c (1 point)
 
@@ -125,6 +172,14 @@ Explain two applications for each of the above rules (I and II) to mitigate pens
 The prudence principle: The prudent person rules (PPR) aim to limit the risk that participants hold risky assets in their defined contribution account. For defined contribution plans, this translates into the obligation for plan sponsors to offer a diversified range of investment options, thereby allowing participants to invest according to their risk profile and to diversify their investments. The PPR also apply to the plan's default option, which must be designed so that participants' investments reflect their risk profile and incorporate adequate diversification.
 
 The prudent delegation principle: This principle is that sponsors prudently choose the third party that will have to carry out this responsibility. In addition, the plan administrator will have to monitor this third party on an ongoing basis
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The hybrid plan (B) isn't covered, although the question asks about both plans. Only the first rule is applied to a plan at all, and that is the defined contribution plan (A).
+> - In a hybrid plan the prudent person rule applies to each part. The defined benefit part needs a diversified asset mix that suits its liabilities, and the defined contribution part needs a suitable default option and range of choices.
+> - The prudent delegation rule applies to both parts as well. The administrator chooses qualified managers and a record keeper with care, sets out their mandates in writing, and monitors their results and fees.
 
 > [!quote]- Original answer (French)
 >

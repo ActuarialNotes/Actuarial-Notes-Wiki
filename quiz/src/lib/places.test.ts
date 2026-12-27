@@ -20,7 +20,7 @@ describe('placeOf', () => {
   })
 
   it('puts the quiz, the past papers, the flashcards, the search and the games in Practice', () => {
-    for (const path of ['/', '/practice/quiz', '/quiz', '/review', '/papers', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
+    for (const path of ['/', '/practice/quiz', '/quiz', '/review', '/papers', '/practice/sprints', '/sprint', '/flashcards', '/search', '/games', '/battle', '/craft/exam-p']) {
       expect(placeOf(path)).toBe('practice')
     }
   })
@@ -52,7 +52,7 @@ describe('showsPlaceBar', () => {
   })
 
   it('is off the session, the games\' boards and signing in', () => {
-    for (const path of ['/quiz', '/review', '/battle', '/craft', '/craft/exam-p', '/auth', '/auth/callback']) {
+    for (const path of ['/quiz', '/review', '/sprint', '/battle', '/craft', '/craft/exam-p', '/auth', '/auth/callback']) {
       expect(showsPlaceBar(path)).toBe(false)
     }
   })
@@ -63,6 +63,7 @@ describe('showsPlaceBar', () => {
 
   it('is off the knowledge graph, whose map owns the screen', () => {
     expect(showsPlaceBar('/wiki/graph')).toBe(false)
+    expect(showsPlaceBar('/wiki/formulas/Exam+P-1+(SOA)')).toBe(false)
   })
 
   it('is off Upgrade, whose foot is Get Pro', () => {
@@ -79,7 +80,7 @@ describe('showsPlaceBar', () => {
     expect(showsPlaceBar('/wiki/question/cas7-2018s-q13')).toBe(true)
   })
 
-  it('is off a project being worked and a workflow\'s board', () => {
+  it('is off a project being worked and a workflow\'s steps', () => {
     for (const path of ['/project/pcpa/p-1', '/project/brief/collision', '/workflows/w-1', '/apply/team/care-w27/flood']) {
       expect(showsPlaceBar(path)).toBe(false)
     }

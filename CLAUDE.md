@@ -78,6 +78,9 @@ comprehension-checks/<exam-id>/*.md               — retired flashcard-collect 
                                                     concept, parsed by lib/comprehensionCheckParser.ts);
                                                     kept in the vault, rendered nowhere
 Media/Attachments/                                — images referenced via ![[...]]
+Keystrokes/<Concept>.md                           — the calculator keys beside a concept's worked examples,
+                                                    and Keystrokes/questions/<bank>/<id>.md a question's
+                                                    (docs/calculator.md; run in CI by calculatorKeys.test.ts)
 Assumptions/*.md                                  — the Assumptions Bank: one published document's figures
                                                     and facts per file, a typed table with locators
                                                     (docs/assumptions-bank.md; assumption_lint.py)
@@ -109,14 +112,14 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   in focus's deck or all of it, its deck in `components/flashcards/DeckPopup.tsx` and adding in
   `components/flashcards/AddCardsSheet.tsx` — `Search.tsx` — the one search — `You.tsx`, `League.tsx` and Settings — the profile, the league and Settings, `/you`, `/you/league`, `/settings`, lazy —
   `Store.tsx` — the Store, `/store`, lazy — `WorkflowBuilder.tsx` — Workflows: the library
-  at `/workflows` and a board at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
+  at `/workflows` and a workflow's steps at `/workflows/:id`, lazy — `GemShop.tsx` — the gem cosmetics, `/store/gems` —
   Upgrade, `Apply.tsx` — Apply's home, `/apply`, lazy: Tools and Workflows as
   cards — wiki/*, `Battle.tsx` — Quiz Battle, `/battle`, lazy — `Craft.tsx` — Concept Craft,
   `/craft` (one board; `/craft/:topicId` adds that pack and redirects), lazy — `Project/` — the Projects tab and the PCPA project simulator, `DataSources/` — Data Sources, `/data-sources`: the catalogue of values, tables and documents, a publisher's page (the catalogue narrowed to it) and a table's page —
   and `Research/`, which is
   flag-gated)
 - `components/` — shared UI; `components/wiki/` (wiki UI), `components/ui/` (shadcn-style primitives),
-  `components/workflow/` (Workflows' board, + menu and panels),
+  `components/workflow/` (Workflows' list of steps, Add a step and the library),
   `components/battle/` (Quiz
   Battle's screens — `deck/` the Deck, its one look, and the few shared pieces beside it
   (`OnlineBattle.tsx` the online sessions, `BattleActionBar.tsx`'s round result and reactions,
@@ -207,7 +210,7 @@ before touching that area**:
   listed default, or ask), and an index of every subplan with its health. A PR that changes an
   item's status updates its line there in the same PR; new work goes under §3.4 *Proposed*.
   Read it before starting anything that isn't a small fix.
-- `docs/assumptions-bank.md` — the **Assumptions Bank** (roadmap A9; Phase 0 built): figures and
+- `docs/assumptions-bank.md` — the **Assumptions Bank** (roadmap A9; Phases 0 to 2 built): figures and
   facts a published document states (OSFI's 150% MCT target, GISA's ULAE factors, the AIRB's
   profit provision) as data. One file per set under `Assumptions/`, resource-style frontmatter
   (`Source: "[[resource page]]"`, `Edition`, `Effective`, `Document`, `Source sha256`, `Read`)
@@ -229,7 +232,8 @@ before touching that area**:
   the judgment's `source`, a working step, the hash, and a warning until fact checked. The card's
   **From…** menu lists the figures; the shelf is `/data-sources`, the Data Sources catalogue
   (`lib/dataCatalogue.ts`), where each figure is a **value** row linking into the tools that take it; a resource
-  page shows its sets (`ResourceAssumptionsCard`). The MCP tools are Phase 2. Read before adding
+  page shows its sets (`ResourceAssumptionsCard`). Over MCP (Phase 2): `search_assumptions` and
+  `get_assumption` (`quiz/api/_mcp/assumptions.js`), and `run_tool` takes the same reference. Read before adding
   a set or a `bank:` field (and run `npm run tools:bundle` after touching `lib/tools/`).
 - `docs/concept-learning-progression.md` — the 5-state mastery ladder (New → L1 → L2 → L3,
   with Forgotten/decay), implemented in `quiz/src/lib/mastery.ts`
@@ -437,6 +441,21 @@ before touching that area**:
   `lib/guideLines.ts`, the rules in `lib/soundtrackGuide.ts`), recorded as podcast bridges in Ami's
   voice, the browser's voice until recorded (`lib/guideVoice.ts`). Read before adding or changing a
   sound.
+- `docs/calculator.md` — **Calculator keys and the simulator** (roadmap L38; Exam FM's worked
+  examples and practice questions, and the quiz, built 2026-12-25; other exams not yet): the BA II Plus
+  and TI-30XS keys for a worked example or a solution, pressed on a working calculator. The button, **On your calculator**, is
+  drawn **only while the example is unfolded** (`ExampleFootContext`, `components/exampleFoot.ts`), on
+  the concept page and in the reader. The keys are `Keystrokes/<Concept>.md`, apart from the page so
+  its fact check stays current, bundled as `virtual:calculator-keys` in a lazy chunk. The engines are
+  `lib/calculator/` (pure), the screens `components/calculator/`, the state `stores/calculator.ts`.
+  Its rule: keys are shown only when the simulator, run on them in CI (`calculatorKeys.test.ts`),
+  shows the figures the example prints, so **rewording an example's question or changing its figures
+  means editing its `Keystrokes/` section too**. A practice question's keys
+  (`Keystrokes/questions/<bank>/<id>.md`, `lib/calculator/questionKeys.ts`, a chunk per bank) end on its
+  keyed answer choice, and their button is drawn only with the solution (`SolutionCalculator` in
+  `QuestionCard`), never before the answer is checked. The quiz's More menu opens a blank one
+  (`QuizCalculator.tsx`), never beside the spreadsheet. The flow is `e2e/calculator.spec.ts`. Read before
+  adding keys or touching anything named `calculator*`. Mock-up: `docs/calculator-mockup.html`.
 - `docs/question-spreadsheet.md` — **Open in Spreadsheet**: a question from an exam sat with a
   spreadsheet (the CAS exams at Pearson VUE, and the SOA's ALTAM and ASTAM with Excel at
   Prometric — `data/examSpreadsheets.ts`, by progress key, one profile per test driver) gets an
@@ -463,6 +482,15 @@ before touching that area**:
   `data/casPassMarks.json`, generated by `scripts/cas_pass_marks.py` from the CAS's PDFs — never
   hand-edit it. Logic `lib/practiceExamEstimate.ts`, drawing
   `components/session/PracticeExamDebrief.tsx`. Read before touching either.
+- `docs/sprints.md` — **Sprints** (roadmap L15; free): 90 seconds of one-step calculations done in
+  the reader's head, the third card on Practice for an exam with skills (P and FM so far,
+  `SPRINT_EXAMS` in `lib/sprintStore.ts`). `/practice/sprints` (`pages/Sprints.tsx`) lists the
+  skills slowest first against a five-second line; `/sprint` (`pages/Sprint.tsx`, a session route)
+  is one sprint and its results. The engine is `lib/sprint.ts`, the draws `data/sprintSkills.ts`:
+  a skill is one formula of one concept page on that exam's syllabus, its answer picked first, and
+  `sprintSkills.test.ts` works each formula again from the figures shown. The clock counts
+  answering time only. Five right keeps the daily streak; no points, XP or gems, and Today doesn't
+  offer one. Times are localStorage only. Read before adding a skill.
 - `docs/quiz-history.md` — **Quiz history** (Pro, roadmap L35): every finished quiz at
   `/practice/history` (`pages/QuizHistory.tsx`: a table on a wide screen, rows by day on a phone,
   filtered by the exam in focus or all, kind and span, with the figures for the rows shown), and
@@ -549,10 +577,9 @@ before touching that area**:
   `quiz/src/lib/emailTemplate.test.ts`); Supabase Auth's two are its output in `supabase/templates/`,
   set in the auth settings by hand. Read before writing an email, a recorded line or a new
   kind of message.
-- `docs/writing-style.md` — **writing for readers**: the one set of rules for every reader-facing
-  word (true to the code or the source, one name per thing, no code words, say it once, and the
-  table of tells to cut), written from the UI copy review (`docs/ui-copy-review.md`). Every
-  writing skill links to it; the app's glossary and decisions log are in the `app-copy` skill.
+- `docs/writing-style.md` — **writing for readers**, one page: wordings the maintainer chose beside
+  the ones turned down, then a few rules. Conversational in the app, precise on concept pages. The
+  app's glossary and decisions log are in the `app-copy` skill.
 - `docs/design-review.md` — **the design review and the redesign in progress** (roadmap X11): the
   whole app held to the Laws of UX, 19 findings, and the proposal being built in five phases —
   four places in the order of the path (Today, Learn, Practice, Apply), one exam in focus, a next
@@ -600,7 +627,7 @@ before touching that area**:
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
   (one open at a time; its **Practice** is the page's held foot), the labelled **Official syllabus**
   and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
-  Readings (the Source Material shelf), the page's notes and Fact Check. **A pill opens the
+  Readings (the Source Material shelf), the page's other notes and Fact Check; **About the exam** is a row above the objectives. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's
   pill is filled and the walk opens the objective that holds it. The popup's foot is Previous,
   Practice, Next. The concept's own page (`pages/wiki/WikiConcept.tsx`, `?from=<exam>`: a
@@ -799,6 +826,17 @@ before touching that area**:
   concept is made of. localStorage only, and only the connections found — the hand is
   re-derived from them (`boardState`); feeds no mastery or XP. Read before touching anything
   named `craft*`, `conceptCraft` or `conceptGraph`.
+- `docs/formula-sheet.md` — an exam's **Formula sheet** (`/wiki/formulas/<exam page>`, lazy, free; a
+  row at the foot of the exam page): every formula box of its concept pages in syllabus order, All /
+  Know (Level 2 up) / Don't know yet, Main formulas (the default) or All formulas. **Open PDF**
+  makes the PDF in the browser (`lib/formulaPdf.ts`, read off the sheet the browser typeset) and opens it in the
+  app's PDF viewer, which downloads it, with the logo and name on every page. Each exam's sheet is a search result of its own (`formulaSheetSeo`; docs/seo.md). Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is
+  `components/learn/FormulaPrintSheet.tsx`. Read before touching its print CSS: the traps are there.
+- `docs/formula-symbols.md` — **what each symbol of a magnified formula means**: rows under the
+  formula in math focus mode, read off the concept page's own bullets and lead-in sentence
+  (`lib/formulaSymbols.ts`, pure and tested over the vault), gaps filled from other pages with the same
+  formula (`virtual:formula-pages`). A symbol no page defines is left out, never guessed; a row is
+  fixed by editing the page's bullet.
 - `docs/knowledge-graph.md` — **the knowledge graph** (`/wiki/graph`, lazy; a row under Resources on
   Study Guides' home, `components/wiki/KnowledgeGraphRow.tsx`): one exam's concept pages as the
   reader's level squares and the wiki links between them, on one canvas that is the whole screen
@@ -809,34 +847,35 @@ before touching that area**:
   The exam's **learning objectives are its subgroups**: each gathered into a region of its own,
   outlined and named, and a row of chips at the foot that picks one (`?group=<n>`; `graphGroups`). The map prints no progress count
   (removed 2026-12-22); a concept tapped is centred, its neighbours named, and one card gives Read and Practice, with Previous and Next arrows under them that step through the concepts in syllabus order (or the learning order while it is open).
-  The most-linked concepts are named at rest. **Learning order**, the filled button floating at the map's bottom left (redesigned 2026-12-20; it was Analyze), opens one card: the concepts of a set not learned yet, numbered in the order to learn them (`lib/learningOrder.ts`, `?analyze=<measure>`). When two concepts share a link the one the syllabus lists earlier comes first, and of those free to go next the highest on the measure does. One filled chip names the set: the exam, Today's plan (`?order=plan`) or the learning objective picked at the map's foot before the card opens (`?objectives=1`), with a notice for what a set builds on and leaves out (`?add=1`). A drop-down on the same row picks the measure, three of `lib/graphCentrality.ts`'s six: Recommended path (torque), Foundations, Quick wins. On a phone the card is a sheet that rests at three stops, collapsed to its header, half or full (`useStopSheet`, as on Jobs); on a wide screen it has an expand button; and Read opens the reader on the whole order, so Previous and Next walk it while the map centres and lights the concept being read. The map numbers and joins the first twelve as a route, and the order is shown as it is worked out (`lib/analysisReveal.ts`). The layout is computed at build time into
+  The most-linked concepts are named at rest. **Learning order**, the filled button floating at the map's bottom left (redesigned 2026-12-20; it was Analyze), opens one card: the concepts of a set not learned yet, numbered in the order to learn them (`lib/learningOrder.ts`, `?analyze=<measure>`). When two concepts share a link the one the syllabus lists earlier comes first, and of those free to go next the highest on the measure does. One filled chip names the set: the exam, Today's plan (`?order=plan`) or the learning objective picked at the map's foot before the card opens (`?objectives=1`), with a notice for what a set builds on and leaves out (`?add=1`). A drop-down on the same row picks the measure, three of `lib/graphCentrality.ts`'s six: Recommended path (torque), Foundations, Quick wins. An info button beside the count opens *How the order is worked out*: the two rules and the score's figures for the first concept (`scoreFacts`). On a phone the card is a sheet that rests at three stops, collapsed to its header, half or full (`useStopSheet`, as on Jobs); on a wide screen it has an expand button; and Read opens the reader on the whole order, so Previous and Next walk it while the map centres and lights the concept being read. The map numbers and joins the first twelve as a route, and the order is shown as it is worked out (`lib/analysisReveal.ts`). The layout is computed at build time into
   `virtual:concept-graph` (`layoutGraph` in `lib/knowledgeGraph.ts`, pure and tested) and settles
   live for views of 700 nodes or fewer. The flow is `e2e/knowledge-graph.spec.ts`.
 - `docs/workflows.md` — **Workflows** (`/workflows`, the third card of Apply, Preview — `lib/workflowsAccess.ts`; it was the Tools tab's *Workflow Builder*, then
   Cowork's, and `/tools/workflow`, `/cowork/workflows` and `/cowork/deliverables` redirect to it).
   It opens on a **library** (`components/workflow/WorkflowLibrary.tsx`, `lib/workflowLibrary.ts`):
-  New and the templates, then every workflow built as a card drawn from its board
+  New and the templates, then every workflow built as a card naming its first six steps
   (`workflowThumbnail`), renamed, duplicated or deleted from its ⋯ menu — no Save, every change is
-  kept; a board is `/workflows/:id`. **Sources** (documents from Data Sources' publishers — a
-  `source` step, `sourceStep`), data, calculations and concepts as steps that **stay where they are put**,
-  snapped to a fine 24 px grid on an unbounded board (`lib/workflowGrid.ts` — a card dropped on
-  another lands in the nearest place it fits, `nearestFit`; workflows saved on the first, coarse grid
-  are spread onto it by `parseWorkflow`) — Concept Craft's board with the physics taken out, sharing
-  its camera (`lib/craftLayout.ts`), its map buttons (`components/craft/CraftControls.tsx`) and its
-  panels' shape — joined by **directed** connections dragged from a card's port. A workflow never
-  loops (`connectReason`), so it has a run order (`runOrder`); a connection along a hand-off the
-  engine already defines (`ToolSpec.next`) is a **link** and `evaluateWorkflow` runs the chain live,
-  while any other is descriptive (`edgeKind`). Only a concept's connection carries a word
-  (`edgeLabel`); a line is tapped for its panel. **Colour is a link**: with a step open, the fields a
-  link fills wear the primary colour on its embedded `ToolCard` (`linked`), the figure they came from
-  wears it on the upstream card (`carriedTile`), and one tinted line says "**Annual trend** linked to
-  **Trend Fit**". The **+** is a menu of pages (kind → area or exam → item). A tool step stores only
-  the fields moved off their defaults (`stepOwnInput`). **Save** puts a workflow in the reader's
-  **library** (`Workflow.saved`), which the starting screen lists above the templates; a library
-  workflow or a template goes on another board as one **sub-workflow** step, entered through its
-  first calculations and handing on its last ones' results (`entrySteps` / `exitSpecs`,
+  kept; a workflow is `/workflows/:id`. A workflow is a **list of steps** (`version: 3`, since
+  2026-12-27): data (a published table, a CSV, a document's table — `documentStep`), calculations and
+  sub-workflows. A **concept**, or a document with no table, sits on a step (`attach`). **A link is held
+  by the input it fills** (`step.links`, keyed `trend` or `rows.cdf`), always moves a value, and what a
+  step uses (`uses`, `usedBy`), the run order (`runOrder`) and each input's standing (`stepStatus`,
+  `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
+  value can come from; a step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
+  **An input is connected from the input**: `lib/workflowConnect.ts` is what it can come from (`inputChoices`, `fillers`) and each edit, `components/workflow/ConnectSheets.tsx` the popups. Workflows saved in the
+  old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
+  `workflowOld.test.ts`. The page is a **numbered list** in run order (`components/workflow/WorkflowSteps.tsx`,
+  since 2026-12-27; it was a board): a closed step says what it uses by name and its result under its own
+  label, and the open one (`WorkflowStepView.tsx`) is in its place in the list on a phone and beside it
+  from `lg`. A calculation is a `StepCard` (`components/tools/StepCard.tsx`), which knows nothing about
+  workflows: each number a field, "from **Trend Fit**" under one a link fills, its tables fitted to the
+  card's width. **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
+  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (a search over every tool and what can use the steps here, then kind → area or exam → item); an empty workflow opens on the same search (`StartSheet.tsx`). A tool step stores only
+  the fields moved off their defaults (`stepOwnInput`). A library
+  workflow or a template goes in another as one **sub-workflow** step, taking values into the steps
+  inside it and handing on its last ones' results (`lastSteps`, `headline`,
   `evaluateWorkflow(wf, resolve)`, never nested in itself — `canNest`), and **Open** goes into it
-  with a way back up. A **CSV** upload is a data step whose columns a connection maps onto a tool's
+  with a way back up. A **CSV** upload is a data step whose columns are mapped, from its own panel, onto a tool's
   table, triangle, date or number inputs (`lib/workflowCsv.ts`: `parseCsv`, `guessMapping`,
   `csvInput` — cells moved, never computed on); a source whose document publishes a table
   (`SourceResource.table` — FSRA's loss trend benchmarks) brings it as the step's data, figures
@@ -846,11 +885,11 @@ before touching that area**:
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, nothing built yet): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; Phases 0 to 3 built, 4 and 5 not; start at its §0): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, and five phases. Until a phase lands,
+  words to use, the new `Workflow` shape, the phases (Phase 4 waits on Q1; Formula is held) and three open questions (§2.1). Until a phase lands,
   `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two
@@ -1261,15 +1300,15 @@ Other important `lib/` modules:
 - `conceptMatch.ts` — resolves concept name variants/aliases to a canonical slug (`slugForLink`)
 - `examStatus.ts` — how far along each exam's material is, keyed by exam_progress key:
   `ready` (an exam that passes all eight gates of `scripts/publication_readiness.py --check` —
-  **none today**: the twelve that were — P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs and
+  **P and FM today**: the twelve that were — P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs and
   Exams 5, 7 and 9 — went back to beta on 2026-12-07, when the concept pages rewritten since
   2026-11-06 had lost their fact checks (G4) and the quotes the answerability record leans on (G8);
-  each is promoted again once `--check` passes),
-  `beta` (those twelve, Exams 6C, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
-  the CIA's F1PC, F2PC and F3PC,
+  each is promoted again once `--check` passes, P on 2026-12-19 and FM on 2026-12-26),
+  `beta` (the other ten, Exams 6C, 6U, 6I and 8, the FSA pathway's 23 courses, keyed `FSA-GH101` etc.,
+  the CIA's F1PC, F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the ACIA Capstone,
   ASTAM and ALTAM, from their sample sets and
   released papers, PA and ATPA — their banks the vault's own questions, since both are sat as
-  projects — and PCPA) or `development` (Exams 6U and 6T, the CIA's other requirements — and the **non-exam
+  projects — and PCPA) or `development` (Exam 6T, the CIA's other requirements — and the **non-exam
   requirements**: the three VEEs (`VEE-MS`, `VEE-ECON`, `VEE-AF`), the SOA's e-learning modules
   PAF, ASF, FAP and DMAC (`FSA-DMAC`), its APC and FAC (`FSA-FAC`), and the CAS's Course on
   Professionalism, page id `COP`, still keyed `CAS-APC` because readers' progress is stored
@@ -2601,8 +2640,8 @@ compile — don't "clean up" the flagged code as dead.
   `exam-mas-i`, `exam-mas-ii`, the three DISCs' `exam-disc-da` / `exam-disc-rm` / `exam-disc-ia`
   (the vault's own questions, `discda-an-001` …), `exam-5` (hundreds of questions each), `exam-6c` — the
   fourteen Fall 2012–Fall 2019 Exam 6-Canada papers, 431 questions (Fall 2012's 37 unverified) — `exam-6u` (the CAS's
-  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted, most
-  fact checked — `docs/question-sources.md`, Step 1; 6U is still `development`), `exam-6i` (the CAS's own 6I sample
+  Exam 6-US papers, `cas6u-<year><s|f>-q<n>`; all fourteen converted and
+  fact checked — `docs/question-sources.md`, Step 1; beta), `exam-6i` (the CAS's own 6I sample
   workbooks, `cas6i-sample-<n>`, written by `scripts/cas_xlsx.py`, which also wrote the CAS's retired items, `cas5-practice-<n>` and
   6C, 7, 8 and 9's; two of them Canadian and so in `exam-6c`;
   fact checked, with the vault's own `cas6i-an-<n>`), the 23 FSA courses' banks
@@ -2614,7 +2653,8 @@ compile — don't "clean up" the flagged code as dead.
   published French folded below, and an answer's errors in a `[!warning] Errors in this answer` callout, both from
   sidecars, `scripts/cia_translations/` and `scripts/cia_notes/`, bound to the answer's sha256, and a part the CIA left unanswered solved by Actuarial Notes from `scripts/cia_solutions/`, its figures computed from the question's own tables by `scripts/cia_solve.py`; a second agent's check verifies a question carrying them; F1PC, F2PC and F3PC are beta, each with the vault's own questions beside the paper's, `f1pc-an-<n>` …), the CIA's
   fourteen other solved 2025 papers (`exam-f1fie` … `exam-f3ret` and `exam-acia-capstone`, 136 questions, the same
-  converter and sidecars; all but F2PC and F3PC unverified and `development`) and `exam-7` /
+  converter and sidecars; F2PC, F3PC, F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F1RET, F2RET, F3RET, F1FIE, F2FIE and the Capstone are fact checked and beta), those exams' 2024 papers and F3FIE's May 2025
+  one (`exam-f3fie`, 140 questions with nine from the solved papers: `no_solution`, below) and `exam-7` /
   `exam-8` / `exam-9` — the 2012–2019 Exam 7 and Exam 8 papers: reserving in `exam-7`,
   classification and individual risk rating in `exam-8`, and in `exam-9` with
   `originally_exam:` Exam 7's ERM questions (CAS moved Brehm's ERM there) and Exam 8's
@@ -2632,7 +2672,10 @@ compile — don't "clean up" the flagged code as dead.
   regulation such as TRIA and Dodd-Frank, and Exam 9's old portfolio theory, bond management,
   Hull, Butsic, Goldfarb, Bodoff and rate-of-return questions; kept for the record, out of
   quiz draws, still found by its sitting, its id or a search, and not held to the exam page
-  by `syllabus_lint.py`). A CAS question with no lettered parts is `type: multi-part` with
+  by `syllabus_lint.py`). A third, `no_solution: true`, is a question published without a solution
+  and with none here yet (the CIA's 2024 papers): served and hidden as an off-syllabus one is, marked
+  *No answer yet*, never graded, scored or recorded, and not served by the AI connector
+  (`lib/noSolution.test.ts`). Give it an answer and drop the key. A CAS question with no lettered parts is `type: multi-part` with
   `### Explanation` / `### Examiner Report` and no `## Part` heading — under `## Explanation`
   the app parses it to nothing; `lib/questionBank.test.ts` fails on any file that doesn't parse.
 - Comprehension-check files (`comprehension-checks/<exam-id>/<Concept Name>.md`) used to gate
@@ -2760,6 +2803,7 @@ modules that read directly from the repo root:
 - `virtual:question-counts` — how many questions a quiz on each exam can draw (`filterQuestions`
   with the exam alone), by lower-case exam label: a few bytes, so Practice's home shows the count
   without the question bank's chunk. `lib/questionCounts.test.ts` holds it to the bank
+- `virtual:formula-counts` — how many formulas each exam's formula sheet holds (`docs/formula-sheet.md`)
 - `virtual:wiki-content` — the syllabus pages, `Concepts/`, every folder under `Resources/` (resource
   pages in any folder are indexed as documents; `installWikiBundle` in `lib/wikiBundle.ts`
   registers where each lives — `lib/resourceFolders.ts`, `resourceRepoPath`)
@@ -2767,6 +2811,10 @@ modules that read directly from the repo root:
   (`lib/coworkVault.ts`): title, publisher, type, year, link, the lead's first sentence
 - `virtual:assumption-bank` — every `Assumptions/*.md` set, parsed by `lib/assumptionBank.ts`
   (small; Cowork's chunk reads it). A set the parser can't read fails the build
+- `virtual:calculator-question-keys` — the practice questions' keys, a chunk per bank behind a list of
+  the questions that have any
+- `virtual:calculator-keys` — every `Keystrokes/*.md` file, parsed, by concept (the calculator's own
+  lazy chunk). A file the parser can't read fails the build
 - `virtual:question-banks` — `questions/`, **a chunk per exam** (`lib/questionBanks.ts`): the manifest
   is an index (`lib/questionIndex.ts`: which bank holds an id, tags a concept or sat a paper, and how
   many questions a quiz on each concept draws) and a loader per bank for `virtual:question-bank/<folder>`,
@@ -2877,9 +2925,9 @@ Publishers ──► Library ──► Workflow ──► Connect ──► Run 
 ```
 
 A reader follows the **entities** that publish (OSFI, FSRA, the CIA, Intact, Canadian
-Underwriter…), takes documents into a library, and lays them on a **workflow**'s board
+Underwriter…), takes documents into a library, and adds them to a **workflow**
 (`docs/workflows.md`) as **source** steps beside the data, calculations and concepts they feed.
-Workflows opens on the reader's **library** of workflows, each a card drawn from its board, with
+Workflows opens on the reader's **library** of workflows, each a card naming its steps, with
 New and the templates first. A document that publishes a table (`SourceResource.table` — FSRA's
 private passenger auto **loss trend benchmarks** first) brings it as the step's data, mapped
 onto a calculation's inputs the way an uploaded CSV's columns are, so a coverage's trend links
@@ -2945,12 +2993,10 @@ first-paint bundle). Populating the corpus more deeply is the next phase.
 - Prefer editing/extending existing `lib/` modules and hooks over introducing new
   abstractions; the codebase favors small, pure, well-tested utility functions.
 - **Every word a reader sees follows `docs/writing-style.md`**: app screens, emails, edge-function
-  errors, the AI connector's descriptions, Fact Check findings, and the vault's own prose. Check
-  each sentence against what the code or the source does, use the app's nouns as the `app-copy`
-  skill's glossary spells them (Store, Today's Study Plan, Practice Exam, Level 1–3, Collect…),
-  and cut the tells it lists (em-dash hinges, rules of three, closing aphorisms, exclamation marks,
-  "No more X", things acting like people). For any UI string, use the `app-copy` skill; its
-  decisions log outranks everything. `quiz/src/lib/copyGuard.test.ts` fails a build on the
+  errors, the AI connector's descriptions, Fact Check findings, and the vault's own prose. Read its
+  examples first. In the app, say the one thing the reader needs the way you'd say it aloud, then
+  check it's true; leave conditions out rather than fitting them in. For any UI string, use the
+  `app-copy` skill; its decisions log outranks everything. `quiz/src/lib/copyGuard.test.ts` fails a build on the
   mechanical tells and holds UI em-dash hinges to a ceiling that only goes down.
 - AI is used for content organization, code, and review — but the README is explicit that
   no wiki content is published 100% AI-written without human review. Keep that in mind if

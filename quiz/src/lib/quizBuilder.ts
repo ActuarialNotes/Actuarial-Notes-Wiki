@@ -99,6 +99,7 @@ export const QUIZ_EXAMS: readonly QuizExam[] = [
   { value: 'Exam F3PC', label: 'Exam F3PC', tracks: ['FCIA'], progressKey: 'CIA-F3PC' },
   { value: 'Exam F1FIE', label: 'Exam F1FIE', tracks: ['FCIA'], progressKey: 'CIA-F1FIE' },
   { value: 'Exam F2FIE', label: 'Exam F2FIE', tracks: ['FCIA'], progressKey: 'CIA-F2FIE' },
+  { value: 'Exam F3FIE', label: 'Exam F3FIE', tracks: ['FCIA'], progressKey: 'CIA-F3FIE' },
   { value: 'Exam F1GB', label: 'Exam F1GB', tracks: ['FCIA'], progressKey: 'CIA-F1GB' },
   { value: 'Exam F2GB', label: 'Exam F2GB', tracks: ['FCIA'], progressKey: 'CIA-F2GB' },
   { value: 'Exam F3GB', label: 'Exam F3GB', tracks: ['FCIA'], progressKey: 'CIA-F3GB' },

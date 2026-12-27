@@ -1,0 +1,127 @@
+{
+ "1": {
+  "topic": "IFRIC 14",
+  "learning_objective": "Reporting of pension, post-employment benefits, and post-retirement benefits for financial statement and proxy circular purposes",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/IFRIC 14",
+   "Concepts/IAS 19",
+   "Concepts/Pension Accounting"
+  ]
+ },
+ "2": {
+  "topic": "Investment Vehicle",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Investment Vehicle",
+   "Concepts/Actuarial Assumptions",
+   "Concepts/Investment Strategy"
+  ]
+ },
+ "3": {
+  "topic": "Climate Risk",
+  "learning_objective": "Pension governance and fiduciary duties",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Climate Risk",
+   "Concepts/ESG",
+   "Concepts/Responsible Investment"
+  ]
+ },
+ "4": {
+  "topic": "Performance Measurement",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Performance Measurement",
+   "Concepts/Investment Vehicle",
+   "Concepts/Executive Compensation"
+  ]
+ },
+ "5": {
+  "topic": "Defined Benefit Obligation",
+  "learning_objective": "Accounting standards",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Defined Benefit Obligation",
+   "Concepts/Pension Accounting",
+   "Concepts/Performance Measurement",
+   "Concepts/Actuarial Assumptions"
+  ]
+ },
+ "6": {
+  "topic": "Investment Policy Statement",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Investment Policy Statement",
+   "Concepts/Pension Investment Rules",
+   "Concepts/Actuarial Assumptions"
+  ]
+ },
+ "7": {
+  "topic": "Pension Accounting",
+  "learning_objective": "Accounting standards",
+  "difficulty": "hard",
+  "wiki_link": [
+   "Concepts/Pension Accounting",
+   "Concepts/ASC 715",
+   "Concepts/Actuarial Gain and Loss",
+   "Concepts/Defined Benefit Obligation"
+  ]
+ },
+ "8": {
+  "topic": "Portfolio Management Process",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Portfolio Management Process",
+   "Concepts/Shared-Risk Pension Plan",
+   "Concepts/IFRIC 14",
+   "Concepts/Performance Measurement"
+  ]
+ },
+ "9": {
+  "topic": "Investment Strategy",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Investment Strategy",
+   "Concepts/Funding",
+   "Concepts/Investment Policy Statement"
+  ]
+ },
+ "10": {
+  "topic": "Annuity Purchase",
+  "learning_objective": "Investments and asset allocation",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Annuity Purchase",
+   "Concepts/Investment Vehicle",
+   "Concepts/Investment Strategy"
+  ]
+ },
+ "11": {
+  "topic": "Pension Accounting",
+  "learning_objective": "Accounting standards",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Pension Accounting",
+   "Concepts/ASC 715",
+   "Concepts/IAS 19",
+   "Concepts/Actuarial Assumptions"
+  ]
+ },
+ "12": {
+  "topic": "Plan Administrator",
+  "learning_objective": "Pension governance and fiduciary duties",
+  "difficulty": "medium",
+  "wiki_link": [
+   "Concepts/Plan Administrator",
+   "Concepts/Fiduciary Duty",
+   "Concepts/Investment Policy Statement",
+   "Concepts/CIA Rules of Professional Conduct"
+  ]
+ }
+}

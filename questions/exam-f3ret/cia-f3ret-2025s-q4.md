@@ -17,12 +17,12 @@ points: 6
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:5448c55ae814e53e26411132d22c85597995184071ba8668178c248075182b91
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ret2
+  content_hash: sha256:5b43078364a732d8c9d763023ad0a04cfac51a3de1427eef8722882476c38d8f
   sources:
-    - "CIA, FCIA Exam 3 Retirement benefits, April 2025 (one ZIP): exam p.7-8 (file sha256:c52bef22fb2b6f1a9230e5a73aa2f4a470973e158b7fef432dcaccd059739881), sample solutions pp.11-12 (file sha256:11eb5ce2cfd2372ef50462959729a2683543d0da2f57cc3b007c6d8165cab9a6), sample solutions workbook tabs Q4.d.i and Q4.e.i; ZIP sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
-  open_findings: 2
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+  open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q4.md
 ---
@@ -143,7 +143,7 @@ The EPV is different from the bond price since the EPV takes into account the pr
 >
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
-> - In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71%, in part e) is above the 1% used for the EPV.
+> - In (ii), the EPV is not always lower than the bond price. Here it is higher: 101.64 against 100. The market price is lower because investors ask for a premium for bearing default risk, so the default probability the price implies (5.71% in part e, where only the face amount is partly recovered, or 6.35% if the coupon is too, as in (i)) is above the 1% used for the EPV.
 
 ## Part e (1.25 points)
 
@@ -170,3 +170,17 @@ Bond price*: 100
 The risk-neutral survival probability is the implied survival rate based on the price of the bond. In reality, an investor is demanding a premium, so they are (implicitly) conservatively estimating the survival probability.
 
 **(iii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**(iii)** The default risk premium is the extra expected return that investors get for bearing default risk. It is the bond's expected return, using the real-world probability of default, less the risk-free rate.
+
+- Expected payment: $105 \times [0.99 + 0.01 \times 0.70] = 104.685$
+- Expected return: $104.685/100 - 1 = 4.685\%$
+- Default risk premium: $4.685\% - 3\% = 1.685\%$
+
+As a check, the promised return of 5% is 2.0% above the risk-free rate. Of that, 0.315% covers the expected loss from default, and the other 1.685% is the premium.
+
+In dollars, the premium is the difference between the expected present value in part (d) and the price: $101.64 - 100 = \$1.64$ million.
+
+Some texts call the difference between the two default probabilities the premium. On that basis it is $6.35\% - 1\% = 5.35\%$ with the recovery used in part (d), 70% of the principal and the coupon. The published 5.71% in (i) recovers 70% of the principal only. An answer should say which definition it uses.

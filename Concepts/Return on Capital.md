@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4950ad4d6da4ca101fbd17a3db21afc6133879f2acbadff92bade0093d055137
+  content_hash: sha256:9468dfe4195bc302fe5362c894d0df476807e51402157f1a1b94388ac50129c1
   sources:
     - "CAS Exam 9 Practice Items and Solutions (2026; retired Spring 2026 items), Items 3 (M&M 11.3: cost of capital i = [g(s)-s]/[1-g(s)], g(s) = (s+i)/(1+i), LR = s/g(s)) and 4 (M&M pp.317-318: Shapley allocation), sha256:9cf61c6c2597a9a1a6d2d548d83f78a1a56e73778226176ab30308aa85f615fb — https://www.casact.org/sites/default/files/2026-08/Exam9_PracticeItems_2026.xlsx"
     - "Major & Mildenhall, Pricing and Capital Allocation for Multiline Insurance Firms With Finite Assets in an Imperfect Market (arXiv:2008.12427v1, 2020), pp.1-9 (notation p.5-6), 18-24 (eqs 18-25), sha256:a68e6551421c0861f18fdaebef82591dd173af6a781c66f6b2758a809994cca4 — https://arxiv.org/pdf/2008.12427v1"
@@ -84,3 +84,24 @@ For most distortions (the constant-cost-of-capital one excepted) this return fal
 > - $g(0.05) = 0.1657$, so $\iota = (0.1657 - 0.05)/(1 - 0.1657) = 13.9\%$.
 > - $g(0.01) = 0.0631$, so $\iota = (0.0631 - 0.01)/(1 - 0.0631) = 5.7\%$.
 > - The loss ratios $s/g(s)$ are $52.5\%$, $30.2\%$ and $15.8\%$. The remote layer has the lowest loss ratio yet earns the lowest return, because it is almost all capital.
+
+## Return on capital for a group insurance block
+
+For a group block, the capital is what the insurer holds to meet its own target under the [[LICAT|Life Insurance Capital Adequacy Test]] (LICAT):
+
+> $$\text{ROC} = \frac{\text{after-tax profit margin} \times P}{k \times BSB}$$
+
+- $P$ is the premium.
+- $BSB$ is the block's share of the [[Base Solvency Buffer]].
+- $k$ is the insurer's internal target for the Total Ratio.
+
+The interest earned on the capital is added to the profit if the hurdle rate is a total return.
+
+> [!example]- What return on capital does this block earn, with and without policyholder deposits? {Example}
+> A long-term disability block has premiums of $\$10$ million and a pre-tax margin of 3%. The tax rate is 26.5%. Its share of the buffer is $\$1.6$ million, and the insurer's target ratio is 125%. A deposit made by the policyholders would cut the buffer by $\$0.48$ million.
+>
+> > [!answer]-
+> > - Profit after tax is $0.735 \times 0.03 \times 10 = \$0.2205$ million.
+> > - Capital is $1.25 \times 1.6 = \$2.0$ million, so the return is 11.0%.
+> > - With the deposit, capital is $1.25 \times 1.12 = \$1.4$ million, and the return is 15.8%.
+> > - The insurer can share the gain with the policyholder through a lower risk charge.

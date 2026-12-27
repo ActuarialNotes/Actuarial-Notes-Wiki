@@ -2,6 +2,8 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
+import { sharedFormulaPages } from './src/lib/formulaSymbols'
+import { conceptFormulas, formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
 import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
@@ -15,6 +17,8 @@ import { syllabusEditions } from './src/data/syllabusVintages'
 import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
+import { parseKeystrokes, type ExampleKeys } from './src/lib/calculator/keySequence'
+import { parseQuestionKeys } from './src/lib/calculator/questionKeys'
 import { parseAssumptionSet, type AssumptionSet } from './src/lib/assumptionBank'
 import { examDisplayName, examIdFromFile } from './src/lib/wikiRoutes'
 import { resourcePdfUrl } from './src/lib/examPdf'
@@ -406,6 +410,61 @@ function assumptionBankPlugin(): Plugin {
   }
 }
 
+// ── Calculator keys ──────────────────────────────────────────────────────────
+// The keys beside a concept's worked examples (`Keystrokes/<Concept>.md`,
+// docs/calculator.md), parsed here and read by the calculator's own lazy chunk.
+// A file that can't be read fails the build.
+async function collectCalculatorKeys() {
+  const folder = path.join(REPO_ROOT, 'Keystrokes')
+  const keys: Record<string, ExampleKeys[]> = {}
+  for (const name of (await readdir(folder)).sort()) {
+    if (name.endsWith('.md')) keys[name.replace(/\.md$/, '')] = parseKeystrokes(await readFile(path.join(folder, name), 'utf-8'))
+  }
+  return keys
+}
+
+function calculatorKeysPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:calculator-keys'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'calculator-keys',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(await collectCalculatorKeys()))})`
+    },
+  }
+}
+
+// The same for practice questions (`Keystrokes/questions/<bank>/<id>.md`), a
+// chunk per bank behind a manifest of which questions have keys, as the
+// question banks themselves are.
+function calculatorQuestionKeysPlugin(): Plugin {
+  const MANIFEST = 'virtual:calculator-question-keys'
+  const BANK = `${MANIFEST}/`
+  const root = path.join(REPO_ROOT, 'Keystrokes', 'questions')
+  const idsIn = async (bank: string) => (await readdir(path.join(root, bank))).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)).sort()
+  return {
+    name: 'calculator-question-keys',
+    resolveId: (id) => id === MANIFEST || id.startsWith(BANK) ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id === '\0' + MANIFEST) {
+        const banks = await Promise.all((await readdir(root)).sort().map(async bank => (
+          `{ ids: ${JSON.stringify(await idsIn(bank))}, load: () => import(${JSON.stringify(BANK + bank)}) }`
+        )))
+        return `export default [${banks.join(', ')}]`
+      }
+      if (!id.startsWith('\0' + BANK)) return
+      const bank = id.slice(BANK.length + 1)
+      const keys: Record<string, ReturnType<typeof parseQuestionKeys>> = {}
+      for (const question of await idsIn(bank)) {
+        keys[question] = parseQuestionKeys(await readFile(path.join(root, bank, `${question}.md`), 'utf-8'))
+      }
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(keys))})`
+    },
+  }
+}
+
 // ── Cowork's vault documents ─────────────────────────────────────────────────
 // Every resource page a practitioner would cite, read for Cowork's catalogue
 // (`lib/coworkVault.ts`): title, publisher, type, year, link, the lead's first
@@ -662,6 +721,58 @@ function questionCountsPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectQuestionCounts())}`
+    },
+  }
+}
+
+// How many formulas each exam's sheet holds (docs/formula-sheet.md), for the
+// row on its study guide: reading every concept page of the exam to print one
+// number is the build's work, not a phone's.
+async function collectFormulaCounts() {
+  const counts: Record<string, number> = {}
+  const pages = new Map<string, string>()
+  for (const name of await readdir(path.join(REPO_ROOT, 'Concepts'))) {
+    if (name.endsWith('.md')) pages.set(name.slice(0, -3), await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8'))
+  }
+  for (const name of await readdir(REPO_ROOT)) {
+    if (!isSyllabusPage(name)) continue
+    const count = formulaCount(await readFile(path.join(REPO_ROOT, name), 'utf8'), concept => pages.get(concept))
+    if (count > 0) counts[name.slice(0, -3)] = count
+  }
+  return counts
+}
+
+function formulaCountsPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:formula-counts'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'formula-counts',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      return `export default ${JSON.stringify(await collectFormulaCounts())}`
+    },
+  }
+}
+
+// Which concept pages write the same formula (docs/formula-symbols.md): one of
+// them often explains a symbol another leaves to it. Only formulas on more than
+// one page, so a few kilobytes, in the magnified formula's own chunk.
+function formulaPagesPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:formula-pages'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'formula-pages',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      const pages: [string, string[]][] = []
+      for (const name of (await readdir(path.join(REPO_ROOT, 'Concepts'))).sort()) {
+        if (!name.endsWith('.md')) continue
+        const markdown = await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8')
+        pages.push([name.slice(0, -3), conceptFormulas(markdown).map(f => f.tex)])
+      }
+      return `export default ${JSON.stringify(sharedFormulaPages(pages))}`
     },
   }
 }
@@ -1340,7 +1451,7 @@ function seoPagesPlugin(): Plugin {
       if (id !== RESOLVED_ID) return
       const { pages } = await loadSite()
       // Which vault file a page came from is the build's business, not the app's.
-      return `export default ${JSON.stringify(pages.map(page => ({ ...page, source: undefined })))}`
+      return `export default ${JSON.stringify(pages.map(page => ({ ...page, source: undefined, sources: undefined })))}`
     },
     async closeBundle() {
       if (!isBuild) return
@@ -1352,6 +1463,7 @@ function seoPagesPlugin(): Plugin {
       const crumb = (p: SeoPage) => ({ name: p.name, path: p.path })
       const hubSections = [
         { heading: 'Exams', links: pages.filter(p => p.kind === 'exam').map(crumb) },
+        { heading: 'Formula sheets', links: indexable.filter(p => p.kind === 'formulas').map(crumb) },
         { heading: 'Syllabus readings', links: indexable.filter(p => p.kind === 'resource').map(crumb) },
       ]
       // A page per practice question — stem, options and parts, never the
@@ -1379,18 +1491,26 @@ function seoPagesPlugin(): Plugin {
           const tested = byConcept.get(path.basename(page.source, '.md').toLowerCase()) ?? []
           return [{ heading: 'Practice questions', links: tested.slice(0, CONCEPT_QUESTION_LINKS).map(e => crumb(e.page)) }]
         }
-        if (page.kind === 'exam' && page.bank) {
-          const openings = bankRunOpenings(runs, page.bank)
+        if (page.kind === 'exam') {
+          const sheet = indexable.filter(p => p.kind === 'formulas' && p.parent?.path === page.path).map(crumb)
+          const openings = (page.bank ? bankRunOpenings(runs, page.bank) : [])
             .map(({ name, question }) => ({ name, path: questionPath.get(question.id)?.path }))
             .filter((l): l is SeoCrumb => Boolean(l.path))
-          return [{ heading: 'Past papers and practice questions', links: openings }]
+          return [{ heading: 'Formula sheet', links: sheet }, { heading: 'Past papers and practice questions', links: openings }]
         }
         return []
       }
+      const markdownOf = (page: SeoPage) => {
+        const source = page.source ? files[page.source] : undefined
+        return page.kind === 'formulas' && source ? sheetMarkdown(wholeSheet(source, name => files[`Concepts/${name}.md`])) : source
+      }
+      // A page drawn from several files is as new as the newest of them.
+      const lastModified = (page: SeoPage, modified: Map<string, string>) =>
+        (page.sources ?? (page.source ? [page.source] : [])).map(f => modified.get(f)).filter((d): d is string => Boolean(d)).sort().pop()
       for (const page of pages) {
         const body = staticBody({
           page,
-          markdown: page.source ? files[page.source] : undefined,
+          markdown: markdownOf(page),
           resolve,
           sections: sectionsFor(page),
         })
@@ -1439,7 +1559,7 @@ function seoPagesPlugin(): Plugin {
       const listed = [
         ...SITEMAP_APP_PATHS,
         ...updatePages.map(p => p.route),
-        ...indexable.map(p => ({ path: p.path, lastmod: p.source ? modified.get(p.source) : undefined })),
+        ...indexable.map(p => ({ path: p.path, lastmod: lastModified(p, modified) })),
         ...questionPages.map(({ question, page }) => {
           const source = contentPathFromVerification(question.verification)
           return { path: page.path, lastmod: source ? modified.get(source) : undefined }
@@ -1453,7 +1573,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

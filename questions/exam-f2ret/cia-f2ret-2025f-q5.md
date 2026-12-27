@@ -15,13 +15,17 @@ wiki_link:
   - Concepts/Prepayment+Risk
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:c1a728f738c829656b7b20993d95baa17187181c556bee8ce9cd9f3e421ed768
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:d5f623b7457fea27379d23caf6d2c44614f118da4cb99ddab3324fcc0d4ec722
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 10-11, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 9-10, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "Federal Reserve Bank of New York, Staff Report 674, Understanding Mortgage Spreads, section 2, sha256:915a587b23ef8db0ffd136e5d9d2cfb9a535a3583b694d2a608be85f988ba95b — https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr674.pdf"
+    - "Freddie Mac, 2024 Form 10-K, page 76, Interest-Rate Risk, sha256:fbf240901eced310757472f6ddd7743303d8f391c87d5ac794108aa410c4d50e — https://www.freddiemac.com/investors/financials/pdf/10k_021325.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q5.md
 ---
@@ -65,6 +69,13 @@ You are responsible for measuring the pension obligation of a defined benefit (D
 | ABO | 2231045.962 | 418736.7744 | 0.1580268331 |
 
 **(iii)** The relative size of the PBO and ABO can influence the sponsor's asset allocation decision because if the ABO is relatively close to the PBO in size that means most of these benefits have already accrued and will need to be paid out in short order. Therefore, the plan likely requires an asset allocation that is less risky and more liquid as they will need the funds to meet benefit obligations very quickly. On the other hand, if the ABO is significantly less than the PBO this means benefits still have to accrue and there is room for more growth seeking assets.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the pension is valued as if it were paid for 45 years (plan A) and 25 years (plan B) after retirement. The table gives these as the remaining expected lifetime. Counted from today, they leave 15 and 20 years of pension. The PBO less the ABO would then be about \$129,523 for plan A and \$367,334 for plan B.
+> - In (iii), the gap between the PBO and the ABO isn't benefits still to accrue. Both measure service already given. The gap is the effect of future pay growth on that service, so plan A's obligation moves more with wages, which is the usual argument for some equity.
 
 ## Part b (3 points)
 
@@ -115,6 +126,8 @@ duration · 15.18429753 · 15.18429753
 > *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
 >
 > - In (ii), the sign is wrong. A rise of 0.5% in interest rates lowers the PBO, so the change is about -15.18 × 0.5% = -7.6%.
+> - In (iii), convexity doesn't capture the shape of the yield curve. It improves the estimate for a large change that is the same at every maturity. The student is right that duration alone isn't enough, but a change in the curve's shape needs key rate durations.
+> - The duration of 15.18 also rests on the 25 years of payments used in part (a). With 20 years of payments it is about 13.52.
 
 ## Part c (3 points)
 
@@ -137,3 +150,25 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(ii)** No solutions deemed sufficient were available.
 
 **(iii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The CIA published no answer to this part.*
+
+An MBS passes on the payments of a pool of mortgages. The borrowers can usually repay early, so the investor has in effect sold them an option.
+
+**(i) Volatility risk** is the risk that a change in the volatility of interest rates changes a security's value.
+
+- Higher volatility makes the borrowers' option to repay worth more.
+- An MBS is worth a bond without that option, less the option. Its price therefore falls when volatility rises, even if the level of rates is the same.
+- The pension liability has no such option, so nothing on the other side offsets the loss.
+
+**(ii) Prepayment risk** is the risk that borrowers repay sooner than expected.
+
+- They do this mostly when rates fall, because they can refinance at a lower rate. The fund gets its principal back early and must reinvest at the lower rate.
+- When rates rise, borrowers repay more slowly, and the fund is left with a low rate for longer. This is called extension risk.
+- For plan B it works in the wrong direction both ways. When rates fall, the PBO rises by a lot because its duration is long, while the MBS gains little and its duration shortens. When rates rise, the MBS lengthens and loses more.
+- The student's suggestion is therefore weak. Long bonds without an early repayment option match the liability better.
+
+**(iii) Measures**
+
+- **Volatility risk: vega**, also called volatility duration. It is the change in price for a one-point change in the volatility of interest rates, with the level of rates and the spread held constant.
+- **Prepayment risk: prepayment duration.** It is the percentage change in price when the assumed speed of prepayment changes by a set percentage. Effective duration and effective convexity help as well, because they let the cash flows change with rates. Negative convexity shows that the repayment option is costing the investor.

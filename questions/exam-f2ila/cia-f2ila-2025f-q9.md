@@ -9,17 +9,19 @@ year: 2025
 session: Fall
 wiki_link:
   - Concepts/Expenses
-  - Concepts/Distribution+Channel
+  - Concepts/Life+Insurance+Distribution
   - Concepts/Premium+Persistency
   - Concepts/Pricing
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:3b0f36f312e2a78d6a13904ecdb8dae5baa4c7f714198191c0c2560f086dbaaf
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:b6c3871e2c5a13a78f86f41c10ab2ad5432ca5020635cfa24eee7dece1e15f4e
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q9, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q9, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q9.md

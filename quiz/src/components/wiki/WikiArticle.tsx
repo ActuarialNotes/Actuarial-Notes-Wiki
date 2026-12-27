@@ -1,4 +1,4 @@
-import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, type ReactNode, type RefObject } from 'react'
+import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, type ComponentProps, type ReactNode, type RefObject } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
@@ -9,6 +9,8 @@ import { remarkDisplayFormulaBoxes } from '@/lib/displayMath'
 import rehypeKatex from 'rehype-katex'
 import type { Components } from 'react-markdown'
 import { calloutComponents } from '@/components/calloutComponents'
+import { ExampleFootContext, type ExampleFoot } from '@/components/exampleFoot'
+import { lazyRoute } from '@/lib/lazyRoute'
 import { codeComponents } from '@/components/codeComponents'
 import { ProseLink } from '@/components/PdfLinkButton'
 import type { PdfReaderDoc } from '@/hooks/usePdfReader'
@@ -22,6 +24,11 @@ import { isCredentialMapMarker, isCreditCheckerMarker, readCredentialPathMarker 
 // the page that places them rather than riding in the first page's bundle.
 const CredentialPath = lazy(() => import('@/components/wiki/CredentialPath').then(m => ({ default: m.CredentialPath })))
 const CredentialMap = lazy(() => import('@/components/wiki/CredentialMap').then(m => ({ default: m.CredentialMap })))
+// The calculators and their keys (docs/calculator.md), for a concept's worked examples.
+const { Component: ExampleCalculator } = lazyRoute<ComponentProps<typeof import('@/components/calculator/ExampleCalculator').default>>(
+  // An example whose calculator can't be fetched is an example without the button.
+  () => import('@/components/calculator/ExampleCalculator').catch(() => ({ default: () => null })),
+)
 const CreditCheckerRow = lazy(() => import('@/components/credits/CreditCheckerRow'))
 import { parseSyllabusObjectives, SOURCE_MATERIAL_MARKER } from '@/lib/sourceMaterial'
 import { headingSlug, hrefToEntryRef, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
@@ -308,6 +315,18 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
     },
   }), [openRef, hideImages, titleBadge, sourceMaterial, objectives, sourceExam, onReadPdf])
 
+  // The calculator's button at the foot of a concept's worked example, drawn
+  // while the example is unfolded.
+  const exampleFoot = useMemo<ExampleFoot | null>(() => {
+    if (!sourcePath?.startsWith('Concepts/') || !processed.includes('{Example}')) return null
+    const concept = sourcePath.slice('Concepts/'.length).replace(/\.md$/, '')
+    return offset => (
+      <Suspense fallback={null}>
+        <ExampleCalculator concept={concept} markdown={processed} offset={offset} />
+      </Suspense>
+    )
+  }, [sourcePath, processed])
+
   // Active-concept highlight: when the popup is open and its sourcePath
   // matches this article's sourcePath, the matching wikilink is flagged and
   // scrolled into view (hooks/useConceptHighlight.ts).
@@ -337,6 +356,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       }
     >
       <TitleActionContext.Provider value={titleAction ?? null}>
+        <ExampleFootContext.Provider value={exampleFoot}>
         <ReactMarkdown
           remarkPlugins={remarkPlugins}
           rehypePlugins={outlineItems ? OUTLINE_REHYPE_PLUGINS : stickyHeadings ? SECTION_REHYPE_PLUGINS : REHYPE_PLUGINS}
@@ -344,6 +364,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         >
           {processed}
         </ReactMarkdown>
+        </ExampleFootContext.Provider>
       </TitleActionContext.Provider>
     </div>
   )

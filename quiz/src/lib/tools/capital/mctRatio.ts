@@ -81,7 +81,7 @@ const amount = (key: string, label: string, symbol: string, filed: string[], dfl
 // risk, 8.5% × 47,970 + 9,270 = 11,349.95. The ratio comes to 149.9995%, printed 150.00%.
 export const mctRatio: ToolSpec = {
   id: 'capital.mct_ratio',
-  version: '1.0.1',
+  version: '1.1.0',
   name: 'MCT Ratio',
   area: 'capital',
   answers: "What's the MCT ratio?",
@@ -118,7 +118,7 @@ export const mctRatio: ToolSpec = {
     else if (test === 'MCT' && shown < MCT_TARGET) warnings.push("Below OSFI's supervisory target of 150% (MCT guideline, §1.2.1).")
     return {
       tiles: [
-        { symbol: test, label: 'Total', value: ratio, unit: 'percent' },
+        { symbol: test, label: `${test} ratio`, value: ratio, unit: 'percent' },
         { symbol: 'MCR', label: 'Minimum required', value: minimum, unit: 'money' },
         { symbol: 'DC', label: 'Diversification credit', value: diversification, unit: 'money' },
       ],

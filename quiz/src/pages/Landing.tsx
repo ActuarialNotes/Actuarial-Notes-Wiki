@@ -49,6 +49,7 @@ import {
 } from '@/lib/quizBuilder'
 import {
   papersCountDetail,
+  QUIZ_SCREEN,
   practiceExamDetail,
   rowDuration,
   settingPills,
@@ -536,6 +537,8 @@ export default function Landing() {
     () => (topic ? filterQuestions(allQuestions, { exam: topic, includeOffSyllabus: true }) : []),
     [allQuestions, topic],
   )
+  // Every question in the bank was published without a solution: nothing to draw a quiz from.
+  const noneAnswered = examBank.length > 0 && examBank.every(q => q.no_solution)
   const status = examStatus(currentExam?.progressKey, currentExam?.examId)
 
   if (hasTopic && initialMode === 'mock-exam' && !searchParams.get('autostart') && pastExamRows.length > 0) {
@@ -608,7 +611,7 @@ export default function Landing() {
             </div>
           ) : !hasExams ? (
             <div className="mt-6">
-              <AddExamPanel testId="practice-add-exam" />
+              <AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} />
             </div>
           ) : null}
           {GAMES_ENABLED && <div className="mt-8"><QuizGamesPanel /></div>}
@@ -674,7 +677,7 @@ export default function Landing() {
               onStart={startQuiz}
               onShuffle={shuffleDraw}
               drawn={heldDraw ? drawn : null}
-              emptyNote={allQuestions.length > 0 ? 'No questions match.' : undefined}
+              emptyNote={allQuestions.length === 0 ? undefined : noneAnswered ? 'No answers yet. The questions are in Past papers.' : 'No questions match.'}
             />
           </div>
 

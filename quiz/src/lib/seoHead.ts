@@ -7,7 +7,7 @@
 // app shell needs only these. Imports are relative, like `seo.ts`'s — the vite
 // config pulls both into its own Node graph. See docs/seo.md.
 
-import { examDisplayName, fromSlug, wikiRoute } from './wikiRoutes'
+import { examDisplayName, shortExamName, fromSlug, toSlug, wikiRoute } from './wikiRoutes'
 
 export const SITE_ORIGIN = 'https://quiz.actuarialnotes.com'
 export const SITE_NAME = 'Actuarial Notes'
@@ -33,6 +33,14 @@ export function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
 }
 
+/** "SOA Exam FM", for the exam page filed as `Exam FM-2 (SOA)`. */
+export function examWithBody(fileName: string): string {
+  const body = /\((SOA|CAS|CIA)\)\s*$/i.exec(fileName)?.[1]?.toUpperCase()
+  return [body, shortExamName(fileName)].filter(Boolean).join(' ')
+}
+
+export const formulaSheetTitle = (fileName: string): string => `${examWithBody(fileName)} Formula Sheet (PDF) | ${SITE_NAME}`
+
 const STATIC_TITLES: Record<string, string> = {
   '/': DEFAULT_TITLE,
   '/auth': `Sign In | ${SITE_NAME}`,
@@ -41,6 +49,8 @@ const STATIC_TITLES: Record<string, string> = {
   '/review': `Review | ${SITE_NAME}`,
   '/dashboard': `Dashboard | ${SITE_NAME}`,
   '/search': `Search | ${SITE_NAME}`,
+  '/practice/sprints': `Sprints | ${SITE_NAME}`,
+  '/sprint': `Sprint | ${SITE_NAME}`,
   '/flashcards': `Flashcards | ${SITE_NAME}`,
   '/apply': `Apply | ${SITE_NAME}`,
   '/project': `Projects | ${SITE_NAME}`,
@@ -84,6 +94,20 @@ export function fallbackHead(pathname: string): PageHead {
       description: DEFAULT_DESCRIPTION,
       canonical: absoluteUrl(wikiRoute({ kind, name })),
       ogType: 'article',
+    }
+  }
+  const formulas = /^\/wiki\/formulas\/(.+)$/.exec(path)
+  if (formulas) {
+    try {
+      const file = fromSlug(formulas[1]!)
+      return {
+        title: formulaSheetTitle(file),
+        description: `The formulas on the ${examWithBody(file)} syllabus in order, to print or save as a PDF.`,
+        canonical: absoluteUrl(`/wiki/formulas/${toSlug(file)}`),
+        ogType: 'article',
+      }
+    } catch {
+      return { title: SITE_NAME, description: DEFAULT_DESCRIPTION, noindex: true }
     }
   }
   const question = /^\/wiki\/question\/([a-z0-9-]+)$/i.exec(path)

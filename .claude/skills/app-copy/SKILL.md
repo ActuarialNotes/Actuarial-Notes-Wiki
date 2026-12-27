@@ -23,7 +23,8 @@ em-dash hinges in UI strings to a ceiling. When you remove hinges, lower its
 
 ## Before you write
 
-1. **Find out what the thing actually does.** Read the component, the lib module,
+1. **Draft it out loud, then find out what the thing actually does.** Write the one thing the
+   reader needs first, so the code's conditions don't end up in the sentence. Then read the component, the lib module,
    the server function and the doc for the feature. Copy that promises more than
    the code does is the worst kind of copy here: the vault's rule is "nothing
    invented", and that goes for the app's own claims about itself. The review found
@@ -54,10 +55,8 @@ em-dash hinges in UI strings to a ceiling. When you remove hinges, lower its
 
 ## How it should sound
 
-The voice, its tone on each kind of screen, the rules and the table of tells are all in
-`docs/writing-style.md`, and nowhere else: read them there. This skill doesn't repeat
-them, so the two can't drift apart. Check every draft against that table before
-showing it.
+Like the chosen wordings in `docs/writing-style.md`. Read that table before drafting, and read
+your draft beside it before showing it.
 
 ## Glossary
 
@@ -96,10 +95,14 @@ One thing, one name. Use these exactly.
 | The overview's button | **Continue in Workspace** (the step, by its name); **Read the brief** on a new attempt | Resume, Next step, Go to Workspace |
 | How an attempt is worked, as a tag | **Rehearsal**, **Practice**; **Window closed** once a rehearsal's deadline has passed | Timed, Untimed, Expired |
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
+| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
+| A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
 | The exam page's foot rows | **Readings**; the page's own titles (**Exam format**); **What you should know first**; **Fact Check** | Source Material, Prerequisite knowledge, Prerequisites |
+| An exam's formulas to print | **Formula sheet**, with **All** / **Know** / **Don't know yet** and **Main formulas** / **All formulas**; its button is **Print or save as PDF** | Cheat sheet, Formulas list, Mastered, Export |
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
@@ -123,6 +126,7 @@ One thing, one name. Use these exactly.
 | A question's history, as a dot | "Answered correctly", "Answered incorrectly", "Not attempted" | Right, Wrong, New |
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
+| Ninety seconds of one-step calculations | **Sprints**; Start sprint, Go again, Sprint my slowest 3; **Formula** / **Keypad** switch what the foot shows; a right answer's popup says **Correct**; a **skill** is **automatic**; 90 seconds or No clock | Drills, speed round, mental math mode, fluent, mastered |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
 | The coverage figure, everywhere including the Help guide's slide | **Syllabus** | Exam Readiness, Projected readiness, Study Guide |
 | A credential's requirements | **track** | path |
@@ -197,9 +201,9 @@ still hold; these are added because persuading is a different job from explainin
 3. For every string you change, grep `quiz/src` tests and `quiz/e2e` for it and
    update them the same way.
 4. When they push back, change the copy **and** add a line to the log below
-   saying what they preferred. Don't just fix the one string; look for the same
-   pattern elsewhere in what you wrote. If it is a rule for all reader-facing
-   text, add it to `docs/writing-style.md` too.
+   saying what they preferred, in their exact words. Don't just fix the one string; look for the same
+   pattern elsewhere in what you wrote. If they
+   reworded a line, add the pair to the examples in `docs/writing-style.md` too.
 
 ## Decisions log
 
@@ -207,11 +211,51 @@ Each entry: the date, the screen, what the maintainer said, and the rule it
 implies. Newest first. An entry not yet reviewed by the maintainer says so; it
 stands until they decide.
 
-By screen: **Everywhere** 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
+
+By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-27 · Workflows, Phase 3 of the redesign · *Seen by the maintainer in a demo and approved as
+  drawn.* An empty workflow: "What do you want to work out?" (was "Build a workflow" and two
+  sentences), **Common places to start**. Add a step: **Can use what’s here**, "Fills 2 inputs",
+  **Other steps**. A new step: "Chain Ladder filled in 2 inputs", with **Change**, **Done** and
+  **Undo**; one added for an input, "Bornhuetter-Ferguson now takes Expected from it." Choosing:
+  "Where does CDF come from?", under **In this workflow**, **Add a step for it** and **Without a step**
+  ("Starts from the numbers there now", "The tool’s default numbers"). Deleting: "Chain Ladder and
+  Bornhuetter-Ferguson use its numbers.", **Delete and keep the numbers**, **Delete and go back to
+  defaults**.
+  → *Filled in* for what a step did by itself; *Type in* for what the reader does.
+- 2026-12-27 · Workflows, Phase 2 of the redesign · *Not yet reviewed.* The list: "Uses Age-to-Age
+  Factors and Development to Ultimate", "21 figures to fill in", "2 steps need a value". An open
+  step: "Origin and Latest from **Age-to-Age Factors**", **See the table**, "and 8 more rows",
+  **Learn the method**, **Note** ("What this step is for."), **Delete step**. Past four changes, "You
+  changed 8 of the values this step takes from others." **Still to do**, with "1 missing, 3 default
+  numbers". The title's menu gains **Remove every step** ("Removed every step", with Undo). Add a
+  step says "In this workflow already" (was "On the board already").
+  → An input says **from** and the step's name; *linked* is off the screen.
+- 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
+  calculations, one after another. A calculation that can use the result of the step before it fills
+  that input in for you." A concept goes on a step: "Added Duration to Interest Converter", or, with
+  no step yet, "Add a data or calculation step first". A table's step offers **Choose what it fills**.
+  → *Link* for a value taken from another step; no *connection* on screen.
+- 2026-12-26 · Workflows and Tools, Phase 0 of the redesign · *Not yet reviewed.* A value typed
+  over a linked one: "You changed 2023’s CDF to 1.8000. Development to Ultimate has 1.6995." with
+  **Change it back** ("Change them back" for several; past four, "You changed 5 linked values on
+  this step."); a table with a row added or deleted: "You changed the rows of Origins, so it no
+  longer follows Development to Ultimate." Removing: "Removed Chain Ladder" and "Removed the
+  connection from Trend Fit to Trend Factor", each with **Undo**, which answers "Put back". Answer
+  labels: **Total expense provision** (was "Total"), **Expected payment per loss** (was "Per
+  loss"), **IBNR** on reported claims and **Unpaid claims** on paid (was the symbol alone), **MCT
+  ratio** / **BAAT ratio**, and Age-to-Age Factors' answer is its first factor, "12 to 24 factor".
+  → An answer's label says what the figure is, without the tool's title beside it.
+- 2026-12-26 · Everywhere · The maintainer hadn't "quite nailed the directions to get natural
+  sounding language", and picked blind between two wordings of six passages. The conversational one
+  won all five times in the app, on About and in the announcements; the precise one won on a concept
+  page (*Credibility*). The five replaced the old lines there. → `docs/writing-style.md` was rebuilt
+  around the six pairs. In the app, say one thing as you'd say it aloud and leave the conditions out.
 - 2026-12-24 · Analytics, the question that leads · "Why is lognormal what I need to focus
   on?" The card named a concept over the question's own words. Asked for a description of how
   the reader has done on it instead. A first draft gave the record, the span and the marks it

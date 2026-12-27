@@ -80,6 +80,14 @@ export interface Question {
    */
   off_syllabus?: boolean
   /**
+   * Set on a question its publisher released without a solution, and which has
+   * none here yet (the CIA's 2024 papers). It is on its paper, in a search and
+   * on its own page, marked *No answer yet*; with nothing to grade against,
+   * `filterQuestions` leaves it out of quiz draws, and an answer to it counts
+   * neither for nor against the reader.
+   */
+  no_solution?: boolean
+  /**
    * The question's VERIFY record — what has been checked about it, against what
    * source, and when. Undefined only for a file with no `verification:` block,
    * which CI does not allow into the bank.
@@ -124,8 +132,9 @@ export interface QuestionFilter {
    */
   includeFlagged?: boolean
   /**
-   * Include questions no current syllabus covers (`off_syllabus`) even with no
-   * sitting, id or search to ask for them — for surfaces that list the bank
+   * Include questions no current syllabus covers (`off_syllabus`), and those
+   * with no answer yet (`no_solution`), even with no sitting, id or search to
+   * ask for them — for surfaces that list the bank
    * rather than draw a quiz from it.
    */
   includeOffSyllabus?: boolean
@@ -508,7 +517,8 @@ export function filterQuestions(questions: Question[], filters: QuestionFilter):
     // sitting filter still finds it, and so does a search — but a quiz drawn
     // from an exam, a topic or a concept never serves it.
     if (q.off_syllabus && filters.syllabusOnly) return false
-    if (q.off_syllabus && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
+    // A question with no answer yet is served the same way.
+    if ((q.off_syllabus || q.no_solution) && !filters.includeOffSyllabus && !filters.year && !filters.session && !filters.search) return false
     if (filters.exam && q.exam.toLowerCase() !== filters.exam.toLowerCase()) return false
     if (filters.topic && q.topic.toLowerCase() !== filters.topic.toLowerCase()) return false
     if (filters.topics?.length) {

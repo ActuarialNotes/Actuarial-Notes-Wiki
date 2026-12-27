@@ -10,16 +10,20 @@ session: Spring
 wiki_link:
   - Concepts/Exclusion
   - Concepts/Disability+Income+Insurance
-  - Concepts/Canada-Québec+Pension+Plan
+  - Concepts/Canada+Pension+Plan
   - Concepts/Workers+Compensation+Insurance
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f07742b6c1f9a2d2f1ab120b9bf5a2b38a7acbce77a20ce92082c56262ead51a
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4a4ada54f12bc2aa1640c24c282f9b017af9bd4bc8f9b696cd570a6e3e2adb68
+  sources:
+    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "Employment and Social Development Canada, Canada Pension Plan and Old Age Security, quarterly report January to March 2025, disability flat-rate amount, sha256:1009fcb3a43aa3ec5d38a4396b7a27844a2204cd8a31b7db5de0e1517ca83d2b — https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2025-quarterly-january-march.html"
+    - "Canada Pension Plan, R.S.C. 1985, c. C-8, s. 56(1), sha256:d58d0345179cc0063aa43653852f907f27c2546dfbaacd17919a2b29335f0a41 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-8.xml"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q12.md
@@ -93,6 +97,14 @@ Please use the textbox in Brightspace to provide your answer to the following qu
 |  |  | 15999.84 | Annual |
 
 575994.24: Total amount from 29 to 65
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The fixed amount for 2025 is \$598.49 a month, not \$583.32 (Government of Canada, Canada Pension Plan amounts, January to March 2025).
+> - The retirement pension is multiplied by 75%, not 0.75%. The figures shown do use 75%.
+> - With the 2025 amount, the benefit is \$1,348.49 a month, \$16,181.88 a year and \$582,547.68 over 36 years, before increases for inflation.
 
 ## Part d (1 point)
 

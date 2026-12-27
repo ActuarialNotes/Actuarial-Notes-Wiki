@@ -335,7 +335,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
 
   await page.evaluate(() => localStorage.setItem('quiz.browserExams', JSON.stringify([
-    { exam_id: 'CIA-F3FIE', status: 'in_progress', target_date: null },
+    { exam_id: 'CIA-F3BNK', status: 'in_progress', target_date: null },
   ])))
   await page.reload()
   const none = page.getByTestId('quiz-no-bank')

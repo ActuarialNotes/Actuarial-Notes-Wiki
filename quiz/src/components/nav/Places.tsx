@@ -92,7 +92,7 @@ export function usePlaceLinks() {
 }
 
 /** The app's name, where there is no exam to show in its place. */
-function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className }: { className?: string }) {
   return (
     <Link to="/dashboard" className={cn('flex h-11 min-w-0 items-center gap-2 rounded-xl text-[17px] font-semibold', FOCUS, className)}>
       <img src="/actuarialnotes-logo.svg" alt="" className="h-6 w-6 shrink-0 brightness-0 dark:invert" />

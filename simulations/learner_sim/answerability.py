@@ -495,6 +495,8 @@ def served_questions(bank: dict[str, RawQuestion]) -> tuple[dict[str, RawQuestio
     for sid, q in bank.items():
         if q.off_syllabus:
             left_out[sid] = "off syllabus"
+        elif q.no_solution:
+            left_out[sid] = "no solution published"
         elif q.open_critical:
             left_out[sid] = "open critical fact-check finding"
         elif not (q.explanation or q.examiner_report or q.answer_text or any(

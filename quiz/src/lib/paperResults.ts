@@ -52,10 +52,10 @@ export function sittingOf(
   return { exam: first.exam, year: first.year, session }
 }
 
-/** The four counts of a finished paper's answer states. */
+/** The four counts of a finished paper's answer states; a question with no answer yet is in none. */
 export function tallyStates(states: readonly AnswerState[], at: string): PaperResult {
   const result: PaperResult = { correct: 0, incorrect: 0, partial: 0, unanswered: 0, at }
-  for (const s of states) result[s] += 1
+  for (const s of states) if (s !== 'ungraded') result[s] += 1
   return result
 }
 

@@ -1,0 +1,14 @@
+---
+target: Concepts/Volatility Forecasting.md
+created: 2026-12-25
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-25T20:38Z/0641
+- date: 2026-12-25
+- status_set: verified
+- confidence: medium
+- checks_run: Every formula and worked example was recalculated in code. The statements of fact were compared with the sources listed.
+- sources_checked: Reserve Bank of Australia, Research Discussion Paper 1999-04, model descriptions, sha256:bd292c1463a1839c1e98b6a8c6c4bc02a44b31c70e9a4dd0afca04fc31b4165c — https://www.rba.gov.au/publications/rdp/1999/1999-04/models-for-forecasting-the-variance-covariance-matrix.html

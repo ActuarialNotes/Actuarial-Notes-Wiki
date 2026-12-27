@@ -2,7 +2,7 @@
 // a WikiEntryRef (concept / resource / exam) that the popup and search panel
 // can consume directly. De-duplicates by kind+lowercased-name.
 
-import { hrefToEntryRef, type WikiEntryRef } from '@/lib/wikiRoutes'
+import { hrefToEntryRef, type WikiEntryRef } from './wikiRoutes'
 
 // Matches the Obsidian Publish breadcrumb nav line at the top of every file:
 //   [[Actuarial Notes Wiki|Wiki]] / **Exam P-1 (SOA)**

@@ -14,6 +14,7 @@ import { supabase } from '@/lib/supabase'
 import { EXAM_ID_TO_LABEL, labelsForExamId } from '@/lib/examIds'
 import { clearLocalMastery } from '@/lib/localMasteryStore'
 import { clearLocalHistory } from '@/lib/localHistory'
+import { clearSprints } from '@/lib/sprintStore'
 import { LAST_SESSION_KEY, readLastSession } from '@/stores/quizStore'
 
 function clearLastSessionLocal(examLabel?: string): void {
@@ -82,6 +83,7 @@ export async function resetProgressData(userId: string, examId: string | null): 
 
   clearLocalMastery(examId ?? undefined)
   clearLocalHistory(examId ?? undefined)
+  clearSprints(examId ?? undefined)
   for (const label of examId !== null ? examLabels : [undefined]) clearLastSessionLocal(label)
   return null
 }

@@ -1,11 +1,13 @@
 ---
 verification:
-  status: unverified
+  status: in_review
   confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:59cc25e09241b013598b87194cec737cbeb107274fdb637675041d8224a43e6b
-  sources: []
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e6529041ca4711a47620fc8351a7a235b764a2e38dcd129bfcd4f813edf92963
+  sources:
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, Climate-related risks, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "OSFI, Guideline B-15: Climate Risk Management, definitions of climate-related risks, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Climate Risk.md
@@ -53,6 +55,34 @@ OSFI's Guideline B-15 expects:
 4. Disclosure aligned with international frameworks.
 
 OSFI has also run standardised climate scenario exercises across the industry. The IAA and the CIA have both published on the actuary's role. Climate belongs in pricing, reserving, catastrophe modelling, capital, investment and disclosure, and within the [[Appointed Actuary]]'s remit.
+
+## Climate risk at a life insurer
+
+A life insurer's largest exposure may be on its assets, since it holds long bonds and mortgages against long liabilities. The risks take three forms:
+
+| Form | How it reaches a life insurer |
+| --- | --- |
+| [[Physical Risk]] | Higher mortality and morbidity, damaged property behind mortgages, damaged offices |
+| [[Transition Risk]] | Bonds and shares of carbon-intensive companies lose value, or their issuers default |
+| [[Climate Liability Risk]] | The insurer or its directors are sued over how they managed or described climate risk |
+
+### The actuary's role
+
+The CIA's guidance on [[FCT|financial condition testing]] says that climate can be a risk category of its own or the theme of an integrated scenario. The actuary:
+
+1. decides which effects are plausible for this insurer, such as higher mortality, more lapses, lower sales, credit losses and damage to operations
+2. judges when physical and transition effects would arrive, and how large they would be
+3. chooses a forecast period long enough to include most of the scenario's effect
+4. considers actions, such as a change of asset mix, of regions or of products
+5. explains the uncertainty to the board.
+
+> [!example]- Is a five-year forecast long enough for these two scenarios? {Example}
+> 1. A carbon price is announced, and the bonds of energy producers lose 15% of their value within a year.
+> 2. Average summer temperatures rise, and deaths increase slowly over 30 years.
+>
+> > [!answer]-
+> > - 1: yes. Most of the loss arrives in the first year.
+> > - 2: no. Five years would show a small part of the effect. The actuary could extend the forecast, or test the change in the liabilities if the mortality assumption were revised at once for the whole trend.
 
 ## Insurability
 

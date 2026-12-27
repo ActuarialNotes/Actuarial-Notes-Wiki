@@ -1,29 +1,21 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:1d3314d033eec17f317013e763bd1c42e2f428acbf2e6490fcd402013583ac80
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:f8ac174f0292adfdafeddba4df3a6dd8a2b3ba539baf2a64dc6abe41f64a95af
   sources:
-    - "CAS Exam 9 Content Outline, Fall 2026 (v01, 2026-03-18), PDF pp.3-7: Domains B, C and D tasks and readings; complete text references (Brehm et al.: D1-D6, Chapters 1, 2 excl. 2.6, 3 excl. 3.4, 4, 5.4; source SK), sha256:be1980d41470fed30dec1b9af9412f4e936d666e65d01237684acde11f3e7fc8 — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
-    - "Teall, Chapter 8 Leverage (Cornell course notes), PDF pp.1-2 (business risk from operating, independent of financing; financial risk from borrowing; leverage magnifies ROE variability), sha256:4aed4d4d3f23e66f1d14076055f2976f33d33dafd79d6ac9a715163688a2df96 — https://courses.cit.cornell.edu/jteall/000308.pdf"
-    - "CAS Exam 9 Spring 2013 - exam and sample answers/examiner's report, Q15 PDF pp.49, 97 (RAROC and EVA: profit over capital, profit less cost of capital; choose higher EVA when capital constrained); Q24-25 PDF pp.26, 74-75 (ROE decomposition with premium-to-surplus and reserves-to-surplus leverage; leverage raises expected return and volatility), sha256:8cad072030f7457e0220739fd8af1f74ce23873efd78efdd1d99021816131e75 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam9_13-9.pdf"
-    - "Odomirok et al., Financial Reporting Through the Lens of a Property/Casualty Actuary v4 (CAS), PDF p.121 (surplus relief: ceded premium lowers premium-to-surplus, IRIS Ratio 2; quota share ceding commission); PDF pp.230-231 (RBC R0-R5), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
-    - "CAS Enterprise Risk Management Committee, Overview of Enterprise Risk Management (CAS Forum, Summer 2003), pp.109-114 (PDF pp.11-16: definition, four risk types and lists, process steps, treat/exploit: avoid, retain, reduce, transfer, exploit); pp.117-118 (PDF pp.19-20: solvency- and performance-related measures); PDF pp.23, 25 (DFA as structural simulation model; ESG linking interest rates and inflation; natural hedge), sha256:f433c8300785640b2f4fd168d3b38878d1bfbc9b9f8f74c08e43de8e98982efd — https://www.casact.org/sites/default/files/database/forum_03sforum_03sf099.pdf"
-    - "Actuarial Association of Europe, Actuaries and Operational Risk Management (discussion paper, July 2025 edition), PDF p.7 (insurers' operational risks usually unrewarded; underwriting and investment risks rewarded), p.11 (KRIs, Sarbanes-Oxley, loss data, scenario analysis), p.23 (fraud, IT breakdown, mis-selling scenarios), sha256:5cb06d4d0276a331cf352207597f3e852d33ff4608e47b471d9432dc28a82c2b — https://actuary.eu/wp-content/uploads/2025/07/Actuaries-and-Operational-Risk-Management-2025.pdf"
-    - "Directive 2009/138/EC (Solvency II), consolidated HTML, Art.13(30)-(34) definitions (underwriting, market, credit, operational, liquidity risk); Art.45(1) ORSA; Art.101(3) 99.5% one-year VaR; Art.104(1) risk modules; Art.105(2), (5), (6) non-life premium/reserve and catastrophe, market sub-modules, counterparty default (reinsurance, derivatives, receivables from intermediaries); Art.107(1), (3) operational risk capital requirement, sha256:ad77288b3961fb0425f2e8db221ecc9706975bf72c37d7d3adcf8f0df62f702e — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009L0138"
-    - "Feldblum, Underwriting Cycles and Business Strategies, PCAS LXXXVIII (2001), PDF pp.7-8 (capacity limited only by financial and psychological constraints; supply expands), 34-35 (Anderson & Formisano and Best's 81% quoted; following rates downward is no remedy; prices cascade below marginal cost), sha256:02e494fce1810157e17d5f634338c6f803d29536b990661173966bd38c90faa1 — https://www.casact.org/sites/default/files/database/proceed_proceed01_01175.pdf"
-    - "OpenStax, Principles of Economics 3e, §3.1 (price on the vertical axis, quantity horizontal; demand slopes down, supply up; equilibrium where they intersect), sha256:8353b360b446a7f34f5369805d9b2845e02c605c6d2d04fb3e7dbbe4b4a4cbc1 — https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services"
-    - "OpenStax, Principles of Economics 3e, §3.3 ('When both curves shift, typically we can determine the overall effect on price or on quantity, but not on both'), sha256:7f785bc322a7870d3c2720b99c089a38c70af227287524b14132c8a84bb48e4c — https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process"
-    - "MSRB, Municipal Bond Basics, Tax Status (interest often excluded from gross income for federal income tax; tax-exempt rate typically lower than taxable), sha256:26de25b4a15ef6f5d8d4093b09220b8d93b256aadc93b22369c30a34a004c0ad — https://www.msrb.org/Municipal-Bond-Basics"
-    - "CAS Exam 7 Spring 2014 - sample answers/examiner's report, Q25 PDF pp.95-96 (bridging model, autocorrelation; intellectual property, underwriter incentives, owner education), sha256:2caeacb1b71970f0958ebaf5a56fb6a822eaa9d16d6d738888a310d19c1339ae — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam7_14-7.pdf"
-    - "CAS Exam 7 Spring 2015 - exam and sample answers/examiner's report, Q20(c) PDF p.80 (contract complexity; XS loss not linear in the underlying risks; some contracts warrant no credit, e.g. for tax reasons); Q28 PDF pp.97-98 (strategic risk types: industry, competitor, stagnation, brand), sha256:b3ff9352d93b7aeaa7ffe531de52bc928e635bd72fae89247fb310580c99a568 — https://www.casact.org/sites/default/files/2021-03/15-7.pdf"
-    - "CAS Exam 7 Spring 2016 - sample answers/examiner's report, Q22 PDF pp.90-91 (asset strategy across the cycle; tax-exempt bonds in hard markets; asset risk); Q27 PDF pp.101-103 (agency theory; short-term incentive plan; IP, UW incentives, market overreaction, owner education, scenario planning); Q28 PDF pp.104-105 (Delphi, competitor analysis, scenario testing; AR(n), general factor model printed 'd + d x'; notation variants accepted; econometric vs soft and technical), sha256:e07f38dd81edc9715ef2528c1861e75c609c85b598b51b723d665cf63b745b84 — https://www.casact.org/sites/default/files/2021-03/16-7.pdf"
-    - "CAS Exam 7 Spring 2017 - exam and sample answers/examiner's report, Q23 PDF pp.29, 89-90 (cost/benefit diagram: cost = premium less recoveries, bare at 0, benefit = result less bare at each level); Q24 PDF pp.93-95 (unilateral plan drawbacks; three steps of scenario planning; advantages); Q25 PDF pp.96-98 (behavioral approach; shifts after a capital infusion; price either way, quantity higher), sha256:c32697af25fff52e2c5e1e49de12dacd66662b78644bbb28fba827da035c03c4 — https://www.casact.org/sites/default/files/2021-01/17-7.PDF"
-    - "CAS Exam 7 Spring 2018 - sample answers/examiner's report, Q22 PDF pp.100-103 (surplus note cost principal x (coupon - yield); QS cost ceded premium x economic margin; principal repayment not a cost; three paradigms: stability, frees up capital, adds firm value); Q24 PDF pp.106-107 (maintain-market-share strategy; IP, UW incentives, owner education, market overreaction, scenario planning, investment strategy, agency theory), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
-    - "CAS Exam 7 Spring 2019 - sample answers/examiner's report, Q21 PDF pp.93-94 (econometric components: capital, supply, demand, profit flows; demand shifts right to a smaller extent; shocks reduce capital and supply; blend of soft and technical), sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
-  open_findings: 2
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix A, plan sponsor and strategic risks, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
+    - "CAS Exam 7 Spring 2014 examiners' report, Q25, PDF pp. 95-96, sha256:2caeacb1b71970f0958ebaf5a56fb6a822eaa9d16d6d738888a310d19c1339ae — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam7_14-7.pdf"
+    - "CAS Exam 7 Spring 2015 examiners' report, Q28, PDF pp. 97-98, sha256:b3ff9352d93b7aeaa7ffe531de52bc928e635bd72fae89247fb310580c99a568 — https://www.casact.org/sites/default/files/2021-03/15-7.pdf"
+    - "CAS Exam 7 Spring 2016 examiner's report, Q22, Q27 and Q28, PDF pp. 90-105, sha256:e07f38dd81edc9715ef2528c1861e75c609c85b598b51b723d665cf63b745b84 — https://www.casact.org/sites/default/files/2021-03/16-7.pdf"
+    - "CAS Exam 7 Spring 2017 examiner's report, Q24 and Q25, PDF pp. 93-98, sha256:c32697af25fff52e2c5e1e49de12dacd66662b78644bbb28fba827da035c03c4 — https://www.casact.org/sites/default/files/2021-01/17-7.PDF"
+    - "Feldblum, Underwriting Cycles and Business Strategies, PCAS 2001, sha256:02e494fce1810157e17d5f634338c6f803d29536b990661173966bd38c90faa1 — https://www.casact.org/sites/default/files/database/proceed_proceed01_01175.pdf"
+    - "CIA, Financial Condition Testing (August 27, 2025), Appendix A, section 7, Business volume and mix risk, sha256:a7000684b226d0bc23a50fb6fa1e4193da8ebfa05ea0aea619df186acb3aa3f8 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623006&fid=623007"
+    - "CAS Exam 7 Spring 2018 examiner's report, Q24, PDF pp. 106-107, sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
+    - "CAS Exam 7 Spring 2019 examiner's report, Q21, PDF pp. 93-94, sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Business Risk.md
 ---
@@ -57,7 +49,45 @@ The multiplier $A/E$ is **financial (leverage) risk**, which converts business r
 
 ## Strategic risk
 
-Broadly, business risk is the total risk to the plan from every source in the [[Risk Taxonomies|taxonomy]]. Narrowly, it is the *strategic* category: competition, shifts in demand, the underwriting cycle, regulatory and political change, reputation, technology, and simply choosing the wrong plan. Strategic risk is the risk of choosing the wrong strategy, whereas [[Operational Risk|operational risk]] is the risk of failing to carry out the chosen one. For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.
+Broadly, business risk is the total risk to the plan from every source in the [[Risk Taxonomies|taxonomy]]. Narrowly, it is the *strategic* category: competition, shifts in demand, the underwriting cycle, regulatory and political change, reputation, technology, and simply choosing the wrong plan. It includes industry risk, such as overcapacity, competitor risk, such as a rival's predatory pricing, stagnation and damage to the brand. Strategic risk is the risk of choosing the wrong strategy, whereas [[Operational Risk|operational risk]] is the risk of failing to carry out the chosen one. For a P&C insurer the underwriting cycle is the classic case: rates soften under competition until business written in the soft market proves inadequate.
+
+## Strategic risk at a life insurer
+
+A life insurer's strategic risk is mostly about how much it sells, what it sells and through whom. The CIA's guidance on [[FCT|financial condition testing]] names these causes:
+
+| Cause | What it does |
+| --- | --- |
+| A distributor or a large group client leaves | Sales fall, and fixed costs aren't covered |
+| A strong competitor enters | Sales and margins fall |
+| The insurer's rating is cut | Sales fall and existing clients lapse |
+| A product sells far better than planned | Capital is strained, and service and [[Underwriting|underwriting]] may slip |
+| The mix moves, for example from life insurance to annuities | [[Longevity Risk|Longevity risk]] replaces [[Mortality Risk|mortality risk]] |
+
+A poor choice also lasts longer than at a P&C insurer. Many life policies have premiums guaranteed for decades, so the insurer can't reprice them at the next renewal.
+
+> [!example]- What does the loss of a distributor cost this life insurer? {Example}
+> The insurer plans to sell $\$40$ million of first-year premium, and prices it so that 45% of the premium covers $\$18$ million of fixed sales and issue costs. A distributor that brings in 45% of the sales leaves. The insurer replaces a third of that volume.
+>
+> > [!answer]-
+> > - The distributor brought in $0.45(40) = \$18$ million, and $\$6$ million is replaced.
+> > - Sales fall to $40 - 18 + 6 = \$28$ million.
+> > - They cover $0.45(28) = \$12.6$ million of fixed cost, a shortfall of $\$5.4$ million.
+> > - Mortality and investments did as expected. The loss comes from depending on one channel.
+
+## Strategic risk of a pension plan
+
+CAPSA's [Guideline No. 10](https://www.capsa-acor.org/Documents/View/2101) describes external and strategic risks as the plan's sensitivity to outside factors. They come from poor strategic decisions, from carrying out a decision badly, or from being slow to respond to change. Its examples include demographics, competition, technology, political stability, a merger, and a new group of members who differ from the existing ones.
+
+A plan depends on its sponsor, so the sponsor's business risk is also a risk to the plan ([[Plan Sponsor Risk]]). The two are worse together when the plan invests in the sponsor's own industry.
+
+> [!example]- How do the sponsor's risk and the plan's risk combine here? {Example}
+> A mining company earns $\$50$ million a year in cash. Its pension fund holds $\$80$ million of mining shares. Metal prices fall, the cash falls to $\$12$ million, and the shares lose 40%.
+>
+> > [!answer]-
+> > - The fund loses $0.40 \times 80 = \$32$ million.
+> > - If the loss is paid off over 5 years, ignoring interest, the extra contribution is $\$6.4$ million a year.
+> > - It takes 53% of the cash left. In a normal year it would take 13%.
+> > - The shares could be held just as well by an investor who doesn't depend on metal prices.
 
 ## ERM tools and business strategy
 
@@ -85,9 +115,9 @@ The asset mix can also be tilted against the cycle to smooth earnings. In a soft
 
 There are three approaches to modelling the cycle.
 
-**Soft approaches** rest on judgment. In **competitor analysis**, information from trade publications, rate filings, agents and financial statements is combined to see whether an unusually large number of competitors look financially distressed, or unusually profitable, which signals a turn in the cycle. **Scenario testing** writes out descriptions of possible future states of the insurance environment, to prepare management to think through its responses.
+**Soft approaches** rest on judgment. In the **Delphi method**, experts answer a questionnaire, see the combined answers, and revise their own or explain why they disagree, until they reach a consensus. In **competitor analysis**, information from trade publications, rate filings, agents and financial statements is combined to see whether an unusually large number of competitors look financially distressed, or unusually profitable, which signals a turn in the cycle. **Scenario testing** writes out descriptions of possible future states of the insurance environment, to prepare management to think through its responses.
 
-**Technical approaches** are time-series models of an industry measure such as the combined ratio. In the **general factor model**, a latent market factor $Z_t$ follows its own autoregression, which is
+**Technical approaches** are time-series models of an industry measure such as the combined ratio. An **autoregressive model** of order $n$ projects the ratio from its last $n$ values, usually two or three, plus a random disturbance. In the **general factor model**, a latent market factor $Z_t$ follows its own autoregression, which is
 
 > $$Z_t = a + b\,Z_{t-1} + \sigma\,\varepsilon_t$$
 
@@ -103,7 +133,7 @@ The observed combined ratio $X_t$ depends on its gap from the factor's previous 
 
 **Behavioral (econometric) approaches** are the middle ground. Individual components of the process, namely capital, the supply of insurance, the demand for it and profit flows, are built on economic and behavioral theory, and their interactions determine the equilibrium price and quantity. Like a soft approach, an econometric model builds in the structural and human factors behind the cycle and needs a large quantity and variety of data. Like a technical model, it uses mathematical formalism and can be tested for statistical validity.
 
-In the behavioral model, profits and capital infusions raise industry capital, and losses, shocks and exits lower it. More capital means more capacity, so the supply curve shifts out. Customers who value a lower probability of default also demand more from better-capitalized insurers, so demand shifts out too, usually by less. Varying the key inputs (capital, shock events, inflation, capital flows) and re-solving for where the curves cross traces out the price path and its turns. When both curves shift, the effect on one of price or quantity can typically be determined but not on both. After an industry-wide capital infusion moves both curves out, the equilibrium quantity rises, while the equilibrium price may rise or fall depending on the relative size of the two shifts.
+In the behavioral model, profits and capital infusions raise industry capital, and losses, shocks and exits lower it. More capital means more capacity, so the supply curve shifts out. Customers who value a lower probability of default also demand more from better-capitalized insurers, so demand shifts out too. Varying the key inputs (capital, shock events, inflation, capital flows) and re-solving for where the curves cross traces out the price path and its turns. When both curves shift, the effect on one of price or quantity can typically be determined but not on both. After an industry-wide capital infusion moves both curves out, the equilibrium quantity rises, while the equilibrium price may rise or fall depending on the relative size of the two shifts.
 
 ## Planning: the bridging model and scenario planning
 

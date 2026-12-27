@@ -1,10 +1,10 @@
 {
  "1": {
-  "topic": "Value at Risk",
+  "topic": "Risk Measure",
   "learning_objective": "Risk measurement and assessment",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/Value at Risk",
+   "Concepts/Risk Measure",
    "Concepts/Correlation",
    "Concepts/Risk Appetite",
    "Concepts/Concentration Risk",
@@ -19,40 +19,39 @@
    "Concepts/Climate Risk",
    "Concepts/Physical Risk",
    "Concepts/Transition Risk",
-   "Concepts/Scenario Testing",
+   "Concepts/Scenario Analysis",
    "Concepts/Stress Testing"
   ]
  },
  "3": {
-  "topic": "Capital Allocation",
+  "topic": "Risk Capital",
   "learning_objective": "Capital management",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/Capital Allocation",
+   "Concepts/Risk Capital",
    "Concepts/Economic Capital",
    "Concepts/Risk-Adjusted Performance"
   ]
  },
  "4": {
-  "topic": "Tail Value at Risk",
+  "topic": "Risk Measure",
   "learning_objective": "Risk measurement and assessment",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/Tail Value at Risk",
-   "Concepts/Value at Risk",
-   "Concepts/Capital Allocation",
+   "Concepts/Risk Measure",
+   "Concepts/Risk Capital",
    "Concepts/Economic Capital",
    "Concepts/Risk-Adjusted Performance"
   ]
  },
  "5": {
-  "topic": "Extreme-Value Theory",
+  "topic": "Extreme Value Theory",
   "learning_objective": "Economic capital modelling and aggregation of risks",
   "difficulty": "hard",
   "wiki_link": [
-   "Concepts/Extreme-Value Theory",
+   "Concepts/Extreme Value Theory",
    "Concepts/Economic Capital",
-   "Concepts/Tail Value at Risk",
+   "Concepts/Risk Measure",
    "Concepts/Parameter Risk"
   ]
  },
@@ -73,7 +72,6 @@
   "wiki_link": [
    "Concepts/Asset-Liability Management",
    "Concepts/Asset Allocation",
-   "Concepts/Liability-Driven Investing",
    "Concepts/Risk Appetite"
   ]
  },
@@ -98,7 +96,7 @@
    "Concepts/Counterparty Risk",
    "Concepts/Market Risk",
    "Concepts/Risk Mitigation",
-   "Concepts/Value at Risk"
+   "Concepts/Risk Measure"
   ]
  },
  "10": {
@@ -107,8 +105,7 @@
   "difficulty": "hard",
   "wiki_link": [
    "Concepts/Copula",
-   "Concepts/Value at Risk",
-   "Concepts/Tail Value at Risk",
+   "Concepts/Risk Measure",
    "Concepts/Risk Tolerance"
   ]
  }

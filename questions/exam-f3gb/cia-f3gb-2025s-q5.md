@@ -10,16 +10,19 @@ session: Spring
 wiki_link:
   - Concepts/Employee+Future+Benefit
   - Concepts/Retiree+Group+Benefits
-  - Concepts/IAS+19
   - Concepts/Standards+of+Practice
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:09e5b61bd2d628a908a76df4fd43449a02d3294b1c105c3ceae66b3b68420ddc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:01c233845a1867c958f5c99095dceeb63b552e5d9d149752d00f927e42b7b7bf
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "Commission Regulation (EU) 2023/1803, IAS 19, paragraphs 68 to 73, sha256:262cc31ac894ae7813cd1102bce8ec8b852307be358b8c64fb461c33cdfabb07 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
+    - "CIA, Standards of Practice (April 1, 2026), 1610.08, 6210.22, 6410.16, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=713004&fid=713005"
+    - "IFRS Interpretations Committee, agenda decision, Attributing Benefit to Periods of Service (April 2021), sha256:caf571ae5936121935a2a5db898aafc9ac728cc8096116081aedf25198029df3 — https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2021/attributing-benefit-to-periods-of-service-apr-21.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q5.md
@@ -161,6 +164,14 @@ réponse
 |---|---|
 | \$38,474.46 | \$3,288.81 |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (i), each year's value is multiplied by that year's survival rate as well as the cumulative one, so survival is counted twice. Counted once, the value at age 65 is \$40,109.81, as in the answer to part c.
+> - Part (i) counts the whole benefit, although the employee has not yet given all the service that earns it. Part (ii) spreads the benefit over ten years. The employee must still be employed at 65, so under IAS 19 (paragraphs 70 to 73) these are the ten years before age 65, and seven of them are complete at December 31, 2024. The obligation is \$24,960.23. Counting from the hire date instead would give nine years and \$32,091.72.
+> - Part (ii) uses the same value at age 65 and discounts it to the start of 2024. At December 31, 2024, one year of service is worth \$3,565.75.
+
 ## Part c (1.5 points)
 
 Suppose that this employee resigns from ACE on December 31, 2026.
@@ -218,6 +229,12 @@ Suppose that this employee resigns from ACE on December 31, 2026.
 | 37 | 100 |  |  |  |  | 0.2436687219 | 0 |  |  |
 
 **(ii)** ASPE recognizes remeasurements and other items in net income, while IFRS recognizes remeasurements in other comprehensice income.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (i), the gain is the whole present value. On the basis in the note on part b, nine of the ten years are complete at December 31, 2026, so the gain is 90% of \$38,567.12, or \$34,710.41.
 
 ## Part d (1.5 points)
 

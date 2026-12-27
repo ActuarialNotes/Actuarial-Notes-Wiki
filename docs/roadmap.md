@@ -150,7 +150,7 @@ are in Appendix A.
 | Bank | Questions | Concepts covered in its own bank | Exam status |
 |---|---:|---|---|
 | Exam P | 733 | 72 / 72 | **ready** (again since 2026-12-19, 8 / 8; beta 2026-12-07 to 19 for G4 and G8) |
-| Exam FM | 461 | 91 / 91 | **ready** (again since 2026-10-30, 8 / 8; beta 2026-10-25 to 30 for G8) |
+| Exam FM | 461 | 91 / 91 | **ready** (again since 2026-12-26, 8 / 8; beta 2026-12-07 to 26 for G4) |
 | MAS-I | 281 | 178 / 178 | **ready** (again since 2026-10-31, 8 / 8; beta 2026-10-25 to 31 for G8) |
 | DISC-DA / RM / IA | 70 / 146 / 221 | 100% each | **ready** again since 2026-10-31 (8 / 8; beta 2026-10-25 to 31 for G8) |
 | Exam 7 | 144 | 26 / 29 | **ready** (again since 2026-10-31, 8 / 8; beta 2026-10-25 to 31 for G8) |
@@ -162,13 +162,14 @@ are in Appendix A.
 | SRM | 77 | 41 / 41 | **ready** (since 2026-10-31, 8 / 8) |
 | FAM | 274 | 80 / 80 | **ready** (since 2026-10-31, 8 / 8) |
 | PCPA | 14 of our own, 59 borrowed | all, 3 or more | beta |
-| Exam 6U | 372 | 275 fact checked | development |
+| Exam 6U | 376 from its papers, 29 written, 53 borrowed | every one served is fact checked | beta |
 | The 23 SOA fellowship courses | banked and fact checked | all, 3 or more | beta |
 | Exam 6I | 58 of the CAS's, 54 of our own, 35 borrowed | all, 3 or more | beta |
 | Exam 6T | none | — | development |
 | Non-exam requirements (VEE ×3, PAF, ASF, FAP, APC, DMAC, FAC, COP) | none | — | development |
 | CIA: F1PC, F2PC, F3PC | 30, 30 and 62, with 96, 94 and 60 borrowed | all, 3 or more | beta |
-| CIA: the rest of the ACIA and FCIA | 12 solved papers, not fact checked | — | development |
+| CIA: F1ILA, F2ILA, F3ILA, F1GB, F2GB, F3GB, F3RET, F1RET, F2RET, F1FIE, F2FIE, the ACIA Capstone | 50, 46, 55, 57, 52, 40, 57, 133, 78, 57, 91 and 231, with 28, 61, 90, 46, 16, 53, 67, 58, 51, 102, 147 and 460 borrowed | all, 3 or more | beta |
+| CIA: the rest of the ACIA and FCIA | none | — | development |
 
 Fact Check status by file type:
 
@@ -286,7 +287,7 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
 **Lane 3, content and Fact Check** (ordered by `content-plan.md`'s phases since 2026-10-18):
 0000. **Exams out of development (decided 2026-12-22, D53 to D55).** Content plan Phase B: the beta
    bar is built and held in CI (step 0), then Exam 6U, then PCPA's bank (it has a
-   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. The order is decided again after that.
+   40-question exam and no questions), then GI-101, 301, 302 and 201, ahead of the recovery below. Done 2026-12-25; on 2026-12-26 the maintainer put the recovery below next.
 000. **Every ready exam back to beta (2026-12-07).** `publication_readiness.py` found all twelve
    ready exams (P, FM, FAM, SRM, MAS-I, MAS-II, the three DISCs, Exams 5, 7 and 9) failing G4 and
    G8: the concept pages rewritten in the short shape since 2026-11-06 were edited, so their fact
@@ -473,6 +474,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   what changed in the app and which study notes were corrected, added and fact checked. Not public
   until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader
   has studied is corrected.
+- **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
+  Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
+  simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the
+  reader, behind a button that shows only while the example is unfolded. Keys are shown only when the
+  simulator, run on them in CI, ends on the answer the example prints. Phase 2 put a blank calculator in
+  the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
+  the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
@@ -698,12 +706,12 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   three released sittings for each of the 23 FSA courses, and 27 CIA papers. The CAS also posts
   retired questions from its 2023 to 2026 sittings of Exams 5, 6C, 7, 8 and 9.
   `docs/question-sources.md` has the inventory, the conversion order (6U first) and six
-  decisions (D32 to D37). **Step 0 built and the 6U pilot converted (28 Nov)**: the source
-  manifest (`scripts/question_sources.json`, 354 documents hashed), the `exam-6u` bank wired
-  through, and Spring 2017's 27 questions (1 `off_syllabus`), awaiting review before the other
-  thirteen papers. **Since:** all fourteen 6U papers, and (22 Dec) the curated sets of all 23 FSA
-  courses, 1,315 questions, their 62 sittings since November 2025 (451) and the CIA's fourteen other
-  solved papers (136), unverified. Next: the CAS's sample and practice workbooks.
+  decisions (D32 to D37). **All of it converted by 26 Dec**, and fact checked but for
+  70 CAS questions (Exam 6C's 48; practice items for Exams 5, 7, 8 and 9), a check on hold at the
+  maintainer's request. **Next, decided 26 Dec** after a second search (that doc's Step 6): Spring 2017
+  Exam S as a pilot for MAS-I, then the rest of the 21 papers of Exams S, ST, LC and 3L (up to 575
+  questions), then Exam PA's tasks. The CIA's March 2026 Capstone, Exam 5's Spring 2018 make-up and five
+  integrative questions fit in between. Exam C and STAM are skipped. D61 to D63 settled.
 
 - **A14: Workflows is the work product (the maintainer's direction, 2026-11-29).** Study Mode's
   job is to build an audience of actuaries. The product to build a business on is **Workflows**:
@@ -806,7 +814,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
   `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
 
-- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day, nothing built).**
+- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day; Phase 0, the wrong-answer fixes, built 2026-12-26; Phase 1, the steps-and-links model, Phase 2, the numbered list, and Phase 3, connecting an input, 2026-12-27; Phases 4 and 5 not built, and 4 waits on Q1).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line
   with only one kind moving numbers, two templates whose lines carry nothing, and results that
   rest on the tools' default numbers looking finished. Decided with the maintainer: a workflow
@@ -815,7 +823,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Default and Missing; concepts and documents sit on a step and are not steps; a custom
   formula is a tool. `docs/workflows-redesign.md` is the build plan: the decisions (W1 to W7),
   the words, the new model and how an old workflow is read into it, one registry of where a
-  value can come from, the Formula tool, each screen mapped to code, and five phases.
+  value can come from, the Formula tool, each screen mapped to code, and the phases.
+  **Revised 2026-12-26** after a review of Tools and Workflows: a Phase 0 of wrong-answer fixes
+  comes first (a triangle typed into Age-to-Age Factors doesn't reach Chain Ladder, and an edit
+  over a linked value is lost), a phase that makes a tool's page the same list of steps is added
+  and waits on the maintainer (its §2.1, Q1), and Formula and picking a number are held.
 
 - **X11: design review and redesign (proposed 2026-11-15; decisions made and Phase 0 built the same day).** A review of every tab at desktop
   and phone size against the Laws of UX found well-made parts in a frame that lists features
@@ -1221,8 +1233,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      ("briefly describe", "calculate", "fully discuss") beside how much the sample answers
      wrote for its points, and practice by command word. `commandWord` in `lib/tutor/items.ts`
      and the Written answers section already read the words.
-  6. **L27, a formula sheet per exam** (M). Every formula box of the exam's concept pages in
-     syllabus order, filtered by level, printable. Read off the pages at build time.
+  6. **L27, a formula sheet per exam** (M). ✅ **Built 2026-12-25** (`docs/formula-sheet.md`).
+     Every formula box of the exam's concept pages in syllabus order, filtered by level, printable.
   7. **L28, a syllabus change notice** (S). When `data/syllabusVintages.ts` gains an edition
      for one of the reader's exams, Today says what was added and dropped once, linking to the
      Resources shelf's Vintage view.
@@ -1315,7 +1327,7 @@ Shipped:
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
 | L14 | Checklist self-marking for written parts | ✅ 2026-11-08 | Built | `answer-checking.md` layer 2; `learning-review.md` §3.4. |
-| L15 | Pacing report, triage, fluency sets | ⬜ | Proposed | `learning-review.md` §3.5. The data is already in `quiz_sessions`. |
+| L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
@@ -1324,12 +1336,13 @@ Shipped:
 | L24 | Why I missed it | ⬜ | Proposed | §3.4. One tap after a miss; a column on `question_responses`. |
 | L25 | A solution one step at a time | ⬜ | Proposed | §3.4. Cut at the explanation's own breaks. Near L16. |
 | L26 | Command-word trainer | ⬜ | Proposed | §3.4. Written exams; `commandWord`. |
-| L27 | A formula sheet per exam | ⬜ | Proposed | §3.4. The concept pages' formula boxes, in syllabus order. |
+| L27 | A formula sheet per exam | ✅ | Built 2026-12-25 | `docs/formula-sheet.md`. The concept pages' formula boxes, in syllabus order. |
 | L28 | Syllabus change notice | ⬜ | Proposed | §3.4. From `data/syllabusVintages.ts`. |
 | L29 | Anki export | ⬜ | Proposed | §3.4. The reader's deck. |
 | L30 | Readings in the daily study plan | 🟡 built 2026-11-29 | Built | §3.4; `study-plan-generation.md`, "Readings". A **Read** step on Today's card: the fewest readings covering the day's new concepts, a tick per row kept in the browser (`lib/readingRoutes.ts`). Open: "taught here" links on resource pages (Exam 6C first), a textbook choice, ticks on the account, the email. |
 | L35 | Quiz history | ✅ 2026-12-09 | Built, Pro | §3.4; `quiz-history.md`. Every finished quiz in a table (`/practice/history`) with its score, time and the figures for the rows shown, and its results screen opened again (`/practice/history/<id>`, `Review.tsx` in its past mode). Needs migration `20261209_quiz_history.sql` applied. |
 | L37 | The CAS's new question formats | 🟡 Phases 0–3 built 2026-12-13 | Approved | §3.4; `question-formats.md`. Multiple Selection, Fill in the Blank with several blanks, Matching, Point and Click; D43–D46. |
+| L38 | Calculator keys and simulator | 🟡 Phases 1 and 2 (Exam FM, the quiz) built 2026-12-25 | Proposed | §3.4; `calculator.md`. D56–D60. |
 | — | Comprehension checks | 🗑 | — | Retired 2026-09-25. Collection happens at Level 1. Was P1.5; see R2. |
 | — | "Fading concepts" card | 🗑 | — | Removed. `lib/masteryAnalytics.ts` stays for the heatmap. Was P2.5. |
 | — | In-app "report this question" | ✅ | — | Built as part of VERIFY. What's left is operating it (V2). Was P2.3. |
@@ -1358,7 +1371,7 @@ gates through `--hold` in CI.
 | C4 | MAS-II → ready | ✅ 2026-10-31, 8 / 8 | Done | Phase 2, step 1. D24 applied to Fall 2018 (17 questions `off_syllabus`); *Backward Shift Operator* and *Correlogram* restated off Cowpertwait; G8: 124 of 124 served questions answerable, its items sorted, written onto 19 pages and fact checked by different agents (content plan §4). |
 | C5 | Exam 6C → ready | 🟡 4 of 8 (2026-10-25) | **Now** | Phase 2, step 9. G6 and G7 ✅ (all 394 questions verified, wave Q2). Left: the page's F-008–F-012 (G1), 137 concepts and 67 readings. Six of the readings are in the study kit only (D28). |
 | C6 | A PCPA bank, then PCPA → ready | 🔶 (bank written 23 Dec: 59 borrowed, 14 of the vault's own, three or more on every concept, all fact checked; `--check-beta PCPA` passes. Left: the ready gates) | **Now** | Phase 2, step 8. Content plan Phase B, step 1b: three questions on each of its 30 concepts, borrowed where a reviewed list allows (C24), else vault-written (D5), each question checked by a different agent from its writer, plus 5 concepts and 12 readings (mostly commercial, D7/D27). |
-| C7 | Exam 6U | 🟡 development | Later | Phase 4. The study guide is re-transcribed from the Spring 2027 outline and fact checked (23 Dec). All 45 reading pages exist, none verified; 244 of its bank's 372 questions are to check. |
+| C7 | Exam 6U | ✅ beta (25 Dec) | — | Phase 4. The study guide is re-transcribed from the Spring 2027 outline and fact checked (23 Dec). All 45 reading pages exist, none verified; All 14 papers are fact checked, with notes where a rule has changed since. |
 | C8 | Close P and FM's own gaps | ✅ 2026-10-18 | — | Content plan Phase 1. FM: the *Term of Annuity* catch-all unlinked, page re-verified (run `7679`). P: 9 vault-written questions `p-an-001`–`009` for the six untested concepts, checked by other agents (`7432`, `488d`); *Insurer* verified (`66d2`). Both 7 / 7 on the gates of the day (G8 came later, C20). |
 | C9 | **An SOA ASA-prelim publication plan** | ✅ 2026-10-18 | — | Content plan §3.1a: for FAM, SRM, ALTAM, ASTAM, PA and ATPA, what the SOA publishes (found on its own pages: sample sets for all, written-answer papers for ALTAM/ASTAM, project sittings for PA, one ATPA sample; no FAM or SRM papers will be released), the readings (mostly commercial, D7), the gates and the order. Phase 3's linker step lifted all six to G2 (G3 all but ALTAM). SRM's bank converted and SRM promoted to beta, 18 Oct; FAM's two sets converted and FAM promoted to beta, 19 Oct; ASTAM's and ALTAM's sample sets and seven papers each converted and both promoted to beta, 19 Oct. Next: PA and ATPA. |
 | C10 | The 23 FSA modules → beta | ⬜ | **Now** (the four GI courses), then Later | Content plan Phase B, steps 2 to 4. They have syllabus pages and concept pages, but no banks. |
@@ -1375,7 +1388,7 @@ gates through `--hold` in CI.
 | C19 | The CIA's own route to Fellowship | ✅ 2026-10-19 | — | 29 study guides transcribed from the CIA's syllabi by a CIA reader in `syllabus_extract.py`: ACIA Modules 1 and 2 and the ACIA Capstone Exam (its background readings linked by ISBN), and for each of the five FCIA tracks (PC, ILA, GB, RET, FIE) its two modules and three exams, F3BNK the banking option — all `development`, with a `Resources/Books/` page for each of the six syllabus documents and for Boudreault & Renaud and McDonald. ACIA and FCIA credential tracks (`data/tracks.ts`, the FCIA's five tracks as pathways) and a **CIA** choice on the Study Guides tab's two pages (`GuideBody` in `lib/bodyFilter.ts`). Not covered: the CIA Professionalism Workshop and the APLC (no syllabus published), the FCIA and Capstone exam dates, questions; and the exam pages now put ~85 kB gzip more into first paint (`virtual:exam-pages`), leaving 16 kB of the budget. |
 | C20 | Answerability: a content check, then the gate G8 | 🟡 G8 built 2026-10-25 | **Now** | `simulations/check-answerable` merges each run into a committed record per bank (`simulations/answerability/<bank>.json`), and `publication_readiness.py` re-reads it in code as **G8** (`scripts/answerability_lib.py`, D29): every served question checked since its text last changed, every requirement quoted on a page in reach (tagged, one link away, or a prerequisite exam's page) or recorded not required. MAS-II's record was rebuilt from its report: 74 of 141 answerable, 141 items open. P and FM pass (30 Oct). MAS-I passes (30 Oct): 281 of 281 answerable, 8 / 8 gates, awaiting promotion. Exam 7 and the DISCs: partly run. The runs and items ride Phase 2 (steps 0–10). |
 | C21 | Every concept page in the standard shape | ✅ 2026-12-18, every page (`shape_check.py`: 1,432 of 1,434; two left for the maintainer) | Proposed (§3.4) | Content plan §3.3a. **2026-11-06: the short shape** (Exam P, MAS-I and Exam 5 converted) staled every converted page and moved the quotes G8 reads, and by 2026-12-07 no exam was ready; the content plan's Phase R restores them, and rule 13 keeps the next conversion from doing it again. 26 of 1,298 exam-linked concept pages had the full shape. Exam P batch: 24 pages restructured (opening order, idea card, the two closing sections; headings kept, every answerability quote verbatim) and re-verified by different agents, ~60k tokens a page; then rewritten to the skill's new sentence rules (the page's own terms, one clause a sentence) and re-checked, the same day. Left: 49 more Exam P pages, then FM, the 14 broken pages, the rest. **2026-12-18:** every page measured and closed: 750 long example titles split, 12 pre-November pages rewritten, 116 sentences split; 9 pages verified → stale; 286 answerability items re-quoted, none newly open (content plan §3.3a). |
-| C23 | **The missing concept pages, in waves** | 🟡 Waves 1 and 2 of 4 written, 23 Dec | Now | Content plan §3.3b, asked for by the maintainer. 1,008 linked concepts had no page; wave 1 is 38 pages and completes the links of 15 guides (6U, 6T, COP, APC, FAC, VEE-MS and nine FSA courses). Wave 2 is 69 pages and completes 12 more (GH-101, GH-201C, GH-301, GI-302, ASF, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, VEE-AF): 27 of 84. Next: wave 3, 229 pages for 15 more. |
+| C23 | **The missing concept pages, in waves** | 🟡 Waves 1 and 2 of 4 written, 23 Dec; every SOA guide complete, 26 Dec | Now | Content plan §3.3b, asked for by the maintainer. 1,008 linked concepts had no page; wave 1 is 38 pages and completes the links of 15 guides (6U, 6T, COP, APC, FAC, VEE-MS and nine FSA courses). Wave 2 is 69 pages and completes 12 more (GH-101, GH-201C, GH-301, GI-302, ASF, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, VEE-AF): 27 of 84. Next: wave 3, 229 pages for 15 more. |
 
 ### 4.4 V: Fact Check (VERIFY)
 
@@ -1403,7 +1416,7 @@ Subplans:
 - `actuarial-tools.md` (§15 next, §16 built)
 - `cowork.md`, `workflows.md`, `cowork-source-inventory.md`
 - `cowork-agent-tools.md` (proposed, A7)
-- `assumptions-bank.md` (A9, Phases 0–1 built)
+- `assumptions-bank.md` (A9, Phases 0–2 built)
 - `actuarial-agent-product-plan.md`
 
 Shipped:
@@ -1423,7 +1436,7 @@ A standing rule: **the app calls no model and holds no key** (see the decision l
 | A4 | Cowork: who can see it | 🅿️ one account | — | Waits on D1. After Preview, Cowork is planned to be Pro-only (D13). |
 | A5 | An in-app Actuarial Agent | 🅿️ | Parked | Phase A was delivered *outside* the app, by the connector. Phases B–D (the ontology layer, an eval harness, task assistants) wait on D2. |
 | A6 | Doc hygiene in the AI plans | 🟡 | Next | §16's "not built … all of V2" line is fixed (2026-10-17). Still to fix: §11 says "tools mode". The datasets are bundled into `engine.js`, not under `ai/datasets/`. Workflows overtook Phase 4's "Analyses". |
-| A9 | The Assumptions Bank | 🟡 Phases 0–1 built 2026-11-08 | Next | `assumptions-bank.md` §5.1–5.2. Phase 0: `Assumptions/` with three sets re-read off OSFI, GISA and the AIRB (each figure checked against its document's text by `assumption_lint.py --against`), the lint in CI, VERIFY over the folder, `lib/assumptionBank.ts`, and Cowork's rows derived from the bank. Phase 1: the bank installed into the tools engine; bank fields take `{assumption: id}` and the run records the source, verdict and edition; *From the Assumptions Bank* in field menus; the shelf (now `/data-sources/assumptions`) and the resource page's card. Waiting: the AMF and FSRA documents (both sites refuse automated reads — supply the files). Next: Phase 2, the connector (install from the export, `search_assumptions`, `get_assumption`, `data.assumption`). D-AB1–D-AB5 settled. |
+| A9 | The Assumptions Bank | 🟡 Phases 0–1 built 2026-11-08, Phase 2 2026-12-27 | Next | `assumptions-bank.md` §5.1–5.2. Phase 0: `Assumptions/` with three sets re-read off OSFI, GISA and the AIRB (each figure checked against its document's text by `assumption_lint.py --against`), the lint in CI, VERIFY over the folder, `lib/assumptionBank.ts`, and Cowork's rows derived from the bank. Phase 1: the bank installed into the tools engine; bank fields take `{assumption: id}` and the run records the source, verdict and edition; *From the Assumptions Bank* in field menus; the shelf (now `/data-sources/assumptions`) and the resource page's card. Waiting: the AMF and FSRA documents (both sites refuse automated reads — supply the files). Phase 2 (§5.3): the connector's `search_assumptions` and `get_assumption`, and `run_tool` taking a bank figure by reference; the `data.assumption` tool is left out. Next: Phase 3, the rest of Cowork's rows and extraction. D-AB1–D-AB5 settled. |
 
 ### 4.6 G: Growth, engagement and money
 
@@ -1549,7 +1562,15 @@ Where a default is given, sessions build with it until the decision is made.
 | D52 | How long a paused profile's posts are kept before deletion | `community-makeover.md` §4 | X18 | 30 days |
 | D53 | The **beta bar**: what an exam needs to leave development, and whether exams already in beta are held to it | content plan §6 | C23 | ✅ settled 2026-12-22 by the maintainer: content plan §1.1a, for new promotions only |
 | D54 | May an exam count another exam's questions on the same concept | content plan §6 | C24 | ✅ settled 2026-12-22 by the maintainer: **yes**, from a reviewed list per exam |
-| D55 | Moving exams to beta ahead of Phase R | content plan §6 | C7, C10 | ✅ settled 2026-12-22 by the maintainer: Phase B's steps 0 to 2 first, then decide again |
+| D55 | Moving exams to beta ahead of Phase R | content plan §6 | C7, C10 | ✅ settled 2026-12-22 by the maintainer: Phase B's steps 0 to 2 first, then decide again. Decided again 2026-12-26: content plan Phase R next |
+| D56 | Calculator keys: free or Pro | `calculator.md` §6 | L38 | **Taken 2026-12-25:** Free |
+| D57 | Where the keys are kept | `calculator.md` §6 | L38 | **Taken 2026-12-25:** `Keystrokes/`, apart from the concept page |
+| D58 | How the calculators are drawn | `calculator.md` §6 | L38 | **Taken 2026-12-25:** Our own drawing, no TI logo |
+| D59 | What counts as a shortcut | `calculator.md` §2 | L38 | **Taken 2026-12-25:** A worksheet, menu or memory key; both calculators shown |
+| D60 | Which calculator a new reader sees first | `calculator.md` §6 | L38 | **Taken 2026-12-25:** BA II Plus for Exam FM, TI-30XS otherwise |
+| D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
+| D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
+| D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1609,7 +1630,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
-| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active, nothing built | 2026-11-29 |
+| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active. Phases 0 to 3 built; Phases 4 and 5 not; three questions open (§2.1) | 2026-12-27 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |
@@ -1624,7 +1645,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/cowork-source-inventory.md` | Queue: Cowork sources | A3 | Active. **§4 counts are stale** | 2026-09-20 |
 | `docs/cowork-agent-tools.md` | Proposal: the tools a Cowork agent needs | A7 (§3.4) | Proposed | 2026-10-30 |
 | `docs/ins-actbench.md` | Proposal: evaluating the connector, tools and skill (INS-ActBench) | A8 (§3.4) | Proposed | 2026-10-30 |
-| `docs/assumptions-bank.md` | Subplan: the Assumptions Bank, published figures and facts as data for the tools, Cowork and the connector | A9 | Active. Phases 0–1 built | 2026-11-08 |
+| `docs/assumptions-bank.md` | Subplan: the Assumptions Bank, published figures and facts as data for the tools, Cowork and the connector | A9 | Active. Phases 0–2 built | 2026-12-27 |
 | `docs/tool-template-v2.md` | Build spec: the tool page's second template (navigation, connection, published figures in place) | A10 (§3.4) | Built; §8 records the build; mock-ups in `tool-template-v2-mockups.html` | 2026-11-09 |
 | `docs/tools-ux-review.md` | Review: every tool page, the catalogue and the Assumptions Bank on a phone, with redesign rounds | A12 (§3.4) | Proposed; nothing changed yet | 2026-11-09 |
 | `docs/tool-template-v3.md` | Build spec: the Ledger template (one-line rows, solve for any unknown, provenance by exception, chains) | A12 (§3.4) | Built on every page; round 0, solve-for on the finance tools and the chains done; §8 lists what's left | 2026-11-09 |
@@ -1634,6 +1655,8 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
+| `docs/calculator.md` | calculator keys beside worked examples, and the simulator (mock-up in `calculator-mockup.html`) | L38 (§3.4), D56–D60 | Phases 1 and 2 built | 2026-12-25 |
+| `docs/sprints.md` | Build spec: sprints | L15 | Step 1 built (P, FM) | 2026-12-25 |
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
@@ -1738,6 +1761,16 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 ```
 
 ## Appendix B: Revision history
+
+- **2026-12-27, the Assumptions Bank over MCP (A9, Phase 2).** The connector finds a published
+  figure (`search_assumptions`, `get_assumption`) and `run_tool` takes it by reference, with its
+  source in the run and in the link to it. The `data.assumption` tool is left out
+  (`docs/assumptions-bank.md` §5.3).
+- **2026-12-26, Exam FM ready again (Phase R, step 3).** `publication_readiness.py --check FM-2`:
+  8 / 8. G4 was the last gate, on *Call Premium*: the maintainer accepted glossary sources for its
+  definition, since no SOA document or syllabus text found defines the term, so the page is
+  verified at medium. FM is in `READY_EXAMS` and `exam_catalog.json`. D55 decided again: Phase R
+  goes next, now that Phase B is done.
 
 - **2026-12-22, the beta bar (C23).** The maintainer set what an exam needs to leave development:
   its concepts covered, three questions a concept, its page and bank fact checked, no open critical

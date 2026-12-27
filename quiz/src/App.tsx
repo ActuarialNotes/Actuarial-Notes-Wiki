@@ -111,8 +111,8 @@ const DesignBase = import.meta.env.DEV ? lazyRoute(() => import('@/pages/DesignB
 const { Component: Community, preload: loadCommunity } = lazyRoute(() => import('@/pages/Community'))
 // Community's moderator screen (docs/community-content-policy.md §2): its own chunk.
 const { Component: CommunityModerate } = lazyRoute(() => import('@/pages/CommunityModerate'))
-// Workflows (docs/workflows.md) — sources, data, tools and concepts chained on
-// a board, opened from a library of the reader's workflows. Its own chunk.
+// Workflows (docs/workflows.md) — sources, data, tools and concepts as a
+// list of steps, opened from a library of the reader's workflows. Its own chunk.
 const { Component: WorkflowBuilder, preload: loadWorkflowBuilder } = lazyRoute(() => import('@/pages/WorkflowBuilder'))
 // Concept Craft (docs/concept-craft.md) — a topic's concepts on a board, and
 // how they connect. Lazy: its graph, its physics and the wiki bundle it reads
@@ -139,6 +139,9 @@ const { Component: Search, preload: loadSearch } = lazyRoute(() => import('@/pag
 const { Component: Flashcards, preload: loadFlashcards } = lazyRoute(() => import('@/pages/Flashcards'))
 const { Component: Games, preload: loadGames } = lazyRoute(() => import('@/pages/Games'))
 const { Component: PastPapers, preload: loadPastPapers } = lazyRoute(() => import('@/pages/PastPapers'))
+// Sprints (docs/sprints.md): the skills and their times, and one sprint with its results.
+const { Component: Sprints, preload: loadSprintsScreen } = lazyRoute(() => import('@/pages/Sprints'))
+const { Component: Sprint, preload: loadSprint } = lazyRoute(() => import('@/pages/Sprint'))
 // Quiz history (Pro, docs/quiz-history.md): the list, and one quiz's results read back.
 const { Component: QuizHistory, preload: loadQuizHistory } = lazyRoute(() => import('@/pages/QuizHistory'))
 const { Component: QuizHistoryResult } = lazyRoute(() => import('@/pages/QuizHistoryResult'))
@@ -154,6 +157,7 @@ const { Component: WikiConcept, preload: loadWikiConcept } = lazyRoute(() => imp
 const { Component: WikiResource, preload: loadWikiResource } = lazyRoute(() => import('@/pages/wiki/WikiResource'))
 const { Component: WikiResources, preload: loadWikiResources } = lazyRoute(() => import('@/pages/wiki/WikiResources'))
 const { Component: KnowledgeGraph, preload: loadKnowledgeGraph } = lazyRoute(() => import('@/pages/wiki/KnowledgeGraph'))
+const { Component: FormulaSheet, preload: loadFormulaSheet } = lazyRoute(() => import('@/pages/wiki/FormulaSheet'))
 const { Component: WikiQuestion, preload: loadWikiQuestion } = lazyRoute(() => import('@/pages/wiki/WikiQuestion'))
 // Today, the question screen and the results: each carries the markdown and
 // math renderer (react-markdown, KaTeX) and the concept reader, which together
@@ -203,6 +207,8 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/search') return loadSearch()
   if (route === '/papers') return loadPastPapers()
   if (route === '/practice/history') return loadQuizHistory()
+  if (route === '/practice/sprints') return loadSprintsScreen()
+  if (route === '/sprint') return loadSprint()
   if (route === '/flashcards') return loadFlashcards()
   if (route === '/games') return loadGames()
   if (COMMUNITY_ENABLED && (route === '/community' || route.startsWith('/community/'))) return loadCommunity()
@@ -211,6 +217,7 @@ export function preloadRoute(path: string): Promise<unknown> | null {
   if (route === '/wiki/resources') return Promise.all([loadWikiLayout(), loadWikiResources()])
   if (route === '/wiki/graph') return loadKnowledgeGraph()
   if (route.startsWith('/wiki/exam/')) return Promise.all([loadWikiLayout(), loadWikiExam()])
+  if (route.startsWith('/wiki/formulas/')) return loadFormulaSheet()
   if (route.startsWith('/wiki/concept/')) return Promise.all([loadWikiLayout(), loadWikiConcept()])
   if (route.startsWith('/wiki/resource/')) return Promise.all([loadWikiLayout(), loadWikiResource()])
   if (route.startsWith('/wiki/question/')) return Promise.all([loadWikiLayout(), loadWikiQuestion()])
@@ -663,6 +670,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 <Route path="/search" element={<Suspense fallback={<WikiFallback />}><Search /></Suspense>} />
                 <Route path="/practice/history" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistory /></Suspense></ErrorBoundary>} />
                 <Route path="/practice/history/:id" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><QuizHistoryResult /></Suspense></ErrorBoundary>} />
+                <Route path="/practice/sprints" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprints /></Suspense></ErrorBoundary>} />
+                <Route path="/sprint" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><Sprint /></Suspense></ErrorBoundary>} />
                 <Route path="/papers" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><PastPapers /></Suspense></ErrorBoundary>} />
                 <Route path="/flashcards" element={<ErrorBoundary><Flashcards /></ErrorBoundary>} />
                 <Route path="/browse" element={<Navigate to="/search" replace />} />
@@ -709,7 +718,7 @@ export default function App({ initialSession }: { initialSession: Session | null
                     publishers and documents for approved accounts. */}
                 <Route path="/data-sources" element={<DataSourcesRoute />} />
                 <Route path="/data-sources/:id" element={<DataSourcesRoute />} />
-                {/* Workflows — a library, then one workflow's board. */}
+                {/* Workflows — a library, then one workflow's steps. */}
                 <Route path="/workflows" element={<WorkflowRoute />} />
                 <Route path="/workflows/:workflowId" element={<WorkflowRoute />} />
                 {/* Cowork was a mode of its own; its old addresses redirect. */}
@@ -743,6 +752,8 @@ export default function App({ initialSession }: { initialSession: Session | null
                 {/* Study Guides' knowledge graph (docs/knowledge-graph.md): its own
                     top row and panel, so no WikiLayout and its search bar. */}
                 <Route path="/wiki/graph" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><KnowledgeGraph /></Suspense></ErrorBoundary>} />
+                {/* An exam's formula sheet (docs/formula-sheet.md): its own top row and foot. */}
+                <Route path="/wiki/formulas/:slug" element={<ErrorBoundary><Suspense fallback={<WikiFallback />}><FormulaSheet /></Suspense></ErrorBoundary>} />
                 <Route path="/wiki/exam/:slug" element={
                   <Suspense fallback={<WikiFallback />}>
                     <WikiLayout><WikiExam /></WikiLayout>

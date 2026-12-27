@@ -13,14 +13,18 @@ wiki_link:
   - Concepts/Bias-Variance+Tradeoff
   - Concepts/Poisson+Regression
   - Concepts/Offset+Variable
+  - Concepts/Regression+Tree
+  - Concepts/Bagging
 points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:33e00949b014db2080644a4f842882178821b3d01e5b1216339f8a7611392fa9
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:7f45e5b8e67291c00cdbfe0cb0e752e7fe3fea9513740588ea8c7c41207c11dd
+  sources:
+    - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
+    - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q3.md
@@ -58,6 +62,16 @@ Use this RF model to predict the number of claims for the policyholder Participa
 
 ![Exhibit, as the CIA printed it](https://raw.githubusercontent.com/ActuarialNotes/Actuarial-Notes-Wiki/main/Media/Attachments/cia-acia-capstone-2025s-q3-1.png)
 
+Name: Participant1
+
+| | |
+|---|---|
+| Insured.sex: Male | Insured.age: 49 |
+| Marital: Married | Car.age: 3 |
+| Car.use: Private | Credit.score: 832 |
+| Region: Urban | Annual.miles.drive: 6,213 |
+| Duration: 350 | Years.noclaims: 15 |
+
 ### Explanation
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
@@ -68,17 +82,13 @@ In Regression Tree 2, Credit.score (of 832)>750, go left. Duration =350 which is
 
 Random Forecast prediction = (0.013 + 0.032)/2 = 0.0225, roughly 0.2
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The average, 0.0225, rounds to 0.02, not 0.2.
+
 ## Part b (5 points)
-
-Name: Participant1
-
-| | |
-|---|---|
-| Insured.sex: Male | Insured.age: 49 |
-| Marital: Married | Car.age: 3 |
-| Car.use: Private | Credit.score: 832 |
-| Region: Urban | Annual.miles.drive: 6,213 |
-| Duration: 350 | Years.noclaims: 15 |
 
 RF models typically improve in predictive performance as more trees are included. Describe how increasing the number of trees affects the model's variance and bias and the model's performance. Please use the textbox in Brightspace to provide your answer.
 
@@ -91,6 +101,12 @@ Variance: Random Random Forest reduces variance by averaging predictions from mu
 Bias: Averaging multiple trees' results. Single-tree bias can be offset; more diverse trees may lower overall bias.
 
 Performance: Reduced variance improves generalization; however, adding too many tress results in diminishing returns (performance won't keep improving forever).
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - Averaging doesn't offset bias. Each bootstrapped tree has the same expected prediction, so their average has the same bias as one tree. Adding trees lowers the variance only.
 
 ## Part c (6 points)
 

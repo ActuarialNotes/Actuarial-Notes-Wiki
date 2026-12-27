@@ -44,8 +44,7 @@ test('Today fits one phone screen down to Start, and Start runs the session as o
   await expect(start).toBeVisible({ timeout: 30_000 })
   // The acceptance test for the layout: Start is on the first screen.
   await expect(start).toBeInViewport({ ratio: 1 })
-  // The week is folded under Start, and unfolds in place.
-  await page.getByTestId('today-week-toggle').click()
+  // The week is always open, above Start.
   await expect(page.getByRole('group', { name: /^This week: \d+ days? studied, today not yet$/ })).toBeVisible()
   await expect(page.getByText('68', { exact: true })).toBeVisible()
 
@@ -292,10 +291,6 @@ test('a day in the week row takes the card, under its date, and Back to today re
   await page.goto('/dashboard')
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
   const card = page.getByTestId('today-session')
-  // The week is folded at the foot of the card; it unfolds on this week.
-  const toggle = page.getByTestId('today-week-toggle')
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  await toggle.click()
   // 2026-11-07 is a Saturday: tomorrow is in the week showing.
   await page.locator('[data-day="2026-11-08"]').click()
   await expect(card.getByRole('heading', { level: 1 })).toHaveText('Sun, Nov 8')

@@ -14,12 +14,16 @@ wiki_link:
   - Concepts/Longevity+Risk
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:4a66601aeec6094fabdd75739604d32136ab0b5af74ff502caaf40a16a1809bc
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f2ret-b
+  content_hash: sha256:5a11b434f43f452d53bdafaf3704c65797e0e7e6de00daff938bc3f2a4fda18c
+  sources:
+    - "CIA, FCIA Exam 2-RET, Fall 2025, question paper, pages 16, sha256:a03f13b82492e4bb51e4126e99ba130182af381fd33278f3d2db9bf14d40284d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/F2-2025-1-RET-EQ-EN-FR.pdf"
+    - "CIA, FCIA Exam 2-RET, Fall 2025, sample solutions, page 14, sha256:bff31fc9a18f41c92e34fb8a3b356ccbb685988ecd8802a37a196108b54b6433 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837772&fid=837774#member=EN/Fall%202025%20F2RET%20Exam%20Sample%20Solutions.pdf"
+    - "Justice Canada, Income Tax Regulations, sections 8506(1)(e.2) and 8506(13), sha256:ff82c110d48b1111c80d1db75b53c192892bcab9ccea4c22af90104f2342645f — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/C.R.C.,_c._945.xml"
+    - "IAS 19 as adopted in Regulation (EU) 2023/1803, sha256:277e50295f33dee5ca91bf71bb735764145f3d8c613f270ad02ac80d4c10d57c — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ret/cia-f2ret-2025f-q8.md
@@ -109,6 +113,13 @@ initial payment: \$12,802
 | Value of fund per survivor | \$203,296.86 |
 | Adjusted 2026 payment | \$13,593.72 |
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the return is 5% of the full \$20,000,000. The payments of \$1,280,204.83 were made at the start of 2025, so only the rest of the fund earned the return.
+> - The fund at the end of the year is (20,000,000 - 1,280,204.83) × 1.05 = \$19,655,784.93, or \$202,636.96 for each of the 97 survivors. The 2026 payment is 202,636.96 / 14.9552 = \$13,549.60.
+
 ## Part d (1 point)
 
 Outline and explain two mechanisms the sponsor may use to manage the investment risk of the VPLA structure. Please use the textbox in Brightspace to provide your answer.
@@ -146,3 +157,17 @@ Please use the textbox in Brightspace to provide your answers to the following q
 **(i)** Purchasing option to hedge a long position can be an option. Also shorting closely-related securities or purchasing assets that are negatively correlated.
 
 **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii)** Protection changes what the benefit is in law.
+
+- **Tax rules.** VPLA benefits must go up or down as the fund's return and the members' mortality differ from what was assumed. A payment that can't fall with poor returns doesn't fit that condition.
+- **No sponsor money in the fund.** Only transfers from members' accounts, or from another VPLA fund of the plan, can go into a VPLA fund. The sponsor can't simply top it up after a bad year.
+- **It may become a defined benefit.** A sponsor that promises a minimum payment takes back the investment risk. The regulator may treat the promise as a defined benefit, with its own valuations, minimum contributions and limits.
+- **Accounting.** A sponsor that must pay more if the fund falls short no longer has a defined contribution plan under IAS 19. It would report a liability.
+- **Disclosure.** Members must be told what is protected, who stands behind it, what it costs and when it ends. Calling the payment "guaranteed" would be misleading if the protection has limits.
+
+Protection bought from an insurer, or with options held inside the fund and paid for by it, is easier to defend, because the sponsor makes no promise. The sponsor should ask the pension regulator and the Canada Revenue Agency before it offers either one.
+
+Sources: [Income Tax Regulations](https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._945/), sections 8506(1)(e.2) and 8506(13); [IAS 19 Employee Benefits, as adopted in Regulation (EU) 2023/1803](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1803), paragraphs 28 to 30.

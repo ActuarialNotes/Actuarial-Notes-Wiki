@@ -172,6 +172,7 @@ export function addressFocus(pageId: string, exams: readonly ExamPage[]): string
 const EXAM_FILTER_PARAMS: Record<string, readonly string[]> = {
   '/practice/quiz': ['topic'],
   '/papers': ['topic'],
+  '/practice/sprints': ['topic'],
   '/practice/history': ['exams'],
   '/wiki/resources': ['exam', 'vintage'],
   '/store': ['exam', 'region', 'society'],

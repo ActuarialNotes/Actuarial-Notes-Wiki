@@ -44,9 +44,13 @@ import {
   picksFromHash,
   picksFromStore,
   picksToSelections,
+  readerRows,
   scalarSources,
   selectionsToFactors,
   selectionsToPicks,
+  TRIANGLE_METHODS,
+  TRIANGLE_TOOL,
+  triangleRows,
   type ColumnSource,
   type Pick,
   type Selection,
@@ -87,10 +91,53 @@ function writeStore(key: string, value: string | null) {
   }
 }
 
-/** The draft a tool keeps on this device, for a hand-off to lay one column over. */
+/** The rows a triangle last brought to a method, kept so the next triangle isn't taken for the reader's own typing. */
+const ARRIVED_STORE = 'actuarial_tool_arrived:'
+
+function arrivedRows(toolId: string): Record<string, unknown>[] | null {
+  try {
+    const rows: unknown = JSON.parse(readStore(`${ARRIVED_STORE}${toolId}`) ?? 'null')
+    return Array.isArray(rows) ? (rows as Record<string, unknown>[]) : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The draft a tool keeps on this device, for a hand-off to lay one column over.
+ * A method's rows are kept only when the reader typed them: the example's, and
+ * the rows an earlier triangle brought, are not theirs, and are left out so the
+ * hand-off starts again from the triangle or the example.
+ */
 function receiverDraft(toolId: string): Partial<ToolInput> | undefined {
   const spec = toolById(toolId)
-  return spec ? (draftFromStore(spec, readStore(`${DRAFT_STORE}${toolId}`)) ?? undefined) as Partial<ToolInput> | undefined : undefined
+  const draft = spec ? (draftFromStore(spec, readStore(`${DRAFT_STORE}${toolId}`)) ?? undefined) as Partial<ToolInput> | undefined : undefined
+  if (!spec || !draft || !TRIANGLE_METHODS.includes(toolId) || readerRows(spec, draft.rows, arrivedRows(toolId))) return draft
+  const rest = { ...draft }
+  delete rest.rows
+  return rest
+}
+
+const DEVELOPMENT_TOOL = 'reserving.development_to_ultimate'
+
+/**
+ * The triangle behind Development to Ultimate's factors, as rows for the
+ * method they are being sent to (docs/workflows-redesign.md, Phase 0.1): the
+ * session's last run of Age-to-Age Factors, run again through the engine, when
+ * the factors' ages are that triangle's. Null when there is none.
+ */
+function triangleRowsFor(method: ToolSpec, factors: unknown): ToolInput['rows'] | null {
+  const input = lastRun(TRIANGLE_TOOL)
+  const tool = toolById(TRIANGLE_TOOL)
+  if (!input || !tool || !Array.isArray(factors)) return null
+  try {
+    const result = runTool(tool, input)
+    const ages = (result.values.ages as number[]).map(Number)
+    const same = ages.length === factors.length && factors.every((f, k) => Number((f as { age?: unknown })?.age) === ages[k])
+    return same ? triangleRows(method, result) : null
+  } catch {
+    return null
+  }
 }
 
 /** A tool another value can be taken from, opening in the source sheet. */
@@ -358,14 +405,36 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
   /** What a hand-off would carry from the current result, or null while there is no good one. */
   const buildFor = (next: ToolHandoff): Partial<ToolInput> | null => {
     if (!result || stale) return null
-    return picked && next.tool === 'reserving.development_to_ultimate'
-      ? selectionsToFactors(result.values.ages as number[], result.values.averages as (number | null)[], selections)
-      : next.build(result.input, result, receiverDraft(next.tool))
+    if (picked && next.tool === DEVELOPMENT_TOOL) {
+      return selectionsToFactors(result.values.ages as number[], result.values.averages as (number | null)[], selections)
+    }
+    return next.build(result.input, result, intoFor(next).into)
+  }
+  /**
+   * What a hand-off lays its column over. Development to Ultimate holds only
+   * factors, so while they are still the ones Age-to-Age Factors sent, a method
+   * with no rows the reader typed starts from that triangle's origins and
+   * latest values (`seeded`), not from its four example rows.
+   */
+  const intoFor = (next: ToolHandoff): { into: Partial<ToolInput> | undefined; seeded: ToolInput['rows'] | null } => {
+    const into = receiverDraft(next.tool)
+    const method = toolById(next.tool)
+    if (spec.id !== DEVELOPMENT_TOOL || !method || !TRIANGLE_METHODS.includes(next.tool) || into?.rows !== undefined) return { into, seeded: null }
+    const link = origins.factors
+    if (link?.tool !== TRIANGLE_TOOL || !originHolds(link, draft.factors)) return { into, seeded: null }
+    const seeded = triangleRowsFor(method, result?.input.factors)
+    return seeded ? { into: { ...(into ?? {}), rows: seeded }, seeded } : { into, seeded: null }
   }
   /** Open the next tool with what this one gives it, naming this one as the sender so the values arrive linked. */
   const sendTo = (n: Neighbour) => {
     const built = buildFor(n.handoff)
-    if (built) navigate(handoffPath(runPath(toolSlug(n.tool), built, n.tool.area), slug))
+    if (!built) return
+    // The rows a triangle brought are remembered as such, so the next triangle replaces them.
+    if (TRIANGLE_METHODS.includes(n.tool.id)) {
+      const { seeded } = intoFor(n.handoff)
+      writeStore(`${ARRIVED_STORE}${n.tool.id}`, seeded ? JSON.stringify(seeded) : null)
+    }
+    navigate(handoffPath(runPath(toolSlug(n.tool), built, n.tool.area), slug))
   }
   const neighbours = useMemo(() => (embedded ? { before: [], after: [] } : { before: takesFrom(spec.id), after: givesTo(spec) }), [embedded, spec])
   // Once a link has been made, Takes from names only the tool it came from.

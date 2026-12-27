@@ -13,12 +13,15 @@ wiki_link:
   - Concepts/Inflation
 points: 25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:b2370987afaa56cf8a80a1e9fc58bcaa453e81f796cc56018c24debd9b47e0dd
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:eff33cfa2ca0bc5c40158240882c530be9142ffe876dad69b1962a2fe63a3add
+  sources:
+    - "CIA, ACIA Capstone Exam, May 2025, common part, sha256:23e10207e0a7e6ae7734e1c0566a8b87df13073d54ad21f92dccd82baee5a176 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=623655&fid=623656"
+    - "CIA, ACIA Capstone Exam, May 2025, sample solutions (zip of a PDF and three workbooks), sha256:6e3770d92ce6103278044e4f75a8f2d1479bfd80bcfe539140f2290b41f81c4a — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622"
+    - "CIA, sample solutions workbook, sha256:92eb3538eb30b2073ee2e51a32e1ea767f8243fb4a932b35b71d82276a78fbfa — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=638620&fid=638622#member=Common%20Question%20Sample%20Solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-acia-capstone/cia-acia-capstone-2025s-q1.md
@@ -472,6 +475,10 @@ b) · Present value of DB when survival function >= 80% · \$29,435.64
 | 59 | 99 | 0.0852154656 | 0.0223647145 | 367,145 | 0.05353552375 | 439.5854421 | 19655.31204 | FALSE | 0.05621229993 | 0.004790157311 | \$1,366.63 | 277.6700492 | \$1,498.69 |
 | 60 | 100 | 0.0628507511 | 0.0628507511 | 378,160 | 0.05098621309 | 1211.820627 | 19280.92514 | FALSE | 0.05353552375 | 0.003364747878 | \$1,366.63 | 286.0001507 | \$1,498.69 |
 
+> [!note] An unused figure
+>
+> *Added by Actuarial Notes.* The assumptions tab also lists a \$2,000 settlement expense. The question's list of expenses doesn't include it, and this answer leaves it out.
+
 ## Part e (7 points)
 
 XYZ Insurance is concerned about the impact of inflation. You are asked to conduct a sensitivity analysis by adjusting the assumptions:
@@ -525,7 +532,7 @@ b) · Present value of DB when survival function >= 80% · \$45,811.15
 | 15 | 55 | 0.9849792507 | 0.001962988026 | 100,000 | 0.458111522 | 89.92674324 | 45811.1522 | TRUE | 0.4810170981 | 0.4737918608 | \$2,445.44 | 98.99657997 | \$2,617.46 |
 | 16 | 56 | 0.9830162626 | 0.002174900934 | 105,000 | 0.4362966876 | 99.63471773 | 45811.1522 | TRUE | 0.458111522 | 0.4503310762 | \$2,445.44 | 103.946409 | \$2,617.46 |
 | 17 | 57 | 0.9808413617 | 0.002412182989 | 110,250 | 0.4155206549 | 110.504882 | 45811.1522 | TRUE | 0.4362966876 | 0.4279378372 | \$2,445.44 | 109.1437294 | \$2,617.46 |
-| 18 | 58 | 0.9784291787 | 0.002677552312 | 115,762 | 0.395733957 | 122.6617565 | 45811.1522 | TRUE | 0.4155206549 | 0.4065575331 | \$2,445.44 | 114.6009159 | \$2,617.46 |
+| 18 | 58 | 0.9784291787 | 0.002677552312 | 115,763 | 0.395733957 | 122.6617565 | 45811.1522 | TRUE | 0.4155206549 | 0.4065575331 | \$2,445.44 | 114.6009159 | \$2,617.46 |
 | 19 | 59 | 0.9757516264 | 0.002974331055 | 121,551 | 0.3768894829 | 136.2575326 | 45811.1522 | TRUE | 0.395733957 | 0.3861380522 | \$2,445.44 | 120.3309617 | \$2,617.46 |
 | 20 | 60 | 0.9727772953 | 0.003305942038 | 127,628 | 0.3589423646 | 151.4490139 | 45811.1522 | TRUE | 0.3768894829 | 0.3666295318 | \$2,445.44 | 126.3475098 | \$2,617.46 |
 | 21 | 61 | 0.9694713533 | 0.003676009425 | 134,010 | 0.3418498711 | 168.4022273 | 45811.1522 | TRUE | 0.3589423646 | 0.34798434 | \$2,445.44 | 132.6648853 | \$2,617.46 |
@@ -600,3 +607,10 @@ I would be happy to run more scenarios for you or to further discuss our assumpt
 Best regards,
 
 [Participant]
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The gross premium at 3% inflation is \$1,498.69, as calculated in (d), not \$1,468.69.
+> - The question asks how much of the premium increase comes from each source. The 79% and 30% are how fast each piece grew. The gross premium rises by \$1,118.77: \$1,078.82 of it (96.4%) comes from the death benefit, through the net premium, and \$39.96 (3.6%) from the expense loading.

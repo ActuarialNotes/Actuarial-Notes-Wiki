@@ -2,12 +2,15 @@
 aliases:
   - Optional Employee Contribution
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:b4fa49f341333cda55e9934458dd1a18a62d292135fcb5ee1188e63674ab3ff5
-  sources: []
+  sources:
+    - "Ontario, Pension Benefits Act, R.S.O. 1990, c. P.8, s. 39, sha256:3b3548ced9b61ec75d64cc5ceb06fb549189c36bcc3e4725152ca19b43ca8939 — https://www.ontario.ca/laws/statute/90p08"
+    - "Pension Benefits Standards Act, 1985 (Canada), s. 21, sha256:9b8d004e0fb8deaf19c6b7e8a5682ff4541ead409dc9ecde82ea1c65a85627c6 — https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-7.01.xml"
+    - "U.S. Code, 26 U.S.C. §414, (v), sha256:0e21d4648577c707735067138f69569b0c3f6b2c567f835124a3bb7200f58acc — https://www.law.cornell.edu/uscode/text/26/414"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Employee Contribution.md

@@ -37,8 +37,10 @@ import { create } from 'zustand'
  */
 
 export interface PdfReaderDoc {
-  /** The publisher's URL for the PDF — what `lib/examPdf.ts` proxies. */
+  /** The publisher's URL for the PDF — what `lib/examPdf.ts` proxies — or a `blob:` URL for one the app made. */
   url: string
+  /** What a PDF the app made is saved as; a publisher's file keeps its own name. */
+  fileName?: string
   /** What the document is, e.g. "Examiner's Report". */
   title: string
   /** Which paper it belongs to, e.g. "Exam 5 · Spring 2019". */

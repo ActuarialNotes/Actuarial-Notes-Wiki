@@ -1,6 +1,6 @@
 // Learn's exam page (docs/redesign-spec.md §7.1): the header (subject and
-// format, the syllabus bar, the official syllabus and the dates), each
-// learning objective as a card, and the rows at the foot.
+// format, the syllabus bar, the official syllabus and the dates), the row
+// about the exam, each learning objective as a card, and the rows at the foot.
 //
 // What it draws is `lib/examPage.ts`: the page's own markdown, read. The
 // figures are `lib/syllabusObjectives.ts`, the ones Today's Syllabus panel
@@ -43,14 +43,16 @@ import CreditWays from '@/components/credits/CreditWays'
 import { hasCreditWays } from '@/lib/examCreditClaims'
 import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
-import { examFootNotes, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
+import { examNoteRows, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
+import { FORMULA_SHEET_ROUTE } from '@/lib/formulaSheet'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { quizScreenPath } from '@/lib/practiceHome'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import questionCounts from 'virtual:question-counts'
+import formulaCounts from 'virtual:formula-counts'
 import { formatExamLength, formatExamUnits } from '@/lib/quizBankInfo'
 import { paceForExam } from '@/lib/quizTiming'
 import { computeExamReadiness } from '@/lib/readiness'
@@ -95,7 +97,7 @@ function saveOpenObjective(file: string, index: number | null) {
   } catch { /* private window */ }
 }
 
-/** A row at the foot of the page: a label that unfolds what it names, in place. */
+/** A row above the objectives or at the foot of the page: a label that unfolds what it names, in place. */
 function FootRow({
   label,
   aside,
@@ -195,6 +197,9 @@ function WikiExamPage() {
   }, [examFileName])
 
   const page = useMemo(() => (content ? parseExamPage(content) : null), [content])
+
+  // The Formula sheet row, and no row for an exam with no formulas.
+  const formulas = formulaCounts[examFileName] ?? 0
 
   // The page's own `# ` heading, with the examining-body suffix the vault
   // filenames carry stripped off — "Exam MAS-I", never "Exam MAS-I (CAS)".
@@ -574,7 +579,7 @@ function WikiExamPage() {
   const [openRow, setOpenRow] = useState<string | null>(null)
   useEffect(() => { setOpenRow(resourceParam ? 'Readings' : null) }, [examFileName, resourceParam])
   const toggleRow = (label: string) => setOpenRow(prev => (prev === label ? null : label))
-  const notes = useMemo(() => (page ? examFootNotes(page) : []), [page])
+  const notes = useMemo(() => (page ? examNoteRows(page) : { about: null, foot: [] }), [page])
   const verification = useMemo(() => (content ? parseVerification(content) : null), [content])
   const [showFactCheck, setShowFactCheck] = useState(false)
   const shelfRef = useRef<HTMLDivElement>(null)
@@ -641,6 +646,15 @@ function WikiExamPage() {
             </div>
           </header>
 
+          {/* What the exam is, before what is on it. */}
+          {notes.about && (
+            <div className={cn('mx-1 mt-6 border-b border-border', dimmed)} data-testid="exam-about">
+              <FootRow label={notes.about.title} open={openRow === notes.about.title} onToggle={() => toggleRow(notes.about!.title)}>
+                <WikiArticle markdown={notes.about.markdown} onWikiLink={onWikiLink} className="text-foreground" />
+              </FootRow>
+            </div>
+          )}
+
           <div className="-mx-1 mt-[26px] flex flex-col gap-2.5 sm:mx-0">
             {page.objectives.map((objective, i) => (
               <div key={`${objective.name}-${i}`} className="contents">
@@ -690,7 +704,14 @@ function WikiExamPage() {
                 </div>
               </FootRow>
             )}
-            {notes.map(note => (
+            {formulas > 0 && (
+              <Link to={`${FORMULA_SHEET_ROUTE}/${slug}`} className={FOOT_LINK} data-testid="exam-formula-sheet">
+                <span className="min-w-0 flex-1">Formula sheet</span>
+                <span className="font-bold tabular-nums">{formulas}</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+            )}
+            {notes.foot.map(note => (
               <FootRow key={note.title} label={note.title} open={openRow === note.title} onToggle={() => toggleRow(note.title)}>
                 <WikiArticle markdown={note.markdown} onWikiLink={onWikiLink} className="text-foreground" />
               </FootRow>

@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import bank from 'virtual:assumption-bank'
 import { ASSUMPTION_KINDS } from './assumptionBank'
+import { toBankFigures } from './bankFigures'
 import { bankFigure, bankFigures, decodeRunInput, runTool, toolById } from '@/lib/tools'
-import { figureUses, kindsIn, shelfRows, takesFigure, toBankFigures, toolsTakingFigures } from './toolBank'
+import { figureUses, kindsIn, shelfRows, takesFigure, toolsTakingFigures } from './toolBank'
 
 describe('the bank, installed into the engine', () => {
   it('installs every figure of every set, and no fact or blank', () => {

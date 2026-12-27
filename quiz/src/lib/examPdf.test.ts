@@ -298,3 +298,9 @@ describe('opensInReader', () => {
     expect(opensInReader(PAPER, plain, true)).toBe(false)
   })
 })
+
+it('reads and saves a PDF the app made without the proxy', () => {
+  const url = 'blob:https://quiz.actuarialnotes.com/1f2e'
+  expect(pdfProxyUrl(url)).toBe(url)
+  expect(pdfDownloadUrl(url)).toBe(url)
+})

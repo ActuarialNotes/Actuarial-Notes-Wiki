@@ -339,7 +339,12 @@ export function NavProgressBar({
       {preview !== null && (
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full border-[1.5px] border-foreground bg-ground px-2 py-0.5 text-[13px] font-semibold tabular-nums text-foreground"
+          className={cn(
+            'pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full border-[1.5px] border-foreground bg-ground text-[13px] font-semibold tabular-nums text-foreground',
+            // Two lines make a taller pill with rounder ends, which need more
+            // room or they crowd the chapter's name.
+            previewChapter?.label ? 'px-5 py-2' : 'px-3 py-1',
+          )}
           // Clamped away from both edges so the bubble can't hang off the panel
           // at either end of the drag.
           style={{ left: `clamp(2rem, ${navProgressPercent(preview, total)}%, calc(100% - 2rem))` }}

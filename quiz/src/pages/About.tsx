@@ -5,14 +5,14 @@
 // lib/mastery.ts, Fact Check against docs/verification.md, the question bank
 // against docs/pdf-question-pipeline.md, the fact-check agent against
 // docs/validation-agent.md). No list of exams or counts is typed
-// here: they go stale (docs/writing-style.md, rule 2). The fact-check table's
+// here: they go stale (docs/writing-style.md). The fact-check table's
 // numbers are counted off the vault at build time (`virtual:fact-check-coverage`).
 
 import { useLayoutEffect, type ReactElement, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { usePageLabel } from '@/hooks/useBack'
 import { ABOUT_SECTIONS, LEVELS_ANCHOR, aboutPath, aboutSection, nextAboutSection, type AboutSectionId } from '@/lib/about'
-import { DECAY_DAYS_LEVEL1, DECAY_DAYS_LEVEL2, DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
+import { DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
 import { Row, YouScreen } from '@/components/you/rows'
@@ -89,9 +89,8 @@ function HowItWorks() {
           down one.
         </P>
         <P>
-          You lose levels with time too. If you go {DECAY_DAYS_LEVEL3} days without a right answer on
-          a Level 3 concept, you drop to Level 2. After {DECAY_DAYS_LEVEL2} more days you drop to
-          Level 1, and after {DECAY_DAYS_LEVEL1} more the concept is Forgotten.
+          Levels fade if you don’t practice. A Level 3 concept drops to Level 2
+          after {DECAY_DAYS_LEVEL3} days without a right answer, and it drops faster from there.
         </P>
         <P>
           The Syllabus figure on Today adds up your levels across the syllabus, weighted the
@@ -207,8 +206,8 @@ function HowItsChecked() {
     <>
       <P>
         Open Fact Check on any page or question to see whether it has been checked. “Fact checked”
-        means it was checked against a source you can look up: the official exam material first,
-        then the syllabus reading.
+        means we compared the page with the official exam material or the syllabus reading. You can
+        look up the source yourself.
       </P>
       <FactCheckTable />
       <P>
@@ -227,8 +226,8 @@ function HowItsChecked() {
         and checked.
       </P>
       <P>
-        An exam marked In Development isn’t ready to study from. You can read its syllabus, but many
-        of its pages and questions are missing or haven’t been checked.
+        We’re still writing the material for exams marked In Development. You can read the
+        syllabus, but don’t rely on the rest yet.
       </P>
     </>
   )

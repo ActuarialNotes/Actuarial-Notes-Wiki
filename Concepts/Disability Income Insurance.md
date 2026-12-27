@@ -2,12 +2,17 @@
 aliases:
   - Disability Income
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:52473d435e58497e110a4db40a22185e78c17268ab708eb9c12c56b88e564bec
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f2gb
+  content_hash: sha256:88e523855edabdaca58e151b177776286a18c842a5f49d5da18062d3b1dad767
+  sources:
+    - "CIA, educational note 226088, Valuation of Group Life and Health Policy Liabilities, sections 3, 4.6 and 8.1, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
+    - "SOA and LIMRA, Group Long-Term Disability Incidence Study, 2015-2022, section 2.1, sha256:ebc42260ca0870e99da7261a5bdf6e558d0ced2165a7bd0a87634219e519c7f9 — https://www.limra.com/siteassets/research/dashboards/2015-2022-group-long-term-disability-incidence-study-report.pdf"
+    - "CIA, group long-term disability termination study, 2009-2015 (219012e), sha256:e273f3a86b3f0dd14059d0af138eb02451c4d11543516c8840db8f5dfcd2e0f0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35487&fid=15359"
+    - "Human Resources Director, report on the RBC Insurance Group LTD Forecast, 16 January 2017, sha256:ea7700405841325b2f2ba7768bb8ac8cebdaab1ab14e37fef0286f48761ceb73 — https://www.hcamag.com/ca/news/general/long-term-disability-linked-to-gdp/155035"
+    - "Maestas, Mullen and Strand, Disability Insurance and the Great Recession (2015), section III, sha256:a2f905a42c22263daa22516603d6009bddc8ecdc0225c815bec3ad447b2c76a4 — https://pmc.ncbi.nlm.nih.gov/articles/PMC4545664"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Disability Income Insurance.md
@@ -56,7 +61,7 @@ Disability income is priced and reserved with a [[Multiple State Model|healthy-d
 - ${}_tp^{\,d}_{[x]}$ is the probability that a claim beginning at age $x$ is still open $t$ periods later.
 - $n$ is the number of payments in the benefit period.
 
-Incidence rises with age and varies by occupation, sex, salary and the economy, and claims rise when unemployment rises. Termination by recovery or death is fastest in the first months of a claim and slows with duration, so a claim that has lasted two years is expected to last much longer than a new one.
+Incidence rises with age and varies by occupation, sex and salary. Claims also change with the economy, but studies disagree on the direction ([[Disability Incidence#What moves incidence|what moves incidence]]). Termination by recovery or death is fastest in the first months of a claim and slows with duration, so a claim that has lasted two years is expected to last much longer than a new one.
 
 > [!example]- What is the expected claim cost per life per year of this LTD benefit? {Example}
 > An LTD benefit of $\$36{,}000$ a year is paid at the start of each year while the claimant is disabled, for at most four payments after the elimination period. The probabilities that a new claim is still open after one, two and three years are 0.65, 0.55 and 0.50. The incidence rate is 0.004 a year, and $i = 4\%$.

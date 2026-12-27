@@ -449,6 +449,15 @@ export function askableSession(session: StoredSession, askable: (name: string) =
   return { ...session, learn, review }
 }
 
+/**
+ * Every miss in the session is a question this exam's quiz can ask. One that
+ * isn't came from another exam's session: it would read as already fixed, and
+ * Start would leave it out.
+ */
+export function missesInBank(session: StoredSession, bankIds: ReadonlySet<string>): boolean {
+  return session.fix.every(id => bankIds.has(id))
+}
+
 export function sessionFromStored(raw: unknown): StoredSession | null {
   if (!raw || typeof raw !== 'object') return null
   const v = raw as Partial<StoredSession>

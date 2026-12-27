@@ -15,12 +15,14 @@ wiki_link:
   - Concepts/Annuity+Buy-In
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:d0dd7a46bb319197337d0ece560fbd021f56700b46c9313500960c37757f2d40
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk3
+  content_hash: sha256:f92c7d6b1a6b56fbccb8125db8822d40af2b85b1f0cbc31e190f32648f0f65a2
+  sources:
+    - "CIA, April 2025 F3RET exam, sample solutions and workbook (zip), sha256:694e6fc1ebae4ad9914b58ae9a7563b59a6298d5924bd04fe4e452aa3567d43d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816706&fid=816707"
+    - "CAPSA, Guideline No. 10, Guideline for Risk Management for Plan Administrators (9 September 2024), Appendix C, sha256:21c72e83309f509d67aaea541378d7db5147d75f6354050615ad5a97f4a94b7a — https://www.capsa-acor.org/Documents/View/2101"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ret/cia-f3ret-2025s-q2.md
@@ -51,6 +53,12 @@ See below for eahc scenario
 - ID 2: Client should enter a long position into a put option if they believe that the index will decrease. This will hedge agaisnt the shortfall risk
 - ID 3: Client should enter a long position into an inflation swap where he pays the fixed rate and receives the variable rate. If inflation increases, liabilities increase and swap value increases as well
 - ID 4: Client should enter a long position into a futures contract. This will allow the fund to lock in the price of the exchane rate in advance.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In ID 4, a long futures contract is right only for a fund that will have to buy the foreign currency, for example to pay benefits in it. A fund that holds foreign assets loses when the foreign currency falls, so it locks in the exchange rate by selling futures (a short position). The question doesn't say which way the fund is exposed.
 
 ## Part b (2 points)
 
@@ -178,6 +186,12 @@ Assess how (whether) the pension fund is exposed to each of the above risks. Ple
 
 4. Yes, exposed to a fall in the exchange rate and consequently a loss in the value of the bond
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In 2, the direction is wrong for the value of the bond, which falls when interest rates rise. Rates that are lower than expected raise its price. On the bond itself, the fund then loses only some of the interest it earns by reinvesting the coupons. Lower rates also raise the value of the pensions it owes, so they can hurt the plan while the bond gains.
+
 > [!quote]- Original answer (French)
 >
 > 1. Oui, car des obligations entrainent ce type de risque
@@ -225,7 +239,7 @@ Perform the following tasks:
 
 *English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
 
-It is strange that the VaR 90% is higher than the other two
+**(i)** It is strange that the VaR 90% is higher than the other two
 
 | Scenario 1 | Loss | Portfolio value |
 |---|---|---|
@@ -253,7 +267,13 @@ The loss is greater with this stress scenario than the VaR99%, so it is more pru
 
 **(ii)**
 
-The most conservative approach is the one with the -20 % shock to U.S. stocks and a -15 % shock for Japanese stocks. This approach is the most conservative, because it calls for the highest capital requirement, that is 0,48 billion. I recommend this capital and this scenario. In addition, this scenario is fairly likely, especially lately with the economic shocks since 2025.
+The most conservative approach is the one with the -20 % shock to U.S. stocks and a -15 % shock for Japanese stocks. This approach is the most conservative, because it calls for the highest capital requirement, that is 0.48 billion. I recommend this capital and this scenario. In addition, this scenario is fairly likely, especially lately with the economic shocks since 2025.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - This is about the question and not the answer. A 90% value at risk can't be more than the 95% or 99% value at risk of the same portfolio, so the 0.990 billion is probably a misprint for 0.099 billion. The recommended scenario doesn't change, because its loss of 0.48 billion is well above the other two values.
 
 > [!quote]- Original answer (French)
 >

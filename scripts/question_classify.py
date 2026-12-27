@@ -106,6 +106,7 @@ EXAM_PAGE_BY_BANK = {
     "exam-f3pc": "Exam F3PC (CIA).md",
     "exam-f1fie": "Exam F1FIE (CIA).md",
     "exam-f2fie": "Exam F2FIE (CIA).md",
+    "exam-f3fie": "Exam F3FIE (CIA).md",
     "exam-f1gb": "Exam F1GB (CIA).md",
     "exam-f2gb": "Exam F2GB (CIA).md",
     "exam-f3gb": "Exam F3GB (CIA).md",

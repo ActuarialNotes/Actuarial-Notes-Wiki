@@ -39,6 +39,7 @@ class Word:
     bold: bool = False
     math: bool = False   # carries a character only an equation editor sets
     spaced: bool = False  # a printed space stands before it, however tight
+    tex: bool = False    # set in a mathematics font, and read back as TeX (`tex=True` only)
 
 
 @dataclass
@@ -87,6 +88,8 @@ MATH_FONT = re.compile(r"CambriaMath|Cambria Math|MT-?Extra|Euclid(Math|Ext|Symb
 SYMBOL_FONT = re.compile(r"^(?:[A-Z]{6}\+)?Symbol", re.I)
 # Symbol-font characters that sit happily on a line of text.
 PLAIN_SYMBOLS = set("ℓ×÷±≤≥≠≈=+−-–<>%°′→←·•αβγδεζηθικλμµνξοπρσςτυφϕχψωΓΔΘΛΞΠΣΦΨΩ()[]{},.:;/|∞∈ ")
+# The Greek letters of the Symbol font, where a PDF gives them private codes.
+SYMBOL_GREEK = {chr(0xF061 + i): g for i, g in enumerate("αβχδεφγηιϕκλμνοπθρστυϖωξψζ")}
 TALL = set("∑∏∫√∂⎛⎜⎝⎞⎟⎠⎡⎢⎣⎤⎥⎦⎧⎨⎩⎫⎬⎭⎪\u239b\u239c\u239d")
 PUA = re.compile(r"[\ue000-\uf8ff]")
 MATH_ALNUM = re.compile(r"[\U0001d400-\U0001d7ff\u210e]")
@@ -117,8 +120,10 @@ def is_math_char(ch: str, font: str) -> bool:
 # ── rows ────────────────────────────────────────────────────────────────────
 
 
-def page_words(page) -> list[Word]:
-    """Every word with its place, its style and its baseline."""
+def page_words(page, tex: bool = False) -> list[Word]:
+    """Every word with its place, its style and its baseline. With `tex`, words set
+    in Cambria Math are kept apart from the prose they stand in, and the second copy
+    of each character that Word's PDFs give such a font (no width) is dropped."""
     out: list[Word] = []
     for b in page.get_text("rawdict")["blocks"]:
         for line in b.get("lines", []):
@@ -130,8 +135,11 @@ def page_words(page) -> list[Word]:
                 font, size, flags = s["font"], s["size"], s["flags"]
                 italic = bool(flags & 2) or "italic" in font.lower() or "oblique" in font.lower()
                 bold = bool(flags & 16) or "bold" in font.lower()
+                maths = tex and bool(MATH_FONT.search(font))
                 for c in s["chars"]:
                     ch = clean(c["c"])
+                    if tex and "Symbol" in font:
+                        ch = SYMBOL_GREEK.get(ch, ch)
                     if ch == "\uf06c" and "Extra" in font:
                         ch = "ℓ"  # the equation editor's script l
                     if not ch or ch.isspace():
@@ -140,14 +148,16 @@ def page_words(page) -> list[Word]:
                         continue
                     x0, y0, x1, y1 = c["bbox"]
                     base = c["origin"][1]
+                    if maths and out and x1 - x0 < 0.05 and out[-1].text.endswith(ch):
+                        continue
                     same = (cur is not None and abs(cur.base - base) < 1 and abs(cur.size - size) < 0.6
-                            and x0 - cur.x1 < 0.22 * size and x0 >= cur.x0 - 1)
+                            and x0 - cur.x1 < 0.22 * size and x0 >= cur.x0 - 1 and cur.tex == maths)
                     if same:
                         cur.text += ch
                         cur.x1 = max(cur.x1, x1)
                         cur.y0, cur.y1 = min(cur.y0, y0), max(cur.y1, y1)
                     else:
-                        cur = Word(ch, x0, y0, x1, y1, base, size, italic, bold, spaced=spaced)
+                        cur = Word(ch, x0, y0, x1, y1, base, size, italic, bold, spaced=spaced, tex=maths)
                         spaced = False
                         out.append(cur)
                     if is_math_char(ch, font):
@@ -269,6 +279,76 @@ def _math(base: str, scripts: list[tuple[str, str]]) -> str:
     return f"${out}$"
 
 
+TEX_SIGNS = {"∈": r"\in ", "ℝ": r"\mathbb{R}", "≤": r"\leq ", "≥": r"\geq ", "≠": r"\neq ", "≈": r"\approx ",
+             "∶": ":", "×": r"\times ", "÷": r"\div ", "±": r"\pm ", "−": "-", "–": "-", "∞": r"\infty ", "%": r"\%",
+             "→": r"\to ", "·": r"\cdot ", "ℓ": r"\ell ", "{": r"\{", "}": r"\}", "|": r"\mid ", "_": r"\_", "&": r"\&", "#": r"\#",
+             **{g: "\\" + n + " " for g, n in zip("αβγδεϵζηθικλμνξπρστυφϕχψωΓΔΘΛΞΠΣΦΨΩ", (
+                 "alpha beta gamma delta epsilon epsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma tau upsilon "
+                 "varphi phi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega").split())}}
+
+
+def tex_text(text: str) -> str | None:
+    """A word set in a mathematics font, as TeX: an italic letter is a variable, an
+    upright word a name. None when it holds a
+    character this can't place, whose line stays a picture."""
+    out = ""
+    for run in re.findall(r"(?:[\U0001d434-\U0001d467\u210e])+|[A-Za-z]+|.", text):
+        flat = unicodedata.normalize("NFKC", run)
+        if MATH_ALNUM.match(run) and flat.isascii() and flat.isalpha():
+            if len(flat) > 2:   # an italic word: Word's PDFs often name every letter of it alike
+                return None
+            out += flat
+        elif run.isascii() and run.isalpha():
+            out += r"\mathrm{%s}" % run
+        elif flat in TEX_SIGNS or run in TEX_SIGNS:
+            out += TEX_SIGNS.get(run) or TEX_SIGNS[flat]
+        elif run.isascii() and run not in "$\\~^":
+            out += run
+        else:
+            return None
+    return out
+
+
+def tex_run(words: list[Word], script: dict[int, str]) -> str | None:
+    """A run of words in a mathematics font as one `$…$`, its raised and lowered
+    characters scripts, or, over one another after a sign, a fraction."""
+    out = ""
+    i = 0
+    while i < len(words):
+        w = words[i]
+        piece = tex_text(w.text)
+        if piece is None:
+            return None
+        up, down, j = [], [], i + 1
+        if id(w) in script:
+            return None
+        while j < len(words) and id(words[j]) in script:
+            (up if script[id(words[j])] == "sup" else down).append(words[j])
+            j += 1
+        sup, sub = ("".join(tex_text(v.text) or "\0" for v in vs).strip() for vs in (up, down))
+        if "\0" in sup + sub:
+            return None
+        out += (" " if out and i and w.spaced else "") + piece
+        if sup and sub and not re.search(r"[\w)\]}]\s*$", piece):
+            out += r"\frac{%s}{%s}" % (sup, sub)
+        elif (sup or sub) and not piece.strip()[-1:].isalnum() and piece.strip()[-1:] not in ")]}":
+            return None
+        else:
+            if sup or sub:
+                out = out.rstrip() + (f"_{{{sub}}}" if sub else "") + (f"^{{{sup}}}" if sup else "")
+        i = j
+    out = re.sub(r"(?<=\d),(?=\d{3})", "{,}", out)
+    return f"${re.sub(r' {2,}', ' ', out).strip()}$"
+
+
+def settable(r: Row) -> bool:
+    """Whether a line's mathematics can be written as TeX: it lies on one line, and
+    every run of it reads back."""
+    if r.broken or any(w.math and not w.tex for w in r.words):
+        return False
+    return "\0" not in words_md(r.words, r.script)
+
+
 def words_md(words: list[Word], script: dict[int, str]) -> str:
     """A run of words as markdown: spaces from the gaps, scripts as TeX."""
     out = ""
@@ -278,6 +358,16 @@ def words_md(words: list[Word], script: dict[int, str]) -> str:
         w = words[i]
         scripts: list[tuple[str, str]] = []
         j = i + 1
+        if w.tex and not w.text.startswith("$"):
+            while j < len(words) and (words[j].tex or id(words[j]) in script) and not words[j].text.startswith("$"):
+                j += 1
+            gap = "" if prev is None else (" " if w.x0 - prev.x1 > (0.01 if w.spaced else 0.12) * w.size else "")
+            run = words[i:j]
+            wordy = all(v.text.isascii() and not re.search(r"[A-Za-z=<>+]", v.text) and id(v) not in script for v in run)
+            out += gap + (esc("".join((" " if k and v.spaced else "") + v.text for k, v in enumerate(run))) if wordy
+                          else tex_run(run, script) or "\0")
+            prev, i = words[j - 1], j
+            continue
         if id(w) not in script:
             while j < len(words) and id(words[j]) in script and words[j].x0 - words[j - 1].x1 < 5:
                 scripts.append((script[id(words[j])], words[j].text))
@@ -418,13 +508,45 @@ def shredded(rows: list[list[str]]) -> bool:
 
 def holds(rows: list[list[str]], words: list[Word]) -> bool:
     """Whether a rebuilt table carries everything printed in it."""
+    if any(w.tex for w in words):   # TeX's own words are no print
+        words = [Word(tex_text(w.text) or w.text, w.x0, w.y0, w.x1, w.y1, w.base, w.size) if w.tex else w for w in words]
+        rows = [[re.sub(r"\\(?!\$)[a-z]+", "", c) for c in r] for r in rows]
+        words = [Word(re.sub(r"\\[a-z]+", "", w.text), w.x0, w.y0, w.x1, w.y1, w.base, w.size) for w in words]
     flat = lambda t: sorted(re.sub(r"&lt;|\\math\w+|[^A-Za-z0-9]", "", t))  # noqa: E731
     return flat("".join(c for r in rows for c in r)) == flat("".join(w.text for w in words))
+
+
+def set_in_tex(rows: list[list[str]], words: list[Word]) -> bool:
+    """A table whose mathematics all read back as TeX."""
+    return all(w.tex for w in words if w.math) and not any("\0" in c for r in rows for c in r)
 
 
 def headless(rows: list[list[str]]) -> list[list[str]]:
     """A list of labels and values has no heading row: `Discount rate: | 5%`."""
     return [[""] * len(rows[0])] + rows if rows[0][0].rstrip().endswith(":") else rows
+
+
+def columns_at(words: list[Word], body: float, edges: list[float], heading: int = 1) -> list[list[str]]:
+    """An unruled table read by its columns' edges, its `heading` lines one row, and a
+    label over two lines joined to the figures beside its second."""
+    rows: list[tuple[float, list[str]]] = []
+    for n, r in enumerate(build_rows(words, body)):
+        cells = [""] * (len(edges) - 1)
+        for a, b, ws in segments(r, 7):
+            at = max(i for i, e in enumerate(edges[:-1]) if i == 0 or e <= (a + b) / 2)
+            cells[at] = f"{cells[at]} {words_md(ws, r.script)}".strip()
+        last = rows[-1] if rows else None
+        if last and (n < heading or r.base - last[0] < 1.4 * r.size and last[1][0] and not any(last[1][1:])):
+            rows[-1] = (r.base, [f"{x} {y}".strip() for x, y in zip(last[1], cells)])
+        else:
+            rows.append((r.base, cells))
+    return [c for _, c in rows]
+
+
+def _names_columns(rows: list[list[str]]) -> bool:
+    """Whether a two-column table's first row names the columns (`Calendar year | Losses`
+    over figures) rather than being its first label and value (`Stock price | $100`)."""
+    return not re.search(r"\d", rows[0][1]) and len(rows) > 2 and sum(bool(re.search(r"\d", r[1])) for r in rows[1:]) > 0.6 * (len(rows) - 1)
 
 
 def table_md(rows: list[list[str]]) -> str:
@@ -460,8 +582,141 @@ def cell_lines(words: list[Word], body: float | None = None) -> list[tuple[float
     return [(r.base, words_md(r.words, r.script)) for r in build_rows(words, body)]
 
 
-def ruled_table(table, words: list[Word], body: float | None = None) -> list[list[str]] | None:
-    """A ruled table's cells, a row that lumps several printed lines split back."""
+@dataclass
+class RuledRow:
+    cells: list
+
+
+@dataclass
+class RuledGrid:
+    """A table as its rules draw it: a box for each cell, None where a cell spans over."""
+    bbox: tuple
+    rows: list[RuledRow]
+    row_count: int
+    col_count: int
+
+
+def _clusters(values: list[float], tol: float = 3) -> list[float]:
+    out: list[list[float]] = []
+    for v in sorted(values):
+        if out and v - out[-1][-1] <= tol:
+            out[-1].append(v)
+        else:
+            out.append([v])
+    return [sum(c) / len(c) for c in out]
+
+
+def rule_grids(across: list[tuple], down: list[tuple], tol: float = 3) -> list[RuledGrid]:
+    """The tables a page's rules make: `across` holds the horizontal ones as
+    (y, x0, x1), `down` the vertical ones as (x, y0, y1). Rules that touch are one
+    table; a place with no rule beside it is one cell with its neighbour."""
+    rules = [("h", *a) for a in across] + [("v", *d) for d in down]
+    group = list(range(len(rules)))
+
+    def find(i, g):
+        while g[i] != i:
+            g[i] = g[g[i]]
+            i = g[i]
+        return i
+
+    def touch(a, b):
+        if a[0] == b[0]:
+            return abs(a[1] - b[1]) <= tol and a[2] <= b[3] + tol and b[2] <= a[3] + tol
+        h, v = (a, b) if a[0] == "h" else (b, a)
+        return h[2] - tol <= v[1] <= h[3] + tol and v[2] - tol <= h[1] <= v[3] + tol
+
+    for i in range(len(rules)):
+        for j in range(i):
+            if find(i, group) != find(j, group) and touch(rules[i], rules[j]):
+                group[find(i, group)] = find(j, group)
+    out = []
+    for g in sorted({find(i, group) for i in range(len(rules))}):
+        mine = [r for i, r in enumerate(rules) if find(i, group) == g]
+        hs, vs = [r[1:] for r in mine if r[0] == "h"], [r[1:] for r in mine if r[0] == "v"]
+        if not hs or not vs:
+            continue
+        ys, xs = _clusters([h[0] for h in hs]), _clusters([v[0] for v in vs])
+        # A table carried over from the page before has no rule over its first row.
+        tops = [v[1] for v in vs if v[1] < ys[0] - 8]
+        if len(tops) >= 2 and max(tops) - min(tops) <= tol:
+            hs.append((min(tops), xs[0], xs[-1]))
+            ys = [min(tops), *ys]
+        # Tables set one straight under another share a rule, not their columns.
+        kept = [{i for i, x in enumerate(xs) if any(abs(v[0] - x) <= tol and v[1] <= (a + b) / 2 <= v[2] for v in vs)}
+                for a, b in zip(ys, ys[1:])]
+        for i in range(1, len(kept)):
+            over, under = kept[i - 1], kept[i]
+            short = under < over and under == {x for x in over if x <= max(under)}    # its last column runs out
+            if len(over) > 1 and len(under) > 1 and not short and (max(over) != max(under) or not (over <= under or under <= over)):
+                return sorted((g for part in (
+                    ([h for h in across if h[0] <= ys[i] + tol], [(x, a, min(b, ys[i])) for x, a, b in down if a < ys[i] - tol]),
+                    ([h for h in across if h[0] >= ys[i] - tol], [(x, max(a, ys[i]), b) for x, a, b in down if b > ys[i] + tol]))
+                    for g in rule_grids(*part, tol)), key=lambda g: g.bbox[1])
+        n, m = len(ys) - 1, len(xs) - 1
+        if n < 1 or m < 1:
+            continue
+        cell = list(range(n * m))
+        for a in range(n):
+            for b in range(m):
+                y, x = (ys[a] + ys[a + 1]) / 2, (xs[b] + xs[b + 1]) / 2
+                if b + 1 < m and not any(abs(v[0] - xs[b + 1]) <= tol and v[1] <= y <= v[2] for v in vs):
+                    cell[find(a * m + b + 1, cell)] = find(a * m + b, cell)
+                if a + 1 < n and not any(abs(h[0] - ys[a + 1]) <= tol and h[1] <= x <= h[2] for h in hs):
+                    cell[find((a + 1) * m + b, cell)] = find(a * m + b, cell)
+        spans: dict[int, list] = {}
+        for a in range(n):
+            for b in range(m):
+                spans.setdefault(find(a * m + b, cell), []).append((a, b))
+        rows = [RuledRow([None] * m) for _ in range(n)]
+        for places in spans.values():
+            a0, b0 = min(p[0] for p in places), min(p[1] for p in places)
+            a1, b1 = max(p[0] for p in places), max(p[1] for p in places)
+            rows[a0].cells[b0] = (xs[b0], ys[a0], xs[b1 + 1], ys[a1 + 1])
+        out.append(RuledGrid((xs[0], ys[0], xs[-1], ys[-1]), rows, n, m))
+    return out
+
+
+def page_rules(page, foot: float) -> tuple[list[tuple], list[tuple]]:
+    """The horizontal and vertical rules a page draws: lines, thin fills and the sides
+    of boxes, those end to end on one line joined."""
+    across, down = [], []
+    for d in page.get_drawings():
+        if d["rect"].y0 > page.rect.height - foot or _paper_white(d):
+            continue
+        for it in d["items"]:
+            if it[0] == "l":
+                a, b = it[1], it[2]
+                if abs(a.y - b.y) < 1:
+                    across.append((a.y, min(a.x, b.x), max(a.x, b.x)))
+                elif abs(a.x - b.x) < 1:
+                    down.append((a.x, min(a.y, b.y), max(a.y, b.y)))
+            elif it[0] == "re":
+                q = it[1]
+                if q.height < 2.5:
+                    across.append(((q.y0 + q.y1) / 2, q.x0, q.x1))
+                    if q.width >= 2.5:
+                        continue
+                if q.width < 2.5:
+                    down.append(((q.x0 + q.x1) / 2, q.y0, q.y1))
+                elif q.height >= 2.5 and d.get("color"):
+                    across += [(q.y0, q.x0, q.x1), (q.y1, q.x0, q.x1)]
+                    down += [(q.x0, q.y0, q.y1), (q.x1, q.y0, q.y1)]
+    def joined(rules):
+        out: list[list[float]] = []
+        for at, a, b in sorted(rules, key=lambda r: (round(r[0]), r[1])):
+            for o in out[-6:]:
+                if abs(o[0] - at) < 1.2 and a <= o[2] + 2.5 and b >= o[1] - 2.5:
+                    o[1], o[2] = min(o[1], a), max(o[2], b)
+                    break
+            else:
+                out.append([at, a, b])
+        return [tuple(o) for o in out if o[2] - o[1] > 5]
+    return joined(across), joined(down)
+
+
+def ruled_table(table, words: list[Word], body: float | None = None, by_line: bool = False) -> list[list[str]] | None:
+    """A ruled table's cells, a row that lumps several printed lines split back
+    (`by_line`: even where some of its cells hold fewer lines than others)."""
     rows: list[list[str]] = []
     for tr in table.rows:
         cells = []
@@ -482,15 +737,27 @@ def ruled_table(table, words: list[Word], body: float | None = None) -> list[lis
                         hit = [t for b, t in c if abs(b - lead[i][0]) < 4]
                         line.append(hit[0] if hit else "")
                 rows.append(line)
+        elif by_line and sum(len(c) >= 3 and sum(bool(NUMERIC.match(t)) for _, t in c) > 0.6 * len(c) for c in cells) >= 2:
+            for at in _clusters([b for c in cells for b, _ in c], 4):
+                rows.append([" ".join(t for b, t in c if abs(b - at) < 4) for c in cells])
         else:
             rows.append([" ".join(t for _, t in c) for c in cells])
     rows = [r for r in rows if any(r)]
+    if by_line and rows and not rows[0][0] and all(rows[0][1:]) and all(r[0] for r in rows[1:]):
+        return rows        # labels under a blank corner, the rest left to be filled in
     return squeeze_columns(rows) if rows else None
 
 
-def picture_regions(page, tables: list) -> list[tuple[float, float, float, float]]:
+def _paper_white(d: dict) -> bool:
+    """The white a word processor paints behind each line: a fill nobody sees."""
+    return not d.get("color") and d.get("fill") is not None and min(d["fill"]) > 0.98
+
+
+def picture_regions(page, tables: list, foot: float = 0) -> list[tuple[float, float, float, float]]:
     """Charts and pasted pictures: embedded images of a useful size, and drawings
-    that aren't rules and boxes."""
+    that aren't rules and boxes. `foot` is the depth of a page footer drawn in
+    colour (the CIA's 2024 papers): with it, nothing drawn in the footer is a picture,
+    and the white painted behind the text no longer ties the page to one."""
     out = []
     H = page.rect.height
     for info in page.get_image_info():
@@ -498,7 +765,9 @@ def picture_regions(page, tables: list) -> list[tuple[float, float, float, float
         if x1 - x0 > 90 and y1 - y0 > 35 and y0 > 40 and y1 < H - 40:
             out.append((x0, y0, x1, y1))
     paths = page.get_drawings()
-    if len(paths) < 6000:
+    if foot:
+        paths = [d for d in paths if d["rect"].y0 < H - foot and not _paper_white(d)]
+    if len(paths) < 20000:  # a scatter plot draws one path a point (CIA F1ILA June 2025 Q4 has 10,000)
         odd = []
         for d in paths:
             r = d["rect"]
@@ -523,6 +792,12 @@ def picture_regions(page, tables: list) -> list[tuple[float, float, float, float
                 if r.x0 < x1 + 25 and r.x1 > x0 - 25 and r.y0 < y1 + 25 and r.y1 > y0 - 25 and r.height < 420:
                     x0, y0, x1, y1 = min(x0, r.x0), min(y0, r.y0), max(x1, r.x1), max(y1, r.y1)
             out.append((x0, y0, x1, y1))
+    if foot:   # a bar chart: a frame round a good many coloured bars
+        bars = [it[1] for d in paths for it in d["items"] if d.get("fill") and max(d["fill"]) - min(d["fill"]) > 0.2 and it[0] == "re"]
+        for d in paths:
+            r = d["rect"]
+            if 150 < r.width < 480 and 100 < r.height < 380 and sum(r.contains(b) for b in bars) >= 8:
+                out.append((r.x0, r.y0, r.x1, r.y1))
     merged: list[list[float]] = []
     for b in sorted(out, key=lambda b: b[1]):
         for m in merged:
@@ -538,12 +813,59 @@ def plain(words: list[Word]) -> str:
     return re.sub(r"\s+", " ", " ".join(w.text for w in words)).strip()
 
 
-def page_blocks(page, number: int, furniture=None) -> list[Block]:
-    words = page_words(page)
+def code_listings(page) -> list[tuple[str, tuple]]:
+    """A program and what it printed, set in Courier over several lines: as set, in a fence."""
+    lines = [(ln["bbox"], "".join(s["text"] for s in ln["spans"])) for b in page.get_text("dict")["blocks"]
+             for ln in b.get("lines", []) if ln["spans"] and all("Courier" in s["font"] or not s["text"].strip() for s in ln["spans"])
+             and any("Courier" in s["font"] for s in ln["spans"])]
+    runs: list[list] = []
+    for box, text in sorted(lines, key=lambda ln: (round(ln[0][1]), ln[0][0])):
+        if runs and abs(box[1] - runs[-1][-1][0][1]) < 3:    # the rest of a line, after a tab
+            runs[-1][-1] = (runs[-1][-1][0], f"{runs[-1][-1][1]} {text}")
+        elif runs and box[1] - runs[-1][-1][0][3] < 6 and abs(box[0] - runs[-1][0][0][0]) < 3:
+            runs[-1].append((box, text))
+        else:
+            runs.append([(box, text)])
+    out = []
+    for run in runs:
+        while run and not run[-1][1].strip():
+            run.pop()
+        if len(run) > 4:
+            box = (min(b[0] for b, _ in run), run[0][0][1], page.rect.width - 40, run[-1][0][3])
+            out.append(("```text\n" + "\n".join(t.rstrip() for _, t in run) + "\n```", box))
+    return out
+
+
+def page_blocks(page, number: int, furniture=None, foot: float = 0, tex: bool = False, cuts: list[tuple] = ()) -> list[Block]:
+    """A page's blocks. `cuts` are boxes to keep whole: `(x0, y0, x1, y1)` as a picture,
+    with `"prose"` after it as one paragraph, with a list of column edges and a number of
+    heading lines after it as an unruled table. Two options, off for the SOA's papers and the CIA's solved ones:
+    `foot`, the depth of a footer the page draws in colour, which also reads a ruled
+    table row for row as it is ruled (its title set above it) and a bar chart as a
+    picture; and `tex`, mathematics set in Cambria Math written as TeX where it can be."""
+    words = page_words(page, tex)
+    if foot:
+        words = [w for w in words if w.y0 < page.rect.height - foot]
     body = body_size(words)
     if furniture:
         words = furniture(words, page.rect.height)
     blocks: list[Block] = []
+    for *box, how in [(*c, None) if len(c) == 4 else (*c[:4], c[4:]) for c in cuts]:
+        held = [w for w in words if _inside(w, box, 0)]
+        words = [w for w in words if not _inside(w, box, 0)]
+        if how is None:
+            blocks.append(Block("image", "", number, *box, boxes=[[number, *box]], alt="chart"))
+        elif how == ("prose",):
+            blocks.append(Block("text", " ".join(t for _, t in cell_lines(held, body)), number, *box))
+        else:
+            blocks.append(Block("table", table_md(columns_at(held, body, *how)), number, *box))
+    if foot:
+        for text, box in code_listings(page):
+            words = [w for w in words if not _inside(w, box, 1)]
+            blocks.append(Block("text", text, number, *box))
+    kept_whole = [(b.x0, b.y0, b.x1, b.y1) for b in blocks]
+    def clear(box):
+        return not any(box[0] < k[2] and box[2] > k[0] and box[1] < k[3] and box[3] > k[1] for k in kept_whole)
     # 1. pictures
     # The optional layout model, where it is installed, finds the same ruled
     # tables here nine times slower.
@@ -551,10 +873,14 @@ def page_blocks(page, number: int, furniture=None) -> list[Block]:
     pymupdf._get_layout = None
     tables = []
     try:
-        tables = [t for t in page.find_tables().tables if t.col_count > 1 and t.row_count > 1]
+        found = rule_grids(*page_rules(page, foot)) if foot else page.find_tables().tables
+        tables = [t for t in found if t.col_count > (0 if foot else 1) and t.row_count > (2 if t.col_count == 1 else 1)]
     except Exception:  # a page PyMuPDF's finder can't read has no ruled tables
         tables = []
-    for box in picture_regions(page, tables):
+    tables = [t for t in tables if clear(t.bbox)]
+    for box in picture_regions(page, tables, foot):
+        if not clear(box):
+            continue
         wide = (box[0] - 12, box[1] - 12, box[2] + 12, box[3] + 12)
         hit = [w for w in words if _inside(w, wide, 0)]
         # A line of text just clear of the picture isn't its label when the line runs on past it.
@@ -571,9 +897,23 @@ def page_blocks(page, number: int, furniture=None) -> list[Block]:
         hit = [w for w in words if _inside(w, box)]
         if len(hit) < 4:
             continue
-        rows = ruled_table(t, hit, body)
+        rows = ruled_table(t, hit, body, bool(foot))
+        title = []
+        if foot and rows:
+            if t.col_count == 1:
+                if len(rows) > 2 and all(len(row) == 1 and len(row[0]) < 90 for row in rows):
+                    words = [w for w in words if not any(w is h for h in hit)]
+                    blocks.append(Block("table", table_md(rows), number, *box))
+                continue
+            top = [c for c in t.rows[0].cells if c]
+            if len(top) == 1 and len(t.rows) > 2:   # one cell across the table: its title
+                title = [w for w in hit if _inside(w, top[0], 0.5)]
+                rows = ruled_table(t, [w for w in hit if not any(w is h for h in title)], body, True)
+                rest = [w for w in hit if not any(w is h for h in title)]
+            else:
+                rest = hit
         if rows and suspicious(rows):  # columns the rules don't mark
-            loose = [r for r in build_rows(hit, body)]
+            loose = [r for r in build_rows(rest if foot else hit, body)]
             segs = [[(a, b, words_md(ws, r.script)) for a, b, ws in segments(r, 7)] for r in loose]
             if segs:
                 again = join_wrapped(grid(segs), [r.base for r in loose], body)
@@ -586,14 +926,35 @@ def page_blocks(page, number: int, furniture=None) -> list[Block]:
         if longest > 420 and len(rows) < 3:
             continue
         words = [w for w in words if not any(w is h for h in hit)]
-        rows = headless(merge_header(rows))
-        if suspicious(rows) or shredded(rows) or not holds(rows, hit) or any(w.math for w in hit) or False:
+        if foot:
+            head = [w for w in rest if w.base < min(v.base for v in rest) + 3]
+            if len(rows[0]) != 2 or all(w.bold for w in head) or rows[0][0] == "" or _names_columns(rows):
+                rows = headless(rows)
+            else:
+                rows = [["", ""], *rows]
+            if title:
+                x0, y0 = min(w.x0 for w in title), min(w.y0 for w in title)
+                said = " ".join(t for _, t in cell_lines(title, body))
+                blocks.append(Block("text", said, number, x0, y0, max(w.x1 for w in title), y0 + 5, bold=True))
+                box, hit = (box[0], y0 + 6, box[2], box[3]), rest
+        else:
+            rows = headless(merge_header(rows))
+        if suspicious(rows) or shredded(rows) or not holds(rows, hit) or any(w.math for w in hit) and not set_in_tex(rows, hit):
             blocks.append(Block("image", "", number, box[0], box[1], box[2], box[3],
                                 boxes=[[number, *box]], alt="table"))
         else:
             blocks.append(Block("table", table_md(rows), number, box[0], box[1], box[2], box[3]))
     # 3. the lines left
     rows = build_rows(words, body)
+    if tex:
+        for r in rows:
+            if not any(w.tex for w in r.words):
+                continue
+            if settable(r):
+                for w in r.words:
+                    w.math = False
+            else:
+                r.broken = True
     fences = sorted((b.y0, b.y1) for b in blocks)
     i = 0
     while i < len(rows):

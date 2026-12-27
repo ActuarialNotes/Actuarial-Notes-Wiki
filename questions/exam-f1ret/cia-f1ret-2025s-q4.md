@@ -15,13 +15,16 @@ wiki_link:
   - Concepts/Registered+Plan+Limits
 points: 9
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f6d166ae84eb13a0236c3e22db7f63fec334f2c431d9680abcaca54e12b88389
-  sources: []
-  open_findings: 0
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:78a36bb409763de6da305c4cded20c65c510ada7dbc19a3906539b64d18e39dd
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q4, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q4c to Q4e, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q4, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q4.md
 ---
@@ -249,7 +252,18 @@ Calculate the employer's normal cost as a percentage of pay and the accrued actu
 
 *Answers are provided as submitted by participants, unedited and in their original language. Some answers may contain inaccurate calculations or content.* (CIA, sample solutions)
 
-*English translation by Actuarial Notes (not yet checked by a person). The participant wrote in French; their answer as the CIA published it is below.*
+*English translation by Actuarial Notes (not yet checked by a person). The participant wrote partly in French; their answer as the CIA published it is below.*
+
+|  | \$ million |  |
+|---|---|---|
+| Present value (PV) of benefits for pensioners | 1,800 | AL and PVB |
+| PV of past-service benefits for all in-service members, allowing for future salary increases | 3,900 | AL PUC |
+| PV of benefits accruing for all members in the year after the valuation date, allowing for future salary increases | 550 | NC PUC |
+| PV of future service benefits for members aged 30, allowing for future salary increases | 290 | PVBe |
+| PV of future contributions by all members | 2,735 | PVEEC |
+| PV of contributions by all members in the year after the valuation date | 200 | NC PUC ee |
+| PV of all future contributions by members aged 30 | 100 | PVEECe |
+| PV of all future-service benefits accruing for all members, allowing for future salary increases | 8,000 | PVBx |
 
 | PUC: |  |  |
 |---|---|---|
@@ -271,7 +285,7 @@ PVBx = B(r) * r-xPx * v^(r-x) * factor
 | PVBe | 290 | Without retirees for NC |
 |---|---|---|
 | PVFYe | 15 |  |
-| NCe | 19.33333333 | Constant so = NCx * salary increase from e to x |
+| NCe | 19.33333333 | Constant, so = NCx * salary increase from e to x |
 | Salary increase | 1.159274074 |  |
 | NC% | -0.04439684197 |  |
 | PVBx | 9,800 | including retirees |
@@ -282,7 +296,25 @@ I assume 3% and as if x were 5 years later than e
 
 Not finished, apparently something does not work...
 
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The entry age normal half is unfinished, and its figures are wrong. The participant assumes 15 for the present value of a new entrant's earnings, but the table gives it: contributions of \$100 million at 5% of pay mean earnings of \$2,000 million. The normal cost is then 290 / 2,000 = 14.5% of pay, and the employer pays 9.5%.
+> - The present value of benefits leaves out the \$3,900 million for past service. With it, the total is \$13,700 million, not \$9,800 million, and the entry age normal liability is \$5,768.5 million.
+
 > [!quote]- Original answer (French)
+>
+> |  | \$ million |  |
+> |---|---|---|
+> | Present value (PV) of benefits for pensioners | 1,800 | AL et PVB |
+> | PV of past-service benefits for all in-service members, allowing for future salary increases | 3,900 | AL PUC |
+> | PV of benefits accruing for all members in the year after the valuation date, allowing for future salary increases | 550 | NC PUC |
+> | PV of future service benefits for members aged 30, allowing for future salary increases | 290 | PVBe |
+> | PV of future contributions by all members | 2,735 | PVEEC |
+> | PV of contributions by all members in the year after the valuation date | 200 | NC PUC ee |
+> | PV of all future contributions by members aged 30 | 100 | PVEECe |
+> | PV of all future-service benefits accruing for all members, allowing for future salary increases | 8,000 | PVBx |
 >
 > | PUC: |  |  |
 > |---|---|---|
@@ -314,6 +346,25 @@ Not finished, apparently something does not work...
 > Je fait une hypothèse de 3% et comme si x était 5 ans plus tard que e
 >
 > Pas terminé, vraisemblament qqc ne fonctionne pas...
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point. Its figures are computed from the question's own data, not typed.*
+
+**Entry age normal method**, in \$ million, taking 30 as the age at which members join.
+
+The normal cost is the level percentage of pay that funds a new entrant's benefits.
+
+- Members contribute 5% of pay, so a new entrant's future pay is worth 100 / 0.05 = 2,000.
+- Normal cost = 290 / 2,000 = 14.5% of pay.
+- **Employer's normal cost** = 14.5% - 5% = **9.5% of pay**.
+
+The liability is the value of all benefits less the value of the normal costs still to be paid.
+
+- All benefits: 1,800 + 3,900 + 8,000 = 13,700.
+- All members' future pay: 2,735 / 0.05 = 54,700.
+- Future normal costs: 14.5% x 54,700 = 7,931.5.
+- **Accrued liability** = 13,700 - 7,931.5 = **5,768.5**.
+
+**Compared with PUC.** The PUC figures above are right: a liability of 5,700 and an employer's normal cost of 8.75% of pay. EAN charges more for this group and holds a slightly larger liability.
 
 ## Part f (1 point)
 

@@ -11,16 +11,18 @@ wiki_link:
   - Concepts/Climate+Risk
   - Concepts/Physical+Risk
   - Concepts/Transition+Risk
-  - Concepts/Scenario+Testing
+  - Concepts/Scenario+Analysis
   - Concepts/Stress+Testing
 points: 11.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:16d0fb21757e5777b436b9ae72465c545a46f2a1e9fba2927a9f83f2ad66c2d2
-  sources: []
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3ila
+  content_hash: sha256:e7dd12f0392869d1deaf95370df8accd4da98b08f4e22a48b02966eca3799c93
+  sources:
+    - "CIA, F3ILA Exam (April 2025), question 2, sha256:ccb39fc544c0db4b2ceba65dd765f9fab55dff260eac3b1fbb8101a706650fb5 (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
+    - "CIA, April 2025 F3ILA Sample Solutions, question 2, sha256:1ae1c1fee3fa810d1b33c9e48528a6e4c339fb6ed80aa111807e8480b82d1a9e (CIA paper archive sha256:917fffafc17fb55c7b3048af239b20fe557064252cb5500047f9f44035966577) — https://www.cia-ica.ca/publications/226019e/"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3ila/cia-f3ila-2025s-q2.md

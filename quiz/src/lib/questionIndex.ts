@@ -49,8 +49,8 @@ export function buildQuestionIndex(banks: readonly BankFiles[]): QuestionIndex {
     for (const q of questions) {
       const paper = paperOf(q)
       if (q.year) papers.set(paper, (papers.get(paper) ?? new Set()).add(i))
-      // `filterQuestions` with a concept alone: served, on a syllabus, and not a second copy.
-      const drawn = !q.shared_from && !q.off_syllabus && !hasCriticalFinding(q.verification)
+      // `filterQuestions` with a concept alone: served, on a syllabus, answered, and not a second copy.
+      const drawn = !q.shared_from && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
       for (const key of new Set(q.wiki_link.map(linkKey))) {
         if (!key) continue
         const entry = concepts.get(key) ?? { count: 0, banks: new Set<number>() }

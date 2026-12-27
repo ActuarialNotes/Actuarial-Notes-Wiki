@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Financial+Arrangement
 points: 6
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a13a495546c0a04cb187c143a7918ead24c98d0c239dc1762a074649409afa50
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-us2
+  content_hash: sha256:ca6779237f03046001f4955bc9e37bf0621be8ca2e289c0037af504219c30e16
+  sources:
+    - "CIA, Exam F2GB, Fall 2025, question paper, sha256:ec83b0e8af4be5130b65f32526e168ce09e8fa485502b099cd252df2c41d7689 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2-2025-2-GB-EQ-EN-FR.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions, sha256:9cefce48a621308130653afcf06309b66d878e55b50a80e57b9fd798d937183e — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/Fall%202025%20F2GB%20Exam%20Sample%20Solutions_clean.pdf"
+    - "CIA, Exam F2GB, Fall 2025, sample solutions workbook, sha256:cb9d557e1a606eaaa250643b40d4af979b55bc25b0c541a80b3c59dd636aaaef — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839033&fid=839034#member=226098e/F2GB%20Sample%20solutions.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2gb/cia-f2gb-2025f-q9.md
@@ -101,7 +104,7 @@ You are tasked with reviewing the proposed and final rates and providing advice 
 
 | Trend |  |  |
 |---|---|---|
-| 99.413866666666678% |  |  |
+| 99.413866666666700% |  |  |
 | 6.90% | Proposed | 6% |
 
 **(ii)** 24 month guarantee
@@ -130,6 +133,12 @@ Dental
 |---|---|
 | EHC : | 24.6% |
 | Dental | 13.9% |
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In (ii), the 24.6% and 12.2% are what the second year alone needs. One rate held for both years would need about 20.2% for health and 9.6% for dental. Either way, the final increases of 7% and 3% are too low, which the answer doesn't say.
 
 ## Part b (3 points)
 

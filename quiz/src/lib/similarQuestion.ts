@@ -56,7 +56,7 @@ export function pickSimilarQuestion(
   let best: { q: Question; rank: number[] } | null = null
   for (const q of pool) {
     if (q.exam !== missed.exam || excluded.has(q.id)) continue
-    if (q.off_syllabus) continue
+    if (q.off_syllabus || q.no_solution) continue
     if (!includeFlagged && hasCriticalFinding(q.verification)) continue
     const own = new Set(q.wiki_link.map(conceptKey).filter(Boolean))
     let shared = 0

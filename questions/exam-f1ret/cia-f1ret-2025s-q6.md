@@ -14,12 +14,15 @@ wiki_link:
   - Concepts/Life+Annuity
 points: 9.5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8cdc3f78a2708035742109b1c02d627056aff88b9982ac864e707a8f263c69f2
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
+  content_hash: sha256:0b43c97e8437fb786a08b6d489efd748f269d1bc16a9e659937c2f674bea7854
+  sources:
+    - "CIA, Exam FCIA-1: Retirement benefits, June 2025, exam booklet, Q6, sha256:dcd42a5b3a9a579c1dfe8d0ea3d587de4a49f456f243a48b6f85abca0375666f — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Exam.pdf"
+    - "CIA, F1RET June 2025 sample solutions (workbook), Q6b and Q6c, sha256:ed77c186cc64f927cb7e4dad6990fbefe3b575db43d08686ea7184cc29b70587 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=F1RET%20Sample%20Solutions.xlsx"
+    - "CIA, F1RET June 2025 sample solutions (written), Q6a, sha256:9b6c91da2f740eb055b28ead784655add280dd8679e67b080464725c207dbae0 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=816605&fid=816608#member=June%202025%20F1RET%20Sample%20Solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1ret/cia-f1ret-2025s-q6.md
@@ -167,3 +170,9 @@ Calculate Participant 1's remaining account value at the end of 2027 given the e
 | 2028-01-01 | \$482,025.32 |  |  |  |
 
 At the end of 2027, the acocunt value is \$482,025.32
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer says that it assumes mid-period withdrawals, but its figures take each withdrawal on January 1, before the year's return is earned. On that basis \$482,025.32 is right. With withdrawals in the middle of each year, the balance at the end of 2027 would be about \$483,489.

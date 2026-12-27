@@ -10,17 +10,18 @@ session: Spring
 wiki_link:
   - Concepts/Taxation+of+Group+Benefits
   - Concepts/Plan+Design
-  - Concepts/Income+Tax
   - Concepts/Cost+Sharing
   - Concepts/Retiree+Group+Benefits
 points: 10
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:a45a8c300633cf81a604aaa0b56ba05caad205479a402e223a6e8b05e2b704c0
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk2-f3gb
+  content_hash: sha256:be67651331acc954af8e019f52d6b8b74866d272c3d2048c652a0271e7a560f8
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "Ontario, Retail Sales Tax: Insurance and Benefits Plans, group insurance premiums, sha256:41acf8cbd509ab89062453ecd9f0167fec81307a7d8737f53b5e65673c860eee — https://www.ontario.ca/document/retail-sales-tax/insurance-and-benefits-plans"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q3.md
@@ -71,6 +72,12 @@ Basic life: Deduction from its taxable income, as an operating cost, of the prem
 Optional life: No deduction possible.
 
 AD&D: Deduction from its taxable income, as an operating cost, of the premium paid.
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - In part (i), the employee does not pay HST on the premium, because insurance is exempt from it. For an employee who lives and works in Ontario, the tax is the 8% retail sales tax on group insurance premiums.
 
 > [!quote]- Original answer (French)
 >
@@ -201,3 +208,15 @@ Increase cost sharing with insureds (through deductibles or coinsurance). This r
 > Augmenter le partage des coûts avec les assurés (via des déductibles ou de la coassurance). Cela risque de créer des insatisfactions et des enjeux légaux si ce n'est pas bien fait, mais peut diminuer considérablement les coûts de l'employeur.
 >
 > **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii) Recommendation.** ACME should increase cost sharing, and set the employer's share as a fixed dollar amount that ACME chooses whether to raise each year.
+
+- **It deals with the main risk.** The employer now pays 80% of a cost that grows with health care prices, with use and with how long retirees live. A fixed dollar amount leaves the growth above that amount with the members. A higher deductible or coinsurance alone would lower the cost but leave ACME with a share of its growth.
+- **It works for everyone in the plan.** Tighter eligibility would normally apply to future retirees only. It does nothing about the cost of members who have already retired or have already met age 55 with 10 years of service, which is where much of the obligation is likely to be. That makes it the weaker choice for a risk-averse company.
+- **It can be measured.** The change can be put into the next accounting valuation, so the risk department can see the lower obligation and a smaller sensitivity to the health cost trend.
+
+Some risk stays with ACME. Retirees may challenge the change, so counsel should review the plan documents, employee communications and any collective agreement before it is announced. Members may also be unhappy. Advance notice and a gradual phase-in would help.
+
+Tighter eligibility for new hires can be added later as a second step. It would limit the obligation that builds up from then on.

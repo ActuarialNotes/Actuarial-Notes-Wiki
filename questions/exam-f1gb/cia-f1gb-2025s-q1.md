@@ -10,16 +10,19 @@ session: Spring
 wiki_link:
   - Concepts/Health+Care+Insurance
   - Concepts/Group+Health+Insurance
+  - Concepts/Provincial+Health+Plan
   - Concepts/Workers+Compensation+Insurance
-  - Concepts/Case+Law
+  - Concepts/Court+Case
 points: 5
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:f729ee277c2c9f656a687024b78a32289eb9f96e11eb8c348ee3de56f71d4a7e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:3cd45f33588510245b193cc16902355af37cd6f084894bc6cc5326c2cfffe4df
+  sources:
+    - "CIA, Exam F1GB, May 2025, paper, sha256:114b0f93c72761819df88bf90ed42d010a44280275f68c42c786a9943752a3ec — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
+    - "CIA, Exam F1GB, May 2025, sample solutions, sha256:f7137039607f08130b3a64e97f8caafa2e3cdcc9f7bd1eb8116e8f1a860b7057 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=820887&fid=820888"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f1gb/cia-f1gb-2025s-q1.md
@@ -110,6 +113,12 @@ The employer will therefore pay the remainder to make up the salary continuance
 500
 
 In summary, the employee pays nothing. The employer pays 500 and the public plan pays the rest (28 200)
+
+> [!warning] Errors in this answer
+>
+> *Found by Actuarial Notes (not yet checked by a person). The answer above is printed as the CIA published it.*
+>
+> - The answer assumes that workers' compensation pays 90% of salary but uses \$1,500, which is 75% of the \$2,000 lost. At 90% it pays \$1,800, the employer pays \$200 and the public total is \$28,500.
 
 > [!quote]- Original answer (French)
 >

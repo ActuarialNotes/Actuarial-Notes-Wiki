@@ -92,6 +92,8 @@ function conceptsForQuestion(q: Question): string[] {
 // the rest (lib/masteryCredit.ts). Each concept once, by its canonical name.
 function conceptCreditsForQuestion(q: Question, practised: ReadonlySet<string>): { slug: string; credit: number }[] {
   const out = new Map<string, number>()
+  // Nothing to mark an answer against, so it moves no level either way.
+  if (q.no_solution) return []
   for (const { link, credit } of conceptCredits(q, practised)) {
     const slug = slugForLink(link)
     if (slug) out.set(slug, Math.max(out.get(slug) ?? 0, credit))
@@ -143,7 +145,7 @@ function retentionAnswers(
   const answers: RetentionAnswer[] = []
   for (const q of questions) {
     const chosen = responses[q.id]?.chosen
-    if (chosen === undefined) continue
+    if (chosen === undefined || q.no_solution) continue
     answers.push({ exam: q.exam, concepts: conceptsForQuestion(q), isCorrect: effectiveIsCorrect(q, chosen, manualGrades) })
   }
   return answers
@@ -187,7 +189,7 @@ function quizAnswers(
   const answers: XpAnswer[] = []
   for (const q of questions) {
     const chosen = responses[q.id]?.chosen
-    if (chosen === undefined) continue
+    if (chosen === undefined || q.no_solution) continue
     answers.push({
       isCorrect: effectiveIsCorrect(q, chosen, manualGrades),
       difficulty: q.difficulty,
@@ -683,6 +685,7 @@ function keepPaperResult(session: Pick<CompletedSession, 'questions' | 'response
     const sitting = sittingOf(session.mode, session.questions)
     if (!sitting) return
     const states = finalSegments(session.questions, session.responses, session.manualGrades ?? {})
+    if (states.every(s => s === 'ungraded')) return
     savePaperResult(paperKey(sitting.exam, sitting.year, sitting.session), tallyStates(states, session.completedAt))
   } catch { /* the bar is simply absent */ }
 }
@@ -1151,7 +1154,8 @@ export const useQuizStore = create<QuizStore>((set, get) => ({
     // The concepts the quiz was started to practise: a full point from every
     // question tagged with them (lib/masteryCredit.ts).
     const practised = practisedConcepts(search)
-    const answered = questions.filter(q => responses[q.id]?.chosen !== undefined)
+    // A question with no answer yet leaves no record: it was neither right nor wrong.
+    const answered = questions.filter(q => responses[q.id]?.chosen !== undefined && !q.no_solution)
     // Today's draw reaches for the questions answered longest ago first.
     noteLocalAnswered(userId ?? '', answered.map(q => q.id), new Date())
     // Today ticks a concept whose latest answer today earned it a full point (lib/sessionDraw.ts, `rightToday`),
@@ -1378,6 +1382,11 @@ async function runPendingSync(
   priorMasteryRecords: ConceptMasteryRecord[],
 ): Promise<boolean> {
   const { questions, responses, mode, correctCount, timeTakenSeconds, manualGrades = {}, completedAt } = session
+  // A paper published without solutions: nothing in it was marked, so there is nothing to save.
+  if (questions.length > 0 && questions.every(q => q.no_solution)) {
+    updateLastSession(completedAt, { needsCloudSync: false, savedBy: undefined })
+    return true
+  }
   const practised = new Set(session.practised ?? [])
   // Finished signed out and saved now, on sign-in.
   const fromGuest = !session.savedBy
@@ -1454,7 +1463,7 @@ export async function recordReviewAnswers(
   manualGrades: Record<string, SelfGrade> = {},
   written: { source: WrittenSource; partLabels?: Record<string, string | null> } = { source: 'review' },
 ): Promise<void> {
-  const answered = questions.filter(q => responses[q.id] !== undefined)
+  const answered = questions.filter(q => responses[q.id] !== undefined && !q.no_solution)
   if (answered.length === 0) return
 
   const correctCount = answered.filter(q =>

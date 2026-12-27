@@ -2,12 +2,14 @@
 aliases:
   - Ongoing Plan
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-f1ret
   content_hash: sha256:aa95d61311f051f410019eb529c1b91533454072fc72084957988ca8d1401054
-  sources: []
+  sources:
+    - "CIA, Standards of Practice (revised April 1, 2026), 3200 and 3260, sha256:cc9fedc79c4d758a081d75d157071edef0b26dbcdc7968fe12b7700179344a6c — https://www.cia-ica.ca/publications/226011e/"
+    - "Ontario, R.R.O. 1990, Regulation 909, ss. 4, 5 and 11.2, sha256:823c0c4c44d8b10b45c193e924bfad19417c12554c05c37dc77fd3b280c84391 — https://www.ontario.ca/laws/docs/900909_e.doc"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Going-Concern Valuation.md

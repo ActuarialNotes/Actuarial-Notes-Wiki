@@ -14,12 +14,14 @@ wiki_link:
   - Concepts/Risk+Adjustment+for+Non-Financial+Risk
 points: 7
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:8e8013389ea2bda5a8d1db9d8d13c1b97e721f1a57959c1753bce3f926c831c3
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f3gb
+  content_hash: sha256:b1bf32ec8f3d488ea48c92469b3d60f9827c3bc0a18b2c7159f8af9571fc0535
+  sources:
+    - "CIA, Exam FCIA-3: Group benefits, April 2025, paper and sample solutions, sha256:4f1438f490f36b480c9c9d70dd74a18d7bfcc886d8ac1fcd0db20fd4c2d2a20d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=824425&fid=824427"
+    - "CIA, Valuation of Group Life and Health Policy Liabilities (Document 226088, September 2026), section 7.1.3, sha256:5fc19535ac3d2a9a1c870886388c66b9cd3139dc5e435c13f7eff91f95467725 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=837429&fid=837430"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f3gb/cia-f3gb-2025s-q10.md
@@ -76,6 +78,29 @@ Differences:
 > 2. Les flux monétaires du passif ne sont pas les mêmes. Pour l'exonération de primes, il s'agit des prestations de décès projetées qu'on s'attend à verser aux invalides, les frais connexes et le coût des options de conversion s'il y a lieu. Pour l'invalidité, il s'agit des prestations d'invalidité qu'on s'attend de verser aux invalides et les frais connexes.
 >
 > **(ii)** No solutions deemed sufficient were available.
+
+*Solution by Actuarial Notes (not yet checked by a person). The answer the CIA published stops before this point.*
+
+**(ii) Adjusting the DLR model**
+
+**1. Termination rates.** The disability model can run on one combined termination rate, because the benefit stops whether the member recovers or dies. Split it into two rates for each age, gender and duration of disability:
+
+- a recovery rate, at which the waiver ends and nothing is paid
+- a mortality rate for disabled lives, at which the death benefit is paid
+
+Set each from Aurelia Life's own waiver claims where they are credible, or from a suitable table adjusted for local experience. If the waiver has a stricter definition of disability than the disability plan, lower the recovery rates. The provision for risk also changes direction for deaths. Lower recovery rates raise both liabilities, but higher mortality raises the waiver liability and lowers the disability liability.
+
+**2. Cash flows.** Take out the monthly disability income, its offsets for government benefits and its cost-of-living increases. For each month, put in:
+
+- the chance that the member is still disabled at the start of the month, times the chance of death in the month, times the life insurance in force, allowing for any reduction by age
+- expenses of managing the waiver and of paying the death claim
+- the expected cost of conversion to an individual policy when coverage ends or reduces, if the contract offers it
+
+Then discount these cash flows. Run the projection to the age at which the waiver ends, which may differ from the age at which disability income stops. Discount rates should suit the timing of the new cash flows, because death benefits are usually paid later than disability income.
+
+Test the new model on a few single claims worked by hand, and check that raising mortality raises the liability.
+
+Sources: [Canadian Institute of Actuaries, Valuation of Group Life and Health Policy Liabilities (educational note, Document 226088, September 2026)](https://www.cia-ica.ca/publications/226088e/), section 7.1.3.
 
 ## Part b (4 points)
 

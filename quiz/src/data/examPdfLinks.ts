@@ -519,6 +519,10 @@ const SITTING_PDF_LINKS: Record<string, ExamPdfLink> = {
     url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=617050&fid=617051',
     label: 'Exam',
   },
+  'Exam F3FIE|2025|spring': {
+    url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=819199&fid=819201',
+    label: 'Exam',
+  },
   'Exam F1GB|2024|fall': {
     url: 'https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=616966&fid=616967',
     label: 'Exam',

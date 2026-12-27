@@ -3,6 +3,12 @@ import { gradingProgress, splitSampleAnswers, ungradedWrittenParts, writtenParts
 import { parseQuestion } from './questionParser'
 
 describe('splitSampleAnswers', () => {
+  it('drops the loose marks of a title cut out of a bold heading', () => {
+    const { samples } = splitSampleAnswers('**Sample 1: Average Case**\n\nfirst\n\n**Sample 2: Closure Rate**\n\nsecond')
+    expect(samples).toEqual(['Average Case\n\nfirst', 'Closure Rate\n\nsecond'])
+    expect(splitSampleAnswers('**Sample 1** — Closure Rate\n\na\n\n**Sample 2** — Paid\n\nb').samples[1]).toBe('Paid\n\nb')
+  })
+
   it('leaves a single sample whole', () => {
     const text = 'Sample responses include any of the following:\n\n- Increases competition\n- Increases innovation'
     expect(splitSampleAnswers(text)).toEqual({ intro: null, samples: [text] })
@@ -216,5 +222,15 @@ describe('partResponses', () => {
     expect(partResponses('{oops')).toEqual({})
     expect(partResponses('["a"]')).toEqual({})
     expect(partResponses('{"a":3}')).toEqual({})
+  })
+})
+
+describe('an answer that opens with its own "Sample answer" label', () => {
+  it('drops the label, which the card already prints', () => {
+    expect(splitSampleAnswers('**Sample answer**\n\nThe reserve is too low.').samples).toEqual(['The reserve is too low.'])
+  })
+  it('keeps a label that follows what the answer needs', () => {
+    const md = 'A full answer gives a reason.\n\n**Sample answer**\n\nIt is too low.'
+    expect(splitSampleAnswers(md).samples).toEqual([md])
   })
 })

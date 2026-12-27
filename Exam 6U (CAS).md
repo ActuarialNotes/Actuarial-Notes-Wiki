@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-23
-  last_checked_by: agent:validate-v1
-  content_hash: sha256:1249d9eca6e13f9f3d28d0864795c926feea2c0153d78c0da079332270589fa5
+  last_checked: 2026-12-25
+  last_checked_by: agent:validate-chk-6u-page
+  content_hash: sha256:519a4538a7fd7bb61230b96cc2dc668bb8fed2fe7803edc1e6df422c9e1b220a
   sources:
     - "CAS, Exam 6U Content Outline, Spring 2027 (Exam_6U_CO_2027_S v01 2026_10_27), PDF pp.1-12, sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
     - "American Academy of Actuaries, COPLFR, Statements of Actuarial Opinion on Property and Casualty Loss Reserves, 2025, 348 pp., PDF pp.1-4 and 223-348, sha256:299cb328818f8669014180a0e1c8543121996b2f9c94f83ea0d8f131d3afe4c3 — https://actuary.org/wp-content/uploads/2025/12/casualty-practice-note-pcloss2025.pdf"
@@ -23,31 +23,31 @@ verification:
 </div>
 
 # Exam 6U
-The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour computer-based exam (a 4.5-hour Pearson VUE appointment, with a 15-minute scheduled break) covering U.S. insurance law and regulation, government insurance programs, financial reporting and the professional responsibilities of the [[Appointed Actuary]], and reinsurance accounting.
+The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour computer-based exam (a 4.5-hour Pearson VUE appointment, with a 15-minute scheduled break) covering U.S. insurance law and regulation, government insurance programs, financial reporting and the professional responsibilities of the [[Appointed Actuary#The Appointed Actuary in the United States|Appointed Actuary]], and reinsurance accounting.
 
 ## Learning Objectives
 
 > [!example]- A. United States Laws and Regulations {10–20%}
-> Candidates will be able to navigate regulations required by various [[Insurance Regulator|governmental agencies]] who oversee the work of insurers. Candidates will understand the [[State and Federal Insurance Regulation|dual U.S. state and federal regulatory system]], along with the various state systems of regulation. The major areas of regulation for [[Rate Regulation|rate]], contract terms, and [[Solvency Regulation|solvency]] should be understood, as should the role of [[Antitrust Law|antitrust law]] as it pertains to insurance regulation and [[Insurance Governance|governance]].
+> Candidates will be able to navigate regulations required by various [[Insurance Regulator|governmental agencies]] who oversee the work of insurers. Candidates will understand the [[State and Federal Insurance Regulation|dual U.S. state and federal regulatory system]], along with the various state systems of regulation. The major areas of regulation for [[Rate Regulation#Rate regulation in the United States|rate]], contract terms, and [[Solvency Regulation#Solvency regulation in the United States|solvency]] should be understood, as should the role of [[Antitrust Law|antitrust law]] as it pertains to insurance regulation and [[Insurance Governance|governance]].
 >
 > Candidates will understand regulations as they affect insurance ratemaking in the US, as well as regulatory and political aspects of risk classification.
 >
 > Candidates will also be able to showcase knowledge in:
-> - Regulations for solvency in the US, including financial ratios tested by the National Association of Insurance Commissioners and [[Guaranty Funds|guaranty fund]] mechanisms set up by various states.
-> - [[ORSA]] and [[Risk-Based Capital|risk-based capital]] calculations from the statutory blank and how they are used to monitor solvency.
+> - Regulations for solvency in the US, including financial ratios tested by the National Association of Insurance Commissioners and [[Guaranty Funds#Guaranty funds in the United States|guaranty fund]] mechanisms set up by various states.
+> - [[ORSA#ORSA in the United States|ORSA]] and [[Risk-Based Capital|risk-based capital]] calculations from the statutory blank and how they are used to monitor solvency.
 > - The judicial role in the development of [[Tort Law|tort law]], as it is related to actuarial subjects.
 >
-> 1. Describe the [[History of Insurance Regulation|historic development]] and the current state of [[Insurance Regulation|insurance regulation]] and [[Insurance Governance|governance]] (e.g., [[Antitrust Law|antitrust provisions]], [[Rate Regulation|rate regulation]], [[Rating Agency|rating agencies]], the business of insurance, relevant federal laws and Supreme court decisions).
+> 1. Describe the [[History of Insurance Regulation|historic development]] and the current state of [[Insurance Regulation#Insurance regulation in the United States|insurance regulation]] and [[Insurance Governance|governance]] (e.g., [[Antitrust Law|antitrust provisions]], [[Rate Regulation#Rate regulation in the United States|rate regulation]], [[Rating Agency#Rating agencies in the United States|rating agencies]], the business of insurance, relevant federal laws and Supreme court decisions).
 >    - *Key concepts:* [[State and Federal Insurance Regulation]] · [[Sarbanes-Oxley]] · [[Dodd-Frank]]
 > 2. Describe the functions of [[National Association of Insurance Commissioners|NAIC]].
-> 3. Discuss the current [[Solvency Monitoring|programs used to monitor solvency]] (e.g., [[Risk-Based Capital|RBC]], insurance department examination, [[Receivership|receivership]], NAIC regulatory tests such as [[IRIS Ratios|IRIS]] and [[ORSA|Own Risk Solvency Assessment (ORSA)]]).
->    - *Key concepts:* [[Solvency Regulation]] · [[History of Solvency Regulation]]
-> 4. Describe current regulations addressing [[Specialized Insurance Topics|specialized insurance topics]] (e.g., [[Excess and Surplus Lines|Surplus Lines Companies]], [[Risk Retention Groups]], Risk Purchasing Groups, [[Captive Insurance Company|captives]], non-admitted companies).
+> 3. Discuss the current [[Solvency Monitoring|programs used to monitor solvency]] (e.g., [[Risk-Based Capital|RBC]], insurance department examination, [[Receivership|receivership]], NAIC regulatory tests such as [[IRIS Ratios|IRIS]] and [[ORSA#ORSA in the United States|Own Risk Solvency Assessment (ORSA)]]).
+>    - *Key concepts:* [[Solvency Regulation#Solvency regulation in the United States|Solvency Regulation]] · [[History of Solvency Regulation]]
+> 4. Describe current regulations addressing specialized insurance topics (e.g., [[Excess and Surplus Lines|Surplus Lines Companies]], [[Risk Retention Groups]], Risk Purchasing Groups, [[Captive Insurance Company|captives]], non-admitted companies).
 > 5. Describe regulation related to [[Emerging Regulatory Issues|emerging issues]] (e.g., [[Price Optimization|price optimization]] models, [[Predictive Analytics|predictive analytics]]).
 >    - *Key concepts:* [[Credit-Based Insurance Scoring]]
-> 6. Discuss trends in [[Tort Litigation|tort litigation]] (e.g., [[Tort Reform|tort reform]], [[Class Action|class action suits]]) and types of [[Litigation Costs|litigation costs]].
+> 6. Discuss trends in [[Tort Litigation#Tort litigation in the United States|tort litigation]] (e.g., [[Tort Reform|tort reform]], [[Class Action#Class actions in the United States|class action suits]]) and types of [[Litigation Costs|litigation costs]].
 >    - *Key concepts:* [[Nuclear Verdicts]]
-> 7. Describe ways in which [[Latent Liability|latent liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos|asbestos]]) can affect [[Insurance Industry|P/C insurance companies]].
+> 7. Describe ways in which [[Latent Liability|latent liability]] (e.g., [[Mass Tort|mass torts]] like [[Asbestos|asbestos]]) can affect [[Insurer|P/C insurance companies]].
 >
 > **Readings:** AAA Retained Risk · CASTF Predictive Models · CAS Financial Reporting · Cole and Marzen · Emmanuel · Feldblum (Rating Agencies) · FIO Report · Kucera · McCarty · NAIC APPM, Preamble · NAIC IRIS · NAIC Price · NAIC RRG · NAIC Solvency Regulatory Framework · Porter 1 · Porter 2 · Vaughn
 
@@ -57,16 +57,16 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 > Candidates will be expected to show an understanding of the objectives, operations, and effectiveness of the following insurance program:
 > - [[Automobile Plans]] (e.g., MD Fund)
 > - [[Crop Insurance]]
-> - [[Flood Insurance]]
+> - [[Flood Insurance#Flood insurance in the United States|Flood Insurance]]
 > - Government Backstops, e.g., [[TRIA]] and [[Florida Hurricane Catastrophe Fund]]
-> - [[Guaranty Funds|Guaranty funds]]
-> - [[Residual Market|Residual markets]] (e.g., auto, workers compensation, property)
-> - [[Workers Compensation Insurance|Workers’ compensation]], including its interaction with [[Medicare]].
+> - [[Guaranty Funds#Guaranty funds in the United States|Guaranty funds]]
+> - [[Residual Market#The residual market in the United States|Residual markets]] (e.g., auto, workers compensation, property)
+> - [[Workers Compensation Insurance#Workers compensation in the United States|Workers’ compensation]], including its interaction with [[Medicare]].
 >
 > 1. Describe the purpose of [[Government and Industry Insurance Programs|government and industry insurance programs]].
 > 2. Describe the operations and [[Risk Transfer|risk transfer]] process for government/industry programs and their interaction with [[Voluntary Private Insurance Market|voluntary private insurance sector]] (e.g., related to funding mechanisms/sources, allocation/assignment of exposures and associated costs, claim settlement and insurance coverage provisions, welfare (subsidization) versus insurance principles).
 > 3. Evaluate the effectiveness of a government/industry program (e.g., solvency, efficiencies, stability, viability/longer term prospects, how well the program meets its purpose).
->    - *Key concepts:* [[Automobile Plans]] · [[Crop Insurance]] · [[Flood Insurance]] · [[TRIA]] · [[Florida Hurricane Catastrophe Fund]] · [[Guaranty Funds]] · [[Residual Market]] · [[Workers Compensation Insurance]] · [[Medicare]]
+>    - *Key concepts:* [[Automobile Plans]] · [[Crop Insurance]] · [[Flood Insurance#Flood insurance in the United States|Flood Insurance]] · [[TRIA]] · [[Florida Hurricane Catastrophe Fund]] · [[Guaranty Funds#Guaranty funds in the United States|Guaranty Funds]] · [[Residual Market#The residual market in the United States|Residual Market]] · [[Workers Compensation Insurance#Workers compensation in the United States|Workers Compensation Insurance]] · [[Medicare]]
 >
 > **Readings:** Cook · FHCF Annual Report · Government Insurers Study Note · Horn & Webel · Porter 2 · Webel
 
@@ -75,14 +75,14 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >
 > Candidates will be able to differentiate the details of and the reasons for [[GAAP|Generally Accepted Accounting Principles (GAAP)]] for both insurance and non-insurance companies, [[Statutory Accounting Principles|Statutory Accounting Principles (SAP)]], and [[IFRS|International Financial Reporting Standards (IFRS)]].
 >
-> The candidate will be able to apply the various statutory requirements of the [[Appointed Actuary|appointed actuary]], and the appropriate [[Actuarial Standards of Practice|professional standards]] and educational notes issued by the [[American Academy of Actuaries]] and the NAIC that are related to the financial reporting of property and casualty insurance companies.
+> The candidate will be able to apply the various statutory requirements of the [[Appointed Actuary#The Appointed Actuary in the United States|appointed actuary]], and the appropriate [[Actuarial Standards of Practice|professional standards]] and educational notes issued by the [[American Academy of Actuaries]] and the NAIC that are related to the financial reporting of property and casualty insurance companies.
 >
-> 1. Describe, differentiate, and perform calculations related to the primary [[Financial Statements|financial statements]] (e.g., [[Balance Sheet|balance sheet]], [[Income Statement|income statement]], [[Cash Flow Statement|cash flows]], [[Capital and Surplus|capital and surplus]], [[Notes to Financial Statements|notes to financial statements]]) and use them to evaluate the [[Financial Health|financial health]] of an [[Insurer|insurance entity]].
-> 2. Describe, differentiate, and perform calculations related to the [[Annual Statement Schedules|annual statement schedules and exhibits]] (e.g., Underwriting and Investment Exhibit, [[Schedule F]], [[Schedule P]], Exhibit of Premiums and Losses (Statutory Page 14), 5-year Historical Data), [[Insurance Expense Exhibit|insurance expense exhibits]], and [[Statement of Actuarial Opinion|Statement of Actuarial Opinion (SAO)]]; and use them to evaluate the financial health of an insurance entity.
+> 1. Describe, differentiate, and perform calculations related to the primary [[Financial Statements|financial statements]] (e.g., [[Balance Sheet|balance sheet]], [[Income Statement|income statement]], [[Cash Flow Statement|cash flows]], [[Capital and Surplus|capital and surplus]], [[Notes to Financial Statements#Statutory notes in the United States|notes to financial statements]]) and use them to evaluate the [[Financial Health|financial health]] of an [[Insurer|insurance entity]].
+> 2. Describe, differentiate, and perform calculations related to the [[Annual Statement Schedules|annual statement schedules and exhibits]] (e.g., Underwriting and Investment Exhibit, [[Schedule F]], [[Schedule P]], Exhibit of Premiums and Losses (Statutory Page 14), 5-year Historical Data), [[Insurance Expense Exhibit|insurance expense exhibits]], and [[Statement of Actuarial Opinion#The Statement of Actuarial Opinion in the United States|Statement of Actuarial Opinion (SAO)]]; and use them to evaluate the financial health of an insurance entity.
 > 3. Describe and perform calculations related to [[Risk-Based Capital|Risk Based Capital (RBC)]] and use them to evaluate the financial health of an insurance entity.
 > 4. Describe and perform calculations related to [[IRIS Ratios|Insurance Regulatory Information System (IRIS) ratios]] and use them to evaluate the financial health of an insurance entity.
 > 5. Describe and quantify the differences between various [[Accounting Standards|accounting reporting principles and standards]] (e.g., [[Statutory Accounting Principles|SAP]], [[GAAP]], [[IFRS]], [[Solvency II]]).
-> 6. Explain the [[Professional Responsibilities of the Actuary|responsibilities of an actuary]] as defined by the [[Actuarial Standards of Practice|standards of practice]], [[Insurance Regulator|regulators]], and [[Insurance Legislation|insurance laws]] for [[Financial Reporting|financial reporting]].
+> 6. Explain the [[Professional Responsibilities of the Actuary|responsibilities of an actuary]] as defined by the [[Actuarial Standards of Practice|standards of practice]], [[Insurance Regulator|regulators]], and [[State and Federal Insurance Regulation|insurance laws]] for [[Financial Reporting|financial reporting]].
 > 7. Explain the [[Appointed Actuary Responsibilities|responsibilities of the appointed actuary]] regarding the SAO, [[Actuarial Opinion Summary|actuarial opinion summary (AOS)]], and [[Actuarial Report|actuarial report]].
 > 8. Construct and discuss the [[SAO Language|content of the SAO]] and [[Actuarial Opinion Summary|AOS]] (e.g., the opinion of the actuary on [[Reserve Adequacy|reserve adequacy]], required disclosures, company-specific risk factors, intended users).
 > 9. Discuss and calculate specific elements of [[Insurance Income Tax|income tax]] and evaluate their implications for a property/casualty insurer related to [[Loss Reserve Discounting|discounting]].
@@ -94,7 +94,7 @@ The **United States Regulation and Financial Reporting Exam 6U** is a 4-hour com
 >
 > 1. Describe [[Reinsurance Accounting|reinsurance accounting]] terminology and practices related to the identification and evaluation of insurance and financing components of contracts.
 > 2. Determine whether the contract qualifies for [[Insurance Accounting|insurance accounting treatment]] or [[Deposit Accounting|deposit accounting treatment]] via [[Risk Transfer|risk transfer testing]] and understand the impact on financial statements.
-> 3. Describe the accounting and [[Tax Treatment of Reinsurance|tax treatments]] of [[Commutations|commutations]] (e.g., definition, motivations of parties).
+> 3. Describe the accounting and [[Tax Treatment of Reinsurance|tax treatments]] of [[Commutations#Commutations in the United States|commutations]] (e.g., definition, motivations of parties).
 > 4. Evaluate the effectiveness of [[Reinsurance Strategy|reinsurance strategies]] based on the impact on the [[Financial Statements|financial statements]] and [[Key Financial Measures|key financial metrics]].
 > 5. Describe [[Schedule F]] and use it to evaluate the [[Financial Health|financial health]] of an insurance entity.
 >

@@ -1,23 +1,25 @@
 ---
 id: "cia-f2ila-2025f-q8"
 exam: "Exam F2ILA"
-topic: "Distribution Channel"
+topic: "Life Insurance Distribution"
 learning_objective: "Drivers of product design"
 difficulty: medium
 type: multi-part
 year: 2025
 session: Fall
 wiki_link:
-  - Concepts/Distribution+Channel
+  - Concepts/Life+Insurance+Distribution
   - Concepts/Insurance+Marketing
 points: 8
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:77872140f29255da1fe622ffcadf6a9682a251544fd9c56a6aaf2eea88eab330
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-24
+  last_checked_by: agent:validate-chk-f2ila
+  content_hash: sha256:83276589ed7cba38d449ab91e0c9ff8be6e887592a8ac665b68c8a6040b9f181
+  sources:
+    - "CIA Exam F2ILA Fall 2025 paper, Q8, sha256:1758ac29d5d8c16af0d0485c0d6190ee688b18d738e23b0ed0bab7669cf46907 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/F2-2025-2-ILA-EQ-EN-FR.pdf"
+    - "CIA Exam F2ILA Fall 2025 sample solutions, Q8, sha256:880fdf7f68e116e903e03025c6ffc58b937155f5310fc7c8c083eab9604e44dc — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=839029&fid=839030#member=226097/Fall%202025%20F2ILA%20Exam%20Sample%20Solutions_clean.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-f2ila/cia-f2ila-2025f-q8.md

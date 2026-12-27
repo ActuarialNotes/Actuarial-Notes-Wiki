@@ -1,424 +1,508 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { toolById } from './tools'
+import { toolById, type TableRow, type Triangle } from './tools'
 import { COWORK_RESOURCES } from '@/data/coworkSources'
-import { STEP, overlaps } from './workflowGrid'
 import {
   CSV_DATA,
   CUSTOM_DATA,
-  GRID_VERSION,
-  TEMPLATE_PREFIX,
-  canNest,
-  resolverFor,
-  withResolvedLabels,
   TEMPLATES,
+  TEMPLATE_PREFIX,
   addStep,
+  attach,
+  autoFill,
+  canNest,
   carriedTile,
-  connect,
-  connectReason,
-  disconnect,
-  edgeKind,
-  edgeLabel,
+  detach,
+  documentStep,
   evaluateWorkflow,
   figureArrived,
   fromTemplate,
-  moveStep,
+  headline,
+  kindLabel,
+  lastSteps,
+  linkTable,
   newWorkflow,
-  nextNodeId,
+  nextStepId,
   parseWorkflow,
   pipedValues,
   removeStep,
+  resolverFor,
   runOrder,
-  sourceStep,
+  stepEdits,
   stepName,
-  stepTable,
   stepOwnInput,
-  updateEdge,
+  stepStatus,
+  stepTable,
+  stillToDo,
+  tableMap,
+  unlink,
   updateStep,
+  upstream,
+  usedBy,
+  uses,
+  withResolvedLabels,
   type StepRun,
   type Workflow,
 } from './workflow'
 
 const VAULT = resolve(__dirname, '../../..')
+const A2A = 'reserving.age_to_age_factors'
+const DTU = 'reserving.development_to_ultimate'
+const CL = 'reserving.chain_ladder'
+const BF = 'reserving.bornhuetter_ferguson'
+const FIT = 'ratemaking.trend_fit'
+const FACTOR = 'ratemaking.trend_factor'
 
 const empty = () => newWorkflow('wf', 0)
+const tool = (ref: string) => ({ kind: ref.startsWith('data.') ? 'data' as const : 'tool' as const, ref })
 
-/** A workflow of the given steps, in a row, ids n1… */
-function chain(...refs: string[]): Workflow {
-  let wf = empty()
-  for (const ref of refs) {
-    const kind = ref.includes('.') ? (ref.startsWith('data.') ? 'data' : 'tool') : 'concept'
-    wf = addStep(wf, { kind, ref }, 1).workflow
-  }
-  return wf
+/** Steps with nothing linked, n1… */
+function apart(...refs: string[]): Workflow {
+  return refs.reduce((wf, ref) => addStep(wf, tool(ref), 1).workflow, empty())
 }
+/** Steps each added after the one before, so each fills itself in from those behind it. */
+function chain(...refs: string[]): Workflow {
+  return refs.reduce((wf, ref, i) => addStep(wf, tool(ref), 1, i ? `n${i}` : null).workflow, empty())
+}
+const at = (wf: Workflow, id: string) => wf.steps.find(s => s.id === id)!
+const links = (wf: Workflow, id: string) => Object.fromEntries(Object.entries(at(wf, id).links ?? {}).map(([key, l]) => [key, l.from]))
+const template = (id: string) => fromTemplate(TEMPLATES.find(t => t.id === id)!, 'wf', 0)
 
 describe('adding steps', () => {
-  it('starts an empty board at the first cell', () => {
-    const { workflow, id } = addStep(empty(), { kind: 'tool', ref: 'reserving.chain_ladder' }, 1)
-    expect(id).toBe('n1')
-    expect(workflow.nodes[0]).toMatchObject({ col: 0, row: 0 })
+  it('adds at the end, linked to nothing, when no step is named', () => {
+    const wf = apart(A2A, DTU)
+    expect(wf.steps).toEqual([{ id: 'n1', kind: 'tool', ref: A2A }, { id: 'n2', kind: 'tool', ref: DTU }])
   })
 
-  it('puts a step added after another in the next column, and connects it', () => {
-    let wf = addStep(empty(), { kind: 'tool', ref: 'reserving.age_to_age_factors' }, 1).workflow
-    const { workflow, id } = addStep(wf, { kind: 'tool', ref: 'reserving.development_to_ultimate' }, 2, 'n1')
-    wf = workflow
-    expect(wf.nodes.find(n => n.id === id)).toMatchObject({ col: STEP.cols, row: 0 })
-    expect(wf.edges).toEqual([{ from: 'n1', to: id }])
-    // A second step after the same one is a branch: below the first, still after it.
-    const third = addStep(wf, { kind: 'tool', ref: 'reserving.chain_ladder' }, 3, 'n1')
-    expect(third.workflow.nodes.find(n => n.id === third.id)).toMatchObject({ col: STEP.cols, row: STEP.rows })
+  it('goes straight after the step it is added after, filled in from it and what is behind it', () => {
+    const wf = addStep(chain(A2A, DTU), tool(CL), 2, 'n2').workflow
+    expect(links(wf, 'n2')).toEqual({ factors: 'n1' })
+    expect(links(wf, 'n3')).toEqual({ 'rows.cdf': 'n2', 'rows.latest': 'n1' })
+    const between = addStep(wf, tool('finance.annuity'), 3, 'n1').workflow
+    expect(between.steps.map(s => s.id)).toEqual(['n1', 'n4', 'n2', 'n3'])
+    expect(at(between, 'n4').links).toBeUndefined()
   })
 
-  it('starts a new column at the right edge when nothing is selected', () => {
-    const wf = addStep(chain('Chain Ladder Method'), { kind: 'concept', ref: 'Duration' }, 2).workflow
-    expect(wf.nodes[1]).toMatchObject({ col: STEP.cols, row: 0 })
-    expect(wf.edges).toEqual([])
+  it('looks at no step off to the side', () => {
+    // Two triangles; the new method is added after the second one's chain.
+    let wf = apart(A2A, A2A)
+    wf = addStep(wf, tool(DTU), 1, 'n2').workflow
+    expect(links(wf, 'n3')).toEqual({ factors: 'n2' })
   })
 
   it('never reuses an id', () => {
-    const wf = removeStep(chain('a.b', 'c.d', 'e.f'), 'n2', 2)
-    expect(nextNodeId(wf)).toBe('n4')
+    expect(nextStepId(removeStep(apart(A2A, DTU, CL), 'n2', 2))).toBe('n4')
   })
 })
 
-describe('moving steps', () => {
-  it('moves a step anywhere, negative positions and all', () => {
-    const wf = chain('Chain Ladder Method', 'Duration')
-    expect(moveStep(wf, 'n1', { col: -7, row: -3 }, 2).nodes[0]).toMatchObject({ col: -7, row: -3 })
-    expect(moveStep(wf, 'n1', { col: 3, row: 11 }, 2).nodes[0]).toMatchObject({ col: 3, row: 11 })
-    expect(moveStep(wf, 'n1', { col: 0, row: 0 }, 2)).toBe(wf)
+describe('what a step uses', () => {
+  const wf = template('reserve-review')
+
+  it('is read off its links, and what uses it off theirs', () => {
+    expect(uses(at(wf, 'n3'))).toEqual(['n1', 'n2'])
+    expect(usedBy(wf, 'n1')).toEqual(['n2', 'n3', 'n4'])
+    expect(usedBy(wf, 'n4')).toEqual([])
+    expect([...upstream(wf, 'n2')].sort()).toEqual(['n1', 'n2'])
+    expect(lastSteps(wf).map(s => s.id)).toEqual(['n3', 'n4'])
   })
 
-  it('lands a step dropped on another beside it, never on top', () => {
-    const wf = chain('Chain Ladder Method', 'Duration')
-    const other = wf.nodes[1]
-    const moved = moveStep(wf, 'n1', { col: other.col + 1, row: other.row }, 2).nodes[0]
-    expect(overlaps(moved, other)).toBe(false)
-    // As near the drop as it fits.
-    expect(Math.abs(moved.col - (other.col + 1)) + Math.abs(moved.row - other.row)).toBeLessThan(STEP.cols)
+  it('runs every step after those it uses, otherwise in the reader’s order', () => {
+    const shuffled = { ...wf, steps: [at(wf, 'n4'), { id: 'x', kind: 'tool' as const, ref: 'finance.annuity' }, at(wf, 'n3'), at(wf, 'n2'), at(wf, 'n1')] }
+    expect(runOrder(shuffled).map(s => s.id)).toEqual(['x', 'n1', 'n2', 'n4', 'n3'])
+    expect(runOrder(wf).map(s => s.id)).toEqual(['n1', 'n2', 'n3', 'n4'])
   })
 })
 
-describe('connections', () => {
-  it('refuses a step to itself, a duplicate and a loop', () => {
-    let wf = chain('Chain Ladder Method', 'Duration', 'Bornhuetter-Ferguson Method')
-    wf = connect(connect(wf, 'n1', 'n2', 1), 'n2', 'n3', 1)
-    expect(connectReason(wf, 'n1', 'n1')).toBe('self')
-    expect(connectReason(wf, 'n1', 'n2')).toBe('duplicate')
-    expect(connectReason(wf, 'n3', 'n1')).toBe('cycle')
-    expect(connectReason(wf, 'n1', 'n9')).toBe('missing')
-    expect(connectReason(wf, 'n1', 'n3')).toBeNull()
-    expect(connect(wf, 'n3', 'n1', 2)).toBe(wf)
+describe('a step that fills itself in', () => {
+  it('takes each input from the nearest step above, and offers the rest', () => {
+    const wf = apart(A2A, A2A, DTU)
+    const { workflow, linked, choices } = autoFill(wf, 'n3', 2)
+    expect(links(workflow, 'n3')).toEqual({ factors: 'n2' })
+    expect(linked).toEqual(['factors'])
+    expect(choices.factors.map(c => c.step)).toEqual(['n1'])
   })
 
-  it('drops a step’s connections with it', () => {
-    let wf = chain('Chain Ladder Method', 'Duration', 'Bornhuetter-Ferguson Method')
-    wf = connect(connect(wf, 'n1', 'n2', 1), 'n2', 'n3', 1)
-    expect(removeStep(wf, 'n2', 2).edges).toEqual([])
-    expect(disconnect(wf, 'n1', 'n2', 2).edges).toEqual([{ from: 'n2', to: 'n3' }])
+  it('fills a method’s CDFs and latest values from two steps', () => {
+    const { workflow, linked } = autoFill(addStep(chain(A2A, DTU), tool(BF), 1).workflow, 'n3', 2)
+    expect(links(workflow, 'n3')).toEqual({ 'rows.cdf': 'n2', 'rows.latest': 'n1' })
+    expect(linked.sort()).toEqual(['rows.cdf', 'rows.latest'])
   })
 
-  it('names what a connection does', () => {
-    let wf = chain('reserving.age_to_age_factors', 'reserving.development_to_ultimate', 'reserving.chain_ladder', 'Chain Ladder Method')
-    wf = connect(connect(connect(wf, 'n1', 'n2', 1), 'n2', 'n3', 1), 'n4', 'n3', 1)
-    expect(edgeKind(wf, { from: 'n1', to: 'n2' })).toBe('handoff')
-    expect(edgeKind(wf, { from: 'n2', to: 'n3' })).toBe('handoff')
-    expect(edgeKind(wf, { from: 'n4', to: 'n3' })).toBe('informs')
-    expect(edgeKind(wf, { from: 'n3', to: 'n4' })).toBe('applies')
-    // Two calculations with no hand-off between them: the one only feeds the other.
-    let two = chain('reserving.chain_ladder', 'reserving.bornhuetter_ferguson')
-    two = connect(two, 'n1', 'n2', 1)
-    expect(edgeKind(two, { from: 'n1', to: 'n2' })).toBe('feeds')
+  it('leaves alone what the reader typed and what is linked already, and says what could fill it', () => {
+    let wf = apart(FIT, FACTOR)
+    wf = updateStep(wf, 'n2', { input: { trend: 0.07 } }, 1)
+    const typed = autoFill(wf, 'n2', 2)
+    expect(typed.workflow).toBe(wf)
+    expect(typed.linked).toEqual([])
+    expect(typed.choices.trend.map(c => c.step)).toEqual(['n1'])
+    const linked = chain(FIT, FACTOR)
+    expect(autoFill(linked, 'n2', 2).workflow).toBe(linked)
   })
 
-  it('puts a word only on a concept’s connection', () => {
-    expect(edgeLabel('handoff')).toBeNull()
-    expect(edgeLabel('feeds')).toBeNull()
-    expect(edgeLabel('informs')).toBe('informs')
-    expect(edgeLabel('applies')).toBe('applies')
+  it('only offers a figure that fits more than one input', () => {
+    // One fitted trend is a frequency's, a severity's or the two together: the reader says which.
+    const { linked, choices } = autoFill(apart(FIT, 'ratemaking.combined_trend'), 'n2', 2)
+    expect(linked).toEqual([])
+    expect(Object.keys(choices).length).toBeGreaterThan(1)
+  })
+
+  it('is undone exactly by taking its links off', () => {
+    const wf = addStep(chain(A2A, DTU), tool(CL), 1).workflow
+    const { workflow, linked } = autoFill(wf, 'n3', 2)
+    expect(unlink(workflow, 'n3', linked, 2)).toEqual({ ...wf, updatedAt: 2 })
+  })
+
+  it('never takes from a step below, so nothing loops', () => {
+    const wf = apart(DTU, A2A)
+    expect(autoFill(wf, 'n1', 2).workflow).toBe(wf)
   })
 })
 
 describe('running a workflow', () => {
-  it('runs every step after the steps that lead into it, otherwise in reading order', () => {
-    let wf = empty()
-    wf = { ...wf, nodes: [
-      { id: 'a', kind: 'concept', ref: 'A', col: 2, row: 0 },
-      { id: 'b', kind: 'concept', ref: 'B', col: 0, row: 1 },
-      { id: 'c', kind: 'concept', ref: 'C', col: 0, row: 0 },
-    ] }
-    wf = connect(wf, 'a', 'b', 1)
-    expect(runOrder(wf).map(n => n.id)).toEqual(['c', 'a', 'b'])
-  })
-
-  it('hands one tool’s result to the next along an engine hand-off', () => {
-    let wf = chain('reserving.age_to_age_factors', 'reserving.development_to_ultimate')
-    wf = connect(wf, 'n1', 'n2', 1)
-    const runs = evaluateWorkflow(wf)
-    const ata = runs.get('n1')!.result!
+  it('hands one tool’s result to the next', () => {
+    const runs = evaluateWorkflow(chain(A2A, DTU))
     const cdf = runs.get('n2')!
     expect(cdf.error).toBeNull()
     expect(cdf.piped).toEqual([{ from: 'n1', fields: ['factors'] }])
-    // The averages Age-to-Age Factors selected are the factors developed to ultimate.
-    const averages = ata.values.averages as (number | null)[]
-    const factors = cdf.input!.factors as { factor: number | null }[]
-    expect(factors[0].factor).toBeCloseTo(averages[0]!, 10)
+    const averages = runs.get('n1')!.result!.values.averages as (number | null)[]
+    expect((cdf.input!.factors as { factor: number }[])[0].factor).toBeCloseTo(averages[0]!, 10)
   })
 
-  it('lets a step’s own input stand where no hand-off fills it', () => {
-    let wf = chain('finance.bond_yield', 'finance.bond_price')
-    wf = connect(wf, 'n1', 'n2', 1)
-    wf = { ...wf, nodes: wf.nodes.map(n => (n.id === 'n2' ? { ...n, input: { face: 5000 } } : n)) }
-    const run = evaluateWorkflow(wf).get('n2')!
-    // The hand-off carries the bond's own terms over the step's: it prices the bond the yield was for.
-    expect(run.input!.face).toBe(evaluateWorkflow(wf).get('n1')!.result!.input.face)
+  it('runs on the linked value over the step’s own', () => {
+    const wf = updateStep(chain('finance.bond_yield', 'finance.bond_price'), 'n2', { input: { face: 5000 } }, 1)
+    const runs = evaluateWorkflow(wf)
+    expect(runs.get('n2')!.input!.face).toBe(runs.get('n1')!.result!.input.face)
   })
 
   it('says why a step can’t run, and hands nothing on', () => {
-    let wf = chain('finance.bond_yield', 'finance.bond_price')
-    wf = connect(wf, 'n1', 'n2', 1)
-    wf = { ...wf, nodes: wf.nodes.map(n => (n.id === 'n1' ? { ...n, input: { face: 'lots' } } : n)) }
+    const wf = updateStep(chain('finance.bond_yield', 'finance.bond_price'), 'n1', { input: { face: 'lots' } }, 1)
     const runs = evaluateWorkflow(wf)
     expect(runs.get('n1')!.error).toMatch(/face/)
     expect(runs.get('n2')!.piped).toEqual([])
+    expect(runs.get('n2')!.error).toBeNull()
+  })
+
+  it('leaves a row the source has no value for blank, rather than on the example’s figure', () => {
+    // Expected claims for two origins, and a method with four.
+    let wf = apart('reserving.expected_claims', BF)
+    wf = updateStep(wf, 'n1', { input: { rows: [{ origin: '2021', premium: 1000, elr: 0.6 }, { origin: '2020', premium: 1000, elr: 0.6 }] } }, 1)
+    wf = autoFill(wf, 'n2', 1).workflow
+    expect(links(wf, 'n2')).toEqual({ 'rows.expected': 'n1' })
+    const run = evaluateWorkflow(wf).get('n2')!
+    const rows = run.input!.rows as TableRow[]
+    expect(rows.map(r => r.expected)).toEqual([600, 600, null, null])
+    expect(run.error).toMatch(/expected/)
+    expect(stepStatus(at(wf, 'n2'), run)['rows.expected']).toBe('missing')
+    // On rows of the reader's own, what they typed there stands.
+    const own = rows.map(r => ({ ...r, expected: 9 }))
+    const kept = evaluateWorkflow(updateStep(wf, 'n2', { input: { rows: own } }, 2)).get('n2')!.input!.rows as TableRow[]
+    expect(kept.map(r => r.expected)).toEqual([600, 600, 9, 9])
   })
 
   it('finds the upstream figure a link carries', () => {
-    let wf = chain('ratemaking.trend_fit', 'ratemaking.trend_factor')
-    wf = connect(wf, 'n1', 'n2', 1)
-    const runs = evaluateWorkflow(wf)
+    const runs = evaluateWorkflow(chain(FIT, FACTOR))
     const fit = runs.get('n1')!.result!
     const factor = runs.get('n2')!
-    const at = carriedTile(fit, factor.input!, factor.piped[0].fields)
-    expect(at).toBeGreaterThanOrEqual(0)
-    expect(fit.tiles[at].value).toBeCloseTo(factor.input!.trend as number, 12)
-    // A hand-off of a whole table carries no one figure.
-    let dev = chain('reserving.age_to_age_factors', 'reserving.development_to_ultimate')
-    dev = connect(dev, 'n1', 'n2', 1)
-    const devRuns = evaluateWorkflow(dev)
-    expect(carriedTile(devRuns.get('n1')!.result!, devRuns.get('n2')!.input!, ['factors'])).toBe(-1)
+    const i = carriedTile(fit, factor.input!, factor.piped[0].fields)
+    expect(fit.tiles[i].value).toBeCloseTo(factor.input!.trend as number, 12)
+    const dev = evaluateWorkflow(chain(A2A, DTU))
+    expect(carriedTile(dev.get('n1')!.result!, dev.get('n2')!.input!, ['factors'])).toBe(-1)
   })
 
-  it('keeps only what the reader moved off its default, less what a connection fills', () => {
+  it('keeps only what the reader moved off its default', () => {
     const spec = toolById('finance.bond_price')!
-    const run = evaluateWorkflow(chain('finance.bond_price')).get('n1')!.result!
+    const run = evaluateWorkflow(apart('finance.bond_price')).get('n1')!.result!
     expect(stepOwnInput(spec, run.input)).toEqual({})
-    expect(stepOwnInput(spec, { ...run.input, face: 2500, yield: 0.09 }, ['yield'])).toEqual({ face: 2500 })
+    expect(stepOwnInput(spec, { ...run.input, face: 2500 })).toEqual({ face: 2500 })
   })
 })
 
-describe('steps', () => {
-  it('names each kind of step', () => {
-    const wf = addStep(chain('reserving.chain_ladder', 'Duration'), { kind: 'data', ref: CUSTOM_DATA, label: 'Paid triangle' }, 1).workflow
-    expect(wf.nodes.map(stepName)).toEqual(['Chain Ladder', 'Duration', 'Paid triangle'])
+describe('what a step’s card stores', () => {
+  const spec = toolById(FACTOR)!
+
+  it('a linked value typed over is a change; any other is the reader’s own; neither loses what is under the link', () => {
+    const wf = updateStep(chain(FIT, FACTOR), 'n2', { input: { trend: 0.02 } }, 1)
+    const run = evaluateWorkflow(wf).get('n2')!
+    expect(stepEdits(spec, at(wf, 'n2'), run, run.input!)).toEqual({ input: { trend: 0.02 }, changed: undefined })
+    const number = spec.fields.find(f => f.kind !== 'table' && f.key !== 'trend')!
+    const value = number.kind === 'date' ? '2031-01-01' : 9
+    expect(stepEdits(spec, at(wf, 'n2'), run, { ...run.input!, trend: 0.5, [number.key]: value })).toEqual({ input: { trend: 0.02, [number.key]: value }, changed: { trend: 0.5 } })
+  })
+})
+
+describe('where each input stands', () => {
+  it('linked, the reader’s own, the tool’s own, or missing', () => {
+    const wf = template('reserve-review')
+    const runs = evaluateWorkflow(wf)
+    expect(stepStatus(at(wf, 'n1'), runs.get('n1')).triangle).toBe('default')
+    expect(stepStatus(at(wf, 'n4'), runs.get('n4'))).toMatchObject({ 'rows.origin': 'linked', 'rows.latest': 'linked', 'rows.cdf': 'linked', 'rows.expected': 'default' })
+
+    const example = runs.get('n1')!.input!.triangle as Triangle
+    const mine = { ...example, values: example.values.map((r, i) => (i === 3 ? [13000, null, null, null] : r)) }
+    const moved = updateStep(wf, 'n1', { input: { triangle: mine } }, 1)
+    const after = evaluateWorkflow(moved)
+    expect(stepStatus(at(moved, 'n1'), after.get('n1')).triangle).toBe('yours')
+    expect(stepStatus(at(moved, 'n4'), after.get('n4'))['rows.expected']).toBe('missing')
+  })
+
+  it('a change over a linked value is the reader’s', () => {
+    const wf = updateStep(chain(FIT, FACTOR), 'n2', { changed: { trend: 0.5 } }, 1)
+    expect(stepStatus(at(wf, 'n2'), evaluateWorkflow(wf).get('n2')).trend).toBe('yours')
+    expect(stepStatus(at(chain(FIT, FACTOR), 'n2'), evaluateWorkflow(chain(FIT, FACTOR)).get('n2')).trend).toBe('linked')
+  })
+
+  it('a published figure is published', () => {
+    const wf = updateStep(apart(FACTOR), 'n1', { input: { trend: { assumption: 'set#row' } } as never }, 1)
+    expect(stepStatus(at(wf, 'n1'), undefined).trend).toBe('published')
+  })
+
+  it('lists what is still to do: missing and default numbers, never a choice or a row’s name', () => {
+    const wf = template('reserve-review')
+    expect(stillToDo(wf, evaluateWorkflow(wf))).toEqual([
+      { step: 'n1', input: 'triangle', status: 'default' },
+      { step: 'n1', input: 'latest', status: 'default' },
+      { step: 'n2', input: 'tail', status: 'default' },
+      { step: 'n4', input: 'rows.expected', status: 'default' },
+    ])
+    for (const t of TEMPLATES) {
+      const w = fromTemplate(t, 'w', 0)
+      for (const todo of stillToDo(w, evaluateWorkflow(w))) {
+        const field = toolById(at(w, todo.step).ref)!.fields.find(f => f.key === todo.input.split('.')[0])!
+        expect(field.kind, `${t.id} ${todo.step} ${todo.input}`).not.toBe('choice')
+      }
+    }
+  })
+})
+
+describe('removing a step', () => {
+  const wf = template('reserve-review')
+  const runs = evaluateWorkflow(wf)
+
+  it('takes its links with it, and what was typed over them', () => {
+    const edited = updateStep(wf, 'n3', { changed: { 'rows.cdf.2023': 1.8, 'rows.latest.2023': 5000 } }, 1)
+    const after = removeStep(edited, 'n2', 2)
+    expect(links(after, 'n3')).toEqual({ 'rows.latest': 'n1' })
+    // The latest value's own link stands, so what was typed over it does too.
+    expect(at(after, 'n3').changed).toEqual({ 'rows.latest.2023': 5000 })
+    expect(at(removeStep(edited, 'n1', 2), 'n3').changed).toEqual({ 'rows.cdf.2023': 1.8 })
+    expect(at(after, 'n4').input).toBeUndefined()
+  })
+
+  it('or keeps the values its steps were running on, as the reader’s own', () => {
+    const after = removeStep(wf, 'n2', 2, runs)
+    expect(at(after, 'n3').input!.rows).toEqual(runs.get('n3')!.input!.rows)
+    const total = (r: Map<string, StepRun>) => r.get('n3')!.result!.values.total_ultimate
+    expect(total(evaluateWorkflow(after))).toBeCloseTo(Number(total(runs)), 8)
+    // A changed value is kept as it was run on.
+    const edited = updateStep(chain(FIT, FACTOR), 'n2', { changed: { trend: 0.5 } }, 1)
+    const kept = removeStep(edited, 'n1', 2, evaluateWorkflow(edited))
+    expect(at(kept, 'n2')).toEqual({ id: 'n2', kind: 'tool', ref: FACTOR, input: { trend: 0.5 } })
+  })
+
+  it('leaves every other step as it was', () => {
+    expect(at(removeStep(wf, 'n4', 2), 'n3')).toBe(at(wf, 'n3'))
+  })
+})
+
+describe('concepts and documents on a step', () => {
+  it('go on once, and come off every step', () => {
+    let wf = attach(apart(CL, BF), 'n1', 'concepts', 'IBNR', 1)
+    expect(attach(wf, 'n1', 'concepts', 'IBNR', 2)).toBe(wf)
+    wf = attach(attach(wf, 'n2', 'concepts', 'IBNR', 2), 'n2', 'documents', 'doc', 2)
+    expect(at(wf, 'n2')).toMatchObject({ concepts: ['IBNR'], documents: ['doc'] })
+    const off = detach(wf, 'concepts', 'IBNR', 3)
+    expect(at(off, 'n1')).toEqual({ id: 'n1', kind: 'tool', ref: CL })
+    expect(at(off, 'n2').documents).toEqual(['doc'])
   })
 })
 
 describe('reading a stored workflow back', () => {
-  it('round-trips', () => {
-    const wf = updateEdge(fromTemplate(TEMPLATES[0], 'wf', 5), 'n1', 'n2', { note: 'the method' }, 5)
-    expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
+  it('round-trips every template', () => {
+    for (const t of TEMPLATES) {
+      const wf = fromTemplate(t, 'wf', 5)
+      expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
+    }
   })
 
-  it('drops what it can’t read and every loop, and moves a card off another', () => {
-    const parsed = parseWorkflow({
+  it('drops what it can’t read, a link from nowhere and one that would close a loop', () => {
+    const source = { via: 'source', source: 'x' }
+    const wf = parseWorkflow({
       id: 'x',
-      title: '  ',
-      grid: GRID_VERSION,
-      nodes: [
-        { id: 'a', kind: 'concept', ref: 'A', col: 0, row: 0 },
-        { id: 'b', kind: 'concept', ref: 'B', col: 1, row: 0 },
-        { id: 'c', kind: 'robot', ref: 'C', col: 30, row: 0 },
-        { id: 'd', kind: 'tool', ref: 'reserving.chain_ladder', col: 'left', row: 0 },
-        { id: 'e', kind: 'concept', ref: 'E', col: -20, row: -9 },
+      title: ' ',
+      version: 3,
+      steps: [
+        { id: 'a', kind: 'tool', ref: DTU, links: { factors: { from: 'b', ...source }, tail: { from: 'zz', ...source } } },
+        { id: 'b', kind: 'tool', ref: A2A, links: { triangle: { from: 'a', ...source }, basis: { from: 'b', ...source }, n: 'nonsense' } },
+        { id: 'a', kind: 'tool', ref: CL },
+        { id: 'c', kind: 'robot', ref: 'C' },
+        { id: 'd', kind: 'tool', ref: CL, concepts: ['IBNR', 7, 'IBNR', ''], documents: 'no' },
+        7,
       ],
-      edges: [{ from: 'a', to: 'e' }, { from: 'e', to: 'a' }, { from: 'a', to: 'zz' }],
     })!
-    expect(parsed.title).toBe('Untitled workflow')
-    expect(parsed.nodes.map(n => n.id)).toEqual(['a', 'b', 'e'])
-    expect(overlaps(parsed.nodes[0], parsed.nodes[1])).toBe(false)
-    expect(parsed.nodes[2]).toMatchObject({ col: -20, row: -9 })
-    expect(parsed.edges).toEqual([{ from: 'a', to: 'e' }])
-    expect(parseWorkflow('nope')).toBeNull()
-  })
-
-  it('spreads a workflow saved on the first, coarse grid onto the fine one', () => {
-    const parsed = parseWorkflow({
-      id: 'old',
-      title: 'Old',
-      nodes: [
-        { id: 'n1', kind: 'concept', ref: 'A', col: 0, row: 0 },
-        { id: 'n2', kind: 'concept', ref: 'B', col: 1, row: 0 },
-        { id: 'n3', kind: 'concept', ref: 'C', col: 1, row: 1 },
-      ],
-      edges: [{ from: 'n1', to: 'n2' }],
-    })!
-    expect(parsed.grid).toBe(GRID_VERSION)
-    expect(parsed.nodes.map(n => [n.col, n.row])).toEqual([[0, 0], [STEP.cols, 0], [STEP.cols, STEP.rows]])
-    // Read back again, it stays where it is.
-    expect(parseWorkflow(JSON.parse(JSON.stringify(parsed)))).toEqual(parsed)
+    expect(wf.title).toBe('Untitled workflow')
+    expect(wf.steps.map(s => s.id)).toEqual(['a', 'b', 'd'])
+    expect(links(wf, 'a')).toEqual({ factors: 'b' })
+    expect(at(wf, 'b').links).toBeUndefined()
+    expect(at(wf, 'd')).toEqual({ id: 'd', kind: 'tool', ref: CL, concepts: ['IBNR'] })
+    expect(runOrder(wf).map(s => s.id)).toEqual(['b', 'a', 'd'])
   })
 })
 
 describe('templates', () => {
   it.each(TEMPLATES)('$title names only tools and concept pages that exist, and runs cleanly', t => {
-    for (const s of t.steps) {
-      if (s.kind === 'concept') expect(existsSync(resolve(VAULT, 'Concepts', `${s.ref}.md`)), s.ref).toBe(true)
-      else expect(toolById(s.ref), s.ref).toBeDefined()
-    }
     const wf = fromTemplate(t, 'wf', 1)
-    expect(wf.edges).toHaveLength(t.edges.length)
-    for (const a of wf.nodes) for (const b of wf.nodes) if (a !== b) expect(overlaps(a, b), `${a.id} ${b.id}`).toBe(false)
-    for (const [id, run] of evaluateWorkflow(wf)) expect(run.error, id).toBeNull()
+    for (const s of t.steps) {
+      expect(toolById(s.ref), s.ref).toBeDefined()
+      for (const c of s.concepts ?? []) expect(existsSync(resolve(VAULT, 'Concepts', `${c}.md`)), c).toBe(true)
+    }
+    // Every link brings its value: none is there for show.
+    for (const [id, run] of evaluateWorkflow(wf)) {
+      expect(run.error, id).toBeNull()
+      const filled = run.piped.flatMap(p => p.fields)
+      for (const key of Object.keys(at(wf, id).links ?? {})) expect(filled, `${id} ${key}`).toContain(key)
+    }
+    expect(runOrder(wf).map(s => s.id)).toEqual(wf.steps.map(s => s.id))
   })
 })
 
 describe('sub-workflows', () => {
   /** A library workflow of one Trend Fit step, and a host that links it into a Trend Factor. */
   function nested() {
-    let inner = addStep({ ...newWorkflow('inner', 0, 'Fit the trend'), saved: true }, { kind: 'tool', ref: 'ratemaking.trend_fit' }, 1).workflow
-    inner = { ...inner, goal: 'Fit it' }
+    const inner = { ...addStep(newWorkflow('inner', 0, 'Fit the trend'), tool(FIT), 1).workflow, goal: 'Fit it' }
+    const resolve = resolverFor([inner])
     let host = addStep(newWorkflow('host', 0), { kind: 'workflow', ref: 'inner', label: 'old name' }, 1).workflow
-    host = addStep(host, { kind: 'tool', ref: 'ratemaking.trend_factor' }, 1, 'n1').workflow
-    const resolve = resolverFor([inner, host])
-    return { inner, host, resolve }
+    host = addStep(host, tool(FACTOR), 1, 'n1', resolve).workflow
+    return { inner, host, resolve: resolverFor([inner, host]) }
   }
 
-  it('hands a sub-workflow’s last calculations on along the engine’s hand-offs', () => {
+  it('gives its last calculations’ results, by their place inside it', () => {
     const { host, resolve } = nested()
-    expect(edgeKind(host, host.edges[0], resolve)).toBe('handoff')
+    expect(links(host, 'n2')).toEqual({ trend: 'n1/n1' })
+    expect(uses(at(host, 'n2'))).toEqual(['n1'])
     const runs = evaluateWorkflow(host, resolve)
     const sub = runs.get('n1')!
     expect(sub.inner?.workflow.id).toBe('inner')
     expect(sub.exits).toHaveLength(1)
-    const factor = runs.get('n2')!
-    expect(factor.piped).toEqual([{ from: 'n1', fields: ['trend'] }])
-    expect(factor.input!.trend).toBe(sub.exits[0].values.trend)
+    expect(runs.get('n2')!.piped).toEqual([{ from: 'n1', fields: ['trend'] }])
+    expect(runs.get('n2')!.input!.trend).toBe(sub.exits[0].values.trend)
   })
 
-  it('takes what links into it in its first calculations', () => {
-    // A Price Index hands its change on to a Trend Fit — the sub-workflow's first step.
+  it('takes what is linked into the steps inside it', () => {
     const { inner } = nested()
-    let host = addStep(newWorkflow('host2', 0), { kind: 'data', ref: 'data.price_index' }, 1).workflow
-    host = addStep(host, { kind: 'workflow', ref: 'inner' }, 1, 'n1').workflow
-    const resolve = resolverFor([inner, host])
-    expect(edgeKind(host, host.edges[0], resolve)).toBe('handoff')
+    const resolve = resolverFor([inner])
+    let host = apart('data.price_index')
+    host = addStep(host, { kind: 'workflow', ref: 'inner' }, 1, 'n1', resolve).workflow
+    expect(Object.keys(at(host, 'n2').links!).sort()).toEqual(['n1/model', 'n1/per_year', 'n1/points'])
     const runs = evaluateWorkflow(host, resolve)
     const sub = runs.get('n2')!
-    expect(sub.piped[0].from).toBe('n1')
-    expect(sub.piped[0].fields).toEqual(['Trend Fit: model', 'Trend Fit: per_year', 'Trend Fit: points'])
-    // The inner Trend Fit runs on the index's own periods.
-    const index = runs.get('n1')!.result!
+    expect(sub.piped).toEqual([{ from: 'n1', fields: ['Trend Fit: model', 'Trend Fit: per_year', 'Trend Fit: points'] }])
     const innerFit = sub.inner!.runs.get('n1')!
-    expect((innerFit.input!.points as { period: string }[]).map(p => p.period)).toEqual(index.values.periods)
+    expect((innerFit.input!.points as { period: string }[]).map(p => p.period)).toEqual(runs.get('n1')!.result!.values.periods)
+    // Still to do inside it is named by the step inside; what the host linked in isn't.
+    expect(stillToDo(host, runs).filter(t => t.step === 'n2').every(t => t.input.startsWith('n1/') && !t.input.includes('points'))).toBe(true)
   })
 
   it('runs a template as a sub-workflow', () => {
-    const host = addStep(newWorkflow('h', 0), { kind: 'workflow', ref: TEMPLATE_PREFIX + 'reserve-review' }, 1).workflow
-    const runs = evaluateWorkflow(host, resolverFor([]))
-    expect(runs.get('n1')!.exits.map(r => r.tool).sort()).toEqual(['reserving.bornhuetter_ferguson', 'reserving.chain_ladder'])
+    const host = addStep(empty(), { kind: 'workflow', ref: TEMPLATE_PREFIX + 'reserve-review' }, 1).workflow
+    expect(evaluateWorkflow(host, resolverFor([])).get('n1')!.exits.map(r => r.tool)).toEqual([CL, BF])
+  })
+
+  it('shows the last result it ends on', () => {
+    const host = addStep(empty(), { kind: 'workflow', ref: TEMPLATE_PREFIX + 'rate-indication' }, 1).workflow
+    const run = evaluateWorkflow(host, resolverFor([])).get('n1')
+    expect(headline(run)!.tool).toBe('ratemaking.loss_ratio_method')
+    expect(headline(undefined)).toBeUndefined()
   })
 
   it('says when a sub-workflow is no longer in the library', () => {
-    const host = addStep(newWorkflow('h', 0), { kind: 'workflow', ref: 'gone' }, 1).workflow
+    const host = addStep(empty(), { kind: 'workflow', ref: 'gone' }, 1).workflow
     expect(evaluateWorkflow(host, resolverFor([])).get('n1')!.error).toMatch(/no longer/)
   })
 
   it('never nests a workflow in itself, at any depth', () => {
-    const { inner, host, resolve } = nested()
+    const { resolve } = nested()
     expect(canNest(resolve, 'inner', 'inner')).toBe(false)
     expect(canNest(resolve, 'inner', 'host')).toBe(false)
     expect(canNest(resolve, 'host', 'inner')).toBe(true)
-    expect(canNest(resolverFor([inner, host]), 'inner', TEMPLATE_PREFIX + 'bond-risk')).toBe(true)
+    expect(canNest(resolve, 'inner', TEMPLATE_PREFIX + 'bond-risk')).toBe(true)
   })
 
   it('names a sub-workflow by its title now', () => {
     const { host, resolve } = nested()
-    expect(withResolvedLabels(host, resolve).nodes[0].label).toBe('Fit the trend')
-    const same = withResolvedLabels(withResolvedLabels(host, resolve), resolve)
-    expect(withResolvedLabels(same, resolve)).toBe(same)
+    const named = withResolvedLabels(host, resolve)
+    expect(named.steps[0].label).toBe('Fit the trend')
+    expect(withResolvedLabels(named, resolve)).toBe(named)
   })
 })
 
 describe('a CSV in a workflow', () => {
   const csv = { name: 'cpi.csv', columns: ['Quarter', 'Index'], rows: [['2022Q1', '100'], ['2022Q2', '101.5'], ['2022Q3', '103'], ['2022Q4', '104.2']] }
+  const withCsv = (ref: string) => addStep(addStep(empty(), { kind: 'data', ref: CSV_DATA, csv }, 1).workflow, tool(ref), 1, 'n1').workflow
 
-  it('links its guessed columns into the next tool, and runs it on them', () => {
-    let wf = addStep(newWorkflow('w', 0), { kind: 'data', ref: CSV_DATA, csv }, 1).workflow
-    wf = addStep(wf, { kind: 'tool', ref: 'ratemaking.trend_fit' }, 1, 'n1').workflow
-    expect(wf.edges[0].map).toEqual({ points: { kind: 'columns', columns: { period: 0, value: 1 } } })
-    expect(edgeKind(wf, wf.edges[0])).toBe('handoff')
+  it('links its guessed columns into the next calculation, and runs it on them', () => {
+    const wf = withCsv(FIT)
+    expect(tableMap(at(wf, 'n2'), 'n1')).toEqual({ points: { kind: 'columns', columns: { period: 0, value: 1 } } })
     const fit = evaluateWorkflow(wf).get('n2')!
     expect(fit.error).toBeNull()
     expect(fit.piped).toEqual([{ from: 'n1', fields: ['points'] }])
     expect((fit.input!.points as { value: number }[]).map(p => p.value)).toEqual([100, 101.5, 103, 104.2])
   })
 
-  it('is only a connection until a column is mapped', () => {
-    let wf = addStep(newWorkflow('w', 0), { kind: 'data', ref: CSV_DATA, csv }, 1).workflow
-    wf = addStep(wf, { kind: 'tool', ref: 'finance.annuity' }, 1, 'n1').workflow
-    expect(edgeKind(wf, wf.edges[0])).toBe('feeds')
-    expect(stepName(wf.nodes[0])).toBe('cpi.csv')
+  it('links nothing where no column fits, and the reader chooses', () => {
+    const wf = withCsv('finance.annuity')
+    expect(at(wf, 'n2').links).toBeUndefined()
+    expect(stepName(wf.steps[0])).toBe('cpi.csv')
+    const chosen = linkTable(withCsv(FIT), 'n2', 'n1', {}, 2)
+    expect(at(chosen, 'n2').links).toBeUndefined()
   })
 
-  it('round-trips through storage, file, mapping and library flag', () => {
-    let wf = addStep({ ...newWorkflow('w', 0), saved: true }, { kind: 'data', ref: CSV_DATA, csv }, 1).workflow
-    wf = addStep(wf, { kind: 'tool', ref: 'ratemaking.trend_fit' }, 1, 'n1').workflow
-    wf = addStep(wf, { kind: 'workflow', ref: TEMPLATE_PREFIX + 'bond-risk', label: 'Bonds' }, 1).workflow
+  it('round-trips through storage', () => {
+    const wf = addStep(withCsv(FIT), { kind: 'workflow', ref: TEMPLATE_PREFIX + 'bond-risk', label: 'Bonds' }, 1).workflow
     expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
   })
 })
 
-describe('a source in a workflow', () => {
+describe('a document in a workflow', () => {
   const fsra = COWORK_RESOURCES.find(r => r.id === 'fsra-ppa-loss-trend-benchmarks')!
+  const withFsra = () => addStep(addStep(empty(), documentStep(fsra)!, 1).workflow, tool(FACTOR), 1, 'n1').workflow
 
-  it('brings the document\'s table onto the board, blanks and all, as a copy', () => {
-    const step = sourceStep(fsra)
-    expect(step).toMatchObject({ kind: 'source', ref: fsra.id, label: fsra.title })
-    expect(step.csv!.columns).toEqual(fsra.table!.columns)
+  it('brings its table with it, blanks and all, as a copy; one with no table is no step', () => {
+    const step = documentStep(fsra)!
+    expect(step).toMatchObject({ kind: 'data', ref: fsra.id, label: fsra.title })
     expect(step.csv!.rows).toEqual(fsra.table!.rows)
     step.csv!.rows[0][1] = '9%'
     expect(fsra.table!.rows[0][1]).toBe('')
+    expect(documentStep(COWORK_RESOURCES.find(r => !r.table)!)).toBeNull()
   })
 
   it('is a source, not a calculation, named by its title', () => {
-    const wf = addStep(newWorkflow('w', 0), sourceStep(fsra), 1).workflow
-    expect(stepName(wf.nodes[0])).toBe(fsra.title)
-    expect(stepTable(wf.nodes[0])).toEqual(wf.nodes[0].csv)
-    expect(evaluateWorkflow(wf).size).toBe(0)
+    const wf = withFsra()
+    expect([stepName(wf.steps[0]), kindLabel(wf.steps[0])]).toEqual([fsra.title, 'Source'])
+    expect(stepTable(wf.steps[0])).toEqual(wf.steps[0].csv)
+    expect(evaluateWorkflow(wf).has('n1')).toBe(false)
   })
 
-  it('links a figure read off the document into a calculation, by its row', () => {
-    let wf = addStep(newWorkflow('w', 0), sourceStep(fsra), 1).workflow
-    wf = addStep(wf, { kind: 'tool', ref: 'ratemaking.trend_factor' }, 1, 'n1').workflow
-    // A single cell is never guessed: until it is mapped, the source only feeds.
-    expect(wf.edges[0].map).toBeUndefined()
-    expect(edgeKind(wf, wf.edges[0])).toBe('feeds')
-
+  it('links a figure read off the document into a calculation, by its row; a blank one carries nothing', () => {
+    let wf = withFsra()
+    // A single cell is never guessed.
+    expect(at(wf, 'n2').links).toBeUndefined()
     const collision = fsra.table!.rows.findIndex(r => r[0] === 'Collision')
-    const rows = wf.nodes[0].csv!.rows.map((r, i) => (i === collision ? [r[0], '5%', '', ''] : r))
-    wf = updateStep(wf, 'n1', { csv: { ...wf.nodes[0].csv!, rows } }, 2)
-    wf = updateEdge(wf, 'n1', 'n2', { map: { trend: { kind: 'cell', column: 1, row: collision } } }, 3)
-    expect(edgeKind(wf, wf.edges[0])).toBe('handoff')
+    wf = linkTable(wf, 'n2', 'n1', { trend: { kind: 'cell', column: 1, row: collision } }, 2)
+    expect(evaluateWorkflow(wf).get('n2')!.piped).toEqual([])
+    const rows = wf.steps[0].csv!.rows.map((r, i) => (i === collision ? [r[0], '5%', '', ''] : r))
+    wf = updateStep(wf, 'n1', { csv: { ...wf.steps[0].csv!, rows } }, 3)
     const run = evaluateWorkflow(wf).get('n2')!
     expect(run.piped).toEqual([{ from: 'n1', fields: ['trend'] }])
     expect(run.input!.trend).toBeCloseTo(0.05, 12)
-  })
-
-  it('carries nothing from a blank figure — the calculation keeps its own', () => {
-    let wf = addStep(newWorkflow('w', 0), sourceStep(fsra), 1).workflow
-    wf = addStep(wf, { kind: 'tool', ref: 'ratemaking.trend_factor' }, 1, 'n1').workflow
-    wf = updateEdge(wf, 'n1', 'n2', { map: { trend: { kind: 'cell', column: 1, row: 0 } } }, 2)
-    expect(evaluateWorkflow(wf).get('n2')!.piped).toEqual([])
-  })
-
-  it('round-trips through storage with the reader\'s figures', () => {
-    let wf = addStep(newWorkflow('w', 0), sourceStep(fsra), 1).workflow
-    wf = updateStep(wf, 'n1', { csv: { ...wf.nodes[0].csv!, rows: [['Collision', '8%', '6%', '10%']] } }, 2)
     expect(parseWorkflow(JSON.parse(JSON.stringify(wf)))).toEqual(wf)
+  })
+})
+
+describe('steps', () => {
+  it('names the reader’s own data as they do', () => {
+    expect(stepName({ kind: 'data', ref: CUSTOM_DATA, label: 'Paid triangle' })).toBe('Paid triangle')
+    expect(kindLabel({ kind: 'data', ref: CUSTOM_DATA })).toBe('Data')
   })
 })
 

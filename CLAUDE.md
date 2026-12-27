@@ -845,26 +845,26 @@ before touching that area**:
   It opens on a **library** (`components/workflow/WorkflowLibrary.tsx`, `lib/workflowLibrary.ts`):
   New and the templates, then every workflow built as a card drawn from its board
   (`workflowThumbnail`), renamed, duplicated or deleted from its ⋯ menu — no Save, every change is
-  kept; a board is `/workflows/:id`. **Sources** (documents from Data Sources' publishers — a
-  `source` step, `sourceStep`), data, calculations and concepts as steps that **stay where they are put**,
-  snapped to a fine 24 px grid on an unbounded board (`lib/workflowGrid.ts` — a card dropped on
-  another lands in the nearest place it fits, `nearestFit`; workflows saved on the first, coarse grid
-  are spread onto it by `parseWorkflow`) — Concept Craft's board with the physics taken out, sharing
-  its camera (`lib/craftLayout.ts`), its map buttons (`components/craft/CraftControls.tsx`) and its
-  panels' shape — joined by **directed** connections dragged from a card's port. A workflow never
-  loops (`connectReason`), so it has a run order (`runOrder`); a connection along a hand-off the
-  engine already defines (`ToolSpec.next`) is a **link** and `evaluateWorkflow` runs the chain live,
-  while any other is descriptive (`edgeKind`). Only a concept's connection carries a word
-  (`edgeLabel`); a line is tapped for its panel. **Colour is a link**: with a step open, the fields a
+  kept; a board is `/workflows/:id`. A workflow is a **list of steps** (`version: 3`, since
+  2026-12-27): data (a published table, a CSV, a document's table — `documentStep`), calculations and
+  sub-workflows. A **concept**, or a document with no table, sits on a step (`attach`). **A link is held
+  by the input it fills** (`step.links`, keyed `trend` or `rows.cdf`), always moves a value, and what a
+  step uses (`uses`, `usedBy`), the run order (`runOrder`) and each input's standing (`stepStatus`,
+  `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
+  value can come from; a step added after another **fills itself in** (`autoFill`). Workflows saved in the
+  old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
+  `workflowOld.test.ts`. **For one phase of the redesign the board is still drawn, from the steps**
+  (`boardOf` in `lib/workflowBoard.ts`): no card is moved and no line drawn or tapped; it shares Concept
+  Craft's camera (`lib/craftLayout.ts`) and map buttons (`components/craft/CraftControls.tsx`).
+  **Colour is a link**: with a step open, the fields a
   link fills wear the primary colour on its embedded `ToolCard` (`linked`), the figure they came from
   wears it on the upstream card (`carriedTile`), and one tinted line says "**Annual trend** linked to
   **Trend Fit**". The **+** is a menu of pages (kind → area or exam → item). A tool step stores only
-  the fields moved off their defaults (`stepOwnInput`). **Save** puts a workflow in the reader's
-  **library** (`Workflow.saved`), which the starting screen lists above the templates; a library
-  workflow or a template goes on another board as one **sub-workflow** step, entered through its
-  first calculations and handing on its last ones' results (`entrySteps` / `exitSpecs`,
+  the fields moved off their defaults (`stepOwnInput`). A library
+  workflow or a template goes in another as one **sub-workflow** step, taking values into the steps
+  inside it and handing on its last ones' results (`lastSteps`, `headline`,
   `evaluateWorkflow(wf, resolve)`, never nested in itself — `canNest`), and **Open** goes into it
-  with a way back up. A **CSV** upload is a data step whose columns a connection maps onto a tool's
+  with a way back up. A **CSV** upload is a data step whose columns are mapped, from its own panel, onto a tool's
   table, triangle, date or number inputs (`lib/workflowCsv.ts`: `parseCsv`, `guessMapping`,
   `csvInput` — cells moved, never computed on); a source whose document publishes a table
   (`SourceResource.table` — FSRA's loss trend benchmarks) brings it as the step's data, figures
@@ -874,12 +874,11 @@ before touching that area**:
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, revised 2026-12-26, nothing built yet; start at its §0): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; Phases 0 and 1 built, 2 to 5 not; start at its §0): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Phase 0, wrong-answer fixes on today's
-  screens, is first; Formula is held) and three open questions (§2.1). Until a phase lands,
+  words to use, the new `Workflow` shape, the phases (Phase 2, the list on screen, is next; Formula is held) and three open questions (§2.1). Until a phase lands,
   `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 - `docs/quiz-battle.md` — **Quiz Battle** (`/battle`, a row on Games — `/games`, opened from the
   Quiz tab's Games row): two

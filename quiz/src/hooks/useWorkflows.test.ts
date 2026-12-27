@@ -22,7 +22,7 @@ describe('a template that was only looked at', () => {
     state().update((wf, now) => addStep(wf, { kind: 'tool', ref: 'reserving.benktander' }, now).workflow)
     expect(state().draft).toBeNull()
     expect(state().workflows.map(w => w.id)).toEqual([id])
-    expect(state().workflows[0].nodes.length).toBe(template.steps.length + 1)
+    expect(state().workflows[0].steps.length).toBe(template.steps.length + 1)
   })
 
   it('is not kept by a change that changes nothing', () => {

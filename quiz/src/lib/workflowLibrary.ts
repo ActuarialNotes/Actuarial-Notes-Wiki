@@ -7,13 +7,14 @@
  */
 
 import { cellCentre, NODE } from './workflowGrid'
-import type { StepKind, Workflow } from './workflow'
+import { boardOf, type CardKind } from './workflowBoard'
+import type { Workflow } from './workflow'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   return workflows
-    .filter(w => w.nodes.length > 0)
+    .filter(w => w.steps.length > 0)
     .filter(w => {
       if (!words.length) return true
       const text = `${w.title} ${w.goal}`.toLowerCase()
@@ -26,26 +27,17 @@ export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Wo
 export function subWorkflowChoices(workflows: readonly Workflow[], hostId: string): { id: string; title: string; steps: number }[] {
   return libraryWorkflows(workflows)
     .filter(w => w.id !== hostId)
-    .map(w => ({ id: w.id, title: w.title, steps: w.nodes.length }))
+    .map(w => ({ id: w.id, title: w.title, steps: w.steps.length }))
 }
 
 /** A copy of a workflow under a new id, titled as a copy, edited now. */
 export function duplicateWorkflow(wf: Workflow, id: string, now: number): Workflow {
-  const copy: Workflow = {
-    ...wf,
-    id,
-    title: `${wf.title} (copy)`,
-    nodes: wf.nodes.map(n => ({ ...n })),
-    edges: wf.edges.map(e => ({ ...e })),
-    updatedAt: now,
-  }
-  delete copy.saved
-  return copy
+  return { ...wf, id, title: `${wf.title} (copy)`, steps: wf.steps.map(s => ({ ...s })), updatedAt: now }
 }
 
 export interface ThumbnailCard {
   id: string
-  kind: StepKind
+  kind: CardKind
   x: number
   y: number
   w: number
@@ -70,12 +62,13 @@ export interface Thumbnail {
  * A workflow's board drawn small: each step a block where it sits, each
  * connection a line from one block's right edge to the next one's left, the
  * whole scaled (never up) and centred in a `width` × `height` box with `pad`
- * around it. Read off the saved layout, the way the board draws it, so the
- * picture is the board's shape and not a screenshot of it.
+ * around it. Read off the board's own layout (`boardOf`), so the picture is the
+ * board's shape and not a screenshot of it.
  */
 export function workflowThumbnail(wf: Workflow, width = 240, height = 135, pad = 12): Thumbnail {
-  if (!wf.nodes.length) return { width, height, cards: [], lines: [] }
-  const centres = new Map(wf.nodes.map(n => [n.id, cellCentre(n)] as const))
+  const board = boardOf(wf)
+  if (!board.cards.length) return { width, height, cards: [], lines: [] }
+  const centres = new Map(board.cards.map(n => [n.id, cellCentre(n)] as const))
   const xs = [...centres.values()].map(p => p.x)
   const ys = [...centres.values()].map(p => p.y)
   const minX = Math.min(...xs) - NODE.w / 2
@@ -89,11 +82,11 @@ export function workflowThumbnail(wf: Workflow, width = 240, height = 135, pad =
   const w = NODE.w * scale
   const h = NODE.h * scale
   const round = (v: number) => Math.round(v * 10) / 10
-  const cards = wf.nodes.map(n => {
+  const cards = board.cards.map(n => {
     const c = at(centres.get(n.id)!)
     return { id: n.id, kind: n.kind, x: round(c.x - w / 2), y: round(c.y - h / 2), w: round(w), h: round(h) }
   })
-  const lines = wf.edges.flatMap(e => {
+  const lines = board.lines.flatMap(e => {
     const a = centres.get(e.from)
     const b = centres.get(e.to)
     if (!a || !b) return []

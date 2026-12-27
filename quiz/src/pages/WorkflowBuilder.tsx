@@ -1,6 +1,6 @@
 // Workflows (docs/workflows.md): documents from Data Sources, data,
-// calculations and concepts as steps locked on a grid, joined by directed
-// connections, run live on the Actuarial Tools engine — and handed to Claude
+// calculations and concepts as steps, each input saying which step it takes its
+// value from, drawn as a board, run live on the Actuarial Tools engine — and handed to Claude
 // as a brief for the Actuarial Notes connector. Concept Craft's board, with
 // the physics taken out.
 //
@@ -19,8 +19,8 @@ import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/Workfl
 import { WorkflowBoard, type WorkflowBoardCommands } from '@/components/workflow/WorkflowBoard'
 import { WorkflowClaudePanel } from '@/components/workflow/WorkflowClaudePanel'
 import { WorkflowLogo } from '@/components/workflow/WorkflowLogo'
-import { EdgePanel, StepPanel, type PanelLayout } from '@/components/workflow/WorkflowPanels'
-import { readCsvFile } from '@/lib/workflowCsv'
+import { AttachedPanel, StepPanel, TablePanel, type PanelLayout } from '@/components/workflow/WorkflowPanels'
+import { guessMapping, readCsvFile } from '@/lib/workflowCsv'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -40,32 +40,32 @@ import { installWikiBundle } from '@/lib/wikiBundle'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import {
   CSV_DATA,
-  REFUSAL_TEXT,
   TEMPLATES,
   TEMPLATE_PREFIX,
   addStep,
+  attach,
   canNest,
   carriedTile,
-  connectReason,
-  disconnect,
-  edgeKey,
+  detach,
   evaluateWorkflow,
   figureArrived,
+  isDocument,
+  linkTable,
   pipedValues,
-  link,
-  moveStep,
   removeStep,
   runOrder,
   stepName,
-  updateEdge,
+  stepTable,
+  stepTool,
+  tableMap,
   updateStep,
   withResolvedLabels,
   type NewStep,
-  type WorkflowNode,
   type Workflow,
-  type WorkflowEdge,
+  type WorkflowStep, headline
 } from '@/lib/workflow'
-import type { Cell } from '@/lib/workflowGrid'
+import { boardOf } from '@/lib/workflowBoard'
+import { inputKey } from '@/lib/workflowSources'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 import { isSyllabusPage } from '@/lib/wikiParser'
@@ -119,7 +119,10 @@ function useNotes(): Notes | null {
 
 // ─── The page ────────────────────────────────────────────────────────────────
 
-type Panel = { kind: 'step'; id: string } | { kind: 'edge'; key: string } | { kind: 'claude' } | null
+/** What is open: a card of the board (a step, a concept page or a document), a table's columns into a calculation, or the brief. */
+type Panel = { kind: 'card'; id: string } | { kind: 'table'; from: string; to: string } | { kind: 'claude' } | null
+
+const documentTitle = (ref: string) => COWORK_RESOURCES.find(r => r.id === ref)?.title
 
 export default function WorkflowBuilder() {
   usePageHead(HEAD)
@@ -177,7 +180,6 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   const boardRef = useRef<WorkflowBoardCommands>(null)
   const [panel, setPanel] = useState<Panel>(null)
   const [cursor, setCursor] = useState<string | null>(null)
-  const [linking, setLinking] = useState<string | null>(null)
   const [addOpen, setAddOpen] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [announce, setAnnounce] = useState('')
@@ -186,12 +188,13 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   const [undo, setUndo] = useState<{ before: Workflow; after: number } | null>(null)
   const canUndo = !!undo && stored.updatedAt === undo.after
 
+  const board = useMemo(() => boardOf(workflow, documentTitle), [workflow])
+
   // Every calculation, run live: what each card shows and each panel opens on.
   const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
 
   // A figure carried down a link because its upstream changed: a pneumatic
-  // tube's whoosh and thunk, once the edit settles. Drawing or removing a
-  // connection is `connect`'s moment, and loading the board is silent. It
+  // tube's whoosh and thunk, once the edit settles. Loading the board is silent. It
   // lands a beat after the edited step's own adding machine: cause, then effect.
   const carried = useMemo(() => pipedValues(runs), [runs])
   const lastCarried = useRef(carried)
@@ -216,7 +219,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     setNotice(text)
     setAnnounce(text)
   }
-  /** Say a step or a connection was removed, with the way to put it back exactly as it was. */
+  /** Say something was removed, with the way to put it back exactly as it was. */
   const sayRemoved = (text: string, before: Workflow) => {
     say(text)
     const after = useWorkflows.getState().workflows.find(w => w.id === before.id)?.updatedAt
@@ -229,12 +232,31 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     say('Put back')
   }
   const nameOf = useCallback((id: string) => {
-    const n = workflow.nodes.find(m => m.id === id)
-    return n ? stepName(n) : ''
-  }, [workflow.nodes])
+    const s = workflow.steps.find(m => m.id === id)
+    return s ? stepName(s) : ''
+  }, [workflow.steps])
 
-  // ── Adding, moving, connecting ───────────────────────────────────────────
-  const after = cursor && workflow.nodes.some(n => n.id === cursor) ? cursor : null
+  // ── Adding ─────────────────────────────────────────────────────────────
+  const after = cursor && workflow.steps.some(s => s.id === cursor) ? cursor : null
+  // A document worked from is one the reader has taken: it joins their
+  // library in Sources (and its publisher, followed), as Add does there.
+  const takeDocument = (ref: string) => {
+    const resource = COWORK_RESOURCES.find(r => r.id === ref)
+    if (resource) addToLibrary(resource)
+  }
+  /** A concept page or a document with no table goes on the open step, else the last one. */
+  const attachTo = (key: 'concepts' | 'documents', ref: string) => {
+    setAddOpen(false)
+    const to = after ?? runOrder(workflow).pop()?.id
+    if (!to) {
+      say('Add a data or calculation step first')
+      return
+    }
+    update((wf, now) => attach(wf, to, key, ref, now))
+    if (key === 'documents') takeDocument(ref)
+    play('collect')
+    say(`Added ${key === 'concepts' ? ref : documentTitle(ref) ?? 'the document'} to ${nameOf(to)}`)
+  }
   const add = (step: NewStep) => {
     if (step.kind === 'workflow' && !canNest(resolve, workflow.id, step.ref)) {
       say('That workflow holds this one already')
@@ -242,21 +264,16 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     }
     let added = ''
     update((wf, now) => {
-      const { workflow: next, id } = addStep(wf, step, now, after)
+      const { workflow: next, id } = addStep(wf, step, now, after, resolve)
       added = id
       return next
     })
     setAddOpen(false)
     play('collect')
     if (!added) return
-    // A document worked from is one the reader has taken: it joins their
-    // library in Sources (and its publisher, followed), as Add does there.
-    if (step.kind === 'source') {
-      const resource = COWORK_RESOURCES.find(r => r.id === step.ref)
-      if (resource) addToLibrary(resource)
-    }
+    if (isDocument(step)) takeDocument(step.ref)
     setCursor(added)
-    const name = stepName({ id: added, col: 0, row: 0, ...step })
+    const name = stepName(step)
     say(after ? `Added ${name} after ${nameOf(after)}` : `Added ${name}`)
     window.setTimeout(() => boardRef.current?.reveal(added), 60)
   }
@@ -280,13 +297,13 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
    * library first, and the step pointed at the copy, so what is changed inside
    * is what the step runs.
    */
-  const goInto = (node: WorkflowNode) => {
+  const goInto = (node: WorkflowStep) => {
     let ref = node.ref
     if (ref.startsWith(TEMPLATE_PREFIX)) {
       const template = TEMPLATES.find(t => TEMPLATE_PREFIX + t.id === ref)
       if (!template) return
       ref = saveTemplate(template)
-      update((wf, now) => ({ ...wf, updatedAt: now, nodes: wf.nodes.map(n => (n.id === node.id ? { ...n, ref } : n)) }))
+      update((wf, now) => ({ ...wf, updatedAt: now, steps: wf.steps.map(n => (n.id === node.id ? { ...n, ref } : n)) }))
       say(`Saved a copy of ${template.title} to your library`)
     } else if (!resolve(ref)) {
       say('That workflow is no longer in your library')
@@ -295,48 +312,32 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     navigate(`/workflows/${ref}`)
   }
 
-  // A card goes wherever it is dropped — beside another, if dropped on one.
-  const onMove = (id: string, to: Cell) => update((wf, now) => moveStep(wf, id, to, now))
-
-  const onConnect = (from: string, to: string) => {
-    setLinking(null)
-    const refusal = connectReason(workflow, from, to)
-    if (refusal) {
-      say(REFUSAL_TEXT[refusal])
-      return
-    }
-    update((wf, now) => link(wf, from, to, now))
-    // A peg tapped home, not a right answer: building a workflow doesn't climb
-    // the quiz's combo.
-    play('connect')
-    say(`${nameOf(from)} → ${nameOf(to)}`)
-  }
-
-  const onLink = (id: string | null) => {
-    setLinking(id)
-    if (id) {
-      play('select')
-      if (isPhone) setPanel(null)
-      say(`Now tap the step ${nameOf(id)} leads to`)
-    }
-  }
-
   const select = (id: string) => {
     setCursor(id)
-    setPanel({ kind: 'step', id })
+    setPanel({ kind: 'card', id })
     if (isPhone) useConceptPopup.getState().close()
   }
 
-  const selectEdge = (e: WorkflowEdge) => {
-    setPanel({ kind: 'edge', key: edgeKey(e) })
-    if (isPhone) useConceptPopup.getState().close()
+  /**
+   * Choose which of a table's columns fill a calculation. One it fills nothing
+   * of yet starts from a guess, for the reader to check.
+   */
+  const chooseColumns = (from: string, to: string) => {
+    const table = stepTable(workflow.steps.find(s => s.id === from)!)
+    const target = workflow.steps.find(s => s.id === to)!
+    const spec = stepTool(target)
+    if (table && spec && !Object.keys(tableMap(target, from)).length) {
+      const linked = new Set(Object.keys(target.links ?? {}).map(key => inputKey(key).field))
+      const guess = Object.fromEntries(Object.entries(guessMapping(table, spec)).filter(([field]) => !linked.has(field) && target.input?.[field] === undefined))
+      if (Object.keys(guess).length) {
+        update((wf, now) => linkTable(wf, to, from, guess, now))
+        play('connect')
+      }
+    }
+    setPanel({ kind: 'table', from, to })
   }
 
   const onBackground = () => {
-    if (linking) {
-      setLinking(null)
-      return
-    }
     setPanel(p => (p?.kind === 'claude' ? p : null))
     setCursor(null)
   }
@@ -344,7 +345,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   // ── Reading a concept ────────────────────────────────────────────────────
   const read = useCallback((name: string) => {
     // A walk of the workflow's concepts, in the order the workflow runs.
-    const concepts = runOrder(workflow).filter(n => n.kind === 'concept').map(n => n.ref)
+    const concepts = [...new Set(runOrder(workflow).flatMap(s => s.concepts ?? []))]
     const list = concepts.map(c => ({ kind: 'concept' as const, name: c }))
     const index = Math.max(0, concepts.findIndex(c => c.toLowerCase() === name.toLowerCase()))
     if (isPhone) setPanel(null)
@@ -355,40 +356,41 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
   // A walk of the workflow's documents, in the order the workflow runs — the
   // same reader Sources opens a document in.
   const readSource = useCallback((resource: SourceResource) => {
-    const docs = runOrder(workflow)
-      .filter(n => n.kind === 'source')
-      .map(n => COWORK_RESOURCES.find(r => r.id === n.ref))
+    const docs = [...new Set(runOrder(workflow).flatMap(s => [...(isDocument(s) ? [s.ref] : []), ...(s.documents ?? [])]))]
+      .map(ref => COWORK_RESOURCES.find(r => r.id === ref))
       .filter((r): r is SourceResource => !!r && resourceEntryRef(r) !== null)
     const index = Math.max(0, docs.findIndex(r => r.id === resource.id))
     if (isPhone) setPanel(null)
     useConceptPopup.getState().openAt(docs.map(r => resourceEntryRef(r)!), index, null, null, null, { walk: 'corpus' })
   }, [workflow, isPhone])
 
-  // Esc steps back one layer: a port armed, then the panel. The popup and the
+  // Esc steps back one layer: the panel. The popup and the
   // + mind their own.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || useConceptPopup.getState().open || addOpen) return
-      if (linking) setLinking(null)
-      else if (panel) setPanel(null)
+      if (panel) setPanel(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [linking, panel, addOpen])
+  }, [panel, addOpen])
 
   // ── Layout ───────────────────────────────────────────────────────────────
-  const openStep = panel?.kind === 'step' ? workflow.nodes.find(n => n.id === panel.id) ?? null : null
-  const openEdge = panel?.kind === 'edge' ? workflow.edges.find(e => edgeKey(e) === panel.key) ?? null : null
+  const openCard = panel?.kind === 'card' ? board.cards.find(c => c.id === panel.id) ?? null : null
+  const openStep = openCard?.step ?? null
+  const attached = openCard && !openCard.step ? { key: openCard.kind === 'concept' ? 'concepts' as const : 'documents' as const, ref: openCard.ref, name: openCard.name } : null
+  const tableFrom = panel?.kind === 'table' ? workflow.steps.find(s => s.id === panel.from) : undefined
+  const tableTo = panel?.kind === 'table' ? workflow.steps.find(s => s.id === panel.to) : undefined
   const forClaude = panel?.kind === 'claude'
-  const panelOpen = !!openStep || !!openEdge || forClaude
-  const panelRem = openStep ? (openStep.kind === 'tool' || (openStep.kind === 'data' && openStep.ref !== 'custom') || (openStep.kind === 'source' && openStep.csv) ? 30 : 22) : openEdge ? 26 : forClaude ? 26 : 22
+  const panelOpen = !!openCard || (!!tableFrom && !!tableTo) || forClaude
+  const panelRem = openStep ? (stepTool(openStep) || stepTable(openStep) ? 30 : 22) : panel?.kind === 'table' || forClaude ? 26 : 22
   // The open step's links: each step it is linked to, and the figure it carries — marked on that card.
   const marked = useMemo(() => {
     const out = new Map<string, number>()
     const run = openStep ? runs.get(openStep.id) : undefined
     if (!run?.input) return out
     for (const p of run.piped) {
-      const upstream = runs.get(p.from)?.exits[0]
+      const upstream = headline(runs.get(p.from))
       out.set(p.from, upstream ? carriedTile(upstream, run.input, p.fields) : -1)
     }
     return out
@@ -398,19 +400,23 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     [isPhone, panelOpen, panelRem],
   )
   const layout: PanelLayout = isPhone ? 'sheet' : 'drawer'
-  const empty = workflow.nodes.length === 0
+  const empty = workflow.steps.length === 0
   const usedTools = useMemo(() => {
     const m = new Map<string, number>()
-    for (const n of workflow.nodes) if (n.kind === 'tool' || n.kind === 'data') m.set(n.ref, (m.get(n.ref) ?? 0) + 1)
+    for (const s of workflow.steps) if (stepTool(s)) m.set(s.ref, (m.get(s.ref) ?? 0) + 1)
     return m
-  }, [workflow.nodes])
-  const usedConcepts = useMemo(() => new Set(workflow.nodes.filter(n => n.kind === 'concept').map(n => n.ref.toLowerCase())), [workflow.nodes])
-  const usedSources = useMemo(() => new Set(workflow.nodes.filter(n => n.kind === 'source').map(n => n.ref)), [workflow.nodes])
+  }, [workflow.steps])
+  const usedConcepts = useMemo(() => new Set(workflow.steps.flatMap(s => s.concepts ?? []).map(c => c.toLowerCase())), [workflow.steps])
+  const usedSources = useMemo(() => new Set(workflow.steps.flatMap(s => [...(isDocument(s) ? [s.ref] : []), ...(s.documents ?? [])])), [workflow.steps])
   const openSource = useMemo(() => {
-    if (openStep?.kind !== 'source') return null
-    const resource = COWORK_RESOURCES.find(r => r.id === openStep.ref)
+    if (openCard?.kind !== 'source') return null
+    const resource = COWORK_RESOURCES.find(r => r.id === openCard.ref)
     return resource ? { resource, entity: entityById(COWORK_ENTITIES, resource.entityId) ?? undefined } : null
-  }, [openStep])
+  }, [openCard])
+  const openAndReveal = (id: string) => {
+    select(id)
+    boardRef.current?.reveal(id)
+  }
 
   const panelView = openStep ? (
     <StepPanel
@@ -427,13 +433,8 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
         setCursor(null)
         sayRemoved(`Removed ${stepName(openStep)}`, stored)
       }}
-      onRead={read}
-      onConnectFrom={() => onLink(openStep.id)}
-      onSelectEdge={selectEdge}
-      onSelectStep={id => {
-        select(id)
-        boardRef.current?.reveal(id)
-      }}
+      onTable={to => chooseColumns(openStep.id, to)}
+      onSelectStep={openAndReveal}
       resolve={resolve}
       onOpenWorkflow={goInto}
       onNotice={say}
@@ -441,23 +442,36 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       onReadSource={readSource}
       onSourcePage={id => navigate(`/data-sources/${id}`)}
     />
-  ) : openEdge ? (
-    <EdgePanel
-      key={edgeKey(openEdge)}
+  ) : attached ? (
+    <AttachedPanel
+      key={openCard!.id}
+      kind={attached.key}
+      name={attached.name}
+      steps={workflow.steps.filter(s => s[attached.key]?.includes(attached.ref)).map(s => s.id)}
       workflow={workflow}
-      edge={openEdge}
-      runs={runs}
       layout={layout}
       onClose={() => setPanel(null)}
-      onUpdate={note => update((wf, now) => updateEdge(wf, openEdge.from, openEdge.to, { note }, now))}
-      onUpdateMap={map => update((wf, now) => updateEdge(wf, openEdge.from, openEdge.to, { map }, now))}
-      resolve={resolve}
+      onRead={read}
       onRemove={() => {
-        update((wf, now) => disconnect(wf, openEdge.from, openEdge.to, now))
+        update((wf, now) => detach(wf, attached.key, attached.ref, now))
         setPanel(null)
-        sayRemoved(`Removed the connection from ${nameOf(openEdge.from)} to ${nameOf(openEdge.to)}`, stored)
+        setCursor(null)
+        sayRemoved(`Removed ${attached.name}`, stored)
       }}
-      onSelectStep={select}
+      onSelectStep={openAndReveal}
+      source={openSource}
+      onReadSource={readSource}
+      onSourcePage={id => navigate(`/data-sources/${id}`)}
+    />
+  ) : tableFrom && tableTo ? (
+    <TablePanel
+      key={`${tableFrom.id}>${tableTo.id}`}
+      from={tableFrom}
+      to={tableTo}
+      layout={layout}
+      onClose={() => setPanel(null)}
+      onUpdateMap={map => update((wf, now) => linkTable(wf, tableTo.id, tableFrom.id, map, now))}
+      onSelectStep={openAndReveal}
     />
   ) : forClaude ? (
     <WorkflowClaudePanel
@@ -466,7 +480,6 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       layout={layout}
       onGoal={goal => update((wf, now) => ({ ...wf, goal, updatedAt: now }))}
       onClose={() => setPanel(null)}
-      resolve={resolve}
     />
   ) : null
 
@@ -485,20 +498,14 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
       <div className="relative min-h-0 flex-1">
         <WorkflowBoard
           ref={boardRef}
-          workflow={workflow}
+          id={workflow.id}
+          board={board}
           runs={runs}
           levels={levels}
-          selected={openStep?.id ?? after}
-          selectedEdge={openEdge ? edgeKey(openEdge) : null}
-          linking={linking}
+          selected={openCard?.id ?? after}
           marked={marked}
-          resolve={resolve}
           insets={insets}
           onSelect={select}
-          onSelectEdge={selectEdge}
-          onMove={onMove}
-          onConnect={onConnect}
-          onLink={onLink}
           onBackground={onBackground}
         />
 
@@ -509,9 +516,8 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
               <div className="space-y-1.5">
                 <h2 className="text-[22px] font-bold">Build a workflow</h2>
                 <p className="text-[15px] text-foreground">
-                  Add documents from your sources, data, calculations and the concepts behind them, then drag from a
-                  step&rsquo;s dot to the next to say what flows where. A calculation joined to one that takes its
-                  result fills that one in as you go.
+                  Add data and calculations, one after another. A calculation that can use the result of the step
+                  before it fills that input in for you.
                 </p>
               </div>
               <button
@@ -542,7 +548,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
                 label="Clear the workflow"
                 data-testid="workflow-clear"
                 onClear={() => {
-                  update((wf, now) => ({ ...wf, nodes: [], edges: [], updatedAt: now }))
+                  update((wf, now) => ({ ...wf, steps: [], updatedAt: now }))
                   setPanel(null)
                   setCursor(null)
                 }}
@@ -571,6 +577,7 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
                 shelves={notes?.shelves ?? null}
                 allConcepts={notes?.concepts ?? []}
                 onAdd={add}
+                onAttach={attachTo}
                 onClose={() => setAddOpen(false)}
                 usedTools={usedTools}
                 usedConcepts={usedConcepts}
@@ -653,7 +660,7 @@ function Header({
           <span className="min-w-0">
             <span className="block truncate text-[15px] font-semibold leading-tight sm:text-[17px]">{workflow.title}</span>
             <span className="block truncate text-[13px] tabular-nums text-foreground" data-testid="workflow-tally">
-              {workflow.nodes.length} {workflow.nodes.length === 1 ? 'step' : 'steps'} · {workflow.edges.length} {workflow.edges.length === 1 ? 'connection' : 'connections'}
+              {workflow.steps.length} {workflow.steps.length === 1 ? 'step' : 'steps'}
             </span>
           </span>
           <ChevronDown className="h-4 w-4 shrink-0 text-foreground" aria-hidden />

@@ -268,7 +268,7 @@ function WorkflowsCard() {
       {latest && (
         <Link to={`/workflows/${latest.id}`} className={cn('flex flex-col gap-1 rounded-lg', FOCUS)} data-testid="apply-workflow">
           <span className="truncate text-base font-semibold">{latest.title}</span>
-          <span className="text-sm">{stepsLabel(latest.nodes.length)}</span>
+          <span className="text-sm">{stepsLabel(latest.steps.length)}</span>
         </Link>
       )}
     </PlaceCard>

@@ -1,4 +1,4 @@
-import type { StepKind } from '@/lib/workflow'
+import type { CardKind } from '@/lib/workflowBoard'
 
 /**
  * Each kind of step's mark: the stripe down a card's left edge on the board, and
@@ -6,7 +6,7 @@ import type { StepKind } from '@/lib/workflow'
  * strengths (style guide §13.1: hue is for answers only); the kind is also
  * named in words and by its icon on every card.
  */
-export const KIND_TINT: Record<StepKind, string> = {
+export const KIND_TINT: Record<CardKind, string> = {
   source: 'hsl(var(--foreground) / 0.45)',
   data: 'hsl(var(--foreground) / 0.45)',
   tool: 'hsl(var(--foreground))',

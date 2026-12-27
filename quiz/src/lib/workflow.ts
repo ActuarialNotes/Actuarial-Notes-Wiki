@@ -1,48 +1,50 @@
 /**
- * **Workflows** (docs/workflows.md), Cowork's second place — a workflow
- * as data: sources, data, calculations and concepts as steps on a grid, joined
- * by directed connections that say what flows into what, and the pure
+ * **Workflows** (docs/workflows.md) — a workflow as data, and the pure
  * functions that keep one valid and run it.
  *
- * Five kinds of step:
+ * A workflow is a list of **steps**, in the reader's order. Three kinds:
  * - **data** — a Data Sources tool (a published table: life table, price
- *   index, yield curve), the reader's own data described in words, or a CSV
- *   they uploaded (`lib/workflowCsv.ts`), its columns mapped onto the inputs
- *   of the steps it connects to;
- * - **source** — a document from Cowork's Sources (`data/coworkSources.ts`),
- *   by its resource id: what the work rests on, named. A document that
- *   publishes a table (FSRA's loss-trend benchmarks) brings the table's shape
- *   onto the board as the step's `csv`, which the reader fills in from the
- *   document and maps onto a calculation exactly as an uploaded CSV is;
+ *   index, yield curve), the reader's own data described in words, a CSV they
+ *   uploaded (`lib/workflowCsv.ts`), or a document from Data Sources that
+ *   publishes a table, whose shape the step carries as its `csv` for the
+ *   reader to fill in from the document;
  * - **tool** — a calculation: any other Actuarial Tool (`lib/tools`);
- * - **concept** — a vault concept page: the method, definition or judgment a
- *   step rests on;
  * - **workflow** — a whole workflow from the reader's library, or a template,
- *   as one step: a **sub-workflow**. It joins the steps around it through its
- *   own first and last calculations (`entrySteps`, `exitResults`), so a
- *   workflow can be read at whichever level of detail suits.
+ *   as one step: a **sub-workflow**.
  *
- * A connection runs one way, from a step to one that follows it, and a
- * workflow never loops back on itself (`connectReason`): it is a procedure,
- * read and run in order (`runOrder`). A connection between two tools whose
- * engine already hands one's result to the other (`ToolSpec.next`, the card's
- * *Send to…*) carries those values — `evaluateWorkflow` runs the chain live,
- * the way each tool card does. Any other connection is descriptive: it says
- * what the step is for, and Claude carries the values across when the reader
- * runs the workflow through the connector (`lib/workflowBrief.ts`).
+ * **A link belongs to the input it fills**, not to a pair of steps
+ * (docs/workflows-redesign.md §4). `step.links` is keyed by the input — a
+ * field, or `field.column` for one column of a table — and says which step the
+ * value is from and how it is read: a source of the registry
+ * (`lib/workflowSources.ts`), or a CSV's or a document table's columns. What a
+ * step uses (`uses`) and what uses it (`usedBy`) are derived. A step runs after
+ * every step it uses, and otherwise where the reader put it (`runOrder`).
+ *
+ * The concepts a step rests on and the documents behind it sit on the step
+ * (`concepts`, `documents`); they are not steps.
+ *
+ * Into and out of a sub-workflow a link names the step inside it by its path:
+ * `n3/trend` is the trend of step n3 inside, and `from: 'n2/n1'` is step n1 of
+ * the sub-workflow n2.
  *
  * Nothing here is invented: a step's figures are what its tool computes from
- * what the reader typed or the connection carried, and a judgment left at its
- * default is reported as one (`ToolResult.judgments`). Pure and tested.
+ * what the reader typed or a link carried, and where each input came from is
+ * said rather than assumed (`stepStatus`, `stillToDo`). Pure and tested. A
+ * workflow saved in the old shape, a board of cards and lines, is read by
+ * `lib/workflowOld.ts`.
  */
 
-import { defaultInput, readNumber, runTool, toolById, ToolInputError, type FieldValue, type TableColumn, type TableField, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { defaultInput, readNumber, runTool, toolById, ToolInputError, type FieldValue, type TableColumn, type TableField, type TableRow, type ToolField, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { assumptionRef } from './tools/bank'
+import { filedRef } from './tools/filings'
 import { TRIANGLE_METHODS, TRIANGLE_TOOL, triangleRows } from './toolColumns'
-import { STEP, fits, freeCellNear, nearestFit, type Cell } from './workflowGrid'
-import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable } from './workflowCsv'
+import { columnSource, scalarSource, type ValueSource } from './toolTemplate'
+import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
+import { fromOldShape, type RawLookup } from './workflowOld'
+import { inputKey, sourceById, sourceId, sourcesFor } from './workflowSources'
 import type { SourceResource } from './coworkSources'
 
-export type StepKind = 'source' | 'data' | 'tool' | 'concept' | 'workflow'
+export type StepKind = 'data' | 'tool' | 'workflow'
 
 /** The `ref` of a data step that is the reader's own data, described in words. */
 export const CUSTOM_DATA = 'custom'
@@ -51,106 +53,147 @@ export const CSV_DATA = 'csv'
 /** A sub-workflow's `ref` for a template, rather than a workflow in the reader's library. */
 export const TEMPLATE_PREFIX = 'template:'
 
-export interface WorkflowNode {
+/** Where one input's value comes from. */
+export type Link =
+  /** Another calculation's result, read by a source of the registry (`WorkflowSource.id`). */
+  | { from: string; via: 'source'; source: string }
+  /** A CSV's or a document table's columns, or one cell of it. */
+  | { from: string; via: 'csv'; map: FieldMap }
+
+export interface WorkflowStep {
   id: string
   kind: StepKind
   /**
-   * A tool's id (`reserving.chain_ladder`), a concept page's name,
-   * `CUSTOM_DATA` or `CSV_DATA`, a Cowork resource's id for a source, or — for
-   * a sub-workflow — a library workflow's id or `template:<id>`.
+   * A tool's id (`reserving.chain_ladder`), `CUSTOM_DATA` or `CSV_DATA`, a
+   * document's id in Data Sources, or — for a sub-workflow — a library
+   * workflow's id or `template:<id>`.
    */
   ref: string
-  col: number
-  row: number
+  /** The reader's own data's name, or a sub-workflow's or a document's title, as last seen. */
+  label?: string
   /** What this step is for, in the reader's words. */
   note?: string
-  /** A tool step's own input — what the reader set on its card. */
-  input?: ToolInput
-  /** The reader's own data: its name (a sub-workflow's or a source's title, as last seen)… */
-  label?: string
-  /** …and what it holds — a description, or the figures pasted in. */
+  /** The reader's own data: a description, or the figures pasted in. */
   data?: string
-  /** An uploaded CSV, as it was read — or a source's table, as the reader has filled it in. */
+  /** An uploaded CSV, as it was read, or a document's table, as the reader has filled it in. */
   csv?: CsvTable
+  /** The reader's own values: only what they moved off its default (`stepOwnInput`). */
+  input?: ToolInput
+  /** Where each linked input comes from, by field, `field.column`, or `<inner step>/<input>` on a sub-workflow. */
+  links?: Record<string, Link>
   /**
-   * What the reader typed over a value a connection fills: by `field`, or by
-   * `field.column.rowLabel` for one cell of a table. The connection is kept and
-   * the reader's value is laid over what it brings (`withChanged`); a whole
-   * table under its field's key is the reader's own, rows and all.
+   * What the reader typed over a value a link brings: by `field`, or by
+   * `field.column.rowLabel` for one cell of a table. The link is kept and the
+   * reader's value is laid over what it brings (`withChanged`); a whole table
+   * under its field's key is the reader's own, rows and all.
    */
   changed?: Record<string, ChangedValue>
+  /** Concept pages the reader put with the step, beside those its tool already names. */
+  concepts?: string[]
+  /** Documents behind the step that publish no table, by their id in Data Sources. */
+  documents?: string[]
 }
 
 /** A value typed over a linked one: a number, a word, a blank, or a whole table. */
 export type ChangedValue = FieldValue | null
-
-export interface WorkflowEdge {
-  from: string
-  to: string
-  /** What passes along it, in the reader's words. */
-  note?: string
-  /** From a CSV: which of its columns fill which of the next tool's inputs. */
-  map?: CsvMapping
-}
 
 export interface Workflow {
   id: string
   title: string
   /** What the workflow is for — the goal the brief for Claude opens with. */
   goal: string
-  nodes: WorkflowNode[]
-  edges: WorkflowEdge[]
   updatedAt: number
-  /**
-   * Which grid the steps' positions are in. 2 is the fine grid
-   * (`lib/workflowGrid.ts`); a workflow saved before it had none, and its
-   * coarse cells are spread onto the fine grid as it is read (`parseWorkflow`).
-   */
-  grid: typeof GRID_VERSION
-  /** In the reader's library: listed on the starting screen, and usable as a sub-workflow. */
-  saved?: boolean
+  /** The shape it is stored in. Anything else is read by `lib/workflowOld.ts`. */
+  version: typeof WORKFLOW_VERSION
+  /** In the reader's order. */
+  steps: WorkflowStep[]
 }
 
 export const EMPTY_TITLE = 'Untitled workflow'
-export const GRID_VERSION = 2
+export const WORKFLOW_VERSION = 3
 
 export function newWorkflow(id: string, now: number, title = EMPTY_TITLE): Workflow {
-  return { id, title, goal: '', nodes: [], edges: [], updatedAt: now, grid: GRID_VERSION }
+  return { id, title, goal: '', updatedAt: now, version: WORKFLOW_VERSION, steps: [] }
 }
 
 // ─── What a step is ──────────────────────────────────────────────────────────
 
-/** The tool behind a data or tool step (none for a concept, the reader's own data or a sub-workflow). */
-export function stepTool(node: Pick<WorkflowNode, 'kind' | 'ref'>): ToolSpec | undefined {
-  if (node.kind === 'concept' || node.kind === 'workflow' || node.kind === 'source' || node.ref === CUSTOM_DATA || node.ref === CSV_DATA) return undefined
-  return toolById(node.ref)
+/** The tool behind a step (none for the reader's own data, a CSV, a document or a sub-workflow). */
+export function stepTool(step: Pick<WorkflowStep, 'kind' | 'ref'>): ToolSpec | undefined {
+  return step.kind === 'workflow' ? undefined : toolById(step.ref)
 }
 
-/**
- * The table a step holds, whose columns a connection can map onto a tool's
- * inputs: an uploaded CSV, or a source's table. None for anything else.
- */
-export function stepTable(node: Pick<WorkflowNode, 'kind' | 'ref' | 'csv'>): CsvTable | undefined {
-  return node.ref === CSV_DATA || node.kind === 'source' ? node.csv : undefined
+/** Is the step a document from Data Sources, held for the table it publishes? */
+export function isDocument(step: Pick<WorkflowStep, 'kind' | 'ref'>): boolean {
+  return step.kind === 'data' && step.ref !== CUSTOM_DATA && step.ref !== CSV_DATA && !toolById(step.ref)
+}
+
+/** The table a step holds, whose columns a link can read: an uploaded CSV, or a document's table. */
+export function stepTable(step: Pick<WorkflowStep, 'kind' | 'ref' | 'csv'>): CsvTable | undefined {
+  return step.ref === CSV_DATA || isDocument(step) ? step.csv : undefined
 }
 
 /** A step's name, as its card prints it. */
-export function stepName(node: WorkflowNode): string {
-  if (node.kind === 'concept') return node.ref
-  if (node.kind === 'source') return node.label?.trim() || 'Source'
-  if (node.kind === 'workflow') return node.label?.trim() || 'Workflow'
-  if (node.ref === CSV_DATA) return node.csv?.name || 'Your CSV'
-  if (node.ref === CUSTOM_DATA) return node.label?.trim() || 'Your data'
-  return stepTool(node)?.name ?? node.ref
+export function stepName(step: Pick<WorkflowStep, 'kind' | 'ref' | 'label' | 'csv'>): string {
+  if (step.kind === 'workflow') return step.label?.trim() || 'Workflow'
+  if (step.ref === CSV_DATA) return step.csv?.name || 'Your CSV'
+  if (step.ref === CUSTOM_DATA) return step.label?.trim() || 'Your data'
+  return stepTool(step)?.name ?? (step.label?.trim() || 'Source')
 }
 
 /** What the kind of step is called. */
-export const KIND_LABEL: Record<StepKind, string> = {
-  source: 'Source',
-  data: 'Data',
-  tool: 'Calculation',
-  concept: 'Concept',
-  workflow: 'Workflow',
+export function kindLabel(step: Pick<WorkflowStep, 'kind' | 'ref'>): string {
+  if (step.kind === 'workflow') return 'Workflow'
+  if (step.kind === 'tool') return 'Calculation'
+  return isDocument(step) ? 'Source' : 'Data'
+}
+
+const stepById = (wf: Workflow, id: string) => wf.steps.find(s => s.id === id)
+
+// ─── What a step uses ────────────────────────────────────────────────────────
+
+/** The step of this workflow a link comes from, whatever it reads inside a sub-workflow. */
+export const linkStep = (link: Pick<Link, 'from'>) => link.from.split('/')[0]
+
+/** The steps a step takes a value from, each once, in the order its inputs name them. */
+export function uses(step: Pick<WorkflowStep, 'links'>): string[] {
+  return [...new Set(Object.values(step.links ?? {}).map(linkStep))]
+}
+
+/** The steps that take a value from this one, in the reader's order. */
+export function usedBy(wf: Workflow, id: string): string[] {
+  return wf.steps.filter(s => uses(s).includes(id)).map(s => s.id)
+}
+
+/** The step and everything behind it: the steps it uses, the steps those use, and so on. */
+export function upstream(wf: Workflow, id: string): Set<string> {
+  const seen = new Set<string>()
+  const stack = [id]
+  while (stack.length) {
+    const at = stack.pop()!
+    const step = stepById(wf, at)
+    if (!step || seen.has(at)) continue
+    seen.add(at)
+    stack.push(...uses(step))
+  }
+  return seen
+}
+
+/**
+ * The order the steps run in, which is the order they are numbered in: every
+ * step after all the steps it uses, and otherwise where the reader put it.
+ */
+export function runOrder(wf: Workflow): WorkflowStep[] {
+  const rest = [...wf.steps]
+  const out: WorkflowStep[] = []
+  while (rest.length) {
+    const waiting = new Set(rest.map(s => s.id))
+    // A loop is never made (`parseWorkflow` drops the link that would close one), so
+    // something is always ready; were one to get in, its steps would run as they are listed.
+    const i = rest.findIndex(s => !uses(s).some(id => waiting.has(id)))
+    out.push(...rest.splice(Math.max(0, i), 1))
+  }
+  return out
 }
 
 // ─── Sub-workflows ───────────────────────────────────────────────────────────
@@ -183,62 +226,51 @@ export function resolverFor(workflows: readonly Workflow[]): WorkflowResolver {
 export function contains(resolve: WorkflowResolver, ref: string, target: string, depth = 0): boolean {
   const wf = resolve(ref)
   if (!wf || depth > MAX_DEPTH) return false
-  return wf.nodes.some(n => n.kind === 'workflow' && (n.ref === target || contains(resolve, n.ref, target, depth + 1)))
+  return wf.steps.some(s => s.kind === 'workflow' && (s.ref === target || contains(resolve, s.ref, target, depth + 1)))
 }
 
-/** May workflow `ref` go on `host`'s board? Not itself, and nothing that already holds it. */
+/** May workflow `ref` be a step of `host`? Not itself, and nothing that already holds it. */
 export function canNest(resolve: WorkflowResolver, hostId: string, ref: string): boolean {
   return ref !== hostId && !contains(resolve, ref, hostId)
 }
 
-/** Steps nothing leads into: where a sub-workflow is entered. */
-export function sourceSteps(wf: Workflow): WorkflowNode[] {
-  return wf.nodes.filter(n => !wf.edges.some(e => e.to === n.id))
-}
-
-/** Steps that lead nowhere: what a sub-workflow hands on. */
-export function sinkSteps(wf: Workflow): WorkflowNode[] {
-  return wf.nodes.filter(n => !wf.edges.some(e => e.from === n.id))
-}
-
 /**
- * Where values coming into a step land: a calculation itself, or — for a
- * sub-workflow — each of its first calculations (those nothing inside it leads
- * into).
+ * The steps a workflow ends in: those nothing uses. A step that neither uses
+ * nor is used is no chain's end, so it counts only when there is no chain.
  */
-export function entrySteps(node: WorkflowNode, resolve?: WorkflowResolver): { node: WorkflowNode; spec: ToolSpec }[] {
-  if (node.kind === 'workflow') {
-    const inner = resolve?.(node.ref)
-    if (!inner) return []
-    return sourceSteps(inner).flatMap(n => {
-      const spec = stepTool(n)
-      return spec ? [{ node: n, spec }] : []
-    })
-  }
-  const spec = stepTool(node)
-  return spec ? [{ node, spec }] : []
+export function lastSteps(wf: Workflow): WorkflowStep[] {
+  const used = new Set(wf.steps.flatMap(uses))
+  const ends = wf.steps.filter(s => !used.has(s.id))
+  const chained = ends.filter(s => uses(s).length > 0)
+  return chained.length ? chained : ends
 }
 
-/** The calculations a step hands its results on from: itself, or a sub-workflow's last ones. */
-export function exitSpecs(node: WorkflowNode, resolve?: WorkflowResolver, depth = 0): ToolSpec[] {
-  if (node.kind === 'workflow') {
-    const inner = resolve?.(node.ref)
+/** A calculation a link can start from or arrive at: its path from this workflow, and its tool. */
+export interface Place {
+  path: string
+  spec: ToolSpec
+}
+
+/** The calculations a step's results can be taken from: itself, or a sub-workflow's last ones, at any depth. */
+export function outputs(step: WorkflowStep, resolve?: WorkflowResolver, depth = 0): Place[] {
+  if (step.kind === 'workflow') {
+    const inner = resolve?.(step.ref)
     if (!inner || depth > MAX_DEPTH) return []
-    return sinkSteps(inner).flatMap(n => exitSpecs(n, resolve, depth + 1))
+    return lastSteps(inner).flatMap(s => outputs(s, resolve, depth + 1)).map(p => ({ ...p, path: `${step.id}/${p.path}` }))
   }
-  const spec = stepTool(node)
-  return spec ? [spec] : []
+  const spec = stepTool(step)
+  return spec ? [{ path: step.id, spec }] : []
 }
 
-/**
- * A Cowork document as a step: named by its title, and — when it publishes a
- * table — carrying that table's columns and rows as the step's data, cell for
- * cell, blanks and all (`SourceResource.table`), for the reader to fill in.
- */
-export function sourceStep(resource: Pick<SourceResource, 'id' | 'title' | 'table'>): NewStep {
-  const step: NewStep = { kind: 'source', ref: resource.id, label: resource.title }
-  if (resource.table) step.csv = { name: resource.title, columns: [...resource.table.columns], rows: resource.table.rows.map(r => [...r]) }
-  return step
+/** A document from Data Sources, as a step: its title, and its table cell for cell, blanks and all, for the reader to fill in. */
+export function documentStep(resource: Pick<SourceResource, 'id' | 'title' | 'table'>): NewStep | null {
+  if (!resource.table) return null
+  return {
+    kind: 'data',
+    ref: resource.id,
+    label: resource.title,
+    csv: { name: resource.title, columns: [...resource.table.columns], rows: resource.table.rows.map(r => [...r]) },
+  }
 }
 
 /** The kind a tool makes a step of: a Data Sources tool is data, every other a calculation. */
@@ -248,21 +280,16 @@ export function kindOfTool(spec: ToolSpec): StepKind {
 
 // ─── Editing ─────────────────────────────────────────────────────────────────
 
-const touched = (wf: Workflow, patch: Partial<Workflow>, now: number): Workflow => ({ ...wf, ...patch, updatedAt: now })
+const touched = (wf: Workflow, steps: WorkflowStep[], now: number): Workflow => ({ ...wf, steps, updatedAt: now })
 
-/** The next free id: `n1`, `n2`… — never one a removed step had while it is still referenced. */
-export function nextNodeId(wf: Workflow): string {
+/** The next free id: `n1`, `n2`… */
+export function nextStepId(wf: Workflow): string {
   let max = 0
-  for (const n of wf.nodes) {
-    const m = /^n(\d+)$/.exec(n.id)
+  for (const s of wf.steps) {
+    const m = /^n(\d+)$/.exec(s.id)
     if (m) max = Math.max(max, Number(m[1]))
   }
   return `n${max + 1}`
-}
-
-/** Where every card but `except` sits — what a move or a new step must keep clear of. */
-export function otherCards(wf: Workflow, except?: string): Cell[] {
-  return wf.nodes.filter(n => n.id !== except)
 }
 
 export interface NewStep {
@@ -273,236 +300,198 @@ export interface NewStep {
 }
 
 /**
- * Put a step on the board: after `after` (a `STEP` to its right, level with it
- * or as near as there is room, and connected from it, when that connection is
- * allowed), or else beside the board's right edge, level with its top.
+ * Add a step: at the end, or straight after `after`. One added after another
+ * is filled in from it and from the steps behind it (`autoFill`).
  */
-export function addStep(wf: Workflow, step: NewStep, now: number, after?: string | null): { workflow: Workflow; id: string } {
-  const id = nextNodeId(wf)
-  const cards = otherCards(wf)
-  const prev = after ? wf.nodes.find(n => n.id === after) : undefined
-  let cell: Cell
-  if (prev) cell = freeCellNear(cards, { col: prev.col + STEP.cols, row: prev.row })
-  else if (wf.nodes.length === 0) cell = { col: 0, row: 0 }
-  else {
-    const right = Math.max(...wf.nodes.map(n => n.col))
-    const top = Math.min(...wf.nodes.map(n => n.row))
-    cell = freeCellNear(cards, { col: right + STEP.cols, row: top })
+export function addStep(wf: Workflow, step: NewStep, now: number, after?: string | null, resolve?: WorkflowResolver): { workflow: Workflow; id: string } {
+  const id = nextStepId(wf)
+  const added: WorkflowStep = { id, kind: step.kind, ref: step.ref }
+  if (step.label) added.label = step.label
+  if (step.csv) added.csv = step.csv
+  const at = after ? wf.steps.findIndex(s => s.id === after) : -1
+  const steps = [...wf.steps]
+  steps.splice(at < 0 ? steps.length : at + 1, 0, added)
+  const next = touched(wf, steps, now)
+  return { workflow: at < 0 ? next : autoFill(next, id, now, { resolve, among: upstream(wf, after!) }).workflow, id }
+}
+
+export function updateStep(wf: Workflow, id: string, patch: Partial<Omit<WorkflowStep, 'id' | 'kind' | 'ref'>>, now: number): Workflow {
+  return touched(wf, wf.steps.map(s => (s.id === id ? { ...s, ...patch } : s)), now)
+}
+
+/** Drop a key that holds nothing, so a step stores only what it has. */
+function tidy(step: WorkflowStep): WorkflowStep {
+  const out = { ...step }
+  for (const key of ['input', 'links', 'changed'] as const) if (out[key] && !Object.keys(out[key]!).length) delete out[key]
+  for (const key of ['concepts', 'documents'] as const) if (out[key] && !out[key]!.length) delete out[key]
+  return out
+}
+
+/**
+ * A step without some of its links, and without what was typed over the values
+ * they brought. What was typed over a column still linked stays.
+ */
+function withoutLinks(step: WorkflowStep, keys: readonly string[]): WorkflowStep {
+  if (!keys.length) return step
+  const links = Object.fromEntries(Object.entries(step.links ?? {}).filter(([key]) => !keys.includes(key)))
+  const kept = new Set(Object.keys(links).map(key => inputKey(key).field))
+  const changed = Object.fromEntries(Object.entries(step.changed ?? {}).filter(([key]) => {
+    const at = changedKey(key)
+    const gone = keys.map(inputKey).filter(k => k.field === at.field)
+    if (!gone.length) return true
+    if (!kept.has(at.field)) return false
+    return at.column === undefined || !gone.some(k => k.column === undefined || k.column === at.column)
+  }))
+  return tidy({ ...step, links, changed })
+}
+
+/** Take links off a step: the inputs named go back to the reader's own values, or the tool's. */
+export function unlink(wf: Workflow, id: string, keys: readonly string[], now: number): Workflow {
+  return touched(wf, wf.steps.map(s => (s.id === id ? withoutLinks(s, keys) : s)), now)
+}
+
+/**
+ * Remove a step. The steps that used it lose those links, and the inputs fall
+ * back to Default or Missing; or, given the last run (`keep`), each keeps the
+ * values it had as the reader's own.
+ */
+export function removeStep(wf: Workflow, id: string, now: number, keep?: ReadonlyMap<string, StepRun>): Workflow {
+  return touched(wf, wf.steps.filter(s => s.id !== id).map(step => {
+    const keys = Object.entries(step.links ?? {}).filter(([, link]) => linkStep(link) === id).map(([key]) => key)
+    if (!keys.length) return step
+    const run = keep?.get(step.id)
+    const kept: ToolInput = {}
+    if (run?.input) {
+      for (const key of keys) {
+        const { field } = inputKey(key)
+        // What the input held, with anything typed over it: a table whole, since its rows go together.
+        if (run.linked && field in run.linked && run.input[field] !== undefined) kept[field] = run.input[field]
+      }
+    }
+    const next = withoutLinks(step, keys)
+    return Object.keys(kept).length ? { ...next, input: { ...(next.input ?? {}), ...kept } } : next
+  }), now)
+}
+
+/** Which of a table step's columns fill a step's inputs, by field. */
+export function tableMap(step: Pick<WorkflowStep, 'links'>, tableStep: string): CsvMapping {
+  return Object.fromEntries(Object.entries(step.links ?? {}).flatMap(([key, link]) => (link.via === 'csv' && link.from === tableStep ? [[key, link.map] as const] : [])))
+}
+
+/** Set which of a table step's columns fill a step's inputs, in place of what they filled before. */
+export function linkTable(wf: Workflow, id: string, tableStep: string, map: CsvMapping, now: number): Workflow {
+  return touched(wf, wf.steps.map(s => {
+    if (s.id !== id) return s
+    const next = withoutLinks(s, Object.keys(tableMap(s, tableStep)).filter(key => !map[key]))
+    return tidy({ ...next, links: { ...next.links, ...Object.fromEntries(Object.entries(map).map(([key, m]) => [key, { from: tableStep, via: 'csv' as const, map: m }])) } })
+  }), now)
+}
+
+/** Put a concept page or a document with no table on a step; the workflow unchanged when it is there already. */
+export function attach(wf: Workflow, id: string, key: 'concepts' | 'documents', ref: string, now: number): Workflow {
+  const step = stepById(wf, id)
+  if (!step || step[key]?.includes(ref)) return wf
+  return updateStep(wf, id, { [key]: [...(step[key] ?? []), ref] }, now)
+}
+
+/** Take a concept page or a document off every step that has it. */
+export function detach(wf: Workflow, key: 'concepts' | 'documents', ref: string, now: number): Workflow {
+  return touched(wf, wf.steps.map(s => (s[key]?.includes(ref) ? tidy({ ...s, [key]: s[key]!.filter(r => r !== ref) }) : s)), now)
+}
+
+// ─── A step that fills itself in ─────────────────────────────────────────────
+
+/** One way to fill an input from a step above. */
+export interface Candidate {
+  /** The step it comes from. */
+  step: string
+  link: Link
+  /** How the value is found, for a source of the registry. */
+  how?: string
+}
+
+export interface AutoFill {
+  workflow: Workflow
+  /** The inputs it linked: `unlink` with these undoes exactly what it did. */
+  linked: string[]
+  /** The other ways each input could be filled, nearest first. */
+  choices: Record<string, Candidate[]>
+}
+
+/**
+ * Fill a step in from the steps above it (docs/workflows-redesign.md §5.2).
+ * Each input with no link, and no value of the reader's, is linked to the
+ * nearest step above that can give it: by a source of the registry, or by
+ * guessing a table's columns (`guessMapping`). The rest are returned as
+ * `choices`. A figure that could go in more than one input (`shared`) is only
+ * ever a choice. Never replaces a link or a value the reader set.
+ */
+export function autoFill(
+  wf: Workflow,
+  id: string,
+  now: number,
+  /** `among`: only these steps are looked at (`addStep`: the one added after, and those behind it). */
+  { resolve, among }: { resolve?: WorkflowResolver; among?: ReadonlySet<string> } = {},
+): AutoFill {
+  const step = stepById(wf, id)
+  if (!step) return { workflow: wf, linked: [], choices: {} }
+  const order = runOrder(wf)
+  const above = order.slice(0, order.findIndex(s => s.id === id)).filter(s => !among || among.has(s.id)).reverse()
+  const spec = stepTool(step)
+  const inner = step.kind === 'workflow' ? resolve?.(step.ref) : undefined
+  const targets = spec
+    ? [{ prefix: '', spec, own: step.input }]
+    // A sub-workflow is entered by the calculations inside it that take nothing from its other steps.
+    : (inner?.steps ?? []).flatMap(s => (stepTool(s) && !uses(s).length ? [{ prefix: `${s.id}/`, spec: stepTool(s)!, own: s.input }] : []))
+
+  const links: Record<string, Link> = { ...(step.links ?? {}) }
+  const linked: string[] = []
+  const choices: Record<string, Candidate[]> = {}
+  const fieldOf = (key: string) => inputKey(key).field
+  for (const target of targets) {
+    const sources = sourcesFor(target.spec.id)
+    for (const from of above) {
+      const found: { input: string; shared?: boolean; candidate: Candidate }[] = []
+      const table = stepTable(from)
+      if (table) {
+        for (const [input, map] of Object.entries(guessMapping(table, target.spec))) found.push({ input, candidate: { step: from.id, link: { from: from.id, via: 'csv', map } } })
+      }
+      for (const place of outputs(from, resolve)) {
+        for (const s of sources) {
+          if (s.tool !== place.spec.id) continue
+          found.push({ input: s.input, shared: s.shared, candidate: { step: from.id, link: { from: place.path, via: 'source', source: s.id }, how: s.how } })
+        }
+      }
+      for (const { input, shared, candidate } of found) {
+        const key = target.prefix + input
+        const { field, column } = inputKey(input)
+        // A table is filled whole or column by column, whichever its nearest source does.
+        const held = Object.keys(links).some(k => k === key || k === target.prefix + field || (column === undefined && fieldOf(k) === target.prefix + field))
+        if (held || shared || target.own?.[field] !== undefined) (choices[key] ??= []).push(candidate)
+        else {
+          links[key] = candidate.link
+          linked.push(key)
+        }
+      }
+    }
   }
-  const node: WorkflowNode = { id, kind: step.kind, ref: step.ref, col: cell.col, row: cell.row }
-  if (step.label) node.label = step.label
-  if (step.csv) node.csv = step.csv
-  let next = touched(wf, { nodes: [...wf.nodes, node] }, now)
-  if (prev && connectReason(next, prev.id, id) === null) next = link(next, prev.id, id, now)
-  return { workflow: next, id }
-}
-
-/** Where a step dropped at `at` lands: there, or the nearest place clear of every other card. */
-export function landingCell(wf: Workflow, id: string, at: Cell): Cell {
-  return nearestFit(otherCards(wf, id), at)
-}
-
-/**
- * Move a step anywhere on the board. A drop on top of another card lands in
- * the nearest place clear of it (`landingCell`), so a move is never refused.
- */
-export function moveStep(wf: Workflow, id: string, to: Cell, now: number): Workflow {
-  const node = wf.nodes.find(n => n.id === id)
-  if (!node) return wf
-  const at = landingCell(wf, id, to)
-  if (node.col === at.col && node.row === at.row) return wf
-  return touched(wf, { nodes: wf.nodes.map(n => (n.id === id ? { ...n, col: at.col, row: at.row } : n)) }, now)
-}
-
-/** Take a step off the board, with every connection to or from it. */
-export function removeStep(wf: Workflow, id: string, now: number): Workflow {
-  const fed = new Set(wf.edges.filter(e => e.from === id).map(e => e.to))
-  return touched(wf, {
-    nodes: wf.nodes.filter(n => n.id !== id).map(n => (fed.has(n.id) ? withoutChanged(n) : n)),
-    edges: wf.edges.filter(e => e.from !== id && e.to !== id),
-  }, now)
-}
-
-/** A step without what was typed over its linked values: a connection into it has gone, and they were typed over that. */
-function withoutChanged(node: WorkflowNode): WorkflowNode {
-  if (!node.changed) return node
-  const next = { ...node }
-  delete next.changed
-  return next
-}
-
-export function updateStep(wf: Workflow, id: string, patch: Partial<Omit<WorkflowNode, 'id' | 'kind' | 'ref'>>, now: number): Workflow {
-  return touched(wf, { nodes: wf.nodes.map(n => (n.id === id ? { ...n, ...patch } : n)) }, now)
-}
-
-export type ConnectRefusal = 'missing' | 'self' | 'duplicate' | 'cycle'
-
-/** Why `from → to` can't be drawn, or null when it can. */
-export function connectReason(wf: Workflow, from: string, to: string): ConnectRefusal | null {
-  if (!wf.nodes.some(n => n.id === from) || !wf.nodes.some(n => n.id === to)) return 'missing'
-  if (from === to) return 'self'
-  if (wf.edges.some(e => e.from === from && e.to === to)) return 'duplicate'
-  // A loop: `to` already leads back to `from`.
-  if (reaches(wf, to, from)) return 'cycle'
-  return null
-}
-
-/** What a refusal says, in one line. */
-export const REFUSAL_TEXT: Record<ConnectRefusal, string> = {
-  missing: 'That step is no longer on the board',
-  self: 'A step can’t lead to itself',
-  duplicate: 'Those two are already connected',
-  cycle: 'That would loop back: a workflow runs one way',
-}
-
-/** Does a path of connections run from `a` to `b`? */
-export function reaches(wf: Workflow, a: string, b: string): boolean {
-  const out = new Map<string, string[]>()
-  for (const e of wf.edges) out.set(e.from, [...(out.get(e.from) ?? []), e.to])
-  const seen = new Set<string>()
-  const stack = [a]
-  while (stack.length) {
-    const at = stack.pop()!
-    if (at === b) return true
-    if (seen.has(at)) continue
-    seen.add(at)
-    stack.push(...(out.get(at) ?? []))
-  }
-  return false
-}
-
-/** Draw `from → to`, if it may be drawn; otherwise the workflow unchanged. */
-export function connect(wf: Workflow, from: string, to: string, now: number): Workflow {
-  if (connectReason(wf, from, to) !== null) return wf
-  return touched(wf, { edges: [...wf.edges, { from, to }] }, now)
-}
-
-/**
- * Draw `from → to` as the reader does: a connection out of a CSV or a source's
- * table into a tool starts with a guess at which columns fill which inputs
- * (`guessMapping`), for the reader to check on the connection's panel.
- */
-export function link(wf: Workflow, from: string, to: string, now: number): Workflow {
-  const next = connect(wf, from, to, now)
-  if (next === wf) return next
-  const source = wf.nodes.find(n => n.id === from)
-  const target = wf.nodes.find(n => n.id === to)
-  const spec = target && stepTool(target)
-  const table = source && stepTable(source)
-  if (!table || !spec) return next
-  const map = guessMapping(table, spec)
-  return Object.keys(map).length ? updateEdge(next, from, to, { map }, now) : next
-}
-
-export function disconnect(wf: Workflow, from: string, to: string, now: number): Workflow {
-  return touched(wf, {
-    nodes: wf.nodes.map(n => (n.id === to ? withoutChanged(n) : n)),
-    edges: wf.edges.filter(e => !(e.from === from && e.to === to)),
-  }, now)
-}
-
-export function updateEdge(wf: Workflow, from: string, to: string, patch: Partial<Pick<WorkflowEdge, 'note' | 'map'>>, now: number): Workflow {
-  return touched(wf, { edges: wf.edges.map(e => (e.from === from && e.to === to ? { ...e, ...patch } : e)) }, now)
-}
-
-export const edgeKey = (e: Pick<WorkflowEdge, 'from' | 'to'>) => `${e.from}>${e.to}`
-
-// ─── What a connection does ──────────────────────────────────────────────────
-
-/**
- * - `handoff`: tool to tool, along a hand-off the engine defines — the values
- *   flow, and the next card fills itself in (the step is *linked*);
- * - `informs`: a concept to a step — the method or judgment it rests on;
- * - `applies`: a step to a concept — where it is the worked instance of one;
- * - `feeds`: anything else — a step whose result the next one uses, said in
- *   words, which Claude carries across when the workflow is run.
- */
-export type EdgeKind = 'handoff' | 'informs' | 'applies' | 'feeds'
-
-export function handoffFor(from: WorkflowNode | undefined, to: WorkflowNode | undefined): ToolHandoff | undefined {
-  if (!from || !to) return undefined
-  const a = stepTool(from)
-  const b = stepTool(to)
-  if (!a || !b) return undefined
-  return a.next?.find(h => h.tool === b.id)
-}
-
-/** Does any calculation `from` hands on from have a hand-off to one `to` is entered by? */
-function linksThrough(from: WorkflowNode, to: WorkflowNode, resolve?: WorkflowResolver): boolean {
-  const exits = exitSpecs(from, resolve)
-  return entrySteps(to, resolve).some(({ spec }) => exits.some(a => a.next?.some(h => h.tool === spec.id)))
-}
-
-export function edgeKind(wf: Workflow, e: Pick<WorkflowEdge, 'from' | 'to'> & { map?: CsvMapping }, resolve?: WorkflowResolver): EdgeKind {
-  const from = wf.nodes.find(n => n.id === e.from)
-  const to = wf.nodes.find(n => n.id === e.to)
-  if (!from || !to) return 'feeds'
-  if (from.kind === 'concept') return 'informs'
-  if (to.kind === 'concept') return 'applies'
-  // A CSV or a source's table is a link once its columns are mapped onto the
-  // next tool's inputs; a source with no table only ever feeds.
-  if (from.ref === CSV_DATA || from.kind === 'source') {
-    const edge = wf.edges.find(x => x.from === e.from && x.to === e.to) ?? e
-    return stepTool(to) && edge.map && Object.keys(edge.map).length ? 'handoff' : 'feeds'
-  }
-  return linksThrough(from, to, resolve) ? 'handoff' : 'feeds'
-}
-
-/**
- * What a connection is called on the board. Only a concept's says anything:
- * values moving from one step to the next are the line itself, and need no
- * word on it.
- */
-export function edgeLabel(kind: EdgeKind): string | null {
-  return kind === 'informs' || kind === 'applies' ? kind : null
+  return { workflow: linked.length ? updateStep(wf, id, { links }, now) : wf, linked, choices }
 }
 
 // ─── Running it ──────────────────────────────────────────────────────────────
 
-/**
- * The order the steps run in: every step after all the steps that lead into
- * it, and otherwise in reading order — column by column, top to bottom.
- */
-export function runOrder(wf: Workflow): WorkflowNode[] {
-  const byId = new Map(wf.nodes.map(n => [n.id, n]))
-  const indegree = new Map(wf.nodes.map(n => [n.id, 0]))
-  for (const e of wf.edges) if (byId.has(e.from) && byId.has(e.to)) indegree.set(e.to, (indegree.get(e.to) ?? 0) + 1)
-  const reading = (a: WorkflowNode, b: WorkflowNode) => a.col - b.col || a.row - b.row
-  const ready = wf.nodes.filter(n => indegree.get(n.id) === 0).sort(reading)
-  const out: WorkflowNode[] = []
-  while (ready.length) {
-    const n = ready.shift()!
-    out.push(n)
-    for (const e of wf.edges) {
-      if (e.from !== n.id || !byId.has(e.to)) continue
-      const left = (indegree.get(e.to) ?? 0) - 1
-      indegree.set(e.to, left)
-      if (left === 0) {
-        ready.push(byId.get(e.to)!)
-        ready.sort(reading)
-      }
-    }
-  }
-  // A loop can't be drawn (`connectReason`), but a stored workflow is untrusted:
-  // anything left over runs last rather than not at all.
-  for (const n of [...wf.nodes].sort(reading)) if (!out.includes(n)) out.push(n)
-  return out
-}
-
 export interface StepRun {
-  /** The input it ran on: its own, with what its connections carried laid over it. */
+  /** The input it ran on: its own, with what its links brought laid over it. */
   input: ToolInput | null
   result: ToolResult | null
   error: string | null
   /**
-   * The fields a connection filled, by the step it came from: a field's key, or
-   * `field.column` where only that column of a table came from the step (a
-   * method's origins and latest values, from the triangle upstream). For a
-   * sub-workflow, each named with the step inside it that took it in
-   * (`Trend Fit: points`).
+   * The inputs a link filled, by the step it came from: a field's key, or
+   * `field.column`. For a sub-workflow, each named with the step inside it that
+   * took it in (`Trend Fit: points`).
    */
   piped: { from: string; fields: string[] }[]
-  /** What the connections brought, by field, before anything the reader typed over it (`changed`). */
+  /** What the links brought, by field, before anything the reader typed over it (`changed`). */
   linked?: Partial<ToolInput>
   /** What the step hands on: its own result, or a sub-workflow's last calculations' results. */
   exits: ToolResult[]
@@ -510,46 +499,98 @@ export interface StepRun {
   inner?: { workflow: Workflow; runs: Map<string, StepRun> }
 }
 
-/** Values carried into the calculation `spec` along one connection from `from`. */
-function carriedInto(
-  from: WorkflowNode,
-  edge: WorkflowEdge,
-  upstream: StepRun | undefined,
-  spec: ToolSpec,
-  /** The receiving step's own input, which a hand-off of one column lays its values over. */
-  own?: Partial<ToolInput>,
-): Partial<ToolInput> {
-  if (from.ref === CSV_DATA || from.kind === 'source') {
-    const table = stepTable(from)
-    return table ? csvInput(table, spec, edge.map) : {}
+/** The result a step's card shows: its own, or the last a sub-workflow ends on. */
+export const headline = (run: StepRun | undefined): ToolResult | undefined => run?.exits[run.exits.length - 1]
+
+/** The result at a path: a step's own, or one inside a sub-workflow. */
+function resultAt(runs: ReadonlyMap<string, StepRun>, path: string): ToolResult | null {
+  const [id, ...rest] = path.split('/')
+  const run = runs.get(id)
+  if (!rest.length) return run?.result ?? null
+  return run?.inner ? resultAt(run.inner.runs, rest.join('/')) : null
+}
+
+/** What a source reads from a result; nothing when it can't read it. */
+function attempt<T>(read: () => T): T | undefined {
+  try {
+    return read()
+  } catch {
+    return undefined
   }
-  const out: Partial<ToolInput> = {}
-  for (const result of upstream?.exits ?? []) {
-    const handoff = toolById(result.tool)?.next?.find(h => h.tool === spec.id)
-    if (!handoff) continue
-    try {
-      Object.assign(out, handoff.build(result.input, result, own))
-    } catch {
-      // A hand-off that can't read its source carries nothing.
-    }
-  }
-  return out
 }
 
 /**
- * The triangle a method's rows start from (docs/workflows-redesign.md, Phase
- * 0.1): the one Age-to-Age Factors step upstream of it, at any distance, when
- * the step has no rows of its own. Development to Ultimate holds only factors,
- * so the origins and their latest values have to come from the triangle behind
- * it. With two triangles upstream there is no saying which is meant, and
- * nothing is seeded.
+ * What a set of links brings into one calculation, by field, and which step
+ * each input came from. A column is laid over the step's own rows, else over
+ * the triangle's (a method whose latest values are linked to Age-to-Age
+ * Factors takes that triangle's origins with them), else over the example's.
+ * A row a source has no value for is left blank unless the reader gave it one:
+ * the example's figure there would be a number nobody chose.
  */
-function triangleSeed(wf: Workflow, node: WorkflowNode, spec: ToolSpec, runs: Map<string, StepRun>): { from: string; rows: ToolInput['rows'] } | null {
-  if (!TRIANGLE_METHODS.includes(spec.id) || node.input?.rows !== undefined) return null
-  const upstream = wf.nodes.filter(n => n.kind === 'tool' && n.ref === TRIANGLE_TOOL && n.id !== node.id && reaches(wf, n.id, node.id))
-  if (upstream.length !== 1) return null
-  const result = runs.get(upstream[0].id)?.result
-  return result ? { from: upstream[0].id, rows: triangleRows(spec, result) } : null
+function bring(
+  wf: Workflow,
+  runs: ReadonlyMap<string, StepRun>,
+  spec: ToolSpec,
+  links: readonly (readonly [string, Link])[],
+  own: Partial<ToolInput>,
+  already: Partial<ToolInput> = {},
+): { linked: Partial<ToolInput>; from: { step: string; input: string }[] } {
+  const linked: Partial<ToolInput> = { ...already }
+  const from: { step: string; input: string }[] = []
+  const columns = new Map<string, { input: string; column: string; link: Link }[]>()
+  for (const [input, link] of links) {
+    const { field, column } = inputKey(input)
+    if (column !== undefined) {
+      columns.set(field, [...(columns.get(field) ?? []), { input, column, link }])
+      continue
+    }
+    let value: FieldValue | undefined
+    if (link.via === 'csv') {
+      const step = stepById(wf, link.from)
+      const table = step && stepTable(step)
+      value = table ? csvInput(table, spec, { [field]: link.map })[field] : undefined
+    } else {
+      const source = sourceById(spec.id, link.source)
+      const result = resultAt(runs, link.from)
+      if (source?.fills === 'field' && result) value = attempt(() => source.take(result))
+    }
+    if (value === undefined) continue
+    linked[field] = value
+    from.push({ step: linkStep(link), input })
+  }
+  for (const [key, list] of columns) {
+    const field = spec.fields.find(f => f.key === key)
+    if (field?.kind !== 'table') continue
+    const reads = list.flatMap(({ input, column, link }) => {
+      const source = link.via === 'source' ? sourceById(spec.id, link.source) : undefined
+      const result = resultAt(runs, link.from)
+      return source?.fills === 'column' && result ? [{ input, column, link, source, result }] : []
+    })
+    if (!reads.length) continue
+    const given = (linked[key] ?? own[key]) as TableRow[] | undefined
+    const triangle = given ? undefined : reads.find(r => r.column === 'latest' && r.result.tool === TRIANGLE_TOOL && TRIANGLE_METHODS.includes(spec.id))
+    let rows: TableRow[] = given ?? (triangle ? triangleRows(spec, triangle.result) : field.default)
+    for (const r of reads) {
+      const values = attempt(() => r.source.take(r.result, rows))
+      if (!values) continue
+      rows = rows.map((row, i) => ({ ...row, [r.column]: values[i] ?? (given ? row[r.column] ?? null : null) }))
+      if (r === triangle) from.push({ step: linkStep(r.link), input: `${key}.${field.columns[0].key}` })
+      from.push({ step: linkStep(r.link), input: r.input })
+    }
+    linked[key] = rows
+  }
+  return { linked, from }
+}
+
+/** The inputs a step's links filled, gathered by the step they came from. */
+function byStep(from: readonly { step: string; input: string }[], name: (input: string) => string = i => i): StepRun['piped'] {
+  const out: StepRun['piped'] = []
+  for (const { step, input } of from) {
+    const at = out.find(p => p.from === step)
+    if (at) at.fields.push(name(input))
+    else out.push({ from: step, fields: [name(input)] })
+  }
+  return out
 }
 
 // ─── A value typed over a linked one ─────────────────────────────────────────
@@ -580,7 +621,7 @@ export function rowLabels(field: TableField, rows: readonly Row[]): string[] {
 const isRows = (v: unknown): v is Row[] => Array.isArray(v) && v.every(r => r !== null && typeof r === 'object' && !Array.isArray(r))
 
 /**
- * What the reader changed on a step's card, against what its connections
+ * What the reader changed on a step's card, against what its links
  * brought (`linked`): each scalar that differs under its field's key, each
  * cell of a table that differs under `field.column.rowLabel`. A table whose
  * rows were added, removed or renamed is the reader's whole, under its field's
@@ -619,8 +660,8 @@ export function changedKey(key: string): { field: string; column?: string; row?:
 }
 
 /**
- * What the connections brought with the reader's changes laid over it. Only a
- * field a connection fills is touched: a change typed over a link that has
+ * What the links brought with the reader's changes laid over it. Only a
+ * field a link fills is touched: a change typed over a link that has
  * since gone is not the step's own input. A cell whose row the link no longer
  * brings (another triangle, without that origin) is left out, and kept.
  */
@@ -652,17 +693,17 @@ export interface ChangedEntry {
   column?: TableColumn
   row?: string
   value: ChangedValue
-  /** What the connection has there now; undefined for a whole table, or a cell whose row it no longer brings. */
+  /** What the link has there now; undefined for a whole table, or a cell whose row it no longer brings. */
   linked?: unknown
   /** The step the linked value comes from. */
   from?: string
 }
 
-/** A step's changes that stand over a value a connection fills on this run, in the order they were made. */
-export function changedEntries(spec: ToolSpec, node: Pick<WorkflowNode, 'changed'>, run: Pick<StepRun, 'linked' | 'piped'> | undefined): ChangedEntry[] {
+/** A step's changes that stand over a value a link fills on this run, in the order they were made. */
+export function changedEntries(spec: ToolSpec, step: Pick<WorkflowStep, 'changed'>, run: Pick<StepRun, 'linked' | 'piped'> | undefined): ChangedEntry[] {
   const linked = run?.linked ?? {}
   const out: ChangedEntry[] = []
-  for (const [key, value] of Object.entries(node.changed ?? {})) {
+  for (const [key, value] of Object.entries(step.changed ?? {})) {
     const at = changedKey(key)
     const field = spec.fields.find(f => f.key === at.field)
     if (!field || !(at.field in linked)) continue
@@ -673,7 +714,7 @@ export function changedEntries(spec: ToolSpec, node: Pick<WorkflowNode, 'changed
       const rows = linked[at.field]
       if (!column || !isRows(rows)) continue
       const i = rowLabels(field, rows).indexOf(at.row!)
-      // A cell the connection leaves blank was filled in, not changed: there is nothing to change it back to.
+      // A cell the link leaves blank was filled in, not changed: there is nothing to change it back to.
       if (i < 0 || blank(rows[i][column.key])) continue
       Object.assign(entry, { column, row: at.row, linked: rows[i][column.key], from: by(`${at.field}.${at.column}`) ?? by(at.field) })
     } else {
@@ -688,15 +729,12 @@ export function changedEntries(spec: ToolSpec, node: Pick<WorkflowNode, 'changed
 const errorText = (err: unknown) => (err instanceof ToolInputError ? `${err.field}: ${err.message}` : err instanceof Error ? err.message : String(err))
 
 /**
- * Run every calculation in order, each on its own input with whatever a link
- * carries from the steps before it laid over the top — so a chain reads live,
- * the way one card does. A link is an engine hand-off from a calculation (or
- * from a sub-workflow's last calculations), or a CSV's or a source table's
- * mapped columns.
+ * Run every calculation in order, each on its own input with what its links
+ * bring laid over the top — so a workflow reads live, the way one card does.
  *
- * A sub-workflow is run whole, on its own steps' inputs, with what links into
- * it laid over its first calculations (`overrides`, by the inner step's id); it
- * hands on its last calculations' results. A step whose input can't be read
+ * A sub-workflow is run whole, on its own steps' inputs, with what is linked
+ * into it laid over the steps it names (`overrides`, by the inner step's id);
+ * it hands on its last calculations' results. A step whose input can't be read
  * says why and hands nothing on; a sub-workflow that is no longer in the
  * library says so.
  */
@@ -707,72 +745,61 @@ export function evaluateWorkflow(
   depth = 0,
 ): Map<string, StepRun> {
   const runs = new Map<string, StepRun>()
-  const byId = new Map(wf.nodes.map(n => [n.id, n]))
-  for (const node of runOrder(wf)) {
-    const into = wf.edges.filter(e => e.to === node.id)
-    if (node.kind === 'workflow') {
-      const inner = resolve?.(node.ref)
+  for (const step of runOrder(wf)) {
+    const links = Object.entries(step.links ?? {})
+    if (step.kind === 'workflow') {
+      const inner = resolve?.(step.ref)
       if (!inner || depth >= MAX_DEPTH) {
-        runs.set(node.id, { input: null, result: null, error: inner ? 'Sub-workflows nest too deep here.' : 'This workflow is no longer in your library.', piped: [], exits: [] })
+        runs.set(step.id, { input: null, result: null, error: inner ? 'Sub-workflows nest too deep here.' : 'This workflow is no longer in your library.', piped: [], exits: [] })
         continue
       }
-      const innerOverrides = new Map<string, Partial<ToolInput>>()
+      const into = new Map<string, Partial<ToolInput>>()
       const piped: StepRun['piped'] = []
-      for (const e of into) {
-        const from = byId.get(e.from)
-        if (!from) continue
-        const fields: string[] = []
-        for (const { node: entry, spec } of entrySteps(node, resolve)) {
-          const values = carriedInto(from, e, runs.get(from.id), spec)
-          if (!Object.keys(values).length) continue
-          innerOverrides.set(entry.id, { ...(innerOverrides.get(entry.id) ?? {}), ...values })
-          fields.push(...Object.keys(values).map(f => `${stepName(entry)}: ${f}`))
+      for (const target of inner.steps) {
+        const spec = stepTool(target)
+        const mine = links.flatMap(([key, link]) => (key.startsWith(`${target.id}/`) ? [[key.slice(target.id.length + 1), link] as const] : []))
+        if (!spec || !mine.length) continue
+        const { linked, from } = bring(wf, runs, spec, mine, target.input ?? {})
+        if (!from.length) continue
+        into.set(target.id, linked)
+        for (const p of byStep(from, input => `${stepName(target)}: ${input}`)) {
+          const at = piped.find(x => x.from === p.from)
+          if (at) at.fields.push(...p.fields)
+          else piped.push(p)
         }
-        if (fields.length) piped.push({ from: e.from, fields })
       }
-      const innerRuns = evaluateWorkflow(inner, resolve, innerOverrides, depth + 1)
-      const exits = sinkSteps(inner).flatMap(n => innerRuns.get(n.id)?.exits ?? [])
-      runs.set(node.id, { input: null, result: null, error: null, piped, exits, inner: { workflow: inner, runs: innerRuns } })
+      const innerRuns = evaluateWorkflow(inner, resolve, into, depth + 1)
+      const exits = lastSteps(inner).flatMap(s => innerRuns.get(s.id)?.exits ?? [])
+      runs.set(step.id, { input: null, result: null, error: null, piped, exits, inner: { workflow: inner, runs: innerRuns } })
       continue
     }
-    const spec = stepTool(node)
+    const spec = stepTool(step)
     if (!spec) continue
-    const piped: StepRun['piped'] = []
-    const carried: Partial<ToolInput> = { ...(overrides?.get(node.id) ?? {}) }
-    // The rows a hand-off lays its column over: the step's own, else the upstream triangle's.
-    const seed = triangleSeed(wf, node, spec, runs)
-    const own = (seed ? { rows: seed.rows, ...(node.input ?? {}) } : node.input ?? {}) as Partial<ToolInput>
-    for (const e of into) {
-      const from = byId.get(e.from)
-      if (!from) continue
-      const values = carriedInto(from, e, runs.get(from.id), spec, { ...own, ...carried } as Partial<ToolInput>)
-      if (!Object.keys(values).length) continue
-      Object.assign(carried, values)
-      piped.push({ from: e.from, fields: Object.keys(values) })
-    }
-    // The triangle's rows are used only where a hand-off laid a column over them.
-    if (seed && 'rows' in carried) piped.push({ from: seed.from, fields: ['rows.origin', 'rows.latest'] })
-    const input = { ...(node.input ?? {}), ...withChanged(spec, carried, node.changed) } as ToolInput
+    const { linked, from } = bring(wf, runs, spec, links, step.input ?? {}, overrides?.get(step.id))
+    const piped = byStep(from)
+    const input = { ...(step.input ?? {}), ...withChanged(spec, linked, step.changed) } as ToolInput
     try {
       const result = runTool(spec, input)
-      runs.set(node.id, { input: result.input, result, error: null, piped, linked: carried, exits: [result] })
+      runs.set(step.id, { input: result.input, result, error: null, piped, linked, exits: [result] })
     } catch (err) {
-      runs.set(node.id, { input, result: null, error: errorText(err), piped, linked: carried, exits: [] })
+      runs.set(step.id, { input, result: null, error: errorText(err), piped, linked, exits: [] })
     }
   }
   return runs
 }
 
 /**
- * What every connection carried on this run: each piped field's value, keyed
- * by the step it reached, the step it came from and the field.
+ * What every link carried on this run: each linked input's value, keyed by the
+ * step it reached, the step it came from and the input.
  */
 export function pipedValues(runs: Map<string, StepRun>): Map<string, string> {
   const out = new Map<string, string>()
   for (const [id, run] of runs) {
     for (const p of run.piped) {
-      for (const field of p.fields) {
-        out.set(`${id}|${p.from}|${field}`, JSON.stringify((run.input as Record<string, unknown> | null)?.[field] ?? null))
+      for (const input of p.fields) {
+        const { field, column } = inputKey(input)
+        const value = (run.input as Record<string, unknown> | null)?.[field] ?? null
+        out.set(`${id}|${p.from}|${input}`, JSON.stringify(column !== undefined && isRows(value) ? value.map(r => r[column] ?? null) : value))
       }
     }
   }
@@ -780,8 +807,8 @@ export function pipedValues(runs: Map<string, StepRun>): Map<string, string> {
 }
 
 /**
- * Did a figure arrive down a link — the same connections carrying a value
- * they didn't before? A connection drawn or removed changes what is carried
+ * Did a figure arrive down a link — the same links carrying a value
+ * they didn't before? A link added or removed changes what is carried
  * too, but that is the connection's own moment, not a figure arriving.
  */
 export function figureArrived(before: Map<string, string>, after: Map<string, string>): boolean {
@@ -803,38 +830,155 @@ export function innerErrors(run: StepRun | undefined): number {
   return n
 }
 
+// ─── Where each input stands ─────────────────────────────────────────────────
+
+/**
+ * What an input holds: a value `linked` from another step, one of the reader's
+ * (`yours`), a `published` or `filed` figure, the tool's own (`default`), or
+ * nothing (`missing`).
+ */
+export type InputStatus = ValueSource['kind'] | 'missing'
+
+const empty = (v: unknown) => v === null || v === ''
+
+/** Is the input on the card for the choices made? */
+const shown = (field: ToolField, input: Record<string, unknown>, spec: ToolSpec) => {
+  if (!field.showWhen) return true
+  const on = spec.fields.find(f => f.key === field.showWhen!.field)
+  return field.showWhen.in.includes(String(input[field.showWhen.field] ?? (on as { default?: unknown } | undefined)?.default))
+}
+
+/**
+ * Where each of a step's inputs stands, by field, or `field.column` for each
+ * column of a table. Read by the rules a tool's page uses for its source tags
+ * (`scalarSource`, `columnSource`), so the two can't disagree. Never stored. A
+ * link that brought nothing on this run doesn't count as one: the input is
+ * what the step ran on instead.
+ */
+export function stepStatus(step: WorkflowStep, run: StepRun | undefined): Record<string, InputStatus> {
+  const spec = stepTool(step)
+  if (!spec) return {}
+  const out: Record<string, InputStatus> = {}
+  const input = (run?.input ?? step.input ?? {}) as Record<string, unknown>
+  const own = (step.input ?? {}) as Record<string, unknown>
+  const linked = (run?.linked ?? {}) as Record<string, unknown>
+  const filled = new Set(run?.piped.flatMap(p => p.fields) ?? [])
+  const changed = step.changed ?? {}
+  const defaults = defaultInput(spec)
+  for (const field of spec.fields) {
+    if (!shown(field, input, spec)) continue
+    const value = input[field.key] === undefined ? defaults[field.key] : input[field.key]
+    const isLinked = field.key in linked
+    if (isLinked && field.key in changed) {
+      if (field.kind === 'table') for (const c of field.columns) out[`${field.key}.${c.key}`] = columnMissing(c, value) ? 'missing' : 'yours'
+      else out[field.key] = empty(value) ? 'missing' : 'yours'
+      continue
+    }
+    if (field.kind === 'table') {
+      const rows = isRows(value) ? value : undefined
+      for (const c of field.columns) {
+        const key = `${field.key}.${c.key}`
+        out[key] = columnMissing(c, value)
+          ? 'missing'
+          : filled.has(field.key) || filled.has(key) ? 'linked' : columnSource(rows, field.default, c.key).kind
+      }
+      continue
+    }
+    if (field.kind === 'triangle') {
+      out[field.key] = isLinked ? 'linked' : JSON.stringify(value) === JSON.stringify(field.default) ? 'default' : 'yours'
+      continue
+    }
+    const given = isLinked ? linked[field.key] : own[field.key]
+    out[field.key] = empty(value) ? 'missing' : scalarSource({
+      touched: field.key in own,
+      published: assumptionRef(given) ? { label: '', checked: true } : null,
+      filed: filedRef(given) ? { label: '', title: '' } : null,
+      linkedBy: isLinked ? 'step' : null,
+      value,
+    }).kind
+  }
+  return out
+}
+
+/** Is a cell the tool needs in this column blank? */
+function columnMissing(column: TableColumn, rows: unknown): boolean {
+  return column.kind === 'number' && !column.optional && isRows(rows) && rows.some(r => r[column.key] == null || r[column.key] === '')
+}
+
+/** One input the reader still has to see to, by step. */
+export interface ToDo {
+  step: string
+  /** The input, or `<inner step>/<input>` on a sub-workflow. */
+  input: string
+  status: 'missing' | 'default'
+}
+
+/**
+ * What is still to do: every input that is Missing, and every number, date or
+ * triangle that is still the tool's own, in run order. A choice left as the
+ * tool set it isn't one (W5), and neither is a table's first column, which
+ * names its rows, a column of words, or an optional column nobody filled.
+ */
+export function stillToDo(wf: Workflow, runs: ReadonlyMap<string, StepRun>): ToDo[] {
+  return runOrder(wf).flatMap((step): ToDo[] => {
+    const run = runs.get(step.id)
+    if (run?.inner) return stillToDo(run.inner.workflow, run.inner.runs).map(t => ({ ...t, step: step.id, input: `${t.step}/${t.input}` }))
+    const spec = stepTool(step)
+    return Object.entries(stepStatus(step, run)).flatMap(([input, status]): ToDo[] => {
+      if (status === 'missing') return [{ step: step.id, input, status }]
+      if (status !== 'default') return []
+      const { field: key, column } = inputKey(input)
+      const field = spec!.fields.find(f => f.key === key)!
+      if (field.kind === 'choice') return []
+      if (field.kind === 'table') {
+        const k = field.columns.findIndex(c => c.key === column)
+        const c = field.columns[k]
+        if (k === 0 || c.kind === 'text' || (c.optional && field.default.every(r => r[c.key] == null))) return []
+      }
+      return [{ step: step.id, input, status }]
+    })
+  })
+}
+
 /**
  * A workflow with every sub-workflow step named by what it resolves to now —
  * a library workflow renamed since it was added reads under its new name.
  */
 export function withResolvedLabels(wf: Workflow, resolve: WorkflowResolver): Workflow {
   let changed = false
-  const nodes = wf.nodes.map(n => {
-    if (n.kind !== 'workflow') return n
-    const title = resolve(n.ref)?.title
-    if (!title || title === n.label) return n
+  const steps = wf.steps.map(s => {
+    if (s.kind !== 'workflow') return s
+    const title = resolve(s.ref)?.title
+    if (!title || title === s.label) return s
     changed = true
-    return { ...n, label: title }
+    return { ...s, label: title }
   })
-  return changed ? { ...wf, nodes } : wf
+  return changed ? { ...wf, steps } : wf
 }
 
 /**
  * What of a tool card's input is the step's *own*: the fields the reader moved
- * off their defaults, less those a connection fills. Only these are stored, so
- * a judgment the reader never touched still reads as left at its default
- * (`ToolResult.judgments`), and a value a connection carries is never frozen
- * into the step.
+ * off their defaults. Only these are stored, so a judgment the reader never
+ * touched still reads as left at its default (`ToolResult.judgments`).
  */
-export function stepOwnInput(spec: ToolSpec, input: ToolInput, piped: readonly string[] = []): ToolInput {
+export function stepOwnInput(spec: ToolSpec, input: ToolInput): ToolInput {
   const defaults = defaultInput(spec)
-  const out: ToolInput = {}
-  for (const [key, value] of Object.entries(input)) {
-    if (piped.includes(key)) continue
-    if (JSON.stringify(value) === JSON.stringify(defaults[key])) continue
-    out[key] = value
-  }
-  return out
+  return Object.fromEntries(Object.entries(input).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(defaults[key])))
+}
+
+/**
+ * What a step stores after its card was edited: a value typed into an input
+ * nothing fills is the reader's own; one typed over a linked value is kept in
+ * `changed`, beside the link. The reader's own value under a link, and a
+ * change made to a link that is quiet for the moment, are left as they were.
+ */
+export function stepEdits(spec: ToolSpec, step: WorkflowStep, run: Pick<StepRun, 'linked'> | undefined, input: ToolInput): Pick<WorkflowStep, 'input' | 'changed'> {
+  const linked = run?.linked ?? {}
+  const under = <T>(values: Record<string, T> | undefined, keep: (field: string) => boolean) =>
+    Object.fromEntries(Object.entries(values ?? {}).filter(([key]) => keep(changedKey(key).field)))
+  const own = { ...under(stepOwnInput(spec, input), f => !(f in linked)), ...under(step.input, f => f in linked) }
+  const changed = { ...under(step.changed, f => !(f in linked)), ...changedFrom(spec, linked, input) }
+  return { input: own, changed: Object.keys(changed).length ? changed : undefined }
 }
 
 /**
@@ -852,7 +996,7 @@ export function carriedTile(upstream: ToolResult, input: ToolInput, fields: read
 // ─── Reading it back ─────────────────────────────────────────────────────────
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v)
-const KINDS: StepKind[] = ['source', 'data', 'tool', 'concept', 'workflow']
+const KINDS: readonly StepKind[] = ['data', 'tool', 'workflow']
 
 /**
  * What was typed over linked values, read back: a number, a word or a blank
@@ -868,57 +1012,64 @@ function parseChanged(raw: unknown): Record<string, ChangedValue> | null {
   return Object.keys(out).length ? out : null
 }
 
+/** A stored link, or null for anything that isn't one. */
+function parseLink(raw: unknown): Link | null {
+  if (!isObject(raw) || typeof raw.from !== 'string') return null
+  if (raw.via === 'source' && typeof raw.source === 'string') return { from: raw.from, via: 'source', source: raw.source }
+  const map = raw.via === 'csv' ? parseMapping({ map: raw.map })?.map : undefined
+  return map ? { from: raw.from, via: 'csv', map } : null
+}
+
 /**
  * A stored workflow, read field by field: localStorage is the reader's own,
- * but a page must open whatever an older version or a hand edit left there.
- * A workflow from before the fine grid has its cells spread onto it; a step
- * that lands on another is moved to the nearest place clear of it; connections
- * to nowhere are dropped, and so is any connection that would close a loop.
+ * but a page must open whatever an older version or a hand edit left there. A
+ * link from nowhere is dropped, and so is one that would close a loop. A
+ * workflow saved before version 3 is put in the new shape first
+ * (`lib/workflowOld.ts`); `lookup` finds the other stored workflows, as they
+ * were stored, for the lines it drew into and out of sub-workflows.
  */
-export function parseWorkflow(raw: unknown): Workflow | null {
-  if (!isObject(raw) || typeof raw.id !== 'string') return null
-  // The first grid was coarse: a cell a card wide and a card high.
-  const spread = raw.grid === GRID_VERSION ? { cols: 1, rows: 1 } : STEP
-  const nodes: WorkflowNode[] = []
-  for (const n of Array.isArray(raw.nodes) ? raw.nodes : []) {
-    if (!isObject(n) || typeof n.id !== 'string' || typeof n.ref !== 'string') continue
-    if (!KINDS.includes(n.kind as StepKind)) continue
-    if (nodes.some(m => m.id === n.id)) continue
-    const stored = { col: Number(n.col) * spread.cols, row: Number(n.row) * spread.rows }
-    if (!Number.isInteger(stored.col) || !Number.isInteger(stored.row)) continue
-    const { col, row } = fits(nodes, stored) ? stored : nearestFit(nodes, stored)
-    const node: WorkflowNode = { id: n.id, kind: n.kind as StepKind, ref: n.ref, col, row }
-    if (typeof n.note === 'string') node.note = n.note
-    if (typeof n.label === 'string') node.label = n.label
-    if (typeof n.data === 'string') node.data = n.data
-    if (isObject(n.input)) node.input = n.input as ToolInput
-    const changed = parseChanged(n.changed)
-    if (changed) node.changed = changed
-    if (n.ref === CSV_DATA || n.kind === 'source') {
-      const csv = parseCsvTable(n.csv)
-      if (csv) node.csv = csv
+export function parseWorkflow(stored: unknown, lookup?: RawLookup): Workflow | null {
+  if (!isObject(stored) || typeof stored.id !== 'string') return null
+  const raw = stored.version === WORKFLOW_VERSION ? stored : fromOldShape(stored, lookup)
+  const list: { step: WorkflowStep; links: [string, Link][] }[] = []
+  for (const s of Array.isArray(raw.steps) ? raw.steps : []) {
+    if (!isObject(s) || typeof s.id !== 'string' || typeof s.ref !== 'string') continue
+    if (!KINDS.includes(s.kind as StepKind) || list.some(x => x.step.id === s.id)) continue
+    const step: WorkflowStep = { id: s.id, kind: s.kind as StepKind, ref: s.ref }
+    if (typeof s.label === 'string') step.label = s.label
+    if (typeof s.note === 'string') step.note = s.note
+    if (typeof s.data === 'string') step.data = s.data
+    const csv = s.ref === CSV_DATA || isDocument(step) ? parseCsvTable(s.csv) : null
+    if (csv) step.csv = csv
+    if (isObject(s.input)) step.input = s.input as ToolInput
+    const changed = parseChanged(s.changed)
+    if (changed) step.changed = changed
+    for (const key of ['concepts', 'documents'] as const) {
+      const names = Array.isArray(s[key]) ? [...new Set((s[key] as unknown[]).filter((v): v is string => typeof v === 'string' && !!v.trim()))] : []
+      if (names.length) step[key] = names
     }
-    nodes.push(node)
+    list.push({
+      step,
+      links: Object.entries(isObject(s.links) ? s.links : {}).flatMap(([key, l]) => {
+        const link = parseLink(l)
+        return link ? [[key, link] as [string, Link]] : []
+      }),
+    })
   }
-  let wf: Workflow = {
-    id: raw.id,
+  const wf: Workflow = {
+    id: stored.id,
     title: typeof raw.title === 'string' && raw.title.trim() ? raw.title : EMPTY_TITLE,
     goal: typeof raw.goal === 'string' ? raw.goal : '',
-    nodes,
-    edges: [],
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0,
-    grid: GRID_VERSION,
+    version: WORKFLOW_VERSION,
+    steps: list.map(x => x.step),
   }
-  if (raw.saved === true) wf.saved = true
-  for (const e of Array.isArray(raw.edges) ? raw.edges : []) {
-    if (!isObject(e) || typeof e.from !== 'string' || typeof e.to !== 'string') continue
-    const next = connect(wf, e.from, e.to, wf.updatedAt)
-    if (next === wf) continue
-    const patch: Partial<Pick<WorkflowEdge, 'note' | 'map'>> = {}
-    if (typeof e.note === 'string') patch.note = e.note
-    const map = parseMapping(e.map)
-    if (map) patch.map = map
-    wf = Object.keys(patch).length ? updateEdge(next, e.from, e.to, patch, wf.updatedAt) : next
+  for (const { step, links } of list) {
+    for (const [key, link] of links) {
+      const from = linkStep(link)
+      if (!stepById(wf, from) || upstream(wf, from).has(step.id)) continue
+      step.links = { ...(step.links ?? {}), [key]: link }
+    }
   }
   return wf
 }
@@ -929,16 +1080,15 @@ export interface WorkflowTemplate {
   id: string
   title: string
   goal: string
-  /** Steps in reading order, each placed in `STEP`s — a card and a gutter. */
-  steps: (NewStep & Cell & { note?: string })[]
-  /** Connections, by index into `steps`. */
-  edges: [number, number][]
+  /** The steps, n1, n2… in order. `from` names the step above that fills each input. */
+  steps: { kind: 'data' | 'tool'; ref: string; note?: string; concepts?: string[]; from?: Record<string, string> }[]
 }
 
 /**
  * A few workflows to start from, each one the chain a syllabus reading walks
  * through — built from the tools and concept pages the vault already has
- * (`workflow.test.ts` holds every ref to the engine and the vault).
+ * (`workflow.test.ts` holds every ref to the engine and the vault). An input
+ * no step above can fill has no link, so it reads as the tool's own default.
  */
 export const TEMPLATES: WorkflowTemplate[] = [
   {
@@ -946,55 +1096,51 @@ export const TEMPLATES: WorkflowTemplate[] = [
     title: 'Reserve review',
     goal: 'Estimate ultimate claims and the unpaid amount for each accident year by the development method, then by Bornhuetter-Ferguson, and compare the two.',
     steps: [
-      { kind: 'concept', ref: 'Chain Ladder Method', col: 0, row: 1 },
-      { kind: 'tool', ref: 'reserving.age_to_age_factors', col: 1, row: 0, note: 'Select the averages from the triangle.' },
-      { kind: 'tool', ref: 'reserving.development_to_ultimate', col: 2, row: 0 },
-      { kind: 'tool', ref: 'reserving.chain_ladder', col: 3, row: 0 },
-      { kind: 'tool', ref: 'reserving.bornhuetter_ferguson', col: 3, row: 1 },
+      { kind: 'tool', ref: 'reserving.age_to_age_factors', note: 'Select the averages from the triangle.', concepts: ['Chain Ladder Method'] },
+      { kind: 'tool', ref: 'reserving.development_to_ultimate', from: { factors: 'n1' } },
+      { kind: 'tool', ref: 'reserving.chain_ladder', from: { 'rows.latest': 'n1', 'rows.cdf': 'n2' } },
+      { kind: 'tool', ref: 'reserving.bornhuetter_ferguson', from: { 'rows.latest': 'n1', 'rows.cdf': 'n2' } },
     ],
-    edges: [[0, 1], [1, 2], [2, 3], [2, 4]],
   },
   {
     id: 'rate-indication',
     title: 'Rate indication',
     goal: 'Find the indicated rate change by the loss ratio method: premium at current rates, trended losses and the permissible loss ratio.',
     steps: [
-      { kind: 'tool', ref: 'ratemaking.on_level_factors', col: 1, row: 0, note: 'Bring each year’s premium to current rates.' },
-      { kind: 'tool', ref: 'ratemaking.trend_fit', col: 0, row: 1 },
-      { kind: 'tool', ref: 'ratemaking.trend_factor', col: 1, row: 1 },
-      { kind: 'tool', ref: 'ratemaking.expense_ratios', col: 0, row: 2 },
-      { kind: 'tool', ref: 'ratemaking.permissible_loss_ratio', col: 1, row: 2 },
-      { kind: 'tool', ref: 'ratemaking.loss_ratio_method', col: 2, row: 1 },
+      { kind: 'tool', ref: 'ratemaking.on_level_factors', note: 'Bring each year’s premium to current rates.' },
+      { kind: 'tool', ref: 'ratemaking.trend_fit' },
+      { kind: 'tool', ref: 'ratemaking.trend_factor', from: { trend: 'n2' } },
+      { kind: 'tool', ref: 'ratemaking.expense_ratios' },
+      { kind: 'tool', ref: 'ratemaking.permissible_loss_ratio', from: { fixed: 'n4', variable: 'n4' } },
+      { kind: 'tool', ref: 'ratemaking.loss_ratio_method', from: { fixed: 'n5', variable: 'n5', profit: 'n5' } },
     ],
-    edges: [[0, 5], [1, 2], [2, 5], [3, 4], [4, 5]],
   },
   {
     id: 'bond-risk',
     title: 'Bond pricing and risk',
     goal: 'Price a bond from its yield, then measure how sensitive that price is to a change in rates.',
     steps: [
-      { kind: 'data', ref: 'data.yield_curve', col: 0, row: 0 },
-      { kind: 'tool', ref: 'finance.bond_yield', col: 0, row: 1 },
-      { kind: 'tool', ref: 'finance.bond_price', col: 1, row: 1 },
-      { kind: 'tool', ref: 'finance.duration_convexity', col: 2, row: 1 },
-      { kind: 'concept', ref: 'Duration', col: 2, row: 0 },
+      { kind: 'data', ref: 'data.yield_curve' },
+      { kind: 'tool', ref: 'finance.bond_yield' },
+      { kind: 'tool', ref: 'finance.bond_price', from: { face: 'n2', coupon: 'n2', redemption: 'n2', years: 'n2', m: 'n2', yield: 'n2' } },
+      { kind: 'tool', ref: 'finance.duration_convexity', from: { i: 'n3', flows: 'n3' }, concepts: ['Duration'] },
     ],
-    edges: [[0, 1], [1, 2], [2, 3], [4, 3]],
   },
 ]
 
-/** A template laid out as a fresh workflow. */
+/** A template as a fresh workflow. */
 export function fromTemplate(t: WorkflowTemplate, id: string, now: number): Workflow {
-  let wf: Workflow = {
+  const refs = new Map(t.steps.map((s, i) => [`n${i + 1}`, s.ref]))
+  return {
     ...newWorkflow(id, now, t.title),
     goal: t.goal,
-    nodes: t.steps.map((s, i) => {
-      const node: WorkflowNode = { id: `n${i + 1}`, kind: s.kind, ref: s.ref, col: s.col * STEP.cols, row: s.row * STEP.rows }
-      if (s.note) node.note = s.note
-      if (s.label) node.label = s.label
-      return node
-    }),
+    steps: t.steps.map((s, i) => tidy({
+      id: `n${i + 1}`,
+      kind: s.kind,
+      ref: s.ref,
+      ...(s.note ? { note: s.note } : {}),
+      links: Object.fromEntries(Object.entries(s.from ?? {}).map(([input, from]) => [input, { from, via: 'source' as const, source: sourceId(s.ref, input, refs.get(from)!) }])),
+      ...(s.concepts ? { concepts: [...s.concepts] } : {}),
+    })),
   }
-  for (const [a, b] of t.edges) wf = connect(wf, `n${a + 1}`, `n${b + 1}`, now)
-  return wf
 }

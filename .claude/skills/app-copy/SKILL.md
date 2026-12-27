@@ -215,6 +215,11 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
+  calculations, one after another. A calculation that can use the result of the step before it fills
+  that input in for you." A concept goes on a step: "Added Duration to Interest Converter", or, with
+  no step yet, "Add a data or calculation step first". A table's step offers **Choose what it fills**.
+  → *Link* for a value taken from another step; no *connection* on screen.
 - 2026-12-26 · Workflows and Tools, Phase 0 of the redesign · *Not yet reviewed.* A value typed
   over a linked one: "You changed 2023’s CDF to 1.8000. Development to Ultimate has 1.6995." with
   **Change it back** ("Change them back" for several; past four, "You changed 5 linked values on

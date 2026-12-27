@@ -23,8 +23,7 @@ import { duplicateWorkflow } from '@/lib/workflowLibrary'
  * `draft`, out of the library, and saved on its first change, so opening one to
  * see what it does leaves nothing behind. Its address names the template
  * (`?template=`), which is how a reload finds it again.
- * The old `saved` mark is still read, and decides nothing. localStorage only, like Concept Craft's board —
- * a workflow is a plan for a calculation, not a record anyone else needs —
+ * localStorage only, like Concept Craft's board — a workflow is a plan for a calculation, not a record anyone else needs —
  * and read back field by field (`parseWorkflow`), so a page always opens.
  *
  * The edits themselves are the pure reducers in `lib/workflow.ts`; the store
@@ -57,8 +56,11 @@ export function parseSaved(raw: string | null): Saved {
   if (!raw) return { workflows: [], currentId: null }
   try {
     const parsed = JSON.parse(raw) as { workflows?: unknown; currentId?: unknown }
-    const workflows = (Array.isArray(parsed.workflows) ? parsed.workflows : [])
-      .map(parseWorkflow)
+    const stored = Array.isArray(parsed.workflows) ? parsed.workflows as { id?: unknown }[] : []
+    // One saved in the old shape may need the others, as they were saved, to say what its sub-workflows took.
+    const lookup = (ref: string) => stored.find(w => w?.id === ref)
+    const workflows = stored
+      .map(w => parseWorkflow(w, lookup))
       .filter((w): w is Workflow => !!w)
     const currentId = typeof parsed.currentId === 'string' && workflows.some(w => w.id === parsed.currentId)
       ? parsed.currentId

@@ -96,6 +96,8 @@ test('Today has a Quiz history card', async ({ page }) => {
   const tile = page.getByTestId('today-quiz-history')
   await expect(tile).toHaveAttribute('aria-label', 'Quiz history: 2 quizzes in 30 days, 70% of points kept', { timeout: 30_000 })
   await tile.scrollIntoViewIfNeeded()
+  // As wide as the row of tiles above it, not as wide as its words.
+  expect((await tile.boundingBox())!.width).toBeGreaterThan(340)
   await page.screenshot({ path: 'test-results/today-quiz-history.png' })
   await tile.click()
   // It opens over Today, as Analytics does, and a row opens its results in place.

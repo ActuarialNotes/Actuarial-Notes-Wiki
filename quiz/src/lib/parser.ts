@@ -48,6 +48,11 @@ export interface Question {
    * Worked out when the bank is parsed; absent on a question made elsewhere.
    */
   credited?: string[]
+  /**
+   * The link each lettered part mainly tests, by part label (lib/partCredit.ts).
+   * Worked out when the bank is parsed; absent on a question with no lettered parts.
+   */
+  partMains?: Record<string, string>
   answer: string       // '' for multi-part (answers live in parts[])
   explanation: string  // '' for multi-part
   points: number
@@ -353,6 +358,56 @@ export function isAnswerCorrect(question: Question, chosen: string): boolean {
 
 export type QuestionOutcome = 'correct' | 'partial' | 'incorrect'
 
+/** One graded part of a multi-part question: its weight, and the share of it earned (0 to 1). */
+export interface GradedPart {
+  label: string
+  weight: number
+  score: number
+}
+
+/**
+ * The parts of a multi-part answer that have been graded. A written part
+ * (answer === '') is left out until the reader has self-graded it.
+ */
+export function gradedParts(
+  question: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade> = {},
+): GradedPart[] {
+  try {
+    const parts = question.parts ?? []
+    const chosenParts = JSON.parse(chosen) as Record<string, string>
+    // Each part is weighted by the points the paper gives it, so a 2-point
+    // part counts eight times a 0.25-point one. A question whose parts don't
+    // all carry points weighs them equally rather than zeroing the bare ones.
+    const weighted = parts.every(p => p.points > 0)
+    const out: GradedPart[] = []
+    for (const part of parts) {
+      const weight = weighted ? part.points : 1
+      const override = manualGrades[`${question.id}__${part.label}`]
+      if (override !== undefined) {
+        out.push({ label: part.label, weight, score: override === 'correct' ? 1 : override === 'partial' ? 0.5 : 0 })
+      } else if (part.answer !== '') {
+        out.push({ label: part.label, weight, score: keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '') ? 1 : 0 })
+      }
+    }
+    return out
+  } catch {
+    return []
+  }
+}
+
+/** The share of `parts`' weight earned, 0 to 1; 0 for no parts. */
+export function shareEarned(parts: readonly GradedPart[]): number {
+  let earned = 0
+  let total = 0
+  for (const { weight, score } of parts) {
+    total += weight
+    earned += weight * score
+  }
+  return total > 0 ? earned / total : 0
+}
+
 // Fraction of credit [0,1] earned on a question — multi-part parts weighted by
 // their points — honouring manual grade
 // overrides and — crucially — awarding *partial* credit for multi-part
@@ -374,34 +429,8 @@ export function questionCredit(
     return isAnswerCorrect(question, chosen) ? 1 : 0
   }
   if (question.type === 'multi-part') {
-    try {
-      const parts = question.parts ?? []
-      const chosenParts = JSON.parse(chosen) as Record<string, string>
-      // Each part is weighted by the points the paper gives it, so a 2-point
-      // part counts eight times a 0.25-point one. A question whose parts don't
-      // all carry points weighs them equally rather than zeroing the bare ones.
-      const weighted = parts.every(p => p.points > 0)
-      let earned = 0
-      let graded = 0
-      for (const part of parts) {
-        const weight = weighted ? part.points : 1
-        const override = manualGrades[`${question.id}__${part.label}`]
-        if (override !== undefined) {
-          graded += weight
-          earned += weight * (override === 'correct' ? 1 : override === 'partial' ? 0.5 : 0)
-          continue
-        }
-        // A written part (answer === '') counts only once the reader has
-        // self-graded it; left ungraded, it is out of the tally.
-        if (part.answer === '') continue
-        graded += weight
-        earned += keyedAnswerIsRight(part.type, part.answer, chosenParts[part.label] ?? '') ? weight : 0
-      }
-      // Nothing graded (all written parts, none self-graded) earns nothing.
-      return graded > 0 ? earned / graded : 0
-    } catch {
-      return 0
-    }
+    // Nothing graded (all written parts, none self-graded) earns nothing.
+    return shareEarned(gradedParts(question, chosen, manualGrades))
   }
   return 0
 }

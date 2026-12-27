@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { questionCredit } from '@/lib/parser'
 import type { Question, QuizMode, SelfGrade } from '@/lib/parser'
 import { supabase } from '@/lib/supabase'
-import { conceptCredits, FULL_CREDIT, noteLocalAnswered, pointsEarned, practisedConcepts } from '@/lib/masteryCredit'
+import { conceptAnswers, conceptCredits, FULL_CREDIT, noteLocalAnswered, pointsEarned, practisedConcepts } from '@/lib/masteryCredit'
 import { applyAnswer, decayIfStale, emptyRecord, pointsOf, sanitizeMasteryState, type ConceptMasteryRecord, type MasteryState } from '@/lib/mastery'
 import { GUEST_MASTERY_ID, mergeLocalMastery } from '@/lib/localMasteryStore'
 import { appendLocalHistory } from '@/lib/localHistory'
@@ -87,18 +87,44 @@ function conceptsForQuestion(q: Question): string[] {
   return [...names]
 }
 
-// What a right answer on `q` is worth to each concept it is tagged with: a
-// full point to its main concept and to the concepts being practised, half to
-// the rest (lib/masteryCredit.ts). Each concept once, by its canonical name.
-function conceptCreditsForQuestion(q: Question, practised: ReadonlySet<string>): { slug: string; credit: number }[] {
-  const out = new Map<string, number>()
-  // Nothing to mark an answer against, so it moves no level either way.
-  if (q.no_solution) return []
-  for (const { link, credit } of conceptCredits(q, practised)) {
+// What an answer on `q` gives a concept: what a right answer is worth to it (a
+// full point to the concepts the question or one of its parts mainly tests and
+// to the ones being practised, half to the rest), and the share of the marks
+// earned there, 0 to 1 (lib/masteryCredit.ts).
+interface ConceptAnswer {
+  slug: string
+  credit: number
+  score: number
+}
+
+// Each concept once, by its canonical name. Two links to one concept give the
+// larger credit, on the lower of their marks.
+function oncePerConcept(answers: readonly { link: string; credit: number; score: number }[]): ConceptAnswer[] {
+  const out = new Map<string, ConceptAnswer>()
+  for (const { link, credit, score } of answers) {
     const slug = slugForLink(link)
-    if (slug) out.set(slug, Math.max(out.get(slug) ?? 0, credit))
+    if (!slug) continue
+    const seen = out.get(slug)
+    out.set(slug, seen
+      ? { slug, credit: Math.max(seen.credit, credit), score: Math.min(seen.score, score) }
+      : { slug, credit, score })
   }
-  return [...out].map(([slug, credit]) => ({ slug, credit }))
+  return [...out.values()]
+}
+
+function answeredConcepts(
+  q: Question,
+  chosen: string,
+  manualGrades: Record<string, SelfGrade>,
+  practised: ReadonlySet<string>,
+): ConceptAnswer[] {
+  // Nothing to mark an answer against, so it moves no level either way.
+  return q.no_solution ? [] : oncePerConcept(conceptAnswers(q, chosen, manualGrades, practised))
+}
+
+/** What `q` gives each concept answered with full marks. */
+function perfectConcepts(q: Question, practised: ReadonlySet<string>): ConceptAnswer[] {
+  return q.no_solution ? [] : oncePerConcept(conceptCredits(q, practised).map(c => ({ ...c, score: 1 })))
 }
 
 /**
@@ -250,9 +276,8 @@ async function upsertMasteryFromResponses(
     if (!examId) continue
     const chosen = responses[q.id]?.chosen
     if (chosen === undefined) continue
-    const score = questionCredit(q, chosen, manualGrades)
     const isHard = q.difficulty === 'hard'
-    for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
+    for (const { slug: conceptSlug, credit, score } of answeredConcepts(q, chosen, manualGrades, practised)) {
       events.push({ examId, conceptSlug, score, isHard, credit })
     }
   }
@@ -534,8 +559,8 @@ function computeMastery(
 ): MasteryResult {
   return simulateMastery(questions, priorRecords, q => {
     const chosen = responses[q.id]?.chosen
-    return chosen === undefined ? null : questionCredit(q, chosen, manualGrades)
-  }, keep, practised)
+    return chosen === undefined ? null : answeredConcepts(q, chosen, manualGrades, practised)
+  }, keep)
 }
 
 /**
@@ -549,7 +574,7 @@ export function perfectScoreTransitions(
   /** The concepts the quiz practises (`practisedConcepts`): a full point from every question. */
   practised: ReadonlySet<string> = new Set(),
 ): MasteryTransition[] {
-  return simulateMastery(questions, priorRecords, () => 1, undefined, practised).transitions
+  return simulateMastery(questions, priorRecords, q => perfectConcepts(q, practised)).transitions
 }
 
 /**
@@ -562,16 +587,15 @@ export function perfectScoreOutcomes(
   priorRecords: ConceptMasteryRecord[],
   practised: ReadonlySet<string> = new Set(),
 ): ConceptOutcome[] {
-  return simulateMastery(questions, priorRecords, () => 1, undefined, practised).outcomes
+  return simulateMastery(questions, priorRecords, q => perfectConcepts(q, practised)).outcomes
 }
 
 function simulateMastery(
   questions: Question[],
   priorRecords: ConceptMasteryRecord[],
-  /** How much of a question's marks its answer earned, 0 to 1; null when it wasn't answered. */
-  scoreOf: (q: Question) => number | null,
+  /** What the answer on a question gave each concept; null when it wasn't answered. */
+  answersOf: (q: Question) => ConceptAnswer[] | null,
   keep?: (records: ConceptMasteryRecord[]) => void,
-  practised: ReadonlySet<string> = new Set(),
 ): MasteryResult {
   // Keyed by exam and concept: a concept on two exams has a record on each.
   const bySlug = new Map<string, ConceptMasteryRecord>()
@@ -586,13 +610,13 @@ function simulateMastery(
   const now = new Date()
 
   for (const q of questions) {
-    const score = scoreOf(q)
-    if (score === null) continue
+    const answers = answersOf(q)
+    if (answers === null) continue
     const examId = EXAM_LABEL_TO_ID[q.exam]
     if (!examId) continue
     const isHard = q.difficulty === 'hard'
 
-    for (const { slug: conceptSlug, credit } of conceptCreditsForQuestion(q, practised)) {
+    for (const { slug: conceptSlug, credit, score } of answers) {
       const key = `${examId}::${conceptSlug.toLowerCase()}`
       const current = simulated.get(key) ?? bySlug.get(key) ?? emptyRecord('', examId, conceptSlug)
       const next = applyAnswer(current, { isCorrect: score >= 1, isHard, at: now, credit, score })

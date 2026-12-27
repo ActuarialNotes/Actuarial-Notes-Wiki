@@ -9,7 +9,7 @@ import fm from 'front-matter'
 import { verificationFromAttributes } from './verification'
 import { blankKeys, matchKey, readMatches, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
 import { blankCount, blankNumbers } from './fillBlanks'
-import { withCreditedLinks } from './masteryCredit'
+import { withCredit } from './partCredit'
 
 interface QuestionFrontmatter {
   id?: unknown
@@ -400,5 +400,5 @@ export function parseFiles(rawFiles: readonly string[]): Question[] {
 
 export function parseAllQuestions(rawFiles: readonly string[], shared?: SharedList): Question[] {
   const result = parseFiles(rawFiles)
-  return withCreditedLinks(shared ? [...result, ...sharedCopies(result, shared)] : result)
+  return withCredit(shared ? [...result, ...sharedCopies(result, shared)] : result)
 }

@@ -470,6 +470,11 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **G13: a printed study guide (proposed 2026-12-27; Exam P's files built the same day).** A coil-bound book of an
+  exam's concepts, a spread each, with ruled notes at the foot, typeset from the vault by `npm run book`. Printed on
+  demand by Lulu and sold first through its bookstore. The maintainer's: colour or black pages, the price ($39 proposed),
+  and whether we ever take the payment ourselves. Next: a printed proof. `study-guide-book.md`.
+
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the

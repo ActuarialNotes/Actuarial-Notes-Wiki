@@ -11,8 +11,8 @@
 // colour of its own; the test fails on one that doesn't. Off the ladder an exam
 // belongs to a **series** (`EXAM_SERIES`): the three DISCs, the SOA's Cross
 // Practice courses, each practice area's fellowship exams. A series is one hue,
-// and only its lightness moves: the first exam is the lightest and each one after
-// it is darker. So the hue says which series, the shade how far through it. The
+// and only its lightness moves: the first exam is the darkest and each one after
+// it is brighter, up to the full colour at the last. So the hue says which series, the shade how far through it. The
 // same practice area takes neighbouring hues at the SOA and the CIA.
 //
 // PCPA, on its own between Exam 5 and Exam 6, takes the hue between them.
@@ -99,7 +99,7 @@ function ladderHues(ladder: readonly Rung[]): Record<string, number> {
   return out
 }
 
-/** A run of exams drawn as one hue, lightest first. */
+/** A run of exams drawn as one hue, darkest first. */
 export interface ExamSeries {
   hue: number
   /** In the order they are sat. */
@@ -196,8 +196,8 @@ export function contrastWithWhite(hue: number, saturation: number, lightness: nu
 }
 
 /**
- * How dark a series runs, as the contrast of white on its fill: the first exam
- * just clears WCAG AA, and each one after it multiplies that by the same step.
+ * How dark a series runs, as the contrast of white on its fill: the last exam
+ * just clears WCAG AA, and each one before it multiplies that by the same step.
  * Measuring shades by contrast rather than by HSL lightness is what makes one
  * series look as light as another, since a yellow is far brighter than a blue.
  */
@@ -208,12 +208,12 @@ const SHADE_STEP = 1.4
 /** The accent is read as text on either theme, so it stays in a narrower, lighter band. */
 const ACCENT_CONTRAST = 3.1
 
-/** How much darker than its series' first exam this one is; 1 for the first. */
+/** How much darker than its series' last exam this one is; 1 for the last. */
 function shadeOf(series: ExamSeries, examKey: string): number {
   const steps = series.keys.length - 1
   if (steps === 0) return 1
   const step = Math.min(SHADE_STEP, (VIVID_CONTRAST_MAX / VIVID_CONTRAST) ** (1 / steps))
-  return step ** series.keys.indexOf(examKey)
+  return step ** (steps - series.keys.indexOf(examKey))
 }
 
 /** The lightest a hue can be with white still at `contrast` on it, to a tenth of a percent. */

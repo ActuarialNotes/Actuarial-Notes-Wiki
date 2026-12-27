@@ -97,9 +97,9 @@ study it is.
 **Every exam that is ready or in beta has a colour** (`examColors.test.ts` fails on one without).
 Off the ladder, an exam belongs to a **series** (`EXAM_SERIES`): the three DISCs, Cross Practice,
 each practice area's fellowship exams. **A series is one hue and only its lightness moves**, the
-first exam lightest and each one after it darker, so the hue says which series and the shade how
+first exam darkest and each one after it brighter, so the hue says which series and the shade how
 far through it. The same practice area takes neighbouring hues at the SOA and the CIA. Shades are
-set by contrast, not HSL lightness, so every series starts equally light, carries white text and
+set by contrast, not HSL lightness, so every series ends equally bright, carries white text and
 stays visible on black. PCPA, alone between Exam 5 and Exam 6, takes the hue between them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's

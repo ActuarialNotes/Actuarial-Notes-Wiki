@@ -209,7 +209,7 @@ describe('exams', () => {
       const keys = STORE_EXAMS.filter(e => e.ladders.includes(body)).map(e => e.key).filter(k => examHue(k) !== undefined)
       const ladder = keys.filter(isLadderExam)
       expect(ladder, body).toEqual([...ladder].sort(compareExams))
-      // Off the ladder, each series from its lightest exam to its darkest.
+      // Off the ladder, each series from its darkest exam to its brightest.
       const series = keys.filter(k => !isLadderExam(k))
       expect(series, body).toEqual([...series].sort(compareExams))
     }

@@ -1379,7 +1379,7 @@ Other important `lib/` modules:
   a second palette. **Every ready or beta exam has a colour** (the test fails otherwise), so promoting
   an exam to beta means adding it to its **series** (`EXAM_SERIES`: the DISCs, Cross Practice, each
   practice area's fellowship exams at the SOA and at the CIA). A series is one hue that only gets
-  darker, first exam lightest; PCPA sits between Exams 5 and 6. Requirements still in development get
+  brighter, first exam darkest; PCPA sits between Exams 5 and 6. Requirements still in development get
   `undefined`, not a colour. `compareExams` is "earliest exam": the ladder's first. See
   `docs/style-guide.md` §2.3.
 - `examLogo.ts` — the **exam logo**'s monogram: an exam key cut down to something that fits a

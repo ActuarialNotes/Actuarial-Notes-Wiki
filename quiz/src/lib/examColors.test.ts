@@ -80,13 +80,13 @@ describe('compareExams', () => {
 describe('a series of exams', () => {
   const hsl = (css: string) => css.match(/[\d.]+/g)!.map(Number) as [number, number, number]
 
-  it('is one hue that only gets darker, in the fill and in the accent', () => {
+  it('is one hue that only gets brighter, in the fill and in the accent', () => {
     for (const { hue, keys } of EXAM_SERIES) {
       for (const paint of [examAccentVivid, examAccent]) {
         const shades = keys.map(k => hsl(paint(k)!))
         for (const [h, s] of shades) expect([h, s]).toEqual([hue, shades[0]![1]])
         // Far enough apart to tell one tile from the next.
-        for (let i = 1; i < shades.length; i++) expect(shades[i]![2]).toBeLessThan(shades[i - 1]![2] - 1)
+        for (let i = 1; i < shades.length; i++) expect(shades[i]![2]).toBeGreaterThan(shades[i - 1]![2] + 1)
       }
     }
   })

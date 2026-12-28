@@ -62,7 +62,7 @@ export function SimpleTool({
     <div className="space-y-4" data-testid="tool-card" data-simple>
       <header className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[22px] font-bold leading-tight">{spec.name}</h2>
+          <h2 className="text-title font-bold leading-tight">{spec.name}</h2>
           {choices.map(f => (
             <ChoiceLine key={f.key} field={f} value={String(m.valueOf(f))} onChange={v => m.set(f.key, v)} />
           ))}

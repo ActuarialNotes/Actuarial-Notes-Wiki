@@ -2826,6 +2826,27 @@ summary .katex-display,
   }
 }
 
+/* Smooth corners (style guide §13.15): a card, a tile and a grouped list
+   round their corners on a curve that eases into the straight edge, where the
+   browser can draw one. That curve sits closer to the corner than an arc of
+   the same radius, so the radius grows by a quarter to keep the shape the
+   same size. Elsewhere the class does nothing and the arc stands. */
+@supports (corner-shape: superellipse(1.5)) {
+  .corner-card { corner-shape: superellipse(1.5); border-radius: 28px; }
+  .corner-tile { corner-shape: superellipse(1.5); border-radius: 23px; }
+}
+
+/* A hairline between rows is one device pixel: half a CSS pixel on a sharp
+   screen. `.hair-b` thins a row's bottom border (OUTLINE_ROW_RULE), and
+   `.hair-before` the line a grouped list's row draws above itself. Outlines
+   keep their full pixel. */
+@media (min-resolution: 2dppx) {
+  .hair-b { border-bottom-width: 0.5px; }
+  .hair-b:last-child { border-bottom-width: 0; }
+  /* Doubled: Tailwind writes its `before:` classes after this file's own rules. */
+  .hair-before.hair-before::before { height: 0.5px; }
+}
+
 /* A press answers at once: the control gives a little under the finger, before
    anything it leads to has rendered. `scale` rather than `transform`, so a
    control placed with a transform keeps its place. A control that mustn't

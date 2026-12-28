@@ -69,7 +69,7 @@ export function PracticeHeader({
       {banner}
       <div className={cn('mt-5 flex items-center gap-3', className)}>
         {lead}
-        <h1 className="min-w-0 flex-1 truncate text-[22px] font-bold leading-tight">{title}</h1>
+        <h1 className="min-w-0 flex-1 truncate text-title font-bold leading-tight">{title}</h1>
         {children}
       </div>
     </>

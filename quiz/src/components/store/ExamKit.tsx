@@ -250,7 +250,7 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
             {currency}
           </span>
         </span>
-        <span className="whitespace-nowrap text-[34px] font-bold leading-none tabular-nums">
+        <span className="whitespace-nowrap text-figure font-bold leading-none tabular-nums">
           {cost.from && <span className="mr-1 text-[17px] font-semibold">from</span>}
           {money(cost.total)}
         </span>

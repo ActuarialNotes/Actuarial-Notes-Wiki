@@ -62,7 +62,7 @@ function PageHeader({ children }: { children?: ReactNode }) {
       >
         <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
       </Link>
-      <h1 className="min-w-0 flex-1 text-[22px] font-bold">Projects</h1>
+      <h1 className="min-w-0 flex-1 text-title font-bold">Projects</h1>
       {children}
     </header>
   )

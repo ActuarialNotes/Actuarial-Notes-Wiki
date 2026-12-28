@@ -293,7 +293,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       <div className="flex flex-col gap-3">
         <Headline
           id={titleId}
-          className={cn('font-bold leading-[1.1] tracking-[-0.02em] text-balance', onClose ? 'text-[30px]' : 'text-[34px]')}
+          className={cn('font-bold leading-[1.1] tracking-[-0.02em] text-balance', onClose ? 'text-[30px]' : 'text-figure')}
           data-testid="upgrade-headline"
         >
           {headline.before}
@@ -305,7 +305,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
 
       <OutlineCard className="flex flex-col gap-5">
         <div className="flex items-baseline gap-2.5">
-          <span className="text-[64px] font-bold leading-none tracking-[-0.03em]">$10</span>
+          <span className="text-hero font-bold leading-none tracking-[-0.03em]">$10</span>
           <span className="text-[20px] font-medium">a month</span>
         </div>
         <ul className={cn('grid gap-3 text-[15px] leading-snug', onClose && 'md:grid-cols-2')}>
@@ -324,7 +324,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       </OutlineCard>
 
       <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
-        <h2 id="upgrade-what" className="text-[22px] font-bold">What you get</h2>
+        <h2 id="upgrade-what" className="text-title font-bold">What you get</h2>
         <div className={cn('grid grid-cols-[minmax(0,1fr)] gap-3', onClose ? 'md:grid-cols-2' : 'lg:grid-cols-2')}>
           {benefits.map(({ id, title, body, Art }) => (
             <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">

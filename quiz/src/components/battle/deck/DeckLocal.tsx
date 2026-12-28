@@ -335,7 +335,7 @@ function PassScreen({ seat, players, next, onReady, onLeave }: {
       <StepHeader steps={['Draw', 'Strike', 'Deal']} current={next === 'draw' ? 0 : 1} aside={<LeaveButton onLeave={onLeave} />} />
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <PlayerCard seat={seat} player={players[seat]} style={{ width: 92, height: 128 }} />
-        <h1 className="deck-display text-[28px] leading-tight">Pass to {name}</h1>
+        <h1 className="deck-display text-display leading-tight">Pass to {name}</h1>
         <p className="max-w-[18rem] text-[15px] text-[color-mix(in_srgb,var(--player)_35%,white)]">
           {next === 'draw' ? `Draw 4 topics while ${other} looks away.` : `Strike one of ${other}’s cards while ${other} looks away.`}
         </p>

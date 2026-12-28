@@ -41,7 +41,7 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
   return (
     <section aria-label="Your next question" data-testid="focus-question" className="flex flex-col gap-3.5">
       <div className="flex items-center gap-3">
-        <h3 className="min-w-0 flex-1 text-[22px] font-bold leading-tight">{focus.concept}</h3>
+        <h3 className="min-w-0 flex-1 text-title font-bold leading-tight">{focus.concept}</h3>
         {seconds !== null && (
           <span className="flex shrink-0 items-center gap-1 text-[15px] tabular-nums">
             <Clock aria-hidden="true" className="h-4 w-4" />

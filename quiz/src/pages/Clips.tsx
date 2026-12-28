@@ -62,7 +62,7 @@ export default function ClipsPage() {
           >
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
           </Link>
-          <h1 className="text-[22px] font-bold">Clips</h1>
+          <h1 className="text-title font-bold">Clips</h1>
         </header>
 
         {clips.length === 0 ? (

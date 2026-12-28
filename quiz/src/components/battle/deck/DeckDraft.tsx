@@ -99,7 +99,7 @@ function StepClock({ deadline, ticking, what }: { deadline: number; ticking: boo
     <span
       role="timer"
       aria-label={`${seconds} seconds left to ${what}`}
-      className={cn('deck-display text-[22px] tabular-nums', seconds <= 10 && 'text-amber-400')}
+      className={cn('deck-display text-title tabular-nums', seconds <= 10 && 'text-amber-400')}
       data-testid="battle-topic-clock"
     >
       {formatClock(seconds)}
@@ -195,7 +195,7 @@ function DrawStep({ snapshot, draft, catalogue, levels, onChoose, onLock, onLeav
       <StepHeader steps={DRAFT_STEPS} current={0} aside={<span className="flex items-center gap-3"><StepClock deadline={draft.deadline} ticking={!locked} what="draw" /><LeaveButton onLeave={onLeave} /></span>} />
 
       <div className="flex items-center justify-between gap-3">
-        <h1 className="deck-display text-[28px] leading-tight">Draw 4 topics</h1>
+        <h1 className="deck-display text-display leading-tight">Draw 4 topics</h1>
         {passAndPlay ? (
           <span style={playerAccentStyle(me)} className="max-w-[9rem] truncate text-[13px] font-semibold text-[color-mix(in_srgb,var(--player)_40%,white)]" data-testid="battle-turn">
             {namesOf(snapshot)[me]}’s turn
@@ -225,7 +225,7 @@ function DrawStep({ snapshot, draft, catalogue, levels, onChoose, onLock, onLeav
                 <span className="line-clamp-3">{name}</span>
               </button>
             ) : (
-              <span key={`slot-${i}`} aria-hidden className="flex h-[62px] items-center justify-center rounded-xl border-2 border-dashed border-[var(--player-muted)] text-[22px] text-[var(--player)]">+</span>
+              <span key={`slot-${i}`} aria-hidden className="flex h-[62px] items-center justify-center rounded-xl border-2 border-dashed border-[var(--player-muted)] text-title text-[var(--player)]">+</span>
             )
           })}
         </div>
@@ -457,10 +457,10 @@ function StrikeStep({ snapshot, draft, onStrike, onLeave, passAndPlay }: {
           </button>
           <div className="flex min-w-0 flex-col gap-1.5">
             {myStrike ? (
-              <span className="deck-display text-[22px] leading-[1.1]" aria-live="polite" data-testid="battle-strike-made">You struck {myStrike}.</span>
+              <span className="deck-display text-title leading-[1.1]" aria-live="polite" data-testid="battle-strike-made">You struck {myStrike}.</span>
             ) : (
               <>
-                <span className="deck-display text-[22px] leading-[1.1]">Drag one of {names[opp]}’s cards to the discard</span>
+                <span className="deck-display text-title leading-[1.1]">Drag one of {names[opp]}’s cards to the discard</span>
                 <span className="text-[13px] text-[var(--deck-label)]">Or tap a card, then tap Discard.</span>
               </>
             )}
@@ -575,7 +575,7 @@ export function DeckDeal({ snapshot, draft, onLeave, opensAt, passAndPlay = fals
         aside={<span className="flex items-center gap-3"><span className="text-[13px] font-semibold text-[var(--deck-soft)]">{battleExamName(snapshot.config.exam)}</span><LeaveButton onLeave={onLeave} /></span>}
       />
       <div>
-        <h1 className="deck-display text-[28px] leading-tight">The deal</h1>
+        <h1 className="deck-display text-display leading-tight">The deal</h1>
         <div className="relative mt-2 min-h-[60px] text-sm leading-[1.4] text-[var(--deck-soft)]">
           <p className="deal-sub-a absolute inset-x-0 top-0">Each number is how closely the notes connect two of the cards. The three strongest pairs are dealt, and no card is used twice.</p>
           <p className="deal-sub-b absolute inset-x-0 top-0" data-testid="battle-deal-strikes">{strikeLine(draft.strikes, passAndPlay ? null : me, names)}</p>
@@ -657,7 +657,7 @@ export function DeckDeal({ snapshot, draft, onLeave, opensAt, passAndPlay = fals
                   )}
                 >
                   <span className={cn('text-[11px] font-bold uppercase tracking-[.06em]', d.final ? 'text-[var(--deck-gold)]' : 'text-[var(--deck-label)]')}>{d.final ? 'Final' : 'Round'}</span>
-                  <span className={cn('deck-display text-[34px] leading-none', d.final && 'text-[var(--deck-gold)]')}>{d.final ? '×2' : d.label.replace('Round ', '')}</span>
+                  <span className={cn('deck-display text-figure leading-none', d.final && 'text-[var(--deck-gold)]')}>{d.final ? '×2' : d.label.replace('Round ', '')}</span>
                   <span className="text-[11px] text-[var(--deck-soft)]">{coin ? 'coin flip' : 'tests both'}</span>
                 </div>
               </div>

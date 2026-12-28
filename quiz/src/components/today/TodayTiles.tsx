@@ -38,7 +38,7 @@ export function DaysLeft({
     <div className={cn('flex items-baseline justify-between gap-4', className)}>
       {days !== null && days >= 0 ? (
         <p className="flex items-baseline gap-2 lg:gap-2.5">
-          <span className="text-[34px] font-bold leading-none tracking-tight tabular-nums lg:text-5xl">{days}</span>
+          <span className="text-figure font-bold leading-none tracking-tight tabular-nums lg:text-5xl">{days}</span>
           <span className="text-[17px] font-medium lg:text-xl">{days === 1 ? 'day' : 'days'}</span>
         </p>
       ) : <span />}

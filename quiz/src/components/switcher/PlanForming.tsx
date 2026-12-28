@@ -116,7 +116,7 @@ export function PlanForming({
         <span className="truncate text-[17px] font-semibold">{examName}</span>
       </div>
 
-      <h2 className="text-[28px] font-bold leading-tight tracking-tight">Your study plan</h2>
+      <h2 className="text-display font-bold leading-tight tracking-tight">Your study plan</h2>
 
       <div className="flex min-h-[52px] flex-col gap-0.5" aria-live="polite">
         {done ? (

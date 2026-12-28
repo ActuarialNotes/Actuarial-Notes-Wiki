@@ -55,7 +55,7 @@ export function WorkflowLibrary() {
       <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-4 sm:px-6 sm:py-6">
         <header className="flex items-center gap-2">
           <HeaderBack back={back} restoreScroll testId="workflows-back" />
-          <h1 className="-ml-1 min-w-0 flex-1 truncate text-[28px] font-bold tracking-tight">Workflows</h1>
+          <h1 className="-ml-1 min-w-0 flex-1 truncate text-display font-bold tracking-tight">Workflows</h1>
           {all.length > SEARCH_FROM && (
             <label className="relative w-44 sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" aria-hidden />

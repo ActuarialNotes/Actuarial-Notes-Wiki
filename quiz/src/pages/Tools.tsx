@@ -148,7 +148,7 @@ function Catalogue() {
           >
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
           </Link>
-          <h1 className="text-[22px] font-bold">Tools</h1>
+          <h1 className="text-title font-bold">Tools</h1>
         </header>
         {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
         {area && !searching && (

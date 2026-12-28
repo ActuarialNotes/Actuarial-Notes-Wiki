@@ -188,7 +188,7 @@ export function PopupFoot({ children, className }: { children: ReactNode; classN
 /** A popup's title: 22px, bold. Pass its `id` to the popup's `labelledBy`. */
 export function PopupTitle({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <h2 id={id} className={cn('text-[22px] font-bold leading-tight', className)}>
+    <h2 id={id} className={cn('text-title font-bold leading-tight', className)}>
       {children}
     </h2>
   )

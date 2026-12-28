@@ -734,7 +734,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
         <div className="flex items-start gap-3" data-testid="job-page">
           <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <h2 id="job-title" className="text-[22px] font-bold leading-tight tracking-tight">{job.title}</h2>
+            <h2 id="job-title" className="text-title font-bold leading-tight tracking-tight">{job.title}</h2>
             {from && <span className="text-[15px]">{from}</span>}
           </div>
         </div>
@@ -1227,7 +1227,7 @@ export default function Jobs() {
         <div className={`pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5 ${focus && wide ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]'}`}>
           <div ref={titleRef} className={`pointer-events-auto flex items-center gap-1 ${searchOpen && !(focus && wide) ? 'invisible' : ''}`}>
             <HeaderBack back={back} testId="jobs-back" />
-            <h1 className="text-[28px] font-bold tracking-tight">Jobs</h1>
+            <h1 className="text-display font-bold tracking-tight">Jobs</h1>
           </div>
           <button
             type="button"

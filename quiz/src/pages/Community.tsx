@@ -387,7 +387,7 @@ export default function Community() {
         >
           <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
         </Link>
-        <h1 className="min-w-0 flex-1 truncate text-[22px] font-bold">Community</h1>
+        <h1 className="min-w-0 flex-1 truncate text-title font-bold">Community</h1>
         <span className="rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px]">Preview</span>
       </div>
 

@@ -116,7 +116,7 @@ export function QuizHistoryPanel({ userId, examLabel, onOpen, onOpenEntry }: {
         <>
           <div className="flex items-end gap-6">
             <p className="flex shrink-0 items-baseline gap-2">
-              <span className="text-[28px] font-bold leading-none tabular-nums">{count}</span>
+              <span className="text-display font-bold leading-none tabular-nums">{count}</span>
               <span className="text-[15px]">{countLabel(count).replace(/^\d+ /, '')}{keptPct !== null ? `, ${keptPct}% of points kept` : ''}</span>
             </p>
             <ScoreColumns columns={columns} className="h-8 max-w-[220px] flex-1" />

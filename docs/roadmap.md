@@ -482,13 +482,16 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
-- **X19: Apple's feel, our look (proposed 2026-12-28; step 1 built the same day).** Six changes to
-  how the app behaves, none adding a colour or a filled card: bars as material, a title that follows
-  the reader down the page, the page stepping back for a sheet, the press, one type ramp, and inset
-  hairlines with continuous corners. Built: **material bars** (the place bar, `StickyFoot` and
-  `PopupFoot` blur what scrolls under them; style guide §13.13). The press was already there
-  (style guide §9.2). Not started: the other four. The page stepping back changes the popup's dim,
-  which `docs/redesign-spec.md` §2.3 sets at about 30%, so it needs the maintainer's word first.
+- **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
+  Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
+  (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.13);
+  **the title follows the reader** (Learn's scroll-up bar, now on Today with the days left and on
+  Practice); **one type ramp** (eight named sizes, the large four tracked; §13.14); **smooth
+  corners and half-pixel row hairlines** (§13.15). The press was already there (§9.2). Left: the
+  scroll-up bar as material (a rendering fault, §13.13), the small and off-ramp type sizes
+  (§13.14), insetting `OUTLINE_ROW_RULE` lists (§13.15), and **the page stepping back for a
+  sheet**, which changes the popup's dim that `docs/redesign-spec.md` §2.3 sets at about 30%, so
+  it needs the maintainer's word first.
 
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
@@ -1778,6 +1781,11 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-28, the title bar, the type ramp, corners and hairlines (X19, steps 2 to 4).** Today
+  and Practice bring back a slim bar naming the page on a scroll up, as Learn's pages do. Eight
+  type sizes have names and the large four their own tracking. Cards, tiles and grouped lists
+  draw smooth corners where the browser can, and the line between rows is one device pixel
+  (style guide §13.14, §13.15).
 - **2026-12-28, material bars (X19, step 1).** The place bar and the held foot, on a page and in a
   popup, blur what scrolls under them. A browser that can't blur, and a reader who has asked for
   less transparency, get the solid bar as before (style guide §13.13).

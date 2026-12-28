@@ -1474,3 +1474,48 @@ class (`index.css`) beside its own `bg-ground`.
   That is why `bg-ground` stays in the class list.
 - A bar on a screen whose page is not the ground names its colour: `[--material:var(--background)]`
   (Clips).
+- **The scroll-up bar is not material yet.** Blurred, a tile under its lower edge showed through
+  sharp in Chromium (2026-12-28), so it keeps the solid ground until that is understood.
+
+### 13.14 The type ramp
+
+Eight named sizes (`tailwind.config.ts`, 2026-12-28, roadmap X19). The four large ones carry their
+own letter spacing, tighter as they grow, so a heading or a figure is tracked the same on every
+screen and no screen sets `tracking-*` on one by hand.
+
+| Class | Size | Tracking | Use |
+|---|---|---|---|
+| `text-caption` | 11px | 0 | A label under an icon |
+| `text-footnote` | 13px | 0 | The smallest running text (nothing under 13px is read) |
+| `text-subhead` | 15px | 0 | Controls, values, a row's second line |
+| `text-body` | 17px | 0 | A row's words, reading text |
+| `text-title` | 22px | -0.02em | A card's or popup's title |
+| `text-display` | 28px | -0.025em | A page's title |
+| `text-figure` | 34px | -0.025em | A figure with its unit beside it (days left) |
+| `text-hero` | 64px | -0.035em | A screen's one big figure (a score) |
+
+- **A size sets no line height.** Add `leading-*` where a block needs one.
+- **The large four are moved.** Every `text-[22px]`, `[28px]`, `[34px]` and `[64px]` in `src` is now
+  its name. The small four are the same value under either spelling: use the name in new code, and
+  move the old `text-[15px]` and its kin when a screen is next touched.
+- **Sizes off the ramp** (20, 24, 26, 30, 32, 44, 56 and others, about 150 uses) are a backlog: move
+  each to the nearest step when its screen is next touched, looking at the screen as you do.
+- `cn` knows the names are sizes (`TYPE_RAMP` in `lib/utils.ts`). A name added to the config and not
+  to that list is taken for a colour and dropped beside `text-foreground`; a test holds the two
+  together.
+
+### 13.15 Smooth corners and row hairlines
+
+Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
+
+- **Smooth corners.** A card and a grouped list (`corner-card`) and a tile (`corner-tile`) round
+  their corners on a curve that eases into the straight edge (`corner-shape: superellipse(1.5)`),
+  with the radius a quarter larger (28px, 23px) so the shape stays the size the arc was. A browser
+  that can't draw the curve keeps the 22px and 18px arcs: Chrome draws it today, Safari and Firefox
+  don't yet. `OUTLINE_CARD`, `OUTLINE_TILE` and `ListPanel` carry the class; nothing else needs to.
+- **Row hairlines.** The line between two rows is one device pixel, so half a CSS pixel on a sharp
+  screen: `hair-b` on a row's bottom border (`OUTLINE_ROW_RULE`), `hair-before` on the line a
+  `ListRow` draws above itself. A card's outline keeps its full pixel.
+- **Inset.** A `ListRow`'s line starts where its words start. A row parted by `OUTLINE_ROW_RULE`
+  still runs the card's full width: its rows don't share one text edge, so each list has to be
+  inset by hand.

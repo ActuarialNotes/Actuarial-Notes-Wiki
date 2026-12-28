@@ -225,7 +225,7 @@ function AuthScreen({ title, lead, children }: { title: string; lead: ReactNode;
   return (
     <div className={`${GROUND} min-h-full`}>
       <div className="mx-auto w-full max-w-md px-5 pb-12 pt-8 sm:pt-16">
-        <h1 className="text-[34px] font-bold leading-tight tracking-tight">{title}</h1>
+        <h1 className="text-figure font-bold leading-tight tracking-tight">{title}</h1>
         <p className="mt-2 text-[17px] leading-normal">{lead}</p>
         <div className="mt-8">{children}</div>
       </div>

@@ -171,7 +171,7 @@ export default function Resume() {
     <div className="flex min-h-[100dvh] flex-col bg-ground">
       <div className="flex items-center gap-1 px-5 pt-[max(12px,env(safe-area-inset-top))] print:hidden">
         <HeaderBack back={back} testId="resume-back" />
-        <h1 className="text-[28px] font-bold tracking-tight">Resume</h1>
+        <h1 className="text-display font-bold tracking-tight">Resume</h1>
       </div>
 
       <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-5 pb-8 pt-4 print:hidden">

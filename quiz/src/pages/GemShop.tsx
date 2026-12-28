@@ -431,7 +431,7 @@ export default function GemShop() {
             </div>
             <span aria-hidden="true" className="gem-shadow mt-2 block h-3 w-24 rounded-[50%] bg-foreground" />
           </div>
-          <p className="mt-3 text-[22px] font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
+          <p className="mt-3 text-title font-bold leading-tight">{wornSkin?.name ?? worn.name}</p>
           {bannerWords && equippedBanner && (
             <p className="mt-3"><BannerPill id={equippedBanner.id} label={bannerWords} /></p>
           )}
@@ -1199,7 +1199,7 @@ function GemLedgerPopup({
       <div className="flex flex-col gap-6 px-6 pb-6 pt-4" data-testid="gem-ledger">
         <div className="text-center">
           <PopupTitle id="gem-ledger-title">Your gems</PopupTitle>
-          <p className="mt-2 inline-flex items-center gap-2 text-[34px] font-bold tabular-nums leading-none">
+          <p className="mt-2 inline-flex items-center gap-2 text-figure font-bold tabular-nums leading-none">
             <Gem className="h-7 w-7" strokeWidth={2.25} aria-hidden="true" />
             {formatGems(balance)}
           </p>

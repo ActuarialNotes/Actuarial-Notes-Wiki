@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formulaSymbols, sharedFormulaPages, symbolIndex, texKey, texTokens, unexplained } from './formulaSymbols'
+import { formulaSymbols, rowProblem, sharedFormulaPages, symbolIndex, texKey, texTokens, unexplained } from './formulaSymbols'
 
 const BOND = String.raw`---
 verification: x
@@ -77,6 +77,46 @@ describe('formulaSymbols', () => {
     expect(rows('b = x', page)).toEqual({ x: 'The age' })
   })
 
+  it('has no row for a symbol the sentence only passes on its way somewhere else', () => {
+    const page = String.raw`**The Law of Total Probability** is the rule that finds the probability of an [[Event|event]] $E$ by splitting the sample space. If the events $F_1, F_2, \ldots, F_n$ partition it, the probability of $E$ is
+
+> $$P(E) = \sum_{i=1}^{n} P(E \mid F_i)\,P(F_i)$$
+
+- Each term is the joint probability $P(E \cap F_i)$.
+- With two scenarios, the law has one term $P(E \mid F_i)\,P(F_i)$ for each.
+
+## Repeated trials
+
+When the same class $F_i$ produces two events $E_1$ and $E_2$, the probability of $E_2$ given $E_1$ is
+
+> $$P(E_2 \mid E_1) = \frac{P(E_1 \cap E_2)}{P(E_1)}$$
+`
+    // Not "Finds the probability of an event" for $E$, nor "Term" for the product.
+    expect(rows(String.raw`P(E) = \sum_{i=1}^{n} P(E \mid F_i)\,P(F_i)`, page)).toEqual({ 'P(E)': 'The probability of $E$' })
+    // Not "Produces two events" for $E_1$.
+    expect(rows(String.raw`P(E_2 \mid E_1) = \frac{P(E_1 \cap E_2)}{P(E_1)}`, page)).toEqual({
+      [String.raw`P(E_2 \mid E_1)`]: 'The probability of $E_2$ given $E_1$',
+      [String.raw`\cap`]: 'And: both events happen',
+    })
+  })
+
+  it('reads "$x$ is the …" only where $x$ is what the sentence is about', () => {
+    const read = (prose: string) => rows('y = L + S + g', `${prose}\n\n> $$y = L + S + g$$\n`)
+    expect(read('The excess ratio at a per-occurrence limit $L$ is the expected loss above the limit.')).toEqual({ L: 'Per-occurrence limit' })
+    expect(read('The union of $L$ and $S$ is the set of everything in either.')).toEqual({})
+    expect(read('The sample standard deviation $S$ is the square root of $S^2$.')).toEqual({ S: 'The square root of $S^2$' })
+    expect(read('With $C = F$, $g$ is the coupon rate, so the bond sells at par.')).toEqual({ g: 'The coupon rate' })
+    expect(read('A model with $g = 1$ is a single-factor model.')).toEqual({})
+  })
+
+  it('names one symbol by the words in front of it, not a pair, a product or a word true of anything', () => {
+    const read = (prose: string) => rows('y = a + b(c)d', `${prose}\n\n> $$y = a + b(c)d$$\n`)
+    expect(read('A gamma prior with parameters $a$ and $d$.')).toEqual({})
+    expect(read('Each term $b(c)d$ is small, by a factor $a$.')).toEqual({})
+    expect(read('The probability of a claim $a$ is low.')).toEqual({})
+    expect(read('A loss with deductible $a$.')).toEqual({ a: 'Deductible' })
+  })
+
   it('adds the standard notation, but not for a CoV', () => {
     const page = String.raw`> $$\text{Var}(X) = d$$
 
@@ -106,4 +146,23 @@ describe('texTokens', () => {
 
 it('lists only the formulas on more than one page', () => {
   expect(sharedFormulaPages([['A', ['x = 1', 'y']], ['B', ['x=1']]])).toEqual({ [texKey('x = 1')]: ['A', 'B'] })
+})
+
+describe('rowProblem', () => {
+  it('passes a noun phrase in the page’s words', () => {
+    for (const text of ['Face amount', 'The probability of $E$', 'Return on investment', 'Its limit', 'The ratio the insurer may fall to', String.raw`$v = \frac{1}{1+i}$ is the discount factor`]) {
+      expect(rowProblem(text)).toBeNull()
+    }
+  })
+
+  it('names what is wrong with half a sentence', () => {
+    expect(rowProblem('Finds the probability of an event')).toBe('opens on a verb')
+    expect(rowProblem('Produces two events')).toBe('opens on a verb')
+    expect(rowProblem('Term')).toBe('true of any symbol')
+    expect(rowProblem('The value')).toBe('true of any symbol')
+    expect(rowProblem('The curtate expectation counts whole years only and')).toBe('stops mid-sentence')
+    expect(rowProblem('This policy’s limit')).toBe('leans on another sentence')
+    expect(rowProblem('The price of $1')).toBe('half a formula')
+    expect(rowProblem('The [[Coupon|coupon]]')).toBe('markup left in')
+  })
 })

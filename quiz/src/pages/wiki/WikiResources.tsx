@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookOpen, ChevronLeft, Search as SearchIcon, X } from 'lucide-react'
+import { ChevronLeft, Search as SearchIcon, X } from 'lucide-react'
 import { useOwnPageSearch } from '@/stores/pageSearch'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
@@ -11,7 +11,6 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
 import { RESOURCES_ROUTE, examDisplayName, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { splitAuthors } from '@/lib/authorNames'
 import {
   RESOURCE_FACETS,
   RESOURCE_FACET_LABEL,
@@ -39,8 +38,9 @@ import {
 } from '@/lib/resourceVintages'
 import { syllabusEditions } from '@/data/syllabusVintages'
 import { cn } from '@/lib/utils'
-import { AddedCount, ChangePill, DroppedToggle } from '@/components/wiki/VintageChanges'
-import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { ResourceCardBody } from '@/components/wiki/ResourceCard'
+import { RESOURCE_CARD, RESOURCE_GRID } from '@/components/wiki/resourceCardClasses'
+import { AddedCount, DroppedToggle } from '@/components/wiki/VintageChanges'
 import { usePagedList } from '@/hooks/usePagedList'
 import { ShowMore } from '@/components/ShowMore'
 
@@ -55,33 +55,9 @@ const EMPTY_TITLE: Record<ResourceFacet, string> = {
 }
 
 /**
- * A reading's cover, filling the card from its top edge to its foot. Covers run
- * from 0.63 to 0.8 wide for their height; every one is drawn in the same 112 by
- * 160 frame, trimmed at the edges to fill it, so the shelf's covers are all one
- * size. A reading with no cover, or whose image fails, keeps a blank frame.
- */
-function ShelfCover({ src, dimmed }: { src?: string; dimmed: boolean }) {
-  const [failed, setFailed] = useState(false)
-  return (
-    <span className={cn('flex h-40 w-28 shrink-0 items-center justify-center border-r border-border', dimmed && 'opacity-40')}>
-      {src && !failed ? (
-        <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setFailed(true)} />
-      ) : (
-        <BookOpen className="h-7 w-7" strokeWidth={1.5} aria-hidden />
-      )}
-    </span>
-  )
-}
-
-/**
- * One syllabus reading on the shelf, as an outlined card: its cover down the
- * left side, then its title (two lines at most, so every card is the cover's
- * height) and its facts as plain text — the exams it is a
- * reading for first (left out where the shelf is one exam's), its authors,
- * year, edition and publisher, and whether it can be read here. On a vintage's
- * shelf, a reading the edition added leads its words with that mark, and — while
- * dropped readings are shown — a dropped one is struck through and its cover
- * dimmed: it is on the shelf to be seen, not because the edition assigns it.
+ * One syllabus reading on the shelf (`components/wiki/ResourceCard.tsx`): a
+ * button that opens it in the reader, or a plain card for a reading the vault
+ * has no page for.
  */
 function ResourceShelfCard({
   book,
@@ -102,36 +78,10 @@ function ResourceShelfCard({
   /** Absent for a reading the vault has no page for. */
   onOpen?: () => void
 }) {
-  const dropped = change === 'dropped'
-  const authors = splitAuthors(book.author)
-  const facts = [
-    ...(showExams ? book.exams ?? [] : []),
-    authors.length > 0 ? authors.join(', ') : null,
-    book.publisher && book.publisher !== book.author ? book.publisher : null,
-    book.year,
-    book.edition ? `${book.edition} ed.` : null,
-    book.pdf ? 'PDF' : null,
-  ].filter((f): f is string => !!f)
   const body = (
-    <>
-      <ShelfCover src={book.coverImage} dimmed={dropped} />
-      <span className="flex min-w-0 flex-1 flex-col gap-1 px-3.5 py-3">
-        {change && edition && <ChangePill change={change} edition={edition} />}
-        <span
-          className={cn(
-            'line-clamp-2 text-base font-semibold leading-snug',
-            dropped && 'line-through decoration-answer-incorrect decoration-[1.5px]',
-          )}
-          title={book.title ?? book.name}
-        >
-          {book.title ?? book.name}
-        </span>
-        {facts.length > 0 && <span className="line-clamp-3 text-sm leading-snug tabular-nums">{facts.join(' · ')}</span>}
-      </span>
-    </>
+    <ResourceCardBody item={book} change={change} edition={edition} exams={showExams ? book.exams : undefined} />
   )
-  const classes = cn(OUTLINE_TILE, 'flex h-[162px] w-full min-w-0 items-stretch overflow-hidden text-left [overflow-wrap:anywhere]')
-  if (!onOpen) return <div data-flip={flipKey} className={classes}>{body}</div>
+  if (!onOpen) return <div data-flip={flipKey} className={RESOURCE_CARD}>{body}</div>
   return (
     <button
       type="button"
@@ -140,7 +90,7 @@ function ResourceShelfCard({
       aria-current={reading ? 'true' : undefined}
       onClick={onOpen}
       className={cn(
-        classes,
+        RESOURCE_CARD,
         // The card the reader is on: a wash and a ring.
         reading ? 'border-foreground bg-foreground/[0.08] ring-1 ring-foreground' : 'hover:border-foreground',
         'transition-colors active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
@@ -483,7 +433,8 @@ export default function WikiResources() {
         })}
       </div>
 
-      {vintage?.previous && (
+      {/* Only when the edition changed something. */}
+      {vintage?.previous && vintage.added.length + vintage.dropped.length > 0 && (
         <div className="-mt-3 flex flex-wrap items-center gap-2" data-testid="vintage-changes">
           <span className="text-[15px]">
             Since {vintage.previous.label}
@@ -514,11 +465,10 @@ export default function WikiResources() {
         </div>
       ) : (
         <>
-        {/* One card across on a phone, two from md. */}
         <div
           ref={shelfRef}
           data-testid="resource-shelf"
-          className="grid grid-cols-1 gap-3 md:grid-cols-2"
+          className={RESOURCE_GRID}
         >
           {paged.shown.map(entry => {
             const at = opened.indexOf(entry)

@@ -637,9 +637,8 @@ can't import from `src/` — and a test in `examPdfEndpoint.test.ts` walks the c
 through the endpoint's resolver so the two can't drift.
 
 **The shelves say so before a card is opened.** A resource card on the Study Guides tab's
-Resources page and in an exam page's Source Material gallery carries a **PDF** pill (`PdfPill` in
-`components/wiki/ResourcePills.tsx`) — the same page icon, in the same tint, that leads the
-Read PDF button it opens onto — so a reader can see at a glance which sources are readable
+Resources page and in an exam page's Readings carries a **PDF** mark on the corner of its cover
+(`components/wiki/ResourceCard.tsx`), so a reader can see at a glance which sources are readable
 right now. It rests on the index's `pdf` flag, set at build time by `resourcePdfUrl` (the
 helper the vault test uses too), so a card never promises a document its page can't open.
 

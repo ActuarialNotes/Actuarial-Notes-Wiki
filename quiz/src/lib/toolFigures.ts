@@ -315,6 +315,17 @@ const BUILDERS: Record<string, Builder> = {
     return { kind: 'heat', rows: r.values.ratios as (number | null)[][], rowLabels: t.origins.map(String), colLabels: t.ages.map(String) }
   },
 
+  // Each cell's adjusted value over the one it replaces: 1 along the latest diagonal.
+  'reserving.case_adequacy_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
+  },
+
+  'reserving.settlement_rate_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
+  },
+
   'reserving.age_to_age_factors': r => {
     const intervals = r.values.intervals as string[]
     const factors = r.values.factors as TableRow[]

@@ -1,5 +1,6 @@
 import { formatValue } from '../format'
 import { ToolInputError, type TableColumn, type TableRow, type ToolSpec, type Triangle } from '../types'
+import { filled } from './triangles'
 import { intervalLabel } from './ageToAge'
 import { ORIGIN_COLUMN } from './chainLadder'
 
@@ -28,23 +29,6 @@ const COLUMNS: (TableColumn & { computed?: boolean })[] = [
   { key: 'ibnr', label: 'IBNR', kind: 'number', unit: 'money', computed: true, formula: '{ultimate} − {paid} − {case}' },
   { key: 'unpaid', label: 'Unpaid', kind: 'number', unit: 'money', computed: true, formula: '{ultimate} − {paid}' },
 ]
-
-/** Each origin's values up to its latest, refusing a gap or a shape the other triangle doesn't share. */
-function filled(tri: Triangle, field: string, like?: Triangle): number[][] {
-  if (like && (tri.values.length !== like.values.length || tri.ages.length !== like.ages.length)) {
-    throw new ToolInputError(field, `The two triangles must be the same shape: ${like.values.length} origins by ${like.ages.length} ages, and ${tri.values.length} by ${tri.ages.length}.`)
-  }
-  return tri.values.map((row, i) => {
-    const n = row.findIndex(v => v === null)
-    const known = n < 0 ? row : row.slice(0, n)
-    if (!known.length) throw new ToolInputError(field, `Origin ${tri.origins[i]} has no value at ${tri.ages[0]}.`)
-    if (row.slice(known.length).some(v => v !== null)) throw new ToolInputError(field, `Origin ${tri.origins[i]} has a blank before its latest value.`)
-    if (like && like.values[i].filter(v => v !== null).length !== known.length) {
-      throw new ToolInputError(field, `Origin ${tri.origins[i]} reaches a different age in the two triangles.`)
-    }
-    return known as number[]
-  })
-}
 
 export const caseOutstandingDevelopment: ToolSpec = {
   id: 'reserving.case_outstanding_development',

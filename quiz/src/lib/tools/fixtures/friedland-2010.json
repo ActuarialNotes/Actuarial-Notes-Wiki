@@ -4565,6 +4565,1064 @@
         "unpaid": 69707370
       },
       "pdf_page": 280
+    },
+    "ch13_exhibit1_sheet1": {
+      "locator": "Chapter 13, Exhibit I, Sheet 1",
+      "printed_page": 294,
+      "units": "$",
+      "reported": {
+        "title": "Unadjusted Reported Claims as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            2897000,
+            5160000,
+            10714000,
+            15228000,
+            16611000,
+            20899000,
+            22892000,
+            23506000
+          ],
+          [
+            4828000,
+            10707000,
+            16907000,
+            22840000,
+            26211000,
+            31970000,
+            32216000,
+            null
+          ],
+          [
+            5455000,
+            11941000,
+            20733000,
+            30928000,
+            42395000,
+            48377000,
+            null,
+            null
+          ],
+          [
+            8732000,
+            18633000,
+            32143000,
+            57196000,
+            61163000,
+            null,
+            null,
+            null
+          ],
+          [
+            11228000,
+            19967000,
+            50143000,
+            73733000,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            8706000,
+            33459000,
+            63477000,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            12928000,
+            48904000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            15791000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 300
+    },
+    "ch13_exhibit1_sheet2": {
+      "locator": "Chapter 13, Exhibit I, Sheet 2",
+      "printed_page": 295,
+      "units": "$",
+      "paid": {
+        "title": "Unadjusted Paid Claims as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            125000,
+            406000,
+            1443000,
+            2986000,
+            4467000,
+            8179000,
+            12638000,
+            15815000
+          ],
+          [
+            43000,
+            529000,
+            2016000,
+            3641000,
+            7523000,
+            14295000,
+            18983000,
+            null
+          ],
+          [
+            295000,
+            1147000,
+            2479000,
+            5071000,
+            11399000,
+            17707000,
+            null,
+            null
+          ],
+          [
+            50000,
+            786000,
+            3810000,
+            9771000,
+            18518000,
+            null,
+            null,
+            null
+          ],
+          [
+            213000,
+            833000,
+            3599000,
+            11292000,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            172000,
+            1587000,
+            6267000,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            210000,
+            1565000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            209000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 301
+    },
+    "ch13_exhibit1_sheet4": {
+      "locator": "Chapter 13, Exhibit I, Sheet 4",
+      "printed_page": 297,
+      "units": "counts",
+      "open_counts": {
+        "title": "Open Claim Counts as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            749,
+            840,
+            1001,
+            1206,
+            1034,
+            765,
+            533,
+            359
+          ],
+          [
+            660,
+            957,
+            1149,
+            1350,
+            1095,
+            755,
+            539,
+            null
+          ],
+          [
+            878,
+            1329,
+            1720,
+            1799,
+            1428,
+            1056,
+            null,
+            null
+          ],
+          [
+            1043,
+            1561,
+            1828,
+            1894,
+            1522,
+            null,
+            null,
+            null
+          ],
+          [
+            1088,
+            1388,
+            1540,
+            1877,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1033,
+            1418,
+            1663,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1138,
+            1472,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1196,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 303
+    },
+    "ch13_exhibit1_sheet6": {
+      "locator": "Chapter 13, Exhibit I, Sheet 6",
+      "printed_page": 299,
+      "units": "$",
+      "adjusted_average_case": {
+        "title": "Adjusted Average Case Outstanding as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            4898,
+            13904,
+            17104,
+            19020,
+            18423,
+            21961,
+            21349,
+            21423
+          ],
+          [
+            5633,
+            15989,
+            19669,
+            21873,
+            21186,
+            25255,
+            24551,
+            null
+          ],
+          [
+            6477,
+            18387,
+            22620,
+            25154,
+            24364,
+            29044,
+            null,
+            null
+          ],
+          [
+            7449,
+            21145,
+            26013,
+            28927,
+            28019,
+            null,
+            null,
+            null
+          ],
+          [
+            8566,
+            24317,
+            29915,
+            33266,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            9851,
+            27965,
+            34402,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            11329,
+            32160,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            13028,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "adjusted_reported": {
+        "title": "Adjusted Reported Claims as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            3793504,
+            12084942,
+            18563821,
+            25924316,
+            23516364,
+            24979245,
+            24016864,
+            23506000
+          ],
+          [
+            3760482,
+            15830500,
+            24615996,
+            33169802,
+            30722141,
+            33362729,
+            32216000,
+            null
+          ],
+          [
+            5982185,
+            25583831,
+            41384825,
+            50323342,
+            46191356,
+            48377000,
+            null,
+            null
+          ],
+          [
+            7819355,
+            33794110,
+            51361061,
+            64559286,
+            61163000,
+            null,
+            null,
+            null
+          ],
+          [
+            9533246,
+            34585431,
+            49667342,
+            73733000,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            10348458,
+            41241243,
+            63477000,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            13102479,
+            48904000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            15791000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "severity_trend": 0.15,
+      "pdf_page": 305
+    },
+    "ch13_exhibit2_sheet1": {
+      "locator": "Chapter 13, Exhibit II, Sheet 1",
+      "printed_page": 304,
+      "units": "$000",
+      "paid": {
+        "title": "Paid Claims as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            1904,
+            5398,
+            7496,
+            8882,
+            9712,
+            10071,
+            10199,
+            10256
+          ],
+          [
+            2235,
+            6261,
+            8691,
+            10443,
+            11346,
+            11754,
+            12031,
+            null
+          ],
+          [
+            2441,
+            7348,
+            10662,
+            12655,
+            13748,
+            14235,
+            null,
+            null
+          ],
+          [
+            2503,
+            8173,
+            11810,
+            14176,
+            15383,
+            null,
+            null,
+            null
+          ],
+          [
+            2838,
+            8712,
+            12728,
+            15278,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2405,
+            7858,
+            11771,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2759,
+            9182,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2801,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 310
+    },
+    "ch13_exhibit2_sheet2": {
+      "locator": "Chapter 13, Exhibit II, Sheet 2",
+      "printed_page": 305,
+      "units": "counts",
+      "closed_counts": {
+        "title": "Closed Claim Counts as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            4079,
+            6616,
+            7192,
+            7494,
+            7670,
+            7749,
+            7792,
+            7806
+          ],
+          [
+            4429,
+            7230,
+            7899,
+            8291,
+            8494,
+            8606,
+            8647,
+            null
+          ],
+          [
+            4914,
+            8174,
+            9068,
+            9518,
+            9761,
+            9855,
+            null,
+            null
+          ],
+          [
+            4497,
+            7842,
+            8747,
+            9254,
+            9469,
+            null,
+            null,
+            null
+          ],
+          [
+            4419,
+            7665,
+            8659,
+            9093,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3486,
+            6214,
+            6916,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3516,
+            6226,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3230,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 311
+    },
+    "ch13_exhibit2_sheet4": {
+      "locator": "Chapter 13, Exhibit II, Sheet 4",
+      "printed_page": 307,
+      "units": "counts",
+      "rows": [
+        {
+          "origin": "1969",
+          "age": 96,
+          "reported_counts": 7821,
+          "cdf": 1.0,
+          "ultimate_counts": 7821
+        },
+        {
+          "origin": "1970",
+          "age": 84,
+          "reported_counts": 8682,
+          "cdf": 1.0,
+          "ultimate_counts": 8682
+        },
+        {
+          "origin": "1971",
+          "age": 72,
+          "reported_counts": 9945,
+          "cdf": 1.0,
+          "ultimate_counts": 9945
+        },
+        {
+          "origin": "1972",
+          "age": 60,
+          "reported_counts": 9680,
+          "cdf": 1.001,
+          "ultimate_counts": 9690
+        },
+        {
+          "origin": "1973",
+          "age": 48,
+          "reported_counts": 9562,
+          "cdf": 1.003,
+          "ultimate_counts": 9591
+        },
+        {
+          "origin": "1974",
+          "age": 36,
+          "reported_counts": 7741,
+          "cdf": 1.008,
+          "ultimate_counts": 7803
+        },
+        {
+          "origin": "1975",
+          "age": 24,
+          "reported_counts": 7884,
+          "cdf": 1.021,
+          "ultimate_counts": 8050
+        },
+        {
+          "origin": "1976",
+          "age": 12,
+          "reported_counts": 6115,
+          "cdf": 1.221,
+          "ultimate_counts": 7466
+        }
+      ],
+      "pdf_page": 313
+    },
+    "ch13_exhibit2_sheet5": {
+      "locator": "Chapter 13, Exhibit II, Sheet 5",
+      "printed_page": 308,
+      "units": "counts",
+      "adjusted_closed_counts": {
+        "title": "Adjusted Closed Claim Counts as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            3383,
+            6049,
+            6932,
+            7415,
+            7643,
+            7750,
+            7789,
+            7806
+          ],
+          [
+            3756,
+            6715,
+            7695,
+            8231,
+            8484,
+            8603,
+            8647,
+            null
+          ],
+          [
+            4302,
+            7692,
+            8815,
+            9429,
+            9719,
+            9855,
+            null,
+            null
+          ],
+          [
+            4192,
+            7495,
+            8588,
+            9187,
+            9469,
+            null,
+            null,
+            null
+          ],
+          [
+            4149,
+            7418,
+            8501,
+            9093,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3376,
+            6035,
+            6916,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3482,
+            6226,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3230,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 314
+    },
+    "ch13_exhibit2_sheet8": {
+      "locator": "Chapter 13, Exhibit II, Sheet 8",
+      "printed_page": 311,
+      "units": "$000",
+      "adjusted_paid": {
+        "title": "Adjusted Paid Claims as of (months)",
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        "origins": [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        "values": [
+          [
+            1431,
+            4277,
+            6463,
+            8497,
+            9579,
+            10075,
+            10191,
+            10256
+          ],
+          [
+            1745,
+            5181,
+            7865,
+            10156,
+            11301,
+            11744,
+            12031,
+            null
+          ],
+          [
+            1985,
+            6243,
+            9594,
+            12233,
+            13550,
+            14235,
+            null,
+            null
+          ],
+          [
+            2247,
+            7228,
+            11072,
+            13837,
+            15383,
+            null,
+            null,
+            null
+          ],
+          [
+            2585,
+            7999,
+            11982,
+            15278,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2292,
+            7271,
+            11771,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2718,
+            9182,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2801,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "pdf_page": 317
     }
   }
 }

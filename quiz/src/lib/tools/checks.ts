@@ -495,6 +495,81 @@ CHECKS.push(
   },
 )
 
+// Friedland, Chapter 13: the two Berquist-Sherman adjustments.
+type PrintedTriangle = { origins: string[]; ages: number[]; values: (number | null)[][] }
+const cells = (printed: PrintedTriangle, tolerance: (i: number, j: number, value: number) => number, read: (res: ToolResult) => (number | null)[][]) =>
+  printed.values.flatMap((row, i) => row.flatMap((value, j) => (value === null ? [] : [{
+    what: `${printed.origins[i]} at ${printed.ages[j]}`,
+    printed: value,
+    tolerance: tolerance(i, j, value),
+    actual: (res: ToolResult) => read(res)[i][j] ?? NaN,
+  }])))
+const triangleOf = (res: ToolResult) => (res.values.triangle as PrintedTriangle).values
+
+// The medical malpractice insurer's reported claims at the latest case
+// adequacy, from its reported, paid and open-count triangles and the 15% trend
+// the exhibit prints. Every cell, to the dollar.
+const bsCase = F.ch13_exhibit1_sheet6
+CHECKS.push({
+  tool: 'reserving.case_adequacy_adjustment',
+  source: friedlandRef(bsCase),
+  cases: [{
+    name: 'The adjusted reported claim triangle',
+    input: {
+      trend: bsCase.severity_trend,
+      reported: F.ch13_exhibit1_sheet1.reported,
+      paid: F.ch13_exhibit1_sheet2.paid,
+      open: F.ch13_exhibit1_sheet4.open_counts,
+    },
+    expect: [
+      ...cells(bsCase.adjusted_reported, () => DOLLAR, triangleOf),
+      ...cells(bsCase.adjusted_average_case, () => DOLLAR, res => res.values.average_case as (number | null)[][]),
+    ],
+  }],
+})
+
+// The auto bodily injury insurer's paid claims at the latest settlement rate.
+// The exhibit carries more decimals than it prints: its ultimate counts are
+// printed whole and its paid claims to the thousand. The adjusted closed
+// counts are held to half a claim on the ultimate count and half on the
+// printed figure. An adjusted paid cell is read off a curve whose slope is at
+// most the steepest b of its accident year times the cell, so it is held to
+// half a claim along that slope, half a thousand on each of the curve's two
+// points, and the printed thousand. The latest diagonal is not adjusted, and
+// is held exactly.
+const bsPaid = F.ch13_exhibit2_sheet1.paid
+const bsClosed = F.ch13_exhibit2_sheet2.closed_counts
+const bsCounts = F.ch13_exhibit2_sheet4.rows
+const steepest = bsPaid.values.map((row, i) => {
+  let b = 0
+  for (let j = 1; j < row.length && row[j] !== null; j++) {
+    b = Math.max(b, Math.abs(Math.log(row[j]! / row[j - 1]!) / (bsClosed.values[i][j]! - bsClosed.values[i][j - 1]!)))
+  }
+  return b
+})
+const onDiagonal = (i: number, j: number) => j === bsPaid.ages.length - 1 - i
+const bsSettlementInput = { paid: bsPaid, closed: bsClosed, rows: bsCounts.map(r => ({ origin: r.origin, counts: r.ultimate_counts })) }
+CHECKS.push(
+  {
+    tool: 'reserving.settlement_rate_adjustment',
+    source: friedlandRef(F.ch13_exhibit2_sheet5),
+    cases: [{
+      name: 'The adjusted closed claim counts',
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet5.adjusted_closed_counts, (i, j) => (onDiagonal(i, j) ? 1e-9 : 1 + 1e-6), res => res.values.adjusted_closed as (number | null)[][]),
+    }],
+  },
+  {
+    tool: 'reserving.settlement_rate_adjustment',
+    source: friedlandRef(F.ch13_exhibit2_sheet8),
+    cases: [{
+      name: 'The adjusted paid claim triangle',
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet8.adjusted_paid, (i, j, value) => (onDiagonal(i, j) ? 1e-9 : 0.5 + 1 + 0.5 * steepest[i] * value), triangleOf),
+    }],
+  },
+)
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.

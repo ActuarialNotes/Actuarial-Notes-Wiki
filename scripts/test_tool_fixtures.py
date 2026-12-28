@@ -221,6 +221,33 @@ class FriedlandChapter12(unittest.TestCase):
         self.assertEqual(exhibit['totals']['unpaid'], 51956)
 
 
+class FriedlandChapter13(unittest.TestCase):
+    def test_a_sheet_gives_only_the_triangles_asked_for(self):
+        text = '\n'.join(['Accident', 'Closed Claim Counts as of (months)', 'Year', '12', '24', '1975', '3,516', '6,226', '1976', '3,230',
+                          'Accident', 'Reported Claim Counts as of (months)', 'Year', '12', '24', '1975', '6,446', '7,884', '1976', '6,115', '305'])
+        exhibit = tf.friedland_triangles('Chapter 13, Exhibit II, Sheet 2', {'closed_counts': 'Closed Claim Counts as of (months)'}, 2, 'counts')(text)
+        self.assertEqual(exhibit['closed_counts']['values'], [[3516, 6226], [3230, None]])
+        self.assertNotIn('reported_counts', exhibit)
+        self.assertEqual(exhibit['printed_page'], 305)
+
+    def test_case_adjusted_sheet_reads_its_trend_from_under_its_heading(self):
+        def triangle(title):
+            return ['Accident', title, 'Year', *[str(12 * k) for k in range(1, 9)],
+                    *[cell for i in range(8) for cell in [str(1969 + i), *['1,000'] * (8 - i)]]]
+        lines = [*triangle('Adjusted Average Case Outstanding as of (months)'), 'Selected Annual Severity Trend Rate', '15%',
+                 *triangle('Adjusted Reported Claims as of (months)'), '299']
+        exhibit = tf.friedland_ch13_case_adjusted('\n'.join(lines))
+        self.assertEqual(exhibit['severity_trend'], 0.15)
+        self.assertEqual(exhibit['adjusted_reported']['values'][-1], [1000] + [None] * 7)
+        with self.assertRaises(ValueError):
+            tf.friedland_ch13_case_adjusted('\n'.join(line for line in lines if line != '15%'))
+
+    def test_ultimate_counts_are_read_by_year(self):
+        text = '\n'.join(['(4)', '(5)', '1975', '24', '7,884', '1.021', '8,050', '1976', '12', '6,115', '1.221', '7,466', 'Total', '13,999', '15,516', '307'])
+        self.assertEqual(tf.friedland_ch13_ultimate_counts(text)['rows'][1],
+                         {'origin': '1976', 'age': 12, 'reported_counts': 6115, 'cdf': 1.221, 'ultimate_counts': 7466})
+
+
 class WernerExhibits(unittest.TestCase):
     def test_rate_changes_keep_the_first_group_without_a_date(self):
         text = '\n'.join(['Cumulative', 'Rate Level', 'Index', 'A', '1.0000', '1.0000', 'B', '04/01/2011', '-5.0%', '0.9500', '0.9500', '(3) = 1.0 + (2)', 'A - 9'])

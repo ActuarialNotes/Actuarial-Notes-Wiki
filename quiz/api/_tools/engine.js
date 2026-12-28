@@ -5972,20 +5972,7 @@ var frequencySeverity = {
   }
 };
 
-// src/lib/tools/reserving/caseOutstandingDevelopment.ts
-var ROUNDING = [
-  { value: "none", label: "Unrounded" },
-  { value: "three", label: "3 decimals" }
-];
-var example2 = (values2) => ({ origins: ["2021", "2022", "2023"], ages: [12, 24, 36], values: values2 });
-var COLUMNS3 = [
-  ORIGIN_COLUMN,
-  { key: "paid", label: "Paid", kind: "number", unit: "money" },
-  { key: "case", label: "Case outstanding", kind: "number", unit: "money" },
-  { key: "ultimate", label: "Ultimate", kind: "number", unit: "money", computed: true },
-  { key: "ibnr", label: "IBNR", kind: "number", unit: "money", computed: true, formula: "{ultimate} \u2212 {paid} \u2212 {case}" },
-  { key: "unpaid", label: "Unpaid", kind: "number", unit: "money", computed: true, formula: "{ultimate} \u2212 {paid}" }
-];
+// src/lib/tools/reserving/triangles.ts
 function filled(tri, field, like) {
   if (like && (tri.values.length !== like.values.length || tri.ages.length !== like.ages.length)) {
     throw new ToolInputError(field, `The two triangles must be the same shape: ${like.values.length} origins by ${like.ages.length} ages, and ${tri.values.length} by ${tri.ages.length}.`);
@@ -6001,6 +5988,45 @@ function filled(tri, field, like) {
     return known;
   });
 }
+function diagonalOrigins(known, ages) {
+  return ages.map((_, j) => {
+    for (let i = known.length - 1; i >= 0; i--) if (known[i].length > j) return i;
+    return -1;
+  });
+}
+function asTriangle(like, known) {
+  return { origins: like.origins.map(String), ages: like.ages, values: known.map((row2) => like.ages.map((_, j) => j < row2.length ? row2[j] : null)) };
+}
+function triangleTable(tri, unit) {
+  return {
+    columns: [
+      { key: "origin", label: "Origin", kind: "text" },
+      ...tri.ages.map((age) => ({ key: String(age), label: String(age), kind: "number", unit, computed: true }))
+    ],
+    rows: tri.origins.map((origin, i) => Object.assign({ origin }, Object.fromEntries(tri.ages.map((age, j) => [String(age), tri.values[i][j]]))))
+  };
+}
+function cellRatios(after, before) {
+  return after.values.map((row2, i) => row2.map((v, j) => {
+    const b = before.values[i][j];
+    return v === null || b === null || b === 0 ? null : v / b;
+  }));
+}
+
+// src/lib/tools/reserving/caseOutstandingDevelopment.ts
+var ROUNDING = [
+  { value: "none", label: "Unrounded" },
+  { value: "three", label: "3 decimals" }
+];
+var example2 = (values2) => ({ origins: ["2021", "2022", "2023"], ages: [12, 24, 36], values: values2 });
+var COLUMNS3 = [
+  ORIGIN_COLUMN,
+  { key: "paid", label: "Paid", kind: "number", unit: "money" },
+  { key: "case", label: "Case outstanding", kind: "number", unit: "money" },
+  { key: "ultimate", label: "Ultimate", kind: "number", unit: "money", computed: true },
+  { key: "ibnr", label: "IBNR", kind: "number", unit: "money", computed: true, formula: "{ultimate} \u2212 {paid} \u2212 {case}" },
+  { key: "unpaid", label: "Unpaid", kind: "number", unit: "money", computed: true, formula: "{ultimate} \u2212 {paid}" }
+];
 var caseOutstandingDevelopment = {
   id: "reserving.case_outstanding_development",
   version: "1.0.0",
@@ -6143,6 +6169,252 @@ var caseOutstandingDevelopment = {
     concepts: ["Case Outstanding Development Method", "Case Reserves"],
     readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 12" }]
   }
+};
+
+// src/lib/tools/reserving/caseAdequacyAdjustment.ts
+var example3 = (values2) => ({ origins: ["2021", "2022", "2023"], ages: [12, 24, 36], values: values2 });
+var caseAdequacyAdjustment = {
+  id: "reserving.case_adequacy_adjustment",
+  version: "1.0.0",
+  name: "Case Adequacy Adjustment",
+  area: "reserving",
+  answers: "What would the reported triangle be at the latest case adequacy?",
+  aka: ["Berquist-Sherman", "B-S", "case reserve adequacy", "case strengthening", "average case outstanding"],
+  fields: [
+    {
+      kind: "number",
+      key: "trend",
+      label: "Severity trend",
+      symbol: "t",
+      unit: "percent",
+      judgment: true,
+      min: -0.5,
+      max: 1,
+      sliderMin: 0,
+      sliderMax: 0.3,
+      step: 5e-3,
+      default: 0.05,
+      description: "The trend in the average case outstanding from one origin to the next (annual, for accident years). The latest diagonal's averages are divided by 1 + trend once for each origin back."
+    },
+    {
+      kind: "triangle",
+      key: "reported",
+      label: "Reported claims",
+      description: "Cumulative reported claims (paid plus case outstanding): origins down, ages in months across, null below the diagonal.",
+      default: example3([[1e3, 1500, 1700], [1100, 1750, null], [1400, null, null]])
+    },
+    {
+      kind: "triangle",
+      key: "paid",
+      label: "Paid claims",
+      description: "Cumulative paid claims, of the same shape.",
+      default: example3([[400, 900, 1300], [450, 1e3, null], [500, null, null]])
+    },
+    {
+      kind: "triangle",
+      key: "open",
+      label: "Open claim counts",
+      description: "The number of claims open at each evaluation, of the same shape.",
+      default: example3([[100, 80, 40], [105, 82, null], [110, null, null]])
+    }
+  ],
+  notation: () => "Adjusted reported = (latest average case \xF7 (1 + t)\u1D4F) \xB7 open + paid",
+  view: "table",
+  resultLabel: "Adjusted reported claims",
+  compute: (input) => {
+    const reportedTri = input.reported;
+    const trend = Number(input.trend);
+    const reported = filled(reportedTri, "reported");
+    const paid = filled(input.paid, "paid", reportedTri);
+    const open = filled(input.open, "open", reportedTri);
+    const ages = reportedTri.ages;
+    const warnings = [];
+    const diagonal = diagonalOrigins(reported, ages);
+    const latestAverage = ages.map((age, j) => {
+      const k = diagonal[j];
+      if (k < 0) return 0;
+      const held2 = reported[k][j] - paid[k][j];
+      if (open[k][j] === 0) {
+        if (held2 !== 0) throw new ToolInputError("open", `Origin ${reportedTri.origins[k]} has case outstanding at ${age} and no open claims, so it has no average to carry back.`);
+        return 0;
+      }
+      return held2 / open[k][j];
+    });
+    const averages = reported.map((row2, i) => row2.map((_, j) => latestAverage[j] / Math.pow(1 + trend, diagonal[j] - i)));
+    const adjusted = reported.map((row2, i) => row2.map((_, j) => averages[i][j] * open[i][j] + paid[i][j]));
+    reported.forEach((row2, i) => row2.forEach((v, j) => {
+      if (v < paid[i][j]) warnings.push(`Origin ${reportedTri.origins[i]} at ${ages[j]}: paid claims are above reported claims.`);
+    }));
+    const triangle = asTriangle(reportedTri, adjusted);
+    const sum = (rows) => rows.reduce((s, row2) => s + row2.reduce((t, v) => t + v, 0), 0);
+    const change = sum(adjusted) - sum(reported);
+    const youngest = ages[0];
+    return {
+      tiles: [
+        { symbol: "\u0394", label: "Change to reported claims, every cell", value: change, unit: "money" },
+        { symbol: "\u0100", label: `Latest average case outstanding at ${youngest}`, value: latestAverage[0], unit: "money" }
+      ],
+      table: triangleTable(triangle, "money"),
+      trace: ages.map((age, j) => ({
+        label: `Average case outstanding at ${age}, origin ${reportedTri.origins[Math.max(0, diagonal[j])]}`,
+        formula: diagonal[j] < 0 ? "no origin has reached this age" : `(${formatValue(reported[diagonal[j]][j], "money")} \u2212 ${formatValue(paid[diagonal[j]][j], "money")}) \xF7 ${formatValue(open[diagonal[j]][j], "count")}`,
+        result: latestAverage[j],
+        unit: "money"
+      })),
+      warnings,
+      values: {
+        triangle,
+        average_case: asTriangle(reportedTri, averages).values,
+        latest_average_case: latestAverage,
+        change: cellRatios(triangle, reportedTri),
+        total_change: change,
+        trend
+      },
+      summary: `Reported claims restated at the latest diagonal's case adequacy with a ${formatValue(trend, "percent")} severity trend: ${formatValue(change, "money")} over every cell, and nothing on the latest diagonal.`
+    };
+  },
+  method: {
+    concepts: ["Berquist-Sherman Method", "Case Reserves"],
+    readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 13" }]
+  },
+  next: [
+    {
+      tool: "reserving.age_to_age_factors",
+      label: "Age-to-Age Factors",
+      build: (_input, output) => ({ triangle: output.values.triangle })
+    }
+  ]
+};
+
+// src/lib/tools/reserving/settlementRateAdjustment.ts
+var example4 = (values2) => ({ origins: ["2021", "2022", "2023"], ages: [12, 24, 36], values: values2 });
+var settlementRateAdjustment = {
+  id: "reserving.settlement_rate_adjustment",
+  version: "1.0.0",
+  name: "Settlement Rate Adjustment",
+  area: "reserving",
+  answers: "What would the paid triangle be at the latest rate of settlement?",
+  aka: ["Berquist-Sherman", "B-S", "disposal rate", "closure rate", "claim settlement speed"],
+  fields: [
+    {
+      kind: "triangle",
+      key: "paid",
+      label: "Paid claims",
+      description: "Cumulative paid claims: origins down, ages in months across, null below the diagonal.",
+      default: example4([[1e3, 2400, 3e3], [1100, 2500, null], [1e3, null, null]])
+    },
+    {
+      kind: "triangle",
+      key: "closed",
+      label: "Closed claim counts",
+      description: "Cumulative closed claim counts, of the same shape.",
+      default: example4([[500, 800, 900], [520, 810, null], [450, null, null]])
+    },
+    {
+      kind: "table",
+      key: "rows",
+      label: "Ultimate claim counts",
+      minRows: 2,
+      maxRows: 100,
+      description: "Each origin of the triangles, in the same order, with its selected ultimate number of claims.",
+      columns: [ORIGIN_COLUMN, { key: "counts", label: "Ultimate counts", kind: "number", unit: "count", judgment: true }],
+      default: [
+        { origin: "2021", counts: 1e3 },
+        { origin: "2022", counts: 1e3 },
+        { origin: "2023", counts: 1e3 }
+      ]
+    }
+  ],
+  notation: () => "Adjusted closed = latest disposal rate \xB7 ultimate counts; paid = a \xB7 e^(b \xB7 closed)",
+  view: "table",
+  resultLabel: "Adjusted paid claims",
+  compute: (input) => {
+    const paidTri = input.paid;
+    const paid = filled(paidTri, "paid");
+    const closed = filled(input.closed, "closed", paidTri);
+    const rows = input.rows;
+    const ages = paidTri.ages;
+    const origins = paidTri.origins;
+    if (rows.length !== origins.length) {
+      throw new ToolInputError("rows", `Give one ultimate claim count for each origin of the triangles: ${origins.length} origins, and ${rows.length} ${rows.length === 1 ? "count" : "counts"}.`);
+    }
+    const ultimate = rows.map((r, i) => {
+      const n = Number(r.counts);
+      if (n <= 0) throw new ToolInputError("rows", `Origin ${origins[i]}'s ultimate claim count must be positive.`);
+      return n;
+    });
+    const warnings = [];
+    rows.forEach((r, i) => {
+      if (String(r.origin ?? "") !== String(origins[i])) warnings.push(`Row ${i + 1} of the ultimate counts is named ${r.origin}, and the triangles' origin there is ${origins[i]}. The counts are taken in order.`);
+    });
+    const diagonal = diagonalOrigins(paid, ages);
+    const rates = ages.map((_, j) => diagonal[j] < 0 ? 0 : closed[diagonal[j]][j] / ultimate[diagonal[j]]);
+    const adjustedClosed = paid.map((row2, i) => row2.map((_, j) => j === row2.length - 1 ? closed[i][j] : rates[j] * ultimate[i]));
+    const fits = paid.map((row2, i) => {
+      const out = [];
+      for (let j = 1; j < row2.length; j++) {
+        const [x0, x1, y0, y1] = [closed[i][j - 1], closed[i][j], row2[j - 1], row2[j]];
+        if (y0 <= 0 || y1 <= 0) throw new ToolInputError("paid", `Origin ${origins[i]} has paid claims of ${formatValue(y0 <= 0 ? y0 : y1, "money")} at ${ages[y0 <= 0 ? j - 1 : j]}. The curve through two points needs both to be positive.`);
+        if (x1 === x0) continue;
+        const b = Math.log(y1 / y0) / (x1 - x0);
+        out.push({ from: Math.min(x0, x1), to: Math.max(x0, x1), a: y1 / Math.exp(b * x1), b });
+      }
+      if (row2.length > 1 && !out.length) throw new ToolInputError("closed", `Origin ${origins[i]}'s closed counts never change, so its paid claims can't be read at another count.`);
+      return out;
+    });
+    let extrapolated = 0;
+    const adjusted = paid.map((row2, i) => row2.map((v, j) => {
+      if (j === row2.length - 1) return v;
+      const x = adjustedClosed[i][j];
+      let fit = fits[i].find((s) => x >= s.from && x <= s.to);
+      if (!fit) {
+        extrapolated += 1;
+        const gap = (s) => Math.min(Math.abs(x - s.from), Math.abs(x - s.to));
+        fit = fits[i].reduce((best, s) => gap(s) < gap(best) ? s : best);
+      }
+      return fit.a * Math.exp(fit.b * x);
+    }));
+    if (extrapolated) warnings.push(`${extrapolated} ${extrapolated === 1 ? "cell is" : "cells are"} read past the origin's own closed counts, on the nearest curve.`);
+    rates.forEach((rate, j) => {
+      if (rate > 1) warnings.push(`The disposal rate at ${ages[j]} is above 100%: more claims closed than the ultimate count.`);
+    });
+    const triangle = asTriangle(paidTri, adjusted);
+    const sum = (xs) => xs.reduce((s, row2) => s + row2.reduce((t, v) => t + v, 0), 0);
+    const change = sum(adjusted) - sum(paid);
+    return {
+      tiles: [
+        { symbol: "\u0394", label: "Change to paid claims, every cell", value: change, unit: "money" },
+        { symbol: "d", label: `Latest disposal rate at ${ages[0]}`, value: rates[0], unit: "percent" }
+      ],
+      table: triangleTable(triangle, "money"),
+      trace: ages.map((age, j) => ({
+        label: `Disposal rate at ${age}, origin ${origins[Math.max(0, diagonal[j])]}`,
+        formula: diagonal[j] < 0 ? "no origin has reached this age" : `${formatValue(closed[diagonal[j]][j], "count")} \xF7 ${formatValue(ultimate[diagonal[j]], "count")}`,
+        result: rates[j],
+        unit: "percent"
+      })),
+      warnings,
+      values: {
+        triangle,
+        disposal_rates: rates,
+        adjusted_closed: asTriangle(paidTri, adjustedClosed).values,
+        change: cellRatios(triangle, paidTri),
+        total_change: change
+      },
+      summary: `Paid claims restated at the latest diagonal's disposal rates: ${formatValue(change, "money")} over every cell, and nothing on the latest diagonal.`
+    };
+  },
+  method: {
+    concepts: ["Berquist-Sherman Method", "Settlement Rate"],
+    readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 13" }]
+  },
+  next: [
+    {
+      tool: "reserving.age_to_age_factors",
+      label: "Age-to-Age Factors",
+      build: (_input, output) => ({ triangle: output.values.triangle })
+    }
+  ]
 };
 
 // src/lib/tools/general/reconcile.ts
@@ -6381,6 +6653,8 @@ var TOOLS = [
   claimTriangle,
   insurerComparison,
   ratioTriangle,
+  caseAdequacyAdjustment,
+  settlementRateAdjustment,
   ageToAgeFactors,
   developmentToUltimate,
   chainLadder,
@@ -6748,11 +7022,11 @@ function tableField(f, raw) {
     throw new ToolInputError(f.key, `"${f.key}" needs between ${f.minRows} and ${f.maxRows} rows; got ${raw.length}.`);
   }
   return raw.map((row2, i) => {
-    const cells = Array.isArray(row2) ? Object.fromEntries(f.columns.map((c, j) => [c.key, row2[j]])) : row2;
-    if (!isObject(cells)) throw new ToolInputError(f.key, `Row ${i + 1} of "${f.key}" must be an object with ${f.columns.map((c) => c.key).join(", ")}.`);
+    const cells2 = Array.isArray(row2) ? Object.fromEntries(f.columns.map((c, j) => [c.key, row2[j]])) : row2;
+    if (!isObject(cells2)) throw new ToolInputError(f.key, `Row ${i + 1} of "${f.key}" must be an object with ${f.columns.map((c) => c.key).join(", ")}.`);
     const out = {};
     for (const c of f.columns) {
-      const value = cells[c.key];
+      const value = cells2[c.key];
       if (c.kind === "text") {
         out[c.key] = value == null ? "" : String(value).trim();
         continue;
@@ -11561,6 +11835,1064 @@ var friedland_2010_default = {
         unpaid: 69707370
       },
       pdf_page: 280
+    },
+    ch13_exhibit1_sheet1: {
+      locator: "Chapter 13, Exhibit I, Sheet 1",
+      printed_page: 294,
+      units: "$",
+      reported: {
+        title: "Unadjusted Reported Claims as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            2897e3,
+            516e4,
+            10714e3,
+            15228e3,
+            16611e3,
+            20899e3,
+            22892e3,
+            23506e3
+          ],
+          [
+            4828e3,
+            10707e3,
+            16907e3,
+            2284e4,
+            26211e3,
+            3197e4,
+            32216e3,
+            null
+          ],
+          [
+            5455e3,
+            11941e3,
+            20733e3,
+            30928e3,
+            42395e3,
+            48377e3,
+            null,
+            null
+          ],
+          [
+            8732e3,
+            18633e3,
+            32143e3,
+            57196e3,
+            61163e3,
+            null,
+            null,
+            null
+          ],
+          [
+            11228e3,
+            19967e3,
+            50143e3,
+            73733e3,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            8706e3,
+            33459e3,
+            63477e3,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            12928e3,
+            48904e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            15791e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 300
+    },
+    ch13_exhibit1_sheet2: {
+      locator: "Chapter 13, Exhibit I, Sheet 2",
+      printed_page: 295,
+      units: "$",
+      paid: {
+        title: "Unadjusted Paid Claims as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            125e3,
+            406e3,
+            1443e3,
+            2986e3,
+            4467e3,
+            8179e3,
+            12638e3,
+            15815e3
+          ],
+          [
+            43e3,
+            529e3,
+            2016e3,
+            3641e3,
+            7523e3,
+            14295e3,
+            18983e3,
+            null
+          ],
+          [
+            295e3,
+            1147e3,
+            2479e3,
+            5071e3,
+            11399e3,
+            17707e3,
+            null,
+            null
+          ],
+          [
+            5e4,
+            786e3,
+            381e4,
+            9771e3,
+            18518e3,
+            null,
+            null,
+            null
+          ],
+          [
+            213e3,
+            833e3,
+            3599e3,
+            11292e3,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            172e3,
+            1587e3,
+            6267e3,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            21e4,
+            1565e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            209e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 301
+    },
+    ch13_exhibit1_sheet4: {
+      locator: "Chapter 13, Exhibit I, Sheet 4",
+      printed_page: 297,
+      units: "counts",
+      open_counts: {
+        title: "Open Claim Counts as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            749,
+            840,
+            1001,
+            1206,
+            1034,
+            765,
+            533,
+            359
+          ],
+          [
+            660,
+            957,
+            1149,
+            1350,
+            1095,
+            755,
+            539,
+            null
+          ],
+          [
+            878,
+            1329,
+            1720,
+            1799,
+            1428,
+            1056,
+            null,
+            null
+          ],
+          [
+            1043,
+            1561,
+            1828,
+            1894,
+            1522,
+            null,
+            null,
+            null
+          ],
+          [
+            1088,
+            1388,
+            1540,
+            1877,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1033,
+            1418,
+            1663,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1138,
+            1472,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            1196,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 303
+    },
+    ch13_exhibit1_sheet6: {
+      locator: "Chapter 13, Exhibit I, Sheet 6",
+      printed_page: 299,
+      units: "$",
+      adjusted_average_case: {
+        title: "Adjusted Average Case Outstanding as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            4898,
+            13904,
+            17104,
+            19020,
+            18423,
+            21961,
+            21349,
+            21423
+          ],
+          [
+            5633,
+            15989,
+            19669,
+            21873,
+            21186,
+            25255,
+            24551,
+            null
+          ],
+          [
+            6477,
+            18387,
+            22620,
+            25154,
+            24364,
+            29044,
+            null,
+            null
+          ],
+          [
+            7449,
+            21145,
+            26013,
+            28927,
+            28019,
+            null,
+            null,
+            null
+          ],
+          [
+            8566,
+            24317,
+            29915,
+            33266,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            9851,
+            27965,
+            34402,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            11329,
+            32160,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            13028,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      adjusted_reported: {
+        title: "Adjusted Reported Claims as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            3793504,
+            12084942,
+            18563821,
+            25924316,
+            23516364,
+            24979245,
+            24016864,
+            23506e3
+          ],
+          [
+            3760482,
+            15830500,
+            24615996,
+            33169802,
+            30722141,
+            33362729,
+            32216e3,
+            null
+          ],
+          [
+            5982185,
+            25583831,
+            41384825,
+            50323342,
+            46191356,
+            48377e3,
+            null,
+            null
+          ],
+          [
+            7819355,
+            33794110,
+            51361061,
+            64559286,
+            61163e3,
+            null,
+            null,
+            null
+          ],
+          [
+            9533246,
+            34585431,
+            49667342,
+            73733e3,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            10348458,
+            41241243,
+            63477e3,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            13102479,
+            48904e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            15791e3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      severity_trend: 0.15,
+      pdf_page: 305
+    },
+    ch13_exhibit2_sheet1: {
+      locator: "Chapter 13, Exhibit II, Sheet 1",
+      printed_page: 304,
+      units: "$000",
+      paid: {
+        title: "Paid Claims as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            1904,
+            5398,
+            7496,
+            8882,
+            9712,
+            10071,
+            10199,
+            10256
+          ],
+          [
+            2235,
+            6261,
+            8691,
+            10443,
+            11346,
+            11754,
+            12031,
+            null
+          ],
+          [
+            2441,
+            7348,
+            10662,
+            12655,
+            13748,
+            14235,
+            null,
+            null
+          ],
+          [
+            2503,
+            8173,
+            11810,
+            14176,
+            15383,
+            null,
+            null,
+            null
+          ],
+          [
+            2838,
+            8712,
+            12728,
+            15278,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2405,
+            7858,
+            11771,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2759,
+            9182,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2801,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 310
+    },
+    ch13_exhibit2_sheet2: {
+      locator: "Chapter 13, Exhibit II, Sheet 2",
+      printed_page: 305,
+      units: "counts",
+      closed_counts: {
+        title: "Closed Claim Counts as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            4079,
+            6616,
+            7192,
+            7494,
+            7670,
+            7749,
+            7792,
+            7806
+          ],
+          [
+            4429,
+            7230,
+            7899,
+            8291,
+            8494,
+            8606,
+            8647,
+            null
+          ],
+          [
+            4914,
+            8174,
+            9068,
+            9518,
+            9761,
+            9855,
+            null,
+            null
+          ],
+          [
+            4497,
+            7842,
+            8747,
+            9254,
+            9469,
+            null,
+            null,
+            null
+          ],
+          [
+            4419,
+            7665,
+            8659,
+            9093,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3486,
+            6214,
+            6916,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3516,
+            6226,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3230,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 311
+    },
+    ch13_exhibit2_sheet4: {
+      locator: "Chapter 13, Exhibit II, Sheet 4",
+      printed_page: 307,
+      units: "counts",
+      rows: [
+        {
+          origin: "1969",
+          age: 96,
+          reported_counts: 7821,
+          cdf: 1,
+          ultimate_counts: 7821
+        },
+        {
+          origin: "1970",
+          age: 84,
+          reported_counts: 8682,
+          cdf: 1,
+          ultimate_counts: 8682
+        },
+        {
+          origin: "1971",
+          age: 72,
+          reported_counts: 9945,
+          cdf: 1,
+          ultimate_counts: 9945
+        },
+        {
+          origin: "1972",
+          age: 60,
+          reported_counts: 9680,
+          cdf: 1.001,
+          ultimate_counts: 9690
+        },
+        {
+          origin: "1973",
+          age: 48,
+          reported_counts: 9562,
+          cdf: 1.003,
+          ultimate_counts: 9591
+        },
+        {
+          origin: "1974",
+          age: 36,
+          reported_counts: 7741,
+          cdf: 1.008,
+          ultimate_counts: 7803
+        },
+        {
+          origin: "1975",
+          age: 24,
+          reported_counts: 7884,
+          cdf: 1.021,
+          ultimate_counts: 8050
+        },
+        {
+          origin: "1976",
+          age: 12,
+          reported_counts: 6115,
+          cdf: 1.221,
+          ultimate_counts: 7466
+        }
+      ],
+      pdf_page: 313
+    },
+    ch13_exhibit2_sheet5: {
+      locator: "Chapter 13, Exhibit II, Sheet 5",
+      printed_page: 308,
+      units: "counts",
+      adjusted_closed_counts: {
+        title: "Adjusted Closed Claim Counts as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            3383,
+            6049,
+            6932,
+            7415,
+            7643,
+            7750,
+            7789,
+            7806
+          ],
+          [
+            3756,
+            6715,
+            7695,
+            8231,
+            8484,
+            8603,
+            8647,
+            null
+          ],
+          [
+            4302,
+            7692,
+            8815,
+            9429,
+            9719,
+            9855,
+            null,
+            null
+          ],
+          [
+            4192,
+            7495,
+            8588,
+            9187,
+            9469,
+            null,
+            null,
+            null
+          ],
+          [
+            4149,
+            7418,
+            8501,
+            9093,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3376,
+            6035,
+            6916,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3482,
+            6226,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            3230,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 314
+    },
+    ch13_exhibit2_sheet8: {
+      locator: "Chapter 13, Exhibit II, Sheet 8",
+      printed_page: 311,
+      units: "$000",
+      adjusted_paid: {
+        title: "Adjusted Paid Claims as of (months)",
+        ages: [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          84,
+          96
+        ],
+        origins: [
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976"
+        ],
+        values: [
+          [
+            1431,
+            4277,
+            6463,
+            8497,
+            9579,
+            10075,
+            10191,
+            10256
+          ],
+          [
+            1745,
+            5181,
+            7865,
+            10156,
+            11301,
+            11744,
+            12031,
+            null
+          ],
+          [
+            1985,
+            6243,
+            9594,
+            12233,
+            13550,
+            14235,
+            null,
+            null
+          ],
+          [
+            2247,
+            7228,
+            11072,
+            13837,
+            15383,
+            null,
+            null,
+            null
+          ],
+          [
+            2585,
+            7999,
+            11982,
+            15278,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2292,
+            7271,
+            11771,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2718,
+            9182,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            2801,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      pdf_page: 317
     }
   }
 };
@@ -13939,6 +15271,63 @@ CHECKS.push(
         { what: "total IBNR", printed: coUnpaid.totals.ibnr, tolerance: 1 + 1e-6, actual: (res) => Number(res.values.total_ibnr) },
         { what: "total unpaid", printed: coUnpaid.totals.unpaid, tolerance: 1 + 1e-6, actual: (res) => Number(res.values.total_unpaid) }
       ]
+    }]
+  }
+);
+var cells = (printed, tolerance, read) => printed.values.flatMap((row2, i) => row2.flatMap((value, j) => value === null ? [] : [{
+  what: `${printed.origins[i]} at ${printed.ages[j]}`,
+  printed: value,
+  tolerance: tolerance(i, j, value),
+  actual: (res) => read(res)[i][j] ?? NaN
+}]));
+var triangleOf = (res) => res.values.triangle.values;
+var bsCase = F.ch13_exhibit1_sheet6;
+CHECKS.push({
+  tool: "reserving.case_adequacy_adjustment",
+  source: friedlandRef(bsCase),
+  cases: [{
+    name: "The adjusted reported claim triangle",
+    input: {
+      trend: bsCase.severity_trend,
+      reported: F.ch13_exhibit1_sheet1.reported,
+      paid: F.ch13_exhibit1_sheet2.paid,
+      open: F.ch13_exhibit1_sheet4.open_counts
+    },
+    expect: [
+      ...cells(bsCase.adjusted_reported, () => DOLLAR, triangleOf),
+      ...cells(bsCase.adjusted_average_case, () => DOLLAR, (res) => res.values.average_case)
+    ]
+  }]
+});
+var bsPaid = F.ch13_exhibit2_sheet1.paid;
+var bsClosed = F.ch13_exhibit2_sheet2.closed_counts;
+var bsCounts = F.ch13_exhibit2_sheet4.rows;
+var steepest = bsPaid.values.map((row2, i) => {
+  let b = 0;
+  for (let j = 1; j < row2.length && row2[j] !== null; j++) {
+    b = Math.max(b, Math.abs(Math.log(row2[j] / row2[j - 1]) / (bsClosed.values[i][j] - bsClosed.values[i][j - 1])));
+  }
+  return b;
+});
+var onDiagonal = (i, j) => j === bsPaid.ages.length - 1 - i;
+var bsSettlementInput = { paid: bsPaid, closed: bsClosed, rows: bsCounts.map((r) => ({ origin: r.origin, counts: r.ultimate_counts })) };
+CHECKS.push(
+  {
+    tool: "reserving.settlement_rate_adjustment",
+    source: friedlandRef(F.ch13_exhibit2_sheet5),
+    cases: [{
+      name: "The adjusted closed claim counts",
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet5.adjusted_closed_counts, (i, j) => onDiagonal(i, j) ? 1e-9 : 1 + 1e-6, (res) => res.values.adjusted_closed)
+    }]
+  },
+  {
+    tool: "reserving.settlement_rate_adjustment",
+    source: friedlandRef(F.ch13_exhibit2_sheet8),
+    cases: [{
+      name: "The adjusted paid claim triangle",
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet8.adjusted_paid, (i, j, value) => onDiagonal(i, j) ? 1e-9 : 0.5 + 1 + 0.5 * steepest[i] * value, triangleOf)
     }]
   }
 );

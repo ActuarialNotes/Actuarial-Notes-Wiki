@@ -627,6 +627,66 @@ describe('Case Outstanding Development', () => {
   })
 })
 
+describe('Case Adequacy Adjustment', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2022', '2023'], ages: [12, 24], values })
+  const input = { trend: 0.1, reported: tri([[1000, 1500], [1400, null]]), paid: tri([[400, 900], [500, null]]), open: tri([[100, 60], [90, null]]) }
+
+  it('carries the latest average case outstanding back at the trend, and leaves the latest diagonal alone', () => {
+    const r = run('reserving.case_adequacy_adjustment', input)
+    const t = (r.values.triangle as { values: (number | null)[][] }).values
+    // 2023 holds 900 on 90 open claims: 10 each, so 2022 at 12 is 10 ÷ 1.1 on its 100 open, plus 400 paid.
+    expect(t[0][0]).toBeCloseTo(100 * (10 / 1.1) + 400, 9)
+    expect(t[0][1]).toBe(1500)
+    expect(t[1]).toEqual([1400, null])
+    expect(r.values.latest_average_case).toEqual([10, 10])
+    expect(r.values.total_change).toBeCloseTo(100 * (10 / 1.1) + 400 - 1000, 9)
+  })
+
+  it('refuses case outstanding with no open claims on the latest diagonal', () => {
+    expect(() => run('reserving.case_adequacy_adjustment', { ...input, open: tri([[100, 60], [0, null]]) })).toThrow(/no open claims/)
+  })
+
+  it('hands the adjusted triangle to Age-to-Age Factors', () => {
+    const out = run('reserving.case_adequacy_adjustment')
+    const next = tool('reserving.case_adequacy_adjustment').next![0].build(out.input, out)
+    expect(run('reserving.age_to_age_factors', next).values.intervals).toEqual(['12–24', '24–36'])
+  })
+})
+
+describe('Settlement Rate Adjustment', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2021', '2022', '2023'], ages: [12, 24, 36], values })
+  const input = {
+    paid: tri([[100, 400, 800], [100, 400, null], [100, null, null]]),
+    closed: tri([[50, 80, 90], [50, 70, null], [40, null, null]]),
+    rows: [{ origin: '2021', counts: 100 }, { origin: '2022', counts: 100 }, { origin: '2023', counts: 100 }],
+  }
+
+  it('restates closed counts at the latest disposal rates, and reads paid claims at them off each origin\'s curve', () => {
+    const r = run('reserving.settlement_rate_adjustment', input)
+    expect(r.values.disposal_rates).toEqual([0.4, 0.7, 0.9])
+    expect(r.values.adjusted_closed).toEqual([[40, 70, 90], [40, 70, null], [40, null, null]])
+    const t = (r.values.triangle as { values: (number | null)[][] }).values
+    // 2021 at 24: 70 closed is inside 50 to 80, where paid runs from 100 to 400.
+    expect(t[0][1]).toBeCloseTo(100 * Math.pow(4, 20 / 30), 9)
+    // 2021 at 12: 40 closed is below every count it has, so the 12 to 24 curve is run back.
+    expect(t[0][0]).toBeCloseTo(100 * Math.pow(4, -10 / 30), 9)
+    // The latest diagonal is not touched.
+    expect([t[0][2], t[1][1], t[2][0]]).toEqual([800, 400, 100])
+    expect(r.warnings).toEqual(["2 cells are read past the origin's own closed counts, on the nearest curve."])
+  })
+
+  it('needs an ultimate count for every origin, and positive paid claims to fit', () => {
+    expect(() => run('reserving.settlement_rate_adjustment', { ...input, rows: input.rows.slice(1) })).toThrow(/one ultimate claim count for each origin/)
+    expect(() => run('reserving.settlement_rate_adjustment', { ...input, paid: tri([[0, 400, 800], [100, 400, null], [100, null, null]]) })).toThrow(/needs both to be positive/)
+  })
+
+  it('hands the adjusted triangle to Age-to-Age Factors', () => {
+    const out = run('reserving.settlement_rate_adjustment')
+    const next = tool('reserving.settlement_rate_adjustment').next![0].build(out.input, out)
+    expect(run('reserving.age_to_age_factors', next).values.intervals).toEqual(['12–24', '24–36'])
+  })
+})
+
 describe('Reconcile', () => {
   it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
     const r = run('general.reconcile')

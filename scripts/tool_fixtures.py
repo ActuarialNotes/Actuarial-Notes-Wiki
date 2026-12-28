@@ -543,6 +543,45 @@ def friedland_ch12_unpaid(text: str) -> dict:
     }
 
 
+def friedland_triangles(locator: str, titles: dict[str, str], width: int, units: str):
+    """An exhibit sheet's triangles, each under its own heading: `titles` names the ones to read."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'units': units,
+            **{key: titled_triangle(lines, title, width) for key, title in titles.items()},
+        }
+    return parse
+
+
+def friedland_ch13_case_adjusted(text: str) -> dict:
+    """Chapter 13, Exhibit I, Sheet 6: the reported claims restated at the latest case adequacy, and the trend used."""
+    lines = lines_of(text)
+    exhibit = friedland_triangles('Chapter 13, Exhibit I, Sheet 6', {
+        'adjusted_average_case': 'Adjusted Average Case Outstanding as of (months)',
+        'adjusted_reported': 'Adjusted Reported Claims as of (months)',
+    }, 8, '$')(text)
+    trend = parse_number(lines[lines.index('Selected Annual Severity Trend Rate') + 1])
+    if trend is None:
+        raise ValueError('Chapter 13, Exhibit I, Sheet 6: no severity trend under its heading')
+    return {**exhibit, 'severity_trend': trend}
+
+
+def friedland_ch13_ultimate_counts(text: str) -> dict:
+    """Chapter 13, Exhibit II, Sheet 4: the projected ultimate claim counts the disposal rates are taken on."""
+    lines = lines_of(text)
+    rows = year_rows(lines, lines.index('(5)') + 1, 'Total', width=4)
+    keys = ['age', 'reported_counts', 'cdf', 'ultimate_counts']
+    return {
+        'locator': 'Chapter 13, Exhibit II, Sheet 4',
+        'printed_page': printed_page(lines),
+        'units': 'counts',
+        'rows': [{'origin': y, **dict(zip(keys, v))} for y, v in rows.items()],
+    }
+
+
 def werner_page(lines: list[str]) -> str:
     """A chapter page prints its number under the running head; an appendix exhibit ends with its own ('A - 7')."""
     if lines[0].startswith('Chapter'):
@@ -847,6 +886,15 @@ FRIEDLAND_EXHIBITS = {
     'ch12_exhibit1_sheet2': (277, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 2')),
     'ch12_exhibit1_sheet3': (278, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 3')),
     'ch12_exhibit1_sheet5': (280, friedland_ch12_unpaid),
+    'ch13_exhibit1_sheet1': (300, friedland_triangles('Chapter 13, Exhibit I, Sheet 1', {'reported': 'Unadjusted Reported Claims as of (months)'}, 8, '$')),
+    'ch13_exhibit1_sheet2': (301, friedland_triangles('Chapter 13, Exhibit I, Sheet 2', {'paid': 'Unadjusted Paid Claims as of (months)'}, 8, '$')),
+    'ch13_exhibit1_sheet4': (303, friedland_triangles('Chapter 13, Exhibit I, Sheet 4', {'open_counts': 'Open Claim Counts as of (months)'}, 8, 'counts')),
+    'ch13_exhibit1_sheet6': (305, friedland_ch13_case_adjusted),
+    'ch13_exhibit2_sheet1': (310, friedland_triangles('Chapter 13, Exhibit II, Sheet 1', {'paid': 'Paid Claims as of (months)'}, 8, '$000')),
+    'ch13_exhibit2_sheet2': (311, friedland_triangles('Chapter 13, Exhibit II, Sheet 2', {'closed_counts': 'Closed Claim Counts as of (months)'}, 8, 'counts')),
+    'ch13_exhibit2_sheet4': (313, friedland_ch13_ultimate_counts),
+    'ch13_exhibit2_sheet5': (314, friedland_triangles('Chapter 13, Exhibit II, Sheet 5', {'adjusted_closed_counts': 'Adjusted Closed Claim Counts as of (months)'}, 8, 'counts')),
+    'ch13_exhibit2_sheet8': (317, friedland_triangles('Chapter 13, Exhibit II, Sheet 8', {'adjusted_paid': 'Adjusted Paid Claims as of (months)'}, 8, '$000')),
 }
 
 

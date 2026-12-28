@@ -44,6 +44,8 @@ import { claimTriangle } from './reserving/claimTriangle'
 import { expectedEmergence } from './reserving/expectedEmergence'
 import { frequencySeverity } from './reserving/frequencySeverity'
 import { caseOutstandingDevelopment } from './reserving/caseOutstandingDevelopment'
+import { caseAdequacyAdjustment } from './reserving/caseAdequacyAdjustment'
+import { settlementRateAdjustment } from './reserving/settlementRateAdjustment'
 import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
@@ -73,6 +75,8 @@ export const TOOLS: ToolSpec[] = [
   claimTriangle,
   insurerComparison,
   ratioTriangle,
+  caseAdequacyAdjustment,
+  settlementRateAdjustment,
   ageToAgeFactors,
   developmentToUltimate,
   chainLadder,

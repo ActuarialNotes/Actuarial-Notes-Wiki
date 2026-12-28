@@ -144,7 +144,7 @@ quiz/                                             — the React app (this is whe
   chapters or sections covered. The vault keeps the callout — it is what Obsidian renders,
   and `parseExamSyllabus` reads its links — but the app doesn't: `lib/sourceMaterial.ts`
   lifts the entries out and `WikiArticle` renders them as
-  `components/wiki/SourceMaterialGallery.tsx`, the same shelf of cover/title/metadata cards
+  `components/wiki/SourceMaterialGallery.tsx`, the same cards (`ResourceCard.tsx`)
   the Resources page shows, with each card carrying its reading assignment — and the
   Resources page's own filters above it (Publisher, Year, Vintage with its Added / Dropped
   row; `sourceMaterialShelf` in `lib/sourceMaterial.ts`, the marks shared through

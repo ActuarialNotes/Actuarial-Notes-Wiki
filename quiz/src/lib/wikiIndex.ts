@@ -31,7 +31,7 @@ export interface WikiIndexItem {
   edition?: string
   publisher?: string
   // The page's `Available from` is a PDF the app's reader opens — the card's
-  // PDF mark (`PdfPill`). Documents only.
+  // PDF mark (`components/wiki/ResourceCard.tsx`). Documents only.
   pdf?: boolean
 }
 

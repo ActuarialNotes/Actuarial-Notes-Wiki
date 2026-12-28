@@ -37,7 +37,12 @@ paths:
   each offers with the count choosing it would leave (the other filters applied, OR within a
   filter, AND across them — `questionFilters.ts`'s rule), and the URL the choice rides
   (`?exam=…&year=…`, so Back and Learn's return keep it). Drawn with the question
-  lists' `MultiSelectDropdown`. Both pages are in Learn, and Resources is a row of Study Guides'
+  lists' `MultiSelectDropdown`. The shelf's card is
+  `components/wiki/ResourceCard.tsx`, which an exam page's Readings (`SourceMaterialGallery`) draws
+  too: the cover fills the card's left side in a fixed 112 by 160 frame, trimmed to fit so every
+  cover is the same size, with a PDF mark on one the app reads; then a title of two lines at most,
+  the authors as surnames (`shortAuthors`; a lone author or any organisation as written), the year
+  and edition. The publisher is left to the filter and the reader. Both pages are in Learn, and Resources is a row of Study Guides'
   home. Learn itself returns to the page last read there from another
   place and leads to its home from inside it (`learnTarget` in `lib/places.ts`); a question's page and
   a page opened as a search result are never that remembered page (`remembersWikiPlace`,
@@ -47,10 +52,10 @@ paths:
 - `resourceVintages.ts` — the Resources page's **Vintage** filter: with exactly one exam
   chosen, which *edition* of its syllabus the shelf shows (the newest by default, so a
   retired reading an exam page keeps for the record is off it), and what that edition
-  **added** and **dropped** against the one before. Additions are **always** marked (green
-  ring, a fixed *Added N* count under the filter row — not a toggle: switching it off left
+  **added** and **dropped** against the one before. Additions are **always** marked (a green
+  *Added in* pill, a fixed *Added N* count under the filter row, which shows only when the edition changed something — not a toggle: switching it off left
   the additions leading the grid with nothing saying why); **Dropped** is the one toggle,
-  putting the dropped readings back on the shelf (red ring, struck title) to be seen. The
+  putting the dropped readings back on the shelf (red pill, struck title) to be seen. The
   changes lead the grid. The editions are
   `data/syllabusVintages.ts`: per exam, newest first, each edition's document (URL and the
   version line it prints — CAS overwrites outline files in place) and its diff; the newest

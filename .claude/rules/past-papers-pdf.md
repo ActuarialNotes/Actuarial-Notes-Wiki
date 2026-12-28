@@ -34,7 +34,7 @@ paths:
   `Available from:` PDF — an ASOP, a CAS study note — in that viewer instead of a browser tab.
   A PDF is always *read*, never downloaded: every host the vault links a PDF on is on the
   proxy's allowlist (`examPdf.test.ts` reads every `Resources/` page to hold it there), and
-  the resource cards on both shelves carry a **PDF** pill (`PdfPill`) for such a source.
+  the resource cards on both shelves carry a **PDF** mark on the cover (`components/wiki/ResourceCard.tsx`) for such a source.
   And the study guide header's **info button** (`components/wiki/ExamSittingInfoButton.tsx`),
   which lays the selected sitting's dates out as a timeline — see "The sitting's details".
 

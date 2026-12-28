@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ba394fcae6c3c09f22affa1dbd8932b203d2402f549a8dc8a4a0d239a00ccfe7
+  content_hash: sha256:e838d904cbbf296b92d11e087bed2e59cfacc1747183b6db3a7c195f5d8004e9
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §5.1 geometric P(T=j)=q^{j−1}p (p.185, PDF p.193); P(T>k)=q^k and memoryless P(T>r+s|T>r)=q^s (p.186, PDF p.194), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Geometric Distribution: N trial number of first success, M=N−1 failures; P(N>n)=(1−p)^n; memoryless property; E(N)=1/p, var(N)=(1−p)/p²; E(M)=(1−p)/p, var(M)=(1−p)/p², read 2026-12-19, sha256:505e140bf2af5fc070e9d1e4d1e7c49b9ff7b338d87a733deae797ae3ad82178 — https://www.randomservices.org/random/bernoulli/Geometric.html"
@@ -13,6 +13,7 @@ verification:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Poisson process > The Poisson Distribution: P(N_t=0)=e^{-rt}; independent counts on disjoint intervals, read 2026-12-19, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.0 chain rule for conditional probability, read 2026-12-19, sha256:710a9dc4a4649d3297aa9f12e83f4f17ac918720454ea919d507f7354e6c4150 — https://www.probabilitycourse.com/chapter1/1_4_0_conditional_probability.php"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 learning objective: geometric (PDF p.3), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Geometric Distribution.md
@@ -94,11 +95,7 @@ Some questions count the failures before the first success, $N = X - 1$, which s
 
 - $k = 0, 1, 2, \ldots$
 
-Its mean is $(1-p)/p$, one less than the mean of $X$, and its variance is the same, $(1-p)/p^2$. Loss Models (FAM, MAS-I) writes this form with $\beta = (1-p)/p$:
-
-> $$P(N = k) = \frac{\beta^k}{(1+\beta)^{k+1}}$$
-
-- $\beta$ is the mean, and the variance is $\beta(1 + \beta)$.
+Its mean is $(1-p)/p$, one less than the mean of $X$, and its variance is the same, $(1-p)/p^2$.
 
 > [!example]- A claim count has $P(N = k) = \frac{1}{3}\left(\frac{2}{3}\right)^k$ for $k = 0, 1, 2, \ldots$. What are $E[N]$, $\text{Var}(N)$ and $P(N \ge 3)$? {Example}
 > - The support starts at 0, so this is the failures form with $p = 1/3$.
@@ -117,3 +114,11 @@ When each period, such as a year, independently has the same probability $q$ of 
 > > - A year has an accident with probability $1 - e^{-0.2}$.
 > > - The first 3 years have none, with probability $e^{-0.2 \times 3} = e^{-0.6}$.
 > > - The probability is $e^{-0.6}(1 - e^{-0.2})$, which is $0.0995$.
+
+## On other exams
+
+Loss Models (FAM, MAS-I) writes the count of failures before the first success with $\beta = (1-p)/p$:
+
+> $$P(N = k) = \frac{\beta^k}{(1+\beta)^{k+1}}$$
+
+- $\beta$ is the mean, and the variance is $\beta(1 + \beta)$.

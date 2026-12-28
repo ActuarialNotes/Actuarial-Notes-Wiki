@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:88e4a4ab1c2b13ab3b32094514af56f5c903cc8848cc98477b38aaf781e8e1fb
+  content_hash: sha256:8afa272e3cc31337ce49d7365a1f9d9b3d08b206cc7264a84975b11b9178eb01
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, Extensions: moment about a of order n; raw and central moments; second central moment is the variance, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
     - "Siegrist (randomservices.org), 4.4 Skewness and Kurtosis, skw(X) = E[((X-mu)/sigma)^3] = (E(X^3) - 3 mu E(X^2) + 2 mu^3)/sigma^3; exponential skw = 2, E(X^n) = n!/r^n; symmetric is unskewed, sha256:45d1ae0c75cf3412cbf7e56ea88b6715cbd7520b581ff1e2808468f3d5b534c2 — https://www.randomservices.org/random/expect/Skew.html"
@@ -15,6 +15,8 @@ verification:
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), Special Distributions > The Pareto Distribution, Moments: E(Z^n) = a/(a-n) for 0 < n < a, E(Z^n) = infinity for n >= a, sha256:2a199f9981591509d4e19a3350cf139c0dcfd448adbb65bcce0058b7c25a4d8b — https://www.randomservices.org/random/special/Pareto.html"
     - "Wikipedia, Lomax distribution (HTML fetched 2026-12-19), Non-central moments: E[X^nu] exists only if alpha > nu; Relation to the Pareto distribution: Lomax is Pareto Type I shifted to start at 0, sha256:5cecdca8b205ce31ba599e93114773761cab38dd93ab6a501add3f826a796b80 — https://en.wikipedia.org/wiki/Lomax_distribution"
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 (moments; beta, exponential, gamma, normal and uniform named, lognormal not) p.3; readings exclude moment generating functions at Wackerly 3.9 and Leemis 3.4 and 6.3, pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA Exam P sample questions, May 2026, full-text search: no moment generating function and no lognormal, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Moment.md
@@ -74,19 +76,6 @@ A positive skewness means a long right tail. Every odd central moment of a symme
 > - The variance is $2 \times 10^6 - 10^6 = 10^6$, so $\sigma = 1{,}000$.
 > - The skewness is $\frac{2 \times 10^9}{10^9} = 2$.
 
-## Moments from the moment generating function
-
-The moment generating function of $X$ is $M_X(t) = E[e^{tX}]$. Its $n$th derivative at 0 is the $n$th moment:
-
-> $$E[X^n] = M_X^{(n)}(0)$$
-
-The function itself gives other expected values, such as $E[e^{X}] = M_X(1)$.
-
-> [!example]- An exponential $X$ with mean $\theta$ has $M_X(t) = (1 - \theta t)^{-1}$. What are $E[X]$ and $E[X^2]$? {Example}
-> - The first derivative is $M_X'(t) = \theta(1 - \theta t)^{-2}$, so $E[X] = M_X'(0) = \theta$.
-> - The second derivative is $M_X''(t) = 2\theta^2(1 - \theta t)^{-3}$.
-> - So $E[X^2] = M_X''(0) = 2\theta^2$.
-
 ## Moments that do not exist
 
 A moment exists only when its sum or integral converges. An integral of $x^{-k}$ from 1 to $\infty$ converges only when
@@ -100,7 +89,25 @@ A heavy-tailed [[Pareto Distribution|Pareto]] with shape $\alpha$ has $E[X^n]$ f
 > - $E[X^2] = \int_1^{\infty} 2x^{-1}\,dx$. The power is $k = 1$, so it diverges.
 > - The mean is 2, and the second moment does not exist.
 
-## Matching a lognormal to two moments
+> [!trap] A formula for a moment that does not exist
+> The Pareto formula for $E[X^2]$ divides by zero at $\alpha = 1$ and $\alpha = 2$, and returns a number for other $\alpha < 2$, but $E[X^2]$ is infinite for every $\alpha \leq 2$. Check $n < \alpha$ before using it.
+
+## On other exams
+
+### Moments from the moment generating function
+
+The moment generating function of $X$ is $M_X(t) = E[e^{tX}]$. Its $n$th derivative at 0 is the $n$th moment:
+
+> $$E[X^n] = M_X^{(n)}(0)$$
+
+The function itself gives other expected values, such as $E[e^{X}] = M_X(1)$.
+
+> [!example]- An exponential $X$ with mean $\theta$ has $M_X(t) = (1 - \theta t)^{-1}$. What are $E[X]$ and $E[X^2]$? {Example}
+> - The first derivative is $M_X'(t) = \theta(1 - \theta t)^{-2}$, so $E[X] = M_X'(0) = \theta$.
+> - The second derivative is $M_X''(t) = 2\theta^2(1 - \theta t)^{-3}$.
+> - So $E[X^2] = M_X''(0) = 2\theta^2$.
+
+### Matching a lognormal to two moments
 
 A [[Lognormal Distribution|lognormal]] is a random variable whose logarithm is normal with mean $\mu$ and variance $\sigma^2$. The lognormal with a given mean $m$ and standard deviation $s$ has
 
@@ -113,6 +120,3 @@ Mack (1994) uses this to fit a lognormal to a chain-ladder reserve and its stand
 > [!example]- A reserve has mean 100 and standard error 50. Which lognormal has the same mean and standard deviation? {Example}
 > - $\sigma^2 = \ln(1 + 0.25) = 0.2231$.
 > - $\mu = \ln 100 - 0.1116 = 4.4936$.
-
-> [!trap] A formula for a moment that does not exist
-> The Pareto formula for $E[X^2]$ divides by zero at $\alpha = 1$ and $\alpha = 2$, and returns a number for other $\alpha < 2$, but $E[X^2]$ is infinite for every $\alpha \leq 2$. Check $n < \alpha$ before using it.

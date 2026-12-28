@@ -2,10 +2,11 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:464f3503e3a33d0218d66d850300fa1865ddfb88f7936f15db9f06bea5879a2a
+  content_hash: sha256:7f274449c2ef6f84ee0f77d31b766d3a0c6e170f3106f80091e105414f2b9b94
   sources:
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible, moral hazard, Y^L=(X-d)+, Y^P, F_YL, E(Y^L)=int_d^inf S, E(Y^P)=E(Y^L)/(1-F(d)), LER, exponential memoryless per payment; §3.4.2 X^u, Pr(Y=u)=1-F(u), E[(X^u)^k]=int_0^u x^k f + u^k(1-F(u)) = int_0^u k x^(k-1) S; §3.4.3 coinsurance alpha after deductible and limit, Y^L=alpha[(X^u)-(X^d)], maximum payment alpha(u-d) with u the maximum covered loss; inflation (1+r)X with d and u unchanged; exercise 'maximum covered loss of 25 (policy limit 20)' with deductible 5, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.2 The Exponential Distribution: memoryless property, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
@@ -18,6 +19,9 @@ verification:
 ---
 
 ![[Media/Figures/Payment_Random_Variable.svg|340]]
+
+> [!why] What a payment random variable is for
+> A payment random variable is for working out what an insurer will pay, which is often less than the loss. Suppose a homeowner covers the first 200 of any storm damage. If a storm does 900 of damage, the insurer pays 700. If it does 150, the insurer pays nothing. The insurer's price has to cover its payments, so the payment needs its own probabilities and its own average.
 
 A **Payment Random Variable** $Y$ is the amount the [[Insurer|insurer]] pays on a loss. It is found from the [[Loss Random Variable|loss random variable]] $X$ by applying the policy's [[Deductible|deductible]] $d$, [[Coinsurance Percentage|coinsurance percentage]] $\alpha$ and [[Benefit Limit|benefit limit]] $u$:
 
@@ -114,6 +118,8 @@ The most this policy pays is $\alpha u$, while a cap on the payment pays up to $
 > > - Capping the excess: $\min(1300, 900) = 900$, then $0.75 \times 900 = 675$.
 > > - Capping the payment: $0.75 \times 1300 = 975$, then $\min(975, 900) = 900$.
 
-## The payment random variable in life insurance
+## On other exams
+
+### The payment random variable in life insurance
 
 On FAM, a benefit paid only if the time of death $T$ falls in an interval has present value 0 when $T$ is outside it. The probability of $T$ outside the interval is a point mass at 0, as the deductible's is above.

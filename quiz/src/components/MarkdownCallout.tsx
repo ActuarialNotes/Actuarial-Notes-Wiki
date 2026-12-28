@@ -7,6 +7,7 @@ import {
   AlertOctagon,
   CheckCircle2,
   BookOpen,
+  Compass,
   Quote,
   Pencil,
   Sparkles,
@@ -205,6 +206,10 @@ const TRAP_STYLE: CalloutStyle = {
   card: true,
 }
 
+// What a concept is for, above its definition, on a page that starts a new
+// idea ("What probability is for"). The idea card's outline, with its own icon.
+const WHY_STYLE: CalloutStyle = { ...IDEA_STYLE, icon: Compass }
+
 const STYLE_MAP: Record<string, CalloutStyle> = {
   note: DEFAULT_STYLE,
   info: SKY,
@@ -234,6 +239,7 @@ const STYLE_MAP: Record<string, CalloutStyle> = {
   abstract: CYAN,
   summary: CYAN,
   tldr: CYAN,
+  why: WHY_STYLE,
   idea: IDEA_STYLE,
   trap: TRAP_STYLE,
 }

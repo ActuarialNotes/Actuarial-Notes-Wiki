@@ -42,6 +42,7 @@ ONTOLOGY: dict[str, tuple[str, str]] = {
     "Bayes Theorem": ("Bayes Theorem", P_GENERAL),
     "Set Theory and Venn Diagrams": ("Set Theory", P_GENERAL),
     "Set Theory": ("Set Theory", P_GENERAL),
+    "Set": ("Set", P_GENERAL),
     "Venn Diagram": ("Venn Diagram", P_GENERAL),
     "Continuous Univariate Distributions": ("Continuous Univariate Distributions", P_UNIVARIATE),
     "Probability Rules": ("Probability Rules", P_GENERAL),

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:abb97e57ed64bdc54164d7a3a2da83dbdcddf502436adb90402d4dadb02f297a
+  content_hash: sha256:4728f91e27bafea6d7be4909ae203ce89e8970e502ca348ba6bf7a3e8fbd25a8
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.1 A Counting Technique N=n1·n2·…·nr (p.76, PDF p.84); §3.2 Ex. 3.5 subsets of {a,b,c} and Cor. 3.5 a set of n elements has 2^n subsets (pp.93, 104, PDF pp.101, 112); Thm 3.8 Inclusion-Exclusion Principle with sign pattern (p.104, PDF p.112), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: Kolmogorov axioms (a)-(c), countable additivity finite or countably infinite; discrete case P(A)=Σf(x), Σf=1; complement, difference and proper difference rules, increasing property and P(A)≤1; Boole and Bonferroni inequalities, two-event bounds; partition rule; inclusion-exclusion for two, three and n events, general Bonferroni inequalities for truncated sums, read 2026-12-19, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
@@ -14,6 +14,9 @@ verification:
     - "Ross, Introduction to Probability Models, 12th ed., printed Contents (TU Ilmenau scan via GBV), PDF p.6: 9.2.1 Minimal Path and Minimal Cut Sets, 9.4 Bounds on the Reliability Function, 9.4.1 Method of Inclusion and Exclusion, read 2026-12-19, sha256:0c754803d244fd8e3d9343742c99e98ded9a331894a833711e17b018622023dc — https://www.gbv.de/dms/ilmenau/toc/1665053453.PDF"
     - "Xing, ECE544 Lecture 11 Reliability Block Diagrams (UMass Dartmouth, Fall 2022), PDF p.9 (cut sets, minimal cut sets) and p.11 (system failure = all basic events in one or more mincuts occur; inclusion/exclusion), read 2026-12-19, sha256:725a5930f8439e9627f9139b86e6a48341b4f0b0b56f6b4330ad3e3d801f1c97 — https://xingteaching.sites.umassd.edu/files/2022/10/Lecture11-s.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "CAS, Exam MAS-I Content Outline 2026, PDF p.6: Ross, Introduction to Probability Models, Sections 9.1-9.6, read 2026-12-28, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Xing, ECE544 Lecture 11 Reliability Block Diagrams (UMass Dartmouth, Fall 2022), PDF p.9 (minimal cut sets) and p.11 (system failure is the union over minimal cut sets, computed by inclusion/exclusion), read 2026-12-28, sha256:725a5930f8439e9627f9139b86e6a48341b4f0b0b56f6b4330ad3e3d801f1c97 — https://xingteaching.sites.umassd.edu/files/2022/10/Lecture11-s.pdf"
+    - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Inclusion-Exclusion Principle.md
@@ -82,8 +85,6 @@ Stopping after the pairs gives a lower bound:
 
 > $$P\Big(\bigcup_{i} E_i\Big) \ge \sum_{i} P(E_i) - \sum_{i<j} P(E_i \cap E_j)$$
 
-Exam MAS-I uses these bounds for the probability that a system of components fails, where failure is a union of events, one for each minimal cut set.
-
 > [!example]- For the 1,000 customers above, what bounds do the single and pairwise counts give on the probability of holding at least one policy? {Example}
 > - The single events give the upper bound $\frac{1{,}050}{1{,}000} = 1.05$, which says nothing here.
 > - The singles less the pairs give the lower bound $\frac{1{,}050 - 290}{1{,}000} = 0.76$.
@@ -91,3 +92,7 @@ Exam MAS-I uses these bounds for the probability that a system of components fai
 
 > [!trap] The triple term left off
 > Stopping after the pairwise subtractions undercounts the union by $P(E \cap F \cap G)$. On the customer example, it gives 760 customers with at least one policy instead of 790.
+
+## On other exams
+
+Exam MAS-I uses the bounds above for the probability that a system of components fails, where failure is a union of events, one for each minimal cut set.

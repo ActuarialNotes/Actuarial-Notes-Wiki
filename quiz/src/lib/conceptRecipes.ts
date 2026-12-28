@@ -145,7 +145,12 @@ export function pageOpening(markdown: string): { prose: string[]; formulas: stri
   const body = pageBody(markdown).replace(/<!--[\s\S]*?-->/g, '').replace(/%%[\s\S]*?%%/g, '')
   let math: string[] | null = null
   let seen = false
+  let inWhy = false
   for (const raw of body.split('\n')) {
+    // The card above the definition saying what the concept is for is passed over, like a leading figure.
+    if (!seen && /^>\s*\[!why\]/i.test(raw)) inWhy = true
+    else if (!raw.startsWith('>')) inWhy = false
+    if (inWhy) continue
     const line = raw.replace(/^(\s*>)+\s?/, '').trim()
     if (math) {
       math.push(line)

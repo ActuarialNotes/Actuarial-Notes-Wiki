@@ -2,14 +2,19 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-10-09
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7ca52cc140d592603de2329f2929564cddaebc3d899a1a1b6bc7392377d598ef
+  content_hash: sha256:482fdd350ad17ce7154383a3f4f4241f433ce067ecf960551bd656e5df5d98a7
   sources:
     - "SOA Probability Exam syllabus, November 2026 (7 pp.), pp.1-7 incl. link annotations, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-    - "SOA Probability Exam syllabus, January 2027, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
-    - "SOA Exam P Sample Questions (Aug 2026 rev., re-issued file), cover page changelog, sha256:24980e6de9cc0a68f13ac33b0ab4b18ad8ebb54d42d1afe08eed8bebb212cf06 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
-    - "SOA Exam P Sample Solutions (Aug 2026 rev., re-issued file), cover page, sha256:e10d2649bdf708541f87849c85ef6cde195019cfc8a46ee9647f6733d74d04b2 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA, Probability Exam syllabus, March 2027, all 7 pp. (same words as January 2027 apart from the month), read 2026-12-28, sha256:aca1cdde528ff7df66500c9e59da75c7432438247deda893ed0955023e648e1c — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-03-exam-p-syllabus.pdf"
+    - "SOA, Exam P Sample Questions (300 pp., file of 16 November 2026), cover page and change list, read 2026-12-28, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "SOA, Exam P Sample Solutions (211 pp., file of 16 November 2026), cover page and change list, read 2026-12-28, sha256:147ff95346ea891a1fc9e889f412701a3a41561dcd6f330d285422249ae25c84 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-solutions.pdf"
+    - "SOA, Studying for Probability (P) Exam page: lists the November 2026, January 2027 and March 2027 syllabi, read 2026-12-28, sha256:a2df8f6708bb1516e89afd5e4458cbd3887f46cec212504c40743c2adf6da23e — https://www.soa.org/education/exam-req/edu-exam-p-detail/study/"
+    - "SOA, Probability (P) Exam page, read 2026-12-28, sha256:59d0b13d75a8363872842f249fcf8def2e9106a88d95bf38e14ac7af36dbfe68 — https://www.soa.org/education/exam-req/edu-exam-p-detail/"
+    - "SOA, Online Sample Exams page, read 2026-12-28, sha256:baa886264d61c22357d0d64f1d3b8198017ac7799819e144a2f2ae1aff090f2f — https://www.soa.org/education/exam-req/syllabus-study-materials/edu-exam-p-online-sample/"
+    - "SOA, Tables for Exam P (normal distribution table), read 2026-12-28, sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Exam P-1 (SOA).md
@@ -42,6 +47,8 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 ## Learning Objectives
 
 > [!example]- General Probability {23–30%}
+> *Start with:* [[Set]], [[Sample Space]], [[Event]], [[Probability]], [[Axioms of Probability]], [[Conditional Probability]], [[The Law of Total Probability]]
+>
 > Understand basic concepts of [[Probability]] and [[Discrete Mathematics]].
 > 1. Define [[Set Function|set functions]], [[Venn Diagram|Venn diagrams]], [[Sample Space|sample space]], and [[Event|events]]. Define [[Probability|probability]] as a [[Set Function|set function]] on a collection of [[Event|events]] and state the basic [[Axioms of Probability|axioms of probability]].
 >    - *Key concepts:* [[Set Theory]]
@@ -55,13 +62,9 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 > 
 
 > [!example]- Univariate Random Variables {44–50%}
+> *Start with:* [[Random Variable]], [[Discrete Random Variable]], [[Continuous Random Variable]], [[Probability Density Function (PDF)]], [[Cumulative Distribution Function (CDF)]], [[Expected Value]], [[Variance]]
+>
 > Understand [[Discrete Univariate Distributions]] and [[Continuous Univariate Distributions]] and their applications. 
-> 1. Explain and apply the concepts of [[Probability]], [[Random Variable|Random Variables]], [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
-> 2. Calculate [[Conditional Probability|Conditional Probabilities]].
-> 3. Explain and calculate [[Expected Value|expected values]], including [[Moment|moments]], [[Mode|mode]], [[Median|median]], and [[Percentile|percentiles]].
-> 4. Explain and calculate [[Variance]], [[Standard Deviation]], and [[Coefficient of Variation]].
-> 5. Calculate the amount that an [[Insurer|insurance company]] pays to a [[Policyholder|policyholder]] for a [[Claim|claim]] given [[Policy Information]], including [[Deductible|Deductibles]], [[Coinsurance Percentage|Coinsurance Percentages]], and [[Benefit Limit|Benefit Limits]], as well as other factors, such as [[Inflation]].
-> 6. Calculate the [[Expected Value|expected value]], [[Variance|variance]], and [[Standard Deviation|standard deviation]] of both the [[Loss Random Variable|loss random variable]] and the corresponding [[Payment Random Variable|payment amount random variable]].
 >
 > ### Discrete Univariate Distributions 
 > - [[Binomial Distribution]]
@@ -77,8 +80,18 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 > - [[Gamma]]
 > - [[Normal Distribution]]
 > - [[Uniform Continuous Distribution|Uniform]]
+>
+> ### Learning Outcomes
+> 1. Explain and apply the concepts of [[Probability]], [[Random Variable|Random Variables]], [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
+> 2. Calculate [[Conditional Probability|Conditional Probabilities]].
+> 3. Explain and calculate [[Expected Value|expected values]], including [[Moment|moments]], [[Mode|mode]], [[Median|median]], and [[Percentile|percentiles]].
+> 4. Explain and calculate [[Variance]], [[Standard Deviation]], and [[Coefficient of Variation]].
+> 5. Calculate the amount that an [[Insurer|insurance company]] pays to a [[Policyholder|policyholder]] for a [[Claim|claim]] given [[Policy Information]], including [[Deductible|Deductibles]], [[Coinsurance Percentage|Coinsurance Percentages]], and [[Benefit Limit|Benefit Limits]], as well as other factors, such as [[Inflation]].
+> 6. Calculate the [[Expected Value|expected value]], [[Variance|variance]], and [[Standard Deviation|standard deviation]] of both the [[Loss Random Variable|loss random variable]] and the corresponding [[Payment Random Variable|payment amount random variable]].
 
 > [!example]- Multivariate Random Variables {23–30%}
+> *Start with:* [[Joint Probability Function]], [[Marginal Probability Function]], [[Conditional Probability Function]], [[Independent Random Variables]], [[Independent and Identically Distributed]], [[Moments for Joint Distributions]], [[Covariance]]
+>
 > Understand key concepts in the [[Discrete Random Variable|discrete]] and [[Continuous Random Variable|continuous]] settings concerning [[Multivariate Distribution|multivariate distributions]], the [[Order Statistics|distribution of order statistics]] for [[Independent Random Variables|independent random variables]], and [[Linear Combinations of Random Variables|linear combinations]] of [[Independent Random Variables|independent random variables]], along with associated applications.
 > 1. Determine [[Joint Probability Function|Joint Probability Functions]] and [[Joint Cumulative Distribution Function|Joint Cumulative Distribution Functions]] for [[Discrete Random Variable|discrete random variables]].
 > 2. Determine [[Conditional Probability Function]] and [[Marginal Probability Function]] for [[Discrete Random Variable|discrete random variables]].

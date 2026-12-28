@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b53e6a64b889801f162846aec20e71d471b67f194cb0e7c39d25cb4063cc85e5
+  content_hash: sha256:b20d0a33cdab13d37e6dd5c1997bbe56fbff6601d499b4839dd9f44d6ae80913
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.17 The Beta Distribution: B(a,b) = Gamma(a)Gamma(b)/Gamma(a+b); density on (0,1); a = b = 1 standard uniform; E = a/(a+b), var = ab/((a+b)^2(a+b+1)); symmetric about 1/2 when a = b; k-th order statistic of n standard uniforms is Beta(k, n-k+1), sha256:9ef44a035fff82ca4d81ae3db74baa55abdc511dfea0522006c4a62e60909032 — https://www.randomservices.org/random/special/Beta.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.8 The Gamma Distribution: Gamma(k+1) = k!, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
@@ -13,6 +13,7 @@ verification:
     - "CAS, Exam Content Outline, Modern Actuarial Statistics II (MAS-II), 2026, Domain A Introduction to Credibility, tasks A1-A2 incl. Bayesian credibility, reading Tse (PDF p.2); Tse chs 8.1-8.2 (PDF p.4), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
     - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents (PDF p.12): 8.2 Conjugate distributions, sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
     - "CAS, Exam MAS-II Spring 2019 question booklet, Q19 (PDF p.23): binomial(10, p) likelihood with a beta prior on p, posterior mean asked, sha256:ece3305b695aa96a37c55cbec4ce30ca2a2e013d24141183acfe3b77b71c29f1 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_spmasii-19.pdf"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Beta.md
@@ -85,7 +86,7 @@ The $k$th smallest of $n$ independent uniforms on $(0, 1)$, its $k$th [[Order St
 > [!trap] Off by one in the parameters
 > A density proportional to $x^{a}(1-x)^{b}$ has $\alpha = a + 1$ and $\beta = b + 1$. Reading $\alpha = a$ gives the wrong constant and the wrong mean.
 
-## As a prior on later exams
+## On other exams
 
 On MAS-II, a beta distribution is the [[Conjugate Prior|conjugate prior]] for a binomial probability. A beta prior with $\alpha$ and $\beta$, updated by $x$ successes in $m$ trials, gives a beta posterior with
 

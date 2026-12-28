@@ -70595,6 +70595,1025 @@
      ]
     }
    ]
+  },
+  "p-an-016": {
+   "path": "questions/exam-p/p-an-016.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:d04ea8fc4621a7a8aa8492026f591f9aeed55e2f362e0d96434874b93a9b21be",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The complement of a set A, written A^c, is the set of all elements of the sample space (universal set) that are not in A.",
+     "concept": "Set Complement",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set",
+       "quote": "The **complement** of a set $E$ inside a larger set $S$ is the set of everything in $S$ that is not in $E$. It is written"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "| not $E$ | complement | $E^c$ | in $S$ but not in $E$ |"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The intersection of sets A and B, written A ∩ B, is the set of elements that belong to both A and B.",
+     "concept": "Set Intersection",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set",
+       "quote": "The **intersection** of $E$ and $F$ is the set of everything in both. It is written"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "| $E$ and $F$ | intersection | $E \\cap F$ | in both $E$ and $F$ |"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-017": {
+   "path": "questions/exam-p/p-an-017.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:9e4bf70031ddff8ed53ca351a88d111950ad53be9c62294872ce4aa8b3b9c936",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The elements in neither of two sets form the complement of their union, so the size of the union equals the total size minus the number in neither.",
+     "concept": "Complement of a Set",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "The first law makes \"neither $E$ nor $F$\" the complement of \"$E$ or $F$\", so the probability that neither occurs is"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "\"Neither\" is the complement of the union, so $P(E \\cup F) = 1 - 0.62 = 0.38$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "By inclusion-exclusion, |A ∪ B| = |A| + |B| − |A ∩ B|, because adding the two set sizes counts the overlap twice.",
+     "concept": "Inclusion-Exclusion Principle",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Inclusion-Exclusion Principle",
+       "quote": "The same formula counts the elements of a union of sets, with $|E|$ in place of $P(E)$."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$|E \\cup F| = |E| + |F| - |E \\cap F|$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of elements in exactly one of two sets is the size of their union minus the size of their intersection, |A ∪ B| − |A ∩ B|.",
+     "concept": "Symmetric Difference",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "The event that exactly one of $E$ and $F$ occurs is the union with the intersection taken out. Its probability is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-018": {
+   "path": "questions/exam-p/p-an-018.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:f7932373246e8c01f48e4ce521631d9d07852ac514b63e22a50bbc27d5e02610",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "A sample space is a set of outcomes of an experiment that are mutually exclusive (no two can occur together) and collectively exhaustive (every possible result is one of them).",
+     "concept": "Sample Space",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Sample Space",
+      "quote": "- **exhaustive**: every possible result of the experiment is one of them.",
+      "note": "On the page already, as the second of the two requirements of outcomes; the locator missed it",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-019": {
+   "path": "questions/exam-p/p-an-019.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:d701fc0cdf65fda2385a3fd4103905c328dbbbe9ceda90e98843dcc58d95d9ba",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The sample space of a random experiment is the set of all possible outcomes, each listed once, and in a sequential experiment with a stopping rule each outcome is a complete sequence that ends when the rule is met (at the target event or at the trial limit), so sequences can differ in length.",
+     "concept": "Sample Space",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Sample Space",
+      "quote": "Each outcome is then the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+      "note": "Taught on the page, with a different example",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-020": {
+   "path": "questions/exam-p/p-an-020.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:975c5b5ea01d54a001c869ef7368a6e8f4ae53b8d60d11ae562487a13d328b58",
+   "verdict": "untagged",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The number of ways to arrange n distinct objects in a row is n! = n(n−1)⋯2·1.",
+     "concept": "Permutations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "$n!$, read \"$n$ factorial\", is $n \\times (n-1) \\times \\cdots \\times 2 \\times 1$, with $0! = 1$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "procedure",
+     "statement": "To count the outcomes that do not have a property, subtract the number of outcomes that have it from the total number of outcomes.",
+     "concept": "Complement Rule",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "Read the other way, $P(E) = 1 - P(E^c)$. This is the faster route whenever the complement has fewer outcomes."
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Permutation",
+      "quote": "So the number without the property is the total less the number with it:",
+      "note": "Section added to the page",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    },
+    {
+     "id": "r3",
+     "kind": "procedure",
+     "statement": "To count arrangements in which certain objects must be adjacent, treat them as a single block and arrange the block together with the remaining objects.",
+     "concept": "Permutations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "When $k$ particular objects must be adjacent, glue them into a single block. The block and the other $n-k$ objects are $n-k+1$ units to arrange, and the objects inside the block can be ordered in $k!$ ways, so the number of arrangements is"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "If a task is done in successive stages, the total number of ways is the product of the number of ways at each stage, such as arranging the blocks and then ordering the objects within a block.",
+     "concept": "Multiplication Principle",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "Any of the 10 runners could win gold. Once gold is awarded, there are 9 remaining runners who could win silver, then 8 who could win bronze. … ${}_{10}P_{3} = 10 \\times 9 \\times 8 = 720$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-021": {
+   "path": "questions/exam-p/p-an-021.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:6d536a32f7ead2798fdfcfe1fad90753f7bce5d45e0b14ea20d8c8ec78234956",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The number of distinct arrangements of n objects in a line, where groups of n1, n2, ..., nk objects are identical, is n!/(n1! n2! ... nk!).",
+     "concept": "Permutations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "$$\\frac{n!}{n_1!\\, n_2! \\cdots n_r!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The number of outcomes that do not have a given property equals the total number of outcomes minus the number that have it (complement rule for counting).",
+     "concept": "Counting Principles",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Permutation",
+      "quote": "So the number without the property is the total less the number with it:",
+      "note": "Section added to the page",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-022": {
+   "path": "questions/exam-p/p-an-022.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:7bdc4a64e8f209806948390edd34e67c74cd7e66ae74e0459a6f122a3b007d63",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The cumulative distribution function of a continuous random variable is the integral of its density from the lower end of the support up to x, F(x) = ∫ f(t) dt.",
+     "concept": "Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "For a [[Continuous Random Variable|continuous random variable]] with [[Probability Density Function (PDF)|density]] $f$, the CDF is the area under $f$ up to $x$:"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so that half the probability lies on each side.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Percentile",
+       "quote": "When $F$ is continuous and strictly increasing, $x_p$ is the solution of"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-023": {
+   "path": "questions/exam-p/p-an-023.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:cf333bb6a777bc5d577d95a01fe8d53161807454f2ae0612b606a9efb7b29354",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The median of a continuous distribution is the value m such that the probability of being at or below m is one half.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "With an ordinary deductible d, the insurer's payment per loss on a loss X is max(X − d, 0), so losses at or below the deductible pay 0.",
+     "concept": "Ordinary Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "With a deductible d and a maximum payment u, the payment per loss is min(max(X − d, 0), u), so the maximum is first reached at a loss of d + u.",
+     "concept": "Policy Limit",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Benefit Limit",
+       "quote": "With coinsurance, the payment reaches $u$ at the loss $d + u/\\alpha$, not $d + u$."
+      },
+      {
+       "page": "Payment Random Variable",
+       "quote": "$$Y = \\min\\!\\bigl(\\alpha\\,(X - d)_+,\\ u\\bigr)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "If g is a nondecreasing function, a percentile (including the median) of g(X) equals g applied to the same percentile of X, a property that the mean does not share in general.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "If $g$ is a non-decreasing function, the value of $g$ at the median of $X$ is the median of $g(X)$:"
+      },
+      {
+       "page": "Percentile",
+       "quote": "If $g$ is continuous and increasing, the $100p$th percentile of $g(X)$ is $g$ of the $100p$th percentile of $X$:"
+      },
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "For $g$ that is not linear, $E[g(X)]$ is in general not $g(E[X])$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-024": {
+   "path": "questions/exam-p/p-an-024.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:f732f0c2461d9f52899ef759a18428efd9277c34fd06566896f4230c17e73bf7",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Under an ordinary deductible d, the insurer pays nothing on a loss at or below d and pays the loss minus d on a loss above d.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "A maximum payment (policy limit) caps the amount the insurer pays on a loss, so any excess of the loss over the deductible beyond that cap is not paid by the insurer.",
+     "concept": "Policy Limit",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Benefit Limit",
+       "quote": "The insured keeps the part of the loss above the limit, $(X - u)_+$."
+      },
+      {
+       "page": "Policy Limit",
+       "quote": "Under a limit $u$ and no other modification, the insurer pays the whole loss $X$ when it is below $u$ and pays $u$ when it is not"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The amount of a loss retained by the policyholder equals the loss minus the insurer's payment, which includes both the part below the deductible and any part above the maximum payment.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Policyholder",
+       "quote": "3. everything above the loss at which the limit is reached."
+      },
+      {
+       "page": "Deductible",
+       "quote": "The policyholder keeps the rest of the loss, $\\min(X, d)$, written $X \\wedge d$."
+      },
+      {
+       "page": "Benefit Limit",
+       "quote": "The insured keeps the part of the loss above the limit, $(X - u)_+$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The expected value of a function of a discrete random variable is the sum of the function's value at each outcome multiplied by that outcome's probability.",
+     "concept": "Expected Value",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "The expected value of a function $g(X)$ weights each value of $g$ by the probability of the $x$ that gives it:"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "The [[Expected Value|expected value]] of a function $g(X)$ weights each value $g(x)$ by its probability:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-025": {
+   "path": "questions/exam-p/p-an-025.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:4e5eebd6e03190f43e75fdb6da959f456195b9c103380d26c3fa028c8f786dbd",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "An ordinary deductible is the amount of loss the policyholder pays in full before the insurer begins to pay anything.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "A **Deductible** is the initial amount of a loss that the policyholder must pay before insurance coverage begins."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "With deductible d and coinsurance percentage α, the insurer pays α(X − d) on a loss X that exceeds d, and nothing otherwise.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "$$Y = \\alpha\\,(X - d)_+$$"
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "$$\\text{Payment} = c \\cdot (X - d)^+$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The policyholder's payment is the total loss minus the insurer's payment, which for a loss above the deductible equals the deductible plus the uninsured coinsurance share of the excess.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "The insured pays the deductible and the remaining share $1 - \\alpha$ of the excess."
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "The policyholder pays the $\\$200$ deductible and the 30% share of $\\$300$, $\\$500$ in all."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-026": {
+   "path": "questions/exam-p/p-an-026.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:2761562ebf3b88b8bc9c3377286e917cca2f000a91c3dd7374d2eb94ce481975",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The addition rule states that P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+     "concept": "Addition Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of any event, including a union of events, is at most 1.",
+     "concept": "Probability Axioms",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$0 \\leq P(E) \\leq 1$$"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "So $P(E \\cup F)$ ranges from $\\max(P(E), P(F))$, when one event contains the other, up to $\\min(1, P(E) + P(F))$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The probability of an intersection of two events cannot exceed the probability of either event, because the intersection is a subset of each.",
+     "concept": "Probability Axioms",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "The intersection lies inside both events, so its probability is at most the smaller of $P(E)$ and $P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The product rule P(A ∩ B) = P(A)P(B) holds only when A and B are independent, so independence cannot be assumed unless it is given or established.",
+     "concept": "Independent Events",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "$$P(E \\cap F) = P(E)\\,P(F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "It simplifies to $P(E)\\,P(F)$ exactly when $E$ and $F$ are [[Independent Events|independent]]."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "definition",
+     "statement": "Mutually exclusive events cannot occur together, so their intersection has probability zero and the probability of their union is the sum of their probabilities.",
+     "concept": "Mutually Exclusive Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \\cap F) = 0$ and the rule is the sum $P(E) + P(F)$."
+      },
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "So the [[Probability|probability]] that both occur is $P(E \\cap F) = 0$."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "One event implies another only if it is a subset of it, and having a smaller probability than the other event does not by itself establish this.",
+     "concept": "Events and Set Operations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "If every outcome of an event $E$ is also in an event $F$, $E \\subseteq F$, then"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-027": {
+   "path": "questions/exam-p/p-an-027.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:1e5ef7bd7de3578b6752d89f122d54cc131e023e1afa936bb00cd61240f8916d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The expected value of a function of a discrete random variable is the sum of the function's value at each outcome times the probability of that outcome.",
+     "concept": "Expected Value",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean, Var(X) = E[X^2] - (E[X])^2.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$"
+      },
+      {
+       "page": "Standard Deviation (SD)",
+       "quote": "The variance is usually computed from the first two moments, $\\text{Var}(X) = E[X^2] - (E[X])^2$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The standard deviation of a random variable is the square root of its variance.",
+     "concept": "Standard Deviation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]]."
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "Its **Standard Deviation** is the square root of the variance, which is in the units of $X$."
+      },
+      {
+       "page": "Standard Deviation (SD)",
+       "quote": "The **Standard Deviation** of a [[Random Variable|random variable]] $X$ is the positive square root of its [[Variance|variance]]."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "For an aggregate loss S that sums N independent, identically distributed claim amounts X that are independent of N, Var(S) = E[N] Var(X) + Var(N) (E[X])^2.",
+     "concept": "Compound Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Claim",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,E[X]^2$$"
+      },
+      {
+       "page": "Variance for Conditional and Marginal Distributions",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\sigma^2 + \\text{Var}(N)\\,\\mu^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-028": {
+   "path": "questions/exam-p/p-an-028.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:883676a2278c6e644b6bcc9379272391fd7c36e2c6402c87e92a2cc9a42bc89e",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The coefficient of variation of a random variable is its standard deviation divided by its mean.",
+     "concept": "Coefficient of Variation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coefficient of Variation",
+       "quote": "A **Coefficient of Variation** is the [[Standard Deviation|standard deviation]] of a [[Random Variable|random variable]] divided by its [[Expected Value|mean]]."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "Expectation is linear, so E[aX + b] = aE[X] + b for constants a and b.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      },
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "$$E[aX + b] = aE[X] + b$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For constants a and b, SD(aX + b) = |a| SD(X), since adding a constant does not change spread and multiplying by a constant scales it.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "$$\\sigma(aX + b) = |a|\\,\\sigma(X)$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-029": {
+   "path": "questions/exam-p/p-an-029.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:62d1e1ba6ad1f7c7a806500ed2802dae9c813f330f799b2326ad613adc0a4158",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A conditional statement \"if P then Q\" is false only when P is true and Q is false, so it places no restriction on cases where P is false or where Q is true.",
+     "concept": "Conditional Statement",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "The statement fails only when $E$ occurs and $F$ does not."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "A conditional \"if P then Q\" is logically equivalent to its contrapositive \"if not Q then not P\".",
+     "concept": "Contrapositive",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "Its **contrapositive**, \"if not $F$, then not $E$\", is the same statement, $F^c \\subseteq E^c$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The converse \"if Q then P\" is not logically equivalent to the conditional \"if P then Q\", so the conditional cannot be tested by testing its converse.",
+     "concept": "Converse",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "\"If flood, then fire\" does not mean \"if fire, then flood\"."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-030": {
+   "path": "questions/exam-p/p-an-030.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:8c52f374ec608beaf9f2ddef049b200a3c5656e48a3cd7585c14ac85db241928",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "An event is a set of outcomes of an experiment, consisting of every outcome that satisfies the event's description.",
+     "concept": "Event",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Event",
+       "quote": "An **Event** is a set of outcomes of an experiment."
+      },
+      {
+       "page": "Set Theory",
+       "quote": "\"Less than 5\" is $E = \\{s \\in S : s < 5\\} = \\{1, 2, 3, 4\\}$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The union \"E or F\" of two events is the set of outcomes that are in E, in F, or in both.",
+     "concept": "Union of Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Event",
+       "quote": "| $E$ or $F$ | $E \\cup F$ | in $E$, in $F$, or in both |"
+      },
+      {
+       "page": "Set",
+       "quote": "The **union** of two sets $E$ and $F$ is the set of everything in $E$, in $F$ or in both. It is written"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of outcomes in a union of two events equals the number in the first plus the number in the second minus the number in their intersection, so shared outcomes are counted only once.",
+     "concept": "Inclusion-Exclusion Principle",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Inclusion-Exclusion Principle",
+       "quote": "The same formula counts the elements of a union of sets, with $|E|$ in place of $P(E)$."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$|E \\cup F| = |E| + |F| - |E \\cap F|$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-031": {
+   "path": "questions/exam-p/p-an-031.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:eee5f5a47653022d633930d325fa770c75f95f036e69083791bd4e0241ad1eb8",
+   "verdict": "untagged",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Under a constant annual rate of increase r, a cost X today becomes (1+r)^n X after n years, because the increases compound multiplicatively.",
+     "concept": "Inflation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Inflation",
+       "quote": "Over $n$ years at a compound rate $r$, every loss is multiplied by $(1 + r)^n$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "For a random variable Y = cX with c > 0, P(Y > y) = P(X > y/c), so scaling changes the threshold applied to X rather than multiplying the probability.",
+     "concept": "Transformation of Random Variables",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "For $Y = cX$ with $c > 0$, $P(cX > y) = P(X > y/c)$."
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Inflation",
+      "quote": "The inflated loss is at most $x$ exactly when the original loss is at most $x/(1 + r)$, so its CDF is",
+      "note": "On the tagged page already; the locator quoted another page",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-032": {
+   "path": "questions/exam-p/p-an-032.md",
+   "run": "answerability-20261228-p-an-032",
+   "input_hash": "sha256:5c54e5722a4c711ef871643adf267334bc846bbbb4f10be5396ce2586a17b399",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The joint cumulative distribution function of two random variables is F(x, y) = P(X ≤ x, Y ≤ y), the probability that both are at or below the given values.",
+     "concept": "Joint Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Joint Cumulative Distribution Function",
+       "quote": "A **Joint Cumulative Distribution Function** of [[Random Variable|random variables]] $X$ and $Y$ gives the probability that $X \\le x$ and $Y \\le y$ at the same time:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The probability of a rectangle is P(a < X ≤ b, c < Y ≤ d) = F(b, d) − F(a, d) − F(b, c) + F(a, c).",
+     "concept": "Joint Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Joint Cumulative Distribution Function",
+       "quote": "& P(a < X \\le b,\\ c < Y \\le d) \\\\\n& = F(b, d) - F(a, d) \\\\\n& \\quad - F(b, c) + F(a, c)"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-033": {
+   "path": "questions/exam-p/p-an-033.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:a1ab37e7766a3edd780d93d41cad7eb256f96fa5f5635f20fafe4908d59e1c8b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "Under an ordinary deductible, the insurer pays nothing for a loss at or below the deductible and bases its payment on only the part of a larger loss that exceeds the deductible.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      },
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-034": {
+   "path": "questions/exam-p/p-an-034.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:818a3f0b4562f0818aa41b1d84eae0052ae7c413aad0a8a863691f86178dbb43",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The conditional probability of A given B is P(A and B) divided by P(B), where P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$P(X = x \\mid E) = \\frac{P(X = x \\text{ and } E)}{P(E)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For n independent trials with k categories of probabilities p_1, ..., p_k, the probability of counts n_1, ..., n_k summing to n is n!/(n_1! ... n_k!) times p_1^n_1 ... p_k^n_k.",
+     "concept": "Multinomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Multivariate Distribution",
+       "quote": "& = \\frac{n!}{n_1! \\cdots n_k!}\\,p_1^{n_1} \\cdots p_k^{n_k}"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of successes in n independent trials with success probability p equals x with probability C(n, x) p^x (1-p)^(n-x).",
+     "concept": "Binomial Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "In a multinomial distribution, the count in any single category is binomial with n trials and that category's probability.",
+     "concept": "Multinomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Multivariate Distribution",
+       "quote": "On its own, each count $N_i$ is binomial with $n$ trials and probability $p_i$."
+      }
+     ]
+    }
+   ]
   }
  }
 }

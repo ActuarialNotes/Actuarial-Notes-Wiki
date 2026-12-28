@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:625029c13cc94fa738ca887276c11f8881639c8ec16a9187aaef6ceb01ea202d
+  content_hash: sha256:4e1ca7c7e5b1368e1d4eec9169adb1d4826ff1310c3763a3daa6582de2da82cf
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Foundations > Combinatorial Structures: n^(k)=n(n−1)…(n−k+1), n!=n^(n); race of 10 horses 720; round table (n−1)!; permutations with indistinguishable objects n!/(n1!…nk!); seating and bookshelf exercises with objects kept together (men together 2880=5!·4!, math books together 4,838,400=8!·5!), read 2026-12-19, sha256:63ef90fd651593defb33d7772ecbe92f6198b6b655219a5cb726c76cdc393ccb — https://www.randomservices.org/random/foundations/Structures.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Finite Sampling Models > The Matching Problem: #{X_i=i for all i in J}=(n−j)! for |J|=j, read 2026-12-19, sha256:6c44b9152bd3fe3f4e53e442c55bb21d299ee229e7ae996e5bb893b424b2857f — https://www.randomservices.org/random/urn/Matching.html"
@@ -76,3 +76,16 @@ Seat one object anywhere, then arrange the other $n-1$ relative to it.
 When $k$ particular objects must be adjacent, glue them into a single block. The block and the other $n-k$ objects are $n-k+1$ units to arrange, and the objects inside the block can be ordered in $k!$ ways, so the number of arrangements is
 
 > $$(n-k+1)! \times k!$$
+
+## Arrangements that do not have a property
+
+The arrangements that have a property and the ones that do not together make up all the arrangements. So the number without the property is the total less the number with it:
+
+> $$\text{without} = \text{total} - \text{with}$$
+
+This is useful when the arrangements with the property are easier to count.
+
+> [!example]- Five people, including Ana and Ben, stand in a line. In how many orders are Ana and Ben not next to each other? {Example}
+> - There are $5! = 120$ orders in total.
+> - Ana and Ben are adjacent in $4! \times 2! = 48$ of them.
+> - They are apart in the other $120 - 48 = 72$ orders.

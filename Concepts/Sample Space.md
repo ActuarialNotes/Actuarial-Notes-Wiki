@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:647b071100a8bb233776d9427cd9258e0c345d018872e61d9418c94fb9704b04
+  content_hash: sha256:659d94e27e45a55ab0d9196f0c4541e3af654fff8b73980a6258d56a2cf38032
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -40,6 +40,14 @@ For one roll of a die, the sample space is $\{1, 2, 3, 4, 5, 6\}$.
 > - An outcome records both results, so it is an ordered pair (coin, die).
 > - The sample space $S$ holds the pairs $(H, 1)$, $(H, 2)$, …, $(H, 6)$ and $(T, 1)$, $(T, 2)$, …, $(T, 6)$.
 > - There are 2 results for the coin and 6 for the die, so by the [[Combinatorics#The multiplication principle|multiplication principle]], $|S| = 2 \times 6 = 12$.
+
+Some experiments stop as soon as a certain result appears. Each outcome is then the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.
+
+> [!example]- Parts are inspected until one is defective or three have been inspected. What is the sample space? {Example}
+> - Write $G$ for a good part and $D$ for a defective one.
+> - The inspection stops at the first $D$, which can be the first, second or third part.
+> - If all three parts are good, it stops at the limit of three.
+> - The sample space is $S = \{D, GD, GGD, GGG\}$, with 4 outcomes.
 
 ## Requirements of outcomes in a sample space
 

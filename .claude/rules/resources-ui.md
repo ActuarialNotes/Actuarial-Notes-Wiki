@@ -32,11 +32,13 @@ paths:
 
 - `resourceFilters.ts` — the **Resources** page (`/wiki/resources`, `pages/wiki/WikiResources.tsx`),
   the Study Guides tab's second page: every `Resources/Books` page as one shelf, filtered by
-  **Exam**, **Publisher** and **Year**. This module is what each filter matches (the index
-  item's `exams`, `publisher`, `year` — a page that names none is under none), the options
+  **Exam**, **Publisher**, **Year** and **Topic** (`resourceTopics.ts`: the emerging risks a page's
+  `Topics` frontmatter files it under, a short fixed list; a shelf filtered by topic shows every
+  exam, since a topic's sources are mostly on no syllabus). This module is what each filter matches (the index
+  item's `exams`, `publisher`, `year`, `topics` — a page that names none is under none), the options
   each offers with the count choosing it would leave (the other filters applied, OR within a
   filter, AND across them — `questionFilters.ts`'s rule), and the URL the choice rides
-  (`?exam=…&year=…`, so Back and Learn's return keep it). Drawn with the question
+  (`?exam=…&year=…&topic=Climate+change`, so Back and Learn's return keep it). Drawn with the question
   lists' `MultiSelectDropdown`. The shelf's card is
   `components/wiki/ResourceCard.tsx`, which an exam page's Readings (`SourceMaterialGallery`) draws
   too: the cover fills the card's left side in a fixed 112 by 160 frame, trimmed to fit so every

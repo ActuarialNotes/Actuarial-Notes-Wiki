@@ -470,6 +470,16 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **Emerging Risk Library (the maintainer's request, 2026-12-28; the filter built the same day).**
+  Sources on risks that are still taking shape, kept as resource pages and found through a
+  **Topic** filter on the Resources shelf. A page names its topics in `Topics` frontmatter from a
+  short fixed list (`resourceTopics.ts`, held to the lint's list): Climate change and Artificial
+  intelligence to start, with 25 existing pages filed and 10 added (OSFI, OSFI and FCAC, the AMF,
+  Statistics Canada, EIOPA, the CIA). The new pages are AI-written from the extracted documents
+  and await the maintainer's review. Open: a way in of its own (a Library page listing the
+  topics, each a link into the filtered shelf), more topics (cyber is the next candidate), and
+  whether a topic's sources should be Fact Checked first.
+
 - **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
   Three short, easy questions at the end of each concept's page that check the reader understood
   it; getting all three right marks the page read, with a tick on its title and on its pill on the

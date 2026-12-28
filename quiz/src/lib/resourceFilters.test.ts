@@ -36,6 +36,7 @@ function select(partial: Partial<Record<keyof ResourceFacetSelection, string[]>>
     exam: new Set(partial.exam ?? []),
     publisher: new Set(partial.publisher ?? []),
     year: new Set(partial.year ?? []),
+    topic: new Set(partial.topic ?? []),
   }
 }
 
@@ -171,5 +172,34 @@ describe('searchResources', () => {
     expect(params.toString()).toBe('exam=Exam+FM-2&q=kopp')
     expect(resourceQueryFromParams(params)).toBe('kopp')
     expect(resourceQueryToParams('', params).toString()).toBe('exam=Exam+FM-2')
+  })
+})
+
+describe('the Topic filter', () => {
+  const LIBRARY: WikiIndexItem[] = [
+    doc('Flood market', { publisher: 'Insurance Bureau of Canada', year: 2026, topics: ['Climate change'] }),
+    doc('AI survey', { publisher: 'EIOPA', year: 2026, topics: ['Artificial intelligence'] }),
+    doc('Both', { year: 2025, topics: ['Climate change', 'Artificial intelligence'] }),
+    doc('Werner', { exams: ['Exam 5'], year: 2016 }),
+  ]
+
+  it('keeps the pages filed under any chosen topic, and files an unfiled page under none', () => {
+    expect(names(filterResources(LIBRARY, select({ topic: ['Climate change'] })))).toEqual(['Flood market', 'Both'])
+    expect(names(filterResources(LIBRARY, select({ topic: ['Climate change', 'Artificial intelligence'] })))).toEqual(['Flood market', 'AI survey', 'Both'])
+    expect(resourceFacetValues(LIBRARY[3], 'topic')).toEqual([])
+  })
+
+  it('offers the topics in the list’s order, counted with the other filters applied', () => {
+    expect(resourceFacetOptions(LIBRARY, 'topic', select({ year: ['2026'] }))).toEqual([
+      { value: 'Climate change', label: 'Climate change', count: 1 },
+      { value: 'Artificial intelligence', label: 'Artificial intelligence', count: 1 },
+    ])
+  })
+
+  it('rides the address as ?topic=', () => {
+    const params = resourceFacetsToParams(select({ topic: ['Climate change'] }))
+    expect(params.toString()).toBe('topic=Climate+change')
+    expect([...resourceFacetsFromParams(params).topic]).toEqual(['Climate change'])
+    expect(hasResourceFilters(select({ topic: ['Climate change'] }))).toBe(true)
   })
 })

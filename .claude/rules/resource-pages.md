@@ -35,9 +35,12 @@ paths:
   instructions, returns, legislation), `Data/`, `Benchmarks/`, `Books/` (books, guides) — and its
   filename (its address) is unique across every folder and doesn't clash with a concept page.
   Existing `Books/` pages stay put. Frontmatter `Title`, `Authors`,
-  `Publisher`, `Year`, `date`, `Edition`, `Type`, `Code`, `ISBN`, `Available from` — in that
+  `Publisher`, `Year`, `date`, `Edition`, `Type`, `Code`, `ISBN`, `Topics`, `Available from` — in that
   order, every value double-quoted — then the body's fixed shape ending in `## Sources`.
-  `python3 scripts/resource_lint.py` checks it (CI: `content-validation.yml`).
+  `python3 scripts/resource_lint.py` checks it (CI: `content-validation.yml`). `Topics` files a
+  page under an emerging risk (`"Climate change"`, `"Artificial intelligence"`; the list is `TOPICS`
+  in the lint and `RESOURCE_TOPICS` in `quiz/src/lib/resourceTopics.ts`, held equal by
+  `test_resource_pages.py`): only when the document is about the topic.
 
 - `resource_extract.py` / `resource_lint.py` — the **resource-page** pipeline
   (`docs/resource-pages.md`): the first fetches a page's real document and extracts what

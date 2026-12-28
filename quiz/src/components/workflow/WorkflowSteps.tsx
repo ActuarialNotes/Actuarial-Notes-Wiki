@@ -1,19 +1,19 @@
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { InputMark } from '@/components/tools/StepCard'
-import { shownValue } from '@/lib/toolTemplate'
 import { listed } from '@/lib/toolTemplate'
 import {
   CSV_DATA,
   innerErrors,
   isDocument,
   kindLabel,
-  leadTile,
   runOrder,
   stepName,
   stepTable,
   toDoLabel,
   uses,
+  valueOf,
+  type RowValue,
   type StepRun,
   type ToDo,
   type Workflow,
@@ -99,7 +99,7 @@ export function WorkflowSteps({ workflow, runs, todo, grey, openId, wide, onSele
               open={open}
               quiet={!wide && openAt >= 0}
               line={rowLine(workflow, step, run)}
-              run={run}
+              value={valueOf(step, runs)}
               mark={markOf(todo, step.id)}
               grey={grey.has(step.id)}
               onSelect={() => onSelect(step.id)}
@@ -131,7 +131,7 @@ export function StepNumber({ n, filled = false }: { n: number; filled?: boolean 
   )
 }
 
-function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onSelect }: {
+function StepRow({ step, number, filled, open, quiet, line, value, mark, grey, onSelect }: {
   step: WorkflowStep
   number: number
   filled: boolean
@@ -139,12 +139,11 @@ function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onS
   /** Another step is open on a phone: this row keeps to its name and result. */
   quiet: boolean
   line: string | null
-  run: StepRun | undefined
+  value: RowValue | null
   mark: 'missing' | 'default' | null
   grey: boolean
   onSelect: () => void
 }) {
-  const tile = leadTile(run)
   return (
     <button
       type="button"
@@ -153,7 +152,7 @@ function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onS
       aria-expanded={open}
       data-workflow-step={step.id}
       data-kind={isDocument(step) ? 'source' : step.kind}
-      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${tile ? `, ${tile.label} ${shownValue(tile.value, tile.unit)}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}`}
+      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${value ? `, ${value.label ? `${value.label} ` : ''}${value.text}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}`}
       className="group flex w-full items-start gap-3 rounded-[18px] py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="pt-2"><StepNumber n={number} filled={filled} /></span>
@@ -163,10 +162,10 @@ function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onS
           {!quiet && line && <span className="line-clamp-2 block text-[14px] leading-snug" data-testid="workflow-step-line">{line}</span>}
         </span>
         <span className="flex max-w-[48%] shrink-0 flex-col items-end gap-1 text-right">
-          {tile && (
+          {value && (
             <span className={cn('block', grey && 'text-muted-foreground')} data-testid="workflow-step-value" data-grey={grey || undefined}>
-              <span className="block text-[13px] leading-tight">{tile.label}</span>
-              <span className="block text-[16px] font-bold leading-snug tabular-nums">{shownValue(tile.value, tile.unit)}</span>
+              {value.label && <span className="block text-[13px] leading-tight">{value.label}</span>}
+              <span className="line-clamp-3 block text-[16px] font-bold leading-snug tabular-nums">{value.text}</span>
             </span>
           )}
           {mark && <InputMark status={mark} />}

@@ -2,7 +2,7 @@
  * **Workflows** (docs/workflows.md) — a workflow as data, and the pure
  * functions that keep one valid and run it.
  *
- * A workflow is a list of **steps**, in the reader's order. Three kinds:
+ * A workflow is a list of **steps**, in the reader's order. Five kinds:
  * - **data** — a Data Sources tool (a published table: life table, price
  *   index, yield curve), the reader's own data described in words, a CSV they
  *   uploaded (`lib/workflowCsv.ts`), or a document from Data Sources that
@@ -10,7 +10,9 @@
  *   reader to fill in from the document;
  * - **tool** — a calculation: any other Actuarial Tool (`lib/tools`);
  * - **workflow** — a whole workflow from the reader's library, or a template,
- *   as one step: a **sub-workflow**.
+ *   as one step: a **sub-workflow**;
+ * - **task** and **judgment** — answered by a person or their assistant, not
+ *   the engine (`lib/workflowAsk.ts`).
  *
  * **A link belongs to the input it fills**, not to a pair of steps
  * (docs/workflows-redesign.md §4). `step.links` is keyed by the input — a
@@ -38,13 +40,14 @@ import { defaultInput, formatValue, readNumber, runTool, toolById, ToolInputErro
 import { assumptionRef } from './tools/bank'
 import { filedRef } from './tools/filings'
 import { TRIANGLE_METHODS, TRIANGLE_TOOL, formatCell, triangleRows } from './toolColumns'
-import { columnMissing, columnSource, inputLabel, marksDefault, scalarSource, tilesInOrder, type InputStatus } from './toolTemplate'
+import { columnMissing, columnSource, inputLabel, marksDefault, scalarSource, shownValue, tilesInOrder, type InputStatus } from './toolTemplate'
 import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
+import { ASK_LABEL, JUDGMENT, TASK, answerNumber, askAnswer, askToDo, askUses, forgetStep, isAsk, newAsk, parseJudgment, parseTask, type AskToDo, type Judgment, type Task } from './workflowAsk'
 import { fromOldShape, type RawLookup } from './workflowOld'
 import { inputKey, sourceById, sourceId, sourcesFor } from './workflowSources'
 import type { SourceResource } from './coworkSources'
 
-export type StepKind = 'data' | 'tool' | 'workflow'
+export type StepKind = 'data' | 'tool' | 'workflow' | 'task' | 'judgment'
 
 /** The `ref` of a data step that is the reader's own data, described in words. */
 export const CUSTOM_DATA = 'custom'
@@ -59,6 +62,8 @@ export type Link =
   | { from: string; via: 'source'; source: string }
   /** A CSV's or a document table's columns, or one cell of it. */
   | { from: string; via: 'csv'; map: FieldMap }
+  /** A task's number, or the number of the option a judgment chose. */
+  | { from: string; via: 'answer' }
 
 export interface WorkflowStep {
   id: string
@@ -66,10 +71,10 @@ export interface WorkflowStep {
   /**
    * A tool's id (`reserving.chain_ladder`), `CUSTOM_DATA` or `CSV_DATA`, a
    * document's id in Data Sources, or — for a sub-workflow — a library
-   * workflow's id or `template:<id>`.
+   * workflow's id or `template:<id>`; `TASK` or `JUDGMENT`.
    */
   ref: string
-  /** The reader's own data's name, or a sub-workflow's or a document's title, as last seen. */
+  /** The name of the reader's own data, a task or a judgment, or a sub-workflow's or a document's title, as last seen. */
   label?: string
   /** What this step is for, in the reader's words. */
   note?: string
@@ -92,6 +97,10 @@ export interface WorkflowStep {
   concepts?: string[]
   /** Documents behind the step that publish no table, by their id in Data Sources. */
   documents?: string[]
+  /** The steps a task or judgment may use, by id. */
+  sees?: string[]
+  task?: Task
+  judgment?: Judgment
 }
 
 /** A value typed over a linked one: a number, a word, a blank, or a whole table. */
@@ -118,9 +127,9 @@ export function newWorkflow(id: string, now: number, title = EMPTY_TITLE): Workf
 
 // ─── What a step is ──────────────────────────────────────────────────────────
 
-/** The tool behind a step (none for the reader's own data, a CSV, a document or a sub-workflow). */
+/** The tool behind a step (none for the reader's own data, a CSV, a document, a sub-workflow, a task or a judgment). */
 export function stepTool(step: Pick<WorkflowStep, 'kind' | 'ref'>): ToolSpec | undefined {
-  return step.kind === 'workflow' ? undefined : toolById(step.ref)
+  return step.kind === 'data' || step.kind === 'tool' ? toolById(step.ref) : undefined
 }
 
 /** Is the step a document from Data Sources, held for the table it publishes? */
@@ -128,14 +137,15 @@ export function isDocument(step: Pick<WorkflowStep, 'kind' | 'ref'>): boolean {
   return step.kind === 'data' && step.ref !== CUSTOM_DATA && step.ref !== CSV_DATA && !toolById(step.ref)
 }
 
-/** The table a step holds, whose columns a link can read: an uploaded CSV, or a document's table. */
-export function stepTable(step: Pick<WorkflowStep, 'kind' | 'ref' | 'csv'>): CsvTable | undefined {
-  return step.ref === CSV_DATA || isDocument(step) ? step.csv : undefined
+/** The table a step holds, whose columns a link can read: an uploaded CSV, a document's table, or a task's answer. */
+export function stepTable(step: Pick<WorkflowStep, 'kind' | 'ref' | 'csv' | 'task'>): CsvTable | undefined {
+  return step.ref === CSV_DATA || isDocument(step) || step.task?.form === 'table' ? step.csv : undefined
 }
 
 /** A step's name, as its card prints it. */
 export function stepName(step: Pick<WorkflowStep, 'kind' | 'ref' | 'label' | 'csv'>): string {
   if (step.kind === 'workflow') return step.label?.trim() || 'Workflow'
+  if (isAsk(step)) return step.label?.trim() || kindLabel(step)
   if (step.ref === CSV_DATA) return step.csv?.name || 'Your CSV'
   if (step.ref === CUSTOM_DATA) return step.label?.trim() || 'Your data'
   return stepTool(step)?.name ?? (step.label?.trim() || 'Source')
@@ -145,6 +155,8 @@ export function stepName(step: Pick<WorkflowStep, 'kind' | 'ref' | 'label' | 'cs
 export function kindLabel(step: Pick<WorkflowStep, 'kind' | 'ref'>): string {
   if (step.kind === 'workflow') return 'Workflow'
   if (step.kind === 'tool') return 'Calculation'
+  if (step.kind === 'task') return 'Task'
+  if (step.kind === 'judgment') return 'Judgment'
   return isDocument(step) ? 'Source' : 'Data'
 }
 
@@ -155,14 +167,19 @@ const stepById = (wf: Workflow, id: string) => wf.steps.find(s => s.id === id)
 /** The step of this workflow a link comes from, whatever it reads inside a sub-workflow. */
 export const linkStep = (link: Pick<Link, 'from'>) => link.from.split('/')[0]
 
-/** The steps a step takes a value from, each once, in the order its inputs name them. */
-export function uses(step: Pick<WorkflowStep, 'links'>): string[] {
-  return [...new Set(Object.values(step.links ?? {}).map(linkStep))]
+/** The steps a step takes a value from, each once, in the order its inputs name them; for a task or judgment, the steps it may use. */
+export function uses(step: Pick<WorkflowStep, 'links' | 'sees' | 'judgment'>): string[] {
+  return [...new Set([...Object.values(step.links ?? {}).map(linkStep), ...askUses(step)])]
 }
 
 /** The steps that take a value from this one, in the reader's order. */
 export function usedBy(wf: Workflow, id: string): string[] {
   return wf.steps.filter(s => uses(s).includes(id)).map(s => s.id)
+}
+
+/** The steps with an input this one fills: what deleting it would leave without a number. */
+export function filledFrom(wf: Workflow, id: string): string[] {
+  return wf.steps.filter(s => Object.values(s.links ?? {}).some(l => linkStep(l) === id)).map(s => s.id)
 }
 
 /** The step and everything behind it: the steps it uses, the steps those use, and so on. */
@@ -236,11 +253,14 @@ export function canNest(resolve: WorkflowResolver, hostId: string, ref: string):
 
 /**
  * The steps a workflow ends in: those nothing uses. A step that neither uses
- * nor is used is no chain's end, so it counts only when there is no chain.
+ * nor is used is no chain's end, so it counts only when there is no chain. A
+ * task or judgment has no result to hand on: a calculation only it uses is
+ * still an end.
  */
 export function lastSteps(wf: Workflow): WorkflowStep[] {
-  const used = new Set(wf.steps.flatMap(uses))
-  const ends = wf.steps.filter(s => !used.has(s.id))
+  const engine = wf.steps.filter(s => !isAsk(s))
+  const used = new Set(engine.flatMap(uses))
+  const ends = engine.filter(s => !used.has(s.id))
   const chained = ends.filter(s => uses(s).length > 0)
   return chained.length ? chained : ends
 }
@@ -302,12 +322,14 @@ export interface NewStep {
 /**
  * Add a step: at the end, or straight after `after`. One added after another
  * is filled in from the steps above it (`autoFill`); `linked` is which inputs were.
+ * A task or judgment starts out using the step it was added after.
  */
 export function addStep(wf: Workflow, step: NewStep, now: number, after?: string | null, resolve?: WorkflowResolver): { workflow: Workflow; id: string; linked: string[] } {
   const id = nextStepId(wf)
   const added: WorkflowStep = { id, kind: step.kind, ref: step.ref }
   if (step.label) added.label = step.label
   if (step.csv) added.csv = step.csv
+  if (step.kind === 'task' || step.kind === 'judgment') Object.assign(added, newAsk(step.kind), after && stepById(wf, after) ? { sees: [after] } : {})
   const at = after ? wf.steps.findIndex(s => s.id === after) : -1
   const steps = [...wf.steps]
   steps.splice(at < 0 ? steps.length : at + 1, 0, added)
@@ -324,7 +346,7 @@ export function updateStep(wf: Workflow, id: string, patch: Partial<Omit<Workflo
 function tidy(step: WorkflowStep): WorkflowStep {
   const out = { ...step }
   for (const key of ['input', 'links', 'changed'] as const) if (out[key] && !Object.keys(out[key]!).length) delete out[key]
-  for (const key of ['concepts', 'documents'] as const) if (out[key] && !out[key]!.length) delete out[key]
+  for (const key of ['concepts', 'documents', 'sees'] as const) if (out[key] && !out[key]!.length) delete out[key]
   return out
 }
 
@@ -357,7 +379,8 @@ export function unlink(wf: Workflow, id: string, keys: readonly string[], now: n
  * values it had as the reader's own.
  */
 export function removeStep(wf: Workflow, id: string, now: number, keep?: ReadonlyMap<string, StepRun>): Workflow {
-  return touched(wf, wf.steps.filter(s => s.id !== id).map(step => {
+  return touched(wf, wf.steps.filter(s => s.id !== id).map(was => {
+    const step = forgetStep(was, id)
     const keys = Object.entries(step.links ?? {}).filter(([, link]) => linkStep(link) === id).map(([key]) => key)
     if (!keys.length) return step
     const run = keep?.get(step.id)
@@ -561,6 +584,10 @@ function bring(
       const step = stepById(wf, link.from)
       const table = step && stepTable(step)
       value = table ? csvInput(table, spec, { [field]: link.map })[field] : undefined
+    } else if (link.via === 'answer') {
+      const step = stepById(wf, link.from)
+      const to = spec.fields.find(f => f.key === field)
+      value = step && to?.kind === 'number' ? answerNumber(step, runs, to.unit) : undefined
     } else {
       const source = sourceById(spec.id, link.source)
       const result = resultAt(runs, link.from)
@@ -963,12 +990,14 @@ export interface ToDo {
  * What is still to do: every input that is Missing, and every number, date or
  * triangle that is still the tool's own, in run order. A choice left as the
  * tool set it isn't one (W5), and neither is a table's first column, which
- * names its rows, a column of words, or an optional column nobody filled.
+ * names its rows, a column of words, or an optional column nobody filled. A
+ * task with no answer, and a judgment nobody has approved, are Missing it.
  */
 export function stillToDo(wf: Workflow, runs: ReadonlyMap<string, StepRun>): ToDo[] {
   return runOrder(wf).flatMap((step): ToDo[] => {
     const run = runs.get(step.id)
     if (run?.inner) return stillToDo(run.inner.workflow, run.inner.runs).map(t => ({ ...t, step: step.id, input: `${t.step}/${t.input}` }))
+    if (isAsk(step)) return askToDo(wf, step, runs).map(input => ({ step: step.id, input, status: 'missing' }))
     const spec = stepTool(step)
     return Object.entries(stepStatus(step, run)).flatMap(([input, status]): ToDo[] => {
       if (status === 'missing') return [{ step: step.id, input, status }]
@@ -994,6 +1023,7 @@ export function restsOnDefault(wf: Workflow, todo: readonly ToDo[]): Set<string>
 export function toDoLabel(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo: Pick<ToDo, 'step' | 'input'>): string {
   const step = stepById(wf, todo.step)
   if (!step) return todo.input
+  if (isAsk(step)) return ASK_LABEL[todo.input as AskToDo] ?? todo.input
   const spec = stepTool(step)
   if (spec) return inputLabel(spec, todo.input)
   const inner = runs.get(step.id)?.inner
@@ -1008,6 +1038,14 @@ export function toDoLabel(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo
 export function leadTile(run: StepRun | undefined): Tile | undefined {
   const result = headline(run)
   return result && tilesInOrder(result.tool, result.tiles)[0]
+}
+
+export interface RowValue { label?: string; text: string }
+
+/** What a step shows in a list: a result under its own label, or what a task or judgment answered. */
+export function valueOf(step: WorkflowStep, runs: ReadonlyMap<string, StepRun>): RowValue | null {
+  const tile = leadTile(runs.get(step.id))
+  return tile ? { label: tile.label, text: shownValue(tile.value, tile.unit) } : askAnswer(step, runs)
 }
 
 /**
@@ -1067,7 +1105,7 @@ export function stepEdits(spec: ToolSpec, step: WorkflowStep, run: Pick<StepRun,
 // ─── Reading it back ─────────────────────────────────────────────────────────
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v)
-const KINDS: readonly StepKind[] = ['data', 'tool', 'workflow']
+const KINDS: readonly StepKind[] = ['data', 'tool', 'workflow', 'task', 'judgment']
 
 /**
  * What was typed over linked values, read back: a number, a word or a blank
@@ -1086,6 +1124,7 @@ function parseChanged(raw: unknown): Record<string, ChangedValue> | null {
 /** A stored link, or null for anything that isn't one. */
 function parseLink(raw: unknown): Link | null {
   if (!isObject(raw) || typeof raw.from !== 'string') return null
+  if (raw.via === 'answer') return { from: raw.from, via: 'answer' }
   if (raw.via === 'source' && typeof raw.source === 'string') return { from: raw.from, via: 'source', source: raw.source }
   const map = raw.via === 'csv' ? parseMapping({ map: raw.map })?.map : undefined
   return map ? { from: raw.from, via: 'csv', map } : null
@@ -1102,15 +1141,16 @@ function parseLink(raw: unknown): Link | null {
 export function parseWorkflow(stored: unknown, lookup?: RawLookup): Workflow | null {
   if (!isObject(stored) || typeof stored.id !== 'string') return null
   const raw = stored.version === WORKFLOW_VERSION ? stored : fromOldShape(stored, lookup)
-  const list: { step: WorkflowStep; links: [string, Link][] }[] = []
+  const list: { step: WorkflowStep; links: [string, Link][]; sees: string[]; judgment?: Judgment }[] = []
   for (const s of Array.isArray(raw.steps) ? raw.steps : []) {
     if (!isObject(s) || typeof s.id !== 'string' || typeof s.ref !== 'string') continue
     if (!KINDS.includes(s.kind as StepKind) || list.some(x => x.step.id === s.id)) continue
-    const step: WorkflowStep = { id: s.id, kind: s.kind as StepKind, ref: s.ref }
+    const step: WorkflowStep = { id: s.id, kind: s.kind as StepKind, ref: s.kind === 'task' ? TASK : s.kind === 'judgment' ? JUDGMENT : s.ref }
+    if (step.kind === 'task') step.task = parseTask(s.task)
     if (typeof s.label === 'string') step.label = s.label
     if (typeof s.note === 'string') step.note = s.note
     if (typeof s.data === 'string') step.data = s.data
-    const csv = s.ref === CSV_DATA || isDocument(step) ? parseCsvTable(s.csv) : null
+    const csv = s.ref === CSV_DATA || isDocument(step) || step.kind === 'task' ? parseCsvTable(s.csv) : null
     if (csv) step.csv = csv
     if (isObject(s.input)) step.input = s.input as ToolInput
     const changed = parseChanged(s.changed)
@@ -1121,6 +1161,8 @@ export function parseWorkflow(stored: unknown, lookup?: RawLookup): Workflow | n
     }
     list.push({
       step,
+      sees: isAsk(step) && Array.isArray(s.sees) ? [...new Set(s.sees.filter((v): v is string => typeof v === 'string'))] : [],
+      judgment: step.kind === 'judgment' ? parseJudgment(s.judgment) : undefined,
       links: Object.entries(isObject(s.links) ? s.links : {}).flatMap(([key, l]) => {
         const link = parseLink(l)
         return link ? [[key, link] as [string, Link]] : []
@@ -1135,7 +1177,12 @@ export function parseWorkflow(stored: unknown, lookup?: RawLookup): Workflow | n
     version: WORKFLOW_VERSION,
     steps: list.map(x => x.step),
   }
-  for (const { step, links } of list) {
+  for (const { step, links, sees, judgment } of list) {
+    // The same two rules as a link's: from a step that is here, and never round in a loop.
+    const usable = (id: string) => !!stepById(wf, id) && !upstream(wf, id).has(step.id)
+    const seen = sees.filter(usable)
+    if (seen.length) step.sees = seen
+    if (judgment) step.judgment = { ...judgment, options: judgment.options.map(({ from, ...o }) => (from && usable(from) ? { ...o, from } : o)) }
     for (const [key, link] of links) {
       const from = linkStep(link)
       if (!stepById(wf, from) || upstream(wf, from).has(step.id)) continue

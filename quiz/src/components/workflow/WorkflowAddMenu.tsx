@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, Calculator, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
+import { BookOpen, Calculator, ClipboardList, Scale, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -11,6 +11,7 @@ import { searchSources, type SourceEntity, type SourceResource } from '@/lib/cow
 import { AREAS, TOOLS, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { CUSTOM_DATA, TEMPLATES, TEMPLATE_PREFIX, kindOfTool, documentStep, type NewStep } from '@/lib/workflow'
 import { examAccentStyle } from '@/lib/examColors'
+import { JUDGMENT, TASK } from '@/lib/workflowAsk'
 import { rankMatch } from '@/lib/appSearch'
 import { searchTools } from '@/lib/toolSearch'
 import { cn } from '@/lib/utils'
@@ -194,6 +195,8 @@ export function WorkflowAddMenu({
           {!toolsOnly && <NavRow icon={Library} title="Source" subtitle="A document from Data Sources, and the tables it publishes" onClick={() => go({ id: 'sources' })} testId="workflow-add-sources" />}
           <NavRow icon={Database} title="Data" subtitle="Published tables, or your own" onClick={() => go({ id: 'data' })} testId="workflow-add-data" />
           <NavRow icon={Calculator} title="Calculation" subtitle={`${TOOLS.length - dataTools.length} tools in ${calcAreas.length} areas`} onClick={() => go({ id: 'calc' })} testId="workflow-add-calc" />
+          {!toolsOnly && <Row icon={ClipboardList} title="Task" subtitle="Something for you, Claude or ChatGPT to do" onClick={() => onAdd({ kind: 'task', ref: TASK })} testId="workflow-add-task" />}
+          {!toolsOnly && <Row icon={Scale} title="Judgment" subtitle="A choice you make and approve" onClick={() => onAdd({ kind: 'judgment', ref: JUDGMENT })} testId="workflow-add-judgment" />}
           {!toolsOnly && <NavRow icon={BookOpen} title="Concept" subtitle="The method or idea a step rests on" onClick={() => go({ id: 'concepts' })} testId="workflow-add-concepts" />}
           {!toolsOnly && <NavRow icon={WorkflowIcon} title="Workflow" subtitle="One from your library, or a template, as one step" onClick={() => go({ id: 'workflows' })} testId="workflow-add-workflows" />}
         </>

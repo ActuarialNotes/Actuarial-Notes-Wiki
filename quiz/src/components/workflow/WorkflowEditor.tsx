@@ -51,7 +51,7 @@ import {
   tableMap,
   unlink,
   updateStep,
-  usedBy,
+  filledFrom,
   kindOfTool,
   restsOnDefault,
   stillToDo,
@@ -366,7 +366,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
 
   /** Delete a step, keeping the numbers it gave others as the reader's, or not. */
   const deleteStep = (id: string, keep: boolean) => {
-    const users = usedBy(workflow, id)
+    const users = filledFrom(workflow, id)
     const kept = connect((wf, now) => removeStep(wf, id, now, keep ? runs : undefined))
     setPanel(null)
     setChosen(users[0] ?? null)
@@ -506,13 +506,14 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       step={openStep}
       number={order.indexOf(openStep) + 1}
       run={runs.get(openStep.id)}
+      runs={runs}
       levels={levels}
       resolve={resolve}
       source={isDocument(openStep) ? sourceOf(openStep.ref) : null}
       documentTitle={documentTitle}
       onClose={wide || alone ? undefined : () => setChosen(null)}
       onUpdate={patch => update((wf, now) => updateStep(wf, openStep.id, patch, now))}
-      onRemove={() => (usedBy(workflow, openStep.id).length ? setPanel({ kind: 'delete', step: openStep.id }) : deleteStep(openStep.id, false))}
+      onRemove={() => (filledFrom(workflow, openStep.id).length ? setPanel({ kind: 'delete', step: openStep.id }) : deleteStep(openStep.id, false))}
       onMove={by => {
         update((wf, now) => moveStep(wf, openStep.id, by, now))
         setChosen(openStep.id)

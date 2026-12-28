@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type ClipboardEvent } from 'react'
 import { FileText, FileUp, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
 import { InputMark } from '@/components/tools/StepCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
@@ -25,6 +25,7 @@ import {
 import {
   columnKind,
   mappableFields,
+  pasteCells,
   readCsvFile,
   triangleShaped,
   type CsvMapping,
@@ -250,6 +251,72 @@ export function SourceView({
 }
 
 /**
+ * A table typed in cell by cell: every cell editable, and a row taken out by
+ * its cross. A block pasted from a spreadsheet or a chat fills from the cell it
+ * lands on, adding the rows it needs.
+ */
+export function TableGrid({ table, onChange }: { table: CsvTable; onChange: (table: CsvTable) => void }) {
+  const setCell = (i: number, j: number, value: string) =>
+    onChange({ ...table, rows: table.rows.map((r, ri) => (ri === i ? r.map((c, cj) => (cj === j ? value : c)) : r)) })
+  const paste = (e: ClipboardEvent, i: number, j: number) => {
+    const text = e.clipboardData.getData('text/plain').replace(/\r/g, '').replace(/\n+$/, '')
+    if (!/[\t\n]/.test(text)) return
+    e.preventDefault()
+    onChange(pasteCells(table, i, j, text))
+  }
+  return (
+    <div className="overflow-x-auto rounded-[14px] border border-border">
+      <table className="w-full border-collapse text-[13px]">
+        <thead>
+          <tr className="border-b border-border">
+            {table.columns.map((c, j) => (
+              <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">{c}</th>
+            ))}
+            <th className="w-6" aria-hidden />
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i} className="border-b border-border last:border-0">
+              {r.map((c, j) => (
+                <td key={j} className="p-0.5">
+                  <input
+                    value={c}
+                    onChange={e => setCell(i, j, e.target.value)}
+                    onPaste={e => paste(e, i, j)}
+                    aria-label={j === 0 ? `Row ${i + 1}: ${table.columns[0]}` : `${r[0] || `Row ${i + 1}`}: ${table.columns[j]}`}
+                    placeholder={j === 0 ? '' : '—'}
+                    className={cn(
+                      'h-7 w-full rounded px-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-ground',
+                      c.trim() === '' && 'ring-1 ring-inset ring-foreground',
+                    )}
+                    data-testid="workflow-source-cell"
+                    data-row={i}
+                    data-col={j}
+                  />
+                </td>
+              ))}
+              <td className="p-0.5">
+                <button
+                  type="button"
+                  onClick={() => onChange({ ...table, rows: table.rows.filter((_, ri) => ri !== i) })}
+                  disabled={table.rows.length <= 1}
+                  aria-label={`Remove ${r[0] || `row ${i + 1}`}`}
+                  className="flex h-6 w-6 items-center justify-center rounded text-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-30"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/**
  * A source's table, to fill in from the document: every cell editable, the
  * row labels included (an edition can add a line), rows added and taken out,
  * and the publisher's own shape restored on request. A blank figure stays
@@ -268,8 +335,6 @@ function SourceTableEditor({
   onReset: () => void
 }) {
   const blanks = table.rows.reduce((n, r) => n + r.slice(1).filter(c => c.trim() === '').length, 0)
-  const setCell = (i: number, j: number, value: string) =>
-    onChange({ ...table, rows: table.rows.map((r, ri) => (ri === i ? r.map((c, cj) => (cj === j ? value : c)) : r)) })
   return (
     <div className="space-y-2" data-testid="workflow-source-table">
       <p className={fieldLabel}>{locator}</p>
@@ -278,53 +343,7 @@ function SourceTableEditor({
           ? `Read ${blanks === 1 ? 'the blank figure' : `the ${blanks} blank figures`} off the document, a rate as it is printed (“8.6%”). Then add a calculation and choose which cells fill it.`
           : 'Add a calculation, then choose which cells fill it.'}
       </p>
-      <div className="overflow-x-auto rounded-[14px] border border-border">
-        <table className="w-full border-collapse text-[13px]">
-          <thead>
-            <tr className="border-b border-border">
-              {table.columns.map((c, j) => (
-                <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">{c}</th>
-              ))}
-              <th className="w-6" aria-hidden />
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((r, i) => (
-              <tr key={i} className="border-b border-border last:border-0">
-                {r.map((c, j) => (
-                  <td key={j} className="p-0.5">
-                    <input
-                      value={c}
-                      onChange={e => setCell(i, j, e.target.value)}
-                      aria-label={j === 0 ? `Row ${i + 1}: ${table.columns[0]}` : `${r[0] || `Row ${i + 1}`}: ${table.columns[j]}`}
-                      placeholder={j === 0 ? '' : '—'}
-                      className={cn(
-                        'h-7 w-full rounded px-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-ground',
-                        j > 0 && c.trim() === '' && 'ring-1 ring-inset ring-foreground',
-                      )}
-                      data-testid="workflow-source-cell"
-                      data-row={i}
-                      data-col={j}
-                    />
-                  </td>
-                ))}
-                <td className="p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => onChange({ ...table, rows: table.rows.filter((_, ri) => ri !== i) })}
-                    disabled={table.rows.length <= 1}
-                    aria-label={`Remove ${r[0] || `row ${i + 1}`}`}
-                    className="flex h-6 w-6 items-center justify-center rounded text-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-30"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TableGrid table={table} onChange={onChange} />
       <div className="flex flex-wrap gap-2">
         <button
           type="button"

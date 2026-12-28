@@ -28,12 +28,13 @@ import { canMove, connectKey, fillers, hasSources, inputChoices, type Filler } f
 import type { SourceResource } from '@/lib/coworkSources'
 import { cn } from '@/lib/utils'
 import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
+import { JudgmentView, TaskView } from './WorkflowAskView'
 import { StepNumber } from './WorkflowSteps'
 
 /** What a step draws on a tool's page (`CardPage`): alone, it is the tool's own page. */
 export type StepPage = CardPage
 
-export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed'>>
+export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed' | 'sees' | 'task' | 'judgment'>>
 
 /**
  * **A step, open** (docs/workflows-redesign.md §6): its calculation as a
@@ -47,13 +48,15 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
  * title strip names it, and there is nothing else to move it past.
  */
 export function WorkflowStepView({
-  workflow, step, number, run, levels, resolve, source, documentTitle, page,
+  workflow, step, number, run, runs, levels, resolve, source, documentTitle, page,
   onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
   step: WorkflowStep
   number: number
   run: StepRun | undefined
+  /** Every step's run: what a task or judgment is shown of the steps it uses. */
+  runs: ReadonlyMap<string, StepRun>
   levels: ConceptLevels
   resolve?: WorkflowResolver
   /** A document step's document; null when it is no longer in Data Sources. */
@@ -126,6 +129,8 @@ export function WorkflowStepView({
             </label>
           </div>
         )}
+        {step.task && <TaskView workflow={workflow} step={step} task={step.task} runs={runs} onUpdate={onUpdate} />}
+        {step.judgment && <JudgmentView workflow={workflow} step={step} judgment={step.judgment} runs={runs} onUpdate={onUpdate} />}
         {step.kind === 'workflow' && (
           <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
         )}

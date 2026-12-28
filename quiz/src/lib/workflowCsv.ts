@@ -237,6 +237,16 @@ export function parseCsvTable(raw: unknown): CsvTable | null {
   return { name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows }
 }
 
+/** A pasted block (tabs between cells) laid over a table from one cell on, with the rows it needs added. */
+export function pasteCells(table: CsvTable, row: number, column: number, text: string): CsvTable {
+  const rows = table.rows.map(r => [...r])
+  text.split('\n').slice(0, Math.max(0, CSV_LIMITS.rows - row)).forEach((line, i) => {
+    const at = (rows[row + i] ??= table.columns.map(() => ''))
+    line.split('\t').forEach((cell, j) => { if (column + j < table.columns.length) at[column + j] = cell.trim() })
+  })
+  return { ...table, rows }
+}
+
 /** A stored mapping, read back field by field: anything that isn't one is dropped. */
 export function parseMapping(raw: unknown): CsvMapping | undefined {
   if (!isObject(raw)) return undefined

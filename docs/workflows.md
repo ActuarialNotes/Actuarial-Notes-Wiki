@@ -27,6 +27,7 @@ Since Phase 4 a tool's own page is the same list, opening as one step (see *A to
 | Piece | Where |
 | --- | --- |
 | The model: steps and their links, edits, run order, live evaluation, status, templates | `quiz/src/lib/workflow.ts` |
+| Task and judgment steps: what they hold, what they still need, and when an answer or approval stops counting | `quiz/src/lib/workflowAsk.ts` |
 | Where each input's value can come from: the one registry | `quiz/src/lib/workflowSources.ts` |
 | What one input can be filled from, and the edits each choice makes | `quiz/src/lib/workflowConnect.ts` |
 | A workflow saved as a board of nodes and edges, read into steps | `quiz/src/lib/workflowOld.ts` |
@@ -42,6 +43,7 @@ Since Phase 4 a tool's own page is the same list, opening as one step (see *A to
 | A calculation's card: its answer, tables and inputs, and where each value comes from | `quiz/src/components/tools/StepCard.tsx` |
 | **Add a step** | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
 | An empty workflow: what do you want to work out? | `quiz/src/components/workflow/StartSheet.tsx` |
+| A task or a judgment, open | `quiz/src/components/workflow/WorkflowAskView.tsx` |
 | The popups an input is connected through: what a step filled in, where an input comes from, deleting a step others use | `quiz/src/components/workflow/ConnectSheets.tsx` |
 | What a data, document or sub-workflow step holds, and the popup that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
 | The *Run in Claude* popup | `quiz/src/components/workflow/WorkflowClaudePanel.tsx` |
@@ -51,13 +53,15 @@ The `lib/` modules are pure and tested (`workflow*.test.ts`); the flows are
 
 ## Steps
 
-A workflow is `{ version: 3, steps }`, in the reader's order. Three things are steps:
+A workflow is `{ version: 3, steps }`, in the reader's order. Five things are steps:
 
 | Kind | What it is | `ref` |
 | --- | --- | --- |
 | `data` | A Data Sources tool (life table, price index, yield curve), a **CSV** the reader uploaded, a **document's table**, or their **own data** described or pasted in | the tool id, `csv`, the document's id, or `custom` |
 | `tool` | Any other Actuarial Tool | the tool id (`reserving.chain_ladder`) |
 | `workflow` | A whole workflow as one step: one from the reader's library, or a template | the workflow's id, or `template:<id>` |
+| `task` | Something for a person or their assistant to do, with the form its answer takes | `task` |
+| `judgment` | A choice somebody makes, gives a reason for and approves | `judgment` |
 
 A **concept**, and a **document with no table**, is not a step. It sits on the steps that rest on
 it (`step.concepts`, `step.documents`; `attach`, `detach`).
@@ -110,6 +114,43 @@ steps its lines led to, and a line that carried nothing is dropped.
 `fixtures/workflowsV2.json` is seventeen old workflows with the inputs, answers and errors they
 had, and `workflowOld.test.ts` holds every one to the same.
 
+## Tasks and judgments
+
+Two kinds of step are answered by a person, or by their assistant, and not by the engine
+(`lib/workflowAsk.ts`, since 2026-12-28). The app still calls no model: an answer is typed or pasted in.
+
+- **A task** holds what to do, the steps it **can use** (`step.sees`) and what to **answer as**: words,
+  a number, or a table with named columns. It is Missing its answer until that form is met: a number
+  reads as one, and a table has every cell filled. Its table is the step's `csv`, so a calculation
+  takes its columns the way it takes an uploaded file's. A block copied from a chat or a spreadsheet
+  can be pasted over the cells (`pasteCells`).
+- **A judgment** holds a question, at least two options, the choice, the reason, and the approval with a
+  name and a date. An option's number is typed, or is a step's own result (`option.from`), which is read
+  live and never copied.
+- **The number chosen can fill a later input** (`via: 'answer'` on the link), and so can a task's. It is
+  offered under the input, and never filled in by itself. It is read as it would be typed there: `5` is
+  5% in a percent input.
+- **An answer and an approval are of what they rested on.** Each keeps a fingerprint (`basis`) of what
+  was asked and what every step it uses held. When a figure behind it, the question, an option, the
+  choice or the reason changes, the step is Missing again. The approval isn't deleted, so putting the
+  figure back brings it back. A step's name isn't part of it.
+- **The marks stay the two there were.** What is left to do is Missing, one thing at a time: the
+  question and options, then the choice and reason, then the approval (`askToDo`). Until then the
+  results that use it are grey, as they are for a default.
+- What a step can use counts as using it (`uses`), so it runs after those steps, is never moved above
+  them, and can't close a loop. A new one starts out using the step it was added after.
+- **A copied workflow's judgments aren't approved** (`duplicateWorkflow`), so last quarter's approval
+  isn't taken into the next one.
+- In a sub-workflow, neither is a last step: what is handed on is still the calculations (`lastSteps`).
+  What one still needs shows on the host's Still to do.
+- The brief for Claude asks it to do the tasks, in the form given. For a judgment nobody has approved, it is
+  told to say what it would choose and why, then wait. The approver's name is left out of the brief.
+
+**The name is typed, not proven.** Workflows are kept in the browser, with no account behind them, so an
+approval records what somebody said. It isn't a signature.
+
+A result still runs on default numbers; it is only grey. Refusing to (a *strict run*) is not built.
+
 ## The list
 
 `WorkflowSteps` draws `runOrder` as an `ol` on one line down the left. A closed row is the step's
@@ -148,7 +189,7 @@ a few common places to start, and a CSV.
 **Add a step** opens a popup of pages. The first is the same search, then **Can use what’s here**
 (`canUseHere`: the tools not in the workflow that a step in it can fill something of, most inputs
 first), then the kinds of step: Data, Calculation (a practice area →
-its tools), Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
+its tools), Task, Judgment, Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
 goes after the open one, else at the end. A concept, or a document with no table, goes on that
 same step.
 

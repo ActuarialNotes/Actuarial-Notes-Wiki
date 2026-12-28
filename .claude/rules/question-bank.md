@@ -81,6 +81,14 @@ paths:
   ordering, numeric and written answers — onto the parser's three `type`s, and
   `scripts/audit_questions.py` reports a batch's level/format spread and the authoring tells.
 
+- `.claude/skills/concept-comprehension-questions/` — the **comprehension questions**: three
+  short, easy multiple-choice questions per concept that check the reader understood the concept's
+  own page (what it is, how it works, what it is not), settled by the page alone and never
+  exam-style. They are in the bank under `-an-` ids with `kind: comprehension` in the frontmatter
+  (`Question.comprehension`), in quiz draws like any question and left out of a Practice Exam
+  (`drawPracticeExam`). `scripts/plan_comprehension.py` there lists an exam's concepts, what each
+  already has and the ids for the rest. Exam FM's were written 2026-12-28.
+
 - `docs/pdf-question-pipeline.md` — the **PDF → question bank** pipeline behind the
   `soa-exam-converter` / `cas-exam-converter` skills: the four stages that turn an
   examiner's report or a sample-question booklet into `questions/<bank>/*.md`, and which

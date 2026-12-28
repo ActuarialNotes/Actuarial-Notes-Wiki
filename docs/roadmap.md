@@ -470,6 +470,13 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **Comprehension questions (the maintainer's request, 2026-12-28; Exam FM written the same day).**
+  Three short, easy questions for each concept that check the reader understood its page, in the
+  question bank with `kind: comprehension` and written by the `concept-comprehension-questions`
+  skill. They are in quiz draws and left out of a Practice Exam. Unverified and awaiting the
+  maintainer's review. Open: whether they should count towards a concept's level as a full
+  question does, whether the quiz builder should offer them as their own choice, and the other
+  exams (Exam P next).
 - **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
   what changed in the app and which study notes were corrected, added and fact checked. Not public
   until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader

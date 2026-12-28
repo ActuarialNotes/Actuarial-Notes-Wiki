@@ -3,6 +3,7 @@ import { AlertTriangle, ChevronDown, ChevronRight, MoreHorizontal, Undo2, X } fr
 import { figuresFor, formatValue, readNumber, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type TableField, type ToolInput, type ToolResult, type ToolSpec, type TriangleField } from '@/lib/tools'
 import { assumptionRef } from '@/lib/tools/bank'
 import { filedRef } from '@/lib/tools/filings'
+import { choiceOptions } from '@/lib/tools'
 import { toDisplay } from '@/lib/tools/format'
 import { parseClipboardBlock, pasteRows, pasteTriangle } from '@/lib/toolDraft'
 import { fieldText, hasBlank, inputLabel, listed, marksDefault, readTyped, shownValue, tilesInOrder, type InputStatus, type Neighbour } from '@/lib/toolTemplate'
@@ -342,7 +343,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
         </details>
       )}
 
-      {choosing && <ChoiceSheet field={choosing} value={String(m.valueOf(choosing))} onChange={v => m.set(choosing.key, v)} onClose={() => setChoosing(null)} />}
+      {choosing && <ChoiceSheet field={{ ...choosing, options: choiceOptions(spec, choosing, m.draft) }} value={String(m.valueOf(choosing))} onChange={v => m.set(choosing.key, v)} onClose={() => setChoosing(null)} />}
       {whole && <WholeTable model={m} spec={spec} onClose={() => setWhole(false)} />}
       {more && <ToolMoreSheet model={m} notation={result ? spec.notation(result.input) : null} onClose={() => setMore(false)} />}
     </div>

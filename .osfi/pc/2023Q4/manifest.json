@@ -4,7 +4,7 @@
   "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
   "page": "https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705",
   "api": "https://open.canada.ca/data/en/api/3/action/datastore_search",
-  "package_last_modified": "2026-10-21T13:51:06.810918",
+  "package_last_modified": "2026-11-25T23:00:56.637286",
   "period": "2023Q4",
   "units": "$ thousands (ratios in %), as filed",
   "licence": {
@@ -16,19 +16,19 @@
     "PC1": {
       "resource_id": "d4c1d98d-c19e-4730-ab2d-6e64160351a7",
       "resource": "PC1 - P&C Core Financial Statement Return (Active)",
-      "resource_last_modified": "2026-10-09T19:26:50.484740",
-      "rows": 17972,
-      "pages": 18,
-      "read_at": "2026-11-09T04:32:30+00:00",
-      "content_sha256": "sha256:1841b9117e2fcd03dd0119564709b6cdc6d781a7dc9773a572c4a82c728bd3ff"
+      "resource_last_modified": "2026-11-23T22:37:16.126729",
+      "rows": 53002,
+      "pages": 54,
+      "read_at": "2026-12-28T21:34:45+00:00",
+      "content_sha256": "sha256:91d7c83d7e2cfc81dd5f5eb041f3958616c3c4fec0534be404ce717af11aa213"
     },
     "PC4": {
       "resource_id": "2658af9f-0676-4d61-8e49-fc8fa612bc69",
       "resource": "PC4 - P&C Minimum Capital Test and Branch Adequacy of Assets Test (Active)",
-      "resource_last_modified": "2026-10-09T19:42:17.166135",
+      "resource_last_modified": "2026-11-23T23:01:13.254887",
       "rows": 8335,
       "pages": 9,
-      "read_at": "2026-11-09T04:32:36+00:00",
+      "read_at": "2026-12-28T21:35:12+00:00",
       "content_sha256": "sha256:9faf4468736603b27b3b8d7138dae5b1226f0bae42148f0866989d7af14bc8a5"
     }
   },

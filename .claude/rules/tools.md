@@ -134,6 +134,13 @@ paths:
   fetched by the app (`lib/toolFilings.ts`) and by the connector (`/ai/osfi-pc4-summary.json`),
   and an input may be a filed cell, `{ "filed": "osfi-pc:<quarter>:<id>:<address>" }`. Never
   hand-edit the file; re-run the export. See `docs/osfi-tools-design.md` §8.
+  `export-pages --to <quarter>` writes every other page of PC1 and PC4 to
+  `data/filings/pages/osfi-pc-<P + page>.json` and their list to `osfi-pc-pages.json`, which is all
+  the engine carries: a page is installed when a run names it (`filingPagesNeeded`,
+  `installFilingPage`), by the app and by the connector (`/ai/osfi-pc-<key>.json`). **Insurer
+  Return** reads any page (its `line` options sit `within` its `page`), and **Insurer Comparison**
+  reads one line for every insurer. Unit tests install the summary only: a test that reads another
+  page calls `installFilingPages()` (`src/test/installFilings.ts`). See §9 there.
 
 - `tool_fixtures.py` — published worked examples → **Actuarial Tools** fixtures
   (`quiz/src/lib/tools/fixtures/*.json`): Friedland's and Werner & Modlin's exhibits read off

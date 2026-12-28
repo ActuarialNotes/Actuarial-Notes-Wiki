@@ -38,6 +38,7 @@ import { lifeTable } from './data/lifeTable'
 import { priceIndex } from './data/priceIndex'
 import { yieldCurve } from './data/yieldCurve'
 import { insurerReturn } from './data/insurerReturn'
+import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
 
 /** Bumped whenever the engine's shared behaviour (input reading, the envelope) changes. */
@@ -61,6 +62,7 @@ export const TOOLS: ToolSpec[] = [
   priceIndex,
   yieldCurve,
   insurerReturn,
+  insurerComparison,
   ratioTriangle,
   ageToAgeFactors,
   developmentToUltimate,

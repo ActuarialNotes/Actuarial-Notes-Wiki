@@ -10,7 +10,7 @@ export { MAX_BATCH_RUNS, runBatch, runTool, type BatchResult, type BatchRunResul
 export { describeTool, inputSchema, sourceLine, toolSummary } from './schema'
 export { CHECKS, FILED_CHECKS, checksFor, checkedValueCount, runQuestionCheck, verifyCheck, type SourceRef } from './checks'
 export { QUESTION_CHECKS, type QuestionCheck } from './questionChecks'
-export { defaultInput, evaluateArithmetic, normalizeInput, readNumber, readerMessage } from './input'
+export { choiceOptions, defaultInput, evaluateArithmetic, normalizeInput, readNumber, readerMessage } from './input'
 export { formatValue } from './format'
 export { decodeRunInput, encodeRunInput, runPath, toolBasePath } from './share'
 export { ToolInputError } from './types'
@@ -40,13 +40,18 @@ export {
   filedValue,
   filersIn,
   filingLine,
+  filingPages,
+  filingPagesNeeded,
   filingPeriods,
   filingsDataset,
   filingsInstalled,
+  installFilingPage,
   installFilings,
   institutionName,
   isBranch,
+  pageKeyOf,
   periodLabel,
+  SUMMARY_PAGE,
   type FiledCell,
   type FiledSource,
   type FilingsFile,

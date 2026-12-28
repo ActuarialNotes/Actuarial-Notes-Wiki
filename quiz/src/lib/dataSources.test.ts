@@ -31,7 +31,7 @@ describe('Data Sources addresses', () => {
 
   it('makes every published table a document, under its publisher', () => {
     const tables = TOOLS.filter(t => t.area === 'data').map(toolSlug)
-    const read = new Set(COWORK_RESOURCES.flatMap(r => (r.tool ? [r.tool.slug] : [])))
+    const read = new Set(COWORK_RESOURCES.flatMap(r => (r.tool ? [r.tool.slug, ...(r.tool.also ?? [])] : [])))
     expect([...read].sort()).toEqual([...tables].sort())
   })
 

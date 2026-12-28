@@ -32,7 +32,7 @@ export function fieldSchema(f: ToolField): Record<string, unknown> {
         ...(f.filed?.length ? { 'x-filed-lines': f.filed } : {}),
       }
     case 'choice':
-      return { type: 'string', enum: f.options.map(o => o.value), default: f.default, description: `${f.description}${judgment}` }
+      return { type: 'string', ...(f.open ? {} : { enum: f.options.map(o => o.value) }), default: f.default, description: `${f.description}${judgment}` }
     case 'date':
       return { type: 'string', format: 'date', default: f.default, description: `${f.description} As YYYY-MM-DD.${judgment}` }
     case 'table':

@@ -270,6 +270,18 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // One bar an insurer, in the order the reader chose: each is that insurer's filed figure.
+  'data.insurer_comparison': r => {
+    const names = r.values.names as string[]
+    if (names.length === 0) return null
+    return {
+      kind: 'bars',
+      labels: names,
+      stacks: [{ name: String(r.values.label), values: r.values.figures as number[], role: 'base' }],
+      unit: r.values.address === 'P100014001' ? 'plain' : 'money',
+    }
+  },
+
   // The line in every quarter the insurer filed, the chosen quarter marked:
   // filed figures only, nothing joined across a quarter it didn't file.
   'data.insurer_return': r => {

@@ -814,7 +814,7 @@ export const AUTHORED_RESOURCES: SourceResource[] = [
       path: 'Resources/Data/OSFI/Property and Casualty.md',
     },
     url: 'https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705',
-    tool: { slug: 'insurer-return' },
+    tool: { slug: 'insurer-return', also: ['insurer-comparison'] },
     practiceAreas: ['pc'],
     functions: ['capital', 'financial-reporting'],
   },

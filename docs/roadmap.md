@@ -511,6 +511,34 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A19: the data Workflows is still missing (proposed 2026-12-28; nothing built).** A review of
+  what a workflow's inputs can take from a published source today: five tables (Statistics
+  Canada's CPI and life table, the BLS indexes, the NCHS life tables, US Treasury par yields), one
+  capital page of each insurer's OSFI filing, three sets in the Assumptions Bank (AIRB, GISA's
+  Ontario ULAE factors, OSFI's MCT ratios) and one document's table (FSRA's loss trend benchmarks,
+  every figure blank). **Loss development** is the one need on the Data Sources page with no table
+  and no value. Six sources, in the order proposed:
+  1. **Industry loss development and loss ratios** (GISA's exhibits; OSFI's older annual returns,
+     A11 phase 4): benchmark patterns, tail factors, expected loss ratios and the complement of
+     credibility. Open: GISA's terms of use have to be read before a table ships.
+  2. **OSFI's filings, every page and every insurer** (A11 phases 1 and 2; A18's next item):
+     premiums and claims by class and province, the capital factors, and peers as one table.
+     Nothing is in the way.
+  3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
+     on D3, whose default is to leave it out.
+  4. **Regulators' trend benchmarks, entered** (FSRA, the AMF, the AIRB, the Atlantic boards):
+     A9's waiting item. FSRA's and the AMF's sites refuse automated reads, so the maintainer
+     supplies the files.
+  5. **The reader's own workbook**: an Excel file with a sheet per table, a clip as a data step
+     (A17's next item) and a table kept across workflows. Today a workflow takes one CSV at a time.
+  6. **Wage and construction cost indexes** (Statistics Canada, Open Licence), through the CPI
+     dataset's pipeline: severity drivers the five CPI series don't carry.
+
+  Not answered: no open source was found for a **catastrophe load** (CatIQ is a subscription).
+  Insured mortality, improvement scales and LICAT stay where A9 phase 4 and A11 phase 5 put them.
+  Every source keeps the Data Sources' rules: a licence that allows redistribution, figures read
+  off the publisher or left blank.
+
 - **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
   judgment steps and the strict run built 2026-12-28, the rest not).** A practising actuary's workflow is more than
   calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are

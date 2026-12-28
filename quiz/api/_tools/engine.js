@@ -1428,28 +1428,28 @@ var redingtonImmunization = {
   compute: (input) => {
     const i = Number(input.i);
     const flows2 = input.flows;
-    const A = flowMeasures(flows2, i, "asset");
+    const A2 = flowMeasures(flows2, i, "asset");
     const L = flowMeasures(flows2, i, "liability");
-    if (!(A.pv > 0) || !(L.pv > 0)) throw new ToolInputError("flows", "Both the assets and the liabilities need a positive present value.");
+    if (!(A2.pv > 0) || !(L.pv > 0)) throw new ToolInputError("flows", "Both the assets and the liabilities need a positive present value.");
     const v = 1 / (1 + i);
     const rows = flows2.map((r) => Object.assign({}, r, {
       pv_asset: Number(r.asset) * v ** Number(r.time),
       pv_liability: Number(r.liability) * v ** Number(r.time)
     }));
-    const pvMatch = Math.abs(A.pv - L.pv) <= MATCH * L.pv;
-    const durationMatch = Math.abs(A.modified - L.modified) <= MATCH * Math.max(L.modified, 1);
-    const convexityHolds = A.convexity > L.convexity;
+    const pvMatch = Math.abs(A2.pv - L.pv) <= MATCH * L.pv;
+    const durationMatch = Math.abs(A2.modified - L.modified) <= MATCH * Math.max(L.modified, 1);
+    const convexityHolds = A2.convexity > L.convexity;
     const immunized = pvMatch && durationMatch && convexityHolds;
     const failed = [
-      !pvMatch && `present values differ (${formatValue(A.pv, "money")} against ${formatValue(L.pv, "money")})`,
-      !durationMatch && `modified durations differ (${formatValue(A.modified, "years")} against ${formatValue(L.modified, "years")})`,
-      !convexityHolds && `the assets' convexity (${formatValue(A.convexity, "plain")}) doesn't exceed the liabilities' (${formatValue(L.convexity, "plain")})`
+      !pvMatch && `present values differ (${formatValue(A2.pv, "money")} against ${formatValue(L.pv, "money")})`,
+      !durationMatch && `modified durations differ (${formatValue(A2.modified, "years")} against ${formatValue(L.modified, "years")})`,
+      !convexityHolds && `the assets' convexity (${formatValue(A2.convexity, "plain")}) doesn't exceed the liabilities' (${formatValue(L.convexity, "plain")})`
     ].filter(Boolean);
     return {
       tiles: [
-        { symbol: "P_A \u2212 P_L", label: "Surplus", value: A.pv - L.pv, unit: "money" },
-        { symbol: "D_A \u2212 D_L", label: "Duration gap", value: A.modified - L.modified, unit: "years" },
-        { symbol: "C_A \u2212 C_L", label: "Convexity gap", value: A.convexity - L.convexity, unit: "plain" }
+        { symbol: "P_A \u2212 P_L", label: "Surplus", value: A2.pv - L.pv, unit: "money" },
+        { symbol: "D_A \u2212 D_L", label: "Duration gap", value: A2.modified - L.modified, unit: "years" },
+        { symbol: "C_A \u2212 C_L", label: "Convexity gap", value: A2.convexity - L.convexity, unit: "plain" }
       ],
       table: {
         columns: [
@@ -1460,28 +1460,28 @@ var redingtonImmunization = {
           { key: "pv_liability", label: "PV liability", kind: "number", unit: "money", computed: true }
         ],
         rows,
-        footer: { time: "Total", asset: null, liability: null, pv_asset: A.pv, pv_liability: L.pv }
+        footer: { time: "Total", asset: null, liability: null, pv_asset: A2.pv, pv_liability: L.pv }
       },
       trace: [
-        { label: "PV of assets", formula: "\u03A3 A\u209C v\u1D57", result: A.pv, unit: "money" },
+        { label: "PV of assets", formula: "\u03A3 A\u209C v\u1D57", result: A2.pv, unit: "money" },
         { label: "PV of liabilities", formula: "\u03A3 L\u209C v\u1D57", result: L.pv, unit: "money" },
-        { label: "Macaulay duration, assets", formula: "\u03A3 t A\u209C v\u1D57 / P_A", result: A.macaulay, unit: "years" },
+        { label: "Macaulay duration, assets", formula: "\u03A3 t A\u209C v\u1D57 / P_A", result: A2.macaulay, unit: "years" },
         { label: "Macaulay duration, liabilities", formula: "\u03A3 t L\u209C v\u1D57 / P_L", result: L.macaulay, unit: "years" },
-        { label: "Modified duration, assets", formula: "D_A \xB7 v", result: A.modified, unit: "years" },
+        { label: "Modified duration, assets", formula: "D_A \xB7 v", result: A2.modified, unit: "years" },
         { label: "Modified duration, liabilities", formula: "D_L \xB7 v", result: L.modified, unit: "years" },
-        { label: "Convexity, assets", formula: "\u03A3 t(t + 1) A\u209C v^(t+2) / P_A", result: A.convexity, unit: "plain" },
+        { label: "Convexity, assets", formula: "\u03A3 t(t + 1) A\u209C v^(t+2) / P_A", result: A2.convexity, unit: "plain" },
         { label: "Convexity, liabilities", formula: "\u03A3 t(t + 1) L\u209C v^(t+2) / P_L", result: L.convexity, unit: "plain" }
       ],
       warnings: immunized ? [] : [`Not Redington-immunized: ${failed.join("; ")}.`],
       values: {
         immunized,
-        pv_assets: A.pv,
+        pv_assets: A2.pv,
         pv_liabilities: L.pv,
-        macaulay_assets: A.macaulay,
+        macaulay_assets: A2.macaulay,
         macaulay_liabilities: L.macaulay,
-        modified_assets: A.modified,
+        modified_assets: A2.modified,
         modified_liabilities: L.modified,
-        convexity_assets: A.convexity,
+        convexity_assets: A2.convexity,
         convexity_liabilities: L.convexity
       },
       summary: immunized ? `Redington-immunized at ${formatValue(i, "percent")}: present values and durations match, and the assets are more convex.` : `Not Redington-immunized at ${formatValue(i, "percent")}: ${failed.join("; ")}.`
@@ -2262,20 +2262,20 @@ var ratioTriangle = {
   view: "table",
   resultLabel: "Ratios, A / B",
   compute: (input) => {
-    const A = input.numerator;
-    const B = input.denominator;
-    if (A.values.length !== B.values.length || A.values.some((r, i) => r.length !== B.values[i].length)) {
-      throw new ToolInputError("denominator", `The two triangles must be the same shape: ${A.values.length} origins by ${A.values[0].length} ages, and ${B.values.length} by ${B.values[0].length}.`);
+    const A2 = input.numerator;
+    const B2 = input.denominator;
+    if (A2.values.length !== B2.values.length || A2.values.some((r, i) => r.length !== B2.values[i].length)) {
+      throw new ToolInputError("denominator", `The two triangles must be the same shape: ${A2.values.length} origins by ${A2.values[0].length} ages, and ${B2.values.length} by ${B2.values[0].length}.`);
     }
     const warnings = [];
-    const ratios = A.values.map((row2, i) => row2.map((a, j) => {
-      const b = B.values[i][j];
+    const ratios = A2.values.map((row2, i) => row2.map((a, j) => {
+      const b = B2.values[i][j];
       if (a === null || b === null) {
-        if (a !== b) throw new ToolInputError("denominator", `Origin ${A.origins[i]} has a value at ${A.ages[j]} in one triangle and not the other.`);
+        if (a !== b) throw new ToolInputError("denominator", `Origin ${A2.origins[i]} has a value at ${A2.ages[j]} in one triangle and not the other.`);
         return null;
       }
       if (b === 0) {
-        warnings.push(`Origin ${A.origins[i]} at ${A.ages[j]}: the denominator is 0, so the ratio is left blank.`);
+        warnings.push(`Origin ${A2.origins[i]} at ${A2.ages[j]}: the denominator is 0, so the ratio is left blank.`);
         return null;
       }
       return a / b;
@@ -2283,35 +2283,35 @@ var ratioTriangle = {
     const ageKey = (age) => String(age);
     const columns = [
       { key: "origin", label: "Origin", kind: "text" },
-      ...A.ages.map((age) => ({ key: ageKey(age), label: String(age), kind: "number", unit: "factor" }))
+      ...A2.ages.map((age) => ({ key: ageKey(age), label: String(age), kind: "number", unit: "factor" }))
     ];
-    const rows = A.origins.map((origin, i) => Object.assign({ origin }, Object.fromEntries(A.ages.map((age, j) => [ageKey(age), ratios[i][j]]))));
-    const sums = A.ages.map((_, j) => {
+    const rows = A2.origins.map((origin, i) => Object.assign({ origin }, Object.fromEntries(A2.ages.map((age, j) => [ageKey(age), ratios[i][j]]))));
+    const sums = A2.ages.map((_, j) => {
       let a = 0;
       let b = 0;
-      A.values.forEach((row2, i) => {
-        if (row2[j] !== null && B.values[i][j] !== null) {
+      A2.values.forEach((row2, i) => {
+        if (row2[j] !== null && B2.values[i][j] !== null) {
           a += row2[j];
-          b += B.values[i][j];
+          b += B2.values[i][j];
         }
       });
       return { a, b };
     });
     const pooled = sums.map(({ a, b }) => b === 0 ? null : a / b);
     const latest = ratios.map((row2) => [...row2].reverse().find((r) => r !== null) ?? null);
-    const last2 = A.origins.length - 1;
-    const lastAge = A.ages[Math.max(0, ratios[last2].findLastIndex((r) => r !== null))];
+    const last2 = A2.origins.length - 1;
+    const lastAge = A2.ages[Math.max(0, ratios[last2].findLastIndex((r) => r !== null))];
     return {
       tiles: [
-        { symbol: "R", label: `Newest origin, ${A.origins[last2]} at ${lastAge}`, value: latest[last2] ?? NaN, unit: "factor" },
-        { symbol: "R\u0304", label: `All origins at ${A.ages[0]}`, value: pooled[0] ?? NaN, unit: "factor" }
+        { symbol: "R", label: `Newest origin, ${A2.origins[last2]} at ${lastAge}`, value: latest[last2] ?? NaN, unit: "factor" },
+        { symbol: "R\u0304", label: `All origins at ${A2.ages[0]}`, value: pooled[0] ?? NaN, unit: "factor" }
       ],
       table: {
         columns: columns.map((c, k) => k === 0 ? c : { ...c, computed: true }),
         rows,
-        footer: Object.assign({ origin: "All origins" }, Object.fromEntries(A.ages.map((age, j) => [ageKey(age), pooled[j]])))
+        footer: Object.assign({ origin: "All origins" }, Object.fromEntries(A2.ages.map((age, j) => [ageKey(age), pooled[j]])))
       },
-      trace: A.ages.map((age, j) => ({
+      trace: A2.ages.map((age, j) => ({
         label: `All origins at ${age}`,
         formula: `\u03A3 A / \u03A3 B = ${formatValue(sums[j].a, "count")} / ${formatValue(sums[j].b, "count")}`,
         result: pooled[j] ?? NaN,
@@ -2319,7 +2319,7 @@ var ratioTriangle = {
       })),
       warnings,
       values: { ratios, pooled, latest },
-      summary: `Ratio triangle of ${A.origins.length} origins; the latest origin's ratio is ${formatValue(latest[latest.length - 1] ?? NaN, "factor")}.`
+      summary: `Ratio triangle of ${A2.origins.length} origins; the latest origin's ratio is ${formatValue(latest[latest.length - 1] ?? NaN, "factor")}.`
     };
   },
   method: {
@@ -4895,11 +4895,11 @@ function mct(input) {
   const M = Number(input.market);
   const C = Number(input.credit);
   const O = Number(input.operational);
-  const A = M + C;
-  const diversification = A + I - Math.sqrt(A * A + I * I + 2 * MCT_CORRELATION * A * I);
+  const A2 = M + C;
+  const diversification = A2 + I - Math.sqrt(A2 * A2 + I * I + 2 * MCT_CORRELATION * A2 * I);
   const target = I + M + C + O - diversification;
   const minimum = target / MCT_DIVISOR;
-  return { capital, I, M, C, O, A, diversification, target, minimum };
+  return { capital, I, M, C, O, A: A2, diversification, target, minimum };
 }
 var amount = (key, label, symbol, filed, dflt, description, min = 0) => ({
   kind: "number",
@@ -4944,7 +4944,7 @@ var mctRatio = {
   notation: (input) => `${input.test === "baat" ? "BAAT" : "MCT"} = CA / ((I + M + C + OR \u2212 DC) / 1.5),  DC = A + I \u2212 \u221A(A\xB2 + I\xB2 + 2\xB7R\xB7A\xB7I),  A = M + C,  R = 0.5`,
   view: "none",
   compute: (input) => {
-    const { capital, I, M, C, O, A, diversification, target, minimum } = mct(input);
+    const { capital, I, M, C, O, A: A2, diversification, target, minimum } = mct(input);
     if (!(minimum > 0)) throw new ToolInputError("insurance", "The margins add up to nothing, so there is no minimum to measure against.");
     const ratio = capital / minimum;
     const test = input.test === "baat" ? "BAAT" : "MCT";
@@ -4959,8 +4959,8 @@ var mctRatio = {
         { symbol: "DC", label: "Diversification credit", value: diversification, unit: "money" }
       ],
       trace: [
-        { label: "Market and credit risk", formula: `A = ${M} + ${C}`, result: A, unit: "money" },
-        { label: "Diversification credit (\xA78.1)", formula: `${A} + ${I} \u2212 \u221A(${A}\xB2 + ${I}\xB2 + 2 \xD7 ${MCT_CORRELATION} \xD7 ${A} \xD7 ${I})`, result: diversification, unit: "money" },
+        { label: "Market and credit risk", formula: `A = ${M} + ${C}`, result: A2, unit: "money" },
+        { label: "Diversification credit (\xA78.1)", formula: `${A2} + ${I} \u2212 \u221A(${A2}\xB2 + ${I}\xB2 + 2 \xD7 ${MCT_CORRELATION} \xD7 ${A2} \xD7 ${I})`, result: diversification, unit: "money" },
         { label: "Total required at target", formula: `${I} + ${M} + ${C} + ${O} \u2212 ${diversification.toFixed(2)}`, result: target, unit: "money" },
         { label: "Minimum required (\xA71.1.1)", formula: `${target.toFixed(2)} / ${MCT_DIVISOR}`, result: minimum, unit: "money" },
         { label: `${test} ratio`, formula: `${capital} / ${minimum.toFixed(2)}`, result: ratio, unit: "percent" }
@@ -4990,6 +4990,121 @@ var mctRatio = {
   ]
 };
 
+// src/lib/tools/general/columnArithmetic.ts
+var LABEL = { key: "label", label: "Row", kind: "text" };
+var A = { key: "a", label: "A", kind: "number", unit: "plain" };
+var B = { key: "b", label: "B", kind: "number", unit: "plain" };
+var OPERATIONS = {
+  add: { label: "Add: A + B", column: "A + B", formula: "{a} + {b}", total: "Sum of A + B", sign: "+" },
+  subtract: { label: "Subtract: A \u2212 B", column: "A \u2212 B", formula: "{a} \u2212 {b}", total: "Sum of A \u2212 B", sign: "\u2212" },
+  multiply: { label: "Multiply: A \xD7 B", column: "A \xD7 B", formula: "{a} \xD7 {b}", total: "Sum of A \xD7 B", sign: "\xD7" },
+  divide: { label: "Divide: A \xF7 B", column: "A \xF7 B", formula: "{a} / {b}", total: "Sum of A \xF7 sum of B", sign: "\xF7" },
+  change: { label: "Change: A \xF7 B \u2212 1", column: "A \xF7 B \u2212 1", formula: "{a} / {b} \u2212 1", total: "Sum of A \xF7 sum of B \u2212 1", sign: "\xF7" }
+};
+function work(operation, a, b) {
+  switch (operation) {
+    case "add":
+      return a + b;
+    case "subtract":
+      return a - b;
+    case "multiply":
+      return a * b;
+    case "divide":
+      return a / b;
+    case "change":
+      return a / b - 1;
+  }
+}
+var columnArithmetic = {
+  id: "general.column_arithmetic",
+  version: "1.0.0",
+  name: "Column Arithmetic",
+  area: "general",
+  answers: "What is one column added to, taken from, times or divided by another, row by row?",
+  aka: ["arithmetic", "ratio", "margin", "growth", "difference", "sum", "add columns", "divide columns", "table arithmetic"],
+  fields: [
+    {
+      kind: "choice",
+      key: "operation",
+      label: "Work out",
+      description: "What to work out for each row: A + B, A \u2212 B, A \xD7 B, A \xF7 B, or the change A \xF7 B \u2212 1.",
+      options: Object.keys(OPERATIONS).map((value) => ({ value, label: OPERATIONS[value].label })),
+      default: "divide"
+    },
+    {
+      kind: "choice",
+      key: "show",
+      label: "Show the answer as",
+      description: "How the answers are printed: a plain number, or a percent (0.064 as 6.40%). Automatic prints a percent when dividing and a number otherwise. It changes no value.",
+      options: [{ value: "auto", label: "Automatic" }, { value: "plain", label: "A number" }, { value: "percent", label: "A percent" }],
+      default: "auto"
+    },
+    {
+      kind: "table",
+      key: "rows",
+      label: "Rows",
+      minRows: 1,
+      maxRows: 2e3,
+      description: "Each row with its name and its two numbers, A and B. A percent is given as a decimal (0.05), since the columns take any kind of number.",
+      columns: [LABEL, A, B],
+      // Expense Ratios' own example: each expense over the premium it is measured against.
+      default: [
+        { label: "General expenses", a: 9e5, b: 14e6 },
+        { label: "Other acquisition", a: 12e5, b: 145e5 },
+        { label: "Commission and brokerage", a: 16e5, b: 145e5 },
+        { label: "Taxes, licenses and fees", a: 34e4, b: 145e5 }
+      ]
+    }
+  ],
+  notation: (input) => `${OPERATIONS[input.operation]?.column ?? "A \xF7 B"}, for each row`,
+  view: "table",
+  grid: "rows",
+  compute: (input) => {
+    const operation = input.operation;
+    const op = OPERATIONS[operation];
+    const rows = input.rows;
+    const ratio = operation === "divide" || operation === "change";
+    const unit = input.show === "percent" || input.show !== "plain" && ratio ? "percent" : "plain";
+    const out = rows.map((r, i) => {
+      const a = Number(r.a);
+      const b = Number(r.b);
+      if (ratio && b === 0) throw new ToolInputError("rows", `"${r.label || `Row ${i + 1}`}": B is zero, so A \xF7 B has no answer. Give B a value, or take the row out.`);
+      return Object.assign({}, r, { result: work(operation, a, b) });
+    });
+    const sumA = out.reduce((s, r) => s + Number(r.a), 0);
+    const sumB = out.reduce((s, r) => s + Number(r.b), 0);
+    const warnings = [];
+    let total;
+    if (operation === "multiply") total = out.reduce((s, r) => s + r.result, 0);
+    else if (ratio && sumB === 0) {
+      total = null;
+      warnings.push("B adds up to zero, so there is no answer for all rows together.");
+    } else total = work(operation, sumA, sumB);
+    const plain = (n) => formatValue(n, "plain");
+    return {
+      tiles: total === null ? [] : [{ symbol: "\u03A3", label: op.total, value: total, unit }],
+      table: {
+        columns: [LABEL, A, B, { key: "result", label: op.column, kind: "number", unit, computed: true, formula: op.formula }],
+        rows: out,
+        footer: { label: "All rows", a: sumA, b: sumB, result: total }
+      },
+      trace: out.map((r, i) => ({
+        label: String(r.label || `Row ${i + 1}`),
+        formula: `${plain(Number(r.a))} ${op.sign} ${plain(Number(r.b))}${operation === "change" ? " \u2212 1" : ""}`,
+        result: r.result,
+        unit
+      })),
+      warnings,
+      values: { operation, labels: out.map((r) => String(r.label ?? "")), result: out.map((r) => r.result), sum_a: sumA, sum_b: sumB, total },
+      summary: `${op.column} for ${out.length} ${out.length === 1 ? "row" : "rows"}${total === null ? "" : `; ${op.total.toLowerCase()} is ${formatValue(total, unit)}`}.`
+    };
+  },
+  method: {
+    concepts: ["Basic Insurance Ratios"],
+    readings: [{ resource: "Basic Ratemaking (Werner - 2016)", locator: "Ch. 1" }]
+  }
+};
+
 // src/lib/tools/registry.ts
 var ENGINE_VERSION = "0.1.0";
 var AREAS = [
@@ -5000,7 +5115,9 @@ var AREAS = [
   { id: "distributions", label: "Loss distributions" },
   { id: "credibility", label: "Credibility" },
   { id: "finance", label: "Financial mathematics" },
-  { id: "capital", label: "Risk and capital" }
+  { id: "capital", label: "Risk and capital" },
+  // Last: arithmetic that belongs to no one practice area.
+  { id: "general", label: "General" }
 ];
 var TOOLS = [
   lifeTable,
@@ -5041,7 +5158,8 @@ var TOOLS = [
   bondAmortization,
   durationConvexity,
   redingtonImmunization,
-  mctRatio
+  mctRatio,
+  columnArithmetic
 ];
 var BY_ID = new Map(TOOLS.map((t) => [t.id, t]));
 function toolById(id) {
@@ -11032,6 +11150,23 @@ CHECKS.push(
         { what: "fixed expense provision", printed: W.a21_expenses.fixed_provision, tolerance: PERCENT, actual: (r) => Number(r.values.fixed_provision) },
         { what: "variable expense provision", printed: W.a21_expenses.variable_provision, tolerance: PERCENT, actual: (r) => Number(r.values.variable_provision) }
       ]
+    }]
+  },
+  {
+    tool: "general.column_arithmetic",
+    source: wernerRef(W.a21_expenses),
+    cases: [{
+      // Column c of each expense type: its three years of expenses over its three years of premium.
+      name: "Rows (1)\u2013(5) c, the three-year ratios",
+      input: {
+        operation: "divide",
+        rows: W.a21_expenses.types.map((t) => ({
+          label: t.type,
+          a: t.expenses.reduce((x, y) => x + y, 0),
+          b: t.premium.reduce((x, y) => x + y, 0)
+        }))
+      },
+      expect: W.a21_expenses.types.map((t, k) => ({ what: `${t.type}, three-year ratio`, printed: t.weighted, tolerance: PERCENT, actual: (r) => values(r, "result")[k] }))
     }]
   },
   {

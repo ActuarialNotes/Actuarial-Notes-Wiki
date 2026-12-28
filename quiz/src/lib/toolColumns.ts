@@ -297,6 +297,25 @@ const FROM_AGE_TO_AGE: ColumnSource = {
   },
 }
 
+/**
+ * Another Column Arithmetic's answers, matched by the row's name and, where
+ * the names don't say (two rows share one, or none is given), by position.
+ * It fits A and B alike, so which it fills is the reader's choice.
+ */
+const FROM_ARITHMETIC: ColumnSource = {
+  tool: 'general.column_arithmetic',
+  how: 'Each row’s answer, matched by the row’s name.',
+  take: (result, rows) => {
+    const labels = ((result.values.labels as string[]) ?? []).map(l => l.trim())
+    const answers = (result.values.result as number[]) ?? []
+    const named = labels.length > 0 && labels.every(Boolean) && new Set(labels).size === labels.length
+    return rows.map((r, i) => {
+      const k = named ? labels.indexOf(String(r.label ?? '').trim()) : i
+      return k >= 0 && k < answers.length ? answers[k] : null
+    })
+  },
+}
+
 /** Keyed `toolId:columnKey`. */
 export const COLUMN_SOURCES: Record<string, ColumnSource[]> = {
   'reserving.chain_ladder:cdf': [FROM_DEVELOPMENT],
@@ -310,6 +329,8 @@ export const COLUMN_SOURCES: Record<string, ColumnSource[]> = {
   'reserving.cape_cod:cdf': [FROM_DEVELOPMENT],
   'reserving.cape_cod:latest': [FROM_TRIANGLE_LATEST],
   'reserving.development_to_ultimate:factor': [FROM_AGE_TO_AGE],
+  'general.column_arithmetic:a': [FROM_ARITHMETIC],
+  'general.column_arithmetic:b': [FROM_ARITHMETIC],
 }
 
 /** Keyed `toolId:fieldKey`: a scalar input another tool computes. */

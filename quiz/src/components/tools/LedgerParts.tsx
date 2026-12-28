@@ -1,53 +1,14 @@
 // Parts of the Ledger template (docs/tool-template-v3.md) that only some tools
-// draw: the **chain strip** over a tool in a chain, the **source line** over a
-// Data Source, and the **capital card** under Insurer Return's answer, which
-// sets the capital an insurer filed against the minimum it must hold.
+// draw: the **source line** over a Data Source, the **capital card** under
+// Insurer Return's answer, which sets the capital an insurer filed against the
+// minimum it must hold, and the filing's own figure under an answer.
 
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
-import { Database } from 'lucide-react'
-import { datasetsFor, formatValue, toolById, toolPath, type ToolResult } from '@/lib/tools'
-import { chainPlace } from '@/lib/toolChains'
+import { Database, Landmark } from 'lucide-react'
+import { datasetsFor, formatValue, periodLabel, type NumberUnit, type ToolResult } from '@/lib/tools'
+import { CheckMark } from '@/components/CheckMark'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
-
-/** Where the tool sits in its chain: the steps before it, then it, then its alternatives. */
-export function ChainStrip({ toolId }: { toolId: string }) {
-  const place = chainPlace(toolId)
-  if (!place) return null
-  const name = (id: string) => toolById(id)?.name ?? id
-  const link = (id: string) => {
-    const spec = toolById(id)
-    return spec ? (
-      <Link to={toolPath(spec)} className="font-semibold underline-offset-2 hover:underline">{spec.name}</Link>
-    ) : id
-  }
-  // Two steps back is enough to say where the tool is; earlier ones fold into "…".
-  const shown = place.before.slice(-2)
-  return (
-    <nav aria-label={place.chain.label} className={cn(OUTLINE_TILE, 'px-3.5 py-2.5 text-[13px]')} data-testid="tool-chain">
-      <p className="mb-1 font-bold">{place.chain.label}</p>
-      <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-        {place.before.length > shown.length && <><span aria-hidden>…</span><span aria-hidden>›</span></>}
-        {shown.map((step, k) => (
-          <Fragment key={k}>
-            {step.length === 1 ? link(step[0]) : <span>{step.map(name).join(' or ')}</span>}
-            <span aria-hidden>›</span>
-          </Fragment>
-        ))}
-        <span className="rounded-full bg-pick px-2 py-0.5 font-semibold text-pick-foreground" aria-current="page">{name(place.here)}</span>
-        {place.alternatives.length > 0 && (
-          <span>
-            · or{' '}
-            {place.alternatives.map((id, k) => (
-              <Fragment key={id}>{k > 0 && ', '}{link(id)}</Fragment>
-            ))}
-          </span>
-        )}
-      </p>
-    </nav>
-  )
-}
 
 /** What a Data Source reads, from whom and under which licence: above its question, not in a menu. */
 export function DataSourceLine({ toolId }: { toolId: string }) {
@@ -100,5 +61,25 @@ export function CapitalCard({ result }: { result: ToolResult }) {
         <span>{capital >= minimum ? `The minimum is ${Math.round(share * 100)}% of it` : 'Below the minimum'}</span>
       </p>
     </section>
+  )
+}
+
+/**
+ * The filing's own figure under the answer, when every filed input came from
+ * one filing (docs/osfi-tools-design.md): it agrees, or the run's warning
+ * says how far apart they are.
+ */
+export function FiledAnswerLine({ result }: { result: ToolResult }) {
+  const filed = result.values.filed_answer as { value: number; unit: NumberUnit; agrees: boolean; name: string; period: string; line: string } | undefined
+  if (!filed) return null
+  return (
+    <p className="mt-1.5 flex items-center gap-1.5 text-sm text-foreground" data-testid="tool-filed-answer">
+      <Landmark className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      <span className="min-w-0">
+        Filed <b className="font-semibold tabular-nums text-foreground">{formatValue(filed.value, filed.unit)}</b> · {filed.name}, {periodLabel(filed.period)}
+        {filed.agrees ? '' : ' · differs'}
+      </span>
+      {filed.agrees && <CheckMark className="h-3.5 w-3.5 shrink-0" />}
+    </p>
   )
 }

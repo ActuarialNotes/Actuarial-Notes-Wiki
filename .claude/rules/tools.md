@@ -19,10 +19,12 @@ paths:
   area with the level square of each tool's concept, and a row for Data Sources. **A tool has
   one concept**, the first its method names (`toolConcept` in `lib/toolExam.ts`), and belongs to
   every exam whose syllabus names one of its concepts (`toolsForExam`, which takes the exam's
-  own page), while its sheets' colour is still the earliest exam's (`examForConcepts`). On a
-  tool's page **Practice** is fixed to the foot, and **Learn the method**, with the reader's
-  level, is a row of its More sheet (`docs/tool-template-v4.md`) (the
-  concept page's button, not drawn for a concept with no questions).
+  own page), while its sheets' colour is still the earliest exam's (`examForConcepts`). **A tool's
+  page is a list of steps that opens as one** (since 2026-12-28; `docs/workflows.md`, "A tool's
+  page"; `lib/toolSteps.ts`): `StepCard` draws it, *Use in* adds the next tool below on the same
+  page, and **Learn the method** and **Practice** are rows at the end of a step (Practice not drawn
+  for a concept with no questions). `ToolTemplate.tsx` is gone. A figure is printed to two decimals,
+  none when whole (`shownValue`). An account without Workflows must be shown nothing of Workflows there.
 
 - `docs/actuarial-tools.md` — **Actuarial Tools**, the plan and what's built (§16): the Tools
   page (`/tools`, the second card of Apply, `TOOLS_ENABLED`) of actuarial
@@ -54,7 +56,7 @@ paths:
   whose tables `scripts/dataset_extract.py` reads off NCHS's, Statistics Canada's, BLS's and the
   Treasury's own files with each file's sha256 and licence, into
   `lib/tools/data/datasets/*.json` — never hand-edited; re-run the script for a new edition.
-  **§19 is the tool template** (`components/tools/ToolTemplate.tsx`, which every tool's page draws;
+  **§19 is the tool template** (`components/tools/ToolTemplate.tsx`, which drew every tool's page until 2026-12-28;
   `ToolCard` remains for the cards embedded in a workflow step or a source sheet, both over
   `useToolCard.ts`): the answer card in
   the colour of the earliest exam that teaches the method (`lib/toolExam.ts`), judgments first, inline sliders

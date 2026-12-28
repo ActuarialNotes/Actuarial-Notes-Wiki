@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { InputMark } from '@/components/tools/StepCard'
-import { formatValue } from '@/lib/tools'
+import { shownValue } from '@/lib/toolTemplate'
 import { listed } from '@/lib/toolTemplate'
 import {
   CSV_DATA,
@@ -153,7 +153,7 @@ function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onS
       aria-expanded={open}
       data-workflow-step={step.id}
       data-kind={isDocument(step) ? 'source' : step.kind}
-      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${tile ? `, ${tile.label} ${formatValue(tile.value, tile.unit)}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}`}
+      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${tile ? `, ${tile.label} ${shownValue(tile.value, tile.unit)}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}`}
       className="group flex w-full items-start gap-3 rounded-[18px] py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="pt-2"><StepNumber n={number} filled={filled} /></span>
@@ -166,7 +166,7 @@ function StepRow({ step, number, filled, open, quiet, line, run, mark, grey, onS
           {tile && (
             <span className={cn('block', grey && 'text-muted-foreground')} data-testid="workflow-step-value" data-grey={grey || undefined}>
               <span className="block text-[13px] leading-tight">{tile.label}</span>
-              <span className="block text-[16px] font-bold leading-snug tabular-nums">{formatValue(tile.value, tile.unit)}</span>
+              <span className="block text-[16px] font-bold leading-snug tabular-nums">{shownValue(tile.value, tile.unit)}</span>
             </span>
           )}
           {mark && <InputMark status={mark} />}

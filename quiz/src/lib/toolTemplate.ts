@@ -1,7 +1,7 @@
 // The tool template's rules, as data (docs/actuarial-tools.md §19): which tools
 // are drawn by it, where a slider lives, how inputs are grouped, where each
 // value came from, how a grid numbers its columns, and the keypad the edit
-// sheet types with. Pure; `components/tools/ToolTemplate.tsx` draws it.
+// sheet types with. Pure. `components/tools/StepCard.tsx` draws a tool since 2026-12-28.
 
 import { TOOLS, formatValue, readNumber, runTool, toolById, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
 import { fromDisplay } from './tools/format'
@@ -187,6 +187,33 @@ export function hasBlank(spec: ToolSpec, draft: Readonly<Record<string, unknown>
     if (f.kind === 'table') return f.columns.some(c => columnMissing(c, value))
     return (f.kind === 'number' || f.kind === 'date') && f.key in draft && (value == null || value === '')
   })
+}
+
+/**
+ * A figure as a step prints it: to two decimals, and with none when it is a
+ * whole number (the maintainer, 2026-12-28): 1.52, 7,854, 65%. One too small
+ * to show in two decimals keeps its first two digits (0.0013), so it never
+ * reads as nothing. Only what is printed is rounded: the run carries every
+ * digit, a field shows them when it is typed in, and the working and the whole
+ * table print them at the engine's precision (`formatValue`).
+ */
+export function shownValue(value: number, unit: NumberUnit): string {
+  if (!Number.isFinite(value)) return '—'
+  if (unit === 'count') return formatValue(value, unit)
+  const n = unit === 'percent' ? value * 100 : value
+  const small = n !== 0 && Math.abs(n) < 0.005
+  const places = small ? Math.min(12, 1 - Math.floor(Math.log10(Math.abs(n)))) : 2
+  const rounded = Number(n.toFixed(places))
+  const whole = Number.isInteger(rounded)
+  const grouped = unit === 'money'
+  const text = (whole ? Math.abs(rounded) : rounded).toLocaleString('en-US', {
+    minimumFractionDigits: whole ? 0 : small ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : places,
+    useGrouping: grouped,
+  })
+  // A whole number that rounds to nothing is zero, whichever side it came from.
+  const signed = whole && rounded < 0 ? `-${text}` : text
+  return unit === 'percent' ? `${signed}%` : signed
 }
 
 /** Names as a sentence lists them: "a", "a and b", "a, b and c". */

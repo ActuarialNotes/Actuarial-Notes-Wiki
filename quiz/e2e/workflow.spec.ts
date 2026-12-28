@@ -297,13 +297,14 @@ test.describe('workflows', () => {
     await cdf.blur()
     const changed = panel.getByTestId('step-changed')
     await expect(changed).toContainText('You changed')
-    await expect(changed).toContainText(was)
+    // The line sets the two figures side by side at full precision.
+    await expect(changed).toContainText(/You changed .* to 1\.8000\. Development to Ultimate has \d/)
     await expect(chain.getByTestId('workflow-step-value')).not.toHaveText(linked)
 
     // Closed, reopened and reloaded, the 1.8 is still the reader's.
     await page.reload()
     await step(page, 'Chain Ladder').click()
-    await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 3')).toHaveValue('1.8000')
+    await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 3')).toHaveValue('1.80')
     await expect(page.getByTestId('step-changed')).toBeVisible()
 
     await page.getByTestId('step-change-back').click()
@@ -415,7 +416,7 @@ test.describe('workflows', () => {
     await step(page, 'Trend Factor').click()
     const factor = page.getByTestId('workflow-step-panel')
     await expect(factor.getByTestId('step-from')).toHaveText(/^from .*December 31, 2024/)
-    await expect(factor.getByLabel('Annual trend')).toHaveValue('5.00%')
+    await expect(factor.getByLabel('Annual trend')).toHaveValue('5%')
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
 
     // Working from it puts it in the reader's library in Data Sources.

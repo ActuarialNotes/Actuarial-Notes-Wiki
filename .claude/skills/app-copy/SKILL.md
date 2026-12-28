@@ -218,6 +218,16 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-28 · A tool's page, Phase 4 of the Workflows redesign · *Seen by the maintainer in a demo:*
+  "Good - but I would round to 2 decimals by default (if not a whole number)." A tool alone says
+  "Every number here is still the tool’s default." under its answer ("Annual trend is still the tool’s
+  default.", "4 numbers are still the tool’s defaults."). *Use in* adds a step: "Added Chain Ladder
+  after Age-to-Age Factors". The page is then titled **Unsaved workflow** with **Save as a workflow**,
+  or "Age-to-Age Factors + 1 more" for an account without Workflows, whose popups say **On this page**
+  where a workflow's say "In this workflow". The row beside Learn the method is **Practice**, with
+  "8 questions". *Not in the demo:* **Use another source** beside "Add Trend Fit" on a tool alone.
+  → A figure on a step is printed to two decimals, and with none when it is whole. An account
+  without Workflows never reads the word.
 - 2026-12-27 · Workflows, Phase 3 of the redesign · *Seen by the maintainer in a demo and approved as
   drawn.* An empty workflow: "What do you want to work out?" (was "Build a workflow" and two
   sentences), **Common places to start**. Add a step: **Can use what’s here**, "Fills 2 inputs",

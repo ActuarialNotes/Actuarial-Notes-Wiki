@@ -27,7 +27,7 @@ picking a number by hand are held. Where this file and the prototype differ, thi
    touch `quiz/src/lib/workflow*`, `components/workflow/` or `components/tools/`. §8.1 lists what
    was there on 2026-12-26.
 3. Build **Phase 0** (§8) as one PR and stop for review. Then one phase a PR.
-4. §2.1 has three questions the maintainer hasn't answered. None blocks Phases 0 to 3.
+4. §2.1's three questions were answered yes on 2026-12-28, and Phase 4 built what they decide.
 5. After any change under `quiz/src/lib/tools/`, run `npm run tools:bundle`.
 
 **Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Links and The library).
@@ -36,7 +36,10 @@ workflows read into it.
 **Phase 2 is built** (2026-12-27): the numbered list, the step's card, the marks, Still to do, the
 wide screen and the library's cards. The board is deleted.
 **Phase 3 is built** (2026-12-27): connecting from the input, what a new step filled in, the search on an
-empty workflow, deleting a step others use, and moving one. Phase 4 waits on Q1; Phase 5 is not built.
+empty workflow, deleting a step others use, and moving one.
+**Phase 4 is built** (2026-12-28): a tool's page is a list of steps that opens as one, *Use in* adds the
+next tool below, and an account with Workflows can save the page (`docs/workflows.md`, "A tool's page").
+Phase 5 is not built.
 
 ## 1. What changes, in one page
 
@@ -84,8 +87,9 @@ building them last, once people have used the list (§8, Held).
 
 ### 2.1 Open questions
 
-Put to the maintainer on 2026-12-26 and not answered. Don't treat the recommendation as a decision;
-until there is an answer, build the *Until answered* column.
+Put to the maintainer on 2026-12-26. **All three were answered yes on 2026-12-28**, with one more
+decision made the same day: a step prints a figure to two decimals, and with none when it is a whole
+number (`shownValue` in `lib/toolTemplate.ts`). The *Until answered* column is what was built before.
 
 | # | Question | Recommended | Until answered |
 |---|---|---|---|
@@ -455,7 +459,7 @@ it, moving a step up or down.
 *Done when:* the Reserve review can be built from an empty workflow and a triangle without drawing
 a connection, Undo removes exactly what auto-fill linked, and each of those searches finds its tool.
 
-### Phase 4. The tool pages join the list (waits on Q1)
+### Phase 4. The tool pages join the list (built 2026-12-28)
 
 A tool's page becomes `StepCard` with one step. *Use in* adds the next tool below it, filled in,
 and the page is then an unsaved workflow.
@@ -472,6 +476,23 @@ and the page is then an unsaved workflow.
 
 *Done when:* the triangle-to-Bornhuetter-Ferguson chain is worked on one page on a phone, with no
 page change, and `e2e/tools.spec.ts` covers a shared run link opening as before.
+
+*As built*, where it differs from the list above or adds to it:
+
+- The editor that was inside `pages/WorkflowBuilder.tsx` is `components/workflow/WorkflowEditor.tsx`,
+  drawn by the workflow page (the library's store) and by a tool's page (`ToolPage` in `pages/Tools.tsx`,
+  which holds the steps in `sessionStorage`). `lib/toolSteps.ts` is the page's pure rules.
+- `ToolTemplate.tsx` is deleted. With it went the sliders and the keypad sheet: a number is typed where
+  it is printed, as on a workflow's step. The value sheet's *From your clips*, its recent values and its
+  list of figures a document holds but the bank hasn't entered went with the sheet; the published
+  figures themselves are still offered on the row.
+- A tool alone names one step that would fill an input ("Add Trend Fit"), once per tool, with **Use
+  another source** beside it when there are more. That is what *Or take it from* and the From arrow did.
+- *Use selections in Development to Ultimate* adds the step with the selections as the reader's own
+  factors, since they are a judgment and not what a link would bring.
+- `?from=` on an old hand-off link is ignored: the numbers it carries arrive as the reader's own.
+- Still in the tree for Phase 5 to take out: `lib/toolChains.ts`, `takesFrom`, `handoffPath` and the
+  `sender` / `persist` options of `useToolCard`.
 
 ### Phase 5. The brief and the clean-up
 

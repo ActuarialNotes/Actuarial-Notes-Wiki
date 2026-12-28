@@ -102,7 +102,7 @@ export default function ClipsPage() {
         )}
       </div>
 
-      <StickyFoot className="bg-background px-4" innerClassName="max-w-xl">
+      <StickyFoot className="bg-background px-4 [--material:var(--background)]" innerClassName="max-w-xl">
         <Button size="main" className="w-full" onClick={newClip} data-testid="clips-new">
           New clip
         </Button>

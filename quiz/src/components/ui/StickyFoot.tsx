@@ -1,6 +1,6 @@
 // A page's fixed foot (docs/redesign-spec.md §7, style guide §13.12): the
 // screen's one filled button held at the bottom while the page scrolls under
-// it. Above the place bar where the bar is drawn, flush with the screen's edge
+// it, blurred (`.material-bar` in index.css). Above the place bar where the bar is drawn, flush with the screen's edge
 // where it isn't, and its height published as `--action-bar-height` so the
 // resume dock, the toast and the Tutor ride above it.
 //
@@ -44,7 +44,7 @@ export function StickyFoot({
       data-sticky-foot
       data-testid={testId}
       className={cn(
-        'sticky bottom-[var(--place-bar-height,0px)] z-30 mt-auto border-t border-border bg-ground px-5 pt-3',
+        'material-bar sticky bottom-[var(--place-bar-height,0px)] z-30 mt-auto border-t border-border bg-ground px-5 pt-3',
         STICKY_FOOT_PAD,
         className,
       )}

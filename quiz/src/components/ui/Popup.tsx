@@ -175,7 +175,7 @@ export function PopupFoot({ children, className }: { children: ReactNode; classN
     <div
       data-popup-foot
       className={cn(
-        'sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2.5 bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3',
+        'material-bar sticky -bottom-7 z-10 -mx-5 -mb-7 mt-auto flex flex-col gap-2.5 bg-ground px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-3',
         'sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6',
         className,
       )}

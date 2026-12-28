@@ -482,6 +482,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
+- **X19: Apple's feel, our look (proposed 2026-12-28; step 1 built the same day).** Six changes to
+  how the app behaves, none adding a colour or a filled card: bars as material, a title that follows
+  the reader down the page, the page stepping back for a sheet, the press, one type ramp, and inset
+  hairlines with continuous corners. Built: **material bars** (the place bar, `StickyFoot` and
+  `PopupFoot` blur what scrolls under them; style guide §13.13). The press was already there
+  (style guide §9.2). Not started: the other four. The page stepping back changes the popup's dim,
+  which `docs/redesign-spec.md` §2.3 sets at about 30%, so it needs the maintainer's word first.
+
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
   tile on a map of the venue city), a People tab and opt-in **live profiles** to connect and, in
@@ -1770,6 +1778,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-28, material bars (X19, step 1).** The place bar and the held foot, on a page and in a
+  popup, blur what scrolls under them. A browser that can't blur, and a reader who has asked for
+  less transparency, get the solid bar as before (style guide §13.13).
 - **2026-12-27, the Assumptions Bank over MCP (A9, Phase 2).** The connector finds a published
   figure (`search_assumptions`, `get_assumption`) and `run_tool` takes it by reference, with its
   source in the run and in the link to it. The `data.assumption` tool is left out

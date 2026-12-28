@@ -2804,6 +2804,28 @@ summary .katex-display,
   from { opacity: 0; translate: 0 8px; }
 }
 
+/* A bar held over the page (the place bar, a page's held foot, a popup's
+   foot) is material: what scrolls under it shows through, blurred, so the
+   page reads as carrying on behind the bar. Bars only, never a card or a
+   control (style guide §13.13). The class sits beside the bar's own
+   background, which is what a browser that can't blur, and a reader who has
+   asked for less transparency, still get. `--material` is the colour the bar
+   is made of: the ground unless the bar says otherwise. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .material-bar {
+    background-color: hsl(var(--material, var(--ground)) / 0.62);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .material-bar {
+    background-color: hsl(var(--material, var(--ground)));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* A press answers at once: the control gives a little under the finger, before
    anything it leads to has rendered. `scale` rather than `transform`, so a
    control placed with a transform keeps its place. A control that mustn't

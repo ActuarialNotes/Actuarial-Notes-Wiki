@@ -1428,7 +1428,7 @@ A screen whose one filled button is what the reader came for holds it at the bot
 rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
 
 - **On a page, `StickyFoot`** (`components/ui/StickyFoot.tsx`): a hairline on top, the ground
-  behind, 12px above and below the buttons (a phone's home indicator below where it is the
+  behind as material (§13.13), 12px above and below the buttons (a phone's home indicator below where it is the
   screen's last thing). It sits on the place bar where the bar is drawn and publishes its height
   as `--action-bar-height`, so the resume dock, the toast and the Tutor ride above it. Pass the
   page's padding as negative margins (`className`) so it bleeds to the page's edges, and the
@@ -1453,3 +1453,24 @@ Where it is not: a screen whose filled button is already in view on arrival and 
 (Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
+
+### 13.13 Material bars
+
+A bar held over the page lets what scrolls under it show through, blurred, so the page reads as
+carrying on behind the bar (2026-12-28, roadmap X19). Three bars are material: the place bar, a
+page's held foot (`StickyFoot`) and a popup's foot (`PopupFoot`). Each adds the `material-bar`
+class (`index.css`) beside its own `bg-ground`.
+
+| Part | Value |
+|---|---|
+| Fill | the ground at 62% |
+| Behind it | `blur(20px)`, `saturate(180%)` |
+| Line | the bar's own hairline, unchanged |
+
+- **Bars only.** A card, a tile, a button or a popup's sheet is never material: cards stay
+  outlines on the one ground (§13.1).
+- **The solid bar is the fallback.** A browser that can't blur, a reader who has asked for less
+  transparency (`prefers-reduced-transparency`) and a printed page get the bar's own background.
+  That is why `bg-ground` stays in the class list.
+- A bar on a screen whose page is not the ground names its colour: `[--material:var(--background)]`
+  (Clips).

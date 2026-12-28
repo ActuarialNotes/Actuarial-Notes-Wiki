@@ -38,10 +38,12 @@ import { lifeTable } from './data/lifeTable'
 import { priceIndex } from './data/priceIndex'
 import { yieldCurve } from './data/yieldCurve'
 import { insurerReturn } from './data/insurerReturn'
+import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
 import { claimTriangle } from './reserving/claimTriangle'
 import { expectedEmergence } from './reserving/expectedEmergence'
 import { reconcile } from './general/reconcile'
+import { columnArithmetic } from './general/columnArithmetic'
 
 /** Bumped whenever the engine's shared behaviour (input reading, the envelope) changes. */
 export const ENGINE_VERSION = '0.1.0'
@@ -67,6 +69,7 @@ export const TOOLS: ToolSpec[] = [
   yieldCurve,
   insurerReturn,
   claimTriangle,
+  insurerComparison,
   ratioTriangle,
   ageToAgeFactors,
   developmentToUltimate,
@@ -104,6 +107,7 @@ export const TOOLS: ToolSpec[] = [
   redingtonImmunization,
   mctRatio,
   reconcile,
+  columnArithmetic,
 ]
 
 const BY_ID = new Map(TOOLS.map(t => [t.id, t]))

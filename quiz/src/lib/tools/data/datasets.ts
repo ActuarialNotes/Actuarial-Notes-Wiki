@@ -121,6 +121,7 @@ export function datasetsFor(toolId: string): Dataset[] {
     case 'data.price_index': return INDEX_DATASETS
     case 'data.yield_curve': return YIELD_CURVES
     case 'data.insurer_return':
+    case 'data.insurer_comparison':
     case 'capital.mct_ratio': {
       const filings = filingsDataset()
       return filings ? [filings] : []

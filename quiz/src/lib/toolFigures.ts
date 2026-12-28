@@ -271,6 +271,18 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // One bar an insurer, in the order the reader chose: each is that insurer's filed figure.
+  'data.insurer_comparison': r => {
+    const names = r.values.names as string[]
+    if (names.length === 0) return null
+    return {
+      kind: 'bars',
+      labels: names,
+      stacks: [{ name: String(r.values.label), values: r.values.figures as number[], role: 'base' }],
+      unit: r.values.address === 'P100014001' ? 'plain' : 'money',
+    }
+  },
+
   // The line in every quarter the insurer filed, the chosen quarter marked:
   // filed figures only, nothing joined across a quarter it didn't file.
   'data.insurer_return': r => {
@@ -437,6 +449,25 @@ const BUILDERS: Record<string, Builder> = {
     ],
     unit: 'percent',
   }),
+
+  // Each row's answer as a stem from zero, so one taken from another can fall below the line.
+  'general.column_arithmetic': r => {
+    const results = (r.values.result as number[]) ?? []
+    const labels = (r.values.labels as string[]) ?? []
+    const total = r.values.total
+    const ratio = r.values.operation === 'divide' || r.values.operation === 'change'
+    return {
+      kind: 'lines',
+      series: [{ name: r.table?.columns.find(c => c.computed)?.label ?? 'Answer', points: results.map((y, x) => ({ x, y })), role: 'result' }],
+      // A ratio of the totals is a level the rows sit round; a sum of the rows is not.
+      ...(ratio && typeof total === 'number' ? { level: { y: total, name: 'All rows' } } : {}),
+      xTicks: results.length <= 8 ? labels.map((label, x) => ({ x, label })) : undefined,
+      zero: true,
+      stems: true,
+      xUnit: 'plain',
+      yUnit: r.tiles[0]?.unit ?? r.table?.columns.find(c => c.computed)?.unit ?? 'plain',
+    }
+  },
 
   'ratemaking.expense_ratios': r => {
     const F = num(r.values.fixed_provision)

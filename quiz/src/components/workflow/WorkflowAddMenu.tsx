@@ -1,5 +1,6 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, Calculator, ClipboardList, Scale, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { BookOpen, Calculator, ClipboardList, Scale, ChevronRight, Database, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
+import { DataDrop, type DataFile } from './DataDrop'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -74,6 +75,7 @@ export function WorkflowAddMenu({
   toolsOnly = false,
   canNest,
   onUploadCsv,
+  onNotice,
   canUse,
 }: {
   /** Every exam's concepts by section; null while the notes are read. */
@@ -99,11 +101,12 @@ export function WorkflowAddMenu({
   /** Whether a workflow may go in this one — not one that holds it already. */
   canNest: (ref: string) => boolean
   /** A CSV file chosen to upload: read, and added as a step. */
-  onUploadCsv: (file: File) => void
+  onUploadCsv: (file: DataFile) => void
+  /** Said when a file or a paste can't be read. */
+  onNotice: (text: string) => void
   /** The tools a step here can fill something of, most inputs first. */
   canUse: readonly { tool: ToolSpec; inputs: number }[]
 }) {
-  const fileRef = useRef<HTMLInputElement>(null)
   const [stack, setStack] = useState<Page[]>([{ id: 'root' }])
   const [query, setQuery] = useState('')
   const page = stack[stack.length - 1]
@@ -239,25 +242,9 @@ export function WorkflowAddMenu({
       body = (
         <>
           {dataTools.map(t => toolRow(t))}
-          <Row
-            title="Upload a CSV"
-            subtitle="A table of your own, mapped onto the steps that use it"
-            icon={FileSpreadsheet}
-            onClick={() => fileRef.current?.click()}
-            testId="workflow-add-csv"
-          />
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".csv,.tsv,.txt,text/csv,text/plain"
-            className="hidden"
-            onChange={e => {
-              const file = e.target.files?.[0]
-              e.target.value = ''
-              if (file) onUploadCsv(file)
-            }}
-            data-testid="workflow-csv-input"
-          />
+          <div className="p-3">
+            <DataDrop onFile={onUploadCsv} onNotice={onNotice} inputTestId="workflow-csv-input" />
+          </div>
           <Row
             title="Your own data"
             subtitle="Describe it, or paste the figures in"

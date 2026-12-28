@@ -1,5 +1,5 @@
-import { useRef, type ClipboardEvent } from 'react'
-import { FileText, FileUp, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
+import { useState, type ClipboardEvent } from 'react'
+import { FileText, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
 import { InputMark } from '@/components/tools/StepCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -33,8 +33,10 @@ import {
   type CsvTable,
   type FieldMap,
 } from '@/lib/workflowCsv'
+import { wellFor } from '@/components/ui/well'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
+import { DataDrop, type DataFile } from './DataDrop'
 
 /** A document in Data Sources, with who published it. */
 export interface OpenSource {
@@ -278,7 +280,7 @@ export function TableGrid({ table, onChange }: { table: CsvTable; onChange: (tab
         <thead>
           <tr className="border-b border-border">
             {table.columns.map((c, j) => (
-              <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">{c}</th>
+              <th key={j} scope="col" className={cn('whitespace-nowrap px-2 py-1.5 font-semibold', j === 0 ? 'text-left' : 'text-right')}>{c}</th>
             ))}
             <th className="w-6" aria-hidden />
           </tr>
@@ -294,11 +296,8 @@ export function TableGrid({ table, onChange }: { table: CsvTable; onChange: (tab
                     onPaste={e => paste(e, i, j)}
                     aria-label={j === 0 ? `Row ${i + 1}: ${table.columns[0]}` : `${r[0] || `Row ${i + 1}`}: ${table.columns[j]}`}
                     placeholder={j === 0 ? '' : '—'}
-                    className={cn(
-                      'h-7 w-full rounded px-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-ground',
-                      c.trim() === '' && 'ring-1 ring-inset ring-foreground',
-                    )}
+                    // Every cell is typed in, the row's name included, so every one is a box.
+                    className={cn('h-9 w-full rounded-[8px] px-1.5 text-[14px] tabular-nums', j === 0 ? 'min-w-[9rem] font-semibold' : 'min-w-[4.5rem] text-right', wellFor({ missing: j > 0 && c.trim() === '' }))}
                     data-testid="workflow-source-cell"
                     data-row={i}
                     data-col={j}
@@ -373,24 +372,40 @@ function SourceTableEditor({
 
 const KIND_HINT = { date: 'dates', number: 'values', text: 'text' } as const
 
-/** An uploaded CSV: its columns, with what each holds, and its first rows. */
+/** Rows of a file drawn before the rest are asked for. */
+const CSV_ROWS = 8
+
+/**
+ * An uploaded CSV: its columns, with what each holds, and its rows. It is read,
+ * not typed in, so no cell is a box: the step keeps the file as it was, and a
+ * figure is changed in the calculation it fills, where the change is said.
+ * Another file dropped on it, chosen or pasted replaces it.
+ */
 export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
-  const fileRef = useRef<HTMLInputElement>(null)
-  const shown = table.rows.slice(0, 8)
+  const [all, setAll] = useState(false)
+  const kinds = table.columns.map((_, j) => columnKind(table, j))
+  const shown = all ? table.rows : table.rows.slice(0, CSV_ROWS)
+  const replace = async (file: DataFile) => {
+    const read = await readCsvFile(file)
+    if (read.ok) {
+      playSound('fileIn')
+      onReplace(read.table)
+    } else onNotice(read.error)
+  }
   return (
-    <div className="space-y-3">
+    <DataDrop onFile={file => void replace(file)} onNotice={onNotice} choose="Replace the file">
       <p className="text-[15px] text-foreground">
         {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'} · {table.columns.length} columns. Add a calculation, then choose which columns
         fill it.
       </p>
-      <div className="overflow-x-auto rounded-[14px] border border-border" data-testid="workflow-csv-preview">
-        <table className="w-full border-collapse text-[13px]">
+      <div className={cn('overflow-auto rounded-[14px] border border-border', all && 'max-h-[26rem]')} data-testid="workflow-csv-preview">
+        <table className="w-full border-collapse text-[14px]">
           <thead>
-            <tr className="border-b border-border">
+            <tr>
               {table.columns.map((c, j) => (
-                <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">
+                <th key={j} scope="col" className={cn('sticky top-0 whitespace-nowrap border-b border-border bg-ground px-2 py-1.5 text-[13px] font-semibold', kinds[j] === 'number' ? 'text-right' : 'text-left')}>
                   {c}
-                  <span className="block font-normal text-foreground">{KIND_HINT[columnKind(table, j)]}</span>
+                  <span className="block font-normal text-foreground">{KIND_HINT[kinds[j]]}</span>
                 </th>
               ))}
             </tr>
@@ -398,34 +413,18 @@ export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onRep
           <tbody>
             {shown.map((r, i) => (
               <tr key={i} className="border-b border-border last:border-0">
-                {r.map((c, j) => <td key={j} className="whitespace-nowrap px-2 py-1 tabular-nums">{c}</td>)}
+                {r.map((c, j) => <td key={j} className={cn('whitespace-nowrap px-2 py-1.5 tabular-nums', kinds[j] === 'number' && 'text-right')}>{c}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {table.rows.length > shown.length && <p className="text-[13px] text-foreground">and {table.rows.length - shown.length} more rows</p>}
-      <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
-        <FileUp className="h-4 w-4" aria-hidden />
-        Replace the file
-      </button>
-      <input
-        ref={fileRef}
-        type="file"
-        accept=".csv,.tsv,.txt,text/csv,text/plain"
-        className="hidden"
-        onChange={async e => {
-          const file = e.target.files?.[0]
-          e.target.value = ''
-          if (!file) return
-          const read = await readCsvFile(file)
-          if (read.ok) {
-            playSound('fileIn')
-            onReplace(read.table)
-          } else onNotice(read.error)
-        }}
-      />
-    </div>
+      {table.rows.length > CSV_ROWS && (
+        <button type="button" onClick={() => setAll(a => !a)} aria-expanded={all} className="min-h-8 text-[15px] font-semibold underline underline-offset-4" data-testid="workflow-csv-all">
+          {all ? 'Show fewer rows' : `Show all ${table.rows.length} rows`}
+        </button>
+      )}
+    </DataDrop>
   )
 }
 

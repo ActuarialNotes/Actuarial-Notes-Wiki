@@ -1536,3 +1536,26 @@ Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
 - **Inset.** A `ListRow`'s line starts where its words start. A row parted by `OUTLINE_ROW_RULE`
   still runs the card's full width: its rows don't share one text edge, so each list has to be
   inset by hand.
+
+### 13.17 A box means it can be typed in
+
+Tools and Workflows (`components/ui/well.ts`; the maintainer's request, 2026-12-28: "it's difficult
+to distinguish what can be edited vs what is displayed / calculated"). Every number, date and table
+cell there is one of four things, and the box alone says which:
+
+| What it is | How it is drawn | Class |
+|---|---|---|
+| The reader's own value, or one nobody filled | A shaded box | `WELL` |
+| Filled by another step or a file | An outlined box. It can be typed over, and is then the reader's own | `WELL_SUPPLIED` |
+| Read from a file or a published table | Plain, no box | |
+| Worked out | Bold, no box, after a 1.5px line in the text colour where it shares a table with its inputs | `WORKED_OUT_EDGE` |
+
+- A needed cell that is empty is a box outlined in the text colour holding the word **Missing**
+  (`WELL_MISSING`). **Default** and **Missing** stay the only marks (§13.13).
+- Pointing at a box outlines it in the text colour; focus is the ring. Nothing with no box does either.
+- The shaded box is the one fill on the ground besides an answer state. It is a field, never a card
+  or a row.
+- A row's name that can't be changed there is text; one that can (the table behind **See the
+  table**, a table typed in on a data or task step) is a box like any other cell.
+- Numbers are set right and names left, in a box or out of one, so a column reads down.
+

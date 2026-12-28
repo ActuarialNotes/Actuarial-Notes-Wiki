@@ -128,7 +128,8 @@ export function inputChoices(wf: Workflow, id: string, key: string, resolve?: Wo
   const have = new Set(here.map(h => stepOf(wf, h.step)!.ref))
   return {
     here,
-    add: sources.filter(s => !have.has(s.tool)).map(source => ({ tool: toolById(source.tool)!, source, how: howOf(source) })),
+    // A tool isn't offered as a new step to fill its own input: that is a second copy of the step being filled.
+    add: sources.filter(s => !have.has(s.tool) && s.tool !== spec.id).map(source => ({ tool: toolById(source.tool)!, source, how: howOf(source) })),
     csv: tabled,
   }
 }

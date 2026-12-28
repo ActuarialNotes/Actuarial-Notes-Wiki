@@ -31,7 +31,9 @@ function same(runs: Map<string, StepRun>, old: Record<string, OldRun>, at = '') 
     expect(run.error, `${at}${id}`).toBe(was.error)
     if (was.inner) same(run.inner!.runs, was.inner, `${at}${id}/`)
     else {
-      expect(run.input, `${at}${id}`).toEqual(was.input)
+      // A field a tool has gained since (Insurer Return's page) runs on its default: the old run never held it.
+      const then = was.input ? Object.fromEntries(Object.entries(run.input ?? {}).filter(([k]) => k in was.input!)) : run.input
+      expect(then, `${at}${id}`).toEqual(was.input)
       expect(run.result?.tiles.map(t => [t.symbol, t.value]) ?? null, `${at}${id}`).toEqual(was.tiles)
     }
   }

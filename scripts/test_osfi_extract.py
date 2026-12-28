@@ -232,5 +232,106 @@ class CommittedSummary(unittest.TestCase):
         self.assertGreater(n, 1900)
 
 
+class Pages(unittest.TestCase):
+    """Every other page of PC1 and PC4, one file each (export-pages)."""
+
+    INST = {"1": {"aggregate": False, "name": {"en": "A", "fr": "A"}, "group": {"en": "g", "fr": "g"}},
+            "9": {"aggregate": True, "name": {"en": "Total", "fr": "Total"}, "group": {"en": "g", "fr": "g"}}}
+    SRC = {"resource_last_modified": None, "read_at": "x", "content_sha256": "sha256:0"}
+
+    def test_a_two_digit_line_splits_too(self):
+        self.assertEqual(ox.address_parts("P20108901"), ("20.10", "89", "01"))
+        self.assertEqual(ox.address_parts("P201199901"), ("20.11", "999", "01"))
+
+    def test_one_file_a_page_without_the_summary_or_the_total_rows(self):
+        labels = {"P20100101": {"en": "Cash", "fr": "Encaisse"}, "P20110101": {"en": "Provisions", "fr": "Provisions"}}
+        values = {"1": {"P20100101": 5.0, "P20110101": 7.5}, "9": {"P20100101": 99.0}}
+        pc4 = ({**self.INST}, {ox.MCT_RATIO: {"en": "Ratio", "fr": "Ratio"}, "P200000101": {"en": "Shares", "fr": "Actions"}},
+               {"1": {ox.MCT_RATIO: 150.0, "P200000101": 3.0}}, self.SRC)
+        pages = ox.build_pages({"2026Q2": {"PC1": (self.INST, labels, values, self.SRC), "PC4": pc4}})
+        self.assertEqual(sorted(pages), ["P2000", "P2010", "P2011"])
+        self.assertEqual(pages["P2010"]["return"], "PC1")
+        self.assertEqual(pages["P2010"]["periods"][0]["values"], {"1": {"0": 5}})
+        self.assertEqual(pages["P2011"]["periods"][0]["values"], {"1": {"0": 7.5}})
+        self.assertEqual([p["key"] for p in ox.pages_index(pages)["pages"]], ["P2010", "P2011", "P2000"])
+
+    def test_a_reworded_line_keeps_each_wording_with_its_last_quarter(self):
+        old = {"P20100103": {"en": "Cash, Prior Period Restated", "fr": "x"}}
+        new = {"P20100103": {"en": "Cash, Prior Period", "fr": "y"}}
+        values = {"1": {"P20100103": 1.0}}
+        pages = ox.build_pages({
+            "2024Q2": {"PC1": (self.INST, old, values, self.SRC)},
+            "2024Q3": {"PC1": (self.INST, old, values, self.SRC)},
+            "2024Q4": {"PC1": (self.INST, new, values, self.SRC)},
+        })
+        line = pages["P2010"]["lines"][0]
+        self.assertEqual(line["en"], "Cash, Prior Period")
+        self.assertEqual(line["earlier"], [{"until": "2024Q3", "en": "Cash, Prior Period Restated", "fr": "x"}])
+
+    def test_a_page_filed_at_year_end_has_no_slice_for_the_other_quarters(self):
+        labels = {"P20100101": {"en": "Cash", "fr": "c"}, "P201401001": {"en": "Opening", "fr": "o"}}
+        pages = ox.build_pages({
+            "2024Q3": {"PC1": (self.INST, {"P20100101": labels["P20100101"]}, {"1": {"P20100101": 1.0}}, self.SRC)},
+            "2024Q4": {"PC1": (self.INST, labels, {"1": {"P20100101": 1.0, "P201401001": 2.0}}, self.SRC)},
+        })
+        self.assertEqual([p["period"] for p in pages["P2014"]["periods"]], ["2024Q4"])
+
+    def test_one_page_number_in_two_returns_stops_the_export(self):
+        label = {"P20100101": {"en": "Cash", "fr": "c"}}
+        with self.assertRaises(RuntimeError):
+            ox.build_pages({"2026Q2": {"PC1": (self.INST, label, {}, self.SRC), "PC4": (self.INST, label, {}, self.SRC)}})
+
+
+class CommittedPages(unittest.TestCase):
+    """The committed page files against the committed manifests, the index and their own hashes."""
+
+    def setUp(self):
+        if not ox.PAGES_INDEX.exists():
+            self.skipTest("no page files")
+        self.index = json.loads(ox.PAGES_INDEX.read_text())
+        self.pages = {p["key"]: json.loads((ox.PAGES_DIR / f"osfi-pc-{p['key']}.json").read_text()) for p in self.index["pages"]}
+
+    def test_the_index_lists_exactly_the_files(self):
+        self.assertEqual(sorted(f.name for f in ox.PAGES_DIR.glob("*.json")), sorted(f"osfi-pc-{k}.json" for k in self.pages))
+        for entry in self.index["pages"]:
+            page = self.pages[entry["key"]]
+            self.assertEqual(entry["lines"], len(page["lines"]))
+            self.assertEqual(entry["periods"], [p["period"] for p in page["periods"]])
+            self.assertNotEqual(entry["key"], self.index["summary"])
+
+    def test_every_quarter_is_the_return_its_manifest_hashed(self):
+        for key, page in self.pages.items():
+            for p in page["periods"]:
+                recorded = json.loads((ox.OUT / "pc" / p["period"] / "manifest.json").read_text())["returns"]
+                self.assertEqual(p["return_sha256"], recorded[page["return"]]["content_sha256"], f"{key} {p['period']}")
+
+    def test_each_slice_hashes_to_what_it_records_and_holds_no_total_row(self):
+        for key, page in self.pages.items():
+            self.assertFalse([i for i in page["institutions"].values() if i["en"].startswith("Total ")], key)
+            for p in page["periods"]:
+                rows = {inst: {page["lines"][int(k)]["address"]: v for k, v in cells.items()} for inst, cells in p["values"].items()}
+                self.assertEqual(ox.page_hash(p["period"], rows), p["sha256"], f"{key} {p['period']}")
+
+    def test_total_assets_equal_liabilities_and_equity_where_the_snapshot_found_them_balanced(self):
+        """The two pages agree with each other: read apart, they still make the balance sheet the checks saw."""
+        assets, liabilities = self.pages["P2010"], self.pages["P2011"]
+        a = next(k for k, line in enumerate(assets["lines"]) if line["address"] == ox.TOTAL_ASSETS)
+        at = {line["address"]: k for k, line in enumerate(liabilities["lines"])}
+        n = 0
+        for pa in assets["periods"]:
+            pl = next(p for p in liabilities["periods"] if p["period"] == pa["period"])
+            tallies = json.loads((ox.OUT / "pc" / pa["period"] / "manifest.json").read_text())["checks"]["balance_sheet"]
+            balanced = 0
+            for inst, cells in pa["values"].items():
+                total = cells.get(str(a))
+                other = pl["values"].get(inst, {})
+                sides = [other.get(str(at[x])) for x in ox.TOTAL_LIABILITIES_AND_EQUITY if x in at]
+                if total is not None and any(s is not None and abs(s - total) <= ox.BALANCE_TOLERANCE for s in sides):
+                    balanced += 1
+            self.assertEqual(balanced, tallies["balanced"], pa["period"])
+            n += balanced
+        self.assertGreater(n, 1500)
+
+
 if __name__ == "__main__":
     unittest.main()

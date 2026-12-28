@@ -88,9 +88,13 @@ export function clearIndexCache() {
 export const FILINGS_PATH = '/ai/osfi-pc4-summary.json'
 
 /** The filings' URL: beside the knowledge base, wherever that is read from. */
-export function filingsUrl(headers, env = process.env) {
-  return knowledgeBaseUrl(headers, env).replace(/\/[^/]*$/, FILINGS_PATH.slice(FILINGS_PATH.lastIndexOf('/')))
+export function filingsUrl(headers, env = process.env, page = null) {
+  const file = page ? filingPagePath(page) : FILINGS_PATH
+  return knowledgeBaseUrl(headers, env).replace(/\/[^/]*$/, file.slice(file.lastIndexOf('/')))
 }
+
+/** One more page of a return, by its key (`P2010`). Mirrors the page assets in vite.config.ts. */
+export const filingPagePath = key => `/ai/osfi-pc-${String(key).replace(/[^A-Za-z0-9]/g, '')}.json`
 
 const filingsCache = new Map()
 

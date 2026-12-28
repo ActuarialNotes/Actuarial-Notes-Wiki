@@ -470,6 +470,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+
+- **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
+  2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
+  In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
+  `components/ui/well.ts`): a shaded box is the reader's own number, an outlined box one a step or a
+  file filled, and anything read or worked out has no box. Data comes in through **one box**
+  (`components/workflow/DataDrop.tsx`): a file dropped or chosen, or cells pasted from a spreadsheet,
+  on an empty workflow, in Add a step and on a CSV's own step, whose table now shows every row on
+  request with its numbers set right. Next: `.xlsx` files, and the same box on a tool's table.
 - **Emerging Risk Library (the maintainer's request, 2026-12-28; the filter built the same day).**
   Sources on risks that are still taking shape, kept as resource pages and found through a
   **Topic** filter on the Resources shelf. A page names its topics in `Topics` frontmatter from a
@@ -521,14 +530,46 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A19: the data Workflows is still missing (proposed 2026-12-28; item 2 started the same day).** A review of
+  what a workflow's inputs can take from a published source today: five tables (Statistics
+  Canada's CPI and life table, the BLS indexes, the NCHS life tables, US Treasury par yields), one
+  capital page of each insurer's OSFI filing, three sets in the Assumptions Bank (AIRB, GISA's
+  Ontario ULAE factors, OSFI's MCT ratios) and one document's table (FSRA's loss trend benchmarks,
+  every figure blank). **Loss development** is the one need on the Data Sources page with no table
+  and no value. Six sources, in the order proposed:
+  1. **Industry loss development and loss ratios** (GISA's exhibits; OSFI's older annual returns,
+     A11 phase 4): benchmark patterns, tail factors, expected loss ratios and the complement of
+     credibility. Open: GISA's terms of use have to be read before a table ships.
+  2. **OSFI's filings, every page and every insurer** (A11 phases 1 and 2; A18's next item):
+     premiums and claims by class and province, the capital factors, and peers as one table.
+     **Built 2026-12-28:** every page of PC1 and PC4 in Insurer Return, and Insurer Comparison, one
+     line for every insurer (`osfi-tools-design.md` §9). The year-end IFRS 17 roll-forwards turned
+     out to be on the portal. Still to do: PC2 (premiums and claims by class and province), PC3,
+     Capital Factors.
+  3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
+     on D3, whose default is to leave it out.
+  4. **Regulators' trend benchmarks, entered** (FSRA, the AMF, the AIRB, the Atlantic boards):
+     A9's waiting item. FSRA's and the AMF's sites refuse automated reads, so the maintainer
+     supplies the files.
+  5. **The reader's own workbook**: an Excel file with a sheet per table, a clip as a data step
+     (A17's next item) and a table kept across workflows. Today a workflow takes one CSV at a time.
+  6. **Wage and construction cost indexes** (Statistics Canada, Open Licence), through the CPI
+     dataset's pipeline: severity drivers the five CPI series don't carry.
+
+  Not answered: no open source was found for a **catastrophe load** (CatIQ is a subscription).
+  Insured mortality, improvement scales and LICAT stay where A9 phase 4 and A11 phase 5 put them.
+  Every source keeps the Data Sources' rules: a licence that allows redistribution, figures read
+  off the publisher or left blank.
+
 - **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
-  judgment steps and the strict run built 2026-12-28, the rest not).** A practising actuary's workflow is more than
+  judgment steps, the strict run and arithmetic down a table built 2026-12-28, the rest not).** A practising actuary's workflow is more than
   calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are
   steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
   figure it rested on changes. A **strict run** (`docs/workflows.md`, "A strict run") is a workflow's
   own switch: it shows no result that rests on a missing or default number, where a plain run draws it
-  grey, and says which step each one waits on. Next, in order: every insurer's filed OSFI figures as
-  one table; and arithmetic down a table.
+  grey, and says which step each one waits on. **Column Arithmetic** (`general.column_arithmetic`, `actuarial-tools.md` §16) is arithmetic down a table: two
+  columns added, subtracted, multiplied or divided row by row, and their totals the same way; one's
+  answers can be another's column. Next: every insurer's filed OSFI figures as one table.
 
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
@@ -536,10 +577,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
   `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
 
-- **A19: the tools around a method (proposed 2026-12-28; first three built the same day).** The
+- **A20: the tools around a method (proposed 2026-12-28; first three built the same day).** The
   calculators cover the methods; an analyst's work also needs the steps before and after them.
   Built: **Triangle from Claim Listing** and **Expected Emergence**, each held to a Friedland
-  exhibit in CI, and **Reconcile**, the first tool of a new practice area, General, which has no
+  exhibit in CI, and **Reconcile**, in General, which has no
   published check (`actuarial-tools.md` §16.4). Proposed next, none built: table steps in a
   workflow (filter, group and sum, join), comparing two runs of a workflow, a sensitivity run
   (one assumption changed, both results side by side), a payment pattern so Present Value can
@@ -1047,7 +1088,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Cowork. Proposed, in order: the source catalogue over MCP (`list_sources`, `get_source`,
   `get_document`, samples labelled and table figures blank), workflows over MCP (`run_workflow`
   on the bundled engine, `check_workflow`, the templates), a practitioner skill with the three
-  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing (built 2026-12-28, A19) and `map_table`,
+  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing (built 2026-12-28, A20) and `map_table`,
   then Phase 2 tools led by Tail Factor and Credibility Weighting. The first three keep the
   connector read-only, public and keyless; the reader's own library waits on A1. *(Proposed
   2026-10-30.)*

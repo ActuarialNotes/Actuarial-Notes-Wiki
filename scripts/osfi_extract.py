@@ -15,6 +15,7 @@ the labels OSFI ships with each cell, and hashed. See docs/osfi-pc-data.md.
     python3 scripts/osfi_extract.py extract --dataset life --period 2026Q2
     python3 scripts/osfi_extract.py extract --period 2026Q2 --offline   # from the cache only
     python3 scripts/osfi_extract.py export-summary --to 2026Q2         # PC4 page 10.00 for the tools
+    python3 scripts/osfi_extract.py export-pages --to 2026Q2           # every other PC1 and PC4 page, one file each
 
 What the API is like (found 2026-11-08, and the reason for the code below):
 filters are exact-match and the only way in (full-text search is refused over
@@ -569,7 +570,8 @@ VAULT_PAGE = "Resources/Data/OSFI/Property and Casualty.md"
 
 def address_parts(address: str) -> tuple[str, str, str]:
     """``P100014001`` → page ``10.00``, line ``140``, column ``01`` (P + page + line + column)."""
-    m = re.match(r"^P(\d{2})(\d{2})(\d{3})(\d{2})$", address)
+    # PC4 numbers its lines in three digits, PC1 in two or three: the column is always the last two.
+    m = re.match(r"^P(\d{2})(\d{2})(\d{2,3})(\d{2})$", address)
     if not m:
         raise ValueError(f"address {address!r} isn't P + page + line + column")
     return f"{int(m.group(1))}.{m.group(2)}", str(int(m.group(3))), m.group(4)
@@ -699,6 +701,182 @@ def cmd_export_summary(api: Api, start: str, end: str, out: Path) -> int:
     return 0
 
 
+# ── Every other page, one file each ───────────────────────────────────────────
+# The summary above is one page. Insurer Return reads the rest of PC1 (the
+# financial statements) and PC4 (capital available, the margins' detail) the
+# same way, but a page is fetched only when a reader opens it, so each is a
+# file of its own: `pages/osfi-pc-<P + page>.json`, and `osfi-pc-pages.json`
+# lists them for the engine. Values are sparse (most insurers file a few lines
+# of a page), and a line keeps the label OSFI gave it in each quarter: the
+# newest as its own, an older wording under `earlier` with the last quarter
+# that carried it.
+PAGES_DIR = SUMMARY_OUT.parent / "pages"
+PAGES_INDEX = SUMMARY_OUT.parent / "osfi-pc-pages.json"
+PAGE_RETURNS = ("PC1", "PC4")
+RETURN_TITLES = {
+    "PC1": "PC1 - P&C Core Financial Statement Return",
+    "PC4": "PC4 - P&C Minimum Capital Test and Branch Adequacy of Assets Test",
+}
+
+
+def page_key(address: str) -> str:
+    """``P20100101`` → ``P2010``: the page an address is on."""
+    return address[:5]
+
+
+def page_hash(period: str, values: dict[str, dict[str, float]]) -> str:
+    """sha256 over one period's slice of one page, one ``institution⇥address⇥value`` line each, sorted."""
+    h = hashlib.sha256()
+    for inst in sorted(values):
+        for address in sorted(values[inst]):
+            h.update(f"{period}\t{inst}\t{address}\t{json.dumps(values[inst][address])}\n".encode())
+    return "sha256:" + h.hexdigest()
+
+
+def build_pages(per_period: dict[str, dict[str, tuple[dict, dict, dict, dict]]]) -> dict[str, dict]:
+    """{period: {return: (institutions, labels, values, source)}} → {page key: page file}.
+
+    The summary's page is left out: it has its own file. Two returns that
+    numbered a page alike would make one key mean two pages, so that stops the
+    export.
+    """
+    periods = sorted(per_period)
+    owner: dict[str, str] = {}
+    labels: dict[str, list[tuple[str, dict]]] = {}  # address → [(period, label)], oldest first
+    for p in periods:
+        for code, (_, page_labels, _, _) in per_period[p].items():
+            for address, label in page_labels.items():
+                key = page_key(address)
+                if key == SUMMARY_PAGE:
+                    continue
+                if owner.setdefault(key, code) != code:
+                    raise RuntimeError(f"page {key} is in {owner[key]} and in {code}; a page's key must name one return")
+                address_parts(address)
+                labels.setdefault(address, []).append((p, label))
+    pages: dict[str, dict] = {}
+    for key in sorted(owner):
+        code = owner[key]
+        addresses = sorted(a for a in labels if page_key(a) == key)
+        at = {a: k for k, a in enumerate(addresses)}
+        lines = []
+        for a in addresses:
+            page, line, column = address_parts(a)
+            seen = labels[a]
+            entry = {"address": a, "page": page, "line": line, "column": column,
+                     "en": seen[-1][1]["en"], "fr": seen[-1][1]["fr"]}
+            earlier = []
+            for (p, label), (_, after) in zip(seen, seen[1:]):
+                if label != after:
+                    earlier.append({"until": p, "en": label["en"], "fr": label["fr"]})
+            if earlier:
+                entry["earlier"] = earlier
+            lines.append(entry)
+        institutions: dict[str, dict] = {}
+        out_periods = []
+        for p in periods:
+            if code not in per_period[p]:
+                continue
+            insts, _, values, source = per_period[p][code]
+            rows: dict[str, dict[str, float]] = {}
+            for inst, cells in values.items():
+                if insts[inst]["aggregate"]:
+                    continue
+                mine = {a: number(v) for a, v in cells.items() if page_key(a) == key}
+                if not mine:
+                    continue
+                rows[inst] = mine
+                i = insts[inst]
+                institutions[inst] = {"en": i["name"]["en"], "fr": i["name"]["fr"],
+                                      "group": i["group"]["en"], "group_fr": i["group"]["fr"]}
+            if not rows:
+                continue  # a page filed at year-end only has no slice in the other quarters
+            out_periods.append({
+                "period": p,
+                "resource_last_modified": source["resource_last_modified"],
+                "read_at": source["read_at"],
+                "return_sha256": source["content_sha256"],
+                "sha256": page_hash(p, rows),
+                "values": {inst: {str(at[a]): v for a, v in sorted(rows[inst].items())} for inst in sorted(rows)},
+            })
+        pages[key] = {
+            "id": f"osfi-pc-{key}",
+            "key": key,
+            "title": "Property and casualty companies",
+            "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+            "return": code,
+            "return_title": RETURN_TITLES[code],
+            "page": lines[0]["page"],
+            "portal": f"https://open.canada.ca/data/en/dataset/{DATASETS['pc']['package']}",
+            "vault_page": VAULT_PAGE,
+            "units": "$ thousands (ratios in %), as filed",
+            "licence": LICENCE,
+            "note": "Only non-zero cells are published, so a blank is a zero. OSFI's industry total rows are left out.",
+            "lines": lines,
+            "institutions": {k: institutions[k] for k in sorted(institutions)},
+            "periods": out_periods,
+        }
+    return pages
+
+
+def pages_index(pages: dict[str, dict]) -> dict:
+    """What the engine carries: each page's return, number, quarters and first line, never a value."""
+    return {
+        "id": "osfi-pc-pages",
+        "summary": SUMMARY_PAGE,
+        "pages": [{
+            "key": key,
+            "return": f["return"],
+            "page": f["page"],
+            "lines": len(f["lines"]),
+            "periods": [p["period"] for p in f["periods"]],
+            "first": {"en": f["lines"][0]["en"], "fr": f["lines"][0]["fr"]},
+        } for key, f in sorted(pages.items(), key=lambda kv: (kv[1]["return"], kv[0]))],
+    }
+
+
+def cmd_export_pages(api: Api, start: str, end: str, out_dir: Path, index: Path) -> int:
+    resources, _ = api.resources(DATASETS["pc"]["package"]) if not api.offline else ({}, None)
+    per_period: dict[str, dict] = {}
+    for period in quarters(start, end):
+        manifest = OUT / "pc" / period / "manifest.json"
+        recorded = json.loads(manifest.read_text())["returns"] if manifest.exists() else {}
+        rows_by_return, sources = {}, {}
+        for code in PAGE_RETURNS:
+            cache_dir = api.cache / "pc" / code / period
+            resource = resources.get(code, {}).get("id")
+            if resource is None:
+                if not (cache_dir / "page-000000.json").exists():
+                    print(f"{period}: {code} not cached, and offline", file=sys.stderr)
+                    return 1
+                resource = "offline"
+            pages = api.all_pages(resource, {"Fiscal Quarter": api_period(period)}, cache_dir)
+            rows = read_rows(pages, period, code)
+            if not rows:
+                print(f"{period}: no {code} rows", file=sys.stderr)
+                return 1
+            rows_by_return[code] = rows
+            sources[code] = {
+                "resource_last_modified": resources.get(code, {}).get("last_modified")
+                or recorded.get(code, {}).get("resource_last_modified"),
+                "read_at": min(p["read_at"] for p in pages),
+                "content_sha256": content_hash(rows),
+            }
+        institutions, dictionary, values, _, _ = build(rows_by_return)
+        per_period[period] = {code: (institutions, dictionary[code], values[code], sources[code]) for code in PAGE_RETURNS}
+        print(f"{period}: " + ", ".join(f"{code} {len(rows_by_return[code]):,} rows" for code in PAGE_RETURNS))
+    pages = build_pages(per_period)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob("osfi-pc-P*.json"):
+        if stale.stem.removeprefix("osfi-pc-") not in pages:
+            stale.unlink()
+    for key, page in pages.items():
+        write_summary(out_dir / f"osfi-pc-{key}.json", page)
+    index.write_text(json.dumps(pages_index(pages), ensure_ascii=False, indent=1) + "\n")
+    cells = sum(len(r) for f in pages.values() for p in f["periods"] for r in p["values"].values())
+    print(f"wrote {len(pages)} pages, {cells:,} cells, to {out_dir.relative_to(ROOT) if out_dir.is_relative_to(ROOT) else out_dir}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--cache", type=Path, default=Path.home() / ".cache" / "actuarial-notes" / "osfi")
@@ -718,12 +896,19 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--from", dest="start", default="2023Q1")
     x.add_argument("--to", dest="end", required=True, help="the last complete quarter, e.g. 2026Q2")
     x.add_argument("--out", type=Path, default=SUMMARY_OUT)
+    g = sub.add_parser("export-pages", help="every other page of PC1 and PC4, every quarter → one file a page")
+    g.add_argument("--from", dest="start", default="2023Q1")
+    g.add_argument("--to", dest="end", required=True, help="the last complete quarter, e.g. 2026Q2")
+    g.add_argument("--out", type=Path, default=PAGES_DIR)
+    g.add_argument("--index", type=Path, default=PAGES_INDEX)
     args = ap.parse_args(argv)
     api = Api(args.cache, offline=args.offline, refresh=args.refresh)
     if args.cmd == "periods":
         return cmd_periods(api, args.dataset, args.start, args.end)
     if args.cmd == "export-summary":
         return cmd_export_summary(api, args.start, args.end, args.out)
+    if args.cmd == "export-pages":
+        return cmd_export_pages(api, args.start, args.end, args.out, args.index)
     returns = args.returns.split(",") if args.returns else DATASETS[args.dataset]["returns"]
     return cmd_extract(api, args.dataset, args.period, returns, args.out)
 

@@ -67,8 +67,22 @@ export interface DateField extends FieldBase {
 
 export interface ChoiceField extends FieldBase {
   kind: 'choice'
-  options: { value: string; label: string }[]
+  /** An option's `group` is the value of the field named by `within` that it belongs under. */
+  options: { value: string; label: string; group?: string }[]
   default: string
+  /**
+   * The choice field this one's options depend on (a return's lines depend on
+   * its page): a card lists only the options whose `group` is that field's
+   * value (`choiceOptions`), and goes back to this field's default when that
+   * field changes.
+   */
+  within?: string
+  /**
+   * Options that arrive with data loaded on demand, so the list is never whole:
+   * a value not among them is passed to the tool, which checks it, and the
+   * schema names no enum.
+   */
+  open?: boolean
 }
 
 export interface TableColumn {

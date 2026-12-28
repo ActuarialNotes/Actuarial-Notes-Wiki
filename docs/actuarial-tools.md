@@ -1,7 +1,7 @@
 # Actuarial Tools — plan
 
-_Last updated: 2026-10-30 · Status: **Phase 1 nearly built; V2 built** — thirty-seven tools on
-the Tools page and in the MCP connector: thirty-four calculators, all but one checked against a
+_Last updated: 2026-10-30 · Status: **Phase 1 nearly built; V2 built** — thirty-eight tools on
+the Tools page and in the MCP connector: thirty-five calculators, all but one checked against a
 published source, and three Data Sources. **§16.2** is the trend review (batch runs, fit
 diagnostics, marks, two-step and frequency × severity trend). §16 says what is built and §15 what is next. **§18 is the V2
 review**: what the first build looked like on a phone, and the four changes it led to —
@@ -1232,7 +1232,7 @@ In order, each step shippable alone:
 
 ## 16. What's built (2026-10-10)
 
-**Thirty-four calculators and three Data Sources**, each in its own file under
+**Thirty-five calculators and three Data Sources**, each in its own file under
 `quiz/src/lib/tools/<area>/`, every calculator but Frequency × Severity Trend (§16.2) reproducing a published worked example or exam question in CI
 (§17):
 
@@ -1244,7 +1244,7 @@ In order, each step shippable alone:
 | Loss distributions | Distribution, Limited Expected Value, Expected Payment |
 | Credibility | Full Credibility Standard, Partial Credibility, Bühlmann Credibility |
 | Financial mathematics | Interest Converter, Annuity, Present Value, Internal Rate of Return, Loan Schedule, Bond Price, Bond Yield, Bond Amortization, Duration & Convexity, Redington Immunization |
-| General (§16.4) | Reconcile |
+| General | Reconcile (§16.4). **Column Arithmetic** (2026-12-28): adds, subtracts, multiplies or divides two columns row by row, or takes A ÷ B − 1, and does the same to the columns' totals. Checked against Werner & Modlin's exhibit A-21 (each expense type's three-year ratio). It is the arithmetic a workflow needs between two calculators; it is not the Formula tool, which is still held (`workflows-redesign.md`, W2) |
 
 Where the build departs from the §4 catalogue, it is to keep a tool to one job (R9) or to what a
 source can check:
@@ -1456,7 +1456,7 @@ the question and notation are one line each until tapped.
 
 ### 16.4 Three tools for the work around a method (2026-12-28)
 
-The first of the tools an analyst needs before and after the methods (roadmap A19):
+The first of the tools an analyst needs before and after the methods (roadmap A20):
 
 - **Triangle from Claim Listing** (`reserving.claim_triangle`, §4.1): a listing with one row for
   each claim at each date it was evaluated or paid (claim, accident date, report date, the row's
@@ -1479,14 +1479,14 @@ The first of the tools an analyst needs before and after the methods (roadmap A1
   to Ultimate by age.
 - **Reconcile** (`general.reconcile`): each figure against its control total, less what is
   already explained; an item ties when what is left is within the tolerance, a share of the
-  control and a judgment that defaults to 0. Every item that doesn't tie is a warning. It is the
-  first tool of a new practice area, **General**, for what any piece of work needs. It reproduces
+  control and a judgment that defaults to 0. Every item that doesn't tie is a warning. It sits in
+  **General**, beside Column Arithmetic. It reproduces
   the worked example on the vault's Data Reconciliation page and has **no published check**: no
   source in the vault prints a reconciliation exhibit, so it carries no "Tested against" mark.
 
 ## 17. Tested against (R6)
 
-Thirty-three of the thirty-four calculators reproduce published work in CI (Frequency × Severity
+Thirty-four of the thirty-five calculators reproduce published work in CI (Frequency × Severity
 Trend is the exception, §16.2): 545 printed values across 33 exhibits of the
 two Exam 5 texts, and 46 published exam questions. One pair of lists — `CHECKS` in
 `quiz/src/lib/tools/checks.ts` and `QUESTION_CHECKS` in `questionChecks.ts` — is both what

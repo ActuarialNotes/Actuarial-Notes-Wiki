@@ -3,12 +3,14 @@ import { AlertTriangle, ChevronDown, ChevronRight, MoreHorizontal, Undo2, X } fr
 import { figuresFor, formatValue, readNumber, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type TableField, type ToolInput, type ToolResult, type ToolSpec, type TriangleField } from '@/lib/tools'
 import { assumptionRef } from '@/lib/tools/bank'
 import { filedRef } from '@/lib/tools/filings'
+import { choiceOptions } from '@/lib/tools'
 import { toDisplay } from '@/lib/tools/format'
 import { parseClipboardBlock, pasteRows, pasteTriangle } from '@/lib/toolDraft'
 import { fieldText, hasBlank, inputLabel, listed, marksDefault, readTyped, shownValue, tilesInOrder, type InputStatus, type Neighbour } from '@/lib/toolTemplate'
 import { defaultsLine } from '@/lib/toolSteps'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
+import { WORKED_OUT_EDGE, wellFor } from '@/components/ui/well'
 import { cn } from '@/lib/utils'
 import { FactorSelection } from './FactorSelection'
 import { FigureDetails, PublishedList } from './FigureNote'
@@ -342,7 +344,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
         </details>
       )}
 
-      {choosing && <ChoiceSheet field={choosing} value={String(m.valueOf(choosing))} onChange={v => m.set(choosing.key, v)} onClose={() => setChoosing(null)} />}
+      {choosing && <ChoiceSheet field={{ ...choosing, options: choiceOptions(spec, choosing, m.draft) }} value={String(m.valueOf(choosing))} onChange={v => m.set(choosing.key, v)} onClose={() => setChoosing(null)} />}
       {whole && <WholeTable model={m} spec={spec} onClose={() => setWhole(false)} />}
       {more && <ToolMoreSheet model={m} notation={result ? spec.notation(result.input) : null} onClose={() => setMore(false)} />}
     </div>
@@ -480,7 +482,8 @@ function GridLines({ spec, field, status, from, connect, plain = false }: { spec
   )
 }
 
-const FIELD = 'h-10 rounded-[10px] border-[1.5px] bg-ground px-2 text-right text-[16px] font-semibold tabular-nums outline-none focus:border-foreground focus:ring-2 focus:ring-ring'
+/** A number or a date on its own line. Its box is `wellFor`'s: shaded for the reader's own, outlined for one a step fills. */
+const FIELD = 'h-10 rounded-[10px] px-2 text-right text-[16px] font-semibold tabular-nums'
 
 /** A number, typed where it is printed; the published figures it could be, under it. */
 function NumberLine({ model: m, field: f, status, source, connect, plain = false }: { model: ToolCardModel; field: NumberField; status?: InputStatus; source?: StepInputFrom; connect?: StepConnect; plain?: boolean }) {
@@ -523,7 +526,7 @@ function NumberLine({ model: m, field: f, status, source, connect, plain = false
           }}
           onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
           onBlur={() => setText(null)}
-          className={cn(FIELD, 'shrink-0', shown.length > 11 ? 'w-[148px]' : 'w-[104px]', status === 'linked' ? 'border-transparent hover:border-border' : 'border-border hover:border-foreground')}
+          className={cn(FIELD, 'shrink-0', shown.length > 11 ? 'w-[148px]' : 'w-[104px]', wellFor({ supplied: status === 'linked' }))}
           data-testid="step-value"
         />
       </div>
@@ -553,7 +556,7 @@ function DateLine({ model: m, field: f, status, source, connect, plain = false }
           type="date"
           value={String(m.valueOf(f) ?? '')}
           onChange={e => { if (e.target.value) m.set(f.key, e.target.value) }}
-          className={cn(FIELD, 'shrink-0', status === 'linked' ? 'border-transparent' : 'border-border hover:border-foreground')}
+          className={cn(FIELD, 'shrink-0', wellFor({ supplied: status === 'linked' }))}
         />
       </div>
       <FromLine at={f.key} source={source} status={status} connect={connect} plain={plain} />
@@ -638,11 +641,10 @@ function Cell({ label, at, value, unit, number, left = false, whole, linked, cha
       onKeyDown={move}
       onPaste={onPaste}
       className={cn(
-        'h-9 w-full min-w-0 rounded-[8px] border bg-ground px-1 text-[14px] tabular-nums outline-none focus:border-foreground focus:ring-2 focus:ring-ring',
+        'h-9 w-full min-w-0 rounded-[8px] px-1 text-[14px] tabular-nums',
         number && !left && 'text-right',
-        missing ? 'border-[1.5px] border-foreground placeholder:text-[13px] placeholder:font-bold placeholder:text-foreground placeholder:opacity-100'
-          : linked && !changed ? 'border-transparent hover:border-border'
-          : 'border-border hover:border-foreground',
+        // Typed over, a supplied value is the reader's own, and its box says so.
+        wellFor({ missing, supplied: linked && !changed }),
         changed && 'font-semibold underline decoration-2 underline-offset-4',
       )}
     />
@@ -689,7 +691,7 @@ function StepTable({ model: m, field: f, width, status, from, changed, held }: {
         <thead>
           <tr>
             {inputs.map(({ c }, i) => <th key={c.key} scope="col" className={cn(HEAD, c.kind === 'number' && i > 0 ? 'text-right' : 'text-left')}>{c.label}</th>)}
-            {answers.map(c => <th key={c.key} scope="col" className={cn(HEAD, 'text-right')}>{c.label}</th>)}
+            {answers.map((c, k) => <th key={c.key} scope="col" className={cn(HEAD, 'text-right', k === 0 && WORKED_OUT_EDGE)}>{c.label}</th>)}
           </tr>
         </thead>
         <tbody className={cn(m.stale && '[&_td[data-answer]]:opacity-50')}>
@@ -715,8 +717,8 @@ function StepTable({ model: m, field: f, width, status, from, changed, held }: {
                   />
                 </td>
               ))}
-              {answers.map(c => (
-                <td key={c.key} data-answer className="px-1 text-right text-[14px] font-bold tabular-nums">{cellText(lined!.rows[r][c.key], c.unit, whole(c, lined!.rows))}</td>
+              {answers.map((c, k) => (
+                <td key={c.key} data-answer className={cn('px-1 text-right text-[14px] font-bold tabular-nums', k === 0 && WORKED_OUT_EDGE)}>{cellText(lined!.rows[r][c.key], c.unit, whole(c, lined!.rows))}</td>
               ))}
             </tr>
           ))}

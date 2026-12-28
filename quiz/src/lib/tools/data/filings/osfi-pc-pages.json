@@ -1,0 +1,378 @@
+{
+ "id": "osfi-pc-pages",
+ "summary": "P1000",
+ "pages": [
+  {
+   "key": "P2010",
+   "return": "PC1",
+   "page": "20.10",
+   "lines": 46,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: ASSETS:Cash and Cash Equivalents, Current Period, Total",
+    "fr": "PC1: ACTIF: Encaisse et quasi-espèces, Exercice courant, Total"
+   }
+  },
+  {
+   "key": "P2011",
+   "return": "PC1",
+   "page": "20.11",
+   "lines": 66,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: LIABILITIES: Provisions, Accruals and Other Liabilities, Current Period",
+    "fr": "PC1: PASSIF: Provisions, charges à payer et autres éléments de passif, Exercice courant"
+   }
+  },
+  {
+   "key": "P2012",
+   "return": "PC1",
+   "page": "20.12",
+   "lines": 264,
+   "periods": [
+    "2023Q4",
+    "2024Q4",
+    "2025Q4"
+   ],
+   "first": {
+    "en": "PC1: BEGINNING OF PERIOD, Opening balance insurance contract assets, Current Period, Expected Present Value of Future Cash Flows",
+    "fr": "PC1: DÉBUT DE LA PÉRIODE, Solde d'ouverture des actifs au titre des contrats d'assurance, Exercice courant, Valeur actualisée des flux de trésorerie futurs"
+   }
+  },
+  {
+   "key": "P2014",
+   "return": "PC1",
+   "page": "20.14",
+   "lines": 246,
+   "periods": [
+    "2023Q4",
+    "2024Q4",
+    "2025Q4"
+   ],
+   "first": {
+    "en": "PC1: BEGINNING OF PERIOD, Opening balance insurance contract assets, Current Period, Liabilities for remaining coverage, Excluding Loss Component",
+    "fr": "PC1: DÉBUT DE LA PÉRIODE, Solde d’ouverture des actifs au titre des contrats d’assurance, Exercice courant, Passif au titre de la couverture restante, Excluant la composante de perte"
+   }
+  },
+  {
+   "key": "P2016",
+   "return": "PC1",
+   "page": "20.16",
+   "lines": 267,
+   "periods": [
+    "2023Q4",
+    "2024Q4",
+    "2025Q4"
+   ],
+   "first": {
+    "en": "PC1: BEGINNING OF PERIOD, Opening balance reinsurance contract held assets, Current Period, Expected Present Value of Future Cash Flows",
+    "fr": "PC1: DÉBUT DE LA PÉRIODE, Solde d’ouverture des actifs au titre des contrats de réassurance détenus, Exercice courant, Valeur actualisée des flux de trésorerie futurs"
+   }
+  },
+  {
+   "key": "P2018",
+   "return": "PC1",
+   "page": "20.18",
+   "lines": 266,
+   "periods": [
+    "2023Q4",
+    "2024Q4",
+    "2025Q4"
+   ],
+   "first": {
+    "en": "PC1: BEGINNING OF PERIOD,  Opening balance reinsurance contract held assets, Current Period, Assets for remaining coverage, Excluding Loss-Recovery Component",
+    "fr": "PC1: DÉBUT DE L'EXERCICE, Solde d’ouverture des actifs au titre des contrats de réassurance détenus, Exercice courant, Actif au titre de la couverture restante, À l'exclusion de la composante de recouvrement des pertes"
+   }
+  },
+  {
+   "key": "P2022",
+   "return": "PC1",
+   "page": "20.22",
+   "lines": 56,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: Revenue from PAA Contracts,Current Period",
+    "fr": "PC1: Produits tirés des contrats comptabilisés selon la méthode générale d'évaluation (MGE) (excluant les contrats ayant recours à la méthode des honoraires variables [MHV]), Exercice courant"
+   }
+  },
+  {
+   "key": "P2041",
+   "return": "PC1",
+   "page": "20.41",
+   "lines": 11,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: STATEMENT OF RESIDUAL INTEREST - POLICYHOLDERS' EQUITY, Opening Balance as previously reported, Current Period",
+    "fr": "PC1: ÉTAT DE L'INTÉRÊT RÉSIDUEL - AVOIR DES TITULAIRE DE POLICES, Solde d’ouverture tel que déclaré précédemment, Exercice courant"
+   }
+  },
+  {
+   "key": "P2042",
+   "return": "PC1",
+   "page": "20.42",
+   "lines": 70,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: Comprehensive Income (Loss), Net Income (Loss), Current Period",
+    "fr": "PC1: Résultat global (perte), Bénéfice net, Exercice courant"
+   }
+  },
+  {
+   "key": "P2045",
+   "return": "PC1",
+   "page": "20.45",
+   "lines": 38,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: HEAD OFFICE ACCOUNT (Foreign Insurers), Opening Balance as Previously Reported, Current Period",
+    "fr": "PC1: FONDS DU SIÈGE SOCIAL (ASSUREURS ÉTRANGERS), Solde d'ouverture tel que déclaré précédemment, Exercice courant"
+   }
+  },
+  {
+   "key": "P2054",
+   "return": "PC1",
+   "page": "20.54",
+   "lines": 220,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "PC1: Opening Balance of Prior Year, Share Capital",
+    "fr": "PC1: Solde d'ouverture de l'exercice précédent, Capital-actions"
+   }
+  },
+  {
+   "key": "P2000",
+   "return": "PC4",
+   "page": "20.00",
+   "lines": 25,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "Cap Avail: Qualifying category A common shares",
+    "fr": "Capital disponible : Actions ordinaires de catégorie A admissibles"
+   }
+  },
+  {
+   "key": "P3000",
+   "return": "PC4",
+   "page": "30.00",
+   "lines": 21,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "Total Vested Assets",
+    "fr": "Total des actifs en fiducie"
+   }
+  },
+  {
+   "key": "P6020",
+   "return": "PC4",
+   "page": "60.20",
+   "lines": 59,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "Balance Sheet Value: Cash held on premises",
+    "fr": "Valeur au bilan : Espèces conservées dans les locaux de la société"
+   }
+  },
+  {
+   "key": "P6030",
+   "return": "PC4",
+   "page": "60.30",
+   "lines": 32,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "Balance Sheet Value: Vested Assets: Cash",
+    "fr": "Valeur au bilan : Actifs en fiducie : Espèces"
+   }
+  },
+  {
+   "key": "P7000",
+   "return": "PC4",
+   "page": "70.00",
+   "lines": 25,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "first": {
+    "en": "Inc Stmt Val 12m (PY): DWP in the past 12m",
+    "fr": "Montant annuel (exercice précédent): Primes directes reçues au cours des 12 derniers mois"
+   }
+  }
+ ]
+}

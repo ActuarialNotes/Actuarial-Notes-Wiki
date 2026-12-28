@@ -213,6 +213,8 @@ export interface ResourceTool {
   slug: string
   /** Choice values that point the table at this document's file (`{ table: 'nchs-us-life-tables' }`). */
   input?: Record<string, string>
+  /** Other Data Sources tools that read the same document (Insurer Comparison beside Insurer Return). */
+  also?: string[]
 }
 
 export interface ResourceTable {

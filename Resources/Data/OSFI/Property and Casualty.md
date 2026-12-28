@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:79d04ddbb89c8d04701bf9d161ff333399cf9fa6206f2b022dbad27ae665fff1
+  content_hash: sha256:34bca55e29546da4b648896778a11d89cbf9821f917bc3b580e8f34e7672a0b2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -16,7 +16,7 @@ verification:
 The Office of the Superintendent of Financial Institutions' dataset **Property and casualty companies** on the Open Government Portal: the financial data federally regulated property and casualty insurers file with OSFI, as filed, updated quarterly. Each return is a resource of its own, as CSV files and through the portal's datastore API, with OSFI's English and French label on every cell. Before the portal, the same filings were published on OSFI's Beyond 20/20 site ([[Historical OSFI Data]]).
 
 > [!info] In Actuarial Tools
-> The **Insurer Return** data source reads what each insurer filed on page 10.00 of PC4, the Minimum Capital Test summary, for every quarter from Q1 2023 to Q2 2026, and hands its lines to **MCT Ratio**, which recomputes the ratio from them and sets it beside the filed one. See [[MCT]] and [[Capital Available]].
+> The **Insurer Return** data source reads what each insurer filed on any page of PC1, the financial statements, or PC4, the Minimum Capital Test, for every quarter from Q1 2023 to Q2 2026. PC1's pages 20.12 to 20.18 are on file for the fourth quarters only. It opens on page 10.00 of PC4, the test's summary, and hands those lines to **MCT Ratio**, which recomputes the ratio from them and sets it beside the filed one. **Insurer Comparison** reads one line for every insurer that filed it in a quarter. See [[MCT]] and [[Capital Available]].
 
 ## Returns
 

@@ -324,12 +324,8 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-sort')).toHaveText('Newest')
     await expect(page).toHaveURL(/sort=new/)
 
-    // Ready for me: only what every named exam of is passed, its city filled on the globe.
+    // A city with a posting every named exam of which is passed is filled on the globe.
     await expect(page.getByTestId('jobs-legend')).toBeVisible()
-    await page.getByTestId('jobs-ready').click()
-    await expect(rows).toHaveText([/Senior Actuarial Analyst/])
-    await expect(page.getByTestId('jobs-count')).toHaveText('1 job in 1 city · 3 new')
-    await page.getByTestId('jobs-ready').click()
 
     // A posting's page says what the reader has against it.
     await rows.first().getByTestId('job-open').click()

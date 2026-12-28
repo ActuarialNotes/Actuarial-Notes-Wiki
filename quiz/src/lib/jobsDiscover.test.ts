@@ -120,7 +120,7 @@ describe('set for you', () => {
   })
 })
 
-describe('the list: search, Ready for me, sort and address', () => {
+describe('the list: search, sort and address', () => {
   const at = (id: string, posted: string | null, more: Partial<JobPosting> = {}, tags: Partial<JobTags> = {}): JobPosting => ({ ...job(id, tags), posted, ...more })
   const exams = readerExams([{ exam_id: 'P', status: 'completed' }, { exam_id: 'FM', status: 'completed' }])
 
@@ -161,11 +161,11 @@ describe('the list: search, Ready for me, sort and address', () => {
   })
 
   it('reads and writes the list state in the address, leaving out the defaults', () => {
-    const p = writeJobList(new URLSearchParams('level=entry'), { q: 'pricing', remote: true, ready: true, sort: 'new', tab: 'saved' })
-    expect(p.toString()).toBe('level=entry&q=pricing&remote=1&ready=1&sort=new&list=saved')
-    expect(readJobList(p)).toEqual({ q: 'pricing', remote: true, ready: true, sort: 'new', tab: 'saved' })
-    const back = writeJobList(p, { q: '', remote: false, ready: false, sort: null, tab: 'all' })
+    const p = writeJobList(new URLSearchParams('level=entry'), { q: 'pricing', remote: true, sort: 'new', tab: 'saved' })
+    expect(p.toString()).toBe('level=entry&q=pricing&remote=1&sort=new&list=saved')
+    expect(readJobList(p)).toEqual({ q: 'pricing', remote: true, sort: 'new', tab: 'saved' })
+    const back = writeJobList(p, { q: '', remote: false, sort: null, tab: 'all' })
     expect(back.toString()).toBe('level=entry')
-    expect(readJobList(new URLSearchParams('sort=bogus&list=x'))).toEqual({ q: '', remote: false, ready: false, sort: null, tab: 'all' })
+    expect(readJobList(new URLSearchParams('sort=bogus&list=x'))).toEqual({ q: '', remote: false, sort: null, tab: 'all' })
   })
 })

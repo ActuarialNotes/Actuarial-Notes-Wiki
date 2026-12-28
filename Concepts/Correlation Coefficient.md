@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:26eb865e7196d5d7d6eb400dc7949ec8f59555138998ed1ccecb4ba62db7b020
+  content_hash: sha256:d84d9b45e546968b19feb985b117d6dcb4ada0bcc3b2c1b66481ed27142f8abb
   sources:
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7b: Covariance and Correlation, correlation definition and Properties 1-3 (-1 <= rho <= 1; rho = +/-1 iff Y = aX + b) p.5; Ex. 2 zero covariance with Y = X^2 p.3, sha256:71f8a7b5f3b2233de2e8722ec1372f5704195efc2a6fb72c50c8ef505f92c4dc — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-b.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Covariance and Correlation, cor(a + bX, c + dY) = cor(X,Y) if bd > 0 and -cor(X,Y) if bd < 0; independent implies uncorrelated, HTML fetched 2026-12-19, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
@@ -61,7 +61,9 @@ For constants $a$, $b$, $c$ and $d$ with $a$ and $c$ not 0, changing the units o
 > > - The standard deviations become $10(0.490) = 4.90$ and $5(0.728) = 3.64$.
 > > - $\rho = \frac{6}{(4.90)(3.64)} = 0.336$, the same as for the counts.
 
-## The sample correlation coefficient
+## On other exams
+
+### The sample correlation coefficient
 
 For $n$ observed pairs $(x_i, y_i)$ with means $\bar{x}$ and $\bar{y}$, the sample correlation coefficient is
 

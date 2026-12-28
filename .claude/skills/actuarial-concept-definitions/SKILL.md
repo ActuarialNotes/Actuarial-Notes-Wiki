@@ -273,8 +273,9 @@ example.
   `**[[Mutually Exclusive Events|mutually exclusive]]**`.
 - Sections go simple → general, and stop when the exam stops. Pick what the
   syllabus and the question bank test; leave out what neither does.
-- A page linked from another exam's syllabus (Combination from MAS-I) may end
-  with a short section for that exam's use.
+- What only another exam uses goes at the bottom of the page, under one heading,
+  `## On other exams`, so a reader on the earliest exam knows where to stop. A part
+  with its own formula gets a `###` heading inside it.
 
 ### 7. Trap — `> [!trap] <the slip>` (optional)
 

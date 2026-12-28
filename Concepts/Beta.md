@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b53e6a64b889801f162846aec20e71d471b67f194cb0e7c39d25cb4063cc85e5
+  content_hash: sha256:b20d0a33cdab13d37e6dd5c1997bbe56fbff6601d499b4839dd9f44d6ae80913
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.17 The Beta Distribution: B(a,b) = Gamma(a)Gamma(b)/Gamma(a+b); density on (0,1); a = b = 1 standard uniform; E = a/(a+b), var = ab/((a+b)^2(a+b+1)); symmetric about 1/2 when a = b; k-th order statistic of n standard uniforms is Beta(k, n-k+1), sha256:9ef44a035fff82ca4d81ae3db74baa55abdc511dfea0522006c4a62e60909032 — https://www.randomservices.org/random/special/Beta.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.8 The Gamma Distribution: Gamma(k+1) = k!, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
@@ -85,7 +85,7 @@ The $k$th smallest of $n$ independent uniforms on $(0, 1)$, its $k$th [[Order St
 > [!trap] Off by one in the parameters
 > A density proportional to $x^{a}(1-x)^{b}$ has $\alpha = a + 1$ and $\beta = b + 1$. Reading $\alpha = a$ gives the wrong constant and the wrong mean.
 
-## As a prior on later exams
+## On other exams
 
 On MAS-II, a beta distribution is the [[Conjugate Prior|conjugate prior]] for a binomial probability. A beta prior with $\alpha$ and $\beta$, updated by $x$ successes in $m$ trials, gives a beta posterior with
 

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:abb97e57ed64bdc54164d7a3a2da83dbdcddf502436adb90402d4dadb02f297a
+  content_hash: sha256:4728f91e27bafea6d7be4909ae203ce89e8970e502ca348ba6bf7a3e8fbd25a8
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.1 A Counting Technique N=n1·n2·…·nr (p.76, PDF p.84); §3.2 Ex. 3.5 subsets of {a,b,c} and Cor. 3.5 a set of n elements has 2^n subsets (pp.93, 104, PDF pp.101, 112); Thm 3.8 Inclusion-Exclusion Principle with sign pattern (p.104, PDF p.112), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: Kolmogorov axioms (a)-(c), countable additivity finite or countably infinite; discrete case P(A)=Σf(x), Σf=1; complement, difference and proper difference rules, increasing property and P(A)≤1; Boole and Bonferroni inequalities, two-event bounds; partition rule; inclusion-exclusion for two, three and n events, general Bonferroni inequalities for truncated sums, read 2026-12-19, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
@@ -82,8 +82,6 @@ Stopping after the pairs gives a lower bound:
 
 > $$P\Big(\bigcup_{i} E_i\Big) \ge \sum_{i} P(E_i) - \sum_{i<j} P(E_i \cap E_j)$$
 
-Exam MAS-I uses these bounds for the probability that a system of components fails, where failure is a union of events, one for each minimal cut set.
-
 > [!example]- For the 1,000 customers above, what bounds do the single and pairwise counts give on the probability of holding at least one policy? {Example}
 > - The single events give the upper bound $\frac{1{,}050}{1{,}000} = 1.05$, which says nothing here.
 > - The singles less the pairs give the lower bound $\frac{1{,}050 - 290}{1{,}000} = 0.76$.
@@ -91,3 +89,7 @@ Exam MAS-I uses these bounds for the probability that a system of components fai
 
 > [!trap] The triple term left off
 > Stopping after the pairwise subtractions undercounts the union by $P(E \cap F \cap G)$. On the customer example, it gives 760 customers with at least one policy instead of 790.
+
+## On other exams
+
+Exam MAS-I uses the bounds above for the probability that a system of components fails, where failure is a union of events, one for each minimal cut set.

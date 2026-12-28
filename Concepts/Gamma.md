@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1f8c5338dc7511099c5afdb69640b5b30c213a7b271ed259ab28c219628b0d45
+  content_hash: sha256:00b3df3eb0de3a3cf177c3ce48c6f4a6ac611ad0768653d6d76d94884ac493a8
   sources:
     - "SOA, Tables for Exam C (Fall 2009), A.3.2.1 Gamma: f, M(t) = (1 - theta t)^-alpha for t < 1/theta, E[X^k] (PDF p.9); A.3.3.1 Exponential M(t) = (1 - theta t)^-1 (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.8 The Gamma Distribution: Gamma(k+1) = k!; scale b, rate r = 1/b; k = 1 exponential; E = bk, var = b^2 k; MGF 1/(1-bt)^k; common-scale sum has shape k1 + k2, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
@@ -94,7 +94,11 @@ $X$ exceeds $x$ exactly when fewer than $\alpha$ events of a Poisson process wit
 > \end{aligned}
 > $$
 
-## Moment generating function
+## On other exams
+
+MAS-II uses the gamma as the [[Conjugate Prior|conjugate prior]] for a Poisson mean. MAS-I uses it to model claim severity, which is positive and skewed right.
+
+### Moment generating function
 
 For every shape $\alpha > 0$, whole number or not, the moment generating function of $X$ is
 
@@ -104,10 +108,6 @@ For every shape $\alpha > 0$, whole number or not, the moment generating functio
 
 With $\alpha = 1$ it is the exponential's $(1 - \theta t)^{-1}$.
 
-## Hazard rate and mean excess loss
+### Hazard rate and mean excess loss
 
 The [[Hazard Rate|hazard rate]] $h(x) = f(x)/P(X > x)$ is constant at $1/\theta$ when $\alpha = 1$. A gamma with shape $\alpha > 1$ has an increasing hazard rate bounded above by $1/\theta$, and one with $\alpha < 1$ has a decreasing hazard rate bounded below by $1/\theta$. In both cases the hazard rate levels off at $1/\theta$ as $x$ grows. An increasing hazard rate implies a decreasing [[Mean Excess Loss|mean excess loss]], so for $\alpha > 1$ the mean excess loss falls as the threshold rises and approaches $\theta$.
-
-## On later exams
-
-MAS-II uses the gamma as the [[Conjugate Prior|conjugate prior]] for a Poisson mean. MAS-I uses it to model claim severity, which is positive and skewed right.

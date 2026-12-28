@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2b852b7edee640c44238959474b1d9ac0107d2da590409afe4e15a5221da36da
+  content_hash: sha256:482fdd350ad17ce7154383a3f4f4241f433ce067ecf960551bd656e5df5d98a7
   sources:
     - "SOA Probability Exam syllabus, November 2026 (7 pp.), pp.1-7 incl. link annotations, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "SOA Probability Exam syllabus, January 2027, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
@@ -42,7 +42,7 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 ## Learning Objectives
 
 > [!example]- General Probability {23–30%}
-> *Start with:* [[Set]], [[Sample Space]], [[Event]], [[Probability]], [[Axioms of Probability]]
+> *Start with:* [[Set]], [[Sample Space]], [[Event]], [[Probability]], [[Axioms of Probability]], [[Conditional Probability]], [[The Law of Total Probability]]
 >
 > Understand basic concepts of [[Probability]] and [[Discrete Mathematics]].
 > 1. Define [[Set Function|set functions]], [[Venn Diagram|Venn diagrams]], [[Sample Space|sample space]], and [[Event|events]]. Define [[Probability|probability]] as a [[Set Function|set function]] on a collection of [[Event|events]] and state the basic [[Axioms of Probability|axioms of probability]].
@@ -57,13 +57,9 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 > 
 
 > [!example]- Univariate Random Variables {44–50%}
+> *Start with:* [[Random Variable]], [[Discrete Random Variable]], [[Continuous Random Variable]], [[Probability Density Function (PDF)]], [[Cumulative Distribution Function (CDF)]], [[Expected Value]], [[Variance]]
+>
 > Understand [[Discrete Univariate Distributions]] and [[Continuous Univariate Distributions]] and their applications. 
-> 1. Explain and apply the concepts of [[Probability]], [[Random Variable|Random Variables]], [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
-> 2. Calculate [[Conditional Probability|Conditional Probabilities]].
-> 3. Explain and calculate [[Expected Value|expected values]], including [[Moment|moments]], [[Mode|mode]], [[Median|median]], and [[Percentile|percentiles]].
-> 4. Explain and calculate [[Variance]], [[Standard Deviation]], and [[Coefficient of Variation]].
-> 5. Calculate the amount that an [[Insurer|insurance company]] pays to a [[Policyholder|policyholder]] for a [[Claim|claim]] given [[Policy Information]], including [[Deductible|Deductibles]], [[Coinsurance Percentage|Coinsurance Percentages]], and [[Benefit Limit|Benefit Limits]], as well as other factors, such as [[Inflation]].
-> 6. Calculate the [[Expected Value|expected value]], [[Variance|variance]], and [[Standard Deviation|standard deviation]] of both the [[Loss Random Variable|loss random variable]] and the corresponding [[Payment Random Variable|payment amount random variable]].
 >
 > ### Discrete Univariate Distributions 
 > - [[Binomial Distribution]]
@@ -79,8 +75,18 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 > - [[Gamma]]
 > - [[Normal Distribution]]
 > - [[Uniform Continuous Distribution|Uniform]]
+>
+> ### Learning Outcomes
+> 1. Explain and apply the concepts of [[Probability]], [[Random Variable|Random Variables]], [[Probability Density Function (PDF)|probability density functions]], and [[Cumulative Distribution Function (CDF)|cumulative distribution functions]].
+> 2. Calculate [[Conditional Probability|Conditional Probabilities]].
+> 3. Explain and calculate [[Expected Value|expected values]], including [[Moment|moments]], [[Mode|mode]], [[Median|median]], and [[Percentile|percentiles]].
+> 4. Explain and calculate [[Variance]], [[Standard Deviation]], and [[Coefficient of Variation]].
+> 5. Calculate the amount that an [[Insurer|insurance company]] pays to a [[Policyholder|policyholder]] for a [[Claim|claim]] given [[Policy Information]], including [[Deductible|Deductibles]], [[Coinsurance Percentage|Coinsurance Percentages]], and [[Benefit Limit|Benefit Limits]], as well as other factors, such as [[Inflation]].
+> 6. Calculate the [[Expected Value|expected value]], [[Variance|variance]], and [[Standard Deviation|standard deviation]] of both the [[Loss Random Variable|loss random variable]] and the corresponding [[Payment Random Variable|payment amount random variable]].
 
 > [!example]- Multivariate Random Variables {23–30%}
+> *Start with:* [[Joint Probability Function]], [[Marginal Probability Function]], [[Conditional Probability Function]], [[Independent Random Variables]], [[Independent and Identically Distributed]], [[Moments for Joint Distributions]], [[Covariance]]
+>
 > Understand key concepts in the [[Discrete Random Variable|discrete]] and [[Continuous Random Variable|continuous]] settings concerning [[Multivariate Distribution|multivariate distributions]], the [[Order Statistics|distribution of order statistics]] for [[Independent Random Variables|independent random variables]], and [[Linear Combinations of Random Variables|linear combinations]] of [[Independent Random Variables|independent random variables]], along with associated applications.
 > 1. Determine [[Joint Probability Function|Joint Probability Functions]] and [[Joint Cumulative Distribution Function|Joint Cumulative Distribution Functions]] for [[Discrete Random Variable|discrete random variables]].
 > 2. Determine [[Conditional Probability Function]] and [[Marginal Probability Function]] for [[Discrete Random Variable|discrete random variables]].

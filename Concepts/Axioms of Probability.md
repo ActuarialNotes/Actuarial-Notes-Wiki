@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aac624078c45258630b0869503ebad02ec4978683896bfa1961f2f296f3a8f1a
+  content_hash: sha256:43fdac15f93aeffed8cfb3f3b206b3c0d41bfb4fcb44cda9f2993d426297e70b
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.2 Probability: Axioms 1-3, third axiom for finitely or countably many disjoint events, read 2026-12-19, sha256:27d1181d9c48f11f0513d200331f1e8171ea381d0e40a2d8d460dfd814d15ee2 — https://www.probabilitycourse.com/chapter1/1_3_2_probability.php"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.3 Finding Probabilities: complement rule, P(∅)=0, P(A)≤1, P(A−B)=P(A)−P(A∩B), inclusion-exclusion n=2, A⊂B ⇒ P(A)≤P(B), each proved from the axioms, read 2026-12-19, sha256:3db4c8fa361d352ef024f812ae63fdc781e28c56014fe18643c8d7e806126ab5 — https://www.probabilitycourse.com/chapter1/1_3_3_finding_probabilities.php"
@@ -28,6 +28,8 @@ The first axiom, **non-negativity**, states that for every [[Event|event]] $E$,
 The second axiom, **total probability**, states that the sample space has probability 1:
 
 > $$P(S) = 1$$
+
+Events are **mutually exclusive** when no two of them can occur together. A die roll can't be both even and a 3, so those two events are mutually exclusive.
 
 The third axiom, **additivity**, states that for any sequence of [[Mutually Exclusive Events|mutually exclusive]] events $E_1, E_2, \ldots$, the probability of their union is the sum of their probabilities:
 

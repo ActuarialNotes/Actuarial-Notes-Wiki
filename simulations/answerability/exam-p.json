@@ -70510,6 +70510,91 @@
      ]
     }
    ]
+  },
+  "p-an-015": {
+   "path": "questions/exam-p/p-an-015.md",
+   "run": "answerability-20261228-p-an-015",
+   "input_hash": "sha256:76101cb3b0ff196fcf6a1ff8cc998eb07470702af20cdf3fcefb8f6be36c5081",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The cumulative distribution function F(t) of a random variable T gives the probability P(T ≤ t).",
+     "concept": "Cumulative Distribution Function",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "A **Cumulative Distribution Function (CDF)** is the function that gives, for each $x$, the [[Probability|probability]] that a [[Random Variable|random variable]] $X$ takes a value at most $x$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable T, P(a < T ≤ b) = F(b) − F(a).",
+     "concept": "Cumulative Distribution Function",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "$$P(a < X \\leq b) = F(b) - F(a)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For independent events, the probability that all of them occur is the product of their individual probabilities.",
+     "concept": "Independent Events",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Random Variables",
+       "quote": "Then the probability that a condition on $X$ and a condition on $Y$ both hold is the product of their probabilities, such as $P(X \\le 1)\\,P(Y > 2)$."
+      },
+      {
+       "page": "Independent Events",
+       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The largest of a set of values is at most x exactly when every value is at most x, and the smallest exceeds y exactly when every value exceeds y.",
+     "concept": "Order Statistics",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Order Statistics",
+       "quote": "The maximum is at most $x$ exactly when every observation is at most $x$, and the minimum is above $x$ exactly when every observation is above $x$."
+      },
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "If $X_1, \\ldots, X_n$ are independent with common CDF $F$, their largest value is at most $x$ only when every one of them is."
+      },
+      {
+       "page": "Independent and Identically Distributed",
+       "quote": "The largest of $n$ i.i.d. random variables is at most $x$ only if every one of them is, and the smallest is above $x$ only if every one of them is:"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The probability of event A occurring together with event B equals P(B) minus the probability of B occurring without A: P(A ∩ B) = P(B) − P(Aᶜ ∩ B).",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Order Statistics",
+       "quote": "Taking this away from $P(X_{(n)} \\le y) = [F(y)]^n$ leaves the joint CDF:"
+      }
+     ]
+    }
+   ]
   }
  }
 }

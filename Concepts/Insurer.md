@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a0f961f3e9b4839f0e2f83340c84680a0fc72f1b90561a66ffccaf62b69eaf52
+  content_hash: sha256:12dd4267ad90c22e82e2fe7c5eba662f40f0dbd36c4036f45c82f17b0c07ed6f
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Thm 6.2 E(X+Y)=E(X)+E(Y), E(cX)=cE(X) (PDF p.239); Thms 6.7-6.8 V(cX)=c^2V(X), V(X+Y)=V(X)+V(Y) for independent (PDF p.267); Thm 6.9 V(Sn)=n sigma^2, V(An)=sigma^2/n (PDF p.268); Ex. 6.3.17 cov(X,Y)=E(XY)-E(X)E(Y), cov=0 if independent, converse not always true, V(X+Y)=V(X)+V(Y)+2cov (PDF p.289), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -50,7 +50,23 @@ An **Insurer** is the party to an [[Insurance Policy|insurance policy]] that, in
 > > - A single policy's loss is very uncertain, with standard deviation five times its mean.
 > > - Over a million policies, the insurer knows its average loss to within a few dollars, so it can charge close to 1,000 per policy.
 
-## The insurer's balance sheet
+> [!trap] Pooling risks that are not independent
+> The $\frac{\sigma}{\sqrt{n}}$ rule holds only for independent losses. Thirty stores in one shopping mall share walls and a roof, so one fire can produce thirty claims at once. Losses that move together, such as a [[Catastrophe Loss|catastrophe]], don't average away across the [[Insurance Portfolio|portfolio]].
+
+## Types of insurers
+
+An insurer can be
+
+- a **stock company**, owned by its shareholders,
+- a **mutual**, owned by its policyholders,
+- a **reciprocal exchange**, whose members insure each other,
+- a **Lloyd's syndicate**,
+- a **captive**, owned by the organization it insures, or
+- in the United States, a [[Risk Retention Groups|risk retention group]].
+
+## On other exams
+
+### The insurer's balance sheet
 
 An insurer holds [[Capital|capital]] against the part of its losses that the average can't predict. Its balance sheet is
 
@@ -69,21 +85,7 @@ If the claim liabilities turn out to be understated, the extra claims come out o
 > > - Capital falls to $300 - 70 = 230$M.
 > > - A 10% error in reserves took out 23% of capital, because reserves are 2.33 times capital.
 
-> [!trap] Pooling risks that are not independent
-> The $\frac{\sigma}{\sqrt{n}}$ rule holds only for independent losses. Thirty stores in one shopping mall share walls and a roof, so one fire can produce thirty claims at once. Losses that move together, such as a [[Catastrophe Loss|catastrophe]], don't average away across the [[Insurance Portfolio|portfolio]].
-
-## Types of insurers
-
-An insurer can be
-
-- a **stock company**, owned by its shareholders,
-- a **mutual**, owned by its policyholders,
-- a **reciprocal exchange**, whose members insure each other,
-- a **Lloyd's syndicate**,
-- a **captive**, owned by the organization it insures, or
-- in the United States, a [[Risk Retention Groups|risk retention group]].
-
-## Insurers on other exams
+### Capital and regulation
 
 - **Exam 9.** Capital held inside an insurer has frictional costs: double taxation of its investment income, agency costs and the costs of regulation ([[Insurance Market Imperfections]]). The premium pays the [[Cost of Capital|cost of capital]] through its [[Risk Loads|risk load]].
 - **Exam 6C.** [[OSFI]] assesses a federally regulated P&C insurer's capital with the [[MCT]] ratio, capital available over minimum capital required. The minimum is 100%, and OSFI's [[Supervisory Target Capital Ratio|supervisory target]] is 150%.

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-18
   last_checked_by: agent:validate-v1
-  content_hash: sha256:38e508edb230d8d8fdf3ef9fcbdaf1a4e39503a23b5482374aef80dcc9291d8d
+  content_hash: sha256:784fcf3057b1b73f45d340a951039365e4909606964545d77a0e6b3f0c84a63a
   sources:
     - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 Inflation Effects: Y = tX, t = 1 + r, F_Y(y) = F_X(y/t) eq.2.66, lognormal (mu + log t, sigma) PDF p.80; E[tX; l] = tE[X; l/t] eq.2.67, a fixed limit damps the trend, the leverage disappears when the limit is trended PDF p.81; §5.5 excess of a fixed lower limit, eq.5.19 and Example 5.10, layer trend = trended / untrended - 1 PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3, §3.3.1 gamma, Pareto and Weibull with scale parameter theta, scale distributions and inflation; §3.4.3 inflated loss (1 + r)X with d and u unchanged, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -98,7 +98,7 @@ The payment rises by less than $r$, because every loss above the limit still pay
 > > - Next year, $2200(1 - e^{-3000/2200})$ is $1637.40$.
 > > - The expected payment rises 5.4%, less than 10%. The expected loss above the limit rises from 446.26 to 562.60, which is 26.1%.
 
-## Inflation on other exams
+## On other exams
 
 - **Exam 5 and Exam 8** treat inflation as a driver of [[Loss Trend|loss trend]]. Limits leverage it: the basic limits trend is at most the total limits trend, which is at most the excess losses trend. A fixed deductible leverages it like an excess layer, so the losses above the deductible rise faster than the ground-up trend.
 - **Exam 8** finds the excess ratio of an inflated loss $mX$ at a limit $L$ by evaluating the original loss's excess ratio at $L/m$. The implied trend in a layer is the ratio of the trended to the untrended expected loss in the layer, less 1.

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ba394fcae6c3c09f22affa1dbd8932b203d2402f549a8dc8a4a0d239a00ccfe7
+  content_hash: sha256:e838d904cbbf296b92d11e087bed2e59cfacc1747183b6db3a7c195f5d8004e9
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §5.1 geometric P(T=j)=q^{j−1}p (p.185, PDF p.193); P(T>k)=q^k and memoryless P(T>r+s|T>r)=q^s (p.186, PDF p.194), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Geometric Distribution: N trial number of first success, M=N−1 failures; P(N>n)=(1−p)^n; memoryless property; E(N)=1/p, var(N)=(1−p)/p²; E(M)=(1−p)/p, var(M)=(1−p)/p², read 2026-12-19, sha256:505e140bf2af5fc070e9d1e4d1e7c49b9ff7b338d87a733deae797ae3ad82178 — https://www.randomservices.org/random/bernoulli/Geometric.html"
@@ -94,11 +94,7 @@ Some questions count the failures before the first success, $N = X - 1$, which s
 
 - $k = 0, 1, 2, \ldots$
 
-Its mean is $(1-p)/p$, one less than the mean of $X$, and its variance is the same, $(1-p)/p^2$. Loss Models (FAM, MAS-I) writes this form with $\beta = (1-p)/p$:
-
-> $$P(N = k) = \frac{\beta^k}{(1+\beta)^{k+1}}$$
-
-- $\beta$ is the mean, and the variance is $\beta(1 + \beta)$.
+Its mean is $(1-p)/p$, one less than the mean of $X$, and its variance is the same, $(1-p)/p^2$.
 
 > [!example]- A claim count has $P(N = k) = \frac{1}{3}\left(\frac{2}{3}\right)^k$ for $k = 0, 1, 2, \ldots$. What are $E[N]$, $\text{Var}(N)$ and $P(N \ge 3)$? {Example}
 > - The support starts at 0, so this is the failures form with $p = 1/3$.
@@ -117,3 +113,11 @@ When each period, such as a year, independently has the same probability $q$ of 
 > > - A year has an accident with probability $1 - e^{-0.2}$.
 > > - The first 3 years have none, with probability $e^{-0.2 \times 3} = e^{-0.6}$.
 > > - The probability is $e^{-0.6}(1 - e^{-0.2})$, which is $0.0995$.
+
+## On other exams
+
+Loss Models (FAM, MAS-I) writes the count of failures before the first success with $\beta = (1-p)/p$:
+
+> $$P(N = k) = \frac{\beta^k}{(1+\beta)^{k+1}}$$
+
+- $\beta$ is the mean, and the variance is $\beta(1 + \beta)$.

@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:149e3b80f287dc36129806a5f4a23dca342265d18231b229c8e16ca7e1390b21
+  content_hash: sha256:c80b651cd7f244f7ae5659f3504d767fa88d90157efafa07655e8ec91ddfbcb2
   sources: []
   open_findings: 0
   open_critical: 0
@@ -40,6 +40,16 @@ A set $E$ is a **subset** of a set $S$ when every element of $E$ is also an elem
 > - 2, 4 and 6 are all in $S$, so $\{2, 4, 6\} \subseteq S$.
 > - 7 is not in $S$, so $\{6, 7\}$ is not a subset of $S$.
 
+## Complement
+
+The **complement** of a set $E$ inside a larger set $S$ is the set of everything in $S$ that is not in $E$. It is written
+
+> $$E^c$$
+
+> [!example]- Let $S$ be the set of numbers on a die and $E = \{2, 4, 6\}$. What is $E^c$? {Example}
+> - The numbers on a die are $S = \{1, 2, 3, 4, 5, 6\}$.
+> - Taking out 2, 4 and 6 leaves $E^c = \{1, 3, 5\}$.
+
 ## Union and intersection
 
 The **union** of two sets $E$ and $F$ is the set of everything in $E$, in $F$ or in both. It is written
@@ -49,6 +59,8 @@ The **union** of two sets $E$ and $F$ is the set of everything in $E$, in $F$ or
 The **intersection** of $E$ and $F$ is the set of everything in both. It is written
 
 > $$E \cap F$$
+
+Two sets with no element in common are **disjoint**. Their intersection is the empty set, $E \cap F = \varnothing$.
 
 [[Set Operations]] gives the other ways of combining sets, and [[Set Theory]] gives the laws they follow.
 

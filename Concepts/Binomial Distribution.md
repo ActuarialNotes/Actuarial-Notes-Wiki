@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e2fc63ed570b91e626bd51ac622e4f759a74314a3ca6ab983083a30a9182270d
+  content_hash: sha256:79673b51fd307b22764c250ad590d458de5c1e32887de8393f385e83e776bcd3
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Example 4.15 Bernoulli trials, P(S_n=j)=C(n,j)p^j q^{n−j} (p.145, PDF p.153); §5.1 b(n,p,k)/b(n,p,k−1) (p.189, PDF p.197), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Binomial Distribution: f_n(k)>f_n(k−1) iff p/k>(1−p)/(n−k+1), mode; E(Y_n)=np, var(Y_n)=np(1−p) as sums of indicators, read 2026-12-19, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
@@ -101,10 +101,13 @@ If $n$ trials share the probability $p$ and one more trial has probability $q$, 
 > [!trap] Using the probability of the wrong outcome
 > Read which outcome the count counts. If each tourist fails to show up with probability 0.1, the number who show up is binomial with $p = 0.9$, not 0.1.
 
-## The binomial distribution on other exams
+## Counting the observations at or below a value
+
+In an independent sample of $n$ observations with CDF $F$, the number at or below $x$ is $\text{Bin}(n, F(x))$, which gives the distribution of [[Order Statistics|order statistics]].
+
+## On other exams
 
 - **FAM** counts the survivors among $n$ independent lives with the same survival probability $p$ as $\text{Bin}(n, p)$.
-- **Exam P and MAS-I** count the observations of an independent sample at or below $x$ as $\text{Bin}(n, F(x))$, which gives the distribution of [[Order Statistics|order statistics]].
 - **FAM, MAS-I and ASTAM** place the binomial in the $(a, b, 0)$ class of [[Frequency Distribution|frequency distributions]], with parameters written $m$ and $q$.
 - **FAM and MAS-I** approximate a binomial count by a normal distribution with mean $np$ and variance $np(1-p)$, through the [[Normal Approximation|normal approximation]].
 - **MAS-II** uses the binomial probability as the likelihood of $k$ successes in $n$ trials, and pairs it with a [[Beta|beta]] prior.

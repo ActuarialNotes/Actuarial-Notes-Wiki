@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fb332e2025e68135ab4ebb33b61a995ec3f8db6b2d46b920a9766ba05499bb1f
+  content_hash: sha256:63143b14d03327e06e8d36514aad68b3df639f65b83c5081c00d84ddcf9725a2
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.1 claim: demand to the insurer for indemnification; claimant an insured or a third party alleging injuries or damages covered by the policy; date of loss or accident date; report date; IBNR; open, closed, re-opened (PDF pp.14-15); loss: amount of compensation paid or payable to the claimant under the terms of the policy; case reserve (PDF p.15), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), claim life cycle: reported, open, closed and reopened claims; IBNR (PDF pp.20-21), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -102,7 +102,7 @@ If losses are Poisson with mean $\lambda$, the number of payments is Poisson wit
 > [!trap] Mixing per loss and per payment
 > A count of losses pairs with the payment per loss, and a count of payments with the payment per payment. Multiplying 100 losses by 2,000 per payment gives 200,000, which overstates the total.
 
-## Claims on other exams
+## On other exams
 
 **Exam 5** follows each claim through its life for reserving. A claim is reported, given a [[Case Reserves|case reserve]], paid and closed, and some reopen. Claims that have occurred but not yet been reported are [[IBNR]].
 

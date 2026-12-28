@@ -13,6 +13,7 @@ import {
   toDoLabel,
   uses,
   valueOf,
+  waitingOn,
   type RowValue,
   type StepRun,
   type ToDo,
@@ -56,12 +57,14 @@ function rowLine(workflow: Workflow, step: WorkflowStep, run: StepRun | undefine
  * On a phone the open step is drawn in its place in the list (`children`); on a
  * wide screen it is beside the list, and its row here is outlined.
  */
-export function WorkflowSteps({ workflow, runs, todo, grey, openId, wide, onSelect, children }: {
+export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, onSelect, children }: {
   workflow: Workflow
   runs: ReadonlyMap<string, StepRun>
   todo: readonly ToDo[]
   /** Steps whose result rests on a default or a missing number (`restsOnDefault`). */
   grey: ReadonlySet<string>
+  /** On a strict run, the steps with no result to show, each with the steps it waits on (`heldIn`). */
+  held: ReadonlyMap<string, string[]>
   openId: string | null
   wide: boolean
   onSelect: (id: string) => void
@@ -99,7 +102,8 @@ export function WorkflowSteps({ workflow, runs, todo, grey, openId, wide, onSele
               open={open}
               quiet={!wide && openAt >= 0}
               line={rowLine(workflow, step, run)}
-              value={valueOf(step, runs)}
+              value={held.has(step.id) ? null : valueOf(step, runs)}
+              waiting={held.has(step.id) && !markOf(todo, step.id) ? waitingOn(workflow, held.get(step.id)!) : null}
               mark={markOf(todo, step.id)}
               grey={grey.has(step.id)}
               onSelect={() => onSelect(step.id)}
@@ -131,7 +135,7 @@ export function StepNumber({ n, filled = false }: { n: number; filled?: boolean 
   )
 }
 
-function StepRow({ step, number, filled, open, quiet, line, value, mark, grey, onSelect }: {
+function StepRow({ step, number, filled, open, quiet, line, value, waiting, mark, grey, onSelect }: {
   step: WorkflowStep
   number: number
   filled: boolean
@@ -140,6 +144,8 @@ function StepRow({ step, number, filled, open, quiet, line, value, mark, grey, o
   quiet: boolean
   line: string | null
   value: RowValue | null
+  /** A strict run holds its result for a step above: "Waiting on Chain Ladder", in place of what it uses. */
+  waiting: string | null
   mark: 'missing' | 'default' | null
   grey: boolean
   onSelect: () => void
@@ -152,14 +158,15 @@ function StepRow({ step, number, filled, open, quiet, line, value, mark, grey, o
       aria-expanded={open}
       data-workflow-step={step.id}
       data-kind={isDocument(step) ? 'source' : step.kind}
-      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${value ? `, ${value.label ? `${value.label} ` : ''}${value.text}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}`}
+      aria-label={`Step ${number}, ${kindLabel(step)}: ${stepName(step)}${value ? `, ${value.label ? `${value.label} ` : ''}${value.text}` : ''}${mark ? `, ${mark === 'missing' ? 'Missing' : 'Default'}` : ''}${waiting ? `, ${waiting}` : ''}`}
       className="group flex w-full items-start gap-3 rounded-[18px] py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="pt-2"><StepNumber n={number} filled={filled} /></span>
       <span className={cn('flex min-h-[3.25rem] min-w-0 flex-1 items-start gap-3 rounded-[14px] border-[1.5px] px-2.5 py-2 transition-colors', open ? 'border-foreground' : 'border-transparent group-hover:border-border')}>
         <span className="min-w-0 flex-1">
           <span className="block text-[16px] font-semibold leading-snug [overflow-wrap:anywhere]" data-testid="workflow-step-name">{stepName(step)}</span>
-          {!quiet && line && <span className="line-clamp-2 block text-[14px] leading-snug" data-testid="workflow-step-line">{line}</span>}
+          {waiting ? <span className="line-clamp-2 block text-[14px] leading-snug" data-testid="workflow-step-waiting">{waiting}</span>
+            : !quiet && line && <span className="line-clamp-2 block text-[14px] leading-snug" data-testid="workflow-step-line">{line}</span>}
         </span>
         <span className="flex max-w-[48%] shrink-0 flex-col items-end gap-1 text-right">
           {value && (
@@ -182,10 +189,12 @@ const OPEN_UP_TO = 2
  * **Still to do**: the inputs with nothing in them, then the numbers that are
  * still the tool's own, each step a button that opens it on the first of them.
  */
-export function StillToDo({ workflow, runs, todo, onOpen }: {
+export function StillToDo({ workflow, runs, todo, strict, onOpen }: {
   workflow: Workflow
   runs: ReadonlyMap<string, StepRun>
   todo: readonly ToDo[]
+  /** A strict run: the results that rest on these aren't shown. */
+  strict?: boolean
   onOpen: (step: string, input: string) => void
 }) {
   const steps = new Set(todo.map(t => t.step)).size
@@ -205,6 +214,7 @@ export function StillToDo({ workflow, runs, todo, onOpen }: {
       </button>
       {open && (
         <div className="space-y-3 px-4 pb-3">
+          {strict && <p className="text-[15px]" data-testid="workflow-todo-strict">Strict run is on, so a result that rests on one of these isn’t shown.</p>}
           {([['Missing', missing], ['Default numbers', defaults]] as const).map(([title, list]) => list.length > 0 && (
             <div key={title}>
               <h3 className="text-[15px] font-bold">{title}</h3>

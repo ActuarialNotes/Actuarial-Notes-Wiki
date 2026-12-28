@@ -53,6 +53,8 @@ import {
   updateStep,
   filledFrom,
   kindOfTool,
+  heldIn,
+  heldReason,
   restsOnDefault,
   stillToDo,
   withResolvedLabels,
@@ -195,6 +197,8 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
   const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
   const todo = useMemo(() => stillToDo(workflow, runs), [workflow, runs])
   const grey = useMemo(() => restsOnDefault(workflow, todo), [workflow, todo])
+  // A strict run shows no result where a plain one shows a grey one.
+  const held = useMemo(() => heldIn(workflow, todo), [workflow, todo])
   const order = useMemo(() => runOrder(workflow), [workflow])
   // The step that is open. A wide screen has room for one beside the list, so
   // the last, which is the answer, is open until another is chosen.
@@ -507,6 +511,8 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       number={order.indexOf(openStep) + 1}
       run={runs.get(openStep.id)}
       runs={runs}
+      held={held}
+      heldWhy={heldReason(workflow, runs, todo, held, openStep.id)}
       levels={levels}
       resolve={resolve}
       source={isDocument(openStep) ? sourceOf(openStep.ref) : null}
@@ -566,8 +572,8 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       ) : (
         <div className="mx-auto w-full max-w-6xl gap-10 px-4 pb-28 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:px-6">
           <div className="min-w-0 space-y-4">
-            <StillToDo workflow={workflow} runs={runs} todo={todo} onOpen={goTo} />
-            <WorkflowSteps workflow={workflow} runs={runs} todo={todo} grey={grey} openId={openStep?.id ?? null} wide={wide} onSelect={select}>
+            <StillToDo workflow={workflow} runs={runs} todo={todo} strict={!!workflow.strict} onOpen={goTo} />
+            <WorkflowSteps workflow={workflow} runs={runs} todo={todo} grey={grey} held={held} openId={openStep?.id ?? null} wide={wide} onSelect={select}>
               {!wide && stepView}
             </WorkflowSteps>
             {addButton}

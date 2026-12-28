@@ -93,6 +93,7 @@ export function SubWorkflowView({
   run,
   workflow,
   resolve,
+  held,
   onOpen,
   onSelectStep,
 }: {
@@ -100,6 +101,8 @@ export function SubWorkflowView({
   run: StepRun | undefined
   workflow: Workflow
   resolve?: WorkflowResolver
+  /** Why a strict run shows no result for it, or for the steps inside it. */
+  held?: string
   onOpen: () => void
   onSelectStep: (id: string) => void
 }) {
@@ -111,6 +114,7 @@ export function SubWorkflowView({
   return (
     <div className="space-y-3">
       {inner.goal && <p className="text-[15px] text-foreground">{inner.goal}</p>}
+      {held && <p className="text-[16px]" data-testid="step-held"><span className="font-bold">No result yet.</span> {held}</p>}
       {run?.piped.map(p => {
         const from = workflow.steps.find(n => n.id === p.from)
         return from ? (
@@ -124,7 +128,7 @@ export function SubWorkflowView({
       <ol className="space-y-1" data-testid="workflow-inner-steps">
         {runOrder(inner).map((n, i) => {
           const r = run?.inner?.runs.get(n.id)
-          const tile = leadTile(r)
+          const tile = held ? undefined : leadTile(r)
           return (
             <li key={n.id} className="flex items-baseline gap-2 rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
               <span className="w-4 shrink-0 text-[13px] tabular-nums text-foreground">{i + 1}</span>

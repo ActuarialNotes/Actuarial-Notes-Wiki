@@ -20,7 +20,7 @@ import {
   type Task,
   type TaskForm,
 } from '@/lib/workflowAsk'
-import { runOrder, stepName, upstream, valueOf, type StepRun, type Workflow, type WorkflowStep } from '@/lib/workflow'
+import { runOrder, stepName, upstream, uses, valueOf, waitingOn, type StepRun, type Workflow, type WorkflowStep } from '@/lib/workflow'
 import type { CsvTable } from '@/lib/workflowCsv'
 import { shownValue } from '@/lib/toolTemplate'
 import { cn } from '@/lib/utils'
@@ -33,6 +33,8 @@ interface AskProps {
   workflow: Workflow
   step: WorkflowStep
   runs: Runs
+  /** On a strict run, the steps with no result to show (`heldIn`). */
+  held: ReadonlyMap<string, string[]>
   onUpdate: (patch: StepPatch) => void
 }
 
@@ -56,7 +58,7 @@ function NameField({ step, placeholder, onUpdate }: { step: WorkflowStep; placeh
 const tick = (on: boolean) => (on ? <CheckMark className="h-6 w-6 shrink-0" /> : <Circle className="h-6 w-6 shrink-0" strokeWidth={1.5} aria-hidden />)
 
 /** The steps this one may use, each with its result now. One that rests on this step isn't offered: it would close a loop. */
-function UsesPicker({ workflow, step, runs, onUpdate }: AskProps) {
+function UsesPicker({ workflow, step, runs, held, onUpdate }: AskProps) {
   const steps = runOrder(workflow).filter(s => s.id !== step.id && !upstream(workflow, s.id).has(step.id))
   if (!steps.length) return null
   return (
@@ -65,7 +67,7 @@ function UsesPicker({ workflow, step, runs, onUpdate }: AskProps) {
       <ul className="divide-y divide-border border-y border-border">
         {steps.map(s => {
           const on = !!step.sees?.includes(s.id)
-          const value = valueOf(s, runs)
+          const value = held.has(s.id) ? null : valueOf(s, runs)
           return (
             <li key={s.id}>
               <button type="button" role="checkbox" aria-checked={on} onClick={() => onUpdate(toggleSeen(step, s.id))} className="flex min-h-12 w-full items-center gap-3 py-1.5 text-left text-[16px] hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="workflow-ask-uses" data-ref={s.id}>
@@ -93,7 +95,7 @@ const FORMS: { form: TaskForm; label: string }[] = [
 ]
 
 /** **A task**: what to do, what it may use, the form the answer takes, and the answer. */
-export function TaskView({ workflow, step, task, runs, onUpdate }: AskProps & { task: Task }) {
+export function TaskView({ workflow, step, task, runs, held, onUpdate }: AskProps & { task: Task }) {
   // Kept as typed, so a comma can be followed by a column not written yet.
   const [columns, setColumns] = useState(() => (step.csv?.columns ?? TASK_COLUMNS).join(', '))
   const changed = askToDo(workflow, step, runs).includes('recheck')
@@ -114,7 +116,7 @@ export function TaskView({ workflow, step, task, runs, onUpdate }: AskProps & { 
       <Field label="What to do" field="instructions">
         <textarea value={task.instructions} onChange={e => onUpdate({ task: { ...task, instructions: e.target.value } })} rows={3} placeholder="Find any rule changes that affect these figures." className={textArea} data-testid="workflow-task-instructions" />
       </Field>
-      <UsesPicker workflow={workflow} step={step} runs={runs} onUpdate={onUpdate} />
+      <UsesPicker workflow={workflow} step={step} runs={runs} held={held} onUpdate={onUpdate} />
       <fieldset className="space-y-2">
         <legend className={fieldLabel}>Answer as</legend>
         <div className="flex flex-wrap gap-2">
@@ -157,7 +159,9 @@ export function TaskView({ workflow, step, task, runs, onUpdate }: AskProps & { 
 const approvedOn = (at: number) => new Date(at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
 /** **A judgment**: the question, the options with the one chosen, why, and the approval. */
-export function JudgmentView({ workflow, step, judgment, runs, onUpdate }: AskProps & { judgment: Judgment }) {
+export function JudgmentView({ workflow, step, judgment, runs, held, onUpdate }: AskProps & { judgment: Judgment }) {
+  // A strict run shows no figure from a step with something still to do, so there is nothing yet to approve.
+  const waits = [...new Set(uses(step).flatMap(id => held.get(id) ?? []))]
   // The name on the last approval here, so it is typed once a workflow.
   const [by, setBy] = useState(() => judgment.approved?.by ?? workflow.steps.flatMap(s => s.judgment?.approved ?? []).sort((a, b) => b.at - a.at)[0]?.by ?? '')
   const todo = askToDo(workflow, step, runs)
@@ -182,20 +186,20 @@ export function JudgmentView({ workflow, step, judgment, runs, onUpdate }: AskPr
       <Field label="Question" field="question">
         <textarea value={judgment.question} onChange={e => set({ question: e.target.value })} rows={2} placeholder="Which estimate do we use?" className={textArea} data-testid="workflow-judgment-question" />
       </Field>
-      <UsesPicker workflow={workflow} step={step} runs={runs} onUpdate={onUpdate} />
+      <UsesPicker workflow={workflow} step={step} runs={runs} held={held} onUpdate={onUpdate} />
       <fieldset className="space-y-2" data-field="options">
         <legend className={fieldLabel}>Options</legend>
         <ul className="space-y-2" data-field="choice">
           {judgment.options.map((o, i) => {
             const name = o.label.trim() || `option ${i + 1}`
-            const held = o.from ? optionNumber(o, runs) : undefined
+            const live = o.from && !held.has(o.from) ? optionNumber(o, runs) : undefined
             const on = judgment.choice === o.id
             return (
               <li key={o.id} className="flex items-center gap-0.5" data-testid="workflow-judgment-option">
                 <button type="button" role="radio" aria-checked={on} aria-label={`Choose ${name}`} disabled={!o.label.trim()} onClick={() => set({ choice: o.id })} className="flex h-11 w-8 shrink-0 items-center disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid="workflow-judgment-choose">{tick(on)}</button>
                 <input value={o.label} onChange={e => setOption(o.id, { label: e.target.value })} placeholder={`Option ${i + 1}`} aria-label={`Option ${i + 1}`} className={cn(textArea, 'min-w-0 flex-1 px-2')} data-testid="workflow-judgment-label" />
                 {o.from ? (
-                  <span className="min-w-16 shrink-0 pl-1 text-right text-[15px] font-semibold tabular-nums" data-testid="workflow-judgment-live">{held && 'value' in held ? shownValue(held.value, held.unit) : '—'}</span>
+                  <span className="min-w-16 shrink-0 pl-1 text-right text-[15px] font-semibold tabular-nums" data-testid="workflow-judgment-live">{live && 'value' in live ? shownValue(live.value, live.unit) : '—'}</span>
                 ) : (
                   <input value={o.value ?? ''} onChange={e => setOption(o.id, { value: e.target.value })} inputMode="decimal" placeholder="Number" aria-label={`Number for ${name}`} className={cn(textArea, 'w-24 shrink-0 px-2 text-right tabular-nums')} data-testid="workflow-judgment-value" />
                 )}
@@ -237,7 +241,8 @@ export function JudgmentView({ workflow, step, judgment, runs, onUpdate }: AskPr
               <span className={fieldLabel}>Approved by</span>
               <input value={by} onChange={e => setBy(e.target.value)} placeholder="Your name" autoComplete="name" className={textArea} data-testid="workflow-judgment-by" />
             </label>
-            <Button size="main" disabled={!by.trim() || todo.some(t => t !== 'approval')} onClick={() => onUpdate({ judgment: approve(workflow, step, by, runs, Date.now()) })} data-testid="workflow-judgment-approve">Approve</Button>
+            {waits.length > 0 && <p className="text-[15px]" data-testid="workflow-judgment-waiting">{waitingOn(workflow, waits)}.</p>}
+            <Button size="main" disabled={!by.trim() || waits.length > 0 || todo.some(t => t !== 'approval')} onClick={() => onUpdate({ judgment: approve(workflow, step, by, runs, Date.now()) })} data-testid="workflow-judgment-approve">Approve</Button>
           </>
         )}
       </div>

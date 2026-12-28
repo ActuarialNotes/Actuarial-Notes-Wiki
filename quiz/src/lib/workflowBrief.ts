@@ -25,6 +25,8 @@ import {
   cardInput,
   changedEntries,
   changedText,
+  heldIn,
+  heldReason,
   isDocument,
   kindLabel,
   linkStep,
@@ -33,6 +35,7 @@ import {
   stepStatus,
   stepTable,
   stepTool,
+  stillToDo,
   tableMap,
   type Link,
   type StepRun,
@@ -49,6 +52,14 @@ import { formatPublished, type SourceResource } from './coworkSources'
 
 /** What the brief says about a source step's document: the catalogue's entry, and who published it. */
 export type SourceLookup = (ref: string) => { resource: SourceResource; publisher?: string } | undefined
+
+/** What a strict run adds to the brief: stop where the workflow would. */
+export const STRICT_RUN = [
+  'This is a strict run:',
+  '- A step with an input marked missing, or still the tool\'s own number, doesn\'t run. Neither does a step that takes anything from it, or a task or judgment that isn\'t answered and approved.',
+  '- Stop at the first step like that. Tell me which input it needs, give the results of the steps that did run, and wait for me. Don\'t run it on the tool\'s numbers to show me what it would give.',
+  '- A step below that has no result written here for the same reason.',
+].join('\n')
 
 export const HOW_TO_RUN = [
   'Work through the steps in order, with the Actuarial Notes connector:',
@@ -103,7 +114,7 @@ function linkLines(
  * One calculation: where each input comes from, whose the rest are, the input
  * to run and what it gave — or why it can't run.
  */
-function calculationLines(wf: Workflow, step: WorkflowStep, spec: ToolSpec, run: StepRun | undefined, label: (id: string) => string): string[] {
+function calculationLines(wf: Workflow, step: WorkflowStep, spec: ToolSpec, run: StepRun | undefined, label: (id: string) => string, held?: string | null): string[] {
   const lines = linkLines(wf, spec, Object.entries(step.links ?? {}), run?.piped ?? [], label)
   for (const e of changedEntries(spec, step, run)) {
     const whole = !e.column && (e.field.kind === 'table' || e.field.kind === 'triangle')
@@ -129,7 +140,8 @@ function calculationLines(wf: Workflow, step: WorkflowStep, spec: ToolSpec, run:
   if (numbers.length) lines.push(`Still the tool’s own numbers, not mine: ${named(spec, numbers)}`)
   if (choices.length) lines.push(`Still the tool’s own choices, not mine: ${named(spec, choices)}`)
   if (run?.input) lines.push(`Input: ${JSON.stringify(cardInput(step, run))}`)
-  if (run?.result) {
+  if (held) lines.push(`No result: ${held}`)
+  else if (run?.result) {
     lines.push(`Result: ${run.result.summary}`)
     if (run.result.warnings.length) lines.push(`Warnings: ${run.result.warnings.join(' ')}`)
   } else if (run?.error) {
@@ -156,7 +168,7 @@ function intoLines(wf: Workflow, step: WorkflowStep, run: StepRun, label: (id: s
  * A task or a judgment, as the assistant is to treat it: do the one, in the
  * form asked for, and only advise on the other. The approver's name stays here.
  */
-function askLines(wf: Workflow, step: WorkflowStep, runs: ReadonlyMap<string, StepRun>, label: (id: string) => string): string[] {
+function askLines(wf: Workflow, step: WorkflowStep, runs: ReadonlyMap<string, StepRun>, label: (id: string) => string, held?: ReadonlyMap<string, string[]>): string[] {
   const todo = askToDo(wf, step, runs)
   const may = [...new Set(askUses(step))].map(label)
   const lines: string[] = []
@@ -179,7 +191,8 @@ function askLines(wf: Workflow, step: WorkflowStep, runs: ReadonlyMap<string, St
   if (may.length) lines.push(`Weigh: ${may.join(', ')}.`)
   lines.push('Options:')
   for (const o of j.options.filter(x => x.label.trim())) {
-    const n = optionNumber(o, runs)
+    // A strict run gives no figure from a step it holds.
+    const n = o.from && held?.has(o.from) ? undefined : optionNumber(o, runs)
     lines.push(`- ${o.label.trim()}${n ? `: ${'text' in n ? n.text : shownValue(n.value, n.unit)}` : ''}`)
   }
   const choice = j.options.find(o => o.id === j.choice)
@@ -192,7 +205,7 @@ function askLines(wf: Workflow, step: WorkflowStep, runs: ReadonlyMap<string, St
 }
 
 /** A sub-workflow's own steps, in their run order, each with what it runs on now. */
-function innerLines(run: StepRun | undefined, depth: number): string[] {
+function innerLines(run: StepRun | undefined, depth: number, held?: string | null): string[] {
   if (!run?.inner) return []
   const { workflow: inner, runs } = run.inner
   const indent = '  '.repeat(depth)
@@ -204,9 +217,9 @@ function innerLines(run: StepRun | undefined, depth: number): string[] {
     lines.push(`${indent}${i + 1}. ${stepName(n)} — ${kindLabel(n)}${spec ? ` (\`${spec.id}\`)` : ''}`)
     if (n.note?.trim()) lines.push(`${indent}   Note: ${n.note.trim()}`)
     const r = runs.get(n.id)
-    if (n.kind === 'workflow') lines.push(...innerLines(r, depth + 1))
+    if (n.kind === 'workflow') lines.push(...innerLines(r, depth + 1, held))
     else if (isAsk(n)) lines.push(...askLines(inner, n, runs, label).map(l => `${indent}   ${l}`))
-    else if (spec) lines.push(...calculationLines(inner, n, spec, r, label).map(l => `${indent}   ${l}`))
+    else if (spec) lines.push(...calculationLines(inner, n, spec, r, label, held).map(l => `${indent}   ${l}`))
   })
   return lines
 }
@@ -261,6 +274,8 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
     const s = wf.steps.find(m => m.id === id)
     return s ? `step ${number.get(id)} (${stepName(s)})` : id
   }
+  const todo = stillToDo(wf, runs)
+  const held = heldIn(wf, todo)
   const lines: string[] = []
   lines.push(`# Workflow: ${wf.title}`)
   lines.push('')
@@ -268,6 +283,7 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
   lines.push('')
   lines.push(HOW_TO_RUN)
   lines.push('')
+  if (wf.strict) lines.push(STRICT_RUN, '')
   lines.push(`## Steps, in run order (${order.length})`)
   for (const step of order) {
     lines.push('')
@@ -288,10 +304,12 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
         if (run.inner.workflow.goal.trim()) lines.push(`Its goal: ${run.inner.workflow.goal.trim()}`)
         lines.push(...intoLines(wf, step, run, label))
         lines.push(`A sub-workflow of ${run.inner.workflow.steps.length} steps, in run order:`)
-        lines.push(...innerLines(run, 1))
+        const why = heldReason(wf, runs, todo, held, step.id)
+        if (why) lines.push(`No result: ${why}`)
+        lines.push(...innerLines(run, 1, why))
       }
     } else if (isAsk(step)) {
-      lines.push(...askLines(wf, step, runs, label))
+      lines.push(...askLines(wf, step, runs, label, held))
     } else if (step.ref === CSV_DATA) {
       if (step.csv) {
         lines.push(`My data, uploaded as ${step.csv.name} (${step.csv.rows.length} rows):`)
@@ -307,7 +325,7 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
     } else if (step.ref === CUSTOM_DATA) {
       lines.push(step.data?.trim() ? `My data:\n\n${step.data.trim()}` : 'My own data. I described none, so say what this step needs and ask me for it.')
     } else if (spec) {
-      lines.push(...calculationLines(wf, step, spec, run, label))
+      lines.push(...calculationLines(wf, step, spec, run, label, heldReason(wf, runs, todo, held, step.id)))
     }
   }
   const published = publishedIn(wf, runs, s => label(s.id))

@@ -49,6 +49,12 @@ import {
   withResolvedLabels,
   type StepRun,
   type Workflow,
+  heldBack,
+  heldIn,
+  heldReason,
+  setStrict,
+  strictRun,
+  waitingOn,
 } from './workflow'
 
 const VAULT = resolve(__dirname, '../../..')
@@ -352,6 +358,59 @@ describe('what the list says', () => {
     expect(cardInput({ input: { fixed: { assumption: 'set#row' } } } as never, run)).toEqual({ fixed: { assumption: 'set#row' } })
     // One a link fills keeps the link's value.
     expect(cardInput({ input: { fixed: { assumption: 'set#row' } } } as never, { ...run, linked: { fixed: 0.05 } } as StepRun)).toEqual({ fixed: 0.05 })
+  })
+})
+
+describe('a strict run', () => {
+  it('holds every result a plain run greys, each with the steps it waits on', () => {
+    const wf = chain(FIT, FACTOR)
+    const runs = evaluateWorkflow(wf)
+    const todo = stillToDo(wf, runs)
+    const held = heldBack(wf, todo)
+    expect(new Set(held.keys())).toEqual(restsOnDefault(wf, todo))
+    expect(held.get('n1')).toEqual(['n1'])
+    // Only the first step has something to do: the second waits on it.
+    const first = todo.filter(t => t.step === 'n1')
+    expect(heldBack(wf, first)).toEqual(new Map([['n1', ['n1']], ['n2', ['n1']]]))
+    expect(waitingOn(wf, ['n1'])).toBe('Waiting on Trend Fit')
+    expect(heldReason(wf, runs, first, heldBack(wf, first), 'n2')).toBe('Waiting on Trend Fit.')
+    expect(heldBack(wf, [])).toEqual(new Map())
+  })
+
+  it('is asked for by the workflow, and kept when it is stored and read back', () => {
+    const wf = chain(FIT, FACTOR)
+    const todo = stillToDo(wf, evaluateWorkflow(wf))
+    expect(heldIn(wf, todo).size).toBe(0)
+    const strict = setStrict(wf, true, 9)
+    expect(strict.updatedAt).toBe(9)
+    expect(heldIn(strict, todo).size).toBe(2)
+    expect(parseWorkflow(JSON.parse(JSON.stringify(strict)))).toEqual(strict)
+    expect('strict' in setStrict(strict, false, 10)).toBe(false)
+    expect(parseWorkflow({ ...JSON.parse(JSON.stringify(wf)), strict: 'yes' })!.strict).toBeUndefined()
+  })
+
+  it('says why a step has no result, by the input still to do', () => {
+    const wf = chain(BF)
+    const runs = evaluateWorkflow(wf)
+    const todo = stillToDo(wf, runs)
+    const held = heldBack(wf, todo)
+    expect(heldReason(wf, runs, todo, held, 'n1')).toMatch(/^\d+ (inputs are missing or|numbers are) still the tool’s defaults\.$/)
+    const one = todo.filter(t => t.status === 'default').slice(0, 1)
+    expect(heldReason(wf, runs, one, heldBack(wf, one), 'n1')).toBe(`${toDoLabel(wf, runs, one[0])} is still the tool’s default.`)
+    expect(heldReason(wf, runs, [{ ...one[0], status: 'missing' }], heldBack(wf, one), 'n1')).toBe(`${toDoLabel(wf, runs, one[0])} is missing.`)
+    expect(heldReason(wf, runs, [], new Map(), 'n1')).toBeNull()
+  })
+
+  it('stops at the first step with something to do, and gives only the results above it', () => {
+    const wf = chain(FIT, FACTOR)
+    const stopped = strictRun(wf)
+    expect(stopped.status).toBe('stopped')
+    expect(stopped.at).toBe('n1')
+    expect(stopped.todo.length).toBeGreaterThan(0)
+    expect(stopped.results.size).toBe(0)
+    // A step that rests on nothing of the tool's own runs, whether the workflow asks for a strict run or not.
+    const none = strictRun(empty())
+    expect(none).toEqual({ status: 'finished', todo: [], results: new Map() })
   })
 })
 

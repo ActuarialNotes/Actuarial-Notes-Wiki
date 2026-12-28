@@ -19,6 +19,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { MarksBar } from '@/components/sprint/MarksBar'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { usePageLabel } from '@/hooks/useBack'
@@ -156,9 +157,10 @@ function Home() {
 
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
+      <ScrollUpBar title="Practice" />
       <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8" data-arrive="cascade">
         <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk className={TOP_ROW_EDGES} />
-        <h1 className="mt-5 text-[28px] font-bold tracking-tight">Practice</h1>
+        <h1 className="mt-5 text-display font-bold tracking-tight">Practice</h1>
 
         {!loading && exams.length === 0 ? (
           <div className="mt-6"><AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} /></div>

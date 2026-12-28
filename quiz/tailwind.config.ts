@@ -100,6 +100,19 @@ const config: Config = {
           late: 'hsl(var(--status-late))',
         },
       },
+      // The type ramp (style guide §13.15): eight named sizes, the large ones
+      // pulled tighter as they grow. No line height: a size never sets one.
+      // lib/utils.ts tells tailwind-merge these are sizes, not colours.
+      fontSize: {
+        caption: '11px',
+        footnote: '13px',
+        subhead: '15px',
+        body: '17px',
+        title: ['22px', { letterSpacing: '-0.02em' }],
+        display: ['28px', { letterSpacing: '-0.025em' }],
+        figure: ['34px', { letterSpacing: '-0.025em' }],
+        hero: ['64px', { letterSpacing: '-0.035em' }],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

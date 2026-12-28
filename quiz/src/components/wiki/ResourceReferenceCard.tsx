@@ -71,7 +71,7 @@ export function ResourceReferenceCard({
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {meta.type && <p className="text-[13px] font-semibold">{meta.type}</p>}
-          <h2 className={cn('font-bold leading-tight tracking-tight', compact ? 'text-[22px]' : 'text-[26px] sm:text-[30px]')}>
+          <h2 className={cn('font-bold leading-tight tracking-tight', compact ? 'text-title' : 'text-[26px] sm:text-[30px]')}>
             {title}
           </h2>
           {meta.author && <p className="text-[15px] leading-snug">{meta.author}</p>}

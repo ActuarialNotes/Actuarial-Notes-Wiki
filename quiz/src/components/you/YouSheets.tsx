@@ -52,7 +52,7 @@ export function GoalSheet({ onClose }: { onClose: () => void }) {
             >
               <span className="text-[17px] font-semibold">{goal.label}</span>
               <span className="flex items-baseline gap-1.5">
-                <span className="text-[22px] font-bold tabular-nums">{goal.xp}</span>
+                <span className="text-title font-bold tabular-nums">{goal.xp}</span>
                 <span className="text-[15px]">XP</span>
               </span>
               {on ? <CheckMark className="h-7 w-7 text-foreground" /> : <span />}

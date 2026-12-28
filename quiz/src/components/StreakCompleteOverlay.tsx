@@ -99,10 +99,10 @@ export function StreakCompleteOverlay({ onResolved }: { onResolved: () => void }
     <Popup onClose={dismiss} label={`${streak} day streak`} layer="z-[110]">
       <p className="flex items-center gap-3">
         <Flame className="h-10 w-10 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">
+        <span className="text-hero font-bold leading-none tracking-[-0.03em] tabular-nums">
           <StreakCount streak={streak} />
         </span>
-        <span className="text-[22px] font-medium">day streak</span>
+        <span className="text-title font-medium">day streak</span>
       </p>
       <StreakWeek streak={streak} />
       <Button size="main" className="w-full" onClick={dismiss} autoFocus>

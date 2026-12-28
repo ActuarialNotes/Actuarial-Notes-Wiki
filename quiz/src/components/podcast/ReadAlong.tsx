@@ -152,7 +152,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
             data-read-formula={block.role === 'formula' || block.kind === 'math' ? '' : undefined}
             className={cn(
               'cursor-pointer',
-              block.role === 'title' && 'text-[28px] font-bold leading-tight [&_p]:my-2',
+              block.role === 'title' && 'text-display font-bold leading-tight [&_p]:my-2',
               block.role === 'label' && 'mt-5 text-[15px] font-semibold [&_p]:mb-1',
               block.role === 'formula' && 'my-3 rounded-[18px] border border-border px-4 py-1',
             )}

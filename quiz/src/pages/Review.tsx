@@ -611,8 +611,8 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
           <h1 className="text-[32px] font-bold leading-tight tracking-[-0.02em]">Not scored</h1>
         ) : (
         <h1 className="flex items-baseline gap-2.5" aria-label={`${formatScore(points.earned)} of ${formatScore(points.possible)}${scoreUnit}`}>
-          <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{formatScore(points.earned)}</span>
-          <span className="text-[22px] font-medium">of {formatScore(points.possible)}{scoreUnit}</span>
+          <span className="text-hero font-bold leading-none tracking-[-0.03em] tabular-nums">{formatScore(points.earned)}</span>
+          <span className="text-title font-medium">of {formatScore(points.possible)}{scoreUnit}</span>
         </h1>
         )}
         <ResultsBar

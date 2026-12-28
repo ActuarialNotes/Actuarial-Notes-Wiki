@@ -13,6 +13,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { ActiveExamCardEmpty, ActiveExamCardLoading } from '@/components/ActiveExamCard'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
 import { PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
@@ -701,6 +702,9 @@ export default function Dashboard() {
   return (
     <>
     <div className={cn(GROUND, 'relative min-h-dvh')} style={activeKey ? examAccentStyle(activeKey) : undefined}>
+      {daysLeft !== null && daysLeft >= 0 && (
+        <ScrollUpBar title={`${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`} />
+      )}
       <div>
         <div
           className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"

@@ -200,7 +200,7 @@ function StudyNotes({ post }: { post: UpdatePost }) {
 
   return (
     <>
-      <h2 className="text-[22px] font-bold leading-tight">In the study notes</h2>
+      <h2 className="text-title font-bold leading-tight">In the study notes</h2>
       {page && (
         <ExamScopeSwitch
           value={mine ? 'yours' : 'all'}
@@ -279,7 +279,7 @@ function Post({ post }: { post: UpdatePost }) {
         {post.lead && <MarkdownText className={PROSE}>{post.lead}</MarkdownText>}
         {post.items.length > 0 && (
           <>
-            <h2 className="text-[22px] font-bold leading-tight">In the app</h2>
+            <h2 className="text-title font-bold leading-tight">In the app</h2>
             {post.items.map(item => <AppItem key={item.title} item={item} />)}
           </>
         )}
@@ -310,7 +310,7 @@ function UpdatesIndex() {
               {i === 0 && post.tiles.length > 0 && <Tiles tiles={post.tiles} label={post.tilesLabel} />}
               <span className="flex flex-col gap-1.5">
                 <Dateline post={post} />
-                <h2 className={cn('font-bold leading-tight', i === 0 ? 'text-[22px] sm:text-[28px]' : 'text-[20px]')}>{post.title}</h2>
+                <h2 className={cn('font-bold leading-tight', i === 0 ? 'text-title sm:text-display' : 'text-[20px]')}>{post.title}</h2>
                 <span className="text-[16px] leading-normal">{post.summary}</span>
               </span>
               <span className="text-[15px] tabular-nums">{updateFigures(post)}</span>

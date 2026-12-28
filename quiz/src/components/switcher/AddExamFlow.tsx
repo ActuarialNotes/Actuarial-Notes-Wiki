@@ -189,7 +189,7 @@ export function ExamDateStep({
         {onClose && <CloseButton onClose={onClose} />}
       </div>
 
-      <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">When is your exam?</h2>
+      <h2 id={titleId} className="text-display font-bold leading-tight tracking-tight">When is your exam?</h2>
 
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
         {sittings.map(s => {
@@ -389,7 +389,7 @@ export function ReadyDateStep({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="ready-date">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
-      <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">When do you want to be ready?</h2>
+      <h2 id={titleId} className="text-display font-bold leading-tight tracking-tight">When do you want to be ready?</h2>
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
         {options.filter(o => o.usable).map(o => {
           const on = choice.kind === 'preset' && choice.preset === o.preset
@@ -491,7 +491,7 @@ export function StrategyStep({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="plan-strategy">
       <StepHeader exam={exam} onBack={onBack} onClose={onClose} />
-      <h2 id={titleId} className="text-[28px] font-bold leading-tight tracking-tight">How do you want to study?</h2>
+      <h2 id={titleId} className="text-display font-bold leading-tight tracking-tight">How do you want to study?</h2>
       <StrategyPicture strategy={strategy} examId={exam.examId} path={path} />
       <div role="radiogroup" aria-labelledby={titleId} className="flex flex-col gap-2.5">
         {choices.map(o => {
@@ -762,7 +762,7 @@ function RegionStep({
         >
           <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
         </button>
-        <h2 id={titleId} className="text-[22px] font-bold leading-tight">Which region do you sit?</h2>
+        <h2 id={titleId} className="text-title font-bold leading-tight">Which region do you sit?</h2>
         {onClose && <CloseButton onClose={onClose} />}
       </div>
       <p className="text-[15px]">
@@ -881,7 +881,7 @@ export function AddExamList({
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
           </button>
         )}
-        <h2 id={titleId} className="text-[22px] font-bold leading-tight">Add an exam</h2>
+        <h2 id={titleId} className="text-title font-bold leading-tight">Add an exam</h2>
         {onClose && <CloseButton onClose={onClose} />}
       </div>
 
@@ -1089,7 +1089,7 @@ function AddedStep({
       </div>
       <div className="flex items-center gap-3">
         <CheckMark className="h-8 w-8 shrink-0 text-foreground" />
-        <h2 className="text-[28px] font-bold leading-tight tracking-tight">{exam.name} is added</h2>
+        <h2 className="text-display font-bold leading-tight tracking-tight">{exam.name} is added</h2>
       </div>
       <PopupFoot>
         <Button size="main" className="w-full shrink-0" onClick={onGo} autoFocus>Go to Today</Button>

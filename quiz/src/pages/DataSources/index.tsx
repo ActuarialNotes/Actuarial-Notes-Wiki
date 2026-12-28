@@ -287,7 +287,7 @@ function Catalogue({ entityId }: { entityId: string | null }) {
           <header className="space-y-1">
             <div className="flex items-center gap-1">
               <HeaderBack back={back} restoreScroll testId="data-sources-back" />
-              <h1 className="text-[28px] font-bold tracking-tight">Data Sources</h1>
+              <h1 className="text-display font-bold tracking-tight">Data Sources</h1>
             </div>
             <p className="max-w-xl text-[15px] text-foreground">
               Published values and tables to put in a model, each with the page it was read from.
@@ -564,7 +564,7 @@ function PublisherHeader({ entity }: { entity: SourceEntity }) {
       <div className="flex items-center gap-4">
         <EntityLogo entity={entity} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-[28px] font-bold leading-tight tracking-tight">{entity.name}</h1>
+          <h1 className="text-display font-bold leading-tight tracking-tight">{entity.name}</h1>
           <p className="mt-0.5 text-[15px] font-medium text-foreground">{entity.jurisdiction}</p>
         </div>
       </div>

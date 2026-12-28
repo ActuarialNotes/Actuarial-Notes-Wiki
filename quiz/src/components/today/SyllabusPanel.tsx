@@ -197,8 +197,8 @@ export function SyllabusOverlay({
     <Popup onClose={onClose} labelledBy={titleId} aboveReader className="sm:max-w-[560px]">
       <div ref={bodyRef} data-testid="syllabus-overlay" style={accent} className="flex flex-col gap-[22px]">
         <div className="flex items-center gap-3">
-          <h2 id={titleId} className="min-w-0 flex-1 text-[22px] font-bold leading-tight">Syllabus</h2>
-          <span className="flex items-baseline gap-2 text-[22px] font-bold tabular-nums">
+          <h2 id={titleId} className="min-w-0 flex-1 text-title font-bold leading-tight">Syllabus</h2>
+          <span className="flex items-baseline gap-2 text-title font-bold tabular-nums">
             {pct}%
             <GainMark gain={gain} className="text-sm" />
           </span>

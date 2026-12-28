@@ -94,7 +94,7 @@ export function WrittenAnswersSection({ rows, questions, today, span, onOpen }: 
     <section aria-labelledby="written-answers-title" data-testid="written-answers" className={SECTION}>
       <div className="flex items-baseline gap-2.5">
         <h3 id="written-answers-title" className="min-w-0 flex-1 text-base font-semibold">Written answers</h3>
-        <span className="text-[28px] font-bold leading-none tabular-nums">{summary.kept === null ? DASH : `${summary.kept}%`}</span>
+        <span className="text-display font-bold leading-none tabular-nums">{summary.kept === null ? DASH : `${summary.kept}%`}</span>
       </div>
       {summary.attempts === 0 ? (
         <p className="text-[15px] leading-normal">

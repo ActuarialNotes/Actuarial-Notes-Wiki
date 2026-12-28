@@ -591,7 +591,7 @@ export default function YourPathSheet({ start, onClose }: { start: YourPathView;
         data-testid="path-credential"
       >
         <span className="flex items-center gap-2">
-          <span className="flex-1 text-[28px] font-extrabold leading-none tracking-[-0.01em]">{credential}</span>
+          <span className="flex-1 text-display font-extrabold leading-none tracking-[-0.01em]">{credential}</span>
         </span>
         <span className="text-[15px]">{track.fullName ?? 'Every exam the app covers'}</span>
         <Squares steps={steps} />

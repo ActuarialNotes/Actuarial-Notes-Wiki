@@ -171,7 +171,7 @@ function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnloc
 
           {stamped && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className={cn('credible-stamp whitespace-nowrap text-[22px]', !reduced && beat === 'stamp' && 'credible-slam')}>
+              <span className={cn('credible-stamp whitespace-nowrap text-title', !reduced && beat === 'stamp' && 'credible-slam')}>
                 {award.label}
               </span>
               {!reduced && beat === 'stamp' && <InkSpatter />}
@@ -185,7 +185,7 @@ function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnloc
               <AvatarDisplay avatarUrl={avatarUrl} initials={readerInitials(readerName(user))} size={88} />
               {!reduced && <GemShower />}
             </div>
-            <h2 className="mt-4 text-[22px] font-bold leading-tight">{award.title(exam)}</h2>
+            <h2 className="mt-4 text-title font-bold leading-tight">{award.title(exam)}</h2>
             <p className="mt-2 text-[15px] leading-snug">{award.body(exam, replay)}</p>
             {until && !replay && <p className="mt-2 text-[15px] font-semibold">Pro is yours until {until}.</p>}
 

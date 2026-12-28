@@ -79,7 +79,7 @@ export function PodcastFocus({ episode, onExit, children }: { episode: PodcastEp
         </button>
 
         {/* The words, larger, with room at the foot for the controls. */}
-        <div className="mx-auto w-full max-w-3xl px-6 pb-48 pt-16 sm:px-10 [&_.class-board]:text-[22px] sm:[&_.class-board]:text-[24px] [--read-foot:10rem] [--read-head:6rem]">
+        <div className="mx-auto w-full max-w-3xl px-6 pb-48 pt-16 sm:px-10 [&_.class-board]:text-title sm:[&_.class-board]:text-[24px] [--read-foot:10rem] [--read-head:6rem]">
           {children}
           <TakeQuizButton episode={episode} className="mt-8" />
         </div>

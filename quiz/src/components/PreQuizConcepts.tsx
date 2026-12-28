@@ -76,7 +76,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
             </button>
           </div>
 
-          <h1 className="mt-3 text-[28px] font-bold leading-tight tracking-tight">Level up</h1>
+          <h1 className="mt-3 text-display font-bold leading-tight tracking-tight">Level up</h1>
           <p className="mt-1 text-[17px] leading-snug">What you’ll earn if you get every question right.</p>
 
           <ul className={cn(OUTLINE_CARD, 'mt-5 overflow-hidden')}>

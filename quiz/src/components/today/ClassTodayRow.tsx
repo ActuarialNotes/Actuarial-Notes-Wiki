@@ -51,7 +51,7 @@ export function ClassTodayRow({ syllabus, examKey, pro, className }: { syllabus:
       </span>
       {live && (
         <span className="mt-3 flex items-center gap-3 border-t border-border pt-3">
-          <span className="whitespace-nowrap text-[22px] font-bold tabular-nums">
+          <span className="whitespace-nowrap text-title font-bold tabular-nums">
             {peek.inRoom}<span className="ml-1 text-[15px] font-medium">in it</span>
           </span>
           <JoinMark />

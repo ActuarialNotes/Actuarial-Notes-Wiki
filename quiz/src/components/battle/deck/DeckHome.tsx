@@ -142,7 +142,7 @@ export function DeckHome({
                     {up && mode === 'lobby' && <span className="text-[11px] font-bold tracking-[.1em] text-[var(--deck-label)]">ONLINE</span>}
                   </span>
                   <span>
-                    <span className={cn('deck-display block leading-[1.05]', up ? 'text-[28px]' : 'text-xl')}>{card.title}</span>
+                    <span className={cn('deck-display block leading-[1.05]', up ? 'text-display' : 'text-xl')}>{card.title}</span>
                     <span className={cn('mt-1.5 block', up ? 'text-[13px] text-[var(--deck-soft)]' : 'text-xs text-[var(--deck-label)]')}>{card.body}</span>
                   </span>
                 </button>

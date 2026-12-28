@@ -115,7 +115,7 @@ function ProCelebrationOverlay({ onClose }: { onClose: () => void }) {
           </span>
         </div>
         <div className="space-y-1.5">
-          <p className="text-[22px] font-bold leading-tight">You have Pro</p>
+          <p className="text-title font-bold leading-tight">You have Pro</p>
           <p className="text-[15px]">
             Today's Study Plan, Analytics, Quiz history and the daily podcast are now on your account.
           </p>

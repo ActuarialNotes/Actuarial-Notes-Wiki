@@ -104,7 +104,7 @@ export function AttemptOverviewView({
 
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-[22px] px-5 pb-6 pt-5">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
+          <h1 className="text-display font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
           <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-base">
             <span>{projectCase.company}</span>
             {left && phase === 'open' && <span className="font-bold tabular-nums">{left.label}</span>}

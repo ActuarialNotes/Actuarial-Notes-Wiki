@@ -270,7 +270,7 @@ function Session({ exam, set }: { exam: string; set: SprintSet }) {
               </div>
             ))}
           </dl>
-          <div className="flex min-h-[48px] items-baseline justify-between gap-4 text-[22px] font-bold" data-testid="sprint-ask">
+          <div className="flex min-h-[48px] items-baseline justify-between gap-4 text-title font-bold" data-testid="sprint-ask">
             <span><MathLabel>{calculation.ask}</MathLabel></span>
             {!missed && (
               <span className="flex items-baseline text-[32px] leading-none tabular-nums" data-testid="sprint-typed">
@@ -311,7 +311,7 @@ function Session({ exam, set }: { exam: string; set: SprintSet }) {
                     aria-label={KEY_NAME[k] ?? k}
                     data-sound="keypadKey"
                     onClick={() => setTyped(t => typeKey(t, k))}
-                    className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-[22px] font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
+                    className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-title font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
                   >
                     {k === '⌫' ? <Delete className="h-6 w-6" aria-hidden /> : k}
                   </button>
@@ -470,8 +470,8 @@ function Results({ title, best, sprint, before, record, streakDue, slowest, onAg
           <span className="min-w-0 truncate text-base font-semibold">{title}</span>
         </div>
         <h1 ref={headingRef} tabIndex={-1} className="mt-4 flex items-baseline gap-2.5 outline-none">
-          <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{right}</span>{' '}
-          <span className="text-[22px] font-medium">right</span>
+          <span className="text-hero font-bold leading-none tracking-[-0.03em] tabular-nums">{right}</span>{' '}
+          <span className="text-title font-medium">right</span>
         </h1>
         {line && <p className="mt-2 text-base" data-testid="sprint-best">{line}</p>}
         {sprint.log.length > 0 && <div className="mt-4"><MarksBar marks={sprint.log.map(a => a.right)} /></div>}

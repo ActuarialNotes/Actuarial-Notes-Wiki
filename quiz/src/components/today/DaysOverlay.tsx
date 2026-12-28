@@ -143,7 +143,7 @@ function DaysBody({
       </div>
 
       <p className="flex items-baseline gap-2">
-        <span className="text-[34px] font-bold leading-none tabular-nums">{active}</span>
+        <span className="text-figure font-bold leading-none tabular-nums">{active}</span>
         <span className="text-[15px]">of {cells.length}{pooled ? ` circles, ${cells[0].days} days each` : ' days'}</span>
       </p>
 

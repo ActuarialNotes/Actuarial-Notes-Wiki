@@ -69,7 +69,7 @@ export function BottomSheet({ title, symbol, value, onClose, style, children }: 
           <SheetHandle className="-mb-2 sm:hidden" />
           <div className="flex shrink-0 items-center gap-3 px-5 pb-1 pt-3 sm:pt-5">
             {symbol && <Symbol className="border border-border bg-transparent">{symbol}</Symbol>}
-            <h2 id={titleId} className="min-w-0 flex-1 truncate text-[22px] font-bold leading-tight">{title}</h2>
+            <h2 id={titleId} className="min-w-0 flex-1 truncate text-title font-bold leading-tight">{title}</h2>
             {value != null && <span className="shrink-0 text-2xl font-bold tabular-nums" data-testid="value-sheet-value">{value}</span>}
             <button
               type="button"

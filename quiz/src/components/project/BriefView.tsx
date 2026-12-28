@@ -97,7 +97,7 @@ export function BriefView({
     <div className="min-h-full bg-muted/50">
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6">
         <header className="space-y-1 pb-6">
-          <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
+          <h1 className="text-display font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
           <p className="text-base">
             {[projectCase.line, projectCase.company].join(' · ')}
             {attempt && (attempt.deadline !== null ? ` · Submissions close ${formatDeadline(attempt.deadline)}` : ' · Practice, no deadline')}

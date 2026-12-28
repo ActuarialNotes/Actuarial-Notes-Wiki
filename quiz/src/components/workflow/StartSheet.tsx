@@ -23,7 +23,7 @@ export function StartSheet({ onAdd, onUploadCsv }: { onAdd: (step: NewStep) => v
   const add = (t: ToolSpec) => onAdd({ kind: kindOfTool(t), ref: t.id })
   return (
     <div className="w-full space-y-3 text-left">
-      <h2 className="text-[22px] font-bold">{WORK_OUT}</h2>
+      <h2 className="text-title font-bold">{WORK_OUT}</h2>
       <label className={INK_MENU_SEARCH}>
         <Search className="h-4 w-4 shrink-0" aria-hidden />
         <input

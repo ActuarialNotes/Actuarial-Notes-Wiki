@@ -130,7 +130,7 @@ function ProGate({ onLeave, signedIn }: { onLeave: () => void; signedIn: boolean
       </div>
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
         <div className="h-48 w-48"><Ami state="resting" /></div>
-        <div className="flex items-center gap-2"><h1 className="text-[28px] font-bold leading-tight">Classes with Ami</h1><ProBadge /></div>
+        <div className="flex items-center gap-2"><h1 className="text-display font-bold leading-tight">Classes with Ami</h1><ProBadge /></div>
         <p className="text-lg">Ami teaches your exam out loud, with a question after every concept, in a room with other candidates who vote on what comes next.</p>
         <Link to={signedIn ? '/upgrade' : '/auth'} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Upgrade to Pro</Link>
       </div>
@@ -619,7 +619,7 @@ function JoinCard({
     <div className="flex flex-col gap-5 py-2">
       <div>
         <p className="text-sm font-semibold">With Ami</p>
-        <h1 className="mt-1 text-[28px] font-bold leading-tight">{title}</h1>
+        <h1 className="mt-1 text-display font-bold leading-tight">{title}</h1>
         <p className="mt-2 text-[17px]">Ami teaches a concept, asks a question on it, and the room votes on what comes next. {count} {count === 1 ? 'concept' : 'concepts'} to choose from.</p>
       </div>
       <p className="text-[17px] font-semibold" data-testid="class-room-status">{where}</p>
@@ -827,7 +827,7 @@ function Board({ step, words, active, follow, canvas }: { step: string | null; w
         <div
           key={i}
           className={cn(
-            block.role === 'title' && 'text-[28px] font-bold leading-tight [&_p]:my-2',
+            block.role === 'title' && 'text-display font-bold leading-tight [&_p]:my-2',
             block.role === 'label' && 'mt-5 text-sm font-semibold [&_p]:mb-1',
             block.role === 'formula' && 'my-3 rounded-[18px] border border-border px-4 py-1',
           )}
@@ -945,7 +945,7 @@ function DoneCard({ plan, bankLabel, examRoute }: { plan: ClassPlan; bankLabel: 
   const available = (bankLabel ? countQuestions(bank, { exam: bankLabel, concepts: plan.concepts }) : 0) ?? 0
   return (
     <div className="flex flex-col gap-5 py-4">
-      <h1 className="text-[28px] font-bold leading-tight">That's the class.</h1>
+      <h1 className="text-display font-bold leading-tight">That's the class.</h1>
       <p className="text-[17px]">{plan.concepts.join(', ')}.</p>
       {bankLabel && available > 0 && (
         <Link to={objectivePracticeUrl(bankLabel, plan.concepts, available, practiceSettings())} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Practice these {Math.min(available, PRACTICE_SIZE)}</Link>

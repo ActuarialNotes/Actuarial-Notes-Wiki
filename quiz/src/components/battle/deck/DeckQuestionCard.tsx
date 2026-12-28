@@ -247,7 +247,7 @@ export function DeckQuestionCard({
         <div className="mt-auto flex items-end justify-between gap-3">
           <div className="min-w-0 flex-1">{footer}</div>
           {clock && (
-            <span className={cn('deck-display shrink-0 text-[22px] tabular-nums', low && 'text-amber-400')} role="timer" aria-label={`${seconds} seconds left`}>
+            <span className={cn('deck-display shrink-0 text-title tabular-nums', low && 'text-amber-400')} role="timer" aria-label={`${seconds} seconds left`}>
               {formatClock(seconds)}
             </span>
           )}

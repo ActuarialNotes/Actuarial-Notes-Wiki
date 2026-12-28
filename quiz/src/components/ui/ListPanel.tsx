@@ -36,7 +36,7 @@ export function ListPanel({
   return (
     <div
       className={cn(
-        'grid grid-cols-1 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground',
+        'corner-card grid grid-cols-1 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground',
         '[&>*:first-child]:before:hidden',
         columns === 2 && 'sm:grid-cols-2 sm:[&>*:nth-child(2)]:before:hidden',
         className,
@@ -133,7 +133,7 @@ export function ListRow({
     // padding, the 48px tile and the gap (16 + 48 + 12), so it runs under
     // the text the way a phone's grouped lists draw it. With no tile, from
     // the row's padding.
-    "before:pointer-events-none before:absolute before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+    "hair-before before:pointer-events-none before:absolute before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
     leading && !icon ? 'before:left-[76px]' : 'before:left-4',
     className,
   )

@@ -1,0 +1,69 @@
+{
+  "dataset": "pc",
+  "title": "Property and casualty companies",
+  "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+  "page": "https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705",
+  "api": "https://open.canada.ca/data/en/api/3/action/datastore_search",
+  "package_last_modified": "2026-11-25T23:00:56.637286",
+  "period": "2026Q3",
+  "units": "$ thousands (ratios in %), as filed",
+  "licence": {
+    "name": "Open Government Licence – Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "attribution": "Contains information licensed under the Open Government Licence – Canada."
+  },
+  "returns": {
+    "PC1": {
+      "resource_id": "d4c1d98d-c19e-4730-ab2d-6e64160351a7",
+      "resource": "PC1 - P&C Core Financial Statement Return (Active)",
+      "resource_last_modified": "2026-11-23T22:37:16.126729",
+      "rows": 16265,
+      "pages": 17,
+      "read_at": "2026-12-28T22:35:17+00:00",
+      "content_sha256": "sha256:f92af93a28205a54a3561b7bc8c5876c6fe54ee17c2abd7b92f501307691647a"
+    },
+    "PC2": {
+      "resource_id": "1d3afc80-6482-4b27-93e9-91127825232f",
+      "resource": "PC2 - P&C Supervisory Quarterly Return (Active)",
+      "resource_last_modified": "2026-11-23T22:48:55.012647",
+      "rows": 181308,
+      "pages": 182,
+      "read_at": "2026-12-28T22:35:24+00:00",
+      "content_sha256": "sha256:4803073c84f5fc204d29f2ea581343bdb87dc8326202d55dbe7dba4937085cc9"
+    },
+    "PC4": {
+      "resource_id": "2658af9f-0676-4d61-8e49-fc8fa612bc69",
+      "resource": "PC4 - P&C Minimum Capital Test and Branch Adequacy of Assets Test (Active)",
+      "resource_last_modified": "2026-11-23T23:01:13.254887",
+      "rows": 7949,
+      "pages": 8,
+      "read_at": "2026-12-28T22:38:28+00:00",
+      "content_sha256": "sha256:b38cc9cdd9f6f9b3604677daf886d6cf85a8d34bd22a234153d44f2f83733c10"
+    }
+  },
+  "institutions": 129,
+  "aggregates": [
+    "Total Canadian Property & Casualty",
+    "Total Foreign Property & Casualty"
+  ],
+  "checks": {
+    "balance_sheet": {
+      "companies": 129,
+      "balanced": 127,
+      "unbalanced": 2,
+      "lines_sum": 129,
+      "lines_differ": 0
+    },
+    "mct_ratio": {
+      "filed": 128,
+      "exact": 117,
+      "within_rounding": 11,
+      "mismatch": 0,
+      "incomplete": 0
+    },
+    "findings": {
+      "mismatch": 2
+    }
+  },
+  "note": "Only non-zero cells are published. Aggregate rows are OSFI's column sums (they add up ratios too) — never a company, never used for a ratio."
+}

@@ -304,7 +304,8 @@ Every reader-facing string here is a draft for the `app-copy` pass.
 ## 8. As built (2026-11-09)
 
 Design C, step 1, with all fourteen IFRS 17 quarters (Q1 2023 – Q2 2026; D-OT2 answered "as many
-as is reasonable in one go"). Q3 2026 is left out because insurers are still filing it.
+as is reasonable in one go"). Q3 2026 was left out because insurers were still filing it, and was
+added on 2026-12-28 (§9).
 
 **The data.** `scripts/osfi_extract.py export-summary --to 2026Q2` reads PC4 page 10.00 for every
 quarter (from the page cache or the API) into `quiz/src/lib/tools/data/filings/osfi-pc4-summary.json`:
@@ -398,6 +399,14 @@ its page (`ChoiceField.within`, `choiceOptions`): the card lists the chosen page
 changing the page puts the line back to its default, which on any page but 10.00 reads as the
 page's first line. The field is `open`, so the schema names no enum and a line of a page not yet
 loaded reaches the tool, which checks it.
+
+**Q3 2026 (2026-12-28).** Both exports were rerun with `--to 2026Q3`: 15 quarters, 440,406 cells
+on the 16 pages, and 2,037 filed MCT and BAAT ratios, each of which recomputes. The rerun read
+every earlier quarter of PC1 and PC4 again. The portal's `last_modified` had moved to 2026-11-23,
+and no earlier quarter's content hash changed, so nothing was restated. Two addresses were filed
+for the first time, each by one insurer: PC1 page 20.10 line 41 column 04 and page 20.42 line 6
+column 01. A page's values are keyed by a line's place, so those two files' earlier quarters moved
+in the diff without a figure changing.
 
 **The tools.** *Insurer Return* (1.1.0) gains **Page**. On a page other than 10.00 it gives the one
 line, the page as filed with each line's address, and the line's history, and still hands the

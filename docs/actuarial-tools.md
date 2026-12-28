@@ -283,7 +283,7 @@ cash-flow PV.
 |---|---|---|---|---|
 | **Copula Aggregation** | What's the combined distribution of these lines? | Marginal distributions, correlation, copula (Gaussian or t), seed → combined sample and the diversification benefit. → VaR & TVaR, Capital Allocation | Brehm et al. | 3 |
 | **Capital Allocation** | How much capital does each unit use? | Joint sample by unit, measure (TVaR), method (proportional, marginal, Euler) → allocation by unit | Cummins (2000) | 3 |
-| **MCT Ratio** | What's the MCT ratio? | Test (MCT or BAAT), capital available and the four risk margins at target, each typed or taken as filed with OSFI → the diversification credit, the minimum and the ratio, beside the filing's own ratio when the inputs are one filing's. **Built** (`capital.mct_ratio`, `docs/osfi-tools-design.md` §8): reproduces all 1,909 MCT and BAAT ratios filed Q1 2023 – Q2 2026, and CAS Exam 6C Spring 2017 Q24 | OSFI MCT | ✓ |
+| **MCT Ratio** | What's the MCT ratio? | Test (MCT or BAAT), capital available and the four risk margins at target, each typed or taken as filed with OSFI → the diversification credit, the minimum and the ratio, beside the filing's own ratio when the inputs are one filing's. **Built** (`capital.mct_ratio`, `docs/osfi-tools-design.md` §8): reproduces all 2,037 MCT and BAAT ratios filed Q1 2023 – Q3 2026, and CAS Exam 6C Spring 2017 Q24 | OSFI MCT | ✓ |
 
 ### 4.9 Life contingencies (SOA, ALTAM/FAM and the FSA tracks)
 

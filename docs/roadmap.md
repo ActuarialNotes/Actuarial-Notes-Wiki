@@ -535,7 +535,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      premiums and claims by class and province, the capital factors, and peers as one table.
      **Built 2026-12-28:** every page of PC1 and PC4 in Insurer Return, and Insurer Comparison, one
      line for every insurer (`osfi-tools-design.md` §9). The year-end IFRS 17 roll-forwards turned
-     out to be on the portal. Still to do: PC2 (premiums and claims by class and province), PC3,
+     out to be on the portal. Q3 2026 was added the same day, with no earlier quarter restated.
+     Still to do: PC2 (premiums and claims by class and province), PC3,
      Capital Factors.
   3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
      on D3, whose default is to leave it out.

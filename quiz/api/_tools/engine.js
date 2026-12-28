@@ -4268,7 +4268,7 @@ var osfi_pc_pages_default = {
       key: "P2010",
       return: "PC1",
       page: "20.10",
-      lines: 46,
+      lines: 47,
       periods: [
         "2023Q1",
         "2023Q2",
@@ -4283,7 +4283,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: ASSETS:Cash and Cash Equivalents, Current Period, Total",
@@ -4309,7 +4310,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: LIABILITIES: Provisions, Accruals and Other Liabilities, Current Period",
@@ -4395,7 +4397,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Revenue from PAA Contracts,Current Period",
@@ -4421,7 +4424,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: STATEMENT OF RESIDUAL INTEREST - POLICYHOLDERS' EQUITY, Opening Balance as previously reported, Current Period",
@@ -4432,7 +4436,7 @@ var osfi_pc_pages_default = {
       key: "P2042",
       return: "PC1",
       page: "20.42",
-      lines: 70,
+      lines: 71,
       periods: [
         "2023Q1",
         "2023Q2",
@@ -4447,7 +4451,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Comprehensive Income (Loss), Net Income (Loss), Current Period",
@@ -4473,7 +4478,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: HEAD OFFICE ACCOUNT (Foreign Insurers), Opening Balance as Previously Reported, Current Period",
@@ -4499,7 +4505,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Opening Balance of Prior Year, Share Capital",
@@ -4525,7 +4532,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Cap Avail: Qualifying category A common shares",
@@ -4551,7 +4559,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Total Vested Assets",
@@ -4577,7 +4586,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Balance Sheet Value: Cash held on premises",
@@ -4603,7 +4613,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Balance Sheet Value: Vested Assets: Cash",
@@ -4629,7 +4640,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Inc Stmt Val 12m (PY): DWP in the past 12m",
@@ -11721,9 +11733,9 @@ function verifyCheck(check) {
 var FILED_CHECKS = [
   {
     tool: "capital.mct_ratio",
-    filings: { count: 1909, from: "2023Q1", to: "2026Q2" },
+    filings: { count: 2037, from: "2023Q1", to: "2026Q3" },
     source: {
-      title: "Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings)",
+      title: "Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings)",
       url: "https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705",
       locator: "PC4 page 10.00, lines 10\u2013140"
     }

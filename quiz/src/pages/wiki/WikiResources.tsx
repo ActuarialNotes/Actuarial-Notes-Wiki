@@ -40,6 +40,7 @@ import {
 import { syllabusEditions } from '@/data/syllabusVintages'
 import { cn } from '@/lib/utils'
 import { AddedCount, ChangePill, DroppedToggle } from '@/components/wiki/VintageChanges'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { usePagedList } from '@/hooks/usePagedList'
 import { ShowMore } from '@/components/ShowMore'
 
@@ -54,30 +55,28 @@ const EMPTY_TITLE: Record<ResourceFacet, string> = {
 }
 
 /**
- * A reading's cover, whole and as wide as its card. Covers run from 0.63 to 0.8
- * wide for their height, so each stands on the foot of a frame as tall as the
- * tallest, and the titles under a row of them start on one line. A reading with
- * no cover, or whose image fails, keeps its place with a blank one.
+ * A reading's cover, filling the card from its top edge to its foot. Covers run
+ * from 0.63 to 0.8 wide for their height; every one is drawn in the same 112 by
+ * 160 frame, trimmed at the edges to fill it, so the shelf's covers are all one
+ * size. A reading with no cover, or whose image fails, keeps a blank frame.
  */
 function ShelfCover({ src, dimmed }: { src?: string; dimmed: boolean }) {
   const [failed, setFailed] = useState(false)
-  const edge = cn('w-full rounded-lg border border-border', dimmed && 'opacity-40')
   return (
-    <span className="flex aspect-[5/8] w-full items-end">
+    <span className={cn('flex h-40 w-28 shrink-0 items-center justify-center border-r border-border', dimmed && 'opacity-40')}>
       {src && !failed ? (
-        <img src={src} alt="" className={cn(edge, 'h-auto max-h-full object-contain')} loading="lazy" onError={() => setFailed(true)} />
+        <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setFailed(true)} />
       ) : (
-        <span className={cn(edge, 'flex aspect-[400/580] items-center justify-center')}>
-          <BookOpen className="h-8 w-8" strokeWidth={1.5} aria-hidden />
-        </span>
+        <BookOpen className="h-7 w-7" strokeWidth={1.5} aria-hidden />
       )}
     </span>
   )
 }
 
 /**
- * One syllabus reading on the shelf, as a card: its cover at the card's full
- * width, its title, and its facts as one plain line — the exams it is a
+ * One syllabus reading on the shelf, as an outlined card: its cover down the
+ * left side, then its title (two lines at most, so every card is the cover's
+ * height) and its facts as plain text — the exams it is a
  * reading for first (left out where the shelf is one exam's), its authors,
  * year, edition and publisher, and whether it can be read here. On a vintage's
  * shelf, a reading the edition added leads its words with that mark, and — while
@@ -116,21 +115,22 @@ function ResourceShelfCard({
   const body = (
     <>
       <ShelfCover src={book.coverImage} dimmed={dropped} />
-      <span className="flex w-full min-w-0 flex-col gap-1">
+      <span className="flex min-w-0 flex-1 flex-col gap-1 px-3.5 py-3">
         {change && edition && <ChangePill change={change} edition={edition} />}
         <span
           className={cn(
-            'text-base font-semibold leading-snug',
+            'line-clamp-2 text-base font-semibold leading-snug',
             dropped && 'line-through decoration-answer-incorrect decoration-[1.5px]',
           )}
+          title={book.title ?? book.name}
         >
           {book.title ?? book.name}
         </span>
-        {facts.length > 0 && <span className="text-sm leading-snug tabular-nums">{facts.join(' · ')}</span>}
+        {facts.length > 0 && <span className="line-clamp-3 text-sm leading-snug tabular-nums">{facts.join(' · ')}</span>}
       </span>
     </>
   )
-  const classes = 'flex w-full min-w-0 flex-col items-start gap-3 rounded-[18px] p-2 text-left [overflow-wrap:anywhere]'
+  const classes = cn(OUTLINE_TILE, 'flex h-[162px] w-full min-w-0 items-stretch overflow-hidden text-left [overflow-wrap:anywhere]')
   if (!onOpen) return <div data-flip={flipKey} className={classes}>{body}</div>
   return (
     <button
@@ -142,7 +142,7 @@ function ResourceShelfCard({
       className={cn(
         classes,
         // The card the reader is on: a wash and a ring.
-        reading ? 'bg-foreground/[0.08] ring-2 ring-foreground' : 'hover:bg-foreground/5',
+        reading ? 'border-foreground bg-foreground/[0.08] ring-1 ring-foreground' : 'hover:border-foreground',
         'transition-colors active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
     >
       {body}
@@ -514,11 +514,11 @@ export default function WikiResources() {
         </div>
       ) : (
         <>
-        {/* Two covers across on a phone, three from sm; the cards' own padding is taken back at the edges. */}
+        {/* One card across on a phone, two from md. */}
         <div
           ref={shelfRef}
           data-testid="resource-shelf"
-          className="-mx-2 grid grid-cols-2 gap-y-4 sm:grid-cols-3 sm:gap-x-2 sm:gap-y-6"
+          className="grid grid-cols-1 gap-3 md:grid-cols-2"
         >
           {paged.shown.map(entry => {
             const at = opened.indexOf(entry)

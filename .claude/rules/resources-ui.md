@@ -37,9 +37,9 @@ paths:
   each offers with the count choosing it would leave (the other filters applied, OR within a
   filter, AND across them — `questionFilters.ts`'s rule), and the URL the choice rides
   (`?exam=…&year=…`, so Back and Learn's return keep it). Drawn with the question
-  lists' `MultiSelectDropdown`. The shelf is a grid of cards, two across on a phone and three from
-  `sm`: the cover whole at the card's full width, standing on the foot of a 5:8 frame so the titles
-  of a row start on one line (`ShelfCover`), then the title and one line of facts. Both pages are in Learn, and Resources is a row of Study Guides'
+  lists' `MultiSelectDropdown`. The shelf is outlined cards, one across on a phone and two from
+  `md`, all one height: the cover fills the card's left side in a fixed 112 by 160 frame, trimmed to
+  fit so every cover is the same size (`ShelfCover`), then a title of two lines at most and the facts. Both pages are in Learn, and Resources is a row of Study Guides'
   home. Learn itself returns to the page last read there from another
   place and leads to its home from inside it (`learnTarget` in `lib/places.ts`); a question's page and
   a page opened as a search result are never that remembered page (`remembersWikiPlace`,

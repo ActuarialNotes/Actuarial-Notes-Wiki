@@ -93,6 +93,13 @@ export interface Question {
    */
   no_solution?: boolean
   /**
+   * Set on a comprehension question (`kind: comprehension`): a short check that
+   * the reader understood a concept's page, written by the vault. It is in quiz
+   * draws like any question; a Practice Exam leaves it out, since no paper sets
+   * one (`drawPracticeExam`).
+   */
+  comprehension?: boolean
+  /**
    * The question's VERIFY record — what has been checked about it, against what
    * source, and when. Undefined only for a file with no `verification:` block,
    * which CI does not allow into the bank.

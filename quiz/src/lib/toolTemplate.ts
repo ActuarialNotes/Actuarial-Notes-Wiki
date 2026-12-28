@@ -3,7 +3,7 @@
 // value came from, how a grid numbers its columns, and the keypad the edit
 // sheet types with. Pure. `components/tools/StepCard.tsx` draws a tool since 2026-12-28.
 
-import { TOOLS, formatValue, readNumber, runTool, toolById, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type ToolField, type ToolHandoff, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { formatValue, readNumber, toolById, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type ToolField, type ToolHandoff, type ToolSpec } from './tools'
 import { fromDisplay } from './tools/format'
 
 /**
@@ -102,29 +102,10 @@ export type ValueSource =
   /** A value as filed with OSFI: where it was filed, and OSFI's label for the line. */
   | { kind: 'filed'; label: string; title: string }
 
-/**
- * A value taken from another tool, remembered with the value it brought: the
- * tag says "linked" for as long as the input still holds that value, and
- * "yours" once the reader changes it — no bookkeeping on every edit.
- */
-export interface Origin {
-  label: string
-  value: string
-  /** The tool it came from, when it is one: what "Open" opens. */
-  tool?: string
-}
-
-export const originOf = (label: string, value: unknown, tool?: string): Origin =>
-  tool ? { label, value: JSON.stringify(value), tool } : { label, value: JSON.stringify(value) }
-export const originHolds = (origin: Origin | undefined, value: unknown): origin is Origin =>
-  !!origin && origin.value === JSON.stringify(value)
-
 /** A scalar input's source, most specific first. */
 export function scalarSource({
   touched,
   published,
-  origin,
-  value,
   linkedBy,
   filed,
 }: {
@@ -132,8 +113,6 @@ export function scalarSource({
   touched: boolean
   /** The published figure it is, when it is one. */
   published?: { label: string; checked: boolean; figure?: string } | null
-  origin?: Origin
-  value: unknown
   /** Filled by a workflow's link. */
   linkedBy?: string | null
   /** The filed cell it is, when it is one. */
@@ -142,7 +121,6 @@ export function scalarSource({
   if (published) return { kind: 'published', ...published }
   if (filed) return { kind: 'filed', ...filed }
   if (linkedBy) return { kind: 'linked', label: linkedBy }
-  if (originHolds(origin, value)) return origin.tool ? { kind: 'linked', label: origin.label, tool: origin.tool } : { kind: 'linked', label: origin.label }
   return touched ? { kind: 'yours' } : { kind: 'default' }
 }
 
@@ -155,11 +133,8 @@ export function columnSource(
   rows: readonly Record<string, unknown>[] | undefined,
   defaults: readonly Record<string, unknown>[],
   key: string,
-  origin?: Origin,
 ): ValueSource {
-  const column = (rs: readonly Record<string, unknown>[]) => rs.map(r => r[key])
   if (!rows) return { kind: 'default' }
-  if (originHolds(origin, column(rows))) return { kind: 'linked', label: origin.label }
   const same = rows.length === defaults.length && rows.every((r, i) => Number(r[key]) === Number(defaults[i][key]) || String(r[key] ?? '') === String(defaults[i][key] ?? ''))
   return same ? { kind: 'default' } : { kind: 'yours' }
 }
@@ -256,9 +231,6 @@ export function readTyped(text: string, unit: NumberUnit): number | null {
   return n === null ? null : fromDisplay(n, unit)
 }
 
-/** A column's values, as the origin a fill records. */
-export const columnValues = (rows: readonly Record<string, unknown>[], key: string) => rows.map(r => r[key])
-
 /**
  * A grid's column numbers, the way a published exhibit numbers them: every
  * column but the first (the origin, which names the row) in the order drawn —
@@ -301,8 +273,8 @@ export function readingLabel(readings: readonly { resource: string; locator?: st
 }
 
 // ---------------------------------------------------------------------------
-// Takes from / Gives to (docs/tool-template-v2.md §3.3): a tool's neighbours,
-// read off every tool's hand-offs (`spec.next`) in both directions.
+// Use in (docs/workflows.md, "A tool's page"): the tools after this one, read
+// off its hand-offs (`spec.next`).
 
 export interface Neighbour {
   /** The tool on the other side. */
@@ -311,105 +283,12 @@ export interface Neighbour {
   handoff: ToolHandoff
 }
 
-let senders: Map<string, Neighbour[]> | null = null
-
-/** The reverse index: for each tool, the tools whose `next` names it. Built once from the registry. */
-export function buildSenders(tools: readonly ToolSpec[]): Map<string, Neighbour[]> {
-  const out = new Map<string, Neighbour[]>()
-  for (const tool of tools) {
-    for (const handoff of tool.next ?? []) {
-      if (!toolById(handoff.tool)) continue
-      const list = out.get(handoff.tool) ?? []
-      list.push({ tool, handoff })
-      out.set(handoff.tool, list)
-    }
-  }
-  return out
-}
-
-/** The tools in front of this one: every tool whose `next` names it. */
-export function takesFrom(toolId: string): Neighbour[] {
-  senders ??= buildSenders(TOOLS)
-  return senders.get(toolId) ?? []
-}
-
 /** The tools after this one: its own `next`, each target a real tool. */
 export function givesTo(spec: ToolSpec): Neighbour[] {
   return (spec.next ?? []).flatMap(handoff => {
     const tool = toolById(handoff.tool)
     return tool ? [{ tool, handoff }] : []
   })
-}
-
-/** One value a hand-off carries: the field it fills on the arriving tool, and the value. */
-export interface Carried {
-  field: ToolField
-  value: unknown
-}
-
-/** What a hand-off would carry from a result, field by field, in the arriving tool's order. */
-export function carried(target: ToolSpec, built: Partial<ToolInput>): Carried[] {
-  return target.fields.flatMap(field => (field.key in built && built[field.key] !== undefined ? [{ field, value: built[field.key] }] : []))
-}
-
-/**
- * The value a sender's hand-off would put in one of this tool's fields, from
- * a run of the sender — its last this session, or null when it hasn't run.
- * A hand-off that doesn't fill the field gives undefined.
- */
-export function handoffValue(neighbour: Neighbour, key: string, input: ToolInput | undefined): number | null | undefined {
-  if (!fills(neighbour, key)) return undefined
-  if (!input) return null
-  try {
-    const result: ToolResult = runTool(neighbour.tool, input)
-    const v = neighbour.handoff.build(result.input, result)[key]
-    return typeof v === 'number' && Number.isFinite(v) ? v : null
-  } catch {
-    return null
-  }
-}
-
-const FILLS = new Map<string, Set<string>>()
-
-/** Whether a hand-off fills a field at all: read once from the sender's example run. */
-export function fills(neighbour: Neighbour, key: string): boolean {
-  const id = `${neighbour.tool.id}>${neighbour.handoff.tool}`
-  if (!FILLS.has(id)) {
-    let keys: string[] = []
-    try {
-      const r = runTool(neighbour.tool, {})
-      keys = Object.keys(neighbour.handoff.build(r.input, r))
-    } catch {
-      keys = []
-    }
-    FILLS.set(id, new Set(keys))
-  }
-  return FILLS.get(id)!.has(key)
-}
-
-/** The query a run's URL carries to name the tool that sent it, so its values arrive linked. */
-export const FROM_PARAM = 'from'
-
-/** The path that opens a hand-off's run on the arriving tool, naming the sender. */
-export function handoffPath(runPath: string, senderSlug: string): string {
-  const hash = runPath.indexOf('#')
-  const path = hash < 0 ? runPath : runPath.slice(0, hash)
-  const rest = hash < 0 ? '' : runPath.slice(hash)
-  return `${path}?${FROM_PARAM}=${encodeURIComponent(senderSlug)}${rest}`
-}
-
-/**
- * The origins a run arriving from another tool records: each value it
- * carried, as linked to the sender, for as long as the field still holds it.
- */
-export function arrivalOrigins(spec: ToolSpec, sender: ToolSpec | undefined, input: unknown): Record<string, Origin> {
-  if (!sender || !input || typeof input !== 'object') return {}
-  const out: Record<string, Origin> = {}
-  for (const f of spec.fields) {
-    const v = (input as Record<string, unknown>)[f.key]
-    if (v !== undefined) out[f.key] = originOf(sender.name, v, sender.id)
-  }
-  return out
 }
 
 // ---------------------------------------------------------------------------

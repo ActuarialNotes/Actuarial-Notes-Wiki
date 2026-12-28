@@ -1453,3 +1453,20 @@ Where it is not: a screen whose filled button is already in view on arrival and 
 (Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
+
+### 13.13 The step list
+
+A workflow and a tool's page (`components/workflow/`, `components/tools/StepCard.tsx`;
+`docs/workflows.md`). A tool alone is drawn without the numbers and the line.
+
+- **The line**: a 30px numbered disc for each step, outlined in the text colour, joined by a 2px
+  line in the line colour. The steps the open one uses are filled discs, and the line between
+  them is the text colour (`WorkflowSteps`).
+- **A closed step**: its name, "Uses …" by name under it, and at the right its result under the
+  result's own label. One button, the whole row.
+- **The open step**: on a phone, an outlined 22px card in its place in the list. From `lg`, beside
+  the list, with its row outlined.
+- **A linked input**: "from **Trend Fit**" under the field. The name opens where it comes from.
+- **Two marks, in words** (`InputMark`): **Default** in a dashed pill, **Missing** in a solid one. A result that rests on either
+  is grey, the one use of grey for a figure. Nothing else is marked.
+- **Still to do**: above the list, every Default and Missing input by name, each opening its step.

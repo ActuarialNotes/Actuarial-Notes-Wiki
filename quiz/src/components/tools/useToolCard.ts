@@ -1,19 +1,17 @@
 // A tool card's state and moves, shared by the two ways a card is drawn: the
-// original `ToolCard` and the template (`ToolTemplate`, docs/actuarial-tools.md
-// §19). Both run the same engine on the same draft, so moving a tool from one
+// full card (`ToolCard`) and a step (`StepCard`, docs/workflows.md). Both run the same engine on the same draft, so moving a tool from one
 // to the other changes how it looks and nothing it computes.
 //
 // The draft leaves out every judgment the reader hasn't touched, so the
 // result's judgments say honestly which were left at their default (R3). The
-// tool page keeps it between visits (`persist`), and a reset can be undone
-// for a few seconds.
+// calculator in a project's workspace keeps it between visits (`persist`), and a
+// reset can be undone for a few seconds.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSettledSound } from '@/hooks/useSettledSound'
 import {
   ToolInputError,
-  toolBySlug,
   assumptionRef,
   bankFigure,
   filedCell,
@@ -49,8 +47,6 @@ import {
   selectionsToFactors,
   selectionsToPicks,
   TRIANGLE_METHODS,
-  TRIANGLE_TOOL,
-  triangleRows,
   type ColumnSource,
   type Pick,
   type Selection,
@@ -59,7 +55,7 @@ import { figureFor } from '@/lib/toolFigures'
 import { lastRun, rememberRun } from '@/lib/toolRuns'
 import { runToolCall, toolResultSheets } from '@/lib/toolExport'
 import { draftFromStore, draftToStore, fieldVisible, initialDraft, type Draft } from '@/lib/toolDraft'
-import { arrivalOrigins, columnValues, givesTo, handoffPath, originHolds, originOf, takesFrom, type Neighbour, type Origin } from '@/lib/toolTemplate'
+import { givesTo, type Neighbour } from '@/lib/toolTemplate'
 import { downloadWorkbook } from '@/lib/xlsx'
 import type { Sourcing } from './SourceSheet'
 import type { ToolMenuItem } from './ToolMenu'
@@ -94,54 +90,21 @@ function writeStore(key: string, value: string | null) {
   }
 }
 
-/** The rows a triangle last brought to a method, kept so the next triangle isn't taken for the reader's own typing. */
-const ARRIVED_STORE = 'actuarial_tool_arrived:'
-
-function arrivedRows(toolId: string): Record<string, unknown>[] | null {
-  try {
-    const rows: unknown = JSON.parse(readStore(`${ARRIVED_STORE}${toolId}`) ?? 'null')
-    return Array.isArray(rows) ? (rows as Record<string, unknown>[]) : null
-  } catch {
-    return null
-  }
-}
-
 /**
  * The draft a tool keeps on this device, for a hand-off to lay one column over.
- * A method's rows are kept only when the reader typed them: the example's, and
- * the rows an earlier triangle brought, are not theirs, and are left out so the
- * hand-off starts again from the triangle or the example.
+ * A method's rows are kept only when the reader typed them: the example's are
+ * not theirs, and are left out so the hand-off starts again from the example.
  */
 function receiverDraft(toolId: string): Partial<ToolInput> | undefined {
   const spec = toolById(toolId)
   const draft = spec ? (draftFromStore(spec, readStore(`${DRAFT_STORE}${toolId}`)) ?? undefined) as Partial<ToolInput> | undefined : undefined
-  if (!spec || !draft || !TRIANGLE_METHODS.includes(toolId) || readerRows(spec, draft.rows, arrivedRows(toolId))) return draft
+  if (!spec || !draft || !TRIANGLE_METHODS.includes(toolId) || readerRows(spec, draft.rows)) return draft
   const rest = { ...draft }
   delete rest.rows
   return rest
 }
 
 const DEVELOPMENT_TOOL = 'reserving.development_to_ultimate'
-
-/**
- * The triangle behind Development to Ultimate's factors, as rows for the
- * method they are being sent to (docs/workflows-redesign.md, Phase 0.1): the
- * session's last run of Age-to-Age Factors, run again through the engine, when
- * the factors' ages are that triangle's. Null when there is none.
- */
-function triangleRowsFor(method: ToolSpec, factors: unknown): ToolInput['rows'] | null {
-  const input = lastRun(TRIANGLE_TOOL)
-  const tool = toolById(TRIANGLE_TOOL)
-  if (!input || !tool || !Array.isArray(factors)) return null
-  try {
-    const result = runTool(tool, input)
-    const ages = (result.values.ages as number[]).map(Number)
-    const same = ages.length === factors.length && factors.every((f, k) => Number((f as { age?: unknown })?.age) === ages[k])
-    return same ? triangleRows(method, result) : null
-  } catch {
-    return null
-  }
-}
 
 /** A tool another value can be taken from, opening in the source sheet. */
 export interface ScalarSourceLink {
@@ -158,15 +121,9 @@ export interface ToolCardOptions {
   persist?: boolean
   /** Keep Age-to-Age Factors' picks on this device, where the page keeps the draft itself (a tool's page as steps). */
   keepPicks?: boolean
-  /**
-   * The slug of the tool that sent this run (the run URL's `?from=`): every
-   * value it carried arrives **linked** to it, not as the reader's own
-   * (docs/tool-template-v2.md §3.3).
-   */
-  sender?: string | null
 }
 
-export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded = false, persist = false, keepPicks = false, sender = null }: ToolCardOptions) {
+export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded = false, persist = false, keepPicks = false }: ToolCardOptions) {
   const navigate = useNavigate()
   const storeKey = `${DRAFT_STORE}${spec.id}`
   const [draft, setDraft] = useState<Draft>(() =>
@@ -212,21 +169,6 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
 
   const lastGood = useRef<ToolResult | null>(null)
   const [sourcing, setSourcing] = useState<Sourcing | null>(null)
-  // What another tool filled, and with what (the template's "linked" tag).
-  const [origins, setOrigins] = useState<Record<string, Origin>>(() =>
-    arrivalOrigins(spec, sender ? toolBySlug(sender) : undefined, initialInput),
-  )
-  /** Drop a link: the value stays, and is the reader's own. */
-  const unlink = (key: string) => setOrigins(o => {
-    const next = { ...o }
-    delete next[key]
-    return next
-  })
-  /** Set a field from another tool's result, remembered as linked to it. */
-  const takeFrom = (key: string, value: number, tool: ToolSpec) => {
-    set(key, value)
-    setOrigins(o => ({ ...o, [key]: originOf(tool.name, value, tool.id) }))
-  }
   // Age-to-Age Factors' selection exhibit (§6.6): the picks, one per interval,
   // each the average it names (`Pick`), so an edit to the triangle keeps them.
   // They are kept with the draft on this device and ride a run link after its
@@ -371,7 +313,6 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
       apply: r => {
         const filled = fillColumn(valueOf(field) as DraftRow[], key, source.take(r, rows))
         set(field.key, filled)
-        setOrigins(o => ({ ...o, [`${field.key}.${key}`]: originOf(tool.name, columnValues(filled, key)) }))
       },
     })
   }
@@ -390,10 +331,7 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
           initial: lastRun(tool.id),
           apply: r => {
             const v = source.take(r)
-            if (v != null && Number.isFinite(v)) {
-              set(f.key, v)
-              setOrigins(o => ({ ...o, [f.key]: originOf(tool.name, v) }))
-            }
+            if (v != null && Number.isFinite(v)) set(f.key, v)
           },
         })
       },
@@ -413,38 +351,16 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     if (picked && next.tool === DEVELOPMENT_TOOL) {
       return selectionsToFactors(result.values.ages as number[], result.values.averages as (number | null)[], selections)
     }
-    return next.build(result.input, result, intoFor(next).into)
+    return next.build(result.input, result, receiverDraft(next.tool))
   }
-  /**
-   * What a hand-off lays its column over. Development to Ultimate holds only
-   * factors, so while they are still the ones Age-to-Age Factors sent, a method
-   * with no rows the reader typed starts from that triangle's origins and
-   * latest values (`seeded`), not from its four example rows.
-   */
-  const intoFor = (next: ToolHandoff): { into: Partial<ToolInput> | undefined; seeded: ToolInput['rows'] | null } => {
-    const into = receiverDraft(next.tool)
-    const method = toolById(next.tool)
-    if (spec.id !== DEVELOPMENT_TOOL || !method || !TRIANGLE_METHODS.includes(next.tool) || into?.rows !== undefined) return { into, seeded: null }
-    const link = origins.factors
-    if (link?.tool !== TRIANGLE_TOOL || !originHolds(link, draft.factors)) return { into, seeded: null }
-    const seeded = triangleRowsFor(method, result?.input.factors)
-    return seeded ? { into: { ...(into ?? {}), rows: seeded }, seeded } : { into, seeded: null }
-  }
-  /** Open the next tool with what this one gives it, naming this one as the sender so the values arrive linked. */
+  /** Open the next tool with what this one gives it, as a run of its own. */
   const sendTo = (n: Neighbour) => {
     const built = buildFor(n.handoff)
     if (!built) return
-    // The rows a triangle brought are remembered as such, so the next triangle replaces them.
-    if (TRIANGLE_METHODS.includes(n.tool.id)) {
-      const { seeded } = intoFor(n.handoff)
-      writeStore(`${ARRIVED_STORE}${n.tool.id}`, seeded ? JSON.stringify(seeded) : null)
-    }
-    navigate(handoffPath(runPath(toolSlug(n.tool), built, n.tool.area), slug))
+    navigate(runPath(toolSlug(n.tool), built, n.tool.area))
   }
-  const neighbours = useMemo(() => (embedded ? { before: [], after: [] } : { before: takesFrom(spec.id), after: givesTo(spec) }), [embedded, spec])
-  // Once a link has been made, Takes from names only the tool it came from.
-  const linkedTool = Object.entries(origins).find(([key, o]) => o.tool && originHolds(o, draft[key]))?.[1].tool ?? null
-  const sends = neighbours.after.flatMap(n => {
+  const after = useMemo(() => (embedded ? [] : givesTo(spec)), [embedded, spec])
+  const sends = after.flatMap(n => {
     if (!result || stale) return []
     return [{
       key: `next-${n.tool.id}`,
@@ -482,8 +398,7 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     spec, slug, draft, set, unset, valueOf, numberOf, touched,
     undo, reset, undoReset,
     outcome, result, stale, figure, dragTo,
-    sourcing, setSourcing, origins, unlink, takeFrom, linkedTool,
-    neighbours, buildFor, sendTo,
+    sourcing, setSourcing, buildFor,
     selecting, selections, setSelections, picked,
     drawnFigure, drawnFiling, shownUnderField, bankValue, filedNumber, fillFrom, sourcesFor,
     menu, sends, download,

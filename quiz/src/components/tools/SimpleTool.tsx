@@ -35,18 +35,16 @@ export function SimpleTool({
   onResult,
   embedded = false,
   persist = false,
-  sender = null,
 }: {
   spec: ToolSpec
   initialInput?: unknown
   onOpenMethod?: () => void
   onResult?: (result: ToolResult | null) => void
   embedded?: boolean
-  /** Fields another workflow step fills: their values wear the primary colour. */
+  /** Keep the reader's inputs on this device between visits. */
   persist?: boolean
-  sender?: string | null
 }) {
-  const m = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist, sender })
+  const m = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist })
   const [more, setMore] = useState(false)
   const choices = m.scalars.filter((f): f is ChoiceField => f.kind === 'choice')
   const sliders = m.scalars.filter((f): f is NumberField => f.kind === 'number')

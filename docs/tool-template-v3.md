@@ -113,6 +113,8 @@ Interest Converter already gives any rate from any rate.
 
 ## 4. Chains
 
+*Taken out 2026-12-28: the strip went with template v4, and `lib/toolChains.ts` with Workflows' Phase 5.*
+
 `lib/toolChains.ts` holds the chains a piece of work runs through, as steps, a step holding the
 tools that are alternatives (`CHAINS`, `chainPlace`). A tool in a chain draws the **chain strip**
 above its answer card (`ChainStrip` in `components/tools/LedgerParts.tsx`): up to two steps back,

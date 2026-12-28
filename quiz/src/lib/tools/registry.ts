@@ -42,6 +42,7 @@ import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
 import { claimTriangle } from './reserving/claimTriangle'
 import { expectedEmergence } from './reserving/expectedEmergence'
+import { frequencySeverity } from './reserving/frequencySeverity'
 import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
@@ -78,6 +79,7 @@ export const TOOLS: ToolSpec[] = [
   bornhuetterFerguson,
   benktander,
   capeCod,
+  frequencySeverity,
   expectedEmergence,
   earnedPremium,
   onLevelFactors,

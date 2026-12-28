@@ -149,6 +149,41 @@ class FriedlandChapter5And15(unittest.TestCase):
         self.assertEqual(exhibit['printed_page'], 364)
 
 
+class FriedlandChapter11(unittest.TestCase):
+    def test_projection_reads_half_year_origins_and_its_totals(self):
+        text = '\n'.join(['(6)', '(7)', '2007-2', '12', '4,627', '0.997', '4,613', '2,764', '12,751',
+                          '2008-1', '6', '4,483', '1.036', '4,644', '3,061', '14,216', 'Total', '5,825', '26,967',
+                          'Column Notes:', '221'])
+        exhibit = tf.friedland_ch11_projection(text)
+        self.assertEqual(exhibit['rows'][1], {'origin': '2008-1', 'age': 6, 'reported_severity': 4483, 'cdf': 1.036,
+                                             'severity': 4644, 'counts': 3061, 'ultimate': 14216})
+        self.assertEqual(exhibit['totals'], {'counts': 5825, 'ultimate': 26967})
+        self.assertEqual(exhibit['printed_page'], 221)
+
+    def test_unpaid_keeps_a_negative_ibnr(self):
+        text = '\n'.join(['(7)', '2007-2', '12,854', '12,648', '12,751', '206', '- 103', '103', 'Total', '222'])
+        self.assertEqual(tf.friedland_ch11_unpaid(text)['rows'][0]['ibnr'], -103)
+
+    def test_a_row_short_of_its_columns_is_refused(self):
+        with self.assertRaises(ValueError):
+            tf.origin_rows(['2007-2', '1', '2', '2008-1', '3', '4', '5', 'Total'], 0, 'Total', 3)
+
+    def test_two_year_exhibit_reads_each_numbered_line_once(self):
+        text = '\n'.join(['Accident Year', '2007', '2008', '(1)', 'Payroll ($00)', '780,000', '740,000',
+                          '(2)', 'Selected Frequency', '0.37%', '0.36%', '(8)', 'Estimated IBNR at 12/31/08', '-1,219,848', '11,508,260',
+                          'Line Notes:', '(1) Based on U.S. workers compensation self-insurance experience.', '(3) = [(1) x (2)].', '239'])
+        exhibit = tf.friedland_ch11_two_years('Chapter 11, Exhibit III, Sheet 10')(text)
+        self.assertEqual(exhibit['origins'], ['2007', '2008'])
+        self.assertEqual(exhibit['rows']['2'], {'label': 'Selected Frequency', 'values': [0.0037, 0.0036]})
+        self.assertEqual(exhibit['rows']['8']['values'], [-1219848, 11508260])
+        self.assertEqual(sorted(exhibit['rows']), ['1', '2', '8'])
+
+    def test_two_year_exhibit_refuses_a_line_with_one_value(self):
+        text = '\n'.join(['Accident Year', '2007', '2008', '(1)', 'Payroll ($00)', '780,000', '(2)', 'Selected Frequency', '0.37%', '0.36%', '239'])
+        with self.assertRaises(ValueError):
+            tf.friedland_ch11_two_years('x')(text)
+
+
 class WernerExhibits(unittest.TestCase):
     def test_rate_changes_keep_the_first_group_without_a_date(self):
         text = '\n'.join(['Cumulative', 'Rate Level', 'Index', 'A', '1.0000', '1.0000', 'B', '04/01/2011', '-5.0%', '0.9500', '0.9500', '(3) = 1.0 + (2)', 'A - 9'])

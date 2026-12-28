@@ -390,6 +390,56 @@ CHECKS.push({
   }],
 })
 
+// Friedland, Chapter 11: ultimate claims as counts times severities. Exhibit I
+// prints its severities in dollars and its claims in $000, and multiplies a
+// severity and a count it carries unrounded, so an ultimate is held to half a
+// claim at the printed severity, half a dollar on every claim, and the printed
+// thousand. Exhibits III and IV print dollars, and their counts are a
+// frequency times an exposure, printed whole: half a claim at the severity.
+const fs7 = F.ch11_exhibit1_sheet7
+const fs8 = F.ch11_exhibit1_sheet8
+const fsRounding = (r: { counts: number; severity: number }) => 0.5 + (0.5 * r.severity + 0.5 * r.counts) / 1000
+CHECKS.push(
+  {
+    tool: 'reserving.frequency_severity',
+    source: friedlandRef(fs7),
+    cases: [{
+      name: 'Column (7), ultimate claims of the auto collision insurer by accident half-year',
+      input: { rows: fs7.rows.map(({ origin, counts, severity }) => ({ origin, counts, severity })) },
+      expect: [
+        ...fs7.rows.map((r, k) => ({ what: `${r.origin} ultimate ($000)`, printed: r.ultimate, tolerance: fsRounding(r), actual: (res: ToolResult) => values(res, 'ultimate')[k] / 1000 })),
+        { what: 'total claim counts', printed: fs7.totals.counts, tolerance: 1e-9, actual: res => Number(res.values.total_counts) },
+        { what: 'total ultimate ($000)', printed: fs7.totals.ultimate, tolerance: fs7.rows.reduce((s, r) => s + fsRounding(r), 0), actual: res => Number(res.values.total_ultimate) / 1000 },
+      ],
+    }],
+  },
+  {
+    tool: 'reserving.frequency_severity',
+    source: friedlandRef(fs8),
+    cases: [{
+      // Sheet 8's reported claims are printed to the thousand too: half a thousand more.
+      name: 'Column (6), the IBNR those ultimates leave over reported claims',
+      input: { rows: fs7.rows.map(({ origin, counts, severity }, k) => ({ origin, counts, severity, reported: fs8.rows[k].reported * 1000 })) },
+      expect: fs8.rows.map((r, k) => ({ what: `${r.origin} IBNR ($000)`, printed: r.ibnr, tolerance: fsRounding(fs7.rows[k]) + 0.5, actual: (res: ToolResult) => values(res, 'ibnr')[k] / 1000 })),
+    }],
+  },
+  ...[F.ch11_exhibit3_sheet10, F.ch11_exhibit4_sheet3].map(exhibit => {
+    const line = (n: number) => (exhibit.rows as Record<string, { values: number[] }>)[String(n)].values
+    return {
+      tool: 'reserving.frequency_severity',
+      source: friedlandRef(exhibit),
+      cases: [{
+        name: 'Lines (5) and (8), projected ultimate claims and estimated IBNR',
+        input: { rows: exhibit.origins.map((origin, k) => ({ origin, counts: line(3)[k], severity: line(4)[k], reported: line(6)[k] })) },
+        expect: exhibit.origins.flatMap((origin, k) => [
+          { what: `${origin} ultimate`, printed: line(5)[k], tolerance: 0.5 * line(4)[k] + DOLLAR, actual: (res: ToolResult) => values(res, 'ultimate')[k] },
+          { what: `${origin} IBNR`, printed: line(8)[k], tolerance: 0.5 * line(4)[k] + DOLLAR, actual: (res: ToolResult) => values(res, 'ibnr')[k] },
+        ]),
+      }],
+    }
+  }),
+)
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.

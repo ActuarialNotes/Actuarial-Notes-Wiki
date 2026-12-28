@@ -413,6 +413,81 @@ def friedland_ch15_monitoring(text: str) -> dict:
     }
 
 
+ORIGIN = re.compile(r'^(19|20)\d\d(-\d)?$')
+
+
+def origin_rows(lines: list[str], start: int, stop: str, width: int) -> dict[str, list[float]]:
+    """Rows led by an accident year or half-year ('2007', '2007-2'), each with `width` numbers, until `stop`."""
+    rows: dict[str, list[float]] = {}
+    i = start
+    while i < len(lines) and lines[i] != stop:
+        if not ORIGIN.match(lines[i]):
+            raise ValueError(f'expected an origin at line {i}, found {lines[i]!r}')
+        rows[lines[i]], i = take_numbers(lines, i + 1, width)
+    return rows
+
+
+def friedland_ch11_projection(text: str) -> dict:
+    """Chapter 11, Exhibit I, Sheet 7: ultimate claims as ultimate severity times ultimate claim counts."""
+    lines = lines_of(text)
+    rows = origin_rows(lines, lines.index('(7)') + 1, 'Total', 6)
+    keys = ['age', 'reported_severity', 'cdf', 'severity', 'counts', 'ultimate']
+    totals, _ = take_numbers(lines, lines.index('Total') + 1, 2)
+    return {
+        'locator': 'Chapter 11, Exhibit I, Sheet 7',
+        'printed_page': printed_page(lines),
+        'units': 'severities in $, ultimate claims in $000',
+        'rows': [{'origin': o, **dict(zip(keys, v))} for o, v in rows.items()],
+        'totals': dict(zip(['counts', 'ultimate'], totals)),
+    }
+
+
+def friedland_ch11_unpaid(text: str) -> dict:
+    """Chapter 11, Exhibit I, Sheet 8: the IBNR and unpaid claims the projection leaves."""
+    lines = lines_of(text)
+    rows = origin_rows(lines, lines.index('(7)') + 1, 'Total', 6)
+    keys = ['reported', 'paid', 'ultimate', 'case', 'ibnr', 'unpaid']
+    return {
+        'locator': 'Chapter 11, Exhibit I, Sheet 8',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'rows': [{'origin': o, **dict(zip(keys, v))} for o, v in rows.items()],
+    }
+
+
+def numbered_lines(lines: list[str]) -> dict[str, dict]:
+    """Lines printed as '(3)', a label, then one value for each column, keyed by number."""
+    rows: dict[str, dict] = {}
+    for i, line in enumerate(lines[:-2]):
+        m = re.match(r'^\((\d+)\)$', line)
+        if not m or parse_number(lines[i + 1]) is not None or re.match(r'^\(\d+\)$', lines[i + 1]):
+            continue
+        values = []
+        j = i + 2
+        while j < len(lines) and parse_number(lines[j]) is not None:
+            values.append(parse_number(lines[j]))
+            j += 1
+        if values and m.group(1) not in rows:
+            rows[m.group(1)] = {'label': lines[i + 1], 'values': values}
+    return rows
+
+
+def friedland_ch11_two_years(locator: str):
+    """Chapter 11, Exhibits III and IV: frequency times exposure, then severity, for the two latest years."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        at = lines.index('Accident Year')
+        origins = [lines[at + 1], lines[at + 2]]
+        if not all(YEAR.match(o) for o in origins):
+            raise ValueError(f'expected two accident years after "Accident Year", found {origins}')
+        rows = numbered_lines(lines)
+        for n, r in rows.items():
+            if len(r['values']) != len(origins):
+                raise ValueError(f'line ({n}): expected {len(origins)} values, read {len(r["values"])}')
+        return {'locator': locator, 'printed_page': printed_page(lines), 'units': '$', 'origins': origins, 'rows': rows}
+    return parse
+
+
 def werner_page(lines: list[str]) -> str:
     """A chapter page prints its number under the running head; an appendix exhibit ends with its own ('A - 7')."""
     if lines[0].startswith('Chapter'):
@@ -709,6 +784,10 @@ FRIEDLAND_EXHIBITS = {
     'ch5_table_11': (65, friedland_ch5(['Table 11 – Reported Claim Development Triangle'])),
     'ch5_table_12': (66, friedland_ch5(['Table 12 – Reported Claim Count Development Triangle'])),
     'ch15_exhibit4_sheet3': (370, friedland_ch15_monitoring),
+    'ch11_exhibit1_sheet7': (227, friedland_ch11_projection),
+    'ch11_exhibit1_sheet8': (228, friedland_ch11_unpaid),
+    'ch11_exhibit3_sheet10': (245, friedland_ch11_two_years('Chapter 11, Exhibit III, Sheet 10')),
+    'ch11_exhibit4_sheet3': (248, friedland_ch11_two_years('Chapter 11, Exhibit IV, Sheet 3')),
 }
 
 

@@ -568,6 +568,31 @@ describe('Expected Emergence', () => {
   })
 })
 
+describe('Frequency-Severity', () => {
+  it('multiplies each origin\'s counts by its severity, and takes reported claims off for the IBNR', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 200, severity: 5000, reported: 700000 }, { origin: '2024', counts: 150, severity: 6000, reported: 300000 }] })
+    expect(r.values.ultimate).toEqual([1000000, 900000])
+    expect(r.values.ibnr).toEqual([300000, 600000])
+    expect(r.values.total_ultimate).toBe(1900000)
+    expect(r.values.total_ibnr).toBe(900000)
+    expect(r.tiles.map(t => t.label)).toEqual(['Ultimate', 'IBNR'])
+  })
+
+  it('leaves the IBNR untotalled while an origin has no reported claims', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 200, severity: 5000, reported: 700000 }, { origin: '2024', counts: 150, severity: 6000 }] })
+    expect(r.tiles).toHaveLength(1)
+    expect(r.values.ibnr).toEqual([300000, null])
+    expect(r.values.total_ibnr).toBeNull()
+    expect(r.warnings).toEqual(['1 origin has no reported claims, so the IBNR is not totalled.'])
+  })
+
+  it('says when an ultimate is below what is already reported', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 100, severity: 5000, reported: 520000 }] })
+    expect(r.values.total_ibnr).toBe(-20000)
+    expect(r.warnings[0]).toMatch(/20,000\.00 below its reported claims/)
+  })
+})
+
 describe('Reconcile', () => {
   it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
     const r = run('general.reconcile')

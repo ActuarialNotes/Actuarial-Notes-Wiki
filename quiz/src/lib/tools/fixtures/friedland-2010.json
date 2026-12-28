@@ -3749,6 +3749,356 @@
         "difference": 72
       },
       "pdf_page": 370
+    },
+    "ch11_exhibit1_sheet7": {
+      "locator": "Chapter 11, Exhibit I, Sheet 7",
+      "printed_page": 221,
+      "units": "severities in $, ultimate claims in $000",
+      "rows": [
+        {
+          "origin": "2003-2",
+          "age": 60,
+          "reported_severity": 4510,
+          "cdf": 1.0,
+          "severity": 4510,
+          "counts": 3292,
+          "ultimate": 14847
+        },
+        {
+          "origin": "2004-1",
+          "age": 54,
+          "reported_severity": 4507,
+          "cdf": 1.0,
+          "severity": 4507,
+          "counts": 3243,
+          "ultimate": 14617
+        },
+        {
+          "origin": "2004-2",
+          "age": 48,
+          "reported_severity": 4632,
+          "cdf": 1.0,
+          "severity": 4632,
+          "counts": 2699,
+          "ultimate": 12502
+        },
+        {
+          "origin": "2005-1",
+          "age": 42,
+          "reported_severity": 4295,
+          "cdf": 1.0,
+          "severity": 4295,
+          "counts": 2757,
+          "ultimate": 11841
+        },
+        {
+          "origin": "2005-2",
+          "age": 36,
+          "reported_severity": 4465,
+          "cdf": 1.0,
+          "severity": 4465,
+          "counts": 2635,
+          "ultimate": 11766
+        },
+        {
+          "origin": "2006-1",
+          "age": 30,
+          "reported_severity": 4356,
+          "cdf": 1.0,
+          "severity": 4356,
+          "counts": 2699,
+          "ultimate": 11756
+        },
+        {
+          "origin": "2006-2",
+          "age": 24,
+          "reported_severity": 4759,
+          "cdf": 0.999,
+          "severity": 4754,
+          "counts": 2665,
+          "ultimate": 12670
+        },
+        {
+          "origin": "2007-1",
+          "age": 18,
+          "reported_severity": 4544,
+          "cdf": 0.998,
+          "severity": 4535,
+          "counts": 2524,
+          "ultimate": 11446
+        },
+        {
+          "origin": "2007-2",
+          "age": 12,
+          "reported_severity": 4627,
+          "cdf": 0.997,
+          "severity": 4613,
+          "counts": 2764,
+          "ultimate": 12751
+        },
+        {
+          "origin": "2008-1",
+          "age": 6,
+          "reported_severity": 4483,
+          "cdf": 1.036,
+          "severity": 4644,
+          "counts": 3061,
+          "ultimate": 14216
+        }
+      ],
+      "totals": {
+        "counts": 28339,
+        "ultimate": 128413
+      },
+      "pdf_page": 227
+    },
+    "ch11_exhibit1_sheet8": {
+      "locator": "Chapter 11, Exhibit I, Sheet 8",
+      "printed_page": 222,
+      "units": "$000",
+      "rows": [
+        {
+          "origin": "2003-2",
+          "reported": 14847,
+          "paid": 14846,
+          "ultimate": 14847,
+          "case": 1,
+          "ibnr": 0,
+          "unpaid": 1
+        },
+        {
+          "origin": "2004-1",
+          "reported": 14617,
+          "paid": 14614,
+          "ultimate": 14617,
+          "case": 3,
+          "ibnr": 0,
+          "unpaid": 3
+        },
+        {
+          "origin": "2004-2",
+          "reported": 12502,
+          "paid": 12502,
+          "ultimate": 12502,
+          "case": 0,
+          "ibnr": 0,
+          "unpaid": 0
+        },
+        {
+          "origin": "2005-1",
+          "reported": 11841,
+          "paid": 11840,
+          "ultimate": 11841,
+          "case": 1,
+          "ibnr": 0,
+          "unpaid": 1
+        },
+        {
+          "origin": "2005-2",
+          "reported": 11770,
+          "paid": 11765,
+          "ultimate": 11766,
+          "case": 5,
+          "ibnr": -4,
+          "unpaid": 0
+        },
+        {
+          "origin": "2006-1",
+          "reported": 11760,
+          "paid": 11755,
+          "ultimate": 11756,
+          "case": 6,
+          "ibnr": -4,
+          "unpaid": 1
+        },
+        {
+          "origin": "2006-2",
+          "reported": 12697,
+          "paid": 12679,
+          "ultimate": 12670,
+          "case": 18,
+          "ibnr": -27,
+          "unpaid": -9
+        },
+        {
+          "origin": "2007-1",
+          "reported": 11492,
+          "paid": 11406,
+          "ultimate": 11446,
+          "case": 86,
+          "ibnr": -46,
+          "unpaid": 40
+        },
+        {
+          "origin": "2007-2",
+          "reported": 12854,
+          "paid": 12648,
+          "ultimate": 12751,
+          "case": 206,
+          "ibnr": -103,
+          "unpaid": 103
+        },
+        {
+          "origin": "2008-1",
+          "reported": 14071,
+          "paid": 11833,
+          "ultimate": 14216,
+          "case": 2239,
+          "ibnr": 144,
+          "unpaid": 2383
+        }
+      ],
+      "pdf_page": 228
+    },
+    "ch11_exhibit3_sheet10": {
+      "locator": "Chapter 11, Exhibit III, Sheet 10",
+      "printed_page": 239,
+      "units": "$",
+      "origins": [
+        "2007",
+        "2008"
+      ],
+      "rows": {
+        "1": {
+          "label": "Payroll ($00)",
+          "values": [
+            780000,
+            740000
+          ]
+        },
+        "2": {
+          "label": "Selected Frequency",
+          "values": [
+            0.0037,
+            0.0036
+          ]
+        },
+        "3": {
+          "label": "Projected Ultimate Claim Counts",
+          "values": [
+            2907,
+            2664
+          ]
+        },
+        "4": {
+          "label": "Selected Severity",
+          "values": [
+            6605,
+            7100
+          ]
+        },
+        "5": {
+          "label": "Projected Ultimate Claims",
+          "values": [
+            19200735,
+            18914400
+          ]
+        },
+        "6": {
+          "label": "Reported Claims at 12/31/08",
+          "values": [
+            14400000,
+            10300000
+          ]
+        },
+        "7": {
+          "label": "Case Outstanding at 12/31/08",
+          "values": [
+            5357000,
+            6130000
+          ]
+        },
+        "8": {
+          "label": "Estimated IBNR at 12/31/08",
+          "values": [
+            4800735,
+            8614400
+          ]
+        },
+        "9": {
+          "label": "Unpaid Claim Estimate at 12/31/08",
+          "values": [
+            10157735,
+            14744400
+          ]
+        }
+      },
+      "pdf_page": 245
+    },
+    "ch11_exhibit4_sheet3": {
+      "locator": "Chapter 11, Exhibit IV, Sheet 3",
+      "printed_page": 242,
+      "units": "$",
+      "origins": [
+        "2007",
+        "2008"
+      ],
+      "rows": {
+        "1": {
+          "label": "Earned Premium ($000)",
+          "values": [
+            62438,
+            47797
+          ]
+        },
+        "2": {
+          "label": "Selected Frequency",
+          "values": [
+            0.0192,
+            0.0236
+          ]
+        },
+        "3": {
+          "label": "Projected Ultimate Claim Counts",
+          "values": [
+            1199,
+            1128
+          ]
+        },
+        "4": {
+          "label": "Selected Severity",
+          "values": [
+            25448,
+            26720
+          ]
+        },
+        "5": {
+          "label": "Projected Ultimate Claims",
+          "values": [
+            30512152,
+            30140260
+          ]
+        },
+        "6": {
+          "label": "Reported Claims at 12/31/08",
+          "values": [
+            31732000,
+            18632000
+          ]
+        },
+        "7": {
+          "label": "Case Outstanding at 12/31/08",
+          "values": [
+            19867000,
+            15223000
+          ]
+        },
+        "8": {
+          "label": "Estimated IBNR at 12/31/08",
+          "values": [
+            -1219848,
+            11508260
+          ]
+        },
+        "9": {
+          "label": "Unpaid Claim Estimate at 12/31/08",
+          "values": [
+            18647152,
+            26731260
+          ]
+        }
+      },
+      "pdf_page": 248
     }
   }
 }

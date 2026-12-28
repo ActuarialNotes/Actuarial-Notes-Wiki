@@ -367,6 +367,18 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // Each origin's ultimate, with what is reported so far as the outline inside it.
+  'reserving.frequency_severity': r => {
+    const rows = rowsOf(r.input)
+    return {
+      kind: 'bars',
+      labels: rows.map(row => String(row.origin)),
+      stacks: [{ name: 'Ultimate', values: r.values.ultimate as number[], role: 'result' }],
+      outline: rows.every(row => row.reported != null) ? { name: 'Reported', values: rows.map(row => num(row.reported)) } : undefined,
+      unit: 'money',
+    }
+  },
+
   // What was expected to emerge, with what did as the outline around it.
   'reserving.expected_emergence': r => {
     const actual = r.values.actual as (number | null)[]

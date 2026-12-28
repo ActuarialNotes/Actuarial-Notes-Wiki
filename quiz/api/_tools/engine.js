@@ -5876,8 +5876,104 @@ var expectedEmergence = {
   }
 };
 
-// src/lib/tools/general/reconcile.ts
+// src/lib/tools/reserving/frequencySeverity.ts
 var COLUMNS2 = [
+  ORIGIN_COLUMN,
+  { key: "counts", label: "Ultimate counts", kind: "number", unit: "count", judgment: true },
+  { key: "severity", label: "Ultimate severity", kind: "number", unit: "money", judgment: true },
+  { key: "reported", label: "Reported claims", kind: "number", unit: "money", optional: true }
+];
+var frequencySeverity = {
+  id: "reserving.frequency_severity",
+  version: "1.0.0",
+  name: "Frequency-Severity",
+  area: "reserving",
+  answers: "What's the ultimate from claim counts and severities?",
+  aka: ["FS", "freq-sev", "counts and averages", "average claim", "severity method"],
+  fields: [
+    {
+      kind: "table",
+      key: "rows",
+      label: "Origins",
+      minRows: 1,
+      maxRows: 100,
+      description: "Each origin with its selected ultimate number of claims and ultimate severity (the average claim, in the same currency as the reported claims), and optionally its reported claims to date, which give the IBNR.",
+      columns: COLUMNS2,
+      default: [
+        { origin: "2021", counts: 410, severity: 5200, reported: 21e5 },
+        { origin: "2022", counts: 395, severity: 5500, reported: 195e4 },
+        { origin: "2023", counts: 420, severity: 5800, reported: 14e5 }
+      ]
+    }
+  ],
+  notation: () => "U = N \xB7 S",
+  view: "table",
+  grid: "rows",
+  compute: (input) => {
+    const warnings = [];
+    const rows = input.rows.map((r) => {
+      const counts = Number(r.counts);
+      const severity = Number(r.severity);
+      if (counts < 0) warnings.push(`Origin ${r.origin} has a negative number of claims.`);
+      if (severity < 0) warnings.push(`Origin ${r.origin} has a negative severity.`);
+      const ultimate2 = counts * severity;
+      const ibnr = r.reported == null ? null : ultimate2 - Number(r.reported);
+      if (ibnr !== null && ibnr < 0) warnings.push(`Origin ${r.origin}: the ultimate is ${formatValue(-ibnr, "money")} below its reported claims, so its IBNR is negative.`);
+      return Object.assign({}, r, { ultimate: ultimate2, ibnr });
+    });
+    const sum = (xs) => xs.reduce((s, v) => s + v, 0);
+    const ultimate = rows.map((r) => r.ultimate);
+    const totalUltimate = sum(ultimate);
+    const complete = rows.every((r) => r.ibnr !== null);
+    const totalIbnr = complete ? sum(rows.map((r) => r.ibnr)) : null;
+    const blank = rows.filter((r) => r.ibnr === null).length;
+    if (blank && blank < rows.length) warnings.push(`${blank} ${blank === 1 ? "origin has" : "origins have"} no reported claims, so the IBNR is not totalled.`);
+    return {
+      tiles: [
+        { symbol: "U", label: "Ultimate", value: totalUltimate, unit: "money" },
+        ...totalIbnr === null ? [] : [{ symbol: "IBNR", label: "IBNR", value: totalIbnr, unit: "money" }]
+      ],
+      table: {
+        columns: [
+          ...COLUMNS2.map((c) => ({ ...c, optional: void 0 })),
+          { key: "ultimate", label: "Ultimate", kind: "number", unit: "money", computed: true, formula: "{counts} \xD7 {severity}" },
+          { key: "ibnr", label: "IBNR", kind: "number", unit: "money", computed: true, formula: "{ultimate} \u2212 {reported}" }
+        ],
+        rows,
+        footer: {
+          origin: "Total",
+          counts: sum(rows.map((r) => Number(r.counts))),
+          severity: null,
+          reported: complete ? sum(rows.map((r) => Number(r.reported))) : null,
+          ultimate: totalUltimate,
+          ibnr: totalIbnr
+        }
+      },
+      trace: rows.map((r) => ({
+        label: `Ultimate, ${r.origin}`,
+        formula: `${formatValue(Number(r.counts), "count")} \xD7 ${formatValue(Number(r.severity), "money")}`,
+        result: r.ultimate,
+        unit: "money"
+      })),
+      warnings,
+      values: {
+        ultimate,
+        ibnr: rows.map((r) => r.ibnr),
+        total_ultimate: totalUltimate,
+        total_ibnr: totalIbnr,
+        total_counts: sum(rows.map((r) => Number(r.counts)))
+      },
+      summary: totalIbnr === null ? `Ultimate claims of ${formatValue(totalUltimate, "money")} over ${rows.length} ${rows.length === 1 ? "origin" : "origins"}, from counts times severities.` : `Ultimate claims of ${formatValue(totalUltimate, "money")} from counts times severities, leaving IBNR of ${formatValue(totalIbnr, "money")}.`
+    };
+  },
+  method: {
+    concepts: ["Frequency-Severity Method", "IBNR"],
+    readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 11" }]
+  }
+};
+
+// src/lib/tools/general/reconcile.ts
+var COLUMNS3 = [
   { key: "item", label: "Item", kind: "text" },
   { key: "figure", label: "Your figure", kind: "number", unit: "money" },
   { key: "control", label: "Control", kind: "number", unit: "money" },
@@ -5912,7 +6008,7 @@ var reconcile = {
       minRows: 1,
       maxRows: 500,
       description: "Each figure with the control it should tie to (the ledger, the source system, the last review), and optionally the part of the difference already explained, signed as figure less control.",
-      columns: COLUMNS2,
+      columns: COLUMNS3,
       default: [
         { item: "Policies in the file", figure: 12285, control: 12400, known: -40 },
         { item: "Paid claims", figure: 1820, control: 1820, known: null }
@@ -5943,7 +6039,7 @@ var reconcile = {
       ],
       table: {
         columns: [
-          ...COLUMNS2.map((c) => ({ ...c, optional: void 0 })),
+          ...COLUMNS3.map((c) => ({ ...c, optional: void 0 })),
           { key: "difference", label: "Difference", kind: "number", unit: "money", computed: true, formula: "{figure} \u2212 {control}" },
           { key: "unexplained", label: "Unexplained", kind: "number", unit: "money", computed: true, formula: "{difference} \u2212 {known}" },
           { key: "share", label: "% of control", kind: "number", unit: "percent", computed: true }
@@ -6119,6 +6215,7 @@ var TOOLS = [
   bornhuetterFerguson,
   benktander,
   capeCod,
+  frequencySeverity,
   expectedEmergence,
   earnedPremium,
   onLevelFactors,
@@ -10474,6 +10571,356 @@ var friedland_2010_default = {
         difference: 72
       },
       pdf_page: 370
+    },
+    ch11_exhibit1_sheet7: {
+      locator: "Chapter 11, Exhibit I, Sheet 7",
+      printed_page: 221,
+      units: "severities in $, ultimate claims in $000",
+      rows: [
+        {
+          origin: "2003-2",
+          age: 60,
+          reported_severity: 4510,
+          cdf: 1,
+          severity: 4510,
+          counts: 3292,
+          ultimate: 14847
+        },
+        {
+          origin: "2004-1",
+          age: 54,
+          reported_severity: 4507,
+          cdf: 1,
+          severity: 4507,
+          counts: 3243,
+          ultimate: 14617
+        },
+        {
+          origin: "2004-2",
+          age: 48,
+          reported_severity: 4632,
+          cdf: 1,
+          severity: 4632,
+          counts: 2699,
+          ultimate: 12502
+        },
+        {
+          origin: "2005-1",
+          age: 42,
+          reported_severity: 4295,
+          cdf: 1,
+          severity: 4295,
+          counts: 2757,
+          ultimate: 11841
+        },
+        {
+          origin: "2005-2",
+          age: 36,
+          reported_severity: 4465,
+          cdf: 1,
+          severity: 4465,
+          counts: 2635,
+          ultimate: 11766
+        },
+        {
+          origin: "2006-1",
+          age: 30,
+          reported_severity: 4356,
+          cdf: 1,
+          severity: 4356,
+          counts: 2699,
+          ultimate: 11756
+        },
+        {
+          origin: "2006-2",
+          age: 24,
+          reported_severity: 4759,
+          cdf: 0.999,
+          severity: 4754,
+          counts: 2665,
+          ultimate: 12670
+        },
+        {
+          origin: "2007-1",
+          age: 18,
+          reported_severity: 4544,
+          cdf: 0.998,
+          severity: 4535,
+          counts: 2524,
+          ultimate: 11446
+        },
+        {
+          origin: "2007-2",
+          age: 12,
+          reported_severity: 4627,
+          cdf: 0.997,
+          severity: 4613,
+          counts: 2764,
+          ultimate: 12751
+        },
+        {
+          origin: "2008-1",
+          age: 6,
+          reported_severity: 4483,
+          cdf: 1.036,
+          severity: 4644,
+          counts: 3061,
+          ultimate: 14216
+        }
+      ],
+      totals: {
+        counts: 28339,
+        ultimate: 128413
+      },
+      pdf_page: 227
+    },
+    ch11_exhibit1_sheet8: {
+      locator: "Chapter 11, Exhibit I, Sheet 8",
+      printed_page: 222,
+      units: "$000",
+      rows: [
+        {
+          origin: "2003-2",
+          reported: 14847,
+          paid: 14846,
+          ultimate: 14847,
+          case: 1,
+          ibnr: 0,
+          unpaid: 1
+        },
+        {
+          origin: "2004-1",
+          reported: 14617,
+          paid: 14614,
+          ultimate: 14617,
+          case: 3,
+          ibnr: 0,
+          unpaid: 3
+        },
+        {
+          origin: "2004-2",
+          reported: 12502,
+          paid: 12502,
+          ultimate: 12502,
+          case: 0,
+          ibnr: 0,
+          unpaid: 0
+        },
+        {
+          origin: "2005-1",
+          reported: 11841,
+          paid: 11840,
+          ultimate: 11841,
+          case: 1,
+          ibnr: 0,
+          unpaid: 1
+        },
+        {
+          origin: "2005-2",
+          reported: 11770,
+          paid: 11765,
+          ultimate: 11766,
+          case: 5,
+          ibnr: -4,
+          unpaid: 0
+        },
+        {
+          origin: "2006-1",
+          reported: 11760,
+          paid: 11755,
+          ultimate: 11756,
+          case: 6,
+          ibnr: -4,
+          unpaid: 1
+        },
+        {
+          origin: "2006-2",
+          reported: 12697,
+          paid: 12679,
+          ultimate: 12670,
+          case: 18,
+          ibnr: -27,
+          unpaid: -9
+        },
+        {
+          origin: "2007-1",
+          reported: 11492,
+          paid: 11406,
+          ultimate: 11446,
+          case: 86,
+          ibnr: -46,
+          unpaid: 40
+        },
+        {
+          origin: "2007-2",
+          reported: 12854,
+          paid: 12648,
+          ultimate: 12751,
+          case: 206,
+          ibnr: -103,
+          unpaid: 103
+        },
+        {
+          origin: "2008-1",
+          reported: 14071,
+          paid: 11833,
+          ultimate: 14216,
+          case: 2239,
+          ibnr: 144,
+          unpaid: 2383
+        }
+      ],
+      pdf_page: 228
+    },
+    ch11_exhibit3_sheet10: {
+      locator: "Chapter 11, Exhibit III, Sheet 10",
+      printed_page: 239,
+      units: "$",
+      origins: [
+        "2007",
+        "2008"
+      ],
+      rows: {
+        "1": {
+          label: "Payroll ($00)",
+          values: [
+            78e4,
+            74e4
+          ]
+        },
+        "2": {
+          label: "Selected Frequency",
+          values: [
+            37e-4,
+            36e-4
+          ]
+        },
+        "3": {
+          label: "Projected Ultimate Claim Counts",
+          values: [
+            2907,
+            2664
+          ]
+        },
+        "4": {
+          label: "Selected Severity",
+          values: [
+            6605,
+            7100
+          ]
+        },
+        "5": {
+          label: "Projected Ultimate Claims",
+          values: [
+            19200735,
+            18914400
+          ]
+        },
+        "6": {
+          label: "Reported Claims at 12/31/08",
+          values: [
+            144e5,
+            103e5
+          ]
+        },
+        "7": {
+          label: "Case Outstanding at 12/31/08",
+          values: [
+            5357e3,
+            613e4
+          ]
+        },
+        "8": {
+          label: "Estimated IBNR at 12/31/08",
+          values: [
+            4800735,
+            8614400
+          ]
+        },
+        "9": {
+          label: "Unpaid Claim Estimate at 12/31/08",
+          values: [
+            10157735,
+            14744400
+          ]
+        }
+      },
+      pdf_page: 245
+    },
+    ch11_exhibit4_sheet3: {
+      locator: "Chapter 11, Exhibit IV, Sheet 3",
+      printed_page: 242,
+      units: "$",
+      origins: [
+        "2007",
+        "2008"
+      ],
+      rows: {
+        "1": {
+          label: "Earned Premium ($000)",
+          values: [
+            62438,
+            47797
+          ]
+        },
+        "2": {
+          label: "Selected Frequency",
+          values: [
+            0.0192,
+            0.0236
+          ]
+        },
+        "3": {
+          label: "Projected Ultimate Claim Counts",
+          values: [
+            1199,
+            1128
+          ]
+        },
+        "4": {
+          label: "Selected Severity",
+          values: [
+            25448,
+            26720
+          ]
+        },
+        "5": {
+          label: "Projected Ultimate Claims",
+          values: [
+            30512152,
+            30140260
+          ]
+        },
+        "6": {
+          label: "Reported Claims at 12/31/08",
+          values: [
+            31732e3,
+            18632e3
+          ]
+        },
+        "7": {
+          label: "Case Outstanding at 12/31/08",
+          values: [
+            19867e3,
+            15223e3
+          ]
+        },
+        "8": {
+          label: "Estimated IBNR at 12/31/08",
+          values: [
+            -1219848,
+            11508260
+          ]
+        },
+        "9": {
+          label: "Unpaid Claim Estimate at 12/31/08",
+          values: [
+            18647152,
+            26731260
+          ]
+        }
+      },
+      pdf_page: 248
     }
   }
 };
@@ -12763,6 +13210,49 @@ CHECKS.push({
     ]
   }]
 });
+var fs7 = F.ch11_exhibit1_sheet7;
+var fs8 = F.ch11_exhibit1_sheet8;
+var fsRounding = (r) => 0.5 + (0.5 * r.severity + 0.5 * r.counts) / 1e3;
+CHECKS.push(
+  {
+    tool: "reserving.frequency_severity",
+    source: friedlandRef(fs7),
+    cases: [{
+      name: "Column (7), ultimate claims of the auto collision insurer by accident half-year",
+      input: { rows: fs7.rows.map(({ origin, counts, severity }) => ({ origin, counts, severity })) },
+      expect: [
+        ...fs7.rows.map((r, k) => ({ what: `${r.origin} ultimate ($000)`, printed: r.ultimate, tolerance: fsRounding(r), actual: (res) => values(res, "ultimate")[k] / 1e3 })),
+        { what: "total claim counts", printed: fs7.totals.counts, tolerance: 1e-9, actual: (res) => Number(res.values.total_counts) },
+        { what: "total ultimate ($000)", printed: fs7.totals.ultimate, tolerance: fs7.rows.reduce((s, r) => s + fsRounding(r), 0), actual: (res) => Number(res.values.total_ultimate) / 1e3 }
+      ]
+    }]
+  },
+  {
+    tool: "reserving.frequency_severity",
+    source: friedlandRef(fs8),
+    cases: [{
+      // Sheet 8's reported claims are printed to the thousand too: half a thousand more.
+      name: "Column (6), the IBNR those ultimates leave over reported claims",
+      input: { rows: fs7.rows.map(({ origin, counts, severity }, k) => ({ origin, counts, severity, reported: fs8.rows[k].reported * 1e3 })) },
+      expect: fs8.rows.map((r, k) => ({ what: `${r.origin} IBNR ($000)`, printed: r.ibnr, tolerance: fsRounding(fs7.rows[k]) + 0.5, actual: (res) => values(res, "ibnr")[k] / 1e3 }))
+    }]
+  },
+  ...[F.ch11_exhibit3_sheet10, F.ch11_exhibit4_sheet3].map((exhibit) => {
+    const line2 = (n) => exhibit.rows[String(n)].values;
+    return {
+      tool: "reserving.frequency_severity",
+      source: friedlandRef(exhibit),
+      cases: [{
+        name: "Lines (5) and (8), projected ultimate claims and estimated IBNR",
+        input: { rows: exhibit.origins.map((origin, k) => ({ origin, counts: line2(3)[k], severity: line2(4)[k], reported: line2(6)[k] })) },
+        expect: exhibit.origins.flatMap((origin, k) => [
+          { what: `${origin} ultimate`, printed: line2(5)[k], tolerance: 0.5 * line2(4)[k] + DOLLAR, actual: (res) => values(res, "ultimate")[k] },
+          { what: `${origin} IBNR`, printed: line2(8)[k], tolerance: 0.5 * line2(4)[k] + DOLLAR, actual: (res) => values(res, "ibnr")[k] }
+        ])
+      }]
+    };
+  })
+);
 CHECKS.push(
   ...[
     { exhibit: W.a7_lr_indication, loss: 11, fixed: 12, variable: 13, profit: 14, plr: 15, change: 16 },

@@ -1,0 +1,30 @@
+---
+id: "fm-cq-038"
+exam: "Financial Mathematics"
+topic: "Nominal Interest Rate"
+learning_objective: "Time Value of Money"
+difficulty: easy
+type: multiple-choice
+bloom: understand
+wiki_link:
+  - Concepts/Nominal+Interest+Rate
+answer: "B"
+points: 1
+---
+
+A nominal rate convertible monthly and an annual effective rate produce the same growth. Which of the two is the larger number?
+
+- A) The nominal rate, as it is the sum of twelve monthly rates
+- B) The effective rate, as monthly interest itself earns interest
+- C) Neither, as two equivalent rates are the same number
+- D) The nominal rate, but only when it is above 12% a year
+
+## Explanation
+
+For the same growth, a nominal rate convertible more than once a year is lower than the effective rate. Interest credited within the year earns interest before the year ends, and the effective rate includes it.
+
+**Why not the others**
+
+- **A** has the right description and the wrong conclusion. Adding twelve monthly rates leaves out the interest earned on interest.
+- **C** confuses equivalent with equal. Equivalent rates give the same accumulated value and are quoted as different figures.
+- **D** invents a threshold. The relationship holds at any positive rate.

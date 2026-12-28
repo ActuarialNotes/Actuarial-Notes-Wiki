@@ -87,6 +87,7 @@ One thing, one name. Use these exactly.
 | Starting a quiz from a concept or an objective | **Practice this** (a concept, with "152 questions" beside it on its page); **Practice General Probability** (an objective, by its name) | Start Quiz, Quiz this, Practice now |
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
+| The three questions at the end of a concept's page | **Comprehension Check**; its buttons **Start the check**, **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -219,6 +220,12 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-28 · Concept page and reader, the Comprehension Check · *Not yet reviewed.* The name is
+  the maintainer's ("Comprehension Check", a "read checkmark"). The card: "Answer 3 short questions
+  on this page to mark it read.", **Start the check**. An answer: "Correct", or "Incorrect. The
+  answer is C.", then **Next** (**Finish** on the last). A missed question coming back: "Try this
+  one again". Done: **Read**, "You got all 3 questions on this page right.", **Take it again**.
+  → Pressing an option answers it; there is no Check button, since nothing here is graded for a level.
 - 2026-12-28 · A tool's page, Phase 4 of the Workflows redesign · *Seen by the maintainer in a demo:*
   "Good - but I would round to 2 decimals by default (if not a whole number)." A tool alone says
   "Every number here is still the tool’s default." under its answer ("Annual trend is still the tool’s

@@ -70,7 +70,8 @@ These come from the specs, not from a choice between designs:
   *Gives to* read off `spec.next`; and a published figure that matches the answer as a
   comparison line under the bar. For MCT Ratio that line is the bank's **"OSFI supervisory
   target 150%"**, open to level 2 with the guideline's §1.2.1 as its source and no *Use* button.
-- **No league tables** (plan rule 7). Neither tool lists or sorts insurers by a figure.
+- **No ranking in these two tools.** Neither lists or sorts insurers by a figure. Plan rule 7 has
+  allowed ranking by the numbers since 2026-12-28, so a later tool may.
 
 ---
 

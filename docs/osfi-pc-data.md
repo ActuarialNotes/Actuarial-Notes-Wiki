@@ -180,9 +180,12 @@ They're the vault's existing rules, applied to filed data. None of them is new.
 6. **Attribution.** The licence's statement, *"Contains information licensed under the Open
    Government Licence – Canada"*, goes on the dataset's page, in every card's ⋯ menu, and in every
    connector result that carries a figure. Nothing says or implies OSFI endorses the app.
-7. **No league tables.** Ranking named insurers ("weakest capital in Canada") is a judgment about
-   real companies on as-filed, often interim, data. Tools compare a company with a peer set **the
-   reader picks**. Nothing ranks the market on its own (D-OSFI-3).
+7. **Rank by the number, not by opinion** (the maintainer, 2026-12-28; it was *No league tables*).
+   Named insurers may be ranked, across the whole market too, by a filed figure or a ratio worked
+   out from filed figures (rule 4). Every ranking names its measure, its quarter and which companies
+   are in it, and says when a figure isn't like for like (a merger, a filer that left). It describes
+   the number, never the company: "lowest MCT ratio", not "weakest insurer". A tool's default pick
+   stays neutral: the first insurer by name, with no ranking.
 
 ---
 
@@ -436,7 +439,7 @@ they're nearly free once P&C works; the tools when the exams are ready.
 |---|---|---|
 | D-OSFI-1 | ~~Licence~~ | **Settled** by the portal: Open Government Licence – Canada, with its attribution statement (§2 rule 6). The archive's figures are the same filings, published by the same office. Whether the archive itself was under the same terms is worth a line on its page |
 | D-OSFI-2 | **Hosting.** Current IFRS 17 periods in the build; history in a public Supabase Storage bucket | As stated |
-| D-OSFI-3 | **Naming and comparing real insurers.** May a tool's output name a company beside its peers? | Yes, but only for a peer set the reader picks. No market-wide ranking anywhere |
+| D-OSFI-3 | **Naming and comparing real insurers.** May a tool's output name a company beside its peers? | **Settled 2026-12-28:** yes, and rankings by filed or calculated figures are allowed, market-wide too (§2 rule 7) |
 | D-OSFI-4 | **How far back the product goes.** The IFRS 17 periods only, or the IFRS 4 history too (§4.3)? | IFRS 17 first. History is phase 4, starting with the long series and the development exhibits |
 | D-OSFI-5 | **Cowork coverage.** Which filers become Cowork entities | The ten largest groups by filed total assets, plus any the vault already cites |
 | D-OSFI-6 | **Filled tables in Cowork.** Accept the §6 rule change (figures allowed from a hashed extract only)? | Yes. It is the rule's intent |

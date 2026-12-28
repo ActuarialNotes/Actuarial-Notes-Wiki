@@ -5,13 +5,14 @@ Publisher: "ICLEI Canada"
 Year: "2022"
 date: "2022"
 Type: "Report"
+Topics: "Climate change"
 Available from: "[icleicanada.org](https://icleicanada.org/wp-content/uploads/2022/11/CODN-Case-Study-Hamilton.pdf)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:06ac5d7b7940c2a7099592cfd31701305b8e5263136691be2dd9c77e27cdb5c2
+  content_hash: sha256:219eb8fc5806660e97c30e81f391ca8cf7c67c2feaca5382938f220f4cf9a9f5
   sources: []
   open_findings: 0
   open_critical: 0

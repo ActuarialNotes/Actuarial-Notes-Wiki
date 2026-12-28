@@ -6,12 +6,13 @@ Year: "2019"
 date: "2019"
 Type: "Report"
 Code: "CP312-111-25"
+Topics: "Artificial intelligence"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:11259d397b0359894aa41f9aac996000eca29bd10497b67e45af3f3f2a7f13bf
+  content_hash: sha256:183d39534e34b92acef8e0883a9e629e653aef22524d3db4ef5159a1d0e88a32
   sources: []
   open_findings: 0
   open_critical: 0

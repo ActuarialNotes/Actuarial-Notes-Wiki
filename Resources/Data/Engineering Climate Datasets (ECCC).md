@@ -5,13 +5,14 @@ Publisher: "Environment and Climate Change Canada"
 Year: "2026"
 date: "2026"
 Type: "Dataset"
+Topics: "Climate change"
 Available from: "[climate.weather.gc.ca](https://climate.weather.gc.ca/prods_servs/engineering_e.html)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:16a49f5686345b0c751a75ff851c64fb2002462f3c62cfa99af07f849ffa8ab3
+  content_hash: sha256:73c71c3513cf92a0ab512a7100caf3a2fb68c5c207870095b1c0016d3a2ea973
   sources: []
   open_findings: 0
   open_critical: 0

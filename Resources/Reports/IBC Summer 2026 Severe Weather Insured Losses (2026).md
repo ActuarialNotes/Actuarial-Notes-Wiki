@@ -5,13 +5,14 @@ Publisher: "Insurance Bureau of Canada"
 Year: "2026"
 date: "2026"
 Type: "Report"
+Topics: "Climate change"
 Available from: "[ibc.ca](https://www.ibc.ca/news-insights/news/fires-floods-and-storms-three-point-seven-billion-in-insured-damage-makes-summer-2026-third-worst-on-record)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d9071290f8b3743a2a9f53adb5602c358f8ec271972a4435ad342bce278e2902
+  content_hash: sha256:30adcc4c23e94459cb639528b34c3910a874d3e204a7d2e012836dece9fcc1b2
   sources: []
   open_findings: 0
   open_critical: 0

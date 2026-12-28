@@ -16,6 +16,7 @@ import { examPillLabel } from './src/lib/resourceExams'
 import { syllabusEditions } from './src/data/syllabusVintages'
 import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
+import { parseResourceTopics } from './src/lib/resourceTopics'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
 import { parseKeystrokes, type ExampleKeys } from './src/lib/calculator/keySequence'
 import { parseQuestionKeys } from './src/lib/calculator/questionKeys'
@@ -84,6 +85,7 @@ interface WikiIndexItem {
   title?: string
   edition?: string
   publisher?: string
+  topics?: string[]
   coverImage?: string
   pdf?: boolean
 }
@@ -155,6 +157,7 @@ async function collectWikiContent(): Promise<WikiBundleData> {
       title: attrs['Title'] ? String(attrs['Title']) : undefined,
       edition: attrs['Edition'] ? String(attrs['Edition']) : undefined,
       publisher: attrs['Publisher'] ? String(attrs['Publisher']) : undefined,
+      topics: parseResourceTopics(attrs['Topics']).length > 0 ? parseResourceTopics(attrs['Topics']) : undefined,
       coverImage: extractCoverImageUrl(text),
       pdf: resourcePdfUrl(attrs['Available from']) ? true : undefined,
     })

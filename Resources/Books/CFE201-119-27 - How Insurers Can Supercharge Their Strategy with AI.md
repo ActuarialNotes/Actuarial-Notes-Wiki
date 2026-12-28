@@ -6,12 +6,13 @@ Year: "2025"
 date: "2025"
 Type: "Paper"
 Code: "CFE201-119-27"
+Topics: "Artificial intelligence"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:3d7ef9dbb12018e1869941f1206b0e0eb229dbb380254e06a19466f8e22e7e26
+  content_hash: sha256:023ed1107098517c97d218ac31c4c61e5ee2926f0727b6c3611c3c1f2618b551
   sources: []
   open_findings: 0
   open_critical: 0

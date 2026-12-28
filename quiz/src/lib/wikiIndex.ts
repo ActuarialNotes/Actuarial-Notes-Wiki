@@ -10,6 +10,12 @@ import { buildResourceExamMap, examsForResource } from '@/lib/resourceExams'
 import { examDisplayName } from '@/lib/wikiRoutes'
 import { resourcePdfUrl } from '@/lib/examPdf'
 import { isSyllabusPage } from './wikiParser'
+import { parseResourceTopics } from './resourceTopics'
+
+function topicsOrNone(value: unknown): string[] | undefined {
+  const topics = parseResourceTopics(value)
+  return topics.length > 0 ? topics : undefined
+}
 
 export type WikiIndexCategory = 'exam' | 'concept' | 'document'
 
@@ -30,12 +36,14 @@ export interface WikiIndexItem {
   coverImage?: string   // the cover's URL — the app's own /Media/… copy
   edition?: string
   publisher?: string
+  // The emerging risks the page is filed under (`lib/resourceTopics.ts`). Documents only.
+  topics?: string[]
   // The page's `Available from` is a PDF the app's reader opens — the card's
   // PDF mark (`components/wiki/ResourceCard.tsx`). Documents only.
   pdf?: boolean
 }
 
-const CACHE_KEY = 'actuarial_wiki_index_v6'
+const CACHE_KEY = 'actuarial_wiki_index_v7'
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000
 
 interface CacheEntry {
@@ -192,6 +200,7 @@ export async function buildWikiIndex(): Promise<WikiIndexItem[]> {
         title: fmData['Title'] || undefined,
         edition: fmData['Edition'] || undefined,
         publisher: fmData['Publisher'] || undefined,
+        topics: topicsOrNone(fmData['Topics']),
         coverImage,
         pdf: resourcePdfUrl(fmData['Available from']) ? true : undefined,
       }

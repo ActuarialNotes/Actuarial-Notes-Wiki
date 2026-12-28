@@ -6,12 +6,13 @@ Year: "2020"
 date: "2020"
 Type: "Paper"
 Code: "CFE101-110-25"
+Topics: "Climate change"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:9494b03c63e439066cf4f2d437e47b971c3cae728fc9be986bffd53f45842865
+  content_hash: sha256:827b6b04f6b004ec6a0597287ef4c9777b8a11066bef4ffa74ae369249f553ad
   sources: []
   open_findings: 0
   open_critical: 0

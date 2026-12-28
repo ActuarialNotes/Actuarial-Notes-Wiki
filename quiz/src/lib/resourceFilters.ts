@@ -1,9 +1,10 @@
 import type { WikiIndexItem } from './wikiIndex'
 import { compareExamLabels } from './resourceExams'
 import { searchBy } from './appSearch'
+import { RESOURCE_TOPICS } from './resourceTopics'
 
-// The filters on the Study Guides tab's **Resources** page — Exam, Publisher
-// and Year — as one definition: what each matches, the options each offers
+// The filters on the Study Guides tab's **Resources** page — Exam, Publisher,
+// Year and Topic — as one definition: what each matches, the options each offers
 // over the shelf (with the count choosing it would leave, the other filters
 // applied), and how a choice rides the URL. `pages/wiki/WikiResources.tsx`
 // draws them with the question lists' `MultiSelectDropdown`.
@@ -12,17 +13,18 @@ import { searchBy } from './appSearch'
 // facets are AND'd together, the rule `lib/questionFilters.ts` keeps for a
 // list of questions. Every value is read off the wiki index — the exams a
 // resource is a syllabus reading for (`lib/resourceExams.ts`) and its page's
-// own `Publisher` and `Year` — so a resource whose page names no publisher is
-// under none, rather than filed under a guess.
+// own `Publisher`, `Year` and `Topics` (`lib/resourceTopics.ts`) — so a resource
+// whose page names no publisher is under none, rather than filed under a guess.
 
-export type ResourceFacet = 'exam' | 'publisher' | 'year'
+export type ResourceFacet = 'exam' | 'publisher' | 'year' | 'topic'
 
-export const RESOURCE_FACETS: readonly ResourceFacet[] = ['exam', 'publisher', 'year']
+export const RESOURCE_FACETS: readonly ResourceFacet[] = ['exam', 'publisher', 'year', 'topic']
 
 export const RESOURCE_FACET_LABEL: Record<ResourceFacet, string> = {
   exam: 'Exam',
   publisher: 'Publisher',
   year: 'Year',
+  topic: 'Topic',
 }
 
 /**
@@ -30,7 +32,7 @@ export const RESOURCE_FACET_LABEL: Record<ResourceFacet, string> = {
  * Resources shelf hands its documents in the same shape (`coworkFacetItem` in
  * `lib/coworkSources.ts`), so the two shelves filter by one rule.
  */
-export type ResourceFacetItem = Pick<WikiIndexItem, 'exams' | 'publisher' | 'year'>
+export type ResourceFacetItem = Pick<WikiIndexItem, 'exams' | 'publisher' | 'year' | 'topics'>
 
 export type ResourceFacetSelection = Readonly<Record<ResourceFacet, ReadonlySet<string>>>
 
@@ -42,7 +44,7 @@ export interface ResourceFacetOption {
 }
 
 export function emptyResourceFacets(): ResourceFacetSelection {
-  return { exam: new Set(), publisher: new Set(), year: new Set() }
+  return { exam: new Set(), publisher: new Set(), year: new Set(), topic: new Set() }
 }
 
 /** The selection with `value` flipped in or out of `facet`. */
@@ -72,6 +74,8 @@ export function resourceFacetValues(item: ResourceFacetItem, facet: ResourceFace
     }
     case 'year':
       return item.year ? [String(item.year)] : []
+    case 'topic':
+      return item.topics ?? []
   }
 }
 
@@ -92,7 +96,8 @@ export function filterResources<T extends ResourceFacetItem>(items: readonly T[]
 /**
  * What a facet's dropdown offers: every value the shelf holds once the *other*
  * facets are applied, each with the resources choosing it would leave. Exams
- * in ladder order, publishers by name, years newest first. A value already
+ * in ladder order, publishers by name, years newest first, topics in the
+ * list's order. A value already
  * chosen stays listed (at a count of 0) even when the other facets have left
  * nothing under it, so it can still be unticked.
  */
@@ -119,6 +124,9 @@ export function resourceFacetOptions(
     case 'year':
       values.sort((a, b) => Number(b) - Number(a) || b.localeCompare(a))
       break
+    case 'topic':
+      values.sort((a, b) => RESOURCE_TOPICS.indexOf(a) - RESOURCE_TOPICS.indexOf(b))
+      break
   }
   return values.map(value => ({ value, label: value, count: counts.get(value) ?? 0 }))
 }
@@ -130,7 +138,7 @@ export function resourceFacetOptions(
  */
 export function resourceFacetsFromParams(params: URLSearchParams): ResourceFacetSelection {
   const read = (facet: ResourceFacet) => new Set(params.getAll(facet).map(v => v.trim()).filter(Boolean))
-  return { exam: read('exam'), publisher: read('publisher'), year: read('year') }
+  return { exam: read('exam'), publisher: read('publisher'), year: read('year'), topic: read('topic') }
 }
 
 /** `params` with the facets replaced by `selection`, everything else kept. */
@@ -160,7 +168,9 @@ export interface ShelfExams {
 /**
  * Which exams the Resources shelf shows (docs/redesign-spec.md §6): the ones
  * its address names, every exam when it says `all`, else the exam in focus
- * (`focusLabel`, the exam page's name: "Exam P-1"), else every exam.
+ * (`focusLabel`, the exam page's name: "Exam P-1"), else every exam. A shelf
+ * filtered by topic is handed no exam in focus: a topic's sources are mostly on
+ * no syllabus, so narrowing to one exam would empty it.
  */
 export function shelfExams(selected: ReadonlySet<string>, focusLabel: string | null): ShelfExams {
   if (selected.has(ALL_EXAMS)) return { exams: new Set(), all: true, fromFocus: false }

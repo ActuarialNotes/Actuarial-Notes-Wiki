@@ -5,13 +5,14 @@ Publisher: "ClimateData.ca"
 Year: "2025"
 date: "2025"
 Type: "Guide"
+Topics: "Climate change"
 Available from: "[climatedata.ca](https://climatedata.ca/resource/idf-data-and-climate-change/)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:c6b63ead5d05cea8a5b80171dbebe4b8ae20320c52146298d1850f54ece8037d
+  content_hash: sha256:d6295f075468a3e8966af1c754c2aa24bd7dfe9028edcd5f4b4d983d24f0ef08
   sources: []
   open_findings: 0
   open_critical: 0

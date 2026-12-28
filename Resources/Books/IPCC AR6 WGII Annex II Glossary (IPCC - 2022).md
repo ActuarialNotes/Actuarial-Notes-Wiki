@@ -5,13 +5,14 @@ Publisher: "Cambridge University Press"
 Year: "2022"
 date: "2022"
 Type: "Glossary"
+Topics: "Climate change"
 Available from: "[ipcc.ch](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Annex-II.pdf)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7900b36d8a8815377250748dee08568c9fed46dbf4951c44f6748109cdb3014d
+  content_hash: sha256:c4ee0bbe4aab9138eb1323d5bebf19dfa7382419ee9c4e8da1365c51823df188
   sources: []
   open_findings: 0
   open_critical: 0

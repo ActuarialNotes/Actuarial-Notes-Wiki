@@ -52,6 +52,7 @@ const EMPTY_TITLE: Record<ResourceFacet, string> = {
   exam: 'None of these resources is a syllabus reading',
   publisher: 'None of these resources names its publisher',
   year: 'None of these resources names its year',
+  topic: 'None of these resources is filed under a topic',
 }
 
 /**
@@ -205,7 +206,7 @@ export default function WikiResources() {
   // The address, as written: what a filter change is merged into.
   const urlSelection = useMemo(() => resourceFacetsFromParams(searchParams), [searchParams])
   const focusLabel = active?.fileName ? examDisplayName(active.fileName) : null
-  const shelf = useMemo(() => shelfExams(urlSelection.exam, focusLabel), [urlSelection.exam, focusLabel])
+  const shelf = useMemo(() => shelfExams(urlSelection.exam, urlSelection.topic.size > 0 ? null : focusLabel), [urlSelection.exam, urlSelection.topic, focusLabel])
   // The shelf, as shown: the address's filters, on the exams the shelf is showing.
   const selection = useMemo(() => ({ ...urlSelection, exam: shelf.exams }), [urlSelection, shelf.exams])
   const chosenExam = shelf.exams.size > 0 ? [...shelf.exams][0] : null

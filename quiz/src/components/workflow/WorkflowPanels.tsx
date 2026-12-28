@@ -25,6 +25,7 @@ import {
 import {
   columnKind,
   mappableFields,
+  mappingSentences,
   pasteCells,
   readCsvFile,
   triangleShaped,
@@ -62,12 +63,15 @@ export function TableTargets({ workflow, step, onTable }: { workflow: Workflow; 
       <p className={fieldLabel}>Choose what it fills</p>
       <ul className="space-y-1">
         {targets.map(s => {
-          const filled = Object.keys(tableMap(s, step.id)).length
+          const table = stepTable(step)
+          const uses = table ? mappingSentences(table, stepTool(s)!, tableMap(s, step.id)) : []
           return (
             <li key={s.id}>
               <button type="button" onClick={() => onTable(s.id)} className={listRow} data-testid="workflow-table-target">
-                <span className="min-w-0 flex-1 truncate">{stepName(s)}</span>
-                {filled > 0 && <span className="shrink-0 text-[13px] text-foreground">{filled} {filled === 1 ? 'input' : 'inputs'}</span>}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{stepName(s)}</span>
+                  {uses.map(u => <span key={u} className="block text-[13px] text-foreground [overflow-wrap:anywhere]">{u}</span>)}
+                </span>
               </button>
             </li>
           )

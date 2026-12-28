@@ -822,7 +822,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
   `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
 
-- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day; Phase 0, the wrong-answer fixes, built 2026-12-26; Phase 1, the steps-and-links model, Phase 2, the numbered list, and Phase 3, connecting an input, 2026-12-27; Phase 4, a tool's page as a list of steps, 2026-12-28, with Q1 to Q3 answered yes; Phase 5 not built).**
+- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day; Phase 0, the wrong-answer fixes, built 2026-12-26; Phase 1, the steps-and-links model, Phase 2, the numbered list, and Phase 3, connecting an input, 2026-12-27; Phase 4, a tool's page as a list of steps, 2026-12-28, with Q1 to Q3 answered yes; Phase 5, the brief for Claude and the clean-up, 2026-12-28; every phase built, Formula and picking a number held).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line
   with only one kind moving numbers, two templates whose lines carry nothing, and results that
   rest on the tools' default numbers looking finished. Decided with the maintainer: a workflow
@@ -1638,7 +1638,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
-| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active. Phases 0 to 4 built; Phase 5 not | 2026-12-28 |
+| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Built, every phase. Formula and picking a number held | 2026-12-28 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |

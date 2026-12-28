@@ -63,17 +63,15 @@ paths:
   at three inputs or fewer, a source tag on every input, the edit sheet with the app's own keypad
   (`ValueSheet.tsx`), and grids numbered as an exhibit (`TableColumn.formula`). **Template v2**
   (`docs/tool-template-v2.md`, built) is the pass on top: one swatch per quantity
-  (`QUANTITY_STEPS` in `lib/toolFigures.ts`), a breadcrumb, *Takes from* / *Gives to* read off
-  `spec.next` both ways (`takesFrom` / `givesTo` in `lib/toolTemplate.ts`; a hand-off's URL carries
-  `?from=<sender>` and its values arrive linked), one "from" chip (`SourceTag.tsx`), and published
+  (`QUANTITY_STEPS` in `lib/toolFigures.ts`), a breadcrumb, *Use in* read off
+  `spec.next` (`givesTo` in `lib/toolTemplate.ts`), one "from" chip (`SourceTag.tsx`), and published
   figures and links explained in place (`FigureNote.tsx`). Its §8.1 is the simplified card every tool
   now draws: a row's slider opens in place (open at three inputs or fewer), the number alone opens the
   keypad sheet, and several tools able to supply one value are offered on that row as alternatives.
   **Template v3, the Ledger** (`docs/tool-template-v3.md`) is the pass after a full phone review
   (`docs/tools-ux-review.md`): every number row one line at any count, choices first, a chip only for
   a value that isn't the default, a Data Source's inputs above its answer, grids that count their
-  off-screen columns, a **Solve for** strip for a spec naming `solveFor` (Bond Price), the chain strip
-  (`lib/toolChains.ts`) and the catalogue's recent tools (`lib/toolRecent.ts`, drawn on
+  off-screen columns, a **Solve for** strip for a spec naming `solveFor` (Bond Price) and the catalogue's recent tools (`lib/toolRecent.ts`, drawn on
   Apply's Tools card since the redesign's Phase I, which also made the answer card an outline
   and the catalogue the Tools screen).
   **Clips** (§20, 2026-12-19) is the clipping tool: Ctrl/⌘ Shift X, the profile menu's Clip or the

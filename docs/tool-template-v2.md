@@ -245,7 +245,8 @@ added). Where the build differs from the text above, this section is the record.
   `?from=<slug>` (`handoffPath`); the arriving tool records an `Origin` for each carried field
   (`arrivalOrigins`) and adds the sender to the breadcrumb, whose step goes Back when the page
   left was the sender. `takesFrom` is the reverse index (`buildSenders`), in registry order, so
-  Trend Factor reads "Price Index + 2 more". *Gives to* replaced the template's "Send to …" rows
+  Trend Factor reads "Price Index + 2 more". (All of it but `givesTo` was taken out on 2026-12-28:
+  a tool's page is a list of steps, `docs/workflows.md`.) *Gives to* replaced the template's "Send to …" rows
   at the foot of the card; the ⋯ menu keeps them (D-TT2's default).
 - **The from chip** (`SourceTag.tsx`): one bordered shape for all four origins; published reads
   `▤ AIRB, Alberta` (`publishedLabel`). `ownChip` / `sharedDefaultLabel`: "All ● Default", or

@@ -51,7 +51,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `csvInput` — cells moved, never computed on); a source whose document publishes a table
   (`SourceResource.table` — FSRA's loss trend benchmarks) brings it as the step's data, figures
   blank until the reader reads them off the document, and maps the same way (`stepTable`). **The app calls no model and holds no key**:
-  *Run in Claude* copies the workflow as a brief for the MCP connector (`lib/workflowBrief.ts`) — an
+  *Run in Claude* copies the workflow as a brief for the MCP connector (`lib/workflowBrief.ts`), which gives each step's input whole and names what is still the tool's own — an
   earlier in-browser deploy on the reader's own API key was removed as a security risk. All of
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
@@ -62,12 +62,12 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   *workflow* may reach an account without Workflows, and only one with it sees **Save as a workflow**.
 
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, revised 2026-12-26; Phases 0 to 4 built, 5 not; start at its §0): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; every phase built by 2026-12-28): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Formula is held) and the three questions answered on 2026-12-28 (§2.1). Until a phase lands,
-  `docs/workflows.md` is still what the code does. Read both before touching Workflows.
+  words to use, the new `Workflow` shape, the phases (Formula is held) and the three questions answered on 2026-12-28 (§2.1). `docs/workflows.md` is
+  what the code does. Read both before touching Workflows.
 
 - `docs/cowork.md` — **Workflows and Data Sources** (what was Cowork, the second mode): who sees
   what (`lib/workflowsAccess.ts`), the addresses (`lib/dataSources.ts` — `/data-sources`, the catalogue

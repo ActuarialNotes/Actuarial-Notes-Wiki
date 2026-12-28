@@ -15,7 +15,16 @@ export interface SymbolNote {
   symbols: string[]
   /** What it is, in the page's words: markdown, inline math kept, links reduced to their words. */
   text: string
+  /** How it was read off the page. */
+  via: SymbolSource
 }
+
+/**
+ * How a row was read. `bullet`, `stated` and `lead-in` are sentences the page
+ * wrote about the symbol; `named` and `counted` are the words beside it in a
+ * sentence about something else, the readings `rowProblem` exists to hold.
+ */
+export type SymbolSource = 'bullet' | 'stated' | 'lead-in' | 'counted' | 'named' | 'standard'
 
 // ── LaTeX as tokens ───────────────────────────────────────────────────────────
 
@@ -103,6 +112,7 @@ interface Definition {
   tex: string
   text: string
   tokens: string[]
+  via: SymbolSource
 }
 
 const MATH_RE = /(?<![\\$])\$(?!\$)((?:\\\$|[^$])+?)\$/g
@@ -147,6 +157,30 @@ function named(source: string): { tex: string; equated: boolean } {
   return { tex: tex.trim(), equated: false }
 }
 
+/** A verb where a row should open on a noun: the cut fell inside a clause. */
+const VERB_RE = /^(?:finds|gives|produces|shows|makes|takes|uses|pays|has|have|is|are|equals|means|splits|turns|sets|applies|leaves|holds|adds|moves|becomes|follows|depends) (?:the|an?|two|three|its|their|each|every|all|on|to|x)\b/i
+const DANGLING_RE = / (?:is|are|the|an?|of|and|or|with|then|that|which|whose|satisfies|than|if|when|where|so|but|because|true|usual|following)$/i
+const PRONOUN_RE = /^(?:it|they|them|this|these|those|he|she|we|here|there)\b/i
+/** A word that could stand beside any symbol at all. */
+const EMPTY_RE = /^(?:the |an? )?(?:terms?|values?|factors?|amounts?|numbers?|functions?|variables?|parameters?|quantit(?:y|ies)|symbols?|results?|cases?|sums?|products?|constants?)$/i
+
+/**
+ * What is wrong with a row's words, or null. A row is a noun phrase that says
+ * what one symbol is, so half a sentence, a phrase that leans on the sentence
+ * before it, or a word true of anything is a misread. Nothing with a problem
+ * is shown, and `formulaSymbolsVault.test.ts` holds every row of the vault to it.
+ */
+export function rowProblem(text: string): string | null {
+  const words = text.replace(/\\\$/g, '').replace(/\$[^$]*\$/g, 'x')
+  if (words.includes('$')) return 'half a formula'
+  if (/\[\[|\]\]|[\uE000\uE001]|\*\*/.test(text)) return 'markup left in'
+  if (VERB_RE.test(words)) return 'opens on a verb'
+  if (PRONOUN_RE.test(words)) return 'leans on another sentence'
+  if (DANGLING_RE.test(words)) return 'stops mid-sentence'
+  if (EMPTY_RE.test(words)) return 'true of any symbol'
+  return null
+}
+
 /** Only an operation, or a number: `n - 1` and `0.05` are not symbols to explain. */
 function isSymbol(tokens: readonly string[]): boolean {
   if (tokens.length === 0 || tokens.length > 24) return false
@@ -155,11 +189,11 @@ function isSymbol(tokens: readonly string[]): boolean {
 
 const bare = (x: string) => x.toLowerCase().replace(/^(?:the|an?|its) /, '').trim()
 
-function definition(tex: string, text: string): Definition[] {
+function definition(tex: string, text: string, via: SymbolSource): Definition[] {
   const tokens = texTokens(tex)
   // "The indicated rate" says nothing about \text{Indicated Rate}.
   if (tokens.length === 1 && tokens[0] === `"${bare(text)}"`) return []
-  return isSymbol(tokens) && text ? [{ tex, text, tokens }] : []
+  return isSymbol(tokens) && text && !rowProblem(text) ? [{ tex, text, tokens, via }] : []
 }
 
 /** A predicate that says something about a symbol without saying what it is. */
@@ -181,19 +215,19 @@ function fromBullet(source: string): Definition[] {
     // provision": one definition for each symbol.
     return text
       .split(/(?:, and|,| and|;) (?=\uE000\d+\uE001 (?:is )?(?:the|an?) )/)
-      .flatMap((part, i) => fromClause(i === 0 ? part : part.replace(/^(\uE000\d+\uE001) (?:is )?/, '$1 is '), math))
+      .flatMap((part, i) => fromClause(i === 0 ? part : part.replace(/^(\uE000\d+\uE001) (?:is )?/, '$1 is '), math, 'bullet'))
   }
   // "[[Frequency]] is the number of claims per exposure": a formula in words
   // names its terms with \text{…}.
   const out: Definition[] = []
   for (const clause of text.split(/, and |; /)) {
     const m = /^(?:the )?([a-z][a-z\- ]{1,50}?) (?:is|are) (.+)$/i.exec(clause)
-    if (m && /^(?:the|an?|its|each|how|what)\b/i.test(m[2]!)) out.push(...definition(`\\text{${m[1]}}`, phrase(release(m[2]!, math))))
+    if (m && /^(?:the|an?|its|each|how|what)\b/i.test(m[2]!)) out.push(...definition(`\\text{${m[1]}}`, phrase(release(m[2]!, math)), 'bullet'))
   }
   return out
 }
 
-function fromClause(text: string, math: readonly string[]): Definition[] {
+function fromClause(text: string, math: readonly string[], via: SymbolSource): Definition[] {
   const subject = SUBJECT_RE.exec(text)
   if (!subject || REMARK_RE.test(subject[3]!)) return []
   const ids = [...subject[1]!.matchAll(HELD_RE)].map(m => Number(m[1]))
@@ -203,7 +237,7 @@ function fromClause(text: string, math: readonly string[]): Definition[] {
   // More than the symbol's name in front of the verb: the sentence itself says
   // it best ("$v = \frac{1}{1+i}$ is the discount factor").
   const words = lone ? phrase(release(subject[3]!, math)) : release(text, math)
-  return ids.flatMap(id => definition(named(math[id]!).tex, words))
+  return ids.flatMap(id => definition(named(math[id]!).tex, words, via))
 }
 
 /** Words that end the noun phrase in front of a symbol. */
@@ -213,6 +247,22 @@ const QUANTITY_RE = /\b(?:amount|rate|value|price|probability|number|count|time|
 const TAIL_RE = /^ per [a-z]+(?: [a-z]+)?(?=$|[,.;:()]| (?:and|is|are|has|have|with|at|for|when|if|that|which|to|in|on)\b| \uE000)/
 /** "$n$ coupon periods left": a letter in front of things counted. */
 const COUNTED_RE = /^ ((?:[a-z-]+ ){0,2}?(?:periods|years|months|days|trials|claims|payments|observations|policies|risks|units|exposures|parameters|successes|failures|deposits|coupons|groups|classes|lives|events|outcomes|objects|items|steps|vehicles|insureds)(?: left| remaining)?)(?=$|[,.;:()]| )/
+
+/** Opens a clause: what comes next is its subject. */
+const CLAUSE_RE = /(?:^|[.;:(]\s*|\b(?:where|if|when|let|here|while|then|since|because|suppose|so)\s+|(?<!\uE001 )\band\s+)$/i
+/** "The sample standard deviation" in front of $S$: a name and nothing else, so $S$ is still the subject. */
+const TITLE_RE = /(?:^|[.;:(]\s*|\b(?:where|and|if|when|here|while|then|since|because|so)\s+)(?:the|an?) (?:[a-z][a-z'’-]* ){1,5}$/i
+const NOT_A_NAME_RE = /\b(?:of|at|in|on|for|with|over|from|to|by|per|under|between|than|is|are|has|have|that|which|whose|given|above|below|after|before|and|or)\b/i
+
+/** Whether the symbol that follows `before` is what the sentence is about. */
+function isSubject(before: string): boolean {
+  if (CLAUSE_RE.test(before)) return true
+  // "With $C = F$, $g$ is the coupon rate": one phrase, then the clause.
+  const sentence = before.slice(before.search(/[^.;:]*$/))
+  if (/, $/.test(before) && sentence.split(', ').length === 2) return true
+  const title = TITLE_RE.exec(before)?.[0].replace(/^.*?\b(?=(?:the|an?) )/i, '')
+  return title !== undefined && !NOT_A_NAME_RE.test(title.replace(/^(?:the|an?) /i, ''))
+}
 
 /**
  * "a bond with face amount $F$, coupon rate $r$ per coupon period": the noun
@@ -224,9 +274,13 @@ function fromProse(source: string): Definition[] {
   const { text, math } = holdMath(source)
   const out: Definition[] = []
   // "where $X$ is the loss and …": the sentence says it outright.
-  for (const m of text.matchAll(/(\uE000\d+\uE001) (?:is|be|denotes|represents) ((?:the|an?) [^.;:]+)/g)) {
-    const words = m[2]!.split(/, (?:and|so|which|integer\S*|monoton\S*|where|but)\b| and (?=\uE000| the )/)[0]!
-    if (words.split(' ').length > 1) out.push(...fromClause(`${m[1]} is ${words}`, math))
+  for (const m of text.matchAll(/(\uE000(\d+)\uE001) (?:is|be|denotes|represents) ((?:the|an?) [^.;:]+)/g)) {
+    // "$k = 1$ is a single-factor model" is a case, and "the excess ratio at a
+    // limit $L$ is the expected loss …" is about the ratio.
+    if (named(math[Number(m[2])]!).equated || !isSubject(text.slice(0, m.index))) continue
+    // Up to the comma where the next clause starts; "the true, unknown parameter" is one phrase.
+    const words = m[3]!.split(/, (?!(?!the |with |then |and |so |which |where |including |such |used |as )[a-z-]+ [a-z-]+$)| and (?=\uE000| the | their | its )/)[0]!
+    if (words.split(' ').length > 1) out.push(...fromClause(`${m[1]} is ${words}`, math, 'stated'))
   }
   for (const m of text.matchAll(HELD_RE)) {
     const { tex, equated } = named(math[Number(m[1])]!)
@@ -240,7 +294,7 @@ function fromProse(source: string): Definition[] {
     const letter = tokens.length === 1 && /^[A-Za-z]$/.test(tokens[0]!)
     const counted = letter ? COUNTED_RE.exec(after) : null
     if (counted && /(?:^|[\s,(])(?:and|with|for|after|of|in|the|over|by|has|are|than|,)? ?$/i.test(before) && !/^(?:.* )?(?:has|have|had|is|are|more|other|does|of|to|in|at|and|or|the)\b/.test(counted[1]!)) {
-      out.push(...definition(tex, `The number of ${counted[1]}`))
+      out.push(...definition(tex, `The number of ${counted[1]}`, 'counted'))
       continue
     }
     let head = before.slice(Math.max(...[',', '.', ';', ':', '(', ')', '\uE001'].map(c => before.lastIndexOf(c))) + 1)
@@ -250,14 +304,22 @@ function fromProse(source: string): Definition[] {
     // "the premium of level $i$" names a level; "the number of trials $n$", a number.
     const of = head.lastIndexOf(' of ')
     if (of >= 0 && !/\b(?:number|degrees|force|rate|amount|probability) of /i.test(head)) head = head.slice(of + 4)
+    // "the probability of an event $E$" names an event, "the probability of a
+    // claim $p$" a probability: the words can't say which.
+    else if (/ of (?:the|an?|each|every|its|their) /i.test(head)) continue
     // "expresses the value $x$", "carries a weight $w$": the noun, not its verb.
     const inner = Math.max(...[' the ', ' a ', ' an '].map(a => (head.includes(' of ') ? -1 : head.lastIndexOf(a))))
     if (inner >= 0) head = head.slice(inner + 1)
     if (/^-?th\b|^\w+ing (?:the|an?)\b|\b(?:of|to|estimates)$/i.test(head)) continue
-    if (/^the (?:two|three|same)\b/i.test(head) || !QUANTITY_RE.test(head) || head.split(' ').length > 6) continue
+    if (/^the same\b/i.test(head) || !QUANTITY_RE.test(head) || head.split(' ').length > 6) continue
+    // "two events $E_1$ and $E_2$", "parameters $\alpha$ and $\beta$": several things, and $E_1$ is one.
+    if (/\b(?:two|three|four|five|several|both|many|all|other)\b/i.test(head) || /(?<![sui])s$/i.test(head)) continue
+    // "each term $P(E \mid F_i)\,P(F_i)$": a product is not named by the word before it.
+    const close = tokens.indexOf(')')
+    if (close >= 0 && close < tokens.length - 1 && !/^[_^']$/.test(tokens[close + 1]!)) continue
     if (/^(?:value|function|variable|parameter|number|this|that|these|same|other|such|another)\b(?: \w+)?$/i.test(head.replace(/^(?:the|an?) /i, ''))) continue
     const tail = TAIL_RE.exec(after)?.[0] ?? ''
-    out.push(...definition(tex, phrase(head.replace(/^its |^an? /i, '') + tail)))
+    out.push(...definition(tex, phrase(head.replace(/^its |^an? /i, '') + tail), 'named'))
   }
   return out
 }
@@ -278,7 +340,7 @@ function fromLeadIn(source: string, formula: string): Definition[] {
   if (!/^(?:the|an?|their|[A-Z])\b/i.test(subject) || /^(?:it|this|that|there|they|each)\b/i.test(subject)) return []
   // A verb left in the phrase means the cut fell inside a clause.
   if (/\b(?:is|are|if|when|where|gives|has|have|same|result|formula|equation|condition|recursion|identity|rule|relationship|definition|calculation|model|approximation|system|them|it|they|this|these|that|one)\b/i.test(subject)) return []
-  return definition(left, phrase(release(subject, math)))
+  return definition(left, phrase(release(subject, math)), 'lead-in')
 }
 
 // ── Notation no page defines each time ────────────────────────────────────────
@@ -337,8 +399,8 @@ function definitionsFor(blocks: readonly Block[], key: string): Definition[] | n
 export function formulaSymbols(formula: string, pages: Iterable<string>): SymbolNote[] {
   const tokens = texTokens(formula)
   const key = tokens.join(' ')
-  const found = new Map<string, { tex: string; text: string; at: number; size: number }>()
-  const take = (d: { tex: string; text: string }, symbol: readonly string[]) => {
+  const found = new Map<string, { tex: string; text: string; at: number; size: number; via: SymbolSource }>()
+  const take = (d: Definition, symbol: readonly string[]) => {
     const id = symbol.join(' ')
     if (found.has(id) || id === key) return
     const at = symbolIndex(tokens, symbol)
@@ -347,7 +409,7 @@ export function formulaSymbols(formula: string, pages: Iterable<string>): Symbol
     const words = symbol.length === 1 && symbol[0]!.startsWith('"') ? symbol[0]!.slice(1, -1) : null
     const start = words === null ? -1 : formula.toLowerCase().indexOf(`{${words}}`)
     const tex = start >= 0 ? `\\text${formula.slice(start, start + words!.length + 2)}` : d.tex
-    found.set(id, { tex, text: d.text, at, size: symbol.length })
+    found.set(id, { tex, text: d.text, at, size: symbol.length, via: d.via })
   }
   for (const page of pages) {
     for (const d of definitionsFor(pageBlocks(page), key) ?? []) take(d, d.tokens)
@@ -358,14 +420,14 @@ export function formulaSymbols(formula: string, pages: Iterable<string>): Symbol
     if (at < 0 || (s.raw && !s.raw.test(formula))) continue
     // The page has said what this one is: "$E[X]$ is the mean".
     if ([...found.values()].some(f => f.at === at)) continue
-    found.set(`standard ${s.tex}`, { tex: s.tex, text: s.text, at, size: 1 })
+    found.set(`standard ${s.tex}`, { tex: s.tex, text: s.text, at, size: 1, via: 'standard' })
   }
   const notes: SymbolNote[] = []
-  for (const { tex, text } of [...found.values()].sort((a, b) => a.at - b.at || b.size - a.size)) {
+  for (const { tex, text, via } of [...found.values()].sort((a, b) => a.at - b.at || b.size - a.size)) {
     // "$A_0$ and $L_0$ are the assets and liabilities": one row for the pair.
     const together = notes.find(n => n.text === text && text.includes('$'))
     if (together) together.symbols.push(tex)
-    else notes.push({ symbols: [tex], text })
+    else notes.push({ symbols: [tex], text, via })
   }
   return notes
 }

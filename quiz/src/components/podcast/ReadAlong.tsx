@@ -21,8 +21,9 @@ type Page = { name: string; markdown: string | null; failed: boolean }
  * clip without them (lib/podcastReadAlong.ts). It is drawn as a class's board
  * (pages/Class.tsx): the same large type, formula boxes, and the spoken word
  * inverted in ink (`.class-board` in index.css). It is what the player opens
- * on: the controls are held above it and the chapters follow it
- * (PodcastPlayer.tsx).
+ * on: the controls are held at the foot, over it, and the chapters follow it
+ * (PodcastPlayer.tsx). `--read-head` and `--read-foot` are the room kept clear
+ * of what is held at the top and foot when the spoken word is scrolled to.
  */
 export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
   const time = usePodcast(s => s.time)
@@ -136,7 +137,7 @@ export function ReadAlong({ episode }: { episode: PodcastEpisode }) {
     <div data-testid="podcast-read-along">
       <div
         ref={textRef}
-        className="class-board prose max-w-none pb-6 pt-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-24 [&_[data-tok]]:scroll-mt-64"
+        className="class-board prose max-w-none pb-6 pt-2 text-[19px] dark:prose-invert prose-p:my-3 prose-p:leading-relaxed [&_[data-tok]]:scroll-mb-[var(--read-foot,15rem)] [&_[data-tok]]:scroll-mt-[var(--read-head,8rem)] [&_[data-read-formula]]:scroll-mb-[var(--read-foot,15rem)] [&_[data-read-formula]]:scroll-mt-[var(--read-head,8rem)]"
         aria-live="off"
       >
         {loading && (

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronUp, ExternalLink, Gem, Headphones, Loader2, Maximize2, X } from 'lucide-react'
@@ -21,9 +21,9 @@ const ReadAlong = lazy(() => import('@/components/podcast/ReadAlong').then(m => 
  * The daily podcast's player (docs/daily-podcast.md): a pill in the resume
  * dock while an episode is loaded and, when opened, the episode as a popup
  * that opens on the read-along — the words being read, the spoken one marked —
- * under its controls and scrubber, held at the top, and one row per chapter
- * below. Closing the popup folds it back to the pill and the
- * episode plays on; only **End episode** stops it. The audio itself is the
+ * with the scrubber and controls held at the foot, where focus mode and the
+ * pill have theirs, and one row per chapter below the words. Closing the popup
+ * folds it back to the pill and the episode plays on; only **End episode** stops it. The audio itself is the
  * store's (stores/podcastStore.ts), so it keeps playing as the reader moves
  * around the app; this is only a view of it. **Focus** (the button right of
  * the play controls, or F) lays the read-along alone over the whole screen
@@ -110,6 +110,26 @@ function Pill({
   )
 }
 
+/** The popup's top line, held while the words scroll under it: what is playing, and Minimise. */
+const PANEL_HEAD =
+  'sticky -top-3 z-10 -mx-5 -mt-3 flex shrink-0 items-start gap-4 border-b border-border bg-ground px-5 pb-3 pt-3 sm:-top-4 sm:-mx-6 sm:-mt-4 sm:px-6 sm:pt-4'
+
+/**
+ * The player itself — scrubber, then the controls — held at the popup's foot.
+ * Its bottom padding and the controls' gap are focus mode's (PodcastFocus.tsx),
+ * so on a phone Play and the skips don't move going in and out of it.
+ */
+function PlayerFoot({ children }: { children: ReactNode }) {
+  return (
+    <div
+      data-testid="podcast-foot"
+      className="sticky -bottom-6 z-10 -mx-5 -mb-6 mt-auto flex shrink-0 flex-col gap-2 border-t border-border bg-ground px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-1 sm:-mx-6 sm:px-6"
+    >
+      {children}
+    </div>
+  )
+}
+
 function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEpisode; onClose: () => void }) {
   const status = usePodcast(s => s.status)
   const time = usePodcast(s => s.time)
@@ -165,68 +185,22 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
     {focus && <PodcastFocus episode={episode} onExit={() => setFocus(false)}>{readAlong}</PodcastFocus>}
     <Popup onClose={onClose} labelledBy={headingId} full suspended={focus} className="gap-0 sm:max-w-2xl sm:pt-4">
       <div id={id} data-testid="podcast-panel" className="contents">
-        {/* The controls stay at the top while the words scroll under them. */}
-        <div className="sticky -top-3 z-10 -mx-5 -mt-3 flex flex-col gap-4 border-b border-border bg-ground px-5 pb-3 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-foreground">
-              <Headphones className="h-5 w-5" aria-hidden />
-            </div>
-            <div className="min-w-0 flex-1 pt-0.5">
-              <h2 id={headingId} className="text-lg font-bold leading-snug">Today's episode · {episode.examLabel}</h2>
-              {episode.facts.length > 0 && <p className="mt-1 text-[15px] text-foreground">{episode.facts.join(' · ')}</p>}
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Minimise the player"
-              className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
-            >
-              <ChevronDown className="h-5 w-5" aria-hidden />
-            </button>
+        <div className={PANEL_HEAD}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-foreground">
+            <Headphones className="h-5 w-5" aria-hidden />
           </div>
-
-          <div>
-            <Scrubber
-              time={time}
-              length={episode.seconds}
-              disabled={!ready}
-              onSeek={seek}
-              marks={episode.chapters.map(c => c.start)}
-              describe={t => {
-                const c = episode.chapters[chapterIndexAt(episode.chapters, t)]
-                return c ? chapterLabel(c) : null
-              }}
-            />
-            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
-              <span>{clockLabel(time)}</span>
-              <span>{clockLabel(episode.seconds)}</span>
-            </div>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <h2 id={headingId} className="text-lg font-bold leading-snug">Today's episode · {episode.examLabel}</h2>
+            {episode.facts.length > 0 && <p className="mt-1 text-[15px] text-foreground">{episode.facts.join(' · ')}</p>}
           </div>
-
-          <div className="flex items-center justify-center gap-5">
-            <button
-              type="button"
-              onClick={() => setRate(nextRate)}
-              className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
-              aria-label={`Speed ${rate}×. Change speed`}
-            >
-              {rate}×
-            </button>
-            <SkipButton seconds={-15} />
-            <PlayButton size="lg" outline={ended} />
-            <SkipButton seconds={15} />
-            <button
-              type="button"
-              onClick={() => setFocus(true)}
-              data-sound="none"
-              aria-pressed={focus}
-              aria-label="Focus mode"
-              title="Focus mode (F)"
-              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
-            >
-              <Maximize2 className="h-5 w-5" aria-hidden />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Minimise the player"
+            className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
+          >
+            <ChevronDown className="h-5 w-5" aria-hidden />
+          </button>
         </div>
 
         {gems != null && (
@@ -290,10 +264,55 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
         <button
           type="button"
           onClick={stop}
-          className="mt-6 self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
+          className="my-6 self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
         >
           End episode
         </button>
+
+        <PlayerFoot>
+          <div>
+            <Scrubber
+              time={time}
+              length={episode.seconds}
+              disabled={!ready}
+              onSeek={seek}
+              marks={episode.chapters.map(c => c.start)}
+              describe={t => {
+                const c = episode.chapters[chapterIndexAt(episode.chapters, t)]
+                return c ? chapterLabel(c) : null
+              }}
+            />
+            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
+              <span>{clockLabel(time)}</span>
+              <span>{clockLabel(episode.seconds)}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setRate(nextRate)}
+              className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
+              aria-label={`Speed ${rate}×. Change speed`}
+            >
+              {rate}×
+            </button>
+            <SkipButton seconds={-15} />
+            <PlayButton size="lg" outline={ended} />
+            <SkipButton seconds={15} />
+            <button
+              type="button"
+              onClick={() => setFocus(true)}
+              data-sound="none"
+              aria-pressed={focus}
+              aria-label="Focus mode"
+              title="Focus mode (F)"
+              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
+            >
+              <Maximize2 className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+        </PlayerFoot>
       </div>
     </Popup>
     </>
@@ -301,9 +320,9 @@ function EpisodePanel({ id, episode, onClose }: { id: string; episode: PodcastEp
 }
 
 /**
- * A Community show's episode in the same popup: its artwork, the scrubber and
- * the controls held at the top, then the feed's own notes, the episode's page
- * and End episode. No read-along or chapters — a feed gives neither.
+ * A Community show's episode in the same popup: its artwork, the feed's
+ * own notes and End episode, with the scrubber and the controls (the episode's
+ * page among them) held at the foot. No read-along or chapters — a feed gives neither.
  */
 function ShowPanel({ id, show, onClose }: { id: string; show: ShowEpisode; onClose: () => void }) {
   const status = usePodcast(s => s.status)
@@ -324,66 +343,26 @@ function ShowPanel({ id, show, onClose }: { id: string; show: ShowEpisode; onClo
   return (
     <Popup onClose={onClose} labelledBy={headingId} full className="gap-0 sm:max-w-2xl sm:pt-4">
       <div id={id} data-testid="podcast-panel" className="contents">
-        <div className="sticky -top-3 z-10 -mx-5 -mt-3 flex flex-col gap-4 border-b border-border bg-ground px-5 pb-3 pt-3 sm:-top-6 sm:-mx-6 sm:-mt-6 sm:px-6 sm:pt-6">
-          <div className="flex items-start gap-4">
-            {show.image ? (
-              <img src={show.image} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-xl border-[1.5px] border-foreground object-cover" />
-            ) : (
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-foreground">
-                <Headphones className="h-5 w-5" aria-hidden />
-              </div>
-            )}
-            <div className="min-w-0 flex-1 pt-0.5">
-              <p className="text-[15px] font-medium">{show.show}</p>
-              <h2 id={headingId} className="mt-0.5 line-clamp-3 text-lg font-bold leading-snug">{show.title}</h2>
+        <div className={PANEL_HEAD}>
+          {show.image ? (
+            <img src={show.image} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-xl border-[1.5px] border-foreground object-cover" />
+          ) : (
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-foreground">
+              <Headphones className="h-5 w-5" aria-hidden />
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Minimise the player"
-              className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
-            >
-              <ChevronDown className="h-5 w-5" aria-hidden />
-            </button>
+          )}
+          <div className="min-w-0 flex-1 pt-0.5">
+            <p className="text-[15px] font-medium">{show.show}</p>
+            <h2 id={headingId} className="mt-0.5 line-clamp-3 text-lg font-bold leading-snug">{show.title}</h2>
           </div>
-
-          <div>
-            <Scrubber
-              time={time}
-              length={length}
-              disabled={!ready || !length}
-              onSeek={seek}
-              testId="show-position"
-            />
-            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
-              <span>{clockLabel(time)}</span>
-              <span>{length ? `-${clockLabel(Math.max(0, length - time))}` : ''}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-5">
-            <button
-              type="button"
-              onClick={() => setRate(nextRate)}
-              className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
-              aria-label={`Speed ${rate}×. Change speed`}
-            >
-              {rate}×
-            </button>
-            <SkipButton seconds={-15} />
-            <PlayButton size="lg" />
-            <SkipButton seconds={15} />
-            <a
-              href={show.pageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the episode’s page"
-              title="Open the episode’s page"
-              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
-            >
-              <ExternalLink className="h-5 w-5" aria-hidden />
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Minimise the player"
+            className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/5"
+          >
+            <ChevronDown className="h-5 w-5" aria-hidden />
+          </button>
         </div>
 
         {status === 'error' && (
@@ -408,10 +387,50 @@ function ShowPanel({ id, show, onClose }: { id: string; show: ShowEpisode; onClo
         <button
           type="button"
           onClick={stop}
-          className="mt-6 self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
+          className="my-6 self-center min-h-11 rounded-full px-4 py-2 text-[15px] font-semibold text-foreground hover:bg-foreground/5"
         >
           End episode
         </button>
+
+        <PlayerFoot>
+          <div>
+            <Scrubber
+              time={time}
+              length={length}
+              disabled={!ready || !length}
+              onSeek={seek}
+              testId="show-position"
+            />
+            <div className="mt-0.5 flex justify-between text-[15px] font-semibold tabular-nums text-foreground">
+              <span>{clockLabel(time)}</span>
+              <span>{length ? `-${clockLabel(Math.max(0, length - time))}` : ''}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setRate(nextRate)}
+              className="flex h-12 w-14 items-center justify-center rounded-full text-[15px] font-semibold tabular-nums hover:bg-foreground/5"
+              aria-label={`Speed ${rate}×. Change speed`}
+            >
+              {rate}×
+            </button>
+            <SkipButton seconds={-15} />
+            <PlayButton size="lg" />
+            <SkipButton seconds={15} />
+            <a
+              href={show.pageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the episode’s page"
+              title="Open the episode’s page"
+              className="flex h-12 w-14 items-center justify-center rounded-full hover:bg-foreground/5"
+            >
+              <ExternalLink className="h-5 w-5" aria-hidden />
+            </a>
+          </div>
+        </PlayerFoot>
       </div>
     </Popup>
   )

@@ -440,6 +440,61 @@ CHECKS.push(
   }),
 )
 
+// Friedland, Chapter 12: the case outstanding development technique on U.S.
+// industry auto. The exhibit prints its paid claims incremental, so the check
+// adds them up into the cumulative triangle the tool takes. Friedland selects
+// the latest three years' simple average and projects on the three decimals he
+// prints, which is the tool's "3 decimals" choice.
+const co = F.ch12_exhibit1_sheet1
+const coUnpaid = F.ch12_exhibit1_sheet5
+const coInput = {
+  latest: 3,
+  rounding: 'three',
+  to_ultimate: F.ch12_exhibit1_sheet2.to_ultimate,
+  case: { origins: co.case.origins, ages: co.case.ages, values: co.case.values },
+  paid: {
+    origins: co.incremental_paid.origins,
+    ages: co.incremental_paid.ages,
+    values: co.incremental_paid.values.map(row => {
+      let running = 0
+      return row.map(v => (v === null ? null : (running += v)))
+    }),
+  },
+}
+CHECKS.push(
+  ...[
+    { exhibit: F.ch12_exhibit1_sheet2, key: 'paid_ratios', what: 'incremental paid claims to previous case outstanding' },
+    { exhibit: F.ch12_exhibit1_sheet3, key: 'case_ratios', what: 'case outstanding to previous case outstanding' },
+  ].map(({ exhibit, key, what }) => ({
+    tool: 'reserving.case_outstanding_development',
+    source: friedlandRef(exhibit),
+    cases: [{
+      name: `The latest three years' average ratio of ${what}`,
+      input: coInput,
+      expect: exhibit.latest_3.map((printed, k) => ({ what: `${co.case.ages[k]}–${co.case.ages[k + 1]}`, printed, tolerance: FACTOR, actual: (res: ToolResult) => values(res, key)[k] })),
+    }],
+  })),
+  {
+    tool: 'reserving.case_outstanding_development',
+    source: friedlandRef(coUnpaid),
+    cases: [{
+      name: 'Columns (4), (6) and (7), projected ultimate claims, IBNR and the unpaid claim estimate',
+      input: coInput,
+      expect: [
+        ...coUnpaid.rows.flatMap((r, k) => [
+          { what: `${r.origin} ultimate`, printed: r.ultimate, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'ultimate')[k] },
+          { what: `${r.origin} IBNR`, printed: r.ibnr, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'ibnr')[k] },
+          { what: `${r.origin} unpaid`, printed: r.unpaid, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'unpaid')[k] },
+        ]),
+        // Each origin is printed to the unit, and the total adds them before rounding.
+        { what: 'total ultimate', printed: coUnpaid.totals.ultimate, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_ultimate) },
+        { what: 'total IBNR', printed: coUnpaid.totals.ibnr, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_ibnr) },
+        { what: 'total unpaid', printed: coUnpaid.totals.unpaid, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_unpaid) },
+      ],
+    }],
+  },
+)
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.

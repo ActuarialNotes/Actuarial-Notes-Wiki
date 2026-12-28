@@ -488,6 +488,61 @@ def friedland_ch11_two_years(locator: str):
     return parse
 
 
+def titled_triangle(lines: list[str], title: str, width: int) -> dict:
+    """A triangle headed by `title` alone on its line, as an exhibit prints one of several on a page."""
+    at = lines.index(title)
+    table = text_table(lines[at:], title, width)
+    for k, row in enumerate(table['values']):
+        if sum(v is not None for v in row) != width - k:
+            raise ValueError(f'{title}: origin {table["origins"][k]} has {sum(v is not None for v in row)} values, not {width - k}')
+    return table
+
+
+def friedland_ch12_data(text: str) -> dict:
+    """Chapter 12, Exhibit I, Sheet 1: the case outstanding and incremental paid claim triangles."""
+    lines = lines_of(text)
+    return {
+        'locator': 'Chapter 12, Exhibit I, Sheet 1',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'case': titled_triangle(lines, 'Case Outstanding as of (months)', 10),
+        'incremental_paid': titled_triangle(lines, 'Incremental Paid Claims as of (months)', 10),
+    }
+
+
+def friedland_ch12_ratios(locator: str):
+    """Chapter 12, Exhibit I, Sheets 2 and 3: a ratio's latest-three average and the selection, with its ratio to ultimate."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        latest, _ = take_numbers(lines, lines.index('Latest 3') + 1, 9)
+        selected, _ = take_numbers(lines, lines.index('Selected') + 1, 10)
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'latest_3': latest,
+            'selected': selected[:-1],
+            'to_ultimate': selected[-1],
+        }
+    return parse
+
+
+def friedland_ch12_unpaid(text: str) -> dict:
+    """Chapter 12, Exhibit I, Sheet 5: projected ultimate claims, IBNR and the unpaid claim estimate."""
+    lines = lines_of(text)
+    start = lines.index('(7)') + 1
+    rows = year_rows(lines, start, 'Total', width=6)
+    keys = ['reported', 'paid', 'ultimate', 'case', 'ibnr', 'unpaid']
+    # The heading has a "Total" column of its own: the totals' row is the one after the years.
+    totals, _ = take_numbers(lines, lines.index('Total', start) + 1, 6)
+    return {
+        'locator': 'Chapter 12, Exhibit I, Sheet 5',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'rows': [{'origin': y, **dict(zip(keys, v))} for y, v in rows.items()],
+        'totals': dict(zip(keys, totals)),
+    }
+
+
 def werner_page(lines: list[str]) -> str:
     """A chapter page prints its number under the running head; an appendix exhibit ends with its own ('A - 7')."""
     if lines[0].startswith('Chapter'):
@@ -788,6 +843,10 @@ FRIEDLAND_EXHIBITS = {
     'ch11_exhibit1_sheet8': (228, friedland_ch11_unpaid),
     'ch11_exhibit3_sheet10': (245, friedland_ch11_two_years('Chapter 11, Exhibit III, Sheet 10')),
     'ch11_exhibit4_sheet3': (248, friedland_ch11_two_years('Chapter 11, Exhibit IV, Sheet 3')),
+    'ch12_exhibit1_sheet1': (276, friedland_ch12_data),
+    'ch12_exhibit1_sheet2': (277, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 2')),
+    'ch12_exhibit1_sheet3': (278, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 3')),
+    'ch12_exhibit1_sheet5': (280, friedland_ch12_unpaid),
 }
 
 

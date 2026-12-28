@@ -184,6 +184,43 @@ class FriedlandChapter11(unittest.TestCase):
             tf.friedland_ch11_two_years('x')(text)
 
 
+class FriedlandChapter12(unittest.TestCase):
+    PAGE = ['Accident', 'Case Outstanding as of (months)', 'Year', '12', '24', '36',
+            '2005', '900', '500', '200', '2006', '950', '520', '2007', '990',
+            'Accident', 'Incremental Paid Claims as of (months)', 'Year', '12', '24', '36',
+            '2005', '400', '380', '290', '2006', '410', '400', '2007', '430', '270']
+
+    def test_two_triangles_on_one_page_are_read_apart(self):
+        lines = self.PAGE
+        case = tf.titled_triangle(lines, 'Case Outstanding as of (months)', 3)
+        paid = tf.titled_triangle(lines, 'Incremental Paid Claims as of (months)', 3)
+        self.assertEqual(case['values'], [[900, 500, 200], [950, 520, None], [990, None, None]])
+        # The page number after the last origin is not a cell of it.
+        self.assertEqual(paid['values'], [[400, 380, 290], [410, 400, None], [430, None, None]])
+
+    def test_a_triangle_missing_a_cell_is_refused(self):
+        lines = [line for k, line in enumerate(self.PAGE) if k != 11]
+        with self.assertRaises(ValueError):
+            tf.titled_triangle(lines, 'Case Outstanding as of (months)', 3)
+
+    def test_ratios_keep_the_ratio_to_ultimate_apart_from_the_selections(self):
+        text = '\n'.join(['Simple Average', 'Latest 5', *['0.9'] * 9, 'Latest 3', *[f'0.{k}33' for k in range(1, 10)],
+                          'Selected Ratio of Incremental Paid Claims to Previous Case Outstanding', '12', 'To Ult',
+                          'Selected', *[f'0.{k}33' for k in range(1, 10)], '1.100', '271'])
+        exhibit = tf.friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 2')(text)
+        self.assertEqual(exhibit['latest_3'][0], 0.133)
+        self.assertEqual(len(exhibit['selected']), 9)
+        self.assertEqual(exhibit['to_ultimate'], 1.1)
+
+    def test_unpaid_reads_the_totals_row_not_the_total_column_heading(self):
+        text = '\n'.join(['IBNR', 'Total', '(1)', '(7)', '2006', '54,641', '43,606', '60,321', '11,035', '5,680', '16,715',
+                          '2007', '48,854', '27,230', '62,471', '21,624', '13,617', '35,241',
+                          'Total', '103,495', '70,836', '122,792', '32,659', '19,297', '51,956', 'Column Notes:', '274'])
+        exhibit = tf.friedland_ch12_unpaid(text)
+        self.assertEqual(exhibit['rows'][1]['ibnr'], 13617)
+        self.assertEqual(exhibit['totals']['unpaid'], 51956)
+
+
 class WernerExhibits(unittest.TestCase):
     def test_rate_changes_keep_the_first_group_without_a_date(self):
         text = '\n'.join(['Cumulative', 'Rate Level', 'Index', 'A', '1.0000', '1.0000', 'B', '04/01/2011', '-5.0%', '0.9500', '0.9500', '(3) = 1.0 + (2)', 'A - 9'])

@@ -593,6 +593,40 @@ describe('Frequency-Severity', () => {
   })
 })
 
+describe('Case Outstanding Development', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2022', '2023'], ages: [12, 24], values })
+  const input = { case: tri([[1000, 400], [2000, null]]), paid: tri([[500, 1100], [800, null]]) }
+
+  it('pays each origin\'s case outstanding off at the ratios the older origins show', () => {
+    const r = run('reserving.case_outstanding_development', input)
+    // 2022 paid 600 of its 1,000 in the year and kept 400: ratios of 0.6 and 0.4.
+    expect(r.values.paid_ratios).toEqual([0.6])
+    expect(r.values.case_ratios).toEqual([0.4])
+    // 2022: 1,100 paid and its 400 of case outstanding. 2023: 800 + 0.6 × 2,000 + 0.4 × 2,000.
+    expect(r.values.ultimate).toEqual([1500, 2800])
+    expect(r.values.ibnr).toEqual([0, 0])
+    expect(r.values.unpaid).toEqual([400, 2000])
+    expect(r.judgments.filter(j => j.default).map(j => j.field)).toEqual(['latest', 'to_ultimate'])
+  })
+
+  it('pays the last case outstanding at the ratio to ultimate', () => {
+    const r = run('reserving.case_outstanding_development', { ...input, to_ultimate: 1.1 })
+    expect(r.values.ultimate).toEqual([1540, 2880])
+    expect(r.values.ibnr).toEqual([40, 80])
+  })
+
+  it('rounds a ratio to three decimals only when asked', () => {
+    const thirds = { case: tri([[900, 300], [900, null]]), paid: tri([[0, 100], [0, null]]) }
+    expect((run('reserving.case_outstanding_development', thirds).values.case_ratios as number[])[0]).toBeCloseTo(1 / 3, 12)
+    expect(run('reserving.case_outstanding_development', { ...thirds, rounding: 'three' }).values.case_ratios).toEqual([0.333])
+  })
+
+  it('refuses triangles that do not line up', () => {
+    expect(() => run('reserving.case_outstanding_development', { ...input, paid: tri([[500, 1100], [800, 900]]) })).toThrow(/reaches a different age/)
+    expect(() => run('reserving.case_outstanding_development', { ...input, paid: { origins: ['2021', '2022', '2023'], ages: [12, 24, 36], values: [[1, 2, 3], [1, 2, null], [1, null, null]] } })).toThrow(/same shape/)
+  })
+})
+
 describe('Reconcile', () => {
   it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
     const r = run('general.reconcile')

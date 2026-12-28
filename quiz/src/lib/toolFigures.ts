@@ -379,6 +379,17 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // Each origin's ultimate: what is paid, and what the case outstanding still has to pay.
+  'reserving.case_outstanding_development': r => ({
+    kind: 'bars',
+    labels: (r.input.case as { origins: string[] }).origins.map(String),
+    stacks: [
+      { name: 'Paid', values: (r.table?.rows ?? []).map(row => num(row.paid)), role: 'base' },
+      { name: 'Unpaid', values: r.values.unpaid as number[], role: 'result' },
+    ],
+    unit: 'money',
+  }),
+
   // What was expected to emerge, with what did as the outline around it.
   'reserving.expected_emergence': r => {
     const actual = r.values.actual as (number | null)[]

@@ -224,11 +224,11 @@ export function ToolFigure({
               if (v == null) return null
               const where = labelled ? `${figure.rowLabels![r]} at ${figure.colLabels![c]}: ` : ''
               return (
-                <g key={`${r}:${c}`} {...name(`${where}${formatValue(v, 'factor')}`)}>
+                <g key={`${r}:${c}`} {...name(`${where}${formatValue(v, figure.unit ?? 'factor')}`)}>
                   <rect x={x0 + c * cw + 1} y={y0 + r * ch + 1} width={cw - 2} height={ch - 2} rx={1.5} fill="hsl(var(--primary))" fillOpacity={share(v)} />
                   {printed && (
                     <text x={x0 + c * cw + cw / 2} y={y0 + r * ch + ch / 2 + 3.5} textAnchor="middle" fontSize={10} className="tabular-nums" fill={share(v) > 0.55 ? 'hsl(var(--primary-foreground))' : 'currentColor'}>
-                      {formatValue(v, 'factor')}
+                      {formatValue(v, figure.unit ?? 'factor')}
                     </text>
                   )}
                 </g>

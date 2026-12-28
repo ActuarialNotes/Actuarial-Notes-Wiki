@@ -57,7 +57,8 @@ export type FigureSpec =
       /** The y values are log10 of the quantity (a mortality curve): labels print 10^y. */
       yLog?: boolean
     }
-  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[] }
+  /** `unit` is what a cell prints as; a ratio (a factor) when absent. */
+  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[]; unit?: NumberUnit }
   | { kind: 'flows'; items: { t: number; amount: number; pv: number }[] }
   | {
       kind: 'split'
@@ -304,6 +305,11 @@ const BUILDERS: Record<string, Builder> = {
   },
 
   // ── Reserving ────────────────────────────────────────────────────────────
+  'reserving.claim_triangle': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[]; values: (number | null)[][] }
+    return { kind: 'heat', rows: t.values, rowLabels: t.origins, colLabels: t.ages.map(String), unit: 'count' }
+  },
+
   'reserving.ratio_triangle': r => {
     const t = r.input.numerator as { origins: string[]; ages: number[] }
     return { kind: 'heat', rows: r.values.ratios as (number | null)[][], rowLabels: t.origins.map(String), colLabels: t.ages.map(String) }
@@ -357,6 +363,18 @@ const BUILDERS: Record<string, Builder> = {
       labels: rows.map(row => String(row.origin)),
       stacks: [{ name: 'Expected claims', values: r.values.expected as number[], role: 'result' }],
       outline: { name: 'Earned premium', values: rows.map(row => num(row.premium)) },
+      unit: 'money',
+    }
+  },
+
+  // What was expected to emerge, with what did as the outline around it.
+  'reserving.expected_emergence': r => {
+    const actual = r.values.actual as (number | null)[]
+    return {
+      kind: 'bars',
+      labels: rowsOf(r.input).map(row => String(row.origin)),
+      stacks: [{ name: 'Expected', values: r.values.expected as number[], role: 'result' }],
+      outline: actual.every(v => v != null) ? { name: 'Actual', values: actual as number[] } : undefined,
       unit: 'money',
     }
   },
@@ -625,6 +643,19 @@ const BUILDERS: Record<string, Builder> = {
   // Capital available beside what the test requires: the minimum, and on to
   // the target level it is 1/1.5 of. The ratio is how far the first bar reaches
   // against the minimum.
+  // ── General ──────────────────────────────────────────────────────────────
+  // Each figure as a bar, its control as the outline it should fill.
+  'general.reconcile': r => {
+    const rows = rowsOf(r.input)
+    return {
+      kind: 'bars',
+      labels: rows.map(row => String(row.item)),
+      stacks: [{ name: 'Your figure', values: rows.map(row => num(row.figure)), role: 'result' }],
+      outline: { name: 'Control', values: rows.map(row => num(row.control)) },
+      unit: 'money',
+    }
+  },
+
   'capital.mct_ratio': r => {
     const minimum = num(r.values.minimum)
     return {

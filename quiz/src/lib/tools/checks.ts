@@ -339,6 +339,57 @@ CHECKS.push(
   }),
 )
 
+// Friedland, Chapter 5: the 15-claim listing of Table 5, and each of the four
+// triangles the chapter builds from it by hand.
+const listing = F.ch5_table_5
+CHECKS.push(
+  ...[
+    { key: 'ch5_table_8' as const, table: 'table_8', measure: 'paid', what: 'cumulative paid claims' },
+    { key: 'ch5_table_10' as const, table: 'table_10', measure: 'case', what: 'case outstanding' },
+    { key: 'ch5_table_11' as const, table: 'table_11', measure: 'reported', what: 'reported claims' },
+    { key: 'ch5_table_12' as const, table: 'table_12', measure: 'count', what: 'reported claim counts' },
+  ].map(({ key, table, measure, what }) => {
+    const printed = (F[key].tables as Record<string, { origins: string[]; ages: number[]; values: (number | null)[][] }>)[table]
+    return {
+      tool: 'reserving.claim_triangle',
+      source: friedlandRef(F[key]),
+      cases: [{
+        name: `${table.replace('table_', 'Table ')}, ${what} from the Table 5 listing`,
+        input: { measure, valuation: `${listing.years[listing.years.length - 1]}-12-31`, rows: listing.rows },
+        expect: printed.values.flatMap((row, i) => row.flatMap((value, j) => (value === null ? [] : [{
+          what: `${printed.origins[i]} at ${printed.ages[j]}`,
+          printed: value,
+          tolerance: 1e-9,
+          actual: (res: ToolResult) => (res.values.triangle as { values: (number | null)[][] }).values[i][j] ?? NaN,
+        }]))),
+      }],
+    }
+  }),
+)
+
+// Friedland, Chapter 15: the annual monitoring test. The exhibit prints its
+// percentages to a tenth of a percent and its claims to the thousand, and the
+// expected emergence it prints agrees with those to the thousand. Its total
+// actual emergence (407) is left out: the origins' printed claims sum to 408,
+// the exhibit having totalled them before rounding.
+const monitoring = F.ch15_exhibit4_sheet3
+CHECKS.push({
+  tool: 'reserving.expected_emergence',
+  source: friedlandRef(monitoring),
+  cases: [{
+    name: 'Columns (7) to (9), actual and expected emergence in 2008',
+    input: { basis: 'reported', rows: monitoring.rows.map(({ origin, ultimate, start, p_start, p_end, end }) => ({ origin, ultimate, start, p_start, p_end, end })) },
+    expect: [
+      ...monitoring.rows.flatMap((r, k) => [
+        { what: `${r.origin} expected`, printed: r.expected, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'expected')[k] },
+        { what: `${r.origin} actual`, printed: r.actual, tolerance: 1e-9, actual: (res: ToolResult) => values(res, 'actual')[k] },
+        { what: `${r.origin} difference`, printed: r.difference, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'difference')[k] },
+      ]),
+      { what: 'total expected', printed: monitoring.totals.expected, tolerance: DOLLAR, actual: res => Number(res.values.total_expected) },
+    ],
+  }],
+})
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.

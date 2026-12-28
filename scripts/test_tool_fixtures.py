@@ -92,6 +92,63 @@ class ScenariosAndTextTables(unittest.TestCase):
         self.assertEqual(table['values'][-1], [7, None, None, None, None, None, None])
 
 
+class FriedlandChapter5And15(unittest.TestCase):
+    def test_listing_puts_each_number_in_the_column_it_is_aligned_to(self):
+        # (x0, y0, x1, y1, text): claim 2 was reported in 2006, so its row has no 2005 cells.
+        def line(y, cells):
+            return [(x - 10, y, x, y + 8, text) for x, text in cells]
+        words = [
+            *line(448, [(236, '2005'), (290, 'Transactions'), (319, '2006'), (373, 'Transactions')]),
+            *line(487.5, [(99, '1'), (151, 'Jan-5-05'), (199, 'Feb-1-05'), (235, '400'), (278, '200'), (318, '220'), (361, '0')]),
+            *line(496.7, [(99, '2'), (154, 'Oct-28-05'), (202, 'May-15-06'), (318, '0'), (361.4, '1,000')]),
+            *line(506, [(99, '3'), (154, 'Oct-15-06'), (202, 'Feb-2-07')]),
+            *line(700, [(300, '54')]),
+        ]
+        listing = tf.friedland_ch5_listing(words)
+        self.assertEqual(listing['years'], ['2005', '2006'])
+        self.assertEqual(listing['printed_page'], 54)
+        self.assertEqual([c['claim'] for c in listing['claims']], ['1', '2', '3'])
+        self.assertEqual(listing['rows'], [
+            {'claim': '1', 'accident': '2005-01-05', 'report': '2005-02-01', 'date': '2005-12-31', 'paid': 400, 'case': 200},
+            {'claim': '1', 'accident': '2005-01-05', 'report': '2005-02-01', 'date': '2006-12-31', 'paid': 220, 'case': 0},
+            {'claim': '2', 'accident': '2005-10-28', 'report': '2006-05-15', 'date': '2006-12-31', 'paid': 0, 'case': 1000},
+        ])
+
+    def test_listing_refuses_a_number_in_no_column(self):
+        def line(y, cells):
+            return [(x - 10, y, x, y + 8, text) for x, text in cells]
+        words = [
+            *line(448, [(236, '2005'), (290, 'Transactions')]),
+            *line(487.5, [(99, '1'), (151, 'Jan-5-05'), (199, 'Feb-1-05'), (235, '400'), (278, '200')]),
+            *line(496.7, [(99, '2'), (154, 'Mar-3-05'), (202, 'May-15-05'), (255, '7')]),
+        ]
+        with self.assertRaises(ValueError):
+            tf.friedland_ch5_listing(words)
+
+    def test_listing_dates_are_read_not_guessed(self):
+        self.assertEqual(tf.listing_date('Dec-5-08'), '2008-12-05')
+        for token in ('Dec-5-2008', '12/05/08', 'Foo-5-08', '15'):
+            self.assertIsNone(tf.listing_date(token), token)
+
+    def test_a_four_age_triangle_stops_at_its_edge(self):
+        lines = ['Table 8 – Cumulative Paid Claim Triangle', 'Accident', 'Cumulative Paid Claims as of (months)', 'Year',
+                 '12', '24', '36', '48', '2005', '600', '1,220', '1,520', '1,820', '2006', '460', '920', '1,150',
+                 '2007', '660', '1,320', '2008', '700', '56']
+        table = tf.friedland_ch5(['Table 8 – Cumulative Paid Claim Triangle'])('\n'.join(lines))['tables']['table_8']
+        self.assertEqual(table['ages'], [12, 24, 36, 48])
+        self.assertEqual(table['values'][-1], [700, None, None, None])
+
+    def test_monitoring_test_reads_eight_columns_a_year_and_the_totals(self):
+        text = '\n'.join(['(8)', '(9)', '2006', '2,952', '99.9%', '100.0%', '2,949', ' 3,030', ' 81', ' 3', ' 78',
+                          '2007', '2,798', '88.0%', '99.9%', '2,463', ' 2,733', ' 270', ' 332', '- 62',
+                          'Total', ' 5,750', ' 5,412', ' 5,763', ' 351', ' 335', ' 16', 'Column Notes:', '364'])
+        exhibit = tf.friedland_ch15_monitoring(text)
+        self.assertEqual(exhibit['rows'][1], {'origin': '2007', 'ultimate': 2798, 'p_start': 0.88, 'p_end': 0.999,
+                                             'start': 2463, 'end': 2733, 'actual': 270, 'expected': 332, 'difference': -62})
+        self.assertEqual(exhibit['totals']['difference'], 16)
+        self.assertEqual(exhibit['printed_page'], 364)
+
+
 class WernerExhibits(unittest.TestCase):
     def test_rate_changes_keep_the_first_group_without_a_date(self):
         text = '\n'.join(['Cumulative', 'Rate Level', 'Index', 'A', '1.0000', '1.0000', 'B', '04/01/2011', '-5.0%', '0.9500', '0.9500', '(3) = 1.0 + (2)', 'A - 9'])

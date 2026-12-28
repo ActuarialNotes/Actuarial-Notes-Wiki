@@ -40,6 +40,9 @@ import { yieldCurve } from './data/yieldCurve'
 import { insurerReturn } from './data/insurerReturn'
 import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
+import { claimTriangle } from './reserving/claimTriangle'
+import { expectedEmergence } from './reserving/expectedEmergence'
+import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
 /** Bumped whenever the engine's shared behaviour (input reading, the envelope) changes. */
@@ -55,7 +58,7 @@ export const AREAS: { id: PracticeArea; label: string }[] = [
   { id: 'credibility', label: 'Credibility' },
   { id: 'finance', label: 'Financial mathematics' },
   { id: 'capital', label: 'Risk and capital' },
-  // Last: arithmetic that belongs to no one practice area.
+  // Last: what any piece of work needs, whatever its practice area.
   { id: 'general', label: 'General' },
 ]
 
@@ -65,6 +68,7 @@ export const TOOLS: ToolSpec[] = [
   priceIndex,
   yieldCurve,
   insurerReturn,
+  claimTriangle,
   insurerComparison,
   ratioTriangle,
   ageToAgeFactors,
@@ -74,6 +78,7 @@ export const TOOLS: ToolSpec[] = [
   bornhuetterFerguson,
   benktander,
   capeCod,
+  expectedEmergence,
   earnedPremium,
   onLevelFactors,
   trendFit,
@@ -101,6 +106,7 @@ export const TOOLS: ToolSpec[] = [
   durationConvexity,
   redingtonImmunization,
   mctRatio,
+  reconcile,
   columnArithmetic,
 ]
 

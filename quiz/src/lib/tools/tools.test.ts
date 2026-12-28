@@ -490,6 +490,108 @@ describe('Benktander, Cape Cod and Ratio Triangle', () => {
   })
 })
 
+describe('Triangle from Claim Listing', () => {
+  const rows = [
+    { claim: 'A', accident: '2022-03-01', report: '2022-04-01', date: '2022-06-30', paid: 100, case: 400 },
+    { claim: 'A', accident: '2022-03-01', report: '2022-04-01', date: '2023-02-15', paid: 250, case: null },
+    { claim: 'A', accident: '2022-03-01', report: '2022-04-01', date: '2023-11-01', paid: 150, case: 0 },
+    { claim: 'B', accident: '2022-12-20', report: '2023-01-10', date: '2023-05-05', paid: 80, case: 300 },
+    { claim: 'C', accident: '2023-07-04', report: '', date: '2023-09-09', paid: 60, case: 90 },
+  ]
+  const triangle = (measure: string, extra: Record<string, unknown> = {}) =>
+    (run('reserving.claim_triangle', { measure, valuation: '2023-12-31', rows, ...extra }).values.triangle as { origins: string[]; ages: number[]; values: (number | null)[][] })
+
+  it('sums each claim into its accident year at each diagonal, and only once it is reported', () => {
+    // B happened in 2022 and was reported in 2023, so 2022 at 12 is claim A alone.
+    expect(triangle('paid')).toEqual({ origins: ['2022', '2023'], ages: [12, 24], values: [[100, 580], [60, null]] })
+    expect(triangle('count').values).toEqual([[1, 2], [1, null]])
+  })
+
+  it('carries a blank case outstanding forward, and adds it to paid for reported claims', () => {
+    expect(triangle('case').values).toEqual([[400, 300], [90, null]])
+    expect(triangle('reported').values).toEqual([[500, 880], [150, null]])
+  })
+
+  it('counts ages from the start of the accident year to a valuation that is not a year-end', () => {
+    const r = run('reserving.claim_triangle', { valuation: '2023-06-30', rows })
+    expect((r.values.triangle as { ages: number[] }).ages).toEqual([6, 18])
+    expect((r.values.triangle as { values: unknown }).values).toEqual([[100, 430], [null, null]].map((row, i) => (i === 0 ? row : [0, null])))
+    expect(r.warnings.join(' ')).toMatch(/2 rows are dated after the valuation date/)
+  })
+
+  it('says what it found wrong with the listing, and refuses a claim with two accident dates', () => {
+    const odd = [...rows, { claim: 'D', accident: '2023-05-01', report: '2023-04-01', date: '2023-04-15', paid: -20, case: 0 }]
+    const w = run('reserving.claim_triangle', { valuation: '2023-12-31', rows: odd }).warnings.join(' ')
+    expect(w).toMatch(/Claim D was reported on 2023-04-01, before its accident date/)
+    expect(w).toMatch(/1 row is dated before the claim's accident date/)
+    expect(w).toMatch(/1 row has a negative payment/)
+    expect(() => run('reserving.claim_triangle', { rows: [...rows, { ...rows[0], accident: '2021-03-01' }] })).toThrow(/one accident date/)
+    expect(() => run('reserving.claim_triangle', { rows: [{ ...rows[0], date: 'last June' }] })).toThrow(/must be a date/)
+  })
+
+  it('hands its triangle to Age-to-Age Factors', () => {
+    const spec = tool('reserving.claim_triangle')
+    const out = run('reserving.claim_triangle')
+    const next = spec.next![0].build(out.input, out)
+    expect(run('reserving.age_to_age_factors', next).values.intervals).toEqual(['12–24', '24–36'])
+  })
+})
+
+describe('Expected Emergence', () => {
+  const row = { origin: '2023', ultimate: 1000, start: 600, p_start: 0.6, p_end: 0.8, end: 790 }
+
+  it('expects the share of the unreported claims the pattern reports in the period', () => {
+    const r = run('reserving.expected_emergence', { rows: [row] })
+    // 400 unreported, half of the 40% still to come: 200.
+    expect(r.values.total_expected).toBeCloseTo(200, 9)
+    expect(r.values.total_actual).toBe(190)
+    expect(r.values.total_difference).toBeCloseTo(-10, 9)
+    expect(r.tiles.map(t => t.label)).toEqual(['Expected reported emergence', 'Actual reported emergence', 'Actual less expected'])
+    expect(run('reserving.expected_emergence', { basis: 'paid', rows: [row] }).tiles[0].label).toBe('Expected paid emergence')
+  })
+
+  it('expects nothing from an origin already fully reported, and says so when its ultimate disagrees', () => {
+    const r = run('reserving.expected_emergence', { rows: [{ ...row, p_start: 1, p_end: 1 }] })
+    expect(r.values.total_expected).toBe(0)
+    expect(r.warnings[0]).toMatch(/nothing more is expected, but its ultimate and its claims differ by 400.00/)
+  })
+
+  it('leaves the actual untotalled while an origin has no claims at the end', () => {
+    const r = run('reserving.expected_emergence', { rows: [row, { ...row, origin: '2022', end: null }] })
+    expect(r.tiles).toHaveLength(1)
+    expect(r.values.total_actual).toBeNull()
+    expect(r.values.actual).toEqual([190, null])
+  })
+
+  it('refuses a percentage that is not a decimal', () => {
+    expect(() => run('reserving.expected_emergence', { rows: [{ ...row, p_end: 80 }] })).toThrow(/decimal between 0 and 2/)
+  })
+})
+
+describe('Reconcile', () => {
+  it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
+    const r = run('general.reconcile')
+    expect(r.values.unexplained).toEqual([-75, 0])
+    expect(r.values.tied).toEqual([false, true])
+    expect(r.values.all_tied).toBe(false)
+    expect(r.warnings).toEqual(['Policies in the file: -75.00 is unexplained, -0.60% of the control.'])
+    expect(r.judgments.find(j => j.field === 'tolerance')?.default).toBe(true)
+  })
+
+  it('ties a figure inside the tolerance, and one that differs only by rounding', () => {
+    const r = run('general.reconcile', { tolerance: '1%', rows: [{ item: 'Count', figure: 12285, control: 12400, known: -40 }, { item: 'Sum', figure: 0.1 + 0.2, control: 0.3 }] })
+    expect(r.values.all_tied).toBe(true)
+    expect(r.warnings).toEqual([])
+    expect(run('general.reconcile', { rows: [{ item: 'Sum', figure: 0.1 + 0.2, control: 0.3 }] }).values.all_tied).toBe(true)
+  })
+
+  it('never ties to a control of zero unless the figure is zero too', () => {
+    const r = run('general.reconcile', { tolerance: 0.5, rows: [{ item: 'Recoveries', figure: 5, control: 0 }] })
+    expect(r.values.open).toBe(1)
+    expect(r.warnings[0]).toBe('Recoveries: 5.00 is unexplained.')
+  })
+})
+
 describe('Loss Ratio Method', () => {
   it('indicates the change from the loss, expense and profit ratios', () => {
     const out = run('ratemaking.loss_ratio_method', { loss_ratio: 0.65, fixed: 0.05, variable: 0.2, profit: 0.05 })

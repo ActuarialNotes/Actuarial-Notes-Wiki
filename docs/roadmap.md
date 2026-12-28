@@ -536,6 +536,16 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
   `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
 
+- **A19: the tools around a method (proposed 2026-12-28; first three built the same day).** The
+  calculators cover the methods; an analyst's work also needs the steps before and after them.
+  Built: **Triangle from Claim Listing** and **Expected Emergence**, each held to a Friedland
+  exhibit in CI, and **Reconcile**, the first tool of a new practice area, General, which has no
+  published check (`actuarial-tools.md` §16.4). Proposed next, none built: table steps in a
+  workflow (filter, group and sum, join), comparing two runs of a workflow, a sensitivity run
+  (one assumption changed, both results side by side), a payment pattern so Present Value can
+  discount unpaid claims, and large-loss and catastrophe loading. Formula and picking a number
+  stay held (A13), and `run_workflow` over the connector stays with A7.
+
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
   code, never Pro, held by row-level security. Built: the model (`lib/teamProjects.ts`), the
@@ -1037,7 +1047,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Cowork. Proposed, in order: the source catalogue over MCP (`list_sources`, `get_source`,
   `get_document`, samples labelled and table figures blank), workflows over MCP (`run_workflow`
   on the bundled engine, `check_workflow`, the templates), a practitioner skill with the three
-  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing and `map_table`,
+  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing (built 2026-12-28, A19) and `map_table`,
   then Phase 2 tools led by Tail Factor and Credibility Weighting. The first three keep the
   connector read-only, public and keyless; the reader's own library waits on A1. *(Proposed
   2026-10-30.)*

@@ -1239,11 +1239,12 @@ In order, each step shippable alone:
 | Area | Tools |
 |---|---|
 | Data Sources (V2, §16.1) | Life Table, Price Index, Yield Curve — these read published tables rather than compute, so they carry no "Tested against" mark |
-| Reserving | Ratio Triangle, Age-to-Age Factors, Development to Ultimate, Chain Ladder, Expected Claims, Bornhuetter-Ferguson, Benktander, Cape Cod |
+| Reserving | Triangle from Claim Listing (§16.4), Ratio Triangle, Age-to-Age Factors, Development to Ultimate, Chain Ladder, Expected Claims, Bornhuetter-Ferguson, Benktander, Cape Cod, Expected Emergence (§16.4) |
 | Ratemaking | Earned Premium, On-Level Factors, Trend Fit, Frequency × Severity Trend, Trend Factor, Two-Step Loss Trend, Expense Ratios, Permissible Loss Ratio, Loss Ratio Method, Pure Premium Method |
 | Loss distributions | Distribution, Limited Expected Value, Expected Payment |
 | Credibility | Full Credibility Standard, Partial Credibility, Bühlmann Credibility |
 | Financial mathematics | Interest Converter, Annuity, Present Value, Internal Rate of Return, Loan Schedule, Bond Price, Bond Yield, Bond Amortization, Duration & Convexity, Redington Immunization |
+| General (§16.4) | Reconcile |
 
 Where the build departs from the §4 catalogue, it is to keep a tool to one job (R9) or to what a
 source can check:
@@ -1453,6 +1454,36 @@ R10 still holds: every scalar card fits a 390 × 844 screen (the e2e check). Eac
 gap is 2.5 rather than 3 on a phone, a figure is shorter on a card with four or more inputs, and
 the question and notation are one line each until tapped.
 
+### 16.4 Three tools for the work around a method (2026-12-28)
+
+The first of the tools an analyst needs before and after the methods (roadmap A19):
+
+- **Triangle from Claim Listing** (`reserving.claim_triangle`, §4.1): a listing with one row for
+  each claim at each date it was evaluated or paid (claim, accident date, report date, the row's
+  date, paid since the claim's previous row, case outstanding at the row's date) becomes one
+  triangle: cumulative paid, case outstanding, reported claims or reported counts. Accident years
+  down; the valuation date is the latest diagonal, each earlier one the same day a year before,
+  and an age is the months from the start of the accident year. A claim is in a cell only once it
+  is reported (its report date, or its first row's date when it has none), as Friedland builds
+  his. A blank case outstanding keeps the previous row's. The data checks are warnings, never
+  corrections: a report date before the accident date, a row before the accident date, a negative
+  amount, rows and claims after the valuation date, a valuation that isn't a month-end. A claim
+  with two accident dates is an error. It hands its triangle to Age-to-Age Factors. Not built:
+  report-year and policy-year origins, quarterly origins, and closed and open counts (a listing
+  doesn't say when a claim closed).
+- **Expected Emergence** (`reserving.expected_emergence`, §4.2): Friedland's monitoring test.
+  Expected = (ultimate − claims at start) ÷ (1 − % at start) × (% at end − % at start), by
+  origin, beside the actual emergence where the claims at the end are given. Reported or paid.
+  An origin 100% developed at the start expects nothing, with a warning when its ultimate and its
+  claims differ. The percentages are typed (1 / CDF); it does not yet read them off Development
+  to Ultimate by age.
+- **Reconcile** (`general.reconcile`): each figure against its control total, less what is
+  already explained; an item ties when what is left is within the tolerance, a share of the
+  control and a judgment that defaults to 0. Every item that doesn't tie is a warning. It is the
+  first tool of a new practice area, **General**, for what any piece of work needs. It reproduces
+  the worked example on the vault's Data Reconciliation page and has **no published check**: no
+  source in the vault prints a reconciliation exhibit, so it carries no "Tested against" mark.
+
 ## 17. Tested against (R6)
 
 Thirty-three of the thirty-four calculators reproduce published work in CI (Frequency × Severity
@@ -1473,6 +1504,7 @@ pattern, not typed. The output is `quiz/src/lib/tools/fixtures/*.json`, committe
 | Tool | Source | Held to |
 |---|---|---|
 | Ratio Triangle | Friedland (2010), Ch. 6, Tables 2, 3, 6, 8–10 | 56 ratios: paid-to-reported (Table 3 over Table 2) and closed-to-reported counts (Table 9 over Table 8) |
+| Triangle from Claim Listing | Friedland (2010), Ch. 5, Tables 5, 8, 10, 11 and 12 | 40 cells: the cumulative paid, case outstanding, reported claim and reported count triangles, each built from the 15-claim listing of Table 5 |
 | Age-to-Age Factors | Ch. 7, Exhibit I, Sheet 1 | the 45 age-to-age factors, and all six rows of averages: simple, medial and volume-weighted over the latest 3 or 5, geometric over the latest 4 |
 | Development to Ultimate | the same sheet, Part 4 | 10 CDFs and 10 percents reported, from the selected factors |
 | Chain Ladder | Ch. 7, Exhibit I, Sheet 3 | 20 ultimates, reported and paid |
@@ -1480,6 +1512,7 @@ pattern, not typed. The output is `quiz/src/lib/tools/fixtures/*.json`, committe
 | Bornhuetter-Ferguson | Ch. 9, Exhibit I, Sheet 1 | 60 values: percent unreported, expected unreported and ultimate, reported and paid |
 | Benktander | Ch. 9, Exhibits III and V | 60 ultimates under the changing-conditions scenarios, from Exhibit III's expected claims |
 | Cape Cod | Ch. 10, Exhibit I, Sheets 1–2 | the used-up premium, the 69.5% claim ratio, and 30 expected claims, IBNR and ultimates |
+| Expected Emergence | Ch. 15, Exhibit IV, Sheet 3 | 34 values: each accident year's expected and actual emergence in 2008 and their difference, and the total expected. The printed total actual (407) is left out, because the origins' printed claims sum to 408 |
 | Earned Premium | Werner & Modlin (2016), Ch. 4, Tables 4.7, 4.11, 4.13, 4.18–4.21 | 24 written and earned exposures, annual and six-month policies, calendar and policy year |
 | On-Level Factors | Appendix A, Current Rate Level - 1 and - 2 | 35 shares of earned premium by rate level group, 5 average rate levels, 5 on-level factors |
 | Trend Fit | Appendix A, Premium Trend - 1; Loss Trend - 1 | 24 exponential fits: average premium, frequency, severity and pure premium over 20, 16, 12, 8, 6 and 4 points |

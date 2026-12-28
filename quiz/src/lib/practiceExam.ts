@@ -249,8 +249,7 @@ function takeTowardPoints<T extends Pick<Question, 'points'>>(list: readonly T[]
 }
 
 /**
- * A practice exam drawn from `pool`: the paper's formats only (and none of the
- * vault's comprehension questions, which no paper sets), each syllabus
+ * A practice exam drawn from `pool`: the paper's formats only, each syllabus
  * section at its weight, to the paper's length (or point total), in a random
  * order. Questions no section places only fill what the sections can't. With
  * no syllabus to weigh by, it is a uniform draw of the paper's formats.
@@ -261,7 +260,7 @@ export function drawPracticeExam<T extends Question>(
   syllabus: WikiExamSyllabus | null,
   random: () => number = Math.random,
 ): T[] {
-  const eligible = shuffle(pool.filter(q => fitsPaperFormat(blueprint, q) && !q.comprehension), random)
+  const eligible = shuffle(pool.filter(q => fitsPaperFormat(blueprint, q)), random)
   const topics = syllabus?.topics ?? []
 
   if (topics.length === 0) {

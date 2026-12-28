@@ -1,12 +1,14 @@
 ---
 name: concept-comprehension-questions
-description: Write the three basic comprehension questions for a concept in Actuarial Notes — short, easy multiple-choice questions that test whether the reader read and understood the concept's own page (`Concepts/<Concept>.md`), filed in the question bank as `questions/<exam-id>/<prefix>-an-<nnn>.md` with `kind: comprehension`. Use whenever the user asks for comprehension questions, reading checks, "did you read the page" questions, basic or warm-up questions for a concept, or for every concept of an exam ("add 3 comprehension questions for each Exam FM concept", "comprehension questions for Macaulay Duration", "do Exam P next"). Not for exam-style practice questions at any difficulty or Bloom level (question-writer), not for importing a past paper (soa-exam-converter / cas-exam-converter), and not for the parked single-question flashcard checks under `comprehension-checks/` (flashcard-comprehension-check).
+description: Write the three basic comprehension questions for a concept in Actuarial Notes — short, easy multiple-choice questions that test whether the reader read and understood the concept's own page (`Concepts/<Concept>.md`), filed as `comprehension-questions/<exam-id>/<prefix>-cq-<nnn>.md`, in the question bank's file format but outside the bank. They are the app's Comprehension Check: getting a concept's three right marks its page read. Use whenever the user asks for comprehension questions, reading checks, "did you read the page" questions, basic or warm-up questions for a concept, or for every concept of an exam ("add 3 comprehension questions for each Exam FM concept", "comprehension questions for Macaulay Duration", "do Exam P next"). Not for exam-style practice questions at any difficulty or Bloom level (question-writer), not for importing a past paper (soa-exam-converter / cas-exam-converter), and not for the parked single-question flashcard checks under `comprehension-checks/` (flashcard-comprehension-check).
 ---
 
 # Concept comprehension questions
 
 Three questions per concept that a reader who has just read the concept page gets right, and a
-reader who skipped it or skimmed it does not. They are **not** exam questions: no multi-step
+reader who skipped it or skimmed it does not. The app asks them at the end of the concept's page
+as its **Comprehension Check** (`quiz/src/lib/comprehensionQuestions.ts`): all three right marks
+the page read. They are kept apart from the question bank: no quiz draws one and no level moves. They are **not** exam questions: no multi-step
 calculation, no calculator, nothing the page doesn't say. Exam-style questions are
 `question-writer`'s; this skill borrows its fork, its distractor rules and its checks.
 
@@ -52,11 +54,11 @@ The three must not answer each other: no stem states the fact another question a
 
 ```bash
 python3 .claude/skills/concept-comprehension-questions/scripts/plan_comprehension.py \
-    "Exam FM-2 (SOA).md" questions/exam-fm fm
+    "Exam FM-2 (SOA).md" exam-fm fm
 ```
 
 One row per concept the exam page links, in syllabus order: the learning objective that first
-names it, the comprehension questions the bank already has on it, the ids for the missing ones,
+names it, the comprehension questions already written for it, the ids for the missing ones,
 and whether a parked check exists at `comprehension-checks/<exam-id>/<Concept>.md`. Use the ids
 it gives; never renumber an existing question. Add `--json` to hand a slice to a subagent.
 
@@ -68,17 +70,17 @@ skill's format; it is not copied across.
 
 ### 3. Write
 
-Each file is `questions/<exam-id>/<id>.md`:
+Each file is `comprehension-questions/<exam-id>/<id>.md`, where `<exam-id>` is the exam's bank
+folder name (`exam-fm`):
 
 ```markdown
 ---
-id: "fm-an-014"
+id: "fm-cq-002"
 exam: "Financial Mathematics"
 topic: "Discount Factor"
 learning_objective: "Time Value of Money"
 difficulty: easy
 type: multiple-choice
-kind: comprehension
 bloom: understand
 wiki_link:
   - Concepts/Discount+Factor
@@ -106,11 +108,12 @@ The present value of a payment $C$ due at time $t$ is $C\,v^t$ with $v = \frac{1
 
 - `exam` and `learning_objective` are spelled as the bank already spells them; the planner
   prints the objective. `topic` is the concept's page name.
-- `kind: comprehension` is what keeps the question out of a Practice Exam
-  (`lib/practiceExam.ts`) and what the planner counts. Every question from this skill has it.
+- The id is the bank's prefix, `-cq-` and a three-digit number (`fm-cq-002`), and is the file's
+  name. The app asks a concept's questions in id order, so the three ids run *what it is*, *how
+  it works*, *what it is not*.
 - `wiki_link` is the concept alone, so a right answer counts for that concept and no other.
 - `difficulty: easy`, `points: 1`, `type: multiple-choice`, four options **A–D**.
-- No `year`, `session`, `tags` or `verification:` (step 4 adds the last).
+- No `year`, `session`, `tags` or `verification:`. The folder is outside Fact Check for now.
 
 Options:
 
@@ -142,13 +145,13 @@ small.
 From the repo root, after each batch:
 
 ```bash
-python3 scripts/verify_check.py --sync
-python3 scripts/validate_content.py questions/<exam-id>
-python3 scripts/question_lint.py questions/<exam-id>
-python3 .claude/skills/question-writer/scripts/audit_questions.py questions/<exam-id>
-cd quiz && npx vitest run src/lib/questionBank.test.ts src/lib/questionPublisher.test.ts src/lib/masteryCredit.test.ts
-python3 scripts/generate_coverage_report.py
+python3 scripts/question_lint.py comprehension-questions/<exam-id>
+python3 .claude/skills/question-writer/scripts/audit_questions.py --all comprehension-questions/<exam-id>
+cd quiz && npx vitest run src/lib/comprehensionQuestions.test.ts
 ```
+
+The vitest file holds every question to the format (four options, the key among them, the
+concept as its one link, a "Why not the others").
 
 The audit's "tested at a single level only" line is expected for these; its longest-option,
 answer-spread and `$` lines are not. Then reread each concept's three as the reader: cover the
@@ -156,8 +159,8 @@ options and answer from the page; check no stem gives away another's key.
 
 ### 5. Hand over
 
-The questions are `unverified` and AI-written: nothing is `verified` without the VALIDATE
-agent and a cited source, and the maintainer reviews them before they are published. Say per
+The questions are AI-written and carry no fact check: the maintainer reviews them before they
+are published. Say per
 exam how many were written, which concepts got fewer than three and why, and any concept page
 that read as wrong or contradicted itself (a finding for the page, not a question written
 around it).
@@ -168,9 +171,9 @@ around it).
   `verification:` status. On a page with open findings, read the log under `.verify/Concepts/`
   and keep off the disputed claim.
 - **Two exams, one concept.** A concept on two syllabi gets its three questions once, in the
-  bank of the earliest exam that names it. The planner looks at one bank, so check
-  `grep -l "kind: comprehension" questions/*/ | xargs grep -l 'topic: "<Concept>"'` before
-  writing for a second exam.
+  folder of the earliest exam that names it; the app takes a concept's questions from the first
+  folder that has any. The planner looks at one folder, so check
+  `grep -rl 'topic: "<Concept>"' comprehension-questions/` before writing for a second exam.
 - **A page written for another exam's sense of the word.** *Inflation* is on Exam FM's syllabus,
   but its page is about loss inflation (deductibles, limits, loss distributions) and gives FM one
   line. Questions from it would put another exam's material in FM's bank, so Exam FM has none on

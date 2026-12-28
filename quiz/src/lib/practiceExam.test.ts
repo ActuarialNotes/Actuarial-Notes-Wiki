@@ -87,13 +87,6 @@ describe('drawPracticeExam', () => {
     expect([by('a'), by('b'), by('c')]).toEqual([10, 10, 20])
   })
 
-  it('leaves out comprehension questions', () => {
-    const mixed = [...pool, q('k', { comprehension: true, learning_objective: 'Statistics' })]
-    const draw = drawPracticeExam(mixed, { ...blueprint, questions: 200 }, SYLLABUS)
-    expect(draw.map(x => x.id)).not.toContain('k')
-    expect(draw).toHaveLength(120)
-  })
-
   it('keeps out what the paper doesn’t set', () => {
     const mixed = [...pool, q('w', { type: 'multi-part', learning_objective: 'Statistics' })]
     const draw = drawPracticeExam(mixed, { ...blueprint, questions: 200, types: ['multiple-choice'] }, SYLLABUS)

@@ -53,6 +53,9 @@ modules that read directly from the repo root:
   `npm run size` (`scripts/bundle-budget.mjs`, a CI step) fails a build whose first paint
   (the entry script, what it preloads and its CSS, gzipped) is over budget
 - `virtual:comprehension-checks` — `comprehension-checks/<exam-id>/`
+- `virtual:comprehension-questions` — `comprehension-questions/<exam-id>/`, a chunk per folder (a
+  concept's lowercased name → its question files) behind an index of which folder holds a concept's
+  (`lib/comprehensionQuestions.ts`); fetched lazily by a concept's page
 - `virtual:exam-guides` — the tip pages under `Guides/<exam page>/` (their markdown rides
   along in `virtual:wiki-content`; bundled but unrendered — see `lib/examGuides.ts`). A
   general guide at the top level of `Guides/` rides along in `virtual:wiki-content` too, but

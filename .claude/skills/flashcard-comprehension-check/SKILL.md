@@ -14,8 +14,9 @@ description: Write the single "quick comprehension check" question for a concept
 > any Bloom level — use **question-writer**, which grew out of this skill and
 > keeps its fork and distractor rules.
 >
-> For the three basic comprehension questions per concept that *are* served, in
-> the bank with `kind: comprehension`, use **concept-comprehension-questions**.
+> For the three comprehension questions per concept that the app does ask (the
+> Comprehension Check, `comprehension-questions/`), use
+> **concept-comprehension-questions**.
 
 ## Why this exists
 

@@ -1100,6 +1100,54 @@ function comprehensionChecksPlugin(): Plugin {
   }
 }
 
+// Comprehension questions: three short questions per concept that check the
+// reader understood its page, under comprehension-questions/<exam-id>/<id>.md
+// in the question bank's file format but outside the bank. A chunk per exam
+// folder, each a map from a concept's lowercased name to its files, behind an
+// index of which folder holds a concept's questions, so a concept page learns
+// whether it has a check without downloading any (lib/comprehensionQuestions.ts).
+async function collectComprehensionQuestions(): Promise<{ index: Record<string, string>; folders: Record<string, Record<string, string[]>> }> {
+  const root = path.join(REPO_ROOT, 'comprehension-questions')
+  const index: Record<string, string> = {}
+  const folders: Record<string, Record<string, string[]>> = {}
+  const dirs = (await readdir(root).catch(() => [] as string[])).sort()
+  for (const dir of dirs) {
+    const names = (await readdir(path.join(root, dir)).catch(() => [] as string[])).filter(n => n.endsWith('.md')).sort()
+    for (const name of names) {
+      const text = await readFile(path.join(root, dir, name), 'utf-8').catch(() => null)
+      const topic = text?.match(/^topic:\s*"?([^"\n]+?)"?\s*$/m)?.[1]
+      if (!text || !topic) continue
+      const key = topic.toLowerCase()
+      // A concept's questions are in one folder: the first that has any.
+      index[key] ??= dir
+      if (index[key] !== dir) continue
+      ;((folders[dir] ??= {})[key] ??= []).push(text)
+    }
+  }
+  return { index, folders }
+}
+
+function comprehensionQuestionsPlugin(): Plugin {
+  const MANIFEST = 'virtual:comprehension-questions'
+  const FOLDER = 'virtual:comprehension-questions/'
+  let collected: ReturnType<typeof collectComprehensionQuestions> | null = null
+  return {
+    name: 'comprehension-questions',
+    resolveId: (id) => id === MANIFEST || id.startsWith(FOLDER) ? '\0' + id : undefined,
+    load: async (resolved) => {
+      if (!resolved.startsWith('\0' + MANIFEST)) return
+      const id = resolved.slice(1)
+      const { index, folders } = await (collected ??= collectComprehensionQuestions())
+      if (id === MANIFEST) {
+        const loaders = Object.keys(folders).map(dir => `${JSON.stringify(dir)}: () => import(${JSON.stringify(FOLDER + dir)})`)
+        return `export const index = JSON.parse(${JSON.stringify(JSON.stringify(index))})\nexport const loaders = {${loaders.join(',\n')}}`
+      }
+      const folder = folders[id.slice(FOLDER.length)]
+      if (folder) return `export default ${JSON.stringify(folder)}`
+    },
+  }
+}
+
 // ── Exam guides ──────────────────────────────────────────────────────────────
 // The tip pages behind an exam page's "How to Study" card: one markdown file
 // per tip under Guides/<exam page>/<tip>.md, ordered by each page's `order:`
@@ -1573,7 +1621,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

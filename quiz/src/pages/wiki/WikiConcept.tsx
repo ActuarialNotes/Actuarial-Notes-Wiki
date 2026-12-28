@@ -1,6 +1,7 @@
 // Learn's concept page (docs/redesign-spec.md §7.2): a top row (back to where
 // the reader came from, the reader's level, more), the title as plain text,
-// the article as it is, "Next in <objective>" at its end and a fixed foot,
+// the article as it is, the Comprehension Check and "Next in <objective>" at
+// its end and a fixed foot,
 // "Practice this".
 //
 // A concept's address shows the concept and never redirects (docs/seo.md): a
@@ -29,6 +30,8 @@ import { useConceptLevel } from '@/hooks/useConceptStanding'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import { PracticeButton } from '@/components/learn/PracticeButton'
+import { ComprehensionCheck } from '@/components/learn/ComprehensionCheck'
+import { ReadMark } from '@/components/learn/ReadMark'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useStandalonePage } from '@/hooks/useStandalonePage'
@@ -217,7 +220,10 @@ export default function WikiConcept() {
         )}
       </div>
 
-      <h1 data-focus-title={conceptName} className="mt-[18px] text-[30px] font-bold leading-[1.15] tracking-tight">{conceptName}</h1>
+      <h1 data-focus-title={conceptName} className="mt-[18px] text-[30px] font-bold leading-[1.15] tracking-tight">
+        {conceptName}
+        <ReadMark concept={conceptName} className="ml-2.5 align-[0.12em]" />
+      </h1>
 
       {/* A concept on more than one syllabus: which exam it is being read for. */}
       {studyGuides.length > 1 && (
@@ -266,6 +272,8 @@ export default function WikiConcept() {
           )}
         </div>
       )}
+
+      {content !== null && !listen && <ComprehensionCheck concept={conceptName} className="mt-7" />}
 
       {content !== null && next && guide && <NextConcept objective={next.objective} next={next.next} from={guide.id} />}
 

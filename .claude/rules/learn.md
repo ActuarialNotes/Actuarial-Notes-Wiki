@@ -8,6 +8,10 @@ paths:
   - "quiz/src/hooks/{useConceptPopup,useSpotlight,usePastPapers,useWikiPage}*"
   - "quiz/e2e/wiki.spec.ts"
   - "quiz/src/lib/conceptExam.ts"
+  - "quiz/src/lib/{comprehensionQuestions,readConceptSync}*"
+  - "quiz/src/hooks/useReadConcept*"
+  - "quiz/e2e/comprehension-check.spec.ts"
+  - "comprehension-questions/**"
 ---
 
 # Study guides, concept pages and the concept popup
@@ -26,6 +30,19 @@ paths:
   new tab, a search result, a shared link) no longer redirects into the exam page and ends the
   same way: back to where the reader came from, the level button, more, the article, **Next in
   <objective>** and the fixed **Practice**.
+
+- `comprehensionQuestions.ts` — the **Comprehension Check** (2026-12-28): at the end of a concept's
+  article, on its page and in the reader (`components/learn/ComprehensionCheck.tsx`), three short
+  questions on what the page says, one at a time, each answered by pressing an option and followed
+  by its explanation. A missed one comes round again, and once all three are right the page is
+  **read** (`hooks/useReadConcepts.ts`): a tick in a ring (`components/learn/ReadMark.tsx`) after
+  the page's title and on the concept's pill on the exam page. The questions are
+  `comprehension-questions/<exam-id>/*.md` (the `concept-comprehension-questions` skill), in the
+  question bank's format and outside the bank, built as `virtual:comprehension-questions` (a chunk
+  per exam folder behind an index of concepts). A check moves no level and records nothing but
+  the read mark, which is only ever added: kept in the browser and, signed in, in
+  `user_read_concepts` (`lib/readConceptSync.ts`, a union with the server at sign-in, mounted with
+  the flashcard sync). A concept with no questions draws nothing. `e2e/comprehension-check.spec.ts`.
 
 - `syllabusChapters.ts` — the syllabus's **chapters**: which learning objective each stop of
   an exam page's walk belongs to, read off the page's `[!example]` callouts

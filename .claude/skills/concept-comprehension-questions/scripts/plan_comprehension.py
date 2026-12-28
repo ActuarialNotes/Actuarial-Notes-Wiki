@@ -2,12 +2,12 @@
 """Plan an exam's comprehension questions: one row per syllabus concept.
 
     python3 .claude/skills/concept-comprehension-questions/scripts/plan_comprehension.py \
-        "Exam FM-2 (SOA).md" questions/exam-fm fm [--json]
+        "Exam FM-2 (SOA).md" exam-fm fm [--json]
 
 For each concept the exam page links (in syllabus order, under the first
 learning objective that names it) it prints the objective, how many
-comprehension questions the bank already holds on it (`kind: comprehension`
-whose `topic` is the concept), the three ids to write the missing ones under,
+comprehension questions `comprehension-questions/<exam-id>/` already holds on
+it (by `topic`), the three ids to write the missing ones under,
 and the parked comprehension check to start from where one exists.
 Standard library only.
 """
@@ -51,18 +51,18 @@ def main(argv):
         return 2
     exam_page, bank, prefix = args
     exam_page = os.path.join(ROOT, exam_page)
-    bank_dir = os.path.join(ROOT, bank)
+    bank_dir = os.path.join(ROOT, "comprehension-questions", bank)
+    os.makedirs(bank_dir, exist_ok=True)
 
     have = {}
     used = [0]
     for name in os.listdir(bank_dir):
-        m = re.match(rf"{re.escape(prefix)}-an-(\d+)\.md$", name)
+        m = re.match(rf"{re.escape(prefix)}-cq-(\d+)\.md$", name)
         if not m:
             continue
         used.append(int(m.group(1)))
         fm = frontmatter(os.path.join(bank_dir, name))
-        if field(fm, "kind") == "comprehension":
-            have.setdefault(field(fm, "topic"), []).append(name[:-3])
+        have.setdefault(field(fm, "topic"), []).append(name[:-3])
 
     rows, seen, next_id = [], set(), max(used) + 1
     for title, names in objectives(exam_page):
@@ -72,9 +72,9 @@ def main(argv):
             seen.add(concept)
             existing = sorted(have.get(concept, []))
             missing = max(0, PER_CONCEPT - len(existing))
-            ids = [f"{prefix}-an-{next_id + k:03d}" for k in range(missing)]
+            ids = [f"{prefix}-cq-{next_id + k:03d}" for k in range(missing)]
             next_id += missing
-            check = os.path.join("comprehension-checks", os.path.basename(bank), concept + ".md")
+            check = os.path.join("comprehension-checks", bank, concept + ".md")
             rows.append({
                 "concept": concept,
                 "learning_objective": title,

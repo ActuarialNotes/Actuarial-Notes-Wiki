@@ -202,6 +202,13 @@ declare module 'virtual:comprehension-checks' {
   export default checks
 }
 
+declare module 'virtual:comprehension-questions' {
+  /** A concept's lowercased name → the folder that holds its questions. */
+  export const index: Record<string, string>
+  /** A folder's questions: a concept's lowercased name → its question files. */
+  export const loaders: Record<string, () => Promise<{ default: Record<string, string[]> }>>
+}
+
 declare module 'virtual:resource-timeline' {
   import type { TimelineRawEntry } from '@/lib/resourceTimeline'
   const timeline: TimelineRawEntry[]

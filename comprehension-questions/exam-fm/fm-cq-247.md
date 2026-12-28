@@ -1,0 +1,30 @@
+---
+id: "fm-cq-247"
+exam: "Financial Mathematics"
+topic: "Portfolio"
+learning_objective: "General Cash Flows, Portfolios, and Asset Liability Management"
+difficulty: easy
+type: multiple-choice
+bloom: understand
+wiki_link:
+  - Concepts/Portfolio
+answer: "A"
+points: 1
+---
+
+An investor holds several bonds together and values them all at one interest rate. What is the whole holding worth at that rate?
+
+- A) The total of the bonds' present values
+- B) The average of the bonds' present values
+- C) The total of the bonds' face amounts
+- D) The present value of the longest bond
+
+## Explanation
+
+At an interest rate $i$, the value of a collection of assets is the sum of their present values, $P(i) = P_1(i) + P_2(i) + \cdots + P_n(i)$.
+
+**Why not the others**
+
+- **B** averages where the values add. Averaging is how the durations of the assets are combined, with each asset's value as its weight.
+- **C** adds amounts payable in the future without discounting them.
+- **D** counts one asset and leaves out the rest.

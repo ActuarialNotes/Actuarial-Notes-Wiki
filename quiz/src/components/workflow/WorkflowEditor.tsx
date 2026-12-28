@@ -10,6 +10,7 @@ import { Plus, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { playSound } from '@/lib/soundEngine'
 import { DeleteStepPopup, FilledInSheet, SourceSheet } from '@/components/workflow/ConnectSheets'
+import type { DataFile } from '@/components/workflow/DataDrop'
 import { StartSheet } from '@/components/workflow/StartSheet'
 import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
 import { WorkflowClaudePanel } from '@/components/workflow/WorkflowClaudePanel'
@@ -292,7 +293,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     if (filled.length) setPanel({ kind: 'filled', step: added, keys: filled })
   }
 
-  const readCsv = async (file: File): Promise<NewStep | null> => {
+  const readCsv = async (file: DataFile): Promise<NewStep | null> => {
     const read = await readCsvFile(file)
     if (!read.ok) {
       say(read.error)
@@ -301,7 +302,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     playSound('fileIn')
     return { kind: 'data', ref: CSV_DATA, csv: read.table }
   }
-  const uploadCsv = async (file: File) => {
+  const uploadCsv = async (file: DataFile) => {
     setAddOpen(false)
     const step = await readCsv(file)
     if (step) add(step)
@@ -566,7 +567,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
         <div className="container mx-auto max-w-2xl px-4 pb-28 pt-2" data-testid="tool-page">{stepView}</div>
       ) : empty ? (
         <div className="mx-auto flex w-full max-w-lg flex-col items-start gap-4 px-4 pb-28 pt-6" data-testid="workflow-empty">
-          <StartSheet onAdd={add} onUploadCsv={uploadCsv} />
+          <StartSheet onAdd={add} onUploadCsv={uploadCsv} onNotice={say} />
           {addButton}
         </div>
       ) : (
@@ -603,6 +604,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
           toolsOnly={!!page}
           canNest={ref => canNest(resolve, workflow.id, ref)}
           onUploadCsv={uploadCsv}
+          onNotice={say}
           canUse={canUse}
         />
       )}

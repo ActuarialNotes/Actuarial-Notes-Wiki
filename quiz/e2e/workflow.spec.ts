@@ -548,6 +548,27 @@ test.describe('workflows', () => {
     await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('27,830.87')
   })
 
+  test('pastes cells from a spreadsheet as data, and divides one column by another', async ({ page }) => {
+    await openNew(page)
+    // What a spreadsheet puts on the clipboard: tabs between cells, a line a row.
+    await page.getByTestId('data-drop').evaluate(el => {
+      const data = new DataTransfer()
+      data.setData('text/plain', 'Type\tExpenses\tPremium\nGeneral\t10\t100\nCommission\t30\t240')
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+    })
+    const pasted = step(page, 'Pasted table')
+    await expect(pasted).toContainText('2 rows · 3 columns')
+    // A file's table is read, not typed in.
+    await expect(page.getByTestId('workflow-csv-preview').locator('input')).toHaveCount(0)
+
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-search').fill('Column Arithmetic')
+    await page.getByTestId('workflow-add-tool').filter({ hasText: 'Column Arithmetic' }).first().click()
+    await filledIn(page, 'Column Arithmetic filled in 1 input')
+    // 40 over 340, the columns' totals.
+    await expect(step(page, 'Column Arithmetic').getByTestId('workflow-step-value')).toContainText('11.76%')
+  })
+
   test('builds the Reserve review from an empty workflow and a triangle, with no connection drawn', async ({ page }) => {
     await openNew(page)
     await page.getByTestId('workflow-start-csv-input').setInputFiles(TRIANGLE)

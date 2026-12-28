@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
-import { FileSpreadsheet, Search } from 'lucide-react'
+import { useState } from 'react'
+import { Search } from 'lucide-react'
 import { INK_MENU_HEADING, INK_MENU_SEARCH } from '@/components/ui/ink'
 import { toolById, type ToolSpec } from '@/lib/tools'
 import { kindOfTool, type NewStep } from '@/lib/workflow'
+import { DataDrop, type DataFile } from './DataDrop'
 import { Row, ToolHits, WORK_OUT } from './WorkflowAddMenu'
 
 /** Where a workflow commonly starts, by what the reader has or wants. */
@@ -14,12 +15,11 @@ const COMMON: readonly { title: string; tool: string }[] = [
 
 /**
  * **An empty workflow** (docs/workflows-redesign.md, Phase 3): what do you want
- * to work out? The tools a few words find, else a few places to start and the
- * reader's own file. Every other kind of step is in Add a step, under it.
+ * to work out? The tools a few words find, else a few places to start, and a
+ * box for the reader's own table: a file dropped or chosen, or cells pasted. Every other kind of step is in Add a step, under it.
  */
-export function StartSheet({ onAdd, onUploadCsv }: { onAdd: (step: NewStep) => void; onUploadCsv: (file: File) => void }) {
+export function StartSheet({ onAdd, onUploadCsv, onNotice }: { onAdd: (step: NewStep) => void; onUploadCsv: (file: DataFile) => void; onNotice: (text: string) => void }) {
   const [query, setQuery] = useState('')
-  const fileRef = useRef<HTMLInputElement>(null)
   const add = (t: ToolSpec) => onAdd({ kind: kindOfTool(t), ref: t.id })
   return (
     <div className="w-full space-y-3 text-left">
@@ -46,22 +46,15 @@ export function StartSheet({ onAdd, onUploadCsv }: { onAdd: (step: NewStep) => v
               const spec = toolById(tool)!
               return <Row key={tool} title={title} subtitle={spec.name} onClick={() => add(spec)} testId="workflow-start-tool" data={tool} />
             })}
-            <Row title="Upload a CSV" subtitle="A table of your own" icon={FileSpreadsheet} onClick={() => fileRef.current?.click()} testId="workflow-start-csv" />
           </>
         )}
       </div>
-      <input
-        ref={fileRef}
-        type="file"
-        accept=".csv,.tsv,.txt,text/csv,text/plain"
-        className="hidden"
-        onChange={e => {
-          const file = e.target.files?.[0]
-          e.target.value = ''
-          if (file) onUploadCsv(file)
-        }}
-        data-testid="workflow-start-csv-input"
-      />
+      {!query.trim() && (
+        <>
+          <h3 className="pt-2 text-[15px] font-bold">Or start from your own data</h3>
+          <DataDrop onFile={onUploadCsv} onNotice={onNotice} inputTestId="workflow-start-csv-input" />
+        </>
+      )}
     </div>
   )
 }

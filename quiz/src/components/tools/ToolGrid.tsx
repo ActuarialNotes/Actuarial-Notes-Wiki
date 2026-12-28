@@ -9,9 +9,10 @@
 // Each grid ends in one row of moves: add and remove rows (and ages), Paste a
 // whole block from the clipboard, and Clear to start from blank cells.
 //
-// A cell that can be typed into is drawn as a well (recessed, ringed); a
-// computed cell is shaded and bold. The two must never look alike — a grid
-// that is half input and half answer has to say which half is which.
+// A cell that can be typed into is a shaded box (`WELL`, components/ui/well.ts);
+// a computed cell has no box and is bold, after a line that sets the answers
+// apart. The two must never look alike: a grid that is half input and half
+// answer has to say which half is which.
 
 import { useCoarsePointer } from '@/hooks/useCoarsePointer'
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
@@ -34,6 +35,7 @@ import { lastRun } from '@/lib/toolRuns'
 import { columnNumbers, formulaLine } from '@/lib/toolTemplate'
 import { fromMode, parseClipboardBlock, pasteRows, pasteTriangle, pastedTriangle, toMode, withoutHeader, type TriangleMode } from '@/lib/toolDraft'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { WELL } from '@/components/ui/well'
 import { cn } from '@/lib/utils'
 import { PICK } from '@/components/ui/ink'
 import { isSliderDetent } from '@/lib/distributionPlot'
@@ -47,11 +49,9 @@ export interface DraftTriangle {
 }
 
 /** A cell that can be typed into: a well, so it never reads as a printed answer. */
-const cellInput =
-  'w-full min-w-[4.25rem] rounded-md bg-ground px-2 py-1.5 text-sm tabular-nums outline-none placeholder:text-foreground/40 ring-1 ring-inset ring-border transition-shadow hover:ring-foreground focus:ring-2 focus:ring-ring'
-/** A header a reader can retype (a triangle's ages): plain until pointed at. */
-const headerInput =
-  'w-full min-w-[3rem] rounded-md bg-transparent px-2 py-1 text-right text-[13px] font-semibold text-foreground tabular-nums outline-none hover:ring-1 hover:ring-inset hover:ring-border focus:bg-ground focus:ring-2 focus:ring-ring'
+const cellInput = `w-full min-w-[4.25rem] rounded-md px-2 py-1.5 text-sm tabular-nums placeholder:text-foreground/40 ${WELL}`
+/** A header a reader can retype (a triangle's ages): a box too, since it is typed in. */
+const headerInput = `w-full min-w-[3rem] rounded-md px-2 py-1 text-right text-[13px] font-semibold text-foreground tabular-nums ${WELL}`
 
 const asText = (v: unknown) => (v == null ? '' : String(v))
 
@@ -318,7 +318,7 @@ type Panel = { kind: 'column'; key: string } | { kind: 'cell'; r: number; key: s
 
 /** The origin column stays at the left edge while the inputs scroll under it. */
 const PIN_LEFT = 'sticky left-0 z-[1] bg-ground'
-/** A computed column: bold on the ground, opaque (it is pinned over scrolling cells), at the right edge. */
+/** A computed column: bold on the ground with no box, opaque (it is pinned over scrolling cells), at the right edge. */
 const SHADED = 'z-[1] bg-ground font-semibold'
 /** The first pinned column's edge, a hairline in the text colour, so the scrolled cells read as passing under it. */
 const EDGE = 'shadow-[inset_1.5px_0_0_hsl(var(--foreground))]'
@@ -394,7 +394,7 @@ function GridCell({
         }
         onBlur?.()
       }}
-      className={cn(cellInput, className, number && 'text-right', selected && 'bg-ground text-foreground ring-2 ring-ring')}
+      className={cn(cellInput, className, number && 'text-right', selected && 'ring-2 ring-inset ring-ring')}
     />
   )
 }

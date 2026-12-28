@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1520e6a4777cab2b21cf8f63f669cf125e80167416564d62ef1dcab03195e2bc
+  content_hash: sha256:6e36f4c8fc5b3fcd940e7d8b8b1cdc13d981109b4bb2d46f90dd985eee6751be
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.1 Joint PMF, sum over R_XY = 1; P((X,Y) in A) = sum of P_XY over A; marginal PMFs by summing, HTML fetched 2026-12-19, sha256:1ef5f5f4c0bc086a2d3a4687102fd27b39321d932d9a87e062ddcb286a5ab801 — https://www.probabilitycourse.com/chapter5/5_1_1_joint_pmf.php"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.3 Conditioning and Independence, conditional PMF P_X|Y = P_XY/P_Y; independence gives product, HTML fetched 2026-12-19, sha256:150b7cd11102c665a7cf5bf0086fdcb1aae0fd06d5630615b454ef04d9135b79 — https://www.probabilitycourse.com/chapter5/5_1_3_conditioning_independence.php"
@@ -17,6 +17,9 @@ verification:
 ---
 
 ![[Media/Figures/Joint_Probability_Function.svg|340]]
+
+> [!why] What a joint probability function is for
+> Some questions are about two random variables at once, such as the number of adults and the number of cars in a household. Knowing the probabilities for each one alone doesn't tell you how often a household with two adults has two cars. A joint probability function gives the probability of each pair of values.
 
 A **Joint Probability Function** of discrete [[Random Variable|random variables]] $X$ and $Y$ gives the probability that $X = x$ and $Y = y$ at the same time:
 

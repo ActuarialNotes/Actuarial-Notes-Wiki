@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:d19885f2f72544b39143b6df5bbafa87732c9fa7b87aa52998af0972103eda7e
+  content_hash: sha256:149e3b80f287dc36129806a5f4a23dca342265d18231b229c8e16ca7e1390b21
   sources: []
   open_findings: 0
   open_critical: 0
@@ -12,7 +12,7 @@ verification:
 ---
 
 > [!why] Why sets come first
-> Probability measures how likely something is. Before you can measure that, you have to say exactly which results count. A set is how you write them down.
+> Probability measures how likely something is. Before you can measure that, you have to say exactly which results you mean, and a set is a way to write those results down.
 
 A **Set** is a collection of distinct objects, called its elements. A set is written by listing its elements between braces. The set of even numbers on a die is
 

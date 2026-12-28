@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a24865c367b02d677ece9f4a88c084c55fb36b161fa2d2b8d0f03170dc676f8e
+  content_hash: sha256:f0a087869e4275f61a7bc4618ea73906259744a98523e968dc25c7e834afaebf
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Def. 6.3, Thm 6.6 V = E(X^2) - mu^2, Thm 6.9, PDF pp.265-268 (printed 257-260), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 4.3 Variance, var and sd definitions; var(X)=0 iff constant; var(a+bX) = b^2 var(X), sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
@@ -18,6 +18,9 @@ verification:
 ---
 
 ![[Media/Figures/Variance.svg|340]]
+
+> [!why] What a variance is for
+> Two games can pay the same on average and still be very different. One pays 10 every time. The other pays 0 or 20 on the flip of a fair coin. Both pay 10 on average, but only the second is a risk. The variance measures how far the results spread around the average.
 
 A **Variance** is a measure of how spread out a [[Random Variable|random variable]] is around its [[Expected Value|mean]]. The variance of a random variable $X$ with mean $\mu = E[X]$, written $\text{Var}(X)$, is
 

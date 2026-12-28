@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c36760c355a75fbb6b3162209a2b648a10f94c4462cc3932b2a973bfb98a0a98
+  content_hash: sha256:fdaf53da566d1c4d914ce560e6280e3ac7c78148d475abcc66f1c36cdd8ca577
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ch. 6 §6.1, Thm 6.11 E(φ(X)) = integral φ f, PDF pp.233, 278 (printed 225, 270), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, definitions (discrete, continuous, mixed), change of variables, linearity without independence, increasing property, symmetry E(X)=a, E(X|A), sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
@@ -18,6 +18,9 @@ verification:
 ---
 
 ![[Media/Figures/Expected_Value.svg|340]]
+
+> [!why] What an expected value is for
+> A random variable can take many values, and you often need one number to summarize them. Suppose a game pays 6 when a die shows 6, and nothing otherwise. Over many plays, it pays about 1 per play on average. The expected value is that long-run average.
 
 An **Expected Value** is the probability-weighted average of the values a [[Random Variable|random variable]] $X$ can take. For a [[Discrete Random Variable|discrete]] $X$ with probability function $f(x)$, the expected value $E[X]$, also called the mean $\mu$, is
 

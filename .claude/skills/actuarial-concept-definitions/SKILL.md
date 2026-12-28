@@ -99,10 +99,12 @@ so it costs nothing there.
 ### 1b. What it is for — `> [!why] <title>` (optional)
 
 Only on a page that starts a new idea, where a reader meeting the subject for the
-first time would ask what it is for. It is on trial on *Set*, *Sample Space* and
-*Probability* (2026-12-28): ask the maintainer before adding one elsewhere. It goes between the figure and
+first time would ask what it is for. Twelve Exam P pages have one (2026-12-28),
+*Set*, *Probability* and *Expected Value* among them. It goes between the figure and
 the definition, open. Two to four plain sentences give the problem the concept
-solves, with an insurance or everyday case and no term the reader hasn't met. It
+solves, with a familiar case and no term the reader hasn't met. Don't lean on one
+line of insurance: the maintainer turned down a *Probability* card built on auto
+claims as too specific. Name the thing rather than point at it with "them". It
 doesn't replace the definition, which stays precise below it. A page that follows
 from another (*Permutation*, *Standard Deviation*) has none.
 

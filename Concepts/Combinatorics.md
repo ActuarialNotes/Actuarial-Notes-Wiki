@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7d7978c22b901e0ba495e14bb10f96a578871f5aaf6029ca2938625931ba7530
+  content_hash: sha256:77aeba0be69a8a94be9aa35b08cdafcd5eaa75c5f9493ccb2d020ac547f13667
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Foundations > Combinatorial Structures: multiplication principle; sampling formulas table n^k, n^(k), C(n,k), C(n+k−1,k) by order and replacement, read 2026-12-19, sha256:63ef90fd651593defb33d7772ecbe92f6198b6b655219a5cb726c76cdc393ccb — https://www.randomservices.org/random/foundations/Structures.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Finite Sampling Models > The Matching Problem: X uniform on permutations, P(X_j=x)=1/n, P(I_k=1|I_j=1)=1/(n−1); derangements b_n(0)=n!Σ(−1)^j/j! by inclusion-exclusion, (n−j)! permutations fixing a given j-set, read 2026-12-19, sha256:6c44b9152bd3fe3f4e53e442c55bb21d299ee229e7ae996e5bb893b424b2857f — https://www.randomservices.org/random/urn/Matching.html"
@@ -18,6 +18,9 @@ verification:
 ---
 
 ![[Media/Figures/Combinatorics.svg|340]]
+
+> [!why] What counting is for
+> When outcomes are equally likely, a probability is one count divided by another. A die has 6 outcomes, so you can list them. A 5-card hand from a 52-card deck has 2,598,960 possible outcomes, so you need a way to count them without a list.
 
 **Combinatorics** is the branch of [[Discrete Mathematics|discrete mathematics]] that counts the ways to arrange, select or partition objects. In probability, combinatorics is used to count the number of outcomes in an [[Event|event]] $E$.
 

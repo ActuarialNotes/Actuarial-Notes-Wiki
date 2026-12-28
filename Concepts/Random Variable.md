@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:27c0853e984964a1ea1fcdec77fa2173df222ea52e1b25ada8bc5e64a3aff9dc
+  content_hash: sha256:7beefeb45cf5f9f240be23a5ffda2dc9e3f5caf7cc98aaf5387582773a8688b2
   sources:
     - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 3.1.1 Random Variables, X: S -> R, a real-valued function assigning a number to each outcome, sha256:ca3736f28f35830a20c0db676f5abd3d68f310b0197a3f22665c800339a9d935 — https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php"
     - "Siegrist (randomservices.org), 3.1 Discrete Distributions, countable set of values, mode definition, sha256:5e0c93156553d2ef42ae0822655df7b395f7b555f4e9940c2519be1ad294fc04 — https://www.randomservices.org/random/dist/Discrete.html"
@@ -20,6 +20,9 @@ verification:
 ---
 
 ![[Media/Figures/Random_Variable.svg|340]]
+
+> [!why] What a random variable is for
+> The outcomes of an experiment aren't always numbers. A coin lands heads or tails, and a house burns down or doesn't. To find a total or an average, you need a number for each outcome, such as 1 for heads and 0 for tails. A random variable gives each outcome its number.
 
 A **Random Variable** is a function that assigns a real number to each outcome in a [[Sample Space|sample space]]. A random variable $X$ on the sample space $S$ is written
 

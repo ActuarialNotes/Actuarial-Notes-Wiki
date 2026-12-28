@@ -54,12 +54,17 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `lib/workflow*.ts` is pure and tested; the flows are `e2e/workflow.spec.ts`. Read before touching
   anything named `workflow*` or `Workflow`.
 
+- **A tool's page is the same list** (Phase 4, 2026-12-28): `components/workflow/WorkflowEditor.tsx`
+  is the editor, drawn by `pages/WorkflowBuilder.tsx` over the library's store and by `ToolPage` over
+  steps kept in `sessionStorage` (`lib/toolSteps.ts`). On a tool's page it is given `page`: no word
+  *workflow* may reach an account without Workflows, and only one with it sees **Save as a workflow**.
+
 - `docs/workflows-redesign.md` — **the Workflows redesign's build plan** (roadmap A13, decided
-  2026-11-28, revised 2026-12-26; Phases 0 to 3 built, 4 and 5 not; start at its §0): the board is replaced by a numbered list of steps in run
+  2026-11-28, revised 2026-12-26; Phases 0 to 4 built, 5 not; start at its §0): the board is replaced by a numbered list of steps in run
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Phase 4 waits on Q1; Formula is held) and three open questions (§2.1). Until a phase lands,
+  words to use, the new `Workflow` shape, the phases (Formula is held) and the three questions answered on 2026-12-28 (§2.1). Until a phase lands,
   `docs/workflows.md` is still what the code does. Read both before touching Workflows.
 
 - `docs/cowork.md` — **Workflows and Data Sources** (what was Cowork, the second mode): who sees

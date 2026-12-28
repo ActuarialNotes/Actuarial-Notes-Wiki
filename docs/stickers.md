@@ -59,7 +59,7 @@ The rest are noted where they happen: the quiz store adds a finished quiz's righ
 answers, hard right answers, concepts brought to Level 3 and cards collected
 (`awardXpAndStickers` in `stores/quizStore.ts`, which skips a guest quiz carried onto
 an account on sign-in, already counted when it was played); a tool's page counts
-`tools` when it opens (`ToolTemplate`); the Gem Shop counts `shop` on a purchase.
+`tools` when it opens (`ToolPage` in `pages/Tools.tsx`); the Gem Shop counts `shop` on a purchase.
 
 To add a sticker on an existing count, add a row to `data/stickers.ts`. To count
 something new, add the counter to `StickerCounter`, then either read its analytics

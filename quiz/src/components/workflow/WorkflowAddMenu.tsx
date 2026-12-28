@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import { BookOpen, Calculator, ChevronRight, Database, FileSpreadsheet, FileText, Library, PenLine, Plus, Search, Table2, Workflow as WorkflowIcon, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
@@ -70,6 +70,7 @@ export function WorkflowAddMenu({
   usedSources,
   after,
   library,
+  toolsOnly = false,
   canNest,
   onUploadCsv,
   canUse,
@@ -92,6 +93,8 @@ export function WorkflowAddMenu({
   after: string | null
   /** The reader's library, offered as sub-workflows (the open workflow left out). */
   library: readonly LibraryEntry[]
+  /** A tool's page: data and calculations only, and nothing of Workflows or its documents. */
+  toolsOnly?: boolean
   /** Whether a workflow may go in this one — not one that holds it already. */
   canNest: (ref: string) => boolean
   /** A CSV file chosen to upload: read, and added as a step. */
@@ -188,11 +191,11 @@ export function WorkflowAddMenu({
               <h3 className={INK_MENU_HEADING}>Other steps</h3>
             </>
           )}
-          <NavRow icon={Library} title="Source" subtitle="A document from Data Sources, and the tables it publishes" onClick={() => go({ id: 'sources' })} testId="workflow-add-sources" />
+          {!toolsOnly && <NavRow icon={Library} title="Source" subtitle="A document from Data Sources, and the tables it publishes" onClick={() => go({ id: 'sources' })} testId="workflow-add-sources" />}
           <NavRow icon={Database} title="Data" subtitle="Published tables, or your own" onClick={() => go({ id: 'data' })} testId="workflow-add-data" />
           <NavRow icon={Calculator} title="Calculation" subtitle={`${TOOLS.length - dataTools.length} tools in ${calcAreas.length} areas`} onClick={() => go({ id: 'calc' })} testId="workflow-add-calc" />
-          <NavRow icon={BookOpen} title="Concept" subtitle="The method or idea a step rests on" onClick={() => go({ id: 'concepts' })} testId="workflow-add-concepts" />
-          <NavRow icon={WorkflowIcon} title="Workflow" subtitle="One from your library, or a template, as one step" onClick={() => go({ id: 'workflows' })} testId="workflow-add-workflows" />
+          {!toolsOnly && <NavRow icon={BookOpen} title="Concept" subtitle="The method or idea a step rests on" onClick={() => go({ id: 'concepts' })} testId="workflow-add-concepts" />}
+          {!toolsOnly && <NavRow icon={WorkflowIcon} title="Workflow" subtitle="One from your library, or a template, as one step" onClick={() => go({ id: 'workflows' })} testId="workflow-add-workflows" />}
         </>
       )
       break
@@ -350,6 +353,7 @@ export function WorkflowAddMenu({
   const searchLabel = page.id === 'root' ? WORK_OUT : page.id === 'sources' ? 'Search resources' : 'Search concept pages'
 
   return (
+    <Here.Provider value={toolsOnly ? 'On this page' : 'In this workflow'}>
     <Popup onClose={onClose} label={title} back={stack.length > 1 ? { label: 'Back', onBack: back } : undefined}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
@@ -378,6 +382,7 @@ export function WorkflowAddMenu({
         {body}
       </div>
     </Popup>
+    </Here.Provider>
   )
 }
 
@@ -386,6 +391,9 @@ export function ToolHits({ query, row }: { query: string; row: (t: ToolSpec) => 
   const hits = searchTools(query)
   return hits.length ? <>{hits.map(row)}</> : <p className="px-4 py-3 text-[15px]">No tools match “{query.trim()}”.</p>
 }
+
+/** What a row already added is said to be in: a tool's page isn't called a workflow. */
+const Here = createContext('In this workflow')
 
 function NavRow({
   icon: Icon,
@@ -451,6 +459,7 @@ export function Row({
   testId?: string
   data?: string
 }) {
+  const here = useContext(Here)
   return (
     <button
       type="button"
@@ -473,11 +482,11 @@ export function Row({
         {subtitle && <span className={cn(INK_MENU_DETAIL, 'line-clamp-2')}>{subtitle}</span>}
       </span>
       {added ? (
-        <CheckMark className="h-5 w-5 text-foreground" label="In this workflow" />
+        <CheckMark className="h-5 w-5 text-foreground" label={here} />
       ) : blocked ? null : (
         <span className="flex shrink-0 items-center gap-2">
           {note && <span className={INK_MENU_VALUE}>{note}</span>}
-          {!!count && <span className={INK_MENU_VALUE} title="In this workflow already">×{count}</span>}
+          {!!count && <span className={INK_MENU_VALUE} title={`${here} already`}>×{count}</span>}
           <span className={INK_MENU_ADD} aria-hidden>
             <Plus />
           </span>

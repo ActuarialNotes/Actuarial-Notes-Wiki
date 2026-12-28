@@ -21,7 +21,8 @@ sign-up for updates (A15).
 
 A workflow is a procedure to be read, so its page is a numbered **list of steps** in the order
 they run, on a phone and on a wide screen. Until 2026-12-27 it was a board of cards and lines.
-Phases 0 to 3 of the redesign are built (`docs/workflows-redesign.md` §8).
+Phases 0 to 4 of the redesign are built (`docs/workflows-redesign.md` §8).
+Since Phase 4 a tool's own page is the same list, opening as one step (see *A tool's page*).
 
 | Piece | Where |
 | --- | --- |
@@ -175,6 +176,35 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   defaults. One nothing uses goes at once. Both can be undone.
 - **Move up** and **Move down** trade places with the next step, never past one it uses or one that
   uses it (`canMove`).
+
+## A tool's page
+
+Since 2026-12-28 `/tools/<slug>` and `/data-sources/<slug>` are a list of steps too
+(`ToolPage` in `pages/Tools.tsx`, drawing `components/workflow/WorkflowEditor.tsx`, the editor a
+workflow's page draws; `lib/toolSteps.ts` is the page's rules, pure and tested).
+
+- **It opens as one step, drawn as the tool's own page** (`StepCard`'s `page.alone`): the answer
+  large with its picture and **More** (⋯), then the inputs, each typed where it is printed. No
+  number, no note, no way to delete it. One line under the answer says which numbers are still the
+  tool's own ("Every number here is still the tool’s default.", `defaultsLine`) in place of a Default
+  mark on each. An input a tool could fill names it as a link ("Add Trend Fit"), once per tool, with
+  **Use another source** when there are others.
+- ***Use in* adds the next tool below, on the same page** (`toolsToUseIn`: the tools that take the
+  step's result and aren't on the page yet). The new step fills itself in and says what it filled in.
+  The page is then the numbered list, with Default and Missing marks and Still to do, and every step
+  offers its own *Use in*.
+- **Learn the method** and **Practice** are rows at the end of a step. There is no button held at the foot.
+- **The steps are kept for the tab** (`sessionStorage`, with the run link they started from, so a
+  different link starts again). The page's own tool still remembers its numbers on the device between visits.
+- **A run link opens as before**, as one step on the link's numbers, which are the reader's own.
+- **An account with Workflows sees Save as a workflow** once there are two steps: the steps go to the
+  library as "<first> to <last>" (`adopt` in `hooks/useWorkflows.ts`) and open at `/workflows/:id`.
+  **An account with only Tools is shown nothing of Workflows**: the title reads "<tool> + 1 more", Add a
+  step offers data and calculations only, and no popup says *workflow*.
+- **A figure is printed to two decimals, and with none when it is whole** (`shownValue` in
+  `lib/toolTemplate.ts`), on a tool's page and in a workflow alike. A focused field shows every digit,
+  and Show working, the whole table, the selection exhibit and a changed value's sentence keep the
+  engine's precision.
 
 ## Running it in Claude
 

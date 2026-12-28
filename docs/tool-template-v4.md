@@ -1,5 +1,11 @@
 # Tool template v4: the simplified page
 
+> **Since 2026-12-28 a tool's page is a list of steps** (`docs/workflows.md`, "A tool's page"). The
+> page is drawn by `StepCard`, not `ToolTemplate.tsx`, which is deleted. What still holds below: the
+> answer bare with its picture, More, and *Use in* rows. What changed: a number is typed where it is
+> printed (no slider, no keypad sheet), *Use in* adds a step on the same page, Learn the method and
+> Practice are rows at the end, and the chain and Takes from are gone from More.
+
 The fourth pass on the tool page (`docs/actuarial-tools.md` §19, after `docs/tool-template-v3.md`).
 The maintainer asked for the tools to be made dramatically simpler, the design was drawn for all 39
 tools on one canvas (<https://claude.ai/artifact/N1hbnZ5eCi157BKJS4Bkzw>), and the maintainer chose

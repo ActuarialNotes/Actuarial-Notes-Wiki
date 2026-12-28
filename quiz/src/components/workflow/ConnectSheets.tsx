@@ -94,12 +94,14 @@ export function FilledInSheet({ workflow, runs, step, keys, into, onChange, onUn
  * **Where an input comes from**: a step already here, one to add for it, or no
  * step at all. The one it has now is ticked.
  */
-export function SourceSheet({ workflow, run, step: id, input, resolve, onStep, onAdd, onCsv, onType, onDefault, onClose }: {
+export function SourceSheet({ workflow, run, step: id, input, resolve, here: hereTitle = 'In this workflow', onStep, onAdd, onCsv, onType, onDefault, onClose }: {
   workflow: Workflow
   run: StepRun | undefined
   step: string
   input: string
   resolve?: WorkflowResolver
+  /** What the steps already there are listed under; a tool's page isn't called a workflow. */
+  here?: string
   onStep: (from: InputChoices['here'][number]) => void
   onAdd: (choice: InputChoices['add'][number]) => void
   onCsv: (file: File) => void
@@ -126,7 +128,7 @@ export function SourceSheet({ workflow, run, step: id, input, resolve, onStep, o
       <div className={LIST} data-testid="workflow-source">
         {here.length > 0 && (
           <>
-            <h3 className={INK_MENU_HEADING}>In this workflow</h3>
+            <h3 className={INK_MENU_HEADING}>{hereTitle}</h3>
             {here.map(h => (
               <Line key={h.step} title={nameIn(workflow, h.step)} detail={h.via === 'table' ? 'Choose which of its columns' : h.how} end={tick(from === h.step)} onClick={() => onStep(h)} testId="workflow-source-step" data={h.step} />
             ))}

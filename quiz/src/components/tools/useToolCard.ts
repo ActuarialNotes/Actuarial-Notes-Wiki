@@ -74,6 +74,9 @@ export const SELECTING_TOOL = 'reserving.age_to_age_factors'
 /** The key a tool page keeps its draft under (localStorage, this device only — R7). */
 const DRAFT_STORE = 'actuarial_tool_draft:'
 
+/** Where a tool's page keeps the reader's own numbers for the tool between visits. */
+export const toolDraftKey = (spec: { id: string }) => `${DRAFT_STORE}${spec.id}`
+
 function readStore(key: string): string | null {
   try {
     return window.localStorage.getItem(key)
@@ -153,6 +156,8 @@ export interface ToolCardOptions {
   onResult?: (result: ToolResult | null) => void
   embedded?: boolean
   persist?: boolean
+  /** Keep Age-to-Age Factors' picks on this device, where the page keeps the draft itself (a tool's page as steps). */
+  keepPicks?: boolean
   /**
    * The slug of the tool that sent this run (the run URL's `?from=`): every
    * value it carried arrives **linked** to it, not as the reader's own
@@ -161,7 +166,7 @@ export interface ToolCardOptions {
   sender?: string | null
 }
 
-export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded = false, persist = false, sender = null }: ToolCardOptions) {
+export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded = false, persist = false, keepPicks = false, sender = null }: ToolCardOptions) {
   const navigate = useNavigate()
   const storeKey = `${DRAFT_STORE}${spec.id}`
   const [draft, setDraft] = useState<Draft>(() =>
@@ -232,11 +237,11 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
     if (!selecting) return []
     const fromLink = typeof window === 'undefined' ? null : picksFromHash(window.location.hash)
     if (fromLink) return fromLink
-    return (persist && initialInput === undefined ? picksFromStore(readStore(picksKey)) : null) ?? []
+    return (keepPicks || (persist && initialInput === undefined) ? picksFromStore(readStore(picksKey)) : null) ?? []
   })
   useEffect(() => {
-    if (persist && selecting) writeStore(picksKey, picks.some(Boolean) ? JSON.stringify(picks) : null)
-  }, [persist, selecting, picksKey, picks])
+    if ((persist || keepPicks) && selecting) writeStore(picksKey, picks.some(Boolean) ? JSON.stringify(picks) : null)
+  }, [persist, keepPicks, selecting, picksKey, picks])
 
   const outcome = useMemo(() => {
     if (wantsFilings && !filingsReady) {

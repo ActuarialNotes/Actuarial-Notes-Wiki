@@ -1,13 +1,19 @@
+import type { Page } from '@playwright/test'
 import { test, expect } from './test'
 import { signIn } from './fixtures/signedIn'
 
 // Actuarial Tools (docs/actuarial-tools.md): calculators that each do one
-// thing, one live card each. The smoke checks the way in from Apply, the
-// catalogue lists the tools, a card recomputes as an input changes (no Run
-// button), a result can be sent on to the next tool, a run link opens the run
-// it names, and a scalar card fits a phone without scrolling (R10).
-/** A factor as a grid cell prints it once it isn't being edited: 1.000, 1.5152 (every digit is kept). */
-const factor = (n: number) => n.toFixed(4)
+// thing. The smoke checks the way in from Apply, the catalogue lists the
+// tools, a page recomputes as an input changes (no Run button), a run link
+// opens the run it names, and a scalar tool's answer fits a phone (R10).
+//
+// A tool's page is a list of steps that opens as one (docs/workflows.md, "A
+// tool's page"): *Use in* adds the next tool below, on the same page.
+/** A figure as a step prints it: two decimals, and none for a whole number. */
+const shown = (n: number) => String(Number(n.toFixed(2))).includes('.') ? n.toFixed(2) : String(Math.round(n))
+
+/** A step of the page's list, by its tool's name. */
+const stepRow = (page: Page, name: string) => page.locator('[data-workflow-step]').filter({ has: page.getByTestId('workflow-step-name').getByText(name, { exact: true }) })
 
 test.describe('tools', () => {
   test('opens from Apply and lists the tools by area', async ({ page }) => {
@@ -71,19 +77,80 @@ test.describe('tools', () => {
     await expect(page.getByRole('link', { name: /Friedland \(2010\), Ch\. 9, Exhibit I, Sheet 1, p\. 162/ })).toBeVisible()
   })
 
-  test('sends age-to-age averages on to Development to Ultimate', async ({ page }) => {
+  test('adds Development to Ultimate below Age-to-Age Factors, on the same page', async ({ page }) => {
     await page.goto('/tools/age-to-age-factors')
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
     await page.getByRole('button', { name: 'Use in Development to Ultimate' }).click()
-    await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
+    // No page change: the tool is now the first of two steps, and the new one says what it filled in.
+    await expect(page).toHaveURL(/\/tools\/age-to-age-factors$/)
+    await expect(page.getByRole('dialog')).toContainText('Development to Ultimate filled in')
+    await page.getByTestId('workflow-filled-done').click()
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByTestId('step-from').first()).toContainText('Age-to-Age Factors')
     // The averages arrive as the selected factors: 12–24 is 1,500 + 1,700 + 1,800 over 1,000 + 1,100 + 1,200.
-    await expect(page.getByLabel('Factor to next, row 1')).toHaveValue(factor((1500 + 1700 + 1800) / (1000 + 1100 + 1200)))
+    await expect(panel.getByLabel('Factor to next, row 1')).toHaveValue(shown((1500 + 1700 + 1800) / (1000 + 1100 + 1200)))
+    // The steps last a reload, and Start again is one tool once more.
+    await page.reload()
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
+  })
+
+  test('saves the steps built on a tool\'s page as a workflow', async ({ page }) => {
+    await page.goto('/tools/development-to-ultimate')
+    await expect(page.getByTestId('tool-save-workflow')).toHaveCount(0)
+    await page.getByTestId('tool-gives-to').getByRole('button', { name: 'Use in Chain Ladder' }).click()
+    await page.getByTestId('workflow-filled-done').click()
+    await expect(page.getByTestId('tool-breadcrumb')).toContainText('Unsaved workflow')
+    await page.getByTestId('tool-save-workflow').click()
+    await expect(page).toHaveURL(/\/workflows\/[^/]+$/)
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    await expect(page.getByText('Development to Ultimate to Chain Ladder').first()).toBeVisible()
+    // The tool's page is one tool again.
+    await page.goto('/tools/development-to-ultimate')
+    await expect(page.getByTestId('tool-card')).toBeVisible()
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
+  })
+
+  // Phase 4's done-when (docs/workflows-redesign.md §8): the reserving chain on one page, on a phone.
+  test('works a triangle through to Bornhuetter-Ferguson on one page, on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/tools/age-to-age-factors')
+    await page.getByLabel('Origin 2023, age 12').fill('13000')
+    await page.getByLabel('Origin 2023, age 12').blur()
+    await page.getByRole('button', { name: 'Use in Development to Ultimate' }).click()
+    await page.getByTestId('workflow-filled-done').click()
+    await page.getByTestId('workflow-step-panel').getByRole('button', { name: 'Use in Bornhuetter-Ferguson' }).click()
+    await page.getByTestId('workflow-filled-done').click()
+    await expect(page).toHaveURL(/\/tools\/age-to-age-factors$/)
+    // On a phone the open step is drawn in its place in the list: two closed rows above it.
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    const bf = page.getByTestId('workflow-step-panel')
+    await expect(bf).toContainText('Bornhuetter-Ferguson')
+    // The method's rows are the triangle's origins at its latest diagonal, with the CDFs beside them.
+    await expect(bf.getByLabel('Latest, row 4')).toHaveValue('13,000')
+    // 12 to ultimate on the volume-weighted factors: 5,000/3,300 × 3,500/3,200 × 1,700/1,650.
+    await expect(bf.getByLabel('CDF, row 4')).toHaveValue(shown((5000 / 3300) * (3500 / 3200) * (1700 / 1650)))
+    // The expected claims are the reader's judgment: Missing until they are given, and then there is an answer.
+    await expect(bf.getByTestId('mark-missing').first()).toBeVisible()
+    for (const [row, expected] of [[1, '1690'], [2, '1820'], [3, '1950'], [4, '19500']] as const) {
+      await bf.getByLabel(`Expected, row ${row}`).fill(expected)
+    }
+    await bf.getByLabel('Expected, row 4').blur()
+    await expect(bf.getByTestId('tool-tile').first()).not.toBeEmpty()
+    await expect(bf.getByTestId('mark-missing')).toHaveCount(0)
+    // Nothing runs past the phone's edge.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
   test('opens the run a link names', async ({ page }) => {
     const input = { payment: 250, n: 4, i: 0 }
     const fragment = Buffer.from(JSON.stringify(input)).toString('base64url')
     await page.goto(`/tools/annuity#input=${fragment}`)
-    await expect(page.getByTestId('tool-tile').first()).toHaveText('1,000.00')
+    await expect(page.getByTestId('tool-tile').first()).toHaveText('1,000')
+    // A run link's numbers are the reader's own: nothing is said to be the tool's default.
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
   })
 
   test('draws two triangles, named, and divides them', async ({ page }) => {
@@ -92,9 +159,9 @@ test.describe('tools', () => {
     await expect(card.getByRole('region', { name: 'Numerator' })).toBeVisible()
     await expect(card.getByRole('region', { name: 'Denominator' })).toBeVisible()
     const latest = card.getByTestId('tool-tile').first()
-    await expect(latest).toHaveText('0.4167')
+    await expect(latest).toHaveText('0.42')
     await card.getByRole('region', { name: 'Numerator' }).getByLabel('Origin 2023, age 12').fill('600')
-    await expect(latest).toHaveText('0.5000')
+    await expect(latest).toHaveText('0.50')
   })
 
   test('takes rate changes beside the factors they produce', async ({ page }) => {
@@ -104,20 +171,20 @@ test.describe('tools', () => {
     const before = await latest.textContent()
     await card.getByLabel('Change, row 3').fill('0.10')
     await expect(latest).not.toHaveText(before ?? '')
-    // The factors by year are the full table, folded under the answer.
-    await card.locator('[data-testid="tool-full-table"] summary').click()
-    await expect(card.getByRole('columnheader', { name: 'OLF' })).toBeVisible()
+    // The factors by year are the whole table, behind See the table.
+    await card.getByTestId('step-see-table').click()
+    await expect(page.getByRole('dialog').getByRole('columnheader', { name: 'OLF' })).toBeVisible()
   })
 
   test('draws only the parameters the chosen distribution takes', async ({ page }) => {
     await page.goto('/tools/distribution')
     const card = page.getByTestId('tool-card')
-    await expect(card.getByLabel('Mean value')).toBeVisible()
-    // A long choice opens its own sheet of options.
-    await card.getByRole('button', { name: /^Distribution: / }).click()
-    await page.getByTestId('value-sheet').getByRole('radio', { name: 'Poisson' }).click()
-    await expect(card.getByLabel('Mean count value')).toBeVisible()
-    await expect(card.getByLabel('Mean value')).toHaveCount(0)
+    await expect(card.locator('[data-field="mu"]')).toContainText('Mean')
+    // A choice opens its own sheet of options.
+    await card.locator('[data-field="family"]').getByRole('button').click()
+    await page.getByRole('radio', { name: 'Poisson' }).click()
+    await expect(card.locator('[data-field="lambda"]')).toContainText('Mean count')
+    await expect(card.locator('[data-field="mu"]')).toHaveCount(0)
   })
 
   test('reads an effective date from the date control', async ({ page }) => {
@@ -146,7 +213,7 @@ test.describe('tools', () => {
     }
   })
 
-  // The simplified page (docs/tool-template-v4.md): the answer, its picture and one line an input; the rest behind More.
+  // A tool alone (docs/workflows.md, "A tool's page"): the answer, its picture and one typed line an input; the rest behind More.
   test('draws a tool as its answer, picture and inputs, with the rest under More', async ({ page }) => {
     await page.goto('/tools/limited-expected-value')
     const card = page.getByTestId('tool-card')
@@ -155,15 +222,22 @@ test.describe('tools', () => {
     await expect(card.getByTestId('tool-figure')).toBeVisible()
     await expect(card.getByRole('slider')).toHaveCount(0)
     await expect(card.getByText('Show working')).toHaveCount(0)
-    await expect(card.getByText('◆')).toHaveCount(0)
-    await card.getByRole('button', { name: /^Limit: / }).click()
-    await expect(card.getByRole('slider')).toHaveCount(1)
+    // One line says the numbers are still the tool's own, in place of a mark on each.
+    await expect(card.getByTestId('tool-defaults')).toHaveText('Every number here is still the tool’s default.')
+    await expect(card.getByTestId('mark-default')).toHaveCount(0)
+    const limit = card.locator('[data-field="u"]').getByTestId('step-value')
+    await limit.fill('3000')
+    await limit.blur()
+    await expect(card.getByTestId('tool-tile').first()).not.toHaveText('864.66')
+    await expect(card.getByTestId('tool-defaults')).not.toHaveText('Every number here is still the tool’s default.')
     await card.getByTestId('tool-more').click()
     const sheet = page.getByTestId('tool-more-sheet')
-    await expect(sheet.getByTestId('tool-learn-method')).toBeVisible()
     await expect(sheet.getByText('Show working')).toBeVisible()
     await expect(sheet.getByRole('button', { name: 'Download .xlsx' })).toBeVisible()
     await expect(sheet.getByRole('button', { name: 'Start again' })).toBeVisible()
+    // What connected one tool to another is on the page now, not in the sheet.
+    await expect(sheet.getByTestId('tool-chain')).toHaveCount(0)
+    await expect(sheet.getByTestId('tool-takes-from')).toHaveCount(0)
   })
 
   test('draws a figure that follows the inputs, and sets an input when its point is dragged', async ({ page }) => {
@@ -202,41 +276,43 @@ test.describe('tools', () => {
     await expect(page).toHaveURL(/\/tools\/cape-cod$/)
   })
 
-  test('fills a column from the tool that produces it, and keeps the answer column on screen', async ({ page }) => {
+  test('fills a column from the tool that produces it, on the same page', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/tools/bornhuetter-ferguson')
     const card = page.getByTestId('tool-card')
-    // The ultimate column is pinned at the right edge, inside the card.
-    const cardBox = (await card.boundingBox())!
-    const ult = (await card.getByRole('columnheader', { name: /Ultimate/ }).boundingBox())!
-    expect(ult.x + ult.width).toBeLessThanOrEqual(cardBox.x + cardBox.width)
+    // The table fits the phone: nothing runs past its edge.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
     // A typed amount prints with its separators once the cell is left.
     await card.getByLabel('Latest, row 1').fill('1700*2')
     await card.getByLabel('Latest, row 2').focus()
     await expect(card.getByLabel('Latest, row 1')).toHaveValue('3,400')
-    await card.getByRole('button', { name: 'CDF column' }).click()
-    await page.getByRole('button', { name: 'From Development to Ultimate' }).click()
-    const sheet = page.getByTestId('source-sheet')
-    await expect(sheet).toBeVisible()
-    await sheet.getByRole('button', { name: 'Use these' }).click()
-    await expect(sheet).toHaveCount(0)
+    // The column says which tool would fill it, and adds it as a step above.
+    await card.locator('[data-for="rows.cdf"]').getByRole('button', { name: 'Add Development to Ultimate' }).click()
+    await expect(page).toHaveURL(/\/tools\/bornhuetter-ferguson$/)
+    await page.getByTestId('workflow-filled-done').click()
+    await stepRow(page, 'Bornhuetter-Ferguson').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel).toContainText('Bornhuetter-Ferguson')
+    await expect(panel.getByTestId('step-from').filter({ hasText: 'Development to Ultimate' })).toBeVisible()
     // The latest origin takes the first age's CDF: 1.5 × 1.1 × 1.03.
-    await expect(card.getByLabel('CDF, row 4')).toHaveValue('1.6995')
-    await card.getByRole('button', { name: 'CDF column' }).click()
-    await page.getByLabel('Every row').fill('1.1')
-    await page.getByRole('button', { name: 'Set', exact: true }).click()
-    await expect(card.getByLabel('CDF, row 1')).toHaveValue('1.1000')
+    await expect(panel.getByLabel('CDF, row 4')).toHaveValue(shown(1.5 * 1.1 * 1.03))
+    // Focused, a figure shows every digit.
+    await panel.getByLabel('CDF, row 4').focus()
+    await expect(panel.getByLabel('CDF, row 4')).toHaveValue(/^1\.6995/)
   })
 
-  test('selects the factors from the averages and sends the selections on', async ({ page }) => {
+  test('selects the factors from the averages and takes the selections on', async ({ page }) => {
     await page.goto('/tools/age-to-age-factors')
     await page.getByRole('button', { name: 'Select Simple all at every age' }).click()
     await expect(page.getByTestId('selected-factor').first()).toContainText('Simple all')
     await page.getByRole('button', { name: 'Use selections in Development to Ultimate' }).click()
-    await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
-    // 12–24, the simple mean: (1.5 + 1700/1100 + 1.5) / 3.
+    await expect(page).toHaveURL(/\/tools\/age-to-age-factors$/)
+    // 12–24, the simple mean: (1.5 + 1700/1100 + 1.5) / 3. The selections are the reader's own factors.
     const simple = (1.5 + 1700 / 1100 + 1.5) / 3
-    await expect(page.getByLabel('Factor to next, row 1')).toHaveValue(factor(simple))
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByLabel('Factor to next, row 1')).toHaveValue(shown(simple))
+    await panel.getByLabel('Factor to next, row 1').focus()
+    await expect(panel.getByLabel('Factor to next, row 1')).toHaveValue(/^1\.5151/)
   })
 
   test('keeps the reader\'s inputs between visits, and a reset can be undone', async ({ page }) => {
@@ -244,14 +320,14 @@ test.describe('tools', () => {
     const card = page.getByTestId('tool-card')
     const latest = card.getByTestId('tool-tile').first()
     await card.getByRole('region', { name: 'Numerator' }).getByLabel('Origin 2023, age 12').fill('600')
-    await expect(latest).toHaveText('0.5000')
+    await expect(latest).toHaveText('0.50')
     await page.reload()
-    await expect(latest).toHaveText('0.5000')
+    await expect(latest).toHaveText('0.50')
     await card.getByRole('button', { name: 'More', exact: true }).click()
     await page.getByTestId('tool-start-again').click()
-    await expect(latest).toHaveText('0.4167')
+    await expect(latest).toHaveText('0.42')
     await card.getByTestId('tool-undo-reset').click()
-    await expect(latest).toHaveText('0.5000')
+    await expect(latest).toHaveText('0.50')
   })
 
   test('says what is wrong with an input under that input', async ({ page }) => {
@@ -259,9 +335,7 @@ test.describe('tools', () => {
     const card = page.getByTestId('tool-card')
     const denominator = card.getByRole('region', { name: 'Denominator' })
     await denominator.getByLabel('Origin 2023, age 12').fill('')
-    await expect(denominator.getByRole('alert')).toContainText('row 3')
-    await denominator.getByRole('button', { name: 'Clear every cell' }).click()
-    await expect(denominator.getByLabel('Origin 2021, age 12')).toHaveValue('')
+    await expect(card.getByRole('alert').first()).toContainText('row 3')
   })
   // The Assumptions Bank (docs/assumptions-bank.md): a published figure taken
   // into a tool, from the shelf or from the field's own From… menu, and the
@@ -272,116 +346,19 @@ test.describe('tools', () => {
     await page.getByRole('link', { name: /Use Profit provision .* as Profit & contingency in Permissible Loss Ratio/ }).click()
     await expect(page).toHaveURL(/\/tools\/permissible-loss-ratio#input=/)
 
-    // The template (§19): the value pill, and a source tag naming the document.
+    // The figure is on its row, with the document it was read from under it.
     const card = page.getByTestId('tool-card')
-    const pill = card.getByRole('button', { name: 'Profit & contingency value' })
-    await expect(pill).toHaveText('6%')
     const row = card.locator('[data-field="profit"]')
-    await expect(row.locator('[data-source="published"]')).toContainText('AIRB, Alberta')
-    // The chip opens the figure's explanation in place, under the row (template v2, §3.5).
-    await row.locator('[data-source="published"]').click()
-    await expect(row.getByTestId('figure-details')).toContainText('maximum profit provision')
-    await expect(row.getByTestId('figure-details')).toContainText('Private passenger vehicles')
-    await expect(row.getByTestId('tool-unchecked')).toBeVisible()
-    await expect(card.getByTestId('tool-tile').first()).toHaveText('69.00%')
+    const value = row.getByTestId('step-value')
+    await expect(value).toHaveValue('6%')
+    await expect(row).toContainText('Automobile Insurance Rate Board')
+    await expect(card.getByTestId('tool-tile').first()).toHaveText('69%')
 
-    // A number of the reader's own, typed on the sheet's keypad, replaces the figure and its source.
-    await pill.click()
-    const sheet = page.getByTestId('value-sheet')
-    await sheet.getByRole('button', { name: '4', exact: true }).click()
-    await expect(sheet.getByTestId('keypad-entry')).toHaveText('4%')
-    await sheet.getByRole('button', { name: 'Done' }).click()
-    await expect(pill).toHaveText('4%')
-    await expect(row.locator('[data-source="yours"]')).toBeVisible()
-    await expect(row.locator('[data-source="published"]')).toHaveCount(0)
-  })
-
-  test('picks a published figure in a template tool\'s edit sheet, and goes back to the default', async ({ page }) => {
-    await page.goto('/tools/permissible-loss-ratio')
-    const card = page.getByTestId('tool-card')
-    await card.getByRole('button', { name: 'Profit & contingency value' }).click()
-    const sheet = page.getByTestId('value-sheet')
-    const figures = sheet.getByTestId('tool-bank-figures')
-    // Level 1, then level 2 in place: what it is, and Use.
-    await figures.getByTestId('figure-line').filter({ hasText: '6.0%' }).click()
-    await expect(figures.getByTestId('figure-details')).toContainText('Your 5% is below this cap.')
-    await figures.getByRole('button', { name: 'Use 6.0%' }).click()
-    await expect(sheet.getByTestId('value-sheet-value')).toHaveText('6%')
-    await expect(figures.getByTestId('figure-in-use')).toBeVisible()
-    await sheet.getByRole('radio', { name: /Back to the default/ }).click()
-    await expect(sheet.getByTestId('value-sheet-value')).toHaveText('5%')
-    await sheet.getByRole('button', { name: 'Done' }).click()
-    // Provenance by exception (v3 §2.4): a value back at its default carries no chip.
-    await expect(card.locator('[data-field="profit"] [data-source]')).toHaveCount(0)
-  })
-
-  // Template v2 (docs/tool-template-v2.md): navigation and connection.
-  test('carries Expense Ratios into Permissible Loss Ratio, arriving linked, and unlinks', async ({ page }) => {
-    await page.goto('/tools/expense-ratios')
-    const card = page.getByTestId('tool-card')
-    // Nothing feeds it; the answer leads with the total, the published total under the bar.
-    await expect(card.getByTestId('tool-takes-from')).toHaveCount(0)
-    await expect(card.getByTestId('tool-tile').first()).toHaveText('28.08%')
-    await card.getByRole('button', { name: 'More', exact: true }).click()
-    await expect(page.getByTestId('tool-comparison')).toContainText('27.8%')
-    await page.keyboard.press('Escape')
-    // Two tools take its result: a row each.
-    const gives = card.getByTestId('tool-gives-to')
-    await expect(gives.getByRole('button')).toHaveCount(2)
-    await gives.getByRole('button', { name: 'Use in Permissible Loss Ratio' }).click()
-    await expect(page).toHaveURL(/\/tools\/permissible-loss-ratio\?from=expense-ratios#input=/)
-
-    const plr = page.getByTestId('tool-card')
-    await expect(page.getByTestId('tool-breadcrumb')).toContainText('Expense Ratios')
-    await plr.getByRole('button', { name: 'More', exact: true }).click()
-    await expect(page.getByTestId('tool-takes-from')).toContainText('Expense Ratios')
-    await page.keyboard.press('Escape')
-    const fixed = plr.locator('[data-field="fixed"]')
-    await expect(fixed.locator('[data-source="linked"]')).toContainText('Expense Ratios')
-    await expect(fixed.locator('[data-linked]')).toBeVisible()
-    await fixed.locator('[data-source="linked"]').click()
-    await fixed.getByTestId('link-details').getByRole('button', { name: 'Unlink' }).click()
-    await expect(fixed.locator('[data-source="yours"]')).toBeVisible()
-    // Back through the breadcrumb returns to the tool that sent it.
-    await page.getByTestId('tool-breadcrumb').getByRole('link', { name: 'Expense Ratios' }).click()
-    await expect(page).toHaveURL(/\/tools\/expense-ratios/)
-  })
-
-  test('lists the tools in front of Trend Factor, and the trends the document holds but the bank hasn\'t entered', async ({ page }) => {
-    await page.goto('/tools/trend-factor')
-    const card = page.getByTestId('tool-card')
-    await expect(card.getByTestId('tool-tile').first()).toHaveText('1.0767')
-    // The three tools are alternatives for the one annual trend: offered on that row, not above the card.
-    await expect(card.getByTestId('tool-takes-from')).toHaveCount(0)
-    await expect(card.getByTestId('judgment-legend')).toHaveCount(0)
-    await expect(card.locator('[data-source="default"]')).toHaveCount(0)
-    await card.getByRole('button', { name: /^Annual trend:/ }).click()
-    await expect(card.getByTestId('take-from').getByRole('button')).toHaveCount(3)
-    await card.getByRole('button', { name: 'Annual trend value' }).click()
-    const sheet = page.getByTestId('value-sheet')
-    await expect(sheet.getByTestId('pending-figure')).toContainText('Loss cost trends, by coverage')
-    await expect(sheet.getByTestId('pending-figure')).toContainText('haven’t been entered here yet')
-  })
-
-  test('opens a long tool\'s inputs in the sheet, and keeps its answer in the title strip once scrolled', async ({ page }) => {
-    // A short phone: every number row is one line until tapped, so the page is short too.
-    await page.setViewportSize({ width: 390, height: 600 })
-    await page.goto('/tools/bond-price')
-    const card = page.getByTestId('tool-card')
-    // Six inputs: no slider until a row is tapped, and then in place; the number opens the keypad.
-    await expect(card.getByRole('slider')).toHaveCount(0)
-    await card.getByRole('button', { name: /^Yield, convertible m-thly: / }).click()
-    await expect(card.getByRole('slider')).toHaveCount(1)
-    await card.getByRole('button', { name: /^Yield, convertible m-thly.* value$/ }).click()
-    const sheet = page.getByTestId('value-sheet')
-    await expect(sheet.getByRole('slider')).toHaveCount(0)
-    for (const k of ['6', 'Point', '5']) await sheet.getByRole('button', { name: k, exact: true }).click()
-    await sheet.getByRole('button', { name: 'Done' }).click()
-    await expect(card.getByTestId('tool-tile').first()).not.toHaveText('1,077.95')
-    await page.evaluate(() => window.scrollTo(0, 0))
-    await expect(page.getByTestId('tool-pinned-answer')).toHaveCount(0)
-    await page.mouse.wheel(0, 600)
-    await expect(page.getByTestId('tool-pinned-answer')).toBeVisible()
+    // A number of the reader's own replaces the figure and its source.
+    await value.fill('4')
+    await value.blur()
+    await expect(value).toHaveValue('4%')
+    await expect(row).not.toContainText('Automobile Insurance Rate Board')
   })
 
   test('offers the bank\'s figures on a field\'s row, and uses one in place', async ({ page }) => {
@@ -395,8 +372,71 @@ test.describe('tools', () => {
     await expect(list.getByTestId('figure-line')).toContainText('Amortization of insurance acquisition cash flows')
     // The one figure on offer is open already.
     await list.getByRole('button', { name: 'Use 20.0%' }).click()
-    await expect(card.getByRole('button', { name: /^Variable expense ratio.* value$/ })).toHaveText('20%')
-    await expect(row.locator('[data-source="published"]')).toContainText('AIRB, Alberta')
+    await expect(row.getByTestId('step-value')).toHaveValue('20%')
+    await expect(row).toContainText('Automobile Insurance Rate Board')
+  })
+
+  // What Takes from and "Or take it from" did is on the input and under the tool (docs/workflows.md, "A tool's page").
+  test('carries Expense Ratios into Permissible Loss Ratio as a step below, and types over what it fills', async ({ page }) => {
+    await page.goto('/tools/expense-ratios')
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByTestId('tool-tile').first()).toHaveText('28.08%')
+    await card.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByTestId('tool-comparison')).toContainText('27.8%')
+    await page.keyboard.press('Escape')
+    // Two tools take its result: a row each.
+    const gives = card.getByTestId('tool-gives-to')
+    await expect(gives.getByRole('button')).toHaveCount(2)
+    await gives.getByRole('button', { name: 'Use in Permissible Loss Ratio' }).click()
+    await expect(page).toHaveURL(/\/tools\/expense-ratios$/)
+    await page.getByTestId('workflow-filled-done').click()
+
+    const panel = page.getByTestId('workflow-step-panel')
+    const fixed = panel.locator('[data-field="fixed"]')
+    await expect(fixed.getByTestId('step-from')).toContainText('Expense Ratios')
+    // The tool already added is no longer offered; the one that isn't still is.
+    await stepRow(page, 'Expense Ratios').click()
+    await expect(page.getByTestId('workflow-step-panel').getByTestId('tool-gives-to').getByRole('button')).toHaveCount(1)
+    // Typing over a filled input keeps the reader's number and says what was there.
+    await stepRow(page, 'Permissible Loss Ratio').click()
+    const value = page.getByTestId('workflow-step-panel').locator('[data-field="fixed"]').getByTestId('step-value')
+    await value.fill('12')
+    await value.blur()
+    await expect(page.getByTestId('step-changed')).toContainText('You changed')
+  })
+
+  test('names a tool that would fill Trend Factor\'s trend, with the others a tap away', async ({ page }) => {
+    await page.goto('/tools/trend-factor')
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByTestId('tool-tile').first()).toHaveText('1.08')
+    const trend = card.locator('[data-field="trend"]')
+    await expect(trend.getByTestId('step-fillers').getByRole('button', { name: /^Add / })).toHaveCount(1)
+    // Three tools give an annual trend: the rest are in the input's own popup.
+    await trend.getByTestId('step-use-another').click()
+    const sheet = page.getByTestId('workflow-source')
+    await expect(sheet.getByTestId('workflow-source-add')).toHaveCount(3)
+    // The page is one tool, so the popup doesn't call it a workflow.
+    await expect(page.getByRole('dialog')).not.toContainText(/workflow/i)
+    await sheet.getByTestId('workflow-source-add').first().click()
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(2)
+    await expect(page).toHaveURL(/\/tools\/trend-factor$/)
+  })
+
+  test('keeps a long tool\'s answer in the title strip once scrolled', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 })
+    await page.goto('/tools/bond-price')
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByRole('slider')).toHaveCount(0)
+    // Bond Yield would fill several of its numbers: it is named once.
+    await expect(card.getByRole('button', { name: 'Add Bond Yield' })).toHaveCount(1)
+    const y = card.locator('[data-field="yield"]').getByTestId('step-value')
+    await y.fill('6.5')
+    await y.blur()
+    await expect(card.getByTestId('tool-tile').first()).not.toHaveText('1,077.95')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(page.getByTestId('tool-pinned-answer')).toHaveCount(0)
+    await page.mouse.wheel(0, 600)
+    await expect(page.getByTestId('tool-pinned-answer')).toBeVisible()
   })
 
   test('shows a document\'s figures on its resource page', async ({ page }) => {
@@ -411,19 +451,18 @@ test.describe('tools', () => {
     await page.goto('/data-sources/insurer-return')
     const card = page.getByTestId('tool-card')
     // The insurer is picked from every filer, through the sheet's search.
-    await card.locator('[data-field="insurer"]').click()
+    await card.locator('[data-field="insurer"]').getByRole('button').click()
     await page.getByRole('searchbox').fill('intact insurance')
     await page.getByRole('radio', { name: 'Intact Insurance Company', exact: true }).click()
     await expect(card.getByTestId('tool-tile').first()).toHaveText('191.75%')
 
-    // Its lines go on to MCT Ratio as filed values, and the filing's own ratio sits under the answer.
+    // Its lines go on to MCT Ratio, added below on the same page.
     await expect(card.getByTestId('tool-gives-to')).toContainText('MCT Ratio')
     await card.getByRole('button', { name: 'Use in MCT Ratio' }).click()
-    await expect(page).toHaveURL(/\/tools\/mct-ratio(\?[^#]*)?#input=/)
-    const mct = page.getByTestId('tool-card')
-    await expect(mct.getByTestId('tool-tile').first()).toHaveText('191.75%')
-    await expect(mct.getByTestId('tool-filed-answer')).toContainText('Filed 191.75% · Intact Insurance Company, Q2 2026')
-    await expect(mct.locator('[data-source="filed"]').first()).toContainText('OSFI · Intact Insurance Company, Q2 2026 · line')
+    await expect(page).toHaveURL(/\/data-sources\/insurer-return$/)
+    await page.getByTestId('workflow-filled-done').click()
+    await expect(stepRow(page, 'MCT Ratio').getByTestId('workflow-step-value')).toContainText('191.75%')
+    await expect(page.getByTestId('workflow-step-panel').getByTestId('step-from').first()).toContainText('Insurer Return')
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
@@ -431,33 +470,25 @@ test.describe('tools', () => {
     await page.goto('/tools/bond-price')
     const card = page.getByTestId('tool-card')
     await expect(card.getByTestId('tool-tile').first()).toHaveText('1,077.95')
-    // The input that becomes the answer offers it, on its own row.
-    await card.getByRole('button', { name: /^Yield, convertible m-thly: / }).click()
-    await card.getByTestId('tool-solve-for').click()
+    await card.locator('[data-field="solve"]').getByRole('button').click()
+    await page.getByRole('radio', { name: /Yield/ }).click()
     await expect(card.getByTestId('tool-tile').first()).toHaveText('5.35%')
     await expect(card.locator('[data-field="price"]')).toBeVisible()
     await expect(card.locator('[data-field="yield"]')).toHaveCount(0)
-    // One line per number, at any count: no slider until a row is tapped.
-    await expect(card.getByRole('slider')).toHaveCount(0)
   })
 
-  test('shows Bornhuetter-Ferguson in its chain, with its claims choice first and its hidden columns counted', async ({ page }) => {
+  test('draws Bornhuetter-Ferguson with its table fitted to a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/tools/bornhuetter-ferguson')
     const card = page.getByTestId('tool-card')
-    await expect(card.getByTestId('grid-formulas')).toHaveCount(0)
-    const more = card.getByTestId('grid-more-columns')
-    await expect(more).toContainText('more column')
-    // The claims choice comes before the grid it changes the meaning of.
-    const claims = (await card.locator('[data-field="basis"]').boundingBox())!
-    const grid = (await card.locator('[data-field="rows"]').boundingBox())!
-    expect(claims.y).toBeLessThan(grid.y)
-    // Its place in the chain is in the More sheet.
-    await card.getByRole('button', { name: 'More', exact: true }).click()
-    await expect(page.getByTestId('tool-chain')).toContainText('Development to Ultimate')
+    await expect(card.getByRole('columnheader', { name: /Ultimate/ })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
+    // Each column names the tool that would fill it.
+    await expect(card.getByRole('button', { name: 'Add Development to Ultimate' })).toBeVisible()
+    await expect(card.getByRole('button', { name: 'Add Expected Claims' })).toBeVisible()
   })
 
-  test('leads Insurer Return with its answer, sets capital against the minimum and folds the return', async ({ page }) => {
+  test('leads Insurer Return with its answer and sets capital against the minimum', async ({ page }) => {
     await page.goto('/data-sources/insurer-return')
     const card = page.getByTestId('tool-card')
     // A Data Source is drawn like every tool: the answer, then what it was asked.
@@ -465,9 +496,6 @@ test.describe('tools', () => {
     const answer = (await card.getByTestId('tool-answer').boundingBox())!
     expect(answer.y).toBeLessThan(insurer.y)
     await expect(card.getByTestId('tool-capital')).toContainText('minimum required (line 130)')
-    await card.getByTestId('tool-full-table').locator('summary').click()
-    await expect(card.locator('[data-marked]')).toContainText('140')
-    await expect(card.getByTestId('result-fold')).toContainText('All')
     // Who publishes the filings, and under which licence, is in the More sheet.
     await card.getByRole('button', { name: 'More', exact: true }).click()
     await expect(page.getByTestId('dataset-sources')).toContainText('Open Government Licence')
@@ -495,50 +523,43 @@ test.describe('tools', () => {
     expect(link).toContain('&picks=')
     // The triangle names what its switch shows.
     await page.keyboard.press('Escape')
-    await card.getByRole('radio', { name: 'Incremental' }).click()
-    await expect(card.getByText('Incremental triangle')).toBeVisible()
   })
 
   test('solves Annuity for the number of payments and Loan Schedule for its balance', async ({ page }) => {
     await page.goto('/tools/annuity')
     const card = page.getByTestId('tool-card')
     await expect(card.getByTestId('tool-tile').first()).toHaveText('772.17')
-    await card.getByRole('button', { name: /^Periods: / }).click()
-    await card.getByTestId('tool-solve-for').click()
+    await card.locator('[data-field="solve"]').getByRole('button').click()
+    await page.getByRole('radio', { name: /Periods|payments/i }).click()
     await expect(card.getByTestId('tool-tile').first()).toHaveText('10')
     await expect(card.locator('[data-field="pv"]')).toBeVisible()
     await expect(card.locator('[data-field="n"]')).toHaveCount(0)
     await page.goto('/tools/loan-schedule')
-    // No input stands for the balance, so it is a row of its own.
-    await page.getByRole('button', { name: 'Solve for balance instead' }).click()
-    await expect(page.getByTestId('tool-tile').first()).toHaveText('0.00')
+    await page.getByTestId('tool-card').locator('[data-field="solve"]').getByRole('button').click()
+    await page.getByRole('radio', { name: /balance/i }).click()
+    await expect(page.getByTestId('tool-tile').first()).toHaveText('0')
   })
 
-  test('hands Development to Ultimate CDFs to Chain Ladder, keeping its latest values', async ({ page }) => {
-    await page.goto('/tools/chain-ladder')
-    const cl = page.getByTestId('tool-card')
-    await cl.getByLabel('Latest, row 4').fill('1400')
-    await cl.getByLabel('Latest, row 4').blur()
+  test('takes Development to Ultimate\'s CDFs into Chain Ladder below it', async ({ page }) => {
     await page.goto('/tools/development-to-ultimate')
     // Four tools take its CDFs: a row each.
+    await expect(page.getByTestId('tool-gives-to').getByRole('button')).toHaveCount(4)
     await page.getByTestId('tool-gives-to').getByRole('button', { name: 'Use in Chain Ladder' }).click()
-    await expect(page).toHaveURL(/\/tools\/chain-ladder\?from=development-to-ultimate#input=/)
-    await expect(page.getByLabel('Latest, row 4')).toHaveValue('1,400')
-    await expect(page.getByLabel('CDF, row 4')).toHaveValue('1.6995')
+    await page.getByTestId('workflow-filled-done').click()
+    await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 4')).toHaveValue(shown(1.5 * 1.1 * 1.03))
+    // The step just added offers the three it isn't.
+    await stepRow(page, 'Development to Ultimate').click()
+    await expect(page.getByTestId('workflow-step-panel').getByTestId('tool-gives-to').getByRole('button')).toHaveCount(3)
   })
 
-  test('carries a changed triangle through the factors to Chain Ladder', async ({ page }) => {
-    await page.goto('/tools/age-to-age-factors')
-    await page.getByLabel('Origin 2023, age 12').fill('13000')
-    await page.getByLabel('Origin 2023, age 12').blur()
-    await page.getByRole('button', { name: 'Use in Development to Ultimate' }).click()
-    await expect(page).toHaveURL(/\/tools\/development-to-ultimate\?from=age-to-age-factors#input=/)
-    await page.getByRole('button', { name: 'Use in Chain Ladder' }).click()
-    await expect(page).toHaveURL(/\/tools\/chain-ladder\?from=development-to-ultimate#input=/)
-    // The method's rows are the triangle's origins, at its latest diagonal.
-    await expect(page.getByLabel('Latest, row 4')).toHaveValue('13,000')
-    await expect(page.getByTestId('tool-answer-label')).toHaveText('Ultimate')
-    await expect(page.getByTestId('tool-tile').first()).toHaveText('27,830.87')
+  test('opens an old hand-off link as the tool alone, on the numbers it carries', async ({ page }) => {
+    const input = { fixed: 0.1, variable: 0.2, profit: 0.05 }
+    const fragment = Buffer.from(JSON.stringify(input)).toString('base64url')
+    await page.goto(`/tools/permissible-loss-ratio?from=expense-ratios#input=${fragment}`)
+    const card = page.getByTestId('tool-card')
+    await expect(card.getByTestId('tool-tile').first()).toHaveText('65%')
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
+    await expect(card.locator('[data-field="fixed"]').getByTestId('step-value')).toHaveValue('10%')
   })
 
   test('names each answer for what it is', async ({ page }) => {
@@ -548,12 +569,6 @@ test.describe('tools', () => {
     await expect(page.getByTestId('tool-answer-label')).toHaveText('Expected payment per loss')
     await page.goto('/tools/age-to-age-factors')
     await expect(page.getByTestId('tool-answer-label')).toHaveText('12 to 24 factor')
-  })
-
-  test('draws the ratemaking chain on Permissible Loss Ratio', async ({ page }) => {
-    await page.goto('/tools/permissible-loss-ratio')
-    await page.getByRole('button', { name: 'More', exact: true }).click()
-    await expect(page.getByTestId('tool-chain')).toContainText('Expense Ratios')
   })
 
   test('shows one area of the catalogue when a breadcrumb names it', async ({ page }) => {
@@ -609,19 +624,19 @@ test.describe('tools, in Apply', () => {
     await expect(page).toHaveURL(/\/apply$/)
   })
 
-  test('leads to the method with the reader\'s level from More, and ends in Practice', async ({ page }) => {
+  test('leads to the method with the reader\'s level, and to Practice beside it', async ({ page }) => {
     await page.goto('/tools/loss-ratio-method')
-    const card = page.getByTestId('tool-card')
-    // The one filled button: a quiz on the tool's concept.
-    const practice = page.getByTestId('practice-button')
+    // Practice is a row beside Learn the method, not a button held at the foot.
+    await expect(page.getByTestId('practice-button')).toHaveCount(0)
+    const practice = page.getByTestId('tool-practice')
     await expect(practice).toContainText(/Practice\s*\d+ questions/, { timeout: 30_000 })
-    await expect(practice).toHaveAttribute('href', /concept=Loss(\+|%20)Ratio(\+|%20)Method/)
-
-    await card.getByRole('button', { name: 'More', exact: true }).click()
-    const learn = page.getByTestId('tool-learn-method')
+    const learn = page.getByTestId('workflow-learn-method')
     await expect(learn).toContainText('Learn the method')
     await expect(learn.getByRole('img', { name: 'New' })).toBeVisible()
     await learn.click()
     await expect(page.locator('.concept-popup-aside')).toContainText('Loss Ratio Method')
+    await page.keyboard.press('Escape')
+    await practice.click()
+    await expect(page.getByRole('dialog')).toBeVisible()
   })
 })

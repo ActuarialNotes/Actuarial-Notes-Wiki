@@ -4,8 +4,9 @@
 //
 //   /tools          the Tools screen: a tab for the exam in focus and one for
 //                   every tool, grouped by practice area, a row per tool
-//   /tools/:slug    one tool's card, alone; `#input=…` opens a given run (a
-//                   share link, a Send to…, an agent's app_url)
+//   /tools/:slug    one tool's page, a list of steps that opens as one
+//                   (docs/workflows.md, "A tool's page"); `#input=…` opens a
+//                   given run (a share link, an agent's app_url)
 //
 // The Data Sources tools (area `data`, the published tables) and the
 // Assumptions Bank are not here: they are on the Data Sources page
@@ -13,8 +14,8 @@
 // file's `ToolPage`. An old `/tools/<table>` or `/tools/assumptions` link is
 // sent there with its run kept.
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, X } from 'lucide-react'
 import { AREAS, decodeRunInput, toolBySlug, toolPath, toolSlug, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { searchTools } from '@/lib/toolSearch'
@@ -25,20 +26,25 @@ import { ToolsSearchBar, type Crumb } from '@/components/tools/ToolsSearchBar'
 import { ApplyRow, Chevron } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
-import { PracticeButton } from '@/components/learn/PracticeButton'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
-import { StickyFoot } from '@/components/ui/StickyFoot'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
-import { ToolTemplate, type PinnedAnswer } from '@/components/tools/ToolTemplate'
-import { FROM_PARAM, isCrumbPage } from '@/lib/toolTemplate'
-import { examForConcepts, toolConcept, toolsForExam } from '@/lib/toolExam'
-import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import type { PinnedAnswer } from '@/components/tools/StepCard'
+import { toolDraftKey } from '@/components/tools/useToolCard'
+import { WorkflowEditor, type ToolPageMode } from '@/components/workflow/WorkflowEditor'
+import { isCrumbPage } from '@/lib/toolTemplate'
+import { draftFromStore, draftToStore, initialDraft } from '@/lib/toolDraft'
+import { recordRecent } from '@/lib/toolRecent'
+import { isAlone, keepSteps, keptSteps, pageTitle, savedTitle, startSteps } from '@/lib/toolSteps'
+import { resolverFor, type Workflow } from '@/lib/workflow'
+import { useWorkflows } from '@/hooks/useWorkflows'
+import { useWorkflowsAccess } from '@/hooks/useWorkflowsAccess'
+import { noteSticker } from '@/lib/stickerStore'
+import { STICKERS_ENABLED } from '@/lib/featureFlags'
+import { toolConcept, toolsForExam } from '@/lib/toolExam'
 import type { MasteryState } from '@/lib/mastery'
-import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
@@ -257,6 +263,26 @@ function crumbTo(label: string, to: string, back: Back): Crumb {
   return back.fromTrail && isCrumbPage(back.to, to) ? { label, back } : { label, to }
 }
 
+/** Where a tab keeps a page's steps (sessionStorage: they last a reload, not the tab). */
+const STEPS_STORE = 'actuarial_tool_steps:'
+
+function readStore(store: 'sessionStorage' | 'localStorage', key: string): string | null {
+  try {
+    return window[store].getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function writeStore(store: 'sessionStorage' | 'localStorage', key: string, value: string | null) {
+  try {
+    if (value === null) window[store].removeItem(key)
+    else window[store].setItem(key, value)
+  } catch {
+    // Storage blocked (a private window): the page works, it just won't remember.
+  }
+}
+
 /**
  * One tool's page. Drawn here for a calculator (`/tools/<slug>`) and by the
  * Data Sources page for a published table (`/data-sources/<slug>`), whose way
@@ -264,69 +290,105 @@ function crumbTo(label: string, to: string, back: Back): Crumb {
  */
 export function ToolPage({ slug }: { slug: string }) {
   const location = useLocation()
-  const [params] = useSearchParams()
   const spec = toolBySlug(slug)
-  // The tool that sent this run (Gives to): its values arrive linked, and it joins the breadcrumb.
-  const sender = toolBySlug(params.get(FROM_PARAM) ?? '')
-  const table = spec?.area === 'data'
-  usePageHead(spec ? toolHead(spec.name, spec.answers, toolPath(spec)) : TOOLS_HEAD)
-  usePageLabel(spec?.name)
+  if (!spec) return <Navigate to="/tools" replace />
+  // Keyed by the run, so a pasted link starts the page afresh.
+  return <ToolSteps key={`${slug}${location.search}${location.hash}`} spec={spec} />
+}
+
+/**
+ * **A tool's page is a list of steps** (docs/workflows.md, "A tool's page"). It
+ * opens as one step, drawn as the tool's own page. *Use in* adds the next tool
+ * below, and the page is then the same numbered list a workflow is, kept for
+ * this tab. An account with Workflows can save it to its library.
+ */
+function ToolSteps({ spec }: { spec: ToolSpec }) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const table = spec.area === 'data'
+  const run = `${location.search}${location.hash}`
+  const stepsKey = `${STEPS_STORE}${spec.id}`
+  const draftKey = toolDraftKey(spec)
+  // The steps this tab kept, else the tool alone: on a run link's numbers, or
+  // the ones this device remembers the reader left it on.
+  const [workflow, setWorkflow] = useState<Workflow>(() =>
+    keptSteps(readStore('sessionStorage', stepsKey), spec, run)
+    ?? startSteps(spec, decodeRunInput(location.hash) ?? draftFromStore(spec, readStore('localStorage', draftKey)), Date.now()),
+  )
+  const latest = useRef(workflow)
+  const update = useCallback((change: (wf: Workflow, now: number) => Workflow) => {
+    // The clock only moves forward, so a removal's Undo can tell its own change from a later one.
+    const next = change(latest.current, Math.max(Date.now(), latest.current.updatedAt + 1))
+    if (next !== latest.current) {
+      latest.current = next
+      setWorkflow(next)
+    }
+    return next
+  }, [])
+  useEffect(() => {
+    writeStore('sessionStorage', stepsKey, keepSteps({ run, workflow }))
+    // The tool's own numbers are remembered on this device between visits (R7).
+    const own = workflow.steps.find(s => s.ref === spec.id)
+    if (own) writeStore('localStorage', draftKey, draftToStore(spec, { ...initialDraft(spec), ...(own.input ?? {}) }))
+  }, [workflow, run, stepsKey, draftKey, spec])
+
+  const hasWorkflows = useWorkflowsAccess()
+  const adopt = useWorkflows(s => s.adopt)
+  const resolve = useMemo(() => resolverFor([]), [])
+  const alone = isAlone(workflow)
+  const title = pageTitle(workflow, hasWorkflows)
+  usePageHead(toolHead(spec.name, spec.answers, toolPath(spec)))
+  usePageLabel(title)
+  // A tool opened counts for its sticker (lib/stickerStore.ts).
+  useEffect(() => { if (STICKERS_ENABLED) noteSticker('tools') }, [spec.id])
   const back = useBack(table ? { to: '/data-sources', label: 'Data Sources' } : { to: '/tools', label: 'Tools' })
-  const open = useCallback(() => { if (spec) void openMethod(spec.method.concepts) }, [spec])
-  const { syllabi } = useWikiSyllabus()
-  // The exam that first teaches the method: the colour its sheets and marks take (§19).
-  const examKey = useMemo(() => (spec ? examForConcepts(spec.method.concepts, syllabi) : null), [spec, syllabi])
   const [pinned, setPinned] = useState<PinnedAnswer | null>(null)
-  // The tool's concept: the reader's level on it, and the questions "Practice this" starts.
-  const concept = spec ? toolConcept(spec) : null
-  const { levelOf } = useConceptLevels()
-  const inPlan = useInTodaysPlan()
-  const questionCount = useConceptQuestionCount(concept)
-  const hasFoot = !!concept && !!questionCount
-  if (!spec) return <Navigate to={table === false ? '/tools' : '/data-sources'} replace />
+  const page = useMemo<ToolPageMode>(() => ({
+    onRead: concept => void openMethod([concept]),
+    onPinAnswer: setPinned,
+    // The page's own tool remembers its answer for the list of recent tools.
+    onAnswer: (step, text) => { if (step.ref === spec.id) recordRecent(toolSlug(spec), text) },
+  }), [spec])
   const areaLabel = AREAS.find(a => a.id === spec.area)?.label ?? spec.area
-  const senderPath = sender ? toolPath(sender) : null
   const crumbs: Crumb[] = [
     ...(table
       ? [crumbTo('Data Sources', '/data-sources', back)]
       : [crumbTo('Tools', '/tools', back), crumbTo(areaLabel, `/tools?area=${spec.area}`, back)]),
-    ...(sender && senderPath ? [crumbTo(sender.name, senderPath, back)] : []),
-    { label: spec.name },
+    { label: title },
   ]
+  const save = () => {
+    const id = adopt(workflow, savedTitle(workflow))
+    writeStore('sessionStorage', stepsKey, null)
+    navigate(`/workflows/${id}`, { replace: true })
+  }
   return (
-    <>
-      <ToolsSearchBar
-        kind="tool"
-        title={spec.name}
-        back={back}
-        crumbs={crumbs}
-        pinned={pinned ? <PinnedPill answer={pinned} /> : null}
-      />
-      <div className="container mx-auto max-w-2xl space-y-3 px-4 py-4">
-        {/* Keyed by the run, so a Send to… or a pasted link starts the card afresh. */}
-        <ToolTemplate
-            key={`${slug}${location.search}${location.hash}`}
-            spec={spec}
-            initialInput={decodeRunInput(location.hash) ?? undefined}
-            sender={sender ? toolSlug(sender) : null}
-            onOpenMethod={open}
-            persist
-            examKey={examKey}
-            methodLevel={concept ? levelOf(concept) : undefined}
-            methodToday={inPlan(concept)}
-            onPinAnswer={setPinned}
-          />
-      </div>
-      {/* The page's one filled button (docs/redesign-spec.md §7c.3): a quiz on the
-          tool's concept. Not drawn for a concept no question is tagged with. */}
-      {hasFoot && (
-        <StickyFoot className="bg-background px-4" innerClassName="max-w-2xl">
-          <PracticeButton to={conceptPracticeUrl(concept)} concept={concept} aside={questionCountLabel(questionCount)}>
-            Practice
-          </PracticeButton>
-        </StickyFoot>
+    <WorkflowEditor
+      workflow={workflow}
+      update={update}
+      resolve={resolve}
+      page={page}
+      header={() => (
+        <ToolsSearchBar
+          kind="tool"
+          title={title}
+          back={back}
+          crumbs={crumbs}
+          pinned={
+            alone ? (pinned ? <PinnedPill answer={pinned} /> : null)
+              : hasWorkflows ? (
+                <button
+                  type="button"
+                  onClick={save}
+                  className="inline-flex h-9 shrink-0 items-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  data-testid="tool-save-workflow"
+                >
+                  Save as a workflow
+                </button>
+              ) : null
+          }
+        />
       )}
-    </>
+    />
   )
 }
 

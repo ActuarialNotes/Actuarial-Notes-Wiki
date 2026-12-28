@@ -109,6 +109,8 @@ interface WorkflowsState extends Saved {
   duplicate: (id: string) => string | null
   /** Name a workflow. A blank name is taken as the default. */
   rename: (id: string, title: string) => void
+  /** Steps built on a tool's page, saved to the library as a workflow under `title`. Answers its id. */
+  adopt: (steps: Workflow, title: string) => string
   /** A template, copied into the library as a workflow of the reader's own, without opening it. */
   saveTemplate: (template: WorkflowTemplate) => string
 }
@@ -165,6 +167,11 @@ export const useWorkflows = create<WorkflowsState>((set, get) => {
         return
       }
       commit({ workflows: workflows.map(w => (w.id === id ? { ...w, title: name, updatedAt: Date.now() } : w)), currentId })
+    },
+    adopt: (steps, title) => {
+      const id = makeId()
+      commit({ workflows: [{ ...steps, id, title: title.trim() || EMPTY_TITLE, updatedAt: Date.now() }, ...get().workflows], currentId: id })
+      return id
     },
     saveTemplate: template => {
       const id = makeId()

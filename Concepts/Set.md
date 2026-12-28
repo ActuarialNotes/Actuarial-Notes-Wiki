@@ -1,0 +1,64 @@
+---
+verification:
+  status: unverified
+  confidence: null
+  last_checked: null
+  last_checked_by: null
+  content_hash: sha256:d19885f2f72544b39143b6df5bbafa87732c9fa7b87aa52998af0972103eda7e
+  sources: []
+  open_findings: 0
+  open_critical: 0
+  log: .verify/Concepts/Set.md
+---
+
+> [!why] Why sets come first
+> Probability measures how likely something is. Before you can measure that, you have to say exactly which results count. A set is how you write them down.
+
+A **Set** is a collection of distinct objects, called its elements. A set is written by listing its elements between braces. The set of even numbers on a die is
+
+> $$E = \{2, 4, 6\}$$
+
+An object is either in a set or not in it. The number 4 is an element of $E$, written $4 \in E$. The number 5 is not, written $5 \notin E$.
+
+The number of elements in a set $E$ is written $|E|$. Here $|E| = 3$.
+
+Order and repeats don't change a set, so $\{6, 2, 4\}$ is the same set as $\{2, 4, 6\}$. The set with no elements is the **empty set**, $\varnothing$.
+
+> [!example]- A die is rolled. What is the set of numbers greater than 4, and how many elements does it have? {Example}
+> - The numbers on a die are 1, 2, 3, 4, 5 and 6.
+> - The ones greater than 4 are 5 and 6, so the set is $\{5, 6\}$.
+> - It has 2 elements. The number 4 is not one of them, because 4 is not greater than 4.
+
+## Subsets
+
+A set $E$ is a **subset** of a set $S$ when every element of $E$ is also an element of $S$. This is written
+
+> $$E \subseteq S$$
+
+> [!example]- Let $S$ be the set of numbers on a die. Are $\{2, 4, 6\}$ and $\{6, 7\}$ subsets of $S$? {Example}
+> - The numbers on a die are $S = \{1, 2, 3, 4, 5, 6\}$.
+> - 2, 4 and 6 are all in $S$, so $\{2, 4, 6\} \subseteq S$.
+> - 7 is not in $S$, so $\{6, 7\}$ is not a subset of $S$.
+
+## Union and intersection
+
+The **union** of two sets $E$ and $F$ is the set of everything in $E$, in $F$ or in both. It is written
+
+> $$E \cup F$$
+
+The **intersection** of $E$ and $F$ is the set of everything in both. It is written
+
+> $$E \cap F$$
+
+[[Set Operations]] gives the other ways of combining sets, and [[Set Theory]] gives the laws they follow.
+
+> [!example]- How many people have at least one policy, and how many have both? {Example}
+> Ana, Ben and Cal have auto policies. Cal and Dee have home policies.
+>
+> > [!answer]-
+> > - Let $E$ be the people with auto, Ana, Ben and Cal, and $F$ the people with home, Cal and Dee.
+> > - At least one policy is the union $E \cup F$, which holds Ana, Ben, Cal and Dee. So $|E \cup F| = 4$.
+> > - Both policies is the intersection $E \cap F$, which holds only Cal. So $|E \cap F| = 1$.
+
+> [!trap] Counting a shared element twice
+> Adding $|E| + |F|$ in the example gives $3 + 2 = 5$, because Cal is counted once in each set. The union lists Cal once, so it has 4 elements.

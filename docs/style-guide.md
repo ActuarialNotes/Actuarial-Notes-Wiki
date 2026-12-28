@@ -616,6 +616,7 @@ reading size (`text-base text-foreground`). It never folds. Three exist, one per
 | Card | Family (§4.2 pairing) | Icon | Where |
 |---|---|---|---|
 | **Examiner's report** | `blue` (info) | `ClipboardList` | A question's written part, after the sample answer (`ExaminerReportCard` in `components/AnswerReference.tsx`) |
+| **What it is for** | text colour | `Compass` | A concept page that starts a new idea, above the definition — `> [!why] What probability is for` |
 | **The idea** | `violet` | `Sparkles` | A concept page, after the bullets under the formula — `> [!idea] The idea` |
 | **Trap** | `amber` (caution) | `AlertTriangle` | A concept page, beside the formula or inside an example's answer — `> [!trap] <the slip>` |
 

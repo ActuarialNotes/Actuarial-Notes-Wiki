@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:805c440e75b1c61bfcb95a432f9d483f914d02233f0d2f850337b878faea40ec
+  content_hash: sha256:02396a3d8ae20d0af5d1774a85d63954fd638de7ea1a9af05559146a0426904d
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -18,7 +18,12 @@ verification:
 
 ![[Media/Figures/Probability.svg|340]]
 
-A **Probability** is a measure of how likely an [[Event|event]] is to occur. Probabilities are assigned by a [[Set Function|set function]] $P$ that maps each event $E$ in a [[Sample Space|sample space]] $S$ to a real number $P(E)$ between 0 and 1, and that satisfies the [[Axioms of Probability|axioms of probability]].
+> [!why] What probability is for
+> An insurer sets the price of a policy before it knows whether the driver will have a claim. It does know that of 1,000 similar drivers last year, 40 had one.
+>
+> If one of those drivers is picked at random, the probability that the driver had a claim is 40 out of 1,000, or 0.04. The price starts from that number.
+
+A **Probability** is a number from 0 to 1 that measures how likely an [[Event|event]] is to occur. The probability of an event $E$ is written $P(E)$.
 
 If all outcomes in a finite sample space $S$ are equally likely, then the probability of an event $E$ is
 
@@ -70,3 +75,7 @@ When the outcomes of a finite sample space $S$ are not equally likely, the proba
 > For example, if two fair dice are rolled, then the sums $2, 3, \ldots, 12$ are **not** equally likely. A sum of 7 can happen 6 ways, while a sum of 2 can happen only 1 way.
 >
 > Using the 36 ordered pairs $(d_1, d_2)$ as the sample space makes the outcomes equally likely again, so $P(\text{sum} = 7) = \frac{6}{36} = \frac{1}{6}$.
+
+## Probability as a set function
+
+In general, probabilities are assigned by a [[Set Function|set function]] $P$ that maps each event $E$ in a [[Sample Space|sample space]] $S$ to a real number $P(E)$ between 0 and 1, and that satisfies the [[Axioms of Probability|axioms of probability]].

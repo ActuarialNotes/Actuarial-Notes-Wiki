@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: medium
+  status: stale
+  confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5119f39714cb60bf8d2d9fac5df7cc0a973c1b90cf5e8e3b25abea10ddcbb866
+  content_hash: sha256:647b071100a8bb233776d9427cd9258e0c345d018872e61d9418c94fb9704b04
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -21,11 +21,20 @@ verification:
 
 ![[Media/Figures/Sample_Space.svg|340]]
 
-A **Sample Space** is the set of all possible outcomes of an experiment. When its outcomes can be listed, the sample space $S$ is
+> [!why] What a sample space is for
+> You can't say how likely one result is until you know what else could have happened. The sample space is that full list.
+
+A **Sample Space** is the [[Set|set]] of all possible outcomes of an experiment.
+
+An **experiment** is any process whose result isn't known in advance, such as rolling a die or insuring a driver for a year. Each possible result is an **outcome**.
+
+When its outcomes can be listed, the sample space $S$ is
 
 > $$S = \{s_1, s_2, \ldots\}$$
 
 - $s_i$ is an outcome of the experiment.
+
+For one roll of a die, the sample space is $\{1, 2, 3, 4, 5, 6\}$.
 
 > [!example]- A coin is flipped and then a die is rolled. What is the sample space? {Example}
 > - An outcome records both results, so it is an ordered pair (coin, die).

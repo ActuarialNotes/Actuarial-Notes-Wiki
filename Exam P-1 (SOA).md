@@ -1,10 +1,10 @@
 ---
 verification:
-  status: verified
-  confidence: high
+  status: stale
+  confidence: null
   last_checked: 2026-10-09
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7ca52cc140d592603de2329f2929564cddaebc3d899a1a1b6bc7392377d598ef
+  content_hash: sha256:2b852b7edee640c44238959474b1d9ac0107d2da590409afe4e15a5221da36da
   sources:
     - "SOA Probability Exam syllabus, November 2026 (7 pp.), pp.1-7 incl. link annotations, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "SOA Probability Exam syllabus, January 2027, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
@@ -42,6 +42,8 @@ The Probability (P-1) Exam is a three-hour SOA exam of 30 multiple-choice questi
 ## Learning Objectives
 
 > [!example]- General Probability {23–30%}
+> *Start with:* [[Set]], [[Sample Space]], [[Event]], [[Probability]], [[Axioms of Probability]]
+>
 > Understand basic concepts of [[Probability]] and [[Discrete Mathematics]].
 > 1. Define [[Set Function|set functions]], [[Venn Diagram|Venn diagrams]], [[Sample Space|sample space]], and [[Event|events]]. Define [[Probability|probability]] as a [[Set Function|set function]] on a collection of [[Event|events]] and state the basic [[Axioms of Probability|axioms of probability]].
 >    - *Key concepts:* [[Set Theory]]

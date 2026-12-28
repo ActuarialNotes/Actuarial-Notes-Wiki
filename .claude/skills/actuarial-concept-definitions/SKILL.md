@@ -36,6 +36,9 @@ disagree.
 ```markdown
 ![[Media/Figures/<Concept>.svg|340]]        ← if the file exists
 
+> [!why] <What the concept is for>          ← only on a page that starts a new idea
+> <two to four sentences: the problem it solves>
+
 A **Term** is <the definition, with [[wiki-links]]>. <Optional second sentence.>
 
 <A sentence leading into the formula, ending in "is">
@@ -92,6 +95,16 @@ in the file name, `Sample_Space.svg`). The figures are generated
 A page with no figure starts at the definition. The code that reads a page's
 opening (Concept Craft's `pageOpening`, the SEO lead) skips a leading figure,
 so it costs nothing there.
+
+### 1b. What it is for — `> [!why] <title>` (optional)
+
+Only on a page that starts a new idea, where a reader meeting the subject for the
+first time would ask what it is for. It is on trial on *Set*, *Sample Space* and
+*Probability* (2026-12-28): ask the maintainer before adding one elsewhere. It goes between the figure and
+the definition, open. Two to four plain sentences give the problem the concept
+solves, with an insurance or everyday case and no term the reader hasn't met. It
+doesn't replace the definition, which stays precise below it. A page that follows
+from another (*Permutation*, *Standard Deviation*) has none.
 
 ### 2. The definition
 

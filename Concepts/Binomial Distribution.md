@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:79673b51fd307b22764c250ad590d458de5c1e32887de8393f385e83e776bcd3
+  content_hash: sha256:1407d2a9694e4b42ace0f2e745531c8e0a8a396767137ba7b68959b336746373
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Example 4.15 Bernoulli trials, P(S_n=j)=C(n,j)p^j q^{n−j} (p.145, PDF p.153); §5.1 b(n,p,k)/b(n,p,k−1) (p.189, PDF p.197), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Binomial Distribution: f_n(k)>f_n(k−1) iff p/k>(1−p)/(n−k+1), mode; E(Y_n)=np, var(Y_n)=np(1−p) as sums of indicators, read 2026-12-19, sha256:223ab179871c6da69d1e68811192935c2f12d9762a62de02336f446dd47b10b9 — https://www.randomservices.org/random/bernoulli/Binomial.html"
@@ -19,6 +19,12 @@ verification:
     - "CAS, Exam MAS-II Content Outlines 2026, Domain A task 1 Bayesian credibility, read 2026-12-19, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
     - "CAS Exam MAS-I Fall 2019 Q12 (binomial deaths with a normal approximation) and MAS-II Spring 2019 Q19 (beta prior conjugate to the binomial), as transcribed in questions/exam-mas-i/masi-2019f-012.md and questions/exam-mas-ii/masii-2019s-019.md (rank 4, consistency only)"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 learning objective (binomial) (PDF p.3); Topic 3 learning objective and outcome f, order statistics (PDF p.4), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA, Exam P Sample Questions (300 pp., file of 16 November 2026), Q116 (p.51), Q362 (p.147), read 2026-12-28, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "Ross, A First Course in Probability, 10th ed. (Pearson, 2019), publisher front matter, Contents (PDF p.8): 5.4.1 The Normal Approximation to the Binomial Distribution; 5.5.1 Hazard Rate Functions; 7.7 Moment Generating Functions, read 2026-12-28, sha256:ad10c2e634a970e2a39042327927e09d4296924cb0189c1267450a0606a60fa6 — https://www.pearsonhighered.com/assets/preface/0/1/3/4/0134753119.pdf"
+    - "Wackerly, Mendenhall & Scheaffer, Mathematical Statistics with Applications, 7th ed., table of contents (WebAssign): 7.5 The Normal Approximation to the Binomial Distribution, read 2026-12-28, sha256:2b338d52354b0d6d9be5228f04593c25b7739efeb740aae93c2ce480260f59ff — https://www.webassign.net/features/textbooks/wackerlystat7/details.html"
+    - "Wikipedia, Binomial distribution, Normal approximation: a commonly used rule is that np and n(1-p) are both greater than or equal to 5, read 2026-12-28, sha256:54eb74cf2d93bf01c978d8a219837eaed437e10088d9e903930427f51f524b31 — https://en.wikipedia.org/wiki/Binomial_distribution"
+    - "OpenStax, Introductory Statistics 2e, 7.3 Using the Central Limit Theorem: np and nq must both be greater than five; mean np, read 2026-12-28, sha256:b81f6e86d229a4280f180d20731d3b8983700d4cf35cc146eadbbf14344c9f6a — https://openstax.org/books/introductory-statistics-2e/pages/7-3-using-the-central-limit-theorem"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Binomial Distribution.md
@@ -105,9 +111,13 @@ If $n$ trials share the probability $p$ and one more trial has probability $q$, 
 
 In an independent sample of $n$ observations with CDF $F$, the number at or below $x$ is $\text{Bin}(n, F(x))$, which gives the distribution of [[Order Statistics|order statistics]].
 
+## Normal approximation to the binomial distribution
+
+When $np$ and $n(1-p)$ are both at least 5, a binomial count is close to a [[Normal Distribution|normal]] random variable with mean $np$ and variance $np(1-p)$, because the count is a sum of independent Bernoulli random variables. [[Normal Approximation]] shows how to use this, with a correction for counts that take only whole numbers.
+
 ## On other exams
 
 - **FAM** counts the survivors among $n$ independent lives with the same survival probability $p$ as $\text{Bin}(n, p)$.
 - **FAM, MAS-I and ASTAM** place the binomial in the $(a, b, 0)$ class of [[Frequency Distribution|frequency distributions]], with parameters written $m$ and $q$.
-- **FAM and MAS-I** approximate a binomial count by a normal distribution with mean $np$ and variance $np(1-p)$, through the [[Normal Approximation|normal approximation]].
+- **FAM and MAS-I** use the normal approximation to a binomial count too.
 - **MAS-II** uses the binomial probability as the likelihood of $k$ successes in $n$ trials, and pairs it with a [[Beta|beta]] prior.

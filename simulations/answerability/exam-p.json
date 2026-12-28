@@ -70513,14 +70513,14 @@
   },
   "p-an-015": {
    "path": "questions/exam-p/p-an-015.md",
-   "run": "answerability-20261228-p-an-015",
-   "input_hash": "sha256:76101cb3b0ff196fcf6a1ff8cc998eb07470702af20cdf3fcefb8f6be36c5081",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:13cac78212b25e2f4ab154e0c2a8015ab611498b202ad3b1c223e322e193fae3",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "definition",
-     "statement": "The cumulative distribution function F(t) of a random variable T gives the probability P(T ≤ t).",
+     "statement": "The cumulative distribution function F(t) gives the probability that a random variable is at most t.",
      "concept": "Cumulative Distribution Function",
      "status": "syllabus",
      "places": [
@@ -70533,21 +70533,25 @@
     {
      "id": "r2",
      "kind": "formula",
-     "statement": "For a continuous random variable T, P(a < T ≤ b) = F(b) − F(a).",
-     "concept": "Cumulative Distribution Function",
-     "status": "syllabus",
+     "statement": "For n independent and identically distributed random variables, the maximum has CDF P(X_(n) ≤ x) = F(x)^n, since the maximum is at most x exactly when every variable is.",
+     "concept": "Order Statistics",
+     "status": "tagged",
      "places": [
       {
+       "page": "Order Statistics",
+       "quote": "The maximum is at most $x$ exactly when every observation is at most $x$"
+      },
+      {
        "page": "Cumulative Distribution Function (CDF)",
-       "quote": "$$P(a < X \\leq b) = F(b) - F(a)$$"
+       "quote": "P(\\max(X_1, \\ldots, X_n) \\leq x) = F(x)^n"
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "For independent events, the probability that all of them occur is the product of their individual probabilities.",
-     "concept": "Independent Events",
+     "statement": "For independent random variables, the probability that all of them satisfy their respective conditions is the product of the individual probabilities.",
+     "concept": "Independent Random Variables",
      "status": "linked",
      "places": [
       {
@@ -70555,42 +70559,34 @@
        "quote": "Then the probability that a condition on $X$ and a condition on $Y$ both hold is the product of their probabilities, such as $P(X \\le 1)\\,P(Y > 2)$."
       },
       {
-       "page": "Independent Events",
-       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+       "page": "Probability Rules",
+       "quote": "It simplifies to $P(E)\\,P(F)$ exactly when $E$ and $F$ are [[Independent Events|independent]]."
       }
      ]
     },
     {
      "id": "r4",
-     "kind": "fact",
-     "statement": "The largest of a set of values is at most x exactly when every value is at most x, and the smallest exceeds y exactly when every value exceeds y.",
-     "concept": "Order Statistics",
-     "status": "tagged",
+     "kind": "formula",
+     "statement": "The probability that a continuous random variable falls in an interval (a, b] is F(b) − F(a).",
+     "concept": "Cumulative Distribution Function",
+     "status": "syllabus",
      "places": [
       {
-       "page": "Order Statistics",
-       "quote": "The maximum is at most $x$ exactly when every observation is at most $x$, and the minimum is above $x$ exactly when every observation is above $x$."
-      },
-      {
        "page": "Cumulative Distribution Function (CDF)",
-       "quote": "If $X_1, \\ldots, X_n$ are independent with common CDF $F$, their largest value is at most $x$ only when every one of them is."
-      },
-      {
-       "page": "Independent and Identically Distributed",
-       "quote": "The largest of $n$ i.i.d. random variables is at most $x$ only if every one of them is, and the smallest is above $x$ only if every one of them is:"
+       "quote": "The probability that $X$ falls in an interval is how much the CDF grows across it:"
       }
      ]
     },
     {
      "id": "r5",
      "kind": "formula",
-     "statement": "The probability of event A occurring together with event B equals P(B) minus the probability of B occurring without A: P(A ∩ B) = P(B) − P(Aᶜ ∩ B).",
-     "concept": "Complement Rule",
+     "statement": "The probability of event A occurring without event B is P(A ∩ B') = P(A) − P(A ∩ B).",
+     "concept": "Probability Rules",
      "status": "tagged",
      "places": [
       {
        "page": "Order Statistics",
-       "quote": "Taking this away from $P(X_{(n)} \\le y) = [F(y)]^n$ leaves the joint CDF:"
+       "quote": "$$P(X_{(1)} > x,\\ X_{(n)} \\le y) = [F(y) - F(x)]^n$$ … Taking this away from $P(X_{(n)} \\le y) = [F(y)]^n$ leaves the joint CDF:"
       }
      ]
     }
@@ -70729,7 +70725,17 @@
      "statement": "The sample space of a random experiment is the set of all possible outcomes, each listed once, and in a sequential experiment with a stopping rule each outcome is a complete sequence that ends when the rule is met (at the target event or at the trial limit), so sequences can differ in length.",
      "concept": "Sample Space",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Sample Space",
+       "quote": "Each outcome can then be written as the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+       "relocated": {
+        "from": "Each outcome is then the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+        "similarity": 0.934,
+        "date": "2026-12-28"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Sample Space",
@@ -70743,43 +70749,35 @@
   },
   "p-an-020": {
    "path": "questions/exam-p/p-an-020.md",
-   "run": "answerability-20261228-p-an-016-034",
-   "input_hash": "sha256:975c5b5ea01d54a001c869ef7368a6e8f4ae53b8d60d11ae562487a13d328b58",
-   "verdict": "untagged",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:ac47083c3b39313f7de0a0811a41522536e4b6b501f38406ef90045b8e2762db",
+   "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "formula",
-     "statement": "The number of ways to arrange n distinct objects in a row is n! = n(n−1)⋯2·1.",
+     "statement": "The number of ways to arrange n distinct objects in a row is n!.",
      "concept": "Permutations",
      "status": "tagged",
      "places": [
       {
        "page": "Permutation",
-       "quote": "$n!$, read \"$n$ factorial\", is $n \\times (n-1) \\times \\cdots \\times 2 \\times 1$, with $0! = 1$."
+       "quote": "When all $n$ objects are arranged, $k = n$ and the number of permutations is … $${}_{n}P_{n} = n!$$"
       }
      ]
     },
     {
      "id": "r2",
-     "kind": "procedure",
-     "statement": "To count the outcomes that do not have a property, subtract the number of outcomes that have it from the total number of outcomes.",
+     "kind": "fact",
+     "statement": "The number of outcomes satisfying a condition equals the total number of outcomes minus the number that do not satisfy it.",
      "concept": "Complement Rule",
-     "status": "elsewhere",
+     "status": "tagged",
      "places": [
       {
-       "page": "Probability Rules",
-       "quote": "Read the other way, $P(E) = 1 - P(E^c)$. This is the faster route whenever the complement has fewer outcomes."
+       "page": "Permutation",
+       "quote": "The arrangements that have a property and the ones that do not together make up all the arrangements. So the number without the property is the total less the number with it:"
       }
-     ],
-     "resolution": {
-      "kind": "taught",
-      "page": "Permutation",
-      "quote": "So the number without the property is the total less the number with it:",
-      "note": "Section added to the page",
-      "date": "2026-12-28",
-      "run": "answerability-20261228-p-an-016-034"
-     }
+     ]
     },
     {
      "id": "r3",
@@ -70797,7 +70795,7 @@
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "If a task is done in successive stages, the total number of ways is the product of the number of ways at each stage, such as arranging the blocks and then ordering the objects within a block.",
+     "statement": "By the multiplication principle, when a task is done in successive stages, the total number of ways is the product of the number of ways at each stage.",
      "concept": "Multiplication Principle",
      "status": "tagged",
      "places": [
@@ -70811,15 +70809,15 @@
   },
   "p-an-021": {
    "path": "questions/exam-p/p-an-021.md",
-   "run": "answerability-20261228-p-an-016-034",
-   "input_hash": "sha256:6d536a32f7ead2798fdfcfe1fad90753f7bce5d45e0b14ea20d8c8ec78234956",
-   "verdict": "gap",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:079135c227da4521d4e8f8bba3eb3df3783854fb6e39f01cd4e2ff933255b7c4",
+   "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "formula",
-     "statement": "The number of distinct arrangements of n objects in a line, where groups of n1, n2, ..., nk objects are identical, is n!/(n1! n2! ... nk!).",
-     "concept": "Permutations",
+     "statement": "The number of distinct arrangements of n objects in a line, where groups of n_1, n_2, ..., n_k objects are identical, is the multinomial coefficient n!/(n_1! n_2! ... n_k!).",
+     "concept": "Permutations with Identical Objects",
      "status": "tagged",
      "places": [
       {
@@ -70830,26 +70828,23 @@
     },
     {
      "id": "r2",
-     "kind": "fact",
-     "statement": "The number of outcomes that do not have a given property equals the total number of outcomes minus the number that have it (complement rule for counting).",
-     "concept": "Counting Principles",
-     "status": "missing",
-     "places": [],
-     "resolution": {
-      "kind": "taught",
-      "page": "Permutation",
-      "quote": "So the number without the property is the total less the number with it:",
-      "note": "Section added to the page",
-      "date": "2026-12-28",
-      "run": "answerability-20261228-p-an-016-034"
-     }
+     "kind": "procedure",
+     "statement": "To count the outcomes that satisfy a restriction, subtract the number of outcomes that violate it from the total number of unrestricted outcomes.",
+     "concept": "Complement Rule in Counting",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "$$\\text{without} = \\text{total} - \\text{with}$$"
+      }
+     ]
     }
    ]
   },
   "p-an-022": {
    "path": "questions/exam-p/p-an-022.md",
-   "run": "answerability-20261228-p-an-016-034",
-   "input_hash": "sha256:7bdc4a64e8f209806948390edd34e67c74cd7e66ae74e0459a6f122a3b007d63",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:83be0351a79731df369a54fea531d1b838a826efb6e6ce862e8f83ea62287cda",
    "verdict": "answerable",
    "requirements": [
     {
@@ -70861,7 +70856,7 @@
      "places": [
       {
        "page": "Cumulative Distribution Function (CDF)",
-       "quote": "For a [[Continuous Random Variable|continuous random variable]] with [[Probability Density Function (PDF)|density]] $f$, the CDF is the area under $f$ up to $x$:"
+       "quote": "$$F(x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
       },
       {
        "page": "Continuous Random Variable",
@@ -70872,17 +70867,13 @@
     {
      "id": "r2",
      "kind": "definition",
-     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so that half the probability lies on each side.",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so that F(m) = 0.5.",
      "concept": "Median",
      "status": "tagged",
      "places": [
       {
        "page": "Median",
-       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
-      },
-      {
-       "page": "Percentile",
-       "quote": "When $F$ is continuous and strictly increasing, $x_p$ is the solution of"
+       "quote": "For a [[Continuous Random Variable|continuous]] $X$ with [[Cumulative Distribution Function (CDF)|CDF]] $F$, the median $m$ solves … $$F(m) = 0.5$$"
       }
      ]
     }
@@ -70890,28 +70881,15 @@
   },
   "p-an-023": {
    "path": "questions/exam-p/p-an-023.md",
-   "run": "answerability-20261228-p-an-016-034",
-   "input_hash": "sha256:cf333bb6a777bc5d577d95a01fe8d53161807454f2ae0612b606a9efb7b29354",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:fb9bd8e311844a05c1a02100d178d092d8168b8da1ff955cc790dc01579698cf",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
-     "kind": "definition",
-     "statement": "The median of a continuous distribution is the value m such that the probability of being at or below m is one half.",
-     "concept": "Median",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Median",
-       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
-      }
-     ]
-    },
-    {
-     "id": "r2",
      "kind": "formula",
-     "statement": "With an ordinary deductible d, the insurer's payment per loss on a loss X is max(X − d, 0), so losses at or below the deductible pay 0.",
-     "concept": "Ordinary Deductible",
+     "statement": "Under an ordinary deductible d, the insurer's payment per loss X is max(X − d, 0), so losses at or below the deductible are paid as 0.",
+     "concept": "Deductible",
      "status": "tagged",
      "places": [
       {
@@ -70925,26 +70903,43 @@
      ]
     },
     {
-     "id": "r3",
+     "id": "r2",
      "kind": "formula",
-     "statement": "With a deductible d and a maximum payment u, the payment per loss is min(max(X − d, 0), u), so the maximum is first reached at a loss of d + u.",
+     "statement": "When the insurer's payment is capped at a maximum u, the payment is the lesser of u and the amount otherwise payable, giving min(max(X − d, 0), u) with a deductible d.",
      "concept": "Policy Limit",
      "status": "tagged",
      "places": [
       {
        "page": "Benefit Limit",
-       "quote": "With coinsurance, the payment reaches $u$ at the loss $d + u/\\alpha$, not $d + u$."
+       "quote": "The deductible comes off first, the coinsurance percentage applies to the rest, and $u$ caps the result."
       },
       {
        "page": "Payment Random Variable",
-       "quote": "$$Y = \\min\\!\\bigl(\\alpha\\,(X - d)_+,\\ u\\bigr)$$"
+       "quote": "The deductible comes off first, the coinsurance percentage applies to the excess, and the limit caps the result."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The median of a continuous distribution is the value m at which the probability of being at or below m is one half.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$F(x_p) = p$$"
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "If g is a nondecreasing function, a percentile (including the median) of g(X) equals g applied to the same percentile of X, a property that the mean does not share in general.",
+     "statement": "Percentiles, including the median, are preserved under a nondecreasing continuous transformation, so the median of g(X) equals g applied to the median of X.",
      "concept": "Percentile",
      "status": "tagged",
      "places": [
@@ -70955,10 +70950,6 @@
       {
        "page": "Percentile",
        "quote": "If $g$ is continuous and increasing, the $100p$th percentile of $g(X)$ is $g$ of the $100p$th percentile of $X$:"
-      },
-      {
-       "page": "Transformations of Random Variables",
-       "quote": "For $g$ that is not linear, $E[g(X)]$ is in general not $g(E[X])$."
       }
      ]
     }

@@ -1,11 +1,18 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:bc6dc0fa54e9fa6c9e7da7c06743217edbf5e8390ca204f453e99a300a9ace4e
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8ea2befba31cbf906a977a934e07934dbdff56a49a3fa361693a8a41216ff329
+  sources:
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Foundations > Sets: elements and membership, a set is completely determined by its elements, subset, empty set, list form and predicate form, union, intersection, disjoint, complement relative to a universal set, read 2026-12-28, sha256:88ae6adae225bb78dcf149c6e9807cc4de3d615bf803a343f73b387d3729824a — https://www.randomservices.org/random/foundations/Sets.html"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2 Review of Set Theory: probability is defined and calculated for sets; listing in curly brackets, ordering does not matter, sets defined by a property, read 2026-12-28, sha256:7dd29c90ec20251cb175c5c6375f249df369e92b2c6c0a09836d12ae77fe2ef3 — https://www.probabilitycourse.com/chapter1/1_2_0_review_set_theory.php"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2.2 Set Operations: union, intersection, complement, difference, disjoint sets, read 2026-12-28, sha256:febcbde9d6cbe6c9f25d401420ee9ab23697ea41ccbf66e35f88601f2357582a — https://www.probabilitycourse.com/chapter1/1_2_2_set_operations.php"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2.3 Cardinality: |A| is the number of elements of a finite set, read 2026-12-28, sha256:95b85d04bc6fdb3cbf4c9a2e40212a62dcfe11d8121eb99c0afb6ef13a032014 — https://www.probabilitycourse.com/chapter1/1_2_3_cardinality.php"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 events are subsets of the sample space; subset, union, intersection, complement (pp.18, 21, PDF pp.26, 29), read 2026-12-28, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2 Review of Set Theory: A={x : x satisfies some property}, ':' pronounced 'such that'; intervals written by a rule, read 2026-12-28, sha256:7dd29c90ec20251cb175c5c6375f249df369e92b2c6c0a09836d12ae77fe2ef3 — https://www.probabilitycourse.com/chapter1/1_2_0_review_set_theory.php"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Set.md
@@ -14,9 +21,11 @@ verification:
 > [!why] Why sets come first
 > A set is for saying exactly which results you mean. "A high number" on a die could mean 5 or 6, or it could mean 4, 5 or 6. The set $\{5, 6\}$ can be read only one way. A probability is always the probability of a set of results, so sets come first.
 
-A **Set** is a collection of distinct objects, called its elements. A set is written by listing its elements between braces. The set of even numbers on a die is
+A **Set** is a collection of distinct objects, called its elements. A set is written between braces, by listing its elements or by giving a rule for them. The set of even numbers on a die is
 
 > $$E = \{2, 4, 6\}$$
+
+A rule is needed when the elements can't all be listed. The set of losses above 400 is $\{x : x > 400\}$, read "all $x$ such that $x$ is greater than 400".
 
 An object is either in a set or not in it. The number 4 is an element of $E$, written $4 \in E$. The number 5 is not, written $5 \notin E$.
 

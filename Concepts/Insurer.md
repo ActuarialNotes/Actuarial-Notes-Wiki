@@ -1,11 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:12dd4267ad90c22e82e2fe7c5eba662f40f0dbd36c4036f45c82f17b0c07ed6f
+  content_hash: sha256:4a9c20b3e017158ccdbab5907cc8d670b848b77c23c40903f70ee3f06b3367e9
   sources:
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Thm 6.2 E(X+Y)=E(X)+E(Y), E(cX)=cE(X) (PDF p.239); Thms 6.7-6.8 V(cX)=c^2V(X), V(X+Y)=V(X)+V(Y) for independent (PDF p.267); Thm 6.9 V(Sn)=n sigma^2, V(An)=sigma^2/n (PDF p.268); Ex. 6.3.17 cov(X,Y)=E(XY)-E(X)E(Y), cov=0 if independent, converse not always true, V(X+Y)=V(X)+V(Y)+2cov (PDF p.289), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Odomirok et al., Financial Reporting Through the Lens of a P/C Actuary (CAS, 2020), Admitted Assets = Liabilities + Surplus (PDF p.35); loss and LAE reserves over 50% of 2018 industry liabilities (PDF p.36); stock and mutual (PDF pp.40-41); Schedule T risk retention groups, surplus lines (PDF p.104), sha256:d35e87ed0e674d7e0d52b225dcc1683f6553073e1c89f106f05f5cb80cea8aa7 — https://www.casact.org/sites/default/files/2021-03/6C_CAS_Financial_Reporting.pdf"
@@ -18,8 +19,10 @@ verification:
     - "Feldblum, Capital Structure, Solvency Regulation, and Federal Income Taxes, Variance 1:2 (CAS, 2007), regulatory constraints on capital structure and double taxation of equity financing raise the cost of insurance; two layers of corporate tax on investment income from capital (PDF p.2), sha256:83c98b38db76e786898e9dc527220eb182d24428a9e435e67628821554f6d73c — https://www.casact.org/sites/default/files/2021-07/Capital-Structure-Feldblum.pdf"
     - "Mildenhall & Major, Pricing Insurance Risk (Wiley, 2022), Chapter 1 excerpt, pricing adds the risk margin to afford capital a reasonable return (PDF p.1), sha256:af37057d34a0c9b927fa8d0246eaf121a500e385c6902a8f8db8b08e6a55fe2c — https://media.wiley.com/product_data/excerpt/70/11197556/1119755670-5.pdf"
     - "CAS Exam 9 Content Outline, Fall 2026 (re-issued), C.1 cost of insurance capital and insurance market imperfections (PDF p.5), sha256:fc2a01ef0bf32676dfc97292f710a9b45c8aa0658cfb168740972113f25438fb — https://www.casact.org/sites/default/files/2026-03/Exam_9_CO_2026_Fall.pdf"
-    - "OSFI, Minimum Capital Test Guideline (2024), §1.1 MCT ratio = capital available / minimum capital required; minimum MCT ratio of 100%; supervisory target of 150%, sha256:81371a49c53f13c9a5a95c7569cbf5d490db426a8b7fdbe167007d67163b73dd — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2024"
+    - "OSFI, Minimum Capital Test Guideline (2026), §1.1 MCT ratio = capital available over minimum capital required; minimum MCT ratio of 100%; industry-wide supervisory target of 150%, sha256:0c67ffcfb2beed5cf43cc57dc933f9722b8e2e2baf1585c831945c7b565e05fc — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/minimum-capital-test-guideline-2026"
     - "NAIC, The U.S. National State-Based System of Insurance Financial Regulation (2013), statutory accounting, Risk-Based Capital, IRIS ratios (PDF pp.28, 36-38), surplus lines (PDF pp.43-44), sha256:77020d3a75a8043a1c773a26bb3b750c65274d68e764757c018e9e0099621e77 — https://casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf"
+    - "CAS Exam 6C Content Outline, Fall 2026, balance sheet among the financial statements candidates use (PDF p.5); Odomirok chapters 1-5 excluding Part III, 25 and 27 (PDF p.12), sha256:551aa465ddf460ff368c54e86b062e1d76228ff23c23111d1b674d314a6c139b — https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf"
+    - "CAS Exam 6U Content Outline, Spring 2027, balance sheet, capital and surplus (PDF p.5); Odomirok (PDF p.12), sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Insurer.md
@@ -68,7 +71,7 @@ An insurer can be
 
 ### The insurer's balance sheet
 
-An insurer holds [[Capital|capital]] against the part of its losses that the average can't predict. Its balance sheet is
+**Exams 6C and 6U.** An insurer holds [[Capital|capital]] in case its losses are higher than it expected. Its balance sheet is
 
 > $$\text{Assets} = \text{Liabilities} + \text{Capital}$$
 

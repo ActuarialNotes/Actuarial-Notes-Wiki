@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:d84d9b45e546968b19feb985b117d6dcb4ada0bcc3b2c1b66481ed27142f8abb
   sources:
@@ -10,6 +10,8 @@ verification:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Covariance and Correlation, cor(a + bX, c + dY) = cor(X,Y) if bd > 0 and -cor(X,Y) if bd < 0; independent implies uncorrelated, HTML fetched 2026-12-19, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Random Samples, Sample Correlation and Regression, sample covariance with 1/(n-1) and r = s(x,y)/(s(x)s(y)), HTML fetched 2026-12-19, sha256:1009a5a6a129ee5592aed6c2b914973ae82bb7e7685c477c4c205dbe47fd7072 — https://www.randomservices.org/random/sample/Covariance.html"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 3 e): covariance and correlation coefficient for discrete random variables only, p.4; readings pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA Exam P sample questions, May 2026, full-text search: no sample correlation, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Correlation Coefficient.md

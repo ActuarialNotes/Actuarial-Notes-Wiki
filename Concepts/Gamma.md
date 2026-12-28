@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:00b3df3eb0de3a3cf177c3ce48c6f4a6ac611ad0768653d6d76d94884ac493a8
+  content_hash: sha256:cb12784833dfc74bc88886ab7114f66d1610e2e038e023187fc922cb14b09e1c
   sources:
     - "SOA, Tables for Exam C (Fall 2009), A.3.2.1 Gamma: f, M(t) = (1 - theta t)^-alpha for t < 1/theta, E[X^k] (PDF p.9); A.3.3.1 Exponential M(t) = (1 - theta t)^-1 (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.8 The Gamma Distribution: Gamma(k+1) = k!; scale b, rate r = 1/b; k = 1 exponential; E = bk, var = b^2 k; MGF 1/(1-bt)^k; common-scale sum has shape k1 + k2, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
@@ -19,6 +19,13 @@ verification:
     - "Goldburd, Khare & Tevet, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2.7.1 Distributions for Severity: the gamma is right-skewed with a lower bound at zero and the most widely used distribution for severity in a GLM (PDF pp.29-30), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Cunningham, Probability Playground, Gamma(alpha, beta) distribution (HTML fetched 2026-12-19): beta the scale parameter, mean alpha*beta; 'The hazard function converges to 1/beta as x -> infinity', sha256:74083fac2dfcf04b1a2ae8ba2db425a347dc53b7969d9afd23e8fbcec9ce3071 — https://www.probabilityplayground.com/gamma.html"
     - "Bradley & Gupta, Limiting behaviour of the mean residual life (arXiv math/0411276v1, 2004), §1 m(t) = E(X - t | X > t); §2 Corollary 1 (PDF p.5): if lim r(t) exists, finite and positive, lim m(t) = 1/lim r(t), sha256:1e3c82322c093e7fa0b3f53730b8c565de5b7f595ddb7db42b7926adf6234e21 — https://arxiv.org/pdf/math/0411276"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA, Exam P Sample Questions (300 pp., file of 16 November 2026), word search of the whole file for hazard, failure rate and moment generating: none, read 2026-12-28, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "Ross, A First Course in Probability, 10th ed. (Pearson, 2019), publisher front matter, Contents (PDF p.8): 5.4.1 The Normal Approximation to the Binomial Distribution; 5.5.1 Hazard Rate Functions; 7.7 Moment Generating Functions, read 2026-12-28, sha256:ad10c2e634a970e2a39042327927e09d4296924cb0189c1267450a0606a60fa6 — https://www.pearsonhighered.com/assets/preface/0/1/3/4/0134753119.pdf"
+    - "Hassett, Stewart & Milovanovic, Probability for Risk Management, 3rd ed. (ACTEX, 2021), publisher sample, Contents (PDF pp.9-10): 8.2.7 The Failure (Hazard) Rate; 9.2 Moment Generating Functions for Continuous Random Variables, read 2026-12-28, sha256:c327b939c7793edf526f7b9618699df1b57858093f6d4118508b1766bbd84115 — https://www.actexmadriver.com/samples/PRM_3rd_Edition_Digital%20Sample.pdf"
+    - "SOA, Exam ASTAM syllabus (October 2026), topic 1 d) hazard rate functions and mean excess functions (p.2), read 2026-12-28, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
+    - "CAS Exam MAS-I Fall 2019, Q23 (paper p.23, PDF p.27): mean payment when losses below a deductible of 1,000 are not reported, which is the mean excess loss at 1,000, read 2026-12-28, sha256:32e26dbc1bd463e053ea0f9116473551be6d1b2f35b6d3670a716ecb86a141bd — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_fmasi-19.pdf"
+    - "CAS, Exam MAS-I Content Outline 2026, Domain A task 4: perform survival model and hazard rate calculations (PDF p.3), read 2026-12-28, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Gamma.md
@@ -109,5 +116,7 @@ For every shape $\alpha > 0$, whole number or not, the moment generating functio
 With $\alpha = 1$ it is the exponential's $(1 - \theta t)^{-1}$.
 
 ### Hazard rate and mean excess loss
+
+**MAS-I and ASTAM.** Two of the Exam P readings also cover the hazard rate, but no Exam P learning outcome names it.
 
 The [[Hazard Rate|hazard rate]] $h(x) = f(x)/P(X > x)$ is constant at $1/\theta$ when $\alpha = 1$. A gamma with shape $\alpha > 1$ has an increasing hazard rate bounded above by $1/\theta$, and one with $\alpha < 1$ has a decreasing hazard rate bounded below by $1/\theta$. In both cases the hazard rate levels off at $1/\theta$ as $x$ grows. An increasing hazard rate implies a decreasing [[Mean Excess Loss|mean excess loss]], so for $\alpha > 1$ the mean excess loss falls as the threshold rises and approaches $\theta$.

@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:4728f91e27bafea6d7be4909ae203ce89e8970e502ca348ba6bf7a3e8fbd25a8
   sources:
@@ -14,6 +14,9 @@ verification:
     - "Ross, Introduction to Probability Models, 12th ed., printed Contents (TU Ilmenau scan via GBV), PDF p.6: 9.2.1 Minimal Path and Minimal Cut Sets, 9.4 Bounds on the Reliability Function, 9.4.1 Method of Inclusion and Exclusion, read 2026-12-19, sha256:0c754803d244fd8e3d9343742c99e98ded9a331894a833711e17b018622023dc — https://www.gbv.de/dms/ilmenau/toc/1665053453.PDF"
     - "Xing, ECE544 Lecture 11 Reliability Block Diagrams (UMass Dartmouth, Fall 2022), PDF p.9 (cut sets, minimal cut sets) and p.11 (system failure = all basic events in one or more mincuts occur; inclusion/exclusion), read 2026-12-19, sha256:725a5930f8439e9627f9139b86e6a48341b4f0b0b56f6b4330ad3e3d801f1c97 — https://xingteaching.sites.umassd.edu/files/2022/10/Lecture11-s.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "CAS, Exam MAS-I Content Outline 2026, PDF p.6: Ross, Introduction to Probability Models, Sections 9.1-9.6, read 2026-12-28, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Xing, ECE544 Lecture 11 Reliability Block Diagrams (UMass Dartmouth, Fall 2022), PDF p.9 (minimal cut sets) and p.11 (system failure is the union over minimal cut sets, computed by inclusion/exclusion), read 2026-12-28, sha256:725a5930f8439e9627f9139b86e6a48341b4f0b0b56f6b4330ad3e3d801f1c97 — https://xingteaching.sites.umassd.edu/files/2022/10/Lecture11-s.pdf"
+    - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Inclusion-Exclusion Principle.md

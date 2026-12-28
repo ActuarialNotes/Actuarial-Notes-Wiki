@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:5af120c79dd16350ded4ecdadb4460b17924ff9b634f162ef5a133233e881c96
   sources:
@@ -11,6 +11,9 @@ verification:
     - "Wikipedia, Order statistic, §2.2.3 exponential order statistics X_(i) = (1/lambda) sum_{j=1}^i Z_j/(n-j+1) with i.i.d. standard exponential Z_j (Renyi), HTML fetched 2026-12-19, sha256:eb765a8aba00bf61b1909efc69ee9d2b71b09e589183d28a62fe10808a5c47d0 — https://en.wikipedia.org/wiki/Order_statistic"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Finite Sampling Models, Order Statistics, P(X_(i) = x) = C(x-1,i-1) C(m-x,n-i)/C(m,n) for draws without replacement, HTML fetched 2026-12-19, sha256:8b4b38e1ca6a79fcc598b1bebf75fc7b9694f0592411d2ef539a6c727f139c77 — https://www.randomservices.org/random/urn/OrderStatistics.html"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Applied Mathematics, University of Colorado Boulder, Order Statistics notes, joint cdf [F(y)]^n - [F(y)-F(x)]^n and joint pdf of the minimum and maximum pp.5-6; joint pdf of all order statistics; joint pdf of X_(i) and X_(j), sha256:5804982c2bdc5672424d18ece03c2a20d29d84c854efe17ed1f58c0abc5c679c — https://www.colorado.edu/amath/sites/default/files/attached-files/order_stats.pdf"
+    - "Kozdron, University of Regina Statistics 351 Lecture 17, joint distribution of X_(1) and X_(n): P(X_(1) > x, X_(n) <= y) = product of P(x < X_k <= y) from independence alone, pp.1-2, sha256:9b4bcd8511f28d064bf6096a7174308d182f1cffc9cd3cfb1da256c42af7ec5c — https://uregina.ca/~kozdron/Teaching/Regina/351Fall15/Handouts/351lect17.pdf"
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 3 f): joint distribution of order statistics for a set of independent random variables, p.4, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Order Statistics.md

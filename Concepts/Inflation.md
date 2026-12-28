@@ -1,11 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-18
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:784fcf3057b1b73f45d340a951039365e4909606964545d77a0e6b3f0c84a63a
   sources:
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 Inflation Effects: Y = tX, t = 1 + r, F_Y(y) = F_X(y/t) eq.2.66, lognormal (mu + log t, sigma) PDF p.80; E[tX; l] = tE[X; l/t] eq.2.67, a fixed limit damps the trend, the leverage disappears when the limit is trended PDF p.81; §5.5 excess of a fixed lower limit, eq.5.19 and Example 5.10, layer trend = trended / untrended - 1 PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3, §3.3.1 gamma, Pareto and Weibull with scale parameter theta, scale distributions and inflation; §3.4.3 inflated loss (1 + r)X with d and u unchanged, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.6 inflation as a trend driver PDF p.122; Leveraged Effect of Limits on Severity Trend, Table 6.21, basic <= total <= excess for positive trend, deductibles leverage with the censoring below the deductible PDF pp.129-130, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"

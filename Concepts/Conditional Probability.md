@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:6294fc234773ba4766c489a53a5c2f6e0fbf33087ee5321d551efe0b2632909b
   sources:
@@ -12,6 +12,11 @@ verification:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.3 Conditioning and Independence: conditional PMF and E[X|A]=Σ x_i P_{X|A}(x_i), read 2026-12-19, sha256:150b7cd11102c665a7cf5bf0086fdcb1aae0fd06d5630615b454ef04d9135b79 — https://www.probabilitycourse.com/chapter5/5_1_3_conditioning_independence.php"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Probability Spaces > Conditional Probability: multiplication rule; Bayes' theorem as the reversal, read 2026-12-19, sha256:32cfb9e6dc98cf7d7e99ddef2a57d71822ec0a4ba5374097807f548ea3566079 — https://www.randomservices.org/random/prob/Conditional.html"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 outcomes e-g (PDF p.2), Topic 2 outcome b (PDF p.3), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Probability Spaces > Conditional Probability: how probabilities are updated in light of new information, read 2026-12-28, sha256:32cfb9e6dc98cf7d7e99ddef2a57d71822ec0a4ba5374097807f548ea3566079 — https://www.randomservices.org/random/prob/Conditional.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Games of Chance > Poker: the 52-card deck as 13 kinds by 4 suits, read 2026-12-28, sha256:658f51ec0a92d757ee6d9358b634243bc5b2467fde162d1e82728c2bf40f5703 — https://www.randomservices.org/random/games/Poker.html"
+    - "FEMA, National Flood Insurance Program (floodsmart.gov), What's Your Flood Risk?, distance to rivers and other flooding sources listed among what sets a building's flood risk, read 2026-12-28, sha256:8eb354434fbb3fe44b9f41021cb5686037281998c68cbf191f3b8c708e2916e2 — https://www.floodsmart.gov/node/4024"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 conditional probability with E as the new sample space (pp.133-134, PDF pp.141-142), read 2026-12-28, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Conditional Probability.md

@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-12-19
+  status: verified
+  confidence: high
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
   content_hash: sha256:8afa272e3cc31337ce49d7365a1f9d9b3d08b206cc7264a84975b11b9178eb01
   sources:
@@ -15,6 +15,8 @@ verification:
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), Special Distributions > The Pareto Distribution, Moments: E(Z^n) = a/(a-n) for 0 < n < a, E(Z^n) = infinity for n >= a, sha256:2a199f9981591509d4e19a3350cf139c0dcfd448adbb65bcce0058b7c25a4d8b — https://www.randomservices.org/random/special/Pareto.html"
     - "Wikipedia, Lomax distribution (HTML fetched 2026-12-19), Non-central moments: E[X^nu] exists only if alpha > nu; Relation to the Pareto distribution: Lomax is Pareto Type I shifted to start at 0, sha256:5cecdca8b205ce31ba599e93114773761cab38dd93ab6a501add3f826a796b80 — https://en.wikipedia.org/wiki/Lomax_distribution"
+    - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 (moments; beta, exponential, gamma, normal and uniform named, lognormal not) p.3; readings exclude moment generating functions at Wackerly 3.9 and Leemis 3.4 and 6.3, pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "SOA Exam P sample questions, May 2026, full-text search: no moment generating function and no lognormal, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Moment.md

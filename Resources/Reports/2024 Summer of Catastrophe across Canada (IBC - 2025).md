@@ -5,13 +5,14 @@ Publisher: "Insurance Bureau of Canada"
 Year: "2025"
 date: "2025"
 Type: "Report"
+Topics: "Climate change"
 Available from: "[a.storyblok.com](https://a.storyblok.com/f/339220/x/501c913069/2024-summer-of-catastrophe-across-canada.pdf)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:80fa7c971b5e524b97a7b13d21052f990638d4e5de1b2d371c0410ee25de973e
+  content_hash: sha256:0e33f87929a82f311f4b6b610e3e728ec55bbef7d554006ffd9c509dfa53f47e
   sources: []
   open_findings: 0
   open_critical: 0

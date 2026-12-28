@@ -6,13 +6,14 @@ Year: "2025"
 date: "2025"
 Type: "Paper"
 Code: "CFE201-120-27"
+Topics: "Artificial intelligence"
 Available from: "[mckinsey.com](https://www.mckinsey.com/industries/financial-services/our-insights/how-ai-could-reshape-the-economics-of-the-asset-management-industry)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:61d1a77117b32612bd8fa3c037d54943534c22e40b957e380ee2ea17b17d765d
+  content_hash: sha256:153f1e8fa7a146683e03ba74684da1f5426086ffc6068a2f3efb901669c8c358
   sources: []
   open_findings: 0
   open_critical: 0

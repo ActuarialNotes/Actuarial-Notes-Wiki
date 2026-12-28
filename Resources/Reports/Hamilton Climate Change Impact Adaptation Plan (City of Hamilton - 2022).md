@@ -6,13 +6,14 @@ Year: "2022"
 date: "2022"
 Type: "Report"
 Code: "CM22016/PED22058(a)/HSC22030(a)"
+Topics: "Climate change"
 Available from: "[pub-hamilton.escribemeetings.com](https://pub-hamilton.escribemeetings.com/filestream.ashx?DocumentId=335322)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:93941b0d5879eef2374a4afb8ecb73f84f5895e794be6e585167a8f0ba44a829
+  content_hash: sha256:01296beddc33b05d2d13f9c91981c0a8d76a7f171d60bd9d1284a0ca8224326a
   sources: []
   open_findings: 0
   open_critical: 0

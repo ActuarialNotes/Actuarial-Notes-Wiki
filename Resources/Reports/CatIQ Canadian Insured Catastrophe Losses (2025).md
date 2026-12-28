@@ -5,13 +5,14 @@ Publisher: "Catastrophe Indices and Quantification Inc."
 Year: "2026"
 date: "2026"
 Type: "Report"
+Topics: "Climate change"
 Available from: "[public.catiq.com](https://public.catiq.com/2026/01/20/canadian-insured-losses-from-catastrophic-events-total-cad-2-4-b-in-2025-societal-losses-total-3-4-b/)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:6b06e29ef6b212fbc8487d4eafe99018414f4936dacf188067df803c8de73383
+  content_hash: sha256:9c45c09b2bce74e9a3411a55d5f08c8a8c38615c2076ff3f378592981ddb8e04
   sources: []
   open_findings: 0
   open_critical: 0

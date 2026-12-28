@@ -5,13 +5,14 @@ Publisher: "Environment and Climate Change Canada"
 Year: "2026"
 date: "2026"
 Type: "Guide"
+Topics: "Climate change"
 Available from: "[canada.ca](https://www.canada.ca/en/environment-climate-change/services/climate-change/canadian-centre-climate-services/basics/trends-projections/changes-precipitation.html)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a87b1a5e3109ebf0a58fb297ad2b8a60397d4e864542a1d64331ac39384f7cac
+  content_hash: sha256:463b51e34fc8cf697a25d0133f1c1e6d4d829e4d6d5b96fa2c551605d490b9b3
   sources: []
   open_findings: 0
   open_critical: 0

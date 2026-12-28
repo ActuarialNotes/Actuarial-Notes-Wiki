@@ -6,13 +6,14 @@ Year: "2025"
 date: "2025"
 Type: "Paper"
 Code: "CFE201-117-27"
+Topics: "Artificial intelligence"
 Available from: "[arxiv.org](https://arxiv.org/abs/2505.10468v4)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:08178ef320ff1202e6ae4172217b6db647971523169bb5b4008f94f8dba0fa1a
+  content_hash: sha256:9485f443504a1f1a4e41994f6d4c8ec20a0d746b9c37e78a988a3bf0c46febb9
   sources: []
   open_findings: 0
   open_critical: 0

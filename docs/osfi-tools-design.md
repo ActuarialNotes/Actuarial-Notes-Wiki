@@ -362,3 +362,54 @@ the test. Both are listed in the card's *Tested against* (`FILED_CHECKS` in `lib
 **Next.** The weekly refresh job (`osfi-pc-data.md` §3.2) re-running `export-summary`; PC1 and PC2
 lines (step 2, with per-filing files); `find_insurer` for agents.
 
+---
+
+## 9. Step 2, the first part: every page of PC1 and PC4 (2026-12-28)
+
+Roadmap A19, item 2. PC2 and PC3 are not in it yet.
+
+**The data.** `scripts/osfi_extract.py export-pages --to 2026Q2` writes every page of PC1 and PC4
+other than page 10.00 to `quiz/src/lib/tools/data/filings/pages/osfi-pc-<P + page>.json`, one file a
+page, and their list to `osfi-pc-pages.json`: 16 pages, 419,399 cells, 6 MB in all (the largest,
+PC1 page 20.22, is 279 KB gzipped). A page's values are sparse, keyed by the line's place in
+`lines`. A quarter's slice carries its own hash and the hash of the whole return, which
+`test_osfi_extract.py` holds equal to the committed manifest's.
+
+**A line keeps each wording.** OSFI reworded 673 of the 1,722 addresses between quarters (the
+Q4 2024 form turned "Prior Period Restated" into "Prior Period"). A line holds its newest label,
+and each older one under `earlier` with the last quarter that carried it; `filingLine(address,
+period)` reads the label that quarter was filed under. The summary page still stops the export on
+a reworded line, since none of its 26 has been.
+
+**The roll-forwards are on the portal at year-end.** PC1 pages 20.12, 20.14, 20.16 and 20.18 came
+back for Q4 2023, Q4 2024 and Q4 2025 (53,000 PC1 rows in a fourth quarter against 17,000 in the
+others). On 2026-11-09 they weren't there for any quarter (`osfi-pc-data.md` §1.4). The three
+year-end manifests in `.osfi/pc/` were rewritten from the new read. This answers half of D-OSFI-7:
+the year-end roll-forwards are public, the interim ones still aren't.
+
+**Installed a page at a time.** The engine carries the list only. `filingPagesNeeded(input)` names
+the pages a run needs (its `page`, its `line`, the page of any filed cell); the app fetches each
+as a hashed asset (`lib/toolFilings.ts`, through `useToolCard`), and the connector fetches
+`/ai/osfi-pc-<key>.json` before the run (`api/_mcp/server.js`). Unit tests install the summary
+only; a test that reads another page calls `installFilingPages()` or installs the files itself.
+
+**A choice within a choice.** A page's lines are options of the `line` field, each grouped under
+its page (`ChoiceField.within`, `choiceOptions`): the card lists the chosen page's lines, and
+changing the page puts the line back to its default, which on any page but 10.00 reads as the
+page's first line. The field is `open`, so the schema names no enum and a line of a page not yet
+loaded reaches the tool, which checks it.
+
+**The tools.** *Insurer Return* (1.1.0) gains **Page**. On a page other than 10.00 it gives the one
+line, the page as filed with each line's address, and the line's history, and still hands the
+same insurer's capital lines for that quarter to MCT Ratio. *Insurer Comparison* (`data.insurer_comparison`) is new: one line, every insurer
+that filed a figure on it in a quarter, by name or ranked by the figure (rule 7). It works out no
+total, and its summary says why the figures don't add to one: a parent's consolidated figures
+include its subsidiaries', which are listed too (the dataset's own note).
+
+**Units.** The dataset says "$ thousands (ratios in %)". Line 140 of page 10.00 is the one ratio
+the tools know, so the summary page and PC1 read in $000 and the other PC4 pages carry no unit: a
+cell there is printed as filed, with OSFI's label.
+
+**Next.** PC2 (about 179,000 rows a quarter: its pages 67.40 and 93.30 first, read by address so a
+quarter isn't paged whole), PC3, Capital Factors, Market Share and Peer Position on the comparison's
+output, the weekly refresh job, and `find_insurer`.

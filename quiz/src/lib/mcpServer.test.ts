@@ -586,6 +586,31 @@ describe('the calculators — list_tools, describe_tool, run_tool', () => {
     expect(ratio.tested_against[0]).toBe('Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings), PC4 page 10.00, lines 10–140')
   })
 
+  it('loads another page of a return when a run names it, once', async () => {
+    const dir = path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings')
+    const asked: (string | undefined)[] = []
+    const paged = createActuarialNotesServer({
+      loadIndex: async () => ix,
+      loadFilings: async (page?: string) => {
+        asked.push(page)
+        return JSON.parse(await readFile(path.join(dir, page ? `pages/osfi-pc-${page}.json` : 'osfi-pc4-summary.json'), 'utf8'))
+      },
+    })
+    installInBundle(null)
+    const call = async (args: Record<string, unknown>) =>
+      JSON.parse(((await paged.methods['tools/call']({ name: 'run_tool', arguments: args }, ctx)) as ToolResult).content[0].text)
+    const assets = await call({ tool: 'data.insurer_return', input: { insurer: 'Intact Insurance Company', quarter: '2026Q2', page: 'P2010', line: 'P20108901' } })
+    expect(asked).toEqual([undefined, 'P2010'])
+    expect(assets.summary).toMatch(/^Intact Insurance Company filed \$[\d,]+k on PC1 page 20\.10 line 89 column 01 /)
+    // The other side of the balance sheet is on the next page, named by its line alone.
+    const other = await call({ tool: 'data.insurer_return', input: { insurer: 'Intact Insurance Company', quarter: '2026Q2', page: 'P2011', line: 'P201179901' } })
+    expect(other.values.value).toBe(assets.values.value)
+    const every = await call({ tool: 'data.insurer_comparison', input: { quarter: '2026Q2', page: 'P2010', line: 'P20108901', order: 'high' } })
+    expect(asked).toEqual([undefined, 'P2010', 'P2011'])
+    expect(every.values.figures).toContain(assets.values.value)
+    expect(every.summary).toContain("don't add up to an industry total")
+  })
+
   it("says the filings aren't loaded rather than inventing a figure", async () => {
     installInBundle(null)
     try {

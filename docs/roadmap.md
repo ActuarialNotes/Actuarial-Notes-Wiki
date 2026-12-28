@@ -511,7 +511,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
-- **A19: the data Workflows is still missing (proposed 2026-12-28; nothing built).** A review of
+- **A19: the data Workflows is still missing (proposed 2026-12-28; item 2 started the same day).** A review of
   what a workflow's inputs can take from a published source today: five tables (Statistics
   Canada's CPI and life table, the BLS indexes, the NCHS life tables, US Treasury par yields), one
   capital page of each insurer's OSFI filing, three sets in the Assumptions Bank (AIRB, GISA's
@@ -523,7 +523,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      credibility. Open: GISA's terms of use have to be read before a table ships.
   2. **OSFI's filings, every page and every insurer** (A11 phases 1 and 2; A18's next item):
      premiums and claims by class and province, the capital factors, and peers as one table.
-     Nothing is in the way.
+     **Built 2026-12-28:** every page of PC1 and PC4 in Insurer Return, and Insurer Comparison, one
+     line for every insurer (`osfi-tools-design.md` §9). The year-end IFRS 17 roll-forwards turned
+     out to be on the portal. Still to do: PC2 (premiums and claims by class and province), PC3,
+     Capital Factors.
   3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
      on D3, whose default is to leave it out.
   4. **Regulators' trend benchmarks, entered** (FSRA, the AMF, the AIRB, the Atlantic boards):

@@ -8,6 +8,7 @@ import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
 import { mkdir, readdir, readFile, writeFile } from 'fs/promises'
+import { readdirSync } from 'fs'
 import fm from 'front-matter'
 import { buildResourceExamMap, examsForResource } from './src/lib/resourceExams'
 import { buildStoreBooks, type BookPageSource } from './src/lib/storeBooks'
@@ -1215,6 +1216,8 @@ function examGuidesPlugin(): Plugin {
 //   ai/osfi-pc4-summary.json     OSFI's filed MCT summaries, which the
 //                                connector's calculators install (the app
 //                                fetches its own hashed copy, lib/toolFilings.ts)
+//   ai/osfi-pc-P<page>.json      every other page of PC1 and PC4, loaded when
+//                                a run names it
 //
 // Emitted into the build rather than bundled: the app itself never imports any
 // of it, and the export is ~10 MB.
@@ -1264,6 +1267,9 @@ async function buildSkillZip(): Promise<Uint8Array> {
 /** Mirrors FILINGS_PATH in api/_mcp/load.js. */
 const FILINGS_ASSET = 'ai/osfi-pc4-summary.json'
 const readFilings = () => readFile(path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/osfi-pc4-summary.json'), 'utf-8')
+// Every other page of the returns, one asset each (`ai/osfi-pc-P2010.json`), named as filingPagePath in api/_mcp/load.js names them.
+const FILING_PAGES_DIR = path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/pages')
+const FILING_PAGES = readdirSync(FILING_PAGES_DIR).filter(name => /^osfi-pc-P\d{4}\.json$/.test(name))
 
 function aiConnectorAssetsPlugin(): Plugin {
   const origin = _buildEnv.VITE_SITE_URL || PUBLIC_SITE_URL
@@ -1271,6 +1277,7 @@ function aiConnectorAssetsPlugin(): Plugin {
     [KNOWLEDGE_BASE_ASSET]: { type: 'application/json', build: async () => JSON.stringify(await collectKnowledgeBase()) },
     [SKILL_ASSET]: { type: 'application/zip', build: buildSkillZip },
     [FILINGS_ASSET]: { type: 'application/json', build: readFilings },
+    ...Object.fromEntries(FILING_PAGES.map(name => [`ai/${name}`, { type: 'application/json', build: () => readFile(path.join(FILING_PAGES_DIR, name), 'utf-8') }])),
     'llms.txt': {
       type: 'text/plain; charset=utf-8',
       build: async () => buildLlmsTxt(await collectKnowledgeBase(), connectorUrl(origin), skillUrl(origin)),
@@ -1299,6 +1306,7 @@ function aiConnectorAssetsPlugin(): Plugin {
       this.emitFile({ type: 'asset', fileName: KNOWLEDGE_BASE_ASSET, source: JSON.stringify(kb) })
       this.emitFile({ type: 'asset', fileName: SKILL_ASSET, source: await buildSkillZip() })
       this.emitFile({ type: 'asset', fileName: FILINGS_ASSET, source: await readFilings() })
+      for (const name of FILING_PAGES) this.emitFile({ type: 'asset', fileName: `ai/${name}`, source: await readFile(path.join(FILING_PAGES_DIR, name), 'utf-8') })
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: buildLlmsTxt(kb, connectorUrl(origin), skillUrl(origin)) })
     },
   }

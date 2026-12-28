@@ -21,6 +21,7 @@ import { formatPublished, resourceEntryRef } from '@/lib/coworkSources'
 import { detailValue, groupSetRows, type CatalogueItem } from '@/lib/dataCatalogue'
 import { publisherPath, resourceTablePath } from '@/lib/dataSources'
 import type { AssumptionSet } from '@/lib/assumptionBank'
+import { toolBySlug } from '@/lib/tools'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
 
@@ -135,6 +136,15 @@ export function CatalogueDetail({ item, sets, toolName, inLibrary, onToggleLibra
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         )}
+        {item.type === 'table' && resource?.tool?.also?.map(slug => {
+          const other = toolBySlug(slug)
+          return other && (
+            <Link key={slug} to={resourceTablePath({ slug })} className={cn(ACTION, OUTLINE)} data-testid="catalogue-open-table-also">
+              Open in {other.name}
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          )
+        })}
         {item.type === 'document' && openable && (
           <button type="button" onClick={onRead!} className={cn(ACTION, SOLID)} data-testid="catalogue-read">
             Read the document

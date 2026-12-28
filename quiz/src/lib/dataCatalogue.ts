@@ -69,6 +69,7 @@ export const NEEDS_BY_TABLE_TOOL: Record<string, DataNeed[]> = {
   'life-table': ['mortality'],
   'yield-curve': ['rates'],
   'insurer-return': ['results', 'capital'],
+  'insurer-comparison': ['results', 'capital'],
 }
 
 /** The needs a document's own table answers (`SourceResource.table`), by the document's id. */

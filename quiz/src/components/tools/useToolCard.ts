@@ -16,6 +16,7 @@ import {
   bankFigure,
   filedCell,
   filedRef,
+  filingPagesNeeded,
   filingsInstalled,
   readerMessage,
   runPath,
@@ -158,14 +159,17 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
 
   // OSFI's filings are fetched the first time a card needs them; the run waits for them.
   const wantsFilings = needsFilings(spec, draft)
-  const [filingsReady, setFilingsReady] = useState(() => filingsInstalled() !== null)
+  // A page of a return other than the summary is fetched when the draft names it.
+  const missingPages = wantsFilings ? filingPagesNeeded(draft).join(',') : ''
+  const [, setFilingsLoads] = useState(0)
+  const filingsReady = filingsInstalled() !== null && missingPages === ''
   const [filingsFailed, setFilingsFailed] = useState(false)
   useEffect(() => {
     if (!wantsFilings || filingsReady) return
     let live = true
-    loadFilings().then(() => live && setFilingsReady(true), () => live && setFilingsFailed(true))
+    loadFilings(missingPages ? missingPages.split(',') : []).then(() => live && setFilingsLoads(n => n + 1), () => live && setFilingsFailed(true))
     return () => { live = false }
-  }, [wantsFilings, filingsReady])
+  }, [wantsFilings, filingsReady, missingPages])
 
   const lastGood = useRef<ToolResult | null>(null)
   const [sourcing, setSourcing] = useState<Sourcing | null>(null)
@@ -228,7 +232,12 @@ export function useToolCard({ spec, initialInput, onOpenMethod, onResult, embedd
 
   const set = (key: string, value: unknown) => {
     readerChanged.current = true
-    setDraft(d => ({ ...d, [key]: value }))
+    setDraft(d => {
+      const next = { ...d, [key]: value }
+      // A choice that sits within this one (a page's line) goes back to its default.
+      for (const f of spec.fields) if (f.kind === 'choice' && f.within === key && d[key] !== value) delete next[f.key]
+      return next
+    })
   }
   /** Back to the example's value: the field leaves the draft, so the run reports it as a default. */
   const unset = (key: string) => {

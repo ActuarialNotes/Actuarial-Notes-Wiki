@@ -31,6 +31,7 @@ import {
   type NumberField,
   type ToolResult,
   type ToolSpec,
+  choiceOptions,
 } from '@/lib/tools'
 import { FactorSelection } from './FactorSelection'
 import { ToolFigure } from './ToolFigure'
@@ -223,7 +224,7 @@ function FullToolCard({
               ) : f.kind === 'date' ? (
                 <DateControl field={f} value={String(valueOf(f))} onChange={v => set(f.key, v)} />
               ) : (
-                <ChoiceControl field={f} value={String(valueOf(f))} chosen={draft[f.key] !== undefined} onChange={v => set(f.key, v)} />
+                <ChoiceControl field={f.within ? { ...f, options: choiceOptions(spec, f, draft) } : f} value={String(valueOf(f))} chosen={draft[f.key] !== undefined} onChange={v => set(f.key, v)} />
               )}
               {errorAt(f.key) && <FieldError message={errorAt(f.key)!} />}
             </div>

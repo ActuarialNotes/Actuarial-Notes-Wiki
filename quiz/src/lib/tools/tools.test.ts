@@ -36,7 +36,8 @@ const run = (id: string, input: unknown = {}) => runTool(tool(id), input)
 function choiceSettings(spec: ToolSpec): Record<string, string>[] {
   let settings: Record<string, string>[] = [{}]
   for (const f of spec.fields) {
-    if (f.kind !== 'choice') continue
+    // Only a choice another field's `showWhen` reads changes what is drawn; an insurer or a line never does.
+    if (f.kind !== 'choice' || !spec.fields.some(x => x.showWhen?.field === f.key)) continue
     settings = settings.flatMap(s => f.options.map(o => ({ ...s, [f.key]: o.value })))
   }
   return settings

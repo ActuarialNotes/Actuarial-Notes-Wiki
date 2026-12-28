@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f147f6f212f5c4560472236fd497b80efd3ce0061eb27aa9ba749d2afa1cabf3
+  content_hash: sha256:47e6e05f3b5fb2a0d9dfc2415ac1dae9f9e4b4db61c17ea9c5cace6bc7a94549
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 (discrete) and Thm 9.6 (continuous) Central Limit Theorem, common distribution with mean mu and variance sigma^2 (PDF pp.351, 365), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: i.i.d. with 0 < sigma < infinity; E(Y_n) = n mu, var(Y_n) = n sigma^2; Z_n = (Y_n - n mu)/(sqrt(n) sigma) = (M_n - mu)/(sigma/sqrt n) converges to standard normal; the more abnormal the distribution the larger n must be; binomial standard score, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
@@ -21,7 +21,7 @@ verification:
 ![[Media/Figures/Central_Limit_Theorem.svg|340]]
 
 > [!why] What the Central Limit Theorem is for
-> You can list every way two dice can add to 7, but listing the ways 100 dice can add to 350 isn't practical. The Central Limit Theorem says that a total with many parts like this is close to a normal distribution, so you can approximate its probabilities with the normal table.
+> The Central Limit Theorem is for finding probabilities about a total when there are too many cases to list. You can list the 6 ways two dice can add to 7, but you can't list every way 100 dice can land. The total of 100 dice is close to a normal distribution, so the normal table shows that the total is between 316 and 384 about 96% of the time. In the same way, an insurer can estimate the probability that a year's claims add up to more than it planned for.
 
 The **Central Limit Theorem** states that the sum of a large number of [[Independent and Identically Distributed|independent and identically distributed]] random variables with finite variance is approximately [[Normal Distribution|normal]]. If each $X_i$ has mean $\mu$ and variance $\sigma^2$, then as the number of terms $n$ grows, the standardized sum approaches the standard normal distribution:
 

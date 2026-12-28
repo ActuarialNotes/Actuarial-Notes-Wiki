@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:659d94e27e45a55ab0d9196f0c4541e3af654fff8b73980a6258d56a2cf38032
+  content_hash: sha256:a56c1ee2a0e9226eae75f9417a427f175c33a01acd6a7e38ed0e7df1c179b008
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -22,7 +22,7 @@ verification:
 ![[Media/Figures/Sample_Space.svg|340]]
 
 > [!why] What a sample space is for
-> You can't say how likely one result is until you know what else could have happened. The sample space is that full list.
+> A sample space is for knowing everything that could happen, which you need before you can say how likely one result is. A fair coin can land two ways, so the probability of heads is 1 out of 2. A fair die can land six ways, so the probability of a 6 is 1 out of 6.
 
 A **Sample Space** is the [[Set|set]] of all possible outcomes of an experiment.
 

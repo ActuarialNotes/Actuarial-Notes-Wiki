@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d8d69217f8dce752d4f9dde29afc8926266340b364ed1eeed58a5e7e6e956b53
+  content_hash: sha256:6294fc234773ba4766c489a53a5c2f6e0fbf33087ee5321d551efe0b2632909b
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Examples 4.1-4.2 'We consider E to be the new sample space', derivation c=1/P(E), P(F|E)=P(F∩E)/P(E) with P(E)>0 (pp.133-134, PDF pp.141-142), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Def. 4.1 independence P(E|F)=P(E) (p.139, PDF p.147), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -20,7 +20,7 @@ verification:
 ![[Media/Figures/Conditional_Probability.svg|340]]
 
 > [!why] What a conditional probability is for
-> A probability can change when you learn something new. The probability that a card drawn from a 52-card deck is a king is 4 out of 52. Once you're told that the card is a jack, queen or king, it is 4 out of 12. A conditional probability takes what you've learned into account.
+> A conditional probability is for updating a probability when you learn something new. The probability that a card drawn from a 52-card deck is a king is 4 out of 52. If you then learn that the card is a jack, queen or king, the probability becomes 4 out of 12. In the same way, the probability of a flood claim goes up once an insurer learns that a house is beside a river.
 
 A **Conditional Probability** is the probability that an [[Event|event]] $E$ occurs given that an event $F$ has occurred. If $P(F) > 0$, the conditional probability of $E$ given $F$ is
 

@@ -37,7 +37,7 @@ disagree.
 ![[Media/Figures/<Concept>.svg|340]]        ← if the file exists
 
 > [!why] <What the concept is for>          ← only on a page that starts a new idea
-> <two to four sentences: the problem it solves>
+> <three to six sentences: the purpose, then one small case>
 
 A **Term** is <the definition, with [[wiki-links]]>. <Optional second sentence.>
 
@@ -101,8 +101,12 @@ so it costs nothing there.
 Only on a page that starts a new idea, where a reader meeting the subject for the
 first time would ask what it is for. Twelve Exam P pages have one (2026-12-28),
 *Set*, *Probability* and *Expected Value* among them. It goes between the figure and
-the definition, open. Two to four plain sentences give the problem the concept
-solves, with a familiar case and no term the reader hasn't met. Don't lean on one
+the definition, open. Three to six plain sentences, in this order: what the concept
+is for (*Probability is for making good decisions when you don't know what will
+happen*), then one small familiar case worked to a result the reader can see (*over
+thousands of flips, about half land heads*), and, where it is natural, what an
+insurer does with it. *Probability* is the model, approved by the maintainer. Use no
+term the reader hasn't met. Don't lean on one
 line of insurance: the maintainer turned down a *Probability* card built on auto
 claims as too specific. Name the thing rather than point at it with "them". It
 doesn't replace the definition, which stays precise below it. A page that follows

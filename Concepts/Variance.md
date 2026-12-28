@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f0a087869e4275f61a7bc4618ea73906259744a98523e968dc25c7e834afaebf
+  content_hash: sha256:6e032ac9132af50b898bcc1b35fda6781f1ddc6ec43d628d16c5cc898c9840d4
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Def. 6.3, Thm 6.6 V = E(X^2) - mu^2, Thm 6.9, PDF pp.265-268 (printed 257-260), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 4.3 Variance, var and sd definitions; var(X)=0 iff constant; var(a+bX) = b^2 var(X), sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
@@ -20,7 +20,7 @@ verification:
 ![[Media/Figures/Variance.svg|340]]
 
 > [!why] What a variance is for
-> Two games can pay the same on average and still be very different. One pays 10 every time. The other pays 0 or 20 on the flip of a fair coin. Both pay 10 on average, but only the second is a risk. The variance measures how far the results spread around the average.
+> A variance is for measuring risk, which an average doesn't show. One game pays 10 every time. Another pays 0 or 20 on the flip of a fair coin. Both games pay 10 on average, but only the second can leave you with nothing. The variance measures how far the results spread around the average. An insurer uses it to judge how far a year's claims could be from what it expects.
 
 A **Variance** is a measure of how spread out a [[Random Variable|random variable]] is around its [[Expected Value|mean]]. The variance of a random variable $X$ with mean $\mu = E[X]$, written $\text{Var}(X)$, is
 

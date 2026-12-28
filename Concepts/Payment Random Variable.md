@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:255049759174bcc5b3ef31fde73dab0c3967a0c29ef2f0e4569ad24c2420e74d
+  content_hash: sha256:7f274449c2ef6f84ee0f77d31b766d3a0c6e170f3106f80091e105414f2b9b94
   sources:
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
     - "Frees et al., Loss Data Analytics (open text), Ch.3 Modeling Loss Severity, §3.4.1 ordinary deductible, moral hazard, Y^L=(X-d)+, Y^P, F_YL, E(Y^L)=int_d^inf S, E(Y^P)=E(Y^L)/(1-F(d)), LER, exponential memoryless per payment; §3.4.2 X^u, Pr(Y=u)=1-F(u), E[(X^u)^k]=int_0^u x^k f + u^k(1-F(u)) = int_0^u k x^(k-1) S; §3.4.3 coinsurance alpha after deductible and limit, Y^L=alpha[(X^u)-(X^d)], maximum payment alpha(u-d) with u the maximum covered loss; inflation (1+r)X with d and u unchanged; exercise 'maximum covered loss of 25 (policy limit 20)' with deductible 5, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
@@ -20,7 +20,7 @@ verification:
 ![[Media/Figures/Payment_Random_Variable.svg|340]]
 
 > [!why] What a payment random variable is for
-> A loss and the insurance payment for it are often different amounts. If a storm does 900 of damage to a home and the owner covers the first 200, the insurer pays 700. The insurer needs probabilities and averages for the amount it pays, so the payment has its own random variable.
+> A payment random variable is for working out what an insurer will pay, which is often less than the loss. Suppose a homeowner covers the first 200 of any storm damage. If a storm does 900 of damage, the insurer pays 700. If it does 150, the insurer pays nothing. The insurer's price has to cover its payments, so the payment needs its own probabilities and its own average.
 
 A **Payment Random Variable** $Y$ is the amount the [[Insurer|insurer]] pays on a loss. It is found from the [[Loss Random Variable|loss random variable]] $X$ by applying the policy's [[Deductible|deductible]] $d$, [[Coinsurance Percentage|coinsurance percentage]] $\alpha$ and [[Benefit Limit|benefit limit]] $u$:
 

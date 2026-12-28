@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:264f8e7ce6627d7dbe4224ee687ae65b4e6aaae5c0145f71320775ec83805ed9
+  content_hash: sha256:1b46f87380fac343182f876a3fa9663fd7149b8b9f89950f253019f48e3883bd
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.3 uniform m(ω)=1/n and Ex. 1.11 two dice, 36 ordered pairs, sum 7 = 6/36 (pp.25-26, PDF pp.33-34); Infinite Sample Spaces, countably infinite Ω={ω1,ω2,…}, Ex. 1.13 geometric sum (p.29, PDF p.37), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -19,7 +19,7 @@ verification:
 ![[Media/Figures/Probability.svg|340]]
 
 > [!why] What probability is for
-> Nobody knows in advance whether it will rain tomorrow or whether a house will burn down this year. Both could happen, but they aren't equally likely. Probability puts a number on how likely each one is, so you can compare them and plan for them. An insurer, for example, needs that number before it can set a price.
+> Probability is for making good decisions when you don't know what will happen. It gives each possible result a number that says how likely it is. You can't predict one coin flip, but over thousands of flips, about half land heads. The probability of heads, 0.5, describes that pattern. In the same way, an insurer can't know which houses will burn down this year, but it can estimate how many will.
 
 A **Probability** is a number from 0 to 1 that measures how likely an [[Event|event]] is to occur. The probability of an event $E$ is written $P(E)$.
 

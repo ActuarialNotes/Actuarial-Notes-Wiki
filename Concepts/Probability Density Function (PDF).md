@@ -4,7 +4,7 @@ verification:
   confidence: null
   last_checked: 2026-12-19
   last_checked_by: agent:validate-v1
-  content_hash: sha256:67fd50e954ed05e0c43fc5aa8e575bc3d85207d631476c04f81a36f0f425ceb5
+  content_hash: sha256:4223ba4cfea549e36713c336fd2d544be4594e1c950f46b97e865c5b0a5d9052
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), §2.2 densities, Def. 2.2, Thm 2.1 dF/dx = f, density not a probability, PDF pp.68-69 (printed 60-61), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 3.2 Continuous Distributions, PDF definition f >= 0, integral 1, P(A) = integral over A; single points probability 0, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
@@ -18,7 +18,7 @@ verification:
 ![[Media/Figures/Probability_Density_Function_PDF.svg|340]]
 
 > [!why] What a density is for
-> For a die, you can give each result its own probability. That doesn't work for the time you wait for a bus, because the time can be any value in a range and each exact value has probability 0. A density gives probabilities to ranges instead, such as a wait between 5 and 10 minutes.
+> A density is for quantities that can take any value in a range, such as the time you wait for a bus. A die has six results, so you can give each one its own probability. A wait has too many possible values for that, and the probability of waiting exactly 5 minutes, to the smallest fraction of a second, is 0. A density gives probabilities to ranges instead, such as a wait between 5 and 10 minutes.
 
 A **Probability Density Function (PDF)** is a function $f(x)$ that describes how the [[Probability|probability]] of a [[Continuous Random Variable|continuous random variable]] $X$ is spread along the real line. The probability that $X$ falls between $a$ and $b$ is the area under $f$ over that interval:
 

@@ -6,13 +6,13 @@ import { studying } from './fixtures/visitor'
 
 const KEY = 'actuarial_sprints_v1'
 
-/** Exam FM with two skills on, both a product, so the page alone says the answer. */
-async function twoSkills(page: Page, record: Record<string, unknown> = {}) {
+/** Exam FM, whose Interest and principal sprint asks four things the page alone gives the answer to. */
+async function onFm(page: Page, record: Record<string, unknown> = {}) {
   await studying(page, [{ exam_id: 'FM' }])
   await page.addInitScript(([key, extra]) => {
     if (localStorage.getItem(key as string)) return
     localStorage.setItem(key as string, JSON.stringify({
-      FM: { skills: ['fm-interest-due', 'fm-price-change'], clock: true, best: null, runs: [], times: {}, ...(extra as object) },
+      FM: { clock: true, bests: {}, runs: [], times: {}, ...(extra as object) },
     }))
   }, [KEY, record] as const)
 }
@@ -29,12 +29,23 @@ async function ownClock(page: Page, time?: string) {
   })
 }
 
+const card = (page: Page, set = 'fm-payment-split') => page.getByTestId(`sprint-card-${set}`)
+
+/** From the Sprints screen, the Interest and principal sprint begun. */
+async function start(page: Page) {
+  await card(page).click()
+  await page.getByRole('button', { name: 'Start sprint' }).click()
+  await expect(page.getByTestId('sprint')).toBeVisible()
+}
+
 /** What is on screen, answered. */
 async function answerOf(page: Page): Promise<number> {
   await expect(page.getByTestId('sprint-ask')).toBeVisible()
   const [a, b] = (await page.getByTestId('sprint').locator('dd').allInnerTexts()).map(t => parseFloat(t.replace(/,/g, '')))
-  const interest = (await page.getByTestId('sprint-ask').innerText()).includes('Interest')
-  return Number((a! * b! / (interest ? 100 : 1)).toFixed(6))
+  const ask = await page.getByTestId('sprint-ask').innerText()
+  if (ask.includes('Interest due')) return a! * b! / 100
+  if (ask.includes('Principal in the next')) return a! * (100 + b!) / 100
+  return a! - b!
 }
 
 async function answer(page: Page, value: number) {
@@ -55,12 +66,17 @@ const stored = (page: Page) => page.evaluate(k => JSON.parse(localStorage.getIte
 test.describe('Sprints', () => {
   test('from Practice, through a miss, to the results and the day’s streak', async ({ page }) => {
     await ownClock(page)
-    await twoSkills(page, { best: 3 })
+    await onFm(page, { bests: { 'fm-payment-split': 3 } })
     await page.goto('/')
     await expect(page.getByTestId('practice-sprints-count')).toHaveText('90 seconds')
     await page.getByTestId('practice-sprints-open').click()
-    await expect(page.getByTestId('sprints-automatic')).toHaveText('0 of 2 automatic')
-    await page.getByRole('button', { name: 'Start sprint' }).click()
+    // A card says its formulas and opens its sprint.
+    await expect(card(page).locator('.katex')).toHaveCount(4)
+    await card(page).click()
+    const popup = page.getByRole('dialog', { name: 'Interest and principal' })
+    await expect(popup.getByTestId('sprints-automatic')).toHaveText('0 of 4 automatic · Best 3 right')
+    await expect(popup.getByTestId('sprint-skill')).toHaveCount(4)
+    await popup.getByRole('button', { name: 'Start sprint' }).click()
 
     await expect(page.getByTestId('sprint')).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Places' })).toHaveCount(0)
@@ -91,7 +107,7 @@ test.describe('Sprints', () => {
     await page.getByRole('dialog', { name: '1 day streak' }).getByRole('button', { name: 'Continue' }).click()
 
     const record = await stored(page)
-    expect(record.best).toBe(6)
+    expect(record.bests).toEqual({ 'fm-payment-split': 6 })
     expect(record.runs[0].marks).toEqual([true, true, true, true, true, false, true])
 
     await page.goto('/')
@@ -102,13 +118,13 @@ test.describe('Sprints', () => {
   test('the streak popup’s week ticks every day the streak counts', async ({ page }) => {
     // A Saturday, on a streak begun on Monday with Thursday kept by a freeze.
     await ownClock(page, '2026-12-26T12:00:00')
-    await twoSkills(page)
+    await onFm(page)
     await page.addInitScript(() => {
       localStorage.setItem('actuarial_streak_state', JSON.stringify({ currentStreak: 4, longestStreak: 4, lastActiveDay: '2026-12-25', freezes: 1 }))
       localStorage.setItem('actuarial_streak_frozen_days', JSON.stringify(['2026-12-24']))
     })
     await page.goto('/practice/sprints')
-    await page.getByRole('button', { name: 'Start sprint' }).click()
+    await start(page)
     for (let i = 0; i < 5; i++) await answerRight(page)
     await page.clock.runFor(95_000)
     const popup = page.getByRole('dialog', { name: '5 day streak' })
@@ -118,9 +134,9 @@ test.describe('Sprints', () => {
 
   test('a right answer’s popup, and the formula from it and while answering', async ({ page }) => {
     await ownClock(page)
-    await twoSkills(page)
+    await onFm(page)
     await page.goto('/practice/sprints')
-    await page.getByRole('button', { name: 'Start sprint' }).click()
+    await start(page)
 
     // While answering, the formula takes the keypad's place, the concept isn't named and the clock runs.
     const right = await answerOf(page)
@@ -128,7 +144,7 @@ test.describe('Sprints', () => {
     const seconds = async () => Number((await clock.innerText()).split(':').reduce((m, s) => String(Number(m) * 60 + Number(s))))
     await page.getByRole('button', { name: 'Formula' }).click()
     await expect(page.getByTestId('sprint-formula').locator('.katex')).toBeVisible()
-    await expect(page.getByTestId('sprint')).not.toContainText(/Amortization Schedule|1st-Order/)
+    await expect(page.getByTestId('sprint')).not.toContainText(/Amortization Schedule/)
     const from = await seconds()
     await page.clock.runFor(5_000)
     expect(await seconds()).toBeLessThanOrEqual(from - 4)
@@ -158,9 +174,9 @@ test.describe('Sprints', () => {
 
   test('fewer than five right keeps no streak, and what was on screen isn’t counted', async ({ page }) => {
     await ownClock(page)
-    await twoSkills(page)
+    await onFm(page)
     await page.goto('/practice/sprints')
-    await page.getByRole('button', { name: 'Start sprint' }).click()
+    await start(page)
     await answerRight(page)
     await page.keyboard.type('12')
     await page.clock.runFor(95_000)
@@ -178,30 +194,37 @@ test.describe('Sprints', () => {
   })
 
   test('no clock is fifteen calculations, and leaves the best alone', async ({ page }) => {
-    await twoSkills(page, { best: 3 })
+    await onFm(page, { bests: { 'fm-payment-split': 3 } })
     await page.goto('/practice/sprints')
+    await card(page).click()
     await page.getByRole('switch', { name: '90-second clock' }).click()
     await page.getByRole('button', { name: 'Start sprint' }).click()
     await expect(page.getByTestId('sprint-clock')).toHaveText('1 of 15')
     for (let i = 0; i < 15; i++) await answerRight(page)
     await expect(page.getByTestId('sprint-results').getByRole('heading', { level: 1 })).toHaveText('15 right')
     await expect(page.getByTestId('sprint-best')).toHaveCount(0)
-    expect((await stored(page)).best).toBe(3)
+    expect((await stored(page)).bests).toEqual({ 'fm-payment-split': 3 })
   })
 
-  test('on a phone: the keypad types, and the skills are chosen and kept', async ({ page }) => {
+  test('on a phone: a card for each sprint, by objective, and the keypad types', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 })
     await studying(page, [{ exam_id: 'P' }])
     await page.goto('/practice/sprints')
-    // Nothing learned yet: every skill is on.
-    await page.getByRole('button', { name: '8 skills' }).click()
-    const popup = page.getByRole('dialog', { name: 'Skills' })
-    await popup.getByRole('checkbox', { name: 'Variance' }).click()
-    await popup.getByRole('button', { name: 'Done' }).click()
-    await page.reload()
-    await expect(page.getByRole('button', { name: '7 skills' })).toBeVisible()
-
+    await expect(page.getByTestId('sprints').getByRole('heading', { level: 2 })).toHaveText([
+      'What you should know first', 'General Probability', 'Univariate Random Variables', 'Multivariate Random Variables', 'All objectives',
+    ])
+    for (const set of ['basic-maths', 'derivatives', 'p-counting', 'mixed']) await expect(card(page, set)).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    // Basic maths asks nothing with a concept page, and the sprint keeps its address.
+    await card(page, 'basic-maths').click()
     await page.getByRole('button', { name: 'Start sprint' }).click()
+    await expect(page).toHaveURL(/set=basic-maths/)
+    await page.keyboard.type('7777777')
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('sprint-miss').locator('.katex').first()).toBeVisible()
+    await expect(page.getByTestId('sprint-miss').getByRole('button')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+
     const check = page.getByRole('button', { name: 'Check' })
     await expect(check).toBeDisabled()
     const pad = page.getByRole('group', { name: 'Keypad' })

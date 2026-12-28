@@ -6,6 +6,7 @@ paths:
   - "quiz/src/lib/{practice,quizBuilder,quizSetup,quizDifficulty,quizBankInfo,sprint,todayDeck,flashcardScope,flashcardDeck,flashcardStudy}*"
   - "quiz/src/hooks/{useQuizExamScreen,useBuilderPool,useQuizBuilderSettings,usePractice}*"
   - "quiz/src/data/sprintSkills*"
+  - "quiz/src/data/sprints/**"
   - "quiz/e2e/{quiz-format,sprint,flashcard-focus,quiz-shuffle}.spec.ts"
 ---
 
@@ -84,10 +85,11 @@ paths:
 
 - `docs/sprints.md` — **Sprints** (roadmap L15; free): 90 seconds of one-step calculations done in
   the reader's head, the third card on Practice for an exam with skills (P and FM so far,
-  `SPRINT_EXAMS` in `lib/sprintStore.ts`). `/practice/sprints` (`pages/Sprints.tsx`) lists the
-  skills slowest first against a five-second line; `/sprint` (`pages/Sprint.tsx`, a session route)
-  is one sprint and its results. The engine is `lib/sprint.ts`, the draws `data/sprintSkills.ts`:
-  a skill is one formula of one concept page on that exam's syllabus, its answer picked first, and
+  `SPRINT_EXAMS` in `lib/sprintStore.ts`). `/practice/sprints` (`pages/Sprints.tsx`) is a card
+  for each sprint under *What you should know first*, each learning objective and *All objectives*
+  (Mixed); a card opens its skills against a five-second line and Start sprint. `/sprint?set=` (`pages/Sprint.tsx`, a session route)
+  is one sprint and its results. The engine is `lib/sprint.ts`, the lists `data/sprintSkills.ts` and
+  the draws `data/sprints/`: a skill is one formula of one concept page under that objective, its answer picked first, and
   `sprintSkills.test.ts` works each formula again from the figures shown. The clock counts
   answering time only. Five right keeps the daily streak; no points, XP or gems, and Today doesn't
   offer one. Times are localStorage only. Read before adding a skill.

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { CheckMark } from '@/components/CheckMark'
 import { MarkdownText } from '@/components/MarkdownText'
 import type { Calculation } from '@/data/sprintSkills'
@@ -10,14 +11,34 @@ import { cn } from '@/lib/utils'
 /** A skill's bar runs to this many seconds; a slower one fills it. */
 const BAR_SECONDS = 12
 
-/** A label with its letters in italics: `*v*ⁿ` (data/sprintSkills.ts). */
+const italics = (text: string) => text.split('*').map((piece, i) => (i % 2 ? <i key={i}>{piece}</i> : piece))
+
+/** A label with its letters in italics and its powers raised: `*v*ⁿ`, `*e*^{0.5}` (data/sprintSkills.ts). */
 export function MathLabel({ children }: { children: string }) {
-  return <>{children.split('*').map((piece, i) => (i % 2 ? <i key={i}>{piece}</i> : piece))}</>
+  return (
+    <>
+      {children.split(/\^\{([^}]*)\}/).map((piece, i) => (
+        <Fragment key={i}>{i % 2 ? <sup className="text-[0.7em]">{italics(piece)}</sup> : italics(piece)}</Fragment>
+      ))}
+    </>
+  )
 }
 
 /** The same label as a screen reader says it. */
 export function plainLabel(label: string): string {
-  return label.replace(/\*/g, '')
+  return label.replace(/\^\{([^}]*)\}/g, ' to the power $1').replace(/\*/g, '')
+}
+
+/**
+ * One formula. The braces keep KaTeX from breaking a long one in two: it
+ * scrolls instead. On a card, which is itself pressed, it breaks (`wrap`).
+ */
+export function FormulaLine({ formula, wrap = false, className }: { formula: string; wrap?: boolean; className?: string }) {
+  return (
+    <span className={cn('block', !wrap && 'overflow-x-auto overflow-y-hidden', className)} data-math-magnify="none">
+      <MarkdownText inline>{wrap ? `$\\displaystyle ${formula}$` : `$\\displaystyle {${formula}}$`}</MarkdownText>
+    </span>
+  )
 }
 
 /**
@@ -30,10 +51,7 @@ export function Formula({ calculation, className }: {
 }) {
   return (
     <div className={cn('flex flex-col gap-1.5', className)} data-math-magnify="none">
-      <div className="overflow-x-auto overflow-y-hidden py-1 text-base sm:text-lg">
-        {/* The braces keep KaTeX from breaking a long formula in two: it scrolls instead. */}
-        <MarkdownText inline>{`$\\displaystyle {${calculation.formula}}$`}</MarkdownText>
-      </div>
+      <FormulaLine formula={calculation.formula} className="py-1 text-base sm:text-lg" />
       {calculation.where && <p className="text-[15px]"><MathLabel>{calculation.where}</MathLabel></p>}
     </div>
   )
@@ -43,9 +61,13 @@ export function secondsText(seconds: number): string {
   return `${seconds.toFixed(1)} s`
 }
 
-/** One skill's time against the five-second line; on the results, from what it was. */
-export function SkillRow({ name, times, before = null }: {
+/**
+ * One skill's time against the five-second line: before a sprint with its
+ * formulas under its name, on the results with the time it was.
+ */
+export function SkillRow({ name, formulas = [], times, before = null }: {
   name: string
+  formulas?: readonly string[]
   times: SkillTimes | undefined
   before?: number | null
 }) {
@@ -65,6 +87,7 @@ export function SkillRow({ name, times, before = null }: {
           )}
         </span>
       </div>
+      {formulas.map(formula => <FormulaLine key={formula} formula={formula} className="mt-1 py-0.5 text-[15px]" />)}
       {seconds !== null && (
         <div className="relative mt-2.5 h-1.5 rounded-full bg-border" aria-hidden="true">
           <span

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { createRng } from './distributionMath'
-import { SPRINT_SKILLS } from '@/data/sprintSkills'
+import { sprintSet } from '@/data/sprintSkills'
 import {
-  answerSprint, bestLine, chosenSkills, clockText, isAutomatic, nextCalculation, skillSeconds, slowestFirst,
-  startSprint, toggleSkill, typedAnswer, typeKey, untimedDone, withAnswer, withSprint, type Sprint,
+  answerSprint, bestLine, clockText, isAutomatic, nextCalculation, skillSeconds, slowestFirst,
+  startSprint, typedAnswer, typeKey, untimedDone, withAnswer, withSprint, type Sprint,
 } from './sprint'
 import { emptySprintRecord, sprintsFromStored, type SkillTimes } from './sprintStore'
 
-const FM = SPRINT_SKILLS.FM!
+const FM = sprintSet('FM', 'mixed')!.skills.slice(0, 8)
 const times = (right: number[], recent = right.map(() => true)): SkillTimes => ({ right, recent })
 
 function play(sprint: Sprint, right: boolean): Sprint {
@@ -39,25 +39,6 @@ describe('a skill’s time', () => {
   it('lists the slowest first and the untried last', () => {
     const order = slowestFirst([{ id: 'a' }, { id: 'b' }, { id: 'c' }], { a: times([2]), c: times([9]) })
     expect(order.map(s => s.id)).toEqual(['c', 'a', 'b'])
-  })
-})
-
-describe('the skills that are on', () => {
-  it('are those learned until the reader chooses', () => {
-    const learned = new Set(['Perpetuity', 'Coupon'])
-    expect(chosenSkills(FM, null, c => learned.has(c)).map(s => s.concept)).toEqual(['Perpetuity', 'Coupon'])
-    expect(chosenSkills(FM, [FM[0]!.id, FM[1]!.id], () => true)).toHaveLength(2)
-  })
-
-  it('are all of them when too few are left to alternate', () => {
-    expect(chosenSkills(FM, null, () => false)).toHaveLength(FM.length)
-    expect(chosenSkills(FM, ['gone', FM[0]!.id], () => false)).toHaveLength(FM.length)
-  })
-
-  it('never go below two', () => {
-    expect(toggleSkill(['a', 'b'], 'a')).toEqual(['a', 'b'])
-    expect(toggleSkill(['a', 'b', 'c'], 'a')).toEqual(['b', 'c'])
-    expect(toggleSkill(['a', 'b'], 'c')).toEqual(['a', 'b', 'c'])
   })
 })
 
@@ -131,10 +112,11 @@ describe('the end', () => {
   })
 
   it('keeps the best of the timed sprints only', () => {
-    const record = withSprint(emptySprintRecord(), run(true, [true, true, false]), '2026-12-25T10:00:00Z')
-    expect(record.best).toBe(2)
-    expect(withSprint(record, run(false, Array(15).fill(true)), '2026-12-25T10:05:00Z').best).toBe(2)
-    expect(withSprint(record, run(true, []), '2026-12-25T10:05:00Z')).toBe(record)
+    const record = withSprint(emptySprintRecord(), 'fm-rates', run(true, [true, true, false]), '2026-12-25T10:00:00Z')
+    expect(record.bests).toEqual({ 'fm-rates': 2 })
+    expect(withSprint(record, 'fm-rates', run(false, Array(15).fill(true)), '2026-12-25T10:05:00Z').bests).toEqual({ 'fm-rates': 2 })
+    expect(withSprint(record, 'mixed', run(true, [true]), '2026-12-25T10:05:00Z').bests).toEqual({ 'fm-rates': 2, mixed: 1 })
+    expect(withSprint(record, 'fm-rates', run(true, []), '2026-12-25T10:05:00Z')).toBe(record)
   })
 
   it('says how it compares', () => {
@@ -151,14 +133,18 @@ describe('the end', () => {
 
 describe('what the browser keeps', () => {
   it('reads back what was written', () => {
-    const record = { ...emptySprintRecord(), skills: ['a'], clock: false, best: 9, runs: [{ at: '2026-12-25T10:00:00.000Z', marks: [true, false], clock: true }], times: { a: times([3.1]) } }
+    const record = { ...emptySprintRecord(), clock: false, bests: { mixed: 9 }, runs: [{ at: '2026-12-25T10:00:00.000Z', marks: [true, false], clock: true }], times: { a: times([3.1]) } }
     expect(sprintsFromStored(JSON.stringify({ FM: record }))).toEqual({ FM: record })
+  })
+
+  it('keeps the one best an exam had before its sprints were divided as the mixed one’s', () => {
+    expect(sprintsFromStored(JSON.stringify({ FM: { skills: ['a'], best: 9 } })).FM).toEqual({ ...emptySprintRecord(), bests: { mixed: 9 } })
   })
 
   it('drops anything malformed', () => {
     expect(sprintsFromStored('{')).toEqual({})
     expect(sprintsFromStored('[]')).toEqual({})
-    const bad = { FM: { skills: 'x', clock: 1, best: -3, runs: [{ at: 'no', marks: [true], clock: true }, null, { at: '2026-12-25', marks: [], clock: true }], times: { a: { recent: [1], right: [] }, b: null } } }
+    const bad = { FM: { skills: 'x', clock: 1, best: -3, bests: { a: 'x' }, runs: [{ at: 'no', marks: [true], clock: true }, null, { at: '2026-12-25', marks: [], clock: true }], times: { a: { recent: [1], right: [] }, b: null } } }
     expect(sprintsFromStored(JSON.stringify(bad))).toEqual({ FM: emptySprintRecord() })
   })
 })

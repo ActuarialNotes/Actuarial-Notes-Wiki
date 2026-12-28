@@ -106,7 +106,7 @@ export function InputMark({ status }: { status: 'default' | 'missing' }) {
  * It knows a tool, an input and where each value comes from, and nothing of
  * workflows, so a tool's page can be drawn by it too (Phase 4).
  */
-export function StepCard({ spec, initialInput, status, from, connect: given, changes = [], changedCells, onInput, onChangeBack, page }: {
+export function StepCard({ spec, initialInput, status, from, connect: given, changes = [], changedCells, onInput, onChangeBack, page, held }: {
   spec: ToolSpec
   initialInput?: ToolInput
   /** What each input holds, by field or `field.column`. */
@@ -123,6 +123,8 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
   onChangeBack?: (keys: string[]) => void
   /** Set on a tool's page. */
   page?: CardPage
+  /** Why the answer isn't shown: the card keeps its inputs and gives no result, working or computed column. */
+  held?: string
 }) {
   const m = useToolCard({ spec, initialInput, embedded: true, keepPicks: !!page?.alone })
   // A tool by itself names a step that would fill several of its numbers once,
@@ -225,7 +227,8 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
           )}
         </section>
       )}
-      {!alone && tiles.length > 0 && (
+      {held && <p className="text-[16px]" data-testid="step-held"><span className="font-bold">No result yet.</span> {held}</p>}
+      {!alone && !held && tiles.length > 0 && (
         <dl className={cn('flex flex-wrap items-end gap-x-6 gap-y-2', stale && 'opacity-50')} data-testid="step-answer">
           {tiles.map((t, i) => (
             <div key={t.symbol + t.label} className="min-w-0">
@@ -238,7 +241,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
 
       {m.outcome.loading && <p role="status" className="text-[15px]">Loading OSFI’s filings…</p>}
       {m.looseError && <ErrorLine>{m.looseError}</ErrorLine>}
-      {!stale && result?.warnings.filter(w => !m.shownUnderField.has(w)).map(w => (
+      {!stale && !held && result?.warnings.filter(w => !m.shownUnderField.has(w)).map(w => (
         // A warning is words, not a hue (style guide §13.3): the icon and the weight say it.
         <p key={w} className="flex items-start gap-1.5 text-[15px] font-medium">
           {alone && <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
@@ -247,13 +250,13 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
       ))}
       {alone && settled && <CapitalCard result={result} />}
 
-      {!alone && !grids.length && m.figure && <div className={cn(stale && 'opacity-50')}><ToolFigure figure={m.figure} height={80} /></div>}
+      {!alone && !held && !grids.length && m.figure && <div className={cn(stale && 'opacity-50')}><ToolFigure figure={m.figure} height={80} /></div>}
 
       {grids.map(f => (
         <section key={f.key} className="space-y-2" data-field={f.key} aria-label={f.label}>
           {m.labelled && <h3 className="text-[15px] font-bold">{f.label}</h3>}
           {f.kind === 'table'
-            ? <StepTable model={m} field={f} width={width} status={status} from={from} changed={changedCells} />
+            ? <StepTable model={m} field={f} width={width} status={status} from={from} changed={changedCells} held={!!held} />
             : <StepTriangle model={m} field={f} width={width} changed={!!changedCells?.has(f.key)} />}
           <GridLines spec={spec} field={f} status={status} from={from} connect={connect} plain={alone} />
           {m.errorAt(f.key) && <ErrorLine>{m.errorAt(f.key)!}</ErrorLine>}
@@ -322,7 +325,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
         />
       )}
 
-      {!alone && result && result.trace.length > 0 && (
+      {!alone && !held && result && result.trace.length > 0 && (
         <details className="text-[15px]">
           <summary className="cursor-pointer select-none py-1 font-semibold">Show working</summary>
           <ol className="mt-1 divide-y divide-border">
@@ -648,13 +651,13 @@ function Cell({ label, at, value, unit, number, left = false, whole, linked, cha
 
 const HEAD = 'px-1 pb-1 align-bottom text-[13px] font-semibold leading-tight [overflow-wrap:anywhere]'
 
-function StepTable({ model: m, field: f, width, status, from, changed }: { model: ToolCardModel; field: TableField; width: number; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>>; changed?: ReadonlySet<string> }) {
+function StepTable({ model: m, field: f, width, status, from, changed, held }: { model: ToolCardModel; field: TableField; width: number; status: Readonly<Record<string, InputStatus>>; from: Readonly<Record<string, StepInputFrom>>; changed?: ReadonlySet<string>; held?: boolean }) {
   const rows = m.valueOf(f) as DraftRow[]
   // An optional column nobody filled says nothing here; it is in the whole table.
   const inputs = f.columns
     .map((c, k) => ({ c, k }))
     .filter(({ c }) => !c.optional || rows.some(r => r[c.key] != null && r[c.key] !== ''))
-  const own = m.grid?.key === f.key ? m.result?.table : undefined
+  const own = !held && m.grid?.key === f.key ? m.result?.table : undefined
   const lined = own && own.rows.length === rows.length ? own : undefined
   const computed = (lined?.columns ?? []).filter(c => c.computed)
   const whole = (c: TableColumn, of: readonly Record<string, unknown>[]) => readsWhole(of.map(r => r[c.key]), c.unit)

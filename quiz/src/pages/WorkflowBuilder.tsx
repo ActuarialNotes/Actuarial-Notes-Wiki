@@ -10,7 +10,7 @@
 //                    from — the library, or the workflow it is a step of
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Octagon, Trash2 } from 'lucide-react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { WorkflowEditor } from '@/components/workflow/WorkflowEditor'
 import { WorkflowLogo } from '@/components/workflow/WorkflowLogo'
@@ -22,7 +22,7 @@ import { TEMPLATE_PARAM, useWorkflowResolver, useWorkflows } from '@/hooks/useWo
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
 import { subWorkflowChoices } from '@/lib/workflowLibrary'
-import { TEMPLATES, TEMPLATE_PREFIX, type Workflow, type WorkflowStep } from '@/lib/workflow'
+import { TEMPLATES, TEMPLATE_PREFIX, setStrict, type Workflow, type WorkflowStep } from '@/lib/workflow'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
 
@@ -183,6 +183,7 @@ function WorkflowMenu({ workflow, onDuplicated, onClear, onClose }: { workflow: 
   const duplicate = useWorkflows(s => s.duplicate)
   const remove = useWorkflows(s => s.remove)
   const rename = useWorkflows(s => s.rename)
+  const update = useWorkflows(s => s.update)
   const navigate = useNavigate()
   const [name, setName] = useState(workflow.title)
   const [confirming, setConfirming] = useState(false)
@@ -226,6 +227,21 @@ function WorkflowMenu({ workflow, onDuplicated, onClear, onClose }: { workflow: 
         />
       </label>
       <div className="divide-y divide-border">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={!!workflow.strict}
+          onClick={() => update((wf, now) => setStrict(wf, !wf.strict, now))}
+          className={cn(row, 'items-start py-2.5')}
+          data-testid="workflow-strict"
+        >
+          <span className={INK_MENU_ICON}><Octagon aria-hidden /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block">Strict run</span>
+            <span className="block text-[14px] font-normal leading-snug">Shows no result that rests on a default or missing number.</span>
+          </span>
+          <span className="shrink-0 font-bold" data-testid="workflow-strict-value">{workflow.strict ? 'On' : 'Off'}</span>
+        </button>
         <button
           type="button"
           onClick={() => {

@@ -48,7 +48,7 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
  * title strip names it, and there is nothing else to move it past.
  */
 export function WorkflowStepView({
-  workflow, step, number, run, runs, levels, resolve, source, documentTitle, page,
+  workflow, step, number, run, runs, held, heldWhy, levels, resolve, source, documentTitle, page,
   onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
@@ -57,6 +57,9 @@ export function WorkflowStepView({
   run: StepRun | undefined
   /** Every step's run: what a task or judgment is shown of the steps it uses. */
   runs: ReadonlyMap<string, StepRun>
+  /** On a strict run, the steps with no result to show (`heldIn`), and why this one has none. */
+  held: ReadonlyMap<string, string[]>
+  heldWhy: string | null
   levels: ConceptLevels
   resolve?: WorkflowResolver
   /** A document step's document; null when it is no longer in Data Sources. */
@@ -106,7 +109,7 @@ export function WorkflowStepView({
         <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
       )}
       <div className={cn('space-y-5 pb-4', alone ? '' : onClose ? 'px-3.5' : 'px-5 pt-3')}>
-        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
+        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
         {isDocument(step) && (
           <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
         )}
@@ -129,10 +132,10 @@ export function WorkflowStepView({
             </label>
           </div>
         )}
-        {step.task && <TaskView workflow={workflow} step={step} task={step.task} runs={runs} onUpdate={onUpdate} />}
-        {step.judgment && <JudgmentView workflow={workflow} step={step} judgment={step.judgment} runs={runs} onUpdate={onUpdate} />}
+        {step.task && <TaskView workflow={workflow} step={step} task={step.task} runs={runs} held={held} onUpdate={onUpdate} />}
+        {step.judgment && <JudgmentView workflow={workflow} step={step} judgment={step.judgment} runs={runs} held={held} onUpdate={onUpdate} />}
         {step.kind === 'workflow' && (
-          <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
+          <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} held={heldWhy ?? undefined} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
         )}
         {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onReplace={csv => onUpdate({ csv })} onNotice={onNotice} />}
         {stepTable(step) && <TableTargets workflow={workflow} step={step} onTable={onTable} />}
@@ -235,9 +238,10 @@ function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactN
 }
 
 /** A calculation: its card, told what each input holds, which step supplies it, and what else could. */
-function CalculationView({ workflow, step, run, resolve, page, onUpdate, onSource, onFill }: {
+function CalculationView({ workflow, step, run, resolve, page, held, onUpdate, onSource, onFill }: {
   workflow: Workflow
   page?: StepPage
+  held?: string
   step: WorkflowStep
   run: StepRun | undefined
   resolve?: WorkflowResolver
@@ -310,6 +314,7 @@ function CalculationView({ workflow, step, run, resolve, page, onUpdate, onSourc
       onInput={onInput}
       onChangeBack={changeBack}
       page={page}
+      held={held}
     />
   )
 }

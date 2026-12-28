@@ -116,6 +116,8 @@ export interface Workflow {
   version: typeof WORKFLOW_VERSION
   /** In the reader's order. */
   steps: WorkflowStep[]
+  /** A strict run: no result is given that rests on a default or a missing number (`heldBack`). */
+  strict?: true
 }
 
 export const EMPTY_TITLE = 'Untitled workflow'
@@ -1018,6 +1020,87 @@ export function restsOnDefault(wf: Workflow, todo: readonly ToDo[]): Set<string>
   return out
 }
 
+/**
+ * **A strict run** stops where the plain one only greys: every step in
+ * `restsOnDefault`, with the steps it is waiting on. A step with an input of
+ * its own still to do waits on itself; any other waits on the nearest such
+ * steps above it. In run order, so the first key is where the run stopped.
+ * Whether a workflow asks for it is `wf.strict`; this is what it would hold.
+ */
+export function heldBack(wf: Workflow, todo: readonly ToDo[]): Map<string, string[]> {
+  const own = new Set(todo.map(t => t.step))
+  const out = new Map<string, string[]>()
+  for (const s of runOrder(wf)) {
+    if (own.has(s.id)) out.set(s.id, [s.id])
+    else {
+      const on = [...new Set(uses(s).flatMap(id => out.get(id) ?? []))]
+      if (on.length) out.set(s.id, on)
+    }
+  }
+  return out
+}
+
+/** Turn a workflow's strict run on or off. */
+export function setStrict(wf: Workflow, on: boolean, now: number): Workflow {
+  const { strict: _strict, ...rest } = wf
+  return on ? { ...rest, strict: true, updatedAt: now } : { ...rest, updatedAt: now }
+}
+
+const NOTHING_HELD: ReadonlyMap<string, string[]> = new Map()
+
+/** What this workflow's run holds back: `heldBack` when it is strict, and nothing when it isn't. */
+export function heldIn(wf: Workflow, todo: readonly ToDo[]): ReadonlyMap<string, string[]> {
+  return wf.strict ? heldBack(wf, todo) : NOTHING_HELD
+}
+
+/**
+ * Why a held step has no result, in a sentence: the input of its own still to
+ * do, or the steps it is waiting on.
+ */
+export function heldReason(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo: readonly ToDo[], held: ReadonlyMap<string, string[]>, id: string): string | null {
+  const on = held.get(id)
+  if (!on) return null
+  const own = todo.filter(t => t.step === id)
+  if (own.length === 1) return `${toDoLabel(wf, runs, own[0])} is ${own[0].status === 'missing' ? 'missing' : 'still the tool’s default'}.`
+  if (own.length) {
+    const missing = own.filter(t => t.status === 'missing').length
+    return missing === own.length ? `${own.length} inputs are missing.`
+      : missing ? `${own.length} inputs are missing or still the tool’s defaults.`
+        : `${own.length} numbers are still the tool’s defaults.`
+  }
+  return `${waitingOn(wf, on)}.`
+}
+
+/** "Waiting on Chain Ladder", for a held step with nothing of its own to do. */
+export function waitingOn(wf: Workflow, on: readonly string[]): string {
+  const names = on.flatMap(id => { const s = stepById(wf, id); return s ? [stepName(s)] : [] })
+  return `Waiting on ${names.length > 2 ? `${names[0]} and ${names.length - 1} more` : names.join(' and ')}`
+}
+
+/** A workflow run strictly, for a caller with no screen: where it stopped, and the results that stand. */
+export interface StrictRun {
+  status: 'finished' | 'stopped'
+  /** The first step, in run order, with an input still to do. */
+  at?: string
+  /** Every input still to do. */
+  todo: ToDo[]
+  /** What each step that isn't held hands on, by step. */
+  results: Map<string, ToolResult[]>
+}
+
+export function strictRun(wf: Workflow, resolve?: WorkflowResolver): StrictRun {
+  const runs = evaluateWorkflow(wf, resolve)
+  const todo = stillToDo(wf, runs)
+  const held = heldBack(wf, todo)
+  const results = new Map<string, ToolResult[]>()
+  for (const s of runOrder(wf)) {
+    const run = runs.get(s.id)
+    if (run && !held.has(s.id) && !run.error) results.set(s.id, run.exits)
+  }
+  const at = held.keys().next().value
+  return at === undefined ? { status: 'finished', todo, results } : { status: 'stopped', at, todo, results }
+}
+
 /** An input still to do, named: "Expected", or "Trend Fit: Points" for one inside a sub-workflow. */
 export function toDoLabel(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo: Pick<ToDo, 'step' | 'input'>): string {
   const step = stepById(wf, todo.step)
@@ -1176,6 +1259,7 @@ export function parseWorkflow(stored: unknown, lookup?: RawLookup): Workflow | n
     version: WORKFLOW_VERSION,
     steps: list.map(x => x.step),
   }
+  if (raw.strict === true) wf.strict = true
   for (const { step, links, sees, judgment } of list) {
     // The same two rules as a link's: from a step that is here, and never round in a loop.
     const usable = (id: string) => !!stepById(wf, id) && !upstream(wf, id).has(step.id)

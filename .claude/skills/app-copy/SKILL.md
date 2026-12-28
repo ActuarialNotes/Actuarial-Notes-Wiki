@@ -99,6 +99,7 @@ One thing, one name. Use these exactly.
 | A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
 | Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
+| A workflow that refuses default numbers | **Strict run**, **On** or **Off** ("Shows no result that rests on a default or missing number."); a step it holds says **No result yet.** and why, or "**Waiting on** Chain Ladder" | Strict mode, Blocked, Stopped, Locked, Error |
 | A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
 | The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
@@ -220,6 +221,14 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-28 · Workflows, the strict run · *Not yet reviewed.* The switch in the title's menu is
+  **Strict run**, with "Shows no result that rests on a default or missing number." under it and On or
+  Off at the row's end. A held step, open: "No result yet. Expected is still the tool’s default.", "No
+  result yet. Latest is missing.", "No result yet. 3 numbers are still the tool’s defaults.", "No result
+  yet. Waiting on Age-to-Age Factors and Development to Ultimate." Its row says "Waiting on Chain Ladder"
+  where it said what it uses. Still to do adds "Strict run is on, so a result that rests on one of
+  these isn’t shown."
+  → No third mark here either: a held step keeps Default or Missing, and the rest is a sentence.
 - 2026-12-28 · Concept page and reader, the Comprehension Check · *Not yet reviewed.* The name is
   the maintainer's ("Comprehension Check", a "read checkmark"). The card: "Answer 3 short questions
   on this page to mark it read.", **Start the check**. An answer: "Correct", or "Incorrect. The

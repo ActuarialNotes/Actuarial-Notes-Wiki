@@ -27,7 +27,7 @@ Since Phase 4 a tool's own page is the same list, opening as one step (see *A to
 
 | Piece | Where |
 | --- | --- |
-| The model: steps and their links, edits, run order, live evaluation, status, templates | `quiz/src/lib/workflow.ts` |
+| The model: steps and their links, edits, run order, live evaluation, status, a strict run, templates | `quiz/src/lib/workflow.ts` |
 | Task and judgment steps: what they hold, what they still need, and when an answer or approval stops counting | `quiz/src/lib/workflowAsk.ts` |
 | Where each input's value can come from: the one registry | `quiz/src/lib/workflowSources.ts` |
 | What one input can be filled from, and the edits each choice makes | `quiz/src/lib/workflowConnect.ts` |
@@ -150,7 +150,32 @@ Two kinds of step are answered by a person, or by their assistant, and not by th
 **The name is typed, not proven.** Workflows are kept in the browser, with no account behind them, so an
 approval records what somebody said. It isn't a signature.
 
-A result still runs on default numbers; it is only grey. Refusing to (a *strict run*) is not built.
+## A strict run
+
+A plain run still works a result out from default numbers, and draws it grey. A **strict run** shows
+no such result (since 2026-12-28). It is the workflow's own setting, `strict: true`, switched from the
+title's menu (**Strict run**, On or Off), kept when the workflow is stored or copied, and off for a
+template and on a tool's page.
+
+- **What is held is what a plain run greys** (`heldBack`, the same steps as `restsOnDefault`): a step
+  with an input Missing or still Default, a task with no answer, a judgment nobody approved, and every
+  step that uses one, at any distance. Each is held with the steps it waits on. `heldIn` is that for a
+  strict workflow and nothing for a plain one.
+- **A held step's row has no result.** One with something of its own to do keeps its mark. One with
+  nothing to do says "Waiting on Chain Ladder" where it said what it uses (`waitingOn`).
+- **Open, it says why** in place of the answer (`heldReason`, `StepCard`'s `held`): "No result yet.
+  Expected is still the tool’s default." Its working, warnings, figure and the answer's column of its
+  table go with the answer. Its inputs stay, so the reader can fill them in.
+- **A judgment can't be approved** while a step it uses is held, and shows no figure from one.
+- **Still to do** says the run is strict. Nothing else about it changes.
+- **The brief** (`STRICT_RUN`) tells the assistant to stop at the first such step, name the input and
+  wait, and gives "No result:" with the reason where a plain brief gives the result.
+- **`strictRun(wf, resolve)`** is the same run for a caller with no screen: `finished`, or `stopped`
+  with the first step, in run order, that has something to do (`at`), everything still to do, and the
+  results of the steps that aren't held.
+
+Two things a strict run doesn't do yet. A held step still shows the values it takes from the held
+steps above it, as inputs. **See the table** opens the tool's full card, which works its own answer out.
 
 ## The list
 

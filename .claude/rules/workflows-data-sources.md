@@ -32,7 +32,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
   value can come from. **Task and judgment steps** (`lib/workflowAsk.ts`, `WorkflowAskView.tsx`, 2026-12-28) are answered by a
   person or their assistant: an answer or approval keeps a fingerprint of what it rested on (`basis`) and is Missing again when
-  that changes, so anything new a step holds that a judgment could rest on goes in `holds`. A step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
+  that changes, so anything new a step holds that a judgment could rest on goes in `holds`. **A strict run** (`wf.strict`, the title menu's switch, 2026-12-28) shows no result a plain run would grey: `heldIn` is the steps held and what each waits on, and every place that prints a step's result must leave a held one out. A step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
   **An input is connected from the input**: `lib/workflowConnect.ts` is what it can come from (`inputChoices`, `fillers`) and each edit, `components/workflow/ConnectSheets.tsx` the popups. Workflows saved in the
   old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
   `workflowOld.test.ts`. The page is a **numbered list** in run order (`components/workflow/WorkflowSteps.tsx`,

@@ -4,8 +4,8 @@ import { indexKnowledgeBase } from '../../api/_mcp/knowledgeBase.js'
 import { buildKnowledgeBase } from './knowledgeBase'
 import { toolById, type TableRow } from './tools'
 import { installAssumptionBank, type BankFigure } from './tools/bank'
-import { CUSTOM_DATA, TEMPLATES, addStep, evaluateWorkflow, fromTemplate, linkTable, newWorkflow, stepEdits, updateStep, type Workflow } from './workflow'
-import { HOW_TO_RUN, describeWorkflow, publishedIn } from './workflowBrief'
+import { CUSTOM_DATA, TEMPLATES, addStep, evaluateWorkflow, fromTemplate, linkTable, newWorkflow, setStrict, stepEdits, updateStep, type Workflow } from './workflow'
+import { HOW_TO_RUN, STRICT_RUN, describeWorkflow, publishedIn } from './workflowBrief'
 
 const reserve = () => fromTemplate(TEMPLATES[0], 'wf', 1)
 
@@ -38,6 +38,22 @@ describe('the brief for Claude', () => {
     expect(describeWorkflow(blank, new Map())).toMatch(/I described none/)
     const wf = updateStep(blank, id, { data: 'AY 2020: 100, 150' }, 2)
     expect(describeWorkflow(wf, new Map())).toContain('AY 2020: 100, 150')
+  })
+})
+
+describe('the brief for a strict run', () => {
+  it('says to stop, and gives no result for a step that rests on a number still to do', () => {
+    const wf = reserve()
+    const plain = describeWorkflow(wf, evaluateWorkflow(wf))
+    expect(plain).not.toContain(STRICT_RUN)
+    expect(plain).toContain('Result: ')
+    const strict = setStrict(wf, true, 2)
+    const brief = describeWorkflow(strict, evaluateWorkflow(strict))
+    expect(brief).toContain(STRICT_RUN)
+    // The template runs on the tools' own triangle, so every step rests on it.
+    expect(brief).not.toContain('Result: ')
+    expect(brief).toMatch(/No result: .+ still the tool’s default/)
+    expect(brief).toContain('No result: Waiting on Age-to-Age Factors and Development to Ultimate.')
   })
 })
 

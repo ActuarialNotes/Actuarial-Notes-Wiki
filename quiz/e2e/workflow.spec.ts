@@ -329,6 +329,34 @@ test.describe('workflows', () => {
     await expect(chain).toContainText('Uses Age-to-Age Factors and Development to Ultimate')
   })
 
+  test('a strict run shows no result that rests on a default number, and says what it waits on', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await expect(page.getByTestId('workflow-step-value').first()).toBeVisible()
+
+    await page.getByTestId('workflow-title').click()
+    const strict = page.getByTestId('workflow-strict')
+    await expect(strict).toHaveAttribute('aria-checked', 'false')
+    await strict.click()
+    await expect(strict).toHaveAttribute('aria-checked', 'true')
+    await page.keyboard.press('Escape')
+
+    // The template runs on the tools' own triangle: nothing below has a result to show.
+    await expect(page.getByTestId('workflow-step-value')).toHaveCount(0)
+    await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-waiting')).toHaveText('Waiting on Age-to-Age Factors and Development to Ultimate')
+    await step(page, 'Chain Ladder').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByTestId('step-held')).toHaveText('No result yet. Waiting on Age-to-Age Factors and Development to Ultimate.')
+    await expect(panel.getByTestId('step-answer')).toHaveCount(0)
+
+    // It is kept with the workflow, and turning it off brings the grey results back.
+    await page.reload()
+    await expect(page.getByTestId('workflow-step-waiting').first()).toBeVisible()
+    await page.getByTestId('workflow-title').click()
+    await page.getByTestId('workflow-strict').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('workflow-step-value').first()).toBeVisible()
+  })
+
   test('carries the reader’s triangle through to the method', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     const chain = step(page, 'Chain Ladder')

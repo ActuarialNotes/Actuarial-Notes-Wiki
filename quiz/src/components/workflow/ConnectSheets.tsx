@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { INK_MENU_HEADING, INK_MENU_VALUE, inkMenuItem } from '@/components/ui/ink'
 import { Popup } from '@/components/ui/Popup'
 import { listed } from '@/lib/toolTemplate'
-import { linkStep, stepName, stepStatus, stepTool, toDoLabel, usedBy, type StepRun, type Workflow, type WorkflowResolver } from '@/lib/workflow'
+import { linkStep, stepName, stepStatus, stepTool, toDoLabel, filledFrom, type StepRun, type Workflow, type WorkflowResolver } from '@/lib/workflow'
 import { filledBy, inputChoices, inputNames, type InputChoices } from '@/lib/workflowConnect'
 import { inputKey } from '@/lib/workflowSources'
 import { PopupHead } from './WorkflowPanels'
@@ -174,7 +174,7 @@ export function DeleteStepPopup({ workflow, step, onDelete, onClose }: {
   onDelete: (keep: boolean) => void
   onClose: () => void
 }) {
-  const users = usedBy(workflow, step).flatMap(id => workflow.steps.find(s => s.id === id) ?? [])
+  const users = filledFrom(workflow, step).flatMap(id => workflow.steps.find(s => s.id === id) ?? [])
   const title = `Delete ${nameIn(workflow, step)}?`
   return (
     <Popup onClose={onClose} label={title}>

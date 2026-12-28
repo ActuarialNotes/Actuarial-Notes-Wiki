@@ -24,7 +24,10 @@ import {
   tableMap,
   type StepRun,
   type Workflow,
+  type WorkflowStep,
 } from './workflow'
+import { askToDo, askUses, isAsk, optionNumber } from './workflowAsk'
+import { shownValue } from './toolTemplate'
 import { csvText, type CsvTable } from './workflowCsv'
 import { formatPublished, type SourceResource } from './coworkSources'
 
@@ -68,6 +71,45 @@ function runLines(run: StepRun | undefined, indent = ''): string[] {
   return lines
 }
 
+/**
+ * A task or a judgment, as the assistant is to treat it: do the one, in the
+ * form asked for, and only advise on the other. The approver's name stays here.
+ */
+function askLines(wf: Workflow, step: WorkflowStep, runs: ReadonlyMap<string, StepRun>, label: (id: string) => string): string[] {
+  const todo = askToDo(wf, step, runs)
+  const may = [...new Set(askUses(step))].map(label)
+  const lines: string[] = []
+  if (step.task) {
+    const { instructions, form, answer } = step.task
+    lines.push(`What to do: ${instructions.trim() || 'not written yet, so ask me.'}`)
+    lines.push(may.length ? `Use only these steps for it: ${may.join(', ')}.` : 'It uses no other step.')
+    const columns = step.csv?.columns.join(', ')
+    lines.push(`Answer as: ${form === 'words' ? 'words.' : form === 'number' ? 'one number, with where it comes from.' : `a table with the columns ${columns}. Fill every cell, and tell me which you could not.`}`)
+    if (todo.includes('answer') || todo.includes('instructions')) lines.push('Not answered yet. Answer it for me to check.')
+    else {
+      lines.push(form === 'table' ? 'My answer so far:' : `My answer so far: ${answer?.trim()}`)
+      if (form === 'table') lines.push('', '```csv', csvText(step.csv!), '```')
+      if (todo.includes('recheck')) lines.push('A step it uses, or what it asks, has changed since then. Answer it again.')
+    }
+    return lines
+  }
+  const j = step.judgment!
+  lines.push(`Question: ${j.question.trim() || 'not written yet, so ask me.'}`)
+  if (may.length) lines.push(`Weigh: ${may.join(', ')}.`)
+  lines.push('Options:')
+  for (const o of j.options.filter(x => x.label.trim())) {
+    const n = optionNumber(o, runs)
+    lines.push(`- ${o.label.trim()}${n ? `: ${'text' in n ? n.text : shownValue(n.value, n.unit)}` : ''}`)
+  }
+  const choice = j.options.find(o => o.id === j.choice)
+  if (choice && !todo.length) lines.push(`I approved: ${choice.label.trim()}. Why: ${j.reason!.trim()}`)
+  else {
+    if (choice) lines.push(`I am leaning towards: ${choice.label.trim()}${j.reason?.trim() ? `. Why: ${j.reason.trim()}` : ''}`)
+    lines.push('Not approved. Say which option you would choose and why, then stop and wait for my decision before any step that uses it. Never decide it for me.')
+  }
+  return lines
+}
+
 /** A sub-workflow's own steps, in their run order, each with what it runs on now. */
 function innerLines(run: StepRun | undefined, depth: number): string[] {
   if (!run?.inner) return []
@@ -80,6 +122,7 @@ function innerLines(run: StepRun | undefined, depth: number): string[] {
     if (n.note?.trim()) lines.push(`${indent}   Note: ${n.note.trim()}`)
     const r = runs.get(n.id)
     if (n.kind === 'workflow') lines.push(...innerLines(r, depth + 1))
+    else if (isAsk(n)) lines.push(...askLines(inner, n, runs, id => inner.steps.filter(s => s.id === id).map(stepName)[0] ?? id).map(l => `${indent}   ${l}`))
     else lines.push(...runLines(r, `${indent}   `))
   })
   return lines
@@ -149,6 +192,9 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
         lines.push(`A sub-workflow of ${run.inner.workflow.steps.length} steps, in run order:`)
         lines.push(...innerLines(run, 1))
       }
+    } else if (isAsk(step)) {
+      lines.push(...askLines(wf, step, runs, label))
+      if (step.task?.form === 'table' && step.csv) lines.push(...mappingLines(wf, step.id, step.csv, label))
     } else if (step.ref === CSV_DATA) {
       if (step.csv) {
         lines.push(`My data, uploaded as ${step.csv.name} (${step.csv.rows.length} rows):`)

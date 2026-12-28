@@ -6,7 +6,7 @@
  * it was last changed. Pure and tested; `pages/WorkflowLibrary.tsx` draws it.
  */
 
-import { runOrder, stepName, type Workflow } from './workflow'
+import { runOrder, stepName, type Workflow, type WorkflowStep } from './workflow'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
@@ -28,9 +28,18 @@ export function subWorkflowChoices(workflows: readonly Workflow[], hostId: strin
     .map(w => ({ id: w.id, title: w.title, steps: w.steps.length }))
 }
 
-/** A copy of a workflow under a new id, titled as a copy, edited now. */
+/**
+ * A copy of a workflow under a new id, titled as a copy, edited now. An
+ * approval is of the workflow it was given on, so the copy's judgments wait for their own.
+ */
 export function duplicateWorkflow(wf: Workflow, id: string, now: number): Workflow {
-  return { ...wf, id, title: `${wf.title} (copy)`, steps: wf.steps.map(s => ({ ...s })), updatedAt: now }
+  return { ...wf, id, title: `${wf.title} (copy)`, steps: wf.steps.map(copyStep), updatedAt: now }
+}
+
+function copyStep(step: WorkflowStep): WorkflowStep {
+  if (!step.judgment) return { ...step }
+  const { approved: _approved, ...judgment } = step.judgment
+  return { ...step, judgment }
 }
 
 /** How many of its steps a workflow's card names. */

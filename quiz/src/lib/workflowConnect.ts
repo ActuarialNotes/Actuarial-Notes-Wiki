@@ -12,6 +12,7 @@
 import { TOOLS, defaultInput, toolById, type TableField, type TableRow, type ToolField, type ToolInput, type ToolSpec } from './tools'
 import { inputLabel } from './toolTemplate'
 import { guessMapping, type CsvTable, type FieldMap } from './workflowCsv'
+import { givesNumber } from './workflowAsk'
 import { inputKey, sourcesFor, type WorkflowSource } from './workflowSources'
 import {
   addStep,
@@ -88,7 +89,9 @@ export function guessFor(table: CsvTable, spec: ToolSpec, step: Pick<WorkflowSte
 /** One step an input can be filled from. */
 export type FromStep =
   | { step: string; via: 'source'; link: Link; how: string }
-  /** A CSV or a document's table: which column it is has still to be chosen. */
+  /** A task's number, or the one a judgment chose. */
+  | { step: string; via: 'answer'; link: Link; how: string }
+  /** A CSV, a document's table or a task's: which column it is has still to be chosen. */
   | { step: string; via: 'table'; guessed: boolean }
 
 /** A source's `how`, or the tool's own line where it only says the tool's name. */
@@ -115,6 +118,7 @@ export function inputChoices(wf: Workflow, id: string, key: string, resolve?: Wo
     if (from.id === id || upstream(wf, from.id).has(id)) return []
     const table = stepTable(from)
     if (table) return tabled ? [{ step: from.id, via: 'table', guessed: !!guessFor(table, spec, step, key) }] : []
+    if (field.kind === 'number' && givesNumber(from)) return [{ step: from.id, via: 'answer', link: { from: from.id, via: 'answer' }, how: from.task ? 'Its answer' : 'The option chosen' }]
     for (const place of outputs(from, resolve)) {
       const source = sources.find(s => s.tool === place.spec.id)
       if (source) return [{ step: from.id, via: 'source', link: { from: place.path, via: 'source', source: source.id }, how: howOf(source) }]
@@ -155,7 +159,7 @@ export function fillers(wf: Workflow, id: string, key: string, resolve?: Workflo
   }
   const near = [...here].sort((a, b) => far(a) - far(b))
   const grid = field.kind === 'table' || field.kind === 'triangle'
-  const use = near.find(h => h.via === 'source') ?? (grid ? near.find(h => h.via === 'table' && h.guessed) : undefined)
+  const use = near.find(h => h.via !== 'table') ?? (grid ? near.find(h => h.via === 'table' && h.guessed) : undefined)
   const first: Filler | null = use ? { kind: 'use', from: use }
     : add.length ? { kind: 'add', tool: add[0].tool, source: add[0].source }
       : grid ? { kind: 'csv' } : null

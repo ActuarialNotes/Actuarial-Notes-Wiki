@@ -492,6 +492,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
+  judgment steps built 2026-12-28, the rest not).** A practising actuary's workflow is more than
+  calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are
+  steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
+  figure it rested on changes. Next, in order: a **strict run**, which stops on a missing or default
+  number where today the result is only grey; every insurer's filed OSFI figures as one table; and
+  arithmetic down a table.
+
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
   the Tools screen's **Clips** page, and used in a tool: the figures on every value sheet under

@@ -98,6 +98,7 @@ One thing, one name. Use these exactly.
 | A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
 | Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
+| A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
 | The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
@@ -228,6 +229,13 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
   "8 questions". *Not in the demo:* **Use another source** beside "Add Trend Fit" on a tool alone.
   → A figure on a step is printed to two decimals, and with none when it is whole. An account
   without Workflows never reads the word.
+- 2026-12-28 · Workflows, task and judgment steps · *Not yet reviewed.* In Add a step: **Task**,
+  "Something for you, Claude or ChatGPT to do"; **Judgment**, "A choice you make and approve". A changed
+  answer: "The question or a step it uses has changed since this was answered.", with **Keep this answer**.
+  An approval: "Approved by A. Reviewer on December 28, 2026.", then "It has changed since, so approve it
+  again.", and **Take back the approval**. In Still to do they read What to do, Answer, Answer to check
+  again, Question, Options, Choice, Reason, Approval.
+  → No third mark: what a person still has to do is **Missing**, as an empty number is.
 - 2026-12-27 · Workflows, Phase 3 of the redesign · *Seen by the maintainer in a demo and approved as
   drawn.* An empty workflow: "What do you want to work out?" (was "Build a workflow" and two
   sentences), **Common places to start**. Add a step: **Can use what’s here**, "Fills 2 inputs",

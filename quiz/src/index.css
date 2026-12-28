@@ -2807,7 +2807,7 @@ summary .katex-display,
 /* A bar held over the page (the place bar, a page's held foot, a popup's
    foot) is material: what scrolls under it shows through, blurred, so the
    page reads as carrying on behind the bar. Bars only, never a card or a
-   control (style guide §13.13). The class sits beside the bar's own
+   control (style guide §13.14). The class sits beside the bar's own
    background, which is what a browser that can't blur, and a reader who has
    asked for less transparency, still get. `--material` is the colour the bar
    is made of: the ground unless the bar says otherwise. */
@@ -2826,7 +2826,7 @@ summary .katex-display,
   }
 }
 
-/* Smooth corners (style guide §13.15): a card, a tile and a grouped list
+/* Smooth corners (style guide §13.16): a card, a tile and a grouped list
    round their corners on a curve that eases into the straight edge, where the
    browser can draw one. That curve sits closer to the corner than an arc of
    the same radius, so the radius grows by a quarter to keep the shape the

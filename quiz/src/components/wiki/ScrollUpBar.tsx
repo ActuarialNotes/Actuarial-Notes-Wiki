@@ -1,7 +1,7 @@
 // A page's compact bar on a phone: once the page's title has scrolled away,
 // scrolling up brings back a slim bar naming the page, with its way back and
 // the search (lib/scrollUpBar.ts). Learn's titled pages, Today (the days
-// left) and Practice draw it. It is solid, not material (style guide §13.13):
+// left) and Practice draw it. It is solid, not material (style guide §13.14):
 // blurred, a tile under its lower edge showed through sharp. The full top row stays where it is, in
 // the page, so the bar costs nothing while the reader is reading down.
 //

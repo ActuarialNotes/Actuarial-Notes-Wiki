@@ -13,6 +13,10 @@ description: Write the single "quick comprehension check" question for a concept
 > For practice questions in the bank (`questions/<exam-id>/`) — any format, at
 > any Bloom level — use **question-writer**, which grew out of this skill and
 > keeps its fork and distractor rules.
+>
+> For the three comprehension questions per concept that the app does ask (the
+> Comprehension Check, `comprehension-questions/`), use
+> **concept-comprehension-questions**.
 
 ## Why this exists
 

@@ -221,6 +221,26 @@ export function guessMapping(table: CsvTable, spec: ToolSpec): CsvMapping {
   return out
 }
 
+/**
+ * Which columns fill which inputs, a sentence for each: "Period uses the
+ * Quarter column." A column the file no longer has fills nothing, and isn't said.
+ */
+export function mappingSentences(table: CsvTable, spec: ToolSpec, mapping: CsvMapping | undefined): string[] {
+  return mappableFields(spec).flatMap(field => {
+    const map = mapping?.[field.key]
+    if (!map) return []
+    if (map.kind === 'triangle') return [`${field.label} uses the whole table.`]
+    if (map.kind === 'cell') {
+      const column = table.columns[map.column]
+      return column === undefined ? [] : [`${field.label} uses the ${column} column, ${map.row < 0 ? 'last row' : `row ${map.row + 1}`}.`]
+    }
+    return field.kind !== 'table' ? [] : field.columns.flatMap(c => {
+      const column = table.columns[map.columns[c.key] ?? -1]
+      return column === undefined ? [] : [`${c.label} uses the ${column} column.`]
+    })
+  })
+}
+
 /** The fields a mapping fills — what the connection carries, for the link note. */
 export function mappedFields(spec: ToolSpec, table: CsvTable, mapping: CsvMapping | undefined): string[] {
   return Object.keys(csvInput(table, spec, mapping))

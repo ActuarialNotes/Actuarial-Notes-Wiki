@@ -1428,7 +1428,7 @@ A screen whose one filled button is what the reader came for holds it at the bot
 rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
 
 - **On a page, `StickyFoot`** (`components/ui/StickyFoot.tsx`): a hairline on top, the ground
-  behind as material (§13.13), 12px above and below the buttons (a phone's home indicator below where it is the
+  behind as material (§13.14), 12px above and below the buttons (a phone's home indicator below where it is the
   screen's last thing). It sits on the place bar where the bar is drawn and publishes its height
   as `--action-bar-height`, so the resume dock, the toast and the Tutor ride above it. Pass the
   page's padding as negative margins (`className`) so it bleeds to the page's edges, and the
@@ -1454,7 +1454,24 @@ Where it is not: a screen whose filled button is already in view on arrival and 
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
 
-### 13.13 Material bars
+### 13.13 The step list
+
+A workflow and a tool's page (`components/workflow/`, `components/tools/StepCard.tsx`;
+`docs/workflows.md`). A tool alone is drawn without the numbers and the line.
+
+- **The line**: a 30px numbered disc for each step, outlined in the text colour, joined by a 2px
+  line in the line colour. The steps the open one uses are filled discs, and the line between
+  them is the text colour (`WorkflowSteps`).
+- **A closed step**: its name, "Uses …" by name under it, and at the right its result under the
+  result's own label. One button, the whole row.
+- **The open step**: on a phone, an outlined 22px card in its place in the list. From `lg`, beside
+  the list, with its row outlined.
+- **A linked input**: "from **Trend Fit**" under the field. The name opens where it comes from.
+- **Two marks, in words** (`InputMark`): **Default** in a dashed pill, **Missing** in a solid one. A result that rests on either
+  is grey, the one use of grey for a figure. Nothing else is marked.
+- **Still to do**: above the list, every Default and Missing input by name, each opening its step.
+
+### 13.14 Material bars
 
 A bar held over the page lets what scrolls under it show through, blurred, so the page reads as
 carrying on behind the bar (2026-12-28, roadmap X19). Three bars are material: the place bar, a
@@ -1477,7 +1494,7 @@ class (`index.css`) beside its own `bg-ground`.
 - **The scroll-up bar is not material yet.** Blurred, a tile under its lower edge showed through
   sharp in Chromium (2026-12-28), so it keeps the solid ground until that is understood.
 
-### 13.14 The type ramp
+### 13.15 The type ramp
 
 Eight named sizes (`tailwind.config.ts`, 2026-12-28, roadmap X19). The four large ones carry their
 own letter spacing, tighter as they grow, so a heading or a figure is tracked the same on every
@@ -1504,7 +1521,7 @@ screen and no screen sets `tracking-*` on one by hand.
   to that list is taken for a colour and dropped beside `text-foreground`; a test holds the two
   together.
 
-### 13.15 Smooth corners and row hairlines
+### 13.16 Smooth corners and row hairlines
 
 Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
 

@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
 
 /**
- * The type ramp's names (tailwind.config.ts `fontSize`, style guide §13.14).
+ * The type ramp's names (tailwind.config.ts `fontSize`, style guide §13.15).
  * tailwind-merge takes an unknown `text-…` for a colour, and would drop
  * `text-title` beside `text-foreground`; this says they are sizes.
  */

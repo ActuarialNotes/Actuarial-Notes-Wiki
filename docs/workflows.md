@@ -21,7 +21,8 @@ sign-up for updates (A15).
 
 A workflow is a procedure to be read, so its page is a numbered **list of steps** in the order
 they run, on a phone and on a wide screen. Until 2026-12-27 it was a board of cards and lines.
-Phases 0 to 4 of the redesign are built (`docs/workflows-redesign.md` §8).
+Every phase of the redesign is built (`docs/workflows-redesign.md` §8); the Formula tool and
+picking a number by hand are held.
 Since Phase 4 a tool's own page is the same list, opening as one step (see *A tool's page*).
 
 | Piece | Where |
@@ -261,14 +262,26 @@ assistant runs the workflow instead, through the connector's tools on the same e
 cards (docs/ai-connector.md).
 
 **The brief** (`describeWorkflow` in `lib/workflowBrief.ts`) is the goal, then how to run it
-(`HOW_TO_RUN`: the connector's contract as instructions — every figure from `run_tool`, never
-the arithmetic; `describe_tool` before changing a tool's input; `get_concept` for each concept
-a step rests on; judgments left at their defaults named as the reader's call; nothing invented when a step
-lacks data; warnings quoted; a short report to finish), then every step in run order: its kind,
-the question it answers, the reader's note, what it rests on, which input it takes from which
-step, and for a tool the input it currently
-runs on, its result, the judgments left at their defaults and its warnings. The reader's own
-data is included verbatim.
+(`HOW_TO_RUN`, the connector's contract as instructions: every figure from `run_tool`, never the
+arithmetic; `get_concept` for each concept a step rests on; nothing invented; warnings quoted; a
+short report to finish), then every step in run order. A calculation says:
+
+- **where each input comes from**, by the step's name and the key `run_tool` takes it under ("From
+  step 2 (Development to Ultimate): CDF (`rows.cdf`)"), or a sentence for each column of a file
+  ("Period uses the Quarter column.", `mappingSentences`). A link that brings nothing yet, such as
+  one to a judgment nobody has approved, is said to be waited on;
+- **what the reader typed over a linked value**, every one, with the linked value, and to keep theirs;
+- **what is Missing**, and **what is still the tool's own**, its numbers and its choices apart;
+- **the input to run, whole**, and what it gave with its warnings. It holds the defaults too and is
+  never cut, because a calculator given no value for a field runs on its worked example's and
+  doesn't warn. A published or filed figure stays a reference, so the assistant's run records its source.
+
+At the foot, **Published figures** lists each document once with the figures taken from it, where it
+prints them, whether they are fact checked, and the inputs that use them (`publishedIn`). The
+reader's own data is included as it is, a file up to its first 200 rows.
+
+`workflowBrief.test.ts` follows each template's brief through the connector's own `run_tool`, on
+the inputs the brief prints, and holds every step to the same result.
 
 ## The library
 
@@ -377,8 +390,8 @@ columns; never a single cell, since which row is a judgment.
 The mapped values travel as the file's own text and the engine reads them as it reads anything
 typed, so a cell it can't read is named by the tool's own error. Nothing is computed from the
 file — a mapping only moves cells. Under the table the step says "Period and
-Value from **cpi.csv**". The brief for Claude carries the
-file whole (up to 200 rows) and what it is mapped into.
+Value from **cpi.csv**", and the file's own step says which column fills what, under each
+calculation ("Period uses the Quarter column.").
 
 ## Templates
 

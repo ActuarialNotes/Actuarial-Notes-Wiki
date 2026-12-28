@@ -770,7 +770,7 @@ export function changedEntries(spec: ToolSpec, step: Pick<WorkflowStep, 'changed
 }
 
 /** A changed value as its field prints it. */
-function changedText(entry: ChangedEntry, value: unknown): string {
+export function changedText(entry: ChangedEntry, value: unknown): string {
   if (value == null || value === '') return 'blank'
   if (entry.column) return entry.column.kind === 'number' ? formatCell(value, entry.column.unit) : String(value)
   if (entry.field.kind === 'number') return formatValue(readNumber(value, entry.field.unit === 'percent') ?? Number(value), entry.field.unit)
@@ -972,7 +972,6 @@ export function stepStatus(step: WorkflowStep, run: StepRun | undefined): Record
       published: assumptionRef(given) ? { label: '', checked: true } : null,
       filed: filedRef(given) ? { label: '', title: '' } : null,
       linkedBy: isLinked ? 'step' : null,
-      value,
     }).kind
   }
   return out

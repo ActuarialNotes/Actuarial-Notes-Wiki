@@ -100,7 +100,7 @@ const config: Config = {
           late: 'hsl(var(--status-late))',
         },
       },
-      // The type ramp (style guide §13.14): eight named sizes, the large ones
+      // The type ramp (style guide §13.15): eight named sizes, the large ones
       // pulled tighter as they grow. No line height: a size never sets one.
       // lib/utils.ts tells tailwind-merge these are sizes, not colours.
       fontSize: {

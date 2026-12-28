@@ -169,14 +169,14 @@ claims. All of this is pure and tested in `lib/coworkSources.ts`.
 ### Workflows
 
 `docs/workflows.md` is the full account; what matters here is how the two places meet. The
-board's **+** opens with **Source**: the reader's library first, then every publisher's
-catalogue, then a search. A document goes on the board as a **source step** — the publisher,
+**Source** page of *Add a step* is the reader's library first, then every publisher's
+catalogue, then a search. A document with a table is a **source step** — the publisher,
 the document's kind and date, **Read the document** (the same `ConceptPopup` Data Sources opens it
 in), and what it supplies (`SourceResource.assumptions`, each with its locator) — and putting
-it on a board adds it to the library, as **Add to My Library** does in the catalogue.
+it in a workflow adds it to the library, as **Add to My Library** does in the catalogue.
 
-A document that **publishes a table** carries its shape (`SourceResource.table`), and on the
-board that table is data: a connection maps its columns, or one of its cells, onto a
+A document with no table sits on the step that rests on it. One that **publishes a table** carries its
+shape (`SourceResource.table`), and in a workflow that table is data: a link maps its columns, or one of its cells, onto a
 calculation's inputs exactly as an uploaded CSV's are. FSRA's private passenger automobile
 **loss trend benchmarks** are the first — the past trend and range of future trends by
 coverage that an Ontario rate filing is reviewed against — so a Collision trend read off
@@ -189,7 +189,7 @@ FSRA's page links straight into **Trend Factor**.
 Cowork holds no experience data. Two consequences run through the whole feature and neither
 is negotiable:
 
-**A source's table goes onto a board with its figures blank** unless they have been read off
+**A source's table goes into a workflow with its figures blank** unless they have been read off
 the publisher. A table that arrived pre-filled from anywhere else would be filled with numbers
 nobody read, and a workflow built on it would carry a figure with no basis. What the catalogue
 *can* carry honestly is structure — the publisher's columns, its row labels, where in the
@@ -301,7 +301,7 @@ quiz/src/lib/dataCatalogue.ts         the catalogue: items, needs, filters, grou
 quiz/src/lib/coworkSources.ts         entity/resource types (a resource's table), search,
                                       filters, library reducers
 quiz/src/lib/coworkContent.ts         wiki-bundle + virtual-file registration (side effects)
-quiz/src/lib/workflow*.ts             Workflows: the model, sources, grid, CSV/table mapping, brief
+quiz/src/lib/workflow*.ts             Workflows: the model, sources, links, CSV/table mapping, brief
 quiz/src/data/coworkSources.ts        the seed catalogue (entities + resources)
 quiz/src/data/coworkDocs.ts           the sample documents' markdown bodies
 quiz/src/hooks/useCoworkLibrary.ts    library persistence (ids only)

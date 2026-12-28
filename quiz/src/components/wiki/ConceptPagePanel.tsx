@@ -6,6 +6,7 @@ import { readerRef } from '@/lib/readerRef'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { recallPageScroll, rememberPageScroll } from '@/lib/pageScrollMemory'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { ComprehensionCheck } from '@/components/learn/ComprehensionCheck'
 import { useFactCheckLayer } from '@/hooks/useFactCheckLayer'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { usePastPapers } from '@/hooks/usePastPapers'
@@ -431,6 +432,7 @@ export function ConceptPagePanel({
                 spotlight={entry.kind === 'concept'}
                 spotlightScroll={bodyRef}
               />
+              {entry.kind === 'concept' && <ComprehensionCheck concept={entry.name} className="mb-2 mt-7" />}
             </>
           )
         )}

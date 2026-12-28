@@ -19,6 +19,8 @@ import type { MasteryState } from '@/lib/mastery'
 import { levelSquareLabel, levelSquaresSummary } from '@/lib/levelSquare'
 import type { SyllabusObjective } from '@/lib/syllabusObjectives'
 import { cn } from '@/lib/utils'
+import { ReadTick } from '@/components/learn/ReadMark'
+import { useIsRead } from '@/hooks/useReadConcepts'
 import { wikiRoute } from '@/lib/wikiRoutes'
 
 // The margin keeps a pill scrolled to clear of the header strip, above the reader.
@@ -54,6 +56,7 @@ function ConceptPill({
   /** Opens the pill in the reader over the page. */
   onOpen: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
 }) {
+  const read = useIsRead(pill.name)
   const edge = look.active
     ? 'border-2 border-foreground bg-foreground text-background [&_[data-level]]:outline [&_[data-level]]:outline-1 [&_[data-level]]:outline-background'
     : look.today ? 'border-2 border-tint' : 'border border-border'
@@ -61,6 +64,7 @@ function ConceptPill({
     <>
       <LevelSquare state={look.state} size="sm" decorative />
       <span className="min-w-0 break-words">{pill.name}</span>
+      {read && <ReadTick size="sm" />}
     </>
   )
   if (look.missing) {
@@ -74,7 +78,7 @@ function ConceptPill({
     <Link
       to={conceptHref(pill, from)}
       onClick={e => onOpen(pill, e)}
-      aria-label={`${pill.name}, ${levelSquareLabel(look.state, look.today)}`}
+      aria-label={`${pill.name}, ${levelSquareLabel(look.state, look.today)}${read ? ', read' : ''}`}
       data-pill={pill.name}
       aria-current={look.active ? 'true' : undefined}
       className={cn(

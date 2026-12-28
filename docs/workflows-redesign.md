@@ -39,7 +39,8 @@ wide screen and the library's cards. The board is deleted.
 empty workflow, deleting a step others use, and moving one.
 **Phase 4 is built** (2026-12-28): a tool's page is a list of steps that opens as one, *Use in* adds the
 next tool below, and an account with Workflows can save the page (`docs/workflows.md`, "A tool's page").
-Phase 5 is not built.
+**Phase 5 is built** (2026-12-28): the brief for Claude written from steps and links, and the code the
+phases left behind taken out. Every phase is built. What is left is under *Held*, in §8.
 
 ## 1. What changes, in one page
 
@@ -491,10 +492,10 @@ page change, and `e2e/tools.spec.ts` covers a shared run link opening as before.
 - *Use selections in Development to Ultimate* adds the step with the selections as the reader's own
   factors, since they are a judgment and not what a link would bring.
 - `?from=` on an old hand-off link is ignored: the numbers it carries arrive as the reader's own.
-- Still in the tree for Phase 5 to take out: `lib/toolChains.ts`, `takesFrom`, `handoffPath` and the
-  `sender` / `persist` options of `useToolCard`.
+- Left for Phase 5 to take out: `lib/toolChains.ts`, `takesFrom`, `handoffPath` and the `sender` option
+  of `useToolCard`.
 
-### Phase 5. The brief and the clean-up
+### Phase 5. The brief and the clean-up (built 2026-12-28)
 
 `describeWorkflow` in `lib/workflowBrief.ts` written from steps and links: each input's source by
 step name, changed values named as the reader's choices, Default inputs named as not yet the
@@ -504,6 +505,19 @@ paragraphs and `docs/cowork.md`'s diagram updated; style guide §13 gets the ste
 
 *Done when:* a brief pasted into Claude with the connector reproduces the Reserve review's figures,
 and `grep -r WorkflowBoard quiz/src` finds nothing.
+
+*As built:*
+
+- What the brief says is in `docs/workflows.md`, "Running it in Claude". `workflowBrief.test.ts` runs all
+  three templates' briefs through the connector's `run_tool` and compares every step's result.
+- The input was cut at 3,000 characters, which left a long table unreadable. It is now given whole.
+- Every choice still the tool's own is named, not only those marked as judgments.
+- `persist` stays: a calculator in a project's workspace (`WorkspaceApps.tsx`) keeps its numbers with it.
+- With `sender` went the origins `useToolCard` kept and the rest of the hand-off helpers in
+  `toolTemplate.ts` (`arrivalOrigins`, `originOf`, `handoffValue`, `fills`, `carried`). Only `givesTo` is left.
+- The file's step names the columns each calculation uses in place of a count of inputs (§7).
+- Not drawn: §7's list of published figures under the steps. It is in the brief only; on the page each
+  figure still names its source on its own input.
 
 ### Held
 

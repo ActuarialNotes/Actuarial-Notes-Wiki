@@ -9,24 +9,16 @@ import {
   columnSource,
   formulaLine,
   formulaText,
-  arrivalOrigins,
-  buildSenders,
-  carried,
   comparison,
   contextLine,
-  fills,
   givesTo,
-  handoffPath,
-  handoffValue,
   inputGroups,
   isScalar,
   locatorPage,
   ownChip,
   publishedLabel,
-  takesFrom,
   tilesInOrder,
   keypadValue,
-  originOf,
   pressKey,
   readingLabel,
   scalarSource,
@@ -49,49 +41,20 @@ describe('inputGroups (the Ledger template)', () => {
   })
 })
 
-describe('Takes from / Gives to (template v2, §3.3)', () => {
-  it('reads both directions off the tools\' hand-offs', () => {
-    const plr = toolById('ratemaking.permissible_loss_ratio')!
-    expect(takesFrom(plr.id).map(n => n.tool.id)).toEqual(['ratemaking.expense_ratios'])
-    expect(givesTo(plr).map(n => n.tool.id)).toEqual(['ratemaking.loss_ratio_method'])
-    const er = toolById('ratemaking.expense_ratios')!
-    expect(takesFrom(er.id)).toEqual([])
-    expect(givesTo(er).map(n => n.tool.id).sort()).toEqual(['ratemaking.loss_ratio_method', 'ratemaking.permissible_loss_ratio'])
-    expect(takesFrom('ratemaking.trend_factor').map(n => n.tool.id).sort()).toEqual(['data.price_index', 'ratemaking.combined_trend', 'ratemaking.trend_fit'])
+describe('the tools a result can be used in', () => {
+  const gives = (from: string) => givesTo(toolById(from)!).map(n => n.tool.id)
+
+  it('are read off the tool\'s own hand-offs', () => {
+    expect(gives('ratemaking.permissible_loss_ratio')).toEqual(['ratemaking.loss_ratio_method'])
+    expect(gives('ratemaking.expense_ratios').sort()).toEqual(['ratemaking.loss_ratio_method', 'ratemaking.permissible_loss_ratio'])
   })
 
-  it('agrees with every tool\'s own next, both ways', () => {
-    const senders = buildSenders(TOOLS)
-    for (const t of TOOLS) for (const h of t.next ?? []) expect(senders.get(h.tool)?.some(n => n.tool.id === t.id)).toBe(true)
-  })
-
-  it('says which values a hand-off carries, in the arriving tool\'s order', () => {
-    const er = toolById('ratemaking.expense_ratios')!
-    const r = runTool(er, {})
-    const [n] = givesTo(er).filter(x => x.tool.id === 'ratemaking.permissible_loss_ratio')
-    const c = carried(n.tool, n.handoff.build(r.input, r))
-    expect(c.map(x => x.field.key)).toEqual(['fixed', 'variable'])
-    expect(c[0].value).toBeCloseTo(Number(r.values.fixed_provision), 12)
-  })
-
-  it('finds the value a sender would give a field, from its last run or none', () => {
-    const [fit] = takesFrom('ratemaking.trend_factor').filter(n => n.tool.id === 'ratemaking.trend_fit')
-    expect(fills(fit, 'trend')).toBe(true)
-    expect(fills(fit, 'year')).toBe(false)
-    expect(handoffValue(fit, 'trend', undefined)).toBeNull()
-    const v = handoffValue(fit, 'trend', runTool(fit.tool, {}).input)
-    expect(typeof v).toBe('number')
-    expect(handoffValue(fit, 'year', runTool(fit.tool, {}).input)).toBeUndefined()
-  })
-
-  it('names the sender in a hand-off\'s path, and its values arrive linked', () => {
-    expect(handoffPath('/tools/permissible-loss-ratio#input=abc', 'expense-ratios')).toBe('/tools/permissible-loss-ratio?from=expense-ratios#input=abc')
-    const plr = toolById('ratemaking.permissible_loss_ratio')!
-    const er = toolById('ratemaking.expense_ratios')!
-    const origins = arrivalOrigins(plr, er, { fixed: 0.11, variable: 0.171 })
-    expect(Object.keys(origins)).toEqual(['fixed', 'variable'])
-    expect(scalarSource({ touched: true, value: 0.11, origin: origins.fixed })).toEqual({ kind: 'linked', label: 'Expense Ratios', tool: er.id })
-    expect(arrivalOrigins(plr, undefined, { fixed: 0.11 })).toEqual({})
+  it('include the ones the tools review found missing (docs/tools-ux-review.md §3.7)', () => {
+    for (const to of ['chain_ladder', 'bornhuetter_ferguson', 'benktander', 'cape_cod']) expect(gives('reserving.development_to_ultimate')).toContain(`reserving.${to}`)
+    expect(gives('reserving.expected_claims')).toContain('reserving.bornhuetter_ferguson')
+    expect(gives('finance.interest_converter')).toEqual(expect.arrayContaining(['finance.annuity', 'finance.loan_schedule']))
+    expect(gives('finance.annuity')).toContain('finance.internal_rate_of_return')
+    expect(gives('finance.bond_price')).toContain('finance.bond_yield')
   })
 })
 
@@ -138,13 +101,10 @@ describe('the answer card\'s lead', () => {
 
 describe('scalarSource', () => {
   it('reads default, yours, linked and published, most specific first', () => {
-    expect(scalarSource({ touched: false, value: 1 })).toEqual({ kind: 'default' })
-    expect(scalarSource({ touched: true, value: 1 })).toEqual({ kind: 'yours' })
-    const origin = originOf('Expense Ratios', 0.2)
-    expect(scalarSource({ touched: true, value: 0.2, origin })).toEqual({ kind: 'linked', label: 'Expense Ratios' })
-    // Changed since: the reader's now.
-    expect(scalarSource({ touched: true, value: 0.25, origin })).toEqual({ kind: 'yours' })
-    expect(scalarSource({ touched: true, value: 0.06, origin, published: { label: 'AIRB 2026 · p. 7', checked: false } }))
+    expect(scalarSource({ touched: false })).toEqual({ kind: 'default' })
+    expect(scalarSource({ touched: true })).toEqual({ kind: 'yours' })
+    expect(scalarSource({ touched: true, linkedBy: 'Expense Ratios' })).toEqual({ kind: 'linked', label: 'Expense Ratios' })
+    expect(scalarSource({ touched: true, linkedBy: 'Expense Ratios', published: { label: 'AIRB 2026 · p. 7', checked: false } }))
       .toEqual({ kind: 'published', label: 'AIRB 2026 · p. 7', checked: false })
   })
 })
@@ -155,11 +115,6 @@ describe('columnSource', () => {
     expect(columnSource(undefined, defaults, 'cdf')).toEqual({ kind: 'default' })
     expect(columnSource([{ origin: '2020', cdf: 1 }, { origin: '2021', cdf: '1.03' }], defaults, 'cdf')).toEqual({ kind: 'default' })
     expect(columnSource([{ origin: '2020', cdf: 1.1 }, { origin: '2021', cdf: 1.03 }], defaults, 'cdf')).toEqual({ kind: 'yours' })
-  })
-  it('is linked while the column still holds what a tool filled it with', () => {
-    const rows = [{ origin: '2020', cdf: 1.2 }, { origin: '2021', cdf: 1.1 }]
-    const origin = originOf('Development to Ultimate', [1.2, 1.1])
-    expect(columnSource(rows, defaults, 'cdf', origin)).toEqual({ kind: 'linked', label: 'Development to Ultimate' })
   })
 })
 

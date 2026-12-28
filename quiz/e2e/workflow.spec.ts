@@ -424,7 +424,7 @@ test.describe('workflows', () => {
 
     // The file's own panel says which column fills what; unmapping the values unlinks it.
     await csv.click()
-    await expect(panel.getByTestId('workflow-table-target')).toHaveText(/Trend Fit\s*1 input/)
+    await expect(panel.getByTestId('workflow-table-target')).toHaveText(/Trend Fit\s*Period uses the Quarter column\.\s*Value uses the \w+ column\./)
     await panel.getByTestId('workflow-table-target').click()
     const edge = page.getByTestId('workflow-table-panel')
     await expect(edge.getByTestId('workflow-csv-map')).toBeVisible()

@@ -1,6 +1,6 @@
 // What a browser remembers of a reader's sprints (docs/sprints.md): per exam,
-// the skills and clock last chosen, each skill's recent answers, the best
-// timed count and the last sprints. Kept apart from the engine and the skills
+// the clock last chosen, each skill's recent answers, the best timed count of
+// each sprint and the last sprints. Kept apart from the engine and the skills
 // (lib/sprint.ts, data/sprintSkills.ts) because Practice's home reads it in
 // the first paint, and those wait for the Sprints chunk.
 
@@ -8,7 +8,7 @@ export const SPRINTS_KEY = 'actuarial_sprints_v1'
 export const SPRINTS_PATH = '/practice/sprints'
 export const SPRINT_PATH = '/sprint'
 
-/** The exams with skills, by progress key: what `SPRINT_SKILLS` holds. */
+/** The exams with skills, by progress key: what `SPRINT_SETS` holds. */
 export const SPRINT_EXAMS: readonly string[] = ['P', 'FM']
 
 /** How many sprints are kept for an exam. */
@@ -33,11 +33,9 @@ export interface SkillTimes {
 }
 
 export interface SprintRecord {
-  /** Skill ids chosen by the reader; null until they choose. */
-  skills: string[] | null
   clock: boolean
-  /** Most right in one timed sprint. */
-  best: number | null
+  /** Most right in one timed sprint, by the sprint's id. */
+  bests: Record<string, number>
   /** Oldest first. */
   runs: SprintRun[]
   times: Record<string, SkillTimes>
@@ -46,7 +44,7 @@ export interface SprintRecord {
 type Stored = Record<string, SprintRecord>
 
 export function emptySprintRecord(): SprintRecord {
-  return { skills: null, clock: true, best: null, runs: [], times: {} }
+  return { clock: true, bests: {}, runs: [], times: {} }
 }
 
 function object(v: unknown): Record<string, unknown> | null {
@@ -61,9 +59,11 @@ function parseRecord(raw: unknown): SprintRecord {
   const r = object(raw)
   const out = emptySprintRecord()
   if (!r) return out
-  if (Array.isArray(r.skills)) out.skills = r.skills.filter((s): s is string => typeof s === 'string')
   if (typeof r.clock === 'boolean') out.clock = r.clock
-  if (typeof r.best === 'number' && Number.isInteger(r.best) && r.best >= 0) out.best = r.best
+  // Until 2026-12-28 an exam had one sprint, on all its skills, and one best.
+  for (const [set, best] of Object.entries({ mixed: r.best, ...object(r.bests) })) {
+    if (typeof best === 'number' && Number.isInteger(best) && best >= 0) out.bests[set] = best
+  }
   if (Array.isArray(r.runs)) {
     for (const item of r.runs) {
       const run = object(item)
@@ -113,6 +113,11 @@ export function clearSprints(exam?: string): void {
     const { [exam]: _gone, ...rest } = readAll()
     localStorage.setItem(SPRINTS_KEY, JSON.stringify(rest))
   } catch { /* ignore */ }
+}
+
+/** The address of one sprint: the exam by its bank label, the sprint by its id. */
+export function sprintUrl(topic: string, set: string): string {
+  return `${SPRINT_PATH}?${new URLSearchParams({ topic, set })}`
 }
 
 export function lastSprint(record: SprintRecord): SprintRun | null {

@@ -72,6 +72,15 @@
     --status-review: 32 95% 35%;
     --status-done: 147 75% 28%;
     --status-late: 4 80% 44%;
+    /* A Sprints card's wash, one per learning objective (docs/sprints.md):
+       identity only, and clear of the answers' green, red and amber. 0 is
+       what comes before the objectives. */
+    --sprint-0: 222 24% 94%;
+    --sprint-1: 212 92% 94%;
+    --sprint-2: 262 88% 95%;
+    --sprint-3: 184 62% 91%;
+    --sprint-4: 324 78% 95%;
+    --sprint-5: 238 84% 95%;
   }
 
   .dark {
@@ -110,6 +119,12 @@
     --status-review: 39 100% 57%;
     --status-done: 147 69% 55%;
     --status-late: 4 100% 64%;
+    --sprint-0: 222 14% 13%;
+    --sprint-1: 212 62% 16%;
+    --sprint-2: 262 44% 19%;
+    --sprint-3: 184 64% 12%;
+    --sprint-4: 324 44% 17%;
+    --sprint-5: 238 44% 20%;
   }
 }
 

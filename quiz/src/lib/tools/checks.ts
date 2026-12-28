@@ -465,6 +465,25 @@ CHECKS.push(
     }],
   },
   {
+    tool: 'general.column_arithmetic',
+    source: wernerRef(W.a21_expenses),
+    cases: [{
+      // Column c of each expense type: its three years of expenses over its three years of premium.
+      name: 'Rows (1)–(5) c, the three-year ratios',
+      input: {
+        operation: 'divide',
+        rows: W.a21_expenses.types.map(t => ({
+          label: t.type,
+          a: t.expenses.reduce((x, y) => x + y, 0),
+          b: t.premium.reduce((x, y) => x + y, 0),
+        })),
+      },
+      expect: W.a21_expenses.types.map((t, k) => (
+        { what: `${t.type}, three-year ratio`, printed: t.weighted, tolerance: PERCENT, actual: (r: ToolResult) => values(r, 'result')[k] }
+      )),
+    }],
+  },
+  {
     tool: 'ratemaking.trend_fit',
     source: wernerRef(W.a11_premium_trend),
     // The fits are of the printed averages, column (3), as the exhibit's own are.

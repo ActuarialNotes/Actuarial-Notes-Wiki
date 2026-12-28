@@ -470,6 +470,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+
+- **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
+  2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
+  In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
+  `components/ui/well.ts`): a shaded box is the reader's own number, an outlined box one a step or a
+  file filled, and anything read or worked out has no box. Data comes in through **one box**
+  (`components/workflow/DataDrop.tsx`): a file dropped or chosen, or cells pasted from a spreadsheet,
+  on an empty workflow, in Add a step and on a CSV's own step, whose table now shows every row on
+  request with its numbers set right. Next: `.xlsx` files, and the same box on a tool's table.
 - **Emerging Risk Library (the maintainer's request, 2026-12-28; the filter built the same day).**
   Sources on risks that are still taking shape, kept as resource pages and found through a
   **Topic** filter on the Resources shelf. A page names its topics in `Topics` frontmatter from a
@@ -553,13 +562,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   off the publisher or left blank.
 
 - **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
-  judgment steps and the strict run built 2026-12-28, the rest not).** A practising actuary's workflow is more than
+  judgment steps, the strict run and arithmetic down a table built 2026-12-28, the rest not).** A practising actuary's workflow is more than
   calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are
   steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
   figure it rested on changes. A **strict run** (`docs/workflows.md`, "A strict run") is a workflow's
   own switch: it shows no result that rests on a missing or default number, where a plain run draws it
-  grey, and says which step each one waits on. Next, in order: every insurer's filed OSFI figures as
-  one table; and arithmetic down a table.
+  grey, and says which step each one waits on. **Column Arithmetic** (`general.column_arithmetic`, `actuarial-tools.md` §16) is arithmetic down a table: two
+  columns added, subtracted, multiplied or divided row by row, and their totals the same way; one's
+  answers can be another's column. Next: every insurer's filed OSFI figures as one table.
 
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on

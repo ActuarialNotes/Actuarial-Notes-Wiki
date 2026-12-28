@@ -392,11 +392,18 @@ the rows are its coverages and the cells are for the reader. Link a coverage's t
 
 ## Your data, as a CSV
 
-The + menu's *Data* page takes a **CSV upload** (`parseCsv`: the header row, quoted cells,
-comma, semicolon or tab, up to 2,000 rows, 60 columns and 300 KB — a larger file says so
-rather than being cut). The step keeps the file as text, cell for cell, and shows
-its columns, what each holds (`columnKind`: dates and periods, values, or text) and its first
-rows, with **Replace the file**.
+Data comes in through **one box** (`components/workflow/DataDrop.tsx`, 2026-12-28), drawn on an
+empty workflow, on the + menu's *Data* page and round a CSV's own step: a file **dropped** on it, a
+file **chosen**, or cells copied from a spreadsheet and **pasted** (the Paste button, or the keyboard
+while the box has focus). Pasted cells are read exactly as a file is and become a step named *Pasted
+table*. `parseCsv` reads the header row, quoted cells, and comma, semicolon or tab, up to 2,000 rows,
+60 columns and 300 KB; more than that says so and nothing is cut. The step keeps the file as text,
+cell for cell, and shows its columns, what each holds (`columnKind`: dates and periods, values, or
+text) and its first eight rows, numbers set right, with **Show all N rows** and **Replace the file**.
+
+**A file's table is read, not typed in**, so none of its cells is a box (`style-guide.md` §13.17).
+A figure is changed in the calculation it fills, where the change is said and can be put back, or by
+replacing the file.
 
 The CSV is **linked** to a calculation once its columns are mapped onto the tool's inputs: open
 the file's step, choose the calculation under *Choose what it fills*, and pick the columns

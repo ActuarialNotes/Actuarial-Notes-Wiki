@@ -129,14 +129,11 @@ function explicitSources(spec: ToolSpec): WorkflowSource[] {
       },
     })
   }
-  for (const f of spec.fields) {
-    if (f.kind !== 'table') continue
-    for (const c of f.columns) {
-      for (const s of columnSources(spec.id, c.key)) {
-        const input = `${f.key}.${c.key}`
-        out.push({ id: sourceId(spec.id, input, s.tool), tool: s.tool, input, how: s.how, fills: 'column', take: s.take })
-      }
-    }
+  // One column source on several columns (Column Arithmetic's answers, into its own A or B) is a choice too.
+  const columns = spec.fields.flatMap(f => (f.kind === 'table' ? f.columns.flatMap(c => columnSources(spec.id, c.key).map(s => ({ input: `${f.key}.${c.key}`, s }))) : []))
+  for (const { s } of columns) uses.set(s, (uses.get(s) ?? 0) + 1)
+  for (const { input, s } of columns) {
+    out.push({ id: sourceId(spec.id, input, s.tool), tool: s.tool, input, how: s.how, ...(uses.get(s)! > 1 ? { shared: true } : {}), fills: 'column', take: s.take })
   }
   return out
 }

@@ -1568,8 +1568,9 @@ cell there is one of four things, and the box alone says which:
 
 ## 14. The cover look
 
-The look of the Workflows starting page (roadmap X20, 2026-12-29). **It is being tried on Apply
-first, and only there.** Whether any of it goes further is the maintainer's decision after the
+The look of the Workflows starting page (roadmap X20, 2026-12-29). **It is being tried on Workflows
+first, and only there.** Workflows is open to approved accounts only (`lib/workflowsAccess.ts`), so
+no other reader sees the trial. Whether any of it goes further is the maintainer's decision after the
 trial (roadmap D64). `/design/base` shows the pieces in both themes under the redesign's own.
 No screen a reader sees uses them yet.
 
@@ -1577,13 +1578,15 @@ The look has two strengths, and a screen takes one or neither:
 
 | Strength | What it is | Screens | Status |
 |---|---|---|---|
-| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Apply: the Workflows starting page, Apply's home, Tools, Data Sources | The trial. Next to build |
+| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Next to build |
+| **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
 | **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
 | **None** | §13 as it is | Today; a question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
 
 Why it stops where it does:
 
-- **Full is for a library.** Apply holds dozens of calculations, tables and templates, and a
+- **Full is for a library.** Workflows' starting page lists the reader's workflows, the templates
+  and every calculation and table, and the rest of Apply is the same kind of page. Apply holds dozens of calculations, tables and templates, and a
   colour and an icon for each practice area help a reader find one. Practice has three cards and
   Today has one session: there is little to find, so the gain is small.
 - **A cover costs height.** It takes about a third of a phone's screen and says nothing. That is
@@ -1671,17 +1674,16 @@ An answer choice is never a filled card. It stays outlined (§13.3) so its green
 
 ### 14.5 The trial, and what comes after
 
-1. **Apply is built in the full look** (roadmap X20, step 2), a screen at a time: the Workflows
-   starting page, Apply's home, Tools, Data Sources. Shelves under a sticky row of tabs with
-   counts, and the sheet that opens a card before the reader goes to it, are built with the first
-   screen that needs them.
+1. **Workflows' starting page is built in the full look** (roadmap X20, step 2): the cover,
+   shelves under a sticky row of tabs with counts, and the sheet that opens a card before the
+   reader goes to it. Apply's home, Tools and Data Sources are not part of the trial.
 2. **The maintainer uses it for two weeks**, then answers D64. The questions to answer:
    - Is a calculation found faster than in the outlined list it replaced?
    - Does the cover still earn its height on the tenth visit, or is it scrolled past?
-   - Going from Apply to Practice and back, do the two looks read as one app?
+   - Going from Workflows to the rest of Apply and to Practice, do the two looks read as one app?
    - Does the first paint stay inside the budget (`npm run size`)?
-3. **Then one of three.** The light look goes to the screens in the table above (the default);
-   or the full look does, if the cover held up; or the look stays on Apply and nothing else
-   changes. Today and the session are in none of the three.
+3. **Then one of three.** The rest of Apply takes the full look and the screens in the table
+   above the light look (the default); or they all take the full look, if the cover held up; or
+   the look stays on Workflows and nothing else changes. Today and the session are in none of the three.
 
-Until D64 is answered, don't use these pieces outside Apply.
+Until D64 is answered, don't use these pieces outside Workflows.

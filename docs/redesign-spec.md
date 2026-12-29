@@ -50,10 +50,10 @@ minimal visual noise.
 
 ### 2.1 Colour
 
-> **Changed 2026-12-29 (roadmap X20, D64).** Apply is being tried in the cover look: filled cards
+> **Changed 2026-12-29 (roadmap X20, D64).** Workflows' starting page is being tried in the cover look: filled cards
 > on a grey ground, and a practice area's colour on covers, icon tiles and bars
 > (`docs/style-guide.md` §14). The rules below still hold on every other screen. After the trial
-> the maintainer decides whether Practice's home, an exam's page, the Store and You take the
+> the maintainer decides whether the rest of Apply follows, and whether Practice's home, an exam's page, the Store and You take the
 > family's colour on icon tiles and bars. Today, a question, its feedback, results and Analytics
 > keep these rules whatever is decided.
 

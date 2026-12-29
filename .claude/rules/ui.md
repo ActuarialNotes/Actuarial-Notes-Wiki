@@ -57,12 +57,12 @@ paths:
   `pages/DesignBase.tsx` shows them at `/design/base` on the dev server only.
 
 - **The cover look** (roadmap X20 and D64, style guide §14) is the look of the Workflows starting
-  page, **being tried on Apply only**. Its pieces are built and shown at `/design/base`:
+  page, **being tried on Workflows only** (its starting page, which approved accounts alone see). Its pieces are built and shown at `/design/base`:
   `components/ui/Cover.tsx` (`Cover`, `CoverArt`, `CoverStrip`, glass and the white action; the
   art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
   `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
   stays readable), `components/ui/IconTile.tsx` and `components/ui/FilledCard.tsx`. **Don't use
-  them outside Apply until D64 is answered.** Today, a question, its feedback, results,
+  them outside Workflows until D64 is answered.** Today, a question, its feedback, results,
   Analytics, a concept's text and a tool's own page never take them. The family colour is never
   a button's and never a level square's. §14 gives the two strengths (full, and light: colour and
   icon tiles on outlined cards) and §14.5 the trial.

@@ -36,6 +36,9 @@ import { columnNumbers, formulaLine } from '@/lib/toolTemplate'
 import { fromMode, parseClipboardBlock, pasteRows, pasteTriangle, pastedTriangle, toMode, withoutHeader, type TriangleMode } from '@/lib/toolDraft'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { WELL } from '@/components/ui/well'
+import { useValueDrag } from '@/hooks/useValueDrag'
+import { cellScale } from '@/lib/valueDrag'
+import { toDisplay } from '@/lib/tools/format'
 import { cn } from '@/lib/utils'
 import { PICK } from '@/components/ui/ink'
 import { isSliderDetent } from '@/lib/distributionPlot'
@@ -363,6 +366,15 @@ function GridCell({
   const [editing, setEditing] = useState(false)
   const raw = asText(value)
   const shown = number && !editing ? formatCell(value, unit) : raw
+  // A finger's sideways drag scrolls the grid, and a tap opens the stepper's slider.
+  const drag = useValueDrag({
+    value: number ? readNumber(value, unit === 'percent') : null,
+    raw: value,
+    scale: v => cellScale(unit, v),
+    display: v => toDisplay(v, unit ?? 'plain'),
+    onChange,
+    mouseOnly: true,
+  })
   return (
     <input
       // As wide as what it holds: a clipped cell ("14,000,0", "1.00" for 1.0030) reads as a wrong number (v3 §2.7).
@@ -375,6 +387,7 @@ function GridCell({
       onChange={e => onChange(e.target.value)}
       onPaste={onPaste}
       onKeyDown={onKeyDown}
+      {...drag.handlers}
       onFocus={e => {
         // Swap the printed number for what was typed, and select it, in the
         // focus event itself: left to the re-render, the swap lands after the
@@ -394,7 +407,7 @@ function GridCell({
         }
         onBlur?.()
       }}
-      className={cn(cellInput, className, number && 'text-right', selected && 'ring-2 ring-inset ring-ring')}
+      className={cn(cellInput, className, number && 'text-right [&:not(:focus)]:cursor-ew-resize', (selected || drag.dragging) && 'ring-2 ring-inset ring-ring')}
     />
   )
 }

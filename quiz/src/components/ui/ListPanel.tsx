@@ -36,7 +36,7 @@ export function ListPanel({
   return (
     <div
       className={cn(
-        'corner-card grid grid-cols-1 overflow-hidden rounded-[22px] border border-border bg-ground text-foreground',
+        'surface-card corner-card grid grid-cols-1 overflow-hidden rounded-[22px] text-foreground',
         '[&>*:first-child]:before:hidden',
         columns === 2 && 'sm:grid-cols-2 sm:[&>*:nth-child(2)]:before:hidden',
         className,

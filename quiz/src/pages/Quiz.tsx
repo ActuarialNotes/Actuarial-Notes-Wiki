@@ -907,7 +907,7 @@ export default function Quiz() {
 
   return (
     <>
-    <div className={cn(GROUND, 'question-sheet-host min-h-dvh')}>
+    <div className={cn(GROUND, 'on-paper question-sheet-host min-h-dvh')}>
     <div
       className="mx-auto flex min-h-dvh w-full max-w-[680px] flex-col px-5 pb-6 pt-3"
       // Below lg the concept popup docks as a bottom sheet; keep the question

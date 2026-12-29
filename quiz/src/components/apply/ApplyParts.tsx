@@ -5,6 +5,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
+import { IconTile } from '@/components/ui/IconTile'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
 
@@ -20,7 +21,8 @@ const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 /**
  * One entry of a place's home (Apply, Practice): a heading that is tapped
- * into, with a count, and under it what the reader last touched there.
+ * into, with a count, and under it what the reader last touched there. Its
+ * icon is a tile in the colour of the exam in focus (`useExamFamily` on the page's root).
  */
 export function PlaceCard({
   to,
@@ -45,7 +47,7 @@ export function PlaceCard({
 }) {
   const heading = (
     <>
-      <Icon className="h-[26px] w-[26px] shrink-0" strokeWidth={2} aria-hidden />
+      <IconTile icon={Icon} />
       <span className="flex min-w-0 flex-1 items-center gap-2">
         <h2 className="min-w-0 truncate text-title font-bold">{title}</h2>
         {tag}
@@ -54,9 +56,9 @@ export function PlaceCard({
       <Chevron />
     </>
   )
-  const headingClass = cn('flex w-full items-center gap-3.5 rounded-[22px] p-5 text-left', FOCUS)
+  const headingClass = cn('flex w-full items-center gap-3.5 rounded-[22px] p-4 text-left', FOCUS)
   return (
-    <section className={cn(OUTLINE_CARD, 'transition-colors hover:border-foreground')} data-testid={testId}>
+    <section className={cn(OUTLINE_CARD, 'surface-press')} data-testid={testId}>
       {onOpen ? (
         <button type="button" onClick={onOpen} aria-haspopup="dialog" className={headingClass} data-testid={`${testId}-open`}>
           {heading}
@@ -68,7 +70,7 @@ export function PlaceCard({
       )}
       {/* What the card says below its heading is often read after the card is
           drawn (levels, attempts, a recent quiz): it rises in when it comes. */}
-      {children && <div className="mx-5 border-t border-border py-3.5" data-arrive>{children}</div>}
+      {children && <div className="mx-4 border-t border-border py-3.5" data-arrive>{children}</div>}
     </section>
   )
 }

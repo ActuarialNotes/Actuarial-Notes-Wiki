@@ -81,9 +81,11 @@ export function WikiLayout({ children }: { children: ReactNode }) {
     }
   }, [location.pathname, location.search, location.state, closeOnNavigation])
 
+  // A page that is read (a concept, a resource, a question, a formula sheet) is paper: white, with outlined cards (`.on-paper`, index.css).
+  const paper = /^\/wiki\/(concept|resource|question|formulas)\//.test(location.pathname)
   return (
     <WikiPageContext.Provider value={{ setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setHeaderBack, setIsInDevelopment, setIsBeta, setGround }}>
-      <div className={`min-h-screen flex flex-col ${ground ? 'bg-ground' : ''}`}>
+      <div className={`min-h-screen flex flex-col ${paper ? 'on-paper bg-ground' : ground ? 'bg-ground' : ''}`}>
         <WikiFloatingSearch
           pageRefs={pageRefs}
           pageTitle={pageTitle}

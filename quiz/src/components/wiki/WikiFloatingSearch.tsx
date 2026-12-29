@@ -6,6 +6,7 @@
 // along the exam's material is.
 
 import React from 'react'
+import { useLocation } from 'react-router-dom'
 import { HeaderBack, PlaceHeader } from '@/components/nav/Places'
 import type { Back } from '@/hooks/useBack'
 import { useIsMobile } from '@/hooks/useIsMobile'
@@ -34,6 +35,8 @@ interface WikiFloatingSearchProps {
 
 export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLink, headerBack, isInDevelopment, isBeta }: WikiFloatingSearchProps) {
   const phone = useIsMobile(1023)
+  // Study Guides' home draws the row itself, on its cover (components/nav/PlaceCover.tsx).
+  const cover = useLocation().pathname === '/wiki'
   const banner = pageTitle
     ? <ExamStatusBanner status={isInDevelopment ? 'development' : isBeta ? 'beta' : 'ready'} />
     : null
@@ -43,7 +46,7 @@ export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLi
 
   return (
     <>
-      {phone && <PlaceHeader lead={phoneLead} back={headerBack ? <HeaderBack back={headerBack} restoreScroll /> : undefined} />}
+      {phone && !cover && <PlaceHeader lead={phoneLead} back={headerBack ? <HeaderBack back={headerBack} restoreScroll /> : undefined} />}
       {/* Once the page's title has scrolled away, a scroll up brings back a slim bar naming it. */}
       {phone && pageTitle && <ScrollUpBar title={pageTitle} back={headerBack} />}
       {(strip || (phone && banner)) && (

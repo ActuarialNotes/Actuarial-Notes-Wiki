@@ -52,21 +52,25 @@ paths:
   `--ground` / `--level-*` / `--answer-*` tokens, `components/LevelSquare.tsx` (a concept's level
   as a neutral shaded square, `lib/levelSquare.ts`), `lib/answerState.ts` (green correct, red
   incorrect, amber partial, grey unanswered) with `components/AnswerDot.tsx`,
-  `components/ui/OutlineCard.tsx` (outlined cards and tiles on the one ground),
+  `components/ui/OutlineCard.tsx` (cards and tiles: filled on the ground, outlined on paper),
   `components/ui/Popup.tsx`, and `Button`'s `edge` variant and `main` size.
   `pages/DesignBase.tsx` shows them at `/design/base` on the dev server only.
 
-- **The cover look** (roadmap X20 and D64, style guide §14) is the look of the Workflows starting
-  page, **being tried on Workflows only** (its starting page and a workflow's page, which approved accounts alone see; a workflow's page takes the lighter form through `components/workflow/AreaTile.tsx`, and everything there is behind `colour`, which a tool's page leaves off). Its pieces are built and shown at `/design/base`:
-  `components/ui/Cover.tsx` (`Cover`, `CoverArt`, `CoverStrip`, glass and the white action; the
-  art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
-  `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
-  stays readable), `components/ui/IconTile.tsx` and `components/ui/FilledCard.tsx`. **Don't use
-  them outside Workflows until D64 is answered**, except on Today, which is built in the look
-  with filled cards (`TODAY_COVER_ENABLED`, on; its classes are `components/today/todayLook.ts`; §14.6). A question, its feedback, results,
-  Analytics, a concept's text and a tool's own page never take them. The family colour is never
-  a button's and never a level square's. §14 gives the two strengths (full, and light: colour and
-  icon tiles on outlined cards) and §14.5 the trial.
+- **The cover look is the app's look** (roadmap X20, D64 answered 2026-12-29; style guide §13.1
+  and §14.7). **Every screen is a grey ground with filled cards**, and a screen that is read is
+  **paper**: white, outlined cards, put on with `.on-paper` on its root (a question and its
+  feedback, a concept, a resource, the concept popup, the PDF reader). `OUTLINE_CARD`,
+  `OUTLINE_TILE` and `ListPanel` draw `.surface-card`, which is filled on the ground and an
+  outline on paper, so use them and never ask which screen you are on; the names are from when
+  they were outlines. `bg-ground` inside a card is a grey well. Text is black (white in dark)
+  everywhere. The pieces: `components/ui/Cover.tsx` (the art is `lib/coverArt.ts`),
+  `components/nav/PlaceCover.tsx` (the short cover Practice, Learn's home and Apply open on, on
+  a phone; `useExamFamily()` gives a screen's root the exam in focus's colour),
+  `lib/familyColor.ts` (`FAMILY`, `familyStyle(hue)`), `components/ui/IconTile.tsx` (solid on a
+  place's card, soft on a row) and `components/ui/FilledCard.tsx` with
+  `components/today/todayLook.ts` (Today's, the same surface). Workflows colours by practice
+  area (`components/workflow/AreaTile.tsx`, behind `colour`). **The family colour is never a
+  button's, never a level square's, and never on a screen that shows answers.**
 
 - `docs/redesign-consistency-review.md` — **the redesign's consistency backlog** (2026-11-24):
   where the app still disagrees with the spec's visual rules now that every phase is built.

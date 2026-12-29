@@ -20,7 +20,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { MarksBar } from '@/components/sprint/MarksBar'
 import { PracticeExamPopup } from '@/components/practice/PracticeExamPopup'
-import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
+import { PlaceCover, useExamFamily } from '@/components/nav/PlaceCover'
 import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -175,9 +175,10 @@ function SprintsCard({ examKey }: { examKey: string }) {
 }
 
 function Home() {
-  const { active, activeKey, exams, loading } = useExamInFocus()
+  const { active, exams, loading } = useExamInFocus()
   const { topic } = useQuizExamScreen()
   usePageLabel('Practice')
+  const family = useExamFamily()
 
   // Counted at build time (`filterQuestions` with the exam alone): the bank
   // itself is many megabytes, and this page needs only the number.
@@ -185,11 +186,10 @@ function Home() {
   const exam = topic ? quizExamFor(topic) : undefined
 
   return (
-    <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
+    <div className={cn(GROUND, family.className, 'min-h-full')} style={family.style} data-testid="practice">
       <ScrollUpBar title="Practice" />
-      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 pt-3 lg:pt-8" data-arrive="cascade">
-        <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId="practice-exam" desk className={TOP_ROW_EDGES} />
-        <h1 className="mt-5 text-display font-bold tracking-tight">Practice</h1>
+      <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 lg:pt-8" data-arrive="cascade">
+        <PlaceCover title="Practice" testId="practice-exam" desk />
 
         {!loading && exams.length === 0 ? (
           <div className="mt-6"><AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} /></div>

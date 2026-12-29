@@ -9,7 +9,7 @@
 import { evaluateWorkflow, isDocument, restsOnDefault, runOrder, stepName, stepTool, stillToDo, type Workflow, type WorkflowResolver, type WorkflowStep } from './workflow'
 import { AREAS, TOOLS, type ToolSpec } from './tools'
 import { searchTools } from './toolSearch'
-import { FLOW_MOTIFS, coverMotifFor, type CoverMotif, type CoverShare } from './coverArt'
+import { FLOW_MOTIFS, alongWheel, coverMotifFor, type CoverMotif, type CoverShare } from './coverArt'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
@@ -84,18 +84,19 @@ type Area = ToolSpec['area']
 
 /**
  * How a practice area is drawn on the library: its family's hue (style guide
- * §14.2) and the cover design a tool in it takes (§14.1). A workflow's cover
+ * §14.2; one scheme, from teal round by blue, violet and rose to amber, with no
+ * green in it, so a gradient between any two stays off lime) and the cover design a tool in it takes (§14.1). A workflow's cover
  * is `workflowCover`.
  */
 export const AREA_LOOK: Record<Area, { hue: number; motif: CoverMotif }> = {
-  data: { hue: 140, motif: 'storm' },
-  reserving: { hue: 215, motif: 'cascade' },
-  ratemaking: { hue: 165, motif: 'weave' },
-  distributions: { hue: 275, motif: 'bell' },
-  credibility: { hue: 32, motif: 'weave' },
-  finance: { hue: 345, motif: 'rings' },
-  capital: { hue: 195, motif: 'rings' },
-  general: { hue: 240, motif: 'squeeze' },
+  data: { hue: 208, motif: 'storm' },
+  reserving: { hue: 230, motif: 'cascade' },
+  ratemaking: { hue: 184, motif: 'weave' },
+  distributions: { hue: 280, motif: 'bell' },
+  credibility: { hue: 28, motif: 'weave' },
+  finance: { hue: 342, motif: 'rings' },
+  capital: { hue: 310, motif: 'rings' },
+  general: { hue: 254, motif: 'squeeze' },
 }
 
 /**
@@ -144,10 +145,10 @@ export function workflowCover(wf: Workflow): { seed: string; motif: CoverMotif; 
   }
 }
 
-/** The library's own cover: every practice area's colour, round the wheel. */
+/** The library's own cover: every practice area's colour, from teal round to amber. */
 export const LIBRARY_COLOURS: readonly CoverShare[] = Object.values(AREA_LOOK)
   .map(look => ({ hue: look.hue, weight: 1 }))
-  .sort((a, b) => a.hue - b.hue)
+  .sort((a, b) => alongWheel(a.hue) - alongWheel(b.hue))
 
 /**
  * How far along a workflow is, for its card: its steps, and how many of them

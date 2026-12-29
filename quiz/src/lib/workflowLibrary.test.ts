@@ -97,7 +97,9 @@ describe('the library as a place to browse', () => {
     expect(FLOW_MOTIFS).toContain(cover.motif)
     expect(cover.seed).toBe(review.title)
     expect(workflowCover({ ...review, steps: [] }).colours).toEqual([{ hue: AREA_LOOK.general.hue, weight: 1 }])
-    expect(LIBRARY_COLOURS.map(c => c.hue)).toEqual(Object.values(AREA_LOOK).map(l => l.hue).sort((a, b) => a - b))
+    expect(LIBRARY_COLOURS.map(c => c.hue)).toEqual([184, 208, 230, 254, 280, 310, 342, 28])
+    // No practice area is green, so no cover and no gradient between two of them is.
+    for (const look of Object.values(AREA_LOOK)) expect(look.hue > 60 && look.hue < 184).toBe(false)
   })
 
   it('draws a step in its tool’s area, a file or a document in Data Sources, and the rest in General', () => {

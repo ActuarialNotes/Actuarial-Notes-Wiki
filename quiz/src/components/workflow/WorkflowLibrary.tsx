@@ -240,7 +240,7 @@ export function WorkflowLibrary() {
       {tool && (
         <Popup onClose={() => setTool(null)} labelledBy="workflow-browse-tool" className="overflow-hidden p-0">
           <div className={cn(FAMILY, 'relative isolate overflow-hidden bg-black p-5 text-white')} style={hueOf(tool.area)}>
-            <CoverArt seed={tool.name} motif={AREA_LOOK[tool.area].motif} hue={AREA_LOOK[tool.area].hue} className="-z-20" />
+            <CoverArt seed={tool.name} motif={AREA_LOOK[tool.area].motif} hue={[{ hue: AREA_LOOK[tool.area].hue, weight: 1 }]} className="-z-20" />
             <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
             <div className="flex items-start justify-between">
               <span className={cn(COVER_GLASS, 'flex h-11 w-11 items-center justify-center rounded-[14px]')}>

@@ -562,8 +562,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      screen a reader sees has changed.
   2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
      cover, cover art on its cards and a colour and design for each practice area (`AREA_LOOK`),
-     on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. Open: the areas'
-     hues are the mock's and have not been checked against the exams' hues. **A workflow's page**
+     on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. The areas' hues
+     were revised the same day into one scheme with no green in it (style guide §14.1); they have
+     not been checked against the exams' hues. **A workflow's page**
      took the look the same day (the maintainer's request): its art as the top bar, an icon tile in
      its area's colour on every step and in Add a step, and the boxes a reader types in shaded with
      the step's area. A tool's own page is unchanged. **A workflow's cover is coloured by its
@@ -1940,7 +1941,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 - **2026-12-29, a workflow's cover coloured by its steps (X20, step 2).** Ten more cover designs
   (`FLOW_MOTIFS`), and a cover in several colours: a workflow's is its steps' practice areas, by
-  their share. Style guide §14.1.
+  their share, as smooth gradients. The practice areas' hues revised into one scheme, every
+  cover drawn about as bright as the blue, and each new design one figure on black. Style guide §14.1.
 - **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
   controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
   Style guide §14.6.

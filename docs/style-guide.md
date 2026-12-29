@@ -1638,8 +1638,8 @@ A cover is black in both themes, so what sits on it is white.
 
 | Part | Piece | Rule |
 |---|---|---|
-| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and colours give the same picture on every device. It shows no data, and a screen reader skips it |
-| Art in several colours | `CoverArt` given shares (`CoverShare[]`) | The 22 bands are split between several families by weight, in the order given (`coverBands`: every colour gets at least two). A family's own hue is at the middle of its run, and the bands between shade smoothly from one family's hue to the next, the short way round the wheel (`coverHues`). No two colours meet at a hard edge. A workflow's cover and the library's |
+| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Every hue is drawn about as bright as the blue (`evenLight`: a green or an amber band is darkened toward the luminance a blue band has there), so covers of different colours sit together. Drawn from a name: the same name, design and colours give the same picture on every device. It shows no data, and a screen reader skips it |
+| Art in several colours | `CoverArt` given shares (`CoverShare[]`) | The 22 bands are split between several families by weight, in the order given (`coverBands`: every colour gets at least two). A family's own hue is at the middle of its run, and the bands between shade smoothly from one family's hue to the next (`coverHues`). The gradient goes round by blue and red and never across the greens, so none passes through lime. No two colours meet at a hard edge. One share alone is held within 16° of its hue. A workflow's cover and the library's |
 | Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
 | Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
 | Short | `<Cover size="short">` | As tall as what is on it. Today's (§14.6) |
@@ -1655,17 +1655,25 @@ one family share a hue and are told apart by their design, so colour goes on mea
 
 **Ten more, drawn for workflows** (`FLOW_MOTIFS`, 2026-12-29): `bend`, `chevron`, `vortex`,
 `eclipse`, `aurora`, `coil`, `meander`, `infinity`, `stone` and `planet`. They are things moving,
-turning and joining, and several are one figure on black where the first ten fill the picture.
+turning and joining, and each is one figure with black round it, where most of the first ten
+fill the picture.
 
 **A workflow's cover is coloured by what is in it** (`workflowCover` in `lib/workflowLibrary.ts`).
 Each step has a practice area (`stepArea`) and wears that area's icon tile. The cover takes the
 same hues: each area gets as much of the picture as it has of the steps, in the order the areas
 first run, one colour shading into the next. So a workflow that reads a table and runs three
-reserving calculations is about a quarter green and three quarters blue, and its cover changes when a step is added or taken out. Its design
+reserving calculations is about a quarter sky blue and three quarters deep blue, and its cover changes when a step is added or taken out. Its design
 is one of `FLOW_MOTIFS`, picked by its title. The card in the library, the template's tile and
 the top bar of the workflow's page all draw the one `workflowCover`. The library's own cover is
 every area's colour (`LIBRARY_COLOURS`). A tool is in one area, so its cover is one hue and its
 area's design (`AREA_LOOK`).
+
+**The practice areas are one scheme** (`AREA_LOOK`, revised 2026-12-29): eight hues on one run of
+the wheel, from teal (Ratemaking, 184) by sky blue (Data Sources, 208), blue (Reserving, 230),
+indigo (General, 254), violet (Loss distributions, 280), magenta (Risk and capital, 310) and rose
+(Financial mathematics, 342) to amber (Credibility, 28). None is green, so no workflow's cover
+and no gradient between two areas is green or lime. An area added later takes a hue on the same
+run.
 
 A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
 point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square. Add it after

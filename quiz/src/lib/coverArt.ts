@@ -11,6 +11,8 @@
 // `COVER_ART_SIZE`. Band `j` is the area between edge `j / BANDS` and edge
 // `(j + 1) / BANDS`. An edge that ends where it began is drawn as a closed ring.
 
+import { luminance } from './familyColor'
+
 export const COVER_ART_SIZE = 1400
 const BANDS = 22
 const STEPS = 36
@@ -151,15 +153,16 @@ const MOTIFS = {
     }
   },
   // The ten drawn for workflows (2026-12-29): things moving, turning and joining.
+  // Each is one figure with the dark round it.
 
   /** Lanes that run in from one side and turn down together, like a pipe's elbow. */
   bend(r) {
     const [a, b, c] = [r(), r(), r()]
     const left = c < 0.5
-    const cx = 500 + 160 * a
-    const cy = 800 + 80 * b
+    const cx = 560 + 140 * a
+    const cy = 820 + 60 * b
     return (t, s) => {
-      const radius = 80 + 660 * (1 - t)
+      const radius = 150 + 430 * (1 - t)
       let x: number
       let y: number
       if (s < 0.36) {
@@ -176,31 +179,27 @@ const MOTIFS = {
       return [left ? x : SIZE - x, y]
     }
   },
-  /** Arrowheads one inside another, pointing the way the work goes. */
+  /** One arrowhead in stripes, pointing the way the work goes. */
   chevron(r) {
     const [a, b, c] = [r(), r(), r()]
-    const tip = 0.5 + 0.18 * (a - 0.5)
-    const depth = 520 + 220 * b
+    const tip = 0.5 + 0.12 * (a - 0.5)
+    const depth = 380 + 120 * b
+    const left = 150 + 120 * c
     return (t, s) => {
       const away = Math.abs(s - tip)
-      return [
-        -860 + 2560 * t + depth * (1 - 2 * away) + 26 * Math.sin(TAU * (1.5 * s + c + t)),
-        across(s),
-      ]
+      return [left + 640 * t + depth * (1 - 2 * away), 250 + 900 * s]
     }
   },
-  /** Triangles turning as they grow: looking down a twisted shaft. */
+  /** Triangles turning as they grow, hung in the dark. */
   vortex(r) {
     const [a, b, c] = [r(), r(), r()]
     const cx = 700 + 200 * (a - 0.5)
     const cy = 700 + 130 * (b - 0.5)
     const way = c < 0.5 ? 1 : -1
-    const side = TAU / 3
     return (t, s) => {
       const angle = TAU * s
-      const turned = angle - way * 2.1 * t - TAU * a
-      const off = ((((turned % side) + side) % side) - side / 2)
-      const radius = (22 + 1080 * t ** 1.25) / Math.max(0.5, Math.cos(off)) ** 0.9
+      const turned = angle - way * 1.7 * t - TAU * a
+      const radius = (18 + 400 * t ** 1.15) * (1 + 0.2 * Math.cos(3 * turned))
       return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
     }
   },
@@ -208,11 +207,11 @@ const MOTIFS = {
   eclipse(r) {
     const [a, b] = [r(), r()]
     const lean = TAU * a
-    const px = 700 + 430 * Math.cos(lean)
-    const py = 700 + 330 * Math.sin(lean)
-    const hold = 0.86 + 0.1 * b
+    const px = 700 + 330 * Math.cos(lean)
+    const py = 700 + 300 * Math.sin(lean)
+    const hold = 0.8 + 0.12 * b
     return (t, s) => {
-      const radius = 46 + 1650 * t ** 1.35
+      const radius = 30 + 420 * t ** 1.2
       const angle = TAU * s
       return [
         px - hold * radius * Math.cos(lean) + radius * Math.cos(angle),
@@ -220,13 +219,14 @@ const MOTIFS = {
       ]
     }
   },
-  /** Curtains hanging in folds, swaying more toward the foot. */
+  /** A curtain hanging in folds, its hem uneven, with the dark to either side. */
   aurora(r) {
     const [a, b, c] = [r(), r(), r()]
     return (t, s) => {
       const fold = t + 0.6 * Math.sin(TAU * (3 * t + c)) / (TAU * 3)
-      const sway = 150 * Math.sin(TAU * (0.7 * s + a + 0.6 * t)) + 70 * Math.sin(TAU * (1.6 * s + b - 0.9 * t))
-      return [-260 + 1920 * fold + sway * (0.3 + 0.7 * s), across(s)]
+      const sway = 110 * Math.sin(TAU * (0.7 * s + a + 0.6 * t)) + 50 * Math.sin(TAU * (1.6 * s + b - 0.9 * t))
+      const hem = 1000 + 170 * Math.sin(TAU * (0.8 * t + b))
+      return [300 + 800 * fold + sway * (0.25 + 0.75 * s), -60 + s * (hem + 60)]
     }
   },
   /** One ribbon wound round itself, like a roll of tape seen end on. */
@@ -238,7 +238,7 @@ const MOTIFS = {
     return (t, s) => {
       const turn = 2.35 * s
       const angle = way * TAU * (turn + a)
-      const radius = 70 + 330 * turn + (t - 0.5) * 235
+      const radius = 70 + 300 * turn + (t - 0.5) * 150
       return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
     }
   },
@@ -251,7 +251,7 @@ const MOTIFS = {
       const [x1, y1] = spine(s + 0.001)
       const [x0, y0] = spine(s - 0.001)
       const length = Math.hypot(x1 - x0, y1 - y0)
-      const out = (t - 0.5) * (400 + 60 * Math.sin(TAU * (1.3 * s + b)))
+      const out = (t - 0.5) * (250 + 40 * Math.sin(TAU * (1.3 * s + b)))
       return [x - ((y1 - y0) / length) * out, y + ((x1 - x0) / length) * out]
     }
   },
@@ -271,7 +271,7 @@ const MOTIFS = {
       const [x1, y1] = spine(s + 0.001)
       const [x0, y0] = spine(s - 0.001)
       const length = Math.hypot(x1 - x0, y1 - y0)
-      const out = (t - 0.5) * 250
+      const out = (t - 0.5) * 190
       return [x - ((y1 - y0) / length) * out, y + ((x1 - x0) / length) * out]
     }
   },
@@ -280,11 +280,11 @@ const MOTIFS = {
     const [a, b, c] = [r(), r(), r()]
     const cx = 480 + 440 * a
     const cy = 700 + 150 * (b - 0.5)
-    const size = 230 + 70 * b
+    const size = 190 + 60 * b
     return (t, s) => {
       const x = across(s)
       // Never on the axis itself, so every lane passes over the stone or under it.
-      const far = (t - 0.489) * 1560
+      const far = (t - 0.489) * 520
       const lift = size * Math.exp(-0.8 * ((x - cx) / size) ** 2)
       return [x, cy + Math.sign(far) * Math.hypot(far, lift) + 50 * Math.sin(TAU * (0.45 * s + c))]
     }
@@ -296,7 +296,7 @@ const MOTIFS = {
     const cy = 700 + 60 * (b - 0.5)
     const tip = 0.2 + 0.16 * b
     const roll = 0.8 * (c - 0.5)
-    const globe = 610
+    const globe = 470
     return (t, s) => {
       const lat = (t - 0.5) * Math.PI
       const lon = Math.PI * s
@@ -398,14 +398,25 @@ export function coverBands(shares: readonly CoverShare[], bands = BANDS): { hue:
   return out
 }
 
-/** How far a band's hue runs to either side of its family's, alone on a cover and at the two ends of several. */
+/**
+ * How far a band's hue runs to either side of its family's: a hue alone on a
+ * cover, one share alone (a workflow in one practice area, kept closer so a
+ * teal stays off green), and the two ends of several.
+ */
 const SPREAD_ALONE = 26
+const SPREAD_ONE_SHARE = 16
 const SPREAD_SHARED = 9
+
+/** Where the wheel is cut for a gradient: in the greens, so none passes through lime on its way. */
+const CUT = 110
+/** A hue as a place on the wheel laid out flat from the cut: teal, blue, violet, red, amber. */
+export const alongWheel = (hue: number) => (wheel(hue) < CUT ? wheel(hue) + 360 : wheel(hue))
 
 /**
  * Each band's hue on a cover in several colours: a family's own hue at the
- * middle of its run, shading smoothly into the next family's the short way
- * round the wheel, so no two bands meet at a hard edge.
+ * middle of its run, shading smoothly into the next family's, so no two bands
+ * meet at a hard edge. The gradient goes round by blue and red, never across
+ * the greens (`CUT`).
  */
 export function coverHues(shares: readonly CoverShare[], turn: 1 | -1 = 1, bands = BANDS): number[] {
   const runs = coverBands(shares, bands)
@@ -425,9 +436,29 @@ export function coverHues(shares: readonly CoverShare[], turn: 1 | -1 = 1, bands
     const i = stops.findIndex(stop => stop.middle > at)
     const from = stops[i - 1]
     const to = stops[i]
-    const short = ((to.hue - from.hue + 540) % 360) - 180
-    return wheel(from.hue + short * smooth((at - from.middle) / (to.middle - from.middle)))
+    const start = alongWheel(from.hue)
+    return wheel(start + (alongWheel(to.hue) - start) * smooth((at - from.middle) / (to.middle - from.middle)))
   })
+}
+
+/**
+ * Every cover is as bright as a blue one. At one lightness a green or an amber
+ * is far brighter than a blue, so a band's lightness is moved most of the way
+ * to the one that gives its hue the luminance a blue band would have there.
+ */
+const REFERENCE_HUE = 221
+const EVEN = 0.65
+
+function evenLight(hue: number, sat: number, light: number): number {
+  const target = luminance(REFERENCE_HUE, sat, light)
+  let lo = 4
+  let hi = 96
+  for (let i = 0; i < 14; i++) {
+    const middle = (lo + hi) / 2
+    if (luminance(hue, sat, middle) < target) lo = middle
+    else hi = middle
+  }
+  return light + EVEN * ((lo + hi) / 2 - light)
 }
 
 const cache = new Map<string, CoverArtwork>()
@@ -435,14 +466,15 @@ const cache = new Map<string, CoverArtwork>()
 /**
  * The cover for a name. `colour` is the family's hue (an exam's from
  * `examColors.ts`, a practice area's on Apply), and the bands run 26° to either
- * side of it. Or it is the shares of several families (a workflow's steps): the
+ * side of it (16° for one share alone). Or it is the shares of several families (a workflow's steps): the
  * bands are split between them in the order given, each family's own hue at the
  * middle of its run and a smooth gradient from one to the next (`coverHues`).
  */
 export function coverArt(seed: string, motif: CoverMotif, colour: CoverColour): CoverArtwork {
   const runs = typeof colour === 'number' ? [] : coverBands(colour)
   const alone = typeof colour === 'number' ? colour : runs.length < 2 ? runs[0]?.hue ?? 0 : null
-  const key = `${motif}:${alone ?? runs.map(run => `${run.hue}x${run.bands}`).join(',')}:${seed}`
+  const spread = typeof colour === 'number' ? SPREAD_ALONE : SPREAD_ONE_SHARE
+  const key = `${motif}:${alone === null ? runs.map(run => `${run.hue}x${run.bands}`).join(',') : `${alone}~${spread}`}:${seed}`
   const cached = cache.get(key)
   if (cached) return cached
 
@@ -455,9 +487,9 @@ export function coverArt(seed: string, motif: CoverMotif, colour: CoverColour): 
   let lines = ''
   for (let j = 0; j < BANDS; j++) {
     const t = j / (BANDS - 1)
-    const h = alone === null ? hues[j] : wheel(alone + SPREAD_ALONE * turn * (2 * t - 1))
-    const light = 40 + 24 * Math.sin(Math.PI * t) + 5 * Math.sin(TAU * (1.5 * t + wave))
+    const h = alone === null ? hues[j] : wheel(alone + spread * turn * (2 * t - 1))
     const sat = 90 - 8 * Math.sin(Math.PI * t)
+    const light = evenLight(h, sat, 40 + 24 * Math.sin(Math.PI * t) + 5 * Math.sin(TAU * (1.5 * t + wave)))
     const lead = edge(surface, j / BANDS)
     bands.push({
       fill: `hsl(${n1(h)} ${n1(sat)}% ${n1(light)}%)`,

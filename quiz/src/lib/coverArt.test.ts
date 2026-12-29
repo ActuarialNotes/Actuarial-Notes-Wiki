@@ -67,6 +67,14 @@ describe('cover art', () => {
     }
   })
 
+  it('makes every hue about as bright as the blue: a green or an amber is darkened, the blue left alone', () => {
+    const lightOf = (fill: string) => Number(fill.match(/ ([\d.]+)%\)$/)![1])
+    const middle = (hue: number) => lightOf(coverArt('Tools', 'weave', hue).bands[11].fill)
+    expect(middle(140)).toBeLessThan(middle(221) - 10)
+    expect(middle(40)).toBeLessThan(middle(221) - 10)
+    expect(middle(270)).toBeGreaterThan(middle(140))
+  })
+
   it('picks a motif for a name, the same one each time, from the first ten or from a list given', () => {
     expect(coverMotifFor('Exam P')).toBe(coverMotifFor('Exam P'))
     const picked = new Set(Array.from({ length: 400 }, (_, i) => coverMotifFor(`name ${i}`)))
@@ -93,23 +101,26 @@ describe('cover art', () => {
     })
 
     it('shades smoothly from one colour to the next, each its own at the middle of its run', () => {
-      const hues = coverHues([{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
+      const hues = coverHues([{ hue: 174, weight: 1 }, { hue: 246, weight: 1 }])
       expect(hues).toHaveLength(22)
-      expect(away(hues[5], 140)).toBeLessThan(2)
-      expect(away(hues[16], 215)).toBeLessThan(2)
+      expect(away(hues[5], 174)).toBeLessThan(2)
+      expect(away(hues[16], 246)).toBeLessThan(2)
       for (let j = 1; j < 22; j++) {
         expect(hues[j]).toBeGreaterThanOrEqual(hues[j - 1])
         expect(hues[j] - hues[j - 1]).toBeLessThan(12)
       }
-      expect(away(hues[0], 140)).toBeLessThanOrEqual(9)
-      expect(away(hues[21], 215)).toBeLessThanOrEqual(9)
-      const art = coverArt('Rate review', 'bend', [{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
-      expect(away(hueOf(art.bands[5].fill), 140)).toBeLessThan(2)
+      expect(away(hues[0], 174)).toBeLessThanOrEqual(9)
+      expect(away(hues[21], 246)).toBeLessThanOrEqual(9)
+      const art = coverArt('Rate review', 'bend', [{ hue: 174, weight: 1 }, { hue: 246, weight: 1 }])
+      expect(away(hueOf(art.bands[5].fill), 174)).toBeLessThan(2)
     })
 
-    it('goes the short way round the wheel', () => {
-      const hues = coverHues([{ hue: 345, weight: 1 }, { hue: 32, weight: 1 }])
-      for (const h of hues) expect(h > 330 || h < 45).toBe(true)
+    it('goes round by blue and red, never across the greens', () => {
+      // Teal to amber is shorter through lime. It goes the long way.
+      for (const pair of [[174, 28], [28, 174], [196, 28], [342, 28], [28, 221]]) {
+        const hues = coverHues(pair.map(hue => ({ hue, weight: 1 })))
+        for (const h of hues.slice(1, -1)) expect(h > 60 && h < 165).toBe(false)
+      }
     })
 
     it('draws the same shape as one colour does, and one share as its hue alone', () => {
@@ -117,8 +128,11 @@ describe('cover art', () => {
       const two = coverArt('Rate review', 'coil', [{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
       expect(two.lines).toBe(one.lines)
       expect(two.bands.map(b => b.fill)).not.toEqual(one.bands.map(b => b.fill))
-      expect(coverArt('Rate review', 'coil', [{ hue: 215, weight: 5 }])).toEqual(one)
-      expect(coverArt('Rate review', 'coil', [])).toEqual(coverArt('Rate review', 'coil', 0))
+      // One share alone is its hue, held 16 degrees to either side where a hue alone runs 26.
+      const lone = coverArt('Rate review', 'coil', [{ hue: 215, weight: 5 }])
+      expect(lone.lines).toBe(one.lines)
+      for (const band of lone.bands) expect(away(hueOf(band.fill), 215)).toBeLessThanOrEqual(16.05)
+      expect(coverArt('Rate review', 'coil', [])).toEqual(coverArt('Rate review', 'coil', [{ hue: 0, weight: 1 }]))
     })
   })
 })

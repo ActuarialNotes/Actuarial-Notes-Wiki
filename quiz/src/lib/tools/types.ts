@@ -232,6 +232,12 @@ export interface ToolSpec {
    * so the grid is the input and the output at once (§6.3).
    */
   grid?: string
+  /**
+   * For a tool that works a row out of a triangle: the triangle field the
+   * result table's footer is drawn under, its first figure under the first age
+   * (Age-to-Age Factors' averages, each under the age it develops from).
+   */
+  foot?: string
   method: {
     /** Vault concept page names (Concepts/<name>.md). */
     concepts: string[]

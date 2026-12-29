@@ -40,9 +40,13 @@ function same(runs: Map<string, StepRun>, old: Record<string, OldRun>, at = '') 
       // A field a tool has gained since (Insurer Return's page) runs on its default: the old run never held it.
       const then = was.input ? Object.fromEntries(Object.entries(run.input ?? {}).filter(([k]) => k in was.input!)) : run.input
       expect(then, `${at}${id}`).toEqual(was.input)
-      // Age-to-Age Factors answered with its first interval's average then, and with every interval's now (`series`).
-      const tiles = run.result?.series ? run.result.tiles.slice(0, 1) : run.result?.tiles
-      expect(tiles?.map(t => [t.symbol, t.value]) ?? null, `${at}${id}`).toEqual(was.tiles)
+      const tiles = run.result?.tiles.map(t => [t.symbol, t.value]) ?? null
+      // A tool that answers with a series now (every factor, not the first of them) still gives each
+      // term the old run led with. What it showed beside them (a tail, the current level) isn't a term.
+      if (run.result?.series) {
+        const terms = new Set(run.result.tiles.map(t => t.symbol))
+        for (const old of (was.tiles ?? []).filter(([symbol]) => terms.has(symbol) || symbol === 'f')) expect(tiles, `${at}${id}`).toContainEqual(old)
+      } else expect(tiles, `${at}${id}`).toEqual(was.tiles)
     }
   }
 }

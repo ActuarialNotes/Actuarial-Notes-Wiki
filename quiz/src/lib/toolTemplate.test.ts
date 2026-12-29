@@ -250,8 +250,8 @@ describe('answerLine', () => {
     expect(answerLine({ tool: 'x', series: 'Average factors', tiles: [tile('12–24', 1.5152), tile('24–36', 1.09375), tile('36–48', 1.03)] }))
       .toEqual({ label: 'Average factors', text: '1.52 · 1.09 · 1.03' })
   })
-  it('counts the terms a line has no room for', () => {
+  it('gives a long series’ first two terms and its last', () => {
     const tiles = Array.from({ length: 9 }, (_, k) => tile(`${k}`, 1 + k / 10))
-    expect(answerLine({ tool: 'x', series: 'Average factors', tiles })!.text).toBe('1 · 1.10 · 1.20 and 6 more')
+    expect(answerLine({ tool: 'x', series: 'Average factors', tiles })!.text).toBe('1 · 1.10 … 1.80')
   })
 })

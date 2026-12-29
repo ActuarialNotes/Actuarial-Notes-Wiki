@@ -22,7 +22,7 @@ export function tilesInOrder<T extends { symbol: string }>(toolId: string, tiles
   return k <= 0 ? [...tiles] : [tiles[k], ...tiles.slice(0, k), ...tiles.slice(k + 1)]
 }
 
-const SERIES_ON_A_LINE = 4
+const SERIES_ON_A_LINE = 3
 
 /**
  * A run's answer as one line: its lead figure under its own label, or, where
@@ -32,10 +32,10 @@ export function answerLine(result: { tool: string; series?: string; tiles: reado
   const tiles = tilesInOrder(result.tool, result.tiles)
   if (!tiles.length) return undefined
   if (result.series) {
-    // A line holds four terms; a longer series gives its first three and counts the rest.
-    const said = tiles.length > SERIES_ON_A_LINE ? tiles.slice(0, SERIES_ON_A_LINE - 1) : tiles
-    const text = said.map(t => shownValue(t.value, t.unit)).join(' · ')
-    return { label: result.series, text: said.length < tiles.length ? `${text} and ${tiles.length - said.length} more` : text }
+    // A line holds three terms; a longer series gives its first two, then its last.
+    const said = (ts: typeof tiles) => ts.map(t => shownValue(t.value, t.unit)).join(' · ')
+    const text = tiles.length > SERIES_ON_A_LINE ? `${said(tiles.slice(0, 2))} … ${said(tiles.slice(-1))}` : said(tiles)
+    return { label: result.series, text }
   }
   return { label: tiles[0].label, text: shownValue(tiles[0].value, tiles[0].unit) }
 }

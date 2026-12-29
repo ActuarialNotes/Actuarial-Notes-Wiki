@@ -98,6 +98,7 @@ export const ageToAgeFactors: ToolSpec = {
   ],
   notation: () => 'fⱼ = Cᵢ,ⱼ₊₁ / Cᵢ,ⱼ',
   view: 'table',
+  foot: 'triangle',
   compute: input => {
     const tri = input.triangle as Triangle
     const method = String(input.average)

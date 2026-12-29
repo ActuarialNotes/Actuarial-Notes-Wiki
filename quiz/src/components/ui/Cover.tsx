@@ -18,11 +18,13 @@ export interface CoverArtProps {
   motif?: CoverMotif
   /** `top` pins the picture to the cover's top edge, so covers of different heights show the same picture, and a taller one more of it. */
   anchor?: 'centre' | 'top'
+  /** The bands arrive one after another, once, as the art is first drawn (`.cover-draw`, index.css). */
+  drawIn?: boolean
   className?: string
 }
 
 /** The art alone, filling its nearest positioned ancestor. */
-export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor = 'centre', className }: CoverArtProps) {
+export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor = 'centre', drawIn = false, className }: CoverArtProps) {
   const art = coverArt(seed, motif ?? coverMotifFor(seed), hue)
   return (
     <svg
@@ -34,10 +36,13 @@ export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor 
         'pointer-events-none absolute',
         // Pinned: a square a little wider than the cover, hung a third above its top edge, so a cover of any height shows the same picture and a taller one shows more of it.
         anchor === 'top' ? 'left-1/2 top-0 aspect-square w-[130%] -translate-x-1/2 -translate-y-[34%]' : 'inset-0 h-full w-full',
+        drawIn && 'cover-draw',
         className,
       )}
     >
-      {art.bands.map((band, i) => <path key={i} fill={band.fill} d={band.d} />)}
+      {art.bands.map((band, i) => (
+        <path key={i} fill={band.fill} d={band.d} style={drawIn ? { animationDelay: `${i * 18}ms` } : undefined} />
+      ))}
       <path d={art.lines} fill="none" stroke="#fff" strokeOpacity={0.28} strokeWidth={1.4} />
     </svg>
   )
@@ -50,7 +55,7 @@ export const COVER_GLASS = 'cover-glass'
 export const COVER_ACTION =
   'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-white px-[18px] text-[17px] font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
-export interface CoverProps extends Omit<CoverArtProps, 'anchor'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+export interface CoverProps extends Omit<CoverArtProps, 'anchor' | 'drawIn'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
   /** `tall` opens a place and holds its title. `short` is as tall as what is on it. */
   size?: 'tall' | 'short'
 }

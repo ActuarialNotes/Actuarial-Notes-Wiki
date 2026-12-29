@@ -798,7 +798,7 @@ export default function App({ initialSession }: { initialSession: Session | null
             <PdfReaderHost />
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
-            <ExamSwitcherHost />
+            <ErrorBoundary fallback={null}><ExamSwitcherHost /></ErrorBoundary>
             {/* The credit checker (roadmap L36), opened from wherever credit comes up. */}
             <ErrorBoundary fallback={null}><CreditCheckerHost /></ErrorBoundary>
             {/* Completed: what the reader has passed or holds by credit. */}

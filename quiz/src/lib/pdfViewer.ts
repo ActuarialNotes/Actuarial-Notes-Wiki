@@ -10,8 +10,8 @@ const PAGE_MARGIN_PX = 16
 /**
  * Zoom is a multiple of fit-to-width, so 1 always means "the page drawn across
  * the panel" and the range runs up from there to 4×. It is continuous rather
- * than a ladder of stops because the control is the same slider the image
- * gallery and math focus mode use — the reader drags to the size the small
+ * than a ladder of stops because the control is a gesture, as in the image
+ * gallery — the reader pinches to the size the small
  * print on *this* scan needs, which is rarely one of seven preset stops.
  */
 export const WIDTH_ZOOM = 1

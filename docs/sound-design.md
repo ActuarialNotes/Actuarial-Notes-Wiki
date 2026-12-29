@@ -398,7 +398,8 @@ sounds like stepping through a reading.
   sixty times a second, so `zoomCue` in `lib/soundInteractions.ts` cuts the
   range into half-octave steps (1×, 1.41×, 2×, 2.83×, 4×, counted from the
   page's fit in the PDF reader) and only crossing one is heard: a slow pinch is
-  a ratchet. A key press (`+`, `−`, `0`) is a step and always sounds.
+  a ratchet. A key press (`+`, `−`, `0`) is a step and always sounds; math focus has only the
+  keys, with no zoom control on screen.
 
 ## Windows, menus and folds
 

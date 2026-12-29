@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils'
 /** The page of a screen in the cover look: a step off white in light, black in dark. */
 export const SHELF_GROUND = 'bg-background text-foreground'
 
-/** A card: filled, 20px corners drawn smooth where the browser can, no outline. */
-export const FILLED_CARD = 'corner-card overflow-hidden rounded-[20px] bg-card text-card-foreground shadow-[var(--shadow-card)]'
+/** A card: filled, 22px corners (the same as `OUTLINE_CARD`) drawn smooth where the browser can, no outline. */
+export const FILLED_CARD = 'corner-card overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[var(--shadow-card)]'
 
 /** What a card that is a link or a button adds: it gives a little under a press, and the focus ring is the app's. */
 export const FILLED_CARD_PRESSABLE =

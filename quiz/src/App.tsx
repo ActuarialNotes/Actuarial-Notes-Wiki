@@ -344,9 +344,9 @@ function NotFound() {
   usePageHead(NOT_FOUND_HEAD)
   return (
     <div className="container max-w-md mx-auto px-4 py-16 text-center space-y-4">
-      <h1 className="text-4xl font-bold">404</h1>
-      <p className="text-muted-foreground">Page not found</p>
-      <Link to="/" className="text-primary hover:underline text-sm">
+      <h1 className="text-hero font-bold leading-none">404</h1>
+      <p className="text-body">Page not found</p>
+      <Link to="/" className="inline-flex h-11 items-center rounded-full border-[1.5px] border-foreground px-5 text-subhead font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         ← Back to Home
       </Link>
     </div>

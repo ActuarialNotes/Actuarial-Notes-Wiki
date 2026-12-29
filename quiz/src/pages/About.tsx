@@ -15,7 +15,7 @@ import { ABOUT_SECTIONS, LEVELS_ANCHOR, aboutPath, aboutSection, nextAboutSectio
 import { DECAY_DAYS_LEVEL3 } from '@/lib/mastery'
 import { VAULT_REPO_URL } from '@/lib/github'
 import { SETTINGS_PATH, YOU_PATH } from '@/lib/you'
-import { Row, YouScreen } from '@/components/you/rows'
+import { Row, RowGroup, YouScreen } from '@/components/you/rows'
 import factCheckCoverage from 'virtual:fact-check-coverage'
 import { checkedPercent, coverageTotal } from '@/lib/factCheckCoverage'
 import { AboutVisual, HowItWorksIcon, type HowItWorksPart } from '@/components/about/AboutVisuals'
@@ -170,7 +170,7 @@ function FactCheckTable() {
   const num = 'px-2 py-2.5 text-right align-top tabular-nums'
   const head = 'px-2 py-2 text-right align-bottom font-semibold'
   return (
-    <div className="rounded-xl border border-border" data-testid="fact-check-coverage">
+    <div className="surface-card corner-tile overflow-hidden rounded-[18px]" data-testid="fact-check-coverage">
       <table className="w-full text-[14px]">
         <caption className="sr-only">How much of the wiki has been fact checked</caption>
         <thead>
@@ -284,10 +284,12 @@ function AboutIndex() {
   return (
     <YouScreen title="About" way="back" to={YOU_PATH} label="You" testId="about">
       <div className="flex flex-col gap-6 px-5 pb-12 pt-3">
-        <nav aria-label="About" className="flex flex-col divide-y divide-border">
-          {ABOUT_SECTIONS.map(s => (
-            <Row key={s.id} label={s.title} to={aboutPath(s.id)} testId={`about-${s.id}`} />
-          ))}
+        <nav aria-label="About">
+          <RowGroup>
+            {ABOUT_SECTIONS.map(s => (
+              <Row key={s.id} label={s.title} to={aboutPath(s.id)} testId={`about-${s.id}`} />
+            ))}
+          </RowGroup>
         </nav>
       </div>
     </YouScreen>
@@ -311,9 +313,9 @@ function AboutPage({ id, title }: { id: AboutSectionId; title: string }) {
           <Body />
         </div>
         {next && (
-          <div className="border-t border-border">
+          <RowGroup label="Next">
             <Row label={next.title} to={aboutPath(next.id)} testId="about-next" />
-          </div>
+          </RowGroup>
         )}
       </div>
     </YouScreen>

@@ -587,9 +587,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      popup) is **paper**: white with outlined cards (`.on-paper`). Practice, Learn's home and Apply
      open on a short cover in the exam's colour on a phone (`PlaceCover`), their cards and You's
      rows wear icon tiles, and You's rows are grouped cards. Three tokens were darkened to keep
-     their contrast on the grey. Open: covers for Tools, Data Sources and the Store; icons on
-     Settings' rows; folding `FilledCard` and `todayLook.ts` into the one surface; a look at every
-     popup and the less-visited screens (Community, Classes, Team projects) in the app.
+     their contrast on the grey. **A first pass over the less-visited screens, 2026-12-29:**
+     Notifications, Resume, Jobs, a project's brief, About, Community's city card and the exam
+     switcher draw the filled surface; menus take the sheet's edge; the Store and Tools open on a
+     cover on a phone; a tool's page is one filled card; Settings' rows have icons. Open: Data
+     Sources' cover; folding `FilledCard` and `todayLook.ts` into the one surface; one layout
+     for back and title and one for a picked tab (`redesign-consistency-review.md` §4.3, §4.4);
+     the feedback and results screens, Classes and Team projects have not been looked at.
   **The family colour stays off every screen that shows answers**, and no button wears it.
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**

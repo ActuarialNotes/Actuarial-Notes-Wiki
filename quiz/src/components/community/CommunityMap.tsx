@@ -802,7 +802,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
       {tip && !(card && focus && isAt(tip.at ?? NOWHERE, focus)) && (
         <div
           data-testid="community-map-tip"
-          className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-[1.5px] border-foreground bg-background px-3 py-1.5 text-center leading-tight"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-border bg-card shadow-[var(--shadow-card)] px-3 py-1.5 text-center leading-tight"
           style={{ left: Math.max(70, Math.min(live.current.width - 70, tip.x)), top: tip.y > 64 ? tip.y - 58 : tip.y + 14 }}
         >
           <div className="text-sm font-bold">{tip.title}</div>
@@ -815,7 +815,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           onClick={onClearFocus}
           data-testid="community-map-back"
           style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}
-          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !full && backClassName)}
+          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card shadow-[var(--shadow-card)] pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !full && backClassName)}
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
@@ -859,7 +859,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
             <LocateFixed className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
           </button>
         )}
-        <div className="flex flex-col overflow-hidden rounded-full border-[1.5px] border-foreground bg-background">
+        <div className="flex flex-col overflow-hidden rounded-full border border-border bg-card shadow-[var(--shadow-card)]">
           <button
             type="button"
             onClick={() => zoomBy(1 / ZOOM_STEP)}
@@ -902,7 +902,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
 }
 
 const MAP_BUTTON =
-  'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card shadow-[var(--shadow-card)] hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const ZOOM_BUTTON =
   'inline-flex h-9 w-9 items-center justify-center hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30'
 

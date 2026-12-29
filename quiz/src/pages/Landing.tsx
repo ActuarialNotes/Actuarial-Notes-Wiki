@@ -682,7 +682,7 @@ export default function Landing() {
             />
           </div>
 
-          <div className="mt-[18px] flex flex-col">
+          <div className="surface-card corner-card -mx-2 mt-[18px] flex flex-col rounded-[22px] px-4">
             {pastExamRows.length > 0 ? (
               <Link to={`/papers?topic=${encodeURIComponent(topic)}`} className={ROW}>
                 <RowBody title={examSourceName} detail={sourceRowDetail} />

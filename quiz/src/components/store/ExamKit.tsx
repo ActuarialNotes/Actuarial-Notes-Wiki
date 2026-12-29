@@ -20,6 +20,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Button } from '@/components/ui/button'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { KitChooser } from '@/components/store/KitChooser'
 import { PriceTag } from '@/components/store/StoreCards'
@@ -187,11 +188,11 @@ export function ExamKit({
       </section>
 
       {next && (
-        <div className="sticky bottom-[calc(var(--place-bar-height,0px)+0.75rem)] z-20 flex justify-end pt-2">
+        <StickyFoot className="-mx-4 !mb-[-2rem] px-4 sm:-mx-6 sm:px-6" innerClassName="max-w-none sm:items-end">
           <Button size="main" onClick={next.act} data-testid="store-kit-next" className="w-full sm:w-auto sm:min-w-[18rem]">
             {next.label}
           </Button>
-        </div>
+        </StickyFoot>
       )}
 
       {choosing && (
@@ -232,10 +233,10 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
   const currency = cost.currency as Currency
   const money = (amount: number) => formatWholePrice({ amount, currency })
   // Shades of the card's own ink, darkest first: the bar tells the parts apart without the exam's colour.
-  const shades = ['bg-background', 'bg-background/60', 'bg-background/35', 'bg-background/20']
+  const shades = ['bg-foreground', 'bg-foreground/60', 'bg-foreground/35', 'bg-foreground/20']
   return (
     <details
-      className="group rounded-[22px] bg-foreground p-5 text-background"
+      className="group surface-card corner-card rounded-[22px] p-5 text-foreground"
       data-testid="store-kit-cost"
       aria-label="What your kit costs"
     >
@@ -245,7 +246,7 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
             Your kit costs
             <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
           </span>
-          <span className="text-[12px] font-semibold tracking-wide opacity-70" data-testid="store-kit-currency">
+          <span className="text-footnote font-semibold tracking-wide" data-testid="store-kit-currency">
             <span aria-hidden className="mr-1">{CURRENCY_FLAG[currency]}</span>
             {currency}
           </span>
@@ -257,7 +258,7 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
       </summary>
       <div className="space-y-3 pt-4">
       {cost.parts.length > 1 && (
-        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-background/10" aria-hidden>
+        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
           {cost.parts.map((p, i) => (
             <span key={p.step} className={shades[i % shades.length]} style={{ flex: `${p.amount} 1 0` }} />
           ))}
@@ -273,7 +274,7 @@ function CostCard({ cost }: { cost: NonNullable<ReturnType<typeof kitCost>> }) {
         ))}
       </ul>
       {cost.leftOut > 0 && (
-        <p className="text-[13px] opacity-80">
+        <p className="text-footnote">
           {cost.leftOut === 1 ? 'One choice is' : `${cost.leftOut} choices are`} priced in another currency and not added in.
         </p>
       )}

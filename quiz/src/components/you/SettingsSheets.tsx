@@ -2,7 +2,7 @@
 // Every row is edited in place or in one of these, so Settings is one screen.
 
 import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
-import { Copy, Download } from 'lucide-react'
+import { Copy, Download, SunMoon } from 'lucide-react'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { SKILL_ASSET, connectorUrl } from '@/lib/aiConnector'
 import { EXAM_ID_TO_LABEL, RESETTABLE_EXAMS } from '@/lib/examIds'
@@ -241,6 +241,7 @@ export function ThemeRow({ theme, onToggle }: { theme: 'light' | 'dark'; onToggl
   return (
     <ChoiceRow
       label="Theme"
+      icon={SunMoon}
       value={theme}
       options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
       onChange={() => onToggle()}

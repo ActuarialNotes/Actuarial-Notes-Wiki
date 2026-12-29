@@ -60,15 +60,9 @@ export default function Notifications() {
                     <time
                       dateTime={item.at}
                       aria-label={itemDate(item.at)}
-                      className={cn(
-                        'flex w-14 flex-col items-center overflow-hidden rounded-[12px] border text-center',
-                        isNew ? 'border-foreground bg-pick text-pick-foreground' : 'border-border bg-ground',
-                      )}
+                      className="surface-card flex w-14 flex-col items-center overflow-hidden rounded-[12px] text-center"
                     >
-                      <span className={cn(
-                        'w-full py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]',
-                        isNew ? 'bg-pick-foreground/15' : 'border-b border-border',
-                      )}>
+                      <span className="hair-b w-full border-b border-border py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]">
                         {stamp.month}
                       </span>
                       <span className="pb-1 pt-0.5 text-[24px] font-bold leading-tight tabular-nums">{stamp.day}</span>
@@ -76,12 +70,8 @@ export default function Notifications() {
                     </time>
                     {!last && <span aria-hidden className="mt-1.5 w-px flex-1 bg-border" />}
                   </div>
-                  <article className={cn(
-                    OUTLINE_TILE,
-                    'mb-4 min-w-0 px-4 py-3.5',
-                    isNew && 'border-[1.5px] border-foreground',
-                  )}>
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+                  <article className={cn(OUTLINE_TILE, 'mb-4 min-w-0 px-4 py-3.5')}>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
                       {item.kind === 'pro'
                         ? <Gift className="size-3.5" aria-hidden />
                         : <Bell className="size-3.5" aria-hidden />}

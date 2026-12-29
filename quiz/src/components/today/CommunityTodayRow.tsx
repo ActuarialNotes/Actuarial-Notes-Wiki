@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, Users } from 'lucide-react'
+import { IconTile } from '@/components/ui/IconTile'
 import { TODAY_TILE, TODAY_TILE_PRESSABLE } from './todayLook'
 import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
@@ -44,9 +45,7 @@ export function CommunityTodayRow({ className }: { className?: string }) {
       data-testid="community-today"
     >
       <span className="flex min-h-[48px] items-center gap-3.5">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground">
-          <Users className="h-5 w-5" strokeWidth={2.25} aria-hidden />
-        </span>
+        <IconTile icon={Users} tone="soft" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[17px] font-semibold leading-tight">{says.title ?? 'Community'}</span>
           <span className="mt-0.5 text-[15px] leading-snug">{says.line}</span>

@@ -700,7 +700,7 @@ function WikiExamPage() {
 
           {/* What the exam is, before what is on it. */}
           {notes.about && (
-            <div className={cn('mx-1 mt-6 border-b border-border', dimmed)} data-testid="exam-about">
+            <div className={cn('surface-card corner-card mt-6 rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)} data-testid="exam-about">
               <FootRow label={notes.about.title} open={openRow === notes.about.title} onToggle={() => toggleRow(notes.about!.title)}>
                 <WikiArticle markdown={notes.about.markdown} onWikiLink={onWikiLink} className="text-foreground" />
               </FootRow>
@@ -735,7 +735,7 @@ function WikiExamPage() {
             ))}
           </div>
 
-          <div className={cn('mt-4 flex flex-col px-1', page.objectives.length === 0 && 'mt-6', dimmed)}>
+          <div className={cn('surface-card corner-card mt-4 flex flex-col rounded-[22px] px-4 [&>*:first-child]:border-t-0', page.objectives.length === 0 && 'mt-6', dimmed)}>
             {sourceMaterial && sourceMaterial.entries.length > 0 && (
               <FootRow
                 label="Readings"

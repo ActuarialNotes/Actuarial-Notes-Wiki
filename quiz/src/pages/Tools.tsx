@@ -22,7 +22,7 @@ import { searchTools } from '@/lib/toolSearch'
 import { CATALOGUE_AREAS, CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
 import { resolveToolsTab } from '@/lib/apply'
 import { highlightMatch } from '@/components/SearchHighlight'
-import { ToolsSearchBar, type Crumb } from '@/components/tools/ToolsSearchBar'
+import { ToolAreaPills, ToolsSearchBar, type Crumb } from '@/components/tools/ToolsSearchBar'
 import { ApplyRow, Chevron } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -47,6 +47,10 @@ import { toolConcept, toolsForExam } from '@/lib/toolExam'
 import type { MasteryState } from '@/lib/mastery'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
+import { HeaderBack } from '@/components/nav/Places'
+import { PlaceCover } from '@/components/nav/PlaceCover'
+import { CoverSearch } from '@/components/nav/CoverSearch'
+import { useIsMobile } from '@/hooks/useIsMobile'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { usePageHead } from '@/hooks/usePageHead'
@@ -112,6 +116,7 @@ function Catalogue() {
   const results = useMemo(() => searchTools(query, area), [query, area])
   const searching = query.trim().length > 0
   const back = useBack({ to: '/apply', label: 'Apply' })
+  const phone = useIsMobile(1023)
   const clipCount = useClips(st => st.clips.length)
 
   // The exam in focus, and the tools its syllabus covers (`lib/toolExam.ts`).
@@ -127,16 +132,29 @@ function Catalogue() {
 
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
-      <ToolsSearchBar
-        kind="catalogue"
-        query={query}
-        area={area}
-        onQuery={q => setParam('q', q)}
-        onArea={a => setParam('area', a)}
-        placeholder={`Search ${CATALOGUE_TOOLS.length} tools`}
-      />
+      {/* On a phone Tools opens on a cover (style guide §14.7): the top row, the title and the search in glass. */}
+      {phone ? (
+        <PlaceCover title="Tools" back={<HeaderBack back={back} restoreScroll testId="tools-back" />}>
+          <CoverSearch
+            value={query}
+            onChange={q => setParam('q', q)}
+            placeholder={`Search ${CATALOGUE_TOOLS.length} tools`}
+            ariaLabel="Search tools"
+          />
+        </PlaceCover>
+      ) : (
+        <ToolsSearchBar
+          kind="catalogue"
+          query={query}
+          area={area}
+          onQuery={q => setParam('q', q)}
+          onArea={a => setParam('area', a)}
+          placeholder={`Search ${CATALOGUE_TOOLS.length} tools`}
+        />
+      )}
       <div ref={listRef} className="mx-auto max-w-xl px-5 pb-24 pt-2 sm:px-6">
-        <header className="-ml-3 flex items-center gap-1">
+        {phone && searching && <div className="pt-2"><ToolAreaPills query={query} area={area} onArea={a => setParam('area', a)} /></div>}
+        {!phone && <header className="-ml-3 flex items-center gap-1">
           <Link
             to={back.to}
             state={RESTORE_SCROLL}
@@ -149,7 +167,7 @@ function Catalogue() {
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
           </Link>
           <h1 className="text-title font-bold">Tools</h1>
-        </header>
+        </header>}
         {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
         {area && !searching && (
           <div className="flex flex-wrap gap-2 pt-3" data-testid="tool-area-filter">
@@ -195,7 +213,7 @@ function Catalogue() {
             {/* The published tables and figures a calculator reads from are a page of their own. */}
             {/* …and what the reader clipped off any page, to use in a tool (§20). */}
             {!area && (
-              <div>
+              <div className="surface-card corner-card flex flex-col divide-y divide-border rounded-[22px] px-4">
                 <ApplyRow to="/data-sources" label="Data Sources" testId="data-sources-row" />
                 <ApplyRow to="/tools/clips" label="Clips" value={clipCount ? String(clipCount) : undefined} testId="clips-row" />
               </div>

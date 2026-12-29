@@ -28,6 +28,9 @@ import { ProBadge } from '@/components/ProBadge'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useBack } from '@/hooks/useBack'
 import { HeaderBack } from '@/components/nav/Places'
+import { PlaceCover } from '@/components/nav/PlaceCover'
+import { CoverSearch } from '@/components/nav/CoverSearch'
+import { useIsMobile } from '@/hooks/useIsMobile'
 import { STORE_HEAD } from '@/lib/seoHead'
 import {
   AISLE_LABEL,
@@ -91,6 +94,7 @@ export default function Store() {
   // The Store is a row of You (and of the account menu): back to the page
   // left, else up to You.
   const back = useBack({ to: '/you', label: 'You' })
+  const phone = useIsMobile(1023)
   const [params, setParams] = useSearchParams()
   // What stays on the shelf through a change of exam, aisle or filter slides to its new place.
   const shelfRef = useFlipList<HTMLDivElement>(params.toString())
@@ -255,12 +259,19 @@ export default function Store() {
 
   return (
     <>
-      <StoreSearchBar query={query} onQuery={q => setParam('q', q || null)} />
-      <div className="container mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+      {/* On a phone the Store opens on a cover (style guide §14.7): the top row, the title and the search in glass. */}
+      {phone ? (
+        <PlaceCover title="Store" back={<HeaderBack back={back} restoreScroll testId="store-back" />}>
+          <CoverSearch value={query} onChange={q => setParam('q', q || null)} placeholder="Search the Store" ariaLabel="Search the Store" />
+        </PlaceCover>
+      ) : (
+        <StoreSearchBar query={query} onQuery={q => setParam('q', q || null)} />
+      )}
+      <div className={cn('container mx-auto max-w-5xl space-y-6 px-4 sm:px-6', phone ? 'pb-8 pt-4' : 'py-8')}>
         {/* The Resources page's title row: this exam, or every exam. */}
-        <header className="flex items-center gap-2">
-          <HeaderBack back={back} restoreScroll testId="store-back" />
-          <h1 className="-ml-1 min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>
+        <header className={cn('flex items-center gap-2', phone && 'justify-end')}>
+          {!phone && <HeaderBack back={back} restoreScroll testId="store-back" />}
+          {!phone && <h1 className="-ml-1 min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>}
           {(exam || homeExam) && (
             <SegmentedControl
               label="Exams shown"
@@ -473,7 +484,7 @@ function AisleNav({
   return (
     <nav
       aria-label="Aisles"
-      className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
+      className="sticky top-0 z-20 -mx-4 flex gap-1 lg:top-14 overflow-x-auto bg-ground px-4 py-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden"
     >
       <AislePill active={value === null} onClick={() => onChange(null)} count={kit ? null : total}>
         {kit ? 'Your kit' : 'Everything'}

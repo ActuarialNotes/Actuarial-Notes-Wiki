@@ -468,6 +468,10 @@ order below stands.
 
 ### 3.4 Proposed (not yet ranked)
 
+- **A22: drag a number to change it (the maintainer's request, proposed and built 2026-12-29).** A
+  calculation's number, in a workflow or on a tool's page, is pulled sideways to raise or lower it
+  and the answer follows (`style-guide.md` §13.17). Not built: dates, and dragging a cell to fill
+  the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 - **A21: Workflows made easier to use (the maintainer's request, proposed 2026-12-29).** "I unfortunately

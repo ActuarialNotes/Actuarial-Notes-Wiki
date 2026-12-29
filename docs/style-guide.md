@@ -1571,6 +1571,15 @@ cell there is one of four things, and the box alone says which:
 - A row's name that can't be changed there is text; one that can (the table behind **See the
   table**, a table typed in on a data or task step) is a box like any other cell.
 - Numbers are set right and names left, in a box or out of one, so a column reads down.
+- **A calculation's number can be dragged** (`hooks/useValueDrag.ts` over `lib/valueDrag.ts`; the
+  maintainer's request, 2026-12-29). Pulled sideways, right raises it and left lowers it, and the
+  answer follows. It lands on round numbers in steps that suit its size, quickens further out, stops at
+  the field's ends, and is exactly what it was once back where it started. A tap or a click still puts
+  the cursor in it, a swipe up or down still scrolls, and a drag in a box that has the cursor selects
+  its text. Under a finger the number is drawn above the box; nothing marks the box at rest but the
+  cursor. In the table behind **See the table** only a mouse drags: a finger scrolls it sideways, and
+  a tap opens the stepper. Figures read off a document, a task's answer and a judgment's options are
+  a record, so they are only typed.
 
 ---
 

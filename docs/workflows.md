@@ -198,7 +198,7 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 
 - It takes a tool, an input, where each value comes from and what was changed, and knows nothing
   about workflows, so Phase 4 can make it the tool's own page.
-- A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
+- A number is a field to type in, or to drag sideways (style guide §13.17). A supplied one says "from **Trend Fit**" under it, the name
   opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers

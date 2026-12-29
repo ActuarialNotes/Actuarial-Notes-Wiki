@@ -50,11 +50,12 @@ minimal visual noise.
 
 ### 2.1 Colour
 
-> **Changed 2026-12-29 (roadmap X20).** The maintainer chose the cover look for the screens where
-> a reader is choosing: filled cards on a grey ground, and the family's colour on covers, icon
-> tiles and bars (`docs/style-guide.md` §14). Only its pieces are built. Until a screen is moved
-> to it, the rules below are what that screen follows, and they stay the rules for a question,
-> its feedback, results and Analytics.
+> **Changed 2026-12-29 (roadmap X20, D64).** Apply is being tried in the cover look: filled cards
+> on a grey ground, and a practice area's colour on covers, icon tiles and bars
+> (`docs/style-guide.md` §14). The rules below still hold on every other screen. After the trial
+> the maintainer decides whether Practice's home, an exam's page, the Store and You take the
+> family's colour on icon tiles and bars. Today, a question, its feedback, results and Analytics
+> keep these rules whatever is decided.
 
 The canvas is drawn in the dark theme. Build with the app's existing theme tokens
 (`docs/style-guide.md` §2), never the canvas's hex values, so the light theme is the same

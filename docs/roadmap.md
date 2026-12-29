@@ -512,22 +512,25 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
-- **X20: the cover look (the maintainer's direction, 2026-12-29; step 1 of 5 built the same day).**
-  The look of the Workflows starting page, taken to the rest of the app: a dark **cover** of band
-  art drawn from a name, **one colour for each family** (an exam, or a practice area on Apply), an
-  **icon tile** for every thing, and **filled cards on a grey ground**. It reverses two rules of
-  the redesign (X11, `redesign-spec.md` §2.1) on the screens that take it, *no filled card
-  surfaces* and *the exam's hue on its logo only*, and keeps the others: one filled button a
-  screen, neutral level squares, Start on Today's first screen. Screens where a reader chooses
-  take all of it; Today and an exam's page take the cover only; a question, its feedback, results,
-  Analytics, a concept's text and a tool's own page take none, which is also how the family colour
-  stays clear of answer green, red and amber (`style-guide.md` §14). Built: **the pieces**
-  (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`, `components/ui/Cover.tsx`,
-  `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`; no screen a reader sees has changed.
-  Next, in order: **Apply** (the Workflows starting page, Apply's home, Tools, Data Sources);
-  **Practice's home and the exam page's header**; **Today's cover**; **You, the Store and the
-  Resources shelf**, then the redesign spec's §2 rewritten to say what was built. Open: a hue for
-  each practice area (the mock's sit beside the exams' and have not been checked against them).
+- **X20: the cover look, tried on Apply (the maintainer's direction, 2026-12-29; the plan narrowed
+  the same day; step 1 built).** The look of the Workflows starting page: a dark **cover** of band
+  art drawn from a name, **one colour for each family** (a practice area on Apply, an exam
+  elsewhere), an **icon tile** for every thing, and **filled cards on a grey ground**
+  (`style-guide.md` §14). It was first planned for every place. It is now **a trial on Apply
+  only**, because Apply is a library where colour and icons help a reader find one thing among
+  dozens, the redesign (X11) is a month old with its consistency backlog open, and a cover costs
+  a third of a phone's screen on pages opened every day. Steps:
+  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`,
+     `components/ui/Cover.tsx`, `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`. No
+     screen a reader sees has changed.
+  2. ⬜ **Apply in the full look:** the Workflows starting page, Apply's home, Tools, Data
+     Sources. Needs a hue for each practice area, checked against the exams' hues.
+  3. ⬜ **Two weeks of use, then D64.**
+  4. ⬜ **What D64 says.** By default the **light look**, the family colour and icon tiles on the
+     redesign's outlined cards with no cover and no filled card, on Practice's home, an exam's
+     page, the Resources shelf, the Store and You.
+  **Today, a question, its feedback, results, Analytics, a concept's text and a tool's own page
+  take none of it** under any answer to D64. Until D64, the pieces are used on Apply only.
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
   (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
@@ -1689,6 +1692,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
+| D64 | After Apply has been in the **cover look** for two weeks: whether the rest of the app takes the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–4 | The light look. Nothing outside Apply changes until this is answered |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1880,6 +1884,11 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, the cover look narrowed to a trial on Apply (X20, D64).** The plan to take the
+  look to every place was replaced the same day: Apply gets all of it, the maintainer uses it for
+  two weeks, and D64 decides whether Practice, Learn, the Store and You take a lighter version
+  (colour and icons on the outlined cards), the full look, or nothing. Today and the session
+  take none. Style guide §14 and §14.5.
 - **2026-12-29, the cover look's pieces (X20, step 1).** The maintainer chose the look of the
   Workflows starting page for the rest of the app. The cover and its ten designs, the family
   colour, the icon tile and the filled card are built as shared pieces and shown at

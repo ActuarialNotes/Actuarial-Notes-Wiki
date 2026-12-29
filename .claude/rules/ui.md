@@ -56,15 +56,16 @@ paths:
   `components/ui/Popup.tsx`, and `Button`'s `edge` variant and `main` size.
   `pages/DesignBase.tsx` shows them at `/design/base` on the dev server only.
 
-- **The cover look** (roadmap X20, style guide §14; the maintainer's direction, 2026-12-29) is
-  the look of the Workflows starting page, for the screens where a reader is choosing. **Only its
-  pieces are built**, at `/design/base`: `components/ui/Cover.tsx` (`Cover`, `CoverArt`,
-  `CoverStrip`, glass and the white action; the art is `lib/coverArt.ts`, ten designs drawn from a
-  name), `lib/familyColor.ts` (`FAMILY` and `familyStyle(hue)`: an exam's hue from `EXAM_HUES`, or
-  a practice area's, at a lightness that stays readable), `components/ui/IconTile.tsx` and
-  `components/ui/FilledCard.tsx`. A screen is in this look or in the redesign's outlines, never
-  both. The family colour is never a button's, never a level square's, and never on a screen that
-  shows answers. §14 says which screens take all of it, the cover only, or none.
+- **The cover look** (roadmap X20 and D64, style guide §14) is the look of the Workflows starting
+  page, **being tried on Apply only**. Its pieces are built and shown at `/design/base`:
+  `components/ui/Cover.tsx` (`Cover`, `CoverArt`, `CoverStrip`, glass and the white action; the
+  art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
+  `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
+  stays readable), `components/ui/IconTile.tsx` and `components/ui/FilledCard.tsx`. **Don't use
+  them outside Apply until D64 is answered.** Today, a question, its feedback, results,
+  Analytics, a concept's text and a tool's own page never take them. The family colour is never
+  a button's and never a level square's. §14 gives the two strengths (full, and light: colour and
+  icon tiles on outlined cards) and §14.5 the trial.
 
 - `docs/redesign-consistency-review.md` — **the redesign's consistency backlog** (2026-11-24):
   where the app still disagrees with the spec's visual rules now that every phase is built.

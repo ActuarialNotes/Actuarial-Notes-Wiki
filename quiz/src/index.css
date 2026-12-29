@@ -2213,6 +2213,28 @@ summary .katex-display,
   .paper-chrome-lead { view-transition-name: paper-lead; }
 }
 
+/* A place's cover (components/nav/PlaceCover.tsx, Today's) is chrome as well:
+   the four places open on the same picture, so it stays put while the page
+   moves under it, and only its title cross-fades. Today's is taller, so each
+   picture is drawn at its own size from the top, never stretched to the
+   other's, and the art is pinned to the top edge (`anchor="top"`). It sits
+   under the row's own three pieces. */
+@media (max-width: 1023.98px) {
+  .paper-chrome-cover { view-transition-name: paper-cover; }
+}
+::view-transition-group(paper-cover) {
+  z-index: 9;
+  animation: none;
+}
+::view-transition-old(paper-cover),
+::view-transition-new(paper-cover) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+  inline-size: 100%;
+  block-size: auto;
+}
+
 ::view-transition-group(paper-profile),
 ::view-transition-group(paper-search),
 ::view-transition-group(paper-lead),

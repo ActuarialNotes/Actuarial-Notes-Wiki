@@ -1788,6 +1788,13 @@ black and at full contrast; filled cards are fine everywhere.*
   row in glass (`.place-cover` in `index.css`, which Today's cover uses too) and the title at
   34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`). On a wide screen
   there is no cover: the rail has the exam and the reader, and the title is text on the ground.
+- **The cover is chrome.** Moving between places, it stays where it is and the pages slide
+  under it; only its title cross-fades (`paper-chrome-cover` on a short `Cover`, `paper-cover`
+  in `index.css`, beside the top row's own three pieces in §9.1). A short cover's art is pinned
+  to its top edge, so Today's taller cover shows the same picture as the others from the top down.
+- **A sheet's edge is the line colour.** A popup, the concept reader and every other sheet that
+  rises from the foot has a 1px `--border` edge and a grey grabber, with a soft shadow under the
+  reader's pane. It was a 1.5px outline in the text colour, which was a hard white line in dark.
 - **Still black and white:** every button, the pick, a level square, and all text.
 - **Still never in the family colour:** anything on a screen that shows answers. A question is
   paper and has no icon tile on it.

@@ -16,18 +16,20 @@ export interface CoverArtProps {
   hue: number
   /** Which design. Left out, the name picks one. */
   motif?: CoverMotif
+  /** `top` pins the picture to the top edge, so covers of different heights show the same picture from the top down. */
+  anchor?: 'centre' | 'top'
   className?: string
 }
 
 /** The art alone, filling its nearest positioned ancestor. */
-export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, className }: CoverArtProps) {
+export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor = 'centre', className }: CoverArtProps) {
   const art = coverArt(seed, motif ?? coverMotifFor(seed), hue)
   return (
     <svg
       aria-hidden="true"
       focusable="false"
       viewBox={`0 0 ${art.size} ${art.size}`}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={anchor === 'top' ? 'xMidYMin slice' : 'xMidYMid slice'}
       className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
     >
       {art.bands.map((band, i) => <path key={i} fill={band.fill} d={band.d} />)}
@@ -43,7 +45,7 @@ export const COVER_GLASS = 'cover-glass'
 export const COVER_ACTION =
   'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-white px-[18px] text-[17px] font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
-export interface CoverProps extends CoverArtProps, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
+export interface CoverProps extends Omit<CoverArtProps, 'anchor'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
   /** `tall` opens a place and holds its title. `short` is as tall as what is on it. */
   size?: 'tall' | 'short'
 }
@@ -55,11 +57,13 @@ export function Cover({ seed, hue, motif, size = 'tall', className, children, ..
       className={cn(
         'relative isolate flex flex-col gap-3.5 overflow-hidden bg-black p-4 text-white',
         size === 'tall' && 'min-h-[270px] sm:min-h-[340px] sm:p-5',
+        // A place's cover is chrome: it stays where it is while the page under it moves (`paper-cover`, index.css).
+        size === 'short' && 'paper-chrome-cover',
         className,
       )}
       {...props}
     >
-      <CoverArt seed={seed} hue={hue} motif={motif} className="-z-20" />
+      <CoverArt seed={seed} hue={hue} motif={motif} anchor={size === 'short' ? 'top' : 'centre'} className="-z-20" />
       <div aria-hidden="true" className="cover-shade pointer-events-none absolute inset-0 -z-10" />
       {children}
     </div>

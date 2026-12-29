@@ -73,8 +73,8 @@ export function InfoSheet({
           ref={panelRef}
           className={cn(
             'relative z-10 flex max-h-[92dvh] w-full flex-col gap-4 overflow-y-auto bg-ground text-foreground',
-            'rounded-t-[22px] border-[1.5px] border-b-0 border-foreground px-5 pb-7 pt-2.5',
-            'sm:max-w-md sm:rounded-[22px] sm:border-b-[1.5px] sm:p-6',
+            'rounded-t-[22px] border border-b-0 border-border px-5 pb-7 pt-2.5',
+            'sm:max-w-md sm:rounded-[22px] sm:border-b sm:p-6',
             className,
           )}
           style={style}

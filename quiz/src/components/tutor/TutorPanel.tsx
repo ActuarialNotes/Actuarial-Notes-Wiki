@@ -39,8 +39,8 @@ export function TutorPanel({ character, onClose, children }: Props) {
       }}
       className={[
         'tutor-panel tutor-panel-frame fixed z-[58] flex flex-col bg-ground text-foreground outline-none',
-        'inset-x-0 rounded-t-[22px] border-[1.5px] border-b-0 border-foreground',
-        'sm:inset-x-auto sm:right-4 sm:w-[min(40rem,calc(100vw-2rem))] sm:rounded-[22px] sm:border-b-[1.5px]',
+        'inset-x-0 rounded-t-[22px] border border-b-0 border-border',
+        'sm:inset-x-auto sm:right-4 sm:w-[min(40rem,calc(100vw-2rem))] sm:rounded-[22px] sm:border-b',
       ].join(' ')}
     >
       <header className="flex h-14 shrink-0 items-center gap-2 pl-4 pr-1.5">

@@ -137,8 +137,8 @@ export function Popup({
             'relative z-10 flex max-h-[92dvh] w-full flex-col gap-[18px] overflow-y-auto bg-ground text-foreground outline-none [&>*]:shrink-0',
             full
               ? 'h-dvh max-h-dvh px-5 pb-6 pt-3 sm:h-auto sm:max-h-[92dvh]'
-              : 'rounded-t-[22px] border-[1.5px] border-b-0 border-foreground px-5 pb-7 pt-2.5',
-            'sm:max-w-md sm:rounded-[22px] sm:border-[1.5px] sm:border-foreground sm:p-6',
+              : 'rounded-t-[22px] border border-b-0 border-border px-5 pb-7 pt-2.5',
+            'sm:max-w-md sm:rounded-[22px] sm:border sm:border-border sm:p-6 sm:shadow-[0_12px_48px_rgba(0,0,0,0.22)]',
             className,
           )}
         >

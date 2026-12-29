@@ -62,7 +62,8 @@ paths:
   art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
   `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
   stays readable), `components/ui/IconTile.tsx` and `components/ui/FilledCard.tsx`. **Don't use
-  them outside Workflows until D64 is answered.** Today, a question, its feedback, results,
+  them outside Workflows until D64 is answered**, except for Today's cover, which is built
+  behind a flag that is off (§14.6). A question, its feedback, results,
   Analytics, a concept's text and a tool's own page never take them. The family colour is never
   a button's and never a level square's. §14 gives the two strengths (full, and light: colour and
   icon tiles on outlined cards) and §14.5 the trial.

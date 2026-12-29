@@ -470,6 +470,15 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+
+- **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
+  2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
+  In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
+  `components/ui/well.ts`): a shaded box is the reader's own number, an outlined box one a step or a
+  file filled, and anything read or worked out has no box. Data comes in through **one box**
+  (`components/workflow/DataDrop.tsx`): a file dropped or chosen, or cells pasted from a spreadsheet,
+  on an empty workflow, in Add a step and on a CSV's own step, whose table now shows every row on
+  request with its numbers set right. Next: `.xlsx` files, and the same box on a tool's table.
 - **Emerging Risk Library (the maintainer's request, 2026-12-28; the filter built the same day).**
   Sources on risks that are still taking shape, kept as resource pages and found through a
   **Topic** filter on the Resources shelf. A page names its topics in `Topics` frontmatter from a
@@ -478,7 +487,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Statistics Canada, EIOPA, the CIA). The new pages are AI-written from the extracted documents
   and await the maintainer's review. Open: a way in of its own (a Library page listing the
   topics, each a link into the filtered shelf), more topics (cyber is the next candidate), and
-  whether a topic's sources should be Fact Checked first.
+  whether a topic's sources should be Fact Checked first. A search on 2026-12-28 found 534
+  candidate documents under 19 further topics (`docs/emerging-risk-library-sources.md`, and the
+  same list as data beside it); 371 links were opened and checked, and no page has been written
+  from it yet.
 
 - **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
   Three short, easy questions at the end of each concept's page that check the reader understood
@@ -557,19 +569,36 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   off the publisher or left blank.
 
 - **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
-  judgment steps and the strict run built 2026-12-28, the rest not).** A practising actuary's workflow is more than
+  judgment steps, the strict run and arithmetic down a table built 2026-12-28, the rest not).** A practising actuary's workflow is more than
   calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are
   steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
   figure it rested on changes. A **strict run** (`docs/workflows.md`, "A strict run") is a workflow's
   own switch: it shows no result that rests on a missing or default number, where a plain run draws it
-  grey, and says which step each one waits on. Every insurer's filed OSFI figures as one table is built
-  (Insurer Comparison, A19 item 2). Next: arithmetic down a table.
+  grey, and says which step each one waits on. **Column Arithmetic** (`general.column_arithmetic`, `actuarial-tools.md` §16) is arithmetic down a table: two
+  columns added, subtracted, multiplied or divided row by row, and their totals the same way; one's
+  answers can be another's column. Every insurer's filed OSFI figures as one table is built too
+  (Insurer Comparison, A19 item 2).
 
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
   the Tools screen's **Clips** page, and used in a tool: the figures on every value sheet under
   *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
   `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
+
+- **A20: the tools around a method (proposed 2026-12-28; first three built the same day, seven more 2026-12-29).** The
+  calculators cover the methods; an analyst's work also needs the steps before and after them.
+  Built: **Triangle from Claim Listing** and **Expected Emergence**, each held to a Friedland
+  exhibit in CI, and **Reconcile**, in General, which has no
+  published check (`actuarial-tools.md` §16.4). Then **Frequency-Severity**, **Case Outstanding
+  Development**, **Case Adequacy Adjustment**, **Settlement Rate Adjustment**, **Classical ULAE**,
+  **Kittel ULAE** and **Credibility Weighting**, each held to a Friedland or Werner & Modlin
+  exhibit, and Expected Emergence takes its percentages from Development to Ultimate (§16.5).
+  Tail Factor is not built: no published worked example has been found to check it against.
+  Proposed next, none built: table steps in a
+  workflow (filter, group and sum, join), comparing two runs of a workflow, a sensitivity run
+  (one assumption changed, both results side by side), a payment pattern so Present Value can
+  discount unpaid claims, and large-loss and catastrophe loading. Formula and picking a number
+  stay held (A13), and `run_workflow` over the connector stays with A7.
 
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
@@ -1072,7 +1101,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Cowork. Proposed, in order: the source catalogue over MCP (`list_sources`, `get_source`,
   `get_document`, samples labelled and table figures blank), workflows over MCP (`run_workflow`
   on the bundled engine, `check_workflow`, the templates), a practitioner skill with the three
-  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing and `map_table`,
+  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing (built 2026-12-28, A20) and `map_table`,
   then Phase 2 tools led by Tail Factor and Credibility Weighting. The first three keep the
   connector read-only, public and keyless; the reader's own library waits on A1. *(Proposed
   2026-10-30.)*

@@ -347,6 +347,14 @@ test.describe('workflows', () => {
     const panel = page.getByTestId('workflow-step-panel')
     await expect(panel.getByTestId('step-held')).toHaveText('No result yet. Waiting on Age-to-Age Factors and Development to Ultimate.')
     await expect(panel.getByTestId('step-answer')).toHaveCount(0)
+    // More gives no way round it.
+    await panel.getByTestId('tool-more').click()
+    const more = page.getByTestId('tool-more-sheet')
+    await expect(more.getByTestId('workflow-learn-method')).toBeVisible()
+    await expect(more.getByText('Show working')).toHaveCount(0)
+    await expect(more.getByRole('button', { name: 'Copy result as JSON' })).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(more).toHaveCount(0)
 
     // It is kept with the workflow, and turning it off brings the grey results back.
     await page.reload()
@@ -534,6 +542,25 @@ test.describe('workflows', () => {
     await expect(step(page, 'Bornhuetter-Ferguson').getByTestId('mark-missing')).toHaveCount(1)
   })
 
+  test('keeps a step to its numbers, with the working and the method under More', async ({ page }) => {
+    await openTemplate(page, 'bond-risk')
+    await step(page, 'Duration & Convexity').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    // The table's own link says how much of it is out of sight.
+    await expect(panel.getByTestId('step-see-table')).toHaveText('See all 20 rows')
+    await expect(panel.getByText('Show working')).toHaveCount(0)
+    await expect(panel.getByTestId('workflow-learn-method')).toHaveCount(0)
+    await panel.getByTestId('tool-more').click()
+    const sheet = page.getByTestId('tool-more-sheet')
+    await sheet.getByText('Show working').click()
+    await expect(sheet.getByTestId('tool-notation')).toBeVisible()
+    // Nothing on a step could take a reset back, so it isn't offered.
+    await expect(sheet.getByTestId('tool-start-again')).toHaveCount(0)
+    await sheet.getByTestId('workflow-learn-method').click()
+    await expect(sheet).toHaveCount(0)
+    await expect(page.locator('.concept-popup-aside')).toContainText('Macaulay Duration')
+  })
+
   test('opens the whole table, and keeps what is typed there', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     await step(page, 'Age-to-Age Factors').click()
@@ -546,6 +573,27 @@ test.describe('workflows', () => {
     await expect(sheet).toHaveCount(0)
     await expect(panel.getByLabel('Origin 2023, age 12')).toHaveValue('13,000')
     await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('27,830.87')
+  })
+
+  test('pastes cells from a spreadsheet as data, and divides one column by another', async ({ page }) => {
+    await openNew(page)
+    // What a spreadsheet puts on the clipboard: tabs between cells, a line a row.
+    await page.getByTestId('data-drop').evaluate(el => {
+      const data = new DataTransfer()
+      data.setData('text/plain', 'Type\tExpenses\tPremium\nGeneral\t10\t100\nCommission\t30\t240')
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+    })
+    const pasted = step(page, 'Pasted table')
+    await expect(pasted).toContainText('2 rows · 3 columns')
+    // A file's table is read, not typed in.
+    await expect(page.getByTestId('workflow-csv-preview').locator('input')).toHaveCount(0)
+
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-search').fill('Column Arithmetic')
+    await page.getByTestId('workflow-add-tool').filter({ hasText: 'Column Arithmetic' }).first().click()
+    await filledIn(page, 'Column Arithmetic filled in 1 input')
+    // 40 over 340, the columns' totals.
+    await expect(step(page, 'Column Arithmetic').getByTestId('workflow-step-value')).toContainText('11.76%')
   })
 
   test('builds the Reserve review from an empty workflow and a triangle, with no connection drawn', async ({ page }) => {

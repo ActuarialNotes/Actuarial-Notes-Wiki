@@ -39,7 +39,8 @@ logs, and the calculus the exam uses), under each learning objective of its syll
   series, since its syllabus assumes calculus; Exam FM has one Calculus sprint, on what a varying
   force of interest, continuous payments and perpetuities use. A skill two exams share has one id,
   but its times are kept for each exam. These are left out of Mixed.
-- **The card** shows the sprint's formulas and how many are automatic, on a wash of its objective's
+- **The card** shows the sprint's name and how many of its formulas are automatic, and no formula
+  (the maintainer's request, 2026-12-29), on a wash of its objective's
   own colour (`--sprint-1` to `--sprint-5`, `--sprint-0` for a sprint on no one objective). The
   colour is identity only, clear of the answers' green, red and amber, and is on nothing else. A
   card opens the sprint's popup: each skill's formula and time, the clock and Start sprint.

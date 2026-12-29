@@ -202,12 +202,18 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
   opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
-  are shown where a column reads in them. **See the table** opens every row and column in a popup.
+  are shown where a column reads in them. The link under it opens every row and column in a popup:
+  **See all 20 rows** when the card stops at 12, **See the table** otherwise.
 - A percent box reads `5` and `5%` alike (`readTyped`). A pasted block fills from the cell it lands
   on (`pasteRows`, `pasteTriangle`).
 
-Under it: **Learn the method** (the tool's concept page, with the reader's level), the other
-concepts and documents the step rests on, a note, and **Delete step**.
+- **More** (⋯, beside the answer) is the sheet a tool's page has (`ToolMoreSheet`): Show working,
+  **Learn the method** with the reader's level, Tested against, the copies and the download. On a
+  strict run it gives no result either. It has no Start again: a step has nowhere to undo one.
+
+Under it: the concepts and documents put on the step, if any, a note, and **Delete step**. Until
+2026-12-29 the table, the working, the method and each concept were four rows here, each drawn its
+own way.
 
 **An empty workflow** asks *What do you want to work out?* (`StartSheet`): a search over every tool,
 a few common places to start, and a CSV.
@@ -260,7 +266,7 @@ workflow's page draws; `lib/toolSteps.ts` is the page's rules, pure and tested).
   step's result and aren't on the page yet). The new step fills itself in and says what it filled in.
   The page is then the numbered list, with Default and Missing marks and Still to do, and every step
   offers its own *Use in*.
-- **Learn the method** and **Practice** are rows at the end of a step. There is no button held at the foot.
+- **Learn the method** and **Practice** are rows at the end of a step (in a workflow the method is in More). There is no button held at the foot.
 - **The steps are kept for the tab** (`sessionStorage`, with the run link they started from, so a
   different link starts again). The page's own tool still remembers its numbers on the device between visits.
 - **A run link opens as before**, as one step on the link's numbers, which are the reader's own.
@@ -392,11 +398,18 @@ the rows are its coverages and the cells are for the reader. Link a coverage's t
 
 ## Your data, as a CSV
 
-The + menu's *Data* page takes a **CSV upload** (`parseCsv`: the header row, quoted cells,
-comma, semicolon or tab, up to 2,000 rows, 60 columns and 300 KB — a larger file says so
-rather than being cut). The step keeps the file as text, cell for cell, and shows
-its columns, what each holds (`columnKind`: dates and periods, values, or text) and its first
-rows, with **Replace the file**.
+Data comes in through **one box** (`components/workflow/DataDrop.tsx`, 2026-12-28), drawn on an
+empty workflow, on the + menu's *Data* page and round a CSV's own step: a file **dropped** on it, a
+file **chosen**, or cells copied from a spreadsheet and **pasted** (the Paste button, or the keyboard
+while the box has focus). Pasted cells are read exactly as a file is and become a step named *Pasted
+table*. `parseCsv` reads the header row, quoted cells, and comma, semicolon or tab, up to 2,000 rows,
+60 columns and 300 KB; more than that says so and nothing is cut. The step keeps the file as text,
+cell for cell, and shows its columns, what each holds (`columnKind`: dates and periods, values, or
+text) and its first eight rows, numbers set right, with **Show all N rows** and **Replace the file**.
+
+**A file's table is read, not typed in**, so none of its cells is a box (`style-guide.md` §13.17).
+A figure is changed in the calculation it fills, where the change is said and can be put back, or by
+replacing the file.
 
 The CSV is **linked** to a calculation once its columns are mapped onto the tool's inputs: open
 the file's step, choose the calculation under *Choose what it fills*, and pick the columns

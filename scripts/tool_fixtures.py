@@ -273,11 +273,11 @@ def friedland_ch9_benktander_scenarios(locator: str):
     return parse
 
 
-def text_table(lines: list[str], title: str) -> dict:
-    """A table printed in Chapter 6's prose: its title, a header of ages, then a row per accident year."""
+def text_table(lines: list[str], title: str, width: int = 7) -> dict:
+    """A table printed in a chapter's prose: its title, a header of `width` ages, then a row per accident year."""
     start = next(i for i, line in enumerate(lines) if line.startswith(title))
     year_at = lines.index('Year', start)
-    ages, i = take_numbers(lines, year_at + 1, 7)
+    ages, i = take_numbers(lines, year_at + 1, width)
     rows: dict[str, list[float]] = {}
     current = None
     while i < len(lines):
@@ -309,6 +309,310 @@ def friedland_ch6(titles: list[str]):
             'printed_page': printed_page(lines),
             'units': '$000 or counts',
             'tables': {t.split(' – ')[0].replace('Table ', 'table_'): text_table(lines, t) for t in titles},
+        }
+    return parse
+
+
+LISTING_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+LISTING_DATE = re.compile(r'^([A-Z][a-z]{2})-(\d{1,2})-(\d{2})$')
+
+
+def listing_date(token: str) -> str | None:
+    """'Oct-28-05' → '2005-10-28', the way Chapter 5's claim listing prints a date."""
+    m = LISTING_DATE.match(token)
+    if not m or m.group(1) not in LISTING_MONTHS:
+        return None
+    return f'20{m.group(3)}-{LISTING_MONTHS.index(m.group(1)) + 1:02d}-{int(m.group(2)):02d}'
+
+
+def friedland_ch5_listing(words: list[tuple]) -> dict:
+    """Chapter 5, Table 5: each claim's payments and ending case outstanding by calendar year.
+
+    A claim has no cells in the years before it was reported, and the text
+    alone doesn't say which years its numbers belong to, so this reads the
+    page's words with their places: `(x0, y0, x1, y1, text, …)`, as PyMuPDF
+    gives them. Every number is right-aligned in its column, so a number
+    belongs to the column whose right edge it shares. A claim with a cell in
+    every year gives the edges.
+    """
+    # Words of one printed line sit within a point or two of each other.
+    lines: list[list[tuple]] = []
+    for w in sorted(words, key=lambda w: w[1]):
+        if lines and w[1] - lines[-1][-1][1] < 3:
+            lines[-1].append(w)
+        else:
+            lines.append([w])
+    lines = [sorted(ws, key=lambda w: w[0]) for ws in lines]
+    texts = [[w[4] for w in ws] for ws in lines]
+    years = next([t for t in ts if YEAR.match(t)] for ts in texts if 'Transactions' in ts)
+    claims = []
+    for ws in lines:
+        ts = [w[4] for w in ws]
+        if len(ts) < 3 or not ts[0].isdigit() or listing_date(ts[1]) is None or listing_date(ts[2]) is None:
+            continue
+        cells = [(w[2], parse_number(w[4])) for w in ws[3:]]
+        if any(value is None for _, value in cells):
+            raise ValueError(f'claim {ts[0]}: a cell that is not a number')
+        claims.append({'claim': ts[0], 'accident': listing_date(ts[1]), 'report': listing_date(ts[2]), 'cells': cells})
+    full = next((c for c in claims if len(c['cells']) == 2 * len(years)), None)
+    if full is None:
+        raise ValueError('no claim has a cell in every year, so the columns cannot be placed')
+    edges = [x for x, _ in full['cells']]
+    rows = []
+    for c in claims:
+        by_year: dict[str, dict] = {}
+        for x, value in c['cells']:
+            k = min(range(len(edges)), key=lambda i: abs(edges[i] - x))
+            if abs(edges[k] - x) > 4:
+                raise ValueError(f'claim {c["claim"]}: a number at {x:.0f} is in no column')
+            by_year.setdefault(years[k // 2], {})['paid' if k % 2 == 0 else 'case'] = value
+        for year in years:
+            if year in by_year:
+                if set(by_year[year]) != {'paid', 'case'}:
+                    raise ValueError(f'claim {c["claim"]}, {year}: a payment without a case outstanding, or the reverse')
+                rows.append({'claim': c['claim'], 'accident': c['accident'], 'report': c['report'], 'date': f'{year}-12-31', **by_year[year]})
+    flat = [t for ts in texts for t in ts]
+    return {
+        'locator': 'Chapter 5, Table 5',
+        'printed_page': int(flat[-1]),
+        'units': '$',
+        'years': years,
+        'claims': [{k: c[k] for k in ('claim', 'accident', 'report')} for c in claims],
+        'rows': rows,
+    }
+
+
+friedland_ch5_listing.words = True
+
+
+def friedland_ch5(titles: list[str]):
+    """Chapter 5's triangles built from the Table 5 listing, read from the prose pages they are printed in."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        return {
+            'locator': 'Chapter 5, ' + ' and '.join(t.split(' – ')[0] for t in titles),
+            'printed_page': printed_page(lines),
+            'units': '$ or counts',
+            'tables': {t.split(' – ')[0].replace('Table ', 'table_'): text_table(lines, t, 4) for t in titles},
+        }
+    return parse
+
+
+def friedland_ch15_monitoring(text: str) -> dict:
+    """Chapter 15, Exhibit IV, Sheet 3: the annual monitoring test, expected against actual emergence."""
+    lines = lines_of(text)
+    rows = year_rows(lines, lines.index('(9)') + 1, 'Total', width=8)
+    totals, _ = take_numbers(lines, lines.index('Total') + 1, 6)
+    keys = ['ultimate', 'p_start', 'p_end', 'start', 'end', 'actual', 'expected', 'difference']
+    return {
+        'locator': 'Chapter 15, Exhibit IV, Sheet 3',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'rows': [{'origin': year, **dict(zip(keys, values))} for year, values in rows.items()],
+        'totals': dict(zip(['ultimate', 'start', 'end', 'actual', 'expected', 'difference'], totals)),
+    }
+
+
+ORIGIN = re.compile(r'^(19|20)\d\d(-\d)?$')
+
+
+def origin_rows(lines: list[str], start: int, stop: str, width: int) -> dict[str, list[float]]:
+    """Rows led by an accident year or half-year ('2007', '2007-2'), each with `width` numbers, until `stop`."""
+    rows: dict[str, list[float]] = {}
+    i = start
+    while i < len(lines) and lines[i] != stop:
+        if not ORIGIN.match(lines[i]):
+            raise ValueError(f'expected an origin at line {i}, found {lines[i]!r}')
+        rows[lines[i]], i = take_numbers(lines, i + 1, width)
+    return rows
+
+
+def friedland_ch11_projection(text: str) -> dict:
+    """Chapter 11, Exhibit I, Sheet 7: ultimate claims as ultimate severity times ultimate claim counts."""
+    lines = lines_of(text)
+    rows = origin_rows(lines, lines.index('(7)') + 1, 'Total', 6)
+    keys = ['age', 'reported_severity', 'cdf', 'severity', 'counts', 'ultimate']
+    totals, _ = take_numbers(lines, lines.index('Total') + 1, 2)
+    return {
+        'locator': 'Chapter 11, Exhibit I, Sheet 7',
+        'printed_page': printed_page(lines),
+        'units': 'severities in $, ultimate claims in $000',
+        'rows': [{'origin': o, **dict(zip(keys, v))} for o, v in rows.items()],
+        'totals': dict(zip(['counts', 'ultimate'], totals)),
+    }
+
+
+def friedland_ch11_unpaid(text: str) -> dict:
+    """Chapter 11, Exhibit I, Sheet 8: the IBNR and unpaid claims the projection leaves."""
+    lines = lines_of(text)
+    rows = origin_rows(lines, lines.index('(7)') + 1, 'Total', 6)
+    keys = ['reported', 'paid', 'ultimate', 'case', 'ibnr', 'unpaid']
+    return {
+        'locator': 'Chapter 11, Exhibit I, Sheet 8',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'rows': [{'origin': o, **dict(zip(keys, v))} for o, v in rows.items()],
+    }
+
+
+def numbered_lines(lines: list[str]) -> dict[str, dict]:
+    """Lines printed as '(3)', a label, then one value for each column, keyed by number."""
+    rows: dict[str, dict] = {}
+    for i, line in enumerate(lines[:-2]):
+        m = re.match(r'^\((\d+)\)$', line)
+        if not m or parse_number(lines[i + 1]) is not None or re.match(r'^\(\d+\)$', lines[i + 1]):
+            continue
+        values = []
+        j = i + 2
+        while j < len(lines) and parse_number(lines[j]) is not None:
+            values.append(parse_number(lines[j]))
+            j += 1
+        if values and m.group(1) not in rows:
+            rows[m.group(1)] = {'label': lines[i + 1], 'values': values}
+    return rows
+
+
+def friedland_ch11_two_years(locator: str):
+    """Chapter 11, Exhibits III and IV: frequency times exposure, then severity, for the two latest years."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        at = lines.index('Accident Year')
+        origins = [lines[at + 1], lines[at + 2]]
+        if not all(YEAR.match(o) for o in origins):
+            raise ValueError(f'expected two accident years after "Accident Year", found {origins}')
+        rows = numbered_lines(lines)
+        for n, r in rows.items():
+            if len(r['values']) != len(origins):
+                raise ValueError(f'line ({n}): expected {len(origins)} values, read {len(r["values"])}')
+        return {'locator': locator, 'printed_page': printed_page(lines), 'units': '$', 'origins': origins, 'rows': rows}
+    return parse
+
+
+def titled_triangle(lines: list[str], title: str, width: int) -> dict:
+    """A triangle headed by `title` alone on its line, as an exhibit prints one of several on a page."""
+    at = lines.index(title)
+    table = text_table(lines[at:], title, width)
+    for k, row in enumerate(table['values']):
+        if sum(v is not None for v in row) != width - k:
+            raise ValueError(f'{title}: origin {table["origins"][k]} has {sum(v is not None for v in row)} values, not {width - k}')
+    return table
+
+
+def friedland_ch12_data(text: str) -> dict:
+    """Chapter 12, Exhibit I, Sheet 1: the case outstanding and incremental paid claim triangles."""
+    lines = lines_of(text)
+    return {
+        'locator': 'Chapter 12, Exhibit I, Sheet 1',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'case': titled_triangle(lines, 'Case Outstanding as of (months)', 10),
+        'incremental_paid': titled_triangle(lines, 'Incremental Paid Claims as of (months)', 10),
+    }
+
+
+def friedland_ch12_ratios(locator: str):
+    """Chapter 12, Exhibit I, Sheets 2 and 3: a ratio's latest-three average and the selection, with its ratio to ultimate."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        latest, _ = take_numbers(lines, lines.index('Latest 3') + 1, 9)
+        selected, _ = take_numbers(lines, lines.index('Selected') + 1, 10)
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'latest_3': latest,
+            'selected': selected[:-1],
+            'to_ultimate': selected[-1],
+        }
+    return parse
+
+
+def friedland_ch12_unpaid(text: str) -> dict:
+    """Chapter 12, Exhibit I, Sheet 5: projected ultimate claims, IBNR and the unpaid claim estimate."""
+    lines = lines_of(text)
+    start = lines.index('(7)') + 1
+    rows = year_rows(lines, start, 'Total', width=6)
+    keys = ['reported', 'paid', 'ultimate', 'case', 'ibnr', 'unpaid']
+    # The heading has a "Total" column of its own: the totals' row is the one after the years.
+    totals, _ = take_numbers(lines, lines.index('Total', start) + 1, 6)
+    return {
+        'locator': 'Chapter 12, Exhibit I, Sheet 5',
+        'printed_page': printed_page(lines),
+        'units': '$000',
+        'rows': [{'origin': y, **dict(zip(keys, v))} for y, v in rows.items()],
+        'totals': dict(zip(keys, totals)),
+    }
+
+
+def friedland_triangles(locator: str, titles: dict[str, str], width: int, units: str):
+    """An exhibit sheet's triangles, each under its own heading: `titles` names the ones to read."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'units': units,
+            **{key: titled_triangle(lines, title, width) for key, title in titles.items()},
+        }
+    return parse
+
+
+def friedland_ch13_case_adjusted(text: str) -> dict:
+    """Chapter 13, Exhibit I, Sheet 6: the reported claims restated at the latest case adequacy, and the trend used."""
+    lines = lines_of(text)
+    exhibit = friedland_triangles('Chapter 13, Exhibit I, Sheet 6', {
+        'adjusted_average_case': 'Adjusted Average Case Outstanding as of (months)',
+        'adjusted_reported': 'Adjusted Reported Claims as of (months)',
+    }, 8, '$')(text)
+    trend = parse_number(lines[lines.index('Selected Annual Severity Trend Rate') + 1])
+    if trend is None:
+        raise ValueError('Chapter 13, Exhibit I, Sheet 6: no severity trend under its heading')
+    return {**exhibit, 'severity_trend': trend}
+
+
+def friedland_ch13_ultimate_counts(text: str) -> dict:
+    """Chapter 13, Exhibit II, Sheet 4: the projected ultimate claim counts the disposal rates are taken on."""
+    lines = lines_of(text)
+    rows = year_rows(lines, lines.index('(5)') + 1, 'Total', width=4)
+    keys = ['age', 'reported_counts', 'cdf', 'ultimate_counts']
+    return {
+        'locator': 'Chapter 13, Exhibit II, Sheet 4',
+        'printed_page': printed_page(lines),
+        'units': 'counts',
+        'rows': [{'origin': y, **dict(zip(keys, v))} for y, v in rows.items()],
+    }
+
+
+def labelled_values(lines: list[str]) -> dict[str, dict]:
+    """Numbered lines with a label, '(8) Selected ULAE Ratio', and every number printed after it, keyed by number."""
+    rows: dict[str, dict] = {}
+    for i, line in enumerate(lines):
+        m = re.match(r'^\((\d+)\)\s+(.+)$', line)
+        if not m or m.group(1) in rows:
+            continue
+        values = []
+        j = i + 1
+        while j < len(lines) and parse_number(lines[j]) is not None:
+            values.append(parse_number(lines[j]))
+            j += 1
+        if values:
+            rows[m.group(1)] = {'label': m.group(2).strip(), 'values': values}
+    return rows
+
+
+def friedland_ch17(locator: str, last_column: str, keys: list[str], units: str):
+    """Chapter 17's ULAE exhibits: calendar years of paid ULAE and claims with their ratios, then the numbered lines."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        start = lines.index(last_column) + 1
+        rows = year_rows(lines, start, 'Total', width=len(keys))
+        totals, _ = take_numbers(lines, lines.index('Total', start) + 1, len(keys))
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'units': units,
+            'rows': [{'year': y, **dict(zip(keys, v))} for y, v in rows.items()],
+            'totals': dict(zip(keys, totals)),
+            'lines': labelled_values(lines),
         }
     return parse
 
@@ -603,6 +907,32 @@ FRIEDLAND_EXHIBITS = {
     'ch6_table_8': (75, friedland_ch6(['Table 8 – Reported Claim Count Development Triangle'])),
     'ch6_table_9': (76, friedland_ch6(['Table 9 – Closed Claim Count Development Triangle'])),
     'ch6_table_10': (78, friedland_ch6(['Table 10 – Ratio of Closed-to-Reported Claim Counts'])),
+    'ch5_table_5': (60, friedland_ch5_listing),
+    'ch5_table_8': (62, friedland_ch5(['Table 8 – Cumulative Paid Claim Triangle'])),
+    'ch5_table_10': (64, friedland_ch5(['Table 10 – Case Outstanding Triangle'])),
+    'ch5_table_11': (65, friedland_ch5(['Table 11 – Reported Claim Development Triangle'])),
+    'ch5_table_12': (66, friedland_ch5(['Table 12 – Reported Claim Count Development Triangle'])),
+    'ch15_exhibit4_sheet3': (370, friedland_ch15_monitoring),
+    'ch11_exhibit1_sheet7': (227, friedland_ch11_projection),
+    'ch11_exhibit1_sheet8': (228, friedland_ch11_unpaid),
+    'ch11_exhibit3_sheet10': (245, friedland_ch11_two_years('Chapter 11, Exhibit III, Sheet 10')),
+    'ch11_exhibit4_sheet3': (248, friedland_ch11_two_years('Chapter 11, Exhibit IV, Sheet 3')),
+    'ch12_exhibit1_sheet1': (276, friedland_ch12_data),
+    'ch12_exhibit1_sheet2': (277, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 2')),
+    'ch12_exhibit1_sheet3': (278, friedland_ch12_ratios('Chapter 12, Exhibit I, Sheet 3')),
+    'ch12_exhibit1_sheet5': (280, friedland_ch12_unpaid),
+    'ch13_exhibit1_sheet1': (300, friedland_triangles('Chapter 13, Exhibit I, Sheet 1', {'reported': 'Unadjusted Reported Claims as of (months)'}, 8, '$')),
+    'ch13_exhibit1_sheet2': (301, friedland_triangles('Chapter 13, Exhibit I, Sheet 2', {'paid': 'Unadjusted Paid Claims as of (months)'}, 8, '$')),
+    'ch13_exhibit1_sheet4': (303, friedland_triangles('Chapter 13, Exhibit I, Sheet 4', {'open_counts': 'Open Claim Counts as of (months)'}, 8, 'counts')),
+    'ch13_exhibit1_sheet6': (305, friedland_ch13_case_adjusted),
+    'ch13_exhibit2_sheet1': (310, friedland_triangles('Chapter 13, Exhibit II, Sheet 1', {'paid': 'Paid Claims as of (months)'}, 8, '$000')),
+    'ch13_exhibit2_sheet2': (311, friedland_triangles('Chapter 13, Exhibit II, Sheet 2', {'closed_counts': 'Closed Claim Counts as of (months)'}, 8, 'counts')),
+    'ch13_exhibit2_sheet4': (313, friedland_ch13_ultimate_counts),
+    'ch13_exhibit2_sheet5': (314, friedland_triangles('Chapter 13, Exhibit II, Sheet 5', {'adjusted_closed_counts': 'Adjusted Closed Claim Counts as of (months)'}, 8, 'counts')),
+    'ch17_exhibit1': (415, friedland_ch17('Chapter 17, Exhibit I', '(4)', ['paid_ulae', 'paid', 'ratio'], '$')),
+    'ch17_exhibit2': (416, friedland_ch17('Chapter 17, Exhibit II', '(7)', ['paid_ulae', 'paid', 'reported', 'average', 'paid_ratio', 'ratio'], '$')),
+    'ch17_exhibit4_sheet2': (420, friedland_ch17('Chapter 17, Exhibit IV, Sheet 2', '(7)', ['paid_ulae', 'paid', 'reported', 'average', 'paid_ratio', 'ratio'], '$000')),
+    'ch13_exhibit2_sheet8': (317, friedland_triangles('Chapter 13, Exhibit II, Sheet 8', {'adjusted_paid': 'Adjusted Paid Claims as of (months)'}, 8, '$000')),
 }
 
 
@@ -617,7 +947,8 @@ def extract(pdf_path: str, source: dict, exhibits_by_page: dict) -> dict:
     doc = pymupdf.open(pdf_path)
     exhibits = {}
     for key, (page, parse) in exhibits_by_page.items():
-        exhibit = parse(doc[page - 1].get_text())
+        # A parser that needs each word's place on the page says so (`parse.words`).
+        exhibit = parse(doc[page - 1].get_text('words') if getattr(parse, 'words', False) else doc[page - 1].get_text())
         exhibit['pdf_page'] = page
         exhibits[key] = exhibit
     return {

@@ -6,21 +6,37 @@ import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { PICK } from '@/components/ui/ink'
 import { TRIED_FILTERS, type TriedFilter } from '@/lib/quizBuilder'
 import type { Difficulty } from '@/lib/parser'
+import { examAccentStyle } from '@/lib/examColors'
 import { questionsWord } from '@/lib/quizSetup'
 import type { PillSection, SettingPill } from '@/lib/practiceHome'
 import { drawSchedule } from '@/lib/drawRun'
 import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
+/** The exam's hue mixed into the ground: pale in light, deep in dark, so the text and outlines on it keep their contrast. */
+const EXAM_WASH =
+  'border-transparent bg-[color-mix(in_srgb,var(--exam-accent-vivid)_10%,hsl(var(--ground)))] dark:bg-[color-mix(in_srgb,var(--exam-accent-vivid)_30%,hsl(var(--ground)))]'
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
+
+/** The card's round buttons: a soft disc of the text colour, no outline, so Start is the one shape that stands out. */
+const SOFT_ROUND = cn(
+  'flex shrink-0 items-center justify-center rounded-full bg-foreground/10 transition-colors enabled:hover:bg-foreground/20 enabled:active:bg-foreground/20 disabled:opacity-40',
+  FOCUS_RING,
+)
+
 /**
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
- * reader's own quiz as an outline. The count between a minus and a plus, the
- * time it should take under it, two buttons — **Topics**, saying the topics
- * picked, and **Settings** — Shuffle, and Start, the page's one filled button. Each button opens its own
- * popup; the count itself can be typed. Shuffle draws the questions now and
- * lists them, and Start then sits that draw.
+ * reader's own quiz, on a pale wash of the exam's colour. The count between a minus and a plus, the
+ * time it should take under it, two plain labels — **Topics**, saying the topics
+ * picked, and **Settings** — then Shuffle as a round icon beside Start, the
+ * page's one filled button. Nothing on it is outlined. Each label opens its own
+ * popup; the count itself can be typed. Shuffle draws the questions now, shown
+ * as marks beside the time, and Start then sits that draw.
  */
 export function QuizCard({
+  examKey,
   count,
   maxCount,
   estimate,
@@ -32,6 +48,8 @@ export function QuizCard({
   drawn,
   emptyNote,
 }: {
+  /** The exam whose colour the card wears; one with no hue keeps the outline. */
+  examKey: string
   /** How many questions Start launches. */
   count: number
   /** What the pool holds; 0 while unknown, which caps nothing. */
@@ -53,24 +71,30 @@ export function QuizCard({
   const empty = count === 0
   const canLess = count > 1
   const canMore = count > 0 && (maxCount === 0 || count < maxCount)
+  const accent = examAccentStyle(examKey)
+  const hasDraw = !!drawn && drawn.length > 0
+  const time = empty && emptyNote ? emptyNote : estimate
   return (
-    <section aria-label="Your quiz" className={cn(OUTLINE_CARD, 'flex flex-col gap-[18px] p-5')}>
-      <div className="flex items-center justify-between gap-2">
-        <StepButton label="One question fewer" sound="countDown" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
-          <Minus className="h-6 w-6" aria-hidden="true" />
-        </StepButton>
-        <div className="flex min-w-0 flex-col items-center gap-0.5">
+    <section aria-label="Your quiz" style={accent} className={cn(OUTLINE_CARD, accent && EXAM_WASH, 'flex flex-col gap-3 p-5')}>
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-2">
+          <StepButton label="One question fewer" sound="countDown" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
+            <Minus className="h-6 w-6" aria-hidden="true" />
+          </StepButton>
           <CountField count={count} maxCount={maxCount} onChange={onCountChange} />
-          {empty && emptyNote
-            ? <span className="text-center text-[15px]">{emptyNote}</span>
-            : estimate && <span className="text-[15px] tabular-nums">{estimate}</span>}
+          <StepButton label="One question more" sound="countUp" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
+            <Plus className="h-6 w-6" aria-hidden="true" />
+          </StepButton>
         </div>
-        <StepButton label="One question more" sound="countUp" disabled={!canMore} onClick={() => onCountChange(count + 1)}>
-          <Plus className="h-6 w-6" aria-hidden="true" />
-        </StepButton>
+        {/* What the count comes to: the time, and the questions once Shuffle has
+            drawn them. The row keeps its height, so nothing below it moves. */}
+        <div className="flex min-h-11 items-center justify-center gap-1">
+          {time && <span className="text-center text-[15px] tabular-nums">{time}</span>}
+          {hasDraw && <DrawnButton drawn={drawn} onStart={onStart} />}
+        </div>
       </div>
 
-      <div role="group" aria-label="Settings" className="grid grid-cols-2 gap-2">
+      <div role="group" aria-label="Settings" className="flex items-center justify-center gap-2">
         {pills.map(pill => (
           <button
             key={pill.id}
@@ -79,7 +103,7 @@ export function QuizCard({
             aria-label={`${pill.name}. Change`}
             aria-haspopup="dialog"
             onClick={() => onOpen(pill.section)}
-            className="flex h-12 min-w-0 items-center justify-center gap-[7px] rounded-full border-[1.5px] border-foreground px-[13px] text-[15px] font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+            className={cn('flex h-11 min-w-0 items-center justify-center gap-[7px] rounded-full px-4 text-[15px] font-semibold transition-colors hover:bg-foreground/10 active:bg-foreground/10', FOCUS_RING)}
           >
             {pill.id === 'topics'
               ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
@@ -89,39 +113,34 @@ export function QuizCard({
         ))}
       </div>
 
-      {drawn && drawn.length > 0 ? (
-        // The draw takes the Shuffle button's own row, at its height, so
-        // nothing below it moves: the questions open in a popup.
-        <DrawnRow drawn={drawn} onShuffle={onShuffle} onStart={onStart} />
-      ) : (
-        <Button
-          variant="edge"
-          size="main"
+      <div className="flex gap-2">
+        <button
+          type="button"
           data-testid="quiz-shuffle"
           data-sound="shuffle"
+          aria-label={hasDraw ? 'Shuffle again' : 'Shuffle'}
+          title={hasDraw ? 'Shuffle again' : 'Shuffle'}
           onClick={onShuffle}
           disabled={empty}
-          className="w-full rounded-full"
+          className={cn(SOFT_ROUND, 'h-[58px] w-[58px]')}
         >
-          <Shuffle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-          Shuffle
+          <Shuffle className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <Button
+          size="main"
+          data-tour="start-quiz"
+          // The launch cue, not a button's press: this is what the page is for.
+          data-sound="begin"
+          onClick={onStart}
+          disabled={empty}
+          className="min-w-0 flex-1 rounded-full"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
+            <path d="M7 4l13 8-13 8z" />
+          </svg>
+          Start
         </Button>
-      )}
-
-      <Button
-        size="main"
-        data-tour="start-quiz"
-        // The launch cue, not a button's press: this is what the page is for.
-        data-sound="begin"
-        onClick={onStart}
-        disabled={empty}
-        className="w-full rounded-full"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
-          <path d="M7 4l13 8-13 8z" />
-        </svg>
-        Start
-      </Button>
+      </div>
     </section>
   )
 }
@@ -177,47 +196,29 @@ export interface DrawnQuestion {
 
 const DIFFICULTY_WORD: Record<Difficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
 /**
- * The draw, in the Shuffle button's place: how many were drawn, which opens
- * the list, and a round button to shuffle again. Each question is dealt in
- * with its own `draw` cue, so what is heard is the size of the draw, and the
- * count climbs with it (`lib/drawRun.ts`).
+ * The draw, beside the time: a mark for each question, which opens the list.
+ * Each question is dealt in with its own `draw` cue, so what is heard is the
+ * size of the draw, and the count climbs with it (`lib/drawRun.ts`).
  */
-function DrawnRow({
-  drawn, onShuffle, onStart,
-}: {
-  drawn: readonly DrawnQuestion[]
-  onShuffle: () => void
-  onStart: () => void
-}) {
+function DrawnButton({ drawn, onStart }: { drawn: readonly DrawnQuestion[]; onStart: () => void }) {
   const key = drawn.map(d => d.id).join(',')
   const dealt = useDealt(key, drawn.length)
   const [open, setOpen] = useState(false)
   return (
-    <div data-testid="quiz-drawn" aria-live="polite" aria-busy={dealt < drawn.length} className="flex gap-2">
-      <Button
-        variant="edge"
-        size="main"
+    <div data-testid="quiz-drawn" aria-live="polite" aria-busy={dealt < drawn.length}>
+      <button
+        type="button"
         data-testid="quiz-drawn-open"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="min-w-0 flex-1 justify-between rounded-full !px-6"
+        className={cn('flex h-11 items-center gap-1.5 rounded-full px-3 transition-colors hover:bg-foreground/10 active:bg-foreground/10', FOCUS_RING)}
       >
         <span className="sr-only">{dealt} {questionsWord(dealt)} drawn: {difficultyTally(drawn.slice(0, dealt))}</span>
-        <span aria-hidden="true" className="flex min-w-0 items-center gap-[5px]">
+        <span aria-hidden="true" className="flex items-center gap-1">
           {drawn.slice(0, Math.min(dealt, MARKS_SHOWN)).map(d => <DifficultyMark key={d.id} difficulty={d.difficulty} />)}
           {dealt > MARKS_SHOWN && <span className="pl-0.5 text-sm font-semibold leading-none tabular-nums">+{dealt - MARKS_SHOWN}</span>}
         </span>
-        <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-      </Button>
-      <button
-        type="button"
-        data-testid="quiz-shuffle"
-        data-sound="shuffle"
-        aria-label="Shuffle again"
-        onClick={onShuffle}
-        className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
-      >
-        <Shuffle className="h-5 w-5" aria-hidden="true" />
+        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
       </button>
       {open && (
         <Popup onClose={() => setOpen(false)} labelledBy="quiz-drawn-title" className="sm:max-w-lg">
@@ -248,8 +249,8 @@ function DrawnRow({
   )
 }
 
-/** How many marks fit the row on a phone before the rest is a count. */
-const MARKS_SHOWN = 10
+/** How many marks fit beside the time on a phone before the rest is a count. */
+const MARKS_SHOWN = 6
 /** A difficulty's share of the card, in thirds. */
 const BARS: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 }
 
@@ -319,7 +320,7 @@ function StepButton({
       data-sound={sound}
       disabled={disabled}
       onClick={onClick}
-      className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-foreground transition-colors enabled:hover:bg-foreground/10 disabled:border-border disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
+      className={cn(SOFT_ROUND, 'h-[52px] w-[52px]')}
     >
       {children}
     </button>

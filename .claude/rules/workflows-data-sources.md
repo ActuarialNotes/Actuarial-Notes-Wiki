@@ -40,7 +40,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   label, and the open one (`WorkflowStepView.tsx`) is in its place in the list on a phone and beside it
   from `lg`. A calculation is a `StepCard` (`components/tools/StepCard.tsx`), which knows nothing about
   workflows: each number a field, "from **Trend Fit**" under one a link fills, its tables fitted to the
-  card's width. **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
+  card's width. **A box means it can be typed in** (`components/ui/well.ts`, style guide §13.17, 2026-12-28): shaded for the reader's own value, outlined for one a step or a file filled, none for what is read or worked out, so never style a cell's border by hand. Data comes in through one box, `components/workflow/DataDrop.tsx` (drop, choose or paste). **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
   on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (a search over every tool and what can use the steps here, then kind → area or exam → item); an empty workflow opens on the same search (`StartSheet.tsx`). A tool step stores only
   the fields moved off their defaults (`stepOwnInput`). A library
   workflow or a template goes in another as one **sub-workflow** step, taking values into the steps

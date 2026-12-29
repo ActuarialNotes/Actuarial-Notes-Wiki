@@ -31,12 +31,12 @@ export function plainLabel(label: string): string {
 
 /**
  * One formula. The braces keep KaTeX from breaking a long one in two: it
- * scrolls instead. On a card, which is itself pressed, it breaks (`wrap`).
+ * scrolls instead.
  */
-export function FormulaLine({ formula, wrap = false, className }: { formula: string; wrap?: boolean; className?: string }) {
+export function FormulaLine({ formula, className }: { formula: string; className?: string }) {
   return (
-    <span className={cn('block', !wrap && 'overflow-x-auto overflow-y-hidden', className)} data-math-magnify="none">
-      <MarkdownText inline>{wrap ? `$\\displaystyle ${formula}$` : `$\\displaystyle {${formula}}$`}</MarkdownText>
+    <span className={cn('block overflow-x-auto overflow-y-hidden', className)} data-math-magnify="none">
+      <MarkdownText inline>{`$\\displaystyle {${formula}}$`}</MarkdownText>
     </span>
   )
 }

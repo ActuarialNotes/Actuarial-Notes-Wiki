@@ -12,6 +12,7 @@ export { CHECKS, FILED_CHECKS, checksFor, checkedValueCount, runQuestionCheck, v
 export { QUESTION_CHECKS, type QuestionCheck } from './questionChecks'
 export { choiceOptions, defaultInput, evaluateArithmetic, normalizeInput, readNumber, readerMessage } from './input'
 export { formatValue } from './format'
+export { percentsAt } from './reserving/handoffs'
 export { decodeRunInput, encodeRunInput, runPath, toolBasePath } from './share'
 export { ToolInputError } from './types'
 export type * from './types'

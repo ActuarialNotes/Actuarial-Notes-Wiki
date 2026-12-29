@@ -28,8 +28,8 @@ paths:
 
 - `docs/actuarial-tools.md` — **Actuarial Tools**, the plan and what's built (§16): the Tools
   page (`/tools`, the second card of Apply, `TOOLS_ENABLED`) of actuarial
-  calculators — thirty-four so far across reserving, ratemaking, loss distributions, credibility
-  and financial maths, plus three Data Sources —
+  calculators — forty-six so far across reserving, ratemaking, loss distributions, credibility,
+  financial maths, capital and General, plus five Data Sources —
   that people use as a card (`components/tools/ToolCard.tsx`) and AI agents use through the
   MCP connector (`list_tools` / `describe_tool` / `run_tool`), all running one pure engine in
   `lib/tools/`. The connector runs it as a committed bundle, `quiz/api/_tools/engine.js`:

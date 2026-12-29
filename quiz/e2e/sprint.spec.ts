@@ -70,12 +70,14 @@ test.describe('Sprints', () => {
     await page.goto('/')
     await expect(page.getByTestId('practice-sprints-count')).toHaveText('90 seconds')
     await page.getByTestId('practice-sprints-open').click()
-    // A card says its formulas and opens its sprint.
-    await expect(card(page).locator('.katex')).toHaveCount(4)
+    // A card has no formulas on it; the popup it opens has them all.
+    await expect(card(page)).toContainText('0 of 4 automatic')
+    await expect(page.getByTestId('sprints').locator('.katex')).toHaveCount(0)
     await card(page).click()
     const popup = page.getByRole('dialog', { name: 'Interest and principal' })
     await expect(popup.getByTestId('sprints-automatic')).toHaveText('0 of 4 automatic · Best 3 right')
     await expect(popup.getByTestId('sprint-skill')).toHaveCount(4)
+    await expect(popup.locator('.katex')).toHaveCount(4)
     await popup.getByRole('button', { name: 'Start sprint' }).click()
 
     await expect(page.getByTestId('sprint')).toBeVisible()

@@ -57,7 +57,8 @@ export type FigureSpec =
       /** The y values are log10 of the quantity (a mortality curve): labels print 10^y. */
       yLog?: boolean
     }
-  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[] }
+  /** `unit` is what a cell prints as; a ratio (a factor) when absent. */
+  | { kind: 'heat'; rows: (number | null)[][]; rowLabels?: string[]; colLabels?: string[]; unit?: NumberUnit }
   | { kind: 'flows'; items: { t: number; amount: number; pv: number }[] }
   | {
       kind: 'split'
@@ -212,6 +213,17 @@ function presentValues(flows: { time: number; amount: number }[], i: number): nu
 
 type Builder = (result: ToolResult) => FigureSpec | null
 
+function ulaeFigure(r: ToolResult): FigureSpec {
+  const rows = rowsOf(r.input)
+  return {
+    kind: 'bars',
+    labels: rows.map(row => String(row.year)),
+    stacks: [{ name: 'ULAE ratio', values: (r.values.ratios as (number | null)[]).map(v => v ?? 0), role: 'base' }],
+    outline: { name: 'Ratio used', values: rows.map(() => num(r.values.ratio)) },
+    unit: 'percent',
+  }
+}
+
 const BUILDERS: Record<string, Builder> = {
   // ── Data Sources ─────────────────────────────────────────────────────────
   // Mortality over the whole table on a log scale (it rises roughly
@@ -304,9 +316,25 @@ const BUILDERS: Record<string, Builder> = {
   },
 
   // ── Reserving ────────────────────────────────────────────────────────────
+  'reserving.claim_triangle': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[]; values: (number | null)[][] }
+    return { kind: 'heat', rows: t.values, rowLabels: t.origins, colLabels: t.ages.map(String), unit: 'count' }
+  },
+
   'reserving.ratio_triangle': r => {
     const t = r.input.numerator as { origins: string[]; ages: number[] }
     return { kind: 'heat', rows: r.values.ratios as (number | null)[][], rowLabels: t.origins.map(String), colLabels: t.ages.map(String) }
+  },
+
+  // Each cell's adjusted value over the one it replaces: 1 along the latest diagonal.
+  'reserving.case_adequacy_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
+  },
+
+  'reserving.settlement_rate_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
   },
 
   'reserving.age_to_age_factors': r => {
@@ -357,6 +385,45 @@ const BUILDERS: Record<string, Builder> = {
       labels: rows.map(row => String(row.origin)),
       stacks: [{ name: 'Expected claims', values: r.values.expected as number[], role: 'result' }],
       outline: { name: 'Earned premium', values: rows.map(row => num(row.premium)) },
+      unit: 'money',
+    }
+  },
+
+  // Each origin's ultimate, with what is reported so far as the outline inside it.
+  'reserving.frequency_severity': r => {
+    const rows = rowsOf(r.input)
+    return {
+      kind: 'bars',
+      labels: rows.map(row => String(row.origin)),
+      stacks: [{ name: 'Ultimate', values: r.values.ultimate as number[], role: 'result' }],
+      outline: rows.every(row => row.reported != null) ? { name: 'Reported', values: rows.map(row => num(row.reported)) } : undefined,
+      unit: 'money',
+    }
+  },
+
+  // Each origin's ultimate: what is paid, and what the case outstanding still has to pay.
+  'reserving.case_outstanding_development': r => ({
+    kind: 'bars',
+    labels: (r.input.case as { origins: string[] }).origins.map(String),
+    stacks: [
+      { name: 'Paid', values: (r.table?.rows ?? []).map(row => num(row.paid)), role: 'base' },
+      { name: 'Unpaid', values: r.values.unpaid as number[], role: 'result' },
+    ],
+    unit: 'money',
+  }),
+
+  // Each calendar year's ULAE ratio, with the ratio the answer uses as the outline across them.
+  'reserving.ulae_classical': r => ulaeFigure(r),
+  'reserving.ulae_kittel': r => ulaeFigure(r),
+
+  // What was expected to emerge, with what did as the outline around it.
+  'reserving.expected_emergence': r => {
+    const actual = r.values.actual as (number | null)[]
+    return {
+      kind: 'bars',
+      labels: rowsOf(r.input).map(row => String(row.origin)),
+      stacks: [{ name: 'Expected', values: r.values.expected as number[], role: 'result' }],
+      outline: actual.every(v => v != null) ? { name: 'Actual', values: actual as number[] } : undefined,
       unit: 'money',
     }
   },
@@ -431,6 +498,25 @@ const BUILDERS: Record<string, Builder> = {
     ],
     unit: 'percent',
   }),
+
+  // Each row's answer as a stem from zero, so one taken from another can fall below the line.
+  'general.column_arithmetic': r => {
+    const results = (r.values.result as number[]) ?? []
+    const labels = (r.values.labels as string[]) ?? []
+    const total = r.values.total
+    const ratio = r.values.operation === 'divide' || r.values.operation === 'change'
+    return {
+      kind: 'lines',
+      series: [{ name: r.table?.columns.find(c => c.computed)?.label ?? 'Answer', points: results.map((y, x) => ({ x, y })), role: 'result' }],
+      // A ratio of the totals is a level the rows sit round; a sum of the rows is not.
+      ...(ratio && typeof total === 'number' ? { level: { y: total, name: 'All rows' } } : {}),
+      xTicks: results.length <= 8 ? labels.map((label, x) => ({ x, label })) : undefined,
+      zero: true,
+      stems: true,
+      xUnit: 'plain',
+      yUnit: r.tiles[0]?.unit ?? r.table?.columns.find(c => c.computed)?.unit ?? 'plain',
+    }
+  },
 
   'ratemaking.expense_ratios': r => {
     const F = num(r.values.fixed_provision)
@@ -568,6 +654,17 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // The indication and its complement on one line, with the blend between them.
+  'ratemaking.credibility_weighting': r => ({
+    kind: 'axis',
+    ticks: [
+      { name: 'Indication', value: num(r.values.indication), role: 'base' },
+      { name: 'Complement', value: num(r.values.complement), role: 'muted' },
+      { name: 'Weighted', value: num(r.values.weighted), role: 'result' },
+    ],
+    unit: r.values.unit === 'money' ? 'money' : 'percent',
+  }),
+
   'credibility.partial_credibility': r => {
     const standard = num(r.input.standard)
     const claims = num(r.input.claims)
@@ -606,6 +703,19 @@ const BUILDERS: Record<string, Builder> = {
   // Capital available beside what the test requires: the minimum, and on to
   // the target level it is 1/1.5 of. The ratio is how far the first bar reaches
   // against the minimum.
+  // ── General ──────────────────────────────────────────────────────────────
+  // Each figure as a bar, its control as the outline it should fill.
+  'general.reconcile': r => {
+    const rows = rowsOf(r.input)
+    return {
+      kind: 'bars',
+      labels: rows.map(row => String(row.item)),
+      stacks: [{ name: 'Your figure', values: rows.map(row => num(row.figure)), role: 'result' }],
+      outline: { name: 'Control', values: rows.map(row => num(row.control)) },
+      unit: 'money',
+    }
+  },
+
   'capital.mct_ratio': r => {
     const minimum = num(r.values.minimum)
     return {

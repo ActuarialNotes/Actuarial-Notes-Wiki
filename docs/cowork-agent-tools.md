@@ -143,7 +143,7 @@ generalized); a `Sample` never cited; the output is a **draft for review**, neve
 Cowork holds no experience data, so the agent's first job on most tasks is turning the reader's
 file into a tool's input. Three gaps:
 
-1. **Triangle from Claim Listing** (`docs/actuarial-tools.md` §4.1, Phase 2): transactions →
+1. **Triangle from Claim Listing** (built 2026-12-28, `docs/actuarial-tools.md` §16.4): transactions →
    a paid, reported or count triangle, with the ASOP 23 data checks as warnings. Without it, a
    reserve review can't start from what a claims system exports.
 2. **`map_table`**: `lib/workflowCsv.ts`'s `parseCsv` / `guessMapping` / `csvInput` as an MCP

@@ -7,7 +7,8 @@
 
 import { useMemo } from 'react'
 import { ChevronRight } from 'lucide-react'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
+import { OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
+import { TODAY_TILE, TODAY_TILE_PRESSABLE } from './todayLook'
 import { useQuizHistory } from '@/hooks/useQuizHistory'
 import {
   dayLabel, scoreColumns, scoreLabel, TODAY_HISTORY_SPAN, todayHistory,
@@ -49,7 +50,7 @@ export function QuizHistoryTile({ userId, examLabel, onOpen }: { userId: string;
       onClick={onOpen}
       aria-label={loading ? 'Quiz history' : `Quiz history: ${countLabel(count)}${keptPct !== null ? `, ${keptPct}% of points kept` : ''}`}
       data-testid="today-quiz-history"
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-full min-w-0 items-center gap-4 px-4 py-3.5 text-left')}
+      className={cn(TODAY_TILE, TODAY_TILE_PRESSABLE, 'flex w-full min-w-0 items-center gap-4 px-4 py-3.5 text-left')}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="flex items-center justify-between text-sm">
@@ -121,7 +122,7 @@ export function QuizHistoryPanel({ userId, examLabel, onOpen, onOpenEntry }: {
             </p>
             <ScoreColumns columns={columns} className="h-8 max-w-[220px] flex-1" />
           </div>
-          <ul className={cn(OUTLINE_TILE, 'overflow-hidden')}>
+          <ul className={cn(TODAY_TILE, 'overflow-hidden')}>
             {recent.map(e => <RecentRow key={e.id} entry={e} now={now} onOpen={onOpenEntry} />)}
           </ul>
         </>

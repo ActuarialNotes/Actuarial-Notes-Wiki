@@ -560,13 +560,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      cover, cover art on its cards and a colour and design for each practice area (`AREA_LOOK`),
      on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. Open: the areas'
      hues are the mock's and have not been checked against the exams' hues.
-  3. ⬜ **Today's cover** (the maintainer's decision, 2026-12-29; `style-guide.md` §14.6): the exam
-     switcher, days left and date on a short cover in the exam's colour, and icon tiles on the
-     session's steps. Behind a flag that is off, since every reader sees Today. Start stays on
-     the first screen. Open: outlined or filled cards, and how a red exam's tiles read beside
-     the Analytics chart.
+  3. ✅ **Today's cover** (the maintainer's decision, 2026-12-29; `style-guide.md` §14.6): the exam
+     switcher, search, profile button, days left and date on a short cover in the exam's colour;
+     filled cards on the grey ground; icon tiles on the session's steps; the week in a card of its
+     own. Built 2026-12-29 behind `TODAY_COVER_ENABLED`, which is **on**. Start stays on the
+     first screen (`e2e/today-cover.spec.ts`). Open: how a red exam's tiles read beside the
+     Analytics chart, and a wide screen's right-hand column.
   4. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
-  5. ⬜ **What D64 says.** Whether Today's flag goes on for everyone, and by default the rest of Apply (its home, Tools, Data Sources) takes the
+  5. ⬜ **What D64 says.** Whether Today's cover stays on, and by default the rest of Apply (its home, Tools, Data Sources) takes the
      full look, and Practice's home, an exam's page, the Resources shelf, the Store and You take
      the **light look**: the family colour and icon tiles on the redesign's outlined cards, with
      no cover and no filled card.
@@ -1734,7 +1735,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
-| D64 | After Workflows' starting page has been in the **cover look** for two weeks: whether Today's cover is switched on for every reader, whether the rest of Apply takes the look too, and whether the other places take the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–5 | Today's cover stays behind its flag. The full look for the rest of Apply, the light look elsewhere. Nothing a reader outside Workflows sees changes until this is answered |
+| D64 | After Workflows' starting page has been in the **cover look** for two weeks: whether Today's cover stays on, whether the rest of Apply takes the look too, and whether the other places take the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–5 | Today's cover is built and its flag is on (step 3). The full look for the rest of Apply, the light look elsewhere. Nothing a reader outside Workflows sees changes until this is answered |
 | D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
@@ -1927,6 +1928,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
+  controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
+  Style guide §14.6.
 - **2026-12-29, Today's cover added to the cover look (X20, step 3).** The maintainer chose to
   redraw Today with a short cover in the exam's colour, which the narrowed plan had left out. It
   is to be built behind a flag and switched on with D64. Style guide §14.6.

@@ -1592,7 +1592,7 @@ The look has two strengths, and a screen takes one or neither:
 | **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Built, on outlined tiles |
 | **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
 | **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
-| **Cover** | A short cover in the exam's colour, and icon tiles on the session's steps (§14.6). Everything under the cover stays §13 | Today | Next to build, behind a flag (the maintainer's decision, 2026-12-29) |
+| **Cover** | A short cover in the exam's colour, and icon tiles on the session's steps (§14.6). Filled cards under it | Today | Built 2026-12-29, with filled cards; `TODAY_COVER_ENABLED` is on |
 | **None** | §13 as it is | A question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
 
 Why it stops where it does:
@@ -1704,25 +1704,32 @@ Until D64 is answered, don't use these pieces outside Workflows.
 
 ### 14.6 Today's cover
 
-Decided by the maintainer on 2026-12-29, after the trial was planned without it. Today is the one
-screen in the look that every reader sees, so it is built behind a flag (`lib/featureFlags.ts`)
-that is off, and switched on by the maintainer.
+Decided by the maintainer on 2026-12-29 and built the same day, with filled cards (the
+maintainer's choice from the mock). The switch is `TODAY_COVER_ENABLED` in
+`lib/featureFlags.ts`, **on**. Off, Today is §13's again: both are kept. Every surface on Today
+takes its classes from `components/today/todayLook.ts`, so the screen is one look throughout.
 
-| Part | Now | With the cover |
+| Part | With the flag off | With the cover |
 |---|---|---|
-| The top of the screen | `PlaceTopRow` (the exam switcher, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`EXAM_HUES`), the switcher, the profile button and the date on `COVER_GLASS`. Nothing is added to it |
-| The session's steps | A plain icon beside Fix mistakes, Learn and Review | `IconTile`, `soft` |
-| The days studied | The plan's `--tint` | Unchanged: `--tint` is already the exam's colour |
-| Cards | `OutlineCard` on the ground | **Open.** Outlined, as Workflows is built, or `FilledCard` on `SHELF_GROUND`. Build outlined until the maintainer says otherwise |
+| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`), all in white. The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
+| The ground and the cards | `OutlineCard` on `--ground` | `FilledCard` on `SHELF_GROUND`: the day's card, the notices above it, the plan's preview, the tiles, Quiz history. A Pro feature a free reader sees keeps a dashed edge |
+| The session's length | The value, underlined | An outlined pill with a chevron |
+| The session's bar | One bar | A piece a step, each as long as its share of the session, filling in `--tint` |
+| The session's steps | A plain icon beside Read, Fix mistakes, Learn and Review | `IconTile`, `soft`, in the exam's colour |
+| The week | Inside the day's card, 30px circles with the day under each | A card of its own under the day's card: 38px circles with the day inside. Studied is filled in `--tint` with a white tick, today a ring in the text colour. Another week shows dates, and a day's full date is its title |
 | Start | The one filled button, black or white | Unchanged |
-| The Syllabus, Analytics and Quiz history tiles | Black and white, answer colours in the Analytics chart | Unchanged. The exam's colour stays out of them |
+| The Syllabus, Analytics and Quiz history tiles | Black and white, answer colours in the Analytics chart | Filled; otherwise unchanged. The exam's colour stays out of them |
 
-- **The test is the one Today has:** Start is on the first screen of a 390 × 844 phone at every
-  session length (redesign spec §4.1). In the mock the cover moves Start down by 14px.
-- **A cover design for each exam**, chosen once and kept, so an exam is known by its picture as
-  well as its colour. Until they are chosen, `coverMotifFor(examKey)`.
+- **The test is the one Today has:** Start is on the first screen of a 390 × 844 phone
+  (`e2e/today-cover.spec.ts`, for Exam P and Exam 5). A notification above the session still
+  pushes it down, as it does with the flag off.
+- **A cover design for each exam** (`lib/examCover.ts`), chosen once and kept, so an exam is known
+  by its picture as well as its colour: Exam P horizon, MAS-I bell, Exam 5 cascade, Exam 9 dunes.
+  An exam not chosen yet gets `coverMotifFor(examKey)`.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
-  screen as the Analytics chart's red. Look at this before the flag goes on: if a red Fix
-  mistakes tile reads as *incorrect*, the tiles go back to plain icons for every exam and the
-  cover carries the colour alone.
-- The scroll-up bar (§13.14) and the desktop layout are not drawn yet.
+  screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile
+  reads as *incorrect*, the tiles go back to plain icons for every exam and the cover carries
+  the colour alone.
+- **A wide screen** has no cover (the rail carries the exam and the reader): it takes the grey
+  ground, the filled cards, the icon tiles and the week's card. Its right-hand column is still
+  drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.

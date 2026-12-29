@@ -775,11 +775,18 @@ dashboard, a search result — gets the plain bar.
   of a development triangle, each diagonal pulsing in turn, no words. It fades in after 300ms,
   so a short wait shows nothing. Every route fallback (`WikiFallback`) and the quiz's wait for
   its questions use it.
-- **Loading the app (first visit):** the full development triangle in `index.html` (`#boot`),
-  plain HTML drawn before any bundle. It fills **one diagonal per boot step that has really
-  happened** (page, styles, app code, started, session, drawn, first page ready — the later
-  steps reported through `bootStep` in `components/BootDone.tsx`), then the *Ult* column goes
-  green and it lifts. Never advance it on a timer: a step it can't measure fills when it ends.
+- **Loading the app (first visit):** the name over one of ten pictures in `index.html` (`#boot`),
+  plain HTML and SVG drawn before any bundle: a development triangle, a Galton board, payments
+  discounted to a present value, a life table, a least-squares line, a bond balanced at its
+  duration, a simulation, a Venn diagram, on-level premium and credibility. The triangle comes first,
+  then the next one each time a picture has been seen (localStorage
+  `actuarial-notes-boot-picture`). They share one footprint, so the name never moves. Each has
+  seven parts and fills **one part per boot step that has really happened** (page, styles, app code, started, session, drawn, first page ready — the later
+  steps reported through `bootStep` in `components/BootDone.tsx`), then the
+  picture's answer (the *Ult* column, the curve, the stack, the line) goes green and it
+  lifts. A new picture is one more entry in `pictures`: draw it 268 × 182 with
+  `part()`, black, white and grey until the end, move only opacity and transforms where you can
+  (the app's code is loading on the same thread), get the method right, and finish within `HOLD`. Never advance it on a timer: a step it can't measure fills when it ends.
 - **Loading inside a control:** `Loader2` spinner with `animate-spin`, `h-4 w-4`, beside muted
   text (`text-sm text-muted-foreground`).
 - **Empty:** centered icon in a soft `bg-primary/10 rounded-2xl` tile + short heading +
@@ -1092,19 +1099,37 @@ production build) shows every piece in both themes. Today (`pages/Dashboard.tsx`
 `components/today/`) and its Syllabus and Analytics overlays are the first screens built from
 them; the session (the quiz's question screen and its results, §13.6) is the second.
 
-### 13.1 One ground, outlined cards
+### 13.1 A grey ground, filled cards, and paper
+
+Since 2026-12-29 (roadmap X20, D64) every screen is drawn the way Today and Workflows are: a
+grey ground with filled cards on it. A screen that is read is **paper**: white, with outlined
+cards. Text is black on both (white in the dark theme), at full contrast.
 
 | Role | Token / class | Rule |
 |---|---|---|
-| Ground | `--ground`, `bg-ground` (`GROUND`) | The one background: white in light, black in dark. No filled card surfaces on it |
+| Ground | `--ground`, `bg-ground` (`GROUND`) | A step off white in light (95%), black in dark |
 | Text and icons | `text-foreground` | One text colour. Hierarchy is size and weight, never `text-muted-foreground` |
 | Line | `border-border` | The one neutral: hairlines, empty tracks, the outline of anything not selected |
-| Card | `OutlineCard` / `OUTLINE_CARD` | A 1px outline in the line colour, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`) |
-| Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` |
+| Card | `OutlineCard` / `OUTLINE_CARD` | `.surface-card`: filled with `--surface` (`--card`) and lifted by `--shadow-card`, no outline, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`). The name is from when it was an outline, and on paper it still is one |
+| Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` (`.surface-press`): more lift under the pointer |
+| Grouped list | `ListPanel` | The same surface |
+| Paper | `.on-paper` on the screen's root | White in light, black in dark. Every card inside is a 1px outline again with no fill and no shadow, so an answer's green or red edge reads. A question and its feedback (`/quiz`, a sprint), a concept, a resource, a question's page and a formula sheet (`WikiLayout`), the concept popup and the PDF reader |
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
-All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
-else on a redesigned screen. Two cards are filled. The Quiz screen's setup card (`QuizCard`) wears a
+- **A card's surface is three variables** (`--surface`, `--surface-edge`, `--surface-shadow`,
+  `index.css`), which `.on-paper` changes. So a component never asks which kind of screen it is
+  on: it uses `OUTLINE_CARD` and gets the right one. `.surface-card` is in the components layer,
+  so a caller's own `bg-*`, `border-*` or `shadow-*` class still wins. A picked tile adds
+  `border-foreground` as before.
+- **`bg-ground` inside a card is a well.** It is grey on the white card: right for a box inside
+  a card, wrong for something that should match the card (leave the background off there).
+- **The colours that must be seen on the ground are checked against the grey**
+  (`answerState.test.ts`): the answer colours at 4.5:1 and Level 1's shade at 3:1.
+- **A new screen is filled unless it is read.** Reading is a concept's text or a question. A
+  list, a form, results and Analytics are filled.
+
+All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo`, on a place's
+cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears a
 pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
 dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
@@ -1559,8 +1584,228 @@ cell there is one of four things, and the box alone says which:
   (`WELL_MISSING`). **Default** and **Missing** stay the only marks (§13.13).
 - Pointing at a box outlines it in the text colour; focus is the ring. Nothing with no box does either.
 - The shaded box is the one fill on the ground besides an answer state. It is a field, never a card
-  or a row.
+  or a row. On a workflow's page the shade is a wash of the step's practice area (§14); on a tool's
+  page it is grey.
 - A row's name that can't be changed there is text; one that can (the table behind **See the
   table**, a table typed in on a data or task step) is a box like any other cell.
 - Numbers are set right and names left, in a box or out of one, so a column reads down.
+- **A calculation's number can be dragged** (`hooks/useValueDrag.ts` over `lib/valueDrag.ts`; the
+  maintainer's request, 2026-12-29). Pulled sideways, right raises it and left lowers it, and the
+  answer follows. It lands on round numbers in steps that suit its size, quickens further out, stops at
+  the field's ends, and is exactly what it was once back where it started. A tap or a click still puts
+  the cursor in it, a swipe up or down still scrolls, and a drag in a box that has the cursor selects
+  its text. Under a finger the number is drawn above the box; nothing marks the box at rest but the
+  cursor. In the table behind **See the table** only a mouse drags: a finger scrolls it sideways, and
+  a tap opens the stepper. Figures read off a document, a task's answer and a judgment's options are
+  a record, so they are only typed.
 
+---
+
+## 14. The cover look
+
+The look of the Workflows starting page (roadmap X20, 2026-12-29). It was tried on Workflows and
+Today, and **the maintainer took it app-wide the same day** (D64): §14.7 says what every screen
+takes. The table below is the trial as it was planned, kept for the reasons in it.
+`/design/base` shows the pieces in both themes.
+
+**The trial is built** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the cover, cover
+art on a template's and a workflow's card, and a colour and a design for each practice area
+(`AREA_LOOK` in `lib/workflowLibrary.ts`). Its cards are still the redesign's outlined tiles on
+the one ground, and it draws its icons itself: `FilledCard` and `IconTile` are not on it yet.
+
+The look has two strengths, and a screen takes one or neither:
+
+| Strength | What it is | Screens | Status |
+|---|---|---|---|
+| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Built, on outlined tiles |
+| **Light, with a strip** | The family colour and icon tiles on outlined cards, and the workflow's own cover art as its 56px top bar | Workflows: a workflow's page | The trial. Built 2026-12-29 |
+| **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
+| **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
+| **Cover** | A short cover in the exam's colour, and icon tiles on the session's steps (§14.6). Filled cards under it | Today | Built 2026-12-29, with filled cards; `TODAY_COVER_ENABLED` is on |
+| **None** | §13 as it is | A question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
+
+Why it stops where it does:
+
+- **Full is for a library.** Workflows' starting page lists the reader's workflows, the templates
+  and every calculation and table, and the rest of Apply is the same kind of page. Apply holds dozens of calculations, tables and templates, and a
+  colour and an icon for each practice area help a reader find one. Practice has three cards and
+  Today has one session: there is little to find, so the gain is small.
+- **A cover costs height.** A tall one takes about a third of a phone's screen and says nothing.
+  That is fine on a page opened now and then, and a tax on one opened every day. So Today's is
+  short and holds only what the top of Today held already.
+- **Answers keep their colours to themselves.** Green, red and amber mean an answer (§13.3), and
+  some families sit on those hues (Exam 9 is red, CIA's P&C exams green). So the family colour
+  stays off every screen that shows answers, whatever its hue.
+
+A screen is one strength throughout. Don't put a filled card on a §13 screen, or an outlined card
+under a cover.
+
+**A workflow's page** (`/workflows/:id`, 2026-12-29) is a working page, so it takes no tall cover.
+Its top bar is a strip of the art on its card in the library (`workflowArea`), with the back and
+Run buttons in glass. Each step wears its practice area's icon tile (`components/workflow/AreaTile.tsx`,
+`stepArea`, `stepIcon`): soft in the list, solid on the open step. Add a step's tools and areas wear
+theirs. The box a reader types in is shaded with the step's area in place of grey (`.family-wells`),
+and §13.17's meanings hold. Buttons, Default and Missing stay black and white. **None of this is
+drawn on a tool's own page**, which is the same editor given `page`: every piece is behind `colour`.
+
+### 14.1 The cover
+
+`components/ui/Cover.tsx`. Dark band art with the place's title, one line and its search over it.
+A cover is black in both themes, so what sits on it is white.
+
+| Part | Piece | Rule |
+|---|---|---|
+| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
+| Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
+| Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
+| Short | `<Cover size="short">` | As tall as what is on it. Today's (§14.6) |
+| Strip | `CoverStrip` | 60px of art across the top of a card, with the card's icon tile sitting across its lower edge |
+| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
+| The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
+
+**Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
+`horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
+for distributions, `cascade` for a development triangle). Otherwise leave `motif` out and
+`coverMotifFor` picks one from the name, the same one each time. Things in one family share a hue
+and are told apart by their design, so colour goes on meaning the family.
+
+A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
+point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square.
+
+### 14.2 The family colour
+
+`lib/familyColor.ts`. A family is a group of things that share one hue. On Apply it is a practice
+area. Everywhere else it is an exam, and the hue is `EXAM_HUES` (`lib/examColors.ts`): don't grow
+a second palette for exams.
+
+Put the `FAMILY` class and `familyStyle(hue)` on an element, and everything inside can use:
+
+| Token | Tailwind | For |
+|---|---|---|
+| `--family` | `text-family`, `bg-family` | The colour as text, an icon or a bar's fill. 4.5:1 on a tinted chip in both themes |
+| `--family-solid` | `bg-family-solid` | The fill under a white icon. 3:1 against white at every hue |
+| `--family-tint` | `bg-family-tint` | The pale wash behind `--family`: 10% in light, 16% in dark |
+
+A hue is not a readable colour by itself: at one lightness a green is far brighter than a blue.
+`familyTones` works out the lightness each tone needs at that hue, and `familyColor.test.ts`
+checks all 360.
+
+- **May wear it:** a cover, an icon tile, a progress bar, a chip (`FAMILY_CHIP`).
+- **May not:** a button (the pick and the main action stay black and white, §7.0), a level square
+  (§13.2), and anything on a screen that shows answers. Some families sit on the answer hues
+  (Exam 9 is red, CIA's P&C exams green), which is why the rule is the screen and not the hue.
+- `--tint` (today's study plan, §7.0) is a different thing and stays.
+
+### 14.3 The icon tile
+
+`components/ui/IconTile.tsx`. A thing's icon on a rounded square in its family's colour.
+
+| Tone | Look | For |
+|---|---|---|
+| `solid` | `--family-solid`, white icon, a soft shadow in light | A destination: a card, a place, a group's heading |
+| `soft` | `--family-tint`, icon in `--family` | A row in a list, a step |
+
+40px, or 32px with `size="sm"`. It is decorative: the name beside it says what the thing is
+(§10). A concept never gets one, since its mark is its level square.
+
+### 14.4 Filled cards on a grey ground
+
+`components/ui/FilledCard.tsx`.
+
+| Role | Class | Rule |
+|---|---|---|
+| Ground | `SHELF_GROUND` | `--background`: a step off white in light, black in dark |
+| Card | `FilledCard` / `FILLED_CARD` | `--card`, 20px smooth corners, `--shadow-card`, no outline |
+| A card that is pressed | `FILLED_CARD_PRESSABLE` | Gives a little under a press (not with reduced motion), and takes the app's focus ring |
+| Row | `FILLED_ROW` | 60px, parted by a hairline |
+
+An answer choice is never a filled card. It stays outlined (§13.3) so its green or red edge reads.
+
+### 14.5 The trial, and what comes after
+
+1. **Workflows' starting page is built** (roadmap X20, step 2): the cover, shelves under a
+   sticky row of tabs with counts, and the sheet that opens a card before the reader goes to it.
+   Moving its cards to `FilledCard` and its icons to `IconTile` is the maintainer's call during
+   the trial: as built it is the cover and the family colour on outlined tiles. Apply's home, Tools and Data Sources are not part of the trial.
+2. **The maintainer uses it for two weeks**, then answers D64. The questions to answer:
+   - Is a calculation found faster than in the outlined list it replaced?
+   - Does the cover still earn its height on the tenth visit, or is it scrolled past?
+   - Going from Workflows to the rest of Apply and to Practice, do the two looks read as one app?
+   - Does the first paint stay inside the budget (`npm run size`)?
+3. **Then one of three.** The rest of Apply takes the full look and the screens in the table
+   above the light look (the default); or they all take the full look, if the cover held up; or
+   the look stays on Workflows and nothing else changes. Today's cover is decided by itself
+   (§14.6), and the session is in none of the three.
+
+D64 was answered on 2026-12-29, before the two weeks were up: §14.7.
+
+### 14.6 Today's cover
+
+Decided by the maintainer on 2026-12-29 and built the same day, with filled cards (the
+maintainer's choice from the mock). The switch is `TODAY_COVER_ENABLED` in
+`lib/featureFlags.ts`, **on**. Off, Today is §13's again: both are kept. Every surface on Today
+takes its classes from `components/today/todayLook.ts`, so the screen is one look throughout.
+
+| Part | With the flag off | With the cover |
+|---|---|---|
+| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`), all in white. The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
+| The ground and the cards | `OutlineCard` on `--ground` | `FilledCard` on `SHELF_GROUND`: the day's card, the notices above it, the plan's preview, the tiles, Quiz history. A Pro feature a free reader sees keeps a dashed edge |
+| The session's length | The value, underlined | An outlined pill with a chevron |
+| The session's bar | One bar | A piece a step, each as long as its share of the session, filling in `--tint` |
+| The session's steps | A plain icon beside Read, Fix mistakes, Learn and Review | `IconTile`, `soft`, in the exam's colour |
+| The week | Inside the day's card, 30px circles with the day under each | A card of its own under the day's card: 38px circles with the day inside. Studied is filled in `--tint` with a white tick, today a ring in the text colour. Another week shows dates, and a day's full date is its title |
+| Start | The one filled button, black or white | Unchanged |
+| The Syllabus, Analytics and Quiz history tiles | Black and white, answer colours in the Analytics chart | Filled; otherwise unchanged. The exam's colour stays out of them |
+
+- **The test is the one Today has:** Start is on the first screen of a 390 × 844 phone
+  (`e2e/today-cover.spec.ts`, for Exam P and Exam 5). A notification above the session still
+  pushes it down, as it does with the flag off.
+- **A cover design for each exam** (`lib/examCover.ts`), chosen once and kept, so an exam is known
+  by its picture as well as its colour: Exam P horizon, MAS-I bell, Exam 5 cascade, Exam 9 dunes.
+  An exam not chosen yet gets `coverMotifFor(examKey)`.
+- **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
+  screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile
+  reads as *incorrect*, the tiles go back to plain icons for every exam and the cover carries
+  the colour alone.
+- **A wide screen** has no cover (the rail carries the exam and the reader): it takes the grey
+  ground, the filled cards, the icon tiles and the week's card. Its right-hand column is still
+  drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
+
+### 14.7 The look, app-wide
+
+The maintainer's answer to D64 (2026-12-29): *the look through the entire app; reading text stays
+black and at full contrast; filled cards are fine everywhere.*
+
+| What | Where | Piece |
+|---|---|---|
+| Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
+| Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
+| A place's cover, on a phone | Practice, Learn's home and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
+| You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
+
+- **A place's cover stands where its top row and title stood**, so it adds no height: the top
+  row in glass (`.place-cover` in `index.css`, which Today's cover uses too) and the title at
+  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`). On a wide screen
+  there is no cover: the rail has the exam and the reader, and the title is text on the ground.
+- **The cover is chrome.** Moving between places, it stays where it is and the pages slide
+  under it; only its title cross-fades (`paper-chrome-cover` on a short `Cover`, `paper-cover`
+  in `index.css`, beside the top row's own three pieces in §9.1). A short cover's art is a square
+  pinned to its top edge, so a taller cover shows the same picture and more of it.
+- **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`, on a phone): the top
+  row, the title, the subject and size lines, the syllabus bar and the Official syllabus and
+  Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
+  colour and design. It is the same cover grown taller, so coming from another place it stays
+  put and shows more of the picture.
+- **The top row is one look on every page of a phone.** The exam switcher is a pill and the
+  search and the profile button are rounds, the same sizes everywhere: glass on a cover, a wash
+  of the text colour off one (`index.css`, by `.paper-chrome-lead`).
+- **A sheet's edge is the line colour.** A popup, the concept reader and every other sheet that
+  rises from the foot has a 1px `--border` edge and a grey grabber, with a soft shadow under the
+  reader's pane. It was a 1.5px outline in the text colour, which was a hard white line in dark.
+- **Still black and white:** every button, the pick, a level square, and all text.
+- **Still never in the family colour:** anything on a screen that shows answers. A question is
+  paper and has no icon tile on it.
+- **Not done yet:** Tools', Data Sources' and the Store's own covers; Settings' rows have no
+  icons; a workflow's cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts`
+  now draw the same surface as `OUTLINE_CARD` and can be folded into it.

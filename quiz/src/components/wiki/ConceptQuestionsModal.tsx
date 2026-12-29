@@ -172,7 +172,7 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
         role="dialog"
         aria-modal="true"
         aria-label={`Questions for ${conceptName}`}
-        className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:max-w-2xl sm:rounded-[22px] sm:border-b-[1.5px]"
+        className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border border-b-0 border-border bg-ground text-foreground sm:max-w-2xl sm:rounded-[22px] sm:border-b"
       >
         <SheetHandle className="sm:hidden" />
         {/* Header */}

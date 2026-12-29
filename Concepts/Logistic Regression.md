@@ -1,15 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:e25703002b35399f4c719348890cf24dbbe9b2ec10b0cd9a0394ac951c77dabd
   sources:
-    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch. 3 Logit Models for Binary Data, §3.2.1 Maximum Likelihood Estimation (PDF p.10): log L(β) = Σ{y_i log π_i + (n_i − y_i) log(1 − π_i)} except for a constant; §3.2.2 grouped-data deviance → χ²(n−p) as n_i → ∞, not with individual data (PDF pp.11–12); exp(β_j) an odds ratio; §3.7 Other Choices of Link (PDF pp.41–43): 'The logit and probit transformations are almost linear functions of each other for values of π_i in the range from 0.1 to 0.9, and therefore tend to give very similar results… coefficients in a logit model should be standardized dividing by π/√3', sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
-    - "Rodríguez, GLM notes, Ch. 6 Multinomial Response Models, §6.2.1 baseline-category multinomial logit (PDF p.3); §6.5 ordered logit / proportional odds (PDF pp.18–19), sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf"
-    - "Larsen, 'Generalized Linear Models', CAS Study Note (MAS-I reading), p.1 Quasi-Likelihood (a constant of proportionality between mean and variance solved alongside the betas; binomial over-dispersion); p.3 canonical links, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), eq.(3.17) TSS = Σ(y_i − ȳ)², 'the amount of variability inherent in the response before the regression is performed' (PDF p.80); §3.2.2 'adding another variable always results in a decrease in the residual sum of squares on the training data… R² must increase' (PDF p.90); §4.4 'When there is substantial separation… parameter estimates for the logistic regression model are surprisingly unstable' (PDF p.151), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §4.2 linear regression on a 0/1 response, PDF pp.142-143; §4.3.1-4.3.2 eqs (4.2)-(4.4), logistic function, odds, log odds, factor e^beta1, maximum likelihood, PDF pp.144-145; §4.3.5 multinomial logistic regression, PDF p.150; §4.6.3 link functions, PDF p.180, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.3 Logit Models for Binary Data, §3.1.2 Bernoulli variance pi(1-pi), PDF p.3; §3.1.3 linear probability model, odds, logit, PDF pp.5-7; §3.1.4 logistic model, odds ratio, no constant effect on the probability, PDF pp.7-9; §3.7 probit link and its similarity to the logit, PDF pp.41-45, sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
+    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), App. B Generalized Linear Model Theory, §B.1.2 logit as the canonical link of the binomial, PDF p.4; §B.4 dispersion 1 for the binomial, PDF pp.8-9, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.6 Multinomial Response Models, §6.2.1 multinomial logits, PDF p.3; §6.5.3 proportional odds, PDF pp.18-19, sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf"
+    - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. 6/29/2016; MAS-I reading), canonical link of the binomial is the logit, PDF p.3, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
+    - "Frees, Regression Modeling with Actuarial and Financial Applications, Ch.11 Categorical Dependent Variables (author's site), 'Drawbacks of the Linear Probability Model': fitted values outside 0 to 1, heteroscedasticity, residual analysis is meaningless, sha256:542932e8137020ce718aefa8bb27a495a3bbf7e1359af6bf7a1434b6c48fb6e6 — https://users.ssc.wisc.edu/~ewfrees/ActuarialRegression2009/C11Binary.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Logistic Regression.md

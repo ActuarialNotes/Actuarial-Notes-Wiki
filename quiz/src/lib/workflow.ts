@@ -40,7 +40,7 @@ import { defaultInput, formatValue, readNumber, runTool, toolById, ToolInputErro
 import { assumptionRef } from './tools/bank'
 import { filedRef } from './tools/filings'
 import { TRIANGLE_METHODS, TRIANGLE_TOOL, formatCell, triangleRows } from './toolColumns'
-import { columnMissing, columnSource, inputLabel, marksDefault, scalarSource, shownValue, tilesInOrder, type InputStatus } from './toolTemplate'
+import { answerLine, columnMissing, columnSource, inputLabel, marksDefault, scalarSource, tilesInOrder, type InputStatus } from './toolTemplate'
 import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
 import { ASK_LABEL, JUDGMENT, TASK, answerNumber, askAnswer, askToDo, askUses, forgetStep, isAsk, newAsk, parseJudgment, parseTask, type AskToDo, type Judgment, type Task } from './workflowAsk'
 import { fromOldShape, type RawLookup } from './workflowOld'
@@ -1122,12 +1122,15 @@ export function leadTile(run: StepRun | undefined): Tile | undefined {
   return result && tilesInOrder(result.tool, result.tiles)[0]
 }
 
+/** A step's result as one line, a series whole (`answerLine`). */
+export const answerOf = (run: StepRun | undefined) => { const result = headline(run); return result && answerLine(result) }
+
 export interface RowValue { label?: string; text: string }
 
 /** What a step shows in a list: a result under its own label, or what a task or judgment answered. */
 export function valueOf(step: WorkflowStep, runs: ReadonlyMap<string, StepRun>): RowValue | null {
-  const tile = leadTile(runs.get(step.id))
-  return tile ? { label: tile.label, text: shownValue(tile.value, tile.unit) } : askAnswer(step, runs)
+  const result = headline(runs.get(step.id))
+  return (result && answerLine(result)) ?? askAnswer(step, runs)
 }
 
 /**

@@ -139,12 +139,11 @@ export type Filler =
   | { kind: 'use'; from: FromStep }
   | { kind: 'add'; tool: ToolSpec; source: WorkflowSource }
   | { kind: 'csv' }
-  | { kind: 'type' }
 
 /**
- * The two ways drawn under an input nothing fills yet: the nearest step above
- * that can, else a tool that could, else a CSV for a table; then typing it in.
- * Every other way is behind the input's own popup.
+ * The way drawn under an input nothing fills yet: the nearest step above that
+ * can, else a tool that could, else a CSV for a table. Typing is not offered:
+ * the box is there to type in. Every other way is behind the input's own popup.
  */
 export function fillers(wf: Workflow, id: string, key: string, resolve?: WorkflowResolver): Filler[] {
   const step = stepOf(wf, id)
@@ -166,7 +165,7 @@ export function fillers(wf: Workflow, id: string, key: string, resolve?: Workflo
       : grid ? { kind: 'csv' } : null
   // A choice is already a row that opens its options, and left as it is it isn't still to do.
   if (field.kind === 'choice') return first?.kind === 'use' ? [first] : []
-  return [...(first ? [first] : []), { kind: 'type' }]
+  return first ? [first] : []
 }
 
 /** Is there anything to choose between for an input, past typing it? */

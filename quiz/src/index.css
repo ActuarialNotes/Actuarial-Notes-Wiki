@@ -50,21 +50,27 @@
        page's own exam; this text colour is left only for a reader with no exam. A full
        colour, so the exam can replace it. Never a button's fill. */
     --tint: hsl(var(--foreground));
-    /* The redesign's base (docs/redesign-spec.md §2, style guide §13).
-       `--ground` is the one background a redesigned screen and its popups are
-       drawn on: white here, black in the dark theme, with no card surface a
-       step off it. A card there is a 1px outline in `--border`. */
-    --ground: 0 0% 100%;
+    /* The ground a screen and its popups are drawn on (style guide §13.1): a
+       step off white here, black in the dark theme. A card on it is filled
+       with `--surface` and lifted by `--surface-shadow`, with no outline.
+       `.on-paper` (below) turns a reading screen back to white, where a card
+       is a 1px outline again. */
+    --ground: 0 0% 95%;
+    --surface: var(--card);
+    --surface-edge: transparent;
+    --surface-edge-hover: transparent;
+    --surface-shadow: var(--shadow-card);
+    --surface-shadow-hover: 0 2px 6px 0 rgba(0,0,0,0.12), 0 8px 24px 0 rgba(0,0,0,0.10);
     /* Concept levels as neutral shades: Level 1 the lighter grey, Level 2 the
        darker, Level 3 the text colour itself (`components/LevelSquare.tsx`). */
-    --level-1: 0 0% 58%;
+    --level-1: 0 0% 54%;
     --level-2: 0 0% 34%;
     /* Answer states, the only hues on a redesigned screen. Each clears 4.5:1
        on the ground, so the ground colour can be text on a fill of one. */
     --answer-correct: 147 75% 28%;
     --answer-incorrect: 4 80% 44%;
-    --answer-partial: 32 95% 35%;
-    --answer-unanswered: 0 0% 46%;
+    --answer-partial: 32 95% 33%;
+    --answer-unanswered: 0 0% 43%;
     /* Where a project's action stands (Community Projects, lib/teamProjects.ts
        `StatusTone`): blue under way, amber waiting on a review, green done,
        red overdue. To do stays ink. */
@@ -109,6 +115,12 @@
     --pick-foreground: hsl(var(--background));
     --tint: hsl(var(--foreground));
     --ground: 0 0% 0%;
+    --surface: var(--card);
+    --surface-edge: transparent;
+    --surface-edge-hover: transparent;
+    --surface-shadow: var(--shadow-card);
+    --surface-shadow-hover: var(--shadow-card);
+    --surface-hover: 0 0% 13%;
     --level-1: 0 0% 36%;
     --level-2: 0 0% 66%;
     --answer-correct: 147 69% 55%;
@@ -2201,6 +2213,28 @@ summary .katex-display,
   .paper-chrome-lead { view-transition-name: paper-lead; }
 }
 
+/* A place's cover (components/nav/PlaceCover.tsx, Today's) is chrome as well:
+   the four places open on the same picture, so it stays put while the page
+   moves under it, and only its title cross-fades. Today's is taller, so each
+   picture is drawn at its own size from the top, never stretched to the
+   other's, and the art is pinned to the top edge (`anchor="top"`). It sits
+   under the row's own three pieces. */
+@media (max-width: 1023.98px) {
+  .paper-chrome-cover { view-transition-name: paper-cover; }
+}
+::view-transition-group(paper-cover) {
+  z-index: 9;
+  animation: none;
+}
+::view-transition-old(paper-cover),
+::view-transition-new(paper-cover) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+  inline-size: 100%;
+  block-size: auto;
+}
+
 ::view-transition-group(paper-profile),
 ::view-transition-group(paper-search),
 ::view-transition-group(paper-lead),
@@ -2824,6 +2858,158 @@ summary .katex-display,
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* The cover look (style guide §14). A family is a group of things that share
+   one hue: an exam, or a practice area on Apply. `familyStyle`
+   (lib/familyColor.ts) sets the hue and the lightness each tone needs to stay
+   readable at that hue; this class turns them into colours. `--family` is the
+   colour as text or an icon, `--family-solid` the fill under a white icon,
+   `--family-tint` the pale wash behind `--family`. Never a button's fill, and
+   never on a screen that shows answers. */
+.family {
+  --family: hsl(var(--family-hue, 0) 78% var(--family-ink-light-l, 30%));
+  --family-solid: hsl(var(--family-hue, 0) 78% var(--family-solid-l, 34%));
+  --family-tint: hsl(var(--family-hue, 0) 78% 50% / 0.1);
+  --family-shadow: hsl(var(--family-hue, 0) 78% 30% / 0.35);
+}
+.dark .family {
+  --family: hsl(var(--family-hue, 0) 78% var(--family-ink-dark-l, 74%));
+  --family-tint: hsl(var(--family-hue, 0) 78% 50% / 0.16);
+  --family-shadow: transparent;
+}
+/* On a workflow's page the box a reader types in (`WELL`, ui/well.ts) is
+   shaded with its step's practice area, in place of grey: a little stronger
+   than `--family-tint`, so the box still reads as a box on black. Three
+   classes, so it wins over the dark theme's own shade. */
+.family.family-wells .well {
+  background-color: hsl(var(--family-hue, 0) 78% 50% / 0.12);
+}
+.dark .family.family-wells .well {
+  background-color: hsl(var(--family-hue, 0) 78% 55% / 0.3);
+}
+/* The shade over a cover's art: dark at the top for the row of controls and
+   darker at the foot for the title, so white text clears any band under it. */
+.cover-shade {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 30%, rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0.88));
+}
+/* Glass on a cover. The pale fill alone is the fallback, as for a material bar. */
+.cover-glass {
+  background-color: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.22);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cover-glass {
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    backdrop-filter: saturate(160%) blur(22px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .cover-glass {
+    background-color: rgb(60 60 60 / 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A phone's top row is one look on every page (style guide §14.7): the exam
+   switcher a pill, the search and the profile button rounds. Off a cover they
+   are filled with a wash of the text colour; on one (`.place-cover`, which
+   carries the `dark` class) they are glass. Same shapes and sizes either way,
+   so the row doesn't change as the reader moves between pages. */
+@media (max-width: 1023.98px) {
+  .paper-chrome-lead > button {
+    height: 2.75rem;
+    gap: 0.5rem;
+    padding: 0 0.875rem 0 0.375rem;
+    border-radius: 9999px;
+    background-color: hsl(var(--foreground) / 0.06);
+    border: 1px solid hsl(var(--foreground) / 0.08);
+  }
+  .paper-chrome-search > a,
+  .paper-chrome-profile > button {
+    background-color: hsl(var(--foreground) / 0.06);
+    border: 1px solid hsl(var(--foreground) / 0.08);
+  }
+}
+.place-cover .paper-chrome-lead > button,
+.place-cover .paper-chrome-search > a,
+.place-cover .paper-chrome-profile > button,
+.place-cover .cover-actions :is(button, a) {
+  background-color: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.22);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .place-cover .paper-chrome-lead > button,
+  .place-cover .paper-chrome-search > a,
+  .place-cover .paper-chrome-profile > button,
+  .place-cover .cover-actions :is(button, a) {
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    backdrop-filter: saturate(160%) blur(22px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .place-cover .paper-chrome-lead > button,
+  .place-cover .paper-chrome-search > a,
+  .place-cover .paper-chrome-profile > button,
+  .place-cover .cover-actions :is(button, a) {
+    background-color: rgb(60 60 60 / 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A card's surface (style guide §13.1). Filled and lifted on the grey ground;
+   an outline on paper. In the components layer, so a caller's own `bg-*`,
+   `border-*` or `shadow-*` class still wins. */
+@layer components {
+  .surface-card {
+    background-color: hsl(var(--surface));
+    border: 1px solid var(--surface-edge);
+    box-shadow: var(--surface-shadow);
+  }
+  /* What a card that is a link or a button adds under the pointer: more lift
+     on the grey ground (a lighter fill in the dark theme), the outline in the
+     text colour on paper. */
+  .surface-press {
+    transition: border-color 150ms, box-shadow 200ms, background-color 150ms;
+  }
+  .surface-press:hover,
+  .surface-press:active {
+    border-color: var(--surface-edge-hover);
+    box-shadow: var(--surface-shadow-hover);
+  }
+  .dark .surface-press:not(.on-paper *):hover {
+    background-color: hsl(var(--surface-hover));
+  }
+}
+/* Paper: a screen that is read (a question and its feedback, a concept's
+   text). White in light and black in dark, black text, and every card on it an
+   outline, so an answer's green or red edge reads and nothing competes with
+   the words. Put it on the screen's root. `.on-shelf` inside it goes back. */
+.on-paper {
+  --ground: 0 0% 100%;
+  --surface: var(--ground);
+  --surface-edge: hsl(var(--border));
+  --surface-edge-hover: hsl(var(--foreground));
+  --surface-shadow: none;
+  --surface-shadow-hover: none;
+}
+.dark .on-paper,
+.on-paper.dark {
+  --ground: 0 0% 0%;
+}
+.on-paper .on-shelf {
+  --ground: 0 0% 95%;
+  --surface: var(--card);
+  --surface-edge: transparent;
+  --surface-edge-hover: transparent;
+  --surface-shadow: var(--shadow-card);
+  --surface-shadow-hover: 0 2px 6px 0 rgba(0,0,0,0.12), 0 8px 24px 0 rgba(0,0,0,0.10);
+}
+.dark .on-paper .on-shelf {
+  --ground: 0 0% 0%;
+  --surface-shadow-hover: var(--shadow-card);
 }
 
 /* Smooth corners (style guide §13.16): a card, a tile and a grouped list

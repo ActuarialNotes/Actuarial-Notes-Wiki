@@ -836,7 +836,7 @@ function OrderPanel({
       className={cn(
         'flex flex-col bg-ground',
         !wide
-          ? 'kg-sheet-in absolute inset-x-0 bottom-0 z-10 overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground'
+          ? 'kg-sheet-in absolute inset-x-0 bottom-0 z-10 overflow-hidden rounded-t-[22px] border border-b-0 border-border'
           : full
             ? 'fixed inset-0 z-30 left-[var(--sidebar-width,0px)]'
             : 'absolute bottom-4 right-4 max-h-[calc(100%-6rem)] w-[420px] rounded-3xl border-[1.5px] border-foreground',

@@ -24,7 +24,14 @@ roadmap review_
 >   Exam 9 (6).
 > - **G1** fails on FAM and SRM, whose exam pages are `stale`.
 >
-> **MAS-I is the best next exam:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
+> **MAS-I's 154 pages were fact checked again on 2026-12-29** (run `2026-12-29T11:49Z/b065`, step 5): all
+> `verified`, so MAS-I passes G4 and is 6 / 8, and MAS-II's unverified concepts fell from 98 to 78. The
+> checks left 86 findings open on those pages (8 major, 53 minor, 25 nits), most of them a condition the
+> rewrite into the standard shape dropped. The majors were fixed the same day, each by a writer and
+> checked by another agent: 73 are open now (48 minor, 25 nits), no major.
+> Left for MAS-I: G7 (6 questions) and G8 (17 questions to run, 18 quotes to re-find, 2 items out of reach).
+>
+> **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
 > (rule 13).
 

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight, Users } from 'lucide-react'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { TODAY_TILE, TODAY_TILE_PRESSABLE } from './todayLook'
 import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
 import { useCommunity } from '@/hooks/useCommunity'
@@ -40,7 +40,7 @@ export function CommunityTodayRow({ className }: { className?: string }) {
   return (
     <Link
       to="/community"
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'block w-full rounded-[22px] px-4 py-3.5 lg:px-6', className)}
+      className={cn(TODAY_TILE, TODAY_TILE_PRESSABLE, 'block w-full rounded-[22px] px-4 py-3.5 lg:px-6', className)}
       data-testid="community-today"
     >
       <span className="flex min-h-[48px] items-center gap-3.5">

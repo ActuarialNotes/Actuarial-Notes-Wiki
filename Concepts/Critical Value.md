@@ -1,19 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-04
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:2f4c4d139e50ba5a00e9c8339e7fba556428aaec29e1566bd8104f94f7fb9874
   sources:
-    - "NIST/SEMATECH e-Handbook of Statistical Methods §7.1.3.1 Critical values and p values: critical values are cut-offs exceeded with probability alpha under H0, bounding the rejection region; rejecting when the statistic exceeds the critical value is analogous to rejecting when the p-value is below alpha, sha256:1de003010ccb462a50f87f25eb777a581442a61423c97e884266d8e89b0ff797 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.5.8 Chi-Square Test for the Variance: T = (N-1)(s/sigma0)^2, upper, lower and two-tailed critical regions with two different chi-square points on N-1 df, sha256:479a6c6d7f68671d8a61d0daa073e5884a428b477d7b0308c50863c7f164d467 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.5.9 F-Test for Equality of Two Variances: F = s1^2/s2^2 against F_{alpha, N1-1, N2-1}, where F_alpha is the upper critical value and 'this is the opposite of the designation used by some texts', sha256:229d70acb2a3658aff51752469d7fe16a7e81068fbcca35f607010bbee74b536 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda359.htm"
-    - "Siegrist, Random, ch.5 The F Distribution: if X ~ F(n, d) then 1/X ~ F(d, n) (gives F_{1-alpha,nu1,nu2} = 1/F_{alpha,nu2,nu1}), sha256:3944665d80391bebd86152461bb25ec44050bdcdaab3e7de15038cd8f8a9ad74 — https://www.randomservices.org/random/special/Fisher.html"
-    - "Siegrist, Random, ch.8 §2 Tests in the Normal Model: Z test with sigma known, T = (M - mu0)/(S/sqrt n) ~ t_{n-1} and V = (n-1)S^2/sigma0^2 ~ chi^2_{n-1} for a normal sample, two-sided variance test with alpha/2 in each tail, test-interval duality, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
-    - "Penn State STAT 415 (2026 notes), Lesson 9 §9.1.4 (critical value c defined by alpha), §9.4 (two-tailed test splits alpha/2 into each tail, |Z| >= 1.96), §9.5 (t test with n - 1 df for normal data), sha256:4b40913ee64c6e155867542d9d3517e3384e5a942452f6fc8b1e72bf815a8acf — https://online.stat.psu.edu/stat415/Lesson09.html"
-    - "CAS Exam MAS-I Tables (version 01/15/2018): t table p.16 'Tail areas (two-sided)' (df 15: 0.10 -> 1.753, 0.02 -> 2.602; Inf: 1.645, 1.960), chi-square p.20 'Lower-tail areas' (df 24: 0.950 -> 36.42, 0.990 -> 42.98), F table p.17 'Upper-tail areas', sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B task 4 'Test means and variances using critical values from a sampling distribution' (PDF p.4), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "NIST/SEMATECH e-Handbook §7.1.3.1 Critical values and p values: cut-offs exceeded with probability α under H0, bounding the rejection region, sha256:63c305121653eac4e9404907516b0fd4806f24552510cc25a36796d522b897b1 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.5.8 Chi-Square Test for the Variance: T = (N−1)(s/σ0)²; one- and two-tailed critical regions, sha256:0df98eb701942f4e455460df290f604eb5a674dbdd39bf2a60e8901f2ab31ae2 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.5.9 F-Test for Equality of Two Variances: F = s1²/s2²; lower one-tailed test rejects below F_{1−α, N1−1, N2−1}, F_α the upper critical value, sha256:7a5416d1465741b9b982cf8afecdf0cf0bfa564577a437812a533982cf5749b0 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda359.htm"
+    - "Siegrist, Random, ch.4 The F Distribution: if X ~ F(n, d) then 1/X ~ F(d, n), which gives the lower point as a reciprocal, sha256:3944665d80391bebd86152461bb25ec44050bdcdaab3e7de15038cd8f8a9ad74 — https://www.randomservices.org/random/special/Fisher.html"
+    - "Siegrist, Random, ch.8 §1 Introduction to hypothesis testing: rejection region, significance level as the size of the region, power = probability of rejecting H0 under a distribution in H1, type 2 error, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
+    - "Siegrist, Random, ch.8 §2 Tests in the Normal Model: power functions, Q(μ0) = α, larger n or smaller σ gives a more powerful test, one-sided sample size n = (σ[z(β) − z(α)]/(μ1 − μ0))²; variance test statistic (n−1)S²/σ0², sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "Penn State STAT 415, Lesson 9: critical value as the cut-off of the rejection region set by α; two-tailed test rejects for |Z| ≥ 1.96 at α = 0.05, sha256:c007c80e8f2839e1a080fd92bab3f8aa70b23b965ffc8288453a8d737a64a705 — https://online.stat.psu.edu/stat415/Lesson09.html"
+    - "CAS Exam MAS-I Tables: normal (PDF p.3: 1.282, 1.645, 1.960; Φ(0.85) = 0.8023, Φ(0.86) = 0.8051), t by two-sided tail area (p.16: df 18, 0.02 → 2.552), F upper-tail areas (p.17: F(10, 5) 0.05 → 4.735; p.18: F(5, 18) 0.10), chi-square by lower-tail area (p.20: df 9, 0.950 → 16.92; df 24, 0.950 → 36.42, 0.990 → 42.98), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain B tasks 1–9 (PDF p.4); readings Hogg §§4.5–4.7, 6.1–6.5, 7.1–7.6, 9.4 and Tse §§12.1, 12.3 (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Critical Value.md

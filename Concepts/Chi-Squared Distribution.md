@@ -1,19 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:4f1a82fa6058ef4bd6e8e439882c190773038c6efb4adafa6f99a613a9533d43
   sources:
-    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.4.2 Chi-squared distribution items 1-4 and 7 (sum of squares of n independent N(0,1) is chi-squared(n); E = n, var = 2n; item 4: Y_i = Z_i + mu_i with at least one mu_i non-zero gives the non-central chi-squared chi^2(n, lambda), lambda = sum mu_i^2, mean n + lambda, variance 2n + 4 lambda; reproductive property), printed pp.9-10 (PDF pp.26-27); §1.4.3-1.4.4 t and F defined from chi-squared, PDF pp.27-28, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
-    - "CAS Exam MAS-I Tables, 'Lower-tail areas for Chi-square distributions', df 1-50 (df 9: 2.70 and 19.02; df 3: 7.81, 9.35, 11.34), PDF p.20, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), §4 Special Distributions, 'ChiSquare' page: gamma with shape n/2 and scale 2; 2 df = exponential with scale 2; X + Y chi-square with m + n df; sum of n squared standard normals; large-n normal approximation with mean n and variance 2n, sha256:f7b0f71fc588c1fe691b9de903b5aa28a70a68b8f4e659aa2adb6ca4abc831b3 — https://www.randomservices.org/random/special/ChiSquare.html"
-    - "Siegrist, Random, §6 Random Samples, 'Special Properties of Normal Samples' page: V = (n-1)S^2/sigma^2 has the chi-square distribution with n-1 degrees of freedom, sha256:d9a62017ae3a8488aedac3eceedb15d8b68243ae60894104ab88564ace25ff79 — https://www.randomservices.org/random/sample/Normal.html"
-    - "Rodríguez, Generalized Linear Models notes, Appendix B §B.3.2 Likelihood Ratio Tests and the Deviance, eq. (B.13), PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "Hogg, McKean & Craig, Introduction to Mathematical Statistics, 8th ed. (Global Edition), publisher eBook preview, Contents PDF p.7 (§4.7 Chi-Square Tests), PDF p.8 (§8.3 Likelihood Ratio Tests) and PDF p.9 (§9.3 Noncentral chi^2 and F-Distributions), sha256:7fd80607a820477e03ff2c8f3469f5cfa57d095d766cbc29d39d723ef5a69a99 — https://api.pageplace.de/preview/DT0400.9781292264783_A39514650/preview-9781292264783_A39514650.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Hogg Domain B 4.7, 8.3 and Domain C 9.3 assigned, PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 0
+    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.4.2 items 1-3 and 7, printed pp.9-10 (PDF pp.26-27): sum of squares of n independent N(0,1); mean n, variance 2n; standardized normals (1.4); reproductive property, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
+    - "CAS Exam MAS-I Tables (version 01/15/2018), 'Lower-tail areas for Chi-square distributions', PDF p.20, read by eye: df 9: 2.70, 19.02; df 19: 7.63, 8.91, 10.12; df 3: 0.35, 7.81, 9.35, 11.34, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), 'The Chi-Square Distribution', gamma with shape n/2 and scale 2; sum of independent chi-squares adds the degrees of freedom, sha256:f7b0f71fc588c1fe691b9de903b5aa28a70a68b8f4e659aa2adb6ca4abc831b3 — https://www.randomservices.org/random/special/ChiSquare.html"
+    - "Siegrist, Random, 'Special Properties of Normal Samples', (n-1)S^2/sigma^2 is chi-square with n-1 d.f.; n(M-mu)^2/sigma^2 = Z^2 is chi-square with 1 d.f., sha256:d9a62017ae3a8488aedac3eceedb15d8b68243ae60894104ab88564ace25ff79 — https://www.randomservices.org/random/sample/Normal.html"
+    - "Siegrist, Random, 'Tests in the Normal Model', Tests of the Standard Deviation: V = (n-1)S^2/sigma_0^2, one-sided rejection regions, matching confidence interval for the variance, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "Siegrist, Random, Hypothesis Testing 'Introduction', P-value defined as the smallest significance level for which H0 is rejected, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B §B.3.2, PDF pp.6-7, eqs. (B.11)-(B.13): likelihood ratio statistic for nested models = drop in deviance / phi, asymptotically chi-squared on p2 - p1 d.f., sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "CAS Exam MAS-I Content Outline 2026, PDF p.6: Hogg, McKean & Craig sections 4.5-4.7 and 8.3 assigned, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Chi-Squared Distribution.md
 ---

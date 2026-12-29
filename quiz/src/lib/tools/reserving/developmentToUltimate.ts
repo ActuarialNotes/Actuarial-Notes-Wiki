@@ -8,7 +8,7 @@ import { cdfHandoff, emergenceHandoff } from './handoffs'
 
 export const developmentToUltimate: ToolSpec = {
   id: 'reserving.development_to_ultimate',
-  version: '1.2.0',
+  version: '1.3.0',
   name: 'Development to Ultimate',
   area: 'reserving',
   answers: 'What are the cumulative development factors to ultimate?',
@@ -60,10 +60,9 @@ export const developmentToUltimate: ToolSpec = {
       ? ['A factor below 1 develops downward: usual for reported claims with redundant case reserves, unusual for paid.']
       : []
     return {
-      tiles: [
-        { symbol: `CDF${rows[0].age}`, label: 'First age', value: cdfs[0], unit: 'factor' },
-        { symbol: 'T', label: 'Tail', value: tail, unit: 'factor' },
-      ],
+      // The answer is a factor to ultimate at every age. The tail is the reader's own input, so it isn't one of them.
+      tiles: rows.map((r, k) => ({ symbol: `CDF${r.age}`, label: String(r.age), value: cdfs[k], unit: 'factor' as const })),
+      series: 'Factors to ultimate',
       table: {
         columns: [
           { key: 'age', label: 'Age', kind: 'number', unit: 'count' },

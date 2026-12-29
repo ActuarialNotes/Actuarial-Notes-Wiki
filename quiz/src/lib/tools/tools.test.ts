@@ -58,7 +58,8 @@ describe('the registry holds every tool to one job (R9)', () => {
       expect(shown.length, JSON.stringify(setting)).toBeLessThanOrEqual(6)
     }
     const result = runTool(spec, {})
-    expect(result.tiles.length).toBeLessThanOrEqual(3)
+    // Three figures at most, unless they are the terms of one series: then there is one for each.
+    if (!result.series) expect(result.tiles.length).toBeLessThanOrEqual(3)
     // A grid tool's grid is one of its table fields.
     if (spec.grid) expect(spec.fields.find(f => f.key === spec.grid)?.kind).toBe('table')
     // Every handoff leads to a tool that exists, and builds an input it accepts.

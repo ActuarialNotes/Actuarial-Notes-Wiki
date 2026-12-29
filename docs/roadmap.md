@@ -468,6 +468,10 @@ order below stands.
 
 ### 3.4 Proposed (not yet ranked)
 
+- **A22: drag a number to change it (the maintainer's request, proposed and built 2026-12-29).** A
+  calculation's number, in a workflow or on a tool's page, is pulled sideways to raise or lower it
+  and the answer follows (`style-guide.md` §13.17). Not built: dates, and dragging a cell to fill
+  the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
@@ -475,6 +479,40 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
   book and cover, and P and FM are boxed as the Preliminary Actuarial Exam Starter Pack (`npm run book:box`). The maintainer's: colour or black
   pages, the price ($39 proposed), and whether we ever take the payment ourselves. Next: printed proofs of both, and a box maker's quote. `study-guide-book.md`.
+- **A21: Workflows made easier to use (the maintainer's request, proposed 2026-12-29).** "I unfortunately
+  still find workflows confusing to use." A review of every Workflows screen against the Laws of UX
+  listed 100 changes, twelve to do first: say when a new step took nothing from the step before it,
+  put the workflow's answer and goal at the top, show progress as steps finished, make each line of
+  Still to do a button, and open the step that needs the reader. **Built 2026-12-29:** the library is
+  a starting page that browses everything (the reader's workflows with how many steps use their
+  numbers, the templates, and every calculation and data table by practice area), with an icon for
+  each and a colour and a drawn cover for each practice area (`docs/workflows.md`, "The library").
+  Not built: the workflow's own page.
+
+
+- **C25: a fourth examining body (proposed 2026-12-29).** Every requirement of the SOA, the CAS and
+  the CIA has a page (84: 2 ready, 57 beta, 25 in development, `scripts/exam_catalog.json`), and no
+  plan covers another body. The one search made was for question papers (`question-sources.md`,
+  Appendix C, November 2026): the UK's IFoA put its papers behind a member login on 15 October
+  2025, the Actuaries Institute (Australia) keeps its own for members, and the Institute of
+  Actuaries of India posts SP7, SP8 and SA3 papers and solutions openly. D35 kept India's papers
+  out of Exam 6I's bank because they follow another syllabus; as India's own exams they would follow
+  their own. Nobody has checked what the Joint Board publishes for the EA exams. Proposed, in order:
+  - **The three bodies' exams reach ready first** (Phase R, then Phase 2). A fourth body adds pages
+    under the *In Development* tag while 82 of 84 are short of ready.
+  - **A body is tested before any work starts** on four things, each read on its own site: a
+    syllabus document anyone can open, questions anyone can open or a way to borrow them (D54),
+    English (D35's reason for Taipei), and terms that allow the use.
+  - **Pages first.** A reader for the body's syllabus in `syllabus_extract.py` and its credential
+    tracks in `data/tracks.ts` put every requirement online as a study guide in development, as
+    C19 did for the CIA.
+  - **The body that can borrow the most questions goes first**, since B3 asks three questions on
+    every concept.
+  - **The app takes a fourth name**: `GuideBody` in `lib/bodyFilter.ts` is a fixed list of three,
+    and a body needs its colours, logo and progress keys (`.claude/rules/exam-catalogue.md`).
+
+  Not done: no body's syllabus or terms have been read, so none is chosen. Open decision: D65.
+
 - **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
   2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
   In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
@@ -516,6 +554,43 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
+- **X20: the cover look, tried on Workflows (the maintainer's direction, 2026-12-29; the plan narrowed
+  the same day, then Today added; steps 1 and 2 built).** The look of the Workflows starting page: a dark **cover** of band
+  art drawn from a name, **one colour for each family** (a practice area on Apply, an exam
+  elsewhere), an **icon tile** for every thing, and **filled cards on a grey ground**
+  (`style-guide.md` §14). It was first planned for every place. It is now **a trial on
+  Workflows only**, which approved accounts alone see (D1), because its starting page is a library
+  where colour and icons help a reader find one thing among dozens, the redesign (X11) is a month old with its consistency backlog open, and a cover costs
+  a third of a phone's screen on pages opened every day. Steps:
+  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`,
+     `components/ui/Cover.tsx`, `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`. No
+     screen a reader sees has changed.
+  2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
+     cover, cover art on its cards and a colour and design for each practice area (`AREA_LOOK`),
+     on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. Open: the areas'
+     hues are the mock's and have not been checked against the exams' hues. **A workflow's page**
+     took the look the same day (the maintainer's request): its art as the top bar, an icon tile in
+     its area's colour on every step and in Add a step, and the boxes a reader types in shaded with
+     the step's area. A tool's own page is unchanged.
+  3. ✅ **Today's cover** (the maintainer's decision, 2026-12-29; `style-guide.md` §14.6): the exam
+     switcher, search, profile button, days left and date on a short cover in the exam's colour;
+     filled cards on the grey ground; icon tiles on the session's steps; the week in a card of its
+     own. Built 2026-12-29 behind `TODAY_COVER_ENABLED`, which is **on**. Start stays on the
+     first screen (`e2e/today-cover.spec.ts`). Open: how a red exam's tiles read beside the
+     Analytics chart, and a wide screen's right-hand column.
+  4. ✅ **D64, answered early (2026-12-29).** The maintainer liked Today and Workflows and asked
+     for the look through the whole app, with reading text kept black and filled cards allowed
+     everywhere.
+  5. ✅ **The look, app-wide** (`style-guide.md` §13.1, §14.7; 2026-12-29). Every screen is a grey
+     ground with filled cards, by changing what `OUTLINE_CARD`, `OUTLINE_TILE` and `ListPanel`
+     draw. A screen that is read (a question and its feedback, a concept, a resource, the concept
+     popup) is **paper**: white with outlined cards (`.on-paper`). Practice, Learn's home and Apply
+     open on a short cover in the exam's colour on a phone (`PlaceCover`), their cards and You's
+     rows wear icon tiles, and You's rows are grouped cards. Three tokens were darkened to keep
+     their contrast on the grey. Open: covers for Tools, Data Sources and the Store; icons on
+     Settings' rows; folding `FilledCard` and `todayLook.ts` into the one surface; a look at every
+     popup and the less-visited screens (Community, Classes, Team projects) in the app.
+  **The family colour stays off every screen that shows answers**, and no button wears it.
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
   (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
@@ -1677,6 +1752,8 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
+| D64 | Whether the **cover look** goes further than Workflows and Today | `style-guide.md` §14.7 | X20 steps 4–5 | ✅ settled 2026-12-29 by the maintainer, before the two weeks were up: **the look through the whole app**, reading text kept black on paper, filled cards allowed everywhere |
+| D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1868,6 +1945,24 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, the cover look taken app-wide (X20 steps 4 and 5, D64).** The maintainer's
+  answer, the day Today's cover was built: grey ground and filled cards on every screen, paper
+  for what is read, a cover on Practice, Learn and Apply, icon tiles. Style guide §13.1, §14.7.
+- **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
+  controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
+  Style guide §14.6.
+- **2026-12-29, Today's cover added to the cover look (X20, step 3).** The maintainer chose to
+  redraw Today with a short cover in the exam's colour, which the narrowed plan had left out. It
+  is to be built behind a flag and switched on with D64. Style guide §14.6.
+- **2026-12-29, the cover look narrowed to a trial on Workflows (X20, D64).** The plan to take the
+  look to every place was replaced the same day: Workflows' starting page gets all of it, the maintainer uses it for
+  two weeks, and D64 decides whether Practice, Learn, the Store and You take a lighter version
+  (colour and icons on the outlined cards), the full look, or nothing. Today and the session
+  take none. Style guide §14 and §14.5.
+- **2026-12-29, the cover look's pieces (X20, step 1).** The maintainer chose the look of the
+  Workflows starting page for the rest of the app. The cover and its ten designs, the family
+  colour, the icon tile and the filled card are built as shared pieces and shown at
+  `/design/base`. No screen uses them yet. Style guide §14.
 - **2026-12-28, the title bar, the type ramp, corners and hairlines (X19, steps 2 to 4).** Today
   and Practice bring back a slim bar naming the page on a scroll up, as Learn's pages do. Eight
   type sizes have names and the large four their own tracking. Cards, tiles and grouped lists

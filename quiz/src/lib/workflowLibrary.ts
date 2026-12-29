@@ -6,7 +6,10 @@
  * it was last changed. Pure and tested; `pages/WorkflowLibrary.tsx` draws it.
  */
 
-import { runOrder, stepName, type Workflow, type WorkflowStep } from './workflow'
+import { evaluateWorkflow, isDocument, restsOnDefault, runOrder, stepName, stepTool, stillToDo, type Workflow, type WorkflowResolver, type WorkflowStep } from './workflow'
+import { AREAS, TOOLS, type ToolSpec } from './tools'
+import { searchTools } from './toolSearch'
+import type { CoverMotif } from './coverArt'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
@@ -75,4 +78,66 @@ export function editedLabel(updatedAt: number, now: number): string {
   const date = new Date(updatedAt)
   const sameYear = date.getFullYear() === new Date(now).getFullYear()
   return `Edited ${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(sameYear ? {} : { year: 'numeric' }) })}`
+}
+
+type Area = ToolSpec['area']
+
+/**
+ * How a practice area is drawn on the library: its family's hue (style guide
+ * §14.2) and the cover design its workflows' cards take (§14.1).
+ */
+export const AREA_LOOK: Record<Area, { hue: number; motif: CoverMotif }> = {
+  data: { hue: 140, motif: 'storm' },
+  reserving: { hue: 215, motif: 'cascade' },
+  ratemaking: { hue: 165, motif: 'weave' },
+  distributions: { hue: 275, motif: 'bell' },
+  credibility: { hue: 32, motif: 'weave' },
+  finance: { hue: 345, motif: 'rings' },
+  capital: { hue: 195, motif: 'rings' },
+  general: { hue: 240, motif: 'squeeze' },
+}
+
+/**
+ * The practice area a workflow's card is drawn in: the one most of its
+ * calculations are in, the earliest step's on a tie, and General when it has none.
+ */
+export function workflowArea(wf: Workflow): Area {
+  const counts = new Map<Area, number>()
+  for (const step of runOrder(wf)) {
+    const area = stepTool(step)?.area
+    if (area && area !== 'data') counts.set(area, (counts.get(area) ?? 0) + 1)
+  }
+  let best: Area = 'general'
+  let most = 0
+  for (const [area, count] of counts) if (count > most) [best, most] = [area, count]
+  return best
+}
+
+/**
+ * The practice area a step is drawn in on a workflow's page: its tool's, Data
+ * Sources for a table, a file or a document, and General for a step a person
+ * answers or a workflow inside this one.
+ */
+export function stepArea(step: Pick<WorkflowStep, 'kind' | 'ref'>): Area {
+  return stepTool(step)?.area ?? (step.kind === 'data' || isDocument(step) ? 'data' : 'general')
+}
+
+/**
+ * How far along a workflow is, for its card: its steps, and how many of them
+ * rest on no Default or Missing number (the steps whose results aren't grey).
+ */
+export function workflowProgress(wf: Workflow, resolve?: WorkflowResolver): { steps: number; yours: number } {
+  const steps = wf.steps.length
+  if (!steps) return { steps: 0, yours: 0 }
+  const grey = restsOnDefault(wf, stillToDo(wf, evaluateWorkflow(wf, resolve)))
+  return { steps, yours: steps - grey.size }
+}
+
+/** Every tool the library lists, by practice area, in the areas' own order with Data Sources last. */
+export function toolsByArea(query = ''): { area: Area; label: string; tools: ToolSpec[] }[] {
+  const asked = query.trim()
+  const areas = [...AREAS.filter(a => a.id !== 'data'), ...AREAS.filter(a => a.id === 'data')]
+  return areas
+    .map(a => ({ area: a.id, label: a.label, tools: asked ? searchTools(asked, a.id) : TOOLS.filter(t => t.area === a.id) }))
+    .filter(g => g.tools.length > 0)
 }

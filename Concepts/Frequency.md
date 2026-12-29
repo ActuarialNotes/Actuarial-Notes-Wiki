@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-13
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:df34ebb4b40b1cd7a8924775496d7aaf9995f9e060036b2488536219d1476f09
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.7 (PDF p.19), Ch. 6 pp.93-94 (PDF pp.105-106), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.7-8 (PDF pp.19-20), Ch. 6 pp.93-94 and 110 (PDF pp.105-106, 122), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 11 pp.194-196 (PDF pp.200-202), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Siegrist, Random, ch. 13 §4 The Poisson Distribution, 'Estimating the Rate': E(N_t/t) = r, var(N_t/t) = r/t, unbiased, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Frequency.md
 ---

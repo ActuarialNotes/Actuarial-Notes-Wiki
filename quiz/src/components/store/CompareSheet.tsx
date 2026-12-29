@@ -122,7 +122,7 @@ export function CompareSheet({
           ref={panelRef}
           data-testid="store-compare-sheet"
           style={examAccentStyle(examKey)}
-          className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-[22px] sm:border-b-[1.5px]"
+          className="relative z-10 flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[22px] border border-b-0 border-border bg-ground text-foreground sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-[22px] sm:border-b"
         >
           <header className="shrink-0 space-y-2.5 border-b border-border px-5 pb-3 pt-4 sm:space-y-3">
             <div className="flex items-start gap-3">

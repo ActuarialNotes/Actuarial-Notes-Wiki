@@ -66,7 +66,7 @@ export function averageFactor(pairs: Pair[], method: string, latest = 0): number
 
 export const ageToAgeFactors: ToolSpec = {
   id: 'reserving.age_to_age_factors',
-  version: '1.1.0',
+  version: '1.2.0',
   name: 'Age-to-Age Factors',
   area: 'reserving',
   answers: 'How has each origin developed between ages, and what is the average at each age?',
@@ -98,6 +98,7 @@ export const ageToAgeFactors: ToolSpec = {
   ],
   notation: () => 'fⱼ = Cᵢ,ⱼ₊₁ / Cᵢ,ⱼ',
   view: 'table',
+  foot: 'triangle',
   compute: input => {
     const tri = input.triangle as Triangle
     const method = String(input.average)
@@ -125,8 +126,9 @@ export const ageToAgeFactors: ToolSpec = {
       .map(({ label }, k) => (averages[k] == null ? null : `${label} ${averages[k]!.toFixed(4)}`))
       .filter(Boolean)
     return {
-      // The first interval's average, named by its ages: the factor the youngest origin develops by next.
-      tiles: averages[0] == null ? [] : [{ symbol: 'f', label: `${tri.ages[0]} to ${tri.ages[1]} factor`, value: averages[0], unit: 'factor' }],
+      // The answer is the whole row of averages, one for each interval, and none of them leads.
+      tiles: intervals.flatMap(({ label }, k) => (averages[k] == null ? [] : [{ symbol: 'f', label, value: averages[k]!, unit: 'factor' as const }])),
+      series: 'Average factors',
       table: {
         columns: [
           { key: 'origin', label: 'Origin', kind: 'text' },

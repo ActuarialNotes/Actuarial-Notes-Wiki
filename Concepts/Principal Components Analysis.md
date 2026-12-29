@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:34ee73ee99689de798f4168b8bb78001c4e194ca442cb12861cdccba72b25bb7
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.2.2 Another Interpretation of Principal Components, pp.503-504 (PDF 509-510), Fig. 12.2, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §6.3.1 (PDF pp.260-264, 267: closest line, scores, perpendicular components, standardizing) and §12.2 eqs. 12.1-12.10 with footnote 2 (PDF pp.505-515: definition, unit-norm loadings, PVE, eigenvalues, scaling, sign flip, scree plot), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), James reading list, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "CAS Exam MAS-II Content Outline 2026 (the copy served on 2026-12-29), Domain C tasks 5-6 (PDF p.3), James Ch. 12 (PDF p.4), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Principal Components Analysis.md
 ---

@@ -1538,7 +1538,7 @@ function averageFactor(pairs, method, latest = 0) {
 }
 var ageToAgeFactors = {
   id: "reserving.age_to_age_factors",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Age-to-Age Factors",
   area: "reserving",
   answers: "How has each origin developed between ages, and what is the average at each age?",
@@ -1588,6 +1588,7 @@ var ageToAgeFactors = {
   ],
   notation: () => "f\u2C7C = C\u1D62,\u2C7C\u208A\u2081 / C\u1D62,\u2C7C",
   view: "table",
+  foot: "triangle",
   compute: (input) => {
     const tri = input.triangle;
     const method = String(input.average);
@@ -1615,8 +1616,9 @@ var ageToAgeFactors = {
     });
     const shown = intervals.map(({ label }, k) => averages[k] == null ? null : `${label} ${averages[k].toFixed(4)}`).filter(Boolean);
     return {
-      // The first interval's average, named by its ages: the factor the youngest origin develops by next.
-      tiles: averages[0] == null ? [] : [{ symbol: "f", label: `${tri.ages[0]} to ${tri.ages[1]} factor`, value: averages[0], unit: "factor" }],
+      // The answer is the whole row of averages, one for each interval, and none of them leads.
+      tiles: intervals.flatMap(({ label }, k) => averages[k] == null ? [] : [{ symbol: "f", label, value: averages[k], unit: "factor" }]),
+      series: "Average factors",
       table: {
         columns: [
           { key: "origin", label: "Origin", kind: "text" },
@@ -2224,7 +2226,7 @@ function expectedHandoff(spec) {
 // src/lib/tools/reserving/developmentToUltimate.ts
 var developmentToUltimate = {
   id: "reserving.development_to_ultimate",
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Development to Ultimate",
   area: "reserving",
   answers: "What are the cumulative development factors to ultimate?",
@@ -2280,10 +2282,9 @@ var developmentToUltimate = {
     const out = rows.map((r, k) => Object.assign({}, r, { cdf: cdfs[k], developed: 1 / cdfs[k] }));
     const warnings = rows.some((r) => r.factor != null && Number(r.factor) < 1) ? ["A factor below 1 develops downward: usual for reported claims with redundant case reserves, unusual for paid."] : [];
     return {
-      tiles: [
-        { symbol: `CDF${rows[0].age}`, label: "First age", value: cdfs[0], unit: "factor" },
-        { symbol: "T", label: "Tail", value: tail, unit: "factor" }
-      ],
+      // The answer is a factor to ultimate at every age. The tail is the reader's own input, so it isn't one of them.
+      tiles: rows.map((r, k) => ({ symbol: `CDF${r.age}`, label: String(r.age), value: cdfs[k], unit: "factor" })),
+      series: "Factors to ultimate",
       table: {
         columns: [
           { key: "age", label: "Age", kind: "number", unit: "count" },
@@ -2385,7 +2386,7 @@ var expectedClaims = {
 var example = (values2) => ({ origins: ["2021", "2022", "2023"], ages: [12, 24, 36], values: values2 });
 var ratioTriangle = {
   id: "reserving.ratio_triangle",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Ratio Triangle",
   area: "reserving",
   answers: "How does one triangle compare with another, cell by cell?",
@@ -2449,13 +2450,10 @@ var ratioTriangle = {
     });
     const pooled = sums.map(({ a, b }) => b === 0 ? null : a / b);
     const latest = ratios.map((row2) => [...row2].reverse().find((r) => r !== null) ?? null);
-    const last2 = A2.origins.length - 1;
-    const lastAge = A2.ages[Math.max(0, ratios[last2].findLastIndex((r) => r !== null))];
     return {
-      tiles: [
-        { symbol: "R", label: `Newest origin, ${A2.origins[last2]} at ${lastAge}`, value: latest[last2] ?? NaN, unit: "factor" },
-        { symbol: "R\u0304", label: `All origins at ${A2.ages[0]}`, value: pooled[0] ?? NaN, unit: "factor" }
-      ],
+      // The answer is the ratio of all origins together at every age.
+      tiles: A2.ages.flatMap((age, j) => pooled[j] == null ? [] : [{ symbol: "R\u0304", label: String(age), value: pooled[j], unit: "factor" }]),
+      series: "Ratios, all origins",
       table: {
         columns: columns.map((c, k) => k === 0 ? c : { ...c, computed: true }),
         rows,
@@ -2677,7 +2675,7 @@ function shareFrom(s, a, b, T, basis) {
 var round4 = (x) => Math.round(x * 1e4 + 1e-8) / 1e4;
 var onLevelFactors = {
   id: "ratemaking.on_level_factors",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "On-Level Factors",
   area: "ratemaking",
   answers: "What brings each year's premium to current rates?",
@@ -2758,11 +2756,9 @@ var onLevelFactors = {
       { key: "factor", label: "OLF", kind: "number", unit: "factor" }
     ];
     return {
-      tiles: [
-        { symbol: "OLF", label: `${last2}`, value: rows[rows.length - 1].factor, unit: "factor" },
-        { symbol: "OLF", label: `${first}`, value: rows[0].factor, unit: "factor" },
-        { symbol: "CRL", label: "Current rate level", value: current, unit: "factor" }
-      ],
+      // The answer is a factor for every year.
+      tiles: rows.map((r) => ({ symbol: "OLF", label: String(r.y), value: r.factor, unit: "factor" })),
+      series: "On-level factors",
       table: {
         columns: columns.map((c, k) => k === 0 ? c : { ...c, computed: true }),
         rows: rows.map((r) => Object.assign({ year: String(r.y), average: r.average, factor: r.factor }, Object.fromEntries(r.portions.map((p2, k) => [levelKey(k), p2]))))
@@ -7927,6 +7923,7 @@ function runTool(spec, raw) {
     input,
     summary,
     tiles: output.tiles,
+    ...output.series ? { series: output.series } : {},
     table: output.table,
     values: filedAnswer ? { ...output.values, filed_answer: filedAnswer } : output.values,
     judgments,

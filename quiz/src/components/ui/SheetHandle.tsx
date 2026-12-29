@@ -22,7 +22,7 @@ export function SheetHandle({ label, className }: { label?: string; className?: 
         className,
       )}
     >
-      <span className="h-1 w-10 rounded-full bg-foreground" />
+      <span className="h-[5px] w-9 rounded-full bg-foreground/30" />
     </div>
   )
 }
@@ -33,4 +33,4 @@ export function SheetHandle({ label, className }: { label?: string; className?: 
  * mistakes): a popup's sheet, at every width.
  */
 export const PANE_SHELL =
-  'overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground'
+  'overflow-hidden rounded-t-[22px] border border-b-0 border-border bg-ground text-foreground shadow-[0_-6px_28px_rgba(0,0,0,0.14)]'

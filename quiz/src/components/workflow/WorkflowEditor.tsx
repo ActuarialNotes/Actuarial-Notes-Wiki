@@ -362,7 +362,6 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
   const fill = (at: At, how: Filler) => {
     if (how.kind === 'use') fillFromStep(at, how.from)
     else if (how.kind === 'add') addFor(at, { kind: kindOfTool(how.tool), ref: how.tool.id }, how.source)
-    else if (how.kind === 'type') goTo(at.step, at.key)
     else {
       csvFor.current.at = at
       csvFor.current.input?.click()
@@ -507,6 +506,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     <WorkflowStepView
       key={`${openStep.id}:${redrawn}`}
       page={stepPage(openStep)}
+      colour={!page}
       workflow={workflow}
       step={openStep}
       number={order.indexOf(openStep) + 1}
@@ -567,14 +567,14 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
         <div className="container mx-auto max-w-2xl px-4 pb-28 pt-2" data-testid="tool-page">{stepView}</div>
       ) : empty ? (
         <div className="mx-auto flex w-full max-w-lg flex-col items-start gap-4 px-4 pb-28 pt-6" data-testid="workflow-empty">
-          <StartSheet onAdd={add} onUploadCsv={uploadCsv} onNotice={say} />
+          <StartSheet onAdd={add} onUploadCsv={uploadCsv} onNotice={say} colour={!page} />
           {addButton}
         </div>
       ) : (
         <div className="mx-auto w-full max-w-6xl gap-10 px-4 pb-28 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:px-6">
           <div className="min-w-0 space-y-4">
             <StillToDo workflow={workflow} runs={runs} todo={todo} strict={!!workflow.strict} onOpen={goTo} />
-            <WorkflowSteps workflow={workflow} runs={runs} todo={todo} grey={grey} held={held} openId={openStep?.id ?? null} wide={wide} onSelect={select}>
+            <WorkflowSteps workflow={workflow} runs={runs} todo={todo} grey={grey} held={held} openId={openStep?.id ?? null} wide={wide} colour={!page} onSelect={select}>
               {!wide && stepView}
             </WorkflowSteps>
             {addButton}

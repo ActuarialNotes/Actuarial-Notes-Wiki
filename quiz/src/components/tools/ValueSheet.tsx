@@ -63,7 +63,7 @@ export function BottomSheet({ title, symbol, value, onClose, style, children }: 
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[22px] border-[1.5px] border-b-0 border-foreground bg-ground text-foreground sm:max-w-sm sm:rounded-[22px] sm:border-b-[1.5px]"
+          className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[22px] border border-b-0 border-border bg-ground text-foreground sm:max-w-sm sm:rounded-[22px] sm:border-b"
           data-testid="value-sheet"
         >
           <SheetHandle className="-mb-2 sm:hidden" />

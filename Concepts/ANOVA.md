@@ -1,20 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:c7204527b9a7a17aa4b6798b24bbbcb51ce4e8402096d992a93c93b326f2692a
   sources:
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.3.4 hierarchical anova Table 2.2, PDF p.14; §2.5 Tables 2.7-2.8, PDF pp.24-25; §2.6.4 one-way anova Table 2.12, PDF p.31; §2.8 'Analysis of Covariance Models' ('models where some of the predictors are continuous variates and some are discrete factors'), PDF p.42, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B 'Generalized Linear Model Theory', §B.3.2 likelihood ratio tests, scaled deviance, exact F for normal errors, phi = 1 for binomial/Poisson, PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2 F-test, eq.(17), printed p.65 (PDF p.75), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Penn State STAT 501 Regression Methods (online course notes), Lesson 2 §2.6 ANOVA table: SSR, SSE, SSTO, df add up, MSR, MSE, F* = MSR/MSE, sha256:1e70ff328d0ed946e167ac2949a287f8b23c3ae7f407af884fe4c6e447a6be32 — https://online.stat.psu.edu/stat501/Lesson02.html"
-    - "Penn State STAT 501 Regression Methods (online course notes), Lesson 6 §6.2 general linear F-test; §6.3 sequential sums of squares, order matters, sha256:23f9fd1867db940775816d73b0313cbcacbc0b7d67bcff3be7b4f02430cf981e — https://online.stat.psu.edu/stat501/Lesson06.html"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.2.2 F-statistic (3.23), printed p.76 (PDF p.86), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.4.7 'How can we make multiple comparisons?' ('What to do after equality of means is rejected'; the ANOVA F test is a preliminary test; Tukey's method for all pairwise differences, Scheffé's for all contrasts, Bonferroni for a pre-selected group of contrasts), sha256:9817042aaf1da7217dfc789ce4a98c1610cface5e73a9d0babbff034ebf2bc6d — https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C tasks 4 and 7, p.5; p.6 Hogg 9.1-9.6 and Dobson & Barnett Ch 1-9 for C1-C9, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §3.2.2 eqs (3.23)-(3.24) and footnote 6, printed pp.76-77 (PDF pp.86-87); TSS and RSS, printed p.70 (PDF p.80), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.3.3 Table 2.2 and order of entry, PDF pp.13-14; §2.5.4 Tables 2.7-2.8, PDF pp.24-25; §2.6.4 Table 2.12, PDF p.31; §2.8 analysis of covariance, PDF p.42, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B, §B.3.2 eq (B.13), scaled deviance difference, exact F for normal errors, phi = 1 for binomial and Poisson, PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.1 eq (17), F test, m - 1 parameters for m levels, printed pp.64-66 (PDF pp.74-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.4.7 multiple comparisons after equality of means is rejected, sha256:6f38716a174792e2408d854f75eefadb292978ed3782fd08aeda1885e4f5fc08 — https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 4 and 7, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/ANOVA.md
 ---

@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:1cfb14f01fc9da3e9ad20d14be6ce20733e60d320f64f30e9eb766fe425e00be
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R (2nd ed., Springer 2021), §7.6 'Local Regression', Algorithm 7.1 steps 1-4 and eq (7.14) printed p.306 (PDF p.314); memory-based procedure, choice of K / degree / span printed p.305 (PDF p.313); Fig 7.10 legend (span 0.2 -> 16.4 df, 0.7 -> 5.3 df) printed p.307 (PDF p.315), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list p.6 (James et al. Chapters 5, 6 and 7 assigned to tasks C1-C9), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §7.6 'Local Regression', printed pp.305-307 (PDF pp.313-315): Algorithm 7.1 steps 1-4, eq (7.14), memory-based, choice of K, degree and span, cross-validation, two-dimensional neighbourhoods, poor beyond p of about 3 or 4, Fig 7.10 (span 0.2 with 16.4 df, 0.7 with 5.3 df); §7.4.1 piecewise polynomials and knots, PDF p.303, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list, James et al. Chapter 7, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Local Regression.md

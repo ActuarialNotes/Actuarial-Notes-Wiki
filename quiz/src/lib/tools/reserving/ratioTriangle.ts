@@ -5,7 +5,7 @@ const example = (values: (number | null)[][]): Triangle => ({ origins: ['2021', 
 
 export const ratioTriangle: ToolSpec = {
   id: 'reserving.ratio_triangle',
-  version: '1.1.0',
+  version: '1.2.0',
   name: 'Ratio Triangle',
   area: 'reserving',
   answers: 'How does one triangle compare with another, cell by cell?',
@@ -64,13 +64,10 @@ export const ratioTriangle: ToolSpec = {
     })
     const pooled = sums.map(({ a, b }) => (b === 0 ? null : a / b))
     const latest = ratios.map(row => [...row].reverse().find(r => r !== null) ?? null)
-    const last = A.origins.length - 1
-    const lastAge = A.ages[Math.max(0, ratios[last].findLastIndex(r => r !== null))]
     return {
-      tiles: [
-        { symbol: 'R', label: `Newest origin, ${A.origins[last]} at ${lastAge}`, value: latest[last] ?? NaN, unit: 'factor' },
-        { symbol: 'R̄', label: `All origins at ${A.ages[0]}`, value: pooled[0] ?? NaN, unit: 'factor' },
-      ],
+      // The answer is the ratio of all origins together at every age.
+      tiles: A.ages.flatMap((age, j) => (pooled[j] == null ? [] : [{ symbol: 'R̄', label: String(age), value: pooled[j]!, unit: 'factor' as const }])),
+      series: 'Ratios, all origins',
       table: {
         columns: columns.map((c, k) => (k === 0 ? c : { ...c, computed: true })),
         rows,

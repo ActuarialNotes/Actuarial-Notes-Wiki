@@ -198,7 +198,7 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 
 - It takes a tool, an input, where each value comes from and what was changed, and knows nothing
   about workflows, so Phase 4 can make it the tool's own page.
-- A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
+- A number is a field to type in, or to drag sideways (style guide §13.17). A supplied one says "from **Trend Fit**" under it, the name
   opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
@@ -237,9 +237,10 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
-- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
-  published figures an input takes stand in place of the second.
+- **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table. Typing is not offered
+  as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
+  published figures an input takes stand beside it.
 - **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
   to that input.
 - **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table
@@ -317,15 +318,42 @@ the inputs the brief prints, and holds every step to the same result.
 ## The library
 
 Workflows opens on the **library** (`/workflows`), the way a design tool opens on its files
-rather than on a blank canvas. First **Start a workflow**: a **New workflow** tile and a tile
-per template, each naming its steps. A template opened is a **draft**: it is drawn from its
-address (`/workflows/<id>?template=<template>`, so a reload keeps it) and saved to the library at
-the reader's first change to it (`draft` and `keep` in `hooks/useWorkflows.ts`). Then **Your workflows**: every workflow the reader has
-built, as a grid of cards, the most recently edited first (`libraryWorkflows`). A card is a
-its first six steps by name, numbered in run order (`workflowThumbnail`), then the title, the
-number of steps and when it was last edited (`editedLabel`). Its ⋯ menu renames it in place,
-duplicates it (`duplicateWorkflow`, the copy leading the grid as the newest edit) or deletes it
-(a second tap confirms). Past eight workflows the header offers a search over titles and goals.
+rather than on a blank canvas. Since 2026-12-29 it is also where everything a workflow is made from
+is browsed (`components/workflow/WorkflowLibrary.tsx`):
+
+- **A cover**, dark in both themes, with one search and **New workflow**. The search narrows
+  everything below it at once: the reader's workflows (titles and goals), the templates and every
+  tool (`toolsByArea`, over `searchTools`).
+- **Tabs** under it, which stay at the top while the page scrolls: All, Yours, Templates,
+  Calculations and Data, each with its count.
+- **Your workflows**: every workflow the reader has built, as a grid of cards, the most recently
+  edited first (`libraryWorkflows`). A card is its picture, its practice area's icon, the title,
+  how many of its steps use the reader's numbers with a bar (`workflowProgress`: the steps that
+  rest on no Default or Missing number), and when it was last edited (`editedLabel`). Its ⋯ menu
+  renames it in place, duplicates it (`duplicateWorkflow`, the copy leading the grid as the newest
+  edit) or deletes it (a second tap confirms).
+- **Templates**: a tile per template with its picture, its goal in full and its steps by name,
+  each with its tool's icon. A template opened is a **draft**: it is drawn from its address
+  (`/workflows/<id>?template=<template>`, so a reload keeps it) and saved to the library at the
+  reader's first change to it (`draft` and `keep` in `hooks/useWorkflows.ts`).
+- **Browse by practice area** (All): a tile for each area with its count, which opens that area's
+  tools under the tiles. Calculations and Data list every area's. A tool's row is its icon, its
+  name and the question it answers; it opens a popup with **Start a workflow with <tool>**
+  (`startWith` in `hooks/useWorkflows.ts`: a new workflow whose first step it is) and **Open
+  <tool>** (the tool's own page).
+
+**One colour and one cover design for each practice area** (`AREA_LOOK` in `lib/workflowLibrary.ts`).
+The colour is the area's family hue (`lib/familyColor.ts`, style guide §14.2), worn by its tiles,
+icons and progress bars. A workflow's card and a template's tile take the area most of their
+calculations are in (`workflowArea`). The picture is the shared cover art (`components/ui/Cover.tsx`,
+style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
+in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
+
+**A workflow's page wears the same colours** (2026-12-29; style guide §14). Its top bar is a strip of
+the art on its card. Each step has an icon tile in its practice area's colour (`stepArea`,
+`stepIcon`, `components/workflow/AreaTile.tsx`), as do the tools and areas in Add a step, and the
+boxes a reader types in are shaded with the step's area. All of it is behind `colour`, which
+`WorkflowEditor` turns off on a tool's page.
 
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow

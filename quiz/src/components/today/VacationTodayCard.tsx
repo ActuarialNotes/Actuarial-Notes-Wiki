@@ -4,7 +4,7 @@
 
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { TODAY_CARD } from './todayLook'
 import { cn } from '@/lib/utils'
 
 export function VacationTodayCard({
@@ -23,7 +23,7 @@ export function VacationTodayCard({
     <section
       aria-label="Today's session"
       data-testid="today-vacation"
-      className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
+      className={cn(TODAY_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">Study vacation</h1>
       {week}

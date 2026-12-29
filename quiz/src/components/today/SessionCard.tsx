@@ -21,7 +21,8 @@ import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { PARAMETER } from '@/components/ui/ink'
-import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { IconTile } from '@/components/ui/IconTile'
+import { TODAY_CARD, TODAY_COVER } from './todayLook'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import {
   SESSION_STEP_LABEL,
@@ -135,7 +136,7 @@ export function SessionCard({
       aria-label={otherDay ? `Plan for ${otherDay.title}` : "Today's session"}
       data-testid="today-session"
       data-arrive="cascade"
-      className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
+      className={cn(TODAY_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <div className={cn('flex min-h-9 items-center justify-between transition-opacity lg:min-h-10', dim && 'opacity-30')}>
         <h1 className="text-xl font-bold lg:text-[26px]">{otherDay ? otherDay.title : 'Today'}</h1>
@@ -149,9 +150,13 @@ export function SessionCard({
             aria-haspopup="dialog"
             aria-label={`Session length, ${view.minutes} minutes. Change`}
             data-testid="today-length"
-            className={cn(PARAMETER, 'min-h-11 text-[17px] lg:text-lg')}
+            className={TODAY_COVER
+              // The cover look: the length is a pill with a chevron (style guide §14.6).
+              ? 'flex h-9 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3.5 text-[15px] font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              : cn(PARAMETER, 'min-h-11 text-[17px] lg:text-lg')}
           >
             {view.minutes} min
+            {TODAY_COVER && <ChevronDown className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />}
           </button>
         )}
       </div>
@@ -159,12 +164,26 @@ export function SessionCard({
       {week}
 
       {/* One bar for the whole session, filling as its items are got right. */}
+      {TODAY_COVER ? (
+        // A piece a step, each as long as its share of the session.
+        <div aria-hidden="true" data-testid="today-bar" className={cn('flex h-2 gap-1 transition-opacity', dim && 'opacity-30')}>
+          {view.steps.filter(step => step.count > 0).map(step => (
+            <span key={step.kind} className="overflow-hidden rounded bg-border" style={{ flex: `${step.count} 1 0` }}>
+              <span
+                className="block h-full rounded bg-tint transition-[width] duration-300"
+                style={{ width: `${sessionPct([step])}%` }}
+              />
+            </span>
+          ))}
+        </div>
+      ) : (
       <div aria-hidden="true" className={cn('h-2 overflow-hidden rounded bg-border transition-opacity', dim && 'opacity-30')}>
         <span
           className="block h-full rounded bg-tint transition-[width] duration-300"
           style={{ width: `${sessionPct(view.steps)}%` }}
         />
       </div>
+      )}
 
       {pace && !otherDay && (
         <PaceMyPlanRow
@@ -309,7 +328,7 @@ export function DayNoteCard({
     <section
       aria-label={title}
       data-testid="today-session"
-      className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
+      className={cn(TODAY_CARD, 'flex flex-col gap-4 p-5 lg:gap-5 lg:rounded-3xl lg:p-7', className)}
     >
       <h1 className="flex min-h-9 items-center text-xl font-bold lg:min-h-10 lg:text-[26px]">{title}</h1>
       {week}
@@ -354,7 +373,9 @@ function Step({
 
   const head = (
     <>
-      {!finished && <Icon className="h-[22px] w-[22px] shrink-0" aria-hidden="true" />}
+      {!finished && (TODAY_COVER
+        ? <IconTile icon={Icon} tone="soft" />
+        : <Icon className="h-[22px] w-[22px] shrink-0" aria-hidden="true" />)}
       <span className="flex-1 text-[17px] font-medium">{finished ? label.done : label.todo}</span>
       <span className="text-[17px] font-bold tabular-nums">{count}</span>
       {of !== null && <span className="min-w-[44px] text-right text-sm tabular-nums">of {of}</span>}
@@ -376,7 +397,7 @@ function Step({
     </>
   )
   const headClass = cn(
-    'flex min-h-[52px] w-full items-center gap-3.5 text-left transition-opacity',
+    'flex w-full items-center gap-3.5 text-left transition-opacity', TODAY_COVER ? 'min-h-[56px]' : 'min-h-[52px]',
     dim && 'opacity-30',
   )
 
@@ -404,7 +425,7 @@ function Step({
                   data-study-concept={item.concept!.toLowerCase()}
                   data-lit={on || undefined}
                   className={cn(
-                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pl-11 pr-3 text-left text-base transition-[opacity,background-color,box-shadow] duration-200',
+                    '-mx-2 flex min-h-[46px] w-[calc(100%+1rem)] items-center gap-3 rounded-xl py-2 pr-3 text-left text-base transition-[opacity,background-color,box-shadow] duration-200', TODAY_COVER ? 'pl-[62px]' : 'pl-11',
                     current
                       ? 'bg-foreground font-semibold text-ground'
                       : on
@@ -441,7 +462,9 @@ function ReadStep({
   const { rows, onOpen, onRead } = reading
   const head = (
     <>
-      <BookOpen className="h-[22px] w-[22px] shrink-0" aria-hidden="true" />
+      {TODAY_COVER
+        ? <IconTile icon={BookOpen} tone="soft" />
+        : <BookOpen className="h-[22px] w-[22px] shrink-0" aria-hidden="true" />}
       <span className="flex-1 text-[17px] font-medium">Read</span>
       <span className="text-[17px] font-bold tabular-nums">{rows.length}</span>
       {!fixed && (
@@ -454,7 +477,7 @@ function ReadStep({
     </>
   )
   const headClass = cn(
-    'flex min-h-[52px] w-full items-center gap-3.5 text-left transition-opacity',
+    'flex w-full items-center gap-3.5 text-left transition-opacity', TODAY_COVER ? 'min-h-[56px]' : 'min-h-[52px]',
     dim && 'opacity-30',
   )
 

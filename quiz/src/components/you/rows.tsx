@@ -4,7 +4,9 @@
 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, type LucideIcon } from 'lucide-react'
+import { useExamFamily } from '@/components/nav/PlaceCover'
+import { IconTile } from '@/components/ui/IconTile'
 import { useBack } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
@@ -32,8 +34,9 @@ export function YouScreen({
 }) {
   const back = useBack({ to, label })
   const Icon = way === 'close' ? X : ChevronLeft
+  const family = useExamFamily()
   return (
-    <div className={cn(GROUND, 'min-h-dvh')} data-testid={testId}>
+    <div className={cn(GROUND, family.className, 'min-h-dvh')} style={family.style} data-testid={testId}>
       <div className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col lg:max-w-[520px] lg:pt-6">
         <div className={cn('flex items-center gap-2 pl-2 pr-5 pt-3', sticky && 'sticky top-0 z-20 bg-ground pb-2')} data-testid={sticky ? 'you-top-row' : undefined}>
           <Link
@@ -72,9 +75,11 @@ const ROW = 'flex min-h-[56px] w-full items-center gap-3.5 text-left'
 
 /** A row that goes somewhere or opens something: its label, its value, a chevron. */
 export function Row({
-  label, value, tag, leading, to, onClick, testId, sound,
+  label, value, tag, leading, icon, to, onClick, testId, sound,
 }: {
   label: string
+  /** The row's icon, on a tile in the colour of the exam in focus. */
+  icon?: LucideIcon
   value?: string | null
   /** A tag beside the label (Coming soon). */
   tag?: ReactNode
@@ -90,7 +95,7 @@ export function Row({
 }) {
   const inner = (
     <>
-      {leading}
+      {leading ?? (icon && <IconTile icon={icon} tone="soft" size="sm" />)}
       <span className="flex min-w-0 flex-1 items-center gap-2">
         <span className="min-w-0 truncate text-[17px] font-medium">{label}</span>
         {tag}

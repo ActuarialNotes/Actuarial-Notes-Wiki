@@ -358,3 +358,16 @@ export const CLASSES_OPEN_TO_ALL: boolean = import.meta.env.VITE_CLASSES_PREVIEW
 // membership is the gate. While in Preview they are also open only to
 // `PROJECTS_APPROVED_EMAILS` (lib/projectsAccess.ts), like Projects.
 export const TEAM_PROJECTS_ENABLED: boolean = true
+
+/**
+ * Today's cover (roadmap X20 step 3, style guide §14.6): Today drawn in the
+ * cover look. On a phone the exam switcher, the search, the profile button,
+ * the days left and the exam date sit on a short cover in the exam's colour;
+ * at every width the page is the grey ground with filled cards, the session's
+ * steps carry icon tiles, its bar is a piece a step, and the week has a card
+ * of its own under the session.
+ *
+ * Off, Today is the redesign's: one ground, outlined cards, the week inside
+ * the session card. Both are kept; flipping this is the whole switch.
+ */
+export const TODAY_COVER_ENABLED: boolean = true

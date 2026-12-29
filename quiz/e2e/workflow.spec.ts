@@ -293,6 +293,38 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
   })
 
+  test('browses every calculation from the library, and starts a workflow with one', async ({ page }) => {
+    await page.goto('/workflows')
+    await expect(page.getByTestId('workflow-template')).toHaveCount(3)
+    await expect(page.getByTestId('workflow-area')).toHaveCount(8)
+    await expect(page.getByTestId('workflow-browse-tool')).toHaveCount(0)
+
+    // A practice area opens its calculations under the tiles.
+    await page.locator('[data-testid="workflow-area"][data-area="reserving"]').click()
+    await expect(page.locator('[data-testid="workflow-browse-tool"][data-ref="reserving.chain_ladder"]')).toBeVisible()
+
+    // One search covers the templates, the calculations and the data.
+    await page.getByTestId('workflow-search').fill('yield')
+    await expect(page.getByTestId('workflow-area')).toHaveCount(0)
+    await expect(page.locator('[data-testid="workflow-browse-tool"][data-ref="data.yield_curve"]')).toBeVisible()
+    await expect(page.locator('[data-testid="workflow-template"][data-template="bond-risk"]')).toBeVisible()
+    await page.getByTestId('workflow-search').fill('zzzz')
+    await expect(page.getByTestId('workflow-browse-none')).toBeVisible()
+    await page.getByTestId('workflow-search').fill('')
+
+    // The Calculations tab lists every area's; a tool starts a workflow with itself as the first step.
+    await page.locator('[data-testid="workflow-tab"][data-tab="calculations"]').click()
+    await expect(page.getByTestId('workflow-browse-group')).toHaveCount(7)
+    await page.locator('[data-testid="workflow-browse-tool"][data-ref="reserving.chain_ladder"]').click()
+    await page.getByTestId('workflow-browse-start').click()
+    await expect(page).toHaveURL(/\/workflows\/wf-/)
+    await expect(page.getByTestId('workflow-step-name')).toHaveText(['Chain Ladder'])
+
+    // Its card says how many steps use the reader's numbers.
+    await page.getByTestId('workflow-back').click()
+    await expect(page.getByTestId('workflow-card-progress')).toHaveText('0 of 1 step uses your numbers')
+  })
+
   test('looks at a template without saving it, and keeps it at the first change', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
@@ -751,4 +783,100 @@ test.describe('workflows', () => {
       }
     })
   }
+})
+
+test.describe('a number is dragged to change it', () => {
+  /** A workflow of one Annuity, open, with its own numbers. */
+  async function openAnnuity(page: Page) {
+    await openNew(page)
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-calc').click()
+    await page.getByTestId('workflow-add-area').filter({ hasText: 'Financial mathematics' }).click()
+    await page.locator('[data-testid="workflow-add-tool"][data-ref="finance.annuity"]').click()
+    await expect(page.locator('#step-payment')).toHaveValue('100')
+  }
+  const centre = async (page: Page, selector: string) => {
+    await page.locator(selector).scrollIntoViewIfNeeded()
+    const box = (await page.locator(selector).boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+
+  test('with a mouse: the answer follows, a click still types, and going back undoes it', async ({ page }) => {
+    await openAnnuity(page)
+    const payment = page.locator('#step-payment')
+    const answer = page.getByTestId('step-answer').getByTestId('tool-tile').first()
+    const before = await answer.textContent()
+    const { x, y } = await centre(page, '#step-payment')
+
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 36, y, { steps: 6 })
+    await expect(payment).toHaveValue('105')
+    await expect(answer).not.toHaveText(before!)
+    await page.mouse.move(x, y, { steps: 6 })
+    await expect(payment).toHaveValue('100')
+    await expect(answer).toHaveText(before!)
+    await page.mouse.move(x - 36, y, { steps: 6 })
+    await page.mouse.up()
+    await expect(payment).toHaveValue('95')
+    await expect(payment).not.toBeFocused()
+
+    await payment.click()
+    await expect(payment).toBeFocused()
+    await page.keyboard.type('250')
+    await page.keyboard.press('Enter')
+    await expect(payment).toHaveValue('250')
+
+    // It is kept, as a typed one is.
+    await page.reload()
+    await expect(payment).toHaveValue('250')
+  })
+
+  test('a table cell is dragged the same way', async ({ page }) => {
+    await openNew(page)
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-calc').click()
+    await page.getByTestId('workflow-add-area').filter({ hasText: 'Reserving' }).click()
+    await page.locator('[data-testid="workflow-add-tool"][data-ref="reserving.chain_ladder"]').click()
+    const cell = page.getByTestId('step-card').locator('td[data-column="latest"] input').first()
+    await expect(cell).toHaveValue('1,700')
+    await cell.scrollIntoViewIfNeeded()
+    const box = (await cell.boundingBox())!
+    await page.mouse.move(box.x + 10, box.y + 10)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 34, box.y + 10, { steps: 6 })
+    await page.mouse.up()
+    await expect(cell).toHaveValue('1,730')
+  })
+
+  test.describe('with a finger', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+    test('sideways changes it, up scrolls the page, and a tap types', async ({ page }) => {
+      await openAnnuity(page)
+      const payment = page.locator('#step-payment')
+      const cdp = await page.context().newCDPSession(page)
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x = 0, y = 0) =>
+        cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] })
+      const { x, y } = await centre(page, '#step-payment')
+
+      await touch('touchStart', x, y)
+      for (let i = 1; i <= 6; i++) await touch('touchMove', x + i * 6, y)
+      await expect(page.getByTestId('drag-readout')).toHaveText('105')
+      await touch('touchEnd')
+      await expect(page.getByTestId('drag-readout')).toHaveCount(0)
+      await expect(payment).toHaveValue('105')
+      await expect(payment).not.toBeFocused()
+
+      const at = await page.evaluate(() => window.scrollY)
+      await touch('touchStart', x, y)
+      for (let i = 1; i <= 10; i++) await touch('touchMove', x + i, y - i * 12)
+      await touch('touchEnd')
+      await expect.poll(() => page.evaluate(() => window.scrollY)).not.toBe(at)
+      await expect(payment).toHaveValue('105')
+
+      await payment.tap()
+      await expect(payment).toBeFocused()
+    })
+  })
 })

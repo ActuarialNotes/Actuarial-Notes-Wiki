@@ -120,3 +120,29 @@ created: 2026-10-04
 - checks_run: every edit re-read against its source: same-direction assumption vs Monograph 2.7.3 (split re-derived: freq 1.092, sev 1.141 at p = 1.6); p determination and 1.5-1.8 range vs Monograph 2.7.3 and Larsen p.2; closed-form unit deviance vs scikit-learn and numerical integration (1.4100036); lambda now defined; power-variance table vs Larsen p.2; examples recomputed (e^5.52 = 249.6, e^5.30 = 200.3, e^0.22 = 1.246); links resolve
 - sources_checked: Larsen, 'Generalized Linear Models', CAS Study Note (Dec 2015, rev. June 2016; MAS-I reading), p.2 'Tweedie Distributions', sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.2.7.3 (eqs.7-9, point mass at 0, p range and choice, PDF pp.33-35), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; scikit-learn User Guide sec.3.4.6.9 'Mean Poisson, Gamma, and Tweedie deviances' (closed-form Tweedie deviance), sha256:7e740e140ba75771bb1c7de132babfd958c277b5529d187e7ba744e69729120c — https://scikit-learn.org/stable/modules/model_evaluation.html
 - note: Resolve run: F-001 (major), F-002, F-003 (minor) and F-004 (nit, applied) resolved. Medium: the insurance-practice claims rest on the rank-3 Monograph.
+
+## [F-005] Poisson row needs a dispersion parameter of 1
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: nit
+- status: open
+- locus: Definition bullet on the dispersion parameter, and table row p = 1
+- claim: $\phi$ is the dispersion parameter, a free parameter estimated from the data; $p = 1$ gives the Poisson distribution.
+- evidence: Monograph 5 sec.2.7.2 (printed p.21, PDF p.31): for a true Poisson distribution phi = 1, and the version that lets phi take any positive value is the overdispersed Poisson. With phi free, the p = 1 row is the overdispersed Poisson, not the Poisson the table names. Larsen p.2 and Monograph sec.2.7.3 also list p = 1 as Poisson without the condition, so this is a missing qualifier rather than a wrong row. sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf
+- source_rank: 3
+- proposed_action: Add to the Poisson row or the bullet that the Poisson distribution has phi = 1.
+- applied: false
+- fingerprint: afd7b6570d77
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: Full pass on the rewritten page. Variance, range of p, all five table rows, compound Poisson-gamma structure, zero probability, choice of p and the deductible warning against Larsen and Monograph 5. Same-direction claim recomputed from eqs.7-9. Examples recomputed: 0.905 and 200; 5.52, 249.6, 200.3, 1.246. Figure read: spike at zero and a right-skewed positive part. Links resolve.
+- sources_checked: Larsen, 'Generalized Linear Models', CAS Study Note (rev. 6/29/2016; MAS-I reading), p.2 'Tweedie Distributions' (power variance, the five cases, zeros with continuous positive values, software estimating p), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.2.7.1 gamma and inverse Gaussian (PDF pp.29-30), sec.2.7.2 Poisson dispersion (PDF p.31), sec.2.7.3 Tweedie (range of p, eqs.7-9, point mass at 0, same-direction assumption, choice of p; PDF pp.32-35), sec.5.1.1 frequency/severity versus pure premium (PDF pp.53-54), sec.9.1 footnote 19 (a higher deductible usually raises severity; PDF p.99), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf
+- note: One nit left open. Medium: the family and its cases are in Larsen (rank 2); the regression section and the warning rest on the rank-3 Monograph. The scikit-learn citation is dropped because the page no longer gives the deviance formula.

@@ -1,18 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:dc964bbd367708d37bbdee679b67e12a1a45e276728cdec695475442f71ef337
   sources:
-    - "NIST/SEMATECH e-Handbook §1.3.5.16 Kolmogorov-Smirnov Goodness-of-Fit Test (fetched 2026-10-05): D = max_i (F(Y_i) - (i-1)/N, i/N - F(Y_i)); distribution of D does not depend on the F tested; only continuous distributions; more sensitive near the centre than the tails; F fully specified, otherwise critical region invalid and determined by simulation; Technical Note: 5% critical value 0.294 at N = 20; example: 0.04301 at N = 1000, sha256:e5965a380db82d214fd2b4d8a6da5d8932c6ee91374c6e8b78a84d3bc90fb907 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.5.14 Anderson-Darling Test (fetched 2026-10-05): A^2 = -N - S, S = sum (2i-1)/N [ln F(Y_i) + ln(1 - F(Y_(N+1-i)))]; gives more weight to the tails than K-S; critical values depend on the distribution tested, tabulated for normal, lognormal, exponential, Weibull, logistic, extreme value type 1 and others, sha256:93676dee9c9f3f8236b95bbd8f47558c15e16aba78e6f96a389c49f342148f80 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35e.htm"
-    - "Frees et al., Loss Data Analytics (open text), Ch 4 Model Selection and Estimation, Table 4.2 (K-S max|F_n - F|, D+ at i/n and D- at (i-1)/n; A-D n integral (F_n - F)^2/(F(1-F)) f dx) and the paragraph after it (A-D places greater emphasis on the tails), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "SOA Exam C Sample Questions, Question #172(iii), PDF p.111: K-S critical values 1.22/sqrt(n), 1.36/sqrt(n), 1.48/sqrt(n), 1.63/sqrt(n) at 0.10/0.05/0.025/0.01, sha256:2e44cec57f895a09b66bd11d32297b3d776d306d4a26b6146c30c1022b9130ed — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-quest.pdf"
-    - "SOA Exam C Sample Solutions, Question #172, PDF p.62: n = 5 critical values 0.546, 0.608, 0.662, 0.729, sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), all 20 pages checked: normal, life table, interest, Loss Models appendices, t, F and chi-square tables; no K-S table, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list PDF p.6: Tse §13.2 assigned, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.5.16 'Kolmogorov-Smirnov Goodness-of-Fit Test', statistic with (i-1)/N and i/N; continuous distributions only; critical values do not depend on F when it is fully specified, and need simulation when parameters are estimated; 5% critical values 0.294 at N = 20 and 0.04301 at N = 1000 (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:6094dc9f5e9a25d0eabc4689bc5ef04536f24c32d88b0b53ff1b84ba4c20d330 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.5.14 'Anderson-Darling Test', statistic; more weight in the tails; critical values depend on the distribution tested (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:22513fff28b5171c7be65e46652efb0cbfe80a12724ca03e60c8c01444408d98 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35e.htm"
+    - "Frees et al., Loss Data Analytics, Ch.4, Table 4.2: K-S as max |F_n - F| with i/n and (i-1)/n; Anderson-Darling puts more weight on the tails, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
+    - "SOA Exam C Sample Questions, Question #172(iii) p.111: 1.22, 1.36, 1.48 and 1.63 over sqrt(n) at 0.10, 0.05, 0.025 and 0.01; Question #244(B): estimating the parameters lowers the probability of rejecting, sha256:2e44cec57f895a09b66bd11d32297b3d776d306d4a26b6146c30c1022b9130ed — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-quest.pdf"
+    - "SOA Exam C Sample Solutions (C-09-15), Question #172 p.62; Question #244 p.86, key A, so statement (B) is true, sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list, PDF p.6: Tse §13.2, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Kolmogorov-Smirnov Test.md

@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 
-// The first-load screen is plain HTML in index.html (#boot, the development
-// triangle), drawn before any bundle arrives. It fills one diagonal per step of
+// The first-load screen is plain HTML in index.html (#boot, one of ten
+// pictures), drawn before any bundle arrives. It fills one part per step of
 // the boot; the steps after the app's code has loaded are reported from here
 // through `window.__boot`. The last one, "page", waits until no route fallback
-// (`PageLoading`) is on screen, so the triangle lifts onto a page rather than
+// (`PageLoading`) is on screen, so the screen lifts onto a page rather than
 // onto a loading mark.
 
 type BootStep = 'start' | 'session' | 'drawn' | 'page'

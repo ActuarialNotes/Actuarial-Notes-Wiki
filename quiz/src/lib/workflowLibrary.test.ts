@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { TEMPLATES, fromTemplate, newWorkflow, runOrder, stepName, type Workflow } from './workflow'
-import { duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, workflowThumbnail } from './workflowLibrary'
+import { AREA_LOOK, duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, stepArea, toolsByArea, workflowArea, workflowProgress, workflowThumbnail } from './workflowLibrary'
+import { AREAS, TOOLS } from './tools'
+import { COVER_MOTIFS } from './coverArt'
 
 const T0 = Date.UTC(2026, 10, 14, 12)
 
@@ -67,5 +69,48 @@ describe('editedLabel', () => {
     expect(editedLabel(T0, T0 + 2 * 86_400_000)).toBe('Edited 2 days ago')
     expect(editedLabel(T0, T0 + 30 * 86_400_000)).toBe('Edited Nov 14')
     expect(editedLabel(Date.UTC(2025, 2, 3, 12), T0)).toBe('Edited Mar 3, 2025')
+  })
+})
+
+describe('the library as a place to browse', () => {
+  const review = fromTemplate(TEMPLATES.find(t => t.id === 'reserve-review')!, 'r', 0)
+
+  it('gives every practice area a colour and a picture', () => {
+    for (const a of AREAS) {
+      expect(AREA_LOOK[a.id].hue).toBeGreaterThanOrEqual(0)
+      expect(COVER_MOTIFS).toContain(AREA_LOOK[a.id].motif)
+    }
+  })
+
+  it('draws a workflow in the area most of its calculations are in', () => {
+    expect(workflowArea(review)).toBe('reserving')
+    expect(workflowArea(fromTemplate(TEMPLATES.find(t => t.id === 'bond-risk')!, 'b', 0))).toBe('finance')
+    expect(workflowArea(newWorkflow('e', 0))).toBe('general')
+  })
+
+  it('draws a step in its tool’s area, a file or a document in Data Sources, and the rest in General', () => {
+    expect(stepArea({ kind: 'tool', ref: 'finance.annuity' })).toBe('finance')
+    expect(stepArea({ kind: 'data', ref: 'data.yield_curve' })).toBe('data')
+    expect(stepArea({ kind: 'data', ref: 'csv' })).toBe('data')
+    expect(stepArea({ kind: 'workflow', ref: 'w1' })).toBe('general')
+  })
+
+  it('counts the steps that rest on no default: none of a template’s', () => {
+    expect(workflowProgress(review)).toEqual({ steps: 4, yours: 0 })
+    expect(workflowProgress(newWorkflow('e', 0))).toEqual({ steps: 0, yours: 0 })
+  })
+
+  it('lists every tool once, by area, with Data Sources last', () => {
+    const groups = toolsByArea()
+    expect(groups.flatMap(g => g.tools)).toHaveLength(TOOLS.length)
+    expect(groups[groups.length - 1].area).toBe('data')
+    for (const g of groups) for (const t of g.tools) expect(t.area).toBe(g.area)
+  })
+
+  it('narrows the lists to what a search finds, and drops an area with nothing', () => {
+    const groups = toolsByArea('chain ladder')
+    expect(groups.flatMap(g => g.tools).map(t => t.name)).toContain('Chain Ladder')
+    expect(groups.every(g => g.tools.length > 0)).toBe(true)
+    expect(toolsByArea('zzzz')).toEqual([])
   })
 })

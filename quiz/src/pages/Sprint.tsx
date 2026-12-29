@@ -232,7 +232,7 @@ function Session({ exam, set }: { exam: string; set: SprintSet }) {
   const spoken = `${calculation.givens.map(([l, v]) => `${plainLabel(l)} ${plainLabel(v)}`).join(', ')}. ${plainLabel(calculation.ask)}?`
 
   return (
-    <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="sprint">
+    <div className={cn(GROUND, 'on-paper flex min-h-dvh flex-col')} data-testid="sprint">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-6 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex h-11 items-center gap-3">
           <Leave />

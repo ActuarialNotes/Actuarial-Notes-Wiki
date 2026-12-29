@@ -1,4 +1,4 @@
-// The in-between loader: the first-load screen's development triangle cut
+// The in-between loader: the first-load screen's triangle (index.html) cut
 // down to three rows, its diagonals pulsing in turn. A page's chunk or data
 // reports no progress, so this one says only "working" — no bar, no number,
 // no words. It fades in after 300ms (`.loading-mark` in index.css), so a wait

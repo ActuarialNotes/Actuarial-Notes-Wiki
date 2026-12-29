@@ -144,3 +144,10 @@ paths:
   **registration deadline nudge** (`components/RegistrationNudge.tsx`, lazy, on the quiz builder, drawn as a `Notice` — `components/ui/Notice.tsx`, the one shape of every inline banner, style guide §13.11): within 14 days of the deadline `registrationStatus` reads off the transcribed
   sittings tables, dismissed per sitting in localStorage. Pure and tested; flows in
   `e2e/accuracy.spec.ts`.
+
+- **Today's cover** (style guide §14.6, `TODAY_COVER_ENABLED`, on): on a phone the top row and
+  `DaysLeft` sit on the exam's `Cover` (`lib/examCover.ts` picks its design and hue), and every
+  card, tile and notice on Today takes its surface from `components/today/todayLook.ts`: never
+  `OUTLINE_*` or `FILLED_*` directly, or the screen is two looks with one flag state. With the
+  cover the week has a card of its own, so the day's cards get no `week`.
+  `e2e/today-cover.spec.ts` holds Start to the first screen.

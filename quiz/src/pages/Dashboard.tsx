@@ -29,7 +29,10 @@ import {
   SyllabusTile,
   WeekRow,
 } from '@/components/today/TodayTiles'
-import { GROUND, OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { Cover } from '@/components/ui/Cover'
+import { TODAY_CARD, TODAY_COVER, TODAY_GROUND, TODAY_NOTICE } from '@/components/today/todayLook'
+import { FAMILY, familyStyle } from '@/lib/familyColor'
+import { examCoverHue, examCoverMotif } from '@/lib/examCover'
 import { useExamProgress } from '@/contexts/examProgress'
 import { EXAM_ID_TO_TRACK_NAME } from '@/data/tracks'
 import { useAccuracyTrend } from '@/hooks/useAccuracyTrend'
@@ -562,10 +565,16 @@ export default function Dashboard() {
   // The week row lives in the day's card, under its title (the days to pick
   // a plan from); only the empty and loading cards leave it under them.
   const weekRow = (
-    <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} className={cn('-mx-2.5 -my-1.5', dim)} />
+    <WeekRow weeks={weeks} current={currentWeek} selected={shownDay} onSelect={selectDay} isVacation={isVacation} examDate={targetDate} readyDate={plan?.effectiveReadyDate ?? null} reveal={reveal.get('week')} inside={TODAY_COVER} className={cn('-mx-2.5 -my-1.5', dim)} />
   )
-  const weekInCard = !!(otherDay || vacationToday || session.view)
-  const weekOutside = weekInCard ? null : <div className={cn('pt-4', dim)}>{weekRow}</div>
+  const weekInCard = !TODAY_COVER && !!(otherDay || vacationToday || session.view)
+  // The cover look gives the week a card of its own under the day's card (style guide §14.6).
+  const weekOutside = weekInCard
+    ? null
+    : TODAY_COVER
+      ? <div className={cn(TODAY_CARD, 'mt-2.5 px-4 py-3', dim)} data-testid="today-week-card">{weekRow}</div>
+      : <div className={cn('pt-4', dim)}>{weekRow}</div>
+  const weekForCard = weekInCard ? weekRow : undefined
 
   const sessionCard = otherDay && dayView ? (
     <SessionCard
@@ -579,7 +588,7 @@ export default function Dashboard() {
       onFixMissed={() => {}}
       otherDay={{ title: dayTitle(shownDay), onToday: backToToday }}
       reading={otherDayReading}
-      week={weekRow}
+      week={weekForCard}
     />
   ) : otherDay ? (
     <DayNoteCard
@@ -593,11 +602,11 @@ export default function Dashboard() {
         isVacation(shownDay),
       )}
       onToday={backToToday}
-      week={weekRow}
+      week={weekForCard}
       upgradeTo={!isPro && !subscriptionLoading && shownDay > today ? upgradePath('plan') : undefined}
     />
   ) : vacationToday ? (
-    <VacationTodayCard week={weekRow} onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
+    <VacationTodayCard week={weekForCard} onStudyAnyway={() => setStudyAnyway(true)} onEditPlan={() => setPlanPanel('plan')} />
   ) : session.view ? (
     <SessionCard
       view={session.view}
@@ -612,16 +621,16 @@ export default function Dashboard() {
       reading={todayReading}
       reveal={reveal}
       listen={podcast}
-      week={weekRow}
+      week={weekForCard}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}
     />
   ) : session.empty ? (
-    <section aria-label="Today's session" className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
+    <section aria-label="Today's session" className={cn(TODAY_CARD, 'flex flex-col gap-3 p-5 lg:rounded-3xl lg:p-7')}>
       <h1 className="text-xl font-bold lg:text-[26px]">Today</h1>
       <p className="text-[17px] leading-normal">You’re done for now. You have no mistakes to fix and nothing to learn or review.</p>
     </section>
   ) : (
-    <section aria-label="Today's session" aria-busy="true" className={cn(OUTLINE_CARD, 'flex min-h-[260px] items-center justify-center p-5 lg:rounded-3xl')}>
+    <section aria-label="Today's session" aria-busy="true" className={cn(TODAY_CARD, 'flex min-h-[260px] items-center justify-center p-5 lg:rounded-3xl')}>
       <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
     </section>
   )
@@ -671,7 +680,7 @@ export default function Dashboard() {
   const examNameOf = (key: string) => { const page = examPageFor(key); return page ? examRowName(page) : (EXAM_ID_TO_TRACK_NAME[key] ?? key) }
   // The newest notification not yet read (docs/notifications.md): a change to
   // the app, or Pro extended by hand. Shown until put away or read.
-  const notificationNotice = <NotificationNotice className={cn('mb-2.5', dim)} />
+  const notificationNotice = <NotificationNotice className={cn('mb-2.5', TODAY_NOTICE, dim)} />
   const outcomeNotice = (
     <ExamOutcomeNotice
       userId={user?.id ?? null}
@@ -684,7 +693,7 @@ export default function Dashboard() {
         if (key !== activeKey && page) exam.select(page.examId)
         openPlanStep('date', false)
       }}
-      className={cn('mb-2.5', dim)}
+      className={cn('mb-2.5', TODAY_NOTICE, dim)}
     />
   )
   const classRow = CLASSES_ENABLED && canUseClasses({ signedIn: !!user, email: user?.email }, CLASSES_OPEN_TO_ALL) && !subscriptionLoading && activeSyllabus && activeKey ? (
@@ -701,7 +710,10 @@ export default function Dashboard() {
 
   return (
     <>
-    <div className={cn(GROUND, 'relative min-h-dvh')} style={activeKey ? examAccentStyle(activeKey) : undefined}>
+    <div
+      className={cn(TODAY_GROUND, TODAY_COVER && FAMILY, 'relative min-h-dvh')}
+      style={{ ...(activeKey ? examAccentStyle(activeKey) : undefined), ...(TODAY_COVER ? familyStyle(examCoverHue(activeKey)) : undefined) }}
+    >
       {daysLeft !== null && daysLeft >= 0 && (
         <ScrollUpBar title={`${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`} />
       )}
@@ -713,13 +725,34 @@ export default function Dashboard() {
           data-arrive="cascade"
         >
           {/* The exam showing, and the reader. On a wide screen the rail
-              carries both, so this row is the phone's alone. */}
+              carries both, so this row is the phone's alone. In the cover
+              look the row and the days left sit on the exam's cover. */}
+          {TODAY_COVER && !wide ? (
+            <Cover
+              seed={activeKey ?? 'Today'}
+              motif={activeKey ? examCoverMotif(activeKey) : undefined}
+              hue={examCoverHue(activeKey)}
+              size="short"
+              data-testid="today-cover"
+              className={cn('place-cover dark -mt-3 mb-3.5 gap-[18px] px-5 pb-[18px] pt-3 max-lg:mx-[calc(50%_-_50vw)]', dim)}
+            >
+              <PlaceTopRow
+                examKey={hasExams && activeSyllabus ? activeKey : null}
+                label={activeSyllabus?.examLabel}
+                testId="today-exam"
+              />
+              {!exam.loading && activeSyllabus && activeKey && (
+                <DaysLeft cover days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
+              )}
+            </Cover>
+          ) : (
           <PlaceTopRow
             examKey={hasExams && activeSyllabus ? activeKey : null}
             label={activeSyllabus?.examLabel}
             testId="today-exam"
             className={cn(TOP_ROW_EDGES, 'lg:hidden', dim)}
           />
+          )}
 
           {exam.loading ? (
             <ActiveExamCardLoading />
@@ -801,8 +834,8 @@ export default function Dashboard() {
           ) : (
             // Phone: everything down to Start on the first screen.
             <>
-              <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />
-              <div className="pt-4" data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
+              {!TODAY_COVER && <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} className={cn('px-2 pt-5', dim)} />}
+              <div className={TODAY_COVER ? undefined : 'pt-4'} data-arrive="cascade">{notificationNotice}{outcomeNotice}{dateAsk}{sessionCard}{planPreviewCard}</div>
               {weekOutside}
               {classRow}
               {communityRow}

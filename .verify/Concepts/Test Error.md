@@ -72,3 +72,29 @@ created: 2026-10-05
 - checks_run: re-pass after run-3707 resolutions of F-001/F-002 (both deletions): whole log read; both deletions confirmed in git and the remaining sentences re-read (bullet 1 ends at MSE / error rate per eqs. 2.6, 2.9; bootstrap bullet ends 'Cross-validation measures how well a model predicts' per Ch 5 intro p.206 and eq. 5.8); every formula re-diffed (2.6, 2.9, 2.7, 5.1, 5.2 with leverage, 5.3); validation-set, k-fold bias/variance, OOB and AIC/BIC claims re-read; both examples recomputed in numpy (CV_A 420, CV_B 450, gaps 40/140; fit 1.5 + 2x, training MSE 1.25, leverages 0.7/0.3, CV(4) = 3.685 by the shortcut and by brute-force refits, ratio 2.95, end-point inflation 11.1x); 10 wiki links resolve
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §2.2.1 eq. 2.6 and training MSE vs flexibility (PDF pp.41-43), §2.2.2 eq. 2.7 and 'never lie below Var(e)' (PDF p.45), §2.2.3 eq. 2.9 (PDF p.48), Ch 5 intro (PDF p.206), §5.1.1-5.1.4 eqs. 5.1-5.3, leverage, k = 5 or 10, LOOCV correlation (PDF pp.207-215), §5.2 eq. 5.8 (PDF p.220), §6.1.3 indirect adjustment of training error (PDF p.240), §8.2.1 OOB (PDF p.350), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), James reading list incl. Ch 2 (excl. §2.2.3) and Ch 5 (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
 - note: Re-pass binding the run-3707 deletions; nothing further changed.
+
+## [F-003] Leave-one-out is ranked above the validation set on variance
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: table of cross-validation methods, 'Variance of the estimate' column
+- claim: Leave-one-out cross-validation has the highest variance of the three methods, above the validation set.
+- evidence: James et al. (PDF pp.214-215, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf) say leave-one-out has a higher variance than k-fold with k < n. They do not rank it above the validation set. On PDF p.209 they call the validation set estimate 'highly variable', and on PDF p.213 they say the variability of 10-fold estimates is 'typically much lower' than that of the validation set. A simulation of least squares (n = 100, 3 predictors, 20,000 samples) gave variances of 0.051 for a 50/50 validation set, 0.024 for 5-fold and 0.023 for leave-one-out, so the ranking also fails in an ordinary case.
+- source_rank: 2
+- proposed_action: In the leave-one-out row, replace 'Highest' with 'Higher than k-fold', so the table makes only the comparison the reading makes.
+- applied: false
+- fingerprint: 59f010aa7d13
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: full page against James et al. Ch 2, 5 and 6: test and training MSE, test error rate, U-shape, all rows of the method table, high-dimensional caveat; deviance sentence against Monograph 5; examples recomputed first (420, 450; 20/200 = 0.10); variance ranking tested by simulation; links resolve
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §2.2.1 eq. 2.6 and training vs test MSE (PDF pp.41-43), §2.2.3 eq. 2.9 (PDF p.48), Ch 5 intro and §5.1.1-5.1.5 (PDF pp.206-215), §6.1.3 (PDF pp.240-242), §6.4.2 Cp, AIC and BIC in high dimensions (PDF p.272), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.1 adding predictors always reduces deviance (PDF pp.74-75), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; CAS Exam MAS-I Content Outline 2026, James reading list, Ch 2 (excluding §2.2.3), 5 and 6 (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
+- note: Formulas and both examples agree with the sources. One minor issue is open: the table ranks leave-one-out above the validation set on variance, which the reading does not say. James et al. blame the high-dimensional problem on the error variance estimate alone; the page's added reason, reuse of the same data, was not found there.

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { Ami } from '@/components/ami/Ami'
 import { ProBadge } from '@/components/ProBadge'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
+import { TODAY_LOCKED_EDGE, TODAY_TILE, TODAY_TILE_PRESSABLE } from './todayLook'
 import { useClassRoomPeek } from '@/hooks/useClassRoom'
 import { loadPodcastSources } from '@/hooks/usePodcastEpisode'
 import { classPath } from '@/lib/classes'
@@ -29,7 +29,7 @@ export function ClassTodayRow({ syllabus, examKey, pro, className }: { syllabus:
   return (
     <Link
       to={pro ? classPath(syllabus.fileName) : '/upgrade'}
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'block w-full rounded-[22px] px-4 py-3.5 lg:px-6', !pro && PRO_LOCKED_EDGE, className)}
+      className={cn(TODAY_TILE, TODAY_TILE_PRESSABLE, 'block w-full rounded-[22px] px-4 py-3.5 lg:px-6', !pro && TODAY_LOCKED_EDGE, className)}
       data-testid="class-today"
     >
       <span className="flex min-h-[48px] items-center gap-3.5">

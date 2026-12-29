@@ -43,7 +43,7 @@ import { cn } from '@/lib/utils'
  */
 
 /** A sheet of paper on the desk. */
-const SHEET = 'rounded-[4px] border border-border bg-ground shadow-[0_1px_0_hsl(var(--border)),0_18px_40px_rgba(0,0,0,0.07)]'
+const SHEET = 'rounded-[4px] border border-border bg-card shadow-[0_1px_0_hsl(var(--border)),0_18px_40px_rgba(0,0,0,0.07)]'
 
 const CHIP = 'inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-[13px] font-semibold hover:bg-foreground/10'
 
@@ -94,7 +94,7 @@ export function BriefView({
   }
 
   return (
-    <div className="min-h-full bg-muted/50">
+    <div className="min-h-full">
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6">
         <header className="space-y-1 pb-6">
           <h1 className="text-display font-bold leading-[1.15] tracking-tight">{projectCase.title}</h1>
@@ -181,7 +181,7 @@ export function BriefView({
             </section>
 
             {figures ? (
-              <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="rounded-[18px] border-2 border-foreground bg-ground p-5 sm:p-8">
+              <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="surface-card corner-tile rounded-[18px] p-5 sm:p-8">
                 <h2 id="brief-submit-title" className="text-xl font-extrabold">What {sender.name.split(' ')[0]} needs back</h2>
                 <p className="mb-3 mt-1 text-sm">
                   Each figure is checked against what this attempt's data give. Close counts as right, and a figure that
@@ -193,7 +193,7 @@ export function BriefView({
               </section>
             ) : (
               <>
-                <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="rounded-[18px] border-2 border-foreground bg-ground p-5 sm:p-8">
+                <section id="brief-submit" style={{ gridColumnStart: 1 }} aria-labelledby="brief-submit-title" className="surface-card corner-tile rounded-[18px] p-5 sm:p-8">
                   <h2 id="brief-submit-title" className="text-xl font-extrabold">What to submit</h2>
                   <p className="mt-2">
                     A brief technical report that describes how you explored the data and managed its problems, how you built,
@@ -354,7 +354,7 @@ function Slip({ index, from, role, note, weight, onWeigh }: {
   return (
     <li
       className={cn(
-        'relative rounded-[3px] border border-border bg-ground p-4 shadow-[0_8px_18px_rgba(0,0,0,0.06)] transition-transform duration-200 motion-reduce:transition-none',
+        'relative rounded-[3px] border border-border bg-card p-4 shadow-[0_8px_18px_rgba(0,0,0,0.06)] transition-transform duration-200 motion-reduce:transition-none',
         !weight && TILTS[index % TILTS.length],
       )}
       data-testid="brief-slip"

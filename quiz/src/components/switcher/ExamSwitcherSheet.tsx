@@ -37,8 +37,8 @@ import { placeOf } from '@/lib/places'
 const SWITCH_COVERS_MS = 700
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
-const DASHED_ROW = cn(
-  'flex min-h-[60px] w-full items-center gap-3.5 rounded-[18px] border-[1.5px] border-dashed border-foreground px-4 text-left text-[17px] font-semibold',
+const ACTION_ROW = cn(
+  'flex min-h-[60px] w-full items-center gap-3.5 rounded-[18px] border border-border px-4 text-left text-[17px] font-semibold hover:bg-foreground/[0.06]',
   FOCUS_RING,
 )
 const EDIT_ACTION = cn(
@@ -270,13 +270,13 @@ export default function ExamSwitcherSheet() {
       {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
 
       {!editing && visit && (
-        <button type="button" className={DASHED_ROW} onClick={() => setView({ kind: 'add', initial: visit })}>
+        <button type="button" className={ACTION_ROW} onClick={() => setView({ kind: 'add', initial: visit })}>
           <ExamLogo examKey={visit.key} size="md" />
           Add {visit.name}
         </button>
       )}
       {!editing && (
-        <button type="button" className={DASHED_ROW} onClick={() => setView({ kind: 'add', initial: null })}>
+        <button type="button" className={ACTION_ROW} onClick={() => setView({ kind: 'add', initial: null })}>
           <span className="flex w-11 justify-center"><Plus className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" /></span>
           Add an exam
         </button>
@@ -286,7 +286,7 @@ export default function ExamSwitcherSheet() {
         // the study guides from anywhere else.
         <button
           type="button"
-          className={DASHED_ROW}
+          className={ACTION_ROW}
           data-testid="switcher-all-exams"
           onClick={() => {
             close()

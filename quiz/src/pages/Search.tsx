@@ -640,7 +640,7 @@ export default function Search() {
                       Clear
                     </button>
                   </div>
-                  <ul className="flex flex-col">
+                  <ul className="surface-card corner-card mt-1 flex flex-col rounded-[22px] px-4">
                     {recent.map(term => (
                       <li key={term} className={ROW_RULE}>
                         <button
@@ -659,7 +659,7 @@ export default function Search() {
               )}
               <section aria-label="Browse" className="flex flex-col">
                 <h2 className="mb-0.5 text-[15px] font-bold">Browse</h2>
-                <ul className="flex flex-col">
+                <ul className="surface-card corner-card mt-1 flex flex-col rounded-[22px] px-4">
                   {suggestions.map(row => (
                     <li key={row.key} className={ROW_RULE}>
                       <button

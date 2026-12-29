@@ -536,7 +536,7 @@ Every pill, button, chip and dropdown follows one style, **Ink**. Its class stri
 3. **A dropdown is a bold label and a chevron** (`inkTrigger`, 40px, `text-base font-semibold`),
    the same on the exam strip, the filter rows and the concept popup's footer.
    **Every menu is drawn in the popup's shape** (since 2026-11-30, from the concept page's
-   More menu): `INK_MENU`, the ground with a 1.5px edge in the text colour and 22px corners,
+   More menu): `INK_MENU`, the ground with a 1px edge in the line colour, as a sheet has (§14.7), and 22px corners,
    its rows parted by hairlines; `inkMenuItem` rows, 48px, 17px semibold, one text colour, a
    light wash under the pointer; a 20px icon in `INK_MENU_ICON` with no tile behind it; a
    count or setting at the end as 15px plain text (`INK_MENU_VALUE`), a second line under a
@@ -1113,7 +1113,7 @@ cards. Text is black on both (white in the dark theme), at full contrast.
 | Card | `OutlineCard` / `OUTLINE_CARD` | `.surface-card`: filled with `--surface` (`--card`) and lifted by `--shadow-card`, no outline, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`). The name is from when it was an outline, and on paper it still is one |
 | Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` (`.surface-press`): more lift under the pointer |
 | Grouped list | `ListPanel` | The same surface |
-| Paper | `.on-paper` on the screen's root | White in light, black in dark. Every card inside is a 1px outline again with no fill and no shadow, so an answer's green or red edge reads. A question and its feedback (`/quiz`, a sprint), a concept, a resource, a question's page and a formula sheet (`WikiLayout`), the concept popup and the PDF reader |
+| Paper | `.on-paper` on the screen's root | White in light, black in dark. Every card inside is a 1px outline again with no fill and no shadow, so an answer's green or red edge reads. A question and its feedback (`/quiz`, a sprint), a concept, a resource and a question's page (`WikiLayout`), the concept popup and the PDF reader. A formula sheet is a list to tick through and a tool's page is a form, so both are on the ground |
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 - **A card's surface is three variables** (`--surface`, `--surface-edge`, `--surface-shadow`,
@@ -1715,7 +1715,7 @@ checks all 360.
 | Role | Class | Rule |
 |---|---|---|
 | Ground | `SHELF_GROUND` | `--background`: a step off white in light, black in dark |
-| Card | `FilledCard` / `FILLED_CARD` | `--card`, 20px smooth corners, `--shadow-card`, no outline |
+| Card | `FilledCard` / `FILLED_CARD` | `--card`, 22px smooth corners (as `OUTLINE_CARD`), `--shadow-card`, no outline |
 | A card that is pressed | `FILLED_CARD_PRESSABLE` | Gives a little under a press (not with reduced motion), and takes the app's focus ring |
 | Row | `FILLED_ROW` | 60px, parted by a hairline |
 
@@ -1806,6 +1806,16 @@ black and at full contrast; filled cards are fine everywhere.*
 - **Still black and white:** every button, the pick, a level square, and all text.
 - **Still never in the family colour:** anything on a screen that shows answers. A question is
   paper and has no icon tile on it.
-- **Not done yet:** Tools', Data Sources' and the Store's own covers; Settings' rows have no
-  icons; a workflow's cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts`
-  now draw the same surface as `OUTLINE_CARD` and can be folded into it.
+- **A menu's edge is the line colour too** (`INK_MENU`, 2026-12-29): every dropdown and More
+  menu has the sheet's 1px `--border` edge and the card's shadow.
+- **The Store and Tools open on a cover on a phone** (2026-12-29): `PlaceCover` with a back
+  arrow and the search in glass under the title (`components/nav/CoverSearch.tsx`). A wide
+  screen keeps their search bar.
+- **A tool's page is one filled card** on the ground, so a box to type in is grey on white
+  (§13.17). Its search bar and breadcrumb are unchanged.
+- **Rows that go somewhere are in a card**: About, the Quiz screen's Sample questions and
+  Quiz history, Search's Browse and Recent, Tools' Data Sources and Clips, an exam page's
+  folding rows. Settings' rows have icon tiles, as You's do.
+- **Not done yet:** Data Sources' cover (its top bar opens results of its own); a workflow's
+  cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts` draw the same surface
+  as `OUTLINE_CARD`, now at the same 22px, and can be folded into it.

@@ -13,6 +13,8 @@ import { HeaderBack } from '@/components/nav/Places'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
+import { cn } from '@/lib/utils'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { useAuth } from '@/hooks/useAuth'
@@ -31,7 +33,9 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-const AREA = 'flex w-full rounded-md border border-input bg-ground px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+// A field is a shaded box on its card (style guide §13.17): no outline at rest.
+const FIELD = 'rounded-[12px] border-transparent bg-muted/60 dark:bg-muted'
+const AREA = `flex w-full ${FIELD} border px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -42,14 +46,15 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Section({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
+/** A titled group. Its fields sit in one card unless `card` is false (a list that is its own card, or nothing yet). */
+function Section({ title, children, action, card = true }: { title: string; children: ReactNode; action?: ReactNode; card?: boolean }) {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[20px] font-bold">{title}</h2>
         {action}
       </div>
-      {children}
+      {card ? <div className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-4')}>{children}</div> : children}
     </section>
   )
 }
@@ -64,12 +69,12 @@ function EntryEditor({ entry, labels, onChange, onRemove, testId }: {
 }) {
   const set = (k: keyof ResumeEntry) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...entry, [k]: e.target.value })
   return (
-    <div className="flex flex-col gap-2 rounded-[18px] border border-border p-3" data-testid={testId}>
+    <div className={cn(OUTLINE_ROW_RULE, 'flex flex-col gap-2 pb-4 last:pb-0')} data-testid={testId}>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Field label={labels.title}><Input value={entry.title} onChange={set('title')} /></Field>
-        <Field label={labels.org}><Input value={entry.org} onChange={set('org')} /></Field>
-        <Field label="From"><Input value={entry.start} onChange={set('start')} placeholder="May 2025" /></Field>
-        <Field label="To"><Input value={entry.end} onChange={set('end')} placeholder="Present" /></Field>
+        <Field label={labels.title}><Input className={FIELD} value={entry.title} onChange={set('title')} /></Field>
+        <Field label={labels.org}><Input className={FIELD} value={entry.org} onChange={set('org')} /></Field>
+        <Field label="From"><Input className={FIELD} value={entry.start} onChange={set('start')} placeholder="May 2025" /></Field>
+        <Field label="To"><Input className={FIELD} value={entry.end} onChange={set('end')} placeholder="Present" /></Field>
       </div>
       {labels.detail && <Field label={labels.detail}><textarea className={AREA} rows={2} value={entry.detail} onChange={set('detail')} /></Field>}
       <button type="button" onClick={onRemove} className="inline-flex items-center gap-1.5 self-end text-sm font-semibold underline-offset-2 hover:underline">
@@ -152,6 +157,7 @@ export default function Resume() {
   const listEditor = (key: 'experience' | 'education' | 'certifications', labels: { title: string; org: string; detail?: string }, title: string, addLabel: string) => (
     <Section
       title={title}
+      card={resume[key].length > 0}
       action={<button type="button" onClick={() => set(key, [...resume[key], { ...EMPTY_ENTRY }])} className="inline-flex items-center gap-1 text-[15px] font-bold" data-testid={`resume-add-${key}`}><Plus className="h-4 w-4" aria-hidden />{addLabel}</button>}
     >
       {resume[key].map((e, i) => (
@@ -176,7 +182,7 @@ export default function Resume() {
 
       <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-5 pb-8 pt-4 print:hidden">
         {job && (
-          <section className="flex flex-col gap-2 rounded-[22px] border-[1.5px] border-foreground p-4" data-testid="resume-for-job">
+          <section className={cn(OUTLINE_CARD, 'flex flex-col gap-2 p-4')} data-testid="resume-for-job">
             <h2 className="text-[17px] font-bold">For {job.title}{postingFrom(job, feed.sources) && <>, {postingFrom(job, feed.sources)}</>}</h2>
             {forJob.length > 0
               ? (
@@ -194,7 +200,7 @@ export default function Resume() {
           </section>
         )}
 
-        <section className="flex flex-col gap-2 rounded-[22px] border border-border p-4" data-testid="resume-linkedin">
+        <section className={cn(OUTLINE_CARD, 'flex flex-col gap-2 p-4')} data-testid="resume-linkedin">
           <h2 className="text-[17px] font-bold">Import from LinkedIn</h2>
           <p className="text-[15px]">
             Ask LinkedIn for a copy of your data, then pick the ZIP it sends you. Your profile, positions, education,
@@ -214,21 +220,21 @@ export default function Resume() {
 
         <Section title="You">
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <Field label="Name"><Input value={resume.name} onChange={e => set('name', e.target.value)} data-testid="resume-name" /></Field>
-            <Field label="Email"><Input type="email" value={resume.email} onChange={e => set('email', e.target.value)} /></Field>
-            <Field label="Phone"><Input type="tel" value={resume.phone} onChange={e => set('phone', e.target.value)} /></Field>
-            <Field label="City"><Input value={resume.city} onChange={e => set('city', e.target.value)} /></Field>
+            <Field label="Name"><Input className={FIELD} value={resume.name} onChange={e => set('name', e.target.value)} data-testid="resume-name" /></Field>
+            <Field label="Email"><Input className={FIELD} type="email" value={resume.email} onChange={e => set('email', e.target.value)} /></Field>
+            <Field label="Phone"><Input className={FIELD} type="tel" value={resume.phone} onChange={e => set('phone', e.target.value)} /></Field>
+            <Field label="City"><Input className={FIELD} value={resume.city} onChange={e => set('city', e.target.value)} /></Field>
           </div>
-          <Field label="LinkedIn profile"><Input value={resume.linkedin} onChange={e => set('linkedin', e.target.value)} placeholder="linkedin.com/in/…" /></Field>
-          <Field label="Headline"><Input value={resume.headline} onChange={e => set('headline', e.target.value)} placeholder="Actuarial student, 2 exams passed" /></Field>
+          <Field label="LinkedIn profile"><Input className={FIELD} value={resume.linkedin} onChange={e => set('linkedin', e.target.value)} placeholder="linkedin.com/in/…" /></Field>
+          <Field label="Headline"><Input className={FIELD} value={resume.headline} onChange={e => set('headline', e.target.value)} placeholder="Actuarial student, 2 exams passed" /></Field>
           <Field label="Summary"><textarea className={AREA} rows={3} value={resume.summary} onChange={e => set('summary', e.target.value)} /></Field>
         </Section>
 
-        <Section title="Actuarial exams">
+        <Section title="Actuarial exams" card={false}>
           {lines.length === 0
             ? <p className="text-[15px]">Exams you mark passed or start studying in Your path appear here.</p>
             : (
-              <ul className="overflow-hidden rounded-[18px] border border-border" data-testid="resume-exams">
+              <ul className={cn(OUTLINE_CARD, 'overflow-hidden')} data-testid="resume-exams">
                 {lines.map(l => {
                   const add = linkedInAddUrl(l)
                   return (
@@ -255,7 +261,7 @@ export default function Resume() {
 
         <Section title="Skills">
           <Field label="Separated by commas">
-            <Input value={resume.skills.join(', ')} onChange={e => set('skills', e.target.value.split(',').map(s => s.trimStart()).filter((s, i, a) => s || i === a.length - 1))} placeholder="R, Python, SQL, Excel" />
+            <Input className={FIELD} value={resume.skills.join(', ')} onChange={e => set('skills', e.target.value.split(',').map(s => s.trimStart()).filter((s, i, a) => s || i === a.length - 1))} placeholder="R, Python, SQL, Excel" />
           </Field>
         </Section>
 
@@ -265,7 +271,7 @@ export default function Resume() {
       {/* The sheet: the preview here, and the only thing printed. */}
       <div className="mx-auto w-full max-w-xl px-5 pb-8 print:max-w-none print:p-0">
         <h2 className="mb-3 text-[20px] font-bold print:hidden">Preview</h2>
-        <article data-resume-sheet className="flex flex-col gap-4 rounded-[18px] border border-border bg-background p-6 text-[14px] leading-snug print:rounded-none print:border-0" data-testid="resume-sheet">
+        <article data-resume-sheet className={cn(OUTLINE_CARD, 'flex flex-col gap-4 p-6 text-[14px] leading-snug print:rounded-none print:shadow-none')} data-testid="resume-sheet">
           <header>
             <h3 className="text-[24px] font-bold leading-tight">{resume.name || 'Your name'}</h3>
             <p>{[resume.email, resume.phone, resume.city, resume.linkedin].filter(Boolean).join(' · ')}</p>
@@ -299,8 +305,8 @@ export default function Resume() {
       </div>
 
       <StickyFoot className="print:hidden" innerClassName="flex-row">
-        <Button variant="edge" size="main" className="flex-1" onClick={copy} data-testid="resume-copy">{copied ? 'Copied' : 'Copy as text'}</Button>
-        <Button size="main" className="flex-1" onClick={print} data-testid="resume-print">Print or save as PDF</Button>
+        <Button variant="edge" size="main" className="min-w-0 shrink-0 px-5" onClick={copy} data-testid="resume-copy">{copied ? 'Copied' : 'Copy as text'}</Button>
+        <Button size="main" className="min-w-0 flex-1 px-4" onClick={print} data-testid="resume-print">Print or save as PDF</Button>
       </StickyFoot>
     </div>
   )

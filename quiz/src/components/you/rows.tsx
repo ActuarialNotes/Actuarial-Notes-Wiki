@@ -144,9 +144,11 @@ export function SwitchMark({ on }: { on: boolean }) {
 
 /** A row that is a switch, flipped in place. */
 export function SwitchRow({
-  label, on, onChange, sound, testId,
+  label, icon, on, onChange, sound, testId,
 }: {
   label: string
+  /** The row's icon, on a tile, as `Row`'s. */
+  icon?: LucideIcon
   on: boolean
   onChange: (next: boolean) => void
   /** `data-sound`, for a switch that makes its own sound or none. */
@@ -163,6 +165,7 @@ export function SwitchRow({
       onClick={() => onChange(!on)}
       className={cn(ROW, FOCUS)}
     >
+      {icon && <IconTile icon={icon} tone="soft" size="sm" />}
       <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{label}</span>
       <SwitchMark on={on} />
     </button>
@@ -171,9 +174,11 @@ export function SwitchRow({
 
 /** Two or three choices on one row, the chosen one filled. */
 export function ChoiceRow<T extends string>({
-  label, value, options, onChange, sound,
+  label, icon, value, options, onChange, sound,
 }: {
   label: string
+  /** The row's icon, on a tile, as `Row`'s. */
+  icon?: LucideIcon
   value: T
   options: readonly { value: T; label: string }[]
   onChange: (next: T) => void
@@ -182,6 +187,7 @@ export function ChoiceRow<T extends string>({
 }) {
   return (
     <div className={ROW}>
+      {icon && <IconTile icon={icon} tone="soft" size="sm" />}
       <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{label}</span>
       <span role="group" aria-label={label} className="flex shrink-0 gap-1 rounded-full border-[1.5px] border-foreground p-[3px]">
         {options.map(option => {

@@ -19,4 +19,4 @@ export const TODAY_LOCKED_EDGE = TODAY_COVER ? 'border-[1.5px] border-dashed bor
 /** A row that is a link or a button (Quiz history for a free reader): an outlined pill, or a filled card. */
 export const TODAY_ROW = TODAY_COVER ? FILLED_CARD : 'rounded-2xl border-[1.5px] border-border'
 /** A notice above the day's card (`Notice`, which is outlined): filled like the cards under it. */
-export const TODAY_NOTICE = TODAY_COVER ? 'rounded-[20px] border-0 bg-card shadow-[var(--shadow-card)]' : ''
+export const TODAY_NOTICE = TODAY_COVER ? 'rounded-[22px] border-0 bg-card shadow-[var(--shadow-card)]' : ''

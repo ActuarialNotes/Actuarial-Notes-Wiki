@@ -76,7 +76,7 @@ function bodyOf(examKey: string | null): string | null {
 /** A round button over the globe, the size and edge of the globe's own. */
 /** The same button while what it switches is on: solid in the pick. */
 const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card shadow-[var(--shadow-card)] hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 /**
  * A city's photo as a card over its badge on the globe, edge to edge, the city
@@ -184,7 +184,7 @@ function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCi
     <Popup onClose={onClose} labelledBy="jobs-filter-title">
       <PopupTitle id="jobs-filter-title">Filter</PopupTitle>
       {suggestion && (
-        <div className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-border px-4 py-3" data-testid="jobs-filter-suggested">
+        <div className="flex items-center gap-3 rounded-[18px] border border-border px-4 py-3" data-testid="jobs-filter-suggested">
           <Star className="h-5 w-5 shrink-0" aria-hidden />
           <p className="min-w-0 flex-1 text-[15px] leading-snug">
             {auto && same(filter, suggestion) ? because : `Your exams suggest ${filterLabel(suggestion)}`}
@@ -324,7 +324,7 @@ function HeadOfficesPopup({ site, jobs, cityJobs, onSearch, onCity, onClose }: {
         <PopupTitle id="jobs-hq-title">{site.city}</PopupTitle>
         <span className="text-[15px]">{site.employers.length === 1 ? '1 head office' : `${site.employers.length} head offices`}</span>
       </div>
-      <ul className="divide-y-[1.5px] divide-foreground/15 rounded-2xl border-[1.5px] border-foreground" data-testid="jobs-hq-list">
+      <ul className="divide-y divide-border rounded-[18px] border border-border" data-testid="jobs-hq-list">
         {site.employers.map(e => {
           const term = e.name.replace(/\s*\(.*\)$/, '')
           const count = matchJobs(jobs, term).length
@@ -461,7 +461,7 @@ function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; n
           onChange={e => setQuery(e.target.value)}
           placeholder="Search places"
           aria-label="Search places"
-          className="h-11 min-w-0 flex-1 rounded-full border-[1.5px] border-foreground bg-background px-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-11 min-w-0 flex-1 rounded-full border border-border bg-card shadow-[var(--shadow-card)] px-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="jobs-places-search"
         />
         <button type="button" aria-pressed={students} className={inkChip(students, 'h-11')} onClick={() => setStudents(s => !s)} data-testid="jobs-places-students">Students</button>
@@ -657,7 +657,7 @@ function YourExams({ job, fit, exams }: { job: JobPosting; fit: JobFit; exams: R
   const named = job.tags.exams ?? []
   const missing = fit.kind === 'next' && fit.missing ? JOB_EXAMS[fit.missing] ?? null : null
   return (
-    <section className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-foreground px-4 py-3.5" data-testid="job-page-fit">
+    <section className="flex flex-col gap-3 surface-card rounded-[18px] px-4 py-3.5" data-testid="job-page-fit">
       <h3 className="text-[15px] font-bold">Your exams</h3>
       {named.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
@@ -759,7 +759,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
       </div>
       <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-background px-4 pb-4 pt-3">
         {ask && status !== 'applied' && (
-          <div className="flex items-center justify-between gap-2 rounded-[18px] border-[1.5px] border-foreground py-2 pl-4 pr-2" data-testid="job-ask" role="group" aria-label="Did you apply?">
+          <div className="flex items-center justify-between gap-2 surface-card rounded-[18px] py-2 pl-4 pr-2" data-testid="job-ask" role="group" aria-label="Did you apply?">
             <span className="text-[15px] font-bold">Did you apply?</span>
             <span className="flex gap-1.5">
               <button type="button" className={inkChip(true)} onClick={() => { onStatus('applied'); setAsk(false) }} data-testid="job-applied-yes">Yes</button>
@@ -1037,8 +1037,8 @@ export default function Jobs() {
       ref={panelRef}
       aria-label="Jobs list"
       className={wide
-        ? 'flex h-full w-[420px] shrink-0 flex-col border-l-[1.5px] border-foreground bg-background'
-        : 'absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-[22px] border-t-[1.5px] border-foreground bg-background shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'}
+        ? 'flex h-full w-[420px] shrink-0 flex-col border-l border-border bg-ground'
+        : 'absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-[22px] border-t border-border bg-ground shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'}
       data-testid="jobs-panel"
       data-sheet={wide ? undefined : sheet}
       data-no-swipe
@@ -1232,7 +1232,7 @@ export default function Jobs() {
           <button
             type="button"
             onClick={() => setOpen('city')}
-            className={`pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full border-[1.5px] border-foreground bg-background pl-3 pr-2.5 text-[15px] font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${focus && !wide ? 'invisible' : ''}`}
+            className={`pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full border border-border bg-card shadow-[var(--shadow-card)] pl-3 pr-2.5 text-[15px] font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${focus && !wide ? 'invisible' : ''}`}
             data-testid="jobs-city"
             aria-haspopup="dialog"
             aria-label={near ? `Your city: ${near.label}. Change it` : 'Choose your city'}
@@ -1249,7 +1249,7 @@ export default function Jobs() {
 
         {/* Top right, beside the globe's full-screen button: the search, a button that opens into a field across the top. */}
         {searchOpen ? (
-          <label className="absolute left-3 right-[54px] top-2 flex h-10 items-center gap-2 rounded-full border-[1.5px] border-foreground bg-background pl-3.5 pr-1 focus-within:ring-2 focus-within:ring-ring" data-no-swipe>
+          <label className="absolute left-3 right-[54px] top-2 flex h-10 items-center gap-2 rounded-full border border-border bg-card shadow-[var(--shadow-card)] pl-3.5 pr-1 focus-within:ring-2 focus-within:ring-ring" data-no-swipe>
             <Search className="h-[18px] w-[18px] shrink-0" aria-hidden />
             <span className="sr-only">Search jobs</span>
             <input

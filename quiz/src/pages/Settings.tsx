@@ -10,7 +10,7 @@
 
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Loader2, Plus } from 'lucide-react'
+import { AtSign, BadgeCheck, BarChart3, Download, KeyRound, Loader2, Mail, Plus, Route, RotateCcw, Sparkles, Target, Timer, UserRound, Volume2 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSettings } from '@/hooks/useSettings'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -142,7 +142,7 @@ export default function Settings() {
             return (
               <Row
                 key={exam.examId}
-                leading={<ExamLogo examKey={key} size="sm" />}
+                leading={<span className="flex h-8 w-8 shrink-0 items-center justify-center"><ExamLogo examKey={key} size="sm" /></span>}
                 label={exam.examLabel}
                 value={examDateValue(targetDates[key], now)}
                 onClick={() => setExamKey(key)}
@@ -152,20 +152,21 @@ export default function Settings() {
           })}
           {user && (
             <Row
-              leading={<span className="flex h-[26px] w-[26px] items-center justify-center"><Plus className="h-5 w-5" aria-hidden="true" /></span>}
+              icon={Plus}
               label="Add an exam"
               onClick={() => openAddExam()}
               testId="settings-add-exam"
             />
           )}
-          <Row label="Session length" value={
+          <Row label="Session length" icon={Timer} value={
             length.everyDay !== PLAN_LENGTH ? `${length.everyDay} min`
               : isPro ? "Today's plan" : `${DEFAULT_SESSION_LENGTH} min`
           } onClick={() => setSheet('length')} testId="settings-length" />
-          {XP_ENABLED && <Row label="Daily goal" value={`${xp.goal.xp} XP`} onClick={() => setSheet('goal')} testId="settings-goal" />}
+          {XP_ENABLED && <Row label="Daily goal" icon={Target} value={`${xp.goal.xp} XP`} onClick={() => setSheet('goal')} testId="settings-goal" />}
           {user && DAILY_PLAN_EMAIL_ENABLED && (
             <Row
               label="Daily email"
+              icon={Mail}
               value={emailPrefs.loading || subLoading ? null : dailyEmailValue(emailPrefs.prefs, isPro)}
               onClick={() => setSheet('email-daily')}
               testId="settings-daily-email"
@@ -176,6 +177,7 @@ export default function Settings() {
         <RowGroup label="Your path">
           <Row
             label="Your path"
+            icon={Route}
             value={pathValue(selectedTrack, credentialSteps(selectedTrack, doneSet(progress, credits.record.credits), credits.record))}
             onClick={() => showPath()}
             testId="settings-path"
@@ -184,31 +186,31 @@ export default function Settings() {
 
         <RowGroup title="App">
           <ThemeRow theme={theme} onToggle={toggleTheme} />
-          <Row label="Sound" value={soundValue(sound)} onClick={() => setSheet('sound')} testId="settings-sound" />
-          <Row label="AI assistants" onClick={() => setSheet('ai')} testId="settings-ai" />
+          <Row label="Sound" icon={Volume2} value={soundValue(sound)} onClick={() => setSheet('sound')} testId="settings-sound" />
+          <Row label="AI assistants" icon={Sparkles} onClick={() => setSheet('ai')} testId="settings-ai" />
         </RowGroup>
 
         {user && (
           <RowGroup title="Account">
-            <Row label="Name" value={name} onClick={() => setSheet('name')} testId="settings-name" />
+            <Row label="Name" icon={UserRound} value={name} onClick={() => setSheet('name')} testId="settings-name" />
             {provider ? (
-              <Row label="Email" value={user.email} />
+              <Row label="Email" icon={AtSign} value={user.email} />
             ) : (
-              <Row label="Email" value={user.email} onClick={() => setSheet('email')} testId="settings-email" />
+              <Row label="Email" icon={AtSign} value={user.email} onClick={() => setSheet('email')} testId="settings-email" />
             )}
             {provider ? (
-              <Row label="Password" value={provider} />
+              <Row label="Password" icon={KeyRound} value={provider} />
             ) : (
-              <Row label="Password" onClick={() => setSheet('password')} testId="settings-password" />
+              <Row label="Password" icon={KeyRound} onClick={() => setSheet('password')} testId="settings-password" />
             )}
             {subLoading ? (
-              <Row label="Pro" />
+              <Row label="Pro" icon={BadgeCheck} />
             ) : proValue === 'Get Pro' ? (
-              <Row label="Pro" value={proValue} to="/upgrade" testId="settings-pro" />
+              <Row label="Pro" icon={BadgeCheck} value={proValue} to="/upgrade" testId="settings-pro" />
             ) : proValue !== 'Beta tester' ? (
-              <Row label="Pro" value={proRowText(proValue, proEnds)} onClick={() => setSheet('pro')} testId="settings-pro" />
+              <Row label="Pro" icon={BadgeCheck} value={proRowText(proValue, proEnds)} onClick={() => setSheet('pro')} testId="settings-pro" />
             ) : (
-              <Row label="Pro" value={proValue} testId="settings-pro" />
+              <Row label="Pro" icon={BadgeCheck} value={proValue} testId="settings-pro" />
             )}
           </RowGroup>
         )}
@@ -216,12 +218,13 @@ export default function Settings() {
         <RowGroup title="Your data">
           <SwitchRow
             label="Usage analytics"
+            icon={BarChart3}
             on={!analyticsOff}
             onChange={on => { setAnalyticsOptOut(!on); setAnalyticsOff(!on) }}
             testId="settings-analytics"
           />
-          {user && <Row label="Export" onClick={() => setSheet('export')} testId="settings-export" />}
-          {user && <Row label="Reset study history" onClick={() => setSheet('reset')} testId="settings-reset" />}
+          {user && <Row label="Export" icon={Download} onClick={() => setSheet('export')} testId="settings-export" />}
+          {user && <Row label="Reset study history" icon={RotateCcw} onClick={() => setSheet('reset')} testId="settings-reset" />}
         </RowGroup>
 
         {user && (

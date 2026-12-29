@@ -68,7 +68,8 @@ export function ToolsSearchBar(props: Props) {
   return <ToolPageBar title={props.title} back={props.back} pinned={props.pinned} crumbs={props.crumbs} />
 }
 
-function AreaPills({ query, area, onArea }: { query: string; area: PracticeArea | null; onArea: (a: PracticeArea | null) => void }) {
+/** The practice areas a search can be narrowed to, with how many tools each holds. */
+export function ToolAreaPills({ query, area, onArea }: { query: string; area: PracticeArea | null; onArea: (a: PracticeArea | null) => void }) {
   const counts = useMemo(() => areaCounts(query), [query])
   return (
     <div className="flex flex-wrap gap-1.5 pb-2.5" role="group" aria-label="Practice area">
@@ -98,7 +99,7 @@ function CatalogueBar({ query, area, onQuery, onArea, placeholder = 'Search tool
         placeholder={placeholder}
         ariaLabel="Search tools"
       />
-      {query.trim() && <AreaPills query={query} area={area} onArea={onArea} />}
+      {query.trim() && <ToolAreaPills query={query} area={area} onArea={onArea} />}
     </FloatingSearchBar>
   )
 }
@@ -154,7 +155,7 @@ function ToolPageBar({ title, back, pinned, crumbs }: { title: string; back: Bac
         />
         {active && hasQuery ? (
           <div className="pb-3">
-            <AreaPills query={query} area={area} onArea={setArea} />
+            <ToolAreaPills query={query} area={area} onArea={setArea} />
             <ToolResults tools={results} query={query} onOpen={open} />
           </div>
         ) : (

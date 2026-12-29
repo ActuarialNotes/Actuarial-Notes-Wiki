@@ -139,3 +139,24 @@ Left for the maintainer (each a decision, not a fix): Quiz Battle and Concept Cr
 (§3.11); the quiz timer's amber and red, now Partial's and Incorrect's colours; the exam's
 colour on Projects' brief tiles and a tool's sheets, which the spec keeps for the logo; and
 the Store's drawn book covers (`ProductArt.tsx`, gradient shading).
+
+## 7. The cover look's sweep (2026-12-29)
+
+Every screen was held to style guide §13.1 and §14.7 after the cover look went app-wide. Done:
+
+- **Outlines that should be filled cards:** Notifications, Resume (its fields are shaded boxes
+  and its foot fits a phone), Jobs (the sheet's edge and the globe's controls), a project's
+  brief (a white memo on the one ground), Community's *Where are you?* card, the Store's kit
+  cost (it was solid black).
+- **Rows with no card:** About, the Quiz screen, Search, Tools, an exam's page.
+- **Menus** take a sheet's 1px edge in the line colour (`INK_MENU`).
+- **The exam switcher's** Add an exam and Browse all exams are solid outlines: a dashed edge
+  means a locked Pro feature.
+- **Covers** on the Store and Tools on a phone; the Store's Register is in the held foot.
+- **A tool's page** is one filled card. **Settings'** rows have icon tiles.
+- **One card radius:** `FILLED_CARD` is 22px, as `OUTLINE_CARD`.
+- **Decided:** a formula sheet and a tool's page are ground, not paper. Fact Check keeps its
+  colours.
+
+Left: Data Sources' cover; §4.3 and §4.4 above (Community's and Jobs' underlined tabs are part
+of §4.3); the type sizes off the ramp (style guide §13.15); Quiz Battle and Concept Craft.

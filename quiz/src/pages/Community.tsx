@@ -1169,7 +1169,7 @@ function FeedList({
 /** Asked where no city can be guessed and none has been chosen. */
 function AskCity({ onChoose }: { onChoose: () => void }) {
   return (
-    <section className="flex flex-col gap-3 rounded-[22px] border border-border p-5" data-testid="community-ask-city">
+    <section className="flex flex-col gap-3 surface-card corner-card rounded-[22px] p-5" data-testid="community-ask-city">
       <h2 className="text-xl font-bold">Where are you?</h2>
       <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the globe.</p>
       <button type="button" onClick={onChoose} data-testid="community-city-button" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>

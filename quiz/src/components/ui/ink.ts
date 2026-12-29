@@ -52,12 +52,12 @@ export function inkChevron(open: boolean, className?: string): string {
 
 /**
  * A menu's panel, in the redesign's popup shape (style guide §7.0, §13.5): the
- * ground, a 1.5px edge in the text colour, 22px corners, its rows parted by
- * hairlines as an outlined list's are. One text colour, no fills. Every menu
+ * ground, a 1px edge in the line colour as a sheet has (§14.7), 22px corners,
+ * its rows parted by hairlines as an outlined list's are. One text colour, no fills. Every menu
  * draws it, so a dropdown, a ⋯ menu and a + menu are the same object.
  */
 export const INK_MENU =
-  'overflow-hidden rounded-[22px] border-[1.5px] border-foreground bg-ground text-foreground divide-y divide-border'
+  'overflow-hidden rounded-[22px] border border-border bg-ground text-foreground shadow-[var(--shadow-card)] divide-y divide-border'
 
 /** A menu's heading line ("Sitting"), or a group's name inside a long menu. */
 export const INK_MENU_HEADING = 'px-4 pt-3 pb-2 text-[15px] font-bold text-foreground'

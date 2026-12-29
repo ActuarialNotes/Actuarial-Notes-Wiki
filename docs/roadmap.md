@@ -470,6 +470,16 @@ order below stands.
 
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **A21: Workflows made easier to use (the maintainer's request, proposed 2026-12-29).** "I unfortunately
+  still find workflows confusing to use." A review of every Workflows screen against the Laws of UX
+  listed 100 changes, twelve to do first: say when a new step took nothing from the step before it,
+  put the workflow's answer and goal at the top, show progress as steps finished, make each line of
+  Still to do a button, and open the step that needs the reader. **Built 2026-12-29:** the library is
+  a starting page that browses everything (the reader's workflows with how many steps use their
+  numbers, the templates, and every calculation and data table by practice area), with an icon for
+  each and a colour and a drawn cover for each practice area (`docs/workflows.md`, "The library").
+  Not built: the workflow's own page.
+
 
 - **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
   2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."

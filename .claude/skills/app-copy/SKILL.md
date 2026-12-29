@@ -221,6 +221,13 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-29 · Workflows, the library · *Seen by the maintainer in a mock ("Build"); the lines are not
+  yet reviewed.* Under the title: "Chain calculations together and run them on your own numbers." The
+  search: "Search workflows, calculations, data". The tabs: **All**, **Yours**, **Templates**,
+  **Calculations**, **Data**. The sections: **Your workflows**, **Templates** (was "Start a workflow"),
+  **Browse by practice area**. A card: "3 of 4 steps use your numbers" (was "4 steps"). A template's
+  tag: "Template · 4 steps". An area: "16 calculations", "5 tables". A tool's popup: **Start a workflow
+  with Chain Ladder**, **Open Chain Ladder**. A search with no result: "Nothing matches “x”."
 - 2026-12-29 · Workflows, a step's foot · *The maintainer: "not well thought out or structured.
   Simplify dramatically."* The rows See the table, Show working and Learn the method are gone from a
   step. The table's link sits under it and says its size, "See all 20 rows" (was "and 8 more rows"

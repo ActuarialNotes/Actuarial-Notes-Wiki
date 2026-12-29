@@ -28,9 +28,11 @@ describe('answers are named', () => {
     expect(runTool(mct, { test: 'baat' }).tiles[0].label).toBe('BAAT ratio')
   })
 
-  it('leads Age-to-Age Factors with its first interval’s average, named by its ages', () => {
+  it('answers Age-to-Age Factors with every interval’s average, as one series', () => {
     const r = run('reserving.age_to_age_factors')
-    expect(r.tiles).toEqual([{ symbol: 'f', label: '12 to 24 factor', value: (r.values.averages as number[])[0], unit: 'factor' }])
+    const averages = r.values.averages as number[]
+    expect(r.series).toBe('Average factors')
+    expect(r.tiles).toEqual(['12–24', '24–36', '36–48'].map((label, k) => ({ symbol: 'f', label, value: averages[k], unit: 'factor' })))
   })
 
   it('never prints a negative zero', () => {

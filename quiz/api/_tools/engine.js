@@ -1538,7 +1538,7 @@ function averageFactor(pairs, method, latest = 0) {
 }
 var ageToAgeFactors = {
   id: "reserving.age_to_age_factors",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Age-to-Age Factors",
   area: "reserving",
   answers: "How has each origin developed between ages, and what is the average at each age?",
@@ -1615,8 +1615,9 @@ var ageToAgeFactors = {
     });
     const shown = intervals.map(({ label }, k) => averages[k] == null ? null : `${label} ${averages[k].toFixed(4)}`).filter(Boolean);
     return {
-      // The first interval's average, named by its ages: the factor the youngest origin develops by next.
-      tiles: averages[0] == null ? [] : [{ symbol: "f", label: `${tri.ages[0]} to ${tri.ages[1]} factor`, value: averages[0], unit: "factor" }],
+      // The answer is the whole row of averages, one for each interval, and none of them leads.
+      tiles: intervals.flatMap(({ label }, k) => averages[k] == null ? [] : [{ symbol: "f", label, value: averages[k], unit: "factor" }]),
+      series: "Average factors",
       table: {
         columns: [
           { key: "origin", label: "Origin", kind: "text" },
@@ -7927,6 +7928,7 @@ function runTool(spec, raw) {
     input,
     summary,
     tiles: output.tiles,
+    ...output.series ? { series: output.series } : {},
     table: output.table,
     values: filedAnswer ? { ...output.values, filed_answer: filedAnswer } : output.values,
     judgments,

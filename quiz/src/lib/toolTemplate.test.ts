@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS, runTool, toolById } from './tools'
 import {
+  answerLine,
   isCrumbPage,
   listed,
   marksDefault,
@@ -236,5 +237,21 @@ describe('typing a number where it is printed', () => {
 
   it('lists names as a sentence does', () => {
     expect([listed([]), listed(['a']), listed(['a', 'b']), listed(['a', 'b', 'c'])]).toEqual(['', 'a', 'a and b', 'a, b and c'])
+  })
+})
+
+describe('answerLine', () => {
+  const tile = (label: string, value: number) => ({ symbol: 'f', label, value, unit: 'factor' as const })
+  it('gives a lead figure under its own label', () => {
+    expect(answerLine({ tool: 'x', tiles: [tile('Ultimate', 1.5), tile('IBNR', 2)] })).toEqual({ label: 'Ultimate', text: '1.50' })
+    expect(answerLine({ tool: 'x', tiles: [] })).toBeUndefined()
+  })
+  it('gives a series whole, every term under the series’ name', () => {
+    expect(answerLine({ tool: 'x', series: 'Average factors', tiles: [tile('12–24', 1.5152), tile('24–36', 1.09375), tile('36–48', 1.03)] }))
+      .toEqual({ label: 'Average factors', text: '1.52 · 1.09 · 1.03' })
+  })
+  it('counts the terms a line has no room for', () => {
+    const tiles = Array.from({ length: 9 }, (_, k) => tile(`${k}`, 1 + k / 10))
+    expect(answerLine({ tool: 'x', series: 'Average factors', tiles })!.text).toBe('1 · 1.10 · 1.20 and 6 more')
   })
 })

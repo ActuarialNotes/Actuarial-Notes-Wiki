@@ -602,7 +602,9 @@ test.describe('tools', () => {
     await page.goto('/tools/expected-payment')
     await expect(page.getByTestId('tool-answer-label')).toHaveText('Expected payment per loss')
     await page.goto('/tools/age-to-age-factors')
-    await expect(page.getByTestId('tool-answer-label')).toHaveText('12 to 24 factor')
+    // A factor for each interval, none of them the answer by itself.
+    await expect(page.getByTestId('tool-answer-label')).toHaveText('Average factors')
+    await expect(page.getByTestId('tool-series').getByTestId('tool-tile')).toHaveCount(3)
   })
 
   test('shows one area of the catalogue when a breadcrumb names it', async ({ page }) => {

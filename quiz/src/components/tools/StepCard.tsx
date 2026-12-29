@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { AlertTriangle, ChevronDown, MoreHorizontal, Undo2, X } from 'lucide-react'
-import { figuresFor, readNumber, type ChoiceField, type DateField, type NumberField, type NumberUnit, type TableColumn, type TableField, type ToolInput, type ToolResult, type ToolSpec, type TriangleField } from '@/lib/tools'
+import { figuresFor, readNumber, type ChoiceField, type DateField, type NumberField, type NumberUnit, type Tile, type TableColumn, type TableField, type ToolInput, type ToolResult, type ToolSpec, type TriangleField } from '@/lib/tools'
 import { assumptionRef } from '@/lib/tools/bank'
 import { filedRef } from '@/lib/tools/filings'
 import { choiceOptions } from '@/lib/tools'
 import { toDisplay } from '@/lib/tools/format'
 import { parseClipboardBlock, pasteRows, pasteTriangle } from '@/lib/toolDraft'
-import { fieldText, hasBlank, inputLabel, listed, marksDefault, readTyped, shownValue, tilesInOrder, type InputStatus, type Neighbour } from '@/lib/toolTemplate'
+import { answerLine, fieldText, hasBlank, inputLabel, listed, marksDefault, readTyped, shownValue, tilesInOrder, type InputStatus, type Neighbour } from '@/lib/toolTemplate'
 import { defaultsLine } from '@/lib/toolSteps'
 import type { MasteryState } from '@/lib/mastery'
 import { Button } from '@/components/ui/button'
@@ -107,6 +107,20 @@ export function InputMark({ status }: { status: 'default' | 'missing' }) {
   )
 }
 
+/** A series answer: every term under what it is the term of, all one size. */
+function SeriesRow({ tiles, size }: { tiles: readonly Tile[]; size: string }) {
+  return (
+    <dl className="flex flex-wrap gap-x-6 gap-y-2" data-testid="tool-series">
+      {tiles.map(t => (
+        <div key={t.label} className="min-w-0">
+          <dt className="text-[13px] tabular-nums">{t.label}</dt>
+          <dd className={cn('font-bold leading-tight tracking-tight tabular-nums', size)} data-testid="tool-tile">{shownValue(t.value, t.unit)}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 /**
  * **A calculation, as one step** (docs/workflows-redesign.md, Phase 2): the
  * answer, then a line per input with its value and, under it, where that
@@ -171,6 +185,8 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
   const grids: (TableField | TriangleField)[] = [...m.triangles, ...m.tables, ...(m.grid ? [m.grid] : [])]
   const tiles = result ? tilesInOrder(spec.id, result.tiles) : []
   const alone = !!page?.alone
+  // A series has no lead: its terms are one row, each the same size.
+  const series = result?.series
   const lead = tiles[0]
   const [more, setMore] = useState(false)
   const settled = !!result && !stale
@@ -189,9 +205,9 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
     io.observe(el)
     return () => io.disconnect()
   }, [alone, !!lead]) // eslint-disable-line react-hooks/exhaustive-deps
-  const leadText = lead && !stale ? shownValue(lead.value, lead.unit) : null
+  const leadText = result && lead && !stale ? answerLine(result)!.text : null
   const onPin = page?.onPinAnswer
-  const pinned = answerHidden && lead ? `${lead.symbol}\u0000${shownValue(lead.value, lead.unit)}` : null
+  const pinned = answerHidden && lead && !series ? `${lead.symbol}\u0000${shownValue(lead.value, lead.unit)}` : null
   useEffect(() => {
     if (!onPin) return
     const [symbol, value] = pinned?.split('\u0000') ?? []
@@ -216,7 +232,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
       {alone && (
         <section data-testid="tool-answer">
           <div className="flex min-h-11 items-center gap-2">
-            <p className="min-w-0 flex-1 text-[15px]" data-testid="tool-answer-label">{lead?.label ?? ''}</p>
+            <p className="min-w-0 flex-1 text-[15px]" data-testid="tool-answer-label">{series ?? lead?.label ?? ''}</p>
             {m.undo && (
               <button type="button" onClick={m.undoReset} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-medium hover:bg-foreground/5" data-testid="tool-undo-reset">
                 <Undo2 className="h-4 w-4" aria-hidden /> Undo
@@ -224,7 +240,10 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
             )}
             {moreButton}
           </div>
-          {lead && (
+          {lead && series && (
+            <div ref={answerRef} className={cn(stale && 'opacity-50')}><SeriesRow tiles={tiles} size="text-[30px]" /></div>
+          )}
+          {lead && !series && (
             <div ref={answerRef} className={cn(stale && 'opacity-50')}>
               <p className="break-words text-[52px] font-bold leading-[1.05] tracking-tight tabular-nums" data-testid="tool-tile">{shownValue(lead.value, lead.unit)}</p>
               {/* A span's length is drawn by the figure under it; it isn't said twice. */}
@@ -252,6 +271,12 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
       {!alone && (
         <div className="flex items-start justify-between gap-2">
           {held ? <p className="min-w-0 pt-2 text-[16px]" data-testid="step-held"><span className="font-bold">No result yet.</span> {held}</p> : (
+            series ? (
+              <div className={cn('min-w-0 flex-1', stale && 'opacity-50')} data-testid="step-answer">
+                <p className="pb-1 text-[13px]" data-testid="tool-answer-label">{series}</p>
+                <SeriesRow tiles={tiles} size="text-[22px]" />
+              </div>
+            ) : (
             <dl className={cn('flex min-w-0 flex-1 flex-wrap items-end gap-x-6 gap-y-2', stale && 'opacity-50')} data-testid="step-answer">
               {tiles.map((t, i) => (
                 <div key={t.symbol + t.label} className="min-w-0">
@@ -260,6 +285,7 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
                 </div>
               ))}
             </dl>
+            )
           )}
           {moreButton}
         </div>

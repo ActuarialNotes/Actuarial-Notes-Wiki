@@ -396,7 +396,7 @@ the linked value.
 | Expense Ratios | "Total" | "Total expense provision" |
 | MCT Ratio | "Total" | "MCT ratio" |
 | Expected Payment | "Per loss" | "Expected payment per loss" |
-| Age-to-Age Factors | No headline figure | The first interval's average, named by its ages ("12 to 24 factor") |
+| Age-to-Age Factors | No headline figure | "Average factors": every interval's average in one row, none leading (`series`, 2026-12-29; it was the first interval's alone) |
 | Redington Immunization | "-0.00" | "0.00": `formatValue` never prints a negative zero, in any unit |
 
 Those four tools already know which it is: the tile's symbol is `reserveLabel(input.basis)`

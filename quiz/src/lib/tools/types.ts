@@ -172,6 +172,11 @@ export interface Judgment {
 
 export interface ToolOutput {
   tiles: Tile[]
+  /**
+   * Set when the tiles are the terms of one result (a factor for each interval),
+   * to that result's name: none of them leads, and they are read as one row.
+   */
+  series?: string
   table?: ResultTable
   trace: TraceStep[]
   warnings: string[]
@@ -265,6 +270,8 @@ export interface ToolResult {
   input: ToolInput
   summary: string
   tiles: Tile[]
+  /** The tiles' name, when they are the terms of one result. */
+  series?: string
   table?: ResultTable
   values: Record<string, unknown>
   judgments: Judgment[]

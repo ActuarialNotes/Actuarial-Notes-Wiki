@@ -5,11 +5,11 @@ import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { MetaPill } from '@/components/wiki/ResourcePills'
 import { formatPublished, resourceKindLabel, type SourceEntity, type SourceResource } from '@/lib/coworkSources'
-import { formatValue, type ToolSpec } from '@/lib/tools'
+import { type ToolSpec } from '@/lib/tools'
 import { listed } from '@/lib/toolTemplate'
 import {
   TEMPLATE_PREFIX,
-  leadTile,
+  answerOf,
   runOrder,
   stepName,
   stepTable,
@@ -130,7 +130,7 @@ export function SubWorkflowView({
       <ol className="space-y-1" data-testid="workflow-inner-steps">
         {runOrder(inner).map((n, i) => {
           const r = run?.inner?.runs.get(n.id)
-          const tile = held ? undefined : leadTile(r)
+          const tile = held ? undefined : answerOf(r)
           return (
             <li key={n.id} className="flex items-baseline gap-2 rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
               <span className="w-4 shrink-0 text-[13px] tabular-nums text-foreground">{i + 1}</span>
@@ -141,7 +141,7 @@ export function SubWorkflowView({
               {r?.error ? (
                 <InputMark status="missing" />
               ) : tile ? (
-                <span className="shrink-0 font-semibold tabular-nums">{formatValue(tile.value, tile.unit)}</span>
+                <span className="shrink-0 font-semibold tabular-nums">{tile.text}</span>
               ) : null}
             </li>
           )

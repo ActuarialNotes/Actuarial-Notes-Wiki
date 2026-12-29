@@ -385,7 +385,7 @@ would show a fitted-width page for a moment and then shrink it. And the fit is o
 re-fits as the panel is resized until they zoom it themselves, and after that their zoom
 is kept (clamped back into range when a resize raises the floor). There is **no zoom
 control in the chrome** — the gestures are the zoom, and the slider that used to sit above
-the paging footer (the same `.zoom-slider` the image gallery and math focus mode use) is
+the paging footer is
 gone, giving the page that strip of height back. Pinch is the phone gesture: the page area
 sets `touch-action: pan-x pan-y`, which keeps a one-finger drag scrolling natively (with
 the momentum no hand-rolled pan matches) while taking the pinch away from the browser,

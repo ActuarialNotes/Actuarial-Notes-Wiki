@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { playSound } from '@/lib/soundEngine'
-import { zoomCue } from '@/lib/soundInteractions'
 import {
   MATH_FOCUS_BASE_PX,
   MATH_FOCUS_MIN_SCALE,
@@ -56,17 +55,15 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
   const symbols = useFormulaSymbols(equations[index], title)
 
   /**
-   * Every zoom goes through here, so it is heard as the loupe moving
-   * (docs/sound-design.md, "The loupe"). A key press is a step and always
-   * sounds; the slider and a reset sound only where they cross a half-octave
-   * (`zoomCue`), so a drag along the slider is a ratchet, not a buzz.
+   * Zoom is a keyboard step (+, −, 0) with nothing drawn for it: an equation
+   * already opens at the size that fits. Each step is heard as the loupe
+   * moving (docs/sound-design.md, "The loupe").
    */
-  const setZoom = useCallback((next: number, { stepped = false } = {}) => {
+  const setZoom = useCallback((next: number) => {
     const from = zoomRef.current
     const to = clampZoom(next)
     if (to === from) return
-    const cue = stepped ? (to > from ? 'lensIn' : 'lensOut') : zoomCue(from, to)
-    if (cue) playSound(cue)
+    playSound(to > from ? 'lensIn' : 'lensOut')
     zoomRef.current = to
     setZoomState(to)
   }, [])
@@ -140,9 +137,9 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
       if (e.key === 'Escape') onClose()
       else if (e.key === 'ArrowLeft') step(-1)
       else if (e.key === 'ArrowRight') step(1)
-      else if (e.key === '+' || e.key === '=') setZoom(zoomRef.current + ZOOM_STEP, { stepped: true })
-      else if (e.key === '-') setZoom(zoomRef.current - ZOOM_STEP, { stepped: true })
-      else if (e.key === '0') setZoom(1, { stepped: true })
+      else if (e.key === '+' || e.key === '=') setZoom(zoomRef.current + ZOOM_STEP)
+      else if (e.key === '-') setZoom(zoomRef.current - ZOOM_STEP)
+      else if (e.key === '0') setZoom(1)
       else return
       e.preventDefault()
     }
@@ -233,56 +230,14 @@ export function MathFocusOverlay({ equations, initialIndex, title = '', headings
       {/* What each symbol means, in the concept page's words (docs/formula-symbols.md). */}
       {symbols.length > 0 && <FormulaSymbols key={index} notes={symbols} />}
 
-      {/* Zoom — the same slider the image gallery uses (`.zoom-slider`), which
-          on a phone is dragged with the thumb that's already holding the
-          device. 1× is the fitted size; the scale is relative to it. The two
-          custom properties recolour the shared control for the themed
-          background this overlay sits on, rather than the gallery's black. */}
-      <div
-        className="flex items-center gap-4 shrink-0 px-6 py-3"
-        style={{
-          '--zoom-slider-track': 'hsl(var(--foreground) / 0.18)',
-          '--zoom-slider-thumb': 'hsl(var(--foreground))',
-        } as CSSProperties}
-      >
-        <span className="text-base text-foreground tabular-nums w-8 shrink-0">
-          {ZOOM_MIN}×
-        </span>
-        <input
-          type="range"
-          min={ZOOM_MIN}
-          max={ZOOM_MAX}
-          step={0.05}
-          value={zoom}
-          onChange={e => setZoom(parseFloat(e.target.value))}
-          className="zoom-slider flex-1"
-          aria-label="Zoom"
-        />
-        <span className="text-base text-foreground tabular-nums w-8 shrink-0 text-right">
-          {ZOOM_MAX}×
-        </span>
-        <span className="text-base text-foreground tabular-nums w-12 text-right shrink-0 font-semibold">
-          {zoom.toFixed(1)}×
-        </span>
-        {Math.abs(zoom - 1) > 0.001 && (
-          <button
-            type="button"
-            onClick={() => setZoom(1, { stepped: true })}
-            data-sound="none"
-            className="text-[13px] text-foreground hover:opacity-70 transition-colors shrink-0"
-          >
-            reset
-          </button>
-        )}
-      </div>
-
       {/* Footer nav — the same Previous / Next shape as the concept popup. */}
       {count > 1 && (
         <>
         <NavProgressBar
           current={index + 1}
           total={count}
-          className="border-t"
+          // The symbols end on a rule of their own.
+          className={symbols.length > 0 ? undefined : 'border-t'}
           label={`Equation ${index + 1} of ${count}`}
           onScrub={next => { indexRef.current = next - 1; setIndex(next - 1) }}
           formatValue={n => `Equation ${n} of ${count}`}

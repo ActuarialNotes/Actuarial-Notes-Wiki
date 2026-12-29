@@ -41,6 +41,9 @@ test.describe('math focus', () => {
     const after = await overlay.locator('.katex').first().boundingBox()
     expect(after!.height).toBeGreaterThan(before!.height)
 
+    // No zoom bar: it opens at the size that fits.
+    await expect(overlay.getByRole('slider', { name: 'Zoom' })).toHaveCount(0)
+
     await overlay.getByRole('button', { name: 'Next' }).click()
     await expect(overlay.getByText(`2 / ${total}`)).toBeVisible()
 

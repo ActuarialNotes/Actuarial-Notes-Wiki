@@ -51,6 +51,7 @@ export {
   isBranch,
   pageKeyOf,
   periodLabel,
+  SPLIT_PAGES,
   SUMMARY_PAGE,
   type FiledCell,
   type FiledSource,

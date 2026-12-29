@@ -385,6 +385,331 @@
     "en": "Inc Stmt Val 12m (PY): DWP in the past 12m",
     "fr": "Montant annuel (exercice précédent): Primes directes reçues au cours des 12 derniers mois"
    }
+  },
+  {
+   "key": "P6740",
+   "return": "PC2",
+   "page": "67.40",
+   "lines": 52,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "first": {
+    "en": "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+    "fr": "PC2:  Biens, - personnels, sauf ceux visés par une garantie, Total"
+   },
+   "title": "Provincial and territorial exhibits of insurance revenue",
+   "columns": [
+    {
+     "column": "19",
+     "en": "Total",
+     "fr": "Total"
+    },
+    {
+     "column": "01",
+     "en": "Newfoundland & Labrador",
+     "fr": "Terre-Neuve & Labrador"
+    },
+    {
+     "column": "02",
+     "en": "Prince Edward Island",
+     "fr": "Île-du-Prince-Édouard"
+    },
+    {
+     "column": "03",
+     "en": "Nova Scotia",
+     "fr": "Nouvelle-Écosse"
+    },
+    {
+     "column": "04",
+     "en": "New Brunswick",
+     "fr": "Nouveau-Brunswick"
+    },
+    {
+     "column": "05",
+     "en": "Quebec",
+     "fr": "Québec"
+    },
+    {
+     "column": "06",
+     "en": "Ontario",
+     "fr": "Ontario"
+    },
+    {
+     "column": "07",
+     "en": "Manitoba",
+     "fr": "Manitoba"
+    },
+    {
+     "column": "08",
+     "en": "Saskatchewan",
+     "fr": "Saskatchewan"
+    },
+    {
+     "column": "09",
+     "en": "Alberta",
+     "fr": "Alberta"
+    },
+    {
+     "column": "10",
+     "en": "British Columbia",
+     "fr": "Colombie-Britannique"
+    },
+    {
+     "column": "11",
+     "en": "Yukon",
+     "fr": "Yukon"
+    },
+    {
+     "column": "12",
+     "en": "Northwest Territories",
+     "fr": "Territoires du Nord-Ouest"
+    },
+    {
+     "column": "14",
+     "en": "Nunavut",
+     "fr": "Nunavut"
+    },
+    {
+     "column": "18",
+     "en": "Out of Canada",
+     "fr": "Hors du Canada"
+    }
+   ]
+  },
+  {
+   "key": "P6750",
+   "return": "PC2",
+   "page": "67.50",
+   "lines": 51,
+   "periods": [
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "first": {
+    "en": "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+    "fr": "PC2:  Biens, - personnels, sauf ceux visés par une garantie, Total"
+   },
+   "title": "Provincial and territorial exhibits",
+   "columns": [
+    {
+     "column": "19",
+     "en": "Total",
+     "fr": "Total"
+    },
+    {
+     "column": "01",
+     "en": "Newfoundland & Labrador",
+     "fr": "Terre-Neuve & Labrador"
+    },
+    {
+     "column": "02",
+     "en": "Prince Edward Island",
+     "fr": "Île-du-Prince-Édouard"
+    },
+    {
+     "column": "03",
+     "en": "Nova Scotia",
+     "fr": "Nouvelle-Écosse"
+    },
+    {
+     "column": "04",
+     "en": "New Brunswick",
+     "fr": "Nouveau-Brunswick"
+    },
+    {
+     "column": "05",
+     "en": "Quebec",
+     "fr": "Québec"
+    },
+    {
+     "column": "06",
+     "en": "Ontario",
+     "fr": "Ontario"
+    },
+    {
+     "column": "07",
+     "en": "Manitoba",
+     "fr": "Manitoba"
+    },
+    {
+     "column": "08",
+     "en": "Saskatchewan",
+     "fr": "Saskatchewan"
+    },
+    {
+     "column": "09",
+     "en": "Alberta",
+     "fr": "Alberta"
+    },
+    {
+     "column": "10",
+     "en": "British Columbia",
+     "fr": "Colombie-Britannique"
+    },
+    {
+     "column": "11",
+     "en": "Yukon",
+     "fr": "Yukon"
+    },
+    {
+     "column": "12",
+     "en": "Northwest Territories",
+     "fr": "Territoires du Nord-Ouest"
+    },
+    {
+     "column": "14",
+     "en": "Nunavut",
+     "fr": "Nunavut"
+    },
+    {
+     "column": "18",
+     "en": "Out of Canada",
+     "fr": "Hors du Canada"
+    }
+   ],
+   "total_equals": {
+    "address": "P202211001",
+    "en": "PC1: Insurance service expenses, Current Period",
+    "fr": "PC1: Charges afférentes aux activités d'assurance, Exercice courant",
+    "insurers": 124,
+    "of": 125,
+    "period": "2026Q3",
+    "line": "P675089919"
+   }
+  },
+  {
+   "key": "P9330",
+   "return": "PC2",
+   "page": "93.30",
+   "lines": 53,
+   "periods": [
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "first": {
+    "en": "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+    "fr": "PC2:  Biens, - personnels, sauf ceux visés par une garantie, Total"
+   },
+   "title": "Provincial and territorial exhibit of premiums written",
+   "columns": [
+    {
+     "column": "19",
+     "en": "Total",
+     "fr": "Total"
+    },
+    {
+     "column": "01",
+     "en": "Newfoundland & Labrador",
+     "fr": "Terre-Neuve & Labrador"
+    },
+    {
+     "column": "02",
+     "en": "Prince Edward Island",
+     "fr": "Île-du-Prince-Édouard"
+    },
+    {
+     "column": "03",
+     "en": "Nova Scotia",
+     "fr": "Nouvelle-Écosse"
+    },
+    {
+     "column": "04",
+     "en": "New Brunswick",
+     "fr": "Nouveau-Brunswick"
+    },
+    {
+     "column": "05",
+     "en": "Quebec",
+     "fr": "Québec"
+    },
+    {
+     "column": "06",
+     "en": "Ontario",
+     "fr": "Ontario"
+    },
+    {
+     "column": "07",
+     "en": "Manitoba",
+     "fr": "Manitoba"
+    },
+    {
+     "column": "08",
+     "en": "Saskatchewan",
+     "fr": "Saskatchewan"
+    },
+    {
+     "column": "09",
+     "en": "Alberta",
+     "fr": "Alberta"
+    },
+    {
+     "column": "10",
+     "en": "British Columbia",
+     "fr": "Colombie-Britannique"
+    },
+    {
+     "column": "11",
+     "en": "Yukon",
+     "fr": "Yukon"
+    },
+    {
+     "column": "12",
+     "en": "Northwest Territories",
+     "fr": "Territoires du Nord-Ouest"
+    },
+    {
+     "column": "14",
+     "en": "Nunavut",
+     "fr": "Nunavut"
+    },
+    {
+     "column": "18",
+     "en": "Out of Canada",
+     "fr": "Hors du Canada"
+    }
+   ]
   }
- ]
+ ],
+ "titles_source": {
+  "title": "Property and casualty insurance return (2026) – Section IV – Detailed Instructions",
+  "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+  "url": "https://www.osfi-bsif.gc.ca/en/data-forms/reporting-returns/filing-financial-returns/financial-reporting-instructions/2023-ifrs-17-pc-insurance-return-section-iv-detailed-instructions",
+  "read": "2026-12-28"
+ }
 }

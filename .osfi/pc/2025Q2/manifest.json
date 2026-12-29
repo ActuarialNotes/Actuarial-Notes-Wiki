@@ -30,6 +30,30 @@
       "pages": 9,
       "read_at": "2026-11-09T04:33:48+00:00",
       "content_sha256": "sha256:333f3aa04e47b731f125aba4e54aeae06b202b2726809fd6f3d97dae2afdca15"
+    },
+    "PC2": {
+      "resource_id": "1d3afc80-6482-4b27-93e9-91127825232f",
+      "resource": "PC2 - P&C Supervisory Quarterly Return (Active)",
+      "by_page": {
+        "67.40": {
+          "rows": 22471,
+          "content_sha256": "sha256:feaf718a6dc0330dca0d09abb7b720d16befeca28988254de21d7b563a8edcd5",
+          "read_at": "2026-12-29T01:56:02+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "67.50": {
+          "rows": 23234,
+          "content_sha256": "sha256:808df60c6d3daa22e1d2f80bfb2fab23467f8468ebfb07adf3b401cfce14f300",
+          "read_at": "2026-12-29T01:56:46+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "93.30": {
+          "rows": 22272,
+          "content_sha256": "sha256:ada0c7e67e014478792031df404c3b199d50ef99d707e76f0d9cb8410eaeb56a",
+          "read_at": "2026-12-29T01:57:36+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        }
+      }
     }
   },
   "institutions": 137,

@@ -536,8 +536,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      **Built 2026-12-28:** every page of PC1 and PC4 in Insurer Return, and Insurer Comparison, one
      line for every insurer (`osfi-tools-design.md` §9). The year-end IFRS 17 roll-forwards turned
      out to be on the portal. Q3 2026 was added the same day, with no earlier quarter restated.
-     Still to do: PC2 (premiums and claims by class and province), PC3,
-     Capital Factors.
+     **Built 2026-12-29:** PC2's three provincial pages, a class of insurance in a province, in both
+     tools (§10 there): premiums written (93.30, on the portal from Q2 2024), insurance revenue
+     (67.40) and insurance service expenses (67.50). Each is read by address, so a quarter of PC2
+     isn't paged whole. None of them is claims alone: no page of claims by class and province has
+     been found yet. Still to do: the rest of PC2, PC3, Capital Factors.
   3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
      on D3, whose default is to leave it out.
   4. **Regulators' trend benchmarks, entered** (FSRA, the AMF, the AIRB, the Atlantic boards):
@@ -559,8 +562,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
   figure it rested on changes. A **strict run** (`docs/workflows.md`, "A strict run") is a workflow's
   own switch: it shows no result that rests on a missing or default number, where a plain run draws it
-  grey, and says which step each one waits on. Next, in order: every insurer's filed OSFI figures as
-  one table; and arithmetic down a table.
+  grey, and says which step each one waits on. Every insurer's filed OSFI figures as one table is built
+  (Insurer Comparison, A19 item 2). Next: arithmetic down a table.
 
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on

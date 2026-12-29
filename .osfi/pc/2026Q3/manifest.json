@@ -29,7 +29,27 @@
       "rows": 181308,
       "pages": 182,
       "read_at": "2026-12-28T22:35:24+00:00",
-      "content_sha256": "sha256:4803073c84f5fc204d29f2ea581343bdb87dc8326202d55dbe7dba4937085cc9"
+      "content_sha256": "sha256:4803073c84f5fc204d29f2ea581343bdb87dc8326202d55dbe7dba4937085cc9",
+      "by_page": {
+        "67.40": {
+          "rows": 21889,
+          "content_sha256": "sha256:1545148de00138ee8e66cfdb3f7850c53cde87470b0873b602b4a6e757ad5a56",
+          "read_at": "2026-12-29T01:44:52+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "67.50": {
+          "rows": 22471,
+          "content_sha256": "sha256:4a78d5fa87c6bf9e684fcada73d28cbf49fe61520274d2fd1dc4d0eccdf177e2",
+          "read_at": "2026-12-29T01:45:48+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "93.30": {
+          "rows": 22195,
+          "content_sha256": "sha256:8c7804f3abc6f912cbb1ea8980160c9027cfaa92c66be44d579a29c2d16fd44d",
+          "read_at": "2026-12-29T01:46:31+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        }
+      }
     },
     "PC4": {
       "resource_id": "2658af9f-0676-4d61-8e49-fc8fa612bc69",

@@ -1,16 +1,19 @@
 // The **More sheet** of a tool's page (docs/tool-template-v4.md): the working,
 // what the tool reads and was tested against, the published figures its answer
-// can be set beside, the copy and download actions, and Start again. Learn the
-// method and Practice are rows of the page (docs/workflows.md, "A tool's page").
+// can be set beside, the copy and download actions, and Start again. On a tool's
+// page Learn the method and Practice are rows of the page (docs/workflows.md, "A
+// tool's page"); a step of a workflow opens this same sheet, with the method in it.
 
 import { useState, type ReactNode } from 'react'
 import { ArrowRight, BookOpen, Bot, Braces, ChevronRight, Download, Link2, RotateCcw } from 'lucide-react'
 import { figuresFitting, formatValue } from '@/lib/tools'
 import { playSound } from '@/lib/soundEngine'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { LevelSquare } from '@/components/LevelSquare'
 import { CheckMark } from '@/components/CheckMark'
 import { FigureDetails, FigureLine } from './FigureNote'
 import { MenuHeader } from './ToolCard'
+import type { CardMethod } from './StepCard'
 import type { ToolMenuItem } from './ToolMenu'
 import type { ToolCardModel } from './useToolCard'
 
@@ -21,18 +24,23 @@ const COMPARISON_ONLY = 'For comparison only: no input of this tool takes it.'
 
 const ROW = 'flex min-h-[52px] w-full items-center gap-3 border-b border-border px-4 text-left text-[16px] last:border-0 hover:bg-foreground/5 disabled:opacity-40'
 
-export function ToolMoreSheet({ model: m, notation, onClose }: {
+export function ToolMoreSheet({ model: m, notation, held = false, method, canReset = true, onClose }: {
   model: ToolCardModel
   notation: string | null
+  /** A strict run holds the step's result back: nothing here gives it. */
+  held?: boolean
+  method?: CardMethod
+  /** Start again, where the page can take it back. */
+  canReset?: boolean
   onClose: () => void
 }) {
   const spec = m.spec
-  const result = m.stale ? null : m.result
+  const result = m.stale || held ? null : m.result
   const [copied, setCopied] = useState<string | null>(null)
   const [figure, setFigure] = useState<string | null>(null)
   const fitting = figuresFitting(spec.id)
   // The method has its own row, and the next tools are the page's Use in rows.
-  const items = m.menu.filter(i => i.key !== 'method' && i.icon !== 'next')
+  const items = m.menu.filter(i => i.key !== 'method' && i.icon !== 'next' && !(held && (i.key === 'json' || i.key === 'xlsx')))
   const choose = async (item: ToolMenuItem) => {
     const text = item.run()
     if (typeof text !== 'string') return onClose()
@@ -73,6 +81,13 @@ export function ToolMoreSheet({ model: m, notation, onClose }: {
               </div>
             </details>
           )}
+          {method && (
+            <button type="button" onClick={() => { onClose(); method.onOpen() }} className={ROW} data-testid="workflow-learn-method">
+              <span className="min-w-0 flex-1">Learn the method</span>
+              <LevelSquare state={method.level} size="sm" />
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+            </button>
+          )}
         </Card>
 
         <div className="px-1 text-sm"><MenuHeader spec={spec} onRead={onClose} /></div>
@@ -101,9 +116,11 @@ export function ToolMoreSheet({ model: m, notation, onClose }: {
               </button>
             )
           })}
-          <button type="button" onClick={() => { m.reset(); onClose() }} className={ROW} data-testid="tool-start-again">
-            <RotateCcw className="h-5 w-5" aria-hidden /> Start again
-          </button>
+          {canReset && (
+            <button type="button" onClick={() => { m.reset(); onClose() }} className={ROW} data-testid="tool-start-again">
+              <RotateCcw className="h-5 w-5" aria-hidden /> Start again
+            </button>
+          )}
         </Card>
       </div>
     </Popup>

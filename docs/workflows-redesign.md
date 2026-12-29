@@ -113,7 +113,7 @@ prints them.
 | The list of both | **Still to do**, in two groups: Missing, Default numbers | To finish, To confirm |
 | A step filling itself in | "Benktander filled in 2 inputs" | connected itself, auto-wired |
 | A CSV's columns | "Period uses the **Quarter** column." | Period ← Quarter, mapping |
-| A step's concept | **Learn the method** (the tool page's row) | Rests on, informs, applies |
+| A step's concept | **Learn the method** (in the step's **More** since 2026-12-29; a row on a tool's page) | Rests on, informs, applies |
 | A step's result | the tile's own label and value ("IBNR 1,204") | Gives, output |
 | The formula tool | **Formula**, shown as "Formula: Loss & LAE ratio" | custom calculation, expression |
 | Buttons | what they do: "Use AIRB's 7.8%", "Add Expense Ratios", "Change it back" | Apply, Link, Reset |

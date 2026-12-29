@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
 import { LevelSquare } from '@/components/LevelSquare'
-import { StepCard, type CardPage, type StepConnect, type StepInputFrom } from '@/components/tools/StepCard'
+import { StepCard, type CardMethod, type CardPage, type StepConnect, type StepInputFrom } from '@/components/tools/StepCard'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { questionCountLabel } from '@/lib/practiceLaunch'
 import { conceptTarget, usePracticeOverlay } from '@/stores/practiceOverlay'
@@ -38,12 +38,12 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
 
 /**
  * **A step, open** (docs/workflows-redesign.md §6): its calculation as a
- * `StepCard`, or what a data, document or sub-workflow step holds; then what it
- * rests on (the method's page, its concepts and documents), what it is for,
- * and the way to delete it. The one drawing on a phone, in the list, and on a
+ * `StepCard`, whose More holds the way to its method, or what a data, document
+ * or sub-workflow step holds; then the concepts and documents put on it, what
+ * it is for, and the way to delete it. The one drawing on a phone, in the list, and on a
  * wide screen, beside it.
  *
- * On a tool's page (`page`) it also offers Practice on the method, and a tool
+ * On a tool's page (`page`) Learn the method and Practice are rows, and a tool
  * that is the page's one step has no number, note or way to delete it: the
  * title strip names it, and there is nothing else to move it past.
  */
@@ -98,6 +98,8 @@ export function WorkflowStepView({
     </>
   )
   const alone = !!page?.alone
+  // On a tool's page the method is a row of its own, beside Practice.
+  const methodRow = page ? method : null
   return (
     <div data-testid="workflow-step-panel" data-math-scope="">
       {alone ? null : onClose ? (
@@ -109,7 +111,7 @@ export function WorkflowStepView({
         <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
       )}
       <div className={cn('space-y-5 pb-4', alone ? '' : onClose ? 'px-3.5' : 'px-5 pt-3')}>
-        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
+        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} method={method && !page ? { level: levels.levelOf(method), onOpen: () => onRead(method) } : undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
         {isDocument(step) && (
           <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
         )}
@@ -140,17 +142,17 @@ export function WorkflowStepView({
         {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onReplace={csv => onUpdate({ csv })} onNotice={onNotice} />}
         {stepTable(step) && <TableTargets workflow={workflow} step={step} onTable={onTable} />}
 
-        {(method || others.length > 0 || !!step.documents?.length) && (
-          <ul className="divide-y divide-border border-y border-border">
-            {method && (
+        {(methodRow || others.length > 0 || !!step.documents?.length) && (
+          <ul className={cn('divide-y divide-border', page && 'border-y border-border')}>
+            {methodRow && (
               <RestRow
-                lead={<LevelSquare state={levels.levelOf(method)} size="sm" />}
+                lead={<LevelSquare state={levels.levelOf(methodRow)} size="sm" />}
                 label="Learn the method"
                 testId="workflow-learn-method"
-                onOpen={() => onRead(method)}
+                onOpen={() => onRead(methodRow)}
               />
             )}
-            {method && page && <PracticeRow concept={method} />}
+            {methodRow && <PracticeRow concept={methodRow} />}
             {others.map(name => (
               <RestRow key={name} lead={<LevelSquare state={levels.levelOf(name)} size="sm" />} label={name} testId="workflow-read-concept" onOpen={() => onRead(name)} onRemove={() => onDetach('concepts', name)} />
             ))}
@@ -238,10 +240,11 @@ function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactN
 }
 
 /** A calculation: its card, told what each input holds, which step supplies it, and what else could. */
-function CalculationView({ workflow, step, run, resolve, page, held, onUpdate, onSource, onFill }: {
+function CalculationView({ workflow, step, run, resolve, page, held, method, onUpdate, onSource, onFill }: {
   workflow: Workflow
   page?: StepPage
   held?: string
+  method?: CardMethod
   step: WorkflowStep
   run: StepRun | undefined
   resolve?: WorkflowResolver
@@ -315,6 +318,7 @@ function CalculationView({ workflow, step, run, resolve, page, held, onUpdate, o
       onChangeBack={changeBack}
       page={page}
       held={held}
+      method={method}
     />
   )
 }

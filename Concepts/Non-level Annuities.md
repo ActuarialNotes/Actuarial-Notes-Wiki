@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2026-12-27
   last_checked_by: agent:validate-v1
-  content_hash: sha256:39f642e1d16309fbc57bbaf62fc68d3770ff047458aeb1e5651ac8b51f23b0dc
+  content_hash: sha256:082675d8dfb6332692a6c53007e3fd50775e8a18bf798e469f5ff014780102fc
   sources:
     - "SOA Financial Mathematics Exam syllabus, December 2026, Topic 2 Annuities/cash flows with non-contingent payments (20-30%), learning outcomes a)-b), PDF p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §26 Varying Annuity-Immediate, arithmetic progression, PDF p.234-237, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
@@ -19,7 +19,8 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §22-24 annuities payable at a different frequency, PDF p.206-207, 210-211, 218, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §28, PDF p.259, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
-  open_findings: 2
+    - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §17 values before the first and after the last payment, PDF p.168-169, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Non-level Annuities.md
 ---
@@ -47,7 +48,7 @@ Value a non-level stream by splitting it into standard pieces (level, arithmetic
 
 - $V_k$ is the piece's value at time $k$.
 
-A stream whose pattern changes partway is split into pieces of standard form. Value each later piece one period before its first payment, then move that value to the valuation date by discounting with $v^k$, or by accumulating with $(1+i)^k$ when that point lies before the valuation date.
+If the valuation date comes after the time at which a piece is valued, accumulate the piece's value over the periods between instead of discounting it.
 
 > [!example]- At 6%, what is the present value of $\$100$ at the end of each of years 1 to 5 and $\$150$ at the end of each year after that, forever? {Example}
 > - The first piece is a level annuity worth $100\,a_{\overline{5}|} = 100 \times 4.212364 = 421.24$.

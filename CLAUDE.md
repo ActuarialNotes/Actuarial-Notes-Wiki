@@ -128,7 +128,7 @@ Rules are in `.claude/rules/`, docs in `docs/` (named without `.md`). Bold is th
 | Exam status, tracks, colours, logos | `exam-catalogue` | |
 | Exam credits, Your path | `credits` | |
 | Study guides, concept pages, the popup | `learn` | **redesign-spec** §7, stacked-pages |
-| Math, formula sheets, simulators, image zoom | `math-figures` | **formula-sheet**, formula-symbols, distribution-simulators |
+| Math, formula sheets, simulators, image zoom | `math-figures` | **formula-sheet**, formula-symbols, distribution-simulators, study-guide-book |
 | Knowledge graph | `knowledge-graph` | **knowledge-graph** |
 | Resources shelf, drawing a resource page | `resources-ui` | **resource-page-v2** |
 | Fact Check (VERIFY), scripts and screens | `fact-check` | **verification**, validation-agent, verification-plan |

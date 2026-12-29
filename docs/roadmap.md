@@ -474,6 +474,11 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
+  exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
+  demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
+  book and cover, and P and FM are boxed as the Preliminary Actuarial Exam Starter Pack (`npm run book:box`). The maintainer's: colour or black
+  pages, the price ($39 proposed), and whether we ever take the payment ourselves. Next: printed proofs of both, and a box maker's quote. `study-guide-book.md`.
 - **A21: Workflows made easier to use (the maintainer's request, proposed 2026-12-29).** "I unfortunately
   still find workflows confusing to use." A review of every Workflows screen against the Laws of UX
   listed 100 changes, twelve to do first: say when a new step took nothing from the step before it,

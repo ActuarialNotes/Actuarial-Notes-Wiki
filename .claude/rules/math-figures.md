@@ -5,6 +5,9 @@ paths:
   - "quiz/src/components/learn/Formula*"
   - "quiz/src/components/wiki/{Distribution,WikiArticle}*"
   - "quiz/e2e/{formula-sheet,math-focus}.spec.ts"
+  - "quiz/src/lib/{printBook,printDistributions}*"
+  - "quiz/src/data/workbookProblems*"
+  - "quiz/scripts/study-guide-{book,box}.mjs"
 ---
 
 # Rendered math, formula sheets, simulators and image zoom
@@ -76,3 +79,10 @@ paths:
   what makes a quiz stem, a part and an explanation tappable; `data-image-scope` groups
   the images that step together, and `data-image-zoom="none"` opts a subtree out. An
   image inside a control (an answer option) is that control's label and never opens.
+- `docs/study-guide-book.md` — **the printed workbooks** (`npm run book`; Exams P and FM, boxed as the
+  *Preliminary Actuarial Exam Starter Pack* by `npm run book:box`; not yet sold): a coil-bound book, a concept to a
+  spread with ruled notes at the foot, a formula sheet and distribution pages at the back, typeset from the concept pages
+  (`lib/printBook.ts` and `lib/printDistributions.ts`, pure and tested; `scripts/study-guide-book.mjs`). Exam FM's has five
+  questions a concept beside the notes, unanswered, with a key at the back: its comprehension questions and
+  `data/workbookProblems.ts`, whose answers are computed, never typed. Prints only fact-checked pages and our own figures.
+  Its codes print each concept's address, so a concept in a book keeps its URL.

@@ -44,3 +44,6 @@ usage-reports/
 # D-OSFI-2 settles where the data lives.
 .osfi/**/*.labels.json
 .osfi/**/*.values.json
+
+# The printed study guide (docs/study-guide-book.md): built with `npm run book`
+quiz/book-out/

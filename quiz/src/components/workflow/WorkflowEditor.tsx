@@ -362,7 +362,6 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
   const fill = (at: At, how: Filler) => {
     if (how.kind === 'use') fillFromStep(at, how.from)
     else if (how.kind === 'add') addFor(at, { kind: kindOfTool(how.tool), ref: how.tool.id }, how.source)
-    else if (how.kind === 'type') goTo(at.step, at.key)
     else {
       csvFor.current.at = at
       csvFor.current.input?.click()

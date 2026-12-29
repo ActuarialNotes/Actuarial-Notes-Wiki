@@ -7,7 +7,7 @@ import { questionCountLabel } from '@/lib/practiceLaunch'
 import { conceptTarget, usePracticeOverlay } from '@/stores/practiceOverlay'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { toolConcept } from '@/lib/toolExam'
-import type { ToolField, ToolInput } from '@/lib/tools'
+import type { ToolInput } from '@/lib/tools'
 import {
   CSV_DATA,
   CUSTOM_DATA,
@@ -218,12 +218,11 @@ function PracticeRow({ concept }: { concept: string }) {
   )
 }
 
-function fillerLabel(how: Filler, kind: ToolField['kind'] | undefined, nameOf: (id: string) => string): string {
+function fillerLabel(how: Filler, nameOf: (id: string) => string): string {
   switch (how.kind) {
     case 'use': return `Use ${nameOf(how.from.step)}`
     case 'add': return `Add ${how.tool.name}`
     case 'csv': return 'Upload a CSV'
-    case 'type': return kind === 'number' || kind === 'date' ? 'Type it in' : 'Type them in'
   }
 }
 
@@ -291,7 +290,7 @@ function CalculationView({ workflow, step, run, resolve, page, held, method, onU
       const { here, add } = inputChoices(workflow, step.id, key, resolve)
       return here.length + add.length
     },
-    fillers: key => fillers(workflow, step.id, key, resolve).map(how => ({ label: fillerLabel(how, spec.fields.find(f => f.key === key)?.kind, nameOf), onUse: () => onFill(key, how), typed: how.kind === 'type' })),
+    fillers: key => fillers(workflow, step.id, key, resolve).map(how => ({ label: fillerLabel(how, nameOf), onUse: () => onFill(key, how) })),
     onOpen: onSource,
   }
   const { changes, cells } = stepChanges(spec, step, run, nameOf)

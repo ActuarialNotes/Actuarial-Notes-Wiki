@@ -237,9 +237,10 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
-- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
-  published figures an input takes stand in place of the second.
+- **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table. Typing is not offered
+  as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
+  published figures an input takes stand beside it.
 - **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
   to that input.
 - **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table

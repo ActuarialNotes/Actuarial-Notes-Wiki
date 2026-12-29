@@ -775,11 +775,18 @@ dashboard, a search result — gets the plain bar.
   of a development triangle, each diagonal pulsing in turn, no words. It fades in after 300ms,
   so a short wait shows nothing. Every route fallback (`WikiFallback`) and the quiz's wait for
   its questions use it.
-- **Loading the app (first visit):** the full development triangle in `index.html` (`#boot`),
-  plain HTML drawn before any bundle. It fills **one diagonal per boot step that has really
-  happened** (page, styles, app code, started, session, drawn, first page ready — the later
-  steps reported through `bootStep` in `components/BootDone.tsx`), then the *Ult* column goes
-  green and it lifts. Never advance it on a timer: a step it can't measure fills when it ends.
+- **Loading the app (first visit):** the name over one of ten pictures in `index.html` (`#boot`),
+  plain HTML and SVG drawn before any bundle: a development triangle, a Galton board, payments
+  discounted to a present value, a life table, a least-squares line, a bond balanced at its
+  duration, a simulation, a Venn diagram, on-level premium and credibility. The triangle comes first,
+  then the next one each time a picture has been seen (localStorage
+  `actuarial-notes-boot-picture`). They share one footprint, so the name never moves. Each has
+  seven parts and fills **one part per boot step that has really happened** (page, styles, app code, started, session, drawn, first page ready — the later
+  steps reported through `bootStep` in `components/BootDone.tsx`), then the
+  picture's answer (the *Ult* column, the curve, the stack, the line) goes green and it
+  lifts. A new picture is one more entry in `pictures`: draw it 268 × 182 with
+  `part()`, black, white and grey until the end, move only opacity and transforms where you can
+  (the app's code is loading on the same thread), get the method right, and finish within `HOLD`. Never advance it on a timer: a step it can't measure fills when it ends.
 - **Loading inside a control:** `Loader2` spinner with `animate-spin`, `h-4 w-4`, beside muted
   text (`text-sm text-muted-foreground`).
 - **Empty:** centered icon in a soft `bg-primary/10 rounded-2xl` tile + short heading +

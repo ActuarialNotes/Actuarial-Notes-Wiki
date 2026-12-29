@@ -1,0 +1,16 @@
+[
+ {
+  "check": "balance",
+  "kind": "mismatch",
+  "institution": "28029",
+  "total_assets": 415675.16,
+  "total_liabilities_and_equity": 415676.24
+ },
+ {
+  "check": "balance",
+  "kind": "mismatch",
+  "institution": "28174",
+  "total_assets": 46325.0,
+  "total_liabilities_and_equity": 46323.78
+ }
+]

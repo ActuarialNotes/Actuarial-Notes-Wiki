@@ -139,7 +139,13 @@ paths:
   the engine carries: a page is installed when a run names it (`filingPagesNeeded`,
   `installFilingPage`), by the app and by the connector (`/ai/osfi-pc-<key>.json`). **Insurer
   Return** reads any page (its `line` options sit `within` its `page`), and **Insurer Comparison**
-  reads one line for every insurer. Unit tests install the summary only: a test that reads another
+  reads one line for every insurer. **PC2's provincial pages** (67.40, 67.50, 93.30: a class of
+  insurance on a line, a province on a column) are read by address, `extract --period <quarter>
+  --pages 67.40,67.50,93.30`, their hashes under the manifest's `by_page`, and written one file a
+  column (`osfi-pc-P933006.json`); a run loads the column it reads and the Total column
+  (`SPLIT_PAGES`, `columnFileKey`), and the tools' **Province** field picks it (§10 there). A page's
+  title is OSFI's own, transcribed in `GRID_PAGES`; none of the three is claims.
+  Unit tests install the summary only: a test that reads another
   page calls `installFilingPages()` (`src/test/installFilings.ts`). See §9 there.
 
 - `tool_fixtures.py` — published worked examples → **Actuarial Tools** fixtures

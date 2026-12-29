@@ -4425,7 +4425,7 @@ var osfi_pc_pages_default = {
       key: "P2010",
       return: "PC1",
       page: "20.10",
-      lines: 46,
+      lines: 47,
       periods: [
         "2023Q1",
         "2023Q2",
@@ -4440,7 +4440,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: ASSETS:Cash and Cash Equivalents, Current Period, Total",
@@ -4466,7 +4467,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: LIABILITIES: Provisions, Accruals and Other Liabilities, Current Period",
@@ -4552,7 +4554,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Revenue from PAA Contracts,Current Period",
@@ -4578,7 +4581,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: STATEMENT OF RESIDUAL INTEREST - POLICYHOLDERS' EQUITY, Opening Balance as previously reported, Current Period",
@@ -4589,7 +4593,7 @@ var osfi_pc_pages_default = {
       key: "P2042",
       return: "PC1",
       page: "20.42",
-      lines: 70,
+      lines: 71,
       periods: [
         "2023Q1",
         "2023Q2",
@@ -4604,7 +4608,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Comprehensive Income (Loss), Net Income (Loss), Current Period",
@@ -4630,7 +4635,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: HEAD OFFICE ACCOUNT (Foreign Insurers), Opening Balance as Previously Reported, Current Period",
@@ -4656,7 +4662,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "PC1: Opening Balance of Prior Year, Share Capital",
@@ -4682,7 +4689,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Cap Avail: Qualifying category A common shares",
@@ -4708,7 +4716,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Total Vested Assets",
@@ -4734,7 +4743,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Balance Sheet Value: Cash held on premises",
@@ -4760,7 +4770,8 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Balance Sheet Value: Vested Assets: Cash",
@@ -4786,14 +4797,340 @@ var osfi_pc_pages_default = {
         "2025Q3",
         "2025Q4",
         "2026Q1",
-        "2026Q2"
+        "2026Q2",
+        "2026Q3"
       ],
       first: {
         en: "Inc Stmt Val 12m (PY): DWP in the past 12m",
         fr: "Montant annuel (exercice pr\xE9c\xE9dent): Primes directes re\xE7ues au cours des 12 derniers mois"
       }
+    },
+    {
+      key: "P6740",
+      return: "PC2",
+      page: "67.40",
+      lines: 52,
+      periods: [
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      first: {
+        en: "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+        fr: "PC2:  Biens, - personnels, sauf ceux vis\xE9s par une garantie, Total"
+      },
+      title: "Provincial and territorial exhibits of insurance revenue",
+      columns: [
+        {
+          column: "19",
+          en: "Total",
+          fr: "Total"
+        },
+        {
+          column: "01",
+          en: "Newfoundland & Labrador",
+          fr: "Terre-Neuve & Labrador"
+        },
+        {
+          column: "02",
+          en: "Prince Edward Island",
+          fr: "\xCEle-du-Prince-\xC9douard"
+        },
+        {
+          column: "03",
+          en: "Nova Scotia",
+          fr: "Nouvelle-\xC9cosse"
+        },
+        {
+          column: "04",
+          en: "New Brunswick",
+          fr: "Nouveau-Brunswick"
+        },
+        {
+          column: "05",
+          en: "Quebec",
+          fr: "Qu\xE9bec"
+        },
+        {
+          column: "06",
+          en: "Ontario",
+          fr: "Ontario"
+        },
+        {
+          column: "07",
+          en: "Manitoba",
+          fr: "Manitoba"
+        },
+        {
+          column: "08",
+          en: "Saskatchewan",
+          fr: "Saskatchewan"
+        },
+        {
+          column: "09",
+          en: "Alberta",
+          fr: "Alberta"
+        },
+        {
+          column: "10",
+          en: "British Columbia",
+          fr: "Colombie-Britannique"
+        },
+        {
+          column: "11",
+          en: "Yukon",
+          fr: "Yukon"
+        },
+        {
+          column: "12",
+          en: "Northwest Territories",
+          fr: "Territoires du Nord-Ouest"
+        },
+        {
+          column: "14",
+          en: "Nunavut",
+          fr: "Nunavut"
+        },
+        {
+          column: "18",
+          en: "Out of Canada",
+          fr: "Hors du Canada"
+        }
+      ]
+    },
+    {
+      key: "P6750",
+      return: "PC2",
+      page: "67.50",
+      lines: 51,
+      periods: [
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      first: {
+        en: "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+        fr: "PC2:  Biens, - personnels, sauf ceux vis\xE9s par une garantie, Total"
+      },
+      title: "Provincial and territorial exhibits",
+      columns: [
+        {
+          column: "19",
+          en: "Total",
+          fr: "Total"
+        },
+        {
+          column: "01",
+          en: "Newfoundland & Labrador",
+          fr: "Terre-Neuve & Labrador"
+        },
+        {
+          column: "02",
+          en: "Prince Edward Island",
+          fr: "\xCEle-du-Prince-\xC9douard"
+        },
+        {
+          column: "03",
+          en: "Nova Scotia",
+          fr: "Nouvelle-\xC9cosse"
+        },
+        {
+          column: "04",
+          en: "New Brunswick",
+          fr: "Nouveau-Brunswick"
+        },
+        {
+          column: "05",
+          en: "Quebec",
+          fr: "Qu\xE9bec"
+        },
+        {
+          column: "06",
+          en: "Ontario",
+          fr: "Ontario"
+        },
+        {
+          column: "07",
+          en: "Manitoba",
+          fr: "Manitoba"
+        },
+        {
+          column: "08",
+          en: "Saskatchewan",
+          fr: "Saskatchewan"
+        },
+        {
+          column: "09",
+          en: "Alberta",
+          fr: "Alberta"
+        },
+        {
+          column: "10",
+          en: "British Columbia",
+          fr: "Colombie-Britannique"
+        },
+        {
+          column: "11",
+          en: "Yukon",
+          fr: "Yukon"
+        },
+        {
+          column: "12",
+          en: "Northwest Territories",
+          fr: "Territoires du Nord-Ouest"
+        },
+        {
+          column: "14",
+          en: "Nunavut",
+          fr: "Nunavut"
+        },
+        {
+          column: "18",
+          en: "Out of Canada",
+          fr: "Hors du Canada"
+        }
+      ],
+      total_equals: {
+        address: "P202211001",
+        en: "PC1: Insurance service expenses, Current Period",
+        fr: "PC1: Charges aff\xE9rentes aux activit\xE9s d'assurance, Exercice courant",
+        insurers: 124,
+        of: 125,
+        period: "2026Q3",
+        line: "P675089919"
+      }
+    },
+    {
+      key: "P9330",
+      return: "PC2",
+      page: "93.30",
+      lines: 53,
+      periods: [
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1",
+        "2026Q2",
+        "2026Q3"
+      ],
+      first: {
+        en: "PC2: Property, - Personal excluding Home and Product Warranty, Total",
+        fr: "PC2:  Biens, - personnels, sauf ceux vis\xE9s par une garantie, Total"
+      },
+      title: "Provincial and territorial exhibit of premiums written",
+      columns: [
+        {
+          column: "19",
+          en: "Total",
+          fr: "Total"
+        },
+        {
+          column: "01",
+          en: "Newfoundland & Labrador",
+          fr: "Terre-Neuve & Labrador"
+        },
+        {
+          column: "02",
+          en: "Prince Edward Island",
+          fr: "\xCEle-du-Prince-\xC9douard"
+        },
+        {
+          column: "03",
+          en: "Nova Scotia",
+          fr: "Nouvelle-\xC9cosse"
+        },
+        {
+          column: "04",
+          en: "New Brunswick",
+          fr: "Nouveau-Brunswick"
+        },
+        {
+          column: "05",
+          en: "Quebec",
+          fr: "Qu\xE9bec"
+        },
+        {
+          column: "06",
+          en: "Ontario",
+          fr: "Ontario"
+        },
+        {
+          column: "07",
+          en: "Manitoba",
+          fr: "Manitoba"
+        },
+        {
+          column: "08",
+          en: "Saskatchewan",
+          fr: "Saskatchewan"
+        },
+        {
+          column: "09",
+          en: "Alberta",
+          fr: "Alberta"
+        },
+        {
+          column: "10",
+          en: "British Columbia",
+          fr: "Colombie-Britannique"
+        },
+        {
+          column: "11",
+          en: "Yukon",
+          fr: "Yukon"
+        },
+        {
+          column: "12",
+          en: "Northwest Territories",
+          fr: "Territoires du Nord-Ouest"
+        },
+        {
+          column: "14",
+          en: "Nunavut",
+          fr: "Nunavut"
+        },
+        {
+          column: "18",
+          en: "Out of Canada",
+          fr: "Hors du Canada"
+        }
+      ]
     }
-  ]
+  ],
+  titles_source: {
+    title: "Property and casualty insurance return (2026) \u2013 Section IV \u2013 Detailed Instructions",
+    publisher: "Office of the Superintendent of Financial Institutions (OSFI)",
+    url: "https://www.osfi-bsif.gc.ca/en/data-forms/reporting-returns/filing-financial-returns/financial-reporting-instructions/2023-ifrs-17-pc-insurance-return-section-iv-detailed-instructions",
+    read: "2026-12-28"
+  }
 };
 
 // src/lib/tools/filings.ts
@@ -4822,6 +5159,14 @@ var MCT_LINES = {
 };
 var isRatioLine = (address) => address === MCT_LINES.ratio;
 var SUMMARY_PAGE = osfi_pc_pages_default.summary;
+var TOTAL_COLUMN = "19";
+var listed = osfi_pc_pages_default.pages;
+var splitPages = new Map(listed.filter((p2) => p2.columns).map((p2) => [p2.key, p2]));
+var SPLIT_PAGES = [...splitPages.keys()];
+var splitPage = (key) => splitPages.get(key);
+var columnFileKey = (key, column) => key + column;
+var columnOf = (address) => address.slice(-2);
+var inColumn = (address, column) => address.slice(0, -2) + column;
 var installed = null;
 var pages = /* @__PURE__ */ new Map();
 var held = (file) => ({ file, lineAt: new Map(file.lines.map((l, k) => [l.address, k])) });
@@ -4837,21 +5182,41 @@ function filingsInstalled() {
   return installed;
 }
 var pageKeyOf = (address) => address.slice(0, 5);
+var fileKeyOf = (address) => splitPages.has(pageKeyOf(address)) ? columnFileKey(pageKeyOf(address), columnOf(address)) : pageKeyOf(address);
+function columnAsked(lineColumn, province2) {
+  if (!province2 || province2 === TOTAL_COLUMN) return lineColumn;
+  return lineColumn === TOTAL_COLUMN || lineColumn === province2 ? province2 : null;
+}
 function filingPages() {
   const summary = installed ? [{ key: SUMMARY_PAGE, return: installed.return, page: installed.page, lines: installed.lines.length, periods: installed.periods.map((p2) => p2.period), first: installed.lines[0] }] : [];
-  return [...summary, ...osfi_pc_pages_default.pages];
+  return [...summary, ...listed];
 }
 var filingPageFile = (key) => pages.get(key)?.file;
 var pageName = (p2) => `${p2.return} page ${p2.page}`;
 function filingPagesNeeded(input) {
-  const known = new Set(osfi_pc_pages_default.pages.map((p2) => p2.key));
+  const known = new Set(listed.map((p2) => p2.key));
   const need = /* @__PURE__ */ new Set();
+  const column = (key, col) => {
+    need.add(columnFileKey(key, TOTAL_COLUMN));
+    if (splitPages.get(key).columns.some((c) => c.column === col)) need.add(columnFileKey(key, col));
+  };
   if (input && typeof input === "object" && !Array.isArray(input)) {
-    for (const [key, v] of Object.entries(input)) {
-      if ((key === "page" || key === "line") && typeof v === "string" && known.has(pageKeyOf(v.trim()))) need.add(pageKeyOf(v.trim()));
-      const ref = filedRef(v);
-      const address = ref?.split(":")[3];
-      if (address && known.has(pageKeyOf(address))) need.add(pageKeyOf(address));
+    const given = input;
+    const text = (k) => typeof given[k] === "string" ? given[k].trim() : "";
+    const page2 = text("page");
+    const line2 = text("line");
+    const lineKey = known.has(pageKeyOf(line2)) && line2.length > 5 ? pageKeyOf(line2) : "";
+    if (splitPages.has(page2)) column(page2, columnAsked(lineKey === page2 ? columnOf(line2) : TOTAL_COLUMN, text("province")) ?? text("province"));
+    else if (known.has(page2)) need.add(page2);
+    if (lineKey && lineKey !== page2) {
+      if (splitPages.has(lineKey)) column(lineKey, columnOf(line2));
+      else need.add(lineKey);
+    }
+    for (const v of Object.values(given)) {
+      const address = filedRef(v)?.split(":")[3];
+      if (!address || !known.has(pageKeyOf(address))) continue;
+      if (splitPages.has(pageKeyOf(address))) column(pageKeyOf(address), columnOf(address));
+      else need.add(pageKeyOf(address));
     }
   }
   return [...need].filter((k) => !pages.has(k)).sort();
@@ -4868,7 +5233,7 @@ function filingPeriod(period, key = SUMMARY_PAGE) {
   return pages.get(key)?.file.periods.find((p2) => p2.period === period);
 }
 function filingLine(address, period) {
-  const page2 = pages.get(pageKeyOf(address));
+  const page2 = pages.get(fileKeyOf(address));
   const k = page2?.lineAt.get(address);
   if (!page2 || k === void 0) return void 0;
   const line2 = page2.file.lines[k];
@@ -4893,14 +5258,14 @@ function published(row2, k) {
   return (Array.isArray(row2) ? row2[k] : row2[String(k)]) ?? null;
 }
 function filedValue(period, institution, address) {
-  const page2 = pages.get(pageKeyOf(address));
+  const page2 = pages.get(fileKeyOf(address));
   const row2 = page2?.file.periods.find((p2) => p2.period === period)?.values[institution];
   const k = page2?.lineAt.get(address);
   if (!row2 || k === void 0) return null;
   return published(row2, k) ?? 0;
 }
 function filedSomething(period, institution, address) {
-  const page2 = pages.get(pageKeyOf(address));
+  const page2 = pages.get(fileKeyOf(address));
   const row2 = page2?.file.periods.find((p2) => p2.period === period)?.values[institution];
   const k = page2?.lineAt.get(address);
   return !!row2 && k !== void 0 && published(row2, k) !== null;
@@ -4923,19 +5288,23 @@ function filedCell(ref) {
   const key = pageKeyOf(address);
   const known = filingPages().find((x) => x.key === key);
   if (!known) throw new Error(`${address} isn't on a page of OSFI's filings held here.`);
-  const page2 = pages.get(key);
-  if (!page2) throw new Error(NOT_LOADED);
+  const fileKey = fileKeyOf(address);
+  if (splitPages.has(key) && !known.columns.some((c) => c.column === columnOf(address))) throw new Error(`${address} isn't a line of ${pageName(known)}.`);
+  const whole = splitPages.has(key) ? columnFileKey(key, TOTAL_COLUMN) : fileKey;
+  const page2 = pages.get(fileKey);
+  if (!page2 || !pages.has(whole)) throw new Error(NOT_LOADED);
   const file = page2.file;
-  const p2 = filingPeriod(period, key);
-  if (!p2) {
-    const on = filingPeriods(key);
+  const filed = filingPeriod(period, whole);
+  if (!filed) {
+    const on = filingPeriods(whole);
     throw new Error(key === SUMMARY_PAGE || on.length > 3 ? `OSFI's filings here run ${on.at(-1)} to ${on[0]}; ${period} isn't one of them.` : `${pageName(known)} is filed at year-end only: ${on.slice().reverse().join(", ")}. ${period} isn't one of them.`);
   }
   const line2 = filingLine(address, period);
   if (!line2) throw new Error(`${address} isn't a line of ${pageName(known)}.`);
-  const row2 = p2.values[institution];
-  if (!row2) throw new Error(`OSFI has no ${pageName(known)} from institution ${institution} for ${periodLabel(period)}.`);
-  const raw = published(row2, page2.lineAt.get(address));
+  if (!filed.values[institution]) throw new Error(`OSFI has no ${pageName(known)} from institution ${institution} for ${periodLabel(period)}.`);
+  const p2 = filingPeriod(period, fileKey) ?? filed;
+  const row2 = filingPeriod(period, fileKey)?.values[institution];
+  const raw = row2 ? published(row2, page2.lineAt.get(address)) : null;
   return {
     value: raw ?? 0,
     source: {
@@ -4951,7 +5320,7 @@ function filedCell(ref) {
       address,
       label: line2.en,
       label_fr: line2.fr,
-      units: isRatioLine(address) ? "%" : key === SUMMARY_PAGE || file.return === "PC1" ? "$000" : "as filed",
+      units: isRatioLine(address) ? "%" : key === SUMMARY_PAGE || file.return === "PC1" || splitPages.has(key) ? "$000" : "as filed",
       sha256: p2.sha256,
       blank: raw == null,
       attribution: file.licence.attribution
@@ -5325,8 +5694,9 @@ var yieldCurve = {
 };
 
 // src/lib/tools/data/insurerReturn.ts
-var lineLabel = (l) => pageKeyOf(l.address) === SUMMARY_PAGE ? `${l.line} \xB7 ${l.en}` : `${l.line}.${l.column} \xB7 ${l.en}`;
-var pageLabel = (p2) => `${pageName(p2)} \xB7 ${p2.first.en.replace(new RegExp(`^${p2.return}:\\s*`), "")}`;
+var lineLabel = (l) => l.class ? `${l.line} \xB7 ${l.class.en}` : pageKeyOf(l.address) === SUMMARY_PAGE ? `${l.line} \xB7 ${l.en}` : `${l.line}.${l.column} \xB7 ${l.en}`;
+var unprefixed = (label) => label.replace(/^PC\d:\s*/, "");
+var pageLabel = (p2) => `${pageName(p2)} \xB7 ${p2.title ? `${p2.title}${p2.total_equals ? `: ${unprefixed(p2.total_equals.en)}` : ""}` : unprefixed(p2.first.en)}`;
 var insurer = {
   kind: "choice",
   key: "insurer",
@@ -5358,7 +5728,7 @@ var page = {
   kind: "choice",
   key: "page",
   label: "Page",
-  description: "The page of the return, by P and its four digits: P1000 is PC4 page 10.00 (the MCT's summary), P2010 is PC1 page 20.10 (assets), P2011 its liabilities and equity, P2022 its income statement. Each option's label quotes the page's first line as OSFI labels it.",
+  description: "The page of the return, by P and its four digits: P1000 is PC4 page 10.00 (the MCT's summary), P2010 is PC1 page 20.10 (assets), P2011 its liabilities and equity, P2022 its income statement. PC2's provincial pages have a class of insurance on each line and a province on each column: P9330 is page 93.30 (premiums written), P6740 is page 67.40 (insurance revenue) and P6750 is page 67.50. Each option's label gives the page's title in OSFI's filing instructions, or quotes its first line as OSFI labels it.",
   get options() {
     return filingPages().map((p2) => ({ value: p2.key, label: pageLabel(p2) }));
   },
@@ -5368,45 +5738,69 @@ var line = {
   kind: "choice",
   key: "line",
   label: "Line",
-  description: "The line, by its address: P, the page's four digits, the line and the column (P100014001 is PC4 page 10.00 line 140, the ratio; P20108901 is PC1 page 20.10 line 89 column 01, total assets). Leave it out on a page other than 10.00 to read the page's first line; the result's table lists every line the insurer filed, with its address.",
+  description: "The line, by its address: P, the page's four digits, the line and the column (P100014001 is PC4 page 10.00 line 140, the ratio; P20108901 is PC1 page 20.10 line 89 column 01, total assets; P93301406 is PC2 page 93.30 line 14, private passenger automobile, column 06, Ontario). Leave it out on a page other than 10.00 to read the page's first line; the result's table lists every line the insurer filed, with its address.",
   within: "page",
   open: true,
   get options() {
-    return filingPages().flatMap((p2) => filingLines(p2.key).map((l) => ({ value: l.address, label: lineLabel(l), group: p2.key })));
+    return filingPages().flatMap((p2) => filingLines(p2.columns ? columnFileKey(p2.key, TOTAL_COLUMN) : p2.key).map((l) => ({ value: l.address, label: lineLabel(l), group: p2.key })));
   },
   default: MCT_LINES.ratio
+};
+var province = {
+  kind: "choice",
+  key: "province",
+  label: "Province",
+  description: "On a provincial page of PC2 (P9330, P6740, P6750), the column to read, by its two digits: 01 Newfoundland and Labrador to 10 British Columbia in OSFI's order, 11 Yukon, 12 Northwest Territories, 14 Nunavut, 18 Out of Canada and 19 Total. Left at 19, a line whose address names a column reads that column. Other pages have no province.",
+  within: "page",
+  showWhen: { field: "page", in: [...SPLIT_PAGES] },
+  get options() {
+    return filingPages().flatMap((p2) => (p2.columns ?? []).map((c) => ({ value: c.column, label: c.en, group: p2.key })));
+  },
+  default: TOTAL_COLUMN
 };
 function placeAsked(input) {
   const key = String(input.page);
   const known = filingPages().find((p2) => p2.key === key);
   if (!known) throw new ToolInputError("page", `"${key}" isn't a page held here.`);
-  if (!filingPageFile(key)) throw new ToolInputError("page", NOT_LOADED);
+  const whole = known.columns ? columnFileKey(key, TOTAL_COLUMN) : key;
+  if (!filingPageFile(whole)) throw new ToolInputError("page", NOT_LOADED);
   let address = String(input.line);
   if (pageKeyOf(address) !== key) {
     if (address !== line.default) {
       const other = filingPages().find((p2) => p2.key === pageKeyOf(address));
       throw new ToolInputError("line", `${address} is ${other ? `a line of ${pageName(other)}` : "on a page that isn't held here"}. Choose a line of ${pageName(known)}.`);
     }
-    address = filingLines(key)[0].address;
+    address = filingLines(whole)[0].address;
   }
-  if (!filingLine(address)) throw new ToolInputError("line", `${address} isn't a line of ${pageName(known)}.`);
-  return { key, known, address };
+  if (!known.columns) {
+    if (!filingLine(address)) throw new ToolInputError("line", `${address} isn't a line of ${pageName(known)}.`);
+    return { key, known, address, file: key, whole };
+  }
+  const name = (column2) => known.columns.find((c) => c.column === column2)?.en;
+  if (!name(columnOf(address)) || !filingLine(inColumn(address, TOTAL_COLUMN))) throw new ToolInputError("line", `${address} isn't a line of ${pageName(known)}.`);
+  const column = columnAsked(columnOf(address), String(input.province ?? ""));
+  if (!column) throw new ToolInputError("province", `${address} is in the ${name(columnOf(address))} column, and the province asked for is ${name(String(input.province))}. Give one of them.`);
+  address = inColumn(address, column);
+  const file = columnFileKey(key, column);
+  if (!filingPageFile(file)) throw new ToolInputError("page", NOT_LOADED);
+  if (!filingLine(address)) throw new ToolInputError("province", `No insurer has filed line ${filingLine(inColumn(address, TOTAL_COLUMN)).line} of ${pageName(known)} in the ${name(column)} column in the quarters on file.`);
+  return { key, known, address, file, whole };
 }
 function quarterAsked(period, key, known) {
   if (filingPeriod(period, key)) return;
   const on = filingPeriods(key).slice().reverse().map(periodLabel);
   throw new ToolInputError("quarter", on.length <= 4 ? `${pageName(known)} is filed at year-end only. It is on file for ${on.join(", ")}.` : `${pageName(known)} is on file from ${on[0]} to ${on[on.length - 1]}.`);
 }
-var cellUnit = (address, ret) => isRatioLine(address) ? "%" : pageKeyOf(address) === SUMMARY_PAGE || ret === "PC1" ? "$000" : "";
+var cellUnit = (address, ret) => isRatioLine(address) ? "%" : pageKeyOf(address) === SUMMARY_PAGE || ret === "PC1" || splitPage(pageKeyOf(address)) ? "$000" : "";
 var insurerReturn = {
   id: "data.insurer_return",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Insurer Return",
   area: "data",
   answers: "What did this insurer file with OSFI?",
-  aka: ["OSFI", "PC4", "PC1", "balance sheet", "income statement", "financial statements", "regulatory return", "filed MCT", "BAAT", "Minimum Capital Test", "insurer filing", "capital available"],
-  fields: [insurer, quarter, page, line],
-  notation: () => "OSFI PC1 and PC4: the line as filed",
+  aka: ["OSFI", "PC4", "PC1", "PC2", "premiums written", "insurance revenue", "by province", "class of insurance", "balance sheet", "income statement", "financial statements", "regulatory return", "filed MCT", "BAAT", "Minimum Capital Test", "insurer filing", "capital available"],
+  fields: [insurer, quarter, page, line, province],
+  notation: () => "OSFI PC1, PC2 and PC4: the line as filed",
   view: "table",
   resultLabel: "This return, as filed",
   compute: (input) => {
@@ -5414,12 +5808,12 @@ var insurerReturn = {
     if (!summary) throw new ToolInputError("insurer", NOT_LOADED);
     const id = String(input.insurer);
     const period = String(input.quarter);
-    const { key, known, address } = placeAsked(input);
-    const file = filingPageFile(key);
+    const { key, known, address, file: fileKey, whole } = placeAsked(input);
+    const file = filingPageFile(fileKey);
     const name = institutionName(id) ?? id;
-    quarterAsked(period, key, known);
-    if (!filingPeriod(period, key).values[id]) {
-      const filed = filingPeriods(key).filter((p2) => filingPeriod(p2, key).values[id]);
+    quarterAsked(period, whole, known);
+    if (!filingPeriod(period, whole).values[id]) {
+      const filed = filingPeriods(whole).filter((p2) => filingPeriod(p2, whole).values[id]);
       throw new ToolInputError("quarter", filed.length ? `${name} filed no ${key === SUMMARY_PAGE ? file.return : pageName(known)} for ${periodLabel(period)}. It filed for ${filed.map(periodLabel).reverse().join(", ")}.` : `${name} filed no ${key === SUMMARY_PAGE ? file.return : pageName(known)} in the quarters on file.`);
     }
     const read = (a) => filedValue(period, id, a) ?? 0;
@@ -5430,11 +5824,21 @@ var insurerReturn = {
     const l = filingLine(address, period);
     const unit = cellUnit(address, file.return);
     const blank = !filedSomething(period, id, address);
+    const grid = !!known.columns;
+    const columnName = file.column_label?.en ?? "";
+    const beside = grid && file.column !== TOTAL_COLUMN;
     const rows = file.lines.filter((x) => read(x.address) !== 0).map((x) => {
       const then = filingLine(x.address, period);
-      return { line: onSummary ? x.line : `${x.line}.${x.column}`, label: then.en, value: read(x.address), unit: cellUnit(x.address, file.return), address: x.address };
+      return {
+        line: onSummary || grid ? x.line : `${x.line}.${x.column}`,
+        label: grid ? x.class?.en ?? then.en : then.en,
+        value: read(x.address),
+        ...beside ? { total: read(inColumn(x.address, TOTAL_COLUMN)) } : {},
+        unit: cellUnit(x.address, file.return),
+        address: x.address
+      };
     });
-    const history = filingPeriods(key).slice().reverse().map((p2) => ({ period: p2, value: filingPeriod(p2, key).values[id] ? filedValue(p2, id, address) : null })).filter((p2) => p2.value !== null);
+    const history = filingPeriods(whole).slice().reverse().map((p2) => ({ period: p2, value: filingPeriod(p2, whole).values[id] ? filedValue(p2, id, address) ?? 0 : null })).filter((p2) => p2.value !== null);
     const tiles = [
       { symbol: l.line, label: l.en, value: asTile(address), unit: isRatioLine(address) ? "percent" : unit === "$000" ? "money" : "plain" },
       ...onSummary && address !== MCT_LINES.ratio ? [{ symbol: test, label: `${test} ratio`, value: asTile(MCT_LINES.ratio), unit: "percent" }] : []
@@ -5447,8 +5851,9 @@ var insurerReturn = {
       table: {
         columns: [
           { key: "line", label: "Line", kind: "text" },
-          { key: "label", label: "OSFI's label", kind: "text" },
-          { key: "value", label: "As filed", kind: "number", unit: "money", computed: true },
+          { key: "label", label: grid ? "Class" : "OSFI's label", kind: "text" },
+          { key: "value", label: grid ? columnName : "As filed", kind: "number", unit: "money", computed: true },
+          ...beside ? [{ key: "total", label: "Total", kind: "number", unit: "money", computed: true }] : [],
           { key: "unit", label: "Unit", kind: "text" },
           ...onSummary ? [] : [{ key: "address", label: "Address", kind: "text" }]
         ],
@@ -5471,6 +5876,7 @@ var insurerReturn = {
         line: l.line,
         label: l.en,
         label_fr: l.fr,
+        ...grid ? { class: l.class?.en ?? "", province: file.column ?? "", province_name: columnName } : {},
         history_periods: history.map((h) => h.period),
         history: history.map((h) => h.value),
         // The MCT's lines for the same insurer and quarter, whichever page is open, when it filed PC4 then.
@@ -5521,34 +5927,34 @@ var order = {
 };
 var insurerComparison = {
   id: "data.insurer_comparison",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Insurer Comparison",
   area: "data",
   answers: "What did every insurer file with OSFI on this line?",
-  aka: ["OSFI", "peers", "peer comparison", "every insurer", "all insurers", "industry", "ranking", "PC1", "PC4"],
-  fields: [quarter, page, line, order],
-  notation: () => "OSFI PC1 and PC4: one line, every insurer, as filed",
+  aka: ["OSFI", "peers", "peer comparison", "every insurer", "all insurers", "industry", "ranking", "PC1", "PC2", "PC4", "premiums written", "insurance revenue", "by province"],
+  fields: [quarter, page, line, province, order],
+  notation: () => "OSFI PC1, PC2 and PC4: one line, every insurer, as filed",
   view: "table",
   resultLabel: "Insurers with a figure on this line",
   compute: (input) => {
     if (!filingsInstalled()) throw new ToolInputError("quarter", NOT_LOADED);
     const period = String(input.quarter);
-    const { key, known, address } = placeAsked(input);
-    const file = filingPageFile(key);
-    quarterAsked(period, key, known);
+    const { key, known, address, file: fileKey, whole } = placeAsked(input);
+    const file = filingPageFile(fileKey);
+    quarterAsked(period, whole, known);
     const l = filingLine(address, period);
     const onSummary = key === SUMMARY_PAGE;
-    const filers = filersIn(period, key);
-    const listed = filers.map((id) => ({ id, name: institutionName(id) ?? id, value: filedValue(period, id, address) ?? 0 })).filter((x) => x.value !== 0);
+    const filers = filersIn(period, whole);
+    const listed2 = filers.map((id) => ({ id, name: institutionName(id) ?? id, value: filedValue(period, id, address) ?? 0 })).filter((x) => x.value !== 0);
     const by = String(input.order);
-    if (by !== "name") listed.sort((a, b) => (by === "high" ? b.value - a.value : a.value - b.value) || a.name.localeCompare(b.name));
+    if (by !== "name") listed2.sort((a, b) => (by === "high" ? b.value - a.value : a.value - b.value) || a.name.localeCompare(b.name));
     const unit = cellUnit(address, file.return);
-    const rows = listed.map((x) => ({ insurer: x.name, value: x.value, unit, id: x.id }));
+    const rows = listed2.map((x) => ({ insurer: x.name, value: x.value, unit, id: x.id }));
     const place = `${file.return} page ${l.page} line ${l.line}${onSummary ? "" : ` column ${l.column}`}`;
     const ranked = by === "name" ? "" : `, ${by === "high" ? "highest" : "lowest"} figure first`;
     return {
       tiles: [
-        { symbol: "n", label: "Insurers with a figure on this line", value: listed.length, unit: "plain" },
+        { symbol: "n", label: "Insurers with a figure on this line", value: listed2.length, unit: "plain" },
         { symbol: "N", label: `Insurers that filed ${file.return} page ${l.page}`, value: filers.length, unit: "plain" }
       ],
       table: {
@@ -5561,9 +5967,9 @@ var insurerComparison = {
         rows
       },
       trace: [
-        { label: `Read off: ${file.return_title}, page ${l.page}, line ${l.line} (${address})`, formula: `${periodLabel(period)}: "${l.en}", each insurer as filed`, result: listed.length, unit: "plain" }
+        { label: `Read off: ${file.return_title}, page ${l.page}, line ${l.line} (${address})`, formula: `${periodLabel(period)}: "${l.en}", each insurer as filed`, result: listed2.length, unit: "plain" }
       ],
-      warnings: filers.length > listed.length ? [`${filers.length - listed.length} of the ${filers.length} insurers that filed this page published nothing on this line. OSFI publishes only non-zero cells, so they read as zero and are left out of the table.`] : [],
+      warnings: filers.length > listed2.length ? [`${filers.length - listed2.length} of the ${filers.length} insurers that filed this page published nothing on this line. OSFI publishes only non-zero cells, so they read as zero and are left out of the table.`] : [],
       values: {
         period,
         page: key,
@@ -5572,13 +5978,13 @@ var insurerComparison = {
         label: l.en,
         label_fr: l.fr,
         order: by,
-        institutions: listed.map((x) => x.id),
-        names: listed.map((x) => x.name),
-        figures: listed.map((x) => x.value),
-        filed: listed.map((x) => filedRefOf(period, x.id, address)),
+        institutions: listed2.map((x) => x.id),
+        names: listed2.map((x) => x.name),
+        figures: listed2.map((x) => x.value),
+        filed: listed2.map((x) => filedRefOf(period, x.id, address)),
         filers: filers.length
       },
-      summary: `${listed.length} insurers filed a figure on ${place} ("${l.en}") for ${periodLabel(period)}${ranked}. Each is as filed with OSFI; ${filers.length} insurers filed the page. A parent's figures include its subsidiaries', which are listed too, so the figures don't add up to an industry total. ${file.licence.attribution}`
+      summary: `${listed2.length} insurers filed a figure on ${place} ("${l.en}") for ${periodLabel(period)}${ranked}. Each is as filed with OSFI; ${filers.length} insurers filed the page. A parent's figures include its subsidiaries', which are listed too, so the figures don't add up to an industry total. ${file.licence.attribution}`
     };
   },
   method: {
@@ -16222,9 +16628,9 @@ function verifyCheck(check) {
 var FILED_CHECKS = [
   {
     tool: "capital.mct_ratio",
-    filings: { count: 1909, from: "2023Q1", to: "2026Q2" },
+    filings: { count: 2037, from: "2023Q1", to: "2026Q3" },
     source: {
-      title: "Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings)",
+      title: "Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings)",
       url: "https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705",
       locator: "PC4 page 10.00, lines 10\u2013140"
     }
@@ -16350,6 +16756,7 @@ export {
   MAX_BATCH_RUNS,
   MCT_LINES,
   QUESTION_CHECKS,
+  SPLIT_PAGES,
   SUMMARY_PAGE,
   TOOLS,
   ToolInputError,

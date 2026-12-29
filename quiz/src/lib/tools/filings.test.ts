@@ -35,10 +35,10 @@ function handed(period: string, id: string) {
 afterEach(() => installFilings(FILE))
 
 describe("OSFI's filings, installed", () => {
-  it('holds 14 IFRS 17 quarters with their hashes', () => {
-    expect(filingPeriods()).toHaveLength(14)
+  it('holds 15 IFRS 17 quarters with their hashes', () => {
+    expect(filingPeriods()).toHaveLength(15)
     expect(filingPeriods().at(-1)).toBe('2023Q1')
-    expect(filingPeriods()[0]).toBe('2026Q2')
+    expect(filingPeriods()[0]).toBe('2026Q3')
     for (const p of FILE.periods) {
       expect(p.sha256).toMatch(/^sha256:[0-9a-f]{64}$/)
       expect(p.pc4_sha256).toMatch(/^sha256:[0-9a-f]{64}$/)
@@ -72,7 +72,7 @@ describe('Insurer Return', () => {
     expect(r.values.label).toBe('Ratio (Line 10 or line 25 as a % of line 130)')
     expect(r.summary).toContain('Intact Insurance Company')
     expect(r.summary).toContain('Contains information licensed under the Open Government Licence – Canada.')
-    expect((r.values.history as number[]).length).toBe(14)
+    expect((r.values.history as number[]).length).toBe(15)
   })
 
   it('gives an amount in $000 with the ratio beside it', () => {
@@ -152,7 +152,7 @@ describe('MCT Ratio', () => {
     expect(typed.inputHash).not.toBe(r.inputHash)
   })
 
-  it('reproduces every MCT and BAAT ratio filed, Q1 2023 to Q2 2026', () => {
+  it('reproduces every MCT and BAAT ratio filed, Q1 2023 to Q3 2026', () => {
     const claim = FILED_CHECKS.find(c => c.filings)!.filings!
     let n = 0
     const off: string[] = []
@@ -196,7 +196,7 @@ describe('MCT Ratio', () => {
 
   it('says what it was tested against', () => {
     expect(checksFor('capital.mct_ratio').map(s => s.title)).toEqual([
-      'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings)',
+      'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings)',
       'CAS Exam 6C, Spring 2017, question 24',
     ])
   })

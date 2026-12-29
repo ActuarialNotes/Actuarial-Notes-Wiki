@@ -583,7 +583,7 @@ describe('the calculators — list_tools, describe_tool, run_tool', () => {
     expect(loads).toBe(1)
     expect(ratio.values.filed_answer).toMatchObject({ agrees: true, name: 'Intact Insurance Company', period: '2026Q2' })
     expect(ratio.judgments.find((j: { field: string }) => j.field === 'insurance').filed.attribution).toBe('Contains information licensed under the Open Government Licence – Canada.')
-    expect(ratio.tested_against[0]).toBe('Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings), PC4 page 10.00, lines 10–140')
+    expect(ratio.tested_against[0]).toBe('Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings), PC4 page 10.00, lines 10–140')
   })
 
   it('loads another page of a return when a run names it, once', async () => {

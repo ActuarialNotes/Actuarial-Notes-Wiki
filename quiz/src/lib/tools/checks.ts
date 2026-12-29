@@ -920,9 +920,9 @@ export function verifyCheck(check: ToolCheck): CheckMismatch[] {
 export const FILED_CHECKS: { tool: string; source: SourceRef; filings?: { count: number; from: string; to: string } }[] = [
   {
     tool: 'capital.mct_ratio',
-    filings: { count: 1909, from: '2023Q1', to: '2026Q2' },
+    filings: { count: 2037, from: '2023Q1', to: '2026Q3' },
     source: {
-      title: 'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings)',
+      title: 'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings)',
       url: 'https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705',
       locator: 'PC4 page 10.00, lines 10–140',
     },

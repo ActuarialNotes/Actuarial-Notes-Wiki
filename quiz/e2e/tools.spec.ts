@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './test'
 import { signIn } from './fixtures/signedIn'
+import filings from '../src/lib/tools/data/filings/osfi-pc4-summary.json' with { type: 'json' }
 
 // Actuarial Tools (docs/actuarial-tools.md): calculators that each do one
 // thing. The smoke checks the way in from Apply, the catalogue lists the
@@ -454,14 +455,17 @@ test.describe('tools', () => {
     await card.locator('[data-field="insurer"]').getByRole('button').click()
     await page.getByRole('searchbox').fill('intact insurance')
     await page.getByRole('radio', { name: 'Intact Insurance Company', exact: true }).click()
-    await expect(card.getByTestId('tool-tile').first()).toHaveText('191.75%')
+    // The page opens on the newest quarter on file: the ratio is read from the file, never typed here.
+    const newest = filings.periods[filings.periods.length - 1]
+    const ratio = `${(newest.values as Record<string, Record<string, number>>)['27906'][String(filings.lines.findIndex(l => l.address === 'P100014001'))]}%`
+    await expect(card.getByTestId('tool-tile').first()).toHaveText(ratio)
 
     // Its lines go on to MCT Ratio, added below on the same page.
     await expect(card.getByTestId('tool-gives-to')).toContainText('MCT Ratio')
     await card.getByRole('button', { name: 'Use in MCT Ratio' }).click()
     await expect(page).toHaveURL(/\/data-sources\/insurer-return$/)
     await page.getByTestId('workflow-filled-done').click()
-    await expect(stepRow(page, 'MCT Ratio').getByTestId('workflow-step-value')).toContainText('191.75%')
+    await expect(stepRow(page, 'MCT Ratio').getByTestId('workflow-step-value')).toContainText(ratio)
     await expect(page.getByTestId('workflow-step-panel').getByTestId('step-from').first()).toContainText('Insurer Return')
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
@@ -499,6 +503,36 @@ test.describe('tools', () => {
     // Who publishes the filings, and under which licence, is in the More sheet.
     await card.getByRole('button', { name: 'More', exact: true }).click()
     await expect(page.getByTestId('dataset-sources')).toContainText('Open Government Licence')
+  })
+
+  test('reads a class of insurance in a province from a provincial page of PC2', async ({ page }) => {
+    await page.goto('/data-sources/insurer-return')
+    const card = page.getByTestId('tool-card')
+    // A page that has no provinces draws no Province row.
+    await expect(card.locator('[data-field="insurer"]')).toBeVisible()
+    await expect(card.locator('[data-field="province"]')).toHaveCount(0)
+    await card.locator('[data-field="page"]').getByRole('button').click()
+    await page.getByRole('radio', { name: 'PC2 page 93.30 · Provincial and territorial exhibit of premiums written' }).click()
+    // The page opens on its Total column, and its classes are listed once.
+    await expect(card.locator('[data-field="province"]')).toContainText('Total')
+    await card.locator('[data-field="line"]').getByRole('button').click()
+    await expect(page.getByRole('radio', { name: '14 · Automobile: Subtotal - Private Passenger' })).toHaveCount(1)
+    // A run link names an insurer that writes the class: its private passenger automobile, every province.
+    const input = { insurer: '27906', quarter: '2026Q3', page: 'P9330', line: 'P93301419' }
+    await page.goto(`/data-sources/insurer-return#input=${Buffer.from(JSON.stringify(input)).toString('base64url')}`)
+    await page.reload()
+    await expect(card.locator('[data-field="province"]')).toContainText('Total')
+    await expect(card.getByTestId('tool-tile').first()).not.toHaveText('0')
+    const total = await card.getByTestId('tool-tile').first().textContent()
+    await card.locator('[data-field="province"]').getByRole('button').click()
+    await page.getByRole('radio', { name: 'Ontario', exact: true }).click()
+    await expect(card.locator('[data-field="province"]')).toContainText('Ontario')
+    await expect(card.getByTestId('tool-tile').first()).not.toHaveText(total ?? '')
+    // The table is the insurer's page for the province, with the total for every province beside it.
+    await card.getByTestId('step-see-table').click()
+    await expect(page.getByRole('dialog').getByRole('columnheader', { name: 'Ontario' })).toBeVisible()
+    await expect(page.getByRole('dialog').getByRole('columnheader', { name: 'Total' })).toBeVisible()
+    await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
   // The Ledger's second pass (docs/tool-template-v3.md §7.1).

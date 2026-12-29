@@ -304,7 +304,8 @@ Every reader-facing string here is a draft for the `app-copy` pass.
 ## 8. As built (2026-11-09)
 
 Design C, step 1, with all fourteen IFRS 17 quarters (Q1 2023 – Q2 2026; D-OT2 answered "as many
-as is reasonable in one go"). Q3 2026 is left out because insurers are still filing it.
+as is reasonable in one go"). Q3 2026 was left out because insurers were still filing it, and was
+added on 2026-12-28 (§9).
 
 **The data.** `scripts/osfi_extract.py export-summary --to 2026Q2` reads PC4 page 10.00 for every
 quarter (from the page cache or the API) into `quiz/src/lib/tools/data/filings/osfi-pc4-summary.json`:
@@ -399,6 +400,14 @@ changing the page puts the line back to its default, which on any page but 10.00
 page's first line. The field is `open`, so the schema names no enum and a line of a page not yet
 loaded reaches the tool, which checks it.
 
+**Q3 2026 (2026-12-28).** Both exports were rerun with `--to 2026Q3`: 15 quarters, 440,406 cells
+on the 16 pages, and 2,037 filed MCT and BAAT ratios, each of which recomputes. The rerun read
+every earlier quarter of PC1 and PC4 again. The portal's `last_modified` had moved to 2026-11-23,
+and no earlier quarter's content hash changed, so nothing was restated. Two addresses were filed
+for the first time, each by one insurer: PC1 page 20.10 line 41 column 04 and page 20.42 line 6
+column 01. A page's values are keyed by a line's place, so those two files' earlier quarters moved
+in the diff without a figure changing.
+
 **The tools.** *Insurer Return* (1.1.0) gains **Page**. On a page other than 10.00 it gives the one
 line, the page as filed with each line's address, and the line's history, and still hands the
 same insurer's capital lines for that quarter to MCT Ratio. *Insurer Comparison* (`data.insurer_comparison`) is new: one line, every insurer
@@ -410,6 +419,60 @@ include its subsidiaries', which are listed too (the dataset's own note).
 the tools know, so the summary page and PC1 read in $000 and the other PC4 pages carry no unit: a
 cell there is printed as filed, with OSFI's label.
 
-**Next.** PC2 (about 179,000 rows a quarter: its pages 67.40 and 93.30 first, read by address so a
-quarter isn't paged whole), PC3, Capital Factors, Market Share and Peer Position on the comparison's
-output, the weekly refresh job, and `find_insurer`.
+**Next.** PC2's provincial pages are §10. After them: the rest of PC2, PC3, Capital Factors, Market
+Share and Peer Position on the comparison's output, the weekly refresh job, and `find_insurer`.
+
+## 10. PC2's provincial pages: a class of insurance in a province (2026-12-29)
+
+Three pages of PC2, the supervisory quarterly return, are in Insurer Return and Insurer Comparison.
+Each has a class of insurance on every line and a province or territory on every column.
+
+| Page | What it is, in OSFI's words | Quarters on the portal |
+|---|---|---|
+| 93.30 | Provincial and territorial exhibit of premiums written | Q2 2024 to Q3 2026 (10) |
+| 67.40 | Provincial and territorial exhibits of insurance revenue | Q1 2023 to Q3 2026 (15) |
+| 67.50 | Provincial and territorial exhibits; its total is PC1's insurance service expenses | Q1 2023 to Q3 2026 (15) |
+
+**The titles** are transcribed from OSFI's *Property and casualty insurance return (2026) – Section
+IV – Detailed Instructions* (read 2026-12-28; `GRID_TITLES_SOURCE` in the script and
+`titles_source` in the list). The instructions give 67.40 and 93.30 a title each. Page 67.50 has
+only the heading it shares with 67.40 to 67.70, so the export finds what it is in the figures: its
+Total line equals PC1 page 20.22 line 110, "Insurance service expenses, Current Period", for 124 of
+the 125 insurers that filed both in Q3 2026. The list records that count (`total_equals`), and the
+page's name in the tools says it. A match is kept only when at least 95% of insurers agree
+(`matching_line`). **None of the three is claims alone**, and no tool calls one that. Each page's
+figures rise through a year and fall back at the first quarter. OSFI's sentence saying they are
+year to date wasn't found, so the tools don't say so.
+
+**Read by address.** A quarter of PC2 is about 179,000 rows; a page is about 22,000.
+`extract --period <quarter> --pages 67.40,67.50,93.30` asks the portal for a page's cells by their
+addresses: every line and column the page's numbering allows (`grid_addresses`), posted as one
+filter. The manifest records each page under `returns.PC2.by_page`: its rows, its content hash and
+when it was read. A whole read of PC2 records the same hashes (`grid_slices`), and for Q3 2026,
+the one quarter read both ways, the three pages agree. A second read whose hash differs is
+reported and not written, as OSFI can restate a quarter.
+
+**One file a column.** A page whole would be up to 3.8 MB. `export-pages` writes each column as its
+own file, `osfi-pc-P933006.json` for 93.30's Ontario: 45 files for the three pages, the largest
+of them 0.43 MB, 1,283,159 cells with the PC1 and PC4 pages. A run loads the column it reads and the
+page's Total column (19), which lists the page's lines and says who filed it
+(`filingPagesNeeded`). The list (`osfi-pc-pages.json`) names each page's columns, Total first.
+OSFI's label on a cell is the class, then the column's name; the export splits them by the ending
+a column's labels share (`split_labels`), so a class is listed once and a province is named in
+OSFI's own words. `test_osfi_extract.py` holds each file's `page_sha256` to the manifest's, and
+each column's own hash to its cells.
+
+**The tools.** *Insurer Return* (1.2.0) and *Insurer Comparison* (1.1.0) gain **Province**, drawn
+only on these pages and opening on Total. A line's address may also name the column itself
+(`P93301406` is line 14 in Ontario), and an address in one province with another province asked
+for is refused. Insurer Return's table is the insurer's page for the province, with each class's
+Total beside it. An insurer that filed the page and nothing in a province reads as zero there, as
+on any page. A figure is in $000.
+
+**Checked.** For every insurer in Q3 2026, the province columns of each page's Total line add up
+to its Total column (`filingPages.test.ts`), which holds the split and the labels to the filing
+itself.
+
+**Not done.** The row is still labelled Line, where a provincial page's is a class. Market Share
+(a class in a province, each insurer's share) is the tool these pages were read for, and isn't
+built: it needs a decision on subsidiaries, whose figures a parent's include.

@@ -42,6 +42,8 @@ export interface FilingLine {
   column: string
   en: string
   fr: string
+  /** On a provincial page, the class of insurance on the line: OSFI's label without the column's name on its end. */
+  class?: { en: string; fr: string }
   /** What OSFI called the line before it reworded it: each wording, with the last quarter that carried it. */
   earlier?: { until: string; en: string; fr: string }[]
 }
@@ -53,6 +55,8 @@ export interface FilingPeriod {
   /** The sha256 of the whole return that quarter: the manifest's, in `.osfi/pc/<period>/`. The summary names it `pc4_sha256`. */
   pc4_sha256?: string
   return_sha256?: string
+  /** A provincial page of PC2 is read by address, so its quarter carries the page's own hash: the manifest's `by_page`. */
+  page_sha256?: string
   /** The sha256 of this quarter's slice, as `osfi_extract.summary_hash` (or `page_hash`) computes it. */
   sha256: string
   /**
@@ -65,8 +69,12 @@ export interface FilingPeriod {
 
 export interface FilingsFile {
   id: string
-  /** The page's key, `P` and its four digits. The summary file has none: it is `SUMMARY_PAGE`. */
+  /** The file's key: a page's, `P` and its four digits, or a provincial page's with its column after (`P933006`). The summary file has none: it is `SUMMARY_PAGE`. */
   key?: string
+  /** One column of a provincial page: the page, the column and OSFI's name for it. */
+  page_key?: string
+  column?: string
+  column_label?: { en: string; fr: string }
   title: string
   publisher: string
   return: string
@@ -114,9 +122,40 @@ export interface FilingPage {
   lines: number
   /** The quarters it was filed for: a year-end page has the fourth quarters only. */
   periods: string[]
-  /** OSFI's label for its first line, which is all that names a page. */
+  /** OSFI's label for its first line, which is all that names a page whose title isn't transcribed. */
   first: { en: string; fr: string }
+  /** The page's title in OSFI's filing instructions, where it has been transcribed (`titles_source` in the list). */
+  title?: string
+  /**
+   * A provincial page: a class of insurance on each line and a province on each
+   * column, Total first. It is one file a column (`columnFileKey`), so a reader
+   * of one province loads that province.
+   */
+  columns?: { column: string; en: string; fr: string }[]
+  /** The PC1 line the page's total equals for nearly every insurer, which the export found in the figures. */
+  total_equals?: { address: string; en: string; fr: string; insurers: number; of: number; period: string; line: string }
 }
+
+/** The Total column of a provincial page. */
+export const TOTAL_COLUMN = '19'
+
+const listed = pagesIndex.pages as FilingPage[]
+const splitPages = new Map(listed.filter(p => p.columns).map(p => [p.key, p]))
+
+/** The pages held one file a column, by key. */
+export const SPLIT_PAGES: readonly string[] = [...splitPages.keys()]
+
+/** A provincial page, by its key, or undefined for a page that is one file. */
+export const splitPage = (key: string): FilingPage | undefined => splitPages.get(key)
+
+/** The file one column of a provincial page is in: `P9330` and `06` → `P933006`. */
+export const columnFileKey = (key: string, column: string) => key + column
+
+/** The column an address is in: its last two digits. */
+export const columnOf = (address: string) => address.slice(-2)
+
+/** The same line in another column. */
+export const inColumn = (address: string, column: string) => address.slice(0, -2) + column
 
 let installed: FilingsFile | null = null
 const pages = new Map<string, { file: FilingsFile; lineAt: Map<string, number> }>()
@@ -142,12 +181,26 @@ export function filingsInstalled(): FilingsFile | null {
 /** The page an address is on: `P20100101` is on `P2010`. */
 export const pageKeyOf = (address: string) => address.slice(0, 5)
 
+/** The file an address is in: its page's, or on a provincial page its column's. */
+export const fileKeyOf = (address: string) => (splitPages.has(pageKeyOf(address)) ? columnFileKey(pageKeyOf(address), columnOf(address)) : pageKeyOf(address))
+
+/**
+ * The column a run reads on a provincial page. The province chosen names it;
+ * left at Total, the line's own column stands, so an address that names a
+ * province reads that province. A line in one province and a different
+ * province chosen is a contradiction, answered with null.
+ */
+export function columnAsked(lineColumn: string, province: string): string | null {
+  if (!province || province === TOTAL_COLUMN) return lineColumn
+  return lineColumn === TOTAL_COLUMN || lineColumn === province ? province : null
+}
+
 /** Every page there is a file for, the summary first, whether or not it is loaded. */
 export function filingPages(): FilingPage[] {
   const summary: FilingPage[] = installed
     ? [{ key: SUMMARY_PAGE, return: installed.return, page: installed.page, lines: installed.lines.length, periods: installed.periods.map(p => p.period), first: installed.lines[0] }]
     : []
-  return [...summary, ...(pagesIndex.pages as FilingPage[])]
+  return [...summary, ...listed]
 }
 
 /** A page's file, once it is loaded. */
@@ -161,14 +214,30 @@ export const pageName = (p: Pick<FilingPage, 'return' | 'page'>) => `${p.return}
  * every filed cell it is given. Whoever runs the engine loads these first.
  */
 export function filingPagesNeeded(input: unknown): string[] {
-  const known = new Set((pagesIndex.pages as FilingPage[]).map(p => p.key))
+  const known = new Set(listed.map(p => p.key))
   const need = new Set<string>()
+  // A provincial page is read a column at a time, with its Total column beside it: the Total file lists the page's lines and who filed it.
+  const column = (key: string, col: string) => {
+    need.add(columnFileKey(key, TOTAL_COLUMN))
+    if (splitPages.get(key)!.columns!.some(c => c.column === col)) need.add(columnFileKey(key, col))
+  }
   if (input && typeof input === 'object' && !Array.isArray(input)) {
-    for (const [key, v] of Object.entries(input as Record<string, unknown>)) {
-      if ((key === 'page' || key === 'line') && typeof v === 'string' && known.has(pageKeyOf(v.trim()))) need.add(pageKeyOf(v.trim()))
-      const ref = filedRef(v)
-      const address = ref?.split(':')[3]
-      if (address && known.has(pageKeyOf(address))) need.add(pageKeyOf(address))
+    const given = input as Record<string, unknown>
+    const text = (k: string) => (typeof given[k] === 'string' ? (given[k] as string).trim() : '')
+    const page = text('page')
+    const line = text('line')
+    const lineKey = known.has(pageKeyOf(line)) && line.length > 5 ? pageKeyOf(line) : ''
+    if (splitPages.has(page)) column(page, columnAsked(lineKey === page ? columnOf(line) : TOTAL_COLUMN, text('province')) ?? text('province'))
+    else if (known.has(page)) need.add(page)
+    if (lineKey && lineKey !== page) {
+      if (splitPages.has(lineKey)) column(lineKey, columnOf(line))
+      else need.add(lineKey)
+    }
+    for (const v of Object.values(given)) {
+      const address = filedRef(v)?.split(':')[3]
+      if (!address || !known.has(pageKeyOf(address))) continue
+      if (splitPages.has(pageKeyOf(address))) column(pageKeyOf(address), columnOf(address))
+      else need.add(pageKeyOf(address))
     }
   }
   return [...need].filter(k => !pages.has(k)).sort()
@@ -197,7 +266,7 @@ export function filingPeriod(period: string, key: string = SUMMARY_PAGE): Filing
  * wording; name the quarter to read the label that quarter's filing came with.
  */
 export function filingLine(address: string, period?: string): FilingLine | undefined {
-  const page = pages.get(pageKeyOf(address))
+  const page = pages.get(fileKeyOf(address))
   const k = page?.lineAt.get(address)
   if (!page || k === undefined) return undefined
   const line = page.file.lines[k]
@@ -233,7 +302,7 @@ function published(row: FilingPeriod['values'][string], k: number): number | nul
 
 /** One filed value: null when the insurer didn't file that page that quarter, 0 for a line it filed nothing on. */
 export function filedValue(period: string, institution: string, address: string): number | null {
-  const page = pages.get(pageKeyOf(address))
+  const page = pages.get(fileKeyOf(address))
   const row = page?.file.periods.find(p => p.period === period)?.values[institution]
   const k = page?.lineAt.get(address)
   if (!row || k === undefined) return null
@@ -242,7 +311,7 @@ export function filedValue(period: string, institution: string, address: string)
 
 /** Whether an insurer published a figure in a cell, rather than leaving it to read as zero. */
 export function filedSomething(period: string, institution: string, address: string): boolean {
-  const page = pages.get(pageKeyOf(address))
+  const page = pages.get(fileKeyOf(address))
   const row = page?.file.periods.find(p => p.period === period)?.values[institution]
   const k = page?.lineAt.get(address)
   return !!row && k !== undefined && published(row, k) !== null
@@ -299,21 +368,26 @@ export function filedCell(ref: string): FiledCell {
   const key = pageKeyOf(address)
   const known = filingPages().find(x => x.key === key)
   if (!known) throw new Error(`${address} isn't on a page of OSFI's filings held here.`)
-  const page = pages.get(key)
-  if (!page) throw new Error(NOT_LOADED)
+  const fileKey = fileKeyOf(address)
+  if (splitPages.has(key) && !known.columns!.some(c => c.column === columnOf(address))) throw new Error(`${address} isn't a line of ${pageName(known)}.`)
+  // Who filed a provincial page, and when, is read off its Total column: a province's file holds only who wrote there.
+  const whole = splitPages.has(key) ? columnFileKey(key, TOTAL_COLUMN) : fileKey
+  const page = pages.get(fileKey)
+  if (!page || !pages.has(whole)) throw new Error(NOT_LOADED)
   const file = page.file
-  const p = filingPeriod(period, key)
-  if (!p) {
-    const on = filingPeriods(key)
+  const filed = filingPeriod(period, whole)
+  if (!filed) {
+    const on = filingPeriods(whole)
     throw new Error(key === SUMMARY_PAGE || on.length > 3
       ? `OSFI's filings here run ${on.at(-1)} to ${on[0]}; ${period} isn't one of them.`
       : `${pageName(known)} is filed at year-end only: ${on.slice().reverse().join(', ')}. ${period} isn't one of them.`)
   }
   const line = filingLine(address, period)
   if (!line) throw new Error(`${address} isn't a line of ${pageName(known)}.`)
-  const row = p.values[institution]
-  if (!row) throw new Error(`OSFI has no ${pageName(known)} from institution ${institution} for ${periodLabel(period)}.`)
-  const raw = published(row, page.lineAt.get(address)!)
+  if (!filed.values[institution]) throw new Error(`OSFI has no ${pageName(known)} from institution ${institution} for ${periodLabel(period)}.`)
+  const p = filingPeriod(period, fileKey) ?? filed
+  const row = filingPeriod(period, fileKey)?.values[institution]
+  const raw = row ? published(row, page.lineAt.get(address)!) : null
   return {
     value: raw ?? 0,
     source: {
@@ -329,7 +403,7 @@ export function filedCell(ref: string): FiledCell {
       address,
       label: line.en,
       label_fr: line.fr,
-      units: isRatioLine(address) ? '%' : key === SUMMARY_PAGE || file.return === 'PC1' ? '$000' : 'as filed',
+      units: isRatioLine(address) ? '%' : key === SUMMARY_PAGE || file.return === 'PC1' || splitPages.has(key) ? '$000' : 'as filed',
       sha256: p.sha256,
       blank: raw == null,
       attribution: file.licence.attribution,

@@ -12,7 +12,7 @@ import {
   isRatioLine,
   periodLabel,
 } from '../filings'
-import { cellUnit, line, page, placeAsked, quarter, quarterAsked } from './insurerReturn'
+import { cellUnit, line, page, placeAsked, province, quarter, quarterAsked } from './insurerReturn'
 
 /**
  * Insurer Comparison: what every insurer filed with OSFI on one line, for one
@@ -40,24 +40,24 @@ const order: ChoiceField = {
 
 export const insurerComparison: ToolSpec = {
   id: 'data.insurer_comparison',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Insurer Comparison',
   area: 'data',
   answers: 'What did every insurer file with OSFI on this line?',
-  aka: ['OSFI', 'peers', 'peer comparison', 'every insurer', 'all insurers', 'industry', 'ranking', 'PC1', 'PC4'],
-  fields: [quarter, page, line, order],
-  notation: () => 'OSFI PC1 and PC4: one line, every insurer, as filed',
+  aka: ['OSFI', 'peers', 'peer comparison', 'every insurer', 'all insurers', 'industry', 'ranking', 'PC1', 'PC2', 'PC4', 'premiums written', 'insurance revenue', 'by province'],
+  fields: [quarter, page, line, province, order],
+  notation: () => 'OSFI PC1, PC2 and PC4: one line, every insurer, as filed',
   view: 'table',
   resultLabel: 'Insurers with a figure on this line',
   compute: input => {
     if (!filingsInstalled()) throw new ToolInputError('quarter', NOT_LOADED)
     const period = String(input.quarter)
-    const { key, known, address } = placeAsked(input)
-    const file = filingPageFile(key)!
-    quarterAsked(period, key, known)
+    const { key, known, address, file: fileKey, whole } = placeAsked(input)
+    const file = filingPageFile(fileKey)!
+    quarterAsked(period, whole, known)
     const l = filingLine(address, period)!
     const onSummary = key === SUMMARY_PAGE
-    const filers = filersIn(period, key)
+    const filers = filersIn(period, whole)
     // Only what was published: an insurer that filed the page and nothing on this line reads as zero, and is counted apart.
     const listed = filers
       .map(id => ({ id, name: institutionName(id) ?? id, value: filedValue(period, id, address) ?? 0 }))

@@ -2,14 +2,20 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import saved from './fixtures/workflowsV2.json'
-import { installFilings } from './tools/filings'
+import { installFilings, type FilingsFile } from './tools/filings'
 import { evaluateWorkflow, parseWorkflow, resolverFor, runOrder, uses, type StepRun, type Workflow } from './workflow'
 
 // The old shape, read into the new one (docs/workflows-redesign.md §4.1). The
 // fixture was written by the last version that stored it (7a76168e): each
 // workflow as it was saved, and what every step of it ran on and gave.
 
-beforeAll(() => installFilings(JSON.parse(readFileSync(resolve(__dirname, 'tools/data/filings/osfi-pc4-summary.json'), 'utf8'))))
+// The fixture's runs left Insurer Return's quarter at its default, the newest on file, which was Q2 2026 then:
+// the filings are installed as they stood, so a quarter added since doesn't move what an old run read.
+const NEWEST_THEN = '2026Q2'
+beforeAll(() => {
+  const file = JSON.parse(readFileSync(resolve(__dirname, 'tools/data/filings/osfi-pc4-summary.json'), 'utf8')) as FilingsFile
+  installFilings({ ...file, periods: file.periods.filter(p => p.period <= NEWEST_THEN) })
+})
 afterAll(() => installFilings(null))
 
 interface OldRun { error: string | null; input?: Record<string, unknown>; tiles?: [string, number][] | null; inner?: Record<string, OldRun> }

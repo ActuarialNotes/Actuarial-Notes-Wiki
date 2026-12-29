@@ -1219,11 +1219,11 @@ function examGuidesPlugin(): Plugin {
 //   ai/osfi-pc4-summary.json     OSFI's filed MCT summaries, which the
 //                                connector's calculators install (the app
 //                                fetches its own hashed copy, lib/toolFilings.ts)
-//   ai/osfi-pc-P<page>.json      every other page of PC1 and PC4, loaded when
+//   ai/osfi-pc-P<page>.json      every other page of PC1 and PC4, and each column of a provincial page of PC2, loaded when
 //                                a run names it
 //
 // Emitted into the build rather than bundled: the app itself never imports any
-// of it, and the export is ~10 MB.
+// of it, and the export is ~25 MB.
 
 const vaultReader: VaultReader = {
   list: async (dir) =>
@@ -1272,7 +1272,7 @@ const FILINGS_ASSET = 'ai/osfi-pc4-summary.json'
 const readFilings = () => readFile(path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/osfi-pc4-summary.json'), 'utf-8')
 // Every other page of the returns, one asset each (`ai/osfi-pc-P2010.json`), named as filingPagePath in api/_mcp/load.js names them.
 const FILING_PAGES_DIR = path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/pages')
-const FILING_PAGES = readdirSync(FILING_PAGES_DIR).filter(name => /^osfi-pc-P\d{4}\.json$/.test(name))
+const FILING_PAGES = readdirSync(FILING_PAGES_DIR).filter(name => /^osfi-pc-P\d{4,6}\.json$/.test(name))
 
 function aiConnectorAssetsPlugin(): Plugin {
   const origin = _buildEnv.VITE_SITE_URL || PUBLIC_SITE_URL

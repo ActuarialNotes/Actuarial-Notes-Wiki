@@ -289,11 +289,19 @@ class CommittedPages(unittest.TestCase):
         if not ox.PAGES_INDEX.exists():
             self.skipTest("no page files")
         self.index = json.loads(ox.PAGES_INDEX.read_text())
-        self.pages = {p["key"]: json.loads((ox.PAGES_DIR / f"osfi-pc-{p['key']}.json").read_text()) for p in self.index["pages"]}
+        read = lambda key: json.loads((ox.PAGES_DIR / f"osfi-pc-{key}.json").read_text())
+        self.grids = [p for p in self.index["pages"] if "columns" in p]
+        self.pages = {p["key"]: read(p["key"]) for p in self.index["pages"] if "columns" not in p}
+        # A provincial page is one file a column.
+        self.columns = {ox.grid_file_key(p["key"], c["column"]): read(ox.grid_file_key(p["key"], c["column"]))
+                        for p in self.grids for c in p["columns"]}
 
     def test_the_index_lists_exactly_the_files(self):
-        self.assertEqual(sorted(f.name for f in ox.PAGES_DIR.glob("*.json")), sorted(f"osfi-pc-{k}.json" for k in self.pages))
+        self.assertEqual(sorted(f.name for f in ox.PAGES_DIR.glob("*.json")),
+                         sorted(f"osfi-pc-{k}.json" for k in [*self.pages, *self.columns]))
         for entry in self.index["pages"]:
+            if "columns" in entry:
+                continue
             page = self.pages[entry["key"]]
             self.assertEqual(entry["lines"], len(page["lines"]))
             self.assertEqual(entry["periods"], [p["period"] for p in page["periods"]])
@@ -331,6 +339,133 @@ class CommittedPages(unittest.TestCase):
             self.assertEqual(balanced, tallies["balanced"], pa["period"])
             n += balanced
         self.assertGreater(n, 1500)
+
+
+class GridPages(unittest.TestCase):
+    """PC2's provincial pages: asked for by address, split by column, named in OSFI's words."""
+
+    LABELS = {
+        "P93300306": {"en": "PC2: Property, - Personal, Ontario", "fr": "PC2:  Biens, - personnels, Ontario"},
+        "P93301406": {"en": "PC2: Automobile: Subtotal - Private Passenger, Ontario", "fr": "PC2:  Automobile : Total partiel, Ontario"},
+        "P93300319": {"en": "PC2: Property, - Personal, Total", "fr": "PC2:  Biens, - personnels, Total"},
+        # OSFI left the comma out of one label; the column's name is still its ending.
+        "P93301419": {"en": "PC2: Automobile: Subtotal - Private Passenger Total", "fr": "PC2:  Automobile : Total partiel, Total"},
+    }
+    INST = {"1": {"name": {"en": "A", "fr": "A"}, "group": {"en": "Canadian", "fr": "Canadiennes"}, "aggregate": False},
+            "9": {"name": {"en": "Total Canadian", "fr": "Total"}, "group": {"en": "Canadian", "fr": "Canadiennes"}, "aggregate": True}}
+    SRC = {"resource_last_modified": "2026-11-23", "read_at": "2026-12-28T00:00:00+00:00", "content_sha256": "sha256:page"}
+
+    def test_a_page_is_asked_for_by_every_address_its_numbering_allows(self):
+        grid = ox.grid_addresses("P9330")
+        self.assertEqual(len(grid), len(set(grid)))
+        for address in ("P93300301", "P93307919", "P933010020"):
+            self.assertIn(address, grid)
+        self.assertTrue(all(a.startswith("P9330") and ox.address_parts(a)[0] == "93.30" for a in grid))
+        self.assertEqual(ox.grid_key("67.40"), "P6740")
+        with self.assertRaises(ValueError):
+            ox.grid_key("20.10")
+
+    def test_a_label_splits_into_its_class_and_its_column(self):
+        columns, classes = ox.split_labels(self.LABELS)
+        self.assertEqual(columns, {"06": {"en": "Ontario", "fr": "Ontario"}, "19": {"en": "Total", "fr": "Total"}})
+        self.assertEqual(classes["P93301406"], {"en": "Automobile: Subtotal - Private Passenger", "fr": "Automobile : Total partiel"})
+        self.assertEqual(classes["P93301419"]["en"], classes["P93301406"]["en"])
+        self.assertEqual(classes["P93300319"]["en"], "Property, - Personal")
+
+    def test_a_shared_ending_that_starts_mid_word_keeps_whole_words(self):
+        labels = {"P93300306": {"en": "PC2: Home Warranty, Ontario", "fr": "PC2: Garantie, Ontario"},
+                  "P93300406": {"en": "PC2: Liability, Ontario", "fr": "PC2: Responsabilité, Ontario"}}
+        columns, classes = ox.split_labels(labels)
+        self.assertEqual(columns["06"]["en"], "Ontario")
+        self.assertEqual(classes["P93300306"]["en"], "Home Warranty")
+
+    def test_a_column_with_one_line_stops_the_export(self):
+        with self.assertRaises(RuntimeError):
+            ox.split_labels({"P93300306": self.LABELS["P93300306"]})
+
+    def test_a_whole_read_records_each_pages_hash_as_a_read_by_address_would(self):
+        row = lambda address, value: {"id": "1", "address": address, "value_text": value, "label_en": "l", "label_fr": "l",
+                                      "name_en": "A", "inactive": "9999-12-31"}
+        rows = [row("P93300306", "5.00"), row("P674001001", "7.00"), row("P400801005", "1.00")]
+        slices = ox.grid_slices(rows)
+        self.assertEqual(set(slices), {"93.30", "67.40"})
+        self.assertEqual(slices["93.30"], {"rows": 1, "content_sha256": ox.content_hash(rows[:1])})
+
+    def test_a_page_becomes_one_file_a_column(self):
+        values = {"1": {"P93300306": 5.0, "P93301406": 7.0, "P93300319": 5.0, "P93301419": 7.5}, "9": {"P93300319": 99.0}}
+        files, entries = ox.build_grid_pages({"2026Q3": {"P9330": (self.INST, self.LABELS, values, self.SRC)}})
+        self.assertEqual(sorted(files), ["P933006", "P933019"])
+        ontario = files["P933006"]
+        self.assertEqual((ontario["page_key"], ontario["column"], ontario["column_label"]["en"]), ("P9330", "06", "Ontario"))
+        self.assertEqual([l["address"] for l in ontario["lines"]], ["P93300306", "P93301406"])
+        self.assertEqual(ontario["lines"][1]["class"]["en"], "Automobile: Subtotal - Private Passenger")
+        period = ontario["periods"][0]
+        self.assertEqual(period["values"], {"1": {"0": 5, "1": 7}})  # the total row is left out
+        self.assertEqual(period["page_sha256"], "sha256:page")
+        self.assertEqual(period["sha256"], ox.page_hash("2026Q3", {"1": {"P93300306": 5, "P93301406": 7}}))
+        (entry,) = entries
+        self.assertEqual((entry["key"], entry["lines"], entry["periods"], entry["title"]),
+                         ("P9330", 2, ["2026Q3"], "Provincial and territorial exhibit of premiums written"))
+        self.assertEqual([c["column"] for c in entry["columns"]], ["19", "06"])  # Total first
+
+    def test_a_pages_total_is_matched_to_a_pc1_line_only_when_nearly_every_insurer_agrees(self):
+        labels = {"P202211001": {"en": "PC1: Insurance service expenses, Current Period", "fr": "fr"}}
+        total = {str(i): 100.0 + i for i in range(20)}
+        statements = {i: {"P202211001": v, "P202209901": v * 2} for i, v in total.items()}
+        statements["0"]["P202211001"] = 5.0
+        found = ox.matching_line(total, statements, labels)
+        self.assertEqual((found["address"], found["insurers"], found["of"]), ("P202211001", 19, 20))
+        statements["1"]["P202211001"] = 5.0
+        self.assertIsNone(ox.matching_line(total, statements, labels))
+
+
+class CommittedGridPages(unittest.TestCase):
+    """The committed provincial files against the manifests and their own hashes."""
+
+    def setUp(self):
+        if not ox.PAGES_INDEX.exists():
+            self.skipTest("no page files")
+        self.index = json.loads(ox.PAGES_INDEX.read_text())
+        self.grids = [p for p in self.index["pages"] if "columns" in p]
+        if not self.grids:
+            self.skipTest("no provincial pages")
+        self.files = {(p["key"], c["column"]): json.loads((ox.PAGES_DIR / f"osfi-pc-{ox.grid_file_key(p['key'], c['column'])}.json").read_text())
+                      for p in self.grids for c in p["columns"]}
+
+    def test_every_quarter_is_the_page_its_manifest_hashed(self):
+        for (key, column), f in self.files.items():
+            for p in f["periods"]:
+                recorded = json.loads((ox.OUT / "pc" / p["period"] / "manifest.json").read_text())["returns"]["PC2"]["by_page"]
+                self.assertEqual(p["page_sha256"], recorded[f["page"]]["content_sha256"], f"{key} {column} {p['period']}")
+
+    def test_the_columns_of_a_page_hold_every_row_its_manifest_counted(self):
+        """Split by column, nothing is lost: a quarter's cells and OSFI's total rows add up to the rows read."""
+        for entry in self.grids:
+            for period in entry["periods"]:
+                cells = sum(len(row) for (key, _), f in self.files.items() if key == entry["key"]
+                            for p in f["periods"] if p["period"] == period for row in p["values"].values())
+                recorded = json.loads((ox.OUT / "pc" / period / "manifest.json").read_text())["returns"]["PC2"]["by_page"][entry["page"]]
+                self.assertLessEqual(cells, recorded["rows"])
+                self.assertGreater(cells, 0.9 * recorded["rows"], f"{entry['key']} {period}")
+
+    def test_each_slice_hashes_to_what_it_records_and_every_line_is_in_its_column(self):
+        for (key, column), f in self.files.items():
+            self.assertFalse([i for i in f["institutions"].values() if i["en"].startswith("Total ")], key)
+            for line in f["lines"]:
+                self.assertEqual((line["address"][:5], line["column"]), (key, column))
+                self.assertTrue(line["en"].endswith(f["column_label"]["en"]), line["address"])
+                self.assertTrue(line["class"]["en"])
+            for p in f["periods"]:
+                rows = {inst: {f["lines"][int(k)]["address"]: v for k, v in cells.items()} for inst, cells in p["values"].items()}
+                self.assertEqual(ox.page_hash(p["period"], rows), p["sha256"], f"{key} {column} {p['period']}")
+
+    def test_the_index_names_each_page_and_its_total_column_first(self):
+        self.assertEqual(self.index["titles_source"], ox.GRID_TITLES_SOURCE)
+        for entry in self.grids:
+            total = self.files[(entry["key"], ox.GRID_TOTAL_COLUMN)]
+            self.assertEqual(entry["columns"][0]["column"], ox.GRID_TOTAL_COLUMN)
+            self.assertEqual(entry["title"], ox.GRID_PAGES[entry["key"]]["title"])
+            self.assertEqual((entry["lines"], entry["periods"]), (len(total["lines"]), [p["period"] for p in total["periods"]]))
 
 
 if __name__ == "__main__":

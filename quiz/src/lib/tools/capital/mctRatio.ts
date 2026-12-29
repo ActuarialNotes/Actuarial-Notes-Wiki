@@ -15,7 +15,7 @@ import { MCT_LINES } from '../filings'
  * connector runs the engine without the bank installed.
  *
  * Tested against every MCT and BAAT ratio filed with OSFI on PC4 page 10.00,
- * Q1 2023 – Q2 2026 (`mct.test.ts`), and CAS Exam 6C Spring 2017 Q24.
+ * Q1 2023 – Q3 2026 (`filings.test.ts`), and CAS Exam 6C Spring 2017 Q24.
  */
 
 /** MCT guideline (2024), §8.1: the correlation between insurance risk and market plus credit risk. */

@@ -455,7 +455,7 @@ Each step is a PR, and each is green before the next.
 | Phase | Work | Size |
 |---|---|---|
 | 0 | ✅ `osfi_extract.py`'s API pager, checks and tests (2026-11-09). Still to do: the CSV backfill, the archive reader, the institution crosswalk, and the **full parity diff** (archive against portal, every shared cell, 2000 – 2025 Q3). Read the user manual and Data Dictionary (totals, D-OSFI-7). Rewrite the two OSFI data pages and add the Life one | M |
-| 1 | ◐ **Insurer Return** over PC4 page 10.00 and **MCT Ratio** with every filed ratio as a test, Q1 2023 – Q2 2026 (built 2026-11-09, `docs/osfi-tools-design.md` §8). Every page of PC1 and PC4, and **Insurer Comparison**, one line for every insurer (built 2026-12-28, §9 there). Still to do: PC2 and PC3 lines, Capital Factors, the weekly refresh job | M |
+| 1 | ◐ **Insurer Return** over PC4 page 10.00 and **MCT Ratio** with every filed ratio as a test, Q1 2023 – Q2 2026 (built 2026-11-09, `docs/osfi-tools-design.md` §8). Every page of PC1 and PC4, and **Insurer Comparison**, one line for every insurer (built 2026-12-28, §9 there). PC2's provincial pages 67.40, 67.50 and 93.30, a class of insurance in a province (built 2026-12-29, §10 there). Still to do: the rest of PC2, PC3, Capital Factors, the weekly refresh job | M |
 | 2 | **IFRS 17 Roll-Forward** on the archive's 20.14/20.18. Insurance Service Ratios. Market Share. Peer Position. Workflows templates | M |
 | 3 | Connector: `find_insurer`, the dictionary resource, the practitioner prompt. Cowork filing documents and the rule change. Exam 6C links and questions (§10) | M |
 | 4 | History: *Insurer Return (IFRS 4)*, series mode, the bucket, and Loss Development Data from the old annual returns if the exhibits are there | L |

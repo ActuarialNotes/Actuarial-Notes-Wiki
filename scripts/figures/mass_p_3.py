@@ -287,18 +287,25 @@ def calculus():
     x0, x1, yb, top = 40, 324, 300, 100
     px = lambda t: x0 + (x1 - x0) * t / 1500
     py = lambda v: yb - (yb - top) * v / 0.002
-    _outline(f, dens, 0, 1500, px, py, yb)
+    # the density and its axis are given; the strips are laid in one at a time,
+    # and only then does their sum have a name
+    with f.together():
+        _outline(f, dens, 0, 1500, px, py, yb)
     a, b, n = 200, 500, 6
     w = (b - a) / n
-    for i in range(n):
-        l = a + i * w
-        h = dens(l + w / 2)
-        f.rect(px(l) + 1, py(h), px(l + w) - px(l) - 2, yb - py(h), fill=INK)
-    baseline(f, x0 - 4, x1, yb)
-    for v in (0, 200, 500, 1000):
-        _tick(f, px(v), yb, f"{v:,}")
-    label(f, px(700), 222, "0.302", size=14, anchor="start")
-    f.line(px(690), 222, px(470), 262, cls="", stroke=INK, stroke_width="1.4")
+    with f.phase(1), f.motion("U", dur=0.55, gap=0.28):
+        for i in range(n):
+            l = a + i * w
+            h = dens(l + w / 2)
+            f.rect(px(l) + 1, py(h), px(l + w) - px(l) - 2, yb - py(h), fill=INK)
+    with f.together():
+        baseline(f, x0 - 4, x1, yb)
+        for v in (0, 200, 500, 1000):
+            _tick(f, px(v), yb, f"{v:,}")
+    with f.phase(2):
+        with f.emph(1.25):
+            label(f, px(700), 222, "0.302", size=14, anchor="start")
+        f.line(px(690), 222, px(470), 262, cls="", stroke=INK, stroke_width="1.4")
     return f
 
 

@@ -49,11 +49,62 @@ Probability); look at them rendered before you start.
   (x 20 to 340, y 66 to 392; centre `BCX, BCY`), leaving some air at the edges. The card is
   360 × 366 and is read at phone width (about 340 px) and in a reader capped at 200 px tall,
   so nothing smaller than 11 px text, lines at least 1.2 px, and big simple shapes.
-- **It plays in.** A figure builds itself up in the order you draw it, so draw it in the
-  order the idea runs: what is given first, then what is done to it, then the result and its
-  label. `f.beat()` pauses between two steps. See "Motion" in `docs/concept-figures.md`, and
-  look at yours with `node scripts/figures/mass_film.js`.
+- **It plays in, and the playing is the explanation.** See "Choreography" below.
 - **Both themes.** The variables swap by theme; you only ever name `INK`, `SURF`, etc.
+
+## Choreography: the motion says the idea
+
+A figure plays once when it loads and holds on the finished picture. Left alone, it builds
+itself in drawing order, each piece as what it is (a bar rises, a line is drawn, an area sweeps
+in, a label fades in). That only assembles the picture. A builder sets out the **steps of the
+idea** so that watching it is the explanation: what is given, what is done to it, what comes
+out. Ask: *if the page had no words, what would have to move, in what order, for a student to
+get this?*
+
+Three worked references: `calculus` in `mass_p_3.py` (the strips are laid under the curve one at
+a time, and only then is their sum named), `present_value` in `mass_fm_1.py` (the outline at
+time 0 starts as the 1,000 at time 5 and travels back, shrinking to 747.26), and
+`conditional_probability` in `mass_p_1.py` (both events, then everything outside F struck out,
+then the overlap).
+
+The tools, all on the figure `f` (`figure_kit.Fig`, "motion"):
+
+| | |
+|---|---|
+| `with f.phase(n):` | A step of the idea. Steps play in number order whatever order they were drawn in, with a pause between. A piece in no phase is step 0, the setting. Drawing order still decides what is on top, so **never reorder the drawing**: put pieces in phases. |
+| `with f.together():` | Everything inside starts at once: an axis with its ticks and numbers, a frame, a legend of names. Use it for the setting, so the time goes to the idea. |
+| `with f.motion(kind, ...):` | How the pieces inside play in. Kinds: `"U"` rise from the bottom edge, `"T"` drop from the top edge, `"R"` run from the left edge, `"L"` run from the right edge, `"D"` draw a line or outline, `"W"` sweep an area in from the left, `"P"` pop from the centre, `"S"` swell from a point (solid throughout), `"A"` arrow travelling, `"F"` fade, `"M"` move. Options: `dur=` seconds, `gap=` seconds before the next piece, `origin="0 100%"` the point it grows about. |
+| `f.motion("M", x=, y=, sx=, sy=)` | The piece **starts somewhere else and travels to its place**: `x`, `y` are where it starts relative to where it ends (drawing units), `sx`, `sy` its starting size as a factor, scaled about `origin` (bottom centre by default). This is the strongest tool: a value carried through time, a part pulled out of a whole, a payment landing on a balance, a factor applied (the bar starts at its old height), a region becoming the whole. |
+| `with f.emph():` | The piece pulses once after it lands. The one result the figure is for. Once per figure. |
+| `f.beat()` | A pause before the next piece, inside a step. |
+| `with f.group(kind):` | Everything inside is one piece. |
+
+Rules:
+
+- **The finished picture must not change.** Not one coordinate, not the order pieces are drawn
+  in. `python3 scripts/figures/mass_still.py BASE mass_<module>` compares each figure's markup
+  with the saved one and must report `0 changed`.
+- **Two to five steps.** Setting (quick, together), the given, the operation, the result. A
+  figure with one object and a label may need only two. More than five is a lecture.
+- **Cause before effect, whole before part, the given before the derived.** A total appears
+  before it is split; a split appears before the pieces are named; a factor's arrow moves
+  before the value it produces; a threshold line is there before the bar that is measured
+  against it; a label arrives with or just after the thing it names, never before.
+- **Repetition is shown one at a time.** Payments, years, trials, steps of a ladder, rows of a
+  triangle: in their natural order, with a `gap` long enough to count them (0.15 to 0.3 s),
+  quicker when there are many.
+- **Motion has to be true.** A piece moves from where its value really comes from, grows in the
+  direction the quantity grows, and shrinks by its real ratio (`sy=old/new`). Nothing moves for
+  decoration. If no honest movement exists, appearing in the right order is enough.
+- **What is taken away arrives last, as taken away** (the hatch sweeps or fades in over what
+  was there). Nothing can leave: the finished picture is everything.
+- **The whole thing lasts 3 to 6 seconds.** The kit fits the delays to at most 5.5 s for the
+  last piece to start; long `dur`s add to that. Keep `dur` under 1.6 s.
+- Put a one or two line comment above the phases saying the story, as the references do.
+
+Look at it: `node scripts/figures/mass_film.js DIR OUT.png dark A.svg B.svg ...` lays out eight
+frames of each figure (at 0.4, 1.2, 2, 2.8, 3.6, 4.4, 5.2 s and finished), at most eight
+figures a sheet. Read the sheet and check each step shows what you meant before the next begins.
 
 ## How to work
 

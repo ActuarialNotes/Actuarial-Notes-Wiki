@@ -29,7 +29,7 @@ def main() -> int:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     mods = sys.argv[2:] or sorted(
-        p.stem for p in HERE.glob("mass_*.py") if p.stem not in ("mass_kit", "mass_render"))
+        p.stem for p in HERE.glob("mass_*.py") if p.stem not in ("mass_kit", "mass_render", "mass_still"))
     for m in mods:
         importlib.import_module(m)
     problems = 0

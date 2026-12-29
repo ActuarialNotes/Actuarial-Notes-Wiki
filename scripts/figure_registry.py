@@ -63,7 +63,7 @@ def load_registry() -> list[FigureSpec]:
 
     if not MASS:
         for mod in sorted(p.stem for p in FIGURES_DIR.glob("mass_*.py")
-                          if p.stem not in ("mass_kit", "mass_render")):
+                          if p.stem not in ("mass_kit", "mass_render", "mass_still")):
             importlib.import_module(mod)
     return [FigureSpec(concept=m.concept, slug=slugify(m.concept), width=EMBED_WIDTH,
                        alt=m.alt, build=m.build) for m in MASS]

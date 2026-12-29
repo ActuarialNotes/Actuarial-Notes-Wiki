@@ -167,32 +167,48 @@ STYLE = (_THEME_RULES + _RULES).strip()
 #     aF  fade     a label, a dashed line, a cut in the ground's colour
 #     aD  draw     a line or an outline, drawn from its start to its end
 #     aU  rise     a bar growing up from the line it stands on
+#     aT  drop     a bar growing down from its top edge
 #     aR  run      a bar growing rightwards from its left edge
-#     aP  pop      a disc or a pictogram, from its centre
+#     aL  run back a bar growing leftwards from its right edge
+#     aP  pop      a disc or a pictogram, from its centre, fading in
+#     aS  swell    a shape growing from a point (its centre unless `origin` says), solid throughout
 #     aW  sweep    an area revealed left to right, as it accumulates
 #     aA  travel   an arrow, moving a short way along its own direction
+#     aM  move     a piece that starts somewhere else, at another size, and
+#                  travels to its place: the value carried, the part pulled out
+# and around any of them, aE: a pulse once the piece has landed, for the result.
 MOTION_EASE = "cubic-bezier(0.25, 0.6, 0.3, 1)"   # the app's travel curve (style guide §9)
 MOTION_START = 0.15       # s before the first piece
 MOTION_SPAN = 2.8         # s by which the last piece has started, however many there are
+MOTION_STORY_SPAN = 5.5   # ...for a figure whose builder set out its steps (phases, beats)
 MOTION_MIN_SPAN = 1.3     # ...and no sooner than this, so a figure of five pieces can be followed
 MOTION_STRETCH = 2.5      # the most a short figure's gaps are stretched to get there
 MOTION_BEAT = 0.4         # the pause `Fig.beat()` adds
 # kind → (seconds it takes, seconds before the next piece starts)
-MOTION = {"F": (0.35, 0.05), "D": (0.6, 0.12), "U": (0.5, 0.09), "R": (0.5, 0.09),
-          "P": (0.4, 0.10), "W": (0.7, 0.15), "A": (0.45, 0.15)}
+MOTION = {"F": (0.35, 0.05), "D": (0.6, 0.12), "U": (0.5, 0.09), "T": (0.5, 0.09),
+          "R": (0.5, 0.09), "L": (0.5, 0.09), "P": (0.4, 0.10), "S": (0.6, 0.12),
+          "W": (0.7, 0.15), "A": (0.45, 0.15), "M": (0.9, 0.3)}
+_ORIGIN = {"U": "50% 100%", "T": "50% 0", "R": "0 50%", "L": "100% 50%",
+           "P": "50% 50%", "S": "50% 50%", "M": "50% 100%"}
 
 MOTION_STYLE = f"""
 @media (prefers-reduced-motion: no-preference) {{
-  .aF, .aD, .aU, .aR, .aP, .aW, .aA {{
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM {{
     animation: aF 0.35s {MOTION_EASE} var(--d, 0s) backwards;
     transform-box: fill-box;
   }}
   .aD {{ animation-name: aD; animation-duration: 0.6s; }}
   .aU {{ animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }}
+  .aT {{ animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 0; }}
   .aR {{ animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }}
+  .aL {{ animation-name: aR; animation-duration: 0.5s; transform-origin: 100% 50%; }}
   .aP {{ animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }}
+  .aS {{ animation-name: aS; animation-duration: 0.6s; transform-origin: 50% 50%; }}
   .aW {{ animation-name: aW; animation-duration: 0.7s; }}
   .aA {{ animation-name: aA; animation-duration: 0.45s; }}
+  .aM {{ animation-name: aM; animation-duration: 0.9s; transform-origin: 50% 100%; }}
+  .aE {{ animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
+        transform-origin: 50% 50%; }}
   @keyframes aF {{ from {{ opacity: 0; }} }}
   @keyframes aD {{
     from {{ stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }}
@@ -202,11 +218,17 @@ MOTION_STYLE = f"""
   @keyframes aU {{ from {{ transform: scaleY(0); }} }}
   @keyframes aR {{ from {{ transform: scaleX(0); }} }}
   @keyframes aP {{ from {{ transform: scale(0.4); opacity: 0; }} }}
+  @keyframes aS {{ from {{ transform: scale(0); }} }}
   @keyframes aW {{
     from {{ clip-path: inset(-6px 100% -6px -6px); }}
     to {{ clip-path: inset(-6px); }}
   }}
   @keyframes aA {{ from {{ transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; }} }}
+  @keyframes aM {{
+    from {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }}
+    8% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }}
+  }}
+  @keyframes aE {{ 45% {{ transform: scale(var(--k, 1.12)); }} }}
 }}"""
 
 _LINE_CLASSES = {"curve", "thin", "axis", "tick", "rule", "grid"}
@@ -316,22 +338,73 @@ class Fig:
     _kind: str | None = None
     _opts: dict = field(default_factory=dict)
     _pause: float = 0.0
+    _phase: int = 0
+    _together: int = 0
+    _n_together: int = 0
+    _emph: float = 0.0
+    _story: bool = False
 
     # -- primitives ----------------------------------------------------------
     def raw(self, s: str) -> None:
         self.parts.append(s)
-        self._motion.append((self._kind, dict(self._opts), self._pause))
+        self._motion.append(self._meta(self._kind, self._opts))
+
+    def _meta(self, kind, opts) -> dict:
+        meta = {"kind": kind, "opts": dict(opts), "pause": self._pause,
+                "phase": self._phase, "together": self._together, "emph": self._emph}
         self._pause = 0.0
+        return meta
 
     # -- motion --------------------------------------------------------------
+    # A figure plays in, in the order it was drawn, each piece as what it is
+    # (`infer_motion`). These are for a builder to say more: the steps of its
+    # idea, and what a piece does in them. None of them changes the finished
+    # picture.
     def beat(self, pause: float = MOTION_BEAT) -> None:
         """A pause before the next piece: the break between two steps of the idea."""
         self._pause += pause
+        self._story = True
 
     @contextmanager
-    def motion(self, kind: str, **opts):
+    def phase(self, n: int):
+        """Everything drawn inside belongs to step `n` of the idea. Steps play
+        in number order whatever order they were drawn in (drawing order still
+        decides what is on top), with a pause between them. A piece outside
+        any phase is step 0: the setting, there first."""
+        before, self._phase, self._story = self._phase, n, True
+        try:
+            yield
+        finally:
+            self._phase = before
+
+    @contextmanager
+    def together(self):
+        """Everything drawn inside starts at the same moment: an axis with its
+        ticks and numbers, a frame, the whole setting at once."""
+        before = self._together
+        if not before:
+            self._n_together += 1
+            self._together = self._n_together
+        try:
+            yield
+        finally:
+            self._together = before
+
+    @contextmanager
+    def motion(self, kind: str | None = None, **opts):
         """Everything drawn inside plays in as `kind` (a key of MOTION), instead
-        of what `infer_motion` would read off each piece."""
+        of what `infer_motion` would read off each piece. Options:
+
+        - `dur`: seconds it takes, and `gap`: seconds before the next piece.
+        - `origin`: the point a rise, run, pop, swell or move is scaled about,
+          as CSS (`"0 100%"` is the bottom-left corner of the piece).
+        - for `"M"`, where the piece starts, relative to where it ends up:
+          `x`, `y` in drawing units and `sx`, `sy` as factors of its size.
+          For `"A"`, `x`, `y` likewise.
+
+        With `kind=None` the kind is still read off each piece and only the
+        options apply.
+        """
         before = (self._kind, self._opts)
         self._kind, self._opts = kind, opts
         try:
@@ -340,11 +413,21 @@ class Fig:
             self._kind, self._opts = before
 
     @contextmanager
+    def emph(self, k: float = 1.12):
+        """Everything drawn inside pulses once after it has landed: the result
+        the figure is for. Use it once in a figure, twice at most."""
+        before, self._emph = self._emph, k
+        try:
+            yield
+        finally:
+            self._emph = before
+
+    @contextmanager
     def group(self, kind: str = "P", **opts):
         """Everything drawn inside is one piece (a pictogram, a tile of small
         squares) and plays in together as `kind`."""
         start = len(self.parts)
-        pause, self._pause = self._pause, 0.0
+        meta = self._meta(kind, opts)
         try:
             yield
         finally:
@@ -353,38 +436,64 @@ class Fig:
             del self._motion[start:]
             if inner:
                 self.parts.append("<g>" + "".join(inner) + "</g>")
-                self._motion.append((kind, opts, pause))
+                self._motion.append(meta)
 
     def _animated_parts(self) -> list[str]:
-        """Each part in a wrapper carrying its kind and its delay. The delays
-        run in drawing order and are squeezed to MOTION_SPAN, so a figure of
-        eighty pieces takes no longer than one of eight, and stretched for a
-        figure of very few."""
-        plan, t = [], 0.0
-        for part, (kind, opts, pause) in zip(self.parts, self._motion):
+        """Each part in a wrapper carrying its kind and its delay.
+
+        The delays run step by step (`phase`), and inside a step in drawing
+        order. They are then fitted to the figure: squeezed so that one of
+        eighty pieces takes no longer than one of eight, stretched for one of
+        very few, with more room when the builder set out its steps."""
+        pieces = []
+        for i, (part, meta) in enumerate(zip(self.parts, self._motion)):
             if part.count("<g") != part.count("</g>"):
-                # a builder opening or closing a group of its own (a clip, a
-                # rotation): left as it is, and the pieces inside play in
-                plan.append((part, None, {}, t))
-                continue
+                continue      # a builder's own group, opening or closing: left as it is
+            kind, opts = meta["kind"], dict(meta["opts"])
             if kind is None:
-                kind, opts = infer_motion(part)
-            t += pause
-            plan.append((part, kind, opts, t))
-            t += MOTION[kind][1]
-        last = max((t for _, kind, _, t in plan if kind), default=0.0)
+                kind, inferred = infer_motion(part)
+                opts = {**inferred, **opts}
+            pieces.append((meta["phase"], i, kind, opts, meta))
+        pieces.sort(key=lambda p: (p[0], p[1]))
+        start: dict[int, float] = {}
+        t, step, phase, group, landed = 0.0, 0.0, None, 0, 0.0
+        for ph, i, kind, opts, meta in pieces:
+            dur = opts.get("dur", MOTION[kind][0])
+            gap = opts.get("gap", MOTION[kind][1])
+            if meta["together"] and meta["together"] == group:
+                start[i] = start_of_group
+                step = max(step, gap)
+            else:
+                t += step + meta["pause"]
+                if phase is not None and ph != phase:
+                    # the next step waits for the last to land
+                    t = max(t, landed - 0.15) + MOTION_BEAT
+                start[i] = start_of_group = t
+                step, group = gap, meta["together"]
+            phase = ph
+            landed = max(landed, start[i] + dur)
+        last = max(start.values(), default=0.0)
         squeeze = 1.0
         if last:
-            squeeze = min(max(1.0, min(MOTION_STRETCH, MOTION_MIN_SPAN / last)),
-                          MOTION_SPAN / last)
+            span = MOTION_STORY_SPAN if self._story else MOTION_SPAN
+            squeeze = min(max(1.0, min(MOTION_STRETCH, MOTION_MIN_SPAN / last)), span / last)
+        kinds = {i: (kind, opts, meta) for _, i, kind, opts, meta in pieces}
         out = []
-        for part, kind, opts, t in plan:
-            if kind is None:
+        for i, part in enumerate(self.parts):
+            if i not in kinds:
                 out.append(part)
                 continue
-            style = f"--d:{_fmt(MOTION_START + t * squeeze)}s"
-            if kind == "A":
+            kind, opts, meta = kinds[i]
+            at = MOTION_START + start[i] * squeeze
+            style = f"--d:{_fmt(at)}s"
+            if kind in ("A", "M"):
                 style += f";--x:{_fmt(opts.get('x', 0))}px;--y:{_fmt(opts.get('y', 0))}px"
+            if kind == "M":
+                style += f";--sx:{_fmt(opts.get('sx', 1))};--sy:{_fmt(opts.get('sy', 1))}"
+            if "dur" in opts:
+                style += f";animation-duration:{_fmt(opts['dur'])}s"
+            if "origin" in opts:
+                style += f";transform-origin:{opts['origin']}"
             if kind == "D":
                 # one dash as long as the line, slid along it
                 length = stroke_length(part)
@@ -392,7 +501,12 @@ class Fig:
                     part = re.sub(r"<path\b", '<path pathLength="1"', part)
                 else:
                     style += f";--l:{_fmt(length + 1)}"
-            out.append(f'<g class="a{kind}" style="{style}">{part}</g>')
+            piece = f'<g class="a{kind}" style="{style}">{part}</g>'
+            if meta["emph"]:
+                dur = opts.get("dur", MOTION[kind][0])
+                piece = (f'<g class="aE" style="--d:{_fmt(at + dur + 0.2)}s;'
+                         f'--k:{_fmt(meta["emph"])}">{piece}</g>')
+            out.append(piece)
         return out
 
     def rect(self, x, y, w, h, cls="", rx=None, **kw) -> None:

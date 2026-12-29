@@ -4,7 +4,7 @@
 // finished picture. With no files, the first twelve .svg in DIR.
 const { chromium } = require('playwright')
 const fs = require('fs'); const path = require('path')
-const TIMES = [0.3, 0.8, 1.4, 2.1, 2.8, 4]
+const TIMES = [0.4, 1.2, 2, 2.8, 3.6, 4.4, 5.2, 8]
 ;(async () => {
   const [dir, out, theme = 'dark', ...given] = process.argv.slice(2)
   const files = given.length ? given : fs.readdirSync(dir).filter(f => f.endsWith('.svg')).sort().slice(0, 12)

@@ -58,16 +58,26 @@ def _stack(f, x, base, blocks, w=26):
       "interest still to come")
 def present_value():
     f = vcard()
-    xs = time_axis(f, TL0, TL1, AY, 5)
+    with f.together():
+        xs = time_axis(f, TL0, TL1, AY, 5)
     u = 0.21                                   # px per unit
     fv, pv = 1000, 1000 / 1.06 ** 5
-    payment(f, xs[5], AY, fv * u, width=34)
-    payment(f, xs[0], AY, pv * u, width=34, solid=False)
-    payment(f, xs[0], AY - pv * u, (fv - pv) * u, width=34, dashed=True)
-    label(f, xs[5], AY - fv * u - 12, "1,000")
-    label(f, xs[0] + 26, AY - pv * u / 2 + 6, "747.26", anchor="start")
-    carry(f, xs[5] - 24, xs[0] + 24, AY - fv * u - 40, "× v^5")
-    label(f, xs[0], AY + 46, "PV", size=12)
+    # the payment stands at time 5; its value travels back five years, shrinking
+    # as it goes, and what it lost on the way is the interest still to come
+    with f.phase(1):
+        payment(f, xs[5], AY, fv * u, width=34)
+    with f.phase(3), f.motion("M", x=xs[5] - xs[0], sy=fv / pv, dur=1.5):
+        payment(f, xs[0], AY, pv * u, width=34, solid=False)
+    with f.phase(4):
+        payment(f, xs[0], AY - pv * u, (fv - pv) * u, width=34, dashed=True)
+    with f.phase(1):
+        label(f, xs[5], AY - fv * u - 12, "1,000")
+    with f.phase(4), f.emph(1.2):
+        label(f, xs[0] + 26, AY - pv * u / 2 + 6, "747.26", anchor="start")
+    with f.phase(2):
+        carry(f, xs[5] - 24, xs[0] + 24, AY - fv * u - 40, "× v^5")
+    with f.phase(4):
+        label(f, xs[0], AY + 46, "PV", size=12)
     return f
 
 

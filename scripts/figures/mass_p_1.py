@@ -393,16 +393,25 @@ def inclusion_exclusion():
       "E is 0.28")
 def conditional_probability():
     f = vcard()
-    _s_frame(f, name=False)
-    f.path(f"M{SX},{SY} h{SW} v{SH} h{-SW} Z "
-           f"M{FX - VR},{VCY} a{VR},{VR} 0 1 0 {2 * VR},0 a{VR},{VR} 0 1 0 {-2 * VR},0 Z",
-           cls="", fill=hatch(f, gap=7), fill_rule="evenodd", stroke="none")
+    # both events in S; then F is given, and everything outside it is struck
+    # out; what is left of E is the overlap, a share of F alone
+    with f.together():
+        _s_frame(f, name=False)
+    with f.phase(2), f.motion("W", dur=1.2):
+        f.path(f"M{SX},{SY} h{SW} v{SH} h{-SW} Z "
+               f"M{FX - VR},{VCY} a{VR},{VR} 0 1 0 {2 * VR},0 a{VR},{VR} 0 1 0 {-2 * VR},0 Z",
+               cls="", fill=hatch(f, gap=7), fill_rule="evenodd", stroke="none")
     f.circle(FX, VCY, VR, fill=SURF)
-    f.path(_lens(), cls="", fill=INK)
-    f.circle(EX, VCY, VR, fill="none", stroke=INK, stroke_width="1.6",
-             stroke_dasharray="5 4")
-    f.circle(FX, VCY, VR, fill="none", stroke=INK, stroke_width="3")
-    _ef_names(f, backed=True)
-    label(f, BCX, VCY + 5, "0.12", size=12, on_ink=True)
-    label(f, FX + 30, VCY + 5, "0.28")
+    with f.phase(3), f.motion("P"), f.emph(1.1):
+        f.path(_lens(), cls="", fill=INK)
+    with f.phase(1), f.motion("F"):
+        f.circle(EX, VCY, VR, fill="none", stroke=INK, stroke_width="1.6",
+                 stroke_dasharray="5 4")
+    with f.phase(1):
+        f.circle(FX, VCY, VR, fill="none", stroke=INK, stroke_width="3")
+        with f.together():
+            _ef_names(f, backed=True)
+    with f.phase(3):
+        label(f, BCX, VCY + 5, "0.12", size=12, on_ink=True)
+        label(f, FX + 30, VCY + 5, "0.28")
     return f

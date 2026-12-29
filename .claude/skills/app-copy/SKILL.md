@@ -101,7 +101,7 @@ One thing, one name. Use these exactly.
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | A workflow that refuses default numbers | **Strict run**, **On** or **Off** ("Shows no result that rests on a default or missing number."); a step it holds says **No result yet.** and why, or "**Waiting on** Chain Ladder" | Strict mode, Blocked, Stopped, Locked, Error |
 | A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
-| The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
+| The way from a tool to its concept | **Learn the method** (a row, with the reader's level square; in a workflow's step, in its **More**) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
 | The exam page's foot rows | **Readings**; the page's own titles (**Exam format**); **What you should know first**; **Fact Check** | Source Material, Prerequisite knowledge, Prerequisites |
@@ -221,6 +221,10 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-29 · Workflows, a step's foot · *The maintainer: "not well thought out or structured.
+  Simplify dramatically."* The rows See the table, Show working and Learn the method are gone from a
+  step. The table's link sits under it and says its size, "See all 20 rows" (was "and 8 more rows"
+  and a row further down); the other two are in **More**. *The new link is not yet reviewed.*
 - 2026-12-28 · Workflows and Tools, bringing data in and Column Arithmetic · *Seen by the maintainer
   in a demo; the lines are not yet reviewed.* The data box: "Drop a CSV here", "Or paste cells copied
   from a spreadsheet.", **Choose a file**, **Paste**; over it on an empty workflow, "Or start from your

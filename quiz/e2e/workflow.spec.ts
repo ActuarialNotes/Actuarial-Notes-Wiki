@@ -347,6 +347,14 @@ test.describe('workflows', () => {
     const panel = page.getByTestId('workflow-step-panel')
     await expect(panel.getByTestId('step-held')).toHaveText('No result yet. Waiting on Age-to-Age Factors and Development to Ultimate.')
     await expect(panel.getByTestId('step-answer')).toHaveCount(0)
+    // More gives no way round it.
+    await panel.getByTestId('tool-more').click()
+    const more = page.getByTestId('tool-more-sheet')
+    await expect(more.getByTestId('workflow-learn-method')).toBeVisible()
+    await expect(more.getByText('Show working')).toHaveCount(0)
+    await expect(more.getByRole('button', { name: 'Copy result as JSON' })).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(more).toHaveCount(0)
 
     // It is kept with the workflow, and turning it off brings the grey results back.
     await page.reload()
@@ -532,6 +540,25 @@ test.describe('workflows', () => {
     await panel.getByLabel('Expected, row 1').blur()
     await expect(todo.getByTestId('workflow-todo-count')).toHaveText('1 missing, 3 default numbers')
     await expect(step(page, 'Bornhuetter-Ferguson').getByTestId('mark-missing')).toHaveCount(1)
+  })
+
+  test('keeps a step to its numbers, with the working and the method under More', async ({ page }) => {
+    await openTemplate(page, 'bond-risk')
+    await step(page, 'Duration & Convexity').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    // The table's own link says how much of it is out of sight.
+    await expect(panel.getByTestId('step-see-table')).toHaveText('See all 20 rows')
+    await expect(panel.getByText('Show working')).toHaveCount(0)
+    await expect(panel.getByTestId('workflow-learn-method')).toHaveCount(0)
+    await panel.getByTestId('tool-more').click()
+    const sheet = page.getByTestId('tool-more-sheet')
+    await sheet.getByText('Show working').click()
+    await expect(sheet.getByTestId('tool-notation')).toBeVisible()
+    // Nothing on a step could take a reset back, so it isn't offered.
+    await expect(sheet.getByTestId('tool-start-again')).toHaveCount(0)
+    await sheet.getByTestId('workflow-learn-method').click()
+    await expect(sheet).toHaveCount(0)
+    await expect(page.locator('.concept-popup-aside')).toContainText('Macaulay Duration')
   })
 
   test('opens the whole table, and keeps what is typed there', async ({ page }) => {

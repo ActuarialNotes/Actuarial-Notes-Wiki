@@ -577,11 +577,16 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
   `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
 
-- **A20: the tools around a method (proposed 2026-12-28; first three built the same day).** The
+- **A20: the tools around a method (proposed 2026-12-28; first three built the same day, seven more 2026-12-29).** The
   calculators cover the methods; an analyst's work also needs the steps before and after them.
   Built: **Triangle from Claim Listing** and **Expected Emergence**, each held to a Friedland
   exhibit in CI, and **Reconcile**, in General, which has no
-  published check (`actuarial-tools.md` §16.4). Proposed next, none built: table steps in a
+  published check (`actuarial-tools.md` §16.4). Then **Frequency-Severity**, **Case Outstanding
+  Development**, **Case Adequacy Adjustment**, **Settlement Rate Adjustment**, **Classical ULAE**,
+  **Kittel ULAE** and **Credibility Weighting**, each held to a Friedland or Werner & Modlin
+  exhibit, and Expected Emergence takes its percentages from Development to Ultimate (§16.5).
+  Tail Factor is not built: no published worked example has been found to check it against.
+  Proposed next, none built: table steps in a
   workflow (filter, group and sum, join), comparing two runs of a workflow, a sensitivity run
   (one assumption changed, both results side by side), a payment pattern so Present Value can
   discount unpaid claims, and large-loss and catastrophe loading. Formula and picking a number

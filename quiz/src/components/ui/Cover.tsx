@@ -16,7 +16,7 @@ export interface CoverArtProps {
   hue: number
   /** Which design. Left out, the name picks one. */
   motif?: CoverMotif
-  /** `top` pins the picture to the top edge, so covers of different heights show the same picture from the top down. */
+  /** `top` pins the picture to the cover's top edge, so covers of different heights show the same picture, and a taller one more of it. */
   anchor?: 'centre' | 'top'
   className?: string
 }
@@ -29,8 +29,13 @@ export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor 
       aria-hidden="true"
       focusable="false"
       viewBox={`0 0 ${art.size} ${art.size}`}
-      preserveAspectRatio={anchor === 'top' ? 'xMidYMin slice' : 'xMidYMid slice'}
-      className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
+      preserveAspectRatio="xMidYMid slice"
+      className={cn(
+        'pointer-events-none absolute',
+        // Pinned: a square a little wider than the cover, hung a third above its top edge, so a cover of any height shows the same picture and a taller one shows more of it.
+        anchor === 'top' ? 'left-1/2 top-0 aspect-square w-[130%] -translate-x-1/2 -translate-y-[34%]' : 'inset-0 h-full w-full',
+        className,
+      )}
     >
       {art.bands.map((band, i) => <path key={i} fill={band.fill} d={band.d} />)}
       <path d={art.lines} fill="none" stroke="#fff" strokeOpacity={0.28} strokeWidth={1.4} />

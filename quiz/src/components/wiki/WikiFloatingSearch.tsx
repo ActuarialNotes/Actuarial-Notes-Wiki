@@ -35,8 +35,9 @@ interface WikiFloatingSearchProps {
 
 export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLink, headerBack, isInDevelopment, isBeta }: WikiFloatingSearchProps) {
   const phone = useIsMobile(1023)
-  // Study Guides' home draws the row itself, on its cover (components/nav/PlaceCover.tsx).
-  const cover = useLocation().pathname === '/wiki'
+  // Study Guides' home and an exam's page draw the row themselves, on their cover (components/nav/PlaceCover.tsx, pages/wiki/WikiExam.tsx).
+  const { pathname } = useLocation()
+  const cover = pathname === '/wiki' || pathname.startsWith('/wiki/exam/')
   const banner = pageTitle
     ? <ExamStatusBanner status={isInDevelopment ? 'development' : isBeta ? 'beta' : 'ready'} />
     : null

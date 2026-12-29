@@ -2951,6 +2951,27 @@ summary .katex-display,
 .cover-shade {
   background: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 30%, rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0.88));
 }
+/* An exam added (components/switcher/ExamAddedCover.tsx): its art draws in band
+   by band over the whole screen, each one's delay set on it, then the logo and
+   the name settle in. The way out is the component's, since it is measured. */
+.exam-added { animation: exam-added-fade 120ms ease-out backwards; }
+.cover-draw { animation: cover-draw-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.cover-draw > path { animation: cover-draw-band 340ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.cover-draw > path:last-child { animation: exam-added-fade 400ms ease-out 420ms backwards; }
+.exam-added-shade {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  animation: exam-added-fade 400ms ease-out 200ms backwards;
+}
+.exam-added-logo { animation: exam-added-rise 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 260ms backwards; }
+.exam-added-name { animation: exam-added-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 340ms backwards; }
+@keyframes exam-added-fade { from { opacity: 0; } }
+@keyframes exam-added-rise { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
+@keyframes cover-draw-settle { from { transform: scale(1.14); } }
+@keyframes cover-draw-band { from { opacity: 0; transform: translateY(110px); } }
+/* The store plays nothing for a reader who asked for less motion; this is for one already running. */
+@media (prefers-reduced-motion: reduce) {
+  .exam-added, .exam-added *, .cover-draw, .cover-draw > path { animation: none; }
+}
 /* Glass on a cover. The pale fill alone is the fallback, as for a material bar. */
 .cover-glass {
   background-color: rgb(255 255 255 / 0.16);

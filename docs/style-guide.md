@@ -1764,6 +1764,15 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 - **A cover design for each exam** (`lib/examCover.ts`), chosen once and kept, so an exam is known
   by its picture as well as its colour: Exam P horizon, MAS-I bell, Exam 5 cascade, Exam 9 dunes.
   An exam not chosen yet gets `coverMotifFor(examKey)`.
+- **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
+  `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
+  logo and name (1.1s), then folds up onto the cover of Today or Practice (0.64s), landing on the
+  same picture. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
+  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, or with a popup still open (the study plan
+  forming, *Go to Today*), it fades. A tap, Escape, Enter or Space ends it, and a reader who
+  asked for less motion doesn't see it. It is longer than §9's 700ms because it plays once an
+  exam. The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
+  is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile
   reads as *incorrect*, the tiles go back to plain icons for every exam and the cover carries

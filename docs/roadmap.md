@@ -1949,6 +1949,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, an added exam opens with its cover (X20).** The maintainer's request: the exam's
+  art fills the screen, then folds into Today's cover. Style guide §14.6.
 - **2026-12-29, the cover look taken app-wide (X20 steps 4 and 5, D64).** The maintainer's
   answer, the day Today's cover was built: grey ground and filled cards on every screen, paper
   for what is read, a cover on Practice, Learn and Apply, icon tiles. Style guide §13.1, §14.7.

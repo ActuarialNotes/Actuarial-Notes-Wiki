@@ -399,3 +399,36 @@ for (const from of ['exam=all', 'exam=Exam+P-1']) {
     await expect(page.getByRole('link', { name: 'Study Guides', exact: true })).toBeVisible()
   })
 }
+
+test('an added exam\'s cover fills the screen, then folds into Today\'s', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  const add = page.getByTestId('add-exam')
+  await add.getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+
+  const cover = page.getByTestId('exam-added-cover')
+  await expect(cover).toBeVisible()
+  await expect(cover.getByRole('status')).toHaveText('Exam P is added')
+  expect(await cover.evaluate(el => [el.clientWidth, el.clientHeight])).toEqual([390, 844])
+
+  await expect(cover).toHaveCount(0)
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
+})
+
+test('a reader who asked for less motion goes straight to Today', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.evaluate(() => {
+    const seen = window as unknown as { sawCover?: boolean }
+    new MutationObserver(() => {
+      if (document.querySelector('[data-testid="exam-added-cover"]')) seen.sawCover = true
+    }).observe(document.body, { childList: true, subtree: true })
+  })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
+  expect(await page.evaluate(() => (window as unknown as { sawCover?: boolean }).sawCover)).toBeUndefined()
+})

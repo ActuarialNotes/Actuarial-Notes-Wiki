@@ -34,6 +34,7 @@ import {
 } from '@/lib/studyPlan'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { useYourPath } from '@/stores/yourPath'
+import { useExamAdded } from '@/stores/examAdded'
 import { cn } from '@/lib/utils'
 import unaskable from 'virtual:unaskable-concepts'
 import { ORDER_ABOUT } from '@/lib/learningOrder'
@@ -961,6 +962,9 @@ export function AddExamFlow({
   const navigate = useNavigate()
   const location = useLocation()
   const addExam = useAddExam()
+  const showAdded = useExamAdded(s => s.play)
+  // Its picture is fetched while the reader chooses, so it is here when the exam is added.
+  useEffect(() => { import('@/components/switcher/ExamAddedCover').catch(() => {}) }, [])
   // The study plan's questions are Pro's: a free reader's session has no plan to pace.
   const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
@@ -988,6 +992,8 @@ export function AddExamFlow({
       setError(`${exam.name} wasn't added. Check your connection and try again.`)
       return
     }
+    // The exam's cover fills the screen; what comes next is put in place under it.
+    await showAdded(exam, choice || asks ? 'popup' : 'page')
     if (choice) {
       setPlanChoice(choice)
       setStep('forming')

@@ -4,7 +4,7 @@ paths:
   - "quiz/src/contexts/**"
   - "quiz/src/lib/{examFocus,bodyFilter,planSetup,planForming}*"
   - "quiz/src/hooks/{useExamInFocus,useExamProgress}*"
-  - "quiz/src/stores/examSwitcher.ts"
+  - "quiz/src/stores/{examSwitcher,examAdded}*"
   - "quiz/e2e/exam-switcher.spec.ts"
 ---
 
@@ -61,6 +61,13 @@ paths:
   only exams with a bank) as a visit, never adding it. `ExamScopeSwitch` is still Flashcards',
   Resources' and Add cards' this-exam / all switch. A reader with no exams sees one **Add an exam** row
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
+
+- **An added exam's cover fills the screen** (`ExamAddedCover.tsx`, style guide §14.6). `AddExamFlow`
+  awaits `useExamAdded().play` after the exam is saved, and changes the page underneath once it
+  resolves. The store owns the timing, so the flow goes on even if the picture never draws. The
+  fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
+  change both together. The e2e suite runs with motion on, so it plays in every spec that adds an
+  exam: wait on what comes after it.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored
   choice with one fallback (the reader's track's body). Until Phase E it rode the title row of

@@ -6,7 +6,7 @@
  * it was last changed. Pure and tested; `pages/WorkflowLibrary.tsx` draws it.
  */
 
-import { evaluateWorkflow, restsOnDefault, runOrder, stepName, stepTool, stillToDo, type Workflow, type WorkflowResolver, type WorkflowStep } from './workflow'
+import { evaluateWorkflow, isDocument, restsOnDefault, runOrder, stepName, stepTool, stillToDo, type Workflow, type WorkflowResolver, type WorkflowStep } from './workflow'
 import { AREAS, TOOLS, type ToolSpec } from './tools'
 import { searchTools } from './toolSearch'
 import type { CoverMotif } from './coverArt'
@@ -111,6 +111,15 @@ export function workflowArea(wf: Workflow): Area {
   let most = 0
   for (const [area, count] of counts) if (count > most) [best, most] = [area, count]
   return best
+}
+
+/**
+ * The practice area a step is drawn in on a workflow's page: its tool's, Data
+ * Sources for a table, a file or a document, and General for a step a person
+ * answers or a workflow inside this one.
+ */
+export function stepArea(step: Pick<WorkflowStep, 'kind' | 'ref'>): Area {
+  return stepTool(step)?.area ?? (step.kind === 'data' || isDocument(step) ? 'data' : 'general')
 }
 
 /**

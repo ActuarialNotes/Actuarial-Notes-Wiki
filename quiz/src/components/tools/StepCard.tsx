@@ -41,8 +41,8 @@ export interface StepConnect {
   hasSources: (key: string) => boolean
   /** How many steps, here or to add, could fill it. */
   choices?: (key: string) => number
-  /** The ways offered under an input nothing fills yet, two at most. `typed` is the one that only puts the cursor in it. */
-  fillers: (key: string) => { label: string; onUse: () => void; typed?: boolean }[]
+  /** The way offered under an input nothing fills yet. Typing is not one: the box is there. */
+  fillers: (key: string) => { label: string; onUse: () => void }[]
   /** Choose where it comes from. */
   onOpen: (key: string) => void
 }
@@ -147,9 +147,9 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
     const first = new Map<string, string>()
     for (const f of spec.fields) {
       if (f.kind === 'table' || f.kind === 'triangle') continue
-      for (const w of given.fillers(f.key)) if (!w.typed && !first.has(w.label)) first.set(w.label, f.key)
+      for (const w of given.fillers(f.key)) if (!first.has(w.label)) first.set(w.label, f.key)
     }
-    return { ...given, fillers: key => given.fillers(key).filter(w => w.typed || !first.has(w.label) || first.get(w.label) === key) }
+    return { ...given, fillers: key => given.fillers(key).filter(w => !first.has(w.label) || first.get(w.label) === key) }
   }, [given, page?.alone, spec])
   const { result, stale, draft } = m
   const told = useRef(onInput)
@@ -403,11 +403,11 @@ function FromLine({ at, source, status, connect, plain = false, children }: { at
   return <>{status === 'yours' && connect?.hasSources(at) && <UseAnother at={at} connect={connect} />}{children}</>
 }
 
-/** The ways to fill an input, two at most: `children` (the published figures) takes the place of typing. */
+/** The way to fill an input, and `children` (the published figures it could be) beside it. */
 function Fillers({ at, connect, plain = false, children }: { at: string; connect?: StepConnect; plain?: boolean; children?: ReactNode }) {
   const ways = connect?.fillers(at) ?? []
   // A tool by itself is typed into where it stands: only what could fill the input is offered, as words.
-  const drawn = plain ? ways.filter(w => !w.typed).slice(0, 1) : children ? ways.slice(0, 1).filter(w => w !== ways[ways.length - 1]) : ways
+  const drawn = ways.slice(0, 1)
   if (!drawn.length && !children) return null
   return (
     <div className="flex flex-wrap items-center gap-2 pb-1.5" data-testid="step-fillers" data-for={at}>
@@ -460,7 +460,7 @@ function GridLines({ spec, field, status, from, connect, plain = false }: { spec
   const groups = new Map<string, typeof marked>()
   for (const at of marked) {
     // A tool by itself names a default only beside something that could fill it.
-    if (plain && at.mark === 'default' && !connect?.fillers(keyOf(at.key)).some(w => !w.typed)) continue
+    if (plain && at.mark === 'default' && !connect?.fillers(keyOf(at.key)).length) continue
     groups.set(keyOf(at.key), [...(groups.get(keyOf(at.key)) ?? []), at])
   }
   const typed = connect ? keys.filter(key => status[key] === 'yours' && keyOf(key) === key && connect.hasSources(key)) : []

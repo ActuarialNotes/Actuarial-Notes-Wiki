@@ -14,11 +14,12 @@
  * with what it was worked out from.
  *
  * The fill is the one filled surface on a redesigned screen's ground that isn't
- * an answer state. It is a field, never a card.
+ * an answer state. It is a field, never a card. On a workflow's page the shade
+ * is a wash of the step's practice area (`.family-wells`, index.css, §14.2).
  */
 const BOX = 'outline-none transition-shadow focus:ring-2 focus:ring-inset focus:ring-ring'
 
-export const WELL = `${BOX} bg-muted/60 dark:bg-muted hover:ring-[1.5px] hover:ring-inset hover:ring-foreground`
+export const WELL = `${BOX} well bg-muted/60 dark:bg-muted hover:ring-[1.5px] hover:ring-inset hover:ring-foreground`
 export const WELL_SUPPLIED = `${BOX} bg-ground ring-1 ring-inset ring-border hover:ring-[1.5px] hover:ring-foreground`
 export const WELL_MISSING = `${BOX} bg-ground ring-[1.5px] ring-inset ring-foreground placeholder:text-[13px] placeholder:font-bold placeholder:text-foreground placeholder:opacity-100`
 

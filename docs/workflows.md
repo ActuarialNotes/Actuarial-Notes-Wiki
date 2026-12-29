@@ -237,9 +237,10 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
-- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
-  published figures an input takes stand in place of the second.
+- **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table. Typing is not offered
+  as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
+  published figures an input takes stand beside it.
 - **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
   to that input.
 - **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table
@@ -347,6 +348,12 @@ icons and progress bars. A workflow's card and a template's tile take the area m
 calculations are in (`workflowArea`). The picture is the shared cover art (`components/ui/Cover.tsx`,
 style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
 in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
+
+**A workflow's page wears the same colours** (2026-12-29; style guide §14). Its top bar is a strip of
+the art on its card. Each step has an icon tile in its practice area's colour (`stepArea`,
+`stepIcon`, `components/workflow/AreaTile.tsx`), as do the tools and areas in Add a step, and the
+boxes a reader types in are shaded with the step's area. All of it is behind `colour`, which
+`WorkflowEditor` turns off on a tool's page.
 
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow

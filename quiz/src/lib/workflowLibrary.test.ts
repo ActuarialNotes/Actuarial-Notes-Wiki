@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TEMPLATES, fromTemplate, newWorkflow, runOrder, stepName, type Workflow } from './workflow'
-import { AREA_LOOK, duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, toolsByArea, workflowArea, workflowProgress, workflowThumbnail } from './workflowLibrary'
+import { AREA_LOOK, duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, stepArea, toolsByArea, workflowArea, workflowProgress, workflowThumbnail } from './workflowLibrary'
 import { AREAS, TOOLS } from './tools'
 import { COVER_MOTIFS } from './coverArt'
 
@@ -86,6 +86,13 @@ describe('the library as a place to browse', () => {
     expect(workflowArea(review)).toBe('reserving')
     expect(workflowArea(fromTemplate(TEMPLATES.find(t => t.id === 'bond-risk')!, 'b', 0))).toBe('finance')
     expect(workflowArea(newWorkflow('e', 0))).toBe('general')
+  })
+
+  it('draws a step in its tool’s area, a file or a document in Data Sources, and the rest in General', () => {
+    expect(stepArea({ kind: 'tool', ref: 'finance.annuity' })).toBe('finance')
+    expect(stepArea({ kind: 'data', ref: 'data.yield_curve' })).toBe('data')
+    expect(stepArea({ kind: 'data', ref: 'csv' })).toBe('data')
+    expect(stepArea({ kind: 'workflow', ref: 'w1' })).toBe('general')
   })
 
   it('counts the steps that rest on no default: none of a template’s', () => {

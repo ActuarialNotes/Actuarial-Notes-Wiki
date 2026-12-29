@@ -2844,6 +2844,16 @@ summary .katex-display,
   --family-tint: hsl(var(--family-hue, 0) 78% 50% / 0.16);
   --family-shadow: transparent;
 }
+/* On a workflow's page the box a reader types in (`WELL`, ui/well.ts) is
+   shaded with its step's practice area, in place of grey: a little stronger
+   than `--family-tint`, so the box still reads as a box on black. Three
+   classes, so it wins over the dark theme's own shade. */
+.family.family-wells .well {
+  background-color: hsl(var(--family-hue, 0) 78% 50% / 0.12);
+}
+.dark .family.family-wells .well {
+  background-color: hsl(var(--family-hue, 0) 78% 55% / 0.3);
+}
 /* The shade over a cover's art: dark at the top for the row of controls and
    darker at the foot for the title, so white text clears any band under it. */
 .cover-shade {

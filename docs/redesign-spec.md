@@ -490,6 +490,8 @@ Today's Study Plan is not on this page; the day's session is on Today. Games sta
 
 > **Changed 2026-12-29.** The quiz card is filled again, with a pale wash of the exam's colour
 > (the maintainer's request; style guide §13.1). Everything on it stays black and white.
+> It was simplified the same day: the settings are plain labels, Shuffle is a round icon beside
+> Start, and nothing on the card is outlined (style guide §13.10).
 
 ### 7a.2 The setup sheet
 

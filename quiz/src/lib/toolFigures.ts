@@ -213,6 +213,17 @@ function presentValues(flows: { time: number; amount: number }[], i: number): nu
 
 type Builder = (result: ToolResult) => FigureSpec | null
 
+function ulaeFigure(r: ToolResult): FigureSpec {
+  const rows = rowsOf(r.input)
+  return {
+    kind: 'bars',
+    labels: rows.map(row => String(row.year)),
+    stacks: [{ name: 'ULAE ratio', values: (r.values.ratios as (number | null)[]).map(v => v ?? 0), role: 'base' }],
+    outline: { name: 'Ratio used', values: rows.map(() => num(r.values.ratio)) },
+    unit: 'percent',
+  }
+}
+
 const BUILDERS: Record<string, Builder> = {
   // ── Data Sources ─────────────────────────────────────────────────────────
   // Mortality over the whole table on a log scale (it rises roughly
@@ -315,6 +326,17 @@ const BUILDERS: Record<string, Builder> = {
     return { kind: 'heat', rows: r.values.ratios as (number | null)[][], rowLabels: t.origins.map(String), colLabels: t.ages.map(String) }
   },
 
+  // Each cell's adjusted value over the one it replaces: 1 along the latest diagonal.
+  'reserving.case_adequacy_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
+  },
+
+  'reserving.settlement_rate_adjustment': r => {
+    const t = r.values.triangle as { origins: string[]; ages: number[] }
+    return { kind: 'heat', rows: r.values.change as (number | null)[][], rowLabels: t.origins, colLabels: t.ages.map(String) }
+  },
+
   'reserving.age_to_age_factors': r => {
     const intervals = r.values.intervals as string[]
     const factors = r.values.factors as TableRow[]
@@ -366,6 +388,33 @@ const BUILDERS: Record<string, Builder> = {
       unit: 'money',
     }
   },
+
+  // Each origin's ultimate, with what is reported so far as the outline inside it.
+  'reserving.frequency_severity': r => {
+    const rows = rowsOf(r.input)
+    return {
+      kind: 'bars',
+      labels: rows.map(row => String(row.origin)),
+      stacks: [{ name: 'Ultimate', values: r.values.ultimate as number[], role: 'result' }],
+      outline: rows.every(row => row.reported != null) ? { name: 'Reported', values: rows.map(row => num(row.reported)) } : undefined,
+      unit: 'money',
+    }
+  },
+
+  // Each origin's ultimate: what is paid, and what the case outstanding still has to pay.
+  'reserving.case_outstanding_development': r => ({
+    kind: 'bars',
+    labels: (r.input.case as { origins: string[] }).origins.map(String),
+    stacks: [
+      { name: 'Paid', values: (r.table?.rows ?? []).map(row => num(row.paid)), role: 'base' },
+      { name: 'Unpaid', values: r.values.unpaid as number[], role: 'result' },
+    ],
+    unit: 'money',
+  }),
+
+  // Each calendar year's ULAE ratio, with the ratio the answer uses as the outline across them.
+  'reserving.ulae_classical': r => ulaeFigure(r),
+  'reserving.ulae_kittel': r => ulaeFigure(r),
 
   // What was expected to emerge, with what did as the outline around it.
   'reserving.expected_emergence': r => {
@@ -604,6 +653,17 @@ const BUILDERS: Record<string, Builder> = {
       yUnit: 'plain',
     }
   },
+
+  // The indication and its complement on one line, with the blend between them.
+  'ratemaking.credibility_weighting': r => ({
+    kind: 'axis',
+    ticks: [
+      { name: 'Indication', value: num(r.values.indication), role: 'base' },
+      { name: 'Complement', value: num(r.values.complement), role: 'muted' },
+      { name: 'Weighted', value: num(r.values.weighted), role: 'result' },
+    ],
+    unit: r.values.unit === 'money' ? 'money' : 'percent',
+  }),
 
   'credibility.partial_credibility': r => {
     const standard = num(r.input.standard)

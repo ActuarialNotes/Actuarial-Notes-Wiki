@@ -36,6 +36,32 @@ export function byOriginOnto(rows: TableRow[], key: string, origins: string[], v
   })
 }
 
+/**
+ * The percentage developed at the start and at the end of a period one age
+ * long, by position: the latest origin (the last row) starts the period at the
+ * first age and ends it at the second, the one before it starts at the second,
+ * and an origin at or past the last age stays at the last percentage.
+ */
+export function percentsAt(count: number, developed: number[]): { start: number; end: number }[] {
+  const at = (k: number) => developed[Math.min(k, developed.length - 1)]
+  return Array.from({ length: count }, (_, i) => ({ start: at(count - 1 - i), end: at(count - i) }))
+}
+
+/** Development to Ultimate's percentages developed into Expected Emergence's two percentage columns. */
+export function emergenceHandoff(spec: ToolSpec): ToolHandoff {
+  return {
+    tool: spec.id,
+    label: spec.name,
+    build: (_input, output, into) => {
+      const rows = baseRows(spec, into)
+      const developed = (output.values.percent_developed as number[] | undefined) ?? []
+      if (!developed.length) return { rows }
+      const percents = percentsAt(rows.length, developed)
+      return { rows: rows.map((r, i) => ({ ...r, p_start: percents[i].start, p_end: percents[i].end })) }
+    },
+  }
+}
+
 /** Development to Ultimate's CDFs into a method's origin table. */
 export function cdfHandoff(spec: ToolSpec): ToolHandoff {
   return {

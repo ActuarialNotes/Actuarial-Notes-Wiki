@@ -563,8 +563,218 @@ describe('Expected Emergence', () => {
     expect(r.values.actual).toEqual([190, null])
   })
 
+  it('takes its percentages from Development to Ultimate, keeping the reader\'s own ultimates and claims', () => {
+    const spec = tool('reserving.development_to_ultimate')
+    const out = run('reserving.development_to_ultimate', { factors: [{ age: 12, factor: 2 }, { age: 24, factor: 1.25 }, { age: 36, factor: null }] })
+    // 40%, 80% and 100% developed at 12, 24 and 36.
+    const handoff = spec.next!.find(n => n.tool === 'reserving.expected_emergence')!
+    const own = { rows: [{ origin: '2022', ultimate: 1000, start: 780, p_start: 0.5, p_end: 0.5, end: 990 }, { origin: '2023', ultimate: 1000, start: 400, p_start: 0.5, p_end: 0.5, end: 800 }] }
+    const next = handoff.build(out.input, out, own)
+    expect(next.rows).toEqual([
+      { origin: '2022', ultimate: 1000, start: 780, p_start: 0.8, p_end: 1, end: 990 },
+      { origin: '2023', ultimate: 1000, start: 400, p_start: 0.4, p_end: 0.8, end: 800 },
+    ])
+    const r = run('reserving.expected_emergence', next)
+    // 2022: all 220 unreported. 2023: 600 unreported, 0.4 of the 0.6 still to come.
+    expect((r.values.expected as number[])[0]).toBeCloseTo(220, 9)
+    expect((r.values.expected as number[])[1]).toBeCloseTo(400, 9)
+  })
+
   it('refuses a percentage that is not a decimal', () => {
     expect(() => run('reserving.expected_emergence', { rows: [{ ...row, p_end: 80 }] })).toThrow(/decimal between 0 and 2/)
+  })
+})
+
+describe('Frequency-Severity', () => {
+  it('multiplies each origin\'s counts by its severity, and takes reported claims off for the IBNR', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 200, severity: 5000, reported: 700000 }, { origin: '2024', counts: 150, severity: 6000, reported: 300000 }] })
+    expect(r.values.ultimate).toEqual([1000000, 900000])
+    expect(r.values.ibnr).toEqual([300000, 600000])
+    expect(r.values.total_ultimate).toBe(1900000)
+    expect(r.values.total_ibnr).toBe(900000)
+    expect(r.tiles.map(t => t.label)).toEqual(['Ultimate', 'IBNR'])
+  })
+
+  it('leaves the IBNR untotalled while an origin has no reported claims', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 200, severity: 5000, reported: 700000 }, { origin: '2024', counts: 150, severity: 6000 }] })
+    expect(r.tiles).toHaveLength(1)
+    expect(r.values.ibnr).toEqual([300000, null])
+    expect(r.values.total_ibnr).toBeNull()
+    expect(r.warnings).toEqual(['1 origin has no reported claims, so the IBNR is not totalled.'])
+  })
+
+  it('says when an ultimate is below what is already reported', () => {
+    const r = run('reserving.frequency_severity', { rows: [{ origin: '2023', counts: 100, severity: 5000, reported: 520000 }] })
+    expect(r.values.total_ibnr).toBe(-20000)
+    expect(r.warnings[0]).toMatch(/20,000\.00 below its reported claims/)
+  })
+})
+
+describe('Case Outstanding Development', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2022', '2023'], ages: [12, 24], values })
+  const input = { case: tri([[1000, 400], [2000, null]]), paid: tri([[500, 1100], [800, null]]) }
+
+  it('pays each origin\'s case outstanding off at the ratios the older origins show', () => {
+    const r = run('reserving.case_outstanding_development', input)
+    // 2022 paid 600 of its 1,000 in the year and kept 400: ratios of 0.6 and 0.4.
+    expect(r.values.paid_ratios).toEqual([0.6])
+    expect(r.values.case_ratios).toEqual([0.4])
+    // 2022: 1,100 paid and its 400 of case outstanding. 2023: 800 + 0.6 × 2,000 + 0.4 × 2,000.
+    expect(r.values.ultimate).toEqual([1500, 2800])
+    expect(r.values.ibnr).toEqual([0, 0])
+    expect(r.values.unpaid).toEqual([400, 2000])
+    expect(r.judgments.filter(j => j.default).map(j => j.field)).toEqual(['latest', 'to_ultimate'])
+  })
+
+  it('pays the last case outstanding at the ratio to ultimate', () => {
+    const r = run('reserving.case_outstanding_development', { ...input, to_ultimate: 1.1 })
+    expect(r.values.ultimate).toEqual([1540, 2880])
+    expect(r.values.ibnr).toEqual([40, 80])
+  })
+
+  it('rounds a ratio to three decimals only when asked', () => {
+    const thirds = { case: tri([[900, 300], [900, null]]), paid: tri([[0, 100], [0, null]]) }
+    expect((run('reserving.case_outstanding_development', thirds).values.case_ratios as number[])[0]).toBeCloseTo(1 / 3, 12)
+    expect(run('reserving.case_outstanding_development', { ...thirds, rounding: 'three' }).values.case_ratios).toEqual([0.333])
+  })
+
+  it('refuses triangles that do not line up', () => {
+    expect(() => run('reserving.case_outstanding_development', { ...input, paid: tri([[500, 1100], [800, 900]]) })).toThrow(/reaches a different age/)
+    expect(() => run('reserving.case_outstanding_development', { ...input, paid: { origins: ['2021', '2022', '2023'], ages: [12, 24, 36], values: [[1, 2, 3], [1, 2, null], [1, null, null]] } })).toThrow(/same shape/)
+  })
+})
+
+describe('Case Outstanding Development, its warnings', () => {
+  it('says once that an interval rests on one origin', () => {
+    const r = run('reserving.case_outstanding_development', {})
+    const thin = r.warnings.filter(w => w.includes('rest on one origin'))
+    expect(new Set(thin).size).toBe(thin.length)
+  })
+})
+
+describe('Case Adequacy Adjustment', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2022', '2023'], ages: [12, 24], values })
+  const input = { trend: 0.1, reported: tri([[1000, 1500], [1400, null]]), paid: tri([[400, 900], [500, null]]), open: tri([[100, 60], [90, null]]) }
+
+  it('carries the latest average case outstanding back at the trend, and leaves the latest diagonal alone', () => {
+    const r = run('reserving.case_adequacy_adjustment', input)
+    const t = (r.values.triangle as { values: (number | null)[][] }).values
+    // 2023 holds 900 on 90 open claims: 10 each, so 2022 at 12 is 10 ÷ 1.1 on its 100 open, plus 400 paid.
+    expect(t[0][0]).toBeCloseTo(100 * (10 / 1.1) + 400, 9)
+    expect(t[0][1]).toBe(1500)
+    expect(t[1]).toEqual([1400, null])
+    expect(r.values.latest_average_case).toEqual([10, 10])
+    expect(r.values.total_change).toBeCloseTo(100 * (10 / 1.1) + 400 - 1000, 9)
+  })
+
+  it('refuses case outstanding with no open claims on the latest diagonal', () => {
+    expect(() => run('reserving.case_adequacy_adjustment', { ...input, open: tri([[100, 60], [0, null]]) })).toThrow(/no open claims/)
+  })
+
+  it('hands the adjusted triangle to Age-to-Age Factors', () => {
+    const out = run('reserving.case_adequacy_adjustment')
+    const next = tool('reserving.case_adequacy_adjustment').next![0].build(out.input, out)
+    expect(run('reserving.age_to_age_factors', next).values.intervals).toEqual(['12–24', '24–36'])
+  })
+})
+
+describe('Settlement Rate Adjustment', () => {
+  const tri = (values: (number | null)[][]) => ({ origins: ['2021', '2022', '2023'], ages: [12, 24, 36], values })
+  const input = {
+    paid: tri([[100, 400, 800], [100, 400, null], [100, null, null]]),
+    closed: tri([[50, 80, 90], [50, 70, null], [40, null, null]]),
+    rows: [{ origin: '2021', counts: 100 }, { origin: '2022', counts: 100 }, { origin: '2023', counts: 100 }],
+  }
+
+  it('restates closed counts at the latest disposal rates, and reads paid claims at them off each origin\'s curve', () => {
+    const r = run('reserving.settlement_rate_adjustment', input)
+    expect(r.values.disposal_rates).toEqual([0.4, 0.7, 0.9])
+    expect(r.values.adjusted_closed).toEqual([[40, 70, 90], [40, 70, null], [40, null, null]])
+    const t = (r.values.triangle as { values: (number | null)[][] }).values
+    // 2021 at 24: 70 closed is inside 50 to 80, where paid runs from 100 to 400.
+    expect(t[0][1]).toBeCloseTo(100 * Math.pow(4, 20 / 30), 9)
+    // 2021 at 12: 40 closed is below every count it has, so the 12 to 24 curve is run back.
+    expect(t[0][0]).toBeCloseTo(100 * Math.pow(4, -10 / 30), 9)
+    // The latest diagonal is not touched.
+    expect([t[0][2], t[1][1], t[2][0]]).toEqual([800, 400, 100])
+    expect(r.warnings).toEqual(["2 cells are read past the origin's own closed counts, on the nearest curve."])
+  })
+
+  it('needs an ultimate count for every origin, and positive paid claims to fit', () => {
+    expect(() => run('reserving.settlement_rate_adjustment', { ...input, rows: input.rows.slice(1) })).toThrow(/one ultimate claim count for each origin/)
+    expect(() => run('reserving.settlement_rate_adjustment', { ...input, paid: tri([[0, 400, 800], [100, 400, null], [100, null, null]]) })).toThrow(/needs both to be positive/)
+  })
+
+  it('hands the adjusted triangle to Age-to-Age Factors', () => {
+    const out = run('reserving.settlement_rate_adjustment')
+    const next = tool('reserving.settlement_rate_adjustment').next![0].build(out.input, out)
+    expect(run('reserving.age_to_age_factors', next).values.intervals).toEqual(['12–24', '24–36'])
+  })
+})
+
+describe('Classical and Kittel ULAE', () => {
+  const rows = [{ year: '2022', paid_ulae: 30, paid: 500, reported: 700 }, { year: '2023', paid_ulae: 50, paid: 500, reported: 900 }]
+
+  it('takes the all-year ratio of paid ULAE to paid claims, on half the case outstanding and all the IBNR', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400 })
+    expect(r.values.ratios).toEqual([0.06, 0.1])
+    expect(r.values.all_year_ratio).toBe(0.08)
+    // 8% of (half of 1,000 plus 400).
+    expect(r.values.unpaid_ulae).toBeCloseTo(72, 9)
+    expect(r.tiles[1].label).toBe('ULAE ratio, all years')
+    expect(r.judgments.filter(j => j.default).map(j => j.field)).toEqual(['selected', 'opening'])
+  })
+
+  it('uses a selected ratio in place of the all-year one', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, selected: '5%' })
+    expect(r.values.unpaid_ulae).toBeCloseTo(45, 9)
+    expect(r.tiles[1].label).toBe('Selected ULAE ratio')
+  })
+
+  it('treats IBNR that is not pure as development on open claims', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, ibnr_basis: 'pure', pure: 100, selected: 0.1 })
+    // Half of 1,300 open, and all of the 100 not yet opened.
+    expect(r.values.unpaid_ulae).toBeCloseTo(75, 9)
+    expect(run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, ibnr_basis: 'pure', pure: 500 }).warnings).toEqual(['The pure IBNR is more than the whole IBNR.'])
+  })
+
+  it('divides by the average of paid and reported claims under Kittel', () => {
+    const r = run('reserving.ulae_kittel', { rows, case: 1000, ibnr: 400 })
+    expect(r.values.bases).toEqual([600, 700])
+    expect(r.values.ratios).toEqual([0.05, 50 / 700])
+    expect(r.values.all_year_ratio).toBeCloseTo(80 / 1300, 12)
+    expect(r.values.unpaid_ulae).toBeCloseTo((80 / 1300) * 900, 9)
+  })
+
+  it('moves the share spent at opening', () => {
+    expect(run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, opening: 0.6, selected: 0.1 }).values.unpaid_ulae).toBeCloseTo(80, 9)
+  })
+})
+
+describe('Credibility Weighting', () => {
+  it('gives Z to the indication and the rest to the complement', () => {
+    const r = run('ratemaking.credibility_weighting', { z: 0.6, indication: '10%', complement: '5%' })
+    expect(r.values.weighted).toBeCloseTo(0.08, 12)
+    expect(r.tiles[0]).toMatchObject({ label: 'Credibility-weighted change', unit: 'percent' })
+    expect(r.judgments.find(j => j.field === 'complement')?.default).toBe(false)
+  })
+
+  it('blends amounts from their own two fields', () => {
+    const r = run('ratemaking.credibility_weighting', { kind: 'amount', z: 0.25, indication_amount: 400, complement_amount: 600 })
+    expect(r.values.weighted).toBe(550)
+    expect(r.tiles[0]).toMatchObject({ label: 'Credibility-weighted amount', unit: 'money' })
+  })
+
+  it('is the indication at full credibility and the complement at none', () => {
+    expect(run('ratemaking.credibility_weighting', { z: 1, indication: -0.062, complement: 0.062 }).values.weighted).toBe(-0.062)
+    expect(run('ratemaking.credibility_weighting', { z: 0, indication: -0.062, complement: 0.062 }).values.weighted).toBe(0.062)
+    expect(() => run('ratemaking.credibility_weighting', { z: 1.2 })).toThrow()
+  })
+
+  it('takes Z from Partial Credibility', () => {
+    const out = run('credibility.partial_credibility', { claims: 683, standard: 1082 })
+    const next = tool('credibility.partial_credibility').next![0].build(out.input, out)
+    expect(run('ratemaking.credibility_weighting', next).input.z).toBeCloseTo(Math.sqrt(683 / 1082), 12)
   })
 })
 

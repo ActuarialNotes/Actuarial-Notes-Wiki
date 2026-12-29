@@ -42,6 +42,12 @@ import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
 import { claimTriangle } from './reserving/claimTriangle'
 import { expectedEmergence } from './reserving/expectedEmergence'
+import { frequencySeverity } from './reserving/frequencySeverity'
+import { caseOutstandingDevelopment } from './reserving/caseOutstandingDevelopment'
+import { caseAdequacyAdjustment } from './reserving/caseAdequacyAdjustment'
+import { settlementRateAdjustment } from './reserving/settlementRateAdjustment'
+import { ulaeClassical, ulaeKittel } from './reserving/ulae'
+import { credibilityWeighting } from './ratemaking/credibilityWeighting'
 import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
@@ -71,6 +77,8 @@ export const TOOLS: ToolSpec[] = [
   claimTriangle,
   insurerComparison,
   ratioTriangle,
+  caseAdequacyAdjustment,
+  settlementRateAdjustment,
   ageToAgeFactors,
   developmentToUltimate,
   chainLadder,
@@ -78,6 +86,10 @@ export const TOOLS: ToolSpec[] = [
   bornhuetterFerguson,
   benktander,
   capeCod,
+  frequencySeverity,
+  caseOutstandingDevelopment,
+  ulaeClassical,
+  ulaeKittel,
   expectedEmergence,
   earnedPremium,
   onLevelFactors,
@@ -89,6 +101,7 @@ export const TOOLS: ToolSpec[] = [
   permissibleLossRatio,
   lossRatioMethod,
   purePremiumMethod,
+  credibilityWeighting,
   distribution,
   limitedExpectedValue,
   expectedPayment,

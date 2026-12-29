@@ -1,8 +1,8 @@
 # Actuarial Tools — plan
 
-_Last updated: 2026-10-30 · Status: **Phase 1 nearly built; V2 built** — thirty-eight tools on
-the Tools page and in the MCP connector: thirty-five calculators, all but one checked against a
-published source, and three Data Sources. **§16.2** is the trend review (batch runs, fit
+_Last updated: 2026-12-29 · Status: **Phase 1 nearly built; V2 built** — fifty-one tools on
+the Tools page and in the MCP connector: forty-six calculators and five Data Sources (§16 says
+which calculators are checked against a published source; §16.5 is the latest batch). **§16.2** is the trend review (batch runs, fit
 diagnostics, marks, two-step and frequency × severity trend). §16 says what is built and §15 what is next. **§18 is the V2
 review**: what the first build looked like on a phone, and the four changes it led to —
 assumptions picked rather than typed (§6.6), a live figure on every card (§6.7), **Data Sources**
@@ -1232,15 +1232,16 @@ In order, each step shippable alone:
 
 ## 16. What's built (2026-10-10)
 
-**Thirty-five calculators and three Data Sources**, each in its own file under
-`quiz/src/lib/tools/<area>/`, every calculator but Frequency × Severity Trend (§16.2) reproducing a published worked example or exam question in CI
-(§17):
+**Forty-six calculators and five Data Sources**, each in its own file under
+`quiz/src/lib/tools/<area>/` (Classical ULAE and Kittel ULAE share `reserving/ulae.ts`), every
+calculator but Frequency × Severity Trend (§16.2) and Reconcile (§16.4) reproducing a published
+worked example or exam question in CI (§17):
 
 | Area | Tools |
 |---|---|
 | Data Sources (V2, §16.1) | Life Table, Price Index, Yield Curve — these read published tables rather than compute, so they carry no "Tested against" mark |
-| Reserving | Triangle from Claim Listing (§16.4), Ratio Triangle, Age-to-Age Factors, Development to Ultimate, Chain Ladder, Expected Claims, Bornhuetter-Ferguson, Benktander, Cape Cod, Expected Emergence (§16.4) |
-| Ratemaking | Earned Premium, On-Level Factors, Trend Fit, Frequency × Severity Trend, Trend Factor, Two-Step Loss Trend, Expense Ratios, Permissible Loss Ratio, Loss Ratio Method, Pure Premium Method |
+| Reserving | Triangle from Claim Listing (§16.4), Ratio Triangle, Case Adequacy Adjustment and Settlement Rate Adjustment (§16.5), Age-to-Age Factors, Development to Ultimate, Chain Ladder, Expected Claims, Bornhuetter-Ferguson, Benktander, Cape Cod, Frequency-Severity, Case Outstanding Development, Classical ULAE and Kittel ULAE (§16.5), Expected Emergence (§16.4) |
+| Ratemaking | Earned Premium, On-Level Factors, Trend Fit, Frequency × Severity Trend, Trend Factor, Two-Step Loss Trend, Expense Ratios, Permissible Loss Ratio, Loss Ratio Method, Pure Premium Method, Credibility Weighting (§16.5) |
 | Loss distributions | Distribution, Limited Expected Value, Expected Payment |
 | Credibility | Full Credibility Standard, Partial Credibility, Bühlmann Credibility |
 | Financial mathematics | Interest Converter, Annuity, Present Value, Internal Rate of Return, Loan Schedule, Bond Price, Bond Yield, Bond Amortization, Duration & Convexity, Redington Immunization |
@@ -1475,8 +1476,8 @@ The first of the tools an analyst needs before and after the methods (roadmap A2
   Expected = (ultimate − claims at start) ÷ (1 − % at start) × (% at end − % at start), by
   origin, beside the actual emergence where the claims at the end are given. Reported or paid.
   An origin 100% developed at the start expects nothing, with a warning when its ultimate and its
-  claims differ. The percentages are typed (1 / CDF); it does not yet read them off Development
-  to Ultimate by age.
+  claims differ. The percentages were typed (1 / CDF) until §16.5, which reads them off
+  Development to Ultimate.
 - **Reconcile** (`general.reconcile`): each figure against its control total, less what is
   already explained; an item ties when what is left is within the tolerance, a share of the
   control and a judgment that defaults to 0. Every item that doesn't tie is a warning. It sits in
@@ -1484,11 +1485,57 @@ The first of the tools an analyst needs before and after the methods (roadmap A2
   the worked example on the vault's Data Reconciliation page and has **no published check**: no
   source in the vault prints a reconciliation exhibit, so it carries no "Tested against" mark.
 
+### 16.5 Seven more tools, and Expected Emergence's percentages (2026-12-29)
+
+The second batch of roadmap A20. Each tool is one question and one method, and each is held to a
+Friedland or Werner & Modlin exhibit in CI (§17).
+
+- **Frequency-Severity** (`reserving.frequency_severity`, Friedland Ch. 11): ultimate claims =
+  ultimate counts × ultimate severity by origin, and IBNR where reported claims are given. The
+  counts and severities are inputs: projecting each is Age-to-Age Factors' and Chain Ladder's
+  job, and trending a severity is Trend Factor's, so the tool has no trend input.
+- **Case Outstanding Development** (`reserving.case_outstanding_development`, Ch. 12, Approach
+  #1, Wiser's): from a case outstanding triangle and a cumulative paid triangle, the ratios of
+  incremental paid to the previous case outstanding and of case outstanding to the previous case
+  outstanding, each averaged over the latest n origins (a judgment; 0 is all), then run out to
+  the last age, where a ratio to ultimate (a judgment, default 1) closes the case outstanding.
+  Friedland projects on ratios rounded to three decimals, so *Ratios* offers Unrounded or 3
+  decimals. Not built: a ratio selected age by age, and Approach #2 (the self-insurer's, Exhibit
+  III), which needs industry development factors.
+- **Case Adequacy Adjustment** (`reserving.case_adequacy_adjustment`, Ch. 13, the first
+  Berquist-Sherman adjustment): the latest diagonal's average case outstanding, taken back one
+  origin step at a time at an annual severity trend (a judgment), times open counts, plus paid
+  claims. It gives the adjusted reported claim triangle and hands it to Age-to-Age Factors. The
+  trend is per origin step, so origins are annual.
+- **Settlement Rate Adjustment** (`reserving.settlement_rate_adjustment`, Ch. 13, the second):
+  the latest diagonal's disposal rates times each origin's ultimate counts give the adjusted
+  closed counts; adjusted paid claims are read at those counts off an exponential curve through
+  the two points of paid against closed counts on either side (the nearest pair, where the count
+  is outside them). It gives the adjusted paid triangle and hands it to Age-to-Age Factors. The
+  ultimate counts are an input.
+- **Classical ULAE** and **Kittel ULAE** (`reserving.ulae_classical`, `reserving.ulae_kittel`,
+  Ch. 17; one file, `reserving/ulae.ts`): the ratio of paid ULAE to paid claims, or to the
+  average of paid and reported claims, by year and over all years; the selected ratio is a
+  judgment (0 takes the all-year ratio). Unpaid ULAE = ratio × [(1 − share spent opening) × case
+  outstanding + IBNR], with the share a judgment (default 50%) and the IBNR taken whole or as
+  pure IBNR with the rest treated as case. Not built: Mango-Allen (Exhibit III) and
+  Conger-Nolibos.
+- **Credibility Weighting** (`ratemaking.credibility_weighting`, Werner & Modlin Ch. 12): Z ×
+  indication + (1 − Z) × complement, for rate changes or amounts. Z and the complement are
+  judgments. Partial Credibility hands it Z. It sits in Ratemaking, where the indication is.
+- **Expected Emergence** now takes its two percentages from Development to Ultimate: a *Use in*
+  hand-off, and a **From** source on each of the two columns (`percentsAt` in
+  `reserving/handoffs.ts`, `COLUMN_SOURCES` in `lib/toolColumns.ts`), so a workflow can fill
+  them too. By position, as the CDFs are laid over a method: the latest origin starts at the
+  first age's percentage and ends at the second's, and an origin past the last age stays at the
+  last percentage. The period is therefore one age long. A period of another length (a quarter
+  on annual ages) still needs the percentages typed, since no tool interpolates a pattern.
+
 ## 17. Tested against (R6)
 
-Thirty-four of the thirty-five calculators reproduce published work in CI (Frequency × Severity
-Trend is the exception, §16.2): 545 printed values across 33 exhibits of the
-two Exam 5 texts, and 46 published exam questions. One pair of lists — `CHECKS` in
+Every calculator but Frequency × Severity Trend (§16.2) and Reconcile (§16.4) reproduces
+published work in CI: 895 printed values (`CHECKS`, counted 2026-12-29), most of them from the
+two Exam 5 texts, and the published exam questions of `QUESTION_CHECKS`. One pair of lists — `CHECKS` in
 `quiz/src/lib/tools/checks.ts` and `QUESTION_CHECKS` in `questionChecks.ts` — is both what
 `checks.test.ts` runs and what the card's ⋯ menu, the catalogue's tick and the connector's
 `tested_against` say, so a tool can only claim a check that passes.
@@ -1513,6 +1560,13 @@ pattern, not typed. The output is `quiz/src/lib/tools/fixtures/*.json`, committe
 | Benktander | Ch. 9, Exhibits III and V | 60 ultimates under the changing-conditions scenarios, from Exhibit III's expected claims |
 | Cape Cod | Ch. 10, Exhibit I, Sheets 1–2 | the used-up premium, the 69.5% claim ratio, and 30 expected claims, IBNR and ultimates |
 | Expected Emergence | Ch. 15, Exhibit IV, Sheet 3 | 34 values: each accident year's expected and actual emergence in 2008 and their difference, and the total expected. The printed total actual (407) is left out, because the origins' printed claims sum to 408 |
+| Frequency-Severity | Ch. 11, Exhibit I, Sheets 7 and 8; Exhibit III, Sheet 10; Exhibit IV, Sheet 3 | 30 values: ultimate claims from the selected counts and severities, and Exhibit I's IBNR. Exhibit IV's 2008 ultimate is held within half a claim at the severity, because its counts are printed rounded |
+| Case Outstanding Development | Ch. 12, Exhibit I, Sheets 2, 3 and 5 | 51 values: the latest-3 averages of both ratios, and each accident year's ultimate, IBNR and unpaid with their totals, on ratios rounded to three decimals as the exhibit's are. Exhibit II (an irregular triangle) and Exhibit III (Approach #2) are left out |
+| Case Adequacy Adjustment | Ch. 13, Exhibit I, Sheet 6 | 72 cells: the adjusted average case outstanding and the adjusted reported claims, to the dollar |
+| Settlement Rate Adjustment | Ch. 13, Exhibit II, Sheets 2, 4, 5 and 8 | 72 cells: the adjusted closed counts within one claim, and the adjusted paid claims with the rounding of the printed counts carried through. Sheet 7's fitted a and b are left out: the page prints them two-up and they are not read |
+| Classical ULAE | Ch. 17, Exhibit I; Exhibit IV, Sheet 2 | 16 values: the yearly and all-year ratios and the unpaid ULAE, on total IBNR and on pure IBNR |
+| Kittel ULAE | Ch. 17, Exhibit II; Exhibit IV, Sheet 2 | 27 values: the same, with the average of paid and reported claims under the ratio |
+| Credibility Weighting | Werner & Modlin (2016), Appendices A-7, B-5, C-7 | the three credibility-weighted rows: −6.2% and 41.6% indicated changes and the $493.63 pure premium |
 | Earned Premium | Werner & Modlin (2016), Ch. 4, Tables 4.7, 4.11, 4.13, 4.18–4.21 | 24 written and earned exposures, annual and six-month policies, calendar and policy year |
 | On-Level Factors | Appendix A, Current Rate Level - 1 and - 2 | 35 shares of earned premium by rate level group, 5 average rate levels, 5 on-level factors |
 | Trend Fit | Appendix A, Premium Trend - 1; Loss Trend - 1 | 24 exponential fits: average premium, frequency, severity and pure premium over 20, 16, 12, 8, 6 and 4 points |

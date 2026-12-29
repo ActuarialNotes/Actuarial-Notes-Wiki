@@ -293,6 +293,38 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')
   })
 
+  test('browses every calculation from the library, and starts a workflow with one', async ({ page }) => {
+    await page.goto('/workflows')
+    await expect(page.getByTestId('workflow-template')).toHaveCount(3)
+    await expect(page.getByTestId('workflow-area')).toHaveCount(8)
+    await expect(page.getByTestId('workflow-browse-tool')).toHaveCount(0)
+
+    // A practice area opens its calculations under the tiles.
+    await page.locator('[data-testid="workflow-area"][data-area="reserving"]').click()
+    await expect(page.locator('[data-testid="workflow-browse-tool"][data-ref="reserving.chain_ladder"]')).toBeVisible()
+
+    // One search covers the templates, the calculations and the data.
+    await page.getByTestId('workflow-search').fill('yield')
+    await expect(page.getByTestId('workflow-area')).toHaveCount(0)
+    await expect(page.locator('[data-testid="workflow-browse-tool"][data-ref="data.yield_curve"]')).toBeVisible()
+    await expect(page.locator('[data-testid="workflow-template"][data-template="bond-risk"]')).toBeVisible()
+    await page.getByTestId('workflow-search').fill('zzzz')
+    await expect(page.getByTestId('workflow-browse-none')).toBeVisible()
+    await page.getByTestId('workflow-search').fill('')
+
+    // The Calculations tab lists every area's; a tool starts a workflow with itself as the first step.
+    await page.locator('[data-testid="workflow-tab"][data-tab="calculations"]').click()
+    await expect(page.getByTestId('workflow-browse-group')).toHaveCount(7)
+    await page.locator('[data-testid="workflow-browse-tool"][data-ref="reserving.chain_ladder"]').click()
+    await page.getByTestId('workflow-browse-start').click()
+    await expect(page).toHaveURL(/\/workflows\/wf-/)
+    await expect(page.getByTestId('workflow-step-name')).toHaveText(['Chain Ladder'])
+
+    // Its card says how many steps use the reader's numbers.
+    await page.getByTestId('workflow-back').click()
+    await expect(page.getByTestId('workflow-card-progress')).toHaveText('0 of 1 step uses your numbers')
+  })
+
   test('looks at a template without saving it, and keeps it at the first change', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     await expect(page.getByTestId('workflow-tally')).toHaveText('4 steps')

@@ -1,13 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-13
+  status: verified
+  confidence: low
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:1560851ee6f344f805f2243f768f9fa90de655e7cea4259712850090b1ae0821
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p.94 and p.117 (PDF pp.106, 129), Ch. 11 p.197 (PDF p.209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.7 (PDF p.19), Ch. 6 pp.94-95 and 117-118 (PDF pp.106-107, 129-130), Ch. 11 pp.192-193 and 197 (PDF pp.204-205, 209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 3 p.42 (PDF p.48), Ch. 6 p.73 (PDF p.79), Ch. 11 pp.194-200 (PDF pp.200-206), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 eq. 2.67-2.69 and Example 2.15 (a fixed limit damps the trend), PDF p.81; §5.5 eq. 5.19 and Example 5.10 (10% trend on a Pareto loss raises the average claim excess of 5,000 by 3.75%), PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Credibility, §9.2.3 eq. 9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+  open_findings: 3
   open_critical: 0
   log: .verify/Concepts/Severity.md
 ---

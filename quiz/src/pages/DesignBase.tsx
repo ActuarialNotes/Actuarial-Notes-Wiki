@@ -7,16 +7,22 @@
 // sizes without a screen that uses them yet.
 
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Lock, Play, RotateCcw, Plus, Repeat, X, Check } from 'lucide-react'
+import { BarChart3, Calculator, ChevronDown, ChevronRight, Database, Link2, ListChecks, Lock, Play, RotateCcw, Plus, Repeat, Search, Tag, Timer, Triangle, X, Check } from 'lucide-react'
 import { AnswerDot } from '@/components/AnswerDot'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { LevelSquare, LevelSquareKey, LevelSquares } from '@/components/LevelSquare'
 import { ProBadge } from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
+import { COVER_ACTION, COVER_GLASS, Cover, CoverArt, CoverStrip } from '@/components/ui/Cover'
+import { FAMILY_CHIP, FILLED_CARD_PRESSABLE, FILLED_ROW, FilledCard, SHELF_GROUND } from '@/components/ui/FilledCard'
+import { IconTile } from '@/components/ui/IconTile'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, OutlineCard } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_LABEL, ANSWER_PENDING, ANSWER_SOLID, ANSWER_STATES, ANSWER_TEXT, type AnswerState } from '@/lib/answerState'
+import { COVER_MOTIFS } from '@/lib/coverArt'
+import { EXAM_HUES } from '@/lib/examColors'
+import { FAMILY, familyStyle } from '@/lib/familyColor'
 import type { MasteryState } from '@/lib/mastery'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { LEVEL_SQUARE_ORDER } from '@/lib/levelSquare'
@@ -57,6 +63,16 @@ const LENGTHS = [
   { minutes: 45, dots: [6, 3, 7] },
 ]
 
+/** Hues to look at the cover look in: Exam P's, and four from round the wheel. */
+const LOOK_HUES = [
+  { name: 'Exam P', hue: EXAM_HUES.P },
+  { name: '165', hue: 165 },
+  { name: '105', hue: 105 },
+  { name: '32', hue: 32 },
+  { name: '345', hue: 345 },
+  { name: '275', hue: 275 },
+]
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
@@ -69,6 +85,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function DesignBase() {
   const [popup, setPopup] = useState(() => new URLSearchParams(window.location.search).has('popup'))
   const [length, setLength] = useState(25)
+  const [hue, setHue] = useState(LOOK_HUES[0].hue)
 
   return (
     <div className={cn(GROUND, 'min-h-screen')} data-testid="design-base">
@@ -248,6 +265,105 @@ export default function DesignBase() {
             <span className={cn('ml-auto text-[17px] font-semibold', ANSWER_TEXT.correct)}>▲ 2 today</span>
           </p>
         </Section>
+      </div>
+
+      {/* The cover look (style guide §14): covers, the family colour, icon tiles and filled cards. */}
+      <div className={cn(SHELF_GROUND, FAMILY)} style={familyStyle(hue)} data-testid="design-base-look">
+        <div className="mx-auto flex max-w-5xl flex-col gap-10 px-3 py-10 sm:px-8">
+          <div role="radiogroup" aria-label="Family colour" className="flex flex-wrap gap-2">
+            {LOOK_HUES.map(option => (
+              <Button
+                key={option.name}
+                role="radio"
+                aria-checked={option.hue === hue}
+                variant={option.hue === hue ? 'default' : 'edge'}
+                size="sm"
+                onClick={() => setHue(option.hue)}
+              >
+                {option.name}
+              </Button>
+            ))}
+          </div>
+
+          <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <Section title="Cover, tall">
+              <Cover seed="Workflows" motif="squeeze" hue={hue} className="rounded-[20px]">
+                <span className="text-[15px]">Apply</span>
+                <div className="mt-auto">
+                  <h3 className="text-[46px] font-bold leading-none tracking-tight">Workflows</h3>
+                  <p className="mt-2 max-w-[30ch] text-[17px] leading-snug">Chain calculations together, and run them on your own numbers.</p>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  <span className={cn(COVER_GLASS, 'flex h-[50px] min-w-[200px] flex-1 items-center gap-2.5 rounded-2xl px-3.5 text-[17px]')}>
+                    <Search className="h-[18px] w-[18px]" aria-hidden="true" />
+                    Search
+                  </span>
+                  <button type="button" className={COVER_ACTION}>
+                    <Plus className="h-[18px] w-[18px]" aria-hidden="true" />
+                    New workflow
+                  </button>
+                </div>
+              </Cover>
+            </Section>
+
+            <Section title="Cover, short, and filled cards">
+              <div className="flex flex-col gap-3.5">
+                <Cover seed="Exam P" motif="horizon" hue={hue} size="short" className="rounded-[20px]">
+                  <span className={cn(COVER_GLASS, 'flex h-10 items-center gap-2 self-start rounded-full pl-1.5 pr-3 text-[15px] font-semibold')}>
+                    <ExamLogo examKey="P" size="sm" />
+                    Exam P
+                    <ChevronDown className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <p className="flex items-baseline gap-2">
+                    <span className="text-[60px] font-bold leading-none tracking-tight">52</span>
+                    <span className="text-[19px]">days to your exam</span>
+                  </p>
+                </Cover>
+                <FilledCard className={cn('relative', FILLED_CARD_PRESSABLE)} tabIndex={0}>
+                  <CoverStrip seed="Quiz" motif="cascade" hue={hue} />
+                  <IconTile icon={ListChecks} className="absolute left-3.5 top-[38px]" />
+                  <div className="flex flex-col gap-1 px-4 pb-4 pt-7">
+                    <h3 className="text-lg font-semibold">Quiz</h3>
+                    <span className="text-sm">10 questions</span>
+                    <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted">
+                      <span className="block h-full w-[27%] rounded-full bg-family" />
+                    </span>
+                  </div>
+                </FilledCard>
+                <FilledCard>
+                  {[[Timer, 'Practice Exam'], [Calculator, 'Tools'], [Database, 'Data Sources']].map(([icon, name]) => (
+                    <div key={name as string} className={FILLED_ROW}>
+                      <IconTile icon={icon as typeof Timer} tone="soft" />
+                      <span className="flex-1 text-base font-semibold">{name as string}</span>
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                  ))}
+                </FilledCard>
+                <div className="flex flex-wrap items-center gap-2">
+                  <IconTile icon={Triangle} />
+                  <IconTile icon={Tag} tone="soft" />
+                  <IconTile icon={BarChart3} size="sm" />
+                  <IconTile icon={Link2} size="sm" tone="soft" />
+                  <span className={FAMILY_CHIP}><Link2 className="h-3.5 w-3.5" aria-hidden="true" />Chain Ladder</span>
+                  <span className={FAMILY_CHIP}><BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />Distribution</span>
+                </div>
+              </div>
+            </Section>
+          </div>
+
+          <Section title="Cover designs">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {COVER_MOTIFS.map(motif => (
+                <li key={motif} className="flex flex-col gap-1.5">
+                  <span className="relative isolate block aspect-[4/3] overflow-hidden rounded-[18px] bg-black">
+                    <CoverArt seed="Exam P" motif={motif} hue={hue} />
+                  </span>
+                  <span className="text-sm font-medium">{motif}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
       </div>
 
       {popup && (

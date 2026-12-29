@@ -512,6 +512,22 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
+- **X20: the cover look (the maintainer's direction, 2026-12-29; step 1 of 5 built the same day).**
+  The look of the Workflows starting page, taken to the rest of the app: a dark **cover** of band
+  art drawn from a name, **one colour for each family** (an exam, or a practice area on Apply), an
+  **icon tile** for every thing, and **filled cards on a grey ground**. It reverses two rules of
+  the redesign (X11, `redesign-spec.md` §2.1) on the screens that take it, *no filled card
+  surfaces* and *the exam's hue on its logo only*, and keeps the others: one filled button a
+  screen, neutral level squares, Start on Today's first screen. Screens where a reader chooses
+  take all of it; Today and an exam's page take the cover only; a question, its feedback, results,
+  Analytics, a concept's text and a tool's own page take none, which is also how the family colour
+  stays clear of answer green, red and amber (`style-guide.md` §14). Built: **the pieces**
+  (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`, `components/ui/Cover.tsx`,
+  `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`; no screen a reader sees has changed.
+  Next, in order: **Apply** (the Workflows starting page, Apply's home, Tools, Data Sources);
+  **Practice's home and the exam page's header**; **Today's cover**; **You, the Store and the
+  Resources shelf**, then the redesign spec's §2 rewritten to say what was built. Open: a hue for
+  each practice area (the mock's sit beside the exams' and have not been checked against them).
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
   (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
@@ -1864,6 +1880,10 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, the cover look's pieces (X20, step 1).** The maintainer chose the look of the
+  Workflows starting page for the rest of the app. The cover and its ten designs, the family
+  colour, the icon tile and the filled card are built as shared pieces and shown at
+  `/design/base`. No screen uses them yet. Style guide §14.
 - **2026-12-28, the title bar, the type ramp, corners and hairlines (X19, steps 2 to 4).** Today
   and Practice bring back a slim bar naming the page on a scroll up, as Learn's pages do. Eight
   type sizes have names and the large four their own tracking. Cards, tiles and grouped lists

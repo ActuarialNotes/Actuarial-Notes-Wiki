@@ -1564,3 +1564,103 @@ cell there is one of four things, and the box alone says which:
   table**, a table typed in on a data or task step) is a box like any other cell.
 - Numbers are set right and names left, in a box or out of one, so a column reads down.
 
+---
+
+## 14. The cover look
+
+The maintainer's direction of 2026-12-29 (roadmap X20): the look of the Workflows starting page,
+taken to the screens where a reader is choosing. It reverses two of §13.1's rules on those
+screens, *no filled card surfaces* and *the exam's hue on its logo only*, and keeps the rest of
+§13. **Only the pieces are built.** No screen a reader sees uses them yet; `/design/base` shows
+them in both themes under the redesign's own pieces.
+
+How far a screen goes:
+
+| How much | Screens | Why |
+|---|---|---|
+| All of it | Apply's home, Tools, Data Sources, Workflows, Practice's home, the Resources shelf, the Store, You | A reader is finding one thing among many, and colour and icons help |
+| The cover only | Today, an exam's page, a past paper's list | One thing matters on each. A cover names the place and the exam; the rest stays §13 |
+| None | A question, its feedback, results, Analytics, a concept's text, a tool's own page | Green, red and amber mean an answer there (§13.3). Another colour beside them weakens that |
+
+A screen is in the cover look or it is not. Don't put a filled card on a §13 screen, or an
+outlined card under a cover's shelves.
+
+### 14.1 The cover
+
+`components/ui/Cover.tsx`. Dark band art with the place's title, one line and its search over it.
+A cover is black in both themes, so what sits on it is white.
+
+| Part | Piece | Rule |
+|---|---|---|
+| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
+| Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
+| Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
+| Short | `<Cover size="short">` | Today's. As tall as what is on it, and it carries only what Today showed already (the exam, the days left, the week), so **Start stays on the first screen** (redesign spec §4.1) |
+| Strip | `CoverStrip` | 60px of art across the top of a card, with the card's icon tile sitting across its lower edge |
+| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
+| The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
+
+**Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
+`horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
+for distributions, `cascade` for a development triangle). Otherwise leave `motif` out and
+`coverMotifFor` picks one from the name, the same one each time. Things in one family share a hue
+and are told apart by their design, so colour goes on meaning the family.
+
+A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
+point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square.
+
+### 14.2 The family colour
+
+`lib/familyColor.ts`. A family is a group of things that share one hue. On Apply it is a practice
+area. Everywhere else it is an exam, and the hue is `EXAM_HUES` (`lib/examColors.ts`): don't grow
+a second palette for exams.
+
+Put the `FAMILY` class and `familyStyle(hue)` on an element, and everything inside can use:
+
+| Token | Tailwind | For |
+|---|---|---|
+| `--family` | `text-family`, `bg-family` | The colour as text, an icon or a bar's fill. 4.5:1 on a tinted chip in both themes |
+| `--family-solid` | `bg-family-solid` | The fill under a white icon. 3:1 against white at every hue |
+| `--family-tint` | `bg-family-tint` | The pale wash behind `--family`: 10% in light, 16% in dark |
+
+A hue is not a readable colour by itself: at one lightness a green is far brighter than a blue.
+`familyTones` works out the lightness each tone needs at that hue, and `familyColor.test.ts`
+checks all 360.
+
+- **May wear it:** a cover, an icon tile, a progress bar, a chip (`FAMILY_CHIP`).
+- **May not:** a button (the pick and the main action stay black and white, §7.0), a level square
+  (§13.2), and anything on a screen that shows answers. Some families sit on the answer hues
+  (Exam 9 is red, CIA's P&C exams green), which is why the rule is the screen and not the hue.
+- `--tint` (today's study plan, §7.0) is a different thing and stays.
+
+### 14.3 The icon tile
+
+`components/ui/IconTile.tsx`. A thing's icon on a rounded square in its family's colour.
+
+| Tone | Look | For |
+|---|---|---|
+| `solid` | `--family-solid`, white icon, a soft shadow in light | A destination: a card, a place, a group's heading |
+| `soft` | `--family-tint`, icon in `--family` | A row in a list, a step |
+
+40px, or 32px with `size="sm"`. It is decorative: the name beside it says what the thing is
+(§10). A concept never gets one, since its mark is its level square.
+
+### 14.4 Filled cards on a grey ground
+
+`components/ui/FilledCard.tsx`.
+
+| Role | Class | Rule |
+|---|---|---|
+| Ground | `SHELF_GROUND` | `--background`: a step off white in light, black in dark |
+| Card | `FilledCard` / `FILLED_CARD` | `--card`, 20px smooth corners, `--shadow-card`, no outline |
+| A card that is pressed | `FILLED_CARD_PRESSABLE` | Gives a little under a press (not with reduced motion), and takes the app's focus ring |
+| Row | `FILLED_ROW` | 60px, parted by a hairline |
+
+An answer choice is never a filled card. It stays outlined (§13.3) so its green or red edge reads.
+
+### 14.5 Still to build
+
+The order is roadmap X20's: Apply (the Workflows starting page, Apply's home, Tools, Data
+Sources), then Practice's home and the exam page's header, then Today's cover, then You, the
+Store and the Resources shelf. Shelves under a sticky row of tabs with counts, and the sheet that
+opens a card before the reader goes to it, are built with the first screen that needs them.

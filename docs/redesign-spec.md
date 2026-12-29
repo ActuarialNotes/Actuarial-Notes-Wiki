@@ -487,6 +487,11 @@ Today's Study Plan is not on this page; the day's session is on Today. Games sta
 > with a back arrow to Practice. Flashcards says how many cards the exam in focus has, as level
 > squares, and where the reader left off. Projects was a third card here for part of the day,
 > and went back to Apply (§7c.1) by the maintainer's decision.
+>
+> **Changed 2026-12-29.** **Practice Exam** is a card of its own on Practice's home, between
+> Quiz and Flashcards, saying the paper's time (its length where no pace is on file). It opens the same popup the row did
+> (`components/practice/PracticeExamPopup.tsx`), which loads the bank only when opened. The
+> Quiz screen no longer has the row.
 
 > **Changed 2026-12-29.** The quiz card is filled again, with a pale wash of the exam's colour
 > (the maintainer's request; style guide §13.1). Everything on it stays black and white.

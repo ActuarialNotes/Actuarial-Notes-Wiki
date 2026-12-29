@@ -17,7 +17,7 @@ import { filterQuestions } from '@/lib/parser'
 import type { QuizMode } from '@/lib/parser'
 import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
 import { cn } from '@/lib/utils'
-import { buildPastExamRows, examSourceLabel, PRACTICE_EXAM_LABEL, practiceExamQuestions } from '@/lib/pastExams'
+import { buildPastExamRows, examSourceLabel, practiceExamQuestions } from '@/lib/pastExams'
 import { PUBLISHER_ORDER, questionPublisher } from '@/lib/questionPublisher'
 import { examStatus } from '@/lib/examStatus'
 import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficulty'
@@ -50,7 +50,6 @@ import {
 import {
   papersCountDetail,
   QUIZ_SCREEN,
-  practiceExamDetail,
   rowDuration,
   settingPills,
   toggleTopic,
@@ -87,8 +86,9 @@ import type { Question } from '@/lib/parser'
 
 // The Quiz screen (`/practice/quiz`, docs/redesign-spec.md §7a.1; roadmap X12),
 // the Quiz card of Practice's home (pages/PracticeHome.tsx): the exam in focus,
-// a search row, the reader's own quiz as an outlined card, then rows for a
-// Practice Exam and the exam's past papers. What the
+// a search row, the reader's own quiz as an outlined card, then rows for the
+// exam's past papers and the quiz history (a Practice Exam is its own card on
+// Practice's home). What the
 // builder decides (the pools, the draw's size, each launch's address) is
 // lib/quizBuilder.ts; what the card and rows say is lib/practiceHome.ts and
 // lib/quizSetup.ts; this page holds the state that joins them.
@@ -102,7 +102,7 @@ const AllExamsList = lazy(() => import('@/components/switcher/AllExamsList'))
 const RegistrationNudge = lazy(() => import('@/components/RegistrationNudge'))
 
 /** Which popup is open. */
-type Sheet = 'topics' | 'settings' | 'practice' | 'samples'
+type Sheet = 'topics' | 'settings' | 'samples'
 
 /** Who published an exam's undated questions: "SOA", "SOA, Actuarial Notes". */
 function sourceDetail(questions: readonly Question[]): string {
@@ -683,9 +683,6 @@ export default function Landing() {
           </div>
 
           <div className="mt-[18px] flex flex-col">
-            <button type="button" aria-haspopup="dialog" onClick={() => setSheet('practice')} className={ROW}>
-              <RowBody title={PRACTICE_EXAM_LABEL} detail={practiceExamDetail(practiceCount, practiceSeconds)} />
-            </button>
             {pastExamRows.length > 0 ? (
               <Link to={`/papers?topic=${encodeURIComponent(topic)}`} className={ROW}>
                 <RowBody title={examSourceName} detail={sourceRowDetail} />
@@ -775,22 +772,6 @@ export default function Landing() {
             onConceptLinksChange={quizSettings.onConceptLinksChange}
           />
         </StartPopup>
-      )}
-
-      {sheet === 'practice' && (
-        <PaperPopup
-          title={PRACTICE_EXAM_LABEL}
-          questionCount={practiceCount}
-          duration={practiceSeconds === null ? null : rowDuration(practiceSeconds)}
-          note={practiceCount > 0
-            ? `Drawn from the whole ${examLabel} bank, in the real paper's shape and mix of difficulty.`
-            : 'This exam has no questions to draw a Practice Exam from yet.'}
-          settings={examSettings}
-          timedPace={timedPace}
-          canStart={practiceCount > 0}
-          onStart={startPractice}
-          onClose={closeSheet}
-        />
       )}
 
       {sheet === 'samples' && (

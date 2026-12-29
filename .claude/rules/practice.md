@@ -15,9 +15,11 @@ paths:
 - **Phase G, Practice, is built** (§8 again), and reworked by roadmap X12 (2026-11-29):
   **Practice's home** (`pages/PracticeHome.tsx`, `/`) is the exam in focus and two cards in Apply's shape (`PlaceCard` in `components/apply/ApplyParts.tsx`): **Quiz**
   (the bank's count — counted at build time, `virtual:question-counts`, so `/` never fetches the
-  bank — and the last quiz on it) and **Flashcards** (the exam in focus's cards as level
+  bank — and the last quiz on it), **Practice Exam** (since 2026-12-29: the paper's time, or its
+  length with no pace on file, opening `components/practice/PracticeExamPopup.tsx`, which is mounted only while open so
+  the bank is fetched then and not before) and **Flashcards** (the exam in focus's cards as level
   squares and *Continue at*). The Quiz card opens the **Quiz screen** (`pages/Landing.tsx`,
-  `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup, Practice Exam and
+  `/practice/quiz`, `QUIZ_SCREEN` in `lib/practiceHome.ts`): the setup popup and
   Past papers. An old address of the home that asked the builder for something (`/?topic=…`,
   an autostart, `?concept=`) opens the Quiz screen with the same query (`quizScreenRedirect`).
   See `past-papers-pdf.md` and `search.md` beside this file, and `quizBuilder.ts` here. Flashcards
@@ -54,8 +56,8 @@ paths:
   (`settingPills`) — **Shuffle**, a round icon beside Start, which draws the questions now at random
   (`drawIdsAtRandom`), shows them as marks beside the time (a press lists them) and is what Start then sits (a stored-ids launch; any change to the card
   clears the draw), and Start, the page's one filled
-  button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
-  **Sample questions**, a popup, for an exam with no released sittings). Each
+  button); then a row for **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
+  **Sample questions**, a popup, for an exam with no released sittings) and one for Quiz history. Each
   opens its own `StartPopup` (`SetupSheet.tsx`, a black popup): **Topics** the learning objectives as
   checkboxes with their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a
   topic's concepts), **Settings** difficulty as three buttons with counts, the **All / Not tried /

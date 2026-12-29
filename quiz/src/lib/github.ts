@@ -260,13 +260,14 @@ function ssWrite(p: string, v: string): void {
   try { sessionStorage.setItem(WIKI_FILE_SS_PREFIX + p, v) } catch { /* quota */ }
 }
 
+/** A page the app already holds, at once: what a page draws on its first frame rather than a loading line. */
+export function bundledWikiFile(filePath: string): string | undefined {
+  return virtualWikiFiles.get(filePath) ?? wikiContentLookup?.(filePath)
+}
+
 export async function fetchWikiFile(filePath: string): Promise<string> {
-  const virtual = virtualWikiFiles.get(filePath)
-  if (virtual !== undefined) return virtual
-  if (wikiContentLookup) {
-    const bundled = wikiContentLookup(filePath)
-    if (bundled !== undefined) return bundled
-  }
+  const held = bundledWikiFile(filePath)
+  if (held !== undefined) return held
   if (wikiFileMemCache.has(filePath)) return wikiFileMemCache.get(filePath)!
   const ss = ssRead(filePath)
   if (ss !== null) { wikiFileMemCache.set(filePath, ss); return ss }

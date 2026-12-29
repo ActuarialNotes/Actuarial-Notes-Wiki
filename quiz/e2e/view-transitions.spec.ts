@@ -126,6 +126,41 @@ test.describe('tab-switch view transitions', () => {
     expect((await runs())[0]).toBeGreaterThan(300)
   })
 
+  test('on a phone, the cover opens into an exam and shuts on the way back', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.addInitScript(() => {
+      const w = window as unknown as { __covers: unknown[] }
+      w.__covers = []
+      const original = document.startViewTransition?.bind(document)
+      if (!original) return
+      document.startViewTransition = ((cb: () => void) => {
+        const transition = original(cb)
+        transition.ready.then(() => {
+          const root = document.documentElement
+          const running = document.getAnimations()
+            .map(a => `${(a.effect as KeyframeEffect).pseudoElement} ${(a as CSSAnimation).animationName}`)
+          w.__covers.push({
+            move: root.dataset.paper,
+            grows: Math.sign(parseFloat(root.style.getPropertyValue('--paper-cover-travel'))),
+            coverMoves: running.some(r => r.startsWith('::view-transition-group(paper-cover)')),
+            sideways: running.some(r => /paper-(slide|lay|slip|swipe|uncover)/.test(r)),
+          })
+        }, () => {})
+        return transition
+      }) as typeof document.startViewTransition
+    })
+    const covers = () => page.evaluate(() => (window as unknown as { __covers: unknown[] }).__covers)
+    await studying(page)
+    await page.goto('/wiki')
+    await page.locator('a[data-tour="exam-p"]').click()
+    await expect(page.getByTestId('exam-cover')).toBeVisible()
+    await expect.poll(covers).toEqual([{ move: 'open', grows: 1, coverMoves: true, sideways: false }])
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.paper)).toBeUndefined()
+    await page.getByRole('link', { name: 'Back to Study Guides' }).click()
+    await expect(page.getByTestId('study-guides-exam')).toBeVisible()
+    await expect.poll(async () => (await covers()).slice(1)).toEqual([{ move: 'shut', grows: -1, coverMoves: true, sideways: false }])
+  })
+
   test('a popup is drawn leaving, and is gone', async ({ page }) => {
     await studying(page)
     await page.goto('/dashboard')

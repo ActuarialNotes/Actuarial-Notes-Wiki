@@ -916,6 +916,7 @@ state is a sheet moving, and *which way* it moves says what kind of change it wa
 | `next` / `prev` | a tab switch | the desk slides: the tab to the right (or left) comes in beside the one going, both sheets moving together over a strip of desk |
 | `push` | a link deeper into a tab (Study Guides → an exam, the quiz builder → a quiz → its review), or a screen deeper on one page (the Quiz tab's exam list → one exam's builder, Quiz Battle's way in → its lobby or a setup → a battle) | a new sheet is laid over from the right, with a shadowed edge; the one it covers slips a little left and shades |
 | `pop` | Back, or a link *up* the tab (the review's "back to the builder"), or a page's own back arrow out of a deeper screen | the top sheet is swiped off to the right, uncovering the one it lay on |
+| `open` / `shut` | on a phone, Study Guides → an exam's page, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
 | `turn` / `return` | a quiz's Next / Back | the answered question slides off the pile, tipping a little as a pushed page does, and the next rises into place; Back slides it back on |
 | *(dialog)* | a modal opening | the room dims and the sheet settles into place from a little below — the arrival only, never a held exit |
 
@@ -1796,7 +1797,7 @@ black and at full contrast; filled cards are fine everywhere.*
   row, the title, the subject and size lines, the syllabus bar and the Official syllabus and
   Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
-  put and shows more of the picture.
+  put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
 - **The top row is one look on every page of a phone.** The exam switcher is a pill and the
   search and the profile button are rounds, the same sizes everywhere: glass on a cover, a wash
   of the text colour off one (`index.css`, by `.paper-chrome-lead`).

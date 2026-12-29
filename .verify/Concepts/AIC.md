@@ -186,3 +186,56 @@ created: 2026-10-04
 - checks_run: All examples recomputed before comparison: 248 and 252; k = 4 from AIC 250.4; 4.92 and 4.84; deviances 8.399 and 7.864, AICs 14.399 and 17.864. Definition, lowest preferred, non-nested and same-data conditions, intercept counted, Kullback-Leibler motivation, deviance form, least-squares form, Bayesian form (also run on Fall 2019 Q37: A). Links and figure resolve.
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2), the AIC display and footnote 4, printed pp.233-234 (PDF pp.241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.2-6.1.3 and §6.2.2 eq (18), printed pp.63-66 (PDF pp.73-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; R Core Team, R documentation 'AIC {stats}' (R-devel manual), Description and Details (AIC, BIC/SBC formulas; smaller is better; same data, response not transformed), sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html; Ding, Tarokh & Yang, 'Model Selection Techniques - An Overview', IEEE Signal Processing Magazine 2018 (arXiv:1810.09583v1), Kullback-Leibler motivation of AIC, PDF p.10, sha256:fd9744e006712c6d59f8da05f42769eeed90244d857e031cc70ec41d139446b6 — https://arxiv.org/pdf/1810.09583v1; Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf; CAS Exam MAS-II Fall 2019, Q37 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42), key PDF p.48 (A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf; CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), domains and tasks, PDF pp.2-3; readings p.4, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
 - note: Formulas and all four examples hold. Three issues open: the deviance comparison needs the same assumed distribution (major), and the Bayesian section uses the exam's name for what the text calls WAIC and describes material no longer in the MAS-II outline (minor).
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-004
+- status: resolved
+- note: The page now requires the same data, the same distribution and the same dispersion parameter. CAS Monograph 5, §6.1.3, printed p.64 (PDF p.74), says the assumed distribution must be identical, and that 'changing any assumptions other than the coefficients would alter the value of the "perfect" log-likelihood'. The dispersion parameter is such an assumption, so the source supports that condition although it does not name it there. §6.1.2, printed p.63, agrees: only the unscaled deviance is independent of the dispersion parameter. Recomputed for responses 1, 2 and 4: -2 times the saturated log-likelihood is 5.514 for a normal with dispersion 1 and 7.593 with dispersion 2, and 7.841 for a gamma with dispersion 0.5 and 5.638 with 0.25.
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-005
+- status: resolved
+- note: The page now gives the book's name for the measure. Bayesian Data Analysis, 3rd ed., §7.1 eq. (7.4) (PDF p.178) defines the log pointwise predictive density as the page does, and §7.2 (PDF p.184) gives WAIC = -2 lppd + 2 p_WAIC, with p_WAIC the effective number of parameters. That is the page's formula. The copy read is the authors' own: Gelman's page for the book links it as 'available for download for non-commercial purposes'. The new sentence about what the exam calls the measure is a separate issue, recorded next.
+
+## [F-007] Past MAS-II papers also call the measure the WAIC
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: AIC for a Bayesian model, 'The exam calls this measure the AIC.'
+- claim: The exam calls this measure the AIC.
+- evidence: Only one question found does: Fall 2019 Q37. The same paper's Q31 plots in-sample and out-of-sample deviance 'as estimated by WAIC' and asks for the effective number of parameters. Fall 2018 Q22 tabulates WAIC beside the effective number of parameters (p_WAIC), and Fall 2018 Q24 asks for an observation's contribution to WAIC. A student could take WAIC for a name that only the book uses. Sources: CAS Exam MAS-II Fall 2019, Q37 and Q31 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42) and p.32 (PDF p.36), key PDF p.48 (both A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf; CAS Exam MAS-II Fall 2018, Q22 and Q24 — official exam booklet (scan), booklet pp.22 and 24 (PDF pp.26 and 28), sha256:0a81ba9f359acaf07d1101b20b0f8040e4a845e6e91e718c7ff965afa9c08ed0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-18.pdf
+- source_rank: 1
+- proposed_action: Name the question instead of the exam: 'Exam MAS-II Fall 2019 Q37 calls this measure the AIC. Other past questions and Gelman et al.'s Bayesian Data Analysis call it the WAIC.'
+- applied: false
+- fingerprint: 10e2cc236a9e
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-006
+- status: resolved
+- note: The sentence now refers to past Exam MAS-II papers, as proposed. The 2026 content outline (PDF pp.2-4) has no task or reading on information criteria for Bayesian models. Fall 2019 Q37 (booklet p.38) gives posterior likelihoods and effective parameters for two Bayesian models and asks for the deviance and AIC. The page's method gives deviances -39.22 and -39.79 and AICs -31.22 and -29.79, which match the key, A.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: Every changed sentence read against its source: the conditions for comparing deviances (Monograph 5 §6.1.2-6.1.3 and §6.2.2), the past-paper wording (2026 outline; Fall 2019 Q37 page image), the name WAIC (Bayesian Data Analysis eq. 7.4 and §7.2; Fall 2018 Q22 and Q24 and Fall 2019 Q31 page images). Saturated log-likelihoods recomputed at two dispersions. Fall 2019 Q37 recomputed: A, matching the key. The Bayesian example recomputed: 8.399 and 7.864, 14.399 and 17.864.
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2), the AIC display and footnote 4, printed pp.233-234 (PDF pp.241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.2-6.1.3 and §6.2.2 eq (18), printed pp.63-66 (PDF pp.73-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; R Core Team, R documentation 'AIC {stats}' (R-devel manual), Description and Details (AIC, BIC/SBC formulas; smaller is better; same data, response not transformed), sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html; Ding, Tarokh & Yang, 'Model Selection Techniques - An Overview', IEEE Signal Processing Magazine 2018 (arXiv:1810.09583v1), Kullback-Leibler motivation of AIC, PDF p.10, sha256:fd9744e006712c6d59f8da05f42769eeed90244d857e031cc70ec41d139446b6 — https://arxiv.org/pdf/1810.09583v1; Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf; CAS Exam MAS-II Fall 2019, Q37 and Q31 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42) and p.32 (PDF p.36), key PDF p.48 (both A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf; CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), domains and tasks, PDF pp.2-3; readings p.4, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf; CAS Exam MAS-II Fall 2018, Q22 and Q24 — official exam booklet (scan), booklet pp.22 and 24 (PDF pp.26 and 28), sha256:0a81ba9f359acaf07d1101b20b0f8040e4a845e6e91e718c7ff965afa9c08ed0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-18.pdf
+- note: Check of the edits made after today's full pass, by a different agent from the writer. The three earlier issues are fixed. One minor issue is open: the page says the exam calls the Bayesian measure the AIC, but other past questions call it the WAIC. The unchanged text rests on the full pass earlier today. For it, the James et al., R documentation and Ding et al. citations are carried over and were not read again.

@@ -68,3 +68,41 @@ created: 2026-09-13
 - checks_run: All wiki-links and heading links resolve. Full pass after the rewrite; every example recomputed in Python before its stated answer was compared. Severity = losses / claims against Werner pp.7 and 94 and Friedland p.194; development of reported severities and ultimate losses as ultimate count times ultimate severity against Friedland pp.194-199; capping at a basic limit against Werner pp.95 and 117; higher limits and increased limits factors against Werner pp.192-193; distortion of averages by large claims against Friedland p.73; inflation under a fixed limit and deductible against Bahnemann. Recomputed: 7,000; 8,400, 5,460,000 and IBNR 1,260,000; unlimited 150,000 and limited 62,500.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.7 (PDF p.19), Ch. 6 pp.94-95 and 117-118 (PDF pp.106-107, 129-130), Ch. 11 pp.192-193 and 197 (PDF pp.204-205, 209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 3 p.42 (PDF p.48), Ch. 6 p.73 (PDF p.79), Ch. 11 pp.194-200 (PDF pp.200-206), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 eq. 2.67-2.69 and Example 2.15 (a fixed limit damps the trend), PDF p.81; §5.5 eq. 5.19 and Example 5.10 (10% trend on a Pareto loss raises the average claim excess of 5,000 by 3.75%), PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf; Frees et al., Loss Data Analytics (open text), Ch. 9 Credibility, §9.2.3 eq. 9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html
 - note: Confidence is low because a major finding is open: the trap's statement about a fixed deductible is false for severity as the page defines it. The definitions and all three examples check out. Two minor findings are also open.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-001
+- status: resolved
+- note: Fixed on the page. The trap now speaks of the expected payment per loss, which does rise by more than r. Werner & Modlin, Ch. 6 p.118 (PDF p.130), says deductibles leverage the trend as excess losses do, and the excess trend exceeds the total trend. The new sentence on the average payment above the deductible matches Bahnemann, Example 5.10 (PDF p.166): with a 10% trend it goes from 8,000 to 8,300, a rise of 3.75%. Recomputed for the same Pareto (2; 3,000) loss and 5,000 deductible, the expected payment per loss rises by 16.6%.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-002
+- status: resolved
+- note: Fixed on the page. The sentence now carries the condition that a claim's coefficient of variation is above 1, and compares with a Poisson frequency at the same number of claims. Loss Data Analytics §9.2.1 and eq. 9.6 give exactly this: the full credibility standard for severity is the Poisson frequency standard times the squared coefficient of variation. 'Poisson' is needed, because the frequency standard is higher for a negative binomial and lower for a binomial.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-003
+- status: resolved
+- note: Fixed on the page. 'Are often built' is now 'can be built'. Friedland, Ch. 11 p.194 (PDF p.200), lists report year data among the data frequency-severity techniques can use, and Ch. 3 p.42 (PDF p.48) says a report year's number of claims is fixed at the close of the year.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: high
+- checks_run: Check of the edits made since the full pass earlier today: the report year sentence, the stability sentence and the deductible trap. Each changed sentence read against Friedland pp.42 and 194, Loss Data Analytics §9.2.1-9.2.3, Bahnemann §2.8 and §5.5, and Werner & Modlin pp.117-118. Bahnemann's Example 5.10 recomputed: 8,000 to 8,300 is 3.75% per claim above the deductible, and 16.6% per loss. The unchanged text was checked in the earlier pass.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.7 (PDF p.19), Ch. 6 pp.94-95 and 117-118 (PDF pp.106-107, 129-130), Ch. 11 pp.192-193 and 197 (PDF pp.204-205, 209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 3 p.42 (PDF p.48), Ch. 6 p.73 (PDF p.79), Ch. 11 pp.194-200 (PDF pp.200-206), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 eq. 2.67-2.69 and Example 2.15 (a fixed limit damps the trend), PDF p.81; §5.5 eq. 5.19 and Example 5.10 (10% trend on a Pareto loss raises the average claim excess of 5,000 by 3.75%), PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf; Frees et al., Loss Data Analytics (open text), Ch. 9 Credibility, §9.2.1 (full credibility for a Poisson frequency) and §9.2.3 eq. 9.6 (severity), sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html
+- note: All three open findings are closed and none is open.

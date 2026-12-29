@@ -4,15 +4,16 @@ verification:
   confidence: medium
   last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8cb61f6aaf6d647868957553b601dac563278fed232ed54e13e078e5a0b558e5
+  content_hash: sha256:0989eeebc490e54ca73801fd04fa5a2d5c5e88af0171e3ad095930c731a3eb6b
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; CAS-hosted copy; MAS-I reading), t (3.14) p.67; RSE (3.15) and R² (3.17) pp.69-70 (PDF 79-80); F (3.23) and E[RSS/(n − p − 1)] = σ² p.76 (PDF 86), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5), §2.2 pp.7-8 (dispersion scales the variance, not the mean), §2.4.2 p.14 (PDF 24: exponentiated coefficients relative to the base level), §6.1.2 p.63, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "R Core, stats::summary.glm documentation (R-devel), coefficient table with t or z ratio and p-value; dispersion estimate; scaled covariance, sha256:337a493832284d0a8dd771f063cc2116b80e2080408c91b6dab9d10d03a1ad40 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.glm.html"
     - "Bolker et al., GLMM FAQ, 'Testing hypotheses': a variance's null value of 0 is on the boundary, and with one variance the p-value is about twice what it should be, sha256:95b70e5ceb0095b5dbb48aab78bea073534b6268048d0b197f54008d0f02a01e — https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html"
-    - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide (CAS Monograph 4, 2016; Exam 7 reading), §5.5.1 pp.41-42 (PDF 49-50): standard error and CV patterns by year and in total, and the rise in the most recent years, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide (CAS Monograph 4, 2016; Exam 7 reading), §5.5.1 pp.41-43 (PDF 49-51): standard error and CV patterns by year and in total, the main reason for the falling CV (p.42), and the rise in the most recent years, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C tasks 4 and 7 (PDF p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "CAS Exam MAS-II Content Outline 2026, Domain B tasks 3-4 (PDF p.2), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "CAS Exam 7 Spring 2014, exam and examiner's report, Q9, sample answers 1-6 and examiner's report pp.51-52, sha256:2caeacb1b71970f0958ebaf5a56fb6a822eaa9d16d6d738888a310d19c1339ae — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam7_14-7.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Model Output.md
@@ -98,7 +99,7 @@ Before the distribution is used, its output is checked for reasonableness:
 
 1. The standard error should increase from the oldest to the most recent accident year, because the more recent years have larger mean unpaid amounts.
 2. The standard error of the total should be larger than that of any single accident year.
-3. The CV should generally decrease from the oldest to the most recent accident year, because the variability is measured against a larger mean.
+3. The CV should generally decrease from the oldest to the most recent accident year, because a more recent year has more future incremental payments, and their random variations tend to offset one another.
 4. The CV of the total should be smaller than that of any single accident year, because of diversification across years.
 5. The CV of the most recent year or two may rise again, when parameter uncertainty outweighs process uncertainty. A large rise, or a year with a CV below the total's, is a problem to investigate.
 

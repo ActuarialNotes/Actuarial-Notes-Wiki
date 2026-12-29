@@ -1,10 +1,10 @@
 ---
 verification:
   status: verified
-  confidence: low
+  confidence: medium
   last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7f19aab5b87e7bb1e7f7fe0a482dd0f52ba1b61ed6c0bc902bab7de6cc138568
+  content_hash: sha256:cbbe133064e453fcfc36cefca80e7f5f9776cc74185ada28e64d463e8e330931
   sources:
     - "Stanford STATS 200 (Autumn 2016), Lecture 14, Theorem 14.1 and its regularity conditions (common support, interior θ0, differentiable log-likelihood, unique score root); I(θ) = Var[z] = −E[z′]; Example 14.2 Poisson I(λ) = 1/λ, pp.14-1–14-2, sha256:bca5236cb18dfe151c931cf0087de47939ab0795ef1a232ed782929f7fa34d7d — https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture14.pdf"
     - "Stanford STATS 200 (Autumn 2016), Lecture 15: I(θ) as expected curvature (p.15-3); Theorem 15.4 Var[T] ≥ 1/(nI(θ)); variance of the sample score nI(θ); an unbiased estimator is efficient if its variance equals the bound, and the MLE is asymptotically efficient (p.15-4), sha256:7e9d32d62f5b6fe7374924822c86b27c81b36ee2b25ea596ca774f7678287247 — https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture15.pdf"
@@ -15,7 +15,7 @@ verification:
     - "Goldburd, Khare & Tevet, Generalized Linear Models for Insurance Rating: §2.3.1 standard error of a coefficient in GLM output; §6.1.1 'A GLM is fit by finding the set of parameters for which the likelihood is the highest', sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Rodríguez, Generalized Linear Model Theory (Appendix B): iterative weighted least squares leads to the maximum likelihood estimates; large-sample variance from the information matrix, B.2, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain B tasks 1–9 (PDF p.4); readings Hogg §§4.5–4.7, 6.1–6.5, 7.1–7.6, 9.4 and Tse §§12.1, 12.3 (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fisher Information.md
 ---
@@ -52,7 +52,7 @@ Information adds over independent observations. The Fisher information of a [[Ra
 
 ## Variance of the maximum likelihood estimator
 
-For a large sample, the [[Maximum Likelihood Estimation|maximum likelihood estimator]] $\hat{\theta}$ is approximately normal with mean $\theta$ and variance
+Under regularity conditions, which include that the support of $f(x \mid \theta)$ does not depend on $\theta$, the [[Maximum Likelihood Estimation|maximum likelihood estimator]] $\hat{\theta}$ for a large sample is approximately normal with mean $\theta$ and variance
 
 > $$\text{Var}(\hat{\theta}) \approx \frac{1}{n\,I(\theta)}$$
 

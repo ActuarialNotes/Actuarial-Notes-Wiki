@@ -1,18 +1,18 @@
 ---
 verification:
   status: verified
-  confidence: low
+  confidence: medium
   last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:41c9a82e78ae386b3f56f039a49cc7252bbd2b2c44e68feb9f58be8aa60fd865
+  content_hash: sha256:78e8266b3682c47beed27f0f6a3b1d8c64a32e48334bceb7d71107cffdb19cdc
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 2, 7, 8, 9 (p.4) and Hogg, McKean & Craig sections for Domain B (p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "Siegrist, Random: Maximum Likelihood, §6.3: likelihood of a random sample is the product of the densities; Poisson MLE = sample mean; uniform[0,h]: E(X_(n)) = nh/(n+1), (n+1)X_(n)/n unbiased, 2M unbiased; uniform[a,a+1]: any statistic in [X_(n)−1, X_(1)] is an MLE, sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
-    - "Siegrist, Random: Sufficient, Complete and Ancillary Statistics, §6.6: definition by the conditional distribution; Fisher–Neyman factorization; MLE and posterior as functions of a sufficient statistic; Rao–Blackwell; completeness; Lehmann–Scheffé; Bernoulli, Poisson, normal, gamma, uniform cases; exponential families, sha256:4d7402f2a960ea2b4232e57e4ee5992ac29801b9269f300f17f8e83074d5a0e4 — https://www.randomservices.org/random/point/Sufficient.html"
-    - "Siegrist, Random: Random Samples, Introduction, §5.1: random sample = independent and identically distributed sequence; a statistic is a function of the data, sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
+    - "Siegrist, Random: Sufficient, Complete and Ancillary Statistics, §6.6: a sufficient statistic contains all of the information about θ in the sample; a statistic equivalent to a sufficient one is sufficient; definition by the conditional distribution; Fisher–Neyman factorization; MLE and posterior as functions of a sufficient statistic; Rao–Blackwell; completeness; Lehmann–Scheffé; Bernoulli, Poisson, normal, gamma, uniform cases; exponential families, sha256:4d7402f2a960ea2b4232e57e4ee5992ac29801b9269f300f17f8e83074d5a0e4 — https://www.randomservices.org/random/point/Sufficient.html"
+    - "Siegrist, Random: Random Samples, Introduction, §5.1: random sample = independent and identically distributed sequence; a statistic is a function of the data; statistics related by a one-to-one function are equivalent and give equivalent information, sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
     - "Shao, UW–Madison Stat 609 Lecture 24: Completeness, slide 3 completeness; slide 6 X_(n) complete and sufficient for uniform(0,θ); slide 9 Theorem 6.2.25, exponential-family statistic sufficient always and complete when the parameter space contains an open set; slide 10 normal pair (ΣX_i, ΣX_i²) and one-to-one functions, sha256:ef589e88120335466f7658d99d2cbe5c2f05b6fcb0adf98b048a4e0e9c8f7cbd — https://pages.stat.wisc.edu/~shao/stat609/stat609-24.pdf"
     - "Shao, UW–Madison Stat 610 Lecture 4: UMVUE, slide 12 Rao–Blackwell; slide 14 Lehmann–Scheffé (unique UMVUE; fails when T is only minimal sufficient) and UMVUE (1 + 1/n)X_(n) for uniform(0,θ), sha256:f8e06dc5bb3e44d43ec3393269095d1184ff72f25d51460e33c245964b189598 — https://pages.stat.wisc.edu/~shao/stat610/stat610-04.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Sufficiency.md
 ---
@@ -23,7 +23,7 @@ verification:
 
 > $$\hat{\theta} = \varphi(T)$$
 
-Such an estimator loses none of the information that the sample holds about $\theta$.
+When $\varphi$ is one-to-one, $\hat{\theta}$ is itself a sufficient statistic, so it holds all of the information that the sample holds about $\theta$.
 
 > [!example]- Claim counts $X_1, \ldots, X_n$ are Poisson with mean $\lambda$, and $T = \sum X_i$ is sufficient for $\lambda$. Which of $\bar{X}$, $X_1$ and $(X_1 + X_2)/2$ meet the sufficiency criterion? {Example}
 > - The sample mean is $\bar{X} = T/n$, a function of $T$, so it meets the criterion.

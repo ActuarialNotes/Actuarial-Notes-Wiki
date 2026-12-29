@@ -4,16 +4,16 @@ verification:
   confidence: medium
   last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c371a19c8f0b2f053564814be962cd08243adb5d7c33cdb6dd7aadb3c12476ae
+  content_hash: sha256:4ff00d6608586c3d69bd54b1f675efa8f1ff8a4e36a1eabb1e9ef94aef738b23
   sources:
     - "Siegrist, Random (randomservices.org), Ch.8 §6 'Chi-Square Tests', statistic, k - 1 degrees of freedom, expected counts of at least 5, multi-sample tests with m and m - 1 and (k - 1)(m - 1) degrees of freedom, sha256:379cf5939801c94b251884c0c82f0e6efc7ecce35cec11a645881d7ca9c7a6aa — https://www.randomservices.org/random/hypothesis/ChiSquare.html"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.5.15 'Chi-Square Goodness-of-Fit Test', k - c degrees of freedom, c = estimated parameters + 1 (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:6a346735908e47ac33db370555fca9e66f023f81fceaeabf8b7a43d088bf6ead — https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm"
     - "SOA Exam C Sample Solutions (C-09-15), Question #222 p.80 (Poisson, 4 - 1 - 1 = 2 degrees of freedom), Question #140 p.51 (combining cells below 5), Question #71 p.26 (no estimated parameters), sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf"
     - "CAS Exam MAS-I Tables (version 01/15/2018), p.20, chi-square table, 0.950 column: 3.84, 5.99, 7.81 and 11.07 for 1, 2, 3 and 5 degrees of freedom, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
     - "Mahler, 'An Example of Credibility and Shifting Risk Parameters', PCAS LXXVII (1990), §4.2 and Table 4, PDF pp.11-12: chi-squared test of 12 five-year segments against their overall mean, 11 degrees of freedom, sha256:101593b055845cf0882738352dde247da6c40bb5f029f394b5c1ebc597dfdb58 — https://www.casact.org/sites/default/files/database/proceed_proceed90_90225.pdf"
-    - "Rodriguez, Generalized Linear Models (Princeton lecture notes), Ch.4, §4.2.2 p.8: Pearson's statistic for Poisson responses, n - p degrees of freedom, sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
+    - "Rodriguez, Generalized Linear Models (Princeton lecture notes), Ch.4, §4.2.2 p.8: Pearson's statistic for Poisson responses, denominator is the variance of the observed value, approximately chi-squared with n - p degrees of freedom in large samples, sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list, PDF p.6: Hogg §4.7 and Tse §13.2, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Chi-Square Goodness-of-Fit Test.md
 ---
@@ -79,10 +79,10 @@ To test whether a claim frequency is constant over $m$ periods, the actual claim
 
 - $\lambda$ is the hypothesized claim frequency per unit of exposure, so $w_i \lambda$ is the expected claim count of period $i$.
 
-The periods' counts are independent rather than fixed in total, so with a given frequency the statistic has $m$ degrees of freedom. When the frequency is the overall mean estimated from the same data, it has $m - 1$. A statistic above the critical value rejects the null hypothesis that the frequency is not shifting.
+The test assumes that the periods' claim counts are independent Poisson counts, so that the expected count $w_i \lambda$ in each denominator is also the variance of $A_i$. The counts are not fixed in total, so with a given frequency the statistic has $m$ degrees of freedom. When the frequency is the overall mean estimated from the same data, it has $m - 1$. A statistic above the critical value rejects the null hypothesis that the frequency is not shifting.
 
 > [!example]- Does a test at significance level 0.05 show that the claim frequency is shifting? {Example}
-> Four years have exposures of 1,000, 1,200, 1,100 and 900 and claim counts of 52, 70, 48 and 30.
+> Four years have exposures of 1,000, 1,200, 1,100 and 900 and claim counts of 52, 70, 48 and 30. The claim counts are assumed to be independent Poisson counts.
 >
 > > [!answer]-
 > > - The overall mean frequency is $\frac{200}{4{,}200} = 0.04762$.

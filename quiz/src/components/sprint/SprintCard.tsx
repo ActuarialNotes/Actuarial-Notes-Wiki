@@ -1,16 +1,13 @@
-import { FormulaLine } from '@/components/sprint/SprintParts'
-import { skillFormulas, type SprintSet } from '@/data/sprintSkills'
+import { MIXED_SET, type SprintSet } from '@/data/sprintSkills'
 import { isAutomatic } from '@/lib/sprint'
 import type { SkillTimes } from '@/lib/sprintStore'
 import { cn } from '@/lib/utils'
 
-/** About how many formulas a card has room for: the Mixed card shows this many, from across the exam. */
-const FORMULAS_SHOWN = 8
-
 /**
- * One sprint on the Sprints screen (docs/sprints.md): its name, the formulas
- * it asks for and how many are automatic, on its objective's wash. `tone` is
- * the objective's place on the syllabus from 1; 0 is a sprint on none.
+ * One sprint on the Sprints screen (docs/sprints.md): its name and how
+ * many of its formulas are automatic, on its objective's wash. The formulas are
+ * in the popup it opens. `tone` is the objective's place on the syllabus from
+ * 1; 0 is a sprint on none.
  */
 export function SprintCard({ set, tone, times, onOpen }: {
   set: SprintSet
@@ -18,9 +15,6 @@ export function SprintCard({ set, tone, times, onOpen }: {
   times: Record<string, SkillTimes>
   onOpen: () => void
 }) {
-  const formulas = set.skills.flatMap(skillFormulas)
-  const every = Math.ceil(formulas.length / FORMULAS_SHOWN)
-  const shown = formulas.filter((_, i) => i % every === 0)
   const automatic = set.skills.filter(s => isAutomatic(times[s.id])).length
   return (
     <button
@@ -33,13 +27,9 @@ export function SprintCard({ set, tone, times, onOpen }: {
       data-testid={`sprint-card-${set.id}`}
     >
       <span className="text-lg font-bold leading-tight">{set.title}</span>
-      <span className="flex flex-wrap items-center gap-x-5 gap-y-1.5" aria-hidden="true">
-        {shown.map(formula => <FormulaLine key={formula} formula={formula} wrap className="max-w-full py-0.5 text-[13px]" />)}
-        {formulas.length > shown.length && <span className="text-[15px]">{formulas.length - shown.length} more</span>}
-      </span>
       <span className="mt-auto flex items-center gap-3 pt-1" aria-hidden="true">
         {/* A piece for each skill; the Mixed sprint's are too many to tell apart, so it is one bar. */}
-        {every === 1 ? (
+        {set.id !== MIXED_SET ? (
           <span className="flex flex-1 gap-[3px]">
             {set.skills.map((s, i) => (
               <span key={s.id} className={cn('h-1.5 flex-1 rounded-full', i < automatic ? 'bg-foreground' : 'bg-foreground/20')} />

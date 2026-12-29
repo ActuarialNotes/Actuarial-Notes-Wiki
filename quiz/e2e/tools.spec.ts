@@ -159,10 +159,11 @@ test.describe('tools', () => {
     const card = page.getByTestId('tool-card')
     await expect(card.getByRole('region', { name: 'Numerator' })).toBeVisible()
     await expect(card.getByRole('region', { name: 'Denominator' })).toBeVisible()
+    // The answer is all origins' ratio at each age, and the first is at 12: 1,350 / 3,300, then 1,450 / 3,300.
     const latest = card.getByTestId('tool-tile').first()
-    await expect(latest).toHaveText('0.42')
+    await expect(latest).toHaveText('0.41')
     await card.getByRole('region', { name: 'Numerator' }).getByLabel('Origin 2023, age 12').fill('600')
-    await expect(latest).toHaveText('0.50')
+    await expect(latest).toHaveText('0.44')
   })
 
   test('takes rate changes beside the factors they produce', async ({ page }) => {
@@ -321,14 +322,14 @@ test.describe('tools', () => {
     const card = page.getByTestId('tool-card')
     const latest = card.getByTestId('tool-tile').first()
     await card.getByRole('region', { name: 'Numerator' }).getByLabel('Origin 2023, age 12').fill('600')
-    await expect(latest).toHaveText('0.50')
+    await expect(latest).toHaveText('0.44')
     await page.reload()
-    await expect(latest).toHaveText('0.50')
+    await expect(latest).toHaveText('0.44')
     await card.getByRole('button', { name: 'More', exact: true }).click()
     await page.getByTestId('tool-start-again').click()
-    await expect(latest).toHaveText('0.42')
+    await expect(latest).toHaveText('0.41')
     await card.getByTestId('tool-undo-reset').click()
-    await expect(latest).toHaveText('0.50')
+    await expect(latest).toHaveText('0.44')
   })
 
   test('says what is wrong with an input under that input', async ({ page }) => {

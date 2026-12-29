@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:107755ab9aafb58e5c6731dda9d0998b879c9094587902d908ea6f2861531253
   sources:
-    - "Rodriguez, GLM lecture notes (Princeton), ch.6 Multinomial Response Models, sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf, sec.6.5 Models for Ordinal Response Data, 6.5.1-6.5.3 (cumulative probabilities gamma_j, eq.6.20 g(gamma_ij)=theta_j+x'beta with no column of ones, cut-points theta_1<...<theta_J-1, latent variable with beta*=-beta, proportional odds name and odds lambda_j*exp(x'beta), 'not a log-linear model', continuation-ratio model) (PDF pp.15-19)"
-    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018; MAS-I reading) — publisher eBook preview, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf, printed contents Ch.8 (sec.8.4 Ordinal logistic regression: 8.4.1 cumulative logit, 8.4.2 proportional odds, 8.4.3 adjacent categories logit, 8.4.4 continuation ratio logit) (PDF p.11)"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.6 Multinomial Response Models, §6.2.2 PDF pp.4-5 (multinomial logit: J-1 equations, each with a constant and its own slopes); §6.5 PDF pp.15-19 (cumulative probabilities (6.18)-(6.19), common slopes (6.20), ordered cut-points, latent form with the opposite sign (6.23), proportional odds model (6.24)-(6.25), parameter count 2 thresholds + 6 slopes), sha256:f559d07ae73bdf381de5c19a9f0621419c635e5c6495c0135af940ae36807cbb — https://grodri.github.io/glms/notes/c6.pdf"
+    - "R documentation, MASS::polr, Details: logit P(Y <= k | x) = zeta_k - eta, and other software commonly uses the opposite sign for eta, sha256:be4b8dfae5eaa0d7bf193518ffd572237340b00db4df1bddd43d4ff5edf386b7 — https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/polr.html"
+    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, Contents Ch.8, PDF p.11 (§8.4.1 Cumulative logit model, §8.4.2 Proportional odds model); Table 1.1, PDF p.21, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Ordinal Logistic Regression.md

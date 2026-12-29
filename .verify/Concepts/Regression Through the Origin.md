@@ -20,3 +20,44 @@ created: 2026-10-05
 - run_id: 2026-10-04T20:47Z/8861
 - date: 2026-10-05
 - note: Correction to C-001's note ('No exam page links this concept yet'): while this pass ran, the working-tree Exam MAS-I (CAS).md gained [[Regression Through the Origin]] under Domain C 'Specifying the Model' (line 186), matching its assignment in Larsen's study note (PDF p.1), which the 2026 outline lists for C1-C9.
+
+## [F-001] Recoding an indicator also changes the intercept
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: A categorical predictor without an intercept: "The fitted values and the other coefficients stay the same"
+- claim: The page says that when a two-level indicator is recoded the other coefficients stay the same and only the indicator's coefficient changes sign.
+- evidence: The intercept changes too. ISLR (7th printing) printed p.84, PDF p.99, sha256:dd6997f961a132293e79cdf1b4969be666dcd4a1660fc5716691b46e29e118f9: recoding which gender is 1 changes the estimates of beta_0 and beta_1 from 509.80 and 19.73 to 529.53 and -19.73. The page's own example moves the intercept from 3 to 8. The statement holds for the slopes of the other predictors.
+- source_rank: 2
+- proposed_action: Say that the intercept changes to the new base level's, the coefficients of the other predictors stay the same, and the indicator's coefficient changes sign.
+- applied: false
+- fingerprint: 7b1801af7dce
+
+## [F-002] Dropping the intercept can leave the RSS unchanged
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: nit
+- status: open
+- locus: Residuals and R-squared without an intercept: "Dropping the intercept always raises the RSS"
+- claim: The page says dropping the intercept always raises the RSS.
+- evidence: Least squares picks the intercept and slope that minimize the RSS (ISLR, 7th printing, printed p.62, PDF p.77, sha256:dd6997f961a132293e79cdf1b4969be666dcd4a1660fc5716691b46e29e118f9), so forcing the intercept to 0 can never lower it. It leaves the RSS unchanged when the fitted intercept is exactly 0: for the points (1, 1), (2, 2), (3, 3) both models have RSS 0.
+- source_rank: 2
+- proposed_action: Change 'always raises' to 'can never lower'.
+- applied: false
+- fingerprint: 05af7bf47a51
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: Full pass on the rewritten page. All three examples recomputed in python before reading the answers: slope 0.70, residuals 3, 1, -2, 1.5, -1, variance 4.3125, standard error 0.0280, interval (0.622, 0.778); slope 4.878, RSS 24.93 and 23.60, intercept t 0.41, R^2 0.974, 0.999 and 0.973, residual standard errors 2.50 and 2.80; indicator coefficients 3 and 5, 8 and -5, 3 and 8. Every formula, the centring statement, the R^2 definition and the indicator section checked. Links resolve.
+- sources_checked: Larsen, Generalized Linear Models, CAS Study Note (rev. 6/29/2016), 'Regression Through the Origin', PDF p.1: intercept zero or left out; dropped when not significantly different from zero; implies a zero response at zero predictors, which may not be sensible, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf; Paul, D., 'Regression through the origin', Statistics LibreTexts (UC Davis), last modified 17 Aug 2020, model and error assumptions, slope estimate, unbiasedness, Var = sigma^2 / sum X^2, MSE on n-1 d.f., confidence interval, total sum of squares about zero (HTML as fetched; the page embeds per-request tokens), sha256:716651db28f609ebe8174fe9dd6c05472e60a8955b4dea2bc526a40d8e0f216d — https://stats.libretexts.org/Bookshelves/Computing_and_Modeling/Supplemental_Modules_(Computing_and_Modeling)/Regression_Analysis/Simple_linear_regression/Regression_through_the_origin; Nau, R. (Duke University), 'Additional notes on regression analysis', 'To include or not to include the CONSTANT?': a constant makes the residuals' mean exactly zero; when to use regression through the origin; a full set of indicators adds up to the constant; R-squared not comparable with and without a constant, the standard error of the regression is, sha256:f52f8a8535b47b13d0ffa93b86aae09d9893a30c131044aeeb5248f2cfb50df9 — https://people.duke.edu/~rnau/regnotes.htm; R documentation, stats::summary.lm, Value 'r.squared': measured about the mean with an intercept and about zero otherwise, sha256:9a339f5157ef68684c88fbe4d626bdd9237479f284cb8a6da3697e1528c5bdfa — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/summary.lm.html; UCLA OARC, FAQ 'Why are R2 and F so large for models without a constant?', total sum of squares changes when the constant is dropped; the residual sum of squares rises, sha256:915df152e73b1d018b5ce7d3f58e5e043d0e49fc2d5524154bd46fa057b097db — https://stats.oarc.ucla.edu/other/mult-pkg/faq/general/faq-why-are-r2-and-f-so-large-for-models-without-a-constant/; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 1st ed., 7th printing (authors' free copy; the syllabus lists the 2nd ed.), printed p.62 (PDF p.77) eq. (3.4), least squares slope in centred x and y; printed pp.84-85 (PDF pp.99-100), recoding a two-level indicator, sha256:dd6997f961a132293e79cdf1b4969be666dcd4a1660fc5716691b46e29e118f9 — https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf; Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 §2.8, PDF p.43 (the dummies for every level add up to the constant) and p.47 (drop the constant and each group has its own intercept), sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf; CAS Exam MAS-I Tables (version 01/15/2018), t table, PDF p.16: two-sided 0.05, 4 d.f. = 2.776, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf
+- note: Two open findings: F-001 (minor), recoding an indicator also changes the intercept; F-002 (nit), 'always raises the RSS' should allow for no change. Formulas and examples are right. The trap about data far from zero follows from Larsen's caution and Nau's note that a constant gives the best fit to data that may only be locally linear. Eisenhauer (2003), cited in October from a third-party repost, is no longer cited; Nau, UCLA and R replace it. Medium: most formulas rest on rank-3 sources.

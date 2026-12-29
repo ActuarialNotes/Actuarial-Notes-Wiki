@@ -9,6 +9,7 @@ import {
   canTransition,
   deskPlace,
   paperMove,
+  coverMove,
   isPageMove,
   sheetInset,
   moveScreen,
@@ -345,6 +346,45 @@ describe('paperMove', () => {
   it('lands a redirect at once', () => {
     expect(paperMove('/browse', '/search', 'REPLACE')).toBeNull()
     expect(paperMove('/auth', '/dashboard', 'REPLACE')).toBeNull()
+  })
+})
+
+describe('coverMove', () => {
+  it('opens the cover from Study Guides to an exam, and shuts it on the way back', () => {
+    expect(coverMove('/wiki', '/wiki/exam/Exam+P-1+(SOA)', 'push')).toBe('open')
+    expect(coverMove('/wiki/exam/Exam+P-1+(SOA)', '/wiki', 'pop')).toBe('shut')
+  })
+  it('leaves every other move as it was', () => {
+    expect(coverMove('/wiki', '/wiki/resources', 'push')).toBeNull()
+    expect(coverMove('/wiki/exam/A', '/wiki/exam/B', 'push')).toBeNull()
+    expect(coverMove('/', '/wiki/exam/A', 'prev')).toBeNull()
+    expect(coverMove('/wiki/concept/A', '/wiki', 'pop')).toBeNull()
+  })
+})
+
+describe('a move under one cover', () => {
+  const win = { matchMedia: () => ({ matches: false }) } as unknown as Window
+  function run(feet: (number | null)[]) {
+    const dataset: Record<string, string> = {}
+    const props: Record<string, string> = {}
+    const doc = {
+      documentElement: { dataset, style: { setProperty: (k: string, v: string) => { props[k] = v } } },
+      querySelector: () => {
+        const bottom = feet.shift() ?? null
+        return bottom === null ? null : { getBoundingClientRect: () => ({ bottom }) }
+      },
+      startViewTransition: (cb: () => void) => { cb(); return { finished: new Promise<void>(() => {}), ready: Promise.resolve() } },
+    } as unknown as Document
+    startViewTransition(() => {}, { doc, win, paper: 'push', cover: 'open' })
+    return { paper: dataset.paper, travel: props['--paper-cover-travel'] }
+  }
+  it('measures how far the foot of the cover travels, from the top edge when it is scrolled away', () => {
+    expect(run([120, 330])).toEqual({ paper: 'open', travel: '210px' })
+    expect(run([-400, 330])).toEqual({ paper: 'open', travel: '330px' })
+  })
+  it('is an ordinary page move where either page has no cover', () => {
+    expect(run([null])).toEqual({ paper: 'push', travel: undefined })
+    expect(run([120, null])).toEqual({ paper: 'push', travel: undefined })
   })
 })
 

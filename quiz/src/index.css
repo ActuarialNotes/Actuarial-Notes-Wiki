@@ -2122,6 +2122,8 @@ summary .katex-display,
      next / prev    a tab switch: the desk slides, both sheets together
      push           deeper into a tab: a sheet is laid over from the right
      pop            back up: the top sheet is swiped off to the right
+     open / shut    between Study Guides and an exam's page on a phone: the
+                    cover they share grows down, or back up
      turn / return  a sheet within a page flicked off the pile, or slid back
 
    Three rules keep it one motion rather than several:
@@ -2222,10 +2224,9 @@ summary .katex-display,
 @media (max-width: 1023.98px) {
   .paper-chrome-cover { view-transition-name: paper-cover; }
 }
-::view-transition-group(paper-cover) {
-  z-index: 9;
-  animation: none;
-}
+::view-transition-group(paper-cover) { z-index: 9; }
+/* Not on `open` and `shut`, where the cover itself is what moves (below). */
+:root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-cover) { animation: none; }
 ::view-transition-old(paper-cover),
 ::view-transition-new(paper-cover) {
   animation-duration: 180ms;
@@ -2244,6 +2245,15 @@ summary .katex-display,
 ::view-transition-group(paper-tutor),
 ::view-transition-group(paper-foot) {
   z-index: 10;
+}
+::view-transition-group(paper-rail),
+::view-transition-group(paper-bar),
+::view-transition-group(paper-resume),
+::view-transition-group(paper-tutor),
+::view-transition-group(paper-foot),
+:root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-profile),
+:root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-search),
+:root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-lead) {
   animation: none;
 }
 ::view-transition-old(paper-rail),
@@ -2347,6 +2357,54 @@ summary .katex-display,
 @keyframes paper-uncover {
   from { transform: translateX(var(--paper-under-shift)); opacity: var(--paper-under-opacity); }
 }
+
+/* ── The cover opens ──
+   Study Guides and an exam's page open on one cover, short on the first and
+   tall on the second, so between them on a phone nothing moves sideways: the
+   cover grows down to its new height and the page moves down with its foot
+   (`--paper-cover-travel`, measured in lib/viewTransition.ts). Back closes it
+   the same way. The cover and its top row travel by the browser's own group
+   animation, which runs from the old box to the new one; each picture keeps
+   its size and the cover's box cuts it, so the art never stretches. The page
+   leaving is gone before the one arriving shows, so their text never overlaps. */
+:root:is([data-paper="open"], [data-paper="shut"]) .paper-chrome-foot { view-transition-name: paper-foot; }
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-cover) { overflow: clip; }
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-group(root) { animation: none; }
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-old(root),
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: var(--paper-duration), var(--paper-duration);
+  animation-timing-function: var(--paper-ease), linear;
+  animation-fill-mode: both;
+}
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-old(root) { animation-name: paper-cover-carry-off, paper-cover-fade-out; }
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-new(root) { animation-name: paper-cover-carry-in, paper-cover-fade-in; }
+/* The back arrow takes its room from the exam's left, so its pictures keep to
+   the right edge, which stays put, and never cross the search button. */
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-old(paper-lead),
+:root:is([data-paper="open"], [data-paper="shut"])::view-transition-new(paper-lead) {
+  left: auto;
+  right: 0;
+}
+/* Coming from, or back to, Study Guides scrolled past its cover: there is no
+   second picture to grow from, so the cover comes down from the top edge, or
+   goes up over it. */
+:root[data-paper="open"]::view-transition-new(paper-cover):only-child,
+:root[data-paper="open"]::view-transition-new(paper-lead):only-child,
+:root[data-paper="open"]::view-transition-new(paper-search):only-child,
+:root[data-paper="open"]::view-transition-new(paper-profile):only-child {
+  animation: paper-cover-carry-in var(--paper-duration) var(--paper-ease) both;
+}
+:root[data-paper="shut"]::view-transition-old(paper-cover):only-child,
+:root[data-paper="shut"]::view-transition-old(paper-lead):only-child,
+:root[data-paper="shut"]::view-transition-old(paper-search):only-child,
+:root[data-paper="shut"]::view-transition-old(paper-profile):only-child {
+  animation: paper-cover-carry-off var(--paper-duration) var(--paper-ease) both;
+}
+@keyframes paper-cover-carry-off { to   { transform: translateY(var(--paper-cover-travel, 0px)); } }
+@keyframes paper-cover-carry-in  { from { transform: translateY(calc(-1 * var(--paper-cover-travel, 0px))); } }
+@keyframes paper-cover-fade-out  { 0% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes paper-cover-fade-in   { 0%, 30% { opacity: 0; } 75%, 100% { opacity: 1; } }
 
 /* ── Sheets within a page ──
    A run of sheets on one page — a quiz's questions — is a pile: Next slides

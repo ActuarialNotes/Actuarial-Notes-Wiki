@@ -24,6 +24,11 @@
 // one out: an object flying one way across two sheets moving the other reads
 // as two motions fighting, not as one desk.
 //
+// One pair of pages is not two sheets: Study Guides and an exam's study guide
+// open on the same cover, short on the one and tall on the other, so on a phone
+// the cover opens downwards between them (`open`) and closes on the way back
+// (`shut`), and nothing moves sideways (`coverMove`).
+//
 // This module is pure: nothing here reaches for a global it isn't handed. The
 // document and window it needs are arguments (defaulted for callers in the
 // browser), so every decision is testable.
@@ -43,8 +48,10 @@ import { flushSync } from 'react-dom'
  *   one it was lying on.
  * - `turn` / `return` — within a page, a run of sheets (a quiz's questions):
  *   the top one is flicked off the pile, or slid back onto it.
+ * - `open` / `shut` — a `push` or `pop` between two pages under one cover: the
+ *   cover grows down to its new height, or back up, with the page at its foot.
  */
-export type PaperMove = 'next' | 'prev' | 'push' | 'pop' | 'turn' | 'return'
+export type PaperMove = 'next' | 'prev' | 'push' | 'pop' | 'turn' | 'return' | 'open' | 'shut'
 
 /** Where a path lies on the desk: which tab, and how many sheets deep. */
 export interface DeskPlace {
@@ -243,6 +250,19 @@ export function paperMove(
   return b.depth < a.depth ? 'pop' : 'push'
 }
 
+/**
+ * The move a `push` or `pop` between Study Guides and an exam's study guide is
+ * drawn as where both open on a cover, or null for any other pair of pages.
+ * Whether the covers are there (a phone) is for `startViewTransition` to see.
+ */
+export function coverMove(from: string, to: string, move: PaperMove): 'open' | 'shut' | null {
+  const a = normalizePath(from)
+  const b = normalizePath(to)
+  if (move === 'push' && a === '/wiki' && b.startsWith('/wiki/exam/')) return 'open'
+  if (move === 'pop' && b === '/wiki' && a.startsWith('/wiki/exam/')) return 'shut'
+  return null
+}
+
 /** Does a move lay down, uncover or slide a whole page (as opposed to a sheet within one)? */
 export function isPageMove(move: PaperMove): boolean {
   return move === 'next' || move === 'prev' || move === 'push' || move === 'pop'
@@ -280,6 +300,8 @@ interface TransitionEnv {
 interface StartOptions extends TransitionEnv {
   /** The move to draw — written to `data-paper` on the root for `index.css`. */
   paper?: PaperMove
+  /** Draw it as this instead when the page has a cover before the update and after it (`coverMove`). */
+  cover?: 'open' | 'shut' | null
   /**
    * How far in from the left the page's sheet starts, in px — the width of
    * the sidebar beside it. The sheet is cut to it, so a sliding page never
@@ -301,6 +323,12 @@ interface StartOptions extends TransitionEnv {
 export function sheetInset(doc: Document | null = globalThis.document ?? null): number {
   const main = doc?.querySelector?.('main')
   return main ? main.getBoundingClientRect().left : 0
+}
+
+/** The foot of the page's cover on the screen, 0 when it is scrolled away, or null when the page has none. */
+export function coverFoot(doc: Document | null = globalThis.document ?? null): number | null {
+  const cover = doc?.querySelector?.('.paper-chrome-cover')
+  return cover ? Math.max(0, cover.getBoundingClientRect().bottom) : null
 }
 
 // The transition currently drawing, so the one that finishes last doesn't
@@ -378,9 +406,11 @@ export function startViewTransition(update: () => void, options: StartOptions = 
     return
   }
   const root = doc!.documentElement as HTMLElement | undefined
+  const foot = options.cover ? coverFoot(doc) : null
+  const paper = options.cover && foot !== null ? options.cover : options.paper
   try {
     if (root) {
-      if (options.paper) root.dataset.paper = options.paper
+      if (paper) root.dataset.paper = paper
       else delete root.dataset.paper
       root.style?.setProperty('--paper-inset', `${Math.max(0, Math.round(options.inset ?? 0))}px`)
     }
@@ -391,6 +421,11 @@ export function startViewTransition(update: () => void, options: StartOptions = 
       } finally {
         updating = false
       }
+      if (foot === null || !root) return
+      // How far the cover's foot travels, which the page under it travels too.
+      const arrived = coverFoot(doc)
+      if (arrived !== null) root.style.setProperty('--paper-cover-travel', `${Math.round(arrived - foot)}px`)
+      else if (options.paper) root.dataset.paper = options.paper
     })
     current = transition
     installTapRetarget(doc!)

@@ -13,7 +13,7 @@ import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-r
 import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
 import { holdInPlace } from '@/lib/scrollAnchor'
 import { sessionStore, takeConceptReturn } from '@/lib/conceptReturn'
-import { fetchWikiFile } from '@/lib/github'
+import { bundledWikiFile, fetchWikiFile } from '@/lib/github'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
 import { fromSlug, examIdFromFile, examDisplayName, renamedSyllabusPage, wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { useWikiPage } from '@/hooks/useWikiPage'
@@ -149,8 +149,9 @@ function WikiExamPage() {
   const examFileName = fromSlug(slug)
   const { setPageRefs, setExamId, setPageTitle, setPageIcon, setPageTitleBadge, setBackLink, setHeaderBack, setIsInDevelopment, setIsBeta, setGround } = useWikiPage()
   const openAt = useConceptPopup(s => s.openAt)
-  const [content, setContent] = useState<string | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  // Seeded from the bundle, so the cover is there on the first frame for Study Guides' to open into (`coverMove`).
+  const [content, setContent] = useState<string | null>(() => bundledWikiFile(`${examFileName}.md`) ?? null)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(content === null ? 'loading' : 'ready')
   useWikiPageHead('exam', examFileName, status === 'error')
   const popupOpenedRef = useRef(false)
   // The scroll is the router's: a new visit opens at the top, Back returns to
@@ -183,8 +184,10 @@ function WikiExamPage() {
 
   useEffect(() => {
     let cancelled = false
-    setStatus('loading')
-    setContent(null)
+    const held = bundledWikiFile(`${examFileName}.md`)
+    setStatus(held === undefined ? 'loading' : 'ready')
+    setContent(held ?? null)
+    if (held !== undefined) return
     fetchWikiFile(`${examFileName}.md`)
       .then(raw => {
         if (cancelled) return
@@ -803,7 +806,7 @@ function WikiExamPage() {
           </div>
 
           {practice && (
-            <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none" testId="exam-foot">
+            <StickyFoot className="paper-chrome-foot -mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none" testId="exam-foot">
               {practice}
             </StickyFoot>
           )}

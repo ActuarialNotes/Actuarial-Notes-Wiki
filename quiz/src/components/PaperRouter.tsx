@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { flushSync } from 'react-dom'
 import { Router } from 'react-router-dom'
 import { createBrowserHistory, type BrowserHistory, type Location, type Action } from '@remix-run/router'
-import { canTransition, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition, steppedMove } from '@/lib/viewTransition'
+import { canTransition, coverMove, effectiveAction, isPageMove, paperMove, sheetInset, startViewTransition, steppedMove } from '@/lib/viewTransition'
 import { arrivalScroll, loadScrollMemory, rememberScroll, saveScrollMemory, type ScrollMemory } from '@/lib/routeScrollMemory'
 import { isSearchOverlayMove } from '@/lib/searchContext'
 import { isUpgradeOverlayMove, stateWithUnder } from '@/lib/upgradeOver'
@@ -233,6 +233,7 @@ export default function PaperRouter({
           flushSync(() => setState(next))
         }, {
           paper: move,
+          cover: coverMove(from.pathname, location.pathname, move),
           inset: isPageMove(move) ? sheetInset() : 0,
           fallback: () => { if (mine === ticket) setState(next) },
         })

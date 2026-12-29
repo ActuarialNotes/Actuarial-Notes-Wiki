@@ -5,10 +5,11 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarRange, ChevronLeft, ChevronRight, Flag, Lock, PencilLine } from 'lucide-react'
+import { Calendar, CalendarRange, Check, ChevronLeft, ChevronRight, Flag, Lock, PencilLine } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
+import { COVER_GLASS } from '@/components/ui/Cover'
+import { TODAY_COVER, TODAY_LOCKED_EDGE, TODAY_ROW, TODAY_TILE, TODAY_TILE_PRESSABLE } from './todayLook'
 import { revealProps } from '@/lib/doneReveal'
 import { playSound } from '@/lib/soundEngine'
 import { dayTitle, weekSummary, type WeekDay } from '@/lib/todaySession'
@@ -23,8 +24,11 @@ export function DaysLeft({
   dateLabel,
   onChangeDate,
   onPlan,
+  cover = false,
   className,
 }: {
+  /** On Today's cover (style guide §14.6): the date and Edit plan are glass, and the figure is larger. */
+  cover?: boolean
   /** Days to the exam; null with no date set. */
   days: number | null
   /** "Thu, Jan 14"; null with no date set. */
@@ -35,20 +39,23 @@ export function DaysLeft({
   className?: string
 }) {
   return (
-    <div className={cn('flex items-baseline justify-between gap-4', className)}>
+    <div className={cn('flex justify-between gap-4', cover ? 'items-end' : 'items-baseline', className)}>
       {days !== null && days >= 0 ? (
         <p className="flex items-baseline gap-2 lg:gap-2.5">
-          <span className="text-figure font-bold leading-none tracking-tight tabular-nums lg:text-5xl">{days}</span>
-          <span className="text-[17px] font-medium lg:text-xl">{days === 1 ? 'day' : 'days'}</span>
+          <span className={cn('font-bold tracking-tight tabular-nums', cover ? 'text-[60px] leading-[0.9]' : 'text-figure leading-none lg:text-5xl')}>{days}</span>
+          <span className={cn('font-medium', cover ? 'text-[19px]' : 'text-[17px] lg:text-xl')}>{days === 1 ? 'day' : 'days'}</span>
         </p>
       ) : <span />}
-      <div className="flex items-baseline gap-3">
+      <div className={cn('flex gap-2', cover ? 'items-center' : 'items-baseline gap-3')}>
       <button
         type="button"
         onClick={onChangeDate}
         aria-label={dateLabel ? `Exam date, ${dateLabel}. Change` : 'Set your exam date'}
-        className="-my-3 min-h-[44px] rounded-lg text-[15px] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-base"
+        className={cover
+          ? cn(COVER_GLASS, 'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
+          : '-my-3 min-h-[44px] rounded-lg text-[15px] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-base'}
       >
+        {cover && <Calendar className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />}
         {dateLabel ?? 'Set your exam date'}
       </button>
       {onPlan && (
@@ -57,10 +64,13 @@ export function DaysLeft({
           onClick={onPlan}
           aria-haspopup="dialog"
           data-testid="today-edit-plan"
-          className="-my-2 flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full border-[1.5px] border-foreground px-3.5 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          // On the cover the date takes the room, so the plan's button is its icon alone.
+          aria-label={cover ? 'Edit plan' : undefined}
+          title={cover ? 'Edit plan' : undefined}
+          className={cn('flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full text-sm font-semibold', cover ? cn(COVER_GLASS, 'w-9 justify-center') : '-my-2 border-[1.5px] border-foreground px-3.5 hover:bg-foreground/10', 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
         >
           <CalendarRange className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
-          Edit plan
+          {!cover && 'Edit plan'}
         </button>
       )}
       </div>
@@ -84,8 +94,10 @@ function dateOf(day: string): Date {
  * button: it puts that day in the Today card.
  */
 export function WeekRow({
-  weeks, current, selected, onSelect, isVacation, examDate, readyDate, reveal, className,
+  weeks, current, selected, onSelect, isVacation, examDate, readyDate, reveal, inside = false, className,
 }: {
+  /** The cover look (style guide §14.6): larger circles with the day's letter or date inside. */
+  inside?: boolean
   weeks: readonly (readonly WeekDay[])[]
   /** Index of this week in `weeks`. */
   current: number
@@ -166,13 +178,13 @@ export function WeekRow({
                   aria-pressed={d.day === selected}
                   data-sound="dayPick"
                   aria-label={`${dayTitle(d.day)}${d.isToday ? ', today' : ''}${d.state === 'studied' ? ', studied' : ''}${off ? ', study vacation' : ''}${isExam ? ', exam day' : ''}${isReady ? ', ready by' : ''}`}
-                  title={isExam ? 'Exam day' : isReady ? 'Ready by' : undefined}
+                  title={isExam ? 'Exam day' : isReady ? 'Ready by' : inside && w !== current ? dayTitle(d.day) : undefined}
                   data-vacation={off ? '' : undefined}
                   data-mark={isExam ? 'exam' : isReady ? 'ready' : undefined}
                   data-day={d.day}
                   // Out of the tab order while its week is scrolled away.
                   tabIndex={w === shown ? 0 : -1}
-                  className="group flex w-[30px] flex-col items-center gap-1.5 rounded-lg focus-visible:outline-none lg:w-8"
+                  className={cn('group flex flex-col items-center gap-1.5 rounded-lg focus-visible:outline-none', inside ? 'w-[38px]' : 'w-[30px] lg:w-8')}
                 >
                   <span
                     className={cn(
@@ -180,7 +192,31 @@ export function WeekRow({
                       on && 'outline',
                     )}
                   >
-                    {d.state === 'studied' ? (
+                    {inside ? (
+                      // The cover look: a 38px circle with the day inside it.
+                      <span className="flex" {...(d.isToday && d.state === 'studied' ? revealProps(reveal) : {})}>
+                      <span
+                        className={cn(
+                          'box-border flex h-[38px] w-[38px] items-center justify-center rounded-full text-[13px] font-semibold tabular-nums transition-colors',
+                          d.state === 'studied' || isExam
+                            ? 'bg-tint text-white'
+                            : cn(
+                                'border-[1.5px] group-hover:border-foreground',
+                                off && 'border-dashed',
+                                d.state === 'today' ? 'border-2 border-foreground' : isReady ? 'border-2 border-tint text-tint' : off ? 'border-foreground/60' : 'border-border',
+                              ),
+                        )}
+                      >
+                        {d.state === 'studied'
+                          ? <Check className="done-mark h-[18px] w-[18px]" strokeWidth={3} aria-hidden="true" />
+                          : isExam
+                            ? <PencilLine className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                            : isReady
+                              ? <Flag className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                              : w === current ? d.letter : date.getDate()}
+                      </span>
+                      </span>
+                    ) : d.state === 'studied' ? (
                       <span className="flex" {...(d.isToday ? revealProps(reveal) : {})}>
                         <CheckMark className="done-mark h-[30px] w-[30px] text-tint lg:h-8 lg:w-8" strokeWidth={3} />
                       </span>
@@ -202,7 +238,10 @@ export function WeekRow({
                       />
                     )}
                   </span>
-                  <span className={cn('whitespace-nowrap text-[13px] tabular-nums', (d.isToday || on || isExam || isReady) && 'font-bold')}>{label}</span>
+                  {/* Inside the circle in the cover look, where the day's name is its title. */}
+                  {!inside && (
+                    <span className={cn('whitespace-nowrap text-[13px] tabular-nums', (d.isToday || on || isExam || isReady) && 'font-bold')}>{label}</span>
+                  )}
                 </button>
               )
             })}
@@ -304,7 +343,7 @@ export function GainMark({ gain, className }: { gain: number; className?: string
 
 // ── Tiles ────────────────────────────────────────────────────────────────────
 
-const TILE = cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex min-w-0 flex-col gap-2 px-4 py-3.5 text-left')
+const TILE = cn(TODAY_TILE, TODAY_TILE_PRESSABLE, 'flex min-w-0 flex-col gap-2 px-4 py-3.5 text-left')
 
 function TileHead({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
@@ -377,7 +416,7 @@ export function AnalyticsTile({
 /** Analytics for a reader without Pro: a lock and the Pro tag in place of the figure. */
 export function AnalyticsLockedTile({ to }: { to: string }) {
   return (
-    <Link to={to} aria-label="Analytics, a Pro feature" data-testid="today-analytics" className={cn(TILE, PRO_LOCKED_EDGE)}>
+    <Link to={to} aria-label="Analytics, a Pro feature" data-testid="today-analytics" className={cn(TILE, TODAY_LOCKED_EDGE)}>
       <TileHead aside={<ProBadge />}>Analytics</TileHead>
       <Lock className="h-6 w-6" aria-hidden="true" />
       <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
@@ -396,9 +435,8 @@ export function PaceMyPlanRow({ to, dateLabel, className }: { to: string; dateLa
       to={to}
       data-testid="today-pace"
       className={cn(
-        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
-        OUTLINE_TILE_PRESSABLE,
-        PRO_LOCKED_EDGE,
+        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-border px-5 text-[15px] font-medium',
+        'transition-colors hover:border-foreground active:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
       )}
     >
@@ -417,9 +455,11 @@ export function QuizHistoryLockedRow({ to, className }: { to: string; className?
       aria-label="Quiz history, a Pro feature"
       data-testid="today-quiz-history"
       className={cn(
-        'flex h-[52px] items-center gap-3 rounded-2xl border-[1.5px] border-border px-5 text-[15px] font-medium',
-        OUTLINE_TILE_PRESSABLE,
-        PRO_LOCKED_EDGE,
+        'flex items-center gap-3 px-5 font-medium',
+        TODAY_COVER ? 'h-[60px] text-[17px]' : 'h-[52px] text-[15px]',
+        TODAY_ROW,
+        TODAY_TILE_PRESSABLE,
+        !TODAY_COVER && 'border-dashed',
         className,
       )}
     >
@@ -449,7 +489,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
         <ChevronRight className="ml-auto h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
       </span>
       <span className="grid gap-3 xl:grid-cols-2">
-        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
+        <span className={cn(TODAY_TILE, TODAY_TILE_PRESSABLE, TODAY_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Accuracy</span>
           <span className="flex items-center gap-2.5">
             <Lock className="h-6 w-6" aria-hidden="true" />
@@ -461,7 +501,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
             ))}
           </span>
         </span>
-        <span className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, PRO_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
+        <span className={cn(TODAY_TILE, TODAY_TILE_PRESSABLE, TODAY_LOCKED_EDGE, 'flex flex-col gap-3 p-5')}>
           <span className="text-sm font-semibold">Priority study area</span>
           <span className="text-[15px] leading-normal">The topic costing you the most marks, and questions to practice on it.</span>
           <span aria-hidden="true" className="flex flex-col gap-2.5">

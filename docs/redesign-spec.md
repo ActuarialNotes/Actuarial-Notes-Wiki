@@ -54,8 +54,9 @@ minimal visual noise.
 > on a grey ground, and a practice area's colour on covers, icon tiles and bars
 > (`docs/style-guide.md` §14). The rules below still hold on every other screen. After the trial
 > the maintainer decides whether the rest of Apply follows, and whether Practice's home, an exam's page, the Store and You take the
-> family's colour on icon tiles and bars. Today, a question, its feedback, results and Analytics
-> keep these rules whatever is decided.
+> family's colour on icon tiles and bars. Today is built with a short cover in the exam's colour
+> and filled cards (`TODAY_COVER_ENABLED`, style guide §14.6). A question, its feedback, results and Analytics keep these
+> rules whatever is decided.
 
 The canvas is drawn in the dark theme. Build with the app's existing theme tokens
 (`docs/style-guide.md` §2), never the canvas's hex values, so the light theme is the same

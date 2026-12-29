@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ProBadge } from '@/components/ProBadge'
 import { buttonVariants } from '@/components/ui/buttonVariants'
-import { OUTLINE_CARD, PRO_LOCKED_EDGE } from '@/components/ui/OutlineCard'
+import { TODAY_CARD, TODAY_LOCKED_EDGE } from './todayLook'
 import { track } from '@/lib/analytics'
 import { previewNames, previewPace, type PlanPreview } from '@/lib/planPreview'
 import { cn } from '@/lib/utils'
@@ -44,7 +44,7 @@ export function PlanPreviewCard({
     <section
       aria-label="Today's Study Plan, a Pro feature"
       data-testid="today-plan-preview"
-      className={cn(OUTLINE_CARD, PRO_LOCKED_EDGE, 'flex flex-col gap-4 p-5 lg:rounded-3xl lg:p-6', className)}
+      className={cn(TODAY_CARD, TODAY_LOCKED_EDGE, 'flex flex-col gap-4 p-5 lg:rounded-3xl lg:p-6', className)}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-bold lg:text-xl">Today's Study Plan</h2>

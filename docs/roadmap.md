@@ -550,7 +550,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
 - **X20: the cover look, tried on Workflows (the maintainer's direction, 2026-12-29; the plan narrowed
-  the same day; steps 1 and 2 built).** The look of the Workflows starting page: a dark **cover** of band
+  the same day, then Today added; steps 1 and 2 built).** The look of the Workflows starting page: a dark **cover** of band
   art drawn from a name, **one colour for each family** (a practice area on Apply, an exam
   elsewhere), an **icon tile** for every thing, and **filled cards on a grey ground**
   (`style-guide.md` §14). It was first planned for every place. It is now **a trial on
@@ -567,13 +567,20 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      took the look the same day (the maintainer's request): its art as the top bar, an icon tile in
      its area's colour on every step and in Add a step, and the boxes a reader types in shaded with
      the step's area. A tool's own page is unchanged.
-  3. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
-  4. ⬜ **What D64 says.** By default the rest of Apply (its home, Tools, Data Sources) takes the
+  3. ✅ **Today's cover** (the maintainer's decision, 2026-12-29; `style-guide.md` §14.6): the exam
+     switcher, search, profile button, days left and date on a short cover in the exam's colour;
+     filled cards on the grey ground; icon tiles on the session's steps; the week in a card of its
+     own. Built 2026-12-29 behind `TODAY_COVER_ENABLED`, which is **on**. Start stays on the
+     first screen (`e2e/today-cover.spec.ts`). Open: how a red exam's tiles read beside the
+     Analytics chart, and a wide screen's right-hand column.
+  4. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
+  5. ⬜ **What D64 says.** Whether Today's cover stays on, and by default the rest of Apply (its home, Tools, Data Sources) takes the
      full look, and Practice's home, an exam's page, the Resources shelf, the Store and You take
      the **light look**: the family colour and icon tiles on the redesign's outlined cards, with
      no cover and no filled card.
-  **Today, a question, its feedback, results, Analytics, a concept's text and a tool's own page
-  take none of it** under any answer to D64. Until D64, the pieces are used on Workflows only.
+  **A question, its feedback, results, Analytics, a concept's text and a tool's own page take
+  none of it** under any answer to D64. Until D64, the pieces are used on Workflows and behind
+  Today's flag only.
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
   (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
@@ -1735,7 +1742,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
-| D64 | After Workflows' starting page has been in the **cover look** for two weeks: whether the rest of Apply takes it too, and whether the other places take the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–4 | The full look for the rest of Apply, the light look elsewhere. Nothing outside Workflows changes until this is answered |
+| D64 | After Workflows' starting page has been in the **cover look** for two weeks: whether Today's cover stays on, whether the rest of Apply takes the look too, and whether the other places take the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–5 | Today's cover is built and its flag is on (step 3). The full look for the rest of Apply, the light look elsewhere. Nothing a reader outside Workflows sees changes until this is answered |
 | D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
@@ -1928,6 +1935,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
+  controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
+  Style guide §14.6.
+- **2026-12-29, Today's cover added to the cover look (X20, step 3).** The maintainer chose to
+  redraw Today with a short cover in the exam's colour, which the narrowed plan had left out. It
+  is to be built behind a flag and switched on with D64. Style guide §14.6.
 - **2026-12-29, the cover look narrowed to a trial on Workflows (X20, D64).** The plan to take the
   look to every place was replaced the same day: Workflows' starting page gets all of it, the maintainer uses it for
   two weeks, and D64 decides whether Practice, Learn, the Store and You take a lighter version

@@ -1,19 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-30
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:ca9e778ede95fabc48d9ea3dcf15deb394f9d5760ebfb014dc6005cd8cedb635
   sources:
-    - "Siegrist, Random (randomservices.org), ch.8 Hypothesis Testing §1 Introduction: hypotheses H0/H1, rejection (critical) region, type 1 and type 2 errors table, significance level, power, two-sided/left/right-tailed tests named for the alternative, P-value as the smallest alpha that rejects, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
-    - "Penn State STAT 415 (2026 notes), Lesson 9 Hypothesis Tests (Part I): §9.1 Defs 9.1-9.4 (H0, Ha, alpha, beta), power = 1 - beta, Type I/II error table, alpha chosen in advance (0.05 most common), §9.5 Z test with known sigma, sha256:4b40913ee64c6e155867542d9d3517e3384e5a942452f6fc8b1e72bf815a8acf — https://online.stat.psu.edu/stat415/Lesson09.html"
-    - "James, Witten, Hastie & Tibshirani, ISLR 2nd ed. (Springer 2021, CAS-hosted copy), §13.1 pp.555-560 (PDF pp.561-566): p-value = probability of a statistic equal to or more extreme under H0, Table 13.1 decision/truth table, power = probability of correctly rejecting H0, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3 (Pr(Z<1.645) = 0.950), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B task 3 'Test statistical hypotheses, including Type I and Type II errors' (PDF p.4), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods §7.3.1.1 Analysis of paired observations: d_i = Y_i - Z_i, t = dbar/(s_d/sqrt N), nu = N - 1 — https://itl.nist.gov/div898/handbook/prc/section3/prc311.htm"
-    - "OpenStax Introductory Statistics 2e §10.7 Matched or Paired Samples (LibreTexts): \"The differences are the data\"; differences from a normal population; df = number of pairs, not observations, minus 1; sd of matched pairs expected smaller than unmatched — https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Introductory_Statistics_2e_(OpenStax)/10%3A_Hypothesis_Testing_with_Two_Samples/10.07%3A_Matched_or_Paired_Samples"
-    - "NIST/SEMATECH e-Handbook §1.3.6.7.2 Critical Values of the Student t Distribution: nu = 5, 0.95 column 2.015, 0.975 column 2.571 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm"
+    - "Siegrist, Random (randomservices.org), ch.8 Hypothesis Testing §1 Introduction, critical region, simple and composite hypotheses, two error types and table, significance level, power, tests of a parameter named for the alternative, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
+    - "Siegrist, Random (randomservices.org), ch.8 Hypothesis Testing §2 Tests in the Normal Model, Z = (M - mu0)/(sigma/sqrt n) standard normal and T = (M - mu0)/(S/sqrt n) Student t with n - 1 degrees of freedom under H0; rejection rules for the three alternatives, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §13.1 'A Quick Review of Hypothesis Testing', Table 13.1, power, 'failing to reject' rather than 'accepting' H0, printed pp.555-560 (PDF pp.561-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "CAS Exam MAS-I Tables, normal table, PDF p.3: Pr(Z < 1.645) = 0.950, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain B tasks 3 and 4, PDF p.4, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "NIST/SEMATECH e-Handbook §7.3.1.1 Analysis of paired observations, t = dbar/(s_d/sqrt N), N - 1 degrees of freedom, sha256:028965d5a8a57e0217f47176978a1e0e5c9eda2471eb6fa5ccdb0e672e74c6fb — https://itl.nist.gov/div898/handbook/prc/section3/prc311.htm"
+    - "OpenStax Introductory Statistics 2e §10.7 Matched or Paired Samples (LibreTexts), differences are the data; normal differences; n is the number of pairs, sha256:9b52d3a41bea5c1273858bff1dca16a8573104969541247514690635d49db57b — https://stats.libretexts.org/Bookshelves/Introductory_Statistics/Introductory_Statistics_2e_(OpenStax)/10%3A_Hypothesis_Testing_with_Two_Samples/10.07%3A_Matched_or_Paired_Samples"
+    - "NIST/SEMATECH e-Handbook §1.3.6.7.2 Critical Values of the Student t Distribution, 0.95 column: 2.015 at 5 df, 1.753 at 15 df; 0.99 column: 2.602 at 15 df, sha256:4dcb54ccbae3e302654b45a781df2edb0e837c8a15a6315f1cf26c12022d787b — https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hypothesis Testing.md

@@ -396,8 +396,12 @@ the linked value.
 | Expense Ratios | "Total" | "Total expense provision" |
 | MCT Ratio | "Total" | "MCT ratio" |
 | Expected Payment | "Per loss" | "Expected payment per loss" |
-| Age-to-Age Factors | No headline figure | The first interval's average, named by its ages ("12 to 24 factor") |
+| Age-to-Age Factors | No headline figure | "Average factors": every interval's average in one row, none leading (`series`, 2026-12-29; it was the first interval's alone) |
+| Development to Ultimate, On-Level Factors, Ratio Triangle | The first term of the answer | The same: a tool whose answer is a figure for each age or year names it once (`series`) and gives every term |
 | Redington Immunization | "-0.00" | "0.00": `formatValue` never prints a negative zero, in any unit |
+
+A table's own last row (its totals, or the averages under a triangle: `spec.foot`) is drawn at the
+foot of the step's table, under the columns it is of, since 2026-12-29.
 
 Those four tools already know which it is: the tile's symbol is `reserveLabel(input.basis)`
 (`chainLadder.ts`), since paid claims leave the whole unpaid amount and not only IBNR. Test the

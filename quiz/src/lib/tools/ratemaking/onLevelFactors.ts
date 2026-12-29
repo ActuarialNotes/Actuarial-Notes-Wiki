@@ -26,7 +26,7 @@ const round4 = (x: number) => Math.round(x * 1e4 + 1e-8) / 1e4
 
 export const onLevelFactors: ToolSpec = {
   id: 'ratemaking.on_level_factors',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'On-Level Factors',
   area: 'ratemaking',
   answers: "What brings each year's premium to current rates?",
@@ -99,11 +99,9 @@ export const onLevelFactors: ToolSpec = {
       { key: 'factor', label: 'OLF', kind: 'number', unit: 'factor' },
     ]
     return {
-      tiles: [
-        { symbol: 'OLF', label: `${last}`, value: rows[rows.length - 1].factor, unit: 'factor' },
-        { symbol: 'OLF', label: `${first}`, value: rows[0].factor, unit: 'factor' },
-        { symbol: 'CRL', label: 'Current rate level', value: current, unit: 'factor' },
-      ],
+      // The answer is a factor for every year.
+      tiles: rows.map(r => ({ symbol: 'OLF', label: String(r.y), value: r.factor, unit: 'factor' as const })),
+      series: 'On-level factors',
       table: {
         columns: columns.map((c, k) => (k === 0 ? c : { ...c, computed: true })),
         rows: rows.map(r => Object.assign({ year: String(r.y), average: r.average, factor: r.factor }, Object.fromEntries(r.portions.map((p, k) => [levelKey(k), p])))),

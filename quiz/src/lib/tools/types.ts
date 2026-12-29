@@ -172,6 +172,11 @@ export interface Judgment {
 
 export interface ToolOutput {
   tiles: Tile[]
+  /**
+   * Set when the tiles are the terms of one result (a factor for each interval),
+   * to that result's name: none of them leads, and they are read as one row.
+   */
+  series?: string
   table?: ResultTable
   trace: TraceStep[]
   warnings: string[]
@@ -227,6 +232,12 @@ export interface ToolSpec {
    * so the grid is the input and the output at once (§6.3).
    */
   grid?: string
+  /**
+   * For a tool that works a row out of a triangle: the triangle field the
+   * result table's footer is drawn under, its first figure under the first age
+   * (Age-to-Age Factors' averages, each under the age it develops from).
+   */
+  foot?: string
   method: {
     /** Vault concept page names (Concepts/<name>.md). */
     concepts: string[]
@@ -265,6 +276,8 @@ export interface ToolResult {
   input: ToolInput
   summary: string
   tiles: Tile[]
+  /** The tiles' name, when they are the terms of one result. */
+  series?: string
   table?: ResultTable
   values: Record<string, unknown>
   judgments: Judgment[]

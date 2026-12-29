@@ -96,6 +96,7 @@ export function runTool(spec: ToolSpec, raw: unknown): ToolResult {
     input,
     summary,
     tiles: output.tiles,
+    ...(output.series ? { series: output.series } : {}),
     table: output.table,
     values: filedAnswer ? { ...output.values, filed_answer: filedAnswer } : output.values,
     judgments,

@@ -22,6 +22,24 @@ export function tilesInOrder<T extends { symbol: string }>(toolId: string, tiles
   return k <= 0 ? [...tiles] : [tiles[k], ...tiles.slice(0, k), ...tiles.slice(k + 1)]
 }
 
+const SERIES_ON_A_LINE = 3
+
+/**
+ * A run's answer as one line: its lead figure under its own label, or, where
+ * the answer is a series, every term in order under the series' name.
+ */
+export function answerLine(result: { tool: string; series?: string; tiles: readonly { symbol: string; label: string; value: number; unit: NumberUnit }[] }): { label: string; text: string } | undefined {
+  const tiles = tilesInOrder(result.tool, result.tiles)
+  if (!tiles.length) return undefined
+  if (result.series) {
+    // A line holds three terms; a longer series gives its first two, then its last.
+    const said = (ts: typeof tiles) => ts.map(t => shownValue(t.value, t.unit)).join(' · ')
+    const text = tiles.length > SERIES_ON_A_LINE ? `${said(tiles.slice(0, 2))} … ${said(tiles.slice(-1))}` : said(tiles)
+    return { label: result.series, text }
+  }
+  return { label: tiles[0].label, text: shownValue(tiles[0].value, tiles[0].unit) }
+}
+
 /**
  * What a tool can solve for, read off its spec (docs/tool-template-v4.md): the
  * choice named by `solveFor`, and for each input the option that makes it the

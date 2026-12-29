@@ -234,9 +234,12 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       if (credentialPath) {
         const { at } = credentialPath
         return (
-          <Suspense key={at ? `${at.body}-${at.stage}` : 'reader'} fallback={null}>
-            <CredentialPath onOpen={openRef} start={at} />
-          </Suspense>
+          // `data-pathway` turns a paper page to the grey ground (index.css), before the route has loaded.
+          <div key={at ? `${at.body}-${at.stage}` : 'reader'} data-pathway="" className="my-7 first:mt-0">
+            <Suspense fallback={null}>
+              <CredentialPath onOpen={openRef} start={at} />
+            </Suspense>
+          </div>
         )
       }
       // The three societies on one map — the Credential Path page.
@@ -250,9 +253,11 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       }
       if (only && only.type === 'text' && isCredentialMapMarker(only.value)) {
         return (
-          <Suspense fallback={null}>
-            <CredentialMap onOpen={openRef} />
-          </Suspense>
+          <div data-pathway="" className="my-7 first:mt-0">
+            <Suspense fallback={null}>
+              <CredentialMap onOpen={openRef} />
+            </Suspense>
+          </div>
         )
       }
       if (

@@ -3017,6 +3017,9 @@ summary .katex-display,
 .on-paper.dark {
   --ground: 0 0% 0%;
 }
+/* A credential's page is its route, a list of cards to go down, so the whole
+   page is the ground again (`WikiArticle.tsx` marks the route). */
+.on-paper:has([data-pathway]),
 .on-paper .on-shelf {
   --ground: 0 0% 95%;
   --surface: var(--card);
@@ -3025,6 +3028,7 @@ summary .katex-display,
   --surface-shadow: var(--shadow-card);
   --surface-shadow-hover: 0 2px 6px 0 rgba(0,0,0,0.12), 0 8px 24px 0 rgba(0,0,0,0.10);
 }
+.dark .on-paper:has([data-pathway]),
 .dark .on-paper .on-shelf {
   --ground: 0 0% 0%;
   --surface-shadow-hover: var(--shadow-card);

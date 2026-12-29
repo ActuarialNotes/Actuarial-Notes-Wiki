@@ -1309,6 +1309,13 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   example in the line colour with an outlined "Example" pill, the trap in the text colour with
   its warning icon. Neither carries a hue.
 
+- **The credential path** (`components/wiki/CredentialPath.tsx`, on a designation's page and the
+  general guide; `CredentialMap.tsx` on Credential Path): a filled card for each stage, joined by a
+  line between the cards. An open stage is a grouped list: the whole row opens the requirement and
+  has a chevron, or an arrow for a society's own site. The several pages of one requirement are grey
+  pills. These pages are the ground, not paper: `WikiArticle` marks the route with `data-pathway`
+  and `index.css` does the rest, in the concept popup too.
+
 ### 13.8 Apply
 
 Apply's home, the Tools screen and an attempt's overview (`pages/Apply.tsx`, `pages/Tools.tsx`,

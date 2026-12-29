@@ -22,7 +22,6 @@
 // Institute's credentials, the SOA's CERA requirements, the CIA's pathway and
 // CPD pages) and kept to what those pages say.
 
-import type { ComponentType } from 'react'
 import {
   Award,
   BookOpen,
@@ -32,6 +31,7 @@ import {
   RefreshCw,
   Scale,
   Signpost,
+  type LucideIcon,
 } from 'lucide-react'
 import type { GuideBody } from '@/lib/bodyFilter'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
@@ -46,8 +46,8 @@ export interface PathItem {
    * are everywhere else in the app.
    */
   exam?: string
-  /** For anything that isn't an exam: the glyph on its neutral tile. */
-  icon?: ComponentType<{ className?: string }>
+  /** For anything that isn't an exam: the glyph on its icon tile. */
+  icon?: LucideIcon
   /** The requirement's name. */
   name: string
   /** One short line on what it is. */

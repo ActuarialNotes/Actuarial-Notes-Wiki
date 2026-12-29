@@ -1104,7 +1104,9 @@ them; the session (the quiz's question screen and its results, §13.6) is the se
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
-else on a redesigned screen. One card is filled: a Sprints card wears a pale wash of its learning
+else on a redesigned screen. Two cards are filled. The Quiz screen's setup card (`QuizCard`) wears a
+pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
+dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
 
 ### 13.2 Concept levels: the level square
@@ -1362,11 +1364,14 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 
 Built with Phase G (`docs/redesign-spec.md` §7a), in `components/practice/` unless said:
 
-- **The quiz card** (`QuizCard.tsx`): an `OUTLINE_CARD`. The count is a 56px figure with
-  "questions" beside it at 18px, between two 52px round outlined buttons; the time it should take
-  is under it at 15px. Pressing the figure turns it into a field.
-- **A setting pill**: 44px, fully rounded, a 1.5px outline in the text colour, a 17px icon and
-  the setting's *current value* (R16). Never the setting's name, never an icon alone.
+- **The quiz card** (`QuizCard.tsx`): the exam's wash (§13.1) and no outlines, so Start is the one
+  shape that stands out (simplified 2026-12-29). The count is a 56px figure with "questions"
+  beside it at 18px, between two 52px round buttons; the time it should take is under it at 15px,
+  joined by the draw's marks after a shuffle, in a row that keeps its height. Pressing the figure
+  turns it into a field. The round buttons (minus, plus, and Shuffle at 58px beside Start) are a
+  soft disc, the text colour at 10%.
+- **The card's two settings**: plain labels, 44px, a 17px icon and the words, a wash under the
+  pointer. Topics says its *current value* (R16); never an icon alone.
 - **A row that leads somewhere** (Practice Exam, Past papers, Flashcards; a sitting): 60 to 64px,
   the name at 17px semibold, one fact at the right at 15px, a chevron, a hairline between rows.
 - **The search row**: a 48px fully rounded link outlined in the line colour, a search icon and

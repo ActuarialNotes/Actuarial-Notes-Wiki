@@ -48,11 +48,11 @@ paths:
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
   **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
-  focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz as an
-  outline (the count between a minus and a plus, typed when pressed, the time it should take, two
-  buttons — **Topics**, saying the topics picked, and **Settings**, with no count on it
-  (`settingPills`; simplified 2026-12-14, count removed 2026-12-19) — **Shuffle**, which draws the questions now at random
-  (`drawIdsAtRandom`), lists them and is what Start then sits (a stored-ids launch; any change to the card
+  focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz on
+  a pale wash of the exam's colour (the count between a minus and a plus, typed when pressed, the time it should take, two
+  plain labels — **Topics**, saying the topics picked, and **Settings**, with no count on it
+  (`settingPills`) — **Shuffle**, a round icon beside Start, which draws the questions now at random
+  (`drawIdsAtRandom`), shows them as marks beside the time (a press lists them) and is what Start then sits (a stored-ids launch; any change to the card
   clears the draw), and Start, the page's one filled
   button); then rows for **Practice Exam** and **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
   **Sample questions**, a popup, for an exam with no released sittings). Each

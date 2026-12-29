@@ -668,6 +668,7 @@ export default function Landing() {
 
           <div className="-mx-2 mt-[22px]">
             <QuizCard
+              examKey={currentExam?.progressKey ?? ''}
               count={quizCount}
               maxCount={quizPool.length}
               estimate={quizEstimate}

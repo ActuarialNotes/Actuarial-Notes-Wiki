@@ -1,20 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:05b8f33d15842d2a1b971b4104bf362c27e59d38ca044201c74370bf94cde816
   sources:
-    - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), §1.3.3 Mixture distributions, PDF pp.9-12: Example 1.16 and Fact 1.17 (Mixing Method valid only for quantities linear in the probability/density function), Example 1.22 (Poisson with gamma(alpha, theta) mean is negative binomial with r = alpha, beta = theta), Example 1.23 (mixed Poisson process), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
-    - "Loss Data Analytics (Frees et al., open textbook), ch.3 §3.3.5 finite mixtures (f, F, E[X^r] and M_X(t) are weighted sums) and §3.3.6 continuous mixtures (f = integral f(x|theta) g(theta) dtheta, E[X^k] = E[E[X^k|Theta]], Var(X) = E[Var(X|Theta)] + Var[E(X|Theta)]), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "Loss Data Analytics (Frees et al., open textbook), ch.10 §10.2 'Tails of Distributions': Definition 10.1 (moment method; heavier tail if smaller k*), Example 10.2.3 (Pareto moments only for k < alpha, heavy-tailed), sha256:0dcbdf4bb875807b9db33d06cff8a94770a74a940f660a89de13116ee829ed13 — https://openacttexts.github.io/Loss-Data-Analytics/ChapPortMgt.html"
-    - "Siegrist, Random, ch.2 §4 Mixed Distributions: a distribution of mixed type has a countable set of mass points and is continuous elsewhere, sha256:f19d040000526541dd0d61b1e33827f8c81d7cf638ec9ff87e76af9dc8dcc566 — https://www.randomservices.org/random/dist/Mixed.html"
-    - "Wikipedia, 'Lomax distribution', oldid 1333105295, section 'Gamma-exponential (scale-) mixture connection': lambda ~ Gamma(shape k, scale theta), X|lambda ~ Exponential(rate lambda) gives X ~ Lomax(shape k, scale 1/theta), sha256:ea7f08ef4e95f83f358114fed9280096a4a3cd584f0e6a4a55d89e93148dbd86 — https://en.wikipedia.org/w/index.php?title=Lomax_distribution&oldid=1333105295"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), reading list PDF p.6: Daniel; Hogg; Tse §§1.1, 2.2-2.5, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, printed contents PDF pp.9-10: §1.5.2 and §2.3.2 'Mixture distribution', §2.1.2 'Mixed distribution' (contents only; body not freely available), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "Hogg, McKean & Craig, Introduction to Mathematical Statistics 8th ed. (Global Ed.), publisher preview, contents PDF pp.6-7: §1.7.3 'Mixtures of Discrete and Continuous Type Distributions', §3.7 'Mixture Distributions' (p.232) (contents only), sha256:7fd80607a820477e03ff2c8f3469f5cfa57d095d766cbc29d39d723ef5a69a99 — https://api.pageplace.de/preview/DT0400.9781292264783_A39514650/preview-9781292264783_A39514650.pdf"
-  open_findings: 0
+    - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), §1.3.3 pp.9-12: Example 1.16 and Fact 1.17 (mixing works for probabilities, the mean and the second moment, not the variance), Example 1.22 (Poisson with gamma mean is negative binomial, r = α, β = θ), Examples 1.23-1.24 (mixed Poisson process), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
+    - "CAS Exam MAS-I Tables (version 01/15/2018; handed out with the exam), Loss Models appendix: Pareto(α, θ) F(x) and E[X^k] PDF p.10; gamma M(t) = (1 - θt)^{-α} PDF p.11; exponential PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Loss Data Analytics (Frees et al., open textbook), ch.3 §3.3.5 finite mixtures (f, F, E[X^r], M_X are weighted sums), §3.3.6 continuous mixtures (f as an integral over the mixing density, E[X^k] = E[E(X^k|Θ)], total variance), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.2 Mixed Distributions: mixed type, point masses plus a continuous part; a mixture of a discrete and a continuous distribution, sha256:f19d040000526541dd0d61b1e33827f8c81d7cf638ec9ff87e76af9dc8dcc566 — https://www.randomservices.org/random/dist/Mixed.html"
+    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.4 Expected value: E(X) for a mixed distribution is Σ x g(x) + ∫ x h(x) dx; change of variables theorem for the discrete and continuous parts, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
+    - "Wikipedia, 'Lomax distribution', oldid 1333105295, Gamma-exponential mixture connection: rate Gamma(shape k, scale θ) gives Lomax(shape k, scale 1/θ), sha256:8d269c685487ebde1ab44f8d36ec2fdcba31f751253992bc7329bf236990a57b — https://en.wikipedia.org/w/index.php?title=Lomax_distribution&oldid=1333105295"
+    - "Hogg, McKean & Craig, Introduction to Mathematical Statistics 8th ed. (Global Ed.), publisher preview, §1.7.3 Mixtures of Discrete and Continuous Type Distributions, Examples 1.7.7-1.7.8 (the jump in F is the probability at the point), PDF pp.71-72, sha256:7fd80607a820477e03ff2c8f3469f5cfa57d095d766cbc29d39d723ef5a69a99 — https://api.pageplace.de/preview/DT0400.9781292264783_A39514650/preview-9781292264783_A39514650.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B; text references PDF p.6: Daniel, Hogg §§1.7 and 3.7, Tse §§2.2-2.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Mixture Distribution.md
 ---

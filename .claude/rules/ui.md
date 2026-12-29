@@ -8,6 +8,8 @@ paths:
   - "quiz/src/hooks/useConceptLevels.ts"
   - "quiz/src/hooks/usePagedList.ts"
   - "quiz/src/lib/answerState.ts"
+  - "quiz/src/lib/coverArt.ts"
+  - "quiz/src/lib/familyColor.ts"
   - "quiz/src/lib/flashcardFoil.ts"
   - "quiz/src/lib/levelSquare.ts"
   - "quiz/src/lib/menuPlacement.ts"
@@ -53,6 +55,16 @@ paths:
   `components/ui/OutlineCard.tsx` (outlined cards and tiles on the one ground),
   `components/ui/Popup.tsx`, and `Button`'s `edge` variant and `main` size.
   `pages/DesignBase.tsx` shows them at `/design/base` on the dev server only.
+
+- **The cover look** (roadmap X20, style guide §14; the maintainer's direction, 2026-12-29) is
+  the look of the Workflows starting page, for the screens where a reader is choosing. **Only its
+  pieces are built**, at `/design/base`: `components/ui/Cover.tsx` (`Cover`, `CoverArt`,
+  `CoverStrip`, glass and the white action; the art is `lib/coverArt.ts`, ten designs drawn from a
+  name), `lib/familyColor.ts` (`FAMILY` and `familyStyle(hue)`: an exam's hue from `EXAM_HUES`, or
+  a practice area's, at a lightness that stays readable), `components/ui/IconTile.tsx` and
+  `components/ui/FilledCard.tsx`. A screen is in this look or in the redesign's outlines, never
+  both. The family colour is never a button's, never a level square's, and never on a screen that
+  shows answers. §14 says which screens take all of it, the cover only, or none.
 
 - `docs/redesign-consistency-review.md` — **the redesign's consistency backlog** (2026-11-24):
   where the app still disagrees with the spec's visual rules now that every phase is built.

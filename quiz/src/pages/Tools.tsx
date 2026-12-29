@@ -154,7 +154,7 @@ function Catalogue() {
       )}
       <div ref={listRef} className="mx-auto max-w-xl px-5 pb-24 pt-2 sm:px-6">
         {phone && searching && <div className="pt-2"><ToolAreaPills query={query} area={area} onArea={a => setParam('area', a)} /></div>}
-        <header className={cn('-ml-3 flex items-center gap-1', phone && 'hidden')}>
+        {!phone && <header className="-ml-3 flex items-center gap-1">
           <Link
             to={back.to}
             state={RESTORE_SCROLL}
@@ -167,7 +167,7 @@ function Catalogue() {
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
           </Link>
           <h1 className="text-title font-bold">Tools</h1>
-        </header>
+        </header>}
         {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
         {area && !searching && (
           <div className="flex flex-wrap gap-2 pt-3" data-testid="tool-area-filter">

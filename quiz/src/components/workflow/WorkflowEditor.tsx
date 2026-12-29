@@ -564,9 +564,10 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       })}
 
       {alone ? (
-        <div className="container mx-auto max-w-2xl px-3 pb-28 pt-2" data-testid="tool-page">
-          {/* A tool's page is a form: one filled card on the ground, so a box to type in is grey on white (style guide §13.17, §14.7). */}
-          <div className="surface-card corner-card rounded-[22px] px-4 py-4">{stepView}</div>
+        <div className="container mx-auto max-w-2xl px-1 pb-28 pt-2 sm:px-4" data-testid="tool-page">
+          {/* A tool's page is a form: one filled card on the ground, so a box to type in is grey on white (style guide §13.17, §14.7).
+              The card and its padding keep the 16px inset the page had, so a table fits a phone as it did. */}
+          <div className="surface-card corner-card rounded-[22px] px-3 py-4 sm:px-4">{stepView}</div>
         </div>
       ) : empty ? (
         <div className="mx-auto flex w-full max-w-lg flex-col items-start gap-4 px-4 pb-28 pt-6" data-testid="workflow-empty">

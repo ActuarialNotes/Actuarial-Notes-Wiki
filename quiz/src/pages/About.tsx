@@ -284,11 +284,13 @@ function AboutIndex() {
   return (
     <YouScreen title="About" way="back" to={YOU_PATH} label="You" testId="about">
       <div className="flex flex-col gap-6 px-5 pb-12 pt-3">
-        <RowGroup label="About">
-          {ABOUT_SECTIONS.map(s => (
-            <Row key={s.id} label={s.title} to={aboutPath(s.id)} testId={`about-${s.id}`} />
-          ))}
-        </RowGroup>
+        <nav aria-label="About">
+          <RowGroup>
+            {ABOUT_SECTIONS.map(s => (
+              <Row key={s.id} label={s.title} to={aboutPath(s.id)} testId={`about-${s.id}`} />
+            ))}
+          </RowGroup>
+        </nav>
       </div>
     </YouScreen>
   )

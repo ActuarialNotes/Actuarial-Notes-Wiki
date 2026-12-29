@@ -1,7 +1,8 @@
 // Practice's home (`/`, docs/redesign-spec.md §7a.1; roadmap X12): the exam in
 // focus, the question search, and the ways to practise as cards in Apply's
 // shape (`PlaceCard`): **Quiz** (the Quiz screen, `/practice/quiz`: the quiz
-// card, Practice Exam and Past papers) and **Flashcards** (the deck for the
+// card and Past papers), **Practice Exam** (a popup: a paper drawn from the
+// whole bank) and **Flashcards** (the deck for the
 // exam in focus), then **Sprints** (docs/sprints.md) for an exam that has
 // them. Each card says what the reader last did there. Projects is
 // Apply's (pages/Apply.tsx).
@@ -13,11 +14,12 @@
 import { useMemo, useState } from 'react'
 import questionCounts from 'virtual:question-counts'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { Copy, ListChecks, Timer } from 'lucide-react'
+import { Copy, FileText, ListChecks, Timer } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
 import { MarksBar } from '@/components/sprint/MarksBar'
+import { PracticeExamPopup } from '@/components/practice/PracticeExamPopup'
 import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 import { AddExamPanel } from '@/components/switcher/ExamScope'
@@ -31,8 +33,10 @@ import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_SOLID } from '@/lib/answerState'
 import { deckCountLabel, readLastCard } from '@/lib/flashcardDeck'
 import { bySyllabus, conceptExamIndex, scopeCards } from '@/lib/flashcardScope'
-import { dayWord, QUIZ_SCREEN, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
+import { PRACTICE_EXAM_LABEL, practiceExamQuestions } from '@/lib/pastExams'
+import { dayWord, practiceExamDetail, QUIZ_SCREEN, rowDuration, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
 import { quizExamFor } from '@/lib/quizBuilder'
+import { practiceExamSeconds } from '@/lib/quizTiming'
 import { finalSegments } from '@/lib/sessionProgress'
 import { lastSprint, loadSprints, SPRINT_EXAMS, SPRINTS_PATH } from '@/lib/sprintStore'
 import { readLastSession } from '@/stores/quizStore'
@@ -65,6 +69,31 @@ function QuizCard({ topic, count }: { topic: string; count: number }) {
         </div>
       )}
     </PlaceCard>
+  )
+}
+
+/**
+ * A whole paper drawn from the exam's bank. The card says the real paper's
+ * time (its length, with no pace on file) from the build-time count; its
+ * popup loads the bank.
+ */
+function PracticeExamCard({ topic, examLabel, bankCount }: { topic: string; examLabel: string; bankCount: number }) {
+  const [open, setOpen] = useState(false)
+  const count = Math.min(practiceExamQuestions(topic), bankCount)
+  // The time alone where the paper has one: with the count beside it the
+  // title is cut short on a phone. The popup says both.
+  const seconds = practiceExamSeconds(topic, count)
+  return (
+    <>
+      <PlaceCard
+        onOpen={() => setOpen(true)}
+        icon={FileText}
+        title={PRACTICE_EXAM_LABEL}
+        count={seconds === null ? practiceExamDetail(count, null) : rowDuration(seconds)}
+        testId="practice-exam-card"
+      />
+      {open && <PracticeExamPopup topic={topic} examLabel={examLabel} expected={count} onClose={() => setOpen(false)} />}
+    </>
   )
 }
 
@@ -168,6 +197,7 @@ function Home() {
           <>
             <div className="-mx-2 mt-5 flex flex-col gap-2.5" data-arrive="cascade">
               <QuizCard topic={exam ? topic : ''} count={bankCount} />
+              {exam && bankCount > 0 && <PracticeExamCard topic={topic} examLabel={exam.label} bankCount={bankCount} />}
               <FlashcardsCard examId={active?.examId ?? null} />
               {exam && SPRINT_EXAMS.includes(exam.progressKey) && <SprintsCard examKey={exam.progressKey} />}
             </div>

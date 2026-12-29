@@ -1,14 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:4b22d7110c676c369d2b9637b4685a687d7a66164e7e0fda7abd0e69020ddf4d
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R (2nd ed., Springer 2021), §7.7 'Generalized Additive Models' — backfitting and footnote 6 'A partial residual for X3, for example, has the form ri = yi − f1(xi1) − f2(xi2)', printed p.309 (PDF p.317); §7.7.1 pros/cons and f_jk, printed p.310 (PDF p.318), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Tibshirani, R., 'Additive Models' lecture notes, Advanced Methods for Data Analysis (CMU 36-402/36-608, Spring 2014), §2.1 identifiability E(Y) = beta0, E[rj(Xj)] = 0 (PDF p.2); §2.2 backfitting: beta0-hat = ybar, jth partial residual y − beta0-hat − sum over l≠j of rl-hat, smooth, then centre rj-hat; different smoothers allowed per variable (PDF p.3), sha256:008ff298d9d3c5103b58a5a417499e745348c6ead70fe96cdfa601f9ebf10d18 — https://www.stat.cmu.edu/~ryantibs/advmethods/notes/addmodels.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list p.6 (James et al. Chapters 5, 6 and 7 assigned to tasks C1-C9), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §7.7 'Generalized Additive Models', eqs (7.15)-(7.18), building blocks, least squares fit, pros and cons, printed pp.306-310 (PDF pp.314-318); §7.5 effective degrees of freedom, printed pp.302-303 (PDF pp.310-311); §3.3.1 one fewer dummy variable than levels, printed p.86 (PDF p.96), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), readings, PDF p.6 (James et al. Chapters 5, 6 and 7 assigned to tasks C1-C9), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Generalized Additive Model.md

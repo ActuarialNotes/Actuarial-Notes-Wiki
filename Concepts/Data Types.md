@@ -1,18 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:025812e9d4719d01b845c6f560eb53b0d43501d3d296686f894f09aeb39239ae
   sources:
-    - "The Institutes, CAS DISC DA – Introduction to Data and Analytics Course Syllabus (© 2023), Course Syllabus, PDF pp.2-3 (topics 1-10 and their lettered sections), sha256:d4d823238bd55da3339a9a1ad682029c9a7aa9d4bcb0c18b319d499a00f6ba16 — https://www.casact.org/sites/default/files/2022-12/DISC_DA.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C tasks 5 and 9, PDF p.5, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), §2.1.5 quantitative vs qualitative (categorical), PDF p.39; §3.3.1 one fewer dummy variable than levels, PDF p.96, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random Services), Ch.6 §1 'Introduction', Levels of Measurement (nominal; ordinal: only order meaningful, differences not; continuous vs discrete), sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
-    - "pandas 3.0.6 documentation, User Guide 'Categorical data' (category dtype; R's factor), sha256:f2643db9e1c77824c0a0fad64f881fd62095d7bd9ae0acc3218bc37dcef97bbd — https://pandas.pydata.org/docs/user_guide/categorical.html"
-    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.1 'Data visualization', §1.4.1 categorical variable -> bar chart (small set of values); §1.4.2 numerical variable, continuous -> histogram, sha256:871721caf69ea711517d9a4f0f627806da4200f6f7fd0068aa89530943339ad4 — https://r4ds.hadley.nz/data-visualize.html"
-  open_findings: 0
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C tasks 5 and 9, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018; MAS-I reading), publisher eBook preview, §1.2 Scope, printed p.2 (PDF p.19): nominal, ordinal and continuous scales; binary as a two-category nominal; factor and levels, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §2.1.5 quantitative and qualitative (categorical), printed p.28 (PDF p.39); §3.3.1 one fewer dummy variable than levels, printed pp.83-86 (PDF pp.93-96); §3.3.2 linearity assumption, printed p.87 (PDF p.97), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random Services), Ch.6 §1 'Introduction', type and level of measurement (continuous, discrete, nominal, ordinal; numbers used as codes; age as continuous), sha256:0af72fbf0202413525cae99e696cfa70014a803d6c5ac7a7dcafd1577742414f — https://www.randomservices.org/random/sample/Introduction.html"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), §2.4.2 sparse levels have wide standard errors, printed p.15 (PDF p.25); §2.7.1-2.7.2 gamma for severity, Poisson for counts, printed pp.19-21 (PDF pp.29-31); §2.9 aliasing, printed p.28 (PDF p.38); §2.10 credibility for thin levels, printed pp.28-29 (PDF pp.38-39), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "pandas documentation, User Guide 'Categorical data' (category dtype; R's factor), sha256:3bbe3cb7505182eb258923b756f5a2a5f8dd49048b4eb90c71ce4a0bccc345d9 — https://pandas.pydata.org/docs/user_guide/categorical.html"
+    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.1 'Data visualization': bar chart, histogram, side-by-side box plots, scatterplot by variable type, sha256:5e0e0d704ee0c11853e2d6677d70783a5a0056a61e4f0af47c935fd84709e854 — https://r4ds.hadley.nz/data-visualize.html"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Data Types.md
 ---

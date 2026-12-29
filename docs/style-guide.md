@@ -1104,7 +1104,9 @@ them; the session (the quiz's question screen and its results, §13.6) is the se
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
-else on a redesigned screen. One card is filled: a Sprints card wears a pale wash of its learning
+else on a redesigned screen. Two cards are filled. The Quiz screen's setup card (`QuizCard`) wears a
+pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
+dark; the maintainer's request, 2026-12-29); its buttons stay black and white. A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
 
 ### 13.2 Concept levels: the level square

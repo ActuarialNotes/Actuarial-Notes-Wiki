@@ -6,21 +6,27 @@ import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { PICK } from '@/components/ui/ink'
 import { TRIED_FILTERS, type TriedFilter } from '@/lib/quizBuilder'
 import type { Difficulty } from '@/lib/parser'
+import { examAccentStyle } from '@/lib/examColors'
 import { questionsWord } from '@/lib/quizSetup'
 import type { PillSection, SettingPill } from '@/lib/practiceHome'
 import { drawSchedule } from '@/lib/drawRun'
 import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
+/** The exam's hue mixed into the ground: pale in light, deep in dark, so the text and outlines on it keep their contrast. */
+const EXAM_WASH =
+  'border-transparent bg-[color-mix(in_srgb,var(--exam-accent-vivid)_10%,hsl(var(--ground)))] dark:bg-[color-mix(in_srgb,var(--exam-accent-vivid)_30%,hsl(var(--ground)))]'
+
 /**
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
- * reader's own quiz as an outline. The count between a minus and a plus, the
+ * reader's own quiz, on a pale wash of the exam's colour. The count between a minus and a plus, the
  * time it should take under it, two buttons — **Topics**, saying the topics
  * picked, and **Settings** — Shuffle, and Start, the page's one filled button. Each button opens its own
  * popup; the count itself can be typed. Shuffle draws the questions now and
  * lists them, and Start then sits that draw.
  */
 export function QuizCard({
+  examKey,
   count,
   maxCount,
   estimate,
@@ -32,6 +38,8 @@ export function QuizCard({
   drawn,
   emptyNote,
 }: {
+  /** The exam whose colour the card wears; one with no hue keeps the outline. */
+  examKey: string
   /** How many questions Start launches. */
   count: number
   /** What the pool holds; 0 while unknown, which caps nothing. */
@@ -53,8 +61,9 @@ export function QuizCard({
   const empty = count === 0
   const canLess = count > 1
   const canMore = count > 0 && (maxCount === 0 || count < maxCount)
+  const accent = examAccentStyle(examKey)
   return (
-    <section aria-label="Your quiz" className={cn(OUTLINE_CARD, 'flex flex-col gap-[18px] p-5')}>
+    <section aria-label="Your quiz" style={accent} className={cn(OUTLINE_CARD, accent && EXAM_WASH, 'flex flex-col gap-[18px] p-5')}>
       <div className="flex items-center justify-between gap-2">
         <StepButton label="One question fewer" sound="countDown" disabled={!canLess} onClick={() => onCountChange(count - 1)}>
           <Minus className="h-6 w-6" aria-hidden="true" />

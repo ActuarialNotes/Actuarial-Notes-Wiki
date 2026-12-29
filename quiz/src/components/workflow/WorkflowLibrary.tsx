@@ -1,4 +1,4 @@
-import { createElement, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { createElement, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRight, Copy, MoreHorizontal, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { useWorkflowResolver, useWorkflows, workflowPath } from '@/hooks/useWorkflows'
@@ -10,7 +10,8 @@ import { AREA_LOOK, editedLabel, libraryWorkflows, toolsByArea, workflowArea, wo
 import { toolPath, type ToolSpec } from '@/lib/tools'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
-import { CoverArt } from './CoverArt'
+import { COVER_ACTION, COVER_GLASS, CoverArt } from '@/components/ui/Cover'
+import { FAMILY, familyStyle } from '@/lib/familyColor'
 import { AREA_ICON, toolIcon } from './toolIcons'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
@@ -19,11 +20,11 @@ import { GROUND, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/Ou
 type Tab = 'all' | 'yours' | 'templates' | 'calculations' | 'data'
 type Area = ToolSpec['area']
 
-/** The colour a practice area's things are drawn in: `--hue`, read by the classes below. */
-const hueOf = (area: Area) => ({ '--hue': AREA_LOOK[area].hue }) as CSSProperties
+/** The colour a practice area's things are drawn in (style guide §14.2). Goes with the `FAMILY` class. */
+const hueOf = (area: Area) => familyStyle(AREA_LOOK[area].hue)
 /** An icon on its area's colour, and one on a wash of it. */
-const ICON_FILLED = 'flex shrink-0 items-center justify-center bg-[hsl(var(--hue)_72%_48%)] text-white'
-const ICON_SOFT = 'flex shrink-0 items-center justify-center bg-[hsl(var(--hue)_78%_50%/0.14)] text-[hsl(var(--hue)_78%_38%)] dark:text-[hsl(var(--hue)_78%_70%)]'
+const ICON_FILLED = 'flex shrink-0 items-center justify-center bg-family-solid text-white'
+const ICON_SOFT = 'flex shrink-0 items-center justify-center bg-family-tint text-family'
 const HEADING = 'px-1 text-title font-bold tracking-tight'
 
 /**
@@ -111,7 +112,7 @@ export function WorkflowLibrary() {
       {/* The cover: dark in both themes, like the cover of a report. */}
       <header className="relative isolate overflow-hidden bg-black text-white">
         <CoverArt seed="Workflows" motif="squeeze" hue={215} className="-z-20" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/15 to-black/85" aria-hidden />
+        <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <div className="mx-auto flex min-h-[19rem] w-full max-w-5xl flex-col justify-between gap-8 px-4 pb-6 pt-3 sm:px-6">
           <div className="-ml-2 flex items-center">
             <HeaderBack back={back} restoreScroll testId="workflows-back" />
@@ -122,7 +123,7 @@ export function WorkflowLibrary() {
               <p className="mt-2 max-w-[30ch] text-[17px] leading-snug text-white/90">Chain calculations together and run them on your own numbers.</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <label className="flex h-12 min-w-[14rem] flex-1 items-center gap-2.5 rounded-2xl border border-white/25 bg-white/15 px-3.5 backdrop-blur-xl focus-within:ring-2 focus-within:ring-white/70">
+              <label className={cn(COVER_GLASS, 'flex h-[50px] min-w-[14rem] flex-1 items-center gap-2.5 rounded-2xl px-3.5 focus-within:ring-2 focus-within:ring-white/70')}>
                 <Search className="h-5 w-5 shrink-0" aria-hidden />
                 <input
                   type="search"
@@ -137,7 +138,7 @@ export function WorkflowLibrary() {
               <button
                 type="button"
                 onClick={() => start()}
-                className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-4 text-[17px] font-semibold text-black transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className={COVER_ACTION}
                 data-testid="workflow-new"
               >
                 <Plus className="h-5 w-5" aria-hidden />
@@ -202,8 +203,8 @@ export function WorkflowLibrary() {
                     aria-expanded={open}
                     style={hueOf(g.area)}
                     className={cn(
-                      'corner-tile flex min-h-[8.25rem] flex-col justify-between gap-5 rounded-[18px] border bg-[linear-gradient(160deg,hsl(var(--hue)_78%_50%/0.16),transparent_85%)] p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      open ? 'border-[hsl(var(--hue)_72%_48%)]' : 'border-border hover:border-foreground',
+                      FAMILY, 'corner-tile flex min-h-[8.25rem] flex-col justify-between gap-5 rounded-[18px] border bg-family-tint p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      open ? 'border-family-solid' : 'border-border hover:border-foreground',
                     )}
                     data-testid="workflow-area"
                     data-area={g.area}
@@ -238,14 +239,14 @@ export function WorkflowLibrary() {
 
       {tool && (
         <Popup onClose={() => setTool(null)} labelledBy="workflow-browse-tool" className="overflow-hidden p-0">
-          <div className="relative isolate overflow-hidden bg-black p-5 text-white" style={hueOf(tool.area)}>
+          <div className={cn(FAMILY, 'relative isolate overflow-hidden bg-black p-5 text-white')} style={hueOf(tool.area)}>
             <CoverArt seed={tool.name} motif={AREA_LOOK[tool.area].motif} hue={AREA_LOOK[tool.area].hue} className="-z-20" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 to-black/80" aria-hidden />
+            <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
             <div className="flex items-start justify-between">
-              <span className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/25 bg-white/15 backdrop-blur-xl">
+              <span className={cn(COVER_GLASS, 'flex h-11 w-11 items-center justify-center rounded-[14px]')}>
                 {createElement(toolIcon(tool), { className: 'h-[22px] w-[22px]', 'aria-hidden': true })}
               </span>
-              <button type="button" onClick={() => setTool(null)} aria-label="Close" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/15 backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <button type="button" onClick={() => setTool(null)} aria-label="Close" className={cn(COVER_GLASS, 'inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')}>
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
@@ -271,7 +272,7 @@ function counted(n: number, noun: string): string {
 function ToolGroup({ group, onPick }: { group: { area: Area; label: string; tools: ToolSpec[] }; onPick: (t: ToolSpec) => void }) {
   const AreaIcon = AREA_ICON[group.area]
   return (
-    <div className={cn(OUTLINE_TILE, 'overflow-hidden')} style={hueOf(group.area)} data-testid="workflow-browse-group" data-area={group.area}>
+    <div className={cn(FAMILY, OUTLINE_TILE, 'overflow-hidden')} style={hueOf(group.area)} data-testid="workflow-browse-group" data-area={group.area}>
       <h3 className="flex items-center gap-2.5 px-4 pb-1.5 pt-3.5 text-[15px] font-bold">
         <span className={cn(ICON_FILLED, 'h-7 w-7 rounded-lg')}><AreaIcon className="h-4 w-4" aria-hidden /></span>
         {group.label}
@@ -314,16 +315,16 @@ function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onSta
       type="button"
       onClick={onStart}
       style={hueOf(area)}
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-[82vw] max-w-[21rem] shrink-0 snap-center flex-col overflow-hidden text-left sm:w-auto sm:max-w-none')}
+      className={cn(FAMILY, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-[82vw] max-w-[21rem] shrink-0 snap-center flex-col overflow-hidden text-left sm:w-auto sm:max-w-none')}
       data-testid="workflow-template"
       data-template={template.id}
     >
       <span className="relative isolate flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-black p-4 text-white">
         <CoverArt seed={template.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} className="-z-20" />
-        <span className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-transparent to-black/80" aria-hidden />
+        <span className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <span className="flex items-start justify-between gap-2">
-          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-white/25 bg-white/15 backdrop-blur-xl"><Icon className="h-[22px] w-[22px]" aria-hidden /></span>
-          <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[13px] font-semibold backdrop-blur-xl">Template · {counted(steps.length, 'step')}</span>
+          <span className={cn(COVER_GLASS, 'flex h-11 w-11 items-center justify-center rounded-[14px]')}><Icon className="h-[22px] w-[22px]" aria-hidden /></span>
+          <span className={cn(COVER_GLASS, 'rounded-full px-2.5 py-1 text-[13px] font-semibold')}>Template · {counted(steps.length, 'step')}</span>
         </span>
         <span className="text-[1.625rem] font-bold leading-[1.05] tracking-tight">{template.title}</span>
       </span>
@@ -362,7 +363,7 @@ function WorkflowCard({ workflow, now, resolve }: { workflow: Workflow; now: num
   }
 
   return (
-    <div className={cn(OUTLINE_TILE, 'relative')} style={hueOf(area)} data-testid="workflow-card" data-workflow={workflow.id}>
+    <div className={cn(FAMILY, OUTLINE_TILE, 'relative')} style={hueOf(area)} data-testid="workflow-card" data-workflow={workflow.id}>
       <Link to={`/workflows/${workflow.id}`} className="relative isolate block h-[4.5rem] overflow-hidden rounded-t-[17px] bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
         <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
       </Link>
@@ -395,7 +396,7 @@ function WorkflowCard({ workflow, now, resolve }: { workflow: Workflow; now: num
             {yours} of {steps} {steps === 1 ? 'step uses' : 'steps use'} your numbers
           </p>
           <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
-            <span className="block h-full rounded-full bg-[hsl(var(--hue)_72%_48%)]" style={{ width: `${steps ? (100 * yours) / steps : 0}%` }} />
+            <span className="block h-full rounded-full bg-family" style={{ width: `${steps ? (100 * yours) / steps : 0}%` }} />
           </span>
           <p className="mt-1.5 truncate text-[13px] text-foreground">{editedLabel(workflow.updatedAt, now)}</p>
         </div>

@@ -16,6 +16,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { ExamScopeSwitch } from '@/components/switcher/ExamScope'
+import { Button } from '@/components/ui/button'
 import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useAuth } from '@/hooks/useAuth'
@@ -314,11 +315,12 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
                       <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
                     </button>
                     {open && (
-                      <div className="flex flex-col gap-2 pb-4">
+                      <div className="flex flex-col gap-3 pb-4">
                         {inDeck < names.length && (
-                          <button type="button" onClick={() => addAll(names)} className={cn(LINK, 'self-end')}>
+                          // The sheet's one filled button: only one objective is open at a time.
+                          <Button size="lg" onClick={() => addAll(names)} data-testid="add-objective-all" className="w-full">
                             Add all {names.length - inDeck}
-                          </button>
+                          </Button>
                         )}
                         <ul className={GRID}>{names.map(n => tile(n))}</ul>
                       </div>

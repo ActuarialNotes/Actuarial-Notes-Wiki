@@ -83,14 +83,14 @@ export function editedLabel(updatedAt: number, now: number): string {
 type Area = ToolSpec['area']
 
 /**
- * How a practice area is drawn on the library: one colour (a hue, as an exam
- * series has one) and the picture its workflows' cards take.
+ * How a practice area is drawn on the library: its family's hue (style guide
+ * §14.2) and the cover design its workflows' cards take (§14.1).
  */
 export const AREA_LOOK: Record<Area, { hue: number; motif: CoverMotif }> = {
   data: { hue: 140, motif: 'storm' },
-  reserving: { hue: 215, motif: 'squeeze' },
+  reserving: { hue: 215, motif: 'cascade' },
   ratemaking: { hue: 165, motif: 'weave' },
-  distributions: { hue: 275, motif: 'storm' },
+  distributions: { hue: 275, motif: 'bell' },
   credibility: { hue: 32, motif: 'weave' },
   finance: { hue: 345, motif: 'rings' },
   capital: { hue: 195, motif: 'rings' },

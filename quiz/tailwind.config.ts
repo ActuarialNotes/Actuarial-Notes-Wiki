@@ -79,6 +79,13 @@ const config: Config = {
         // share of a bar), the text colour, or the exam's own hue inside an
         // exam's scope. Never a button's.
         tint: 'var(--tint)',
+        // The family colour (style guide §14.2): an exam's or a practice area's
+        // hue, set by `familyStyle` under the `family` class. Never a button's.
+        family: {
+          DEFAULT: 'var(--family)',
+          solid: 'var(--family-solid)',
+          tint: 'var(--family-tint)',
+        },
         // The redesign's base (style guide §13): the one ground, the level
         // shades and the answer states.
         ground: 'hsl(var(--ground))',

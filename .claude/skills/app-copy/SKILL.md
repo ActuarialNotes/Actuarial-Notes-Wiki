@@ -218,7 +218,7 @@ Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/wr
 
 By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
-**Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
+**Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
 - 2026-12-29 · Workflows, the library · *Seen by the maintainer in a mock ("Build"); the lines are not
@@ -228,6 +228,10 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
   **Browse by practice area**. A card: "3 of 4 steps use your numbers" (was "4 steps"). A template's
   tag: "Template · 4 steps". An area: "16 calculations", "5 tables". A tool's popup: **Start a workflow
   with Chain Ladder**, **Open Chain Ladder**. A search with no result: "Nothing matches “x”."
+- 2026-12-29 · Sprints · *The maintainer: "Simplify the copy here. Put the explanation behind information
+  overlay."* The two sentences under the title are gone. An info button beside it opens **How Sprints
+  work**: "You do quick, one-step calculations in your head." and "A formula is automatic once you get
+  it right five times in a row, in about 5 seconds each." *The popup's lines are not yet reviewed.*
 - 2026-12-29 · Workflows, a step's foot · *The maintainer: "not well thought out or structured.
   Simplify dramatically."* The rows See the table, Show working and Learn the method are gone from a
   step. The table's link sits under it and says its size, "See all 20 rows" (was "and 8 more rows"

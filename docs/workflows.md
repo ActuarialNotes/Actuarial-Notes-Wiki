@@ -341,14 +341,12 @@ is browsed (`components/workflow/WorkflowLibrary.tsx`):
   (`startWith` in `hooks/useWorkflows.ts`: a new workflow whose first step it is) and **Open
   <tool>** (the tool's own page).
 
-**One colour and one picture for each practice area** (`AREA_LOOK` in `lib/workflowLibrary.ts`). The
-colour is a hue, and an area's tiles, icons and progress bars are shades of it, as an exam series
-is. A workflow's card and a template's tile take the area most of their calculations are in
-(`workflowArea`). The picture is bands of that colour drawn by code from the workflow's title
-(`lib/coverArt.ts`, drawn by `CoverArt.tsx`), so each title has its own and the same title always
-gets the same one. It shows no data. Each tool's icon is in `components/workflow/toolIcons.ts`,
-which a test holds to the engine's list. This page is the one redesigned screen with colour and
-filled pictures on it; the workflow's own page keeps the outlines.
+**One colour and one cover design for each practice area** (`AREA_LOOK` in `lib/workflowLibrary.ts`).
+The colour is the area's family hue (`lib/familyColor.ts`, style guide §14.2), worn by its tiles,
+icons and progress bars. A workflow's card and a template's tile take the area most of their
+calculations are in (`workflowArea`). The picture is the shared cover art (`components/ui/Cover.tsx`,
+style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
+in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
 
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow

@@ -1,29 +1,71 @@
-import { describe, expect, it } from 'vitest'
-import { COVER_MOTIFS, coverArt } from './coverArt'
+import { describe, it, expect } from 'vitest'
+import { COVER_ART_SIZE, COVER_MOTIFS, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
 
-describe('coverArt', () => {
-  it('draws the same picture for the same name, and another for another', () => {
-    expect(coverArt('Reserve review', 'squeeze', 215)).toEqual(coverArt('Reserve review', 'squeeze', 215))
-    expect(coverArt('Reserve review', 'squeeze', 215).lines).not.toBe(coverArt('Rate indication', 'squeeze', 215).lines)
+const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
+
+describe('cover art', () => {
+  it('has ten motifs', () => {
+    expect(COVER_MOTIFS).toEqual(['squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell'])
+    expect(isCoverMotif('bell')).toBe(true)
+    expect(isCoverMotif('chart')).toBe(false)
   })
 
-  it('draws every motif as closed bands with numbers only', () => {
+  it('draws the same picture for the same name, motif and hue', () => {
     for (const motif of COVER_MOTIFS) {
-      const art = coverArt('Q4 reserves', motif, 165)
-      expect(art.bands).toHaveLength(22)
-      for (const band of art.bands) {
-        expect(band.d).toMatch(/^M[-\d. QL]+Z$/)
-        expect(band.fill).toMatch(/^hsl\([\d.]+ [\d.]+% [\d.]+%\)$/)
-      }
-      expect(art.lines).not.toContain('NaN')
+      expect(coverArt('Exam P', motif, 221)).toEqual(coverArt('Exam P', motif, 221))
     }
   })
 
-  it('keeps every band within 26 degrees of the hue', () => {
-    for (const band of coverArt('Bond pricing and risk', 'rings', 345).bands) {
-      const h = Number(band.fill.match(/^hsl\(([\d.]+)/)![1])
-      const away = Math.min(Math.abs(h - 345), 360 - Math.abs(h - 345))
-      expect(away).toBeLessThanOrEqual(26.1)
+  it('draws a different picture for a different name, and for a different motif', () => {
+    for (const motif of COVER_MOTIFS) {
+      expect(coverArt('Exam P', motif, 221).lines).not.toBe(coverArt('Exam FM', motif, 221).lines)
     }
+    expect(new Set(COVER_MOTIFS.map(m => coverArt('Exam P', m, 221).lines)).size).toBe(COVER_MOTIFS.length)
+  })
+
+  it('keeps the shape and changes only the colours when the hue changes', () => {
+    const blue = coverArt('Tools', 'weave', 221)
+    const green = coverArt('Tools', 'weave', 140)
+    expect(green.lines).toBe(blue.lines)
+    expect(green.bands.map(b => b.d)).toEqual(blue.bands.map(b => b.d))
+    expect(green.bands.map(b => b.fill)).not.toEqual(blue.bands.map(b => b.fill))
+  })
+
+  it('draws 22 closed bands of real numbers, some of them on the square', () => {
+    for (const motif of COVER_MOTIFS) {
+      for (const seed of ['Exam P', 'Workflows', 'Reserve review', '']) {
+        const art = coverArt(seed, motif, 221)
+        expect(art.size).toBe(COVER_ART_SIZE)
+        expect(art.bands).toHaveLength(22)
+        let inside = 0
+        for (const band of art.bands) {
+          expect(band.d.startsWith('M')).toBe(true)
+          expect(band.d.endsWith('Z')).toBe(true)
+          expect(band.d).not.toMatch(/NaN|Infinity/)
+          expect(band.fill).toMatch(/^hsl\(\d+(\.\d)? \d+(\.\d)?% \d+(\.\d)?%\)$/)
+          const n = numbers(band.d)
+          for (let i = 0; i < n.length; i += 2) {
+            if (n[i] >= 0 && n[i] <= COVER_ART_SIZE && n[i + 1] >= 0 && n[i + 1] <= COVER_ART_SIZE) inside++
+          }
+        }
+        expect(inside).toBeGreaterThan(200)
+      }
+    }
+  })
+
+  it('keeps every band within 26 degrees of the hue, round the wheel', () => {
+    for (const hue of [0, 10, 221, 350]) {
+      for (const band of coverArt('Exam 9', 'rings', hue).bands) {
+        const h = Number(band.fill.match(/^hsl\(([\d.]+)/)![1])
+        const away = Math.min(Math.abs(h - hue), 360 - Math.abs(h - hue))
+        expect(away).toBeLessThanOrEqual(26.05)
+      }
+    }
+  })
+
+  it('picks a motif for a name, the same one each time, and uses them all', () => {
+    expect(coverMotifFor('Exam P')).toBe(coverMotifFor('Exam P'))
+    const picked = new Set(Array.from({ length: 400 }, (_, i) => coverMotifFor(`name ${i}`)))
+    expect(picked.size).toBe(COVER_MOTIFS.length)
   })
 })

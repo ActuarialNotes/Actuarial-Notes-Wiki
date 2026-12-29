@@ -2826,6 +2826,48 @@ summary .katex-display,
   }
 }
 
+/* The cover look (style guide §14). A family is a group of things that share
+   one hue: an exam, or a practice area on Apply. `familyStyle`
+   (lib/familyColor.ts) sets the hue and the lightness each tone needs to stay
+   readable at that hue; this class turns them into colours. `--family` is the
+   colour as text or an icon, `--family-solid` the fill under a white icon,
+   `--family-tint` the pale wash behind `--family`. Never a button's fill, and
+   never on a screen that shows answers. */
+.family {
+  --family: hsl(var(--family-hue, 0) 78% var(--family-ink-light-l, 30%));
+  --family-solid: hsl(var(--family-hue, 0) 78% var(--family-solid-l, 34%));
+  --family-tint: hsl(var(--family-hue, 0) 78% 50% / 0.1);
+  --family-shadow: hsl(var(--family-hue, 0) 78% 30% / 0.35);
+}
+.dark .family {
+  --family: hsl(var(--family-hue, 0) 78% var(--family-ink-dark-l, 74%));
+  --family-tint: hsl(var(--family-hue, 0) 78% 50% / 0.16);
+  --family-shadow: transparent;
+}
+/* The shade over a cover's art: dark at the top for the row of controls and
+   darker at the foot for the title, so white text clears any band under it. */
+.cover-shade {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 30%, rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0.88));
+}
+/* Glass on a cover. The pale fill alone is the fallback, as for a material bar. */
+.cover-glass {
+  background-color: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.22);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cover-glass {
+    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    backdrop-filter: saturate(160%) blur(22px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .cover-glass {
+    background-color: rgb(60 60 60 / 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Smooth corners (style guide §13.16): a card, a tile and a grouped list
    round their corners on a curve that eases into the straight edge, where the
    browser can draw one. That curve sits closer to the corner than an arc of

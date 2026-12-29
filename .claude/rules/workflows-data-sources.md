@@ -24,7 +24,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   It opens on a **library** (`components/workflow/WorkflowLibrary.tsx`, `lib/workflowLibrary.ts`):
   a cover with one search and New, then tabs over every workflow built (a card with its picture and how many
   steps use the reader's numbers, `workflowProgress`, renamed, duplicated or deleted from its ⋯ menu), the templates and every
-  tool by practice area, each with an icon (`toolIcons.ts`) and its area's colour and picture (`AREA_LOOK`, `lib/coverArt.ts`) — no Save, every change is
+  tool by practice area, each with an icon (`toolIcons.ts`) and its area's colour and cover (`AREA_LOOK`; style guide §14.1, §14.2) — no Save, every change is
   kept; a workflow is `/workflows/:id`. A workflow is a **list of steps** (`version: 3`, since
   2026-12-27): data (a published table, a CSV, a document's table — `documentStep`), calculations and
   sub-workflows. A **concept**, or a document with no table, sits on a step (`attach`). **A link is held

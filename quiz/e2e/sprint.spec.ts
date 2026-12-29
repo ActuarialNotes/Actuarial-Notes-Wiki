@@ -217,6 +217,13 @@ test.describe('Sprints', () => {
     ])
     for (const set of ['basic-maths', 'derivatives', 'p-counting', 'mixed']) await expect(card(page, set)).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+    // What a sprint is waits behind the info button.
+    await expect(page.getByText('one-step calculations')).toHaveCount(0)
+    await page.getByRole('button', { name: 'How Sprints work' }).click()
+    const info = page.getByRole('dialog', { name: 'How Sprints work' })
+    await expect(info).toContainText('five times in a row')
+    await page.keyboard.press('Escape')
+    await expect(info).toHaveCount(0)
     // Basic maths asks nothing with a concept page, and the sprint keeps its address.
     await card(page, 'basic-maths').click()
     await page.getByRole('button', { name: 'Start sprint' }).click()

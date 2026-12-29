@@ -1,14 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:d9b0dca9c05bd38f0884762763aeecbd8b2cfa89f6588fa9ecbdd4050426d548
   sources:
-    - "Frees & Johnson (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 Policy Limits (X ^ u definition; X = (X-u)+ + X ^ u; Y^L = (X^u) - (X^d)), §3.4.3 Y^L = alpha[(X^u) - (X^d)], piecewise in X, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "SOA Exam FAM-S sample solutions (Oct 2024), Q14 p.7, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
-  open_findings: 0
+    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 (X ∧ u; E(X ∧ u) as the integral of x f(x) plus u S(u), and as the integral of S; X = (X - u)+ + X ∧ u; Y^L = (X ∧ u) - (X ∧ d)), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "CAS Exam MAS-I Tables, A.2.4.1 Pareto limited expected value, α ≠ 1, PDF p.10; A.3.3.1 exponential, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "SOA Exam C sample solutions (C-09-15), Q101, mean excess loss = (E[X] - E[X ∧ 100])/(1 - F(100)), PDF p.37, sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf"
+    - "SOA Exam FAM-S sample solutions (Oct 2024), Q14, a bonus below a target from E[X ∧ 400], PDF p.7, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed.), ch.11 p.193 (LAS(H), ILF(H) = LAS(H)/LAS(B) and its assumptions), PDF p.205, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §6.2 eqs. 6.8-6.14 (increased limit factors), PDF pp.177-178, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+    - "CAS Exam MAS-I Content Outline 2026, Domain A task 3, Calculate limited expected value, PDF p.3, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Limited Expected Value.md
 ---

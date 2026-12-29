@@ -1,17 +1,21 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-30
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:63a0ddf910abb2ab5ba609edd716bf6c5edb11ff169c809e480dad2bfca84a09
+  content_hash: sha256:6ee24436c0e13bb862d0882cbaec333b7e6b5fd81cc56cc54e79133af53fa8e0
   sources:
-    - "Frees et al., Loss Data Analytics (open text), ch.10: §10.2.1 Definition 10.1 classification by moments (Examples 10.2.1-10.2.3: gamma and Weibull light, Pareto k* = alpha, heavier as alpha falls; lognormal has all moments but no MGF, so methods can disagree), §10.2.2 Definition 10.2 limiting ratio (infinity heavier, constant proportionally equivalent, 0 lighter) and density form by L'Hopital's rule, Pareto heavier than Weibull and gamma; eq. 10.7 TVaR = pi_q + e_X(pi_q) = pi_q + (E[X] - E[X ^ pi_q])/(1 - q); Example 10.3.9 Pareto TVaR = pi_q + (pi_q + theta)/(alpha - 1), sha256:0dcbdf4bb875807b9db33d06cff8a94770a74a940f660a89de13116ee829ed13 — https://openacttexts.github.io/Loss-Data-Analytics/ChapPortMgt.html; Frees et al., Loss Data Analytics (open text), ch.3: §3.2.2 Pareto (k-th moment exists iff alpha > k; hazard decreasing, an indication of a heavy tail); §3.2.3 Weibull (hazard decreasing for shape < 1, constant at 1, increasing for > 1); §3.4.1 deductible example (excess loss of an exponential with mean 1000 is exponential with the same mean, by memorylessness), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list PDF p.6: Tse §2.4 assigned, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf; Tse, Nonlife Actuarial Models (Cambridge UP, 2009), publisher preview, printed Contents (PDF p.10): §2.4 Tail properties of claim severity (contents only), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "Pishro-Nik, 6.2.3 Chernoff Bounds: P(X >= a) <= e^{-sa} M_X(s) for all s > 0 — https://www.probabilitycourse.com/chapter6/6_2_3_chernoff_bounds.php"
-    - "Siegrist, 5.8 The Gamma Distribution: MGF 1/(1 - bt)^k for t < 1/b; X1 + X2 gamma with shape k1 + k2 and scale b for independent gammas with common scale b (HTML fetched 2026-10-30) — https://www.randomservices.org/random/special/Gamma.html"
-    - "Siegrist, 5.38 The Weibull Distribution: 'the Weibull distribution has moments of all orders', reliability exp[-(t/b)^k] — https://www.randomservices.org/random/special/Weibull.html"
-    - "Frees et al., Loss Data Analytics, ch.10 §10.2: existence of MGFs 'arguably the most popular method'; lognormal MGF does not exist though all positive moments finite — https://openacttexts.github.io/Loss-Data-Analytics/ChapPortMgt.html"
-    - "Wikipedia, Heavy-tailed distribution: heavy right tail if M_X(t) infinite for all t > 0; Pareto, log-normal, Weibull with shape between 0 and 1 listed (fetched 2026-10-30) — https://en.wikipedia.org/wiki/Heavy-tailed_distribution"
+    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.10 §10.2.1 (moments; Examples 10.2.1-10.2.3; lognormal has every moment but no moment generating function), §10.2.2 Definition 10.2 (limiting ratio, density form by L'Hôpital's rule), Example 10.3.9 (Pareto mean excess), sha256:0dcbdf4bb875807b9db33d06cff8a94770a74a940f660a89de13116ee829ed13 — https://openacttexts.github.io/Loss-Data-Analytics/ChapPortMgt.html"
+    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.2.2 (Pareto hazard rate decreasing, a sign of a heavy tail), §3.2.3 (Weibull), §3.4.1 (exponential excess keeps its mean), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "CAS Exam MAS-I Tables, Pareto, PDF p.10; Weibull and exponential, PDF p.12; lognormal, PDF p.13, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §5.2, Figure 5.1 (mean excess by family), PDF p.158; Example 5.2 (Pareto), PDF p.156, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+    - "Pishro-Nik, Introduction to Probability, §6.2.3 Chernoff bounds (P(X ≥ a) ≤ e^(-sa) M(s) for s > 0), sha256:31291592b9aa21a62ffd0950acdd113f4bc0a6f88ef3d3735526063aa96757f0 — https://www.probabilitycourse.com/chapter6/6_2_3_chernoff_bounds.php"
+    - "Siegrist, Random: The Gamma Distribution, moment generating function finite for t < 1/b, every shape, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
+    - "Siegrist, Random: The Weibull Distribution, failure rate decreasing for shape below 1, constant at 1, increasing above 1; moments of all orders, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
+    - "Siegrist, Random: The LogNormal Distribution, finite moments of all orders, moment generating function infinite at any positive number, sha256:cec8c0b516a0fcc03bb953f82c186e3faa8ec2eee2479caf48df2850bfe2c51c — https://www.randomservices.org/random/special/LogNormal.html"
+    - "Wikipedia, Heavy-tailed distribution, definition by the moment generating function; lognormal and Weibull with shape below 1 listed, sha256:04a439857f31b7e82b0aee82606a13b95e6b72466af65d5d480647ae7ab5501a — https://en.wikipedia.org/wiki/Heavy-tailed_distribution"
+    - "CAS Exam MAS-I Content Outline 2026, Tse §2.4 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tail Weight.md
@@ -66,7 +70,7 @@ From the lightest tail to the heaviest, the common severity distributions are or
 
 1. The Weibull with $\tau > 1$, whose survival function $e^{-(x/\theta)^\tau}$ decays faster than any exponential.
 2. The exponential, whose survival function $e^{-x/\theta}$ decays exponentially.
-3. The lognormal, whose log-survival function decays like $-(\ln x)^2/2$, more slowly than any exponential and faster than any power of $x$.
+3. The lognormal, whose log-survival function decays like $-(\ln x)^2/(2\sigma^2)$, more slowly than any exponential and faster than any power of $x$.
 4. The Pareto, whose survival function decays like the power $(\theta/x)^\alpha$.
 
 > [!trap] Comparing tails by the mean

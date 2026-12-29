@@ -1,17 +1,21 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-04
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:5e60b29c785b889e1a013dc9750385278b8ea5291b58651fa2a52252665b9ee2
   sources:
-    - "James, Witten, Hastie & Tibshirani, ISLR 2nd ed. (Springer 2021, CAS-hosted copy): §3.1.2 p.67 (PDF p.77) p-value of the coefficient t-statistic; §3.2.2 p.77 (PDF p.87) each coefficient's p-value is 'the partial effect of adding that variable to the model' and with p = 100 null predictors about 5% of p-values fall below 0.05 by chance; §13.1.1 pp.556-558 (PDF pp.562-564) p-value definition, it is NOT the probability that H0 holds, it maps the statistic onto a number between 0 and 1, one- vs two-sided p-values (footnote 8), failing to reject may only reflect a small sample; §13.1.2 p.560 reject when p is below alpha, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Siegrist, Random, ch.8 §1 Introduction (P-value = smallest alpha for which H0 is rejected) and §2 Tests in the Normal Model (P-values 2[1 - Phi(|Z|)], 1 - Phi(Z), Phi(Z)), sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html ; sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
-    - "Balakrishnan, CMU 36-705 Intermediate Statistics (Fall 2019), Lecture 22 §22.1-22.2: p-value is the smallest alpha at which H0 is rejected, 'p is NOT equal to P(H0 | X)', and under the null P0(p-value <= u) = u for a continuous statistic (uniform on [0,1]), sha256:0770209dedee94e5af6d737ea4c6beb4f85386be3fa29e3d7d0c8335e56c56e5 — https://www.stat.cmu.edu/~siva/teaching/705/lec22.pdf"
-    - "Penn State STAT 415 (2026 notes), Lesson 9 §9.4 (Def 9.5 P-value; two-tailed P-value = 2 x one-tailed) and Lesson 10 §10.4 (Wald statistic (theta-hat - c)/se, p = 2 Phi(-|Z*|)), sha256:4b40913ee64c6e155867542d9d3517e3384e5a942452f6fc8b1e72bf815a8acf — https://online.stat.psu.edu/stat415/Lesson09.html ; sha256:4277fd734c4d2b8b297124d4f9378d1fe638d9a4c4547b2689e24a9dfa1daf96 — https://online.stat.psu.edu/stat415/Lesson10.html"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3 (Phi(2.50) = 0.9938, Phi(1.82) = 0.9656), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §3.1.2 eq. 3.14 (PDF p.77), §3.2.2 (PDF p.87), §13.1.1-13.1.2 definition, two-sided p-value, not the probability that H0 holds (PDF pp.562-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction, P-value as the smallest significance level at which H0 is rejected; reject when P <= alpha, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
+    - "Siegrist, Random, ch.8 §2 Tests in the Normal Model, Z tests, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "Balakrishnan, CMU 36-705 Intermediate Statistics (Fall 2019), Lecture 22 §22.1, p-value is the smallest alpha at which H0 is rejected, sha256:0770209dedee94e5af6d737ea4c6beb4f85386be3fa29e3d7d0c8335e56c56e5 — https://www.stat.cmu.edu/~siva/teaching/705/lec22.pdf"
+    - "Penn State STAT 415, Lesson 9, §9.4 p-value approach, sha256:c007c80e8f2839e1a080fd92bab3f8aa70b23b965ffc8288453a8d737a64a705 — https://online.stat.psu.edu/stat415/Lesson09.html"
+    - "Penn State STAT 415, Lesson 10, §10.4 Wald test, sha256:c5f223c1a3c5a2e6d52b58565b72fe663268e891d5fce901d6a4b6fb7e2138bb — https://online.stat.psu.edu/stat415/Lesson10.html"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.1.3.1 Critical values and p values, sha256:63c305121653eac4e9404907516b0fd4806f24552510cc25a36796d522b897b1 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §2.3.2-2.4.1 p-value of a coefficient, linear effect of a continuous variable (PDF pp.19-20), §5.3-5.4 (PDF pp.57-58), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3, Phi(2.50) = 0.9938, Phi(1.82) = 0.9656; t table p.16, 12 df: 2.179 and 2.681, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/p-Value.md
 ---

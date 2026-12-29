@@ -1,13 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:0170b8dd4167fe1f8bbd3c2a3d6263f9a5a3f6d02d12580f0b5004ad300a6a4f
   sources:
-    - "Frees & Johnson (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 Policy Limits (X ^ u definition; X = (X-u)+ + X ^ u; Y^L = (X^u) - (X^d)), §3.4.3 Y^L = alpha[(X^u) - (X^d)], piecewise in X, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "SOA Exam FAM-S sample solutions (Oct 2024), Q33 p.16; Q60 p.27, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
+    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.1 (Y^L, Y^P = Y^L given X > d, E(Y^P) = E(Y^L)/S(d), franchise deductible), §3.4.2 (Y^L = (X ∧ u) - (X ∧ d)), §3.4.3 (coinsurance, maximum payment α(u - d), inflation formula), §3.3.2 (scale distributions), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.5 §5.5.2 (P_NP(z) = P_NL(1 + v(z-1)); Poisson λv, negative binomial βv), §5.5.3 (E(S) counted per loss or per payment), sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
+    - "CAS Exam MAS-I Tables, A.3.3.1 exponential limited expected value, PDF p.12; Appendix B binomial and negative binomial generating functions, PDF p.15, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "SOA Exam FAM-S sample solutions (Oct 2024), Q33 (breakpoint where the insured share reaches the cap; banded sum), PDF p.16; Q60, PDF p.27, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
+    - "CAS Exam MAS-I Content Outline 2026, Tse §§2.2-2.5 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Coverage Modifications.md

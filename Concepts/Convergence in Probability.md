@@ -1,19 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:06eaa2900cecdf1f1f5e4a6d278425557af050e9843102f18af21b858ab31eab
   sources:
-    - "Siegrist, Random, ch.1 §6 Convergence: definition P[d(X_n, X) > eps] -> 0 for each eps; convergence with probability 1 (strong) implies convergence in probability, sha256:749de69aba8c7b54e5944ddbe4b342fec8695b32ff46e34409f7b6040241e34f — https://www.randomservices.org/random/prob/Convergence.html"
-    - "Siegrist, Random, ch.2 §9 Convergence in Distribution: convergence in probability implies convergence in distribution; converse when the limit is a constant; continuous mapping for convergence in distribution, sha256:dc6a536ca3359f3952e1ae487a445377de1c1e73491bb56f3baa8862630dcc3d — https://www.randomservices.org/random/dist/Convergence.html"
-    - "Siegrist, Random, ch.5 §3 The Law of Large Numbers: var(M_n) = sigma^2/n -> 0 (mean square), weak law M_n -> mu in probability via Chebyshev's inequality; mean-square convergence implies convergence in probability, sha256:8662dfc55683fa40c79a5d453a450730e2ba151716a20eb61a2db307c33f5e85 — https://www.randomservices.org/random/sample/LLN.html"
-    - "Siegrist, Random, ch.6 §1 Estimators: consistency = convergence in probability; mean-square consistent implies consistent; sample mean and empirical distribution function at a fixed y are consistent, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
-    - "Wikipedia, 'Convergence of random variables', oldid 1373605938, 'Properties': continuous mapping theorem for convergence in probability; convergence in distribution to a constant implies convergence in probability, sha256:96fe0fcda54159af45c3ad6095113531494959b0947024144741b342b9e494d5 — https://en.wikipedia.org/w/index.php?title=Convergence_of_random_variables&oldid=1373605938"
-    - "Wikipedia, 'Proofs of convergence of random variables', oldid 1377469039, 'Convergence of two sequences in probability implies joint convergence in probability' (bound by Pr(|X_n - X| >= eps/2) + Pr(|Y_n - Y| >= eps/2)), sha256:d0829e9607508a32203c650c823ea724a22e0930a900484176c6eec0871444a4 — https://en.wikipedia.org/w/index.php?title=Proofs_of_convergence_of_random_variables&oldid=1377469039"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), reading list PDF p.6: Hogg Domain B §5.1, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Hogg, McKean & Craig, Introduction to Mathematical Statistics 8th ed. (Global Ed.), publisher preview, contents PDF pp.6-8: §5.1 'Convergence in Probability' (contents only), sha256:7fd80607a820477e03ff2c8f3469f5cfa57d095d766cbc29d39d723ef5a69a99 — https://api.pageplace.de/preview/DT0400.9781292264783_A39514650/preview-9781292264783_A39514650.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 7, 8 and 9 (PDF p.4); Hogg Domain B §§5.1, 6.1–6.5, 7.1 and Tse §§11.1, 12.1, 12.3 on the reading list (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Siegrist, Random, ch.1 §6 Convergence: P[d(X_n, X) > ε] → 0 for each ε > 0, sha256:749de69aba8c7b54e5944ddbe4b342fec8695b32ff46e34409f7b6040241e34f — https://www.randomservices.org/random/prob/Convergence.html"
+    - "Siegrist, Random, ch.5 §3 The Law of Large Numbers: P(|M_n − µ| > ε) ≤ σ²/(nε²) by Chebyshev's inequality; weak law, sha256:8662dfc55683fa40c79a5d453a450730e2ba151716a20eb61a2db307c33f5e85 — https://www.randomservices.org/random/sample/LLN.html"
+    - "Siegrist, Random, §6.1 Estimators: bias; mse = var + bias²; eff(U, V) = var(V)/var(U) for unbiased U, V; consistency = convergence in probability; mean-square consistent implies consistent (Markov); sample mean and empirical distribution function at a fixed y unbiased and consistent, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
+    - "Siegrist, Random, §6.3 Maximum Likelihood: uniform on [0, h]: moments estimator 2M with var h²/(3n); MLE X_(n) with var nh²/((n+1)²(n+2)), consistent; (n+1)X_(n)/n unbiased with var h²/(n(n+2)); Pareto shape with known scale, second derivative −n/a², sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
+    - "Wikipedia, 'Continuous mapping theorem' (fetched 2026-12-29), Statement: g may be discontinuous on a set of probability 0 under the limit, so continuity at a constant limit is enough; holds for convergence in probability, sha256:096f005bb006cdb90af325f36342eb7c056c3ade9f466ce12224610993e26284 — https://en.wikipedia.org/wiki/Continuous_mapping_theorem"
+    - "Wikipedia, 'Convergence of random variables', oldid 1373605938: definition of convergence in probability to a random variable; continuous mapping, sha256:d70c7b6e69dabdf36631694dfab493d1e6c685233b2e8d54ae47442cb7d3f6a7 — https://en.wikipedia.org/w/index.php?title=Convergence_of_random_variables&oldid=1373605938"
+    - "Wikipedia, 'Proofs of convergence of random variables', oldid 1377469039: two sequences converging in probability converge jointly, sha256:834e70060ccd2ee2112e7bfc3e9d1720f173f11c02c8f01710f46a758ea4234c — https://en.wikipedia.org/w/index.php?title=Proofs_of_convergence_of_random_variables&oldid=1377469039"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Convergence in Probability.md

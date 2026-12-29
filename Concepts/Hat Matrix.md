@@ -1,16 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-04
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:e52071a5cfdfac8b026f76638372ca37cb9c85732734adc2958fc1b663ae94be
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.3.3 item 5 'High Leverage Points', leverage statistic eq (3.37), 1/n <= h_i <= 1, average (p+1)/n, printed pp.98-99 (PDF pp.108-109); §5.1.2 LOOCV shortcut eq (5.2) printed p.202 (PDF p.211), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Penn State STAT 501 Regression Methods (online course notes), Lesson 11 §11.2 hat matrix H = X(X'X)^-1 X', yhat_i = sum_j h_ij y_j, sum of h_ii = number of parameters, 2p/n and 3p/n flags; §11.3-11.5 studentized residuals, deleted residuals, Cook's distance, sha256:6229ca1803f9d152028893131b323ac3ebdff7b49733518cc14a77a87200dbb9 — https://online.stat.psu.edu/stat501/Lesson11.html"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.9.1-2.9.2: yhat = Hy, r = (I-H)y, var(r_i) = (1-h_ii) sigma², 1/n <= h_ii for models with a constant, simple-regression h_ii, standardized residual, PDF pp.49-50, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.3 'Logit Models for Binary Data', §3.8 weighted hat matrix W^1/2 X(X'WX)^-1 X'W^1/2 and GLM leverages, PDF p.48, sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
-    - "Margalit & Rabinoff, Interactive Linear Algebra (Georgia Tech), §6.3 'Orthogonal Projection': A(A'A)^-1 A' projects onto Col(A); projection matrices satisfy B² = B and are similar to diag(1..1,0..0), sha256:5f55c3eedb52811df75c7706a17fc29be54903cda310167a12acd631835425e2 — https://textbooks.math.gatech.edu/ila/projections.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §3.3.3 item 5 'High Leverage Points', eq (3.37), 1/n <= h_i <= 1, average (p+1)/n, 'greatly exceeds (p+1)/n', printed pp.98-99 (PDF pp.108-109); §5.1.2 leave-one-out shortcut eq (5.2), printed p.202 (PDF p.211), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.2 Linear Models for Continuous Data, §2.2.1 eq (2.7) least squares estimate (PDF p.7); §2.9.1 H = X(X'X)^-1 X', yhat = Hy, r = (I-H)y, var(r_i) = (1-h_ii) sigma², simple-regression h_ii (PDF pp.49-50); §2.9.5 trace of H = number of parameters, more than twice the average leverage is high (PDF p.54); §2.9.6 Cook's distance combines residuals and leverages (PDF p.55), sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
+    - "Margalit & Rabinoff, Interactive Linear Algebra (Georgia Tech), Orthogonal Projection, A(A'A)^-1 A' projects onto Col(A); the square of a projection matrix is itself, sha256:5f55c3eedb52811df75c7706a17fc29be54903cda310167a12acd631835425e2 — https://textbooks.math.gatech.edu/ila/projections.html"
+    - "Wikipedia, 'Projection matrix', Properties: the matrix of a linear model is symmetric and idempotent; trace = rank of X (secondary, for symmetry only), sha256:a348d9c3f47c5da8c05835c194778c073e910b0eecdf8c570ee2f30688f78460 — https://en.wikipedia.org/wiki/Projection_matrix"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hat Matrix.md

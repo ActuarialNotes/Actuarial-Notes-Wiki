@@ -1,16 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-30
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:580eac227aedab096616282c19cfa0aa7a1c07edae3ba3d3568880f15e62b9eb
   sources:
-    - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, Def. & Prop. 1.1-1.2 p.4 (Poisson pmf, E = Var = Λ, independent increments), Fact 1.13 p.9 (thinning), Fact 1.15 pp.9-10 (sum of independent Poisson processes), Fact 1.25 p.13 (increment over length h is Poisson λh), Fact 1.26 p.13 (interevent times iid exponential mean 1/λ; nth event time Gamma α = n, θ = 1/λ), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-04), ch.13 The Poisson Process, 'Thinning and Superposition' (types p and 1 − p independent Poisson processes; combined process Poisson with summed rate), sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-04), ch.13 The Poisson Process, 'The Gamma Distribution' (T_n gamma shape n, rate r; E = n/r), sha256:bbea5da3e0577d07d2670905b5727657c25b044f8382e17cee3bdfdd723bbe16 — https://www.randomservices.org/random/poisson/Gamma.html"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain A tasks 1-2 and text references (Daniel A1-5; Ross 5.2.1-5.2.4, 5.3, 5.4.1, 5.4.2), PDF pp.3, 6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-10-30), The Poisson Process, 'The Poisson Distribution': 'the conditional distribution of N_s given N_t = n is binomial with trial parameter n and success parameter p = s / t' (free of the rate r); given N_t = n the arrival times are distributed as 'the order statistics of a random sample of size n from the uniform distribution on the interval (0, t]' — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), Def. & Prop. 1.1-1.2 p.4 (Poisson probabilities, E = Var, independent increments), Def. 1.4 and Example 1.6 pp.5-6 (nth event by t exactly when at least n events by t), Fact 1.13 p.9 (thinning), Fact 1.15 p.9 (sums), Def. & Prop. 1.20 p.11 (gamma mean αθ, variance αθ²), Facts 1.25-1.26 p.13 (increment mean λh; interevent times independent exponential mean 1/λ; nth event time gamma α = n, θ = 1/λ), §1.4.2 p.14 (next event from N_1 with probability λ1/(λ1+λ2)), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
+    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Poisson Distribution: N_s given N_t = n is binomial(n, s/t); arrival times given N_t = n are the order statistics of n uniforms on (0, t]; free of the rate, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Gamma Distribution: E(T_n) = n/r, var(T_n) = n/r², sha256:bbea5da3e0577d07d2670905b5727657c25b044f8382e17cee3bdfdd723bbe16 — https://www.randomservices.org/random/poisson/Gamma.html"
+    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 Thinning and Superposition: rates pr and (1 - p)r, independent; combined rate r1 + r2, sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
+    - "Huang, STAT 253/317 (U. Chicago, 2021) Lecture 11 slides, following Ross, Introduction to Probability Models ch.5, slides pp.4-5 Proposition 5.2 (thinning), p.7 (labels of the combined process are iid Bernoulli(λA/(λA+λB))), sha256:a0e1f0472675b35264cff54d6a4223c90ad34df1381d76f2150b537b7b5b9e74 — https://www.stat.uchicago.edu/~yibi/teaching/stat317/2021/Lectures/Lecture11.pdf"
+    - "Loss Data Analytics (Frees et al., open textbook), ch.8 §8.2.3 Incorporating Exposure, eq. (8.13): Poisson with mean λt, t a length of time or exposure, sha256:ee2d79d134ff0822a15b12237aeab0552fb33d4d3392ca2478de76ae3e4b8799 — https://openacttexts.github.io/Loss-Data-Analytics/ChapRiskClass.html"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain A tasks 1-2 PDF p.3; text references PDF p.6 (Daniel A1-5; Ross 5.2.1-5.2.4, 5.3, 5.4.1, 5.4.2), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Poisson Process.md

@@ -21199,7 +21199,14 @@
        "page": "Tail Weight",
        "quote": "The [[Lognormal Distribution|lognormal]] has every moment but no moment generating function, so the moment test and the MGF test can disagree."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Tail Weight",
+      "quote": "The lognormal, whose log-survival function decays like $-(\\ln x)^2/(2\\sigma^2)$, more slowly than any exponential and faster than any power of $x$.",
+      "note": "Re-quoted after the fact check corrected the formula to carry sigma (Tail Weight F-003, run 2026-12-29T11:49Z/b065).",
+      "date": "2026-12-29"
+     }
     },
     {
      "id": "r6",

@@ -1,21 +1,23 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:6887ca717b8e91f46509292f356bfbdf0ba4d3020fdc995e390f31564c305353
   sources:
-    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.10 'Exploratory data analysis', §10.1 (iterative cycle; not a formal process; data quality even when questions are given; data cleaning one application), §10.2 (questions focus attention; variation and covariation), §10.3.1-10.3.2 (typical/rare values, clusters; zero-coded missing values), §10.6 (pattern questions; model residuals), sha256:ab13c323616810e786eb9f6298ed5d4b9bc50d1cebfb753d2725f91684553432 — https://r4ds.hadley.nz/EDA.html"
-    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.3 'Data transformation', §3.6 'Case study: aggregates and sample size' (include a count n() with any aggregation), sha256:7ecfc380d9ba22575657e2e0ea5b16d9a2c7a235f5cfd2a3ad860bf6bbf745de — https://r4ds.hadley.nz/data-transform.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.1 'What is EDA?' (maximize insight, uncover structure, extract important variables, detect outliers, test assumptions, parsimonious models), sha256:1aa8c4089849fbf4c43ba538bb9ed78242705be264effef6aab35c147829d962 — https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.4 'What are the EDA Goals?' ('the analyst also must know what is not in the data'), sha256:504d5258ba94ba60109d44b1aca96413c8659e46a5f704c783536130e8b2535c — https://www.itl.nist.gov/div898/handbook/eda/section1/eda14.htm"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.2 'How does EDA differ from classical data analysis?', sha256:6d130be1b0d566e62f73cd4b143f73058aeec63b1da1b35f11ff51787649bb98 — https://www.itl.nist.gov/div898/handbook/eda/section1/eda12.htm"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C task 9 'Interpret exploratory data analysis plots for various data types', PDF p.5, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "SOA Exam PA syllabus, October 2026, Topic 2 'Data Exploration and Visualization' learning objective ('construct a variety of common visualizations for exploring data'), PDF p.2, sha256:1f1c46424d78ac04c297bf6c121bf9d03aec7d451560335cc9e07c7c533a4d84 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-exam-pa-syllabus.pdf"
-    - "CAS PCPA Exam & Project Content Outline v.8 (updated 9.9.2026), Domain A 'Dealing with Data' ('evaluate the data set and manipulate it so it can be used in a predictive analytics model'), tasks A1-A4, PDF pp.3-4, sha256:e22ce369f08e1feec88b1ed8a9273c67fd585b1c62193ea3105fe1fe8077189f — https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf"
-    - "The Institutes, CAS DISC DA – Introduction to Data and Analytics Course Syllabus (© 2023), Course Syllabus, PDF pp.2-3 (topics 1-10 and their lettered sections), sha256:d4d823238bd55da3339a9a1ad682029c9a7aa9d4bcb0c18b319d499a00f6ba16 — https://www.casact.org/sites/default/files/2022-12/DISC_DA.pdf"
-  open_findings: 0
+    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.10, §10.1 (iterative cycle, data quality), §10.3 (variation, bar charts and histograms, zeros standing in for missing values), §10.5 (side-by-side boxplots, scatterplots), §10.6 (chance, other variables, subgroups), sha256:1edf5006ba82f2930a7b32b68561e4ae7b4461b8ad6de8164a196b340e90a3bd — https://r4ds.hadley.nz/EDA.html"
+    - "Wickham, Çetinkaya-Rundel & Grolemund, R for Data Science (2e), Ch.3, §3.6: include a count with any aggregation; summaries of small groups vary more, sha256:4cd855c814236138a07397300c3ea8cb73d193e42c05d1a83f578487fe7ef821 — https://r4ds.hadley.nz/data-transform.html"
+    - "Wickham & Grolemund, R for Data Science (1st ed.), §22.1 'Hypothesis generation vs. hypothesis confirmation', exploration must not be sold as confirmation; confirming needs data independent of the data that raised the hypothesis; models are also a tool for exploration, sha256:4cc10805f8e81e92fed30920c1451420ea7aff7dd0ea35d316a4dade61dfc287 — https://r4ds.had.co.nz/model-intro.html"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.1 'What is EDA?', goals and mostly graphical techniques (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:368e202f9daa06423c0ccc109e2490ccba1c891f2e5ce541b2ec2af030c43fcc — https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.2 'How does EDA differ from classical data analysis?', analysis comes before the model (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:0f306a12d747a8992e716127c611404fe70f6b6136ddfa9e5ed58d046e614098 — https://www.itl.nist.gov/div898/handbook/eda/section1/eda12.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.1.4 'What are the EDA goals?', insight into the data set and its structure (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:c06df7d5601a0e6ce33e8a232d369eeb2a6246b14ade8484b648e9304ba03442 — https://www.itl.nist.gov/div898/handbook/eda/section1/eda14.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.7 'Box Plot', quartile box holding the middle 50%, fences at 1.5 IQ, whisker to the largest point inside the fence, comparison of groups (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:ff27a8ad386e9b8c5dedf7cfacb037ccaa3e5666c05a76cdf3ceca12dcb99e2d — https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26 'Scatter Plot', relationship between two variables; variation in Y changing with X (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:79bb72ae1b764ef17d97ded9ebde29385ab45132eda9e37ed7399d01d631d60d — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed., §3.3.3 p.102 (PDF p.112): a correlation matrix finds highly correlated pairs and can miss collinearity among three or more variables, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Frees et al., Loss Data Analytics, Ch.3, §3.1 and the lognormal section: right skewness, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C task 9 (box, univariate, histograms), PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Exploratory Data Analysis.md
 ---

@@ -1,18 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:f6ff28f7ea97593faaac3f3ee16d82c5ef0bc5db4fef00c0b5d266ba03cb0e0a
   sources:
-    - "Rodriguez, Generalized Linear Models (Princeton lecture notes), Appendix B §B.3.2 pp.6-7, eqs (B.11)-(B.13): -2 log lambda = D/phi (scaled deviance), nested models -2 log lambda = [D(omega1) - D(omega2)]/phi, phi known or estimated from the larger model, asymptotically chi^2 with p2 - p1 df; normal linear model: exact F(p2 - p1, n - p2); binomial/Poisson phi = 1, deviance = scaled deviance, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "Rodriguez, Generalized Linear Models, Appendix A §A.2 pp.5-9: -2 log lambda -> chi^2 with nu = dim difference under regularity conditions; Wald, score and LR tests asymptotically equivalent, 'small-sample properties are not known, but some simulation studies suggest that the likelihood ratio test may be better', sha256:bfcc766141f43095433287dcc61f127df49103be1dd31d71454c56aa6ed8f8a6 — https://grodri.github.io/glms/notes/a1.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 rev.), §6.1.3 and §6.2.1 eq.17, PDF pp.74-75: comparisons need identical data; F = (D_S - D_B)/(# added parameters x phi-hat_B) with D the unscaled deviance, F on (# added parameters, n - p_B) df, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Balakrishnan, CMU 36-705 Intermediate Statistics (Fall 2019), Lecture 21: generalized LRT, Wilks' phenomenon, -2 log lambda -> chi^2_nu with nu = dim(Theta) - dim(Theta0); Neyman-Pearson test optimal for simple vs simple, sha256:957e7c52577a6b3f0472bbcc14611653b64b7a934f07c5270e05228561c4df21 — https://www.stat.cmu.edu/~siva/teaching/705/lec21.pdf"
-    - "NIST/SEMATECH e-Handbook §8.2.3.3 Likelihood ratio tests: restricted vs unrestricted (nested) models, -2 ln lambda approximately chi-square with df = number of parameters lost, sha256:b98f507c243e5f762477ab0311358633217b98a11251c19faf056044c3b4749b — https://www.itl.nist.gov/div898/handbook/apr/section2/apr233.htm"
-    - "Siegrist, Random, ch.8 §5 Likelihood Ratio Tests: Neyman-Pearson lemma (most powerful, simple vs simple) and generalized likelihood ratio, sha256:60b047835a3f644cd2317c8ab984b8d41ae7669f53c1d32a79705942670b9b04 — https://www.randomservices.org/random/hypothesis/Likelihood.html"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), 'Lower-tail areas for Chi-square distributions' p.20 (0.950 column: df 1 = 3.84, df 2 = 5.99), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Rodriguez, GLM lecture notes (Princeton), App. A, sec.A.2.3 pp.8-9 (ratio between 0 and 1; -2 log lambda; degrees of freedom), sha256:bfcc766141f43095433287dcc61f127df49103be1dd31d71454c56aa6ed8f8a6 — https://grodri.github.io/glms/notes/a1.pdf"
+    - "Rodriguez, GLM lecture notes (Princeton), App. B, sec.B.3.2 pp.6-7, eqs B.11-B.13 (deviance over phi; phi from the larger model; exact F for the normal), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Balakrishnan, CMU 36-705 Intermediate Statistics (Fall 2019), Lecture 21, sec.21.2 (PDF pp.3-4), sha256:957e7c52577a6b3f0472bbcc14611653b64b7a934f07c5270e05228561c4df21 — https://www.stat.cmu.edu/~siva/teaching/705/lec21.pdf"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, sec.8.2.3.3 (restricted and unrestricted models; exponential as a special case with shape 1), sha256:abb2f2dfbd93269759e704c5d0606d3e3d8c8a49c88b942d7b75ef66227c7848 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr233.htm"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), secs.6.1.2-6.2.1, eq.17 (PDF pp.73-75), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), ch.10 printed p.180 (PDF p.192; AIC and BIC for models that are not nested), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam MAS-I Tables (version 01/15/2018), chi-square table p.20 (df 1: 3.84, 5.02; df 2: 5.99), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Likelihood Ratio Test.md

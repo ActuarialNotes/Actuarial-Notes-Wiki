@@ -59,7 +59,7 @@ paths:
 - **The cover look** (roadmap X20 and D64, style guide §14) is the look of the Workflows starting
   page, **being tried on Workflows only** (its starting page and a workflow's page, which approved accounts alone see; a workflow's page takes the lighter form through `components/workflow/AreaTile.tsx`, and everything there is behind `colour`, which a tool's page leaves off). Its pieces are built and shown at `/design/base`:
   `components/ui/Cover.tsx` (`Cover`, `CoverArt`, `CoverStrip`, glass and the white action; the
-  art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
+  art is `lib/coverArt.ts`, twenty designs drawn from a name, in one family's hue or the shares of several: a workflow's cover takes its steps' area colours, `workflowCover`), `lib/familyColor.ts` (`FAMILY` and
   `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
   stays readable), `components/ui/IconTile.tsx` and `components/ui/FilledCard.tsx`. **Don't use
   them outside Workflows until D64 is answered**, except on Today, which is built in the look

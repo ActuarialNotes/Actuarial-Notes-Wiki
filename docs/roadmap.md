@@ -566,7 +566,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      hues are the mock's and have not been checked against the exams' hues. **A workflow's page**
      took the look the same day (the maintainer's request): its art as the top bar, an icon tile in
      its area's colour on every step and in Add a step, and the boxes a reader types in shaded with
-     the step's area. A tool's own page is unchanged.
+     the step's area. A tool's own page is unchanged. **A workflow's cover is coloured by its
+     steps** (the maintainer's request, 2026-12-29): each practice area's hue in its share of the
+     steps (`workflowCover`), in one of ten new designs (`FLOW_MOTIFS`); the library's cover is
+     every area's colour.
   3. ✅ **Today's cover** (the maintainer's decision, 2026-12-29; `style-guide.md` §14.6): the exam
      switcher, search, profile button, days left and date on a short cover in the exam's colour;
      filled cards on the grey ground; icon tiles on the session's steps; the week in a card of its
@@ -1935,6 +1938,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, a workflow's cover coloured by its steps (X20, step 2).** Ten more cover designs
+  (`FLOW_MOTIFS`), and a cover in several colours: a workflow's is its steps' practice areas, by
+  their share. Style guide §14.1.
 - **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
   controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
   Style guide §14.6.

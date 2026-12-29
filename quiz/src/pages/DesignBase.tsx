@@ -20,7 +20,8 @@ import { IconTile } from '@/components/ui/IconTile'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, OutlineCard } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_LABEL, ANSWER_PENDING, ANSWER_SOLID, ANSWER_STATES, ANSWER_TEXT, type AnswerState } from '@/lib/answerState'
-import { COVER_MOTIFS } from '@/lib/coverArt'
+import { COVER_MOTIFS, FLOW_MOTIFS, type CoverShare } from '@/lib/coverArt'
+import { AREA_LOOK, LIBRARY_COLOURS } from '@/lib/workflowLibrary'
 import { EXAM_HUES } from '@/lib/examColors'
 import { FAMILY, familyStyle } from '@/lib/familyColor'
 import type { MasteryState } from '@/lib/mastery'
@@ -71,6 +72,17 @@ const LOOK_HUES = [
   { name: '32', hue: 32 },
   { name: '345', hue: 345 },
   { name: '275', hue: 275 },
+]
+
+const shares = (...parts: [keyof typeof AREA_LOOK, number][]): CoverShare[] => parts.map(([area, weight]) => ({ hue: AREA_LOOK[area].hue, weight }))
+
+/** What a workflow's cover is given: its steps' practice areas and how many steps each has. */
+const SAMPLE_COLOURS: readonly (readonly CoverShare[])[] = [
+  shares(['data', 1], ['reserving', 3]),
+  shares(['data', 2], ['reserving', 2], ['ratemaking', 3], ['credibility', 1]),
+  shares(['data', 1], ['finance', 3], ['capital', 1]),
+  shares(['distributions', 2], ['credibility', 2], ['general', 1]),
+  LIBRARY_COLOURS,
 ]
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -350,6 +362,19 @@ export default function DesignBase() {
               </div>
             </Section>
           </div>
+
+          <Section title="A workflow’s cover: its steps’ colours, by their share">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {FLOW_MOTIFS.map((motif, i) => (
+                <li key={motif} className="flex flex-col gap-1.5">
+                  <span className="relative isolate block aspect-[4/3] overflow-hidden rounded-[18px] bg-black">
+                    <CoverArt seed="Rate review" motif={motif} hue={SAMPLE_COLOURS[i % SAMPLE_COLOURS.length]} />
+                  </span>
+                  <span className="text-sm font-medium">{motif}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
           <Section title="Cover designs">
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

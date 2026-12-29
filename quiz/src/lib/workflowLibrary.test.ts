@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { TEMPLATES, fromTemplate, newWorkflow, runOrder, stepName, type Workflow } from './workflow'
-import { AREA_LOOK, duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, stepArea, toolsByArea, workflowArea, workflowProgress, workflowThumbnail } from './workflowLibrary'
+import { AREA_LOOK, LIBRARY_COLOURS, duplicateWorkflow, editedLabel, libraryWorkflows, subWorkflowChoices, stepArea, toolsByArea, workflowArea, workflowCover, workflowProgress, workflowThumbnail } from './workflowLibrary'
 import { AREAS, TOOLS } from './tools'
-import { COVER_MOTIFS } from './coverArt'
+import { COVER_MOTIFS, FLOW_MOTIFS } from './coverArt'
 
 const T0 = Date.UTC(2026, 10, 14, 12)
 
@@ -86,6 +86,18 @@ describe('the library as a place to browse', () => {
     expect(workflowArea(review)).toBe('reserving')
     expect(workflowArea(fromTemplate(TEMPLATES.find(t => t.id === 'bond-risk')!, 'b', 0))).toBe('finance')
     expect(workflowArea(newWorkflow('e', 0))).toBe('general')
+  })
+
+  it('colours a workflow’s cover with its steps’ areas, by their share, in run order', () => {
+    const cover = workflowCover(review)
+    const areas = runOrder(review).map(stepArea)
+    const first = [...new Set(areas)]
+    expect(cover.colours).toEqual(first.map(a => ({ hue: AREA_LOOK[a].hue, weight: areas.filter(x => x === a).length })))
+    expect(cover.colours.reduce((sum, c) => sum + c.weight, 0)).toBe(review.steps.length)
+    expect(FLOW_MOTIFS).toContain(cover.motif)
+    expect(cover.seed).toBe(review.title)
+    expect(workflowCover({ ...review, steps: [] }).colours).toEqual([{ hue: AREA_LOOK.general.hue, weight: 1 }])
+    expect(LIBRARY_COLOURS.map(c => c.hue)).toEqual(Object.values(AREA_LOOK).map(l => l.hue).sort((a, b) => a - b))
   })
 
   it('draws a step in its tool’s area, a file or a document in Data Sources, and the rest in General', () => {

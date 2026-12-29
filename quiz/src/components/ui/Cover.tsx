@@ -6,14 +6,14 @@
 // hidden from a screen reader.
 
 import * as React from 'react'
-import { coverArt, coverMotifFor, type CoverMotif } from '@/lib/coverArt'
+import { coverArt, coverMotifFor, type CoverColour, type CoverMotif } from '@/lib/coverArt'
 import { cn } from '@/lib/utils'
 
 export interface CoverArtProps {
   /** What the cover is of: the same name always draws the same picture. */
   seed: string
-  /** The family's hue (`lib/familyColor.ts`). */
-  hue: number
+  /** The family's hue (`lib/familyColor.ts`), or the shares of several: a workflow's steps. */
+  hue: CoverColour
   /** Which design. Left out, the name picks one. */
   motif?: CoverMotif
   className?: string

@@ -1592,7 +1592,8 @@ trial (roadmap D64). `/design/base` shows the pieces in both themes under the re
 
 **The trial is built** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the cover, cover
 art on a template's and a workflow's card, and a colour and a design for each practice area
-(`AREA_LOOK` in `lib/workflowLibrary.ts`). Its cards are still the redesign's outlined tiles on
+(`AREA_LOOK` in `lib/workflowLibrary.ts`). A workflow's own cover is coloured by its steps
+(`workflowCover`, §14.1). Its cards are still the redesign's outlined tiles on
 the one ground, and it draws its icons itself: `FilledCard` and `IconTile` are not on it yet.
 
 The look has two strengths, and a screen takes one or neither:
@@ -1623,7 +1624,7 @@ A screen is one strength throughout. Don't put a filled card on a §13 screen, o
 under a cover.
 
 **A workflow's page** (`/workflows/:id`, 2026-12-29) is a working page, so it takes no tall cover.
-Its top bar is a strip of the art on its card in the library (`workflowArea`), with the back and
+Its top bar is a strip of the art on its card in the library (`workflowCover`), with the back and
 Run buttons in glass. Each step wears its practice area's icon tile (`components/workflow/AreaTile.tsx`,
 `stepArea`, `stepIcon`): soft in the list, solid on the open step. Add a step's tools and areas wear
 theirs. The box a reader types in is shaded with the step's area in place of grey (`.family-wells`),
@@ -1637,7 +1638,8 @@ A cover is black in both themes, so what sits on it is white.
 
 | Part | Piece | Rule |
 |---|---|---|
-| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
+| Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and colours give the same picture on every device. It shows no data, and a screen reader skips it |
+| Art in several colours | `CoverArt` given shares (`CoverShare[]`) | The 22 bands are split between several families by weight, in the order given (`coverBands`: every colour gets at least two). A family's own hue is at the middle of its run, and the bands between shade smoothly from one family's hue to the next, the short way round the wheel (`coverHues`). No two colours meet at a hard edge. A workflow's cover and the library's |
 | Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
 | Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
 | Short | `<Cover size="short">` | As tall as what is on it. Today's (§14.6) |
@@ -1645,14 +1647,29 @@ A cover is black in both themes, so what sits on it is white.
 | Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
 | The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
 
-**Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
-`horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
-for distributions, `cascade` for a development triangle). Otherwise leave `motif` out and
-`coverMotifFor` picks one from the name, the same one each time. Things in one family share a hue
-and are told apart by their design, so colour goes on meaning the family.
+**Twenty designs** (`COVER_MOTIFS`). The first ten: `squeeze`, `storm`, `weave`, `rings`, `dunes`,
+`fan`, `petals`, `horizon`, `cascade` and `bell`. Give a thing the design that suits it when there
+is one (`bell` for distributions, `cascade` for a development triangle). Otherwise leave `motif`
+out and `coverMotifFor` picks one of these ten from the name, the same one each time. Things in
+one family share a hue and are told apart by their design, so colour goes on meaning the family.
+
+**Ten more, drawn for workflows** (`FLOW_MOTIFS`, 2026-12-29): `bend`, `chevron`, `vortex`,
+`eclipse`, `aurora`, `coil`, `meander`, `infinity`, `stone` and `planet`. They are things moving,
+turning and joining, and several are one figure on black where the first ten fill the picture.
+
+**A workflow's cover is coloured by what is in it** (`workflowCover` in `lib/workflowLibrary.ts`).
+Each step has a practice area (`stepArea`) and wears that area's icon tile. The cover takes the
+same hues: each area gets as much of the picture as it has of the steps, in the order the areas
+first run, one colour shading into the next. So a workflow that reads a table and runs three
+reserving calculations is about a quarter green and three quarters blue, and its cover changes when a step is added or taken out. Its design
+is one of `FLOW_MOTIFS`, picked by its title. The card in the library, the template's tile and
+the top bar of the workflow's page all draw the one `workflowCover`. The library's own cover is
+every area's colour (`LIBRARY_COLOURS`). A tool is in one area, so its cover is one hue and its
+area's design (`AREA_LOOK`).
 
 A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
-point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square.
+point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square. Add it after
+the first ten, or every exam without a chosen design changes its picture.
 
 ### 14.2 The family colour
 

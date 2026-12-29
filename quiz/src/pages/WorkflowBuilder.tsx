@@ -22,7 +22,7 @@ import { usePageHead } from '@/hooks/usePageHead'
 import { TEMPLATE_PARAM, useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
-import { AREA_LOOK, subWorkflowChoices, workflowArea } from '@/lib/workflowLibrary'
+import { subWorkflowChoices, workflowArea, workflowCover } from '@/lib/workflowLibrary'
 import { TEMPLATES, TEMPLATE_PREFIX, setStrict, type Workflow, type WorkflowStep } from '@/lib/workflow'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
@@ -135,12 +135,13 @@ function Header({
   const back = useBack({ to: '/workflows', label: 'Workflows' })
   // The bar is a strip of the workflow's own cover: the picture on its card in the library.
   const area = useMemo(() => workflowArea(workflow), [workflow])
+  const cover = useMemo(() => workflowCover(workflow), [workflow])
   const AreaIcon = AREA_ICON[area]
   const glass = cn(COVER_GLASS, 'inline-flex h-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
   return (
     <header className="sticky top-0 z-30 shrink-0 bg-black text-white" data-testid="workflow-header">
       <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
+        <CoverArt seed={cover.seed} motif={cover.motif} hue={cover.colours} />
         <div className="absolute inset-0 bg-black/45" />
       </div>
       <div className="relative flex h-14 items-center gap-2 px-3">

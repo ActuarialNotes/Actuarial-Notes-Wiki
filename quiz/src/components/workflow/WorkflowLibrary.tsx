@@ -6,7 +6,7 @@ import { useBack } from '@/hooks/useBack'
 import { HeaderBack } from '@/components/nav/Places'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { TEMPLATES, fromTemplate, kindOfTool, runOrder, stepName, stepTool, type Workflow, type WorkflowResolver, type WorkflowTemplate } from '@/lib/workflow'
-import { AREA_LOOK, editedLabel, libraryWorkflows, toolsByArea, workflowArea, workflowProgress } from '@/lib/workflowLibrary'
+import { AREA_LOOK, LIBRARY_COLOURS, editedLabel, libraryWorkflows, toolsByArea, workflowArea, workflowCover, workflowProgress } from '@/lib/workflowLibrary'
 import { toolPath, type ToolSpec } from '@/lib/tools'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -111,7 +111,7 @@ export function WorkflowLibrary() {
     <div className={cn('min-h-screen', GROUND)}>
       {/* The cover: dark in both themes, like the cover of a report. */}
       <header className="relative isolate overflow-hidden bg-black text-white">
-        <CoverArt seed="Workflows" motif="squeeze" hue={215} className="-z-20" />
+        <CoverArt seed="Workflows" motif="aurora" hue={LIBRARY_COLOURS} className="-z-20" />
         <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <div className="mx-auto flex min-h-[19rem] w-full max-w-5xl flex-col justify-between gap-8 px-4 pb-6 pt-3 sm:px-6">
           <div className="-ml-2 flex items-center">
@@ -308,6 +308,7 @@ function ToolGroup({ group, onPick }: { group: { area: Area; label: string; tool
 function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onStart: () => void }) {
   const preview = useMemo(() => fromTemplate(template, template.id, 0), [template])
   const area = useMemo(() => workflowArea(preview), [preview])
+  const cover = useMemo(() => workflowCover(preview), [preview])
   const steps = useMemo(() => runOrder(preview), [preview])
   const Icon = AREA_ICON[area]
   return (
@@ -320,7 +321,7 @@ function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onSta
       data-template={template.id}
     >
       <span className="relative isolate flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-black p-4 text-white">
-        <CoverArt seed={template.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} className="-z-20" />
+        <CoverArt seed={cover.seed} motif={cover.motif} hue={cover.colours} className="-z-20" />
         <span className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <span className="flex items-start justify-between gap-2">
           <span className={cn(COVER_GLASS, 'flex h-11 w-11 items-center justify-center rounded-[14px]')}><Icon className="h-[22px] w-[22px]" aria-hidden /></span>
@@ -354,6 +355,7 @@ function WorkflowCard({ workflow, now, resolve }: { workflow: Workflow; now: num
   const [name, setName] = useState(workflow.title)
   const { steps, yours } = useMemo(() => workflowProgress(workflow, resolve), [workflow, resolve])
   const area = useMemo(() => workflowArea(workflow), [workflow])
+  const cover = useMemo(() => workflowCover(workflow), [workflow])
   const Icon = AREA_ICON[area]
 
   const commitName = () => {
@@ -365,7 +367,7 @@ function WorkflowCard({ workflow, now, resolve }: { workflow: Workflow; now: num
   return (
     <div className={cn(FAMILY, OUTLINE_TILE, 'relative')} style={hueOf(area)} data-testid="workflow-card" data-workflow={workflow.id}>
       <Link to={`/workflows/${workflow.id}`} className="relative isolate block h-[4.5rem] overflow-hidden rounded-t-[17px] bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
-        <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
+        <CoverArt seed={cover.seed} motif={cover.motif} hue={cover.colours} />
       </Link>
       <span className={cn(ICON_FILLED, 'pointer-events-none absolute left-4 top-[3.25rem] h-10 w-10 rounded-xl shadow-md')}><Icon className="h-5 w-5" aria-hidden /></span>
       <div className="flex items-start gap-2 px-4 pb-3 pt-7">

@@ -1,11 +1,15 @@
 import { describe, it, expect } from 'vitest'
-import { COVER_ART_SIZE, COVER_MOTIFS, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
+import { COVER_ART_SIZE, COVER_MOTIFS, FLOW_MOTIFS, coverArt, coverBands, coverHues, coverMotifFor, isCoverMotif } from './coverArt'
 
 const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
 
 describe('cover art', () => {
-  it('has ten motifs', () => {
-    expect(COVER_MOTIFS).toEqual(['squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell'])
+  it('has twenty motifs, the last ten drawn for workflows', () => {
+    expect(COVER_MOTIFS).toEqual([
+      'squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell',
+      'bend', 'chevron', 'vortex', 'eclipse', 'aurora', 'coil', 'meander', 'infinity', 'stone', 'planet',
+    ])
+    expect(FLOW_MOTIFS).toEqual(COVER_MOTIFS.slice(10))
     expect(isCoverMotif('bell')).toBe(true)
     expect(isCoverMotif('chart')).toBe(false)
   })
@@ -63,9 +67,58 @@ describe('cover art', () => {
     }
   })
 
-  it('picks a motif for a name, the same one each time, and uses them all', () => {
+  it('picks a motif for a name, the same one each time, from the first ten or from a list given', () => {
     expect(coverMotifFor('Exam P')).toBe(coverMotifFor('Exam P'))
     const picked = new Set(Array.from({ length: 400 }, (_, i) => coverMotifFor(`name ${i}`)))
-    expect(picked.size).toBe(COVER_MOTIFS.length)
+    expect([...picked].sort()).toEqual([...COVER_MOTIFS.slice(0, 10)].sort())
+    const flow = new Set(Array.from({ length: 400 }, (_, i) => coverMotifFor(`name ${i}`, FLOW_MOTIFS)))
+    expect([...flow].sort()).toEqual([...FLOW_MOTIFS].sort())
+  })
+
+  describe('in several colours', () => {
+    const hueOf = (fill: string) => Number(fill.match(/^hsl\(([\d.]+)/)![1])
+    const away = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b))
+
+    it('splits the bands by weight, in the order given, and every colour gets at least two', () => {
+      expect(coverBands([{ hue: 140, weight: 1 }, { hue: 215, weight: 3 }])).toEqual([{ hue: 140, bands: 7 }, { hue: 215, bands: 15 }])
+      expect(coverBands([{ hue: 140, weight: 1 }, { hue: 215, weight: 40 }])).toEqual([{ hue: 140, bands: 2 }, { hue: 215, bands: 20 }])
+      expect(coverBands([{ hue: 1, weight: 1 }, { hue: 2, weight: 1 }, { hue: 3, weight: 1 }]).map(b => b.bands)).toEqual([8, 7, 7])
+      expect(coverBands([{ hue: 140, weight: 0 }, { hue: 215, weight: 2 }])).toEqual([{ hue: 215, bands: 22 }])
+      expect(coverBands([])).toEqual([])
+      for (let n = 1; n <= 30; n++) {
+        const split = coverBands(Array.from({ length: n }, (_, i) => ({ hue: i * 10, weight: 1 + (i % 4) })))
+        expect(split.reduce((sum, b) => sum + b.bands, 0)).toBe(22)
+        expect(Math.min(...split.map(b => b.bands))).toBeGreaterThanOrEqual(n <= 11 ? 2 : 1)
+      }
+    })
+
+    it('shades smoothly from one colour to the next, each its own at the middle of its run', () => {
+      const hues = coverHues([{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
+      expect(hues).toHaveLength(22)
+      expect(away(hues[5], 140)).toBeLessThan(2)
+      expect(away(hues[16], 215)).toBeLessThan(2)
+      for (let j = 1; j < 22; j++) {
+        expect(hues[j]).toBeGreaterThanOrEqual(hues[j - 1])
+        expect(hues[j] - hues[j - 1]).toBeLessThan(12)
+      }
+      expect(away(hues[0], 140)).toBeLessThanOrEqual(9)
+      expect(away(hues[21], 215)).toBeLessThanOrEqual(9)
+      const art = coverArt('Rate review', 'bend', [{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
+      expect(away(hueOf(art.bands[5].fill), 140)).toBeLessThan(2)
+    })
+
+    it('goes the short way round the wheel', () => {
+      const hues = coverHues([{ hue: 345, weight: 1 }, { hue: 32, weight: 1 }])
+      for (const h of hues) expect(h > 330 || h < 45).toBe(true)
+    })
+
+    it('draws the same shape as one colour does, and one share as its hue alone', () => {
+      const one = coverArt('Rate review', 'coil', 215)
+      const two = coverArt('Rate review', 'coil', [{ hue: 140, weight: 1 }, { hue: 215, weight: 1 }])
+      expect(two.lines).toBe(one.lines)
+      expect(two.bands.map(b => b.fill)).not.toEqual(one.bands.map(b => b.fill))
+      expect(coverArt('Rate review', 'coil', [{ hue: 215, weight: 5 }])).toEqual(one)
+      expect(coverArt('Rate review', 'coil', [])).toEqual(coverArt('Rate review', 'coil', 0))
+    })
   })
 })

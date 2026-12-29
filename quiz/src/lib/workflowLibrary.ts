@@ -9,7 +9,7 @@
 import { evaluateWorkflow, isDocument, restsOnDefault, runOrder, stepName, stepTool, stillToDo, type Workflow, type WorkflowResolver, type WorkflowStep } from './workflow'
 import { AREAS, TOOLS, type ToolSpec } from './tools'
 import { searchTools } from './toolSearch'
-import type { CoverMotif } from './coverArt'
+import { FLOW_MOTIFS, coverMotifFor, type CoverMotif, type CoverShare } from './coverArt'
 
 /** The workflows a library lists: every one with a step in it, most recently edited first. */
 export function libraryWorkflows(workflows: readonly Workflow[], query = ''): Workflow[] {
@@ -84,7 +84,8 @@ type Area = ToolSpec['area']
 
 /**
  * How a practice area is drawn on the library: its family's hue (style guide
- * §14.2) and the cover design its workflows' cards take (§14.1).
+ * §14.2) and the cover design a tool in it takes (§14.1). A workflow's cover
+ * is `workflowCover`.
  */
 export const AREA_LOOK: Record<Area, { hue: number; motif: CoverMotif }> = {
   data: { hue: 140, motif: 'storm' },
@@ -121,6 +122,32 @@ export function workflowArea(wf: Workflow): Area {
 export function stepArea(step: Pick<WorkflowStep, 'kind' | 'ref'>): Area {
   return stepTool(step)?.area ?? (step.kind === 'data' || isDocument(step) ? 'data' : 'general')
 }
+
+/**
+ * A workflow's cover (style guide §14.1). Its colours are its steps': each
+ * practice area's hue, the one its steps' icon tiles wear, with as much of the
+ * picture as it has of the steps, in the order the areas first run. Its design
+ * is one of the ten drawn for workflows, picked by its title. With no steps it
+ * is General's colour alone.
+ */
+export function workflowCover(wf: Workflow): { seed: string; motif: CoverMotif; colours: CoverShare[] } {
+  const counts = new Map<Area, number>()
+  for (const step of runOrder(wf)) {
+    const area = stepArea(step)
+    counts.set(area, (counts.get(area) ?? 0) + 1)
+  }
+  if (!counts.size) counts.set('general', 1)
+  return {
+    seed: wf.title,
+    motif: coverMotifFor(wf.title, FLOW_MOTIFS),
+    colours: [...counts].map(([area, weight]) => ({ hue: AREA_LOOK[area].hue, weight })),
+  }
+}
+
+/** The library's own cover: every practice area's colour, round the wheel. */
+export const LIBRARY_COLOURS: readonly CoverShare[] = Object.values(AREA_LOOK)
+  .map(look => ({ hue: look.hue, weight: 1 }))
+  .sort((a, b) => a.hue - b.hue)
 
 /**
  * How far along a workflow is, for its card: its steps, and how many of them

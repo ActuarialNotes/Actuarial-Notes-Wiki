@@ -1,7 +1,8 @@
-// Cover art: bands of one colour, drawn from a name (style guide §14.1).
+// Cover art: bands of colour, drawn from a name (style guide §14.1). One
+// family's hue, or the hues of several in the shares given (a workflow's steps).
 //
 // A cover is a picture, not a chart: it shows no data. The same name, motif
-// and hue give the same picture every time, on every device, so a thing keeps
+// and colours give the same picture every time, on every device, so a thing keeps
 // its cover. Pure: it returns path data and fills, and `components/ui/Cover.tsx`
 // draws them.
 //
@@ -149,6 +150,161 @@ const MOTIFS = {
       return [across(s), 1170 + 60 * t - (90 + 930 * t ** 1.15) * Math.exp(-0.5 * z * z)]
     }
   },
+  // The ten drawn for workflows (2026-12-29): things moving, turning and joining.
+
+  /** Lanes that run in from one side and turn down together, like a pipe's elbow. */
+  bend(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const left = c < 0.5
+    const cx = 500 + 160 * a
+    const cy = 800 + 80 * b
+    return (t, s) => {
+      const radius = 80 + 660 * (1 - t)
+      let x: number
+      let y: number
+      if (s < 0.36) {
+        x = -60 + (cx + 60) * (s / 0.36)
+        y = cy - radius
+      } else if (s < 0.64) {
+        const angle = (Math.PI / 2) * ((s - 0.36) / 0.28 - 1)
+        x = cx + radius * Math.cos(angle)
+        y = cy + radius * Math.sin(angle)
+      } else {
+        x = cx + radius
+        y = cy + (SIZE + 60 - cy) * ((s - 0.64) / 0.36)
+      }
+      return [left ? x : SIZE - x, y]
+    }
+  },
+  /** Arrowheads one inside another, pointing the way the work goes. */
+  chevron(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const tip = 0.5 + 0.18 * (a - 0.5)
+    const depth = 520 + 220 * b
+    return (t, s) => {
+      const away = Math.abs(s - tip)
+      return [
+        -860 + 2560 * t + depth * (1 - 2 * away) + 26 * Math.sin(TAU * (1.5 * s + c + t)),
+        across(s),
+      ]
+    }
+  },
+  /** Triangles turning as they grow: looking down a twisted shaft. */
+  vortex(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 700 + 200 * (a - 0.5)
+    const cy = 700 + 130 * (b - 0.5)
+    const way = c < 0.5 ? 1 : -1
+    const side = TAU / 3
+    return (t, s) => {
+      const angle = TAU * s
+      const turned = angle - way * 2.1 * t - TAU * a
+      const off = ((((turned % side) + side) % side) - side / 2)
+      const radius = (22 + 1080 * t ** 1.25) / Math.max(0.5, Math.cos(off)) ** 0.9
+      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
+    }
+  },
+  /** Discs that all lean on one point, each hiding less of the last. */
+  eclipse(r) {
+    const [a, b] = [r(), r()]
+    const lean = TAU * a
+    const px = 700 + 430 * Math.cos(lean)
+    const py = 700 + 330 * Math.sin(lean)
+    const hold = 0.86 + 0.1 * b
+    return (t, s) => {
+      const radius = 46 + 1650 * t ** 1.35
+      const angle = TAU * s
+      return [
+        px - hold * radius * Math.cos(lean) + radius * Math.cos(angle),
+        py - hold * radius * Math.sin(lean) + radius * Math.sin(angle),
+      ]
+    }
+  },
+  /** Curtains hanging in folds, swaying more toward the foot. */
+  aurora(r) {
+    const [a, b, c] = [r(), r(), r()]
+    return (t, s) => {
+      const fold = t + 0.6 * Math.sin(TAU * (3 * t + c)) / (TAU * 3)
+      const sway = 150 * Math.sin(TAU * (0.7 * s + a + 0.6 * t)) + 70 * Math.sin(TAU * (1.6 * s + b - 0.9 * t))
+      return [-260 + 1920 * fold + sway * (0.3 + 0.7 * s), across(s)]
+    }
+  },
+  /** One ribbon wound round itself, like a roll of tape seen end on. */
+  coil(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const way = c < 0.5 ? 1 : -1
+    const cx = 700 + 160 * (a - 0.5)
+    const cy = 700 + 110 * (b - 0.5)
+    return (t, s) => {
+      const turn = 2.35 * s
+      const angle = way * TAU * (turn + a)
+      const radius = 70 + 330 * turn + (t - 0.5) * 235
+      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
+    }
+  },
+  /** One wide ribbon winding across. */
+  meander(r) {
+    const [a, b] = [r(), r()]
+    const spine = (s: number): Point => [across(s), 700 + 250 * Math.sin(TAU * (0.9 * s + a)) + 60 * (b - 0.5)]
+    return (t, s) => {
+      const [x, y] = spine(s)
+      const [x1, y1] = spine(s + 0.001)
+      const [x0, y0] = spine(s - 0.001)
+      const length = Math.hypot(x1 - x0, y1 - y0)
+      const out = (t - 0.5) * (400 + 60 * Math.sin(TAU * (1.3 * s + b)))
+      return [x - ((y1 - y0) / length) * out, y + ((x1 - x0) / length) * out]
+    }
+  },
+  /** A ribbon in a figure of eight, crossing itself: a run that comes round again. */
+  infinity(r) {
+    const [a, b] = [r(), r()]
+    const tilt = 0.5 * (a - 0.5)
+    const spine = (s: number): Point => {
+      const u = TAU * (s + b)
+      const k = 640 / (1 + Math.sin(u) ** 2)
+      const x = k * Math.cos(u)
+      const y = 1.5 * k * Math.sin(u) * Math.cos(u)
+      return [700 + x * Math.cos(tilt) - y * Math.sin(tilt), 700 + x * Math.sin(tilt) + y * Math.cos(tilt)]
+    }
+    return (t, s) => {
+      const [x, y] = spine(s)
+      const [x1, y1] = spine(s + 0.001)
+      const [x0, y0] = spine(s - 0.001)
+      const length = Math.hypot(x1 - x0, y1 - y0)
+      const out = (t - 0.5) * 250
+      return [x - ((y1 - y0) / length) * out, y + ((x1 - x0) / length) * out]
+    }
+  },
+  /** A stream parting round a stone and closing behind it. */
+  stone(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 480 + 440 * a
+    const cy = 700 + 150 * (b - 0.5)
+    const size = 230 + 70 * b
+    return (t, s) => {
+      const x = across(s)
+      // Never on the axis itself, so every lane passes over the stone or under it.
+      const far = (t - 0.489) * 1560
+      const lift = size * Math.exp(-0.8 * ((x - cx) / size) ** 2)
+      return [x, cy + Math.sign(far) * Math.hypot(far, lift) + 50 * Math.sin(TAU * (0.45 * s + c))]
+    }
+  },
+  /** A banded globe, seen from a little above. */
+  planet(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 700 + 120 * (a - 0.5)
+    const cy = 700 + 60 * (b - 0.5)
+    const tip = 0.2 + 0.16 * b
+    const roll = 0.8 * (c - 0.5)
+    const globe = 610
+    return (t, s) => {
+      const lat = (t - 0.5) * Math.PI
+      const lon = Math.PI * s
+      const x = -globe * Math.cos(lat) * Math.cos(lon)
+      const y = globe * Math.sin(lat) * Math.cos(tip) + globe * Math.cos(lat) * Math.sin(lon) * Math.sin(tip)
+      return [cx + x * Math.cos(roll) - y * Math.sin(roll), cy + x * Math.sin(roll) + y * Math.cos(roll)]
+    }
+  },
 } satisfies Record<string, (r: Random) => Surface>
 
 export type CoverMotif = keyof typeof MOTIFS
@@ -156,13 +312,22 @@ export type CoverMotif = keyof typeof MOTIFS
 /** Every motif, in the order they were added. */
 export const COVER_MOTIFS = Object.keys(MOTIFS) as readonly CoverMotif[]
 
+/** The first ten: what a name is given when nothing chooses for it. */
+const FIRST_MOTIFS = COVER_MOTIFS.slice(0, 10)
+
+/** The ten drawn for workflows: things moving, turning and joining. */
+export const FLOW_MOTIFS = COVER_MOTIFS.slice(10)
+
 export function isCoverMotif(value: string): value is CoverMotif {
   return value in MOTIFS
 }
 
-/** The motif a name gets when nothing chooses one for it. The same name always gets the same one. */
-export function coverMotifFor(seed: string): CoverMotif {
-  return COVER_MOTIFS[Math.floor(random(`motif:${seed}`)() * COVER_MOTIFS.length)]
+/**
+ * The motif a name gets when nothing chooses one for it, from the first ten or
+ * from the list given. The same name always gets the same one.
+ */
+export function coverMotifFor(seed: string, among: readonly CoverMotif[] = FIRST_MOTIFS): CoverMotif {
+  return among[Math.floor(random(`motif:${seed}`)() * among.length)]
 }
 
 const n1 = (v: number) => String(Math.round(v * 10) / 10)
@@ -199,14 +364,85 @@ export interface CoverArtwork {
   lines: string
 }
 
+/** One colour of a cover in several: a hue, and how much of the picture it takes. */
+export interface CoverShare {
+  hue: number
+  weight: number
+}
+
+/** What a cover is coloured with: one family's hue, or the shares of several. */
+export type CoverColour = number | readonly CoverShare[]
+
+const wheel = (h: number) => ((h % 360) + 360) % 360
+
+/**
+ * How many of the bands each share takes, in the order given: in proportion to
+ * its weight, and never fewer than two (one, past eleven shares), so every
+ * colour in a cover can be seen. Shares of no weight are left out.
+ */
+export function coverBands(shares: readonly CoverShare[], bands = BANDS): { hue: number; bands: number }[] {
+  const real = shares.filter(s => s.weight > 0).slice(0, bands)
+  if (!real.length) return []
+  const least = real.length * 2 <= bands ? 2 : 1
+  const total = real.reduce((sum, s) => sum + s.weight, 0)
+  const spare = bands - least * real.length
+  const exact = real.map(s => (spare * s.weight) / total)
+  const out = real.map((s, i) => ({ hue: s.hue, bands: least + Math.floor(exact[i]) }))
+  let left = bands - out.reduce((sum, o) => sum + o.bands, 0)
+  // The bands left over go to the largest remainders, the earlier share on a tie.
+  const order = exact.map((e, i) => ({ i, rest: e - Math.floor(e) })).sort((p, q) => q.rest - p.rest || p.i - q.i)
+  for (const { i } of order) {
+    if (left-- <= 0) break
+    out[i].bands++
+  }
+  return out
+}
+
+/** How far a band's hue runs to either side of its family's, alone on a cover and at the two ends of several. */
+const SPREAD_ALONE = 26
+const SPREAD_SHARED = 9
+
+/**
+ * Each band's hue on a cover in several colours: a family's own hue at the
+ * middle of its run, shading smoothly into the next family's the short way
+ * round the wheel, so no two bands meet at a hard edge.
+ */
+export function coverHues(shares: readonly CoverShare[], turn: 1 | -1 = 1, bands = BANDS): number[] {
+  const runs = coverBands(shares, bands)
+  if (!runs.length) return []
+  let start = 0
+  const stops = runs.map(run => {
+    const middle = start + run.bands / 2
+    start += run.bands
+    return { hue: run.hue, middle }
+  })
+  const first = stops[0]
+  const last = stops[stops.length - 1]
+  return Array.from({ length: bands }, (_, j) => {
+    const at = j + 0.5
+    if (at <= first.middle) return wheel(first.hue - SPREAD_SHARED * turn * (1 - at / first.middle))
+    if (at >= last.middle) return wheel(last.hue + SPREAD_SHARED * turn * ((at - last.middle) / (bands - last.middle)))
+    const i = stops.findIndex(stop => stop.middle > at)
+    const from = stops[i - 1]
+    const to = stops[i]
+    const short = ((to.hue - from.hue + 540) % 360) - 180
+    return wheel(from.hue + short * smooth((at - from.middle) / (to.middle - from.middle)))
+  })
+}
+
 const cache = new Map<string, CoverArtwork>()
 
 /**
- * The cover for a name. `hue` is the family's (an exam's from `examColors.ts`,
- * a practice area's on Apply); the bands run 26° to either side of it.
+ * The cover for a name. `colour` is the family's hue (an exam's from
+ * `examColors.ts`, a practice area's on Apply), and the bands run 26° to either
+ * side of it. Or it is the shares of several families (a workflow's steps): the
+ * bands are split between them in the order given, each family's own hue at the
+ * middle of its run and a smooth gradient from one to the next (`coverHues`).
  */
-export function coverArt(seed: string, motif: CoverMotif, hue: number): CoverArtwork {
-  const key = `${motif}:${hue}:${seed}`
+export function coverArt(seed: string, motif: CoverMotif, colour: CoverColour): CoverArtwork {
+  const runs = typeof colour === 'number' ? [] : coverBands(colour)
+  const alone = typeof colour === 'number' ? colour : runs.length < 2 ? runs[0]?.hue ?? 0 : null
+  const key = `${motif}:${alone ?? runs.map(run => `${run.hue}x${run.bands}`).join(',')}:${seed}`
   const cached = cache.get(key)
   if (cached) return cached
 
@@ -214,11 +450,12 @@ export function coverArt(seed: string, motif: CoverMotif, hue: number): CoverArt
   const surface = MOTIFS[motif](r)
   const turn = r() < 0.5 ? 1 : -1
   const wave = r()
+  const hues = alone === null && typeof colour !== 'number' ? coverHues(colour, turn) : []
   const bands: CoverBand[] = []
   let lines = ''
   for (let j = 0; j < BANDS; j++) {
     const t = j / (BANDS - 1)
-    const h = (((hue + 26 * turn * (2 * t - 1)) % 360) + 360) % 360
+    const h = alone === null ? hues[j] : wheel(alone + SPREAD_ALONE * turn * (2 * t - 1))
     const light = 40 + 24 * Math.sin(Math.PI * t) + 5 * Math.sin(TAU * (1.5 * t + wave))
     const sat = 90 - 8 * Math.sin(Math.PI * t)
     const lead = edge(surface, j / BANDS)

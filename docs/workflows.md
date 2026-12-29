@@ -344,9 +344,13 @@ is browsed (`components/workflow/WorkflowLibrary.tsx`):
 
 **One colour and one cover design for each practice area** (`AREA_LOOK` in `lib/workflowLibrary.ts`).
 The colour is the area's family hue (`lib/familyColor.ts`, style guide §14.2), worn by its tiles,
-icons and progress bars. A workflow's card and a template's tile take the area most of their
-calculations are in (`workflowArea`). The picture is the shared cover art (`components/ui/Cover.tsx`,
-style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
+icons and progress bars. A workflow's card and a template's tile take the icon and the progress
+bar of the area most of their calculations are in (`workflowArea`). **Their picture is coloured by
+every step** (`workflowCover`, 2026-12-29; style guide §14.1): each practice area's hue, the one
+its steps' tiles wear, with as much of the picture as it has of the steps, in the order the areas
+first run, each shading smoothly into the next. The design is one of the ten drawn for workflows (`FLOW_MOTIFS`), picked by the
+workflow's title. The library's own cover is every area's colour. A tool's cover is its area's
+hue and design. Each tool's icon is
 in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
 
 **A workflow's page wears the same colours** (2026-12-29; style guide §14). Its top bar is a strip of

@@ -48,7 +48,7 @@ const SCALARS: ToolField[] = [
 
 function ulaeTool(kittel: boolean): ToolSpec {
   const columns = kittel ? [YEAR, PAID_ULAE, PAID, REPORTED] : [YEAR, PAID_ULAE, PAID]
-  const baseLabel = kittel ? 'Average of paid and reported' : 'Paid claims'
+  const baseLabel = kittel ? 'Average claims' : 'Paid claims'
   return {
     id: kittel ? 'reserving.ulae_kittel' : 'reserving.ulae_classical',
     version: '1.0.0',

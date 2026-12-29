@@ -644,6 +644,14 @@ describe('Case Outstanding Development', () => {
   })
 })
 
+describe('Case Outstanding Development, its warnings', () => {
+  it('says once that an interval rests on one origin', () => {
+    const r = run('reserving.case_outstanding_development', {})
+    const thin = r.warnings.filter(w => w.includes('rest on one origin'))
+    expect(new Set(thin).size).toBe(thin.length)
+  })
+})
+
 describe('Case Adequacy Adjustment', () => {
   const tri = (values: (number | null)[][]) => ({ origins: ['2022', '2023'], ages: [12, 24], values })
   const input = { trend: 0.1, reported: tri([[1000, 1500], [1400, null]]), paid: tri([[400, 900], [500, null]]), open: tri([[100, 60], [90, null]]) }

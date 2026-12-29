@@ -6133,7 +6133,8 @@ var caseOutstandingDevelopment = {
       });
       const used = latest > 0 ? seen.slice(-latest) : seen;
       if (!used.length) throw new ToolInputError("case", `No origin has case outstanding at both ${ages[j - 1]} and ${ages[j]}, so there is no ${label} ratio to average.`);
-      if (used.length === 1 && cases.length > 2) warnings.push(`The ${label} ratios rest on one origin.`);
+      const thin = `The ${label} ratios rest on one origin.`;
+      if (used.length === 1 && cases.length > 2 && !warnings.includes(thin)) warnings.push(thin);
       return round(used.reduce((s, v) => s + v, 0) / used.length);
     });
     const paidRatios = select((i, j) => (paids[i][j] - paids[i][j - 1]) / cases[i][j - 1]);
@@ -6506,7 +6507,7 @@ var SCALARS = [
 ];
 function ulaeTool(kittel) {
   const columns = kittel ? [YEAR, PAID_ULAE, PAID, REPORTED] : [YEAR, PAID_ULAE, PAID];
-  const baseLabel = kittel ? "Average of paid and reported" : "Paid claims";
+  const baseLabel = kittel ? "Average claims" : "Paid claims";
   return {
     id: kittel ? "reserving.ulae_kittel" : "reserving.ulae_classical",
     version: "1.0.0",

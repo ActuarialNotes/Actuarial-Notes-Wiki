@@ -6,10 +6,12 @@ import {
   csvInput,
   csvText,
   guessMapping,
+  leftOutText,
   mappedFields,
   parseCsv,
   parseCsvTable,
   parseMapping,
+  putBack,
   readCsvFile,
   triangleShaped,
   type CsvTable,
@@ -51,6 +53,40 @@ describe('reading a CSV', () => {
   })
 })
 
+describe('a total row in a file', () => {
+  const clean = 'Accident Year,12,24,36\n2021,300,550,1050\n2022,400,950,\n2023,550,,'
+
+  it('is left out, said, and can be put back', () => {
+    const t = table(`${clean}\nTotal,1250,1500,1050`)
+    expect(t.rows.map(r => r[0])).toEqual(['2021', '2022', '2023'])
+    expect(leftOutText(t)).toBe('Left out the Total row, so it isn’t counted with the others.')
+    expect(putBack(t)).toEqual({ name: 'data.csv', columns: t.columns, rows: [...t.rows, ['Total', '1250', '1500', '1050']] })
+    expect(leftOutText(putBack(t))).toBeNull()
+    expect(parseCsvTable(JSON.parse(JSON.stringify(t)))).toEqual(t)
+  })
+
+  it('is told from a name that only starts with the word, and “All” is one only beside years', () => {
+    expect(table('Peril,Paid\nTotal loss,5\nAll,6\nGrand total,11').rows.map(r => r[0])).toEqual(['Total loss', 'All'])
+    expect(table(`${clean}\nAll,1250,1500,1050`).rows).toHaveLength(3)
+    expect(table('Item,Paid\nTotal,11').rows).toEqual([['Total', '11']])
+    expect(leftOutText(table(clean))).toBeNull()
+  })
+})
+
+describe('a file that isn’t a CSV', () => {
+  const read = (name: string, text: string) => readCsvFile({ name, text: async () => text })
+
+  it('is refused, with what to do for a spreadsheet, whatever its size', async () => {
+    expect(await read('book.xlsx', `PK\u0003\u0004${'x,y\n'.repeat(100_000)}`)).toEqual({ ok: false, error: 'book.xlsx is a spreadsheet file, which can’t be read here yet. Save the sheet as a CSV and choose that, or copy its cells and paste them.' })
+    expect(await read('old.xls', '\uFFFD\uFFFD\u0011\uFFFD\u0000\n1')).toMatchObject({ ok: false, error: expect.stringMatching(/spreadsheet file/) })
+    expect(await read('scan.txt', 'a,b\n\u0000\u0001,2')).toEqual({ ok: false, error: 'scan.txt can’t be read as a CSV. Choose a .csv, .tsv or .txt file.' })
+  })
+
+  it('isn’t one with an accent the file was saved oddly with', async () => {
+    expect(await read('qc.csv', 'Province,Paid\nQu\uFFFDbec,5')).toMatchObject({ ok: true })
+  })
+})
+
 describe('what a column holds', () => {
   const t = table('Date,Quarter,Year,Value,Name\n2023-01-01,2023Q1,2021,1.5%,a\n2023-04-01,2023Q2,2022,"1,200",b')
   it('tells dates and periods from values and text', () => {
@@ -64,6 +100,21 @@ describe('connecting a CSV to a tool', () => {
 
   it('guesses a table’s columns by kind when no header names them', () => {
     expect(guessMapping(points, trendFit)).toEqual({ points: { kind: 'columns', columns: { period: 0, value: 1 } } })
+  })
+
+  it('takes a number by its name, and never by being a number', () => {
+    const cl = toolById('reserving.chain_ladder')!
+    // Ages as claims and claims as factors made an ultimate of 88,800.
+    expect(guessMapping(table('Accident Year,Age,Paid\n2021,12,300\n2021,24,550\n2022,12,400'), cl)).toEqual({})
+    expect(guessMapping(table('AY,Latest paid,CDF to ultimate\n2021,1050,1\n2022,950,1.91'), cl)).toEqual({ rows: { kind: 'columns', columns: { origin: 0, latest: 1, cdf: 2 } } })
+    // "Average" doesn't hold "age".
+    const dtu = toolById('reserving.development_to_ultimate')!
+    expect(guessMapping(table('Average,Paid\n1.2,300\n1.1,400'), dtu)).toEqual({})
+    // "Paid" could be either column of a tool that takes two kinds of paid.
+    const ulae = toolById('reserving.ulae_classical')!
+    expect(guessMapping(table('Year,Paid,Notes\n2021,300,4\n2022,310,5'), ulae)).toEqual({})
+    // Two numbers, and nothing to say which is the value.
+    expect(guessMapping(table('Quarter,Claims,Exposure\n2022Q1,1,2\n2022Q2,3,4'), trendFit)).toEqual({})
   })
 
   it('guesses by name first', () => {

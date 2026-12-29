@@ -160,7 +160,7 @@ template and on a tool's page.
 - **What is held is what a plain run greys** (`heldBack`, the same steps as `restsOnDefault`): a step
   with an input Missing or still Default, a task with no answer, a judgment nobody approved, and every
   step that uses one, at any distance. Each is held with the steps it waits on. `heldIn` is that for a
-  strict workflow and nothing for a plain one.
+  strict workflow, and for a plain one only what runs on an example beside the reader's file (below).
 - **A held step's row has no result.** One with something of its own to do keeps its mark. One with
   nothing to do says "Waiting on Chain Ladder" where it said what it uses (`waitingOn`).
 - **Open, it says why** in place of the answer (`heldReason`, `StepCard`'s `held`): "No result yet.
@@ -173,6 +173,13 @@ template and on a tool's page.
 - **`strictRun(wf, resolve)`** is the same run for a caller with no screen: `finished`, or `stopped`
   with the first step, in run order, that has something to do (`at`), everything still to do, and the
   results of the steps that aren't held.
+
+**An example's answer isn't shown beside the reader's file** (since 2026-12-29), strict or not. Once a
+workflow holds a CSV, a calculation whose whole table or triangle is still the tool's own, or that has
+nothing but default numbers, is held in the same way (`onExample`), with every step that uses it. Open,
+it says what it needs from the file: "This step uses nothing from long.csv yet. It needs Latest and
+CDF, and no column there has those names." A single setting left at its default (a tail, how many
+years) only greys the result. A sub-workflow, and a published data tool, aren't held.
 
 Two things a strict run doesn't do yet. A held step still shows the values it takes from the held
 steps above it, as inputs. **See the table** opens the tool's full card, which works its own answer out.
@@ -238,7 +245,8 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
 - **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table. Typing is not offered
+  that can fill it, else *Add* a tool that could, else a CSV for a table. A file of the reader's that no
+  column could be matched in comes first, under the first number the table needs, as *Choose columns in long.csv*. Typing is not offered
   as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
   published figures an input takes stand beside it.
 - **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
@@ -431,7 +439,10 @@ empty workflow, on the + menu's *Data* page and round a CSV's own step: a file *
 file **chosen**, or cells copied from a spreadsheet and **pasted** (the Paste button, or the keyboard
 while the box has focus). Pasted cells are read exactly as a file is and become a step named *Pasted
 table*. `parseCsv` reads the header row, quoted cells, and comma, semicolon or tab, up to 2,000 rows,
-60 columns and 300 KB; more than that says so and nothing is cut. The step keeps the file as text,
+60 columns and 300 KB; more than that says so and nothing is cut. A row named Total, Grand total or
+Sum (or All, in a triangle) is **left out**, so it isn't read as one more year; the step says so, with
+**Put it back** (`CsvTable.left`, `leftOutText`). A spreadsheet file, or anything else that isn't text,
+is refused with what to do instead (`readCsvFile`). The step keeps the file as text,
 cell for cell, and shows its columns, what each holds (`columnKind`: dates and periods, values, or
 text) and its first eight rows, numbers set right, with **Show all N rows** and **Replace the file**.
 
@@ -451,10 +462,16 @@ the file's step, choose the calculation under *Choose what it fills*, and pick t
 - a **date** or **number** input takes one cell: a column, and its last, first or n-th row.
 
 A calculation added after a CSV starts from a guess (`guessMapping`): a table's columns by name
-first, then by kind; a triangle by shape, and a file with that shape is never taken for a table's
-columns; never a single cell, since which row is a judgment.
+(`matchColumns`), and only when every column the tool needs is found; a triangle by shape, and a file
+with that shape is never taken for a table's columns; never a single cell, since which row is a judgment.
+A number column is never taken only because it holds numbers: until 2026-12-29 a file of Accident
+Year, Age and Paid went into Chain Ladder as claims and factors, and gave an ultimate of 88,800. The
+exceptions are the column naming the rows, and tools that take any numbers (Trend Fit's Value,
+Column Arithmetic's A and B) when the file has exactly as many as they need.
 The mapped values travel as the file's own text and the engine reads them as it reads anything
-typed, so a cell it can't read is named by the tool's own error. Nothing is computed from the
+typed, so a cell it can't read is named by the tool's own error. A linked
+triangle is compared with the card's cell by cell, as numbers (`sameTriangle`), so it counts as
+changed only when the reader changes it. Nothing is computed from the
 file — a mapping only moves cells. Under the table the step says "Period and
 Value from **cpi.csv**", and the file's own step says which column fills what, under each
 calculation ("Period uses the Quarter column.").

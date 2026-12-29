@@ -64,7 +64,7 @@ export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, 
   todo: readonly ToDo[]
   /** Steps whose result rests on a default or a missing number (`restsOnDefault`). */
   grey: ReadonlySet<string>
-  /** On a strict run, the steps with no result to show, each with the steps it waits on (`heldIn`). */
+  /** The steps with no result to show, each with the steps it waits on (`heldIn`). */
   held: ReadonlyMap<string, string[]>
   openId: string | null
   wide: boolean
@@ -149,7 +149,7 @@ function StepRow({ step, number, filled, colour, open, quiet, line, value, waiti
   quiet: boolean
   line: string | null
   value: RowValue | null
-  /** A strict run holds its result for a step above: "Waiting on Chain Ladder", in place of what it uses. */
+  /** Its result is held for a step above: "Waiting on Chain Ladder", in place of what it uses. */
   waiting: string | null
   mark: 'missing' | 'default' | null
   grey: boolean

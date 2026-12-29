@@ -22,7 +22,7 @@
  * sums, no averages: a mapping only moves cells. Pure and tested.
  */
 
-import type { ToolInput, ToolSpec } from './tools'
+import type { TableColumn, TableField, ToolInput, ToolSpec } from './tools'
 
 export interface CsvTable {
   /** The file's name, as uploaded. */
@@ -30,6 +30,8 @@ export interface CsvTable {
   columns: string[]
   /** Every row as the file's own text, one cell per column. */
   rows: string[][]
+  /** Rows the file adds up to a total in, left out of `rows` so none is read as one more origin (`isTotal`). */
+  left?: string[][]
 }
 
 /** One field's mapping. Columns are indexes into `CsvTable.columns`. */
@@ -55,10 +57,33 @@ function delimiterOf(text: string): string {
 }
 
 /**
+ * Is a row the file's own total? By its first filled cell, whole: "Total",
+ * "Grand total", "Sum". "Total loss" is a name. "All" is one too, except down
+ * the side of a triangle, where every other row is a year.
+ */
+function isTotal(row: readonly string[], triangle: boolean): boolean {
+  const label = (row.find(c => c !== '') ?? '').toLowerCase().replace(/:$/, '').trim()
+  return /^((grand|sub)[\s-]*)?totals?$|^sum$/.test(label) || (triangle && /^all( years)?$/.test(label))
+}
+
+/** What was left out of a file, in a sentence; null when nothing was. */
+export function leftOutText(table: CsvTable): string | null {
+  const n = table.left?.length ?? 0
+  if (!n) return null
+  return n === 1 ? `Left out the ${table.left![0].find(c => c !== '')} row, so it isn’t counted with the others.` : `Left out ${n} total rows, so they aren’t counted with the others.`
+}
+
+/** The table with the rows that were left out back at its foot. */
+export function putBack(table: CsvTable): CsvTable {
+  const { left = [], ...rest } = table
+  return { ...rest, rows: [...table.rows, ...left] }
+}
+
+/**
  * Read a CSV: quoted cells (with `""` for a quote and line breaks inside),
  * CRLF or LF, a comma, semicolon or tab between cells, a byte-order mark
  * dropped. The first row is the header. Blank rows are skipped, short rows
- * padded, and a file too large says so rather than being cut.
+ * padded, a total row is left out (`left`), and a file too large says so rather than being cut.
  */
 export function parseCsv(text: string, name = 'data.csv'): CsvParse {
   if (text.length > CSV_LIMITS.bytes) return { ok: false, error: `That file is ${Math.round(text.length / 1000)} KB; a workflow takes CSVs up to ${CSV_LIMITS.bytes / 1000} KB.` }
@@ -103,16 +128,33 @@ export function parseCsv(text: string, name = 'data.csv'): CsvParse {
   if (body.length > CSV_LIMITS.rows) return { ok: false, error: `That file has ${body.length} rows; a workflow takes up to ${CSV_LIMITS.rows}.` }
   const width = Math.max(header.length, ...body.map(r => r.length))
   const columns = Array.from({ length: width }, (_, j) => header[j] || `Column ${j + 1}`)
-  return {
-    ok: true,
-    table: { name, columns, rows: body.map(r => Array.from({ length: width }, (_, j) => r[j] ?? '')) },
+  const every = body.map(r => Array.from({ length: width }, (_, j) => r[j] ?? ''))
+  const triangle = triangleShaped({ name, columns, rows: every })
+  const kept = every.filter(r => !isTotal(r, triangle))
+  // A file of nothing but totals is one whose totals are its data.
+  if (!kept.length || kept.length === every.length) return { ok: true, table: { name, columns, rows: every } }
+  return { ok: true, table: { name, columns, rows: kept, left: every.filter(r => isTotal(r, triangle)) } }
+}
+
+/** Why a file isn't text a CSV could be, or null: a spreadsheet file is a zip, and text has no control characters. */
+function notText(text: string, name: string): string | null {
+  let binary = text.startsWith('PK\u0003\u0004')
+  for (let i = 0; i < Math.min(text.length, 4000) && !binary; i++) {
+    const code = text.charCodeAt(i)
+    binary = code < 9 || (code > 13 && code < 32)
   }
+  if (!binary) return null
+  return /\.(xls[xmb]?|ods|numbers)$/i.test(name)
+    ? `${name} is a spreadsheet file, which can’t be read here yet. Save the sheet as a CSV and choose that, or copy its cells and paste them.`
+    : `${name} can’t be read as a CSV. Choose a .csv, .tsv or .txt file.`
 }
 
 /** Read a chosen file as a CSV table, or say why it can't be. */
 export async function readCsvFile(file: Pick<File, 'name' | 'text'>): Promise<CsvParse> {
   try {
-    return parseCsv(await file.text(), file.name)
+    const text = await file.text()
+    const error = notText(text, file.name)
+    return error ? { ok: false, error } : parseCsv(text, file.name)
   } catch {
     return { ok: false, error: `Couldn’t read ${file.name}.` }
   }
@@ -182,41 +224,69 @@ export function csvInput(table: CsvTable, spec: ToolSpec, mapping: CsvMapping | 
 
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
+/** Does one name hold the other, whole words at a time? "Paid claims" holds "paid"; "Average" doesn't hold "age". */
+const holds = (name: string, part: string) => part.length > 1 && ` ${name} `.includes(` ${part} `)
+
+/** Tool columns whose name says nothing of what goes in them, so a file's can't be expected to match it. */
+const ANY_NUMBER = new Set(['value', 'a', 'b'])
+
+/**
+ * Which of a file's columns fill a table field, and the columns it needs that
+ * nothing in the file is named for. A number is taken by **name**: the same
+ * one, then a header that holds it ("Latest paid" for Latest), then a header
+ * it alone holds ("Premium" for Earned premium). An age taken for a claim, or
+ * a claim for a factor, gives an answer that looks like one, so a number
+ * column with no name to go by is asked for. Two exceptions read nothing into
+ * the file: the column naming the rows takes the file's first dates or text,
+ * and a tool that takes any numbers (`ANY_NUMBER`) takes the file's when there
+ * are exactly as many as it needs.
+ */
+export function matchColumns(table: CsvTable, field: TableField): { columns: Record<string, number>; unmatched: TableColumn[] } {
+  const headers = table.columns.map(words)
+  const used = new Set<number>()
+  const columns: Record<string, number> = {}
+  const namesOf = (c: TableColumn) => [words(c.key), words(c.label)].filter(Boolean)
+  const take = (c: TableColumn, j: number) => {
+    if (j < 0) return
+    used.add(j)
+    columns[c.key] = j
+  }
+  const passes: ((header: string, c: TableColumn) => boolean)[] = [
+    (h, c) => namesOf(c).includes(h),
+    (h, c) => namesOf(c).some(n => holds(h, n)),
+    (h, c) => field.columns.filter(o => namesOf(o).some(n => holds(n, h))).every(o => o === c) && namesOf(c).some(n => holds(n, h)),
+  ]
+  for (const pass of passes) {
+    for (const c of field.columns) if (columns[c.key] === undefined) take(c, headers.findIndex((h, j) => !used.has(j) && pass(h, c)))
+  }
+  const left = (kinds: readonly ColumnKind[]) => table.columns.flatMap((_, j) => (!used.has(j) && kinds.includes(columnKind(table, j)) ? [j] : []))
+  // An optional column is filled by name only.
+  const needs = (kind: TableColumn['kind']) => field.columns.filter(c => c.kind === kind && !c.optional && columns[c.key] === undefined)
+  for (const c of needs('text')) {
+    const found = left(['date', 'text'])
+    if (c === field.columns[0] || (found.length === 1 && needs('text').length === 1)) take(c, found[0] ?? -1)
+  }
+  const numbers = needs('number')
+  const found = left(['number'])
+  if (numbers.length === found.length && numbers.every(c => ANY_NUMBER.has(words(c.label)))) numbers.forEach((c, i) => take(c, found[i]))
+  return { columns, unmatched: field.columns.filter(c => !c.optional && columns[c.key] === undefined) }
+}
+
 /**
  * A first guess at a mapping when a CSV is connected to a tool, for the reader
- * to check: a table field is mapped when every column it needs finds a CSV
- * column, by name (the table column's key or label in the header) or else by
- * kind (a date column for a text one, the next unused number column for a
- * number one); a triangle field when the file is triangle-shaped. Single cells
- * are never guessed — which row is a judgment.
+ * to check: a table field is mapped when every column it needs finds one of
+ * the file's (`matchColumns`), a triangle field when the file is
+ * triangle-shaped. Single cells are never guessed: which row is a judgment.
  */
 export function guessMapping(table: CsvTable, spec: ToolSpec): CsvMapping {
   const out: CsvMapping = {}
-  const kinds = table.columns.map((_, j) => columnKind(table, j))
-  const headers = table.columns.map(words)
+  const triangle = triangleShaped(table)
   for (const field of spec.fields) {
-    if (field.kind === 'triangle' && triangleShaped(table)) {
-      out[field.key] = { kind: 'triangle' }
-      continue
-    }
+    if (field.kind === 'triangle' && triangle) out[field.key] = { kind: 'triangle' }
     // A triangle's columns are ages, which are no table's columns, whatever their kind.
-    if (field.kind !== 'table' || triangleShaped(table)) continue
-    const used = new Set<number>()
-    const columns: Record<string, number> = {}
-    let complete = true
-    for (const c of field.columns) {
-      const names = [words(c.key), words(c.label)].filter(Boolean)
-      let j = headers.findIndex((h, k) => !used.has(k) && names.some(n => h === n || h.includes(n) || n.includes(h)))
-      // An optional column is filled by name only: a stray column shouldn't land in it by its kind.
-      if (j < 0 && !c.optional) j = kinds.findIndex((k, idx) => !used.has(idx) && (c.kind === 'text' ? k === 'date' || k === 'text' : k === 'number'))
-      if (j < 0) {
-        if (!c.optional) complete = false
-        continue
-      }
-      used.add(j)
-      columns[c.key] = j
-    }
-    if (complete && Object.keys(columns).length) out[field.key] = { kind: 'columns', columns }
+    if (field.kind !== 'table' || triangle) continue
+    const { columns, unmatched } = matchColumns(table, field)
+    if (!unmatched.length && Object.keys(columns).length) out[field.key] = { kind: 'columns', columns }
   }
   return out
 }
@@ -254,7 +324,8 @@ export function parseCsvTable(raw: unknown): CsvTable | null {
   const columns = raw.columns.map(c => String(c ?? ''))
   if (!columns.length || columns.length > CSV_LIMITS.columns || raw.rows.length > CSV_LIMITS.rows) return null
   const rows = raw.rows.filter(Array.isArray).map(r => columns.map((_, j) => String((r as unknown[])[j] ?? '')))
-  return { name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows }
+  const left = (Array.isArray(raw.left) ? raw.left : []).filter(Array.isArray).map(r => columns.map((_, j) => String((r as unknown[])[j] ?? '')))
+  return { name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows, ...(left.length ? { left } : {}) }
 }
 
 /** A pasted block (tabs between cells) laid over a table from one cell on, with the rows it needs added. */

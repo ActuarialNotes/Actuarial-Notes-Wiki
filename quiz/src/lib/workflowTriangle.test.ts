@@ -3,10 +3,12 @@ import { defaultInput, formatValue, runTool, toolById, type TableRow, type ToolI
 import { readerRows, triangleOrigins, triangleRows, TRIANGLE_METHODS, TRIANGLE_TOOL } from './toolColumns'
 import {
   TEMPLATES,
+  addStep,
   changedEntries,
   changedFrom,
   evaluateWorkflow,
   fromTemplate,
+  newWorkflow,
   parseWorkflow,
   removeStep,
   rowLabels,
@@ -249,6 +251,26 @@ describe('an edit over a linked value is kept', () => {
     const after = evaluateWorkflow(filled).get(bfId)!
     expect(after.error).toBeNull()
     expect(changedEntries(bf, stepOf(filled, bf.id), after)).toEqual([])
+  })
+
+  it('keeps a triangle following its file, whose cells are text, until one is changed', () => {
+    const file = { name: 'q3.csv', columns: ['Accident Year', '12', '24', '36'], rows: [['2021', '300', '550', '1,050'], ['2022', '400', '950', ''], ['2023', '550', '', '']] }
+    const next = { name: 'q4.csv', columns: file.columns, rows: [['2021', '1000', '1500', '1800'], ['2022', '1000', '1500', ''], ['2023', '1000', '', '']] }
+    const base = addStep(addStep(newWorkflow('w', 0), { kind: 'data', ref: 'csv', csv: file }, 1).workflow, { kind: 'tool', ref: a2a.id }, 1, 'n1').workflow
+    const factors = (at: Workflow) => evaluateWorkflow(at).get('n2')!.result!.tiles.map(t => Number(t.value).toFixed(2))
+    /** What the step's card does as it opens: hands back the input as the tool read it. */
+    const opened = (at: Workflow, edit: (t: Triangle) => Triangle = t => t) => {
+      const run = evaluateWorkflow(at).get('n2')!
+      const input = { ...run.input!, triangle: edit(run.input!.triangle as Triangle) }
+      return updateStep(at, 'n2', stepEdits(a2a, stepOf(at, a2a.id), run, runTool(a2a, input).input), 2)
+    }
+    const wf = opened(base)
+    expect(stepOf(wf, a2a.id).changed).toBeUndefined()
+    const replaced = updateStep(wf, 'n1', { csv: next }, 3)
+    expect(factors(wf)).not.toEqual(factors(replaced))
+    expect(factors(replaced)).toEqual(expect.arrayContaining(['1.50', '1.20']))
+    const typed = opened(wf, t => ({ ...t, values: t.values.map((r, i) => (i ? r : [301, ...r.slice(1)])) }))
+    expect(Object.keys(stepOf(typed, a2a.id).changed!)).toEqual(['triangle'])
   })
 
   it('drops the changes with the link they were typed over', () => {

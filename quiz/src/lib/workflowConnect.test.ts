@@ -51,6 +51,17 @@ describe('building from a triangle, with no connection drawn', () => {
     expect(unlink(workflow, id, linked, 2).steps).toEqual([...before.steps, { id, ...tool(CL) }])
   })
 
+  it('offers the reader’s own file first where no column could be matched', () => {
+    const file = { kind: 'data' as const, ref: CSV_DATA, csv: { name: 'long.csv', columns: ['Year', 'Age', 'Paid'], rows: [['2021', '12', '300']] } }
+    const wf = addStep(addStep(newWorkflow('wf', 0), file, 1).workflow, tool(CL), 1, 'n1').workflow
+    expect(fillers(wf, 'n2', 'rows.latest').map(f => f.kind)).toEqual(['columns', 'add'])
+    // Its columns are chosen together, so the next input keeps the step that could fill it.
+    expect(fillers(wf, 'n2', 'rows.cdf').map(f => f.kind)).toEqual(['add'])
+    // A triangle's columns are ages: there is nothing in it to choose.
+    const tri = addStep(addStep(newWorkflow('wf', 0), csv, 1).workflow, tool(CL), 1, 'n1').workflow
+    expect(fillers(tri, 'n2', 'rows.latest').map(f => f.kind)).toEqual(['add'])
+  })
+
   it('never takes a triangle’s ages for the columns of a table', () => {
     const wf = addStep(addStep(newWorkflow('wf', 0), csv, 1).workflow, tool(EC), 1, 'n1')
     expect(wf.linked).toEqual([])

@@ -3,9 +3,10 @@ import {
   ChevronsRight, ClipboardCheck, Clock, Coins, Contrast, Database, Divide, Equal, FileText, FolderOpen, Footprints, Gauge, GitMerge,
   HeartPulse, Home, Landmark, LineChart, Link2, List, Percent, PieChart, Receipt, RefreshCw, Repeat, Ruler, Scale, Shield, ShieldCheck,
   ShoppingCart, Sigma, Sprout, Sunrise, Table2, Tag, Target, Ticket, Timer, TrendingDown, TrendingUp, Triangle, Undo2, Wallet, Waves,
-  Wrench, X, type LucideIcon,
+  Workflow as WorkflowIcon, Wrench, X, type LucideIcon,
 } from 'lucide-react'
 import type { PracticeArea, ToolSpec } from '@/lib/tools'
+import { isDocument, stepTool, type WorkflowStep } from '@/lib/workflow'
 
 /** The icon of each practice area on the Workflows library. */
 export const AREA_ICON: Record<PracticeArea, LucideIcon> = {
@@ -77,4 +78,16 @@ const TOOL_ICON: Record<string, LucideIcon> = {
 /** The icon a tool is drawn with on the library. */
 export function toolIcon(spec: Pick<ToolSpec, 'id' | 'area'>): LucideIcon {
   return TOOL_ICON[spec.id] ?? AREA_ICON[spec.area]
+}
+
+/** The icon a step is drawn with on a workflow's page: its tool's, or its kind's. */
+export function stepIcon(step: Pick<WorkflowStep, 'kind' | 'ref'>): LucideIcon {
+  const spec = stepTool(step)
+  if (spec) return toolIcon(spec)
+  if (isDocument(step)) return FileText
+  if (step.kind === 'data') return Table2
+  if (step.kind === 'workflow') return WorkflowIcon
+  if (step.kind === 'judgment') return Scale
+  if (step.kind === 'task') return ClipboardCheck
+  return Wrench
 }

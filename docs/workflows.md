@@ -198,7 +198,7 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 
 - It takes a tool, an input, where each value comes from and what was changed, and knows nothing
   about workflows, so Phase 4 can make it the tool's own page.
-- A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
+- A number is a field to type in, or to drag sideways (style guide §13.17). A supplied one says "from **Trend Fit**" under it, the name
   opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
@@ -237,9 +237,10 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
-- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
-  published figures an input takes stand in place of the second.
+- **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table. Typing is not offered
+  as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
+  published figures an input takes stand beside it.
 - **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
   to that input.
 - **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table
@@ -347,6 +348,12 @@ icons and progress bars. A workflow's card and a template's tile take the area m
 calculations are in (`workflowArea`). The picture is the shared cover art (`components/ui/Cover.tsx`,
 style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
 in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
+
+**A workflow's page wears the same colours** (2026-12-29; style guide §14). Its top bar is a strip of
+the art on its card. Each step has an icon tile in its practice area's colour (`stepArea`,
+`stepIcon`, `components/workflow/AreaTile.tsx`), as do the tools and areas in Add a step, and the
+boxes a reader types in are shaded with the step's area. All of it is behind `colour`, which
+`WorkflowEditor` turns off on a tool's page.
 
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow

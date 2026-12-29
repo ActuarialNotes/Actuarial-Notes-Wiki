@@ -12,7 +12,10 @@ import type { MasteryState } from '@/lib/mastery'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { WORKED_OUT_EDGE, wellFor } from '@/components/ui/well'
+import { DRAG_BOX, useValueDrag } from '@/hooks/useValueDrag'
+import { cellScale, fieldScale } from '@/lib/valueDrag'
 import { cn } from '@/lib/utils'
+import { DragReadout } from './DragReadout'
 import { FactorSelection } from './FactorSelection'
 import { FigureDetails, PublishedList } from './FigureNote'
 import { CapitalCard, FiledAnswerLine } from './LedgerParts'
@@ -41,8 +44,8 @@ export interface StepConnect {
   hasSources: (key: string) => boolean
   /** How many steps, here or to add, could fill it. */
   choices?: (key: string) => number
-  /** The ways offered under an input nothing fills yet, two at most. `typed` is the one that only puts the cursor in it. */
-  fillers: (key: string) => { label: string; onUse: () => void; typed?: boolean }[]
+  /** The way offered under an input nothing fills yet. Typing is not one: the box is there. */
+  fillers: (key: string) => { label: string; onUse: () => void }[]
   /** Choose where it comes from. */
   onOpen: (key: string) => void
 }
@@ -147,9 +150,9 @@ export function StepCard({ spec, initialInput, status, from, connect: given, cha
     const first = new Map<string, string>()
     for (const f of spec.fields) {
       if (f.kind === 'table' || f.kind === 'triangle') continue
-      for (const w of given.fillers(f.key)) if (!w.typed && !first.has(w.label)) first.set(w.label, f.key)
+      for (const w of given.fillers(f.key)) if (!first.has(w.label)) first.set(w.label, f.key)
     }
-    return { ...given, fillers: key => given.fillers(key).filter(w => w.typed || !first.has(w.label) || first.get(w.label) === key) }
+    return { ...given, fillers: key => given.fillers(key).filter(w => !first.has(w.label) || first.get(w.label) === key) }
   }, [given, page?.alone, spec])
   const { result, stale, draft } = m
   const told = useRef(onInput)
@@ -403,11 +406,11 @@ function FromLine({ at, source, status, connect, plain = false, children }: { at
   return <>{status === 'yours' && connect?.hasSources(at) && <UseAnother at={at} connect={connect} />}{children}</>
 }
 
-/** The ways to fill an input, two at most: `children` (the published figures) takes the place of typing. */
+/** The way to fill an input, and `children` (the published figures it could be) beside it. */
 function Fillers({ at, connect, plain = false, children }: { at: string; connect?: StepConnect; plain?: boolean; children?: ReactNode }) {
   const ways = connect?.fillers(at) ?? []
   // A tool by itself is typed into where it stands: only what could fill the input is offered, as words.
-  const drawn = plain ? ways.filter(w => !w.typed).slice(0, 1) : children ? ways.slice(0, 1).filter(w => w !== ways[ways.length - 1]) : ways
+  const drawn = ways.slice(0, 1)
   if (!drawn.length && !children) return null
   return (
     <div className="flex flex-wrap items-center gap-2 pb-1.5" data-testid="step-fillers" data-for={at}>
@@ -460,7 +463,7 @@ function GridLines({ spec, field, status, from, connect, plain = false }: { spec
   const groups = new Map<string, typeof marked>()
   for (const at of marked) {
     // A tool by itself names a default only beside something that could fill it.
-    if (plain && at.mark === 'default' && !connect?.fillers(keyOf(at.key)).some(w => !w.typed)) continue
+    if (plain && at.mark === 'default' && !connect?.fillers(keyOf(at.key)).length) continue
     groups.set(keyOf(at.key), [...(groups.get(keyOf(at.key)) ?? []), at])
   }
   const typed = connect ? keys.filter(key => status[key] === 'yours' && keyOf(key) === key && connect.hasSources(key)) : []
@@ -503,6 +506,13 @@ function NumberLine({ model: m, field: f, status, source, connect, plain = false
   // Printed as results are; the box shows every digit while it is typed in. A year is left whole.
   const shown = blank ? '' : value === 0 && f.zeroLabel ? f.zeroLabel : f.integer ? fieldText(value, f) : shownValue(value, f.unit)
   const id = `step-${f.key}`
+  const drag = useValueDrag({
+    value: blank || !Number.isFinite(value) ? null : value,
+    raw: m.valueOf(f),
+    scale: v => fieldScale(f, v),
+    display: v => toDisplay(v, f.unit),
+    onChange: v => m.set(f.key, v),
+  })
   const count = others.length > 0 && (
     <button type="button" onClick={() => setPublished(o => !o)} aria-expanded={published} className={PILL} data-testid="published-count">
       {others.length} published
@@ -514,27 +524,31 @@ function NumberLine({ model: m, field: f, status, source, connect, plain = false
       <div className="flex min-h-11 items-center gap-2">
         <label htmlFor={id} className="min-w-0 flex-1 text-[16px]">{f.label}</label>
         {missing ? <InputMark status="missing" /> : status === 'default' && !plain && <InputMark status="default" />}
-        <input
-          id={id}
-          inputMode="decimal"
-          autoComplete="off"
-          value={text ?? shown}
-          onFocus={e => {
-            const raw = blank ? '' : String(Number(toDisplay(value, f.unit).toFixed(10)))
-            e.currentTarget.value = raw
-            e.currentTarget.select()
-            setText(raw)
-          }}
-          onChange={e => {
-            setText(e.target.value)
-            const n = readTyped(e.target.value, f.unit)
-            m.set(f.key, n ?? e.target.value)
-          }}
-          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
-          onBlur={() => setText(null)}
-          className={cn(FIELD, 'shrink-0', shown.length > 11 ? 'w-[148px]' : 'w-[104px]', wellFor({ supplied: status === 'linked' }))}
-          data-testid="step-value"
-        />
+        <span className="relative shrink-0">
+          {drag.dragging === 'touch' && <DragReadout text={shown} />}
+          <input
+            id={id}
+            inputMode="decimal"
+            autoComplete="off"
+            value={text ?? shown}
+            {...drag.handlers}
+            onFocus={e => {
+              const raw = blank ? '' : String(Number(toDisplay(value, f.unit).toFixed(10)))
+              e.currentTarget.value = raw
+              e.currentTarget.select()
+              setText(raw)
+            }}
+            onChange={e => {
+              setText(e.target.value)
+              const n = readTyped(e.target.value, f.unit)
+              m.set(f.key, n ?? e.target.value)
+            }}
+            onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
+            onBlur={() => setText(null)}
+            className={cn(FIELD, DRAG_BOX, shown.length > 11 ? 'w-[148px]' : 'w-[104px]', wellFor({ supplied: status === 'linked' }), drag.dragging && 'ring-2 ring-inset ring-ring')}
+            data-testid="step-value"
+          />
+        </span>
       </div>
       <FromLine at={f.key} source={source} status={status} connect={connect} plain={plain}>{status !== 'linked' && count}</FromLine>
       {drawn && <FigureDetails figure={drawn} />}
@@ -613,6 +627,14 @@ function Cell({ label, at, value, unit, number, left = false, whole, linked, cha
 }) {
   const [text, setText] = useState<string | null>(null)
   const missing = needed && (value == null || value === '')
+  const printed = number ? cellText(value, unit, whole) : String(value ?? '')
+  const drag = useValueDrag({
+    value: number ? readNumber(value, unit === 'percent') : null,
+    raw: value,
+    scale: v => cellScale(unit, v),
+    display: v => toDisplay(v, unit ?? 'plain'),
+    onChange,
+  })
   const move = (e: KeyboardEvent<HTMLInputElement>) => {
     const by = e.key === 'Enter' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
     if (!by) return
@@ -623,37 +645,43 @@ function Cell({ label, at, value, unit, number, left = false, whole, linked, cha
     else e.currentTarget.blur()
   }
   return (
-    <input
-      aria-label={label}
-      data-cell={at}
-      data-changed={changed || undefined}
-      autoComplete="off"
-      inputMode={number ? 'decimal' : 'text'}
-      placeholder={missing ? 'Missing' : undefined}
-      value={text ?? (number ? cellText(value, unit, whole) : String(value ?? ''))}
-      onFocus={e => {
-        const n = number ? readNumber(value, unit === 'percent') : null
-        const raw = n === null ? String(value ?? '') : String(Number(toDisplay(n, unit ?? 'plain').toFixed(10)))
-        e.currentTarget.value = raw
-        e.currentTarget.select()
-        setText(raw)
-      }}
-      onChange={e => {
-        setText(e.target.value)
-        if (!number || !e.target.value.trim()) onChange(e.target.value)
-        else onChange(readTyped(e.target.value, unit ?? 'plain') ?? e.target.value)
-      }}
-      onBlur={() => setText(null)}
-      onKeyDown={move}
-      onPaste={onPaste}
-      className={cn(
-        'h-9 w-full min-w-0 rounded-[8px] px-1 text-[14px] tabular-nums',
-        number && !left && 'text-right',
-        // Typed over, a supplied value is the reader's own, and its box says so.
-        wellFor({ missing, supplied: linked && !changed }),
-        changed && 'font-semibold underline decoration-2 underline-offset-4',
-      )}
-    />
+    <span className="relative block">
+      {drag.dragging === 'touch' && <DragReadout text={printed} />}
+      <input
+        aria-label={label}
+        data-cell={at}
+        data-changed={changed || undefined}
+        autoComplete="off"
+        inputMode={number ? 'decimal' : 'text'}
+        placeholder={missing ? 'Missing' : undefined}
+        value={text ?? printed}
+        {...drag.handlers}
+        onFocus={e => {
+          const n = number ? readNumber(value, unit === 'percent') : null
+          const raw = n === null ? String(value ?? '') : String(Number(toDisplay(n, unit ?? 'plain').toFixed(10)))
+          e.currentTarget.value = raw
+          e.currentTarget.select()
+          setText(raw)
+        }}
+        onChange={e => {
+          setText(e.target.value)
+          if (!number || !e.target.value.trim()) onChange(e.target.value)
+          else onChange(readTyped(e.target.value, unit ?? 'plain') ?? e.target.value)
+        }}
+        onBlur={() => setText(null)}
+        onKeyDown={move}
+        onPaste={onPaste}
+        className={cn(
+          'h-9 w-full min-w-0 rounded-[8px] px-1 text-[14px] tabular-nums',
+          number && !left && 'text-right',
+          number && DRAG_BOX,
+          // Typed over, a supplied value is the reader's own, and its box says so.
+          wellFor({ missing, supplied: linked && !changed }),
+          changed && 'font-semibold underline decoration-2 underline-offset-4',
+          drag.dragging && 'ring-2 ring-inset ring-ring',
+        )}
+      />
+    </span>
   )
 }
 

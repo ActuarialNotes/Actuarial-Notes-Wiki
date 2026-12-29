@@ -16,6 +16,7 @@ import { JUDGMENT, TASK } from '@/lib/workflowAsk'
 import { rankMatch } from '@/lib/appSearch'
 import { searchTools } from '@/lib/toolSearch'
 import { cn } from '@/lib/utils'
+import { AreaTile, ToolTile } from './AreaTile'
 
 /** What the search over the tools asks. */
 export const WORK_OUT = 'What do you want to work out?'
@@ -141,6 +142,7 @@ export function WorkflowAddMenu({
   const toolRow = (t: ToolSpec, fills?: number) => (
     <Row
       key={t.id}
+      lead={toolsOnly ? undefined : <ToolTile tool={t} />}
       title={t.name}
       subtitle={t.answers}
       onClick={() => onAdd({ kind: kindOfTool(t), ref: t.id })}
@@ -294,6 +296,7 @@ export function WorkflowAddMenu({
       body = calcAreas.map(a => (
         <NavRow
           key={a.id}
+          lead={toolsOnly ? undefined : <AreaTile area={a.id} tone="solid" />}
           title={a.label}
           subtitle={toolCount(TOOLS.filter(t => t.area === a.id).length)}
           onClick={() => go({ id: 'area', area: a.id })}
@@ -426,6 +429,7 @@ export function Row({
   title,
   subtitle,
   icon: Icon,
+  lead,
   onClick,
   added = false,
   blocked = false,
@@ -437,6 +441,8 @@ export function Row({
   title: string
   subtitle?: string
   icon?: typeof Database
+  /** Drawn in the icon's place: a tool's tile in its area's colour. */
+  lead?: ReactNode
   onClick: () => void
   /** In this workflow already, and only allowed once. */
   added?: boolean
@@ -462,11 +468,11 @@ export function Row({
       // Added is marked by its checkmark rather than dimmed; blocked is dimmed, its subtitle says why.
       className={inkMenuItem(false, added ? 'disabled:opacity-100' : undefined)}
     >
-      {Icon && (
+      {lead ?? (Icon && (
         <span className={INK_MENU_ICON}>
           <Icon aria-hidden />
         </span>
-      )}
+      ))}
       <span className="min-w-0 flex-1">
         <span className="block truncate">{title}</span>
         {subtitle && <span className={cn(INK_MENU_DETAIL, 'line-clamp-2')}>{subtitle}</span>}

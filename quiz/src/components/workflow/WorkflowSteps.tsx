@@ -21,6 +21,7 @@ import {
   type WorkflowStep,
 } from '@/lib/workflow'
 import { cn } from '@/lib/utils'
+import { StepTile } from './AreaTile'
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
@@ -57,7 +58,7 @@ function rowLine(workflow: Workflow, step: WorkflowStep, run: StepRun | undefine
  * On a phone the open step is drawn in its place in the list (`children`); on a
  * wide screen it is beside the list, and its row here is outlined.
  */
-export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, onSelect, children }: {
+export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, colour = false, onSelect, children }: {
   workflow: Workflow
   runs: ReadonlyMap<string, StepRun>
   todo: readonly ToDo[]
@@ -67,6 +68,8 @@ export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, 
   held: ReadonlyMap<string, string[]>
   openId: string | null
   wide: boolean
+  /** Each step wears its practice area's icon and colour. Off on a tool's page. */
+  colour?: boolean
   onSelect: (id: string) => void
   /** The open step's card, drawn in the list on a phone. */
   children?: ReactNode
@@ -99,6 +102,7 @@ export function WorkflowSteps({ workflow, runs, todo, grey, held, openId, wide, 
               step={step}
               number={i + 1}
               filled={used.has(step.id)}
+              colour={colour}
               open={open}
               quiet={!wide && openAt >= 0}
               line={rowLine(workflow, step, run)}
@@ -135,10 +139,11 @@ export function StepNumber({ n, filled = false }: { n: number; filled?: boolean 
   )
 }
 
-function StepRow({ step, number, filled, open, quiet, line, value, waiting, mark, grey, onSelect }: {
+function StepRow({ step, number, filled, colour, open, quiet, line, value, waiting, mark, grey, onSelect }: {
   step: WorkflowStep
   number: number
   filled: boolean
+  colour: boolean
   open: boolean
   /** Another step is open on a phone: this row keeps to its name and result. */
   quiet: boolean
@@ -163,6 +168,7 @@ function StepRow({ step, number, filled, open, quiet, line, value, waiting, mark
     >
       <span className="pt-2"><StepNumber n={number} filled={filled} /></span>
       <span className={cn('flex min-h-[3.25rem] min-w-0 flex-1 items-start gap-3 rounded-[14px] border-[1.5px] px-2.5 py-2 transition-colors', open ? 'border-foreground' : 'border-transparent group-hover:border-border')}>
+        {colour && <StepTile step={step} className="mt-0.5" />}
         <span className="min-w-0 flex-1">
           <span className="block text-[16px] font-semibold leading-snug [overflow-wrap:anywhere]" data-testid="workflow-step-name">{stepName(step)}</span>
           {waiting ? <span className="line-clamp-2 block text-[14px] leading-snug" data-testid="workflow-step-waiting">{waiting}</span>

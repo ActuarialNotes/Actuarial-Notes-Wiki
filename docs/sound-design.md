@@ -839,7 +839,7 @@ all but two moments (`partTurn`, whose moment the app doesn't have, and
 | Clips: the screen dimmed, a box dragged, the clip taken | The dimmed layer is a `lens` overlay (`focusOpen` / `focusClose`, Cancel silent so the leaving is its cue); letting go of a box is `snip` |
 | The Community and Jobs globe zoomed (wheel, pinch, double tap, + and −) | `lensIn` / `lensOut` through `zoomCue`, a ratchet for a pinch; the buttons are silent so the lens is the one sound |
 | The globe flying across the world to a city | `globeSpin` as it sets off (not on the small corner map) |
-| A tool's slider dragged (the template, the simple tool, the card and a grid's cell) | `sliderDetent` at a round value (1, 2, 5 × 10ⁿ), as the distribution simulator does; the answer settling is still `addingMachine` |
+| A tool's slider dragged (the template, the simple tool, the card and a grid's cell), or a number box dragged sideways | `sliderDetent` at a round value (1, 2, 5 × 10ⁿ), as the distribution simulator does; the answer settling is still `addingMachine` |
 
 Silent on purpose, and added to "Silent by design":
 

@@ -57,7 +57,7 @@ paths:
   `pages/DesignBase.tsx` shows them at `/design/base` on the dev server only.
 
 - **The cover look** (roadmap X20 and D64, style guide §14) is the look of the Workflows starting
-  page, **being tried on Workflows only** (its starting page, which approved accounts alone see). Its pieces are built and shown at `/design/base`:
+  page, **being tried on Workflows only** (its starting page and a workflow's page, which approved accounts alone see; a workflow's page takes the lighter form through `components/workflow/AreaTile.tsx`, and everything there is behind `colour`, which a tool's page leaves off). Its pieces are built and shown at `/design/base`:
   `components/ui/Cover.tsx` (`Cover`, `CoverArt`, `CoverStrip`, glass and the white action; the
   art is `lib/coverArt.ts`, ten designs drawn from a name), `lib/familyColor.ts` (`FAMILY` and
   `familyStyle(hue)`: a practice area's hue, or an exam's from `EXAM_HUES`, at a lightness that
